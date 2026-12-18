@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T17:46:52.802Z",
+  "generatedAt": "2026-11-07T06:12:39.875Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -3253,6 +3253,632 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T20:00:30.582Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which celestial object is described as a tiny star when it moves away from the sun?",
+      "choices": [
+        "Comet",
+        "Planet",
+        "Star",
+        "Meteor"
+      ],
+      "answerIndex": 0,
+      "solution": "A comet is described as a tiny star when it moves away from the sun because it becomes visible due to the reflection of sunlight off its icy surface and dust. Planets do not appear as tiny stars in this way, stars are much larger and do not move away from the sun, and meteors are brief streaks of light caused by space debris burning up in the atmosphere.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सूर्य से दूर जाने वाले खगोलीय पिंड को छोटा तारा कहा जाता है?",
+          "choices": [
+            "क्षुद्रग्रह",
+            "ग्रह",
+            "तारा",
+            "उल्का"
+          ],
+          "solution": "क्षुद्रग्रह को सूर्य से दूर जाने पर छोटा तारा कहा जाता है क्योंकि इसकी बर्फीली सतह और धूल के कारण सूर्य के प्रकाश के परावर्तन के कारण यह दिखाई देता है। ग्रह इस तरह से छोटे तारे के रूप में दिखाई नहीं देते हैं, तारे बहुत बड़े होते हैं और सूर्य से दूर नहीं जाते हैं और उल्काएं अंतरिक्ष के अवशेषों के कारण वायुमंडल में जलकर छोटी रोशनी के धावे होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सूर्यापासून दूर जाताना कोणता खगोलीय वस्तू लहान तारा म्हणून वर्णन केली जाते?",
+          "choices": [
+            "कोमेट",
+            "ग्रह",
+            "तारा",
+            "मीटिओर"
+          ],
+          "solution": "कोमेट सूर्यापासून दूर जाताना पाण्याच्या बर्फाच्या सतह आणि धूलीवर प्रकाशाच्या प्रतिबिंबामुळे दिसते म्हणून लहान तारा म्हणून वर्णन केली जाते. ग्रह सूर्यापासून दूर जाताना लहान तारा म्हणून दिसत नाहेत, तारे खूप मोठे असतात आणि सूर्यापासून दूर जात नाहेत, आणि मीटिओर हे अंतराळातील अवशेषांमुळे वातावरणात जाळल्यामुळे होणारे लहान ज्वाला आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi astronomical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses comet with planet",
+        "Confuses comet with star",
+        "Confuses comet with meteor"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed with a clear correct answer and plausible distractors based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 71,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 72,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 73,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 74,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:12:39.875Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which spacecraft was sent to study the Sun?",
+      "choices": [
+        "Chandrayaan-3",
+        "Mangalyaan",
+        "Aditya L1",
+        "NISAR"
+      ],
+      "answerIndex": 2,
+      "solution": "Aditya L1 is the spacecraft designed to study the Sun, while Chandrayaan-3 and Mangalyaan were missions focused on the Moon. NISAR is intended for Earth observation. Therefore, Aditya L1 is the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सूर्य का अध्ययन करने के लिए कौन-सा अंतरिक्ष यान भेजा गया था?",
+          "choices": [
+            "चंद्रयान-3",
+            "मंगल्यान",
+            "अदित्य एल1",
+            "निसार"
+          ],
+          "solution": "अदित्य एल1 सूर्य का अध्ययन करने के लिए डिज़ाइन किया गया अंतरिक्ष यान है, जबकि चंद्रयान-3 और मंगल्यान चंद्रमा पर केंद्रित मिशन थे। निसार पृथ्वी अवलोकन के लिए तैयार किया गया है। इसलिए, अदित्य एल1 सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi science textbooks. 'मंगल्यान' is the common Hindi name for Mars Orbiter Mission, and 'अदित्य एल1' is the correct transliteration of Aditya L1.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सूर्याचा अभ्यास करण्यासाठी कोणता अंतराळ यान पाठवला गेला?",
+          "choices": [
+            "चंद्रायण-3",
+            "मंगल्यान",
+            "अधित्य एल१",
+            "निसार"
+          ],
+          "solution": "अधित्य एल१ हा सूर्याचा अभ्यास करण्यासाठी डिझाइन केलेला अंतराळ यान आहे, तर चंद्रायण-3 आणि मंगल्यान हे चंद्र आणि मंगळावर लक्ष केंद्रित करणारे अभियान होते. निसार हा धरतीच्या निरीक्षणासाठी तयार केलेला आहे. त्यामुळे अधित्य एल१ ही योग्य उत्तरे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses Aditya L1 with another mission",
+        "does not know the correct spacecraft",
+        null,
+        "confuses Aditya L1 with another mission"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Aditya L1, which is a solar observatory. The other options are misidentified as lunar or Earth observation missions, which aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 75,
+          "pageStart": 87,
+          "pageEnd": 87,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 76,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 77,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 78,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Beyond the Sky",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:12:39.875Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which scientist first explained that the Earth orbits the Sun?",
+      "choices": [
+        "Aryabhatta",
+        "Bhaskaracharya",
+        "Dr. Vainu Bappu",
+        "Dr. Jayant Narlikar"
+      ],
+      "answerIndex": 0,
+      "solution": "Aryabhatta was the first to explain that the Earth orbits the Sun, based on his astronomical calculations and theories. Bhaskaracharya contributed to mathematics and astronomy but did not propose this specific model. Dr. Vainu Bappu and Dr. Jayant Narlikar were modern astronomers who made significant contributions but were not the first to suggest this heliocentric idea.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा वैज्ञानिक पहले बताया कि पृथ्वी सूर्य के चारों ओर घूमती है?",
+          "choices": [
+            "आर्यभट्ट",
+            "भास्कराचार्य",
+            "डॉ. वैनू बप्पू",
+            "डॉ. जयंत नारलिकर"
+          ],
+          "solution": "आर्यभट्ट पहले बताया कि पृथ्वी सूर्य के चारों ओर घूमती है, उनकी खगोलीय गणनाओं और सिद्धांतों के आधार पर। भास्कराचार्य गणित और खगोल विज्ञान में योगदान दिया लेकिन इस विशिष्ट मॉडल का प्रस्ताव नहीं दिया। डॉ. वैनू बप्पू और डॉ. जयंत नारलिकर आधुनिक खगोलविद रहे जिन्होंने महत्वपूर्ण योगदान दिया लेकिन इस हेलियोसेंट्रिक विचार को प्रस्तावित करने वाले पहले नहीं रहे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the technical terms used are standard in Hindi academic contexts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता वैज्ञानिक पहिल्यांदा सूर्याभोवती पृथ्वीच्या फिरण्याचा शोध घेतला?",
+          "choices": [
+            "आर्यभट्ट",
+            "भास्कराचार्य",
+            "डॉ. वैनू बप्पू",
+            "डॉ. जयंत नारलिकर"
+          ],
+          "solution": "आर्यभट्ट हा सूर्याभोवती पृथ्वीच्या फिरण्याचा शोध पहिल्यांदा घेतलेला वैज्ञानिक होता, त्याच्या खगोलशास्त्रीय गणितांवर आधारित. भास्कराचार्य गणित आणि खगोलशास्त्रात योगदान दिले, परंतु या विशिष्ट मॉडेलचा शोध घेतला नाही. डॉ. वैनू बप्पू आणि डॉ. जयंत नारलिकर हे आधुनिक खगोलशास्त्रज्ञ होते ज्यांनी महत्त्वपूर्ण योगदान दिले, परंतु या हेलिओसेंट्रिक विचाराचा शोध पहिल्यांदा घेतला नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses Aryabhatta with another scientist",
+        "does not know the correct scientist",
+        "confuses Aryabhatta with another scientist"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Aryabhatta, who is credited with proposing the heliocentric model. The author's reasoning is accurate, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 75,
+          "pageStart": 87,
+          "pageEnd": 87,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 76,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 77,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 78,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Beyond the Sky",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:12:39.875Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen if a large rock from a comet enters Earth’s atmosphere?",
+      "choices": [
+        "It would form a crater and a lake",
+        "It would burn and appear as a falling star",
+        "It would collide with Jupiter",
+        "It would form a new planet"
+      ],
+      "answerIndex": 1,
+      "solution": "When a large rock from a comet enters Earth’s atmosphere, the intense friction with air causes it to heat up and burn, creating a bright streak of light known as a falling star. This process is called a meteor. Forming a crater and a lake would require the object to reach the surface, which is not guaranteed. Colliding with Jupiter or forming a new planet are unrelated to the typical outcome of such an event.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बड़ा चट्टान एक धूमकेतु से पृथ्वी के वायुमंडल में प्रवेश करता है तो क्या होगा?",
+          "choices": [
+            "इससे एक खाइयां और झील बनेगी",
+            "यह जल जाएगा और गिरता हुआ तारा के रूप में दिखाई देगा",
+            "इससे बृहस्पति से टक्कर होगी",
+            "इससे एक नया ग्रह बनेगा"
+          ],
+          "solution": "जब एक धूमकेतु से एक बड़ी चट्टान पृथ्वी के वायुमंडल में प्रवेश करती है, तो हवा के साथ तीव्र घर्षण के कारण यह गर्म हो जाती है और जल जाती है, जिससे एक चमकदार रेखा बनती है जिसे गिरता हुआ तारा कहा जाता है। इस प्रक्रिया को मीटियर कहते हैं। खाइयां और झील बनाने के लिए वस्तु को सतह तक पहुंचना आवश्यक होता है, जो निश्चित नहीं होता है। बृहस्पति से टक्कर या एक नए ग्रह का निर्माण ऐसी घटना के सामान्य परिणाम से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation accurately preserves the meaning, technical terms, and logical structure of the original question. The correct answer remains option 1, and all distractors remain incorrect in the Hindi version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पृथ्वीच्या वातावरणात एक मोठा शिल उल्काग्रहाचा येत असतो तर काय होईल?",
+          "choices": [
+            "ते खड्डा आणि ताल तयार करेल",
+            "ते जाळून एका गुरुत्वाकर्षणाच्या तारेसारखे दिसेल",
+            "ते बृहस्पतीशी टक्कर घेईल",
+            "ते नवीन ग्रह तयार करेल"
+          ],
+          "solution": "जेव्हा उल्काग्रहाचा मोठा शिल पृथ्वीच्या वातावरणात येतो तेव्हा हवेशी जास्तीत जास्त घर्षण होऊन तो उबड आणि ज्वालामुखी बनतो, ज्याला गुरुत्वाकर्षणाच्या तारेसारखे दिसते. हा प्रक्रिया मीटर म्हणून ओळखली जाते. खड्डा आणि ताल तयार करण्यासाठी वस्तू जमिनीवर पोहोचणे आवश्यक असते, जे खात्री नसते. बृहस्पतीशी टक्कर घेणे किंवा नवीन ग्रह तयार करणे अशा घटनेच्या सामान्य निकालाशी संबंधित नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of a meteor with crater formation",
+        null,
+        "Confuses the effect of a meteor with collision with Jupiter",
+        "Confuses the effect of a meteor with planet formation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage explicitly states that a large rock from a comet entering Earth's atmosphere would burn and appear as a falling star. The other options represent common misconceptions about meteors.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 71,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 72,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 73,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 74,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:12:39.875Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason that the night sky appears dark in cities with bright lights?",
+      "choices": [
+        "The bright lights prevent the stars from being visible.",
+        "The atmosphere absorbs light from the stars.",
+        "The bright lights make the stars disappear from the sky.",
+        "The atmosphere scatters the city lights in all directions."
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is that the bright lights prevent the stars from being visible because the light from the city overwhelms the faint light from the stars. The atmosphere does not absorb starlight significantly, and the stars do not actually disappear from the sky. The scattering of city lights does occur, but it is not the main reason the night sky appears dark in cities.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शहरों में रात के आकाश में अंधेरा दिखाई देने का मुख्य कारण क्या है जहां रोशनी बहुत तीव्र होती है?",
+          "choices": [
+            "तीव्र रोशनी तारों को दृश्यमान नहीं करती।",
+            "वातावरण तारों से आने वाली रोशनी को अवशोषित कर लेता है।",
+            "तीव्र रोशनी आकाश में तारों को गायब कर देती है।",
+            "वातावरण शहर की रोशनी को सभी दिशाओं में बिखेर देता है।"
+          ],
+          "solution": "सही उत्तर यह है कि तीव्र रोशनी तारों को दृश्यमान नहीं करती क्योंकि शहर की रोशनी तारों से आने वाली दुर्बल रोशनी को अतिक्रमित कर देती है। वातावरण ताराप्रकाश को अवशोषित नहीं करता है, और तारे वास्तव में आकाश से गायब नहीं होते हैं। शहर की रोशनी के बिखराव की घटना होती है, लेकिन यह शहरों में रात के आकाश में अंधेरा दिखाई देने का मुख्य कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शहरांमध्ये जोरदार दिवे असल्यास रात्रीचे आकाश का गडद दिसते?",
+          "choices": [
+            "जोरदार दिवे तारांचे दिसणे अशक्य करतात.",
+            "हवामान तारांचे प्रकाश शोषून घेते.",
+            "जोरदार दिवे तारांना आकाशातून गायब करतात.",
+            "हवामान शहरातील दिवे विविध दिशांमध्ये फैलावते."
+          ],
+          "solution": "योग्य उत्तर जोरदार दिवे तारांचे दिसणे अशक्य करतात कारण शहरातील प्रकाश तारांच्या अतिशय दुबळ्या प्रकाशाला ओसंडून जातो. हवामान ताराप्रकाश शोषून घेत नाही आणि तारा खरोखर आकाशातून गायब होत नाहीत. शहरातील दिवे फैलावल्याची घटना होते, परंतु ती शहरांमध्ये रात्रीचे आकाश गडद दिसण्याचे मुख्य कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning with appropriate Marathi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students often confuse light scattering with absorption, thinking that the atmosphere blocks starlight instead of scattering it.",
+        "Belief that light can make objects vanish instead of just obscuring them",
+        "Believes that light from city lights scatters and makes the sky dark instead of understanding that light pollution washes out the stars."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the passage supports the idea that bright lights prevent visibility of stars. The other options reflect common misconceptions about light absorption, disappearance of stars, and scattering of city lights.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 71,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 72,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 73,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 74,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:12:39.875Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A group of students observed the night sky from a city and could not see the Milky Way. What is the most likely reason for this?",
+      "choices": [
+        "The Milky Way is not visible from their location.",
+        "They observed during the day.",
+        "The bright lights in the city made it difficult to see the Milky Way.",
+        "They did not use a telescope."
+      ],
+      "answerIndex": 2,
+      "solution": "The bright lights in the city make it difficult to see the Milky Way because they create light pollution, which obscures faint celestial objects. The Milky Way is visible from their location under the right conditions, so it is not the reason it was not seen. Observing during the day would prevent seeing the Milky Way, but the question states they observed the night sky. A telescope is not necessary to see the Milky Way with the naked eye under dark skies.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक स्कूल के छात्रों ने शहर से रात के आकाश का अवलोकन किया और मिल्की वे नहीं देख सके। इसके लिए सबसे संभावित कारण क्या है?",
+          "choices": [
+            "मिल्की वे उनके स्थान से दिखाई नहीं देता है।",
+            "उन्होंने दिन के समय अवलोकन किया।",
+            "शहर में चमकदार रोशनी के कारण मिल्की वे देखना कठिन हो गया।",
+            "उन्होंने टेलीस्कोप का उपयोग नहीं किया।"
+          ],
+          "solution": "शहर में चमकदार रोशनी के कारण मिल्की वे देखना कठिन हो गया क्योंकि यह प्रकाश प्रदूषण के कारण दुर्लभ आकाशीय वस्तुओं को छिपा देता है। मिल्की वे उनके स्थान से उचित परिस्थितियों में दिखाई देता है, इसलिए इसे इसके लिए कारण नहीं माना जा सकता है। दिन के समय अवलोकन करने से मिल्की वे दिखाई नहीं देता है, लेकिन प्रश्न कहता है कि उन्होंने रात के आकाश का अवलोकन किया। टेलीस्कोप की आवश्यकता अंधेरे आकाश में नंगी आंखों से मिल्की वे देखने के लिए आवश्यक नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, maintains the correct answer position, keeps the distractors wrong, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थी समूहाने शहरातून रात्रीचे आकाश निरीक्षण केले आणि मिल्की वे पाहू शकले नाहीत. ह्याचे सर्वात शक्य कारण काय आहे?",
+          "choices": [
+            "मिल्की वे त्यांच्या स्थानावरून दिसत नाही.",
+            "त्यांनी दिवसात निरीक्षण केले.",
+            "शहरातील तीव्र दिवे मिल्की वे पाहण्यास अडथळा निर्माण करतात.",
+            "त्यांनी दूरदर्शक वापरला नाही."
+          ],
+          "solution": "शहरातील तीव्र दिवे मिल्की वे पाहण्यास अडथळा निर्माण करतात कारण ते प्रकाश प्रदूषण निर्माण करतात, जो तीव्र खगोलीय वस्तूंना ढकलून देतात. मिल्की वे योग्य अटींतर्गत त्यांच्या स्थानावरून दिसते, म्हणून ते पाहिले जाऊ शकले नाही याचे कारण नाही. दिवसात निरीक्षण करणे मिल्की वे पाहण्यास अडथळा निर्माण करते, परंतु प्रश्नात त्यांनी रात्रीचे आकाश निरीक्षण केल्याचे सांगितले आहे. खगोलीय वस्तूंचे नग्न डोळ्यांनी दिसणे आवश्यक नाही जेव्हा अंधार असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for astronomical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the Milky Way is not visible from their location.",
+        "Thinks that the students observed during the day.",
+        null,
+        "Misunderstands the role of telescopes in observing the Milky Way."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as light pollution in cities prevents visibility of the Milky Way. The other options are invalid: the Milky Way is visible from all locations (though not always visible due to light pollution), the observation was at night, and a telescope is not required to see the Milky Way with the naked eye.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 71,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 72,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 73,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 74,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Beyond the Sky"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:12:39.875Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T13:05:11.931Z",
+  "generatedAt": "2026-12-07T12:44:26.301Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1374,6 +1374,913 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T22:33:25.782Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of a fraction that has 1 as its numerator?",
+      "choices": [
+        "Unit fraction",
+        "Improper fraction",
+        "Mixed fraction",
+        "Equivalent fraction"
+      ],
+      "answerIndex": 0,
+      "solution": "A unit fraction is a fraction where the numerator is 1, representing one part of a whole divided into equal parts. An improper fraction has a numerator greater than its denominator, a mixed fraction combines a whole number with a fraction, and an equivalent fraction represents the same value as another fraction but with different numerators and denominators.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक भिन्न का नाम क्या होता है जिसका अंश 1 होता है?",
+          "choices": [
+            "इकाई भिन्न",
+            "अनुचित भिन्न",
+            "मिश्रित भिन्न",
+            "समतुल्य भिन्न"
+          ],
+          "solution": "एक इकाई भिन्न वह भिन्न होती है जिसका अंश 1 होता है, जो पूर्ण के बराबर भागों में विभाजित एक हिस्से का प्रतिनिधित्व करती है। एक अनुचित भिन्न में अंश हर से बड़ा होता है, मिश्रित भिन्न एक पूर्ण संख्या और एक भिन्न के संयोजन का प्रतिनिधित्व करती है और समतुल्य भिन्न एक अन्य भिन्न के समान मान का प्रतिनिधित्व करती है लेकिन अलग-अलग अंश और हर के साथ।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अपूर्णांकाचे नाव काय असते ज्याचा अंश 1 असतो?",
+          "choices": [
+            "एकक अपूर्णांक",
+            "अनुचित अपूर्णांक",
+            "मिश्र अपूर्णांक",
+            "समतुल्य अपूर्णांक"
+          ],
+          "solution": "एकक अपूर्णांक हा अपूर्णांक असतो ज्याचा अंश 1 असतो, जो पूर्णांकाच्या समान भागांमध्ये एक भाग दर्शवतो. अनुचित अपूर्णांकाचा अंश त्याच्या छेदापेक्षा मोठा असतो, मिश्र अपूर्णांकामध्ये पूर्ण संख्या आणि अपूर्णांक एकत्रित असतात आणि समतुल्य अपूर्णांक एका अपूर्णांकाच्या मूल्यास समान असतो परंतु वेगळे अंश आणि छेद असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses unit fraction with other types of fractions",
+        "Refers to a fraction where numerator is greater than denominator",
+        "Describes a combination of a whole number and a fraction', "
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Unit fraction' as it is defined by having 1 as the numerator. The distractors are all common misconceptions about different types of fractions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 39,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 40,
+          "pageStart": 58,
+          "pageEnd": 61,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 41,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 42,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:09:09.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a proper fraction?",
+      "choices": [
+        "5/3",
+        "4/4",
+        "2/5",
+        "3: 5/2"
+      ],
+      "answerIndex": 2,
+      "solution": "A proper fraction is one where the numerator is less than the denominator. Among the options, 2/5 fits this definition. The other options are either improper fractions (5/3, 4/4) or a mixed fraction (3 1/2).",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक उचित भिन्न का उदाहरण है?",
+          "choices": [
+            "5/3",
+            "4/4",
+            "2/5",
+            "5/2"
+          ],
+          "solution": "एक उचित भिन्न वह होता है जिसमें अंश हर से कम होता है। विकल्पों में 2/5 इस परिभाषा के अनुरूप है। अन्य विकल्प या तो अनुचित भिन्न (5/3, 4/4) हैं या मिश्रित भिन्न (3 1/2) हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक उचित अपूर्णांकाचे उदाहरण आहे?",
+          "choices": [
+            "5/3",
+            "4/4",
+            "2/5",
+            "5/2"
+          ],
+          "solution": "उचित अपूर्णांक म्हणजे अशा अपूर्णांकात अंश छोटा असतो आणि छेद मोठा असतो. पर्यायांमध्ये 2/5 हा या नियमाला अनुरूप आहे. उरलेले पर्याय अनुचित अपूर्णांक (5/3, 4/4) किंवा मिश्र अपूर्णांक (3 1/2) आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "An improper fraction with numerator greater than denominator",
+        "A fraction where numerator is equal to denominator",
+        null,
+        "A student might confuse improper fractions with proper fractions, thinking that any fraction with a numerator larger than the denominator is valid."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 2/5 as the proper fraction, as the numerator is less than the denominator. The reasoning for the other options is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 39,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 40,
+          "pageStart": 58,
+          "pageEnd": 61,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 41,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 42,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:09:09.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 3/5 of a cake is eaten, what fraction of the cake is left?",
+      "choices": [
+        "1/5",
+        "2/5",
+        "3/5",
+        "4/5"
+      ],
+      "answerIndex": 1,
+      "solution": "If 3/5 of the cake is eaten, then the remaining part is 1 - 3/5 = 2/5. The other options do not correctly represent the remaining portion of the cake.",
+      "checkExpr": "1-3/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक केक के 3/5 भाग को खाया जाता है, तो केक का कौन-सा भाग बचा रहता है?",
+          "choices": [
+            "1/5",
+            "2/5",
+            "3/5",
+            "4/5"
+          ],
+          "solution": "यदि केक के 3/5 भाग को खाया जाता है, तो शेष भाग 1 - 3/5 = 2/5 होता है। अन्य विकल्प केक के शेष भाग का सही प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3/5 भाग केक खाल्ला गेला तर केकाचा किती भाग उरला आहे?",
+          "choices": [
+            "1/5",
+            "2/5",
+            "3/5",
+            "4/5"
+          ],
+          "solution": "जर 3/5 भाग केक खाल्ला गेला असेल, तर उरलेला भाग 1 - 3/5 = 2/5 आहे. इतर विकल्प केकाच्या उरलेल्या भागाचे योग्य निरूपण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly subtracts the numerator from 1",
+        null,
+        "confuses the eaten part with the remaining part",
+        "adds the numerator and denominator incorrectly"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2/5, and the solution is sound. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 39,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 40,
+          "pageStart": 58,
+          "pageEnd": 61,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 41,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 42,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:33:23.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following fractions is the largest when expressed with a common denominator?",
+      "choices": [
+        "3/4",
+        "2/3",
+        "5/6",
+        "7/8"
+      ],
+      "answerIndex": 3,
+      "solution": "To compare fractions, convert them to have the same denominator. The least common denominator of 4, 3, 6, and 8 is 24. Converting each fraction: 3/4 = 18/24, 2/3 = 16/24, 5/6 = 20/24, and 7/8 = 21/24. 21/24 is the largest, so 7/8 is the largest fraction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न में से कौन-सा भिन्न सामान अंशकाल वाला होने पर सबसे बड़ा होता है?",
+          "choices": [
+            "3/4",
+            "2/3",
+            "5/6",
+            "7/8"
+          ],
+          "solution": "भिन्नों की तुलना करने के लिए, उन्हें समान अंशकाल वाला बनाएं। 4, 3, 6 और 8 का लघुत्तम अंशकाल 24 है। प्रत्येक भिन्न को बदलें: 3/4 = 18/24, 2/3 = 16/24, 5/6 = 20/24 और 7/8 = 21/24। 21/24 सबसे बड़ा है, इसलिए 7/8 सबसे बड़ा भिन्न है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, structure, and technical terms of the original English question. The solution correctly identifies option (4) as the correct answer, and all distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अपूर्णांक सामान्य छेदाने व्यक्त केल्यास सर्वात मोठा असेल?",
+          "choices": [
+            "3/4",
+            "2/3",
+            "5/6",
+            "7/8"
+          ],
+          "solution": "अपूर्णांकांची तुलना करण्यासाठी, त्यांना समान छेदाने बदला. 4, 3, 6 आणि 8 चा लहानतम सामान्य छेद 24 आहे. प्रत्येक अपूर्णांक बदलल्यास: 3/4 = 18/24, 2/3 = 16/24, 5/6 = 20/24 आणि 7/8 = 21/24. 21/24 सर्वात मोठा आहे, म्हणून 7/8 सर्वात मोठा अपूर्णांक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the comparison of fractions with different denominators",
+        "confuses the comparison of fractions with different denominators",
+        "confuses the comparison of fractions with different denominators. 5/6 is larger than 3/4 and 2/3, but smaller than 7/8. 7/8 is the correct answer because it is the largest when expressed with the same denominator.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the least common denominator and converts each fraction, leading to the correct conclusion that 7/8 is the largest. The reasoning for the distractors is valid, as they all reflect common misconceptions about comparing fractions with different denominators.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 39,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 40,
+          "pageStart": 58,
+          "pageEnd": 61,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 41,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 42,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:44:26.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a rectangular piece of paper is divided into 4 equal parts, what fraction represents one part?",
+      "choices": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/4"
+      ],
+      "answerIndex": 0,
+      "solution": "When a whole is divided into 4 equal parts, each part represents 1/4. The other options represent different divisions of the whole, not 4 equal parts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक आयताकार कागज के टुकड़े को 4 समान भागों में विभाजित किया जाता है, तो एक भाग को कौन-सा भिन्न दर्शाता है?",
+          "choices": [
+            "1/4",
+            "1/3",
+            "1/2",
+            "2/4"
+          ],
+          "solution": "जब कोई पूर्ण 4 समान भागों में विभाजित किया जाता है, तो प्रत्येक भाग 1/4 का प्रतिनिधित्व करता है। अन्य विकल्प पूर्ण के अलग-अलग विभाजन का प्रतिनिधित्व करते हैं, 4 समान भागों का नहीं।",
+          "imageAlt": "एक आयत जो चार समान भागों में विभाजित है, जिसमें एक भाग 'एक भाग' लेबल किया गया है",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक आयताकृती कागदाचा भाग 4 समान भागांमध्ये विभागला गेला असेल, तर एक भाग दर्शविणारा अपूर्णांक कोणता असेल?",
+          "choices": [
+            "1/4",
+            "1/3",
+            "1/2",
+            "2/4"
+          ],
+          "solution": "जेव्हा एखादा पूर्ण भाग 4 समान भागांमध्ये विभागला जातो तेव्हा प्रत्येक भाग 1/4 दर्शवितो. इतर विकल्प पूर्णांकाच्या विविध विभागांना दर्शवितात, 4 समान भागांना नाही.",
+          "imageAlt": "एक आयत जो चार समान भागांमध्ये विभागला गेला आहे, ज्यापैकी एक भाग 'एक भाग' असा लेबल केलेला आहे",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A rectangle divided into four equal parts, with one part labeled 'One part'",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "B",
+              "x": 9,
+              "y": 1
+            },
+            {
+              "id": "C",
+              "x": 9,
+              "y": 6
+            },
+            {
+              "id": "D",
+              "x": 1,
+              "y": 6
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B"
+            },
+            {
+              "from": "B",
+              "to": "C"
+            },
+            {
+              "from": "C",
+              "to": "D"
+            },
+            {
+              "from": "D",
+              "to": "A"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "dashed": true
+            },
+            {
+              "from": "B",
+              "to": "D",
+              "dashed": true
+            }
+          ],
+          "texts": [
+            {
+              "x": 5,
+              "y": 3.5,
+              "label": "onePart"
+            }
+          ]
+        },
+        "labels": {
+          "onePart": {
+            "en": "One part",
+            "hi": "एक भाग",
+            "mr": "एक भाग"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "confuses division into 3 parts with 4",
+        "confuses division into 2 parts with 4",
+        "confuses 2/4 with 1/4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The key is 1/4, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 39,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 40,
+          "pageStart": 58,
+          "pageEnd": 61,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 41,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 42,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:44:26.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A garden occupies 2/3 of the total area of a plot. What part of the plot is used for the house?",
+      "choices": [
+        "1/3",
+        "1/4",
+        "2/3",
+        "3/4"
+      ],
+      "answerIndex": 0,
+      "solution": "If the garden occupies 2/3 of the plot, the remaining part of the plot for the house is 1 - 2/3 = 1/3. The other options are incorrect because they do not represent the remaining portion after subtracting the garden's area.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बगीचा एक खेत के कुल क्षेत्रफल के 2/3 भाग को घेरता है। घर के लिए खेत के कितने भाग का उपयोग किया जाता है?",
+          "choices": [
+            "1/3",
+            "1/4",
+            "2/3",
+            "3/4"
+          ],
+          "solution": "यदि बगीचा खेत के 2/3 भाग को घेरता है तो घर के लिए खेत के शेष भाग की गणना 1 - 2/3 = 1/3 होती है। अन्य विकल्प गलत हैं क्योंकि वे बगीचे के क्षेत्रफल को घटाने के बाद शेष भाग का प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका खेळाच्या जागेच्या एकूण क्षेत्रफळाच्या 2/3 भाग बगीचा घेतो. घरासाठी जागेच्या किती भागाचा वापर केला जातो?",
+          "choices": [
+            "1/3",
+            "1/4",
+            "2/3",
+            "3/4"
+          ],
+          "solution": "जर बगीचा खेळाच्या जागेच्या 2/3 भाग घेत असेल तर घरासाठी उरलेला भाग 1 - 2/3 = 1/3 असेल. इतर विकल्प चुकीचे आहेत कारण ते बगीचाच्या क्षेत्रफळाच्या वजा केल्यानंतर उरलेल्या भागाचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the remaining part is one-fourth instead of one-third due to confusion with the fraction of the garden",
+        "confuses the remaining part of the plot",
+        "confuses the remaining part of the plot. 2/3 of the plot is the garden, so the house must be 1/3 of the plot. 1/3 is correct because 2/3 is the garden, and the rest is the house."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and straightforward. The question is well-constructed with clear reasoning for the correct answer and plausible misconceptions for the distractors.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 39,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 40,
+          "pageStart": 58,
+          "pageEnd": 61,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 41,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 42,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:44:26.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following fractions is in its simplest form?",
+      "choices": [
+        "4/8",
+        "6/9",
+        "5/10",
+        "3/7"
+      ],
+      "answerIndex": 3,
+      "solution": "A fraction is in its simplest form when the numerator and denominator have no common factors other than 1. Among the options, 3/7 has no common factors other than 1. The other options can be simplified further by dividing both numerator and denominator by a common factor.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा भिन्न सरलतम रूप में है?",
+          "choices": [
+            "4/8",
+            "6/9",
+            "5/10",
+            "3/7"
+          ],
+          "solution": "एक भिन्न सरलतम रूप में होती है जब अंश और हर के अलावा 1 के अन्य कोई उभयनिष्ठ गुणनखंड न हो। विकल्पों में, 3/7 के कोई अन्य उभयनिष्ठ गुणनखंड नहीं हैं। अन्य विकल्पों को उभयनिष्ठ गुणनखंड द्वारा अंश और हर को विभाजित करके आगे सरल किया जा सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terms used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अपूर्णांक सर्वात सोप्या रूपात आहे?",
+          "choices": [
+            "4/8",
+            "6/9",
+            "5/10",
+            "3/7"
+          ],
+          "solution": "अपूर्णांक सर्वात सोप्या रूपात असतो जेव्हा अंश आणि हर यांचा 1 शिवाय इतर कोणताही सामायिक अपवर्तक नसतो. विकल्पांमध्ये, 3/7 ला 1 शिवाय इतर कोणताही सामायिक अपवर्तक नाही. उरलेल्या विकल्पांना सामायिक अपवर्तकाने भागून सोपे करता येते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the concept of simplest form of a fraction",
+        "confuses the concept of simplest form of a fraction",
+        "confuses the concept of simplest form of a fraction. 5/10 simplifies to 1/2, and 4/8 and 6/9 also simplify. 3/7 is the only one that cannot be simplified further.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the definition of simplest form. All distractors are clearly reducible, and the author's reasoning for the wrong options is valid.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 39,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 40,
+          "pageStart": 58,
+          "pageEnd": 61,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 41,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 42,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:44:26.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the sum of two fractions is 1, and one of them is 3/5, what is the other fraction?",
+      "choices": [
+        "1/5",
+        "2/5",
+        "3/5",
+        "4/5"
+      ],
+      "answerIndex": 1,
+      "solution": "If the sum of two fractions is 1 and one of them is 3/5, the other fraction is 1 - 3/5 = 2/5. The other options do not satisfy the condition that their sum is 1.",
+      "checkExpr": "1-3/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो भिन्नों का योग 1 है, और एक भिन्न 3/5 है, तो दूसरी भिन्न क्या है?",
+          "choices": [
+            "1/5",
+            "2/5",
+            "3/5",
+            "4/5"
+          ],
+          "solution": "यदि दो भिन्नों का योग 1 है और एक भिन्न 3/5 है, तो दूसरी भिन्न 1 - 3/5 = 2/5 है। अन्य विकल्प इस शर्त को पूरा नहीं करते कि उनका योग 1 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन अपूर्णांकांची बेरीज 1 असेल आणि एकापैकी एक 3/5 असेल, तर दुसरा अपूर्णांक काय असेल?",
+          "choices": [
+            "1/5",
+            "2/5",
+            "3/5",
+            "4/5"
+          ],
+          "solution": "जर दोन अपूर्णांकांची बेरीज 1 असेल आणि एकापैकी एक 3/5 असेल, तर दुसरा अपूर्णांक 1 - 3/5 = 2/5 असेल. इतर विकल्प बेरीज 1 असण्याच्या अटीला पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakenly assumes the other fraction is 1/5",
+        null,
+        "confuses the numerator and denominator",
+        "mistakenly assumes the other fraction is 4/5"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and straightforward. The correct answer is 2/5, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 39,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 40,
+          "pageStart": 58,
+          "pageEnd": 61,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 41,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 42,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "6. Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:44:26.301Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

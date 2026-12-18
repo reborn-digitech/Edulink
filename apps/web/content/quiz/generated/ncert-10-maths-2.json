@@ -1314,6 +1314,481 @@
       "generatedAt": "2026-10-19T18:52:57.643Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is a polynomial of degree 1 called?",
+      "choices": [
+        "Quadratic",
+        "Cubic",
+        "Linear",
+        "Constant"
+      ],
+      "answerIndex": 2,
+      "solution": "A polynomial of degree 1 is called a linear polynomial. The other options refer to polynomials of different degrees.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घात 1 के बहुपद को क्या कहते हैं?",
+          "choices": [
+            "द्विघात",
+            "त्रिघात",
+            "रैखिक",
+            "अचर"
+          ],
+          "solution": "घात 1 के बहुपद को रैखिक बहुपद कहते हैं। अन्य विकल्प अलग-अलग घातों वाले बहुपदों के संदर्भ में आते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अंकगणितीय व्यंजक ज्याची घात 1 असते त्याला काय म्हणतात?",
+          "choices": [
+            "द्विघात",
+            "त्रिघात",
+            "रेषीय",
+            "अचल"
+          ],
+          "solution": "एक घात 1 असलेल्या अंकगणितीय व्यंजकला रेषीय अंकगणितीय व्यंजक म्हणतात. इतर विकल्पांनी वेगवेगळ्या घातांच्या अंकगणितीय व्यंजकांचा संदर्भ दिला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to a polynomial of degree 2",
+        "Refers to a polynomial of degree 3",
+        null,
+        "Refers to a polynomial of degree 0"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that a polynomial of degree 1 is called linear, and the reasons for the other options are accurate and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:17:12.286Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the polynomial p(x) = x² - 3x - 4 has zeroes at x = -1 and x = 4, what is the value of p(-1)?",
+      "choices": [
+        "-4",
+        "0",
+        "2",
+        "4"
+      ],
+      "answerIndex": 1,
+      "solution": "The value of p(-1) is obtained by substituting x = -1 into the polynomial p(x). When x = -1, p(-1) = (-1)² - 3(-1) - 4 = 1 + 3 - 4 = 0. The other options are incorrect because they do not result from substituting x = -1 into the polynomial.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि बहुपद p(x) = x² - 3x - 4 के शून्यक x = -1 और x = 4 हैं, तो p(-1) का मान क्या है?",
+          "choices": [
+            "-4",
+            "0",
+            "2",
+            "4"
+          ],
+          "solution": "p(-1) का मान x = -1 के स्थान पर बहुपद p(x) में रखकर प्राप्त किया जाता है। जब x = -1 होता है, तो p(-1) = (-1)² - 3(-1) - 4 = 1 + 3 - 4 = 0। अन्य विकल्प गलत हैं क्योंकि वे x = -1 के स्थान पर बहुपद में रखने से प्राप्त नहीं होते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बहुपद p(x) = x² - 3x - 4 चे शून्यक x = -1 आणि x = 4 असतील, तर p(-1) ची किंमत काय असेल?",
+          "choices": [
+            "-4",
+            "0",
+            "2",
+            "4"
+          ],
+          "solution": "p(-1) ची किंमत x = -1 चे बहुपद p(x) मध्ये बदलून मिळते. x = -1 असताना, p(-1) = (-1)² - 3(-1) - 4 = 1 + 3 - 4 = 0. इतर विकल्प चुकीचे असतात कारण ते x = -1 चे बहुपद p(x) मध्ये बदलून मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for polynomials and roots.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculates p(0) instead of p(-1)",
+        null,
+        "Calculates p(2) instead of p(-1)",
+        "Calculates p(4) instead of p(-1)"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The question tests substitution into a polynomial, and the correct answer is 0, which is the value of p(-1).",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:17:12.286Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a quadratic polynomial has zeroes at 1 and 3, what is the relationship between the sum of the zeroes and the coefficients of the polynomial?",
+      "choices": [
+        "Sum of zeroes is equal to the coefficient of x",
+        "Sum of zeroes is equal to the negative of the coefficient of x divided by the coefficient of x²",
+        "Sum of zeroes is equal to the constant term divided by the coefficient of x",
+        "Sum of zeroes is equal to the negative of the constant term"
+      ],
+      "answerIndex": 1,
+      "solution": "For a quadratic polynomial with zeroes at 1 and 3, the sum of the zeroes is 4. In the general form ax² + bx + c, the sum of the zeroes is given by -b/a. This shows that the sum of the zeroes is equal to the negative of the coefficient of x divided by the coefficient of x². The other options do not match this mathematical relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक द्विघात बहुपद के शून्यक 1 और 3 हैं, तो शून्यकों के योग और बहुपद के गुणांकों के बीच क्या संबंध है?",
+          "choices": [
+            "शून्यकों का योग x के गुणांक के बराबर होता है",
+            "शून्यकों का योग x के गुणांक के ऋणात्मक के x² के गुणांक से भाग देने पर प्राप्त होता है",
+            "शून्यकों का योग x के गुणांक से भाग देने पर अचर पद के बराबर होता है",
+            "शून्यकों का योग अचर पद के ऋणात्मक के बराबर होता है"
+          ],
+          "solution": "एक द्विघात बहुपद के शून्यक 1 और 3 हैं, तो शून्यकों का योग 4 होता है। सामान्य रूप ax² + bx + c में, शून्यकों का योग -b/a द्वारा दिया जाता है। इससे स्पष्ट होता है कि शून्यकों का योग x के गुणांक के ऋणात्मक के x² के गुणांक से भाग देने पर प्राप्त होता है। अन्य विकल्प इस गणितीय संबंध के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate mathematical terminology and correct structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक द्विघात बहुपदीचे शून्य 1 आणि 3 असतील, तर शून्यांच्या बेरजेचे बहुपदीच्या गुणकांशी काय संबंध असतो?",
+          "choices": [
+            "शून्यांची बेरीज x च्या गुणकाशी समान असते",
+            "शून्यांची बेरीज x च्या गुणकाच्या निगेटिव्ह भागाशी समान असते आणि x² च्या गुणकाने भागलेले असते",
+            "शून्यांची बेरीज x च्या गुणकाने भागलेल्या स्थिर पदाशी समान असते",
+            "शून्यांची बेरीज स्थिर पदाच्या निगेटिव्ह शी समान असते"
+          ],
+          "solution": "1 आणि 3 या शून्यांसह द्विघात बहुपदीसाठी, शून्यांची बेरीज 4 असते. सामान्य रूपात ax² + bx + c मध्ये, शून्यांची बेरीज -b/a द्वारे दिली जाते. हे दर्शवते की शून्यांची बेरीज x च्या गुणकाच्या निगेटिव्ह भागाशी समान असते आणि x² च्या गुणकाने भागलेले असते. इतर विकल्प या गणितीय संबंधाशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology common in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the formula for the sum of zeroes",
+        null,
+        "Confuses the formula for the product of zeroes with the sum of zeroes",
+        "Confuses the product of zeroes with the sum of zeroes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the relationship between the sum of the zeroes and the coefficients of a quadratic polynomial. The correct answer is option 1, which matches the standard formula for the sum of the roots of a quadratic equation.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:17:12.286Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The graph of a quadratic polynomial intersects the x-axis at two points. What can be said about the number of zeroes of this polynomial?",
+      "choices": [
+        "It has no zeroes",
+        "It has one zero",
+        "It has two distinct zeroes",
+        "It has two equal zeroes"
+      ],
+      "answerIndex": 2,
+      "solution": "If the graph of a quadratic polynomial intersects the x-axis at two distinct points, the polynomial has two distinct zeroes. A student might think that the polynomial has no zeroes if the graph does not intersect the x-axis. Another might believe that the polynomial has one zero if the graph touches the x-axis at a single point. A student might also think that the polynomial has two equal zeroes if the graph intersects the x-axis at one point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक द्विघात बहुपद का ग्राफ x-अक्ष के दो बिंदुओं पर प्रतिच्छेद करता है। इस बहुपद के शून्यकों की संख्या के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "इसके कोई शून्यक नहीं हैं",
+            "इसके एक शून्यक है",
+            "इसके दो अलग-अलग शून्यक हैं",
+            "इसके दो समान शून्यक हैं"
+          ],
+          "solution": "यदि एक द्विघात बहुपद का ग्राफ x-अक्ष के दो अलग-अलग बिंदुओं पर प्रतिच्छेद करता है, तो बहुपद के दो अलग-अलग शून्यक होते हैं। एक छात्र ऐसा सोच सकता है कि बहुपद के कोई शून्यक नहीं हैं यदि ग्राफ x-अक्ष के साथ कोई प्रतिच्छेद नहीं करता है। एक अन्य छात्र ऐसा विश्वास कर सकता है कि बहुपद के एक शून्यक है यदि ग्राफ x-अक्ष के एक बिंदु पर स्पर्श करता है। एक छात्र यह भी सोच सकता है कि बहुपद के दो समान शून्यक हैं यदि ग्राफ x-अक्ष के एक बिंदु पर प्रतिच्छेद करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक द्विघात बहुपदीचा आलेख x-अक्षाला दोन बिंदूंमध्ये छेदतो. या बहुपदीच्या शून्यांच्या संख्येबद्दल काय म्हणायचे?",
+          "choices": [
+            "त्याला कोणतेही शून्य नाही",
+            "त्याला एक शून्य आहे",
+            "त्याला दोन विविध शून्ये आहेत",
+            "त्याला दोन समान शून्ये आहेत"
+          ],
+          "solution": "जर एक द्विघात बहुपदीचा आलेख x-अक्षाला दोन विविध बिंदूंमध्ये छेदत असेल, तर बहुपदीला दोन विविध शून्ये असतात. एका विद्यार्थी असे विचार करू शकतो की बहुपदीला कोणतेही शून्य नाही जर आलेख x-अक्षाला छेदत नसेल. दुसरा विद्यार्थी असे विचार करू शकतो की बहुपदीला एक शून्य आहे जर आलेख x-अक्षाला एका बिंदूमध्ये स्पर्श करत असेल. एका विद्यार्थी असे विचार करू शकतो की बहुपदीला दोन समान शून्ये आहेत जर आलेख x-अक्षाला एका बिंदूमध्ये छेदत असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the polynomial has no zeroes",
+        "Believes the polynomial has one zero",
+        null,
+        "Mistakenly thinks the polynomial has two equal zeroes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 2, as a quadratic polynomial intersecting the x-axis at two points must have two distinct real zeros. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:17:12.286Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a cubic polynomial has zeroes at 0, 1, and -2, what is the general form of the polynomial?",
+      "choices": [
+        "ax³ + bx² + cx + d",
+        "ax³ + bx² + c",
+        "ax³ + bx + c",
+        "ax³ + bx² + cx"
+      ],
+      "answerIndex": 0,
+      "solution": "A cubic polynomial with zeroes at 0, 1, and -2 can be written as kx(x - 1)(x + 2), where k is a constant. This expands to ax³ + bx² + cx + d, where a, b, c, and d are real numbers. The other options do not include all the necessary terms for a cubic polynomial with these zeroes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक घन बहुपद के शून्यक 0, 1 और -2 पर हैं, तो बहुपद का सामान्य रूप क्या है?",
+          "choices": [
+            "ax³ + bx² + cx + d",
+            "ax³ + bx² + c",
+            "ax³ + bx + c",
+            "ax³ + bx² + cx"
+          ],
+          "solution": "0, 1 और -2 पर शून्यक वाला एक घन बहुपद kx(x - 1)(x + 2) के रूप में लिखा जा सकता है, जहां k एक अचर है। इसका विस्तार ax³ + bx² + cx + d के रूप में होता है, जहां a, b, c और d वास्तविक संख्याएं हैं। अन्य विकल्पों में इन शून्यकों वाले घन बहुपद के लिए आवश्यक सभी पद नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक घन बहुपदी 0, 1 आणि -2 या शून्यांमध्ये असेल, तर बहुपदीचा सामान्य रूप काय असेल?",
+          "choices": [
+            "ax³ + bx² + cx + d",
+            "ax³ + bx² + c",
+            "ax³ + bx + c",
+            "ax³ + bx² + cx"
+          ],
+          "solution": "0, 1 आणि -2 या शून्यांमध्ये असलेल्या घन बहुपदीला kx(x - 1)(x + 2) अशा रूपात लिहिता येते, जेथे k एक अचल असतो. याचे विस्तारण ax³ + bx² + cx + d असते, जेथे a, b, c आणि d वास्तविक संख्या असतात. इतर विकल्पांमध्ये या शून्यांसाठी आवश्यक असलेले सर्व पद नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Omits the constant term",
+        "Omits the quadratic term",
+        "Omits the linear term"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 0, as the general form of a cubic polynomial must include all terms up to the cubic term. The author's reasoning is sound and matches common misconceptions about polynomial forms.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Polynomials"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:17:12.286Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

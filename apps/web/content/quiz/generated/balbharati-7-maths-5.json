@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T21:28:52.130Z",
+  "generatedAt": "2026-11-07T09:38:23.785Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -565,6 +565,472 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T11:15:33.624Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the result of adding 2/3 and 1/6?",
+      "choices": [
+        "1/2",
+        "5/6",
+        "3/4",
+        "7/12"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 5/6. To add 2/3 and 1/6, we first find a common denominator, which is 6. Then, 2/3 is equivalent to 4/6, and adding 4/6 and 1/6 gives 5/6. The other options do not result from correctly adding the fractions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2/3 और 1/6 के जोड़ने पर परिणाम क्या होता है?",
+          "choices": [
+            "1/2",
+            "5/6",
+            "3/4",
+            "7/12"
+          ],
+          "solution": "सही उत्तर 5/6 है। 2/3 और 1/6 को जोड़ने के लिए हम पहले एक सामान्य हर खोजते हैं, जो 6 है। फिर, 2/3 बराबर 4/6 है, और 4/6 और 1/6 को जोड़ने पर 5/6 प्राप्त होता है। अन्य विकल्प सही ढंग से भिन्नों को जोड़ने से प्राप्त नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2/3 आणि 1/6 ची बेरीज किती होईल?",
+          "choices": [
+            "1/2",
+            "5/6",
+            "3/4",
+            "7/12"
+          ],
+          "solution": "बरोबर उत्तर 5/6 आहे. 2/3 आणि 1/6 जोडण्यासाठी, आम्ही सर्वात प्रथम सामान्य छेद शोधतो, जो 6 आहे. नंतर, 2/3 हे 4/6 इतके आहे, आणि 4/6 आणि 1/6 जोडल्यास 5/6 मिळतो. इतर उत्तरे फलकांची चुकीची बेरीज करून मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the numerators and denominators separately",
+        null,
+        "Fails to find a common denominator and adds incorrectly",
+        "Confuses the addition of fractions with multiplication"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 28,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 29,
+          "pageStart": 45,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 30,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:38:23.785Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the decimal form of 72 ÷ 6 + 2 × 2?",
+      "choices": [
+        "12",
+        "16",
+        "20",
+        "28"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 16. According to the order of operations, division and multiplication are performed first from left to right, giving 12 + 4 = 16. The other options result from incorrect application of the order of operations.",
+      "checkExpr": "72/6+2*2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "72 ÷ 6 + 2 × 2 का दशमलव रूप क्या है?",
+          "choices": [
+            "12",
+            "16",
+            "20",
+            "28"
+          ],
+          "solution": "सही उत्तर 16 है। क्रम के नियम के अनुसार, बटा और गुणा को बाएं से दाएं क्रम में किया जाता है, जिससे 12 + 4 = 16 प्राप्त होता है। अन्य विकल्प आदेश के गलत उपयोग से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "72 ÷ 6 + 2 × 2 ची दशांश रूप काय आहे?",
+          "choices": [
+            "12",
+            "16",
+            "20",
+            "28"
+          ],
+          "solution": "सही उत्तर 16 आहे. क्रमानुसार क्रियांच्या नियमानुसार, भागाकार आणि गुणाकार डावीकडून उजवीकडे केले जातात, ज्यामुळे 12 + 4 = 16 मिळते. इतर उत्तरे क्रमानुसार क्रियांच्या चुकीच्या अनुसरणामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly adds before dividing",
+        null,
+        "Pupil incorrectly adds before multiplying, following a left-to-right order without respecting operator precedence.",
+        "incorrectly multiplies after adding"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the order of operations, performing division and multiplication first, then addition. The key is correct, and the distractors reflect common misconceptions about operator precedence.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 31,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 32,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:38:23.785Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is the multiplicative inverse of 5/7?",
+      "choices": [
+        "5/7",
+        "7/5",
+        "-5/7",
+        "-7/5"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 7/5. The multiplicative inverse of a number is the number that, when multiplied by the original number, gives 1. Multiplying 5/7 by 7/5 gives 1. The other options are either the same as the original number or the negative of it, which do not satisfy the condition of being a multiplicative inverse.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 5/7 का गुणात्मक प्रतिलोम है?",
+          "choices": [
+            "5/7",
+            "7/5",
+            "-5/7",
+            "-7/5"
+          ],
+          "solution": "सही उत्तर 7/5 है। किसी संख्या का गुणात्मक प्रतिलोम वह संख्या होती है जिसे मूल संख्या से गुणा करने पर 1 प्राप्त होता है। 5/7 को 7/5 से गुणा करने पर 1 प्राप्त होता है। अन्य विकल्प मूल संख्या के समान हैं या इसके ऋणात्मक हैं, जो गुणात्मक प्रतिलोम की शर्त को पूरा नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते 5/7 चे गुणाकार व्यस्त आहे?",
+          "choices": [
+            "5/7",
+            "7/5",
+            "-5/7",
+            "-7/5"
+          ],
+          "solution": "बरोबर उत्तर 7/5 आहे. एखाद्या संख्येचे गुणाकार व्यस्त असे संख्या आहे जी मूळ संख्येने गुणल्यास 1 मिळते. 5/7 ला 7/5 ने गुणल्यास 1 मिळते. इतर विकल्प मूळ संख्येसारखे आहेत किंवा त्यांचे ऋण आहेत, जे गुणाकार व्यस्त असण्याच्या शर्तीला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the original number with its inverse",
+        null,
+        "Fails to invert the fraction",
+        "Confuses the sign of the inverse"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is correctly formulated. The multiplicative inverse of 5/7 is indeed 7/5, and the author's reasoning is accurate. The distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 28,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 29,
+          "pageStart": 45,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 30,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:38:23.785Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the product of a rational number and its multiplicative inverse?",
+      "choices": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answerIndex": 1,
+      "solution": "The product of a rational number and its multiplicative inverse is always 1. This is because the multiplicative inverse of a number is the number that, when multiplied by the original number, gives 1.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परिमेय संख्या और इसके गुणात्मक प्रतिलोम का गुणन क्या होता है?",
+          "choices": [
+            "0",
+            "1",
+            "-1",
+            "2"
+          ],
+          "solution": "एक परिमेय संख्या और इसके गुणात्मक प्रतिलोम का गुणन हमेशा 1 होता है। इसका कारण यह है कि किसी संख्या का गुणात्मक प्रतिलोम वह संख्या होती है जिसे मूल संख्या से गुणा करने पर 1 प्राप्त होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका परिमेय संख्येचा गुणाकार तिच्या गुणात्मक व्यस्ताने किती होतो?",
+          "choices": [
+            "0",
+            "1",
+            "-1",
+            "2"
+          ],
+          "solution": "परिमेय संख्येचा गुणाकार तिच्या गुणात्मक व्यस्ताने नेहमी 1 असतो. हे असे आहे कारण एका संख्येचा गुणात्मक व्यस्त ही संख्या आहे जी मूळ संख्येने गुणली असता 1 मिळतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses multiplicative inverse with additive inverse",
+        null,
+        "Does not know that the product is 1",
+        "Confuses multiplicative inverse with negative of the number"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The correct answer is 1, as the product of a number and its multiplicative inverse is always 1. The distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 28,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 29,
+          "pageStart": 45,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 30,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:38:23.785Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If x is a rational number and x + 1/x is also rational, which of the following must be true?",
+      "choices": [
+        "x is an integer",
+        "x is a fraction",
+        "x is a positive rational number",
+        "x is a non-zero rational number"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is x is a non-zero rational number. If x is a non-zero rational number, then 1/x is also rational, and the sum of two rational numbers is rational. If x is zero, 1/x is undefined, so x must be non-zero. The other options are not necessarily true for the sum to be rational.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि x एक परिमेय संख्या है और x + 1/x भी परिमेय है, तो निम्नलिखित में से कौन-सा आवश्यक रूप से सत्य होना चाहिए?",
+          "choices": [
+            "x एक पूर्णांक है",
+            "x एक भिन्न है",
+            "x एक धनात्मक परिमेय संख्या है",
+            "x एक शून्येतर परिमेय संख्या है"
+          ],
+          "solution": "सही उत्तर x एक शून्येतर परिमेय संख्या है। यदि x एक शून्येतर परिमेय संख्या है, तो 1/x भी परिमेय होता है, और दो परिमेय संख्याओं का योग परिमेय होता है। यदि x शून्य है, तो 1/x परिभाषित नहीं होता है, अतः x शून्येतर होना आवश्यक है। अन्य विकल्प आवश्यक रूप से सत्य नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology appropriate for Hindi-medium education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर x एक अपरिमेय संख्या असेल आणि x + 1/x देखील अपरिमेय असेल, तर खालीलपैकी कोणते खात्रीने खरे असेल?",
+          "choices": [
+            "x एक पूर्णांक असेल",
+            "x एक अपरिमेय संख्या असेल",
+            "x एक धनात्मक अपरिमेय संख्या असेल",
+            "x एक शून्येतर अपरिमेय संख्या असेल"
+          ],
+          "solution": "सही उत्तर x एक शून्येतर अपरिमेय संख्या असेल. जर x शून्येतर अपरिमेय संख्या असेल, तर 1/x देखील अपरिमेय असेल, आणि दोन अपरिमेय संख्यांची बेरीज अपरिमेय असेल. जर x शून्य असेल, तर 1/x अस्पष्ट असेल, म्हणून x शून्येतर असावा. इतर विकल्प बेरीज अपरिमेय असावी यासाठी आवश्यक नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation contains multiple errors: the stem and options incorrectly state 'irrational' instead of 'rational', and the key and solution are also incorrect. The meaning is completely different from the English original.",
+          "flag": "translation critique: meaning changed; not one answer at the same position; a distractor no longer wrong; terms not the board's"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes x must be an integer",
+        "Fails to consider the definition of rational numbers",
+        "Confuses the properties of positive rational numbers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The key is valid because x must be non-zero for 1/x to be defined, and the sum of two rational numbers is always rational. The other options are not necessarily true.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 28,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 29,
+          "pageStart": 45,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 30,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. Operations on Rational Numbers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:38:23.785Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

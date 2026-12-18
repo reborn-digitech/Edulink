@@ -1030,6 +1030,553 @@
       "generatedAt": "2026-10-22T21:21:43.084Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a way to compare the capacity of two vessels?",
+      "choices": [
+        "Use a measuring cup to fill both vessels",
+        "Use a ruler to measure the height of both vessels",
+        "Use a scale to measure the weight of both vessels",
+        "Use a protractor to measure the angle of both vessels"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Use a measuring cup to fill both vessels' because this method directly measures the volume each vessel can hold. Using a ruler or protractor measures dimensions or angles, not capacity, and a scale measures weight, which can vary depending on the substance inside.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा दो बर्तनों की क्षमता की तुलना का एक तरीका है?",
+          "choices": [
+            "दोनों बर्तनों को भरने के लिए मापने के कप का उपयोग करें",
+            "दोनों बर्तनों की ऊंचाई को मापने के लिए एक पट्टी के उपयोग करें",
+            "दोनों बर्तनों के भार को मापने के लिए एक तौल का उपयोग करें",
+            "दोनों बर्तनों के कोण को मापने के लिए एक प्रोट्रेक्टर का उपयोग करें"
+          ],
+          "solution": "सही उत्तर 'दोनों बर्तनों को भरने के लिए मापने के कप का उपयोग करें' है क्योंकि इस विधि से सीधे बर्तन द्वारा धारित आयतन की माप की जा सकती है। पट्टी या प्रोट्रेक्टर का उपयोग आयामों या कोणों को मापने के लिए किया जाता है, जो क्षमता को नहीं मापता है और तौल भार को मापता है, जो भीतर के पदार्थ पर निर्भर करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms (e.g., 'मापने के कप' for measuring cup, 'तौल' for scale, 'पट्टी' for ruler, 'प्रोट्रेक्टर' for protractor).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता दोन भांड्यांच्या क्षमतेची तुलना करण्याचा प्रकार आहे?",
+          "choices": [
+            "दोन्ही भांड्यांना भरण्यासाठी एका मापन कपचा वापर करा",
+            "दोन्ही भांड्यांच्या उंचीचे मापन करण्यासाठी एका पट्टीचा वापर करा",
+            "दोन्ही भांड्यांच्या वजनाचे मापन करण्यासाठी एका तावडीचा वापर करा",
+            "दोन्ही भांड्यांच्या कोनाचे मापन करण्यासाठी एका विन्यासमापकाचा वापर करा"
+          ],
+          "solution": "बरोबर उत्तर 'दोन्ही भांड्यांना भरण्यासाठी एका मापन कपचा वापर करा' आहे कारण ह्या पद्धतीने दर भांड्याने घेतलेल्या वॉल्यूमचे सीधा मापन केले जाते. पट्टी किंवा विन्यासमापकाचा वापर आकार किंवा कोन मोजण्यासाठी केला जातो, जे क्षमता नाही, आणि तावडी वजन मोजते, जे भांड्यातील पदार्थावर अवलंबून असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms (e.g., 'मापन कप' for measuring cup, 'तावडी' for scale, 'विन्यासमापक' for protractor).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses measuring capacity with measuring height",
+        "Confuses measuring capacity with measuring weight",
+        "Confuses measuring capacity with measuring angles"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as using a measuring cup to fill both vessels is the most direct way to compare their capacity. The other options involve unrelated measurements (height, weight, angle), which align with common misconceptions about capacity.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:18:29.973Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of these objects is measured in kilograms?",
+      "choices": [
+        "Pencil",
+        "Marble",
+        "Salt packet",
+        "Spoon"
+      ],
+      "answerIndex": 2,
+      "solution": "A salt packet is measured in kilograms because it is a standard unit used for measuring heavier items. Pencils, marbles, and spoons are typically lighter and would be measured in grams instead. Kilograms are used for objects that weigh around 1,000 grams or more.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "इनमें से कौन-सा वस्तु किलोग्राम में मापी जाती है?",
+          "choices": [
+            "कलम",
+            "मार्बल",
+            "नमक का पैकेट",
+            "चमच"
+          ],
+          "solution": "नमक का पैकेट किलोग्राम में मापा जाता है क्योंकि यह भारी वस्तुओं के मापन के लिए एक मानक इकाई है। कलम, मार्बल और चमच आमतौर पर हल्के होते हैं और इन्हें ग्राम में मापा जाता है। किलोग्राम का उपयोग ऐसी वस्तुओं के लिए किया जाता है जिनका वजन 1,000 ग्राम या उससे अधिक होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terms for units of measurement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हे वस्तूपैकी कोणती वस्तू किलोग्रॅममध्ये मोजली जाते?",
+          "choices": [
+            "कालिमा",
+            "मार्बल",
+            "मीठाचा पॅकेट",
+            "चमचा"
+          ],
+          "solution": "मीठाचा पॅकेट किलोग्रॅममध्ये मोजला जातो कारण हे एक मानक एकक आहे जे भारी वस्तू तपासण्यासाठी वापरले जाते. कालिमा, मार्बल आणि चमचा सामान्यतः हलके असतात आणि त्यांचे वजन ग्रॅममध्ये मोजले जाते. किलोग्रॅम वापरला जातो जेव्हा वस्तूचे वजन 1,000 ग्रॅम किंवा त्यापेक्षा जास्त असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms used for the objects and units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses small objects with heavy ones",
+        "Thinks all small items are measured in kilograms",
+        null,
+        "Does not understand the concept of kilogram measurement"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the salt packet as the object measured in kilograms, based on the passage. The reasoning for the other options reflects common misconceptions about weight units.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:18:29.973Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a unit of weight?",
+      "choices": [
+        "Gram",
+        "Litre",
+        "Metre",
+        "Second"
+      ],
+      "answerIndex": 0,
+      "solution": "Gram is a unit of weight. Litre is a unit of volume, metre is a unit of length, and second is a unit of time. The question asks for a unit of weight, so only gram fits.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा भार का एक इकाई है?",
+          "choices": [
+            "ग्राम",
+            "लीटर",
+            "मीटर",
+            "सेकंड"
+          ],
+          "solution": "ग्राम भार की एक इकाई है। लीटर आयतन की इकाई है, मीटर लंबाई की इकाई है और सेकंड समय की इकाई है। प्रश्न भार की इकाई के बारे में पूछ रहा है, इसलिए केवल ग्राम फिट बैठता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for scientific units.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वजनाचे एकक आहे?",
+          "choices": [
+            "ग्रॅम",
+            "लिटर",
+            "मीटर",
+            "सेकंद"
+          ],
+          "solution": "ग्रॅम हे वजनाचे एकक आहे. लिटर हे आयतनाचे एकक आहे, मीटर हे लांबीचे एकक आहे आणि सेकंद हे काळाचे एकक आहे. प्रश्नामध्ये वजनाचे एकक विचारले आहे, म्हणून केवळ ग्रॅम अनुरूप आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses volume with weight",
+        "Thinks length is a weight unit",
+        "Thinks time is a weight unit"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution is correct. Gram is indeed a unit of weight, while the other options are units of volume, length, and time respectively.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:18:29.973Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 4 marbles balance with 1 pencil, how many marbles will balance with 3 pencils?",
+      "choices": [
+        "4",
+        "8",
+        "12",
+        "16"
+      ],
+      "answerIndex": 2,
+      "solution": "If 4 marbles balance with 1 pencil, then 4 marbles × 3 = 12 marbles will balance with 3 pencils. The other options are incorrect because they do not follow the proportional relationship given in the question.",
+      "checkExpr": "4*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4 गेंदें 1 पेंसिल के साथ संतुलित होती हैं, तो 3 पेंसिल के साथ कितनी गेंदें संतुलित होंगी?",
+          "choices": [
+            "4",
+            "8",
+            "12",
+            "16"
+          ],
+          "solution": "यदि 4 गेंदें 1 पेंसिल के साथ संतुलित होती हैं, तो 4 गेंदें × 3 = 12 गेंदें 3 पेंसिल के साथ संतुलित होंगी। अन्य विकल्प गलत हैं क्योंकि वे प्रश्न में दिए गए आनुपातिक संबंध का अनुसरण नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4 गोली एक पेनसिल लांब करतात, तर 3 पेनसिल लांब करण्यास किती गोली लागतील?",
+          "choices": [
+            "4",
+            "8",
+            "12",
+            "16"
+          ],
+          "solution": "जर 4 गोली एक पेनसिल लांब करतात, तर 4 गोली × 3 = 12 गोली 3 पेनसिल लांब करतील. इतर विकल्प चुकीचे आहेत कारण ते प्रश्नात दिलेल्या अनुपाती संबंधाचे अनुसरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for balance and proportion.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds 4 and 3",
+        "Multiplies 4 by 2",
+        null,
+        "Thinks the number of marbles stays the same"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 12, as 4 marbles balance 1 pencil, so 4 × 3 = 12 marbles balance 3 pencils. The solution is sound and matches the key.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:18:29.973Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a bag is heavier than another, what could be the reason?",
+      "choices": [
+        "It has more books",
+        "It has more paper clips",
+        "It has more matchboxes",
+        "It has more erasers"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct option is 'It has more books' because books are typically heavier than other small items like paper clips, matchboxes, or erasers. The other options involve items that are generally lighter and would not significantly increase the weight of a bag compared to books.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बैग दूसरे के मुकाबले भारी है, तो कारण क्या हो सकता है?",
+          "choices": [
+            "इसमें अधिक किताबें हैं",
+            "इसमें अधिक कागज के क्लिप हैं",
+            "इसमें अधिक मैचबॉक्स हैं",
+            "इसमें अधिक रबड़ें हैं"
+          ],
+          "solution": "सही विकल्प 'इसमें अधिक किताबें हैं' है क्योंकि किताबें आमतौर पर अन्य छोटी वस्तुओं जैसे कागज के क्लिप, मैचबॉक्स या रबड़ के मुकाबले भारी होती हैं। अन्य विकल्पों में ऐसी वस्तुएं होती हैं जो आमतौर पर हल्की होती हैं और बैग के भार को किताबों के मुकाबले नहीं बढ़ा सकतीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original intent. The correct answer remains in the same position, and the explanation is consistent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बॅगेचा वजन दुसऱ्यापेक्षा जास्त असल्यास, त्याचे कारण काय असू शकते?",
+          "choices": [
+            "तिला जास्त पुस्तके आहेत",
+            "तिला जास्त कागदाचे पिन आहेत",
+            "तिला जास्त मॅचबॉक्स आहेत",
+            "तिला जास्त रबर आहेत"
+          ],
+          "solution": "सही विकल्प 'तिला जास्त पुस्तके आहेत' आहे कारण पुस्तके इतर लहान वस्तूंपेक्षा जास्त वजनदार असतात, जसे की कागदाचे पिन, मॅचबॉक्स किंवा रबर. इतर विकल्पांमध्ये अशा वस्तू आहेत ज्या सामान्यतः हलक्या असतात आणि बॅगेच्या वजनात जास्त वाढ करू शकत नाहीत पुस्तकांपेक्षा.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terms for common classroom objects.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student assumes all small objects are equally heavy",
+        "A student might think that small objects like matchboxes add significant weight, not realizing they are light.",
+        "Students may think that erasers are heavy because they are solid, not realizing that they are actually light compared to other objects."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is ambiguous without context from the passage, but the author's key and reasoning are consistent with a plausible misconception. Option 0 is the only one that aligns with the idea that quantity of items (books) could explain weight, while the others rely on incorrect assumptions about object weight.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:18:29.973Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a red ball is heavier than an orange ball, and a green ball is lighter than the orange ball, which ball is the heaviest?",
+      "choices": [
+        "Red",
+        "Orange",
+        "Green",
+        "Cannot be determined"
+      ],
+      "answerIndex": 0,
+      "solution": "The red ball is heavier than the orange ball, and the green ball is lighter than the orange ball. This means the red ball is the heaviest. The other options are incorrect because they do not match the described relationships.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक लाल गेंद नारंगी गेंद से भारी है, और एक हरी गेंद नारंगी गेंद से हल्की है, तो कौन-सी गेंद सबसे भारी है?",
+          "choices": [
+            "लाल",
+            "नारंगी",
+            "हरी",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "लाल गेंद नारंगी गेंद से भारी है, और हरी गेंद नारंगी गेंद से हल्की है। इसका अर्थ है कि लाल गेंद सबसे भारी है। अन्य विकल्प गलत हैं क्योंकि वे वर्णित संबंधों के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the logical structure, and uses standard Hindi terms for colors and weight comparisons.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर लाल गोला नारिंग गोल्यापेक्षा भारी असेल आणि हिरवा गोला नारिंग गोल्यापेक्षा हलका असेल, तर कोणता गोला सर्वात भारी असेल?",
+          "choices": [
+            "लाल",
+            "नारिंग",
+            "हिरवा",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "लाल गोला नारिंग गोल्यापेक्षा भारी असतो आणि हिरवा गोला नारिंग गोल्यापेक्षा हलका असतो. हे अर्थ लाल गोला सर्वात भारी असतो. इतर विकल्प चुकीचे आहेत कारण ते वर्णन केलेल्या संबंधांना अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the logical structure, and uses appropriate Marathi terminology for the concepts involved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of weights",
+        "Thinks the orange ball is the heaviest",
+        "Does not understand the comparison"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The logic in the solution is sound. The relationships given clearly establish that the red ball is heavier than both the orange and green balls, making it the heaviest. The reasoning for the distractors is also valid, as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm111.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Filling and L ifting",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:18:29.973Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

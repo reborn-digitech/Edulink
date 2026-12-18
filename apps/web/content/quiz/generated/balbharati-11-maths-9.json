@@ -1,0 +1,1065 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 9 — Probability",
+  "name": "Probability",
+  "slug": "balbharati-maths-11-probability",
+  "summary": "This chapter explains the basic concepts of probability and how to calculate the probability of events.",
+  "position": 9,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 9 (\"११ वी गणित कला-विज्ञान भा-१ इंग्रजी\", chapter 9) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "संभाव्यता",
+      "summary": "इस अध्याय में संभाव्यता की आधारभूत अवधारणाएं और घटनाओं की संभाव्यता की गणना कैसे करें, इसका वर्णन किया गया है।"
+    },
+    "mr": {
+      "name": "संभाव्यता",
+      "summary": "हा अध्याय घटनांच्या संभाव्यता की मूल बातों आणि कॅसे गणना करतात याचा विचार करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-१ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T00:48:10.406Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the set of all possible outcomes of a random experiment?",
+      "choices": [
+        "Event",
+        "Sample space",
+        "Favourable outcome",
+        "Impossible event"
+      ],
+      "answerIndex": 1,
+      "solution": "The set of all possible outcomes of a random experiment is called the sample space. The other options refer to different concepts: an event is a subset of the sample space, a favourable outcome is part of an event, and an impossible event is an empty set.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक यादृच्छिक प्रयोग के सभी संभावित परिणामों के सेट के लिए क्या शब्द है?",
+          "choices": [
+            "घटना",
+            "नमूना अंतरिक्ष",
+            "अनुकूल परिणाम",
+            "असंभव घटना"
+          ],
+          "solution": "एक यादृच्छिक प्रयोग के सभी संभावित परिणामों के सेट को नमूना अंतरिक्ष कहा जाता है। अन्य विकल्प अलग अवधारणाओं को संदर्भित करते हैं: घटना नमूना अंतरिक्ष के उपसमुच्चय होती है, अनुकूल परिणाम घटना के एक हिस्से के रूप में होता है, और असंभव घटना एक खाली सेट होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका यादृच्छिक प्रयोगाच्या सर्व शक्य निकालांचा समूह म्हणजे काय?",
+          "choices": [
+            "इव्हेंट",
+            "नमुना अंतर",
+            "अनुकूल निकाल",
+            "अशक्य इव्हेंट"
+          ],
+          "solution": "एका यादृच्छिक प्रयोगाच्या सर्व शक्य निकालांचा समूह नमुना अंतर म्हणतात. इतर विकल्पांचा वेगवेगळा अर्थ आहे: इव्हेंट हा नमुना अंतराचा उपसमूह आहे, अनुकूल निकाल हा इव्हेंटचा भाग आहे आणि अशक्य इव्हेंट हा शून्य समूह आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology used for statistical concepts. 'Sample space' is correctly translated as 'नमुना अंतर', and other terms like 'event' and 'favourable outcome' are appropriately rendered.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "refers to an event",
+        null,
+        "refers to a specific outcome",
+        "refers to an empty set"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic probability terminology. The correct answer is 'Sample space,' and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 149,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 150,
+          "pageStart": 204,
+          "pageEnd": 204,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 151,
+          "pageStart": 204,
+          "pageEnd": 205,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes an event in a probability experiment?",
+      "choices": [
+        "A random experiment with multiple outcomes",
+        "A subset of the sample space",
+        "The set of all possible outcomes",
+        "A single outcome of the experiment"
+      ],
+      "answerIndex": 1,
+      "solution": "An event in a probability experiment is defined as a subset of the sample space. The other options describe the sample space, a random experiment, or an outcome, not an event itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन सा संभाव्यता प्रयोग में एक घटना का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "एक यादृच्छिक प्रयोग जिसके कई परिणाम होते हैं",
+            "नमूना स्थान का एक उपसमुच्चय",
+            "सभी संभावित परिणामों का समुच्चय",
+            "प्रयोग का एक एकल परिणाम"
+          ],
+          "solution": "एक संभाव्यता प्रयोग में घटना की परिभाषा नमूना स्थान के एक उपसमुच्चय के रूप में की जाती है। अन्य विकल्प नमूना स्थान, एक यादृच्छिक प्रयोग या एक परिणाम का वर्णन करते हैं, न कि घटना का खुद के रूप में।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for probability concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रायोगिक अनुमानातील घटनेचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "अनेक निकाल असलेले यादृच्छिक प्रयोग",
+            "नमुना अंतरालाचा उपसमूह",
+            "सर्व शक्य निकालांचा एकत्रित एकत्रित",
+            "प्रयोगाचा एक निकाल"
+          ],
+          "solution": "प्रायोगिक अनुमानातील घटना नमुना अंतरालाच्या उपसमूहाच्या रूपात परिभाषित केली जाते. इतर विकल्प नमुना अंतराल, यादृच्छिक प्रयोग किंवा एक निकाल यांचे वर्णन करतात, घटना नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for probability concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "describes a random experiment",
+        null,
+        "describes the sample space",
+        "describes a single outcome"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as an event is indeed a subset of the sample space. The other options correctly describe the sample space, a random experiment, and a single outcome, respectively.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 149,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 150,
+          "pageStart": 204,
+          "pageEnd": 204,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 151,
+          "pageStart": 204,
+          "pageEnd": 205,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If P(A) = 1/3 and P(B) = 1/4, and A and B are independent, what is P(A ∩ B)?",
+      "choices": [
+        "1/12",
+        "1/7",
+        "7/12",
+        "3/4"
+      ],
+      "answerIndex": 0,
+      "solution": "For independent events, P(A ∩ B) = P(A) × P(B). Therefore, 1/3 × 1/4 = 1/12. The other options are incorrect calculations or misunderstandings.",
+      "checkExpr": "1/3*1/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि P(A) = 1/3 और P(B) = 1/4 है, और A और B स्वतंत्र हैं, तो P(A ∩ B) क्या है?",
+          "choices": [
+            "1/12",
+            "1/7",
+            "7/12",
+            "3/4"
+          ],
+          "solution": "स्वतंत्र घटनाओं के लिए, P(A ∩ B) = P(A) × P(B)। इसलिए, 1/3 × 1/4 = 1/12। अन्य विकल्प गलत गणना या गलत समझ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर P(A) = 1/3 आणि P(B) = 1/4 असून A आणि B स्वतंत्र घटना असतील तर P(A ∩ B) किती असेल?",
+          "choices": [
+            "1/12",
+            "1/7",
+            "7/12",
+            "3/4"
+          ],
+          "solution": "स्वतंत्र घटनांसाठी, P(A ∩ B) = P(A) × P(B). त्यामुळे, 1/3 × 1/4 = 1/12. इतर विकल्प अपयशस्वी गणना किंवा चूकीच्या समजामुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses addition of probabilities instead of multiplication for independent events",
+        "Adds the probabilities instead of multiplying",
+        "Adds the probabilities and subtracts from 1"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the rule for independent events, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 173,
+          "pageStart": 224,
+          "pageEnd": 225,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 174,
+          "pageStart": 225,
+          "pageEnd": 225,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the probability of an event A is 0.6, what is the probability of its complement A'?",
+      "choices": [
+        "0.4",
+        "0.6",
+        "1.0",
+        "0.5"
+      ],
+      "answerIndex": 0,
+      "solution": "The probability of the complement of an event A is calculated as 1 - P(A). Since P(A) is 0.6, the probability of A' is 1 - 0.6 = 0.4. The option 0.6 is the probability of the event itself, 1.0 is the probability of a certain event, and 0.5 is an incorrect guess.",
+      "checkExpr": "1-0.6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि घटना A की प्रायिकता 0.6 है, तो इसके पूरक A' की प्रायिकता क्या है?",
+          "choices": [
+            "0.4",
+            "0.6",
+            "1.0",
+            "0.5"
+          ],
+          "solution": "घटना A के पूरक की प्रायिकता 1 - P(A) के रूप में गणना की जाती है। चूंकि P(A) 0.6 है, तो A' की प्रायिकता 1 - 0.6 = 0.4 है। विकल्प 0.6 घटना के स्वयं की प्रायिकता है, 1.0 एक निश्चित घटना की प्रायिकता है और 0.5 एक गलत अनुमान है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर घटना A ची संभाव्यता 0.6 असेल, तर तिच्या पूरक A' ची संभाव्यता किती असेल?",
+          "choices": [
+            "0.4",
+            "0.6",
+            "1.0",
+            "0.5"
+          ],
+          "solution": "घटना A च्या पूरक ची संभाव्यता 1 - P(A) नुसार गणली जाते. P(A) ची किंमत 0.6 असल्यामुळे A' ची संभाव्यता 1 - 0.6 = 0.4 असेल. 0.6 ही घटनेची संभाव्यता आहे, 1.0 ही खात्रीच्या घटनेची संभाव्यता आहे आणि 0.5 ही चुकीची अंदाज आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for probability concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses P(A) with P(A')",
+        "repeats the given probability",
+        "assumes uniform distribution without basis"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the mathematical principle that the probability of the complement of an event is 1 - P(A). The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 149,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 150,
+          "pageStart": 204,
+          "pageEnd": 204,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 151,
+          "pageStart": 204,
+          "pageEnd": 205,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A fair die is tossed. What is the probability of getting a number that is a multiple of 3?",
+      "choices": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "answerIndex": 1,
+      "solution": "The sample space for a fair die is {1, 2, 3, 4, 5, 6}. The multiples of 3 are 3 and 6, so there are 2 favorable outcomes. Therefore, the probability is 2/6 = 1/3. The option '1/6' would be chosen by a student who only counts one favorable outcome. The option '1/2' would be chosen by a student who thinks half the numbers are multiples of 3. The option '2/3' would be chosen by a student who incorrectly counts 4 numbers as multiples of 3.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक न्याय्य पासा फेंका जाता है। 3 के गुणज की प्रायिकता क्या है?",
+          "choices": [
+            "1/6",
+            "1/3",
+            "1/2",
+            "2/3"
+          ],
+          "solution": "एक न्याय्य पासे के लिए सम्भाव्य अंक {1, 2, 3, 4, 5, 6} है। 3 के गुणज 3 और 6 हैं, अतः 2 अनुकूल परिणाम हैं। इसलिए, प्रायिकता 2/6 = 1/3 है। '1/6' विकल्प एक छात्र द्वारा चुना जाएगा जो केवल एक अनुकूल परिणाम की गिनती करता है। '1/2' विकल्प एक छात्र द्वारा चुना जाएगा जो सोचता है कि आधे अंक 3 के गुणज हैं। '2/3' विकल्प एक छात्र द्वारा चुना जाएगा जो गलती से 4 संख्याओं को 3 के गुणज मानता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक न्याय्य छक्का फेकला गेला. 3 चा गुणक असलेल्या संख्येची शक्यता किती आहे?",
+          "choices": [
+            "1/6",
+            "1/3",
+            "1/2",
+            "2/3"
+          ],
+          "solution": "न्याय्य छक्क्याचा नमुना अंक 1, 2, 3, 4, 5, 6 आहे. 3 चे गुणक 3 आणि 6 आहेत, त्यामुळे 2 फायदेशीर निकाल आहेत. म्हणूनच, शक्यता 2/6 = 1/3 आहे. '1/6' ची निवड एका विद्यार्थी करू शकतो जो केवळ एक फायदेशीर निकाल गणतो. '1/2' ची निवड एका विद्यार्थी करू शकतो जो असे विचार करतो की अर्ध्या संख्या 3 च्या गुणक आहेत. '2/3' ची निवड एका विद्यार्थी करू शकतो जो 4 संख्या गुणक मानतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "counts only one favorable outcome",
+        null,
+        "thinks half the numbers are multiples of 3",
+        "incorrectly counts 4 numbers as multiples of 3"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the favorable outcomes (3 and 6) and calculates the probability as 2/6 = 1/3. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 170,
+          "pageStart": 222,
+          "pageEnd": 222,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 171,
+          "pageStart": 222,
+          "pageEnd": 223,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 172,
+          "pageStart": 223,
+          "pageEnd": 224,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A fair die is tossed. What is the probability of getting a number that is a multiple of 2?",
+      "choices": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "1/6"
+      ],
+      "answerIndex": 1,
+      "solution": "The sample space for a fair die is {1, 2, 3, 4, 5, 6}. The even numbers (multiples of 2) are 2, 4, and 6, so there are 3 favorable outcomes. Therefore, the probability is 3/6 = 1/2. The option '1/3' would be chosen by a student who counts only two favorable outcomes. The option '2/3' would be chosen by a student who counts four favorable outcomes. The option '1/6' would be chosen by a student who thinks only one number is a multiple of 2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक न्याय्य पासा फेंका जाता है। 2 के गुणज की प्रायिकता क्या है?",
+          "choices": [
+            "1/3",
+            "1/2",
+            "2/3",
+            "1/6"
+          ],
+          "solution": "एक न्याय्य पासे के नमूना स्थान {1, 2, 3, 4, 5, 6} है। 2 के गुणज अंक 2, 4 और 6 हैं, अतः 3 अनुकूल परिणाम हैं। अतः प्रायिकता 3/6 = 1/2 है। '1/3' विकल्प उस छात्र द्वारा चुना जाएगा जो केवल दो अनुकूल परिणाम गिनता है। '2/3' विकल्प उस छात्र द्वारा चुना जाएगा जो चार अनुकूल परिणाम गिनता है। '1/6' विकल्प उस छात्र द्वारा चुना जाएगा जो केवल एक संख्या के 2 के गुणज होने के बारे में सोचता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका न्याय्य छक्का फेकला गेला. 2 च्या गुणकाचा असलेला नंबर मिळविण्याची शक्यता किती?",
+          "choices": [
+            "1/3",
+            "1/2",
+            "2/3",
+            "1/6"
+          ],
+          "solution": "न्याय्य छक्का साठी नमुना अवकाश {1, 2, 3, 4, 5, 6} आहे. 2 च्या गुणक (सम संख्या) 2, 4 आणि 6 आहेत, म्हणून 3 अनुकूल परिणाम आहेत. म्हणूनच, शक्यता 3/6 = 1/2 आहे. '1/3' ने एक विद्यार्थी केवळ दोन अनुकूल परिणाम गणतो. '2/3' ने एक विद्यार्थी चार अनुकूल परिणाम गणतो. '1/6' ने एक विद्यार्थी फक्त एक संख्या 2 च्या गुणक असल्याचे विचार करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "counts only two favorable outcomes",
+        null,
+        "counts four favorable outcomes",
+        "thinks only one number is a multiple of 2"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the sample space and favorable outcomes. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 170,
+          "pageStart": 222,
+          "pageEnd": 222,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 171,
+          "pageStart": 222,
+          "pageEnd": 223,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 172,
+          "pageStart": 223,
+          "pageEnd": 224,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a random experiment, the sample space S has 50 elements. If an event A has 20 favorable outcomes, what is the probability of A?",
+      "choices": [
+        "0.2",
+        "0.4",
+        "0.5",
+        "0.6"
+      ],
+      "answerIndex": 1,
+      "solution": "The probability of an event is the ratio of the number of favorable outcomes to the total number of outcomes. Here, n(A) = 20 and n(S) = 50. So, P(A) = 20/50 = 0.4. The option 0.2 is incorrect because it assumes only 10 favorable outcomes, 0.5 is incorrect because it assumes 25 favorable outcomes, and 0.6 is incorrect because it assumes 30 favorable outcomes.",
+      "checkExpr": "20/50",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक यादृच्छिक प्रयोग में, नमूना स्थान S में 50 अवयव हैं। यदि घटना A के 20 अनुकूल परिणाम हैं, तो A की संभावना क्या है?",
+          "choices": [
+            "0.2",
+            "0.4",
+            "0.5",
+            "0.6"
+          ],
+          "solution": "किसी घटना की संभावना अनुकूल परिणामों की संख्या और कुल परिणामों की संख्या के अनुपात के बराबर होती है। यहां, n(A) = 20 और n(S) = 50। इसलिए, P(A) = 20/50 = 0.4। 0.2 गलत है क्योंकि इसमें केवल 10 अनुकूल परिणामों की गणना की गई है, 0.5 गलत है क्योंकि इसमें 25 अनुकूल परिणामों की गणना की गई है, और 0.6 गलत है क्योंकि इसमें 30 अनुकूल परिणामों की गणना की गई है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अयोग्य प्रयोगात, नमुना अंतराल S मध्ये 50 घटना आहेत. जर घटना A ला 20 अनुकूल निकाल असतील, तर A ची शक्यता किती असेल?",
+          "choices": [
+            "0.2",
+            "0.4",
+            "0.5",
+            "0.6"
+          ],
+          "solution": "एका घटनेची शक्यता ही अनुकूल निकालांच्या संख्येची एकूण निकालांच्या संख्येशी अनुपात असते. इथे, n(A) = 20 आणि n(S) = 50. म्हणून, P(A) = 20/50 = 0.4. 0.2 ची निवड चूक आहे कारण ती केवळ 10 अनुकूल निकालांची अपेक्षा करते, 0.5 ची निवड चूक आहे कारण ती 25 अनुकूल निकालांची अपेक्षा करते आणि 0.6 ची निवड चूक आहे कारण ती 30 अनुकूल निकालांची अपेक्षा करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for probability concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "miscalculates the ratio of outcomes",
+        null,
+        "correctly calculates but assumes 25 favorable outcomes",
+        "correctly calculates but assumes 30 favorable outcomes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the author's key. The probability is 20/50 = 0.4, which corresponds to option 1. The distractors are based on common misconceptions about the number of favorable outcomes.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 149,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 150,
+          "pageStart": 204,
+          "pageEnd": 204,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 151,
+          "pageStart": 204,
+          "pageEnd": 205,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Two dice are thrown simultaneously. What is the probability of getting a sum of 8?",
+      "choices": [
+        "1/6",
+        "5/36",
+        "7/36",
+        "1/12"
+      ],
+      "answerIndex": 1,
+      "solution": "When two dice are thrown, the total number of outcomes is 36. The favorable outcomes for a sum of 8 are (2,6), (3,5), (4,4), (5,3), (6,2), which are 5 outcomes. Therefore, the probability is 5/36. The option '1/6' would be chosen by a student who thinks there are 6 favorable outcomes. The option '7/36' would be chosen by a student who includes (1,7) and (7,1) which are not possible. The option '1/12' would be chosen by a student who divides 5 by 60 instead of 36.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो पासे एक साथ फेंके जाते हैं। 8 के योग के प्रायिकता क्या है?",
+          "choices": [
+            "1/6",
+            "5/36",
+            "7/36",
+            "1/12"
+          ],
+          "solution": "जब दो पासे फेंके जाते हैं, तो कुल परिणामों की संख्या 36 होती है। 8 के योग के अनुकूल परिणाम (2,6), (3,5), (4,4), (5,3), (6,2) हैं, जो 5 परिणाम हैं। अतः प्रायिकता 5/36 है। '1/6' विकल्प उस छात्र द्वारा चुना जाएगा जो मानता है कि 6 अनुकूल परिणाम हैं। '7/36' विकल्प उस छात्र द्वारा चुना जाएगा जो (1,7) और (7,1) शामिल करता है जो संभव नहीं हैं। '1/12' विकल्प उस छात्र द्वारा चुना जाएगा जो 5 को 60 से बजाय 36 से विभाजित करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन छक्के एकाच वेळी फेकले जातात. 8 चा बेरीज मिळविण्याची शक्यता किती?",
+          "choices": [
+            "1/6",
+            "5/36",
+            "7/36",
+            "1/12"
+          ],
+          "solution": "जेव्हा दोन छक्के फेकले जातात, तेव्हा एकूण निकाल 36 असतात. 8 चा बेरीज मिळविण्यासाठी अनुकूल निकाल (2,6), (3,5), (4,4), (5,3), (6,2) असे 5 निकाल असतात. म्हणून, शक्यता 5/36 असते. '1/6' या विकल्पाचा विद्यार्थी निवडेल जो 6 अनुकूल निकाल असल्याचा विचार करतो. '7/36' या विकल्पाचा विद्यार्थी निवडेल जो (1,7) आणि (7,1) यांना समाविष्ट करतो जे शक्य नाहीत. '1/12' या विकल्पाचा विद्यार्थी निवडेल जो 5 ला 60 ने भागतो बरोबर 36 ने भागतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for probability and dice.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks there are 6 favorable outcomes",
+        null,
+        "includes (1,7) and (7,1) which are not possible",
+        "divides 5 by 60 instead of 36"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the author's key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 170,
+          "pageStart": 222,
+          "pageEnd": 222,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 171,
+          "pageStart": 222,
+          "pageEnd": 223,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 172,
+          "pageStart": 223,
+          "pageEnd": 224,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Two dice are thrown simultaneously. What is the probability of getting a sum of 7?",
+      "choices": [
+        "1/6",
+        "5/36",
+        "7/36",
+        "1/12"
+      ],
+      "answerIndex": 0,
+      "solution": "When two dice are thrown, the total number of outcomes is 36. The favorable outcomes for a sum of 7 are (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), which are 6 outcomes. Therefore, the probability is 6/36 = 1/6. The option '5/36' would be chosen by a student who counts only five favorable outcomes. The option '7/36' would be chosen by a student who includes (0,7) and (7,0) which are not possible. The option '1/12' would be chosen by a student who divides 6 by 72 instead of 36.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो पासे एक साथ फेंके जाते हैं। 7 के योग के प्रायिकता क्या है?",
+          "choices": [
+            "1/6",
+            "5/36",
+            "7/36",
+            "1/12"
+          ],
+          "solution": "जब दो पासे फेंके जाते हैं, तो कुल परिणामों की संख्या 36 होती है। 7 के योग के अनुकूल परिणाम (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) हैं, जो 6 परिणाम हैं। अतः प्रायिकता 6/36 = 1/6 है। '5/36' विकल्प उस छात्र द्वारा चुना जाएगा जो केवल पांच अनुकूल परिणामों की गणना करता है। '7/36' विकल्प उस छात्र द्वारा चुना जाएगा जो (0,7) और (7,0) को शामिल करता है जो संभव नहीं है। '1/12' विकल्प उस छात्र द्वारा चुना जाएगा जो 6 को 72 से बजाय 36 से विभाजित करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन छक्के एकाच वेळी फेकले गेले. 7 च्या बेरजेची शक्यता काय असेल?",
+          "choices": [
+            "1/6",
+            "5/36",
+            "7/36",
+            "1/12"
+          ],
+          "solution": "जेव्हा दोन छक्के फेकले जातात, तेव्हा एकूण निकाल 36 असतात. 7 च्या बेरजेसाठी अनुकूल निकाल (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) असे 6 निकाल असतात. म्हणून, शक्यता 6/36 = 1/6 असते. '5/36' ही निवड करणारा विद्यार्थी केवळ पाच अनुकूल निकाल गणतो. '7/36' ही निवड करणारा विद्यार्थी (0,7) आणि (7,0) या निकालांचा समावेश करतो जे शक्य नाहीत. '1/12' ही निवड करणारा विद्यार्थी 6 ला 72 ने भागल्यास असे करतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "counts only five favorable outcomes",
+        "includes (0,7) and (7,0) which are not possible",
+        "divides 6 by 72 instead of 36"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the author's key. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 170,
+          "pageStart": 222,
+          "pageEnd": 222,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 171,
+          "pageStart": 222,
+          "pageEnd": 223,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 172,
+          "pageStart": 223,
+          "pageEnd": 224,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the probability that a student cracks at least one of the two exams if the probability of cracking the National Level exam is 0.42 and the State Level exam is 0.54, and the probability of clearing both is 0.11?",
+      "choices": [
+        "0.85",
+        "0.95",
+        "0.75",
+        "0.65"
+      ],
+      "answerIndex": 0,
+      "solution": "The probability of cracking at least one exam is calculated using the addition theorem: P(A ∪ B) = P(A) + P(B) - P(A ∩ B). Substituting the values, we get 0.42 + 0.54 - 0.11 = 0.85. The other options are incorrect because they fail to subtract the overlap or add the probabilities incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो परीक्षाओं में से कम से कम एक को छात्र अर्जित करने की प्रायिकता क्या है यदि राष्ट्रीय स्तर की परीक्षा को अर्जित करने की प्रायिकता 0.42 है और राज्य स्तर की परीक्षा को 0.54 है, और दोनों को अर्जित करने की प्रायिकता 0.11 है?",
+          "choices": [
+            "0.85",
+            "0.95",
+            "0.75",
+            "0.65"
+          ],
+          "solution": "कम से कम एक परीक्षा को अर्जित करने की प्रायिकता जोड़ के प्रमेय का उपयोग करके गणना की जाती है: P(A ∪ B) = P(A) + P(B) - P(A ∩ B)। मानों को प्रतिस्थापित करने पर, हमें 0.42 + 0.54 - 0.11 = 0.85 मिलता है। अन्य विकल्प गलत हैं क्योंकि वे ओवरलैप को घटाने में असफल रहते हैं या प्रायिकताओं को गलत तरीके से जोड़ते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन परीक्षांपैकी कमीत कमी एक परीक्षा उत्तीर्ण करण्याची असंभाव्यता किती आहे, जर राष्ट्रीय स्तराच्या परीक्षेची असंभाव्यता 0.42 आहे आणि राज्य स्तराच्या परीक्षेची 0.54 आहे, आणि दोन्ही परीक्षा उत्तीर्ण करण्याची असंभाव्यता 0.11 आहे?",
+          "choices": [
+            "0.85",
+            "0.95",
+            "0.75",
+            "0.65"
+          ],
+          "solution": "कमीत कमी एक परीक्षा उत्तीर्ण करण्याची असंभाव्यता जोडण्याच्या थिअरम वापरून गणली जाते: P(A ∪ B) = P(A) + P(B) - P(A ∩ B). मूल्ये ठेवल्यानंतर, आपल्याला 0.42 + 0.54 - 0.11 = 0.85 मिळते. इतर विकल्प चुकीचे आहेत कारण ते ओव्हरलॅप वजा करत नाहीत किंवा असंभाव्यता चुकीच्या पद्धतीने जोडतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for probability concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to subtract the probability of clearing both exams",
+        "Adds the probabilities of clearing each exam without considering the overlap",
+        "Incorrectly assumes that the probability of clearing both is 0"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the addition rule for probabilities, subtracting the intersection to avoid double-counting. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 155,
+          "pageStart": 208,
+          "pageEnd": 209,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 156,
+          "pageStart": 209,
+          "pageEnd": 210,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 157,
+          "pageStart": 210,
+          "pageEnd": 211,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The probability that a student knows the correct answer to a multiple choice question is 2/3. If the student does not know the answer, then the student guesses the answer. The probability of the guessed answer being correct is 1/4. Given that the student has answered the question correctly, what is the probability that the student knows the correct answer?",
+      "choices": [
+        "1/2",
+        "3/4",
+        "8/9",
+        "5/6"
+      ],
+      "answerIndex": 2,
+      "solution": "Let K be the event that the student knows the answer and C be the event that the student answers correctly. We are to find P(K/C). Using Bayes' theorem, P(K/C) = P(C/K)P(K) / [P(C/K)P(K) + P(C/K')P(K')]. Here, P(C/K) = 1, P(K) = 2/3, P(C/K') = 1/4, and P(K') = 1/3. Substituting, P(K/C) = (1 * 2/3) / [ (1 * 2/3) + (1/4 * 1/3) ] = (2/3) / (2/3 + 1/12) = (2/3) / (9/12) = (8/12) / (9/12) = 8/9. The option '1/2' would be chosen by a student who incorrectly assumes equal probabilities. The option '3/4' would be chosen by a student who miscalculates the denominator. The option '5/6' would be chosen by a student who forgets to include the probability of guessing correctly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र के एक बहुविकल्पीय प्रश्न के सही उत्तर को जानने की प्रायिकता 2/3 है। यदि छात्र उत्तर नहीं जानता है, तो छात्र उत्तर अनुमान लगाता है। अनुमानित उत्तर के सही होने की प्रायिकता 1/4 है। छात्र ने प्रश्न सही उत्तर दिया है, तो छात्र के सही उत्तर जानने की प्रायिकता क्या है?",
+          "choices": [
+            "1/2",
+            "3/4",
+            "8/9",
+            "5/6"
+          ],
+          "solution": "मान लीजिए K घटना है कि छात्र उत्तर जानता है और C घटना है कि छात्र सही उत्तर देता है। हमें P(K/C) ज्ञात करना है। बेयस प्रमेय का उपयोग करके, P(K/C) = P(C/K)P(K) / [P(C/K)P(K) + P(C/K')P(K')]। यहां, P(C/K) = 1, P(K) = 2/3, P(C/K') = 1/4, और P(K') = 1/3। प्रतिस्थापन करने पर, P(K/C) = (1 * 2/3) / [ (1 * 2/3) + (1/4 * 1/3) ] = (2/3) / (2/3 + 1/12) = (2/3) / (9/12) = (8/12) / (9/12) = 8/9। विकल्प '1/2' एक छात्र द्वारा गलत रूप से समान प्रायिकताओं की धारणा के कारण चुना जाएगा। विकल्प '3/4' एक छात्र द्वारा हर अंश की गलत गणना के कारण चुना जाएगा। विकल्प '5/6' एक छात्र द्वारा अनुमान लगाने की सही प्रायिकता को शामिल करना भूल जाने के कारण चुना जाएगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला बहुपर्याय प्रश्नाचा खरा उत्तर ज्ञात असण्याची संभाव्यता 2/3 आहे. जर विद्यार्थी उत्तर जाणून नसेल तर तो उत्तर अनुमान करतो. अनुमान केलेल्या उत्तराच्या बरोबर असण्याची संभाव्यता 1/4 आहे. जर विद्यार्थी प्रश्नाचे बरोबर उत्तर दिले असेल तर त्याच्या बरोबर उत्तर जाणण्याची संभाव्यता किती असेल?",
+          "choices": [
+            "1/2",
+            "3/4",
+            "8/9",
+            "5/6"
+          ],
+          "solution": "मानू येथे K हा घटना विद्यार्थी उत्तर जाणणे आहे आणि C हा घटना विद्यार्थी बरोबर उत्तर देणे आहे. आम्ही P(K/C) शोधायचे आहे. बेज्सच्या सिद्धांताचा वापर करून, P(K/C) = P(C/K)P(K) / [P(C/K)P(K) + P(C/K')P(K')]. येथे, P(C/K) = 1, P(K) = 2/3, P(C/K') = 1/4, आणि P(K') = 1/3. प्रतिस्थापित करून, P(K/C) = (1 * 2/3) / [ (1 * 2/3) + (1/4 * 1/3) ] = (2/3) / (2/3 + 1/12) = (2/3) / (9/12) = (8/12) / (9/12) = 8/9. विद्यार्थी जो असा चूक करतो की संभाव्यता समान आहेत तो विकल्प '1/2' निवडतो. विद्यार्थी जो असा चूक करतो की छेदाची गणना चूक केली आहे तो विकल्प '3/4' निवडतो. विद्यार्थी जो असा चूक करतो की अनुमान केलेल्या उत्तराची संभाव्यता विचारात घेत नाही तो विकल्प '5/6' निवडतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes equal probabilities",
+        "miscalculates the denominator",
+        null,
+        "forgets to include the probability of guessing correctly"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies Bayes' theorem and arrives at the correct answer of 8/9. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 170,
+          "pageStart": 222,
+          "pageEnd": 222,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 171,
+          "pageStart": 222,
+          "pageEnd": 223,
+          "headingPath": [
+            "9. Probability"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 172,
+          "pageStart": 223,
+          "pageEnd": 224,
+          "headingPath": [
+            "9. Probability"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:48:10.406Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

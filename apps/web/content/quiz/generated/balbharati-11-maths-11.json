@@ -1,0 +1,884 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 11 — Sequences and Series",
+  "name": "Sequences and Series",
+  "slug": "balbharati-maths-11-sequences-and-series",
+  "summary": "A chapter on sequences and series, explaining their properties and formulas.",
+  "position": 11,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 11 (\"११ वी गणित कला-विज्ञान भा-२ इंग्रजी\", chapter 2) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अनुक्रम और श्रेणी",
+      "summary": "अनुक्रम और श्रेणी के गुण और सूत्रों के बारे में एक अध्याय।"
+    },
+    "mr": {
+      "name": "अनुक्रम आणि श्रेढी",
+      "summary": "अनुक्रम आणि श्रेढी च्या वैशिष्ट्यांच्या आणि सूत्रांच्या बाबतीत एक अध्याय."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-२ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T01:10:46.095Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a property of an Arithmetic Progression (A.P.)?",
+      "choices": [
+        "The difference between any term and its preceding term is not constant.",
+        "The ratio of any term to its preceding term is constant.",
+        "If a constant is added to each term, the resulting sequence is not in A.P.",
+        "If each term is multiplied by a non-zero constant, the resulting sequence is also in A.P."
+      ],
+      "answerIndex": 3,
+      "solution": "The correct option is that if each term of an A.P. is multiplied by a non-zero constant, the resulting sequence is also in A.P. This is a known property of A.P. The other options are incorrect because they contradict the definition of an A.P. The first option incorrectly states that the difference is not constant, the second option describes a geometric progression, and the third option is false as adding a constant to each term of an A.P. keeps it in A.P.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अंकगणितीय प्रगति (ए.पी.) का गुण है?",
+          "choices": [
+            "किसी भी पद और उसके पूर्ववर्ती पद के बीच अंतर अचर नहीं होता है।",
+            "किसी भी पद और उसके पूर्ववर्ती पद के अनुपात अचर होता है।",
+            "यदि प्रत्येक पद में एक अचर जोड़ा जाता है, तो परिणामी अनुक्रम ए.पी. में नहीं होता है।",
+            "यदि प्रत्येक पद को एक शून्येतर अचर द्वारा गुणा किया जाता है, तो परिणामी अनुक्रम भी ए.पी. में होता है।"
+          ],
+          "solution": "सही विकल्प यह है कि ए.पी. के प्रत्येक पद को एक शून्येतर अचर द्वारा गुणा करने पर परिणामी अनुक्रम भी ए.पी. में होता है। यह ए.पी. का एक ज्ञात गुण है। अन्य विकल्प गलत हैं क्योंकि वे ए.पी. की परिभाषा के विरोध में हैं। पहला विकल्प गलत रूप से बताता है कि अंतर अचर नहीं होता है, दूसरा विकल्प एक ज्यामितीय प्रगति का वर्णन करता है, और तीसरा विकल्प गलत है क्योंकि ए.पी. के प्रत्येक पद में एक अचर जोड़ने पर अनुक्रम ए.पी. में ही रहता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अंकगणितीय प्रगती (A.P.) चे गुणधर्म आहे?",
+          "choices": [
+            "कोणत्याही पदाचा त्याच्या आधील पदाशी फरक अचल नाही.",
+            "कोणत्याही पदाचा त्याच्या आधील पदाशी गुणोत्तर अचल आहे.",
+            "जर प्रत्येक पदाला एक अचल जोडला जातो, तर तयार होणारी अनुक्रम अंकगणितीय प्रगतीमध्ये नाही.",
+            "जर प्रत्येक पदाला शून्येतर अचल ने गुणले जाते, तर तयार होणारी अनुक्रम अंकगणितीय प्रगतीमध्ये असते."
+          ],
+          "solution": "अंकगणितीय प्रगती (A.P.) च्या अनुक्रमाच्या प्रत्येक पदाला शून्येतर अचल ने गुणल्यास तयार होणारी अनुक्रम अंकगणितीय प्रगतीमध्ये असते. हे A.P. चे ज्ञात गुणधर्म आहे. इतर विकल्प अंकगणितीय प्रगतीच्या व्याख्येशी विरोधात आहेत. पहिला विकल्प अचल फरक नसल्याचे चुकीचे विधान करतो, दुसरा विकल्प भूमितीय प्रगती वर्णन करतो आणि तिसरा विकल्प चुकीचा आहे, कारण A.P. च्या प्रत्येक पदाला अचल जोडल्यास तो A.P. मध्ये राहतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses property of A.P. with that of G.P.",
+        "Incorrectly identifies property of G.P. as that of A.P.",
+        "Believes adding a constant to A.P. changes its nature, which is false, as it remains an A.P. due to constant difference between terms, not the terms themselves, being altered by a constant addition or multiplication.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 3, as multiplying each term of an A.P. by a non-zero constant results in another A.P. The other options are incorrect: option 0 contradicts the definition of an A.P., option 1 describes a geometric progression, and option 2 is false because adding a constant to each term of an A.P. still results in an A.P.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 20,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 21,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 22,
+          "pageStart": 35,
+          "pageEnd": 37,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the general term of a G.P. with first term a and common ratio r?",
+      "choices": [
+        "t = a + (n - 1)d",
+        "t = a + (n - 1)r",
+        "t = ar^(n-1)",
+        "t = a + nr"
+      ],
+      "answerIndex": 2,
+      "solution": "The general term of a G.P. with first term a and common ratio r is given by t = ar^(n-1). This is a standard formula for the nth term of a geometric progression. The other options are incorrect because they represent the nth term of an arithmetic progression or are otherwise incorrect formulas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "G.P. के सामान्य पद क्या है जिसका प्रथम पद a और सार्व अनुपात r है?",
+          "choices": [
+            "t = a + (n - 1)d",
+            "t = a + (n - 1)r",
+            "t = ar^(n-1)",
+            "t = a + nr"
+          ],
+          "solution": "a और सार्व अनुपात r वाले G.P. का सामान्य पद t = ar^(n-1) द्वारा दिया जाता है। यह एक मानक सूत्र है जो ज्यामितीय प्रगति के nवें पद के लिए है। अन्य विकल्प गलत हैं क्योंकि वे समांतर प्रगति के nवें पद को दर्शाते हैं या अन्यथा गलत सूत्र हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ग. श्रे. मधील पहिला पद a आणि सामान्य गुणोत्तर r असल्यास त्याचे सामान्य पद काय असते?",
+          "choices": [
+            "t = a + (n - 1)d",
+            "t = a + (n - 1)r",
+            "t = ar^(n-1)",
+            "t = a + nr"
+          ],
+          "solution": "a आणि सामान्य गुणोत्तर r असलेल्या ग. श्रे. चे सामान्य पद t = ar^(n-1) असते. हे एक मानक सूत्र असते. उरलेले विकल्प चुकीचे आहेत कारण ते अंकगणितीय श्रेढीचे nवे पद दर्शवतात किंवा इतरत्र चुकीचे सूत्र आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology (ग. श्रे. for G.P., अंकगणितीय श्रेढी for arithmetic progression).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "This is the formula for the nth term of an arithmetic progression, not a geometric progression.",
+        "Incorrectly combines elements of both arithmetic and geometric progressions.",
+        null,
+        "This formula incorrectly adds the common ratio to the first term instead of multiplying it."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, which correctly represents the general term of a geometric progression. The other options are either arithmetic progression formulas or incorrect combinations.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 20,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 21,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 22,
+          "pageStart": 35,
+          "pageEnd": 37,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the first term of a geometric progression is 4,00,000 and the common ratio is 1.1, what is the salary of a person in the fifth year?",
+      "choices": [
+        "484000",
+        "528000",
+        "585640",
+        "600000"
+      ],
+      "answerIndex": 2,
+      "solution": "The salary in the fifth year is calculated as a * r^(n-1), where a = 4,00,000, r = 1.1, and n = 5. This gives 4,00,000 * (1.1)^4 = 585640. The other options incorrectly use different values of n or miscalculate the exponent.",
+      "checkExpr": "400000*(1.1)^4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक गुणोत्तर श्रेढ़ी का प्रथम पद 4,00,000 है और सार्वानुपात 1.1 है, तो पांचवें वर्ष में व्यक्ति का वेतन क्या होगा?",
+          "choices": [
+            "484000",
+            "528000",
+            "585640",
+            "600000"
+          ],
+          "solution": "पांचवें वर्ष का वेतन a * r^(n-1) द्वारा गणना की जाती है, जहां a = 4,00,000, r = 1.1, और n = 5। इससे 4,00,000 * (1.1)^4 = 585640 प्राप्त होता है। अन्य विकल्प अलग-अलग मानों का उपयोग करते हैं या घात की गणना गलत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका भूमितीय अग्रगतीचा पहिला पद 4,00,000 असेल आणि सामान्य अनुपात 1.1 असेल, तर पाचव्या वर्षी व्यक्तीचा वेतन किती असेल?",
+          "choices": [
+            "484000",
+            "528000",
+            "585640",
+            "600000"
+          ],
+          "solution": "पाचव्या वर्षीचा वेतन a * r^(n-1) असे गणित केले जाते, जेथे a = 4,00,000, r = 1.1 आणि n = 5. हे 4,00,000 * (1.1)^4 = 585640 देते. इतर विकल्पांमध्ये n च्या वेगवेगळ्या मूल्यांचा वापर केला गेला आहे किंवा घातांक चुकीचा मोजला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, technical terms, and structure. The correct answer (option 2) is in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses n=4 instead of n=5",
+        "Uses n=5 but miscalculates the exponent",
+        null,
+        "Pupil incorrectly adds 10% of 400,000 each year instead of compounding it."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the formula for the nth term of a geometric progression, using n=5 and calculating 4,00,000 * (1.1)^4 = 585640. The author's explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 26,
+          "pageStart": 40,
+          "pageEnd": 42,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 27,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 28,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the sum of the first 10 even numbers?",
+      "choices": [
+        "100",
+        "110",
+        "120",
+        "130"
+      ],
+      "answerIndex": 1,
+      "solution": "The sum of the first n even numbers is given by n(n+1). For n=10, the sum is 10×11 = 110. The option '110' is correct. '100' is incorrect because it is less than the actual sum. '120' and '130' are larger than the actual sum and are incorrect.",
+      "checkExpr": "10*11",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पहले 10 सम संख्याओं का योग क्या है?",
+          "choices": [
+            "100",
+            "110",
+            "120",
+            "130"
+          ],
+          "solution": "पहली n सम संख्याओं का योग n(n+1) द्वारा दिया जाता है। n=10 के लिए, योग 10×11 = 110 है। विकल्प '110' सही है। '100' गलत है क्योंकि यह वास्तविक योग से कम है। '120' और '130' वास्तविक योग से अधिक हैं और गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रथम 10 सम संख्यांची बेरीज किती आहे?",
+          "choices": [
+            "100",
+            "110",
+            "120",
+            "130"
+          ],
+          "solution": "प्रथम n सम संख्यांची बेरीज n(n+1) द्वारे दिली जाते. n=10 साठी, बेरीज 10×11 = 110 आहे. '110' विकल्प बरोबर आहे. '100' चूक आहे कारण ते खरी बेरीजपेक्षा कमी आहे. '120' आणि '130' खरी बेरीजपेक्षा जास्त आहेत आणि चूक आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "uses the formula for odd numbers",
+        null,
+        "calculates n×n instead of n×(n+1)",
+        "adds numbers incorrectly"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The formula n(n+1) gives the sum of the first n even numbers, and for n=10, it yields 110. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 32,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 33,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 34,
+          "pageStart": 52,
+          "pageEnd": 52,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the third term of a G.P. is 6 and the sixth term is -27, what is the common ratio of the G.P.?",
+      "choices": [
+        "-27/6",
+        "-3/2",
+        "-1/2",
+        "-3/6"
+      ],
+      "answerIndex": 1,
+      "solution": "To find the common ratio of the G.P., we use the formula t = ar. Given that t = 6 and t = -27, we have 6 = ar and -27 = ar. Dividing the second equation by the first, we get (-27)/6 = r^3, so r^3 = -4.5. Taking the cube root, r = -3/2. The other options are incorrect because they do not correctly solve for the common ratio based on the given terms.",
+      "checkExpr": "(-27/6)^(1/3)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक गुणोत्तर श्रेढ़ी का तीसरा पद 6 है और छठा पद -27 है, तो गुणोत्तर श्रेढ़ी का सार्व अनुपात क्या है?",
+          "choices": [
+            "-27/6",
+            "-3/2",
+            "-1/2",
+            "-3/6"
+          ],
+          "solution": "गुणोत्तर श्रेढ़ी के सार्व अनुपात को ज्ञात करने के लिए, हम सूत्र t = ar का उपयोग करते हैं। दिया गया है कि t = 6 और t = -27, हमारे पास 6 = ar और -27 = ar है। दूसरे समीकरण को पहले समीकरण से विभाजित करने पर, हमें (-27)/6 = r^3 मिलता है, अतः r^3 = -4.5। घन मूल लेने पर, r = -3/2। अन्य विकल्प गलत हैं क्योंकि वे दिए गए पदों के आधार पर सार्व अनुपात की गणना सही ढंग से नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका गुणोत्तर श्रेढीचा तिसरा पद 6 आहे आणि सहावा पद -27 आहे, तर त्या गुणोत्तर श्रेढीचा सामान्य गुणक किती आहे?",
+          "choices": [
+            "-27/6",
+            "-3/2",
+            "-1/2",
+            "-3/6"
+          ],
+          "solution": "गुणोत्तर श्रेढीचा सामान्य गुणक शोधण्यासाठी, आम्ही सूत्र t = ar वापरतो. दिलेल्या t = 6 आणि t = -27 च्या आधारे, आम्हाला 6 = ar आणि -27 = ar मिळते. दुसरे समीकरण पहिल्या समीकरणाने भागल्यास, आम्हाला (-27)/6 = r^3 मिळते, म्हणजेच r^3 = -4.5. घन मूळ घेतल्यास, r = -3/2. इतर विकल्प चूक आहेत कारण ते दिलेल्या पदांवर आधारित सामान्य गुणक शोधण्यासाठी योग्यरित्या नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometric progression (गुणोत्तर श्रेढी) and common ratio (सामान्य गुणक).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakenly takes the ratio of the terms directly without considering the exponent in the formula for the nth term.",
+        null,
+        "Fails to account for the exponent in the formula for the nth term, leading to an incorrect calculation of r.",
+        "Incorrectly simplifies the ratio without considering the exponent in the formula for the nth term."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The key is 1, and the reasoning aligns with the correct method of dividing the sixth term by the third term to eliminate 'a' and solve for r^3.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 20,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 21,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 22,
+          "pageStart": 35,
+          "pageEnd": 37,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a geometric progression, if the 5th term is 16 and the 8th term is 128, what is the common ratio?",
+      "choices": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answerIndex": 0,
+      "solution": "The 5th term is ar^4 = 16 and the 8th term is ar^7 = 128. Dividing the 8th term by the 5th term gives r^3 = 8, so r = 2. The other options are incorrect because they do not solve for r correctly or misinterpret the relationship between terms in a geometric progression.",
+      "checkExpr": "(128/16)^(1/3)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गणितीय अनुक्रम में, यदि 5वां पद 16 है और 8वां पद 128 है, तो सार्वअनुपात क्या है?",
+          "choices": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "solution": "5वां पद ar^4 = 16 और 8वां पद ar^7 = 128 है। 8वें पद को 5वें पद से विभाजित करने पर r^3 = 8 प्राप्त होता है, अतः r = 2। अन्य विकल्प गलत हैं क्योंकि वे r के लिए सही समाधान नहीं देते या गणितीय अनुक्रम में पदों के बीच संबंध की गलत व्याख्या करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमितीय अनुक्रमात, जर 5 वा पद 16 असेल आणि 8 वा पद 128 असेल, तर सामान्य गुणोत्तर काय असेल?",
+          "choices": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "solution": "5 वे पद ar^4 = 16 आहे आणि 8 वे पद ar^7 = 128 आहे. 8 व्या पदाचे 5 व्या पदाने भाग देण्यासाठी r^3 = 8, म्हणून r = 2. इतर विकल्प चुकीचे आहेत कारण ते r चे निराकरण चुकीचे करतात किंवा भूमितीय अनुक्रमातील पदांमधील संबंध चुकीचा व्याख्यात करतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Calculates r^3 = 128 instead of 8",
+        "Finds the square root instead of the cube root",
+        "Finds the fourth root instead of the cube root"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly divides the 8th term by the 5th term to eliminate the first term and solve for the common ratio. The reasoning aligns with standard geometric progression properties.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 23,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 24,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 25,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the sum of the first 50 natural numbers?",
+      "choices": [
+        "1225",
+        "1275",
+        "1325",
+        "1375"
+      ],
+      "answerIndex": 1,
+      "solution": "The sum of the first n natural numbers is given by the formula n(n+1)/2. For n = 50, the sum is 50×51/2 = 1275. The other options result from incorrect calculations or misapplication of the formula.",
+      "checkExpr": "50*51/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पहले 50 प्राकृतिक संख्याओं का योग क्या है?",
+          "choices": [
+            "1225",
+            "1275",
+            "1325",
+            "1375"
+          ],
+          "solution": "पहली n प्राकृतिक संख्याओं का योग सूत्र n(n+1)/2 द्वारा दिया जाता है। n = 50 के लिए, योग 50×51/2 = 1275 है। अन्य विकल्प गलत गणना या सूत्र के गलत उपयोग के कारण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पहिल्या 50 प्राकृतिक संख्यांची बेरीज किती आहे?",
+          "choices": [
+            "1225",
+            "1275",
+            "1325",
+            "1375"
+          ],
+          "solution": "पहिल्या n प्राकृतिक संख्यांची बेरीज सूत्र n(n+1)/2 नुसार दिली जाते. n = 50 साठी, बेरीज 50×51/2 = 1275 आहे. इतर विकल्प चुकीच्या गणना किंवा सूत्राच्या चुकीच्या अनुज्ञानामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculates 50×50/2 instead of 50×51/2",
+        null,
+        "Uses the formula n(n-1)/2 instead of n(n+1)/2",
+        "Adds 50 to the correct answer"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1275, calculated using the formula n(n+1)/2. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 32,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 33,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 34,
+          "pageStart": 52,
+          "pageEnd": 52,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a geometric progression, the first term is 3 and the common ratio is 2. What is the 5th term?",
+      "choices": [
+        "12",
+        "24",
+        "48",
+        "96"
+      ],
+      "answerIndex": 2,
+      "solution": "The nth term of a geometric progression is given by a×r^(n-1). For a=3, r=2, and n=5, the term is 3×2^(5-1) = 3×16 = 48. The option '48' is correct. '12' and '24' are smaller than the actual value. '96' is larger and incorrect.",
+      "checkExpr": "3*2^(5-1)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गुणोत्तर श्रेढ़ी में, प्रथम पद 3 है और सार्वअनुपात 2 है। पांचवां पद क्या है?",
+          "choices": [
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "solution": "एक गुणोत्तर श्रेढ़ी का nवां पद a×r^(n-1) द्वारा दिया जाता है। a=3, r=2, और n=5 के लिए, पद 3×2^(5-1) = 3×16 = 48 है। विकल्प '48' सही है। '12' और '24' वास्तविक मान से छोटे हैं। '96' बड़ा और गलत है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves mathematical meaning, terminology, and structure. All options and solution align with the original English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमितीय अग्रगतीत पहिला पद 3 आहे आणि सामान्य गुणोत्तर 2 आहे. पाचवे पद किती आहे?",
+          "choices": [
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "solution": "भूमितीय अग्रगतीचे n वे पद a×r^(n-1) नुसार दिले जाते. a=3, r=2 आणि n=5 आहे, तर पद 3×2^(5-1) = 3×16 = 48 आहे. '48' विकल्प बरोबर आहे. '12' आणि '24' खालच्या मूल्यापेक्षा लहान आहेत. '96' वरच्या मूल्यापेक्षा मोठे आणि चुकीचे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "uses the formula as a×r^n instead of a×r^(n-1)",
+        "miscalculates 2^4 as 8 instead of 16",
+        null,
+        "miscalculates 2^4 as 32 instead of 16"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 32,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 33,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 34,
+          "pageStart": 52,
+          "pageEnd": 52,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the sum of the first n natural numbers, their squares, and their cubes are S₁, S₂, and S₃ respectively, then which of the following is true?",
+      "choices": [
+        "9S₁² = S₂(1 + 8S₃)",
+        "9S₁² = S₂(1 + 8S₁)",
+        "9S₁ = S₂(1 + 8S₃)",
+        "9S₁² = S₂(1 + 8S₂)"
+      ],
+      "answerIndex": 0,
+      "solution": "The given relation is 9S₁² = S₂(1 + 8S₃). This is a known identity in the chapter, and the other options incorrectly relate S₁, S₂, and S₃.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि प्रथम n प्राकृत संख्याओं के योग, उनके वर्ग एवं घन क्रमशः S₁, S₂ एवं S₃ हैं, तो निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "9S₁² = S₂(1 + 8S₃)",
+            "9S₁² = S₂(1 + 8S₁)",
+            "9S₁ = S₂(1 + 8S₃)",
+            "9S₁² = S₂(1 + 8S₂)"
+          ],
+          "solution": "दिया गया संबंध 9S₁² = S₂(1 + 8S₃) है। यह अध्याय में एक ज्ञात पहचान है, एवं अन्य विकल्प S₁, S₂ एवं S₃ के बीच गलत संबंध बनाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पहिल्या n प्राकृतिक संख्यांच्या बेरजेचे, त्यांच्या वर्गांच्या बेरजेचे आणि त्यांच्या घनांच्या बेरजेचे अनुक्रमे S₁, S₂ आणि S₃ असतील, तर खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "9S₁² = S₂(1 + 8S₃)",
+            "9S₁² = S₂(1 + 8S₁)",
+            "9S₁ = S₂(1 + 8S₃)",
+            "9S₁² = S₂(1 + 8S₂)"
+          ],
+          "solution": "दिलेली संबंधित 9S₁² = S₂(1 + 8S₃) आहे. हे अध्यायातील ज्ञात असे समीकरण आहे आणि इतर विकल्प S₁, S₂ आणि S₃ च्या चुकीच्या संबंधांनी भरलेले आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the relation between S₁, S₂, and S₃",
+        "Uses S₁ instead of S₁²",
+        "Uses S₂ instead of S₃ in the equation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as 9S₁² = S₂(1 + 8S₃) is a known identity. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 32,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 33,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 34,
+          "pageStart": 52,
+          "pageEnd": 52,
+          "headingPath": [
+            "2. Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:10:46.095Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

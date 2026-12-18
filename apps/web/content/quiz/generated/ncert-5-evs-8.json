@@ -934,6 +934,608 @@
       "generatedAt": "2026-10-23T01:31:53.762Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the disease that was once called 'bad air'?",
+      "choices": [
+        "Malaria",
+        "Dengue",
+        "Chikungunya",
+        "Typhoid"
+      ],
+      "answerIndex": 0,
+      "solution": "Malaria was once referred to as 'bad air' because it was believed to be caused by foul-smelling air from swamps. Dengue, Chikungunya, and Typhoid are different diseases with distinct causes and symptoms not related to 'bad air.'",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्या बीमारी का नाम है जिसे कभी 'खराब हवा' कहा जाता था?",
+          "choices": [
+            "मलेरिया",
+            "डेंगू",
+            "चिकनगुनिया",
+            "टाइफॉइड"
+          ],
+          "solution": "मलेरिया कभी 'खराब हवा' कहा जाता था क्योंकि यह माना जाता था कि यह खारापन वाली हवा से होता है। डेंगू, चिकनगुनिया और टाइफॉइड अलग-अलग बीमारियां हैं जिनके अलग-अलग कारण और लक्षण हैं जो 'खराब हवा' से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या आजाराचे नाव एकदा 'खराब हवा' म्हणून ओळखले जात होते?",
+          "choices": [
+            "मलेरिया",
+            "डेंगू",
+            "चिकनगुनिया",
+            "टायफॉइड"
+          ],
+          "solution": "मलेरिया एकदा 'खराब हवा' म्हणून ओळखले जात होते कारण त्याचे कारण खराब वास असलेल्या खड्ड्यांमधून फैलावलेल्या हवा असल्याचे विश्वास केला जात होता. डेंगू, चिकनगुनिया आणि टायफॉइड हे वेगवेगळे आजार आहेत ज्यांचे कारण आणि लक्षणे 'खराब हवा' शी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses malaria with other diseases",
+        "incorrectly assumes dengue was called 'bad air'",
+        "incorrectly assumes chikungunya was called 'bad air'"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Malaria, as the term 'bad air' refers to the historical belief that malaria was caused by foul air from swamps. The other options are incorrect, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:08:30.569Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main way that malaria spreads?",
+      "choices": [
+        "Through mosquitoes",
+        "Through flies",
+        "Through dirty water",
+        "Through direct contact"
+      ],
+      "answerIndex": 0,
+      "solution": "Malaria spreads primarily through the bite of infected mosquitoes, which carry the Plasmodium parasite. Flies, dirty water, and direct contact do not transmit the disease in the same way. The primary vector for malaria is the female Anopheles mosquito.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मलेरिया किस प्रकार फैलता है?",
+          "choices": [
+            "मच्छरों द्वारा",
+            "मक्खियों द्वारा",
+            "गंदे पानी द्वारा",
+            "सीधे संपर्क द्वारा"
+          ],
+          "solution": "मलेरिया मुख्य रूप से संक्रमित मच्छरों के काटने से फैलता है, जो प्लाज्मोडियम परजीवी ले जाते हैं। मक्खियां, गंदा पानी और सीधा संपर्क इस तरह से बीमारी नहीं फैलाते। मलेरिया के मुख्य वाहक महिला एनोफिलीज मच्छर हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'मच्छर' (mosquito), 'प्लाज्मोडियम' (plasmodium), and 'एनोफिलीज' (Anopheles) are correctly used and match standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मलेरिया कसा पसरतो याचा मुख्य मार्ग काय आहे?",
+          "choices": [
+            "माल्यांमधून",
+            "माकडांमधून",
+            "गंदमान पाण्यामधून",
+            "लक्ष्य स्पर्शामधून"
+          ],
+          "solution": "मलेरिया बीजाणू असलेल्या माल्यांच्या काट्यामुळे विशेषतः पसरतो. माकड, गंदमान पाणी आणि लक्ष्य स्पर्श हे रोग पसरवण्याच्या मार्गांच्या अनुरूप नाहीत. मलेरियाचा मुख्य परिवाहक मादी एनोफिलीज माल्य आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology for medical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses malaria with other vector-borne diseases like dysentery or cholera, which can spread through flies",
+        "confuses malaria with diseases spread by flies",
+        "mistakenly thinks that malaria spreads through water instead of mosquitoes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly 0, and the author's reasoning for the distractors aligns with common misconceptions among students.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:08:30.569Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What did Ronald Ross discover about mosquitoes?",
+      "choices": [
+        "Mosquitoes spread malaria",
+        "Mosquitoes cause dengue",
+        "Mosquitoes spread cholera",
+        "Mosquitoes spread typhoid"
+      ],
+      "answerIndex": 0,
+      "solution": "Ronald Ross discovered that mosquitoes are responsible for spreading malaria, which is supported by scientific understanding of disease transmission. Dengue, cholera, and typhoid are not transmitted by mosquitoes, as they are caused by different pathogens and vectors. This makes the option about malaria the correct one.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रॉनल्ड रॉस ने मच्छरों के बारे में क्या खोजा?",
+          "choices": [
+            "मच्छर मलेरिया फैलाते हैं",
+            "मच्छर डेंगू फैलाते हैं",
+            "मच्छर हैजा फैलाते हैं",
+            "मच्छर टाइफॉइड फैलाते हैं"
+          ],
+          "solution": "रॉनल्ड रॉस ने खोजा कि मच्छर मलेरिया फैलाने के लिए जिम्मेदार हैं, जो बीमारी के संचरण के वैज्ञानिक समझ के साथ सुसंगत है। डेंगू, हैजा और टाइफॉइड मच्छरों द्वारा फैलाए नहीं जाते, क्योंकि वे अलग-अलग पैथोजन और वेक्टर के कारण होते हैं। इसके कारण मलेरिया के बारे में विकल्प सही है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रॉनाल्ड रॉसने उंदरांबद्दल काय शोधले?",
+          "choices": [
+            "उंदर मलेरिया पसरवतात",
+            "उंदर डेंगू पसरवतात",
+            "उंदर चॅलेरा पसरवतात",
+            "उंदर टायफॉइड पसरवतात"
+          ],
+          "solution": "रॉनाल्ड रॉसने उंदरांच्या माध्यमातून मलेरिया पसरत असल्याचा शोध घेतला, जे रोग पसरवण्याच्या वैज्ञानिक बाबींच्या समजूतीशी जुळते. डेंगू, चॅलेरा आणि टायफॉइड हे उंदरांमार्फत पसरत नाहीत, कारण ते वेगवेगळ्या रोगजनक आणि वाहकांमुळे होतात. हे मलेरियाबद्दलचा विकल्प योग्य असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for diseases and medical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the disease spread by mosquitoes",
+        "confuses the disease spread by mosquitoes",
+        "confuses the disease spread by mosquitoes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as Ronald Ross is historically known for discovering that mosquitoes spread malaria. The other options are incorrect, and the author's reasoning for the distractors is valid as they reflect common misconceptions about mosquito-borne diseases.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:08:30.569Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What should you do if you find water collecting in a pot near your house?",
+      "choices": [
+        "Pour it out and keep the pot covered",
+        "Leave it as it is and use it to water the plants",
+        "Use it for drinking",
+        "Fill it with more water and leave it uncovered"
+      ],
+      "answerIndex": 0,
+      "solution": "Water collecting in a pot can become a breeding ground for mosquitoes, which can spread diseases. Pouring it out and keeping the pot covered prevents this. Leaving it uncovered or using it for drinking can pose health risks, while filling it with more water increases the problem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आपके घर के पास एक बर्तन में पानी जमा हो जाए तो आप क्या करना चाहिए?",
+          "choices": [
+            "इसे निकाल दें और बर्तन को ढक दें",
+            "इसे ऐसे ही छोड़ दें और पौधों को सिंचाई के लिए इसका उपयोग करें",
+            "इसका उपयोग पीने के लिए करें",
+            "इसमें अधिक पानी भर दें और इसे अपूर्ण छोड़ दें"
+          ],
+          "solution": "बर्तन में जमा पानी मच्छरों के प्रजनन का कारण बन सकता है, जो बीमारियाँ फैला सकते हैं। इसे निकाल देना और बर्तन को ढक देना इसकी रोकथाम करता है। इसे अपूर्ण छोड़ देना या इसका उपयोग पीने के लिए करना स्वास्थ्य जोखिम पैदा कर सकता है, जबकि इसमें अधिक पानी भरना समस्या को बढ़ा देता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आपल्या घराजवळ एका भांड्यात पाणी एकत्र होत असल्यास आपण काय करावे?",
+          "choices": [
+            "ते पाणी फेकून द्या आणि भांडे बंद ठेवा",
+            "ते टिकून राहू द्या आणि ते वाळून जाणार नाहीत ते वाळवण्यासाठी वापरा",
+            "ते पिण्यासाठी वापरा",
+            "त्यात अधिक पाणी भरून ते अवरोधित करून ठेवा"
+          ],
+          "solution": "भांड्यात एकत्र होणारे पाणी विषाणूंचे प्रसारक ठरू शकते, जे आजार फैलावू शकतात. ते पाणी फेकून देणे आणि भांडे बंद ठेवणे यामुळे यापासून बचाव होतो. ते बंद न करणे किंवा ते पिण्यासाठी वापरणे आरोग्याच्या धोक्यात ठेवू शकते, तर अधिक पाणी भरून ठेवणे समस्या वाढवू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The correct answer (option 1) is in the same position as in the English version. All distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes standing water is harmless and can be reused for gardening",
+        "Believes that any water is safe to drink if it's near the house",
+        "Believes standing water attracts mosquitoes and is safe to use"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as pouring out the water and covering the pot prevents mosquito breeding. The other options are all incorrect and reflect common misconceptions about standing water.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:08:30.569Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What action can be taken to prevent mosquitoes from breeding?",
+      "choices": [
+        "Keep water collecting areas clean",
+        "Leave water in open containers",
+        "Ignore stagnant water",
+        "Do not clean drains"
+      ],
+      "answerIndex": 0,
+      "solution": "Keeping water collecting areas clean prevents mosquitoes from laying eggs in stagnant water, which is essential for their breeding cycle. Leaving water in open containers, ignoring stagnant water, and not cleaning drains provide ideal environments for mosquitoes to reproduce.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मच्छरों के बढ़ने से रोकने के लिए कौन सी क्रिया की जा सकती है?",
+          "choices": [
+            "जल एकत्रित करने वाले क्षेत्रों को साफ रखें",
+            "खुले बर्तनों में जल छोड़ दें",
+            "स्थिर जल को अनदेखा करें",
+            "नालियों को साफ न करें"
+          ],
+          "solution": "जल एकत्रित करने वाले क्षेत्रों को साफ रखने से मच्छरों के अंडे डालने का मौका नहीं मिलता, जो उनके प्रजनन चक्र के लिए आवश्यक है। खुले बर्तनों में जल छोड़ देना, स्थिर जल को अनदेखा करना और नालियों को साफ न करना मच्छरों के प्रजनन के लिए आदर्श वातावरण प्रदान करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their intended function as correct or incorrect answers.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणती कृती घेणे आवश्यक आहे की वाघांच्या प्रजोत्पादनाला रोखले जाईल?",
+          "choices": [
+            "जलसंचयन क्षेत्रांची शुद्धता राखा",
+            "खुल्या वासरांमध्ये पाणी ठेवा",
+            "स्थिर पाणी नको वाटते",
+            "निर्वहन न करा"
+          ],
+          "solution": "जलसंचयन क्षेत्रांची शुद्धता राखणे वाघांच्या अंडी घालण्याला रोखते, जे त्यांच्या प्रजोत्पादन चक्रासाठी आवश्यक आहे. खुल्या वासरांमध्ये पाणी ठेवणे, स्थिर पाणी नको वाटणे आणि निर्वहन न करणे हे वाघांच्या प्रजोत्पादनासाठी आदर्श वातावरण प्रदान करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mosquito breeding prevention.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "does not understand the importance of cleanliness",
+        "does not understand the importance of cleanliness",
+        "does not understand the importance of cleanliness"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as keeping water collecting areas clean prevents mosquito breeding. The other options are clearly incorrect and would promote breeding. The author's reasoning for the wrong options is consistent with a common misconception about cleanliness and mosquito control.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:08:30.569Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What did the scientist discover about mosquitoes and malaria?",
+      "choices": [
+        "Mosquitoes carry malaria germs",
+        "Mosquitoes eat malaria germs",
+        "Mosquitoes prevent malaria",
+        "Mosquitoes cure malaria"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is that mosquitoes carry malaria germs, as scientific evidence shows they transmit the disease. Mosquitoes do not eat, prevent, or cure malaria; they act as carriers of the germs that cause it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वैज्ञानिक ने मच्छरों और मलेरिया के बारे में क्या खोज की?",
+          "choices": [
+            "मच्छर मलेरिया के रोगाणु ले जाते हैं",
+            "मच्छर मलेरिया के रोगाणु खाते हैं",
+            "मच्छर मलेरिया को रोकते हैं",
+            "मच्छर मलेरिया का इलाज करते हैं"
+          ],
+          "solution": "सही उत्तर यह है कि मच्छर मलेरिया के रोगाणु ले जाते हैं, क्योंकि वैज्ञानिक साक्ष्य दर्शाता है कि वे बीमारी के प्रसार में भाग लेते हैं। मच्छर रोगाणु नहीं खाते, रोकते या इलाज करते हैं; वे रोग के कारक रोगाणुओं के वाहक होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वैज्ञानिकांनी मादक आणि मलेरियाबद्दल काय शोधले?",
+          "choices": [
+            "मादक मलेरियाच्या रोगजनक वाहतात",
+            "मादक मलेरियाच्या रोगजनक खातात",
+            "मादक मलेरियाचा रोखतात",
+            "मादक मलेरियाचे उपचार करतात"
+          ],
+          "solution": "बरोबर उत्तर म्हणजे मादक मलेरियाच्या रोगजनक वाहतात, कारण वैज्ञानिक तपशीलांमध्ये ते रोग पसरवतात. मादक रोगजनक खात नाहीत, रोखत नाहीत किंवा उपचार करत नाहीत; ते रोग वाहून नेणारे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "misunderstands the role of mosquitoes in malaria",
+        "thinks mosquitoes eat the germs",
+        "thinks mosquitoes prevent or cure malaria"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the passage indicates mosquitoes carry the malaria germs. The other options reflect common misconceptions about the role of mosquitoes in malaria transmission.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Treat for Mosquitoes",
+            "BEWARE!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:08:30.569Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

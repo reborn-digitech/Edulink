@@ -1020,6 +1020,759 @@
       "generatedAt": "2026-10-21T06:25:38.182Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the primary purpose of a map projection?",
+      "choices": [
+        "To create a three-dimensional representation of the Earth",
+        "To accurately show the shape and size of the Earth's surface",
+        "To transform the spherical surface of the Earth onto a flat plane",
+        "To depict the Earth's surface with no distortions"
+      ],
+      "answerIndex": 2,
+      "solution": "A map projection is the method of transferring the graticule of latitude and longitude on a plane surface. It is used to transform the spherical surface of the Earth onto a flat plane for easier study and comparison. The other options are incorrect because a globe is three-dimensional, the Earth's shape and size cannot be fully preserved on a flat surface, and some distortion is inevitable in map projections.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मानचित्र प्रक्षेपण का प्राथमिक उद्देश्य क्या है?",
+          "choices": [
+            "पृथ्वी के त्रिआयामी प्रतिनिधित्व का निर्माण करना",
+            "पृथ्वी के सतह के आकार और आकृति को सटीक रूप से दर्शाना",
+            "पृथ्वी के गोलाकार सतह को एक तल तल पर परिवर्तित करना",
+            "कोई विकृति के बिना पृथ्वी के सतह का चित्रण करना"
+          ],
+          "solution": "मानचित्र प्रक्षेपण अक्षांश और देशांतर के जाल को एक तल सतह पर स्थानांतरित करने की विधि है। इसका उपयोग पढ़ाई और तुलना के लिए पृथ्वी के गोलाकार सतह को एक तल तल पर परिवर्तित करने के लिए किया जाता है। अन्य विकल्प गलत हैं क्योंकि गोला त्रिआयामी होता है, पृथ्वी के आकार और आकृति को एक तल सतह पर पूरी तरह से संरक्षित नहीं किया जा सकता है, और मानचित्र प्रक्षेपण में कुछ विकृति अनिवार्य होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate geographical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानचित्र विस्ताराचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "भूमीचे त्रिविमीय प्रतिबिंब तयार करणे",
+            "भूमीच्या सतहचे आकार आणि माप शक्य तितक्या अचूकपणे दाखवणे",
+            "भूमीच्या गोलाकार सतहला सपाट समतलावर रूपांतरित करणे",
+            "कोणत्याही विकृतीशिवाय भूमीच्या सतहचे चित्रण करणे"
+          ],
+          "solution": "मानचित्र विस्तार म्हणजे अक्षांश आणि रेखांशाच्या जाळ्याचे सपाट समतलावर प्रसार करण्याची पद्धत आहे. त्याचा उपयोग भूमीच्या गोलाकार सतहला सपाट समतलावर रूपांतरित करण्यासाठी केला जातो, जेणेकरून अध्ययन आणि तुलना सोपी होईल. इतर विकल्प अयोग्य आहेत कारण ग्लोब त्रिविमीय आहे, भूमीच्या आकार आणि मापाचे समाप्तपणे सांगणे शक्य नाही आणि मानचित्र विस्तारामध्ये विकृती अपरिहार्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of a globe with a map projection",
+        "Misunderstands the goal of map projections",
+        null,
+        "Believes that map projections eliminate all distortions"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as map projections are specifically used to transform the Earth's spherical surface onto a flat plane. The other options reflect common misconceptions, such as confusing globes with projections, believing perfect accuracy is possible, or thinking distortions can be eliminated.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:36:57.932Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is a key limitation of the Simple Conical Projection?",
+      "choices": [
+        "It is not suitable for a world map",
+        "It distorts the shape of the equator",
+        "It cannot show meridians correctly",
+        "It cannot show parallels correctly"
+      ],
+      "answerIndex": 0,
+      "solution": "The Simple Conical Projection is not suitable for a world map because it causes extreme distortions in the hemisphere opposite the selected standard parallel. The other options are incorrect because the equator's shape is not significantly distorted, and the projection can accurately represent both meridians and parallels.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सरल शंकु प्रक्षेपण की एक मुख्य सीमा क्या है?",
+          "choices": [
+            "इसे विश्व मानचित्र के लिए उपयुक्त नहीं माना जाता है",
+            "इसके कारण भूमध्य रेखा के आकार में विकृति होती है",
+            "इसमें मेरिडियन सही ढंग से दिखाए नहीं जा सकते",
+            "इसमें समांतर सही ढंग से दिखाए नहीं जा सकते"
+          ],
+          "solution": "सरल शंकु प्रक्षेपण विश्व मानचित्र के लिए उपयुक्त नहीं है क्योंकि चयनित मानक समांतर के विपरीत गोलार्ध में इसके कारण अत्यधिक विकृति होती है। अन्य विकल्प गलत हैं क्योंकि भूमध्य रेखा के आकार में महत्वपूर्ण विकृति नहीं होती है, और प्रक्षेपण दोनों मेरिडियन और समांतर को सही ढंग से प्रस्तुत कर सकता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate geographical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "साधा शंकू आकृती प्रक्षेपणाचा मुख्य मर्यादा काय आहे?",
+          "choices": [
+            "ते जगाच्या नकाशासाठी अयोग्य आहे",
+            "ते समदक्षिणरेखेच्या आकृतीला विकृत करते",
+            "ते दिगंतांना योग्यरित्या दाखवू शकत नाही",
+            "ते समांतरांना योग्यरित्या दाखवू शकत नाही"
+          ],
+          "solution": "साधा शंकू आकृती प्रक्षेपण जगाच्या नकाशासाठी अयोग्य आहे कारण ते निवडलेल्या मानक समांतरच्या विरुद्ध गोलार्धात चरम विकृती निर्माण करते. इतर विकल्प अयोग्य आहेत कारण समदक्षिणरेखेच्या आकृतीला अस्पष्ट विकृती होत नाही, आणि प्रक्षेपण दिगंतांना आणि समांतरांना योग्यरित्या प्रतिबिंबित करू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographic projections.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses conical projection limitations with those of cylindrical projections, thinking equator distortion is a key issue",
+        "A student might think that conical projections cannot represent meridians due to confusion with other projections like the azimuthal.",
+        "students may confuse conical projection limitations with issues related to parallel lines instead of meridians or distortion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the Simple Conical Projection is indeed not suitable for a world map due to distortion in the opposite hemisphere. The author's reasoning for the other options aligns with common misconceptions about conical projections.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:36:57.932Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a correct method for transferring the network of latitude and longitude from a globe to a flat surface?",
+      "choices": [
+        "Using a light source to project the network on a curved surface",
+        "Drawing the network directly on a spherical surface",
+        "Using a mathematical formula to represent the network on a flat surface",
+        "Drawing the network on a transparent sphere and then stretching it"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct method is using a mathematical formula to represent the network on a flat surface. A globe is not flat, so transferring the network directly on a spherical surface is not possible. Using a light source to project on a curved surface does not produce a flat map. Stretching a transparent sphere would distort the network. The mathematical method ensures accurate representation on a flat surface.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी विधि गोले से अक्षांश एवं देशांतर के जाल के सतह पर स्थानांतरण के लिए सही है?",
+          "choices": [
+            "एक प्रकाश स्रोत का उपयोग करके जाल को एक वक्र सतह पर प्रक्षेपित करना",
+            "एक गोलीय सतह पर जाल बनाना",
+            "एक गणितीय सूत्र का उपयोग करके जाल को एक समतल सतह पर प्रस्तुत करना",
+            "एक पारदर्शी गोले पर जाल बनाना और फिर उसे फैलाना"
+          ],
+          "solution": "सही विधि एक गणितीय सूत्र का उपयोग करके जाल को एक समतल सतह पर प्रस्तुत करना है। एक गोला समतल नहीं होता, इसलिए गोलीय सतह पर जाल सीधे से स्थानांतरित करना संभव नहीं है। एक वक्र सतह पर प्रकाश स्रोत का उपयोग करके प्रक्षेपित करना समतल मानचित्र उत्पन्न नहीं करता। एक पारदर्शी गोले को फैलाने से जाल विकृत हो जाएगा। गणितीय विधि समतल सतह पर सटीक प्रस्तुति सुनिश्चित करती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पद्धतीने गोलाकार वर्तुळाच्या जागा आणि रेखांच्या जालाचे एका सपाट पृष्ठभागावर प्रसार करणे योग्य आहे?",
+          "choices": [
+            "एका वक्र पृष्ठभागावर जाल टाकण्यासाठी प्रकाश स्रोताचा वापर करणे",
+            "एका गोलाकार पृष्ठभागावर जाल थेट चित्रित करणे",
+            "एका सपाट पृष्ठभागावर जालाचे प्रतिनिधित्व करण्यासाठी गणितीय सूत्राचा वापर करणे",
+            "एका पारदर्शक गोलाकारावर जाल चित्रित करून नंतर त्याचे विस्तार करणे"
+          ],
+          "solution": "एका सपाट पृष्ठभागावर जालाचे प्रतिनिधित्व करण्यासाठी गणितीय सूत्राचा वापर करणे ही योग्य पद्धती आहे. गोलाकार एक सपाट नाही, म्हणून एका गोलाकार पृष्ठभागावर जाल थेट चित्रित करणे शक्य नाही. वक्र पृष्ठभागावर प्रकाश स्रोताचा वापर करून जाल टाकल्यास सपाट नकाशा मिळत नाही. पारदर्शक गोलाकाराचे विस्तार करण्यामुळे जालाचे विकृती होते. गणितीय पद्धतीने सपाट पृष्ठभागावर जालाचे अचूक प्रतिनिधित्व होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geography and cartography.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses projection with physical methods",
+        "Fails to understand the need for a flat surface",
+        null,
+        "Misunderstands the process of map creation by thinking it is done physically rather than mathematically"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as it correctly identifies the use of a mathematical formula for map projection. The other options represent common misconceptions about the physical or visual methods of transferring the grid.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:36:57.932Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a characteristic of meridians of longitude?",
+      "choices": [
+        "They are parallel to the equator",
+        "They are semi-circles running from pole to pole",
+        "They are the same length at all latitudes",
+        "They are used to measure temperature"
+      ],
+      "answerIndex": 1,
+      "solution": "Meridians of longitude are semi-circles that run from the North Pole to the South Pole. They are not parallel to the equator, as they converge at the poles. They are not the same length at all latitudes because their length remains constant from pole to pole. They are not used to measure temperature, as they are lines of longitude, not temperature scales.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा देशांतर के मेरिडियन का लक्षण है?",
+          "choices": [
+            "वे भूमध्य रेखा के समांतर होते हैं",
+            "वे ध्रुव से ध्रुव तक चलने वाले अर्धवृत्त होते हैं",
+            "वे सभी अक्षांशों पर समान लंबाई के होते हैं",
+            "वे तापमान मापने के लिए उपयोग किए जाते हैं"
+          ],
+          "solution": "देशांतर के मेरिडियन ध्रुव से ध्रुव तक चलने वाले अर्धवृत्त होते हैं। वे भूमध्य रेखा के समांतर नहीं होते, क्योंकि वे ध्रुवों पर मिलते हैं। वे सभी अक्षांशों पर समान लंबाई के नहीं होते, क्योंकि उनकी लंबाई ध्रुव से ध्रुव तक स्थिर रहती है। वे तापमान मापने के लिए उपयोग नहीं किए जाते, क्योंकि वे अक्षांश रेखाएं नहीं होते, बल्कि देशांतर रेखाएं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original logical status as correct or incorrect. The technical terms used are standard in Hindi geography textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रेखांशांचे वैशिष्ट्य आहे?",
+          "choices": [
+            "ते समांतर वर्षांशाशी समांतर असतात",
+            "ते ध्रुवापासून ध्रुवापर्यंत जाणारे अर्धवृत्त असतात",
+            "ते सर्व अक्षांशांवर समान लांबीचे असतात",
+            "ते तापमान मोजण्यासाठी वापरले जातात"
+          ],
+          "solution": "रेखांशांचे अर्धवृत्त उत्तर ध्रुवापासून दक्षिण ध्रुवापर्यंत जातात. ते वर्षांशाशी समांतर नसतात, कारण ते ध्रुवांवर एकत्र येतात. सर्व अक्षांशांवर त्यांची लांबी समान नसते कारण त्यांची लांबी ध्रुवांमधून ध्रुवापर्यंत अचूक राहते. ते तापमान मोजण्यासाठी वापरले जात नाहीत, कारण ते तापमान मापदंड नसतात तर रेखांश रेषा असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer (option 2) is in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses meridians with parallels",
+        null,
+        "Misunderstands the shape and length of meridians",
+        "Fails to recognize the function of meridians"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as meridians of longitude are indeed semi-circles running from pole to pole. The reasoning for the other options aligns with common misconceptions about the nature and function of meridians.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:36:57.932Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is NOT a property that can be preserved in a map projection?",
+      "choices": [
+        "Distance between points",
+        "Shape of the region",
+        "Area of the region",
+        "Color of the region"
+      ],
+      "answerIndex": 3,
+      "solution": "The color of the region is not a property that can be preserved in a map projection. Map projections focus on preserving distance, shape, and area. Color is not a geographical property and is not related to the transformation of the graticule. Preserving color would not help in representing the Earth's surface accurately.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गुण एक मानचित्र आवर्तन में संरक्षित किया जा सकता है?",
+          "choices": [
+            "बिंदुओं के बीच दूरी",
+            "क्षेत्र का आकार",
+            "क्षेत्र का क्षेत्रफल",
+            "क्षेत्र का रंग"
+          ],
+          "solution": "क्षेत्र का रंग मानचित्र आवर्तन में संरक्षित नहीं किया जा सकता है। मानचित्र आवर्तन दूरी, आकार और क्षेत्रफल के संरक्षण पर ध्यान केंद्रित करते हैं। रंग भौगोलिक गुण नहीं है और ग्रेटिक्यूल के रूपांतरण से संबंधित नहीं है। रंग के संरक्षण से पृथ्वी के सतह का अच्छा प्रतिनिधित्व नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate geographical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते गुणधर्म नकाशा विस्तारात बरकरार ठेवता येणार नाही?",
+          "choices": [
+            "बिंदूंमधील अंतर",
+            "क्षेत्राचा आकार",
+            "क्षेत्राचे क्षेत्रफळ",
+            "क्षेत्राचा रंग"
+          ],
+          "solution": "क्षेत्राचा रंग नकाशा विस्तारात बरकरार ठेवता येणार नाही. नकाशा विस्तारांमध्ये अंतर, आकार आणि क्षेत्रफळ बरकरार ठेवण्यावर भर दिला जातो. रंग हा भौगोलिक गुणधर्म नाही आणि ग्रॅटिक्यूलच्या रूपांतराशी संबंधित नाही. रंग बरकरार ठेवणे भूपृष्ठाचे योग्यरित्या प्रतिनिधित्व करण्यास मदत करणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi geographical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses geographical properties with visual elements",
+        "Misunderstands the purpose of map projections",
+        "Fails to recognize that color is not a standard property in map making",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 3, as color is not a property preserved in map projections. The author's reasoning aligns with the correct understanding of map projection properties.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:36:57.932Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following map projections is suitable for showing the entire world with correct shape and direction but with area distortion?",
+      "choices": [
+        "Cylindrical Equal Area",
+        "Mercator",
+        "Conical",
+        "All the above"
+      ],
+      "answerIndex": 1,
+      "solution": "The Mercator projection is suitable for showing the entire world with correct shape and direction, but it distorts area. The Cylindrical Equal Area projection preserves area but not shape, and the Conical projection is typically used for mid-latitude regions with less distortion in specific areas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा मानचित्र प्रक्षेप (map projection) पूरे विश्व को सही आकृति एवं दिशा के साथ दिखाने के लिए उपयुक्त है लेकिन क्षेत्रफल में विकृति के साथ?",
+          "choices": [
+            "बेलनाकार समक्षेत्रीय",
+            "मर्केटर",
+            "शंकुआकार",
+            "उपरोक्त सभी"
+          ],
+          "solution": "मर्केटर प्रक्षेप पूरे विश्व को सही आकृति एवं दिशा के साथ दिखाने के लिए उपयुक्त है, लेकिन इसमें क्षेत्रफल की विकृति होती है। बेलनाकार समक्षेत्रीय प्रक्षेप क्षेत्रफल को संरक्षित करता है लेकिन आकृति नहीं, और शंकुआकार प्रक्षेप आमतौर पर मध्य अक्षांश क्षेत्रों के लिए उपयोग किया जाता है जहां विशिष्ट क्षेत्रों में कम विकृति होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium geography textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता नकाशा उपग्रह जगाच्या पूर्ण वस्तुस्थिती आणि दिशा दर्शविण्यासाठी योग्य आहे परंतु क्षेत्रफळ विकृतीसह?",
+          "choices": [
+            "सिलिंड्रिकल समान क्षेत्रफळ",
+            "मर्केटर",
+            "शंकू",
+            "सर्व वरील"
+          ],
+          "solution": "मर्केटर उपग्रह जगाच्या पूर्ण वस्तुस्थिती आणि दिशा दर्शविण्यासाठी योग्य आहे, परंतु तो क्षेत्रफळ विकृतीसह असतो. सिलिंड्रिकल समान क्षेत्रफळ उपग्रह क्षेत्रफळ जतन करतो परंतु आकृती नाही, आणि शंकू उपग्रह मध्य अक्षांशाच्या प्रदेशांसाठी वापरला जातो जेथे विशिष्ट क्षेत्रांमध्ये कमी विकृती असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi geography textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses Cylindrical Equal Area with a projection that preserves shape",
+        null,
+        "fails to recognize the area distortion in Mercator",
+        "confuses conical with a projection that preserves shape"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1 (Mercator), as it preserves shape and direction but distorts area. The author's reasoning aligns with standard geographic knowledge. The distractors reflect common misconceptions about map projections.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Map Projections",
+            "EXERCISE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Map Projections",
+            "ACTIVITY"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:36:57.932Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it impossible to represent the entire surface of the Earth accurately on a flat map?",
+      "choices": [
+        "Because the Earth is not a sphere",
+        "Because the Earth's surface is not a developable surface",
+        "Because the Earth has too many details",
+        "Because the Earth is too large"
+      ],
+      "answerIndex": 1,
+      "solution": "The Earth's surface is not a developable surface, meaning it cannot be flattened without distortion. This is because a developable surface can be transformed into a flat plane without stretching or tearing, but the Earth's curved surface cannot. The other options are incorrect because the Earth is a sphere, and its size or level of detail does not prevent it from being represented on a map.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भूमि के पूरे पृष्ठ को एक तल मानचित्र पर सटीक रूप से क्यों प्रस्तुत नहीं किया जा सकता है?",
+          "choices": [
+            "क्योंकि पृथ्वी एक गोलाकार नहीं है",
+            "क्योंकि पृथ्वी का पृष्ठ एक विकसित तल नहीं है",
+            "क्योंकि पृथ्वी में बहुत सारी विवरण हैं",
+            "क्योंकि पृथ्वी बहुत बड़ी है"
+          ],
+          "solution": "पृथ्वी का पृष्ठ एक विकसित तल नहीं है, जिसका अर्थ है कि इसे विकृति के बिना तल में बदला नहीं जा सकता। ऐसा इसलिए है क्योंकि एक विकसित तल को बिना फैलाए या फाड़े एक तल तल में बदला जा सकता है, लेकिन पृथ्वी के वक्र पृष्ठ को नहीं। अन्य विकल्प गलत हैं क्योंकि पृथ्वी एक गोलाकार है, और इसके आकार या विवरण के स्तर के कारण इसे मानचित्र पर प्रस्तुत नहीं किया जा सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and logical structure of the original English question. All options are correctly translated and maintain their original intent. The correct answer remains in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमीच्या एकूण पृष्ठभागाचे तपशीलवार नकाशावर अचूकपणे प्रतिनिधित्व करणे शक्य का नाही?",
+          "choices": [
+            "कारण भूमी गोल नाही",
+            "कारण भूमीचा पृष्ठभाग हा विस्तारित करण्यायोग्य पृष्ठ नाही",
+            "कारण भूमीला खूप विविधता आहे",
+            "कारण भूमी खूप मोठी आहे"
+          ],
+          "solution": "भूमीचा पृष्ठभाग हा विस्तारित करण्यायोग्य पृष्ठ नाही, अर्थात त्याला विकृती न करता समतल करता येत नाही. हे कारण असे आहे की विस्तारित करण्यायोग्य पृष्ठ एका समतलावर बदलता येतो, परंतु भूमीचा वक्र पृष्ठ असे करता येत नाही. इतर विकल्प चुकीचे आहेत कारण भूमी गोल आहे आणि तिच्या आकारामुळे किंवा विविधतेमुळे तिचे नकाशावर प्रतिनिधित्व करता येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi technical terms used (e.g., 'विस्तारित करण्यायोग्य पृष्ठ' for 'developable surface').",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the shape of the Earth",
+        null,
+        "Fails to grasp the concept of developable surfaces",
+        "Confuses size and detail with accuracy"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the Earth's surface is not a developable surface, making it impossible to represent without distortion. The other options reflect common misconceptions about the Earth's shape, detail, and size.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:36:57.932Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the Mercator’s Projection not suitable for showing the true size of landmasses near the poles?",
+      "choices": [
+        "Because the scale is exaggerated at the poles",
+        "Because the projection is not orthomorphic",
+        "Because the meridians are not straight",
+        "Because the parallels are not parallel"
+      ],
+      "answerIndex": 0,
+      "solution": "The Mercator’s Projection is not suitable for showing the true size of landmasses near the poles because the scale is exaggerated at these locations. As the projection stretches areas closer to the poles, landmasses appear much larger than they actually are. The other options are incorrect because the projection is designed to be orthomorphic, meaning it preserves angles, and both meridians and parallels are straight lines in this projection.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मर्केटर के अक्षांश-अक्षांश नक्शा ध्रुवों के पास स्थित भू-भागों के वास्तविक आकार को दिखाने के लिए उपयुक्त क्यों नहीं है?",
+          "choices": [
+            "क्योंकि ध्रुवों पर पैमाना अत्यधिक बढ़ा दिया गया है",
+            "क्योंकि प्रक्षेप अनुविमर्शी नहीं है",
+            "क्योंकि मेरिडियन सीधे नहीं हैं",
+            "क्योंकि समांतर समांतर नहीं हैं"
+          ],
+          "solution": "मर्केटर के अक्षांश-अक्षांश नक्शा ध्रुवों के पास स्थित भू-भागों के वास्तविक आकार को दिखाने के लिए उपयुक्त नहीं है क्योंकि इन स्थानों पर पैमाना अत्यधिक बढ़ा दिया जाता है। इस प्रक्षेप में ध्रुवों के निकट क्षेत्रों को फैला दिया जाता है, जिसके कारण भू-भाग वास्तविक आकार की तुलना में बहुत बड़े दिखाई देते हैं। अन्य विकल्प गलत हैं क्योंकि इस प्रक्षेप को अनुविमर्शी बनाया गया है, जिसका अर्थ है कि यह कोणों को बरकरार रखता है, और इस प्रक्षेप में दोनों मेरिडियन और समांतर सीधी रेखाएं होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are in line with standard Hindi geography textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मर्केटरच्या आयोजनामुळे ध्रुवांजवली भूभागांचे खरे आकार दाखवणे अयोग्य का आहे?",
+          "choices": [
+            "कारण ध्रुवांवर अंकन अतिशय वाढलेले आहे",
+            "कारण आयोजन ओर्थोमॉर्फिक नाही",
+            "कारण अक्षांश थरांचे रेषा नाहीत",
+            "कारण दिगंत रेषा समांतर नाहीत"
+          ],
+          "solution": "मर्केटरच्या आयोजनामुळे ध्रुवांजवली भूभागांचे खरे आकार दाखवणे अयोग्य आहे कारण ध्रुवांवर अंकन अतिशय वाढलेले आहे. आयोजनामुळे ध्रुवांजवली भूभागांचे आकार वाढलेले दिसतात. इतर विकल्प चूक आहेत कारण आयोजनामुळे खुणा ठेवल्या जातात आणि दिगंत आणि अक्षांश रेषा या आयोजनामुळे सीध्या रेषा असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately conveys the meaning of the English question and options. Technical terms like 'Mercator's Projection' and 'orthomorphic' are appropriately translated. The correct answer (option 1) is in the same position as in the English version. All distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students may confuse orthomorphic (conformal) with equal-area, thinking it affects size accuracy",
+        "students confuse the properties of cylindrical projections with conical or other types",
+        "Pupils may confuse the properties of different map projections and think that the Mercator projection has non-parallel parallels, not realizing that they are actually parallel but spaced further apart near the poles."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the Mercator projection exaggerates scale at the poles, making landmasses appear larger than they are. The other options are incorrect, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy304.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Map Projections"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:36:57.932Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

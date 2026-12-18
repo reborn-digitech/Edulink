@@ -1214,6 +1214,704 @@
       "generatedAt": "2026-11-02T09:35:51.659Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "To divide a quantity x in the ratio a : b : c, what is the first step?",
+      "choices": [
+        "Add the terms a, b, c",
+        "Multiply x by a",
+        "Divide x by a",
+        "Subtract a from b"
+      ],
+      "answerIndex": 0,
+      "solution": "The first step in dividing a quantity x in the ratio a : b : c is to add the terms a, b, and c. This sum is used to determine how many parts the quantity is divided into.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक राशि x को a : b : c के अनुपात में विभाजित करने के लिए पहला कदम क्या है?",
+          "choices": [
+            "a, b, c के पदों को जोड़ें",
+            "x को a से गुणा करें",
+            "x को a से भाग दें",
+            "b में से a को घटाएं"
+          ],
+          "solution": "एक राशि x को a : b : c के अनुपात में विभाजित करने के पहले कदम a, b और c के पदों को जोड़ना होता है। इस योग का उपयोग राशि के कितने भागों में विभाजित किया जाना है, यह निर्धारित करने के लिए किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका राशी x ला a : b : c च्या गुणोत्तरात विभागण्यासाठी पहिला टप्पा काय आहे?",
+          "choices": [
+            "a, b, c चे बेरीज करा",
+            "x ला a ने गुणा",
+            "x ला a ने भागा",
+            "b मधून a वजा करा"
+          ],
+          "solution": "एका राशी x ला a : b : c च्या गुणोत्तरात विभागण्याचा पहिला टप्पा हा आहे की a, b आणि c ची बेरीज करा. ही बेरीज राशीला किती भागांमध्ये विभागली जाईल याचे निर्धारण करण्यासाठी वापरली जाते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the process of division with multiplication.",
+        "Thinks only one part of the ratio is needed.",
+        "Thinks subtraction is involved in the process."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct first step in dividing a quantity in a given ratio is to add the parts of the ratio to find the total number of parts. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.4 Dividing a Whole in a Given Ratio"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.4 Dividing a Whole in a Given Ratio"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.5 A Slice of the Pie"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.5 A Slice of the Pie"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:35:41.891Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If x is divided into many parts in the ratio p : q : r : s, then the quantity of the first part is",
+      "choices": [
+        "x × (p/(p+q+r+s))",
+        "x × (q/(p+q+r+s))",
+        "x × (r/(p+q+r+s))",
+        "x × (s/(p+q+r+s))"
+      ],
+      "answerIndex": 0,
+      "solution": "When a quantity x is divided into parts in the ratio p : q : r : s, the first part is x multiplied by p divided by the sum of all the parts in the ratio. The other options are incorrect because they represent the second, third, and fourth parts respectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि x को अनेक भागों में अनुपात p : q : r : s में विभाजित किया जाता है, तो पहले भाग की मात्रा है",
+          "choices": [
+            "x × (p/(p+q+r+s))",
+            "x × (q/(p+q+r+s))",
+            "x × (r/(p+q+r+s))",
+            "x × (s/(p+q+r+s))"
+          ],
+          "solution": "जब किसी राशि x को अनुपात p : q : r : s में भागों में विभाजित किया जाता है, तो पहला भाग x के p के अंश द्वारा गुणा करके प्राप्त किया जाता है जो कि अनुपात के सभी भागों के योग से विभाजित होता है। अन्य विकल्प गलत हैं क्योंकि वे क्रमशः दूसरे, तीसरे और चौथे भाग के अनुपात का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर x अनेक भागांमध्ये गुणोत्तर p : q : r : s नुसार विभागले जाते, तर पहिल्या भागाची मात्रा असते",
+          "choices": [
+            "x × (p/(p+q+r+s))",
+            "x × (q/(p+q+r+s))",
+            "x × (r/(p+q+r+s))",
+            "x × (s/(p+q+r+s))"
+          ],
+          "solution": "जेव्हा एक राशी x गुणोत्तर p : q : r : s नुसार भागली जाते, तेव्हा पहिला भाग x ला p ने भागून गुणाकार केला जातो. उरलेले विकल्प चूकीचे असतात कारण ते क्रमाने दुसरा, तृतीय आणि चौथा भाग दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Represents the second part of the ratio.",
+        "Represents the third part of the ratio.",
+        "Represents the fourth part of the ratio."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the first part of a quantity divided in the ratio p:q:r:s is x × (p/(p+q+r+s)). The other options correspond to the second, third, and fourth parts, which are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:35:41.891Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 6 hours are needed to fill 2 tanks of the same size with a pump, how long will it take to fill 5 such tanks with the same pump?",
+      "choices": [
+        "12 hours",
+        "10 hours",
+        "15 hours",
+        "18 hours"
+      ],
+      "answerIndex": 2,
+      "solution": "Filling 2 tanks takes 6 hours, so filling 1 tank takes 3 hours. Therefore, filling 5 tanks takes 3 × 5 = 15 hours. The other options are incorrect because they do not follow the correct proportional relationship between the number of tanks and time.",
+      "checkExpr": "6/2*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पंप से समान आकार के 2 टैंक भरने में 6 घंटे की आवश्यकता होती है, तो उसी पंप से 5 ऐसे टैंक भरने में कितना समय लगेगा?",
+          "choices": [
+            "12 घंटे",
+            "10 घंटे",
+            "15 घंटे",
+            "18 घंटे"
+          ],
+          "solution": "2 टैंक भरने में 6 घंटे लगते हैं, अतः 1 टैंक भरने में 3 घंटे लगते हैं। अतः 5 टैंक भरने में 3 × 5 = 15 घंटे लगेंगे। अन्य विकल्प गलत हैं क्योंकि वे टैंकों की संख्या और समय के सही आनुपातिक संबंध का अनुसरण नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms. The correct answer remains in the same position (option 3) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 2 एकसारख्या आकाराच्या टॅंक भरण्यासाठी 6 तास लागतात तर त्याच पंपाने 5 अशा टॅंक भरण्यास किती वेळ लागेल?",
+          "choices": [
+            "12 तास",
+            "10 तास",
+            "15 तास",
+            "18 तास"
+          ],
+          "solution": "2 टॅंक भरण्यास 6 तास लागतात, म्हणून 1 टॅंक भरण्यास 3 तास लागतात. म्हणून 5 टॅंक भरण्यास 3 × 5 = 15 तास लागतात. इतर विकल्प अयोग्य आहेत कारण टॅंकच्या संख्या आणि वेळेच्या योग्य प्रमाणात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes 2 tanks take 6 hours and 5 tanks take 6 × 2 = 12 hours.",
+        "Assumes 2 tanks take 6 hours and 5 tanks take 6 × 1.5 = 10 hours.",
+        null,
+        "Assumes 2 tanks take 6 hours and 5 tanks take 6 × 3 = 18 hours."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the rate of filling (3 hours per tank) and multiplies by 5 tanks to get 15 hours. The distractors reflect common proportional reasoning errors.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:35:41.891Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a map, the scale is given as 1 : 60,00,000. If the distance between two cities on the map is 4 cm, what is the actual distance between them in kilometres?",
+      "choices": [
+        "60 km",
+        "120 km",
+        "240 km",
+        "360 km"
+      ],
+      "answerIndex": 2,
+      "solution": "The scale 1 : 60,00,000 means 1 cm on the map equals 60,00,000 cm in real life. Converting 60,00,000 cm to km: 60,00,000 ÷ 100,000 = 60 km. So, 4 cm on the map equals 4 × 60 = 240 km. The option '60 km' is incorrect because it represents the distance for 1 cm. The option '120 km' is incorrect because it represents the distance for 2 cm. The option '360 km' is incorrect because it represents the distance for 6 cm.",
+      "checkExpr": "4*60",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक मानचित्र में, पैमाना 1 : 60,00,000 दिया गया है। यदि मानचित्र पर दो शहरों के बीच की दूरी 4 सेमी है, तो उनके बीच वास्तविक दूरी किलोमीटर में क्या है?",
+          "choices": [
+            "60 किमी",
+            "120 किमी",
+            "240 किमी",
+            "360 किमी"
+          ],
+          "solution": "पैमाना 1 : 60,00,000 का अर्थ है कि मानचित्र पर 1 सेमी वास्तविक जीवन में 60,00,000 सेमी के बराबर है। 60,00,000 सेमी को किमी में बदलना: 60,00,000 ÷ 100,000 = 60 किमी। इसलिए, मानचित्र पर 4 सेमी के बराबर 4 × 60 = 240 किमी है। '60 किमी' विकल्प गलत है क्योंकि यह 1 सेमी की दूरी का प्रतिनिधित्व करता है। '120 किमी' विकल्प गलत है क्योंकि यह 2 सेमी की दूरी का प्रतिनिधित्व करता है। '360 किमी' विकल्प गलत है क्योंकि यह 6 सेमी की दूरी का प्रतिनिधित्व करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology for maps and measurements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानचित्रावर विस्तार 1 : 60,00,000 दिला आहे. जर दोन शहरांमधील मानचित्रावरील अंतर 4 सेंमी असेल, तर त्यांच्यामधील खरे अंतर किलोमीटरमध्ये किती असेल?",
+          "choices": [
+            "60 किमी",
+            "120 किमी",
+            "240 किमी",
+            "360 किमी"
+          ],
+          "solution": "विस्तार 1 : 60,00,000 म्हणजे मानचित्रावरील 1 सेंमी खर्या जगात 60,00,000 सेंमी बरोबर आहे. 60,00,000 सेंमी ला किमी मध्ये बदलणे: 60,00,000 ÷ 100,000 = 60 किमी. म्हणून, मानचित्रावरील 4 सेंमी खर्या जगात 4 × 60 = 240 किमी बरोबर आहे. '60 किमी' अपयशी आहे कारण ते 1 सेंमी अंतरासाठी असते. '120 किमी' अपयशी आहे कारण ते 2 सेंमी अंतरासाठी असते. '360 किमी' अपयशी आहे कारण ते 6 सेंमी अंतरासाठी असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scale and distance.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "uses the distance for 1 cm instead of 4 cm",
+        "uses the distance for 2 cm instead of 4 cm",
+        null,
+        "uses the distance for 6 cm instead of 4 cm"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. The calculation of 4 × 60 km = 240 km is accurate, and the reasoning for the incorrect options is valid.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.1 Proportionality—A Quick Recap"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.2 Ratios in Maps"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.3 Ratios with More than 2 Terms"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.3 Ratios with More than 2 Terms"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:35:41.891Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the speed of a vehicle increases, how does the time taken to cover a fixed distance change?",
+      "choices": [
+        "Increases",
+        "Decreases",
+        "Remains the same",
+        "Cannot be determined"
+      ],
+      "answerIndex": 1,
+      "solution": "When the speed increases, the time taken to cover a fixed distance decreases, as they are inversely proportional. The other options do not reflect the inverse relationship between speed and time.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वाहन की गति बढ़ जाती है, तो एक निश्चित दूरी तय करने में लगा समय कैसे बदलता है?",
+          "choices": [
+            "बढ़ता है",
+            "घटता है",
+            "एकसमान रहता है",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "जब गति बढ़ जाती है, तो एक निश्चित दूरी तय करने में लगा समय घट जाता है, क्योंकि वे व्युत्क्रमानुपाती होते हैं। अन्य विकल्प गति और समय के व्युत्क्रमानुपाती संबंध को प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर वाहनाचा वेग वाढतो, तर निश्चित अंतर ओलांडण्यास लागणारा वेळ कसा बदलतो?",
+          "choices": [
+            "वाढतो",
+            "कमी होतो",
+            "समान रहातो",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "जेव्हा वेग वाढतो, तेव्हा निश्चित अंतर ओलांडण्यास लागणारा वेळ कमी होतो, कारण ते व्यस्त अनुपातात असतात. इतर विकल्प वेग आणि वेळच्या व्यस्त अनुपाताचे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses inverse proportion with direct proportion",
+        null,
+        "does not consider the relationship between speed and time",
+        "fails to recognize the inverse relationship"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the correct answer is 1. The reasoning provided by the author is accurate, and the misconceptions listed for the wrong options are plausible for students who have not fully grasped the inverse relationship between speed and time.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:35:41.891Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 20 workers take 4 days to complete a task, how many days will 10 workers take to complete the same task?",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answerIndex": 3,
+      "solution": "Since the number of workers and the number of days are inversely proportional, halving the number of workers doubles the time required. 20 workers take 4 days, so 10 workers will take 8 days. The other options do not correctly apply the inverse proportion relationship between workers and days.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 20 श्रमिक किसी कार्य को पूरा करने में 4 दिन लेते हैं, तो 10 श्रमिक उसी कार्य को पूरा करने में कितने दिन लेंगे?",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "solution": "क्योंकि श्रमिकों की संख्या और दिनों की संख्या व्युत्क्रम आनुपातिक होती है, श्रमिकों की संख्या को आधा करने से समय की आवश्यकता दोगुनी हो जाती है। 20 श्रमिक 4 दिन लेते हैं, अतः 10 श्रमिक 8 दिन लेंगे। अन्य विकल्प कार्य और दिनों के बीच व्युत्क्रम आनुपातिक संबंध को सही तरीके से लागू नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "20 कामगारांना एक काम पूर्ण करण्यास 4 दिवस लागतात, तर 10 कामगारांना ते एकाच काम पूर्ण करण्यास किती दिवस लागतील?",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "solution": "कामगारांची संख्या आणि दिवसांची संख्या व्यस्त प्रमाणात असते, म्हणून कामगारांची संख्या अर्धी केल्यास लागणारा वेळ दुप्पट होतो. 20 कामगारांना 4 दिवस लागतात, म्हणून 10 कामगारांना 8 दिवस लागतील. इतर विकल्प कामगार आणि दिवसांच्या व्यस्त प्रमाणातील संबंधाच्या चुकीच्या अनुप्रयोगामुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses inverse proportion with direct proportion",
+        "Fails to apply the inverse relationship between workers and time",
+        "Believes that reducing workers by half only reduces the time by half, not realizing the inverse relationship between workers and time.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the inverse proportionality between workers and days, and the reasoning is sound. The correct answer is 8 days, and the author's explanation aligns with the mathematical principle.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.6 Inverse Proportions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:35:41.891Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a map with a scale of 1 : 50,00,000, a distance of 4 cm on the map represents how many kilometres in actual distance?",
+      "choices": [
+        "200 km",
+        "250 km",
+        "300 km",
+        "40 km"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct option is 200 km. The scale 1 : 50,00,000 means 1 cm on the map is 50,00,000 cm in actual distance. Converting 50,00,000 cm to km: 50,00,000 ÷ 100,000 = 50 km. So, 4 cm × 50 km = 200 km. The other options do not correctly convert the scale or multiply it by 4.",
+      "checkExpr": "4*50",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक मानचित्र में 1 : 50,00,000 के पैमाने पर, मानचित्र पर 4 सेमी की दूरी वास्तविक दूरी में कितने किमी के बराबर होती है?",
+          "choices": [
+            "200 किमी",
+            "250 किमी",
+            "300 किमी",
+            "40 किमी"
+          ],
+          "solution": "सही विकल्प 200 किमी है। पैमाना 1 : 50,00,000 का अर्थ है कि मानचित्र पर 1 सेमी वास्तविक दूरी में 50,00,000 सेमी होता है। 50,00,000 सेमी को किमी में बदलना: 50,00,000 ÷ 100,000 = 50 किमी। इसलिए, 4 सेमी × 50 किमी = 200 किमी। अन्य विकल्प गलत तरीके से पैमाने का रूपांतरण करते हैं या इसे 4 से गुणा नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for maps and scales.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1 : 50,00,000 च्या पानाच्या अंकनामध्ये, पानावर 4 सेंमी अंतराने खरोखर किती किलोमीटर अंतर दर्शविले जाते?",
+          "choices": [
+            "200 किमी",
+            "250 किमी",
+            "300 किमी",
+            "40 किमी"
+          ],
+          "solution": "योग्य पर्याय 200 किमी आहे. अंकन 1 : 50,00,000 म्हणजे पानावर 1 सेंमी 50,00,000 सेंमी खरोखर अंतर दर्शवितो. 50,00,000 सेंमी चे किमी मध्ये रूपांतर करा: 50,00,000 ÷ 100,000 = 50 किमी. म्हणून, 4 सेंमी × 50 किमी = 200 किमी. इतर पर्याय अंकन च्या चुकीच्या रूपांतर किंवा 4 ने गुणाकार करण्याच्या चुकीमुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for scale and units.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the conversion from centimeters to kilometers by multiplying 4 cm by 50,000 instead of 500,000 and then dividing by 100,000",
+        "Confuses the scale factor by multiplying 4 cm by 50,000 instead of converting cm to km after scaling",
+        "Confuses centimeters with kilometers, thinking 1 cm = 100 km instead of 50,000 cm = 1 km"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The scale 1:50,00,000 means 1 cm = 50,00,000 cm, which is 50 km. Multiplying by 4 cm gives 200 km. All distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.1 Proportionality—A Quick Recap"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.2 Ratios in Maps"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.3 Ratios with More than 2 Terms"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp203.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Proportional Reasoning–2",
+            "3.3 Ratios with More than 2 Terms"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:35:41.891Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

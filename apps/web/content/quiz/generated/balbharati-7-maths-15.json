@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T23:43:32.258Z",
+  "generatedAt": "2026-11-07T10:31:32.890Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1062,6 +1062,214 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T12:30:10.828Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following statements about average is correct?",
+      "choices": [
+        "It is always a whole number",
+        "It can be a fractional number",
+        "It is the most frequent value",
+        "It is the middle value of a data set"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct statement is that average can be a fractional number because it is calculated by summing all values and dividing by the number of values, which can result in a non-integer. It is not always a whole number, as averages can include decimals. The most frequent value is called the mode, and the middle value is called the median.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन औसत के बारे में सही है?",
+          "choices": [
+            "यह हमेशा एक पूर्ण संख्या होती है",
+            "यह एक भिन्नात्मक संख्या हो सकती है",
+            "यह आंकड़ों का सबसे अधिक बार आने वाला मान होता है",
+            "यह आंकड़ों के सेट का मध्य मान होता है"
+          ],
+          "solution": "सही कथन यह है कि औसत एक भिन्नात्मक संख्या हो सकती है क्योंकि इसे सभी मानों के योग को मानों की संख्या से विभाजित करके गणना की जाती है, जो एक अपरिमेय संख्या हो सकती है। यह हमेशा एक पूर्ण संख्या नहीं होती है, क्योंकि औसत में दशमलव भी शामिल हो सकते हैं। सबसे अधिक बार आने वाला मान मोड कहलाता है और मध्य मान मीडियन कहलाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान औसत बद्दल बरोबर आहे?",
+          "choices": [
+            "तो नेहमी एक पूर्ण संख्या असते",
+            "तो एक अपूर्णांक संख्या असू शकते",
+            "तो एका डेटा सेटमधील सर्वाधिक वारंवार व्हॅल्यू असते",
+            "तो एका डेटा सेटमधील मध्य व्हॅल्यू असते"
+          ],
+          "solution": "बरोबर विधान म्हणजे औसत अपूर्णांक संख्या असू शकते, कारण तो सर्व मूल्यांच्या बेरजेचे संख्यांच्या संख्येने भाग देऊन गणला जातो, जे अपूर्णांक असू शकते. तो नेहमी पूर्ण संख्या असत नाही, कारण औसतामध्ये दशांश असू शकतात. सर्वाधिक वारंवार व्हॅल्यू म्हणजे मोड आहे आणि मध्य व्हॅल्यू म्हणजे मीडियन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes average is always a whole number",
+        null,
+        "Confuses average with mode",
+        "Confuses average with median"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the average (mean) can indeed be a fractional number. The other options incorrectly associate average with mode and median, which are different measures of central tendency.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 69,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "15. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 70,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "15. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 71,
+          "pageStart": 107,
+          "pageEnd": 109,
+          "headingPath": [
+            "15. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 72,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "15. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:31:32.890Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the average of 5 numbers is 10, what is the sum of the numbers?",
+      "choices": [
+        "10",
+        "20",
+        "40",
+        "50"
+      ],
+      "answerIndex": 3,
+      "solution": "The sum of the numbers is 50. The average is calculated by dividing the sum of the numbers by the count of numbers. So, if the average of 5 numbers is 10, the sum of the numbers is 5 × 10 = 50. The other options are incorrect because they do not match the calculated sum. 10 is the average, not the sum, 20 is less than the actual sum, and 40 is not the correct value.",
+      "checkExpr": "5*10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 5 संख्याओं का औसत 10 है, तो संख्याओं का योग क्या है?",
+          "choices": [
+            "10",
+            "20",
+            "40",
+            "50"
+          ],
+          "solution": "संख्याओं का योग 50 है। औसत संख्याओं के योग को संख्याओं की संख्या से विभाजित करके निकाला जाता है। इसलिए, यदि 5 संख्याओं का औसत 10 है, तो संख्याओं का योग 5 × 10 = 50 होता है। अन्य विकल्प गलत हैं क्योंकि वे गणना के योग के बराबर नहीं हैं। 10 औसत है, न कि योग, 20 वास्तविक योग से कम है, और 40 सही मान नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 संख्यांचा वर्गीकरण 10 असल्यास, संख्यांची बेरीज किती असेल?",
+          "choices": [
+            "10",
+            "20",
+            "40",
+            "50"
+          ],
+          "solution": "संख्यांची बेरीज 50 आहे. वर्गीकरण ही संख्यांची बेरीज आणि संख्यांच्या संख्येने भागल्याने मिळते. म्हणून, जर 5 संख्यांचे वर्गीकरण 10 असेल तर संख्यांची बेरीज 5 × 10 = 50 असेल. इतर विकल्प चुकीचे आहेत कारण ते गणिताने मिळालेल्या बेरीजशी जुळत नाहीत. 10 हे वर्गीकरण आहे, बेरीज नाही, 20 ही बेरीजपेक्षा कमी आहे आणि 40 हा चुकीचा मूल्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses average with sum",
+        "Adds the numbers incorrectly",
+        "Fails to multiply the average by the number of values",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 50, as the sum of the numbers is the average (10) multiplied by the number of values (5). The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 69,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "15. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 70,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "15. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 71,
+          "pageStart": 107,
+          "pageEnd": 109,
+          "headingPath": [
+            "15. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 72,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "15. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:31:32.890Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

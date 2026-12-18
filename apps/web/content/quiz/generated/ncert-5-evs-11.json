@@ -843,6 +843,558 @@
       "generatedAt": "2026-10-23T01:43:51.512Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What did Sunita Williams do in space?",
+      "choices": [
+        "She taught a class on Earth",
+        "She played with a globe",
+        "She lived in a spaceship for six months",
+        "She built a spaceship"
+      ],
+      "answerIndex": 2,
+      "solution": "Sunita Williams lived in a spaceship for six months, which is a well-documented fact about her time in space. Teaching a class on Earth is unrelated to her space mission, playing with a globe is not a verified activity during her time in space, and building a spaceship is not something she is known for doing.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सुनीता विलियम्स ने अंतरिक्ष में क्या किया?",
+          "choices": [
+            "उन्होंने पृथ्वी पर एक कक्षा पढ़ाई",
+            "उन्होंने एक गोलाकार गोला खेला",
+            "उन्होंने छह महीने तक एक अंतरिक्ष यान में रहा",
+            "उन्होंने एक अंतरिक्ष यान बनाया"
+          ],
+          "solution": "सुनीता विलियम्स छह महीने तक एक अंतरिक्ष यान में रही, जो उनके अंतरिक्ष यात्रा के बारे में एक अच्छी तरह से दस्तावेज़ीकृत तथ्य है। पृथ्वी पर एक कक्षा पढ़ाना उनके अंतरिक्ष मिशन से संबंधित नहीं है, गोलाकार गोला खेलना उनके अंतरिक्ष में समय के दौरान एक वेरिफाइड गतिविधि नहीं है, और अंतरिक्ष यान बनाना वह चीज़ नहीं है जिसके लिए वे जाने जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option (2). The distractors are still incorrect in Hindi, and technical terms like 'अंतरिक्ष यान' (spacecraft) are appropriately used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सुनीता विलियम्सने अंतरिक्षात काय केले?",
+          "choices": [
+            "तिने एका वर्गाचे शिक्षण दिले",
+            "तिने एका गोलाकार गोलाचा खेळ केला",
+            "तिने छह महिने एका अंतरिक्ष जहाजात राहिले",
+            "तिने एका अंतरिक्ष जहाजाचे बांधकाम केले"
+          ],
+          "solution": "सुनीता विलियम्सने छह महिने एका अंतरिक्ष जहाजात राहिले, हे तिच्या अंतरिक्षातील कालावधीबद्दल चांगल्या प्रकारे दस्तऐवजीकृत आहे. एका वर्गाचे शिक्षण देणे हे तिच्या अंतरिक्ष मिशनशी संबंधित नाही, गोलाकार गोलाचा खेळ करणे हे तिच्या अंतरिक्षातील कालावधीदरम्यान खात्री केलेले विधी नाही आणि एका अंतरिक्ष जहाजाचे बांधकाम करणे हे तिच्याबद्दल ओळखलेले नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for space-related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "The pupil might confuse Sunita's experience with teaching",
+        "The pupil might think the globe was part of her activity",
+        null,
+        "The pupil might think she built the spaceship"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the passage explicitly states Sunita Williams lived in a spaceship for six months. The other options are either not mentioned or misattributed, and the author's reasons for the wrong options align with plausible student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:21:56.049Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to water in space?",
+      "choices": [
+        "It stays in one place",
+        "It floats around as blobs",
+        "It evaporates quickly",
+        "It becomes solid"
+      ],
+      "answerIndex": 1,
+      "solution": "In space, water does not stay in one place due to the lack of gravity, so it floats around as blobs. On Earth, gravity keeps water in place, making the first option incorrect. Water does not evaporate quickly in space because there is no atmosphere to facilitate evaporation, and it does not become solid unless exposed to extremely cold temperatures, which is not the case in most space environments.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंतरिक्ष में पानी क्या होता है?",
+          "choices": [
+            "यह एक ही स्थान पर रहता है",
+            "यह बूंदों के रूप में घूमता रहता है",
+            "यह तेजी से वाष्पित हो जाता है",
+            "यह ठोस बन जाता है"
+          ],
+          "solution": "अंतरिक्ष में गुरुत्वाकर्षण के अभाव में पानी एक ही स्थान पर नहीं रहता, इसलिए यह बूंदों के रूप में घूमता रहता है। पृथ्वी पर गुरुत्वाकर्षण पानी को एक स्थान पर रखता है, जिसके कारण पहला विकल्प गलत है। अंतरिक्ष में पानी तेजी से वाष्पित नहीं होता क्योंकि वाष्पीकरण के लिए वातावरण की आवश्यकता होती है, और यह ठोस नहीं होता जब तक कि अत्यधिक ठंडे तापमान के संपर्क में नहीं आता, जो अंतरिक्ष के अधिकांश वातावरण में नहीं होता।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium education, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जेव्हा पाणी अंतरिक्षात असते तेव्हा काय होते?",
+          "choices": [
+            "ते एका जागी राहते",
+            "ते ब्लॉब्स म्हणून फिरते",
+            "ते जलद वाफ बनते",
+            "ते घन होते"
+          ],
+          "solution": "अंतरिक्षात पाणी एका जागी राहत नाही कारण गुरुत्वाकर्षण नाही, म्हणून ते ब्लॉब्स म्हणून फिरते. धरतीवर गुरुत्वाकर्षण पाण्याला जागी ठेवते, ज्यामुळे पहिला विकल्प चुकीचा आहे. अंतरिक्षात पाणी जलद वाफ बनत नाही कारण वातावरण नाही जे वाफ बनवण्यास मदत करते, आणि ते घन होते जेव्हा त्याला खूप थंड तापमानास सामायिक केले जाते, जे अंतरिक्षातील बहुतेक वातावरणात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "The pupil might think water behaves the same in space as on Earth",
+        null,
+        "The pupil might think it evaporates due to lack of air",
+        "The pupil might think it freezes due to cold temperatures"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage supports that water floats around as blobs in space. The author's reasoning for the distractors aligns with common misconceptions about how water behaves in space.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:21:56.049Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the moon rises at 7 pm today, what will happen to its rising time tomorrow?",
+      "choices": [
+        "It will rise at the same time",
+        "It will rise earlier",
+        "It will rise later",
+        "It will not rise at all"
+      ],
+      "answerIndex": 2,
+      "solution": "The moon's orbit around Earth takes longer than a day, so it rises about 50 minutes later each day. Therefore, if it rises at 7 pm today, it will rise later tomorrow. Choosing the same time ignores the moon's orbital motion. Thinking it rises earlier or not at all misunderstands how the moon's position relative to Earth changes daily.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आज चंद्रमा 7 बजे उदय होता है, तो कल इसके उदय का समय क्या होगा?",
+          "choices": [
+            "यह समान समय पर उदय होगा",
+            "यह पहले उदय होगा",
+            "यह बाद में उदय होगा",
+            "यह कभी उदय नहीं होगा"
+          ],
+          "solution": "चंद्रमा पृथ्वी के चारों ओर घूमने में एक दिन से अधिक समय लेता है, इसलिए प्रतिदिन लगभग 50 मिनट बाद उदय होता है। इसलिए, यदि आज यह 7 बजे उदय होता है, तो कल यह बाद में उदय होगा। समान समय चुनना चंद्रमा के कक्षीय गति को अनदेखा करता है। पहले उदय होने या कभी उदय न होने के विचार में पृथ्वी के सापेक्ष चंद्रमा की स्थिति में दैनिक परिवर्तन को गलत समझा जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आज चंद्र 7 वाजता उदय होत असेल, तर उदयाचा वेळ काय होईल काल?",
+          "choices": [
+            "तो त्याच वेळी उदय होईल",
+            "तो जास्त लवकर उदय होईल",
+            "तो जास्त उशीरा उदय होईल",
+            "तो उदय होणार नाही"
+          ],
+          "solution": "चंद्रच्या पृथ्वी भ्रमणाचा कालावधी एक दिवसापेक्षा जास्त असतो, त्यामुळे तो दररोज लगोलग 50 मिनिटे उशीरा उदय होतो. त्यामुळे आज 7 वाजता उदय होत असेल तर काल उशीरा उदय होईल. त्याच वेळी उदय होण्याचा निर्णय घेणे चंद्रच्या भ्रमणाच्या गतीला टाळतो. जास्त लवकर उदय होईल किंवा उदय होणार नाही असा विचार करणे चंद्रच्या स्थानाच्या दृष्टीने पृथ्वीवरील बदलांच्या अस्पष्टतेमुळे होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks the moon rises at the same time",
+        "thinks the moon rises earlier",
+        null,
+        "thinks the moon does not rise"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the moon's rising time shifts later each day due to its orbital motion. The author's reasoning aligns with this, and the misconceptions listed for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:21:56.049Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If there was a slide in Sunita’s spacecraft, would children slide up or down? Why?",
+      "choices": [
+        "They would slide up because there is no gravity",
+        "They would slide down because there is gravity",
+        "They would not slide because there is no air",
+        "They would slide in both directions"
+      ],
+      "answerIndex": 0,
+      "solution": "In space, there is microgravity, which means there is no direction like up or down as we know it on Earth. The correct answer is 'They would slide up because there is no gravity'. The other options are incorrect because they assume gravity exists in the same way as on Earth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर सुनीता के अंतरिक्ष यान में एक स्लाइड होती, तो बच्चे ऊपर या नीचे फिसलते? क्यों?",
+          "choices": [
+            "वे ऊपर फिसलते क्योंकि गुरुत्वाकर्षण नहीं होता",
+            "वे नीचे फिसलते क्योंकि गुरुत्वाकर्षण होता है",
+            "वे फिसल नहीं सकते क्योंकि हवा नहीं होती",
+            "वे दोनों दिशाओं में फिसलते"
+          ],
+          "solution": "अंतरिक्ष में सूक्ष्म गुरुत्वाकर्षण होता है, जिसका अर्थ है कि हमारे द्वारा पृथ्वी पर जाने वाले ऊपर या नीचे के अर्थ नहीं होते। सही उत्तर 'वे ऊपर फिसलते क्योंकि गुरुत्वाकर्षण नहीं होता' है। अन्य विकल्प गलत हैं क्योंकि वे पृथ्वी के समान गुरुत्वाकर्षण के अस्तित्व की कल्पना करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सुनीताच्या अंतरिक्ष यानात एक स्लाईड होता, तर बालके वर आणि खाली कशाकडे स्लाईड करतील? कारण काय?",
+          "choices": [
+            "ते वर घसरतील कारण गुरुत्वाकर्षण नाही",
+            "ते खाली घसरतील कारण गुरुत्वाकर्षण आहे",
+            "ते घसरणार नाहीत कारण वायू नाही",
+            "ते दोन्ही दिशांनी घसरतील"
+          ],
+          "solution": "अंतरिक्षात अत्यल्प गुरुत्वाकर्षण असते, ज्यामुळे आपल्याला जमीनीवर असलेल्या वर आणि खालीच्या दिशेचा अर्थ नसतो. योग्य उत्तर 'ते वर घसरतील कारण गुरुत्वाकर्षण नाही' आहे. इतर विकल्प चुकीचे आहेत कारण ते अंतरिक्षात गुरुत्वाकर्षण जमीनीवरील प्रमाणात असल्याचे मानतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts like 'microgravity' (अत्यल्प गुरुत्वाकर्षण) and 'gravity' (गुरुत्वाकर्षण).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "thinks children would slide down because of gravity as on Earth",
+        "thinks children would not slide because of no air, which is not the main factor",
+        "thinks children would slide in both directions, which is not accurate"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that microgravity in space eliminates the concept of up and down, making option 0 the correct answer. The reasoning for the other options reflects common misconceptions about gravity and space.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:21:56.049Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Why do we not fall off the Earth even though it is round?",
+      "choices": [
+        "Because the Earth is flat",
+        "Because of gravity",
+        "Because we are inside the Earth",
+        "Because we are on the surface"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is because of gravity. Gravity is a force that pulls objects toward the center of the Earth, keeping us grounded. The option that the Earth is flat is incorrect because the Earth is actually an oblate spheroid. The idea that we are inside the Earth is false, as we live on its surface. The statement that we are on the surface is true but does not explain the force that keeps us from falling off.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हम इसलिए पृथ्वी से नहीं गिरते क्योंकि यह गोल है?",
+          "choices": [
+            "क्योंकि पृथ्वी चपटी है",
+            "क्योंकि गुरुत्वाकर्षण है",
+            "क्योंकि हम पृथ्वी के अंदर हैं",
+            "क्योंकि हम पृथ्वी की सतह पर हैं"
+          ],
+          "solution": "सही उत्तर गुरुत्वाकर्षण है। गुरुत्वाकर्षण एक बल है जो वस्तुओं को पृथ्वी के केंद्र की ओर खींचता है, हमें जमीन पर रखता है। पृथ्वी चपटी है के विकल्प गलत है क्योंकि पृथ्वी वास्तव में एक अंडाकार गोला है। हम पृथ्वी के अंदर हैं की अवधारणा झूठी है, हम इसकी सतह पर रहते हैं। यह कथन कि हम सतह पर हैं सही है लेकिन इससे यह समझ में नहीं आता कि हम गिरने से क्यों नहीं रहते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमी गोल असल्याने आम्ही भूमीवरून का पडत नाही?",
+          "choices": [
+            "कारण भूमी तलावर आहे",
+            "कारण गुरुत्वाकर्षणामुळे",
+            "कारण आम्ही भूमीच्या आत आहोत",
+            "कारण आम्ही भूमीच्या सतहीवर आहोत"
+          ],
+          "solution": "योग्य उत्तर गुरुत्वाकर्षणामुळे आहे. गुरुत्वाकर्षण हा बल वस्तूंना भूमीच्या केंद्राकडे खेचतो, ज्यामुळे आम्ही जमिनीवर राहतो. भूमी तलावर आहे असा विचार चुकीचा आहे कारण भूमी खरोखर अंडाकृती गोल आहे. आम्ही भूमीच्या आत आहोत असा विचार खोटा आहे, कारण आम्ही भूमीच्या सतहीवर राहतो. आम्ही भूमीच्या सतहीवर आहोत असा विचार खरा आहे परंतु आम्ही भूमीवरून पडत नाही याचे कारण स्पष्ट करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "The pupil might think the Earth is flat based on their own ideas",
+        null,
+        "The pupil might think being inside the Earth prevents falling",
+        "The pupil might think being on the surface is the reason for staying"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1 (Because of gravity), which aligns with the scientific explanation. The other options represent common misconceptions or incomplete reasoning.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:21:56.049Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Why can't we see the moon or stars during the day?",
+      "choices": [
+        "They are hidden by clouds",
+        "They are too far away",
+        "They are not visible in sunlight",
+        "They are only visible at night"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that they are not visible in sunlight because the bright sunlight overwhelms their faint light. Clouds are not the main reason as they do not consistently block the view. The distance is not the issue since objects can be far yet visible under the right conditions. The idea that they are only visible at night is incorrect because the moon can sometimes be seen during the day.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हम दिन के समय चाँद या तारे क्यों नहीं देख सकते?",
+          "choices": [
+            "वे बादलों द्वारा छिपे हुए हैं",
+            "वे बहुत दूर हैं",
+            "वे धूप में अदृश्य हैं",
+            "वे केवल रात के समय दिखाई देते हैं"
+          ],
+          "solution": "सही उत्तर यह है कि वे धूप में अदृश्य हैं क्योंकि तीव्र धूप उनकी हल्की रोशनी को छिपा देती है। बादल इसका मुख्य कारण नहीं है क्योंकि वे नियमित रूप से दृश्यता को बाधित नहीं करते। दूरी समस्या नहीं है क्योंकि उपयुक्त स्थितियों में दूर की वस्तुएँ दिखाई दे सकती हैं। यह विचार कि वे केवल रात के समय दिखाई देते हैं गलत है क्योंकि चाँद कभी-कभी दिन के समय भी दिखाई दे सकता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिवसात आम्ही चंद्र आणि तारा पाहू शकत नाही का?",
+          "choices": [
+            "ते ढगांनी लपलेले असतात",
+            "ते खूप दूर असतात",
+            "ते सूर्यप्रकाशात दिसत नाहीत",
+            "ते रात्रीच दिसतात"
+          ],
+          "solution": "बरोबर उत्तर हे आहे की ते सूर्यप्रकाशात दिसत नाहीत कारण तीव्र सूर्यप्रकाश त्यांच्या थोड्या प्रकाशाला ओव्हरकॅम करतो. ढग हे मुख्य कारण नाहीत कारण ते नेहमी दृश्य ब्लॉक करत नाहीत. अंतर हा विषय नाही कारण उचित परिस्थितीत दूर असलेल्या वस्तू दिसू शकतात. रात्रीच दिसण्याचा विचार चुकीचा आहे कारण चंद्र दिवसात अनेकदा दिसू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks they are hidden by clouds",
+        "thinks distance is the reason",
+        null,
+        "thinks they are only visible at night"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the moon and stars are not visible in sunlight. The other options represent common misconceptions about the visibility of celestial objects during the day.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap111.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Sunita in Space"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:21:56.049Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

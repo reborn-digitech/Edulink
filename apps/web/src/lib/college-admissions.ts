@@ -27,7 +27,7 @@ import { COLLEGE_MIN_AGE, collegeBirthdateProblem } from "./birthdate-rules";
 import { parseCsvRecords, toCsv } from "./csv";
 import { studentCode } from "./codes";
 import { HANDLE_DOMAIN } from "./login-name";
-import { regenerateDemands, dateToDay } from "./fees";
+import { regenerateDemands, dateToDay, DEMAND_ORDER } from "./fees";
 import { recordCounterPayment } from "./fees-payments";
 import { issueFirstSignIn } from "./first-signin";
 import { syncGradeLevel } from "./grade-level";
@@ -782,7 +782,7 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
   let receiptSerial: string | null = null;
   const fee = minted.fee;
   if (fee.admissionFeePaidAt && (fee.admissionFeePaise ?? 0) >= 100 && minted.academicYearId) {
-    const first = await db.feeDemand.findFirst({ where: { studentMembershipId: minted.membershipId, academicYearId: minted.academicYearId }, orderBy: { dueDate: "asc" }, select: { id: true } });
+    const first = await db.feeDemand.findFirst({ where: { studentMembershipId: minted.membershipId, academicYearId: minted.academicYearId }, orderBy: DEMAND_ORDER, select: { id: true } });
     const paid = await recordCounterPayment(ctx, { studentMembershipId: minted.membershipId, amountPaise: fee.admissionFeePaise!, method: (fee.admissionFeeMethod as "CASH" | "CHEQUE" | "BANK" | "UPI") ?? "BANK", reference: fee.admissionFeeRef, note: null, demandIds: first ? [first.id] : [], clientId: `college-admission-${a.id}` }).catch((error) => {
       console.error("[college-admissions] admission fee not written to the ledger", error);
       return null;
@@ -829,7 +829,7 @@ export async function cancelAdmission(ctx: ActiveContext, id: string, input: { r
       if (!posted) {
         const fee = cur.admissionFeePaise ?? 0;
         // The term admitStudent posts it against: the new seat's earliest due.
-        const term = await tx.feeDemand.findFirst({ where: { schoolId: d.schoolId, studentMembershipId: cur.admittedMembershipId, status: { not: "CANCELLED" } }, orderBy: { dueDate: "asc" }, select: { id: true, paidPaise: true, netPaise: true, linesJson: true } });
+        const term = await tx.feeDemand.findFirst({ where: { schoolId: d.schoolId, studentMembershipId: cur.admittedMembershipId, status: { not: "CANCELLED" } }, orderBy: DEMAND_ORDER, select: { id: true, paidPaise: true, netPaise: true, linesJson: true } });
         paidPaise += fee;
         if (term) {
           feeTermId = term.id;

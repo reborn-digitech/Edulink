@@ -2019,6 +2019,766 @@
       "generatedAt": "2026-10-23T04:15:34.701Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the probability of getting 3 heads when three coins are tossed?",
+      "choices": [
+        "1/6",
+        "1/8",
+        "1/3",
+        "3/8"
+      ],
+      "answerIndex": 1,
+      "solution": "When three coins are tossed, there are 2^3 = 8 possible outcomes. Only one of these outcomes is HHH (3 heads). Therefore, the probability is 1/8. The other options incorrectly count the number of favorable outcomes.",
+      "checkExpr": "1/8",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तीन सिक्कों के उछाल में 3 शीर्ष प्राप्त करने की प्रायिकता क्या है?",
+          "choices": [
+            "1/6",
+            "1/8",
+            "1/3",
+            "3/8"
+          ],
+          "solution": "जब तीन सिक्के उछाले जाते हैं तो 2^3 = 8 संभावित परिणाम होते हैं। इनमें से केवल एक परिणाम HHH (3 शीर्ष) होता है। अतः प्रायिकता 1/8 है। अन्य विकल्प अनुकूल परिणामों की संख्या को गलत ढंग से गिनते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन सिक्के फेकल्यास 3 शिरे मिळण्याची तीव्रता किती असेल?",
+          "choices": [
+            "1/6",
+            "1/8",
+            "1/3",
+            "3/8"
+          ],
+          "solution": "तीन सिक्के फेकल्यास 2^3 = 8 संभाव्य निकाल असतात. यापैकी फक्त एक निकाल HHH (3 शिरे) असतो. म्हणून, तीव्रता 1/8 असते. इतर निवडा अयोग्यरित्या फायदेशीर निकालांची संख्या गणतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Miscalculates the number of possible outcomes as 6 instead of 8",
+        null,
+        "Believes that the number of favorable outcomes (3 heads) is divided by the number of possible outcomes (3 coins), rather than the total number of possible combinations.",
+        "Adds the probability of each head instead of multiplying"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that there are 8 possible outcomes when tossing three coins, and only one of them is HHH. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 14,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T05:03:21.455Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A fair coin with 1 marked on one face and 6 on the other and a fair die are both tossed. What is the probability that the sum of numbers that turn up is 3?",
+      "choices": [
+        "1/12",
+        "1/6",
+        "1/4",
+        "1/3"
+      ],
+      "answerIndex": 0,
+      "solution": "The possible outcomes when a fair coin (with 1 and 6) and a die are tossed are (1,1), (1,2), ..., (1,6), (6,1), (6,2), ..., (6,6), making 12 total outcomes. The only combination that gives a sum of 3 is (1,2). Thus, the probability is 1/12. The option 1/6 is wrong because it assumes two combinations, but only one is valid. The option 1/4 is wrong because it overestimates the number of favorable outcomes. The option 1/3 is wrong because it assumes three favorable outcomes, which is incorrect.",
+      "checkExpr": "1/12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक न्याय्य सिक्का जिसके एक तरफ 1 अंकित है और दूसरी तरफ 6 है और एक न्याय्य पासा दोनों को फेंका जाता है। यह संभावना क्या है कि ऊपर आए अंकों का योग 3 है?",
+          "choices": [
+            "1/12",
+            "1/6",
+            "1/4",
+            "1/3"
+          ],
+          "solution": "एक न्याय्य सिक्का (जिसमें 1 और 6 है) और एक पासा फेंके जाने पर संभावित परिणाम (1,1), (1,2), ..., (1,6), (6,1), (6,2), ..., (6,6) हैं, जो कुल 12 परिणाम बनाते हैं। केवल संयोजन (1,2) ही 3 के योग के लिए उपयुक्त है। इसलिए संभावना 1/12 है। विकल्प 1/6 गलत है क्योंकि इसमें दो संयोजनों की कल्पना की गई है, लेकिन केवल एक ही वैध है। विकल्प 1/4 गलत है क्योंकि इसमें अनुकूल परिणामों की संख्या अत्यधिक आंकी गई है। विकल्प 1/3 गलत है क्योंकि इसमें तीन अनुकूल परिणामों की कल्पना की गई है, जो गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक न्याय्य छाननी ज्याच्या एका बाजूला 1 आहे आणि दुसऱ्या बाजूला 6 आहे आणि एक न्याय्य पास्ता दोन्ही फेकले जातात. फलित नंबरच्या बेरजेची अस्सर 3 असल्याची शक्यता किती आहे?",
+          "choices": [
+            "1/12",
+            "1/6",
+            "1/4",
+            "1/3"
+          ],
+          "solution": "एक न्याय्य छाननी (1 आणि 6 असलेली) आणि पास्ता फेकल्यास शक्य निकाल (1,1), (1,2), ..., (1,6), (6,1), (6,2), ..., (6,6), जे एकूण 12 आहेत. 3 ची बेरजा देणारा एकमेव संयोजन (1,2) आहे. म्हणून शक्यता 1/12 आहे. 1/6 ची तीन बेरजा असल्याचा अंदाज घेते, परंतु फक्त एकच वैध आहे. 1/4 ची तीन निर्वात निकालांची अधिक गणना करते. 1/3 ची तीन निर्वात निकाल असल्याचा अंदाज घेते, जे चुकीचे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for probability and mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes two favorable outcomes",
+        "overestimates favorable outcomes",
+        "assumes three favorable outcomes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The only valid outcome that sums to 3 is (1,2), and there are 12 total outcomes, so the probability is indeed 1/12.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 14,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T05:03:21.455Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a die roll, if event A is 'an odd number appears' and event B is 'an even number appears', what is the relationship between A and B?",
+      "choices": [
+        "They are mutually exclusive",
+        "They are exhaustive",
+        "They are neither mutually exclusive nor exhaustive",
+        "They are both mutually exclusive and exhaustive"
+      ],
+      "answerIndex": 3,
+      "solution": "Events A and B are mutually exclusive because they cannot occur at the same time. They are also exhaustive because together they cover all possible outcomes of the die roll. The correct option is 'They are both mutually exclusive and exhaustive.' The other options are incorrect because they do not fully capture the relationship between A and B. 'They are mutually exclusive' is true but incomplete, as they are also exhaustive. 'They are exhaustive' is true but again incomplete. 'They are neither mutually exclusive nor exhaustive' is false.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पासा फेंके जाने पर, यदि घटना A 'एक विषम संख्या दिखाई देती है' और घटना B 'एक सम संख्या दिखाई देती है', तो A और B के बीच संबंध क्या है?",
+          "choices": [
+            "वे परस्पर अपवर्जी हैं",
+            "वे व्यापक हैं",
+            "वे न तो परस्पर अपवर्जी हैं और न ही व्यापक हैं",
+            "वे दोनों परस्पर अपवर्जी और व्यापक हैं"
+          ],
+          "solution": "घटनाएं A और B परस्पर अपवर्जी हैं क्योंकि वे एक ही समय में घट नहीं सकतीं। वे व्यापक भी हैं क्योंकि एक साथ वे पासा फेंके जाने के सभी संभावित परिणामों को कवर करती हैं। सही विकल्प 'वे दोनों परस्पर अपवर्जी और व्यापक हैं' है। अन्य विकल्प गलत हैं क्योंकि वे A और B के बीच संबंध को पूरी तरह से नहीं दर्शाते। 'वे परस्पर अपवर्जी हैं' सही है लेकिन अपूर्ण है, क्योंकि वे व्यापक भी हैं। 'वे व्यापक हैं' सही है लेकिन फिर भी अपूर्ण है। 'वे न तो परस्पर अपवर्जी हैं और न ही व्यापक हैं' गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका छक्का फेकल्यास, जर घटना A 'अजोड संख्या दिसते' आहे आणि घटना B 'जोड संख्या दिसते' आहे, तर A आणि B दरम्यान काय संबंध आहे?",
+          "choices": [
+            "ते परस्पर अपवर्जक आहेत",
+            "ते व्यापक आहेत",
+            "ते परस्पर अपवर्जक नाहीत आणि व्यापक नाहीत",
+            "ते दोन्ही परस्पर अपवर्जक आणि व्यापक आहेत"
+          ],
+          "solution": "घटना A आणि B परस्पर अपवर्जक आहेत कारण ते एकाच वेळी घडू शकत नाहीत. ते व्यापक देखील आहेत कारण ते छक्का फेकल्याच्या सर्व शक्य परिणामांचा समावेश करतात. योग्य पर्याय 'ते दोन्ही परस्पर अपवर्जक आणि व्यापक आहेत' आहे. इतर पर्याय अयोग्य आहेत कारण ते A आणि B दरम्यानचा संबंध पूर्णपणे व्यक्त करत नाहीत. 'ते परस्पर अपवर्जक आहेत' हा पर्याय खरा आहे परंतु अपूर्ण आहे, कारण ते व्यापक देखील आहेत. 'ते व्यापक आहेत' हा पर्याय खरा आहे परंतु पुन्हा अपूर्ण आहे. 'ते परस्पर अपवर्जक नाहीत आणि व्यापक नाहीत' हा खोटा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for probability concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that the events are only mutually exclusive and not exhaustive",
+        "Incorrectly assumes that the events are only exhaustive and not mutually exclusive",
+        "Incorrectly believes that the events are neither mutually exclusive nor exhaustive",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Events A and B are both mutually exclusive (they cannot occur at the same time) and exhaustive (they cover all possible outcomes of a die roll). The author's key and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T05:03:21.455Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A die is rolled. Let A be the event 'getting a prime number' and B be the event 'getting an odd number'. Which of the following represents the set of outcomes for the event 'A but not B'?",
+      "choices": [
+        "{2}",
+        "{3}",
+        "{2, 3, 5}",
+        "{1, 3, 5}"
+      ],
+      "answerIndex": 0,
+      "solution": "The event 'A but not B' includes outcomes that are prime numbers but not odd numbers. The prime numbers on a die are {2, 3, 5}, and among these, 2 is the only even prime number. Thus, {2} is the correct answer. The other options include odd prime numbers or exclude 2, which is a prime but not odd.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पासा फेंका जाता है। मान लीजिए कि घटना A 'एक अभाज्य संख्या प्राप्त करना' है और घटना B 'एक विषम संख्या प्राप्त करना' है। निम्नलिखित में से कौन घटना 'A लेकिन B नहीं' के परिणामों के सेट का प्रतिनिधित्व करता है?",
+          "choices": [
+            "{2}",
+            "{3}",
+            "{2, 3, 5}",
+            "{1, 3, 5}"
+          ],
+          "solution": "घटना 'A लेकिन B नहीं' में वे परिणाम शामिल हैं जो अभाज्य संख्याएँ हैं लेकिन विषम संख्याएँ नहीं हैं। पासे पर अभाज्य संख्याएँ {2, 3, 5} हैं, और इनमें से केवल 2 एक सम अभाज्य संख्या है। इसलिए, {2} सही उत्तर है। अन्य विकल्प विषम अभाज्य संख्याएँ शामिल करते हैं या 2 को छोड़ देते हैं, जो एक अभाज्य संख्या है लेकिन विषम नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, uses appropriate mathematical terminology, and preserves the structure and logic of the question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका छक्का फेकल्यास, मानू जे A हा घटना 'अविभाज्य संख्या मिळणे' आहे आणि B ही घटना 'अयूग्य संख्या मिळणे' आहे. खालीलपैकी कोणते घटनेच्या निकालांचे सेट दर्शवते 'A पण नाही B'?",
+          "choices": [
+            "{2}",
+            "{3}",
+            "{2, 3, 5}",
+            "{1, 3, 5}"
+          ],
+          "solution": "घटना 'A पण नाही B' मध्ये अविभाज्य संख्या पण अयूग्य संख्या नसलेल्या निकालांचा समावेश होतो. छक्क्यावरील अविभाज्य संख्या {2, 3, 5} आहेत, आणि यापैकी 2 ही एकमेव सम अविभाज्य संख्या आहे. म्हणून, {2} हा योग्य उत्तर आहे. इतर विकल्पांमध्ये अयूग्य अविभाज्य संख्या समाविष्ट आहेत किंवा 2 वगळला आहे, जो अविभाज्य आहे पण अयूग्य नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Includes only 3, which is an odd prime number.",
+        "Includes all prime numbers, which are odd except 2.",
+        "Includes only odd numbers, which are not prime except 3."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The event 'A but not B' refers to prime numbers that are not odd, which is only {2}. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T05:03:21.455Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Two students, Mehul and Rashi, are applying for college. The probability that Mehul is selected is 0.4, and the probability that exactly one of them is selected is 0.5. What is the probability that Rashi is selected?",
+      "choices": [
+        "0.1",
+        "0.3",
+        "0.5",
+        "0.7"
+      ],
+      "answerIndex": 1,
+      "solution": "Let the probability of Rashi being selected be p. The probability that exactly one of them is selected is given by (0.4)(1 - p) + (1 - 0.4)(p) = 0.5. Solving this, we find p = 0.3. The option '0.1' assumes both are not selected, '0.5' assumes Rashi's probability is the same as the probability of exactly one being selected, and '0.7' assumes a higher probability than possible given the constraints.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो छात्र, मेहुल और राशि, कॉलेज में प्रवेश के लिए आवेदन कर रहे हैं। मेहुल के चयन की प्रायिकता 0.4 है, और उनमें से ठीक एक के चयन की प्रायिकता 0.5 है। राशि के चयन की प्रायिकता क्या है?",
+          "choices": [
+            "0.1",
+            "0.3",
+            "0.5",
+            "0.7"
+          ],
+          "solution": "मान लीजिए राशि के चयन की प्रायिकता p है। उनमें से ठीक एक के चयन की प्रायिकता (0.4)(1 - p) + (1 - 0.4)(p) = 0.5 द्वारा दी जाती है। इसका हल निकालने पर हम पाते हैं कि p = 0.3। विकल्प '0.1' में दोनों के चयन न होने की धारणा है, '0.5' में राशि की प्रायिकता ठीक एक के चयन के बराबर मान ली गई है, और '0.7' में उच्च प्रायिकता की धारणा है जो सीमाओं के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेहुल आणि राशी हे दोन विद्यार्थी कॉलेजमध्ये प्रवेशासाठी अर्ज करतात. मेहुल निवडला जाण्याची शक्यता 0.4 आहे, आणि त्यापैकी एकाची निवड होण्याची शक्यता 0.5 आहे. राशी निवडली जाण्याची शक्यता किती आहे?",
+          "choices": [
+            "0.1",
+            "0.3",
+            "0.5",
+            "0.7"
+          ],
+          "solution": "मानू राशी निवडली जाण्याची शक्यता p आहे. त्यापैकी एकाची निवड होण्याची शक्यता (0.4)(1 - p) + (1 - 0.4)(p) = 0.5 द्वारे दिली जाते. याचे उपाय करून, आपण p = 0.3 शोधू शकतो. विकल्प '0.1' म्हणतो की दोन्ही निवडले जात नाहीत, '0.5' म्हणतो की राशीची शक्यता त्यापैकी एकाची शक्यतेसारखी आहे, आणि '0.7' म्हणतो की नियमांच्या सीमेपेक्षा जास्त शक्यता आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for probability concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes both are not selected",
+        null,
+        "confuses the probability of exactly one being selected with Rashi's probability",
+        "overestimates Rashi's probability"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is mathematically sound and correctly leads to the answer 0.3. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 16,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 17,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T05:03:21.455Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A die has two faces with '1', three faces with '2', and one face with '3'. If the die is rolled once, what is the probability of getting a number that is not 3?",
+      "choices": [
+        "1/6",
+        "2/6",
+        "3/6",
+        "5/6"
+      ],
+      "answerIndex": 3,
+      "solution": "The die has 6 faces in total, with 5 faces that are not '3' (2 faces of '1' and 3 faces of '2'). Therefore, the probability of getting a number that is not 3 is 5/6. The option '1/6' assumes only one face is not '3', '2/6' and '3/6' are incorrect as they don't account for the correct number of non-'3' faces.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पासा में दो फलक '1' के, तीन फलक '2' के और एक फलक '3' के हैं। यदि पासा एक बार फेंका जाता है तो '3' के नहीं प्राप्त होने की प्रायिकता क्या है?",
+          "choices": [
+            "1/6",
+            "2/6",
+            "3/6",
+            "5/6"
+          ],
+          "solution": "पासा के कुल 6 फलक हैं, जिनमें से 5 फलक '3' नहीं हैं (2 फलक '1' के और 3 फलक '2' के)। अतः '3' के नहीं प्राप्त होने की प्रायिकता 5/6 है। '1/6' विकल्प केवल एक फलक के नहीं होने की गलत धारणा पर आधारित है, '2/6' और '3/6' विकल्प गलत धारणा के कारण असत्य हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका छाननीच्या दोन बाजूंवर '1' आहे, तीन बाजूंवर '2' आहे आणि एका बाजूंवर '3' आहे. जर छाननी एकदा फेकली गेली तर '3' नसलेल्या संख्येची शक्यता काय असेल?",
+          "choices": [
+            "1/6",
+            "2/6",
+            "3/6",
+            "5/6"
+          ],
+          "solution": "छाननीला एकूण 6 बाजू आहेत, ज्यापैकी 5 बाजू '3' नाहीत ('1' च्या 2 बाजू आणि '2' च्या 3 बाजू). म्हणून, '3' नसलेल्या संख्येची शक्यता 5/6 आहे. '1/6' असे असते की केवळ एक बाजू '3' नाही, '2/6' आणि '3/6' चुकीचे आहेत कारण ते योग्य नंबर नसलेल्या बाजूंचा गणना करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes only one face is not 3",
+        "counts only the '1' faces",
+        "counts only the '2' faces",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The die has 6 faces, 5 of which are not '3', so the probability is 5/6. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 16,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 17,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T05:03:21.455Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In the experiment of rolling a die, event A is 'an odd number appears' and event B is 'a number less than 4 appears'. What can be said about A and B?",
+      "choices": [
+        "They are mutually exclusive",
+        "They are exhaustive",
+        "They are neither mutually exclusive nor exhaustive",
+        "They are both mutually exclusive and exhaustive"
+      ],
+      "answerIndex": 2,
+      "solution": "Events A and B are not mutually exclusive because there is an outcome, 3, that belongs to both A and B. They are also not exhaustive because together they do not cover all the outcomes of the die roll. The correct option is 'They are neither mutually exclusive nor exhaustive.' The other options are incorrect because they do not accurately describe the relationship between A and B. 'They are mutually exclusive' is false, as they share the outcome 3. 'They are exhaustive' is false because they do not cover all outcomes. 'They are both mutually exclusive and exhaustive' is also false because they are neither mutually exclusive nor exhaustive.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पासा फेंके जाने के प्रयोग में, घटना A 'एक विषम संख्या दिखाई देती है' और घटना B 'एक संख्या 4 से कम दिखाई देती है'। A और B के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "वे परस्पर अपवर्जी हैं",
+            "वे पूरक हैं",
+            "वे न तो परस्पर अपवर्जी हैं और न ही पूरक हैं",
+            "वे दोनों परस्पर अपवर्जी और पूरक हैं"
+          ],
+          "solution": "घटनाएं A और B परस्पर अपवर्जी नहीं हैं क्योंकि एक परिणाम, 3, जो दोनों A और B में से आता है। वे पूरक भी नहीं हैं क्योंकि एक साथ वे पासा फेंके जाने के सभी परिणामों को नहीं ढकते। सही विकल्प 'वे न तो परस्पर अपवर्जी हैं और न ही पूरक हैं' है। अन्य विकल्प गलत हैं क्योंकि वे A और B के बीच संबंध का सही वर्णन नहीं करते। 'वे परस्पर अपवर्जी हैं' गलत है, क्योंकि वे 3 परिणाम के साथ साझा करते हैं। 'वे पूरक हैं' गलत है क्योंकि वे सभी परिणामों को नहीं ढकते। 'वे दोनों परस्पर अपवर्जी और पूरक हैं' भी गलत है क्योंकि वे न तो परस्पर अपवर्जी हैं और न ही पूरक हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दाबाच्या अनुभवात, घटना A म्हणजे 'एक विषम संख्या दिसते' आणि घटना B म्हणजे '4 पेक्षा कमी संख्या दिसते'. A आणि B बद्दल काय म्हणायला शकतो?",
+          "choices": [
+            "ते परस्पर विविध आहेत",
+            "ते पूर्ण आहेत",
+            "ते परस्पर विविध नाहीत आणि पूर्ण नाहीत",
+            "ते दोन्ही परस्पर विविध आणि पूर्ण आहेत"
+          ],
+          "solution": "घटना A आणि B परस्पर विविध नाहीत कारण एक निकाल, 3, जो A आणि B दोन्हीत समाविष्ट आहे. ते पूर्ण नाहीत कारण ते दाबाच्या निकालांचा सर्व आवृत्ती जोडून नाहीत. योग्य विकल्प 'ते परस्पर विविध नाहीत आणि पूर्ण नाहीत' आहे. इतर विकल्प चुकीचे आहेत कारण ते A आणि B च्या संबंधाचे योग्य वर्णन करत नाहीत. 'ते परस्पर विविध आहेत' हा खोटा आहे, कारण त्यांना 3 निकाल सामायिक आहे. 'ते पूर्ण आहेत' हा खोटा आहे कारण ते सर्व निकाल जोडून नाहीत. 'ते दोन्ही परस्पर विविध आणि पूर्ण आहेत' हा खोटा आहे कारण ते परस्पर विविध नाहीत आणि पूर्ण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for probability concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that the events are mutually exclusive",
+        "Incorrectly assumes that the events are exhaustive",
+        null,
+        "Incorrectly assumes that the events are both mutually exclusive and exhaustive"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Events A and B are not mutually exclusive because they share the outcome 3, and they are not exhaustive because they do not cover all outcomes of a die roll.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T05:03:21.455Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the experiment of rolling two dice, consider the following events: A: 'the sum is even', B: 'the sum is a multiple of 3', and C: 'the sum is less than 4'. What is the relationship between A and B?",
+      "choices": [
+        "They are mutually exclusive",
+        "They are exhaustive",
+        "They are neither mutually exclusive nor exhaustive",
+        "They are both mutually exclusive and exhaustive"
+      ],
+      "answerIndex": 2,
+      "solution": "Events A and B are not mutually exclusive because there are outcomes, such as (1, 5), (2, 4), (3, 3), (4, 2), (5, 1), and (6, 6), that belong to both A and B. They are also not exhaustive because together they do not cover all the possible sums of two dice. The correct option is 'They are neither mutually exclusive nor exhaustive.' The other options are incorrect because they do not accurately describe the relationship between A and B. 'They are mutually exclusive' is false because they share outcomes. 'They are exhaustive' is false because they do not cover all outcomes. 'They are both mutually exclusive and exhaustive' is also false because they are neither mutually exclusive nor exhaustive.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो पासों के प्रयोग में, निम्नलिखित घटनाओं पर विचार करें: A: 'योग सम है', B: 'योग 3 का गुणज है', और C: 'योग 4 से कम है'। A और B के बीच संबंध क्या है?",
+          "choices": [
+            "वे परस्पर अपवर्जी हैं",
+            "वे पूरक हैं",
+            "वे न तो परस्पर अपवर्जी हैं और न ही पूरक हैं",
+            "वे दोनों परस्पर अपवर्जी और पूरक हैं"
+          ],
+          "solution": "घटनाएं A और B परस्पर अपवर्जी नहीं हैं क्योंकि ऐसे परिणाम हैं, जैसे (1, 5), (2, 4), (3, 3), (4, 2), (5, 1) और (6, 6), जो दोनों A और B में समाहित हैं। वे पूरक भी नहीं हैं क्योंकि एक साथ वे दो पासों के सभी संभावित योगों को कवर नहीं करते। सही विकल्प 'वे न तो परस्पर अपवर्जी हैं और न ही पूरक हैं' है। अन्य विकल्प गलत हैं क्योंकि वे A और B के बीच संबंध को सही ढंग से वर्णित नहीं करते। 'वे परस्पर अपवर्जी हैं' गलत है क्योंकि वे अंकों को साझा करते हैं। 'वे पूरक हैं' गलत है क्योंकि वे सभी परिणामों को कवर नहीं करते। 'वे दोनों परस्पर अपवर्जी और पूरक हैं' भी गलत है क्योंकि वे न तो परस्पर अपवर्जी हैं और न ही पूरक हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन छक्के फेकल्याच्या अनुभवात, खालील घटना विचारात घ्या: A: 'बेरीज सम आहे', B: 'बेरीज 3 चा गुणाकार आहे', आणि C: 'बेरीज 4 पेक्षा कमी आहे'. A आणि B दरम्यान काय संबंध आहे?",
+          "choices": [
+            "ते परस्पर विवर्ज्य आहेत",
+            "ते पूर्ण आहेत",
+            "ते परस्पर विवर्ज्य नाहीत आणि पूर्ण नाहीत",
+            "ते दोन्ही परस्पर विवर्ज्य आणि पूर्ण आहेत"
+          ],
+          "solution": "घटना A आणि B परस्पर विवर्ज्य नाहीत कारण अशा निकाल आहेत जे दोन्ही A आणि B च्या बरोबरीने समाविष्ट आहेत, उदाहरणार्थ (1, 5), (2, 4), (3, 3), (4, 2), (5, 1) आणि (6, 6). ते पूर्ण नाहीत कारण ते दोन छक्क्यांच्या बेरीजच्या सर्व शक्यतांचा अंतर्भाव करत नाहीत. योग्य विकल्प 'ते परस्पर विवर्ज्य नाहीत आणि पूर्ण नाहीत' आहे. इतर विकल्प चुकीचे आहेत कारण ते A आणि B दरम्यानच्या संबंधाचे योग्य वर्णन करत नाहीत. 'ते परस्पर विवर्ज्य आहेत' हा खोटा आहे कारण त्यांना निकाल एकसारखे आहेत. 'ते पूर्ण आहेत' हा खोटा आहे कारण ते सर्व निकाल आच्छादित करत नाहीत. 'ते दोन्ही परस्पर विवर्ज्य आणि पूर्ण आहेत' हा खोटा आहे कारण ते परस्पर विवर्ज्य नाहीत आणि पूर्ण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for probability concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that the events are mutually exclusive",
+        "Incorrectly assumes that the events are exhaustive",
+        null,
+        "Incorrectly assumes that the events are both mutually exclusive and exhaustive"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that events A and B are neither mutually exclusive nor exhaustive, as there are overlapping outcomes and not all possible sums are covered.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh114.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T05:03:21.455Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

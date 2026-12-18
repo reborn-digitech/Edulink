@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T05:16:10.471Z",
+  "generatedAt": "2026-11-07T16:29:58.813Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4712,6 +4712,116 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T04:34:37.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student tested a solution and found that it did not change the color of either blue or red litmus paper. What can be concluded about the solution?",
+      "choices": [
+        "It is acidic.",
+        "It is basic.",
+        "It is neutral.",
+        "It is a salt."
+      ],
+      "answerIndex": 2,
+      "solution": "The solution is neutral because it does not change the color of either blue or red litmus paper, which indicates it is neither acidic nor basic. Acids turn blue litmus red, and bases turn red litmus blue, so no change means the solution is neutral. Salts can be neutral, but they are not always, and the litmus test alone does not confirm the presence of a salt.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने एक घोल का परीक्षण किया और पाया कि यह नीले या लाल लिटमस के रंग को बदलता नहीं है। घोल के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह अम्लीय है।",
+            "यह क्षारीय है।",
+            "यह उदासीन है।",
+            "यह लवण है।"
+          ],
+          "solution": "घोल उदासीन है क्योंकि यह नीले या लाल लिटमस के रंग को बदलता नहीं है, जो इसके अम्लीय या क्षारीय होने के बजाय उदासीन होने का संकेत देता है। अम्ल नीले लिटमस को लाल कर देते हैं और क्षार लाल लिटमस को नीला कर देते हैं, इसलिए कोई बदलाव नहीं होना घोल के उदासीन होने का अर्थ है। लवण उदासीन हो सकते हैं, लेकिन वे हमेशा उदासीन नहीं होते हैं, और लिटमस परीक्षण अकेले लवण की उपस्थिति की पुष्टि नहीं कर सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका द्रावणाचा चाचणी केली आणि त्याने निळ्या किंवा लाल लिटमस कागदाचा रंग बदलला नाही. तर द्रावणाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते अम्लीय आहे.",
+            "ते क्षारीय आहे.",
+            "ते उदासीन आहे.",
+            "ते लवण आहे."
+          ],
+          "solution": "द्रावण उदासीन आहे कारण ते निळ्या किंवा लाल लिटमस कागदाचा रंग बदलत नाही, जे दर्शवते की ते अम्लीय किंवा क्षारीय नाही. अम्ल निळ्या लिटमसला लाल करतात आणि क्षार लाल लिटमसला निळा करतात, म्हणून कोणताही बदल नसल्यास द्रावण उदासीन असते. लवण उदासीन असू शकतात, परंतु ते नेहमी उदासीन असतात नाही, आणि लिटमस चाचणीच्या एकट्याने लवणाच्या उपस्थितीची पुष्टी करता येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses acidic substances with neutral ones",
+        "confuses basic substances with neutral ones",
+        null,
+        "assumes salts are always neutral without evidence"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound, as the correct conclusion is that the solution is neutral. The reasoning aligns with standard chemistry knowledge about litmus paper and the behavior of neutral substances.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 2: Exploring Substances: Acidic, Basic, and Neutral"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Exploring Substances: Acidic, Basic, and Neutral",
+            "2.1 Nature — Our Science Laboratory",
+            "2.1.1 Litmus as an indicator"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu102.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Exploring Substances: Acidic, Basic, and Neutral",
+            "2.1 Nature — Our Science Laboratory",
+            "2.1.1 Litmus as an indicator"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu102.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Exploring Substances: Acidic, Basic, and Neutral",
+            "2.1 Nature — Our Science Laboratory",
+            "2.1.1 Litmus as an indicator"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:29:58.813Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

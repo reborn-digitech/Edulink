@@ -2069,6 +2069,547 @@
       "generatedAt": "2026-10-22T18:44:53.475Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a statistic?",
+      "choices": [
+        "𝜇",
+        "𝑥̅",
+        "𝜎²",
+        "None"
+      ],
+      "answerIndex": 1,
+      "solution": "A statistic is a numerical value calculated from a sample of data. 𝑥̅ (x-bar) represents the sample mean, which is a statistic. 𝜇 is a population mean, 𝜎² is a population variance, and 'None' is incorrect. The other options are parameters, not statistics.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक सांख्यिकी है?",
+          "choices": [
+            "𝜇",
+            "𝑥̅",
+            "𝜎²",
+            "कोई नहीं"
+          ],
+          "solution": "एक सांख्यिकी एक संख्यात्मक मान होता है जो डेटा के नमूने से गणना किया जाता है। 𝑥̅ (एक्स-बार) नमूना माध्य को दर्शाता है, जो एक सांख्यिकी है। 𝜇 एक जनसंख्या माध्य है, 𝜎² एक जनसंख्या परिकल्पना है, और 'कोई नहीं' गलत है। अन्य विकल्प पैरामीटर हैं, सांख्यिकी नहीं।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Hindi curriculum, and the correct answer remains option (2) as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक सांख्यिकी आहे?",
+          "choices": [
+            "𝜇",
+            "𝑥̅",
+            "𝜎²",
+            "कोणतेही नाही"
+          ],
+          "solution": "सांख्यिकी हे डेटाच्या नमुन्यावरून गणित केलेले संख्यात्मक मूल्य आहे. 𝑥̅ (x-बार) हे नमुना माध्य दर्शवते, जे सांख्यिकी आहे. 𝜇 हे लोकसंख्या माध्य आहे, 𝜎² हे लोकसंख्या विचलन आहे, आणि 'कोणतेही नाही' अयोग्य आहे. इतर विकल्प पैलू आहेत, सांख्यिकी नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi textbooks. The structure and meaning of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses a population parameter with a statistic",
+        null,
+        "confuses a population parameter with a statistic",
+        "incorrectly assumes no option is correct"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies x̄ as a statistic (sample mean) and explains that μ and σ² are population parameters. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:46:59.456Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the definition of the mode of a data set?",
+      "choices": [
+        "The value that appears most frequently",
+        "The average of all values",
+        "The middle value of the data",
+        "The difference between the highest and lowest values"
+      ],
+      "answerIndex": 0,
+      "solution": "The mode is the value that appears most frequently in the data set. The other options describe the mean, median, and range, respectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "माहितीच्या सेटच्या मोडची व्याख्या काय आहे?",
+          "choices": [
+            "सर्वात जास्त वेळा आलेली बरोबरी",
+            "सर्व मूल्यांचा सरासरी",
+            "माहितीच्या मध्य मूल्याचा मध्य",
+            "सर्वात उच्च आणि सर्वात कमी मूल्यांचा फरक"
+          ],
+          "solution": "मोड हा माहितीच्या सेटमध्ये सर्वात जास्त वेळा आलेला मूल्य आहे. इतर विकल्पांमध्ये क्रमाने मीन, मीडियन आणि रेंज व्यक्त केले जातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses mode with the average of all values",
+        "Confuses mode with the middle value of the data",
+        "Confuses mode with the difference between the highest and lowest values"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's solution and reasoning for the distractors are accurate and reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:46:59.456Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A data set has 100 observations. If the median is 50, which of the following is true?",
+      "choices": [
+        "50% of the data is less than 50",
+        "50% of the data is greater than 50",
+        "50% of the data is equal to 50",
+        "50% of the data is either less than or equal to 50"
+      ],
+      "answerIndex": 3,
+      "solution": "The median divides the data into two equal halves. If the median is 50, then 50% of the data is less than or equal to 50 and 50% is greater than or equal to 50. The incorrect options misinterpret the definition of the median.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक डेटा सेट में 100 अवलोकन हैं। यदि माध्यिका 50 है, तो निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "50% डेटा 50 से कम है",
+            "50% डेटा 50 से अधिक है",
+            "50% डेटा 50 के बराबर है",
+            "50% डेटा 50 से कम या बराबर है"
+          ],
+          "solution": "माध्यिका डेटा को दो समान आधे में विभाजित करती है। यदि माध्यिका 50 है, तो 50% डेटा 50 से कम या बराबर है और 50% डेटा 50 से अधिक या बराबर है। गलत विकल्प माध्यिका के परिभाषा के गलत अर्थ के कारण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect and distinct.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "100 अवलोकनांचा एक डेटा सेट आहे. जर मध्यक 50 असेल, तर खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "50% डेटा 50 पेक्षा कमी आहे",
+            "50% डेटा 50 पेक्षा जास्त आहे",
+            "50% डेटा 50 बरोबर आहे",
+            "50% डेटा 50 पेक्षा कमी किंवा समान आहे"
+          ],
+          "solution": "मध्यक डेटाला दोन समान अर्ध्यांमध्ये विभाजित करतो. जर मध्यक 50 असेल, तर 50% डेटा 50 पेक्षा कमी किंवा समान आहे आणि 50% डेटा 50 पेक्षा जास्त किंवा समान आहे. चुकीचे विकल्प मध्यक विशेषतः च्या व्याख्येच्या चुकीच्या अर्थामुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi statistical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes the median is the exact middle value",
+        "incorrectly assumes the median is the exact middle value",
+        "overlooks the fact that the median is an average of two values",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The median divides the data into two equal parts, and option 3 correctly states that 50% of the data is either less than or equal to the median. The other options misinterpret the definition of the median.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 12,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 13,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 14,
+          "pageStart": 28,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 15,
+          "pageStart": 31,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 13: Statistics",
+            "A NOTE TO THE READER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:46:59.456Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is used to find the mode of grouped data?",
+      "choices": [
+        "Mean",
+        "Median",
+        "Range",
+        "Modal class"
+      ],
+      "answerIndex": 3,
+      "solution": "The mode of grouped data is found by identifying the modal class, which is the class with the highest frequency. The other options are measures of central tendency but not specifically used to find the mode. The mean is a measure of average, the median is the middle value, and the range is the difference between the highest and lowest values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किसका उपयोग समूहीकृत डेटा के मोड को ज्ञात करने के लिए किया जाता है?",
+          "choices": [
+            "माध्य",
+            "माध्यिका",
+            "परास",
+            "मोड वर्ग"
+          ],
+          "solution": "समूहीकृत डेटा का मोड उस मोड वर्ग की पहचान करके ज्ञात किया जाता है, जो उच्चतम बारंबारता वाला वर्ग होता है। अन्य विकल्प केंद्रीय प्रवृत्ति के माप हैं लेकिन मोड को ज्ञात करने के लिए विशिष्ट रूप से उपयोग नहीं किया जाता है। माध्य औसत का माप है, माध्यिका मध्य मान है और परास उच्चतम और निम्नतम मान के बीच का अंतर है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते गटबद्ध डेटाच्या मोडच्या शोधण्यासाठी वापरले जाते?",
+          "choices": [
+            "माध्य",
+            "मध्यमान",
+            "श्रेणी",
+            "मोडल श्रेणी"
+          ],
+          "solution": "गटबद्ध डेटाचा मोड मोडल श्रेणी ओळखून शोधला जातो, जी सर्वाधिक वारंवारता असलेली श्रेणी आहे. इतर विकल्प केंद्रीय प्रवृत्तीचे माप आहेत परंतु मोड शोधण्यासाठी विशिष्टपणे वापरले जात नाहीत. माध्य सरासरीचे माप आहे, मध्यमान मध्यम मूल्य आहे आणि श्रेणी सर्वाधिक आणि सर्वांत कमी मूल्यांमधील फरक आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mode with mean",
+        "Confuses mode with median",
+        "Confuses mode with range",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The mode of grouped data is indeed identified by finding the modal class, which has the highest frequency. The other options are measures of central tendency or dispersion, not methods to find the mode.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:46:59.456Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Given a grouped frequency distribution, which of the following can be identified as the modal class?",
+      "choices": [
+        "The class with the highest frequency",
+        "The class with the lowest frequency",
+        "The class with the highest class limit",
+        "The class with the lowest class limit"
+      ],
+      "answerIndex": 0,
+      "solution": "The modal class is the class with the highest frequency. The other options are incorrect because the lowest frequency, highest class limit, and lowest class limit do not determine the mode.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समूहीकृत बारंबारता वितरण दिया गया है, निम्नलिखित में से कौन सा मोडल वर्ग के रूप में पहचाना जा सकता है?",
+          "choices": [
+            "सबसे अधिक बारंबारता वाला वर्ग",
+            "सबसे कम बारंबारता वाला वर्ग",
+            "सबसे अधिक वर्ग सीमा वाला वर्ग",
+            "सबसे कम वर्ग सीमा वाला वर्ग"
+          ],
+          "solution": "मोडल वर्ग सबसे अधिक बारंबारता वाला वर्ग होता है। अन्य विकल्प गलत हैं क्योंकि सबसे कम बारंबारता, सबसे अधिक वर्ग सीमा और सबसे कम वर्ग सीमा मोड को निर्धारित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses frequency with class limits",
+        "Misunderstands the definition of mode",
+        "Incorrectly associates mode with class limits"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the modal class is defined as the class with the highest frequency. The other options represent common misconceptions about the mode and class limits.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:46:59.456Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a grouped frequency distribution, if the frequencies of the classes are equal, what can be said about the mode?",
+      "choices": [
+        "The mode is undefined",
+        "The mode is the class with the highest frequency",
+        "The mode is the class with the lowest frequency",
+        "The mode is the mean of all classes"
+      ],
+      "answerIndex": 0,
+      "solution": "If all frequencies are equal, then there is no single class that occurs more often than others, so the mode is undefined. The other options are incorrect because they assume a mode exists when it does not.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "गटबद्ध बारंबारता वितरणात, जर वर्गांच्या बारंबारता समान असतील, तर मोडबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "मोड अनिश्चित आहे",
+            "मोड उच्चतम बारंबारता असलेला वर्ग आहे",
+            "मोड निम्नतम बारंबारता असलेला वर्ग आहे",
+            "मोड सर्व वर्गांचा मध्यमान आहे"
+          ],
+          "solution": "जर सर्व बारंबारता समान असतील, तर कोणताही विशिष्ट वर्ग इतरांपेक्षा जास्त वेळा आढळू शकत नाही, म्हणून मोड अनिश्चित आहे. इतर विकल्प अयोग्य आहेत कारण ते मोड अस्तित्वात असल्याचे गृहीत धरतात जेव्हा तो अस्तित्वात नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes a mode exists when all frequencies are equal",
+        "Chooses the class with the highest frequency, which is not applicable here",
+        "Chooses the class with the lowest frequency, which is also not applicable"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. When all frequencies are equal, no class occurs more frequently than others, so the mode is undefined. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh113.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: Statistics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:46:59.456Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

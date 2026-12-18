@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T04:25:53.430Z",
+  "generatedAt": "2026-11-07T15:20:37.980Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1734,6 +1734,1434 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T17:26:17.926Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for a single kind of matter?",
+      "choices": [
+        "Mixture",
+        "Element",
+        "Compound",
+        "Substance"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'substance' because it refers to a pure form of matter consisting of only one type of particle. A mixture contains two or more substances, an element is a type of substance made of only one kind of atom, and a compound is formed when two or more elements chemically combine.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रकार के पदार्थ के लिए उपयोग किया जाने वाला शब्द क्या है?",
+          "choices": [
+            "मिश्रण",
+            "तत्व",
+            "यौगिक",
+            "पदार्थ"
+          ],
+          "solution": "सही उत्तर 'पदार्थ' है क्योंकि यह एक प्रकार के कण से बना शुद्ध पदार्थ के लिए शब्द है। मिश्रण में दो या अधिक पदार्थ होते हैं, तत्व एक प्रकार के परमाणु से बना एक प्रकार का पदार्थ है, और यौगिक दो या अधिक तत्वों के रासायनिक रूप से संयोजन से बनता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक प्रकारच्या पदार्थाच्या नावाची शब्द असे काय?",
+          "choices": [
+            "मिश्रण",
+            "अवयव",
+            "यौगिक",
+            "द्रव्य"
+          ],
+          "solution": "बरोबर उत्तर 'द्रव्य' आहे कारण ते एक प्रकारच्या कणांनी बनलेल्या शुद्ध पदार्थाचे नाव आहे. मिश्रणामध्ये दोन किंवा अधिक द्रव्य असतात, अवयव हे एक प्रकारच्या परमाणूंनी बनलेल्या द्रव्याचे एक प्रकार आहे आणि यौगिक हे दोन किंवा अधिक अवयवांच्या रासायनिक जोडणीने बनलेले असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "It refers to a combination of substances",
+        "It refers to a pure form of matter made of different atoms",
+        "It refers to a combination of elements",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 'substance.' The author's explanation is accurate, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 102,
+          "pageStart": 102,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 103,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 104,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of an element?",
+      "choices": [
+        "Water",
+        "Iron",
+        "Salt",
+        "Air"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'iron' because it is a pure substance composed of only one type of atom. Water is a compound made of hydrogen and oxygen atoms, salt is a compound made of sodium and chlorine atoms, and air is a mixture of different gases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक तत्व का उदाहरण है?",
+          "choices": [
+            "जल",
+            "लोहा",
+            "नमक",
+            "हवा"
+          ],
+          "solution": "सही उत्तर 'लोहा' है क्योंकि यह केवल एक प्रकार के परमाणु से बना शुद्ध पदार्थ है। जल हाइड्रोजन और ऑक्सीजन परमाणुओं से बना यौगिक है, नमक सोडियम और क्लोरीन परमाणुओं से बना यौगिक है और हवा विभिन्न गैसों का मिश्रण है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi science terminology, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते घटकाचे उदाहरण आहे?",
+          "choices": [
+            "पाणी",
+            "लोह",
+            "खारट पाणी",
+            "हवा"
+          ],
+          "solution": "बरोबर उत्तर 'लोह' आहे कारण ते एका प्रकारच्या परमाणूंनी बनलेले शुद्ध पदार्थ आहे. पाणी हे हायड्रोजन आणि ऑक्सीजन परमाणूंचे बनलेले यौगिक आहे, खारट पाणी हे सोडियम आणि क्लोरीन परमाणूंचे बनलेले यौगिक आहे आणि हवा ही वेगवेगळ्या वायूंची मिश्रण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "It is a compound made of hydrogen and oxygen",
+        null,
+        "It is a compound made of sodium and chlorine",
+        "It is a mixture of gases"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 'Iron,' which is an element. The other options are correctly identified as compounds or mixtures. The reasoning for the distractors aligns with common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 102,
+          "pageStart": 102,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 103,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 104,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an element?",
+      "choices": [
+        "Water",
+        "Carbon dioxide",
+        "Oxygen",
+        "Sugar"
+      ],
+      "answerIndex": 2,
+      "solution": "Oxygen is an element because it is made up of only one type of atom. Water, carbon dioxide, and sugar are all compounds made of different elements. Hence, the correct answer is oxygen.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक तत्व है?",
+          "choices": [
+            "जल",
+            "कार्बन डाइऑक्साइड",
+            "ऑक्सीजन",
+            "शर्करा"
+          ],
+          "solution": "ऑक्सीजन एक तत्व है क्योंकि यह केवल एक प्रकार के परमाणु से बना होता है। जल, कार्बन डाइऑक्साइड और शर्करा सभी विभिन्न तत्वों से बने यौगिक हैं। अतः सही उत्तर ऑक्सीजन है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते घटक आहे?",
+          "choices": [
+            "पाणी",
+            "कार्बन डायऑक्साइड",
+            "ऑक्सीजन",
+            "शर्करा"
+          ],
+          "solution": "ऑक्सीजन घटक आहे कारण त्यामध्ये केवळ एक प्रकारचे अणू असतात. पाणी, कार्बन डायऑक्साइड आणि शर्करा अशा विविध घटकांनी बनलेले यौगिक आहेत. म्हणून, योग्य उत्तर ऑक्सीजन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses compounds with elements",
+        "Thinks all substances are elements",
+        null,
+        "Thinks sugar is an element"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. Oxygen is correctly identified as the element, and the other options are compounds. The reasons for the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 105,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 106,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 107,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the smallest particle of a compound called?",
+      "choices": [
+        "Atom",
+        "Molecule",
+        "Element",
+        "Ion"
+      ],
+      "answerIndex": 1,
+      "solution": "The smallest particle of a compound is called a molecule. An atom is the smallest particle of an element. An element is a pure substance, and an ion is an electrically charged atom or group of atoms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक यौगिक का सबसे छोटा कण क्या कहलाता है?",
+          "choices": [
+            "परमाणु",
+            "अणु",
+            "तत्व",
+            "आयन"
+          ],
+          "solution": "एक यौगिक का सबसे छोटा कण अणु कहलाता है। परमाणु एक तत्व का सबसे छोटा कण होता है। एक तत्व एक शुद्ध पदार्थ होता है, और आयन विद्युतीय रूप से आवेशित परमाणु या परमाणुओं का समूह होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका यौगिकाचा सर्वात लहान कण काय म्हणतात?",
+          "choices": [
+            "अणू",
+            "अणू",
+            "तत्त्व",
+            "आयन"
+          ],
+          "solution": "एका यौगिकाचा सर्वात लहान कण म्हणजे अणू आहे. अणू हा तत्त्वाचा सर्वात लहान कण आहे. तत्त्व हे शुद्ध पदार्थ आहे, आणि आयन हे विद्युतीयरूपाने आवेशित अणू किंवा अणूंचा गट आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation has errors: (1) and (2) are both 'अणू' (atom), making option 1 and 2 identical. The solution incorrectly states that the smallest particle of a compound is an 'अणू' (atom), which is wrong. The correct answer should be 'अणू' (molecule), but the options are mislabeled. The term 'तत्त्व' (element) is correctly used, but 'आयन' (ion) is also correct. The translation fails to maintain the original meaning and has duplicate options.",
+          "flag": "translation critique: meaning changed; not one answer at the same position; a distractor no longer wrong; terms not the board's"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses atom with molecule",
+        null,
+        "Does not know the definition of a molecule",
+        "Thinks ions are the smallest particles of a compound"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. A molecule is indeed the smallest particle of a compound, while an atom is the smallest of an element, and ions are charged particles, not the smallest unit of a compound.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 105,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 106,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 107,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens when sugar is heated in a test tube?",
+      "choices": [
+        "It turns into a liquid and leaves behind a black substance",
+        "It becomes a gas and disappears",
+        "It turns into a solid and remains unchanged",
+        "It reacts with air and produces a new substance"
+      ],
+      "answerIndex": 0,
+      "solution": "When sugar is heated, it melts and then loses water, leaving behind a black substance, which is carbon. This shows that sugar is a compound made up of different elements. The other options are incorrect because sugar does not become a gas, it does not remain unchanged, and it does not react with air in this way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चीनी के गर्म करने पर परीक्षण नली में क्या होता है?",
+          "choices": [
+            "यह एक तरल में बदल जाता है और एक काला पदार्थ छोड़ देता है",
+            "यह एक गैस में बदल जाता है और लुप्त हो जाता है",
+            "यह एक ठोस में बदल जाता है और अपरिवर्तित रहता है",
+            "यह हवा के साथ अभिक्रिया करता है और एक नया पदार्थ बनाता है"
+          ],
+          "solution": "जब चीनी को गर्म किया जाता है, तो यह पिघल जाती है और फिर पानी खो देती है, जिसके परिणामस्वरूप एक काला पदार्थ, जो कि कार्बन होता है, बच जाता है। यह दर्शाता है कि चीनी विभिन्न तत्वों से बना एक यौगिक है। अन्य विकल्प गलत हैं क्योंकि चीनी गैस नहीं बनती है, यह अपरिवर्तित नहीं रहती है, और इस तरह से यह हवा के साथ अभिक्रिया नहीं करती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "साखर टेस्ट ट्यूबमध्ये गरम केल्यास काय होते?",
+          "choices": [
+            "ती द्रव बनते आणि एक काळे पदार्थ बाजूला रहातो",
+            "ती वाफ बनते आणि नाहीसे होते",
+            "ती घन बनते आणि अपरिवर्तित रहाते",
+            "ती हवेशी अभिक्रिया करून नवीन पदार्थ तयार करते"
+          ],
+          "solution": "साखर गरम केल्यास ती घन बनते आणि नंतर पाणी गमावते, जे कार्बन असलेला काळा पदार्थ बाजूला रहातो. हे दर्शवते की साखर विविध घटकांनी बनलेले यौगिक आहे. इतर विकल्प चुकीचे आहेत कारण साखर वाफ बनत नाही, ती अपरिवर्तित रहात नाही आणि ती हवेशी असा प्रकारे अभिक्रिया करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks sugar turns into a gas",
+        "Believes sugar remains unchanged",
+        "Thinks sugar reacts with air"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as heating sugar causes it to melt and then decompose into carbon (black residue) and water vapor. The other options reflect common misconceptions about the behavior of sugar when heated.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 105,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 106,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 107,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a mixture of salt and water is left undisturbed, what will happen?",
+      "choices": [
+        "Salt will settle at the bottom",
+        "Water will evaporate",
+        "Salt and water will separate into layers",
+        "Salt will dissolve in water"
+      ],
+      "answerIndex": 3,
+      "solution": "Salt dissolves in water, forming a homogeneous solution. It does not settle at the bottom or separate into layers. Water may evaporate if left in an open container, but the question does not mention evaporation. Hence, the correct answer is that salt will dissolve in water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि नमक और पानी के मिश्रण को अस्थिर छोड़ दिया जाए, तो क्या होगा?",
+          "choices": [
+            "नमक तल पर बैठ जाएगा",
+            "पानी वाष्पित हो जाएगा",
+            "नमक और पानी लेयर में अलग हो जाएंगे",
+            "नमक पानी में घुल जाएगा"
+          ],
+          "solution": "नमक पानी में घुल जाता है, जिससे एक समरूप विलयन बनता है। यह तल पर बैठता नहीं है या लेयर में अलग नहीं होता है। यदि खुले कंटेनर में छोड़ दिया जाए तो पानी वाष्पित हो सकता है, लेकिन प्रश्न में वाष्पीकरण का उल्लेख नहीं है। इसलिए सही उत्तर यह है कि नमक पानी में घुल जाएगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर लवंग आणि पाणी च्या मिश्रणाला अचूक ठेवले जाईल, तर काय होईल?",
+          "choices": [
+            "लवंग तलावर बसेल",
+            "पाणी वायूमध्ये जाईल",
+            "लवंग आणि पाणी थरांमध्ये विभक्त होईल",
+            "लवंग पाण्यात विरघळेल"
+          ],
+          "solution": "लवंग पाण्यात विरघळतो, जे एक समजावून घेणारे द्रव बनवतो. ते तलावर बसत नाही किंवा थरांमध्ये विभक्त होत नाही. जर ते खुल्या वास्तविकतेत ठेवले गेले तर पाणी वायूमध्ये जाऊ शकते, परंतु प्रश्नात उल्लेख केलेले नाही. म्हणून, योग्य उत्तर लवंग पाण्यात विरघळेल असे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi scientific terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses dissolution with sedimentation",
+        "Confuses evaporation with separation",
+        "Confuses separation into layers with dissolution",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and correctly identifies that salt dissolves in water, forming a homogeneous solution. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 108,
+          "pageStart": 108,
+          "pageEnd": 108,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 109,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 110,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which method can be used to separate ink into its components?",
+      "choices": [
+        "Filtration",
+        "Distillation",
+        "Centrifugation",
+        "Chromatography"
+      ],
+      "answerIndex": 3,
+      "solution": "Chromatography is the correct method because it separates mixtures based on the different rates at which components move through a medium. Ink is a mixture of dissolved substances, and chromatography allows these to be separated by their varying solubilities and affinities. Filtration removes solids from liquids, distillation separates liquids by boiling point, and centrifugation separates substances by density.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आयर्न के घटकों में अलग करने के लिए कौन सी विधि का उपयोग किया जा सकता है?",
+          "choices": [
+            "पर्याप्त रूप से",
+            "आसवन",
+            "अपकेंद्रण",
+            "क्रोमैटोग्राफी"
+          ],
+          "solution": "क्रोमैटोग्राफी सही विधि है क्योंकि यह मिश्रण के घटकों के विभिन्न दरों पर एक माध्यम में गति करने के आधार पर अलग करता है। आयर्न विलेय पदार्थों का मिश्रण है, और क्रोमैटोग्राफी इन्हें उनकी विभिन्न विलेयता और प्रतिक्रियाओं के आधार पर अलग करने की अनुमति देता है। फिल्ट्रेशन तरल पदार्थों से ठोस पदार्थों को हटाता है, आसवन उबलने बिंदु के आधार पर तरल पदार्थों को अलग करता है, और अपकेंद्रण घनत्व के आधार पर पदार्थों को अलग करता है।",
+          "imageAlt": null,
+          "critique": "Stem has a translation error: 'आयर्न' should be 'स्याही' (ink).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अशा पद्धतीचा वापर करून एखाद्या छापीच्या रंगाला त्याच्या घटकांमध्ये विभक्त केले जाऊ शकते?",
+          "choices": [
+            "विलगीकरण",
+            "उत्तापन",
+            "अपकेंद्रित्र",
+            "वर्णक्रम विलगीकरण"
+          ],
+          "solution": "वर्णक्रम विलगीकरण ही योग्य पद्धत आहे कारण ती मिश्रणाच्या घटकांच्या वेगवेगळ्या गतींवर आधारित असते. छापीचा रंग विरल पदार्थांचा मिश्रण असतो आणि वर्णक्रम विलगीकरणामुळे त्यांच्या वेगवेगळ्या विरलतेमुळे विभक्त करता येते. विलगीकरणाने द्रवांमधून घन पदार्थ विलग केले जातात, उत्तापनाने द्रवांचे क्वथनांकानुसार विलगीकरण केले जाते आणि अपकेंद्रित्राने घनद्रव्यांचे घनतेनुसार विलगीकरण केले जाते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses filtration with chromatography",
+        "confuses distillation with chromatography",
+        "understands the method but not the application",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Chromatography is the appropriate method to separate ink into its components, as it is used for separating dissolved substances. The other methods are not suitable for this purpose.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 108,
+          "pageStart": 108,
+          "pageEnd": 108,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 109,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 110,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following can be classified as a mixture?",
+      "choices": [
+        "Gold",
+        "Iron",
+        "Steel",
+        "Diamond"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'steel' because it is a combination of different substances, specifically iron and carbon, making it a mixture. Gold and diamond are pure elements, and iron is also a pure element, not a mixture.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा मिश्रण के रूप में वर्गीकृत किया जा सकता है?",
+          "choices": [
+            "सोना",
+            "लोहा",
+            "इस्पात",
+            "हीरा"
+          ],
+          "solution": "सही उत्तर 'इस्पात' है क्योंकि यह विभिन्न पदार्थों का संयोजन है, विशेष रूप से लोहा और कार्बन, जिसके कारण यह एक मिश्रण है। सोना और हीरा शुद्ध तत्व हैं, और लोहा भी एक शुद्ध तत्व है, मिश्रण नहीं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते मिश्रण म्हणून वर्गीकृत केले जाऊ शकते?",
+          "choices": [
+            "सोने",
+            "लोह",
+            "इस्पात",
+            "हीरा"
+          ],
+          "solution": "बरोबर उत्तर 'इस्पात' आहे कारण ते विविध पदार्थांचे संयोजन आहे, विशेषतः लोह आणि कार्बन, जे मिश्रण बनवते. सोने आणि हीरा शुद्ध घटक आहेत, आणि लोह देखील शुद्ध घटक आहे, मिश्रण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "It is a pure substance made of one type of atom",
+        "It is a pure substance made of one type of atom",
+        null,
+        "It is a pure substance made of one type of atom"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Steel is an alloy, which is a type of mixture, while gold, iron, and diamond are all elements, hence pure substances.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 102,
+          "pageStart": 102,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 103,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 104,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a pure substance?",
+      "choices": [
+        "A mixture of water and salt",
+        "A mixture of sand and water",
+        "A piece of pure gold",
+        "A mixture of air and dust"
+      ],
+      "answerIndex": 2,
+      "solution": "A pure substance is made up of only one type of matter. A piece of pure gold is made up of only gold atoms, making it a pure substance. A mixture of water and salt contains two substances, a mixture of sand and water also contains two substances, and a mixture of air and dust contains multiple substances. Therefore, the correct answer is a piece of pure gold.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक शुद्ध पदार्थ है?",
+          "choices": [
+            "नमक और पानी का मिश्रण",
+            "रेत और पानी का मिश्रण",
+            "शुद्ध सोने का टुकड़ा",
+            "हवा और धूल का मिश्रण"
+          ],
+          "solution": "एक शुद्ध पदार्थ केवल एक प्रकार के पदार्थ से बना होता है। शुद्ध सोने का टुकड़ा केवल सोने के परमाणुओं से बना होता है, जिसके कारण यह एक शुद्ध पदार्थ है। नमक और पानी का मिश्रण दो पदार्थों से बना होता है, रेत और पानी का मिश्रण भी दो पदार्थों से बना होता है, और हवा और धूल का मिश्रण कई पदार्थों से बना होता है। इसलिए, सही उत्तर शुद्ध सोने का टुकड़ा है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते शुद्ध पदार्थ आहे?",
+          "choices": [
+            "पाणी आणि लवणाचा मिश्रण",
+            "रेती आणि पाण्याचा मिश्रण",
+            "शुद्ध सोन्याचा तुकडा",
+            "वायू आणि धूलीचा मिश्रण"
+          ],
+          "solution": "शुद्ध पदार्थ हा केवळ एका प्रकारच्या पदार्थाने बनलेला असतो. शुद्ध सोन्याचा तुकडा केवळ सोन्याच्या परमाणूंनी बनलेला असतो, जेणेकरून तो शुद्ध पदार्थ म्हणून विचारला जातो. पाणी आणि लवणाचा मिश्रण दोन पदार्थांनी बनलेला असतो, रेती आणि पाण्याचा मिश्रण देखील दोन पदार्थांनी बनलेला असतो, आणि वायू आणि धूलीचा मिश्रण अनेक पदार्थांनी बनलेला असतो. म्हणून, योग्य उत्तर हा शुद्ध सोन्याचा तुकडा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a mixture with a pure substance",
+        "Confuses a mixture with a pure substance",
+        null,
+        "Believes that air and dust together form a pure substance because they are both invisible"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear definition of a pure substance. The correct answer is 2, and the reasoning provided by the author is accurate. The distractors reflect common misconceptions about mixtures and pure substances.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 102,
+          "pageStart": 102,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 103,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 104,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the distillation method, what happens to the salt in the salt water?",
+      "choices": [
+        "It evaporates with the water",
+        "It remains in the flask",
+        "It turns into a gas",
+        "It mixes with the water"
+      ],
+      "answerIndex": 1,
+      "solution": "In the distillation method, the salt remains in the flask as the water evaporates and condenses in the conical flask. It does not evaporate with the water, turn into a gas, or mix with the water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आसवन विधि में, नमक के साथ क्या होता है?",
+          "choices": [
+            "यह पानी के साथ वाष्पित हो जाता है",
+            "यह फ्लास्क में रह जाता है",
+            "यह गैस में बदल जाता है",
+            "यह पानी के साथ मिश्रित हो जाता है"
+          ],
+          "solution": "आसवन विधि में, जब पानी वाष्पित होता है और शंक्वाकार फ्लास्क में द्रवित होता है, तो नमक फ्लास्क में रह जाता है। यह पानी के साथ वाष्पित नहीं होता, गैस में नहीं बदलता और पानी के साथ मिश्रित नहीं होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate scientific terminology common in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तल्लीकरण पद्धतीत, खारट पाण्यातील खारा काय होतो?",
+          "choices": [
+            "तो पाण्यासह वाफ होतो",
+            "तो फ्लास्कमध्ये राहतो",
+            "तो वायूमध्ये बदलतो",
+            "तो पाण्यासह मिसळतो"
+          ],
+          "solution": "तल्लीकरण पद्धतीत, पाणी वाफ होऊन कॉनिकल फ्लास्कमध्ये घटते आणि खारा फ्लास्कमध्ये राहतो. तो पाण्यासह वाफ होत नाही, वायूमध्ये बदलत नाही किंवा पाण्यासह मिसळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks salt evaporates with water",
+        null,
+        "Does not understand the process of distillation",
+        "Confuses the properties of salt with water"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that salt does not evaporate with water, and the reasoning for the wrong options aligns with common misconceptions about distillation.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 105,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 106,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 107,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is true about elements?",
+      "choices": [
+        "They can be broken down into simpler substances",
+        "They consist of only one type of atom",
+        "They are made up of two or more substances",
+        "They are not made up of atoms"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'they consist of only one type of atom' because elements are defined as pure substances made up of only one kind of atom. Elements cannot be broken down into simpler substances by chemical means, and they are not made up of two or more substances. The statement that they are not made up of atoms is also incorrect because all elements are composed of atoms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा तत्वों के बारे में सही है?",
+          "choices": [
+            "उन्हें सरलतम पदार्थों में विभाजित किया जा सकता है",
+            "उनमें केवल एक प्रकार के परमाणु होते हैं",
+            "उन्हें दो या अधिक पदार्थों से बना होता है",
+            "उन्हें परमाणुओं से नहीं बना होता है"
+          ],
+          "solution": "सही उत्तर 'उनमें केवल एक प्रकार के परमाणु होते हैं' है क्योंकि तत्वों को शुद्ध पदार्थ के रूप में परिभाषित किया जाता है जो केवल एक प्रकार के परमाणु से बने होते हैं। तत्वों को रासायनिक विधियों द्वारा सरलतम पदार्थों में विभाजित नहीं किया जा सकता है, और वे दो या अधिक पदार्थों से बने नहीं होते हैं। यह कथन कि वे परमाणुओं से नहीं बने होते हैं, भी गलत है क्योंकि सभी तत्व परमाणुओं से बने होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते घटकांबद्दल खरे आहे?",
+          "choices": [
+            "त्यांना सोप्या द्रव्यांमध्ये विभाजित केले जाऊ शकते",
+            "त्यांमध्ये केवळ एक प्रकारचे परमाणू असतात",
+            "ते दोन किंवा अधिक द्रव्यांनी बनलेले असतात",
+            "ते परमाणूंनी बनलेले नसतात"
+          ],
+          "solution": "सही उत्तर 'त्यांमध्ये केवळ एक प्रकारचे परमाणू असतात' आहे कारण घटक म्हणजे केवळ एक प्रकारचे परमाणू असलेले शुद्ध द्रव्य आहेत. घटकांना रासायनिक प्रक्रियेने सोप्या द्रव्यांमध्ये विभाजित करता येत नाही, आणि ते दोन किंवा अधिक द्रव्यांनी बनलेले नसतात. 'ते परमाणूंनी बनलेले नसतात' असे विधान देखील अयोग्य आहे कारण सर्व घटक परमाणूंनी बनलेले असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "It is incorrect as elements cannot be broken down",
+        null,
+        "It refers to a mixture",
+        "It is not accurate as elements are made of atoms"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as elements consist of only one type of atom. The other options reflect common misconceptions, such as the belief that elements can be broken down or that they are made of multiple substances.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 102,
+          "pageStart": 102,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 103,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 104,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a property of a compound that is different from its constituent elements?",
+      "choices": [
+        "It can be separated by physical means",
+        "It has a fixed composition",
+        "It has properties different from its elements",
+        "It can exist in different states"
+      ],
+      "answerIndex": 2,
+      "solution": "A compound has properties that are different from its constituent elements. For example, water has different properties from hydrogen and oxygen. The other options are incorrect because compounds cannot be separated by physical means, they have a fixed composition, and they can exist in different states but that is not the unique property of a compound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक यौगिक का गुण है जो इसके घटक तत्वों से भिन्न होता है?",
+          "choices": [
+            "इसे भौतिक विधियों द्वारा अलग किया जा सकता है",
+            "इसका स्थिर संघटन होता है",
+            "इसके गुण इसके तत्वों से भिन्न होते हैं",
+            "इसे विभिन्न अवस्थाओं में अस्तित्व में हो सकता है"
+          ],
+          "solution": "एक यौगिक के गुण इसके घटक तत्वों से भिन्न होते हैं। उदाहरण के लिए, पानी के गुण हाइड्रोजन और ऑक्सीजन से भिन्न होते हैं। अन्य विकल्प गलत हैं क्योंकि यौगिकों को भौतिक विधियों द्वारा अलग नहीं किया जा सकता है, उनका स्थिर संघटन होता है, और वे विभिन्न अवस्थाओं में अस्तित्व में हो सकते हैं लेकिन यह यौगिक की विशिष्ट गुण नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक अणूचे गुणधर्म आहे जे त्याचे घटक घटकांपेक्षा वेगळे असते?",
+          "choices": [
+            "ते भौमिक पद्धतीने विभक्त केले जाऊ शकते",
+            "त्याचे निश्चित घटनांचे असते",
+            "त्याचे गुणधर्म त्याच्या घटकांपेक्षा वेगळे असतात",
+            "ते विविध स्थितीत असू शकते"
+          ],
+          "solution": "एक अणू त्याच्या घटक घटकांपेक्षा वेगळे गुणधर्म असतात. उदाहरणार्थ, पाण्याचे गुणधर्म हायड्रोजन आणि ऑक्सिजनपेक्षा वेगळे असतात. इतर विकल्प अयोग्य आहेत कारण अणू भौमिक पद्धतीने विभक्त करता येत नाहीत, त्यांचे निश्चित घटनांचे असतात आणि ते विविध स्थितीत असू शकतात परंतु हे अणूचे विशिष्ट गुणधर्म नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks compounds can be separated physically",
+        "Believes fixed composition is unique",
+        null,
+        "Thinks state of matter is unique"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as compounds have properties different from their constituent elements. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 105,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 106,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 107,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best explains why carbon forms more compounds than silicon?",
+      "choices": [
+        "Carbon has a higher atomic number",
+        "Carbon can form four bonds",
+        "Silicon is a metalloid",
+        "Silicon is less reactive"
+      ],
+      "answerIndex": 1,
+      "solution": "Carbon can form four bonds, allowing it to create a vast number of compounds. This is the main reason it forms more compounds than silicon, which can also form four bonds but with less versatility.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कार्बन के सबसे अधिक यौगिक बनाने के कारण की बेहतर व्याख्या करता है?",
+          "choices": [
+            "कार्बन का परमाणु संख्या अधिक होता है",
+            "कार्बन चार बंध बना सकता है",
+            "सिलिकॉन एक धातु-गैर धातु है",
+            "सिलिकॉन कम प्रतिक्रियाशील होता है"
+          ],
+          "solution": "कार्बन चार बंध बना सकता है, जिससे यह विशाल संख्या में यौगिक बना सकता है। यह इसके कारण है कि यह सिलिकॉन की तुलना में अधिक यौगिक बनाता है, जो चार बंध बना सकता है लेकिन कम विविधता के साथ।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते कार्बन जास्तीत जास्त यौगिक तयार करतो याचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "कार्बनचे परमाणु क्रमांक जास्त आहे",
+            "कार्बन चार बंध तयार करू शकतो",
+            "सिलिकॉन धातू-अधातू आहे",
+            "सिलिकॉन कमी प्रतिक्रियाशील आहे"
+          ],
+          "solution": "कार्बन चार बंध तयार करू शकतो, ज्यामुळे त्याने एकाधिक यौगिक तयार करणे शक्य होते. हे त्याचे मुख्य कारण आहे ज्यामुळे तो सिलिकॉनपेक्षा जास्त यौगिक तयार करतो, जो चार बंध तयार करू शकतो परंतु कमी विविधतेने.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses atomic number with bonding ability",
+        null,
+        "Does not understand the concept of bonding",
+        "Thinks metalloid nature affects compound formation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as carbon's ability to form four covalent bonds allows for greater molecular diversity. The author's reasoning for the wrong options aligns with common misconceptions among students.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 105,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 106,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 107,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which method would be most suitable for separating a mixture of salt and water?",
+      "choices": [
+        "Centrifugation",
+        "Chromatography",
+        "Distillation",
+        "Separating funnel"
+      ],
+      "answerIndex": 2,
+      "solution": "Distillation is used to separate a mixture of a liquid and a dissolved solid. Salt and water can be separated by heating the mixture to evaporate the water, which is the process of distillation. Centrifugation is for solid-liquid mixtures, chromatography is for dissolved substances, and a separating funnel is for immiscible liquids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लवण और पानी के मिश्रण को अलग करने के लिए कौन सी विधि सबसे उपयुक्त होगी?",
+          "choices": [
+            "अपकेंद्रण",
+            "क्रोमैटोग्राफी",
+            "आसवन",
+            "अलग करने के नली"
+          ],
+          "solution": "आसवन का उपयोग एक तरल पदार्थ और घुले ठोस पदार्थ के मिश्रण को अलग करने के लिए किया जाता है। लवण और पानी को गर्म करके पानी के वाष्पीकरण द्वारा अलग किया जा सकता है, जो आसवन की प्रक्रिया है। अपकेंद्रण ठोस-तरल मिश्रण के लिए होता है, क्रोमैटोग्राफी घुले पदार्थों के लिए होता है और अलग करने के नली अमिश्रणीय तरल पदार्थों के लिए होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तांबूस आणि पाणी च्या मिश्रणाचे विभाजन करण्यासाठी कोणती पद्धत सर्वात योग्य असेल?",
+          "choices": [
+            "अपकेंद्रित्रण",
+            "क्रोमॅटोग्राफी",
+            "आसवण",
+            "विभाजक नळी"
+          ],
+          "solution": "आसवण ही द्रव आणि विरलित घटकांच्या मिश्रणाचे विभाजन करण्यासाठी वापरली जाते. तांबूस आणि पाणी चे मिश्रण गरम करून पाणी आसवल्यास विभाजन होते, ही आसवणाची प्रक्रिया आहे. अपकेंद्रित्रण ही घटक-द्रव मिश्रणासाठी आहे, क्रोमॅटोग्राफी ही विरलित पदार्थांसाठी आहे आणि विभाजक नळी ही अमिश्रित द्रवांसाठी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses centrifugation with distillation",
+        "confuses chromatography with distillation",
+        null,
+        "understands the method but not the context"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is distillation, as it is used to separate a liquid from a dissolved solid. The author's reasoning is accurate and aligns with standard scientific principles.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 108,
+          "pageStart": 108,
+          "pageEnd": 108,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 109,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 110,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A compound is formed when two or more elements chemically combine. Which of the following statements is true about compounds?",
+      "choices": [
+        "They have a fixed composition",
+        "They can be separated by physical means",
+        "They retain the properties of their constituent elements",
+        "They are made of only one type of atom"
+      ],
+      "answerIndex": 0,
+      "solution": "Compounds have a fixed composition because they are made up of atoms of different elements in a definite ratio. They cannot be separated by physical means, they do not retain the properties of their constituent elements, and they are not made of only one type of atom.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक यौगिक तब बनता है जब दो या दो से अधिक तत्व रासायनिक रूप से जुड़ जाते हैं। निम्नलिखित में से कौन-सा कथन यौगिकों के बारे में सही है?",
+          "choices": [
+            "उनका स्थिर संघटन होता है",
+            "उन्हें भौतिक विधियों द्वारा अलग किया जा सकता है",
+            "उनके संघटक तत्वों के गुण बने रहते हैं",
+            "उन्हें केवल एक प्रकार के परमाणु से बनाया जाता है"
+          ],
+          "solution": "यौगिकों का स्थिर संघटन होता है क्योंकि वे विशिष्ट अनुपात में विभिन्न तत्वों के परमाणुओं से बने होते हैं। उन्हें भौतिक विधियों द्वारा अलग नहीं किया जा सकता, उनके संघटक तत्वों के गुण नहीं बने रहते, और वे केवल एक प्रकार के परमाणु से नहीं बने होते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi science terminology, and the structure mirrors the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अणू तयार होतो जेव्हा दोन किंवा अधिक घटक रासायनिकरित्या जुळतात. खालीलपैकी कोणता विधान अणूबद्दल खरा आहे?",
+          "choices": [
+            "त्यांचा निश्चित घटक असतो",
+            "त्यांना भौतिक पद्धतीने विभक्त केले जाऊ शकते",
+            "त्यांनी त्यांच्या घटक घटकांच्या गुणधर्मांचा संरक्षण केला आहे",
+            "ते केवळ एक प्रकारच्या परमाणूंनी बनलेले असतात"
+          ],
+          "solution": "अणूंचा निश्चित घटक असतो कारण ते एका निश्चित अनुपातात विविध घटकांच्या परमाणूंनी बनलेले असतात. त्यांना भौतिक पद्धतीने विभक्त करता येत नाही, त्यांनी त्यांच्या घटक घटकांच्या गुणधर्मांचा संरक्षण केलेला नसतो आणि ते केवळ एक प्रकारच्या परमाणूंनी बनलेले नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks composition is variable",
+        "Does not understand the definition of a compound",
+        "Confuses elements with compounds"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as compounds have a fixed composition. The other options are incorrect because they misrepresent the nature of compounds. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 105,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 106,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 107,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "14. Elements, Compounds and Mixtures"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:20:37.980Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

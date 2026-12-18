@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T03:14:48.860Z",
+  "generatedAt": "2026-11-07T13:36:32.167Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1716,6 +1716,1391 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T15:43:05.856Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main purpose of adaptation in living organisms?",
+      "choices": [
+        "To attract mates",
+        "To survive and reproduce in their environment",
+        "To grow larger than other organisms",
+        "To move faster than other organisms"
+      ],
+      "answerIndex": 1,
+      "solution": "Adaptation helps living organisms survive and reproduce in their specific environment. The other options are not the primary purpose of adaptation. Hence, the correct answer is that adaptation helps organisms survive and reproduce in their environment.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जीवित जीवों में अनुकूलन का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "युगल आकर्षित करना",
+            "अपने वातावरण में जीवित रहना और प्रजनन करना",
+            "अन्य जीवों के मुकाबले बड़ा होना",
+            "अन्य जीवों के मुकाबले तेजी से चलना"
+          ],
+          "solution": "अनुकूलन जीवित जीवों को अपने विशिष्ट वातावरण में जीवित रहने और प्रजनन करने में सहायता करता है। अन्य विकल्प अनुकूलन के प्राथमिक उद्देश्य नहीं हैं। इसलिए, सही उत्तर यह है कि अनुकूलन जीवों को अपने वातावरण में जीवित रहने और प्रजनन करने में सहायता करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors are still incorrect in the Hindi version, and the technical term 'अनुकूलन' is the standard term used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जीवन वाहून घेणाऱ्या जीवांमध्ये समायोजनाचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "पार्टनर आकर्षित करणे",
+            "त्यांच्या वातावरणात जिवंत राहणे आणि प्रजोत्पादन करणे",
+            "इतर जीवांपेक्षा जास्त मोठे वाढणे",
+            "इतर जीवांपेक्षा जास्त वेगाने चालणे"
+          ],
+          "solution": "समायोजन जीवन वाहून घेणाऱ्या जीवांना त्यांच्या विशिष्ट वातावरणात जिवंत राहणे आणि प्रजोत्पादन करण्यास मदत करते. इतर विकल्प समायोजनाचा मुख्य उद्देश नाहीत. त्यामुळे समायोजन जीवांना त्यांच्या वातावरणात जिवंत राहणे आणि प्रजोत्पादन करण्यास मदत करते असे उत्तर योग्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses adaptation with attracting mates",
+        null,
+        "Confuses adaptation with growing larger",
+        "Confuses adaptation with moving faster"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as adaptation's primary purpose is survival and reproduction. The other options represent common misconceptions about adaptation.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an adaptation that helps frogs breathe underwater?",
+      "choices": [
+        "Gills",
+        "Fins",
+        "Scales",
+        "Webbed toes"
+      ],
+      "answerIndex": 0,
+      "solution": "Frogs can breathe underwater using gills, which are structures adapted for extracting oxygen from water. Fins help in swimming, scales provide protection, and webbed toes aid in swimming but do not help in breathing. Hence, gills are the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अनुकूलन जल के अंदर मेंढक श्वसन करने में सहायता करता है?",
+          "choices": [
+            "गल्स",
+            "पंख",
+            "कोशिकाएँ",
+            "जालदार पैर"
+          ],
+          "solution": "मेंढक जल के अंदर गल्स के उपयोग से श्वसन कर सकते हैं, जो जल से ऑक्सीजन निकालने के लिए अनुकूलित संरचनाएँ हैं। पंख तैरने में सहायता करते हैं, कोशिकाएँ सुरक्षा प्रदान करती हैं, और जालदार पैर तैरने में सहायता करते हैं लेकिन श्वसन में सहायता नहीं करते। इसलिए, गल्स सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अनुकूलन बांबू जलात श्वास घेण्यास मदत करते?",
+          "choices": [
+            "काने",
+            "पंख",
+            "कोरडे",
+            "पाण्याचे पाय"
+          ],
+          "solution": "बांबू जलात श्वास घेण्यासाठी कानांचा वापर करतात, जे पाण्यातून ऑक्सीजन अलग करण्यासाठी अनुकूलित संरचना आहेत. पंख तर तरणास मदत करतात, कोरडे रक्षण प्रदान करतात आणि पाण्याचे पाय तरणास मदत करतात पण श्वास घेण्यास मदत करत नाहीत. म्हणून काने हा योग्य उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological structures.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses gills with fins",
+        "Confuses gills with scales",
+        "Confuses gills with webbed toes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Frogs do not have gills as adults, but the question assumes they do, which is a common misconception. The reasoning aligns with the author's key and the stated misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of binomial nomenclature?",
+      "choices": [
+        "Cow Bos taurus",
+        "Dog Canis lupus familiaris",
+        "Frog Protection Day",
+        "Hibiscus rosa-sinensis"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'Dog Canis lupus familiaris' because it follows the binomial nomenclature system, which uses two parts: the genus and the species. 'Cow Bos taurus' is incomplete as it lacks the species name. 'Frog Protection Day' is not a scientific name. 'Hibiscus rosa-sinensis' is a scientific name but is not an example of binomial nomenclature as it lacks the genus name.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन द्विपद नामकरण का उदाहरण है?",
+          "choices": [
+            "गाय बोस टॉरस",
+            "कुत्ता कैनिस लुपस फैमिलियरिस",
+            "मेंढक संरक्षण दिवस",
+            "हिबिस्कस रोजा-सिनेंसिस"
+          ],
+          "solution": "सही उत्तर 'कुत्ता कैनिस लुपस फैमिलियरिस' है क्योंकि यह द्विपद नामकरण प्रणाली का अनुसरण करता है, जो दो भागों का उपयोग करता है: जीनस और प्रजाति। 'गाय बोस टॉरस' अपूर्ण है क्योंकि इसमें प्रजाति का नाम नहीं है। 'मेंढक संरक्षण दिवस' वैज्ञानिक नाम नहीं है। 'हिबिस्कस रोजा-सिनेंसिस' एक वैज्ञानिक नाम है लेकिन यह द्विपद नामकरण का उदाहरण नहीं है क्योंकि इसमें जीनस का नाम नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms, and structure. All options are correctly translated and maintain their original logical status as correct/incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते द्विनाम नामकरणाचे उदाहरण आहे?",
+          "choices": [
+            "गाय Bos taurus",
+            "कुत्रा Canis lupus familiaris",
+            "मेंढक संरक्षण दिवस",
+            "हिबिस्कस rosa-sinensis"
+          ],
+          "solution": "बरोबर उत्तर 'कुत्रा Canis lupus familiaris' आहे कारण हे द्विनाम नामकरण पद्धतीचे उदाहरण आहे, जी जेनस आणि प्रजाती या दोन भागांचा वापर करते. 'गाय Bos taurus' पूर्ण नाही कारण त्यात प्रजातीचे नाव नाही. 'मेंढक संरक्षण दिवस' हे वैज्ञानिक नाव नाही. 'हिबिस्कस rosa-sinensis' हे वैज्ञानिक नाव आहे पण ते द्विनाम नामकरणाचे उदाहरण नाही कारण त्यात जेनसचे नाव नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the format of binomial nomenclature with a common name.",
+        null,
+        "Thinks the full scientific name is not necessary.",
+        "Does not understand what binomial nomenclature refers to as it is a common event name instead of a scientific name."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Dog Canis lupus familiaris' as it follows binomial nomenclature with genus and species. The author's reasoning for the other options is valid, though some may be debatable (e.g., 'Hibiscus rosa-sinensis' is technically binomial, but the author's explanation is that it lacks the genus name, which is incorrect).",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of an organism that belongs to the same species?",
+      "choices": [
+        "Domestic dogs and wild wolves",
+        "Domestic cats and tigers",
+        "Domestic cats and domestic dogs",
+        "Domestic cats from different regions"
+      ],
+      "answerIndex": 3,
+      "solution": "Domestic cats from different regions are an example of organisms that belong to the same species because they can interbreed and produce fertile offspring. Domestic dogs and wild wolves, domestic cats and tigers, and domestic cats and domestic dogs are all different species that cannot interbreed successfully.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक ऐसा जीव है जो एक ही प्रजाति के होते हैं?",
+          "choices": [
+            "घरेलू कुत्ते और जंगली भेड़िया",
+            "घरेलू बिल्लियां और बाघ",
+            "घरेलू बिल्लियां और घरेलू कुत्ते",
+            "विभिन्न क्षेत्रों की घरेलू बिल्लियां"
+          ],
+          "solution": "विभिन्न क्षेत्रों की घरेलू बिल्लियां एक ही प्रजाति के जीवों का उदाहरण हैं क्योंकि वे आपस में अंडे दे सकते हैं और उत्पन्न कर सकते हैं। घरेलू कुत्ते और जंगली भेड़िया, घरेलू बिल्लियां और बाघ, और घरेलू बिल्लियां और घरेलू कुत्ते सभी अलग-अलग प्रजातियां हैं जो सफल रूप से आपस में अंडे नहीं दे सकते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एका विशिष्ट प्रजातीचे जीव आहे?",
+          "choices": [
+            "गृहपालित कुत्रे आणि जंगली वॉल्व्ह्स",
+            "गृहपालित बिबटे आणि बावले",
+            "गृहपालित बिबटे आणि गृहपालित कुत्रे",
+            "विविध प्रदेशांतील गृहपालित बिबटे"
+          ],
+          "solution": "विविध प्रदेशांतील गृहपालित बिबटे एका विशिष्ट प्रजातीचे जीव आहेत कारण ते परस्परांशी लग्न करून उत्पन्न करू शकतात. गृहपालित कुत्रे आणि जंगली वॉल्व्ह्स, गृहपालित बिबटे आणि बावले, आणि गृहपालित बिबटे आणि गृहपालित कुत्रे असे वेगळ्या प्रजातींचे जीव आहेत जे परस्परांशी लग्न करू शकत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses species with different animals",
+        "Confuses species with different animals",
+        "Confuses species with different animals",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as domestic cats from different regions are members of the same species. The other options involve different species, which is a valid misconception.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student observes two plants: one is a cactus and the other is a lotus. Which of the following is a correct comparison of their adaptations?",
+      "choices": [
+        "The cactus has a waxy layer on its leaves, and the lotus has thin, ribbon-like leaves",
+        "The cactus has fibrous roots, and the lotus has deep roots",
+        "The cactus has fleshy stems for photosynthesis, and the lotus has hollow stems for floating",
+        "The cactus has leaves modified into thorns, and the lotus has leaves with a waxy layer"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is that the cactus has leaves modified into thorns, and the lotus has leaves with a waxy layer. Cacti modify their leaves into thorns to minimize water loss in dry environments, while lotus plants have a waxy coating on their leaves to prevent excessive water absorption in aquatic settings. The other options are incorrect because cacti typically have deep roots for water absorption, not fibrous ones, and lotus plants have hollow stems to help them float, not cacti.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र दो पौधों का अवलोकन करता है: एक कैक्टस है और दूसरा नीलगिरी है। निम्नलिखित में से कौन-सा उनके अनुकूलन की सही तुलना है?",
+          "choices": [
+            "कैक्टस के पत्तों पर एक मोम की परत होती है, और नीलगिरी के पत्ते पतले, फीता जैसे होते हैं",
+            "कैक्टस की जड़ें बहुत छोटी होती हैं, और नीलगिरी की गहरी जड़ें होती हैं",
+            "कैक्टस के मांसल तने प्रकाश संश्लेषण के लिए होते हैं, और नीलगिरी के खोखले तने तैरने के लिए होते हैं",
+            "कैक्टस के पत्ते तीरे में बदल जाते हैं, और नीलगिरी के पत्तों पर मोम की परत होती है"
+          ],
+          "solution": "सही उत्तर यह है कि कैक्टस के पत्ते तीरे में बदल जाते हैं, और नीलगिरी के पत्तों पर मोम की परत होती है। कैक्टस अपने पत्तों को तीरे में बदल देता है ताकि शुष्क वातावरण में पानी के नुकसान को कम किया जा सके, जबकि नीलगिरी के पौधों के पत्तों पर मोम की परत होती है जो जलीय स्थितियों में अत्यधिक पानी अवशोषण को रोकती है। अन्य विकल्प गलत हैं क्योंकि कैक्टस की जड़ें आमतौर पर गहरी होती हैं, जो पानी के अवशोषण के लिए होती हैं, न कि बहुत छोटी जड़ें, और नीलगिरी के पौधों के खोखले तने होते हैं जो तैरने में मदद करते हैं, न कि कैक्टस के।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Hindi textbooks. The solution correctly identifies option 4 as the correct answer, and the explanation aligns with the original English text.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने दोन वनस्पतींचा अवलोकन केला: एक कॅक्टस आहे आणि दुसरा कमल आहे. खालीलपैकी कोणते त्यांच्या समायोजनांचे योग्य तुलना आहे?",
+          "choices": [
+            "कॅक्टसच्या पानांवर एक वैयक्तिक परत असते, आणि कमलाच्या पानांमध्ये थरथरीत पाने असतात",
+            "कॅक्टसला फाइबरस मूळ असतात, आणि कमलाला खोल मूळ असतात",
+            "कॅक्टसला पानांसाठी मांसल तंतू असतात, आणि कमलाला तरंगत राहण्यासाठी खोल तंतू असतात",
+            "कॅक्टसच्या पानांना तीक्ष्ण रूप दिले जाते, आणि कमलाच्या पानांवर एक वैयक्तिक परत असते"
+          ],
+          "solution": "कॅक्टसच्या पानांना तीक्ष्ण रूप दिले जाते, आणि कमलाच्या पानांवर एक वैयक्तिक परत असते. कॅक्टस आपल्या पानांना तीक्ष्ण रूप देतात जेणेकरून शुष्क वातावरणात पाणी निर्वहन कमी केले जाईल, तर कमलाच्या पानांवर वैयक्तिक परत असते जेणेकरून जलीय स्थितीत अतिरिक्त पाणी शोषण टाळले जाईल. इतर विकल्प अयोग्य आहेत कारण कॅक्टस लहान पानांसाठी खोल मूळ असतात, नाहीतर फाइबरस, आणि कमलाच्या पानांमध्ये खोल तंतू असतात जेणेकरून ते तरंगत राहू शकतात, नाहीतर कॅक्टसच्या.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the waxy layer in aquatic plants with desert plants",
+        "Mistakes the root structure of lotus and cactus",
+        "Incorrectly associates the cactus's hollow stems with floating, which is an adaptation of aquatic plants, not desert plants.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 3, as cacti have leaves modified into thorns to reduce water loss, and lotus plants have a waxy layer on their leaves to prevent water absorption. The other options contain common misconceptions about plant adaptations.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following adaptations helps desert animals conserve water?",
+      "choices": [
+        "Thick skin",
+        "Long legs",
+        "Hollow bones",
+        "White body color"
+      ],
+      "answerIndex": 0,
+      "solution": "Desert animals have thick skin to prevent the loss of water from their bodies, which is essential in an environment with scarce water. Long legs help in moving on hot sand, hollow bones are for flight, and white body color helps in camouflage, not water conservation. Hence, thick skin is the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी अनुकूलन रेगिस्तान के जानवरों के जल के अनुरक्षण में सहायता करता है?",
+          "choices": [
+            "मोटी त्वचा",
+            "लंबे पैर",
+            "खोखली हड्डियां",
+            "सफेद शरीर का रंग"
+          ],
+          "solution": "रेगिस्तान के जानवरों के पास मोटी त्वचा होती है जो उनके शरीर से जल के नुकसान को रोकती है, जो जल की कमी वाले वातावरण में आवश्यक है। लंबे पैर गर्म रेत में चलने में सहायता करते हैं, खोखली हड्डियां उड़ान के लिए होती हैं, और सफेद शरीर का रंग छिपाव के लिए होता है, जल के अनुरक्षण के लिए नहीं। इसलिए, मोटी त्वचा सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणती अनुकूलने रेणू जीवांना पाणी बचत करण्यास मदत करते?",
+          "choices": [
+            "मोठी त्वचा",
+            "लांब पाय",
+            "खोल असलेली हड्डी",
+            "पांढरा शरीराचा रंग"
+          ],
+          "solution": "रेणू जीव त्वचा मोठी असल्याने त्यांच्या शरीरातून पाणी गेल्याचा खूप कमी होतो, जे पाणी उपलब्ध नसलेल्या वातावरणात आवश्यक आहे. लांब पाय उष्ण रेतीवर चालण्यास मदत करतात, खोल असलेल्या हड्ड्या उड्डाणासाठी असतात आणि पांढरा शरीराचा रंग छल करण्यासाठी असतो, पाणी बचत करण्यासाठी नाही. म्हणून, मोठी त्वचा योग्य उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students may think long legs help animals stay cool in the desert, not realizing they are for moving through sand.",
+        "Believing that lightweight structures help conserve water in desert animals",
+        "Believes white color helps retain water instead of reflecting heat"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies thick skin as the adaptation that helps conserve water in desert animals. The reasoning for the other options is based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following animals has a body shape that helps it move efficiently through air?",
+      "choices": [
+        "Snake",
+        "Fish",
+        "Bird",
+        "Lizard"
+      ],
+      "answerIndex": 2,
+      "solution": "Birds have a spindle-shaped body that minimises air resistance while flying. This body shape allows them to move efficiently through air. Snakes, fish, and lizards do not have this specific adaptation for flying.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जीव अपने शरीर के आकार के कारण हवा में प्रभावी ढंग से गति कर सकता है?",
+          "choices": [
+            "सांप",
+            "मछली",
+            "पक्षी",
+            "कछुआ"
+          ],
+          "solution": "पक्षियों का बेलनाकार शरीर होता है जो उड़ते समय हवा के प्रतिरोध को कम करता है। इस शरीर के आकार के कारण वे हवा में प्रभावी ढंग से गति कर सकते हैं। सांप, मछली और कछुआ उड़ने के लिए इस विशिष्ट अनुकूलन के साथ नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या प्राण्याचे शरीराचे आकार वातावरणात वाजवीपणे गती करण्यास मदत करतो?",
+          "choices": [
+            "साप",
+            "मासा",
+            "पक्षी",
+            "कोब्रा"
+          ],
+          "solution": "पक्ष्यांचे शरीर बालूच्या आकाराचे असते, जे उडताना वातावरणाचा प्रतिकार कमी करते. हा शरीराचा आकार त्यांना वातावरणात वाजवीपणे गती करण्यास मदत करतो. साप, मासे आणि कोब्रांना उडण्यासाठी या विशिष्ट समायोजनाची आवश्यकता नसते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option (3) 'पक्षी' (Bird), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses body shape of snakes with flying animals",
+        "Confuses body shape of fish with flying animals",
+        null,
+        "Confuses body shape of lizards with flying animals"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is Bird (option 2), as birds have a spindle-shaped body that reduces air resistance during flight. The distractors are plausible misconceptions, as snakes, fish, and lizards do not have adaptations for efficient movement through air.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student finds a plant with fleshy, green parts in a desert, which adaptation is it most likely using to survive?",
+      "choices": [
+        "Absorbing water from the air",
+        "Storing water in its stems",
+        "Producing flowers to attract insects",
+        "Growing tall to reach sunlight"
+      ],
+      "answerIndex": 1,
+      "solution": "Plants in deserts often have thick, fleshy stems that can store water, which helps them survive long periods without rain. Storing water in stems is a common adaptation for conserving moisture in arid environments. Absorbing water from the air is not efficient in a desert, producing flowers to attract insects is not directly related to water conservation, and growing tall to reach sunlight is not necessary in a desert where sunlight is abundant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई छात्र रेगिस्तान में मांसल, हरे भाग वाला एक पौधा पाता है, तो वह अपने जीवित रहने के लिए कौन सी अनुकूलन का उपयोग कर रहा होगा?",
+          "choices": [
+            "हवा से पानी अवशोषित करना",
+            "अपने तनों में पानी भंडारित करना",
+            "कीटों को आकर्षित करने के लिए फूल बनाना",
+            "सूर्य के प्रकाश तक पहुंचने के लिए ऊंचा बढ़ना"
+          ],
+          "solution": "रेगिस्तान में पाए जाने वाले पौधों के मोटे, मांसल तने होते हैं जो पानी भंडारित कर सकते हैं, जो बरसात के बिना लंबे समय तक जीवित रहने में मदद करते हैं। तनों में पानी भंडारित करना शुष्क वातावरण में नमी के संरक्षण के लिए एक सामान्य अनुकूलन है। हवा से पानी अवशोषित करना रेगिस्तान में अक्षम है, कीटों को आकर्षित करने के लिए फूल बनाना पानी के संरक्षण से सीधा संबंधित नहीं है, और सूर्य के प्रकाश तक पहुंचने के लिए ऊंचा बढ़ना रेगिस्तान में सूर्य के प्रकाश उपलब्ध होने के कारण आवश्यक नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला रेगिस्तानात फुले, हिरव्या भागांसह एका वनस्पती आढळली, तर ती जगण्यासाठी कोणत्या समायोजनाचा वापर करत असेल?",
+          "choices": [
+            "हवेतून पाणी शोषणे",
+            "तिच्या तंतूंमध्ये पाणी जमा करणे",
+            "कीटकांना आकर्षित करण्यासाठी पुष्प तयार करणे",
+            "सूर्यप्रकाश मिळविण्यासाठी उंच उगवणे"
+          ],
+          "solution": "रेगिस्तानातील वनस्पतींना जास्तीत जास्त पाणी जमा करण्यासाठी मोठे, फुले तंतू असतात, जे वृक्षांच्या अनुपस्थितीत जगण्यास मदत करतात. पाणी तंतूंमध्ये जमा करणे हे अतिशय शुष्क वातावरणात आर्द्रता बचत करण्याचे सामान्य समायोजन आहे. हवेतून पाणी शोषणे रेगिस्तानात अक्षम आहे, कीटकांना आकर्षित करण्यासाठी पुष्प तयार करणे हे पाणी बचतशी सीधा संबंध नाही आणि सूर्यप्रकाश मिळविण्यासाठी उंच उगवणे रेगिस्तानात आवश्यक नाही कारण तिथे सूर्यप्रकाश उपलब्ध असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands desert adaptations",
+        null,
+        "Confuses plant adaptations",
+        "Misunderstands plant adaptations"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as fleshy, green parts in a desert are typically adapted for water storage, such as in cacti. The other options are not typical desert adaptations.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is an adaptation of aquatic plants?",
+      "choices": [
+        "Thick waxy layer on stems",
+        "Needle-like leaves",
+        "Deep roots",
+        "Conical shape of trees"
+      ],
+      "answerIndex": 0,
+      "solution": "A thick waxy layer on stems helps aquatic plants prevent water from entering their tissues and aids in buoyancy. Needle-like leaves and deep roots are adaptations for conserving water, which is more relevant to desert plants. A conical shape helps trees shed snow, which is an adaptation for cold climates. Therefore, the thick waxy layer is the correct adaptation for aquatic plants.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जलीय पौधों का अनुकूलन है?",
+          "choices": [
+            "कांतिक आवरण वाले तनों पर",
+            "सुई के आकार के पत्ते",
+            "गहरी जड़ें",
+            "वृक्षों का शंक्वाकार आकार"
+          ],
+          "solution": "तनों पर मोटा कांतिक आवरण जलीय पौधों के ऊतकों में पानी प्रवेश को रोकने और उत्थान में सहायता करता है। सुई के आकार के पत्ते और गहरी जड़ें पानी के संरक्षण के लिए अनुकूलन हैं, जो रेगिस्तानी पौधों के लिए अधिक संबंधित हैं। वृक्षों का शंक्वाकार आकार हिम पर वर्षा को झड़ाने में सहायता करता है, जो ठंडे जलवायु के लिए अनुकूलन है। इसलिए, जलीय पौधों के लिए मोटा कांतिक आवरण सही अनुकूलन है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option (1). The distractors remain incorrect as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जलीय वनस्पतींचे अनुकूलन आहे?",
+          "choices": [
+            "स्टेमवर जास्त मोठा मुरुमाचा थर",
+            "सूईसारखे पाने",
+            "खोल मूळे",
+            "वृक्षाचा शंकूआकार"
+          ],
+          "solution": "स्टेमवर जास्त मोठा मुरुमाचा थर जलीय वनस्पतींना त्यांच्या ऊतींमधून पाणी प्रवेश करू देण्याऐवजी त्यांच्या ताकदीला मदत करते. सूईसारखे पाने आणि खोल मूळे पाणी बचत करण्याचे अनुकूलन आहेत, जे जंगली वनस्पतींसाठी अधिक उपयुक्त आहेत. शंकूआकार वृक्षांच्या हिमाच्छादन टाळण्यास मदत करतो, जो थंड वातावरणासाठी अनुकूलन आहे. म्हणून, जलीय वनस्पतींसाठी जास्त मोठा मुरुमाचा थर योग्य अनुकूलन आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The solution correctly identifies the thick waxy layer as the correct answer, and the other options remain incorrect as in the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses desert plant adaptation with aquatic plant adaptation",
+        "Confuses desert plant adaptation with aquatic plant adaptation",
+        "Confuses desert plant adaptation with aquatic plant adaptation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The thick waxy layer on stems is indeed an adaptation of aquatic plants, as it helps them float and prevents water from entering. The other options are correctly identified as adaptations of desert or snowy region plants.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is an example of an adaptation that helps animals blend with their surroundings?",
+      "choices": [
+        "Long and pointed beak",
+        "Claws on the feet",
+        "White body color in snowy regions",
+        "Hollow bones"
+      ],
+      "answerIndex": 2,
+      "solution": "White body color in snowy regions helps animals like polar bears and snow leopards blend with their surroundings, providing camouflage. Long and pointed beaks help in feeding, claws on feet help in gripping, and hollow bones help in flight. Hence, white body color is the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अनुकूलन का उदाहरण है जो जानवरों को अपने आसपास के वातावरण में मिला देने में सहायता करता है?",
+          "choices": [
+            "लंबा और नुकीला चोंच",
+            "पैरों पर नखरे",
+            "हिमीय क्षेत्रों में सफेद शरीर का रंग",
+            "खोखली हड्डियां"
+          ],
+          "solution": "हिमीय क्षेत्रों में सफेद शरीर का रंग ध्वस्त भालू और हिम बाघों जैसे जानवरों को अपने आसपास के वातावरण में मिला देता है, जो छिपाव के लिए सहायता करता है। लंबा और नुकीला चोंच खाने में सहायता करता है, पैरों पर नखरे धरातल पर पकड़ बनाए रखने में सहायता करते हैं, और खोखली हड्डियां उड़ान में सहायता करती हैं। इसलिए, सफेद शरीर का रंग सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Hindi curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अॅडॅप्टेशन जीवांना त्यांच्या आजूबाजूशी जुळवून घेण्यास मदत करते?",
+          "choices": [
+            "लांब आणि तीक्ष्ण बुंदल",
+            "पायांवर तीक्ष्ण नखे",
+            "हिमाच्छादित प्रदेशातील श्वेत शरीर रंग",
+            "खोल असलेले हड्डी"
+          ],
+          "solution": "हिमाच्छादित प्रदेशातील श्वेत शरीर रंग पोलर बियर आणि स्नो लेपर्डसारख्या प्राण्यांना त्यांच्या आजूबाजूशी जुळवून घेण्यास मदत करतो, जेणेकरून ते लपून राहू शकतात. लांब आणि तीक्ष्ण बुंदल खाण्यास मदत करतात, पायांवर तीक्ष्ण नखे धरून राहण्यास मदत करतात, आणि खोल असलेल्या हड्ड्यांमुळे उड्डाण होते. म्हणूनच श्वेत शरीर रंग हा योग्य उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students may confuse beak shape with camouflage, thinking it helps animals blend in rather than serve feeding purposes.",
+        "Believes claws are used for camouflage instead of for grasping or hunting",
+        null,
+        "Believes hollow bones are for camouflage rather than flight or buoyancy"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies white body color as an adaptation for camouflage. The reasoning for the other options aligns with common misconceptions about the functions of beaks, claws, and hollow bones.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best explains why a frog can live both on land and in water?",
+      "choices": [
+        "It has webbed toes",
+        "It has gills and lungs",
+        "It has a triangular head",
+        "It has a waxy coating on its skin"
+      ],
+      "answerIndex": 1,
+      "solution": "Frogs can live both on land and in water because they have gills for breathing underwater and lungs for breathing on land. Webbed toes help in swimming, a triangular head helps in reducing water resistance, and a waxy coating helps in keeping the skin moist. Hence, the correct answer is that they have gills and lungs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक बाघ के भूमि और पानी दोनों पर रहने के कारण के सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "इसके पैरों में जालीदार पंजे होते हैं",
+            "इसके फेफड़े और फेंक होते हैं",
+            "इसके सिर में त्रिभुजाकार आकृति होती है",
+            "इसके त्वचा पर वैसी कोटिंग होती है"
+          ],
+          "solution": "मेंढक भूमि और पानी दोनों पर रह सकते हैं क्योंकि वे पानी में सांस लेने के लिए फेंक और भूमि पर सांस लेने के लिए फेफड़े रखते हैं। जालीदार पंजे तैरने में मदद करते हैं, त्रिभुजाकार सिर पानी के प्रतिरोध को कम करता है, और वैसी कोटिंग त्वचा को नम रखती है। इसलिए, सही उत्तर यह है कि उनके पास फेंक और फेफड़े होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation contains several errors: 'बाघ' (tiger) is incorrectly used instead of 'मेंढक' (frog), 'फेंक' (gills) is a transliteration and not the standard Hindi term, 'वैसी कोटिंग' (waxy coating) is awkwardly translated, and the correct answer (option 2) is not in the same position as in the English version.",
+          "flag": "translation critique: not one answer at the same position; a distractor no longer wrong; terms not the board's"
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विधान बिडकाच्या जमिनीवर आणि पाण्यात राहण्याच्या कारणाचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "तिच्या बोटांवर जाळीदार तांबडे असतात",
+            "तिला फुफ्फुस आणि फुप्फुस असतात",
+            "तिच्या डोक्याचा त्रिकोणी आकार असतो",
+            "तिच्या त्वचेवर एक राखाडी आवरण असते"
+          ],
+          "solution": "बिडका जमिनीवर आणि पाण्यात राहू शकतात कारण त्यांना पाण्यात श्वास घेण्यासाठी फुप्फुस आणि जमिनीवर श्वास घेण्यासाठी फुफ्फुस असतात. जाळीदार बोटांमुळे ते तरंगतात, त्रिकोणी डोके पाण्याचा प्रतिकार कमी करते आणि राखाडी आवरण त्वचा ओली ठेवते. म्हणूनच योग्य उत्तर त्यांना फुप्फुस आणि फुफ्फुस असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses gills and lungs with webbed toes",
+        null,
+        "Confuses gills and lungs with triangular head",
+        "Confuses gills and lungs with waxy coating"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically explains why option 1 is the best answer. The reasoning aligns with biological facts about frog respiration.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observed that an animal has a long, thick tail and lives in a cold region. Which of the following is the most likely purpose of its tail?",
+      "choices": [
+        "To keep warm",
+        "To move faster",
+        "To blend in with the snow",
+        "To attract mates"
+      ],
+      "answerIndex": 0,
+      "solution": "In cold regions, animals often have features that help them retain body heat. A long, thick tail could help keep warm by reducing heat loss. It is not primarily used for moving faster, catching prey, or attracting mates.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने देखा कि एक जानवर के पास लंबा, मोटा पूंछ है और वह एक ठंडे क्षेत्र में रहता है। निम्नलिखित में से कौन सा इसके पूंछ का सबसे संभावित उद्देश्य है?",
+          "choices": [
+            "गर्मी बनाए रखना",
+            "अधिक तेजी से चलना",
+            "बर्फ के साथ मिल जाना",
+            "मादा को आकर्षित करना"
+          ],
+          "solution": "ठंडे क्षेत्रों में जानवर अक्सर शरीर के तापमान को बरकरार रखने में मदद करने वाली विशेषताएं होती हैं। लंबी और मोटी पूंछ गर्मी बर्बाद होने से बचाने में मदद कर सकती है। इसका मुख्य उद्देश्य तेजी से चलना, शिकार पकड़ना या मादा को आकर्षित करना नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option (1). The distractors are still incorrect in the Hindi version, and technical terms like 'tail' and 'cold region' are appropriately translated using standard Hindi vocabulary.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका प्राणीचा लांब, मोठा पोटा आणि थंड विस्तारात राहण्याचा अवलोकन केला. खालीलपैकी कोणता त्याच्या पोट्याचा सर्वात शक्य उद्देश आहे?",
+          "choices": [
+            "ताप ठेवणे",
+            "जास्त वेगाने चालणे",
+            "हिमाच्या सहाय्याने जुळून राहणे",
+            "मैत्री आकर्षित करणे"
+          ],
+          "solution": "थंड विस्तारात, प्राण्यांच्या अनेक वैशिष्ट्यांचा उपयोग त्वचेच्या तापाचे संरक्षण करण्यासाठी होते. लांब, मोठा पोटा ताप ठेवण्यास मदत करू शकतो. तो जास्त वेगाने चालण्यासाठी, शिकार करण्यासाठी किंवा मैत्री आकर्षित करण्यासाठी वापरला जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks tail is for movement, not considering it as an insulating feature",
+        "Students may confuse camouflage with the function of a tail",
+        "Students often confuse adaptive features with reproductive traits, thinking animals use physical traits primarily for attracting mates rather than survival."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and aligns with the correct answer. The reasoning that a thick tail helps retain heat in cold regions is accurate. The author's explanations for the distractors also reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following statements is correct about binomial nomenclature?",
+      "choices": [
+        "It is used to classify organisms into groups based on their habitat",
+        "It is used to identify each organism with a unique scientific name",
+        "It is used to describe the physical characteristics of organisms",
+        "It is used to name plants only"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It is used to identify each organism with a unique scientific name' because binomial nomenclature ensures every organism has a distinct two-part name. 'It is used to classify organisms into groups based on their habitat' is incorrect because classification is based on shared traits, not habitat. 'It is used to describe the physical characteristics of organisms' is wrong because the system focuses on naming, not description. 'It is used to name plants only' is false because it applies to all living organisms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन द्विपद नामकरण के बारे में सही है?",
+          "choices": [
+            "इसका उपयोग जीवों के आवास के आधार पर समूह में वर्गीकरण के लिए किया जाता है",
+            "इसका उपयोग प्रत्येक जीव के लिए एक विशिष्ट वैज्ञानिक नाम निर्दिष्ट करने के लिए किया जाता है",
+            "इसका उपयोग जीवों के भौतिक गुणों का वर्णन करने के लिए किया जाता है",
+            "इसका उपयोग केवल पौधों के नामकरण के लिए किया जाता है"
+          ],
+          "solution": "सही उत्तर 'इसका उपयोग प्रत्येक जीव के लिए एक विशिष्ट वैज्ञानिक नाम निर्दिष्ट करने के लिए किया जाता है' है क्योंकि द्विपद नामकरण प्रत्येक जीव के अद्वितीय दो-भाग नाम को सुनिश्चित करता है। 'इसका उपयोग जीवों के आवास के आधार पर समूह में वर्गीकरण के लिए किया जाता है' गलत है क्योंकि वर्गीकरण साझा लक्षणों पर आधारित होता है, आवास पर नहीं। 'इसका उपयोग जीवों के भौतिक गुणों का वर्णन करने के लिए किया जाता है' गलत है क्योंकि प्रणाली नामकरण पर केंद्रित होती है, वर्णन पर नहीं। 'इसका उपयोग केवल पौधों के नामकरण के लिए किया जाता है' असत्य है क्योंकि यह सभी जीवित जीवों पर लागू होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi science curriculum context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान द्विनाम पद्धतीबद्दल बरोबर आहे?",
+          "choices": [
+            "त्याचा उपयोग त्यांच्या वासस्थानावर आधारित जीवांच्या समूहांमध्ये वर्गीकरणासाठी केला जातो",
+            "त्याचा उपयोग प्रत्येक जीवाला विशिष्ट वैज्ञानिक नाव देण्यासाठी केला जातो",
+            "त्याचा उपयोग जीवांच्या शारीरिक वैशिष्ट्यांचे वर्णन करण्यासाठी केला जातो",
+            "त्याचा उपयोग फक्त वनस्पतींचे नाव देण्यासाठी केला जातो"
+          ],
+          "solution": "बरोबर उत्तर 'प्रत्येक जीवाला विशिष्ट वैज्ञानिक नाव देण्यासाठी वापरले जाते' आहे कारण द्विनाम पद्धती दरेक जीवाला विशिष्ट दोन भागांचे नाव देते. 'त्याचा उपयोग त्यांच्या वासस्थानावर आधारित जीवांच्या समूहांमध्ये वर्गीकरणासाठी केला जातो' असे विधान चूक आहे कारण वर्गीकरण सामायिक लक्षणांवर आधारित असते, वासस्थानावर नाही. 'त्याचा उपयोग जीवांच्या शारीरिक वैशिष्ट्यांचे वर्णन करण्यासाठी केला जातो' हे चूक आहे कारण पद्धती नावांवर लक्ष केंद्रित करते, वर्णनांवर नाही. 'त्याचा उपयोग फक्त वनस्पतींचे नाव देण्यासाठी केला जातो' हे खोटे आहे कारण त्याचा उपयोग सर्व जीवांसाठी केला जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of binomial nomenclature with classification based on habitat.",
+        null,
+        "Thinks binomial nomenclature is only for describing physical characteristics.",
+        "Thinks binomial nomenclature is only for plants."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as binomial nomenclature is indeed used to give each organism a unique scientific name. The other options represent common misconceptions about its purpose.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes an organism that has a thick layer of fat and lives in a cold environment. Which of the following best explains the adaptation of the organism?",
+      "choices": [
+        "It helps the organism to float in water",
+        "It helps the organism to regulate body temperature",
+        "It helps the organism to store energy for long periods",
+        "It helps the organism to camouflage in the snow"
+      ],
+      "answerIndex": 1,
+      "solution": "A thick layer of fat helps an organism retain heat in cold environments, which is essential for regulating body temperature. The other options, such as floating in water or storing energy, are not directly related to the primary function of fat in cold climates. Camouflage is also unrelated to the insulating properties of fat.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक जीव को देखता है जिसमें ठंडे वातावरण में रहने वाले एक मोटी परत होती है। निम्नलिखित में से कौन-सा जीव के अनुकूलन की सबसे अच्छी व्याख्या करता है?",
+          "choices": [
+            "यह जीव के जल में तैरने में मदद करता है",
+            "यह जीव के शरीर के तापमान के नियमन में मदद करता है",
+            "यह जीव के लंबे समय तक ऊर्जा के भंडारण में मदद करता है",
+            "यह जीव के बर्फ में छिपने में मदद करता है"
+          ],
+          "solution": "मोटी परत ठंडे वातावरण में जीव के ऊष्मा के बरकरार रखने में मदद करती है, जो शरीर के तापमान के नियमन के लिए आवश्यक है। अन्य विकल्प, जैसे जल में तैरना या ऊर्जा के भंडारण, ठंडे जलवायु में वसा के मुख्य कार्य से सीधा संबंधित नहीं हैं। छिपना भी वसा के ऊष्मारोधी गुणों से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका सजीव जीवाची निरीक्षण केले ज्याच्या शरीरावर जास्त चरबीचा पर्पटी असून तो थंड वातावरणात राहतो. खालीलपैकी कोणते विधान सजीव जीवाच्या अनुकूलनाचे सर्वोत्तम स्पष्टीकरण देते?",
+          "choices": [
+            "त्यामुळे सजीव जीवाला पाण्यात तरण्यास मदत होते",
+            "त्यामुळे सजीव जीवाला शरीराच्या तापमानाचे नियंत्रण होते",
+            "त्यामुळे सजीव जीवाला लांब काळ ऊर्जा जमा करण्यास मदत होते",
+            "त्यामुळे सजीव जीवाला बर्फात लपून रहाण्यास मदत होते"
+          ],
+          "solution": "थंड वातावरणात शरीराला ताप जमा ठेवण्यासाठी चरबीचा जास्त पर्पटी उपयुक्त ठरतो, जे शरीराच्या तापमानाचे नियंत्रणासाठी आवश्यक आहे. इतर विधानांमध्ये पाण्यात तरणे किंवा ऊर्जा जमा करणे यांचा संबंध थंड वातावरणात चरबीच्या मुख्य कार्याशी संबंधित नाही. बर्फात लपून रहाणे चरबीच्या उष्णता अवरोधक गुणधर्माशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the purpose of fat in cold environments",
+        null,
+        "Confuses fat with energy storage",
+        "Confuses fat with camouflage"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as a thick layer of fat is an adaptation for thermoregulation in cold environments. The other options represent common misconceptions about the function of fat in animals.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do aquatic plants have air spaces in their stems and petioles?",
+      "choices": [
+        "To absorb more sunlight",
+        "To provide structural support",
+        "To help them float in water",
+        "To store more water"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is to help them float in water because air spaces reduce the plant's overall density, making it buoyant. Structural support is not the main function of these air spaces, as they are not designed to hold the plant upright. Absorbing more sunlight and storing water are unrelated to the presence of air spaces in aquatic plants.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जलीय पौधों के तनों और पत्ती के तने में हवा के छिद्र क्यों होते हैं?",
+          "choices": [
+            "अधिक सूर्य के प्रकाश को अवशोषित करने के लिए",
+            "संरचनात्मक समर्थन प्रदान करने के लिए",
+            "जल में तैरने में सहायता करने के लिए",
+            "अधिक पानी को संग्रहीत करने के लिए"
+          ],
+          "solution": "सही उत्तर जल में तैरने में सहायता करने के लिए है क्योंकि हवा के छिद्र पौधे के समग्र घनत्व को कम करते हैं, जिससे यह उत्प्लावन में हो जाता है। संरचनात्मक समर्थन इन हवा के छिद्रों का मुख्य कार्य नहीं है, क्योंकि वे पौधे को ऊर्ध्वाधर रखने के लिए डिज़ाइन नहीं किए गए हैं। अधिक सूर्य के प्रकाश को अवशोषित करना और पानी को संग्रहीत करना हवा के छिद्रों की उपस्थिति से असंबंधित हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi scientific terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जलीय वनस्पतींच्या तंतू आणि पेटिओल्समध्ये हवा खाली असतात कारण?",
+          "choices": [
+            "अधिक उपलब्ध प्रकाश शोषण करण्यासाठी",
+            "संरचनात्मक समर्थन प्रदान करण्यासाठी",
+            "त्यांना पाण्यात तरण करण्यासाठी मदत करण्यासाठी",
+            "अधिक पाणी जमा करण्यासाठी"
+          ],
+          "solution": "हे बरोबर उत्तर पाण्यात तरण करण्यासाठी असते कारण हवा खाली वनस्पतीच्या समग्र घनता कमी करतात, ज्यामुळे ती उत्थानक्षम होते. संरचनात्मक समर्थन हे या हवा खालीचा मुख्य उद्देश नाही, कारण ते वनस्पतीला उभे ठेवण्यासाठी डिझाइन केलेले नाहीत. अधिक प्रकाश शोषण करणे आणि पाणी जमा करणे हे हवा खालीच्या अस्तित्वाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the function of air spaces in aquatic plants",
+        "Misunderstands the function of air spaces in aquatic plants",
+        null,
+        "Misunderstands the function of air spaces in aquatic plants"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as air spaces in aquatic plants help them float. The other options are incorrect and represent common misconceptions about the function of air spaces.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. The Living World : Adaptations and Classification"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:36:32.167Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -2843,6 +2843,2228 @@
       "generatedAt": "2026-10-22T19:22:32.573Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a suffix used to name alcohols in organic compounds?",
+      "choices": [
+        "bromo",
+        "ol",
+        "one",
+        "yne"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'ol' because alcohols in organic compounds are named using the suffix '-ol'. 'bromo' is a prefix used for bromine atoms, 'one' is a suffix for ketones, and 'yne' is a suffix for alkynes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक प्रत्यय है जिसका आर्गेनिक यौगिकों में एल्कोहॉलों के नामकरण के लिए उपयोग किया जाता है?",
+          "choices": [
+            "ब्रोमो",
+            "ओल",
+            "ओन",
+            "इन"
+          ],
+          "solution": "सही उत्तर 'ओल' है क्योंकि आर्गेनिक यौगिकों में एल्कोहॉलों के नामकरण के लिए '-ओल' प्रत्यय का उपयोग किया जाता है। 'ब्रोमो' ब्रोमीन परमाणुओं के लिए एक पूर्वसर्ग है, 'ओन' कीटोन के लिए प्रत्यय है और 'इन' एल्काइन के लिए प्रत्यय है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi chemical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संज्ञानिर्माणाचा अंत्याक्षर अॅल्कोहॉलच्या नावासाठी वापरला जातो?",
+          "choices": [
+            "ब्रोमो",
+            "ओल",
+            "ओन",
+            "इन"
+          ],
+          "solution": "सही उत्तर 'ओल' आहे कारण कार्बनिक यौगिकांमध्ये अॅल्कोहॉलचे नाव अंत्याक्षर '-ओल' वापरून दिले जाते. 'ब्रोमो' हा ब्रोमीन अणूसाठी वापरला जाणारा उपसर्ग आहे, 'ओन' हा कीटोनसाठी अंत्याक्षर आहे आणि 'इन' हा अल्काईनसाठी अंत्याक्षर आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, with appropriate technical terms used in Marathi textbooks. The structure and meaning match the English original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses prefix with suffix",
+        null,
+        "Confuses the suffix for ketones with that for alcohols",
+        "confuses ketone suffix with alcohol suffix"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'ol' for alcohols. The reasoning provided by the author is accurate and matches common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.5 Nomenclature of Carbon Compounds"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 13,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.1 Combustion"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 14,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.1 Combustion"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the common name of ethanoic acid?",
+      "choices": [
+        "Formic acid",
+        "Acetic acid",
+        "Oxalic acid",
+        "Lactic acid"
+      ],
+      "answerIndex": 1,
+      "solution": "Ethanoic acid is the chemical name for acetic acid, which is commonly known as vinegar. The other options are different carboxylic acids with distinct chemical structures and properties. Therefore, the correct answer is acetic acid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एथेनॉइक एसिड का सामान्य नाम क्या है?",
+          "choices": [
+            "फॉर्मिक एसिड",
+            "एसिटिक एसिड",
+            "ऑक्सैलिक एसिड",
+            "लैक्टिक एसिड"
+          ],
+          "solution": "एथेनॉइक एसिड का रासायनिक नाम एसिटिक एसिड होता है जिसे विनेगर के रूप में जाना जाता है। अन्य विकल्प अलग-अलग कार्बोक्सिलिक एसिड हैं जिनकी रासायनिक संरचना और गुण अलग होते हैं। इसलिए सही उत्तर एसिटिक एसिड है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard chemical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एथेनॉइक अॅसिडचे सामान्य नाव काय आहे?",
+          "choices": [
+            "फॉर्मिक अॅसिड",
+            "एसिटिक अॅसिड",
+            "ऑक्सॅलिक अॅसिड",
+            "लॅक्टिक अॅसिड"
+          ],
+          "solution": "एथेनॉइक अॅसिड हे एसिटिक अॅसिडचे रासायनिक नाव आहे, ज्याला सामान्यतः सिरका म्हणतात. इतर विकल्प वेगवेगळ्या कार्बॉक्सिलिक अॅसिड आहेत ज्यांची वेगवेगळी रासायनिक संरचना आणि गुणधर्म आहेत. म्हणूनच योग्य उत्तर एसिटिक अॅसिड आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi chemical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ethanoic acid with formic acid",
+        null,
+        "Misremembers the common name of ethanoic acid",
+        "Confuses ethanoic acid with lactic acid"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Acetic acid), as ethanoic acid is indeed commonly known as acetic acid. The other options are other carboxylic acids, and the reasons for the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.2 Properties of Ethanoic Acid"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which property of carbon allows it to form a large number of compounds?",
+      "choices": [
+        "Tetravalency",
+        "Metallic character",
+        "High melting point",
+        "Low electronegativity"
+      ],
+      "answerIndex": 0,
+      "solution": "Tetravalency allows carbon to form four covalent bonds, enabling it to create a vast array of compounds through different bonding arrangements. Metallic character is not a property of carbon, as it is a nonmetal. High melting point is a physical property and not directly related to compound formation. Low electronegativity would make carbon less likely to form stable covalent bonds with other elements.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्बन के किस गुण के कारण इसके द्वारा बहुत सारे यौगिक बनते हैं?",
+          "choices": [
+            "चतुष्संयोजकता",
+            "धात्विक प्रकृति",
+            "उच्च गलनांक",
+            "कम विद्युत संयोजकता"
+          ],
+          "solution": "चतुष्संयोजकता कार्बन के चार सहसंयोजक बंध बनाने की क्षमता को संदर्भित करती है, जिससे विभिन्न बंधन व्यवस्थाओं के माध्यम से विशाल यौगिकों के निर्माण की संभावना होती है। धात्विक प्रकृति कार्बन के लिए एक गुण नहीं है, क्योंकि यह एक अधातु है। उच्च गलनांक एक भौतिक गुण है और यौगिक बनाने से सीधे संबंधित नहीं है। कम विद्युत संयोजकता कार्बन के अन्य तत्वों के साथ स्थायी सहसंयोजक बंध बनाने की संभावना कम कर देगी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate scientific terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्बनच्या कोणत्या गुणधर्मामुळे त्याने बरेच अणू बनविण्याची क्षमता असते?",
+          "choices": [
+            "चतुष्संयोजकता",
+            "धातुगुण",
+            "उच्च गलनांक",
+            "कमी इलेक्ट्रॉनसंयोजकता"
+          ],
+          "solution": "चतुष्संयोजकतेमुळे कार्बन चार सहसंयोजक बंध बनवू शकतो, ज्यामुळे विविध बंधन व्यवस्थांमुळे त्याने विशाल अणू बनविण्याची क्षमता असते. धातुगुण हा कार्बनचा गुणधर्म नाही, कारण तो अधातु आहे. उच्च गलनांक हा भौमितिक गुणधर्म आहे आणि अणू बनविण्याशी सीधा संबंध नाही. कमी इलेक्ट्रॉनसंयोजकता कार्बनला इतर घटकांशी स्थिर सहसंयोजक बंध बनविण्यास अवरोध करू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses tetravalency with other properties of carbon.",
+        "Does not understand that metallic character is not a feature of carbon.",
+        "Misinterprets the role of melting point in compound formation.','Misunderstands the concept of electronegativity in bond formation.']},{"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Tetravalency), as carbon's ability to form four covalent bonds is the primary reason for its vast number of compounds. The other options are incorrect, and the author's reasons for rejecting them align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "More to Know!"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "Group Activity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which type of carbon compounds have single bonds between carbon atoms?",
+      "choices": [
+        "Saturated compounds",
+        "Unsaturated compounds",
+        "Structural isomers",
+        "Functional groups"
+      ],
+      "answerIndex": 0,
+      "solution": "Saturated compounds have single bonds between carbon atoms. Unsaturated compounds have double or triple bonds. Structural isomers have the same formula but different structures. Functional groups are specific groups of atoms that determine chemical properties.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्बन यौगिकों के किस प्रकार में कार्बन परमाणुओं के बीच एकल बंध होते हैं?",
+          "choices": [
+            "संतृप्त यौगिक",
+            "असंतृप्त यौगिक",
+            "संरचनात्मक समावयवी",
+            "क्रियात्मक समूह"
+          ],
+          "solution": "संतृप्त यौगिक में कार्बन परमाणुओं के बीच एकल बंध होते हैं। असंतृप्त यौगिक में द्विबंध या त्रिबंध होते हैं। संरचनात्मक समावयवी समान सूत्र वाले लेकिन अलग-अलग संरचना वाले होते हैं। क्रियात्मक समूह वे विशिष्ट परमाणु समूह होते हैं जो रासायनिक गुण निर्धारित करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology as found in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्बनच्या कोणत्या यौगिकांमध्ये कार्बन अणूंमध्ये एकक बंध असतात?",
+          "choices": [
+            "संतृप्त यौगिक",
+            "असंतृप्त यौगिक",
+            "रचनात्मक समावयव",
+            "क्रियात्मक गट"
+          ],
+          "solution": "संतृप्त यौगिकांमध्ये कार्बन अणूंमध्ये एकक बंध असतात. असंतृप्त यौगिकांमध्ये द्विबंध किंवा त्रिबंध असतात. रचनात्मक समावयवांमध्ये समान सूत्र असते पण वेगळी रचना असते. क्रियात्मक गट हे विशिष्ट अणूंचे गट असतात जे रासायनिक गुणधर्म निश्चित करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology as found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses saturated with unsaturated compounds",
+        "Does not understand the definition of structural isomers",
+        "Does not know what functional groups are"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Saturated compounds' as they contain only single bonds between carbon atoms. The author's solution and reasoning are accurate and align with standard chemistry definitions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.1 Saturated and Unsaturated Carbon Compounds"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.2 Chains, Branches and Rings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.3 Will you be my Friend?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 10,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.4 Homologous Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a characteristic of carboxylic acids?",
+      "choices": [
+        "They are completely ionised in water",
+        "They have a sweet smell",
+        "They are strong acids",
+        "They react with carbonates to produce carbon dioxide"
+      ],
+      "answerIndex": 3,
+      "solution": "Carboxylic acids, like ethanoic acid, are weak acids and do not completely ionise in water. They have a sour smell, not a sweet one. They are not strong acids. However, they react with carbonates and bicarbonates to produce carbon dioxide, water, and a salt. Hence, the correct answer is that they react with carbonates to produce carbon dioxide.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कार्बोक्सिलिक अम्ल का गुण है?",
+          "choices": [
+            "वे पानी में पूर्ण रूप से आयनित हो जाते हैं",
+            "उनकी गंध मीठी होती है",
+            "वे मजबूत अम्ल होते हैं",
+            "वे कार्बोनेट के साथ अभिक्रिया करके कार्बन डाइऑक्साइड उत्पन्न करते हैं"
+          ],
+          "solution": "कार्बोक्सिलिक अम्ल, जैसे एथेनोइक अम्ल, कमजोर अम्ल होते हैं और पानी में पूर्ण रूप से आयनित नहीं होते हैं। उनकी गंध खट्टी होती है, न कि मीठी। वे मजबूत अम्ल नहीं होते हैं। हालांकि, वे कार्बोनेट और बाइकार्बोनेट के साथ अभिक्रिया करके कार्बन डाइऑक्साइड, पानी और लवण उत्पन्न करते हैं। इसलिए, सही उत्तर यह है कि वे कार्बोनेट के साथ अभिक्रिया करके कार्बन डाइऑक्साइड उत्पन्न करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कार्बॉक्सिलिक अम्लाची वैशिष्ट्ये कोणती आहे?",
+          "choices": [
+            "ते पाण्यात पूर्णपणे आयनीकृत होतात",
+            "त्यांना एक खारट वास असतो",
+            "ते शक्तिशाली अम्ल आहेत",
+            "ते कार्बोनेटसह अभिक्रिया करून कार्बन डायऑक्साइड तयार करतात"
+          ],
+          "solution": "कार्बॉक्सिलिक अम्ल, एथेनॉइक अम्लासारखे, कमकुवत अम्ल आहेत आणि पाण्यात पूर्णपणे आयनीकृत होत नाहीत. त्यांना खारट वास असतो, नाहीतर खारट. ते शक्तिशाली अम्ल नाहीत. मात्र, ते कार्बोनेट आणि बाइकार्बोनेटसह अभिक्रिया करून कार्बन डायऑक्साइड, पाणी आणि लवण तयार करतात. म्हणून, योग्य उत्तर हे आहे की ते कार्बोनेटसह अभिक्रिया करून कार्बन डायऑक्साइड तयार करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the strength of carboxylic acids with mineral acids",
+        "Misremembering the smell of carboxylic acids",
+        "Believes all acids are strong acids without distinguishing between weak and strong acids",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 3, as carboxylic acids react with carbonates to produce carbon dioxide. The reasoning provided by the author is accurate and aligns with the correct scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.2 Properties of Ethanoic Acid"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a property of covalent bonds?",
+      "choices": [
+        "They are formed by the transfer of electrons.",
+        "They are formed by the sharing of electrons.",
+        "They are formed by the attraction between ions.",
+        "They are formed by the donation of electrons."
+      ],
+      "answerIndex": 1,
+      "solution": "Covalent bonds are formed by the sharing of electrons between atoms, which allows each atom to achieve a stable electron configuration. The transfer or donation of electrons leads to ionic bonds, not covalent bonds. The attraction between ions also describes ionic bonding, not covalent bonding.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सहसंयोजक बंध का गुण है?",
+          "choices": [
+            "इनका निर्माण इलेक्ट्रॉनों के स्थानांतरण द्वारा होता है।",
+            "इनका निर्माण इलेक्ट्रॉनों के साझाकरण द्वारा होता है।",
+            "इनका निर्माण आयनों के आकर्षण द्वारा होता है।",
+            "इनका निर्माण इलेक्ट्रॉनों के दान द्वारा होता है।"
+          ],
+          "solution": "सहसंयोजक बंध अणुओं के बीच इलेक्ट्रॉनों के साझाकरण द्वारा बनते हैं, जिससे प्रत्येक परमाणु स्थिर इलेक्ट्रॉन व्यवस्था प्राप्त करता है। इलेक्ट्रॉनों के स्थानांतरण या दान से आयनिक बंध बनते हैं, न कि सहसंयोजक बंध। आयनों के आकर्षण का वर्णन भी आयनिक बंध के लिए है, न कि सहसंयोजक बंध के लिए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect, and technical terms like 'सहसंयोजक बंध' (covalent bond) and 'आयनिक बंध' (ionic bond) are appropriately used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोव्हेंट बॉंडचे गुणधर्म कोणते आहे?",
+          "choices": [
+            "ते इलेक्ट्रॉनच्या हस्तांतरणाद्वारे तयार होतात.",
+            "ते इलेक्ट्रॉनच्या शेअरिंगद्वारे तयार होतात.",
+            "ते आयनांमधील आकर्षणाद्वारे तयार होतात.",
+            "ते इलेक्ट्रॉनच्या दानाद्वारे तयार होतात."
+          ],
+          "solution": "कोव्हेंट बॉंड अणूंमधील इलेक्ट्रॉनच्या शेअरिंगद्वारे तयार होतात, ज्यामुळे प्रत्येक अणू स्थिर इलेक्ट्रॉन कॉन्फिगरेशन प्राप्त करतो. इलेक्ट्रॉनच्या हस्तांतरणाद्वारे किंवा दानाद्वारे आयनिक बॉंड तयार होतात, कोव्हेंट बॉंड नाहीत. आयनांमधील आकर्षण आयनिक बंधनाचे वर्णन करते, कोव्हेंट बंधनाचे नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, but the key is incorrect. The correct answer should be option (2), not (1).",
+          "flag": "translation critique: not one answer at the same position"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses covalent bonds with ionic bonds.",
+        null,
+        "Does not understand the definition of covalent bonds.",
+        "Misinterprets the process of ionic bond formation.'Confuses covalent bond formation with electron donation.']},{"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as covalent bonds are formed by sharing electrons. The other options describe ionic bonds or misunderstand the nature of covalent bonding.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "More to Know!"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "Group Activity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the valency of carbon?",
+      "choices": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answerIndex": 3,
+      "solution": "Carbon has four valence electrons, which allows it to form four covalent bonds. This makes its valency four. The other options do not reflect the number of bonds carbon can typically form.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्बन की संयोजकता क्या है?",
+          "choices": [
+            "एक",
+            "दो",
+            "तीन",
+            "चार"
+          ],
+          "solution": "कार्बन के चार बाह्य इलेक्ट्रॉन होते हैं, जो चार सहसंयोजक बंध बनाने की अनुमति देते हैं। इस कारण इसकी संयोजकता चार होती है। अन्य विकल्प कार्बन द्वारा आमतौर पर बनाए जाने वाले बंधों की संख्या को प्रतिबिंबित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated and maintain the same logical structure and correctness as the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्बनची वलेंसी किती आहे?",
+          "choices": [
+            "एक",
+            "दोन",
+            "तीन",
+            "चार"
+          ],
+          "solution": "कार्बनला चार वैद्युतीय इलेक्ट्रॉन असतात, ज्यामुळे तो चार सहसंयोजक बंध बनवू शकतो. यामुळे त्याची वलेंसी चार असते. इतर विकल्प कार्बनच्या सामान्य बंध बनविण्याच्या क्षमतेचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses valency with other properties",
+        "Confuses valency with other properties",
+        "Confuses valency with other properties",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Four), as carbon has four valence electrons and is tetravalent. The author's solution is accurate, and the reasoning for the distractors is valid as they reflect common misconceptions about valency.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.1 BONDING IN CARBON – THE COVALENT BOND"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.1 BONDING IN CARBON – THE COVALENT BOND"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about saturated carbon compounds?",
+      "choices": [
+        "They contain double bonds between carbon atoms",
+        "They contain triple bonds between carbon atoms",
+        "They are normally not very reactive",
+        "They have a lower reactivity than unsaturated compounds"
+      ],
+      "answerIndex": 2,
+      "solution": "Saturated carbon compounds are those in which all the valencies of carbon atoms are satisfied by single bonds. These compounds are normally not very reactive. Double or triple bonds are found in unsaturated compounds, which are more reactive than saturated ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा संतृप्त कार्बन यौगिकों के बारे में सही कथन है?",
+          "choices": [
+            "उनमें कार्बन परमाणुओं के बीच द्विबंध होते हैं",
+            "उनमें कार्बन परमाणुओं के बीच त्रिबंध होते हैं",
+            "वे सामान्य रूप से बहुत कम अभिक्रियाशील होते हैं",
+            "उनकी अभिक्रियाशीलता असंतृप्त यौगिकों की तुलना में कम होती है"
+          ],
+          "solution": "संतृप्त कार्बन यौगिक वे होते हैं जिनमें कार्बन परमाणुओं की सभी बंधकताएं एकल बंधों द्वारा पूर्ण हो जाती हैं। इन यौगिकों के सामान्य रूप से बहुत कम अभिक्रियाशीलता होती है। द्विबंध या त्रिबंध असंतृप्त यौगिकों में पाए जाते हैं, जो संतृप्त यौगिकों की तुलना में अधिक अभिक्रियाशील होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संतृप्त कार्बन यौगिकांबद्दल योग्य विधान आहे?",
+          "choices": [
+            "त्यांमध्ये कार्बन अणूंमध्ये द्विबंध असतात",
+            "त्यांमध्ये कार्बन अणूंमध्ये त्रिबंध असतात",
+            "ते सामान्यतः खूप अप्रतिक्रियाशील असतात",
+            "त्यांची प्रतिक्रियाशीलता असंतृप्त यौगिकांपेक्षा कमी असते"
+          ],
+          "solution": "संतृप्त कार्बन यौगिक हे अशा यौगिक आहेत ज्यांमध्ये कार्बन अणूंच्या सर्व वलेंसी एककांनी एकल बंधाद्वारे संतुष्ट केले जातात. हे यौगिक सामान्यतः खूप अप्रतिक्रियाशील असतात. द्विबंध किंवा त्रिबंध असंतृप्त यौगिकांमध्ये असतात, जे संतृप्त यौगिकांपेक्षा अधिक प्रतिक्रियाशील असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemistry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses saturated with unsaturated compounds",
+        "Confuses saturated with unsaturated compounds",
+        null,
+        "Confuses the reactivity of saturated and unsaturated compounds"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as saturated compounds have only single bonds and are less reactive. The distractors reflect common misconceptions about saturated vs. unsaturated compounds.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.1 Saturated and Unsaturated Carbon Compounds"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.2 Chains, Branches and Rings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.3 Will you be my Friend?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 10,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.4 Homologous Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a correct way to name a three-carbon chain with a ketone group?",
+      "choices": [
+        "Propanone",
+        "Propanal",
+        "Propanol",
+        "Propanoic acid"
+      ],
+      "answerIndex": 0,
+      "solution": "Propanone is the correct name because a ketone group is indicated by the suffix 'one'. Propanal is an aldehyde, propanol is an alcohol, and propanoic acid is a carboxylic acid, none of which have a ketone group.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक तीन कार्बन श्रृंखला के साथ एक कीटोन समूह के नामकरण का सही तरीका है?",
+          "choices": [
+            "प्रोपेनोन",
+            "प्रोपेनल",
+            "प्रोपेनॉल",
+            "प्रोपेनॉइक अम्ल"
+          ],
+          "solution": "प्रोपेनोन सही नाम है क्योंकि कीटोन समूह को 'एक' अंत्याक्षर द्वारा दर्शाया जाता है। प्रोपेनल एक ऐल्डिहाइड है, प्रोपेनॉल एक ऐल्कोहॉल है, और प्रोपेनॉइक अम्ल एक कार्बोक्सिलिक अम्ल है, जिनमें से कोई भी कीटोन समूह नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the correct answer position, and uses standard Hindi chemical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता तीन कार्बन श्रृंखलेसह एक कीटोन गट असलेल्या नावाचा योग्य प्रकार आहे?",
+          "choices": [
+            "प्रोपॅनॉन",
+            "प्रोपॅनॅल",
+            "प्रोपॅनॉल",
+            "प्रोपॅनॉइक अॅसिड"
+          ],
+          "solution": "प्रोपॅनॉन हे खरे नाव आहे कारण कीटोन गट फक्त 'ऑन' उपसर्गाने दर्शविला जातो. प्रोपॅनॅल हे अल्डिहाइड आहे, प्रोपॅनॉल हे एल्कोहॉल आहे आणि प्रोपॅनॉइक अॅसिड हे कार्बॉक्सिलिक अॅसिड आहे, ज्यांमध्ये कीटोन गट नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, retains the same meaning, and uses standard chemical terminology as taught in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses aldehyde with ketone",
+        "Confuses alcohol with ketone",
+        "Confuses carboxylic acid with ketone"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is propanone, as it follows the IUPAC naming convention for ketones. The reasoning provided by the author is accurate and matches the common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON",
+            "4.2.5 Nomenclature of Carbon Compounds"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 13,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.1 Combustion"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 14,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.1 Combustion"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why is the reaction of ethanol with sodium considered a displacement reaction?",
+      "choices": [
+        "Because sodium displaces hydrogen from ethanol",
+        "Because sodium is a strong reducing agent",
+        "Because ethanol is a strong acid",
+        "Because sodium reacts violently with ethanol"
+      ],
+      "answerIndex": 0,
+      "solution": "The reaction of ethanol with sodium is a displacement reaction because sodium displaces hydrogen from the ethanol molecule, forming sodium ethoxide and hydrogen gas. Sodium is a reactive metal, but the key reason for the reaction being displacement is the replacement of hydrogen.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एथेनॉल के सोडियम के साथ अभिक्रिया को विस्थापन अभिक्रिया क्यों माना जाता है?",
+          "choices": [
+            "क्योंकि सोडियम एथेनॉल से हाइड्रोजन को विस्थापित कर देता है",
+            "क्योंकि सोडियम एक मजबूत अपचायक एजेंट है",
+            "क्योंकि एथेनॉल एक मजबूत अम्ल है",
+            "क्योंकि सोडियम एथेनॉल के साथ तीव्र अभिक्रिया करता है"
+          ],
+          "solution": "एथेनॉल के सोडियम के साथ अभिक्रिया एक विस्थापन अभिक्रिया है क्योंकि सोडियम एथेनॉल अणु से हाइड्रोजन को विस्थापित कर देता है, जिससे सोडियम एथॉक्साइड और हाइड्रोजन गैस बनती है। सोडियम एक प्रतिक्रियाशील धातु है, लेकिन अभिक्रिया के विस्थापन होने का मुख्य कारण हाइड्रोजन के स्थानांतरण है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "इथेनॉलचा सोडियमशी प्रतिक्रिया का विस्थापन प्रतिक्रिया मानली जाते?",
+          "choices": [
+            "कारण सोडियम इथेनॉलमधून हायड्रोजन विस्थापित करतो",
+            "कारण सोडियम एक मजबूत अपचायक एजंट आहे",
+            "कारण इथेनॉल एक मजबूत अम्ल आहे",
+            "कारण सोडियम इथेनॉलशी तीव्र रूपाने प्रतिक्रिया करतो"
+          ],
+          "solution": "इथेनॉलचा सोडियमशी प्रतिक्रिया विस्थापन प्रतिक्रिया असते कारण सोडियम इथेनॉल अणूमधून हायड्रोजन विस्थापित करतो, सोडियम इथॉक्साइड आणि हायड्रोजन गॅस तयार करतो. सोडियम एक प्रतिक्रियाशील धातू आहे, परंतु प्रतिक्रियेच्या विस्थापन असण्याचा मुख्य कारण हायड्रोजनचा बदल आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the role of sodium as a reducing agent",
+        "Misunderstands the nature of ethanol as an acid",
+        "Thinks reactivity alone defines the reaction type"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as sodium displaces hydrogen from ethanol, forming sodium ethoxide and hydrogen gas. The other options reflect common misconceptions about the role of sodium, the acidity of ethanol, and the nature of the reaction type.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.2 Oxidation"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.3 Addition Reaction"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.4 Substitution Reaction"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.1 Properties of Ethanol"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 19,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.1 Properties of Ethanol",
+            "Do You Know?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following compounds contains a ketone group?",
+      "choices": [
+        "Ethanol",
+        "Propanal",
+        "Butanone",
+        "Methanoic acid"
+      ],
+      "answerIndex": 2,
+      "solution": "Butanone contains a ketone group because it has a carbonyl group (C=O) bonded to two carbon atoms. Ethanol has an alcohol group (–OH), propanal has an aldehyde group (–CHO), and methanoic acid has a carboxylic acid group (–COOH), none of which are ketones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा यौगिक एक कीटोन समूह रखता है?",
+          "choices": [
+            "एथेनॉल",
+            "प्रोपेनल",
+            "ब्यूटेनोन",
+            "मेथेनॉइक अम्ल"
+          ],
+          "solution": "ब्यूटेनोन में कीटोन समूह होता है क्योंकि इसमें दो कार्बन परमाणुओं से जुड़ा कार्बोनिल समूह (C=O) होता है। एथेनॉल में एल्कोहॉल समूह (–OH) होता है, प्रोपेनल में ऐल्डिहाइड समूह (–CHO) होता है और मेथेनॉइक अम्ल में कार्बोक्सिलिक अम्ल समूह (–COOH) होता है, जिनमें से कोई भी कीटोन नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi chemical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता द्रव्य कीटोन समूह बरोबर आहे?",
+          "choices": [
+            "इथेनॉल",
+            "प्रोपॅनल",
+            "ब्यूटेनॉन",
+            "मेथेनॉइक अम्ल"
+          ],
+          "solution": "ब्यूटेनॉनमध्ये कीटोन समूह असतो कारण त्यामध्ये एक कार्बोनिल समूह (C=O) दोन कार्बन परमाणूंशी जुडलेला असतो. इथेनॉलमध्ये एल्कोहॉल समूह (–OH) असतो, प्रोपॅनलमध्ये अल्डिहाईड समूह (–CHO) असतो आणि मेथेनॉइक अम्लामध्ये कार्बॉक्सिलिक ऍसिड समूह (–COOH) असतो, जे कीटोन नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi chemical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses alcohol with ketone group.",
+        "Mixes up aldehyde with ketone group.",
+        null,
+        "Does not recognize the structure of ketone group.'Confuses carboxylic acid with ketone group.']},{"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (butanone), as it contains a ketone group. The other options contain alcohol, aldehyde, and carboxylic acid groups, respectively. The author's reasoning aligns with standard organic chemistry and the misconceptions students might have.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "More to Know!"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "Group Activity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is an example of a substitution reaction involving a hydrocarbon?",
+      "choices": [
+        "Addition of hydrogen to ethene",
+        "Combustion of methane",
+        "Reaction of methane with chlorine in sunlight",
+        "Dehydration of ethanol"
+      ],
+      "answerIndex": 2,
+      "solution": "The reaction of methane with chlorine in sunlight is a substitution reaction because chlorine replaces hydrogen atoms in methane. The other options are not substitution reactions: addition of hydrogen to ethene is an addition reaction, combustion of methane is an oxidation reaction, and dehydration of ethanol is a removal of water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा हाइड्रोकार्बन के साथ एक प्रतिस्थापन अभिक्रिया का उदाहरण है?",
+          "choices": [
+            "एथीन में हाइड्रोजन का योग",
+            "मीथेन का दहन",
+            "सूर्य के प्रकाश में मीथेन की क्लोरीन के साथ अभिक्रिया",
+            "एथेनॉल का जल निष्कर्षण"
+          ],
+          "solution": "सूर्य के प्रकाश में मीथेन की क्लोरीन के साथ अभिक्रिया एक प्रतिस्थापन अभिक्रिया है क्योंकि क्लोरीन मीथेन में हाइड्रोजन परमाणुओं को स्थानांतरित कर देता है। अन्य विकल्प प्रतिस्थापन अभिक्रिया नहीं हैं: एथीन में हाइड्रोजन का योग एक योग अभिक्रिया है, मीथेन का दहन ऑक्सीकरण अभिक्रिया है, और एथेनॉल का जल निष्कर्षण जल के निष्कर्षण के समान है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता हायड्रोकार्बनच्या एका संक्रमण अभिक्रियेचा उदाहरण आहे?",
+          "choices": [
+            "एथीनमध्ये हायड्रोजनचे जोडणे",
+            "मीथेनचे ज्वलन",
+            "सूर्यप्रकाशात मीथेनचा क्लोरीनशी अभिक्रिया",
+            "एथेनॉलचे जलहरण"
+          ],
+          "solution": "सूर्यप्रकाशात मीथेनचा क्लोरीनशी अभिक्रिया हा एक संक्रमण अभिक्रिया आहे कारण क्लोरीन मीथेनमधील हायड्रोजन अणू बदलतो. इतर विकल्प संक्रमण अभिक्रिया नाहीत: एथीनमध्ये हायड्रोजनचे जोडणे एक जोडण अभिक्रिया आहे, मीथेनचे ज्वलन ऑक्सिडेशन अभिक्रिया आहे आणि एथेनॉलचे जलहरण हायड्रोजन दूर करणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, technical terms are appropriate for Marathi-medium education, and the correct answer remains option (3).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks addition reactions are substitution reactions",
+        "Confuses oxidation with substitution",
+        null,
+        "Misinterprets dehydration as substitution"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as the reaction of methane with chlorine in sunlight is a classic example of a substitution reaction. The author's reasoning aligns with standard chemistry concepts and correctly identifies the misconceptions in the other options.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.2 Oxidation"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.3 Addition Reaction"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.4 Substitution Reaction"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.1 Properties of Ethanol"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 19,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.1 Properties of Ethanol",
+            "Do You Know?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following statements is true about the use of ethanol as a fuel?",
+      "choices": [
+        "Ethanol produces more harmful emissions than petrol",
+        "Ethanol is not a clean fuel because it produces carbon monoxide",
+        "Ethanol produces only carbon dioxide and water when burned in sufficient air",
+        "Ethanol is more expensive than petrol"
+      ],
+      "answerIndex": 2,
+      "solution": "Ethanol is considered a clean fuel because it produces only carbon dioxide and water when burned in sufficient air. The other statements are false: ethanol produces fewer harmful emissions than petrol, it does not produce carbon monoxide when burned properly, and it is generally less expensive than petrol.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन ईंधन के रूप में एथेनॉल के उपयोग के बारे में सत्य है?",
+          "choices": [
+            "एथेनॉल पेट्रोल की तुलना में अधिक हानिकारक उत्सर्जन उत्पन्न करता है",
+            "एथेनॉल एक साफ ईंधन नहीं है क्योंकि यह कार्बन मोनोऑक्साइड उत्पन्न करता है",
+            "एथेनॉल के पर्याप्त हवा में जलने पर केवल कार्बन डाइऑक्साइड और पानी उत्पन्न होता है",
+            "एथेनॉल पेट्रोल की तुलना में महंगा होता है"
+          ],
+          "solution": "एथेनॉल को एक साफ ईंधन माना जाता है क्योंकि इसके पर्याप्त हवा में जलने पर केवल कार्बन डाइऑक्साइड और पानी उत्पन्न होता है। अन्य कथन असत्य हैं: एथेनॉल पेट्रोल की तुलना में कम हानिकारक उत्सर्जन उत्पन्न करता है, इसके ठीक तरह से जलने पर कार्बन मोनोऑक्साइड उत्पन्न नहीं होता है, और यह सामान्यतः पेट्रोल की तुलना में सस्ता होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान इथेनॉल इंधनाच्या वापराबद्दल खरा आहे?",
+          "choices": [
+            "इथेनॉल पेट्रोलपेक्षा अधिक हानिकारक उत्सर्जन उत्पन्न करतो",
+            "इथेनॉल शुद्ध इंधन नाही कारण ते कार्बन मोनोऑक्साइड उत्पन्न करतो",
+            "इथेनॉल पुरेसर हवेत जाळल्यास कार्बन डायऑक्साइड आणि पाणी फक्त उत्पन्न करतो",
+            "इथेनॉल पेट्रोलपेक्षा महाग आहे"
+          ],
+          "solution": "इथेनॉल शुद्ध इंधन मानले जाते कारण ते पुरेसर हवेत जाळल्यास कार्बन डायऑक्साइड आणि पाणी फक्त उत्पन्न करतो. इतर विधाने खोटी आहेत: इथेनॉल पेट्रोलपेक्षा कमी हानिकारक उत्सर्जन उत्पन्न करतो, ते योग्यरित्या जाळल्यास कार्बन मोनोऑक्साइड उत्पन्न करत नाही आणि ते सामान्यतः पेट्रोलपेक्षा स्वस्त आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misconceives ethanol as more harmful than petrol",
+        "Incorrectly assumes ethanol produces carbon monoxide",
+        null,
+        "Believes ethanol is more expensive than petrol"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as ethanol, when burned completely, produces only carbon dioxide and water. The other options reflect common misconceptions about ethanol's emissions and cost.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.2 Oxidation"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.3 Addition Reaction"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.4 Substitution Reaction"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.1 Properties of Ethanol"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 19,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.1 Properties of Ethanol",
+            "Do You Know?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Why is a larger amount of soap needed to wash clothes in hard water?",
+      "choices": [
+        "Because soap is less effective",
+        "Because soap reacts with calcium and magnesium ions",
+        "Because soap is not soluble in hard water",
+        "Because soap forms a cloudy solution"
+      ],
+      "answerIndex": 1,
+      "solution": "In hard water, calcium and magnesium ions react with soap to form insoluble precipitates, known as scum. This reduces the effectiveness of soap and requires a larger amount to be used. Soap is not less effective, it is not insoluble in hard water, and the cloudiness is due to micelles, not the amount used. Hence, the correct answer is that soap reacts with calcium and magnesium ions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्यों अधिक मात्रा में साबुन की आवश्यकता होती है कठोर पानी में कपड़े धोने के लिए?",
+          "choices": [
+            "क्योंकि साबुन कम प्रभावी होता है",
+            "क्योंकि साबुन कैल्शियम एवं मैग्नीशियम आयनों के साथ अभिक्रिया करता है",
+            "क्योंकि साबुन कठोर पानी में अविलेय होता है",
+            "क्योंकि साबुन एक धूलिल घोल बनाता है"
+          ],
+          "solution": "कठोर पानी में कैल्शियम एवं मैग्नीशियम आयन साबुन के साथ अभिक्रिया करके अविलेय अवशेष बनाते हैं, जिन्हें स्कम कहा जाता है। इससे साबुन की प्रभावशीलता कम हो जाती है एवं अधिक मात्रा में उपयोग करने की आवश्यकता होती है। साबुन कम प्रभावी नहीं होता, यह कठोर पानी में अविलेय नहीं होता एवं धूलिलता माइसेल के कारण होती है, न कि मात्रा के कारण। अतः सही उत्तर यह है कि साबुन कैल्शियम एवं मैग्नीशियम आयनों के साथ अभिक्रिया करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कारण खोबरे पाण्यामध्ये कपडे धुण्यासाठी जास्त रक्कम आवश्यक असते?",
+          "choices": [
+            "कारण साबण ओघाचे असते",
+            "कारण साबण कॅल्शियम आणि मॅग्नेशियम आयनांसह अभिक्रिया करते",
+            "कारण साबण खोबरे पाण्यामध्ये अविलेय असते",
+            "कारण साबण घोल विरोधी घोल तयार करते"
+          ],
+          "solution": "खोबरे पाण्यामध्ये, कॅल्शियम आणि मॅग्नेशियम आयन साबणसह अभिक्रिया करून अविलेय अवक्षेप तयार करतात, ज्याला स्कम म्हणतात. हे साबणाच्या प्रभावशीलतेवर घट करते आणि जास्त रक्कम वापरण्याची आवश्यकता असते. साबण कमी प्रभावशील नाही, खोबरे पाण्यामध्ये अविलेय नाही, आणि घोल असणे मिसेल कारणामुळे आहे, जे वापरलेल्या रकमेचे कारण नाही. म्हणून, योग्य उत्तर हे आहे की साबण कॅल्शियम आणि मॅग्नेशियम आयनांसह अभिक्रिया करते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the effectiveness of soap is reduced without understanding the chemical reason",
+        null,
+        "Misunderstands the solubility of soap in hard water",
+        "Confuses the cause of cloudiness in soap solutions"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that calcium and magnesium ions in hard water react with soap, forming scum and reducing its effectiveness. This justifies why more soap is needed. The reasoning for the other options is also valid, as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.2 Properties of Ethanoic Acid"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student conducted an experiment with hard water and soap. After shaking, the test tube with hard water showed a white curdy precipitate. What is the reason for this observation?",
+      "choices": [
+        "The soap reacts with the minerals in hard water to form scum.",
+        "The soap does not dissolve in hard water.",
+        "The soap is not effective in removing dirt from hard water.",
+        "The soap is not properly mixed with the hard water."
+      ],
+      "answerIndex": 0,
+      "solution": "The soap reacts with the minerals in hard water to form scum, which appears as a white curdy precipitate. This reaction is a chemical process that occurs due to the presence of calcium and magnesium ions in hard water. The other options do not address the chemical interaction that leads to the formation of the precipitate.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने कठोर जल और साबुन के साथ एक प्रयोग किया। हिलाने के बाद, कठोर जल वाले परीक्षण नली में एक सफेद बूंददार अवक्षेप दिखाई दिया। इस अवलोकन के कारण क्या है?",
+          "choices": [
+            "साबुन कठोर जल में उपस्थित खनिजों के साथ अभिक्रिया करके स्कम बनाता है।",
+            "साबुन कठोर जल में घुल नहीं पाता है।",
+            "साबुन कठोर जल में गंदगी हटाने में अक्षम होता है।",
+            "साबुन कठोर जल के साथ सही तरह से मिश्रित नहीं होता है।"
+          ],
+          "solution": "साबुन कठोर जल में उपस्थित खनिजों के साथ अभिक्रिया करके स्कम बनाता है, जो सफेद बूंददार अवक्षेप के रूप में दिखाई देता है। यह अभिक्रिया कठोर जल में कैल्शियम और मैग्नीशियम आयनों की उपस्थिति के कारण एक रासायनिक प्रक्रिया है। अन्य विकल्प अवक्षेप के बनने के कारण रासायनिक अंतःक्रिया को नहीं बताते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने हार्ड वॉटर आणि साबणाच्या प्रयोगाचा अभ्यास केला. हार्ड वॉटर असलेल्या टेस्ट ट्यूबमध्ये हाताने हालवल्यानंतर एका श्वेत कर्दी अवक्षेप दिसला. हा अवलोकन करण्याचे कारण काय आहे?",
+          "choices": [
+            "साबून हार्ड वॉटरमधील खनिजांशी अभिक्रिया करून स्कम तयार करतो.",
+            "साबून हार्ड वॉटरमध्ये विरघळत नाही.",
+            "साबून हार्ड वॉटरमधून धूळ काढण्यास असमर्थ असतो.",
+            "साबून हार्ड वॉटरमध्ये योग्यरीत्या मिसळलेला नाही."
+          ],
+          "solution": "साबून हार्ड वॉटरमधील खनिजांशी अभिक्रिया करून स्कम तयार करतो, जो श्वेत कर्दी अवक्षेप म्हणून दिसतो. ही अभिक्रिया हार्ड वॉटरमध्ये कॅल्शियम आणि मॅग्नेशियम आयनांच्या उपस्थितीमुळे घडते. इतर विकल्प हा अवक्षेप तयार होण्याच्या रासायनिक अंतर्क्रियेला टिपत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Does not understand the chemical reaction between soap and hard water minerals.",
+        "Misinterprets the solubility of soap in hard water.",
+        "Fails to recognize the role of soap in dirt removal in hard water.'Incorrectly assumes that mixing is the cause of the precipitate.']},{"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the formation of a white curdy precipitate in hard water with soap is due to the reaction between soap and minerals like calcium and magnesium, forming scum. The other options are incorrect because they fail to explain the chemical reaction that causes the precipitate.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "More to Know!"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "Group Activity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a molecule has a structure similar to graphite, where each carbon atom is bonded to three other carbon atoms in a hexagonal array, what type of bonds are primarily present in this structure?",
+      "choices": [
+        "Single bonds",
+        "Double bonds",
+        "Triple bonds",
+        "No bonds"
+      ],
+      "answerIndex": 0,
+      "solution": "In a structure where each carbon atom is bonded to three others in a hexagonal array, each carbon forms three single bonds with neighboring atoms. This arrangement allows for the stability of the structure. Double and triple bonds are not the primary type of bonding in this configuration, and the presence of bonds is essential for the structure to exist.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक अणु ग्रेफाइट के समान संरचना रखता है, जहां प्रत्येक कार्बन परमाणु छह कोनों वाले आयतन में तीन अन्य कार्बन परमाणुओं से बंधा होता है, तो इस संरचना में मुख्य रूप से किस प्रकार के बंध उपस्थित होते हैं?",
+          "choices": [
+            "एकल बंध",
+            "द्वि-बंध",
+            "त्रि-बंध",
+            "कोई बंध नहीं"
+          ],
+          "solution": "एक संरचना में जहां प्रत्येक कार्बन परमाणु छह कोनों वाले आयतन में तीन अन्य परमाणुओं से बंधा होता है, प्रत्येक कार्बन तीन एकल बंध बनाता है। इस व्यवस्था के कारण संरचना की स्थिरता होती है। इस व्यवस्था में द्वि-बंध और त्रि-बंध मुख्य बंध नहीं होते हैं और संरचना के अस्तित्व के लिए बंधों की उपस्थिति आवश्यक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर अणूची संरचना ग्रेफाइटसारखी असेल, जेथे प्रत्येक कार्बन अणू छह कोनांच्या विन्यासात तीन इतर कार्बन अणूंशी बद्ध असेल, तर या संरचनेमध्ये प्रमुखरित्या कोणते बंध असतात?",
+          "choices": [
+            "एकाधिक बंध",
+            "द्विबंध",
+            "त्रिबंध",
+            "कोणतेही बंध नाही"
+          ],
+          "solution": "छह कोनांच्या विन्यासात प्रत्येक कार्बन अणू तीन इतर अणूंशी बद्ध असल्यास, प्रत्येक कार्बन अणू इतर अणूंशी तीन एकाधिक बंध तयार करतो. हा विन्यास संरचनेच्या स्थिरतेसाठी अनुकूल असतो. या संरचनेमध्ये द्विबंध आणि त्रिबंध प्रमुख बंध नसतात, आणि संरचना अस्तित्वात राहण्यासाठी बंधांच्या अस्तित्वाची आवश्यकता असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical integrity of the original question. All terms are correctly translated into Marathi as used in standard textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses single bonds with double bonds",
+        "Confuses single bonds with triple bonds",
+        "Misunderstands the structure of graphite"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, and the solution correctly identifies that the primary bonds in a graphite-like structure are single bonds, despite the presence of one double bond per carbon atom. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.1 BONDING IN CARBON – THE COVALENT BOND"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.1 BONDING IN CARBON – THE COVALENT BOND"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is methanol more dangerous than ethanol when consumed?",
+      "choices": [
+        "Because methanol is more volatile than ethanol",
+        "Because methanol reacts with the liver to form a toxic compound",
+        "Because methanol is more soluble in water than ethanol",
+        "Because methanol is more flammable than ethanol"
+      ],
+      "answerIndex": 1,
+      "solution": "Methanol is more dangerous than ethanol because it is oxidised in the liver to form methanal, a toxic compound that can cause blindness and death. The other options are not the primary reasons for methanol's danger: volatility, solubility, and flammability do not directly explain its toxicity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेथनॉल के सेवन के बाद एथनॉल की तुलना में अधिक खतरनाक क्यों होता है?",
+          "choices": [
+            "क्योंकि मेथनॉल एथनॉल की तुलना में अधिक वाष्पशील होता है",
+            "क्योंकि मेथनॉल लीवर में एक विषैला यौगिक बनाता है",
+            "क्योंकि मेथनॉल एथनॉल की तुलना में पानी में अधिक घुलनशील होता है",
+            "क्योंकि मेथनॉल एथनॉल की तुलना में अधिक ज्वलनशील होता है"
+          ],
+          "solution": "मेथनॉल एथनॉल की तुलना में अधिक खतरनाक होता है क्योंकि यह लीवर में मेथेनल में ऑक्सीकृत हो जाता है, एक विषैला यौगिक जो अंधापन और मृत्यु का कारण बन सकता है। अन्य विकल्प मेथनॉल के खतरे के प्रमुख कारण नहीं हैं: वाष्पशीलता, घुलनशीलता और ज्वलनशीलता इसकी विषाक्तता की सीधी व्याख्या नहीं करती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms like 'लीवर' (liver) and 'विषैला यौगिक' (toxic compound) that are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेथनॉल खालील एथेनॉलपेक्षा जास्त धोकादायक का आहे?",
+          "choices": [
+            "कारण मेथनॉल एथेनॉलपेक्षा जास्त वाष्पीभवन करतो",
+            "कारण मेथनॉल लिव्हरशी तीव्र प्रतिक्रिया करून एक विषारी अणू तयार करतो",
+            "कारण मेथनॉल एथेनॉलपेक्षा जास्त पाण्यात विरघळतो",
+            "कारण मेथनॉल एथेनॉलपेक्षा जास्त ज्वलनशील आहे"
+          ],
+          "solution": "मेथनॉल एथेनॉलपेक्षा जास्त धोकादायक आहे कारण तो लिव्हरमध्ये मेथॅनलमध्ये ऑक्सिडाइज केला जातो, जो एक विषारी अणू आहे जो अंधत्व आणि मृत्यू उत्पन्न करू शकतो. इतर विकल्प मेथनॉलच्या धोकादायकतेचे प्रमुख कारण नाहीत: वाष्पीभवन, विरघळता आणि ज्वलनशीलता ही त्याच्या विषारीतेच्या सीधा स्पष्टीकरण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on physical properties instead of chemical effects",
+        null,
+        "Confuses the chemical transformation of methanol",
+        "Misunderstands solubility as the main danger"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as methanol is metabolized into the toxic compound methanal in the liver. The other options relate to physical properties or misconceptions about toxicity.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.2 Oxidation"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.3 Addition Reaction"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.3 CHEMICAL PROPERTIES OF CARBON COMPOUNDS",
+            "4.3.4 Substitution Reaction"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.1 Properties of Ethanol"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 19,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.1 Properties of Ethanol",
+            "Do You Know?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why can't silicon form as many compounds as carbon?",
+      "choices": [
+        "Because silicon is less reactive",
+        "Because silicon cannot form long chains",
+        "Because silicon has a higher atomic mass",
+        "Because silicon is a metalloid"
+      ],
+      "answerIndex": 1,
+      "solution": "Carbon can form long chains and rings due to its ability to form strong and stable C–C bonds. Silicon, although in the same group, has weaker Si–Si bonds and cannot form extensive chains. This limits the number of compounds it can form. Silicon is not less reactive, it does not have a higher atomic mass, and being a metalloid is not the reason for its limited compound formation. Hence, the correct answer is that silicon cannot form long chains.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्बन की तुलना में सिलिकॉन क्यों इतने अधिक यौगिक नहीं बना सकता?",
+          "choices": [
+            "क्योंकि सिलिकॉन कम प्रतिक्रियाशील है",
+            "क्योंकि सिलिकॉन लंबी श्रृंखलाएं नहीं बना सकता",
+            "क्योंकि सिलिकॉन का परमाणु द्रव्यमान अधिक है",
+            "क्योंकि सिलिकॉन धातु-अधातु है"
+          ],
+          "solution": "कार्बन कार्बन-कार्बन बंधों की शक्ति और स्थायित्व के कारण लंबी श्रृंखलाएं और वलय बना सकता है। सिलिकॉन, यद्यपि एक ही समूह में है, लेकिन कमजोर सिलिकॉन-सिलिकॉन बंधों के कारण विस्तारित श्रृंखलाएं नहीं बना सकता है। इससे इसके द्वारा बनाए जा सकने वाले यौगिकों की संख्या सीमित रहती है। सिलिकॉन कम प्रतिक्रियाशील नहीं है, इसका परमाणु द्रव्यमान अधिक नहीं है, और धातु-अधातु होना इसके यौगिक बनाने में सीमित होने का कारण नहीं है। अतः सही उत्तर यह है कि सिलिकॉन लंबी श्रृंखलाएं नहीं बना सकता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्बनपेक्षा सिलिकॉन अशा अनेक अणु बनवू शकत नाही कारण काय?",
+          "choices": [
+            "कारण सिलिकॉन कमी प्रतिक्रियाशील आहे",
+            "कारण सिलिकॉन लांब श्रृंखला बनवू शकत नाही",
+            "कारण सिलिकॉनचा अणु वजन जास्त आहे",
+            "कारण सिलिकॉन धातू-अधातू आहे"
+          ],
+          "solution": "कार्बन आपल्या कार्बन-कार्बन बंधांच्या शक्ती आणि स्थिरतेमुळे लांब श्रृंखला आणि वलय बनवू शकतो. सिलिकॉन, तरी एका गटात असल्याने, कमकुवत सिलिकॉन-सिलिकॉन बंध असल्याने विस्तृत श्रृंखला बनवू शकत नाही. हे त्याच्या अणु बनविण्याच्या क्षमतेवर मर्यादा आणते. सिलिकॉन कमी प्रतिक्रियाशील नाही, त्याचा अणु वजन जास्त नाही आणि धातू-अधातू असणे त्याच्या अणु बनविण्याच्या क्षमतेचे कारण नाही. म्हणूनच योग्य उत्तर म्हणजे सिलिकॉन लांब श्रृंखला बनवू शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses reactivity with the ability to form compounds",
+        null,
+        "Mistakenly thinks atomic mass affects compound formation",
+        "Misinterprets the classification of silicon as a metalloid"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the inability to form long chains is the key reason, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.4 SOME IMPORTANT CARBON COMPOUNDS – ETHANOL",
+            "4.4.2 Properties of Ethanoic Acid"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is carbon preferred over silicon for forming a large number of compounds?",
+      "choices": [
+        "Carbon has a larger atomic size than silicon.",
+        "Carbon forms stronger bonds than silicon.",
+        "Carbon has a lower electronegativity than silicon.",
+        "Carbon is more reactive than silicon."
+      ],
+      "answerIndex": 1,
+      "solution": "Carbon forms stronger bonds than silicon, which allows it to create a wide variety of stable compounds through extensive catenation. Silicon's larger size leads to weaker bonds, limiting its ability to form as many compounds. The other options are incorrect because atomic size and electronegativity differences do not directly explain the preference for carbon, and carbon is not more reactive than silicon.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्बन को सिलिकॉन के बजाय बहुत सारे यौगिकों के निर्माण के लिए क्यों पसंद किया जाता है?",
+          "choices": [
+            "कार्बन का परमाणु आकार सिलिकॉन के बराबर है।",
+            "कार्बन अधिक मजबूत बंधन बनाता है।",
+            "कार्बन की विद्युत संयोजकता सिलिकॉन की तुलना में कम है।",
+            "कार्बन सिलिकॉन की तुलना में अधिक अभिक्रियाशील है।"
+          ],
+          "solution": "कार्बन अधिक मजबूत बंधन बनाता है, जो इसे विस्तारित कैटेनेशन के माध्यम से विस्तृत विविध स्थायी यौगिकों के निर्माण की अनुमति देता है। सिलिकॉन के बड़े आकार के कारण इसके बंधन कमजोर होते हैं, जो इसके द्वारा इतने अधिक यौगिकों के निर्माण की क्षमता को सीमित करते हैं। अन्य विकल्प गलत हैं क्योंकि परमाणु आकार और विद्युत संयोजकता के अंतर लगभग कार्बन के प्राथमिकता की व्याख्या नहीं करते हैं और कार्बन सिलिकॉन की तुलना में अधिक अभिक्रियाशील नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्बनला सिलिकॉनच्या तुलनेत अधिक संख्येने अणू तयार करण्यासाठी पसंती दिली जाते कारण?",
+          "choices": [
+            "कार्बनचा परमाणु आकार सिलिकॉनपेक्षा मोठा असतो.",
+            "कार्बन जास्त शक्तिशाली बंध बनवतो.",
+            "कार्बनची विद्युत ऋणता सिलिकॉनपेक्षा कमी असते.",
+            "कार्बन सिलिकॉनपेक्षा जास्त प्रतिक्रियाशील असतो."
+          ],
+          "solution": "कार्बन जास्त शक्तिशाली बंध बनवतो, ज्यामुळे त्याला विस्तृत कॅटेनेशनद्वारे स्थिर अणूची विविधता तयार करण्याची क्षमता असते. सिलिकॉनचा मोठा आकार त्याच्या बंधांची कमजोरी वाढवतो, ज्यामुळे त्याला इतके अणू तयार करण्याची क्षमता नसते. इतर विकल्प अयोग्य आहेत कारण परमाणु आकार आणि विद्युत ऋणतेतील फरक जास्त अणू तयार करण्याच्या पसंतीला सीधा स्पष्टीकरण देत नाहीत आणि कार्बन सिलिकॉनपेक्षा जास्त प्रतिक्रियाशील नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses atomic size with bond strength.",
+        null,
+        "Does not understand the relationship between bond strength and compound formation.",
+        "Misinterprets the role of electronegativity in bond formation.'Believes that reactivity is the main reason for compound formation.']}]}</think>\n{"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as carbon forms stronger bonds than silicon, allowing for extensive catenation. The author's reasoning aligns with this, and the misconceptions listed for the other options are valid.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "More to Know!"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.5 SOAPS AND DETERGENTS",
+            "Group Activity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it that carbon can form a much larger number of compounds than silicon, even though both elements are in the same group of the periodic table?",
+      "choices": [
+        "Because carbon has a smaller atomic size",
+        "Because carbon is more reactive",
+        "Because carbon is a metal",
+        "Because carbon has a higher melting point"
+      ],
+      "answerIndex": 0,
+      "solution": "Carbon's smaller atomic size allows it to form stronger and more stable covalent bonds, which facilitates extensive bonding with other atoms, leading to a vast number of compounds. Carbon's reactivity, metallic nature, and melting point do not directly explain its ability to form so many compounds. These other options are either incorrect or unrelated to the key factor of atomic size.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्बन, सिलिकॉन की तुलना में बहुत अधिक संख्या में यौगिक बना सकता है, जबकि दोनों तत्व समान आवर्त सारणी के समूह में हैं, इसका क्यों कारण है?",
+          "choices": [
+            "कार्बन के छोटे परमाणु आकार के कारण",
+            "कार्बन अधिक अभिक्रियाशील है के कारण",
+            "कार्बन धातु है के कारण",
+            "कार्बन के उच्च गलनांक के कारण"
+          ],
+          "solution": "कार्बन के छोटे परमाणु आकार के कारण यह अपने साथ अधिक मजबूत एवं स्थायी सहसंयोजक बंधन बना सकता है, जो अन्य परमाणुओं के साथ विस्तृत बंधन की सुविधा प्रदान करता है, जिसके कारण बहुत सारे यौगिक बनते हैं। कार्बन की अभिक्रियाशीलता, धात्विक प्रकृति एवं गलनांक इसके इतने यौगिक बनाने की क्षमता की ओर सीधे से व्याख्या नहीं कर सकते। इन अन्य विकल्पों में से कुछ गलत हैं या यह कारक असंबंधित है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्बन आणि सिलिकॉन दोन्ही आवर्त सारणीच्या एकाच गटात असल्याने, तरीही कार्बन अतिशय जास्त संख्येने अणु बनवू शकतो, तर सिलिकॉन नाही, हे का?",
+          "choices": [
+            "कारण कार्बनचा परमाणु आकार लहान असतो",
+            "कारण कार्बन अधिक अभिक्रियाशील असतो",
+            "कारण कार्बन धातू असतो",
+            "कारण कार्बनचा गलनांक जास्त असतो"
+          ],
+          "solution": "कार्बनचा लहान परमाणु आकार त्याला अधिक शक्तिशाली आणि स्थिर सहसंयोजक बंध बनवण्यास परवानगी देतो, जे इतर परमाणूंशी विस्तृत बंध बनवण्यास मदत करतो, ज्यामुळे अतिशय जास्त संख्येने अणु बनतात. कार्बनची अभिक्रियाशीलता, धातू असणे आणि गलनांक हे त्याच्या अतिशय जास्त संख्येने अणु बनवण्याच्या क्षमतेशी सीधा संबंध नाही. या इतर विकल्पांमध्ये एक चुकीचे असते किंवा ते परमाणु आकाराच्या मुख्य कारणाशी संबंधित नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses atomic size with other properties",
+        "Misinterprets the role of reactivity",
+        "Incorrectly identifies carbon as a metal"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as carbon's smaller atomic size allows for stronger and more stable bonds, facilitating extensive catenation. The other options are incorrect: reactivity is not the main factor, carbon is not a metal, and melting point is not the reason for the large number of compounds.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.1 BONDING IN CARBON – THE COVALENT BOND"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.1 BONDING IN CARBON – THE COVALENT BOND"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc104.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Carbon and its Compounds",
+            "4.2 VERSATILE NATURE OF CARBON"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:11:37.736Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

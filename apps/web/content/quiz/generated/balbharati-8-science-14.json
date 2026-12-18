@@ -2850,6 +2850,94 @@
       "generatedAt": "2026-10-19T10:04:36.885Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Two rods, one made of copper and the other of iron, are heated to the same temperature. Which rod will expand more?",
+      "choices": [
+        "Copper",
+        "Iron",
+        "Both expand equally",
+        "Cannot be determined"
+      ],
+      "answerIndex": 0,
+      "solution": "Copper has a higher coefficient of thermal expansion than iron, meaning it will increase in length more when heated to the same temperature. Iron, having a lower coefficient, will expand less. Both materials expanding equally would only occur if their expansion coefficients were the same, which they are not. The amount of expansion depends directly on the material's coefficient, so the correct answer is copper.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो छड़ें, एक तांबे की और दूसरी लोहे की, को एक ही तापमान तक गर्म किया जाता है। कौन-सी छड़ अधिक फैलेगी?",
+          "choices": [
+            "तांबा",
+            "लोहा",
+            "दोनों बराबर फैलते हैं",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "तांबे का ऊष्मीय प्रसार गुणांक लोहे की तुलना में अधिक होता है, जिसका अर्थ है कि एक ही तापमान तक गर्म करने पर इसकी लंबाई अधिक बढ़ेगी। लोहे का ऊष्मीय प्रसार गुणांक कम होने के कारण इसका प्रसार कम होगा। दोनों सामग्रियां बराबर फैलेंगी केवल तभी जब उनके प्रसार गुणांक समान होंगे, जो कि वास्तव में नहीं है। प्रसार की मात्रा सीधे सामग्री के प्रसार गुणांक पर निर्भर करती है, इसलिए सही उत्तर तांबा है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन छड्या, एक तांब्याची आणि दुसरी लोखंडाची, एकसारख्या तापमानापर्यंत गरम केल्या जातात. कोणती छडी अधिक विस्तार करेल?",
+          "choices": [
+            "तांबे",
+            "लोखंड",
+            "दोन्ही समान प्रमाणात विस्तार करतात",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "तांब्याचा तापमानाचा विस्ताराचा गुणांक लोखंडाच्या तुलनेत जास्त असतो, ज्यामुळे तापमानाच्या एकसारख्या पातळीवर तांब्याची लांबी अधिक वाढते. लोखंडाचा विस्ताराचा गुणांक जास्त नसल्याने त्याचा विस्तार कमी होतो. जर दोन्ही सामग्रीचा विस्ताराचा गुणांक समान असेल तर दोन्ही समान प्रमाणात विस्तार करतील, परंतु ते नाहीत. विस्ताराची प्रमाण विस्ताराच्या गुणांकावर अवलंबून असते, म्हणून योग्य उत्तर तांबे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for thermal expansion.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes all materials expand equally",
+        "Confuses the expansion coefficients of different metals",
+        "Fails to consider the effect of temperature on expansion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is correct. Copper has a higher coefficient of thermal expansion than iron, so it will expand more when heated to the same temperature. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 135,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "14. Measurement and Effects of Heat",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 136,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "14. Measurement and Effects of Heat",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:58:31.232Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -2057,6 +2057,300 @@
       "generatedAt": "2026-10-22T21:06:35.193Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about comparing numbers?",
+      "choices": [
+        "The number with more hundreds is always smaller",
+        "The number with more tens is always bigger",
+        "The number with more hundreds is always bigger",
+        "The number with more ones is always smaller"
+      ],
+      "answerIndex": 2,
+      "solution": "The number with more hundreds is always bigger because when comparing numbers, we first look at the hundreds place. If one number has more hundreds, it is automatically larger, regardless of the other digits. The other options are incorrect because they focus on tens or ones instead of the most significant digit, which determines the overall value of the number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा संख्याओं की तुलना के बारे में सही है?",
+          "choices": [
+            "अधिक सैकड़े वाली संख्या हमेशा छोटी होती है",
+            "अधिक दहाई वाली संख्या हमेशा बड़ी होती है",
+            "अधिक सैकड़े वाली संख्या हमेशा बड़ी होती है",
+            "अधिक इकाई वाली संख्या हमेशा छोटी होती है"
+          ],
+          "solution": "अधिक सैकड़े वाली संख्या हमेशा बड़ी होती है क्योंकि संख्याओं की तुलना करते समय हम सबसे पहले सैकड़े के स्थान पर ध्यान देते हैं। यदि किसी संख्या में अधिक सैकड़े होते हैं तो वह अन्य अंकों के बावजूद हमेशा बड़ी होती है। अन्य विकल्प गलत हैं क्योंकि वे दहाई या इकाई पर ध्यान केंद्रित करते हैं जबकि संख्या के कुल मूल्य को निर्धारित करने वाला सबसे महत्वपूर्ण अंक शतक के स्थान का होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi math terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते संख्यांच्या तुलनेबद्दल खरे आहे?",
+          "choices": [
+            "अधिक शेकडा असलेली संख्या नेहमी लहान असते",
+            "अधिक दशक असलेली संख्या नेहमी मोठी असते",
+            "अधिक शेकडा असलेली संख्या नेहमी मोठी असते",
+            "अधिक एकक असलेली संख्या नेहमी लहान असते"
+          ],
+          "solution": "अधिक शेकडा असलेली संख्या नेहमी मोठी असते कारण संख्यांची तुलना करताना आपण सर्वात प्रथम शेकडा अंक पाहतो. जर एका संख्येला अधिक शेकडा असेल तर ती नेहमी मोठी असते, इतर अंकांच्या बाबतीत अवलंबून राहू नये. इतर विकल्प चुकीचे आहेत कारण ते दशक किंवा एकक वर लक्ष केंद्रित करतात, जे संख्येच्या एकूण मूल्याचे निर्धारण करणारा सर्वात महत्त्वाचा अंक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the significance of the hundreds place with the tens or ones",
+        "Fails to understand that hundreds are more significant than tens",
+        null,
+        "Confuses the place value of ones with overall number size"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as the hundreds place is the most significant digit in numbers up to the hundreds. The other options incorrectly prioritize tens or ones, which is a common misconception among students learning place value.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 5,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Play"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:53:33.755Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the reason 321 is more than 231?",
+      "choices": [
+        "Because 321 has more ones",
+        "Because 321 has more tens",
+        "Because 321 has more hundreds",
+        "Because 321 has more digits"
+      ],
+      "answerIndex": 2,
+      "solution": "321 is more than 231 because it has more hundreds. A pupil who thinks the number of ones matters more would choose the first option. A pupil who thinks the number of tens matters more would choose the second option. A pupil who thinks the number of digits matters more would choose the last option.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "321, 231 से अधिक क्यों है?",
+          "choices": [
+            "क्योंकि 321 में अधिक इकाई हैं",
+            "क्योंकि 321 में अधिक दहाई हैं",
+            "क्योंकि 321 में अधिक सैकड़ा है",
+            "क्योंकि 321 में अधिक अंक हैं"
+          ],
+          "solution": "321, 231 से अधिक है क्योंकि इसमें अधिक सैकड़ा है। एक छात्र जो इकाइयों की संख्या को अधिक महत्व देता है, पहला विकल्प चुनेगा। एक छात्र जो दहाइयों की संख्या को अधिक महत्व देता है, दूसरा विकल्प चुनेगा। एक छात्र जो अंकों की संख्या को अधिक महत्व देता है, अंतिम विकल्प चुनेगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question with appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "321 हा 231 पेकी जास्त का आहे?",
+          "choices": [
+            "कारण 321 मध्ये जास्त एकक आहेत",
+            "कारण 321 मध्ये जास्त दशक आहेत",
+            "कारण 321 मध्ये जास्त शतक आहेत",
+            "कारण 321 मध्ये जास्त अंक आहेत"
+          ],
+          "solution": "321 हा 231 पेकी जास्त आहे कारण त्यामध्ये जास्त शतक आहेत. एका विद्यार्थ्याला एककांच्या संख्येचा जास्त महत्व वाटतो तर तो पहिला विकल्प निवडेल. एका विद्यार्थ्याला दशकांच्या संख्येचा जास्त महत्व वाटतो तर तो दुसरा विकल्प निवडेल. एका विद्यार्थ्याला अंकांच्या संख्येचा जास्त महत्व वाटतो तर तो शेवटचा विकल्प निवडेल.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "focuses on ones place",
+        "focuses on tens place",
+        null,
+        "focuses on number of digits"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 because 321 has more hundreds (3 vs. 2) than 231. The other options reflect common misconceptions about place value.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 5,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Play"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:53:33.755Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following numbers is greater than 321?",
+      "choices": [
+        "231",
+        "312",
+        "320",
+        "325"
+      ],
+      "answerIndex": 3,
+      "solution": "325 is greater than 321 because the hundreds and tens digits are the same, but the ones digit in 325 is larger. 231 has fewer hundreds, 312 has fewer tens, and 320 has fewer ones than 321. When comparing numbers, the digit in the highest place value that differs determines which number is larger.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या 321 से अधिक है?",
+          "choices": [
+            "231",
+            "312",
+            "320",
+            "325"
+          ],
+          "solution": "325, 321 से अधिक है क्योंकि सैकड़ों और दहाई के अंक समान हैं, लेकिन 325 में इकाई का अंक अधिक है। 231 में सैकड़ों कम हैं, 312 में दहाई कम हैं, और 320 में इकाई कम है। संख्याओं की तुलना करते समय, जिस अंक के स्थान मान में अंतर होता है, वह निर्णायक होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi numerical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 321 पेक्षा मोठी आहे?",
+          "choices": [
+            "231",
+            "312",
+            "320",
+            "325"
+          ],
+          "solution": "325 ही 321 पेक्षा मोठी आहे कारण शतक आणि दशक अंक समान आहेत, परंतु 325 मधील एकक अंक जास्त आहे. 231 मध्ये कमी शतक आहेत, 312 मध्ये कमी दशक आहेत आणि 320 मध्ये कमी एकक आहेत. संख्यांची तुलना करताना, ज्या स्थान मूल्यात फरक असतो त्या अंकावर आधारित निर्णय घेतला जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the significance of the hundreds digit, thinking that fewer hundreds can make a number larger",
+        "Fails to understand that the tens digit is less significant than the hundreds digit when comparing numbers",
+        "Fails to compare the ones digit correctly, thinking that a smaller ones digit makes a number larger",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with standard place value comparison rules. The correct answer is 325, as it has the same hundreds and tens digits as 321 but a larger ones digit.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 5,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Play"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm106.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: House of Hundreds - I",
+            "Let us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:53:33.755Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1,0 +1,237 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 12 — Volume and Capacity",
+  "name": "Volume and Capacity",
+  "slug": "balbharati-maths-4-volume-and-capacity",
+  "summary": "Volume and capacity are measured in cubic units and liters, respectively.",
+  "position": 12,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 12 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 12 - आयतन और क्षमता।",
+      "summary": "आयतन घन इकाइयों में और क्षमता लीटर में मापी जाती है।"
+    },
+    "mr": {
+      "name": "अध्याय 12 - आयतन आणि क्षमता.",
+      "summary": "आयतन घन एककांमध्ये आणि क्षमता लीटरमध्ये मोजली जाते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T16:30:12.882Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the unit used to measure the volume of a 3D shape?",
+      "choices": [
+        "Cubic units",
+        "Square units",
+        "Linear units",
+        "Circular units"
+      ],
+      "answerIndex": 0,
+      "solution": "Volume is measured in cubic units because it represents three-dimensional space. Square units measure area, which is two-dimensional, and linear units measure length, which is one-dimensional. Circular units are not a recognized standard for measuring volume.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "3D आकृति के आयतन को मापने के लिए कौन-सी इकाई प्रयोग की जाती है?",
+          "choices": [
+            "घन इकाई",
+            "वर्ग इकाई",
+            "रैखिक इकाई",
+            "वृत्ताकार इकाई"
+          ],
+          "solution": "आयतन को घन इकाई में मापा जाता है क्योंकि यह त्रिआयामी स्थान का प्रतिनिधित्व करता है। वर्ग इकाई क्षेत्रफल को मापती है, जो द्वि-आयामी होता है, और रैखिक इकाई लंबाई को मापती है, जो एक-आयामी होता है। वृत्ताकार इकाई आयतन के मापने के लिए एक मान्यता प्राप्त मानक नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3D आकृतीच्या आयतनाचे मोजमाप करण्यासाठी वापरल्या जाणारी एकक कोणती आहे?",
+          "choices": [
+            "घन एकके",
+            "चौरस एकके",
+            "रेषीय एकके",
+            "वृत्ताकार एकके"
+          ],
+          "solution": "आयतन घन एककांमध्ये मोजले जाते कारण ते त्रिविमीय जागेचे प्रतिनिधित्व करते. चौरस एकके क्षेत्रफळ मोजतात, जे द्विमीय आहे, आणि रेषीय एकके लांबी मोजतात, जे एकमीय आहे. वृत्ताकार एकके आयतन मोजण्यासाठी ओळखली जाणारी मानक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses area with volume",
+        "Confuses length with volume",
+        "No such unit exists"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The reasoning for the distractors aligns with common misconceptions about units of measurement.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 59,
+          "pageStart": 113,
+          "pageEnd": 114,
+          "headingPath": [
+            "12. Volume and Capacity"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 60,
+          "pageStart": 114,
+          "pageEnd": 116,
+          "headingPath": [
+            "12. Volume and Capacity"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 61,
+          "pageStart": 117,
+          "pageEnd": 118,
+          "headingPath": [
+            "12. Volume and Capacity"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 62,
+          "pageStart": 118,
+          "pageEnd": 118,
+          "headingPath": [
+            "12. Volume and Capacity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:30:12.882Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the capacity of a container?",
+      "choices": [
+        "The amount of water needed to fill it to the brim",
+        "The weight of the container",
+        "The volume of the container when empty",
+        "The number of cubes it can hold"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is the amount of water needed to fill it to the brim, as capacity refers to the maximum volume a container can hold. The weight of the container is unrelated to its capacity. The volume when empty does not represent the space available for contents. The number of cubes it can hold depends on the size and shape of the cubes, not the container's actual capacity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बर्तन की क्षमता क्या है?",
+          "choices": [
+            "इसे लाइन तक भरने के लिए आवश्यक पानी की मात्रा",
+            "बर्तन का भार",
+            "खाली होने पर बर्तन का आयतन",
+            "इसमें फिट होने वाले घनों की संख्या"
+          ],
+          "solution": "सही उत्तर लाइन तक भरने के लिए आवश्यक पानी की मात्रा है, क्योंकि क्षमता का अर्थ बर्तन द्वारा धारण की जा सकने वाली अधिकतम आयतन है। बर्तन का भार इसकी क्षमता से संबंधित नहीं है। खाली होने पर आयतन वस्तुओं के लिए उपलब्ध स्थान का प्रतिनिधित्व नहीं करता है। इसमें फिट होने वाले घनों की संख्या घनों के आकार और आकृति पर निर्भर करती है, न कि बर्तन की वास्तविक क्षमता पर।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and retains the original meaning, with appropriate Hindi terminology used for technical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वस्तूची क्षमता काय आहे?",
+          "choices": [
+            "तिच्या किनारीपर्यंत भरण्यासाठी आवश्यक असलेल्या पाण्याची मात्रा",
+            "वस्तूचा वजन",
+            "खाली असताना वस्तूचा आयतन",
+            "तिच्यात ठेवता येणाऱ्या घनट्यांची संख्या"
+          ],
+          "solution": "बरोबर उत्तर तिच्या किनारीपर्यंत भरण्यासाठी आवश्यक असलेल्या पाण्याची मात्रा आहे, कारण क्षमता ही वस्तूमध्ये ठेवता येणाऱ्या अधिकतम आयतनाला संदर्भित करते. वस्तूचा वजन तिच्या क्षमतेशी संबंधित नाही. खाली असताना आयतन तिच्या भरलेल्या अवस्थेचा विचार करत नाही. तिच्यात ठेवता येणाऱ्या घनट्यांची संख्या ही घनट्यांच्या आकारावर अवलंबून असते, वस्तूच्या खर्या क्षमतेशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for 'capacity' and 'volume'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses capacity with weight",
+        "Confuses capacity with empty volume",
+        "Confuses capacity with number of cubes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as capacity refers to the volume of liquid a container can hold when filled to the brim. The other options represent common misconceptions about capacity.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 59,
+          "pageStart": 113,
+          "pageEnd": 114,
+          "headingPath": [
+            "12. Volume and Capacity"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 60,
+          "pageStart": 114,
+          "pageEnd": 116,
+          "headingPath": [
+            "12. Volume and Capacity"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 61,
+          "pageStart": 117,
+          "pageEnd": 118,
+          "headingPath": [
+            "12. Volume and Capacity"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 62,
+          "pageStart": 118,
+          "pageEnd": 118,
+          "headingPath": [
+            "12. Volume and Capacity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:30:12.882Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

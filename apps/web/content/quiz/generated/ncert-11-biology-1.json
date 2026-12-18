@@ -964,6 +964,1170 @@
       "generatedAt": "2026-10-28T12:27:37.423Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the primary purpose of biological names?",
+      "choices": [
+        "To make the names more difficult to remember",
+        "To indicate the Latin origin of the name",
+        "To provide a unique identifier for each organism",
+        "To make the names easier to pronounce"
+      ],
+      "answerIndex": 2,
+      "solution": "Biological names are used to uniquely identify each organism, ensuring that each species has a distinct and universally accepted name. The other options are incorrect because the names are not meant to be difficult, nor are they primarily for spelling ease; the Latin origin is a characteristic, not the main purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जैविक नामों का प्राथमिक उद्देश्य क्या है?",
+          "choices": [
+            "नामों को याद रखने में कठिन बनाना",
+            "नाम के लैटिन मूल को दर्शाना",
+            "प्रत्येक जीव के लिए एक अद्वितीय पहचानकर्ता प्रदान करना",
+            "नामों को उच्चारण में आसान बनाना"
+          ],
+          "solution": "जैविक नाम प्रत्येक जीव के लिए एक अद्वितीय पहचानकर्ता प्रदान करने के लिए उपयोग किए जाते हैं, जिससे प्रत्येक प्रजाति के लिए एक विश्व स्वीकृत नाम होता है। अन्य विकल्प गलत हैं क्योंकि नाम जटिल नहीं होने के लिए नहीं होते हैं, न ही उनका मुख्य उद्देश्य उच्चारण में सुविधा होती है; लैटिन मूल एक विशेषता है, न कि मुख्य उद्देश्य।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately used in Hindi, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जैविक नावांचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "नावांना जास्त आठवण्यास अवघड करणे",
+            "नावाच्या लॅटिन मूळाचा संकेत देणे",
+            "प्रत्येक सजीवासाठी विशिष्ट ओळख प्रदान करणे",
+            "नावांना सुलभ उच्चारायला बनवणे"
+          ],
+          "solution": "जैविक नावांचा उपयोग प्रत्येक सजीवासाठी विशिष्ट ओळख प्रदान करण्यासाठी केला जातो, जेणेकरून प्रत्येक प्रजातीला विशिष्ट आणि जागतिकरित्या स्वीकृत नाव असेल. इतर विकल्प चुकीचे आहेत कारण नावे कठीण बनविण्याचा उद्देश नाही, आणि त्यांचा मुख्य उद्देश उच्चारायला सोपे बनविणे नाही; लॅटिन मूळ हे एक वैशिष्ट्य आहे, परंतु मुख्य उद्देश नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate biological terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of biological names with difficulty",
+        "Misunderstands the significance of Latin in naming",
+        null,
+        "students may think biological names are meant to be easy to say rather than for identification"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the primary purpose of biological names as providing a unique identifier. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the scientific name of a human being?",
+      "choices": [
+        "Homo sapiens",
+        "Homo melongena",
+        "Homo indica",
+        "Homo domestica"
+      ],
+      "answerIndex": 0,
+      "solution": "The scientific name for a human being is Homo sapiens, which is the correct binomial nomenclature used in biology to classify humans. The other options are incorrect because they refer to different species, such as a plant called melongena, a plant called indica, and a fly called domestica, none of which are humans.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मनुष्य का वैज्ञानिक नाम क्या है?",
+          "choices": [
+            "होमो सैपियंस",
+            "होमो मेलोंगेना",
+            "होमो इंडिका",
+            "होमो डोमेस्टिका"
+          ],
+          "solution": "मनुष्य का वैज्ञानिक नाम होमो सैपियंस है, जो जीवविज्ञान में मनुष्यों के वर्गीकरण के लिए उपयोग किया जाने वाला सही द्विपद नाम है। अन्य विकल्प गलत हैं क्योंकि वे अलग-अलग प्रजातियों को संदर्भित करते हैं, जैसे मेलोंगेना नामक एक पौधा, इंडिका नामक एक पौधा और डोमेस्टिका नामक एक मक्खी, जो कोई भी मनुष्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "माणसाचे वैज्ञानिक नाव काय आहे?",
+          "choices": [
+            "होमो सॅपिएंस",
+            "होमो मेलॉंजेना",
+            "होमो इंडिका",
+            "होमो डोमेस्टिका"
+          ],
+          "solution": "माणसाचे वैज्ञानिक नाव होमो सॅपिएंस आहे, जे जीवशास्त्रात माणसाची वर्गीकरण करण्यासाठी वापरलेले योग्य द्विसंज्ञा नामकरण आहे. इतर विकल्प चुकीचे आहेत कारण ते वेगवेगळ्या प्रजातींचा संदर्भ देतात, जसे की मेलॉंजेना नावाच्या वनस्पती, इंडिका नावाच्या वनस्पती आणि डोमेस्टिका नावाच्या मालकीच्या फ्लाई, ज्यापैकी कोणीही माणस नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the scientific name of a human with that of a plant",
+        "Confuses the scientific name of a human with that of a plant",
+        "Confuses the scientific name of a human with that of a plant"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of the scientific name for humans. The correct answer is 'Homo sapiens,' and the distractors are plausible but incorrect names of other organisms, which aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which taxonomic category includes a group of related species that share more characteristics in common?",
+      "choices": [
+        "Species",
+        "Genus",
+        "Family",
+        "Order"
+      ],
+      "answerIndex": 1,
+      "solution": "Genus is the correct answer because it refers to a group of related species that share more characteristics in common than species from other groups. Species is the most specific category and does not encompass multiple related species. Family includes multiple genera, and Order includes multiple families, making them broader than the correct category.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा वर्गीकरण श्रेणी समान अधिक विशेषताओं वाले संबंधित प्रजातियों के समूह को शामिल करती है?",
+          "choices": [
+            "प्रजाति",
+            "वंश",
+            "कुल",
+            "क्रम"
+          ],
+          "solution": "वंश सही उत्तर है क्योंकि यह एक समान अधिक विशेषताओं वाले संबंधित प्रजातियों के समूह को दर्शाता है। प्रजाति सबसे विशिष्ट श्रेणी है और एक से अधिक संबंधित प्रजातियों को शामिल नहीं करती है। कुल में कई वंश होते हैं, और क्रम में कई कुल होते हैं, जिसके कारण ये उचित श्रेणी की तुलना में व्यापक होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms (e.g., वंश, कुल, क्रम) are standard in Hindi biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणती वर्गीकरण श्रेणी सामान्य गुणांच्या एका संबंधित प्रजातींच्या समूहाला समाविष्ट करते?",
+          "choices": [
+            "प्रजाती",
+            "जेनस",
+            "कुटुंब",
+            "क्रम"
+          ],
+          "solution": "जेनस हा बरोबर उत्तर आहे कारण तो सामान्य गुणांच्या एका संबंधित प्रजातींच्या समूहाला समाविष्ट करतो. प्रजाती ही सर्वात विशिष्ट श्रेणी आहे आणि अनेक संबंधित प्रजातींना समाविष्ट करत नाही. कुटुंबामध्ये अनेक जेनस असतात, आणि क्रमामध्ये अनेक कुटुंबे असतात, ज्यामुळे ते बरोबर श्रेणीपेक्षा विस्तृत असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'जेनस' (genus), 'कुटुंब' (family), and 'क्रम' (order) are correctly used as per Marathi biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the basic unit of classification with a higher category",
+        null,
+        "Misunderstands the definition of a taxon",
+        "Misinterprets the role of family in classification"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'Genus' as the taxonomic category that includes a group of related species sharing more characteristics. The reasoning aligns with standard biological classification.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a purpose of scientific naming of organisms?",
+      "choices": [
+        "To create confusion among biologists",
+        "To standardize the naming of organisms globally",
+        "To ensure that each organism has only one unique name",
+        "To make it easier to forget the names of organisms"
+      ],
+      "answerIndex": 1,
+      "solution": "The purpose of scientific naming is to ensure that organisms are consistently identified with the same name across the world, which helps in clear communication among scientists. This standardization avoids confusion and ensures accuracy in biological research. The other options either contradict this goal or misrepresent the intent of scientific naming.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जीवों के वैज्ञानिक नामकरण का उद्देश्य है?",
+          "choices": [
+            "जैवविज्ञानियों में भ्रम उत्पन्न करना",
+            "जीवों के नामकरण को वैश्विक रूप से मानकीकृत करना",
+            "यह सुनिश्चित करना कि प्रत्येक जीव के केवल एक अद्वितीय नाम हो",
+            "जीवों के नाम भूलना आसान बनाना"
+          ],
+          "solution": "वैज्ञानिक नामकरण का उद्देश्य विश्वभर में जीवों की एकसमान नामकरण सुनिश्चित करना है, जो वैज्ञानिकों के बीच स्पष्ट संचार में सहायता करता है। इस मानकीकरण से भ्रम को दूर किया जाता है और जीवविज्ञानी अनुसंधान में सटीकता सुनिश्चित की जाती है। अन्य विकल्प इस लक्ष्य के विरोधी हैं या वैज्ञानिक नामकरण के उद्देश्य को गलत तरीके से प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जीवांच्या वैज्ञानिक नावाचे उद्देश आहे?",
+          "choices": [
+            "जैविक विज्ञानींमध्ये गोंधळ निर्माण करणे",
+            "जगभरातील जीवांच्या नावांचे मानकीकरण करणे",
+            "खात्री करणे की प्रत्येक जीव एक अद्वितीय नाव असेल",
+            "जीवांच्या नावांची विस्मरण करणे सोपे करणे"
+          ],
+          "solution": "वैज्ञानिक नावाचा उद्देश जगभरात जीवांची एकसारखी ओळख करून देणे आहे, जेणेकरून वैज्ञानिकांमध्ये स्पष्ट संदेशवाहतूक होऊ शकेल. हे मानकीकरण गोंधळ टाळते आणि जैविक अभ्यासात अचूकता खात्री करते. इतर विकल्प या उद्देशाशी विरोधी असतात किंवा वैज्ञानिक नावाच्या इच्छेचे अपूर्णपणे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes the opposite",
+        null,
+        "Confuses binomial nomenclature with the idea of a single name per organism",
+        "incorrectly assumes the opposite"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as scientific naming aims to standardize nomenclature globally. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the specific epithet in a biological name indicate?",
+      "choices": [
+        "The genus of the organism",
+        "The scientific name of the organism",
+        "The species of the organism",
+        "The author of the name"
+      ],
+      "answerIndex": 2,
+      "solution": "The specific epithet in a biological name denotes the species of the organism. The genus is the first part of the name, not the specific epithet. The other options are incorrect because they refer to different parts of the name or its origin.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जैविक नाम में विशिष्ट उपनाम क्या दर्शाता है?",
+          "choices": [
+            "जीनस ऑर्गेनिज्म",
+            "जीनस ऑर्गेनिज्म का वैज्ञानिक नाम",
+            "जीनस ऑर्गेनिज्म की प्रजाति",
+            "नाम के लेखक"
+          ],
+          "solution": "जैविक नाम में विशिष्ट उपनाम जीनस ऑर्गेनिज्म की प्रजाति को दर्शाता है। जीनस नाम का पहला भाग होता है, विशिष्ट उपनाम नहीं। अन्य विकल्प गलत हैं क्योंकि वे नाम के अलग-अलग भागों या इसके मूल को संदर्भित करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जैविक नावातील विशिष्ट उपनाम काय सूचित करतो?",
+          "choices": [
+            "जीनस ऑफ द ऑर्गनिझम",
+            "ऑर्गनिझमचे वैज्ञानिक नाव",
+            "ऑर्गनिझमचे प्रजाती",
+            "नावाचे लेखक"
+          ],
+          "solution": "जैविक नावातील विशिष्ट उपनाम ऑर्गनिझमच्या प्रजातीला सूचित करतो. जीनस हे नावाचा पहिला भाग आहे, विशिष्ट उपनाम नाही. इतर विकल्प चुकीचे आहेत कारण ते नावाच्या वेगवेगळ्या भागांच्या किंवा त्याच्या मूळाच्या हवाला देतात.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for biological terms like 'specific epithet' and 'species'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the specific epithet with the genus",
+        "Misinterprets the specific epithet as the entire scientific name",
+        null,
+        "Believes the specific epithet refers to the author of the name"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about binomial nomenclature.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct example of a genus?",
+      "choices": [
+        "Solanum",
+        "Solanaceae",
+        "Felidae",
+        "Panthera leo"
+      ],
+      "answerIndex": 0,
+      "solution": "Solanum is a correct example of a genus because it represents a group of related species that share common characteristics. Solanaceae is a family, Felidae is also a family, and Panthera leo is a specific species, not a genus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक जीनस का सही उदाहरण है?",
+          "choices": [
+            "सोलैनम",
+            "सोलैनेसी",
+            "फेलिडी",
+            "पैंथेरा लियो"
+          ],
+          "solution": "सोलैनम एक सही जीनस का उदाहरण है क्योंकि यह सामान्य विशेषताओं के साझा करने वाले संबंधित प्रजातियों के एक समूह का प्रतिनिधित्व करता है। सोलैनेसी एक परिवार है, फेलिडी एक परिवार है, और पैंथेरा लियो एक विशिष्ट प्रजाति है, जीनस नहीं।",
+          "imageAlt": null,
+          "critique": "Translation preserves scientific terminology and meaning accurately.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक प्रकाराचे उत्तम उदाहरण आहे?",
+          "choices": [
+            "सोलॅनम",
+            "सोलॅनेसी",
+            "फेलिडी",
+            "पॅन्थेरा लिओ"
+          ],
+          "solution": "सोलॅनम एक प्रकाराचे उत्तम उदाहरण आहे कारण ते सामान्य लक्षणे असलेल्या संबंधित प्रजातींच्या गटाचे प्रतिनिधित्व करते. सोलॅनेसी एक कुल आहे, फेलिडी देखील एक कुल आहे, आणि पॅन्थेरा लिओ एक विशिष्ट प्रजाती आहे, प्रकार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the definition of genus with that of a family",
+        "Confuses the definition of genus with that of a family",
+        "Confuses the definition of genus with that of a species"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Solanum), as it is a genus. The other options are family (Solanaceae, Felidae) or species (Panthera leo), which aligns with the author's reasoning and the standard taxonomic classification.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a taxonomic category that includes related genera?",
+      "choices": [
+        "Species",
+        "Genus",
+        "Family",
+        "Order"
+      ],
+      "answerIndex": 2,
+      "solution": "Family is a taxonomic category that includes related genera, as it groups together genera that share common characteristics. Species is the most specific category, consisting of individuals that can interbreed. Genus is a group of closely related species, not genera. Order is a broader category that includes multiple families.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक वर्गीकरण श्रेणी का उदाहरण है जो संबंधित वंशों को शामिल करती है?",
+          "choices": [
+            "प्रजाति",
+            "वंश",
+            "कुल",
+            "क्रम"
+          ],
+          "solution": "कुल एक वर्गीकरण श्रेणी है जो संबंधित वंशों को शामिल करती है, क्योंकि यह उभयनिष्ठ विशेषताओं वाले वंशों के समूह को एकत्र करती है। प्रजाति सबसे विशिष्ट श्रेणी है, जो ऐसे व्यक्तियों के समूह को दर्शाती है जो एक दूसरे से जन्म दे सकते हैं। वंश एक ऐसे समूह होते हैं जिनमें निकटतम संबंध वाली प्रजातियां होती हैं, न कि वंश। क्रम एक व्यापक श्रेणी है जो कई कुलों को शामिल करती है।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi biology textbooks. The translation is accurate and maintains the original meaning and structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक वर्गीकरण श्रेणीचा उदाहरण आहे ज्यामध्ये संबंधित प्रकार असतात?",
+          "choices": [
+            "प्रजाती",
+            "प्रकार",
+            "कुल",
+            "वर्ग"
+          ],
+          "solution": "कुल ही एक वर्गीकरण श्रेणी आहे ज्यामध्ये संबंधित प्रकार असतात, कारण ती सामान्य लक्षणे असलेल्या प्रकारांना एकत्र घेते. प्रजाती ही सर्वात विशिष्ट श्रेणी आहे, जी संतती घेऊ शकणार्या व्यक्तींचा समावेश करते. प्रकार ही एका जवळच्या प्रजातींची जुटी आहे, प्रकार नव्हे. वर्ग ही एक व्यापक श्रेणी आहे जी अनेक कुलांचा समावेश करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the basic unit of classification with a higher category",
+        "Misunderstands the definition of a taxon",
+        null,
+        "Misinterprets the role of genus in classification"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'Family' as the taxonomic category that includes related genera. The reasoning aligns with standard biological classification.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following best describes the purpose of scientific names for organisms?",
+      "choices": [
+        "To make it easier for people to refer to organisms in their local language",
+        "To ensure that each organism has a unique name that is universally recognized",
+        "To make it easier for scientists to classify organisms based on their physical appearance",
+        "To allow organisms to be grouped based on their geographical location"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'To ensure that each organism has a unique name that is universally recognized.' This is because scientific names are designed to provide a standard way of naming organisms so that they can be identified and discussed consistently across the world. The other options are incorrect because they either focus on local language, physical appearance, or geographical location, which are not the primary purposes of scientific names.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जीवों के वैज्ञानिक नामों के उद्देश्य का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "लोगों के लिए अपनी स्थानीय भाषा में जीवों को संदर्भित करना आसान बनाना",
+            "यह सुनिश्चित करना कि प्रत्येक जीव का एक अद्वितीय नाम हो जो सार्वभौमिक रूप से स्वीकृत हो",
+            "वैज्ञानिकों के लिए जीवों को उनके शारीरिक दिखावे के आधार पर वर्गीकृत करना आसान बनाना",
+            "जीवों को उनके भौगोलिक स्थान के आधार पर समूह में रखने की अनुमति देना"
+          ],
+          "solution": "सही उत्तर 'यह सुनिश्चित करना कि प्रत्येक जीव का एक अद्वितीय नाम हो जो सार्वभौमिक रूप से स्वीकृत हो' है। यह इसलिए है क्योंकि वैज्ञानिक नाम जीवों के नामकरण के एक मानक तरीका प्रदान करने के लिए डिज़ाइन किए गए हैं ताकि वे दुनिया भर में एकसमान रूप से पहचाने और चर्चा किए जा सकें। अन्य विकल्प गलत हैं क्योंकि वे या तो स्थानीय भाषा, शारीरिक दिखावे या भौगोलिक स्थान पर ध्यान केंद्रित करते हैं, जो वैज्ञानिक नामों के प्राथमिक उद्देश्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वैज्ञानिक नावांच्या उद्देशाचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "लोकांना त्यांच्या स्थानिक भाषेत जीवांबद्दल संदर्भ देणे सोपे करणे",
+            "खात्री करणे की प्रत्येक जीवाचे एक अद्वितीय नाव आहे जे जगभरात ओळखले जाते",
+            "वैज्ञानिकांना त्यांच्या शारीरिक दिसावयाच्या आधारे जीवांचे वर्गीकरण करणे सोपे करणे",
+            "जीवांना त्यांच्या भौगोलिक स्थानानुसार वर्गीकृत करण्याची परवानगी देणे"
+          ],
+          "solution": "हे बरोबर उत्तर आहे 'खात्री करणे की प्रत्येक जीवाचे एक अद्वितीय नाव आहे जे जगभरात ओळखले जाते.' हे कारण वैज्ञानिक नावे जीवांचे नाव देण्याचा एक मानक उपाय असल्याने जगभरात त्यांच्याबद्दल एकसारखे ओळख आणि चर्चा करणे शक्य होते. इतर विकल्प चुकीचे आहेत कारण ते स्थानिक भाषा, शारीरिक दिसावयाच्या किंवा भौगोलिक स्थानावर लक्ष केंद्रित करतात, जे वैज्ञानिक नावांचे मुख्य उद्देश नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of scientific names with local language use",
+        null,
+        "Misunderstands the role of scientific names in classification",
+        "Focuses on physical features instead of the universal recognition of names"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as scientific names are intended to provide a unique, universally recognized name for each organism. The other options reflect common misconceptions about the purpose of scientific names.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the significance of the author's name in a biological name?",
+      "choices": [
+        "It indicates the language of the name",
+        "It shows the species of the organism",
+        "It identifies the person who first described the species",
+        "It indicates the place where the organism was found"
+      ],
+      "answerIndex": 2,
+      "solution": "The author's name in a biological name identifies the person who first described the species. The other options are incorrect because they do not accurately reflect the role of the author's name in biological nomenclature.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जैविक नाम में लेखक के नाम का क्या महत्व है?",
+          "choices": [
+            "यह नाम की भाषा दर्शाता है",
+            "यह जीव की प्रजाति दर्शाता है",
+            "यह वह व्यक्ति की पहचान करता है जिसने पहले प्रजाति का वर्णन किया था",
+            "यह बताता है कि जीव कहाँ पाया गया था"
+          ],
+          "solution": "जैविक नाम में लेखक के नाम का उपयोग वह व्यक्ति की पहचान करने के लिए किया जाता है जिसने पहले प्रजाति का वर्णन किया था। अन्य विकल्प गलत हैं क्योंकि वे जैविक नामकरण में लेखक के नाम के कार्य को सही ढंग से प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जैविक नावात लेखकाचे नाव काय अर्थ आहे?",
+          "choices": [
+            "त्या नावाच्या भाषेची दर्शन करते",
+            "जीवाच्या प्रजातीचे दर्शन करते",
+            "प्रथम त्या प्रजातीचे वर्णन करणारा व्यक्तीचे ओळख पटवते",
+            "जीवाच्या शोधलेल्या जागेचे दर्शन करते"
+          ],
+          "solution": "जैविक नावात लेखकाचे नाव प्रथम त्या प्रजातीचे वर्णन करणारा व्यक्तीचे ओळख पटवते. इतर पर्याय अयोग्य आहेत कारण ते जैविक नामकरणात लेखकाच्या नावाच्या भूमिकेचे योग्य रूपाने प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the author's name with the language of the name",
+        "Misunderstands the role of the author's name in identifying the species",
+        null,
+        "Believes the author's name indicates the place of discovery"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the author's name in a biological name identifies the person who first described the species. The other options represent common misconceptions about the purpose of the author's name in taxonomy.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a biological name, which part is capitalized?",
+      "choices": [
+        "The specific epithet",
+        "The author's name",
+        "The genus",
+        "Both the genus and the specific epithet"
+      ],
+      "answerIndex": 2,
+      "solution": "In a biological name, the genus is capitalized, while the specific epithet is in lowercase. The other options are incorrect because they either misidentify the part of the name or suggest an incorrect capitalization rule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जैविक नाम में, कौन सा भाग बड़े अक्षर में होता है?",
+          "choices": [
+            "विशेष उपनाम",
+            "लेखक का नाम",
+            "वंश",
+            "वंश और विशेष उपनाम दोनों"
+          ],
+          "solution": "जैविक नाम में, वंश के पहले अक्षर को बड़ा किया जाता है, जबकि विशेष उपनाम छोटे अक्षर में होता है। अन्य विकल्प गलत हैं क्योंकि ये नाम के भाग की पहचान गलत करते हैं या गलत बड़े अक्षर के नियम को सुझाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi biological terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जैविक नावात, कोणता भाग मोठ्या अक्षरात असतो?",
+          "choices": [
+            "विशिष्ट उपनाव",
+            "लेखकाचे नाव",
+            "गण",
+            "गण आणि विशिष्ट उपनाव दोन्ही"
+          ],
+          "solution": "जैविक नावात, गण मोठ्या अक्षरात असतो, तर विशिष्ट उपनाव लहान अक्षरात असतो. इतर विकल्प अयोग्य आहेत कारण ते नावाच्या भागाची ओळख चुकीची करतात किंवा चुकीच्या मोठ्या अक्षराच्या नियमाचा सुचवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the capitalization of the specific epithet with the genus",
+        "Misinterprets the author's name as part of the capitalization rule",
+        null,
+        "Believes both parts are capitalized, which is incorrect"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the genus is capitalized in a biological name, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a new species is discovered and classified, which taxonomic category would it first be assigned to?",
+      "choices": [
+        "Species",
+        "Genus",
+        "Family",
+        "Order"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is Species because it is the most specific and fundamental level of biological classification. A new species is first identified and named at the species level before being grouped into broader categories like genus, family, or order.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई नया प्रजाति खोजा जाता है और वर्गीकृत किया जाता है, तो उसे पहले किस वर्गीकरण श्रेणी में रखा जाएगा?",
+          "choices": [
+            "प्रजाति",
+            "वंश",
+            "कुल",
+            "क्रम"
+          ],
+          "solution": "सही उत्तर प्रजाति है क्योंकि यह जैविक वर्गीकरण का सबसे विशिष्ट और मूल स्तर है। एक नई प्रजाति को पहले प्रजाति स्तर पर पहचाना और नामित किया जाता है, बाद में उसे वंश, कुल या क्रम जैसे व्यापक श्रेणियों में समूहित किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard taxonomic terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर नवीन प्रजाती शोधली गेली आणि वर्गीकृत केली गेली तर तिला सर्वप्रथम कोणत्या वर्गीकरण वर्गात वर्गीकृत केले जाईल?",
+          "choices": [
+            "प्रजाती",
+            "जीनस",
+            "कुल",
+            "क्रम"
+          ],
+          "solution": "बरोबर उत्तर प्रजाती आहे कारण हे जीवशास्त्रीय वर्गीकरणाचे सर्वात विशिष्ट आणि मूलभूत स्तर आहे. नवीन प्रजाती सर्वप्रथम प्रजातीच्या स्तरावर ओळखली आणि नाव दिले जाते, नंतर जीनस, कुल किंवा क्रम या विस्तृत वर्गांमध्ये समाविष्ट केले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for taxonomic categories.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a higher taxonomic category as the starting point",
+        "Confuses the role of genus in classification",
+        "Misunderstands the hierarchy of classification"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution correctly identifies 'Species' as the first taxonomic category a new species is assigned to. The reasoning aligns with standard biological classification principles.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo101.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: NIT",
+            "DIVERSITY IN THE LIVING WORLD",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:03:07.182Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

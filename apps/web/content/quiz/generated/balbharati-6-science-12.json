@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T18:19:40.600Z",
+  "generatedAt": "2026-11-07T06:42:00.346Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1452,6 +1452,179 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T20:41:34.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "When is an object said to be in motion?",
+      "choices": [
+        "When its position changes",
+        "When it is at rest",
+        "When it is moving in a straight line",
+        "When it is moving relative to a reference point"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'When its position changes' because motion is defined as the change in position of an object over time. If the position does not change, the object is at rest. Circular path and invisibility are not criteria for motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस स्थिति में एक वस्तु को गति में माना जाता है?",
+          "choices": [
+            "जब इसकी स्थिति बदलती है",
+            "जब यह विराम में होता है",
+            "जब यह एक सीधी रेखा में गति करता है",
+            "जब यह एक संदर्भ बिंदु के सापेक्ष गति करता है"
+          ],
+          "solution": "सही उत्तर 'जब इसकी स्थिति बदलती है' है क्योंकि गति की परिभाषा वस्तु की स्थिति में समय के साथ परिवर्तन है। यदि स्थिति बदल नहीं रही हो तो वस्तु विराम में होती है। वृत्ताकार पथ और अदृश्यता गति के मापदंड नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard physics terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एखादा वस्तु गतीत असते तेव्हा कधी?",
+          "choices": [
+            "जेव्हा त्याचे स्थान बदलते",
+            "जेव्हा तो विश्रांतीत असतो",
+            "जेव्हा तो सरळ रेषेत चालतो",
+            "जेव्हा तो संदर्भाच्या बिंदूवरून चालतो"
+          ],
+          "solution": "बरोबर उत्तर 'जेव्हा त्याचे स्थान बदलते' आहे कारण गती म्हणजे वस्तुच्या स्थानात वेळेच्या बरोबरीत बदल होणे. जर स्थान बदलत नसेल तर वस्तु विश्रांतीत असते. वृत्ताकार मार्ग आणि अदृश्यता गतीचे मापदंड नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the definition of motion with rest, thinking motion and rest are opposites but not understanding that motion is defined by change in position.",
+        "Students often confuse motion with linear motion, thinking only straight-line movement counts as motion.",
+        "Pupils confuse motion with relative movement without understanding that motion is defined by position change, not just relative to something"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'When its position changes' as it aligns with the scientific definition of motion. The other options reflect common misconceptions about motion, rest, and reference points.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 104,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "12. Motion and Types of Motion"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 105,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "12. Motion and Types of Motion"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 106,
+          "pageStart": 122,
+          "pageEnd": 124,
+          "headingPath": [
+            "12. Motion and Types of Motion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:42:00.346Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a girl is skipping and her rope is moving up and down, what type of motion is the rope undergoing?",
+      "choices": [
+        "Linear motion",
+        "Rotational motion",
+        "Oscillatory motion",
+        "Circular motion"
+      ],
+      "answerIndex": 2,
+      "solution": "The rope moving up and down while skipping undergoes oscillatory motion. Linear motion is motion in a straight line, rotational motion involves spinning, and circular motion is motion in a circle. Oscillatory motion involves back-and-forth movement, which matches the rope's motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक लड़की बूंदी लगा रही है और उसकी बूंदी ऊपर और नीचे गति कर रही है, तो बूंदी किस प्रकार की गति के अधीन है?",
+          "choices": [
+            "रैखिक गति",
+            "घूर्णन गति",
+            "दोलन गति",
+            "वृत्तीय गति"
+          ],
+          "solution": "बूंदी की ऊपर और नीचे की गति दोलन गति के अधीन होती है। रैखिक गति सीधी रेखा में होती है, घूर्णन गति में घूमना शामिल होता है, और वृत्तीय गति वृत्त में गति होती है। दोलन गति में आगे और पीछे की गति होती है, जो बूंदी की गति के अनुरूप है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका मुलीने बांग उडवताना आणि तिच्या बांग वर आणि खाली हलत असेल, तर बांग कोणत्या प्रकारच्या गतीत असेल?",
+          "choices": [
+            "रेषीय गती",
+            "घूर्णन गती",
+            "दोलन गती",
+            "वर्तुळाकार गती"
+          ],
+          "solution": "बांग उडवताना वर आणि खाली हलत असलेल्या बांग दोलन गतीत असते. रेषीय गती ही सरळ रेषेत चालणे आहे, घूर्णन गती ही फिरणे आहे आणि वर्तुळाकार गती ही वर्तुळात चालणे आहे. दोलन गती ही आगळी-वागळी गती असते, जी बांगच्या गतीशी जुळते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses linear motion with oscillatory motion",
+        "Confuses rotational motion with oscillatory motion",
+        null,
+        "Student confuses rotational motion with circular motion, thinking the rope moves in a circle rather than up and down."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies oscillatory motion as the correct answer, and the reasoning aligns with the definition of oscillatory motion as back-and-forth movement. The author's explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 107,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "12. Motion and Types of Motion",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:42:00.346Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

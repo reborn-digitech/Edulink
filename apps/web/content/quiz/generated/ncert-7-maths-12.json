@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash-II",
   "edition": "2025 edition (the site's Last-Modified)",
-  "generatedAt": "2026-11-02T02:36:29.772Z",
+  "generatedAt": "2026-11-07T12:43:07.697Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1141,6 +1141,497 @@
       ],
       "edition": "2025 edition (the site's Last-Modified)",
       "generatedAt": "2026-10-31T14:48:36.839Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following situations describes when the product of two numbers is less than both numbers?",
+      "choices": [
+        "Both numbers are less than 0",
+        "Both numbers are between 0 and 1",
+        "2: One number is between 0 and 1 and the other is greater than 1",
+        "3: One number is between 0 and 1 and the other is less than 1"
+      ],
+      "answerIndex": 1,
+      "solution": "When both numbers are between 0 and 1, multiplying them results in a smaller number than either of the original values because each number is a fraction less than 1. Multiplying two fractions reduces the value further. Other options do not consistently result in a product smaller than both numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी स्थिति बताती है कि दो संख्याओं का गुणनफल दोनों संख्याओं से कम होता है?",
+          "choices": [
+            "दोनों संख्याएं 0 से कम हैं",
+            "दोनों संख्याएं 0 और 1 के बीच हैं",
+            "एक संख्या 0 और 1 के बीच है और दूसरी संख्या 1 से बड़ी है",
+            "एक संख्या 0 और 1 के बीच है और दूसरी संख्या 1 से कम है"
+          ],
+          "solution": "जब दोनों संख्याएं 0 और 1 के बीच होती हैं, तो उनका गुणनफल दोनों मूल मानों से छोटा होता है क्योंकि प्रत्येक संख्या 1 से कम भिन्न होती है। दो भिन्नों का गुणनफल मान कम कर देता है। अन्य विकल्प हमेशा दोनों संख्याओं से छोटा गुणनफल नहीं देते।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणती स्थिती अशी आहे की दोन संख्यांचा गुणाकार दोन्ही संख्यांपेक्षा कमी आहे?",
+          "choices": [
+            "दोन्ही संख्या 0 पेक्षा कमी आहेत",
+            "दोन्ही संख्या 0 आणि 1 दरम्यान आहेत",
+            "एका संख्या 0 आणि 1 दरम्यान आहे आणि दुसरी 1 पेक्षा मोठी आहे",
+            "एका संख्या 0 आणि 1 दरम्यान आहे आणि दुसरी 1 पेक्षा कमी आहे"
+          ],
+          "solution": "जेव्हा दोन्ही संख्या 0 आणि 1 दरम्यान असतात, तेव्हा त्यांचा गुणाकार दोन्ही मूळ मूल्यांपेक्षा लहान असतो कारण प्रत्येक संख्या 1 पेक्षा लहान असते. दोन अपूर्णांकांचा गुणाकार मूल्य अधिक कमी करतो. इतर विकल्प दोन्ही संख्यांपेक्षा लहान गुणाकार निर्माण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student thinks negative numbers always make products smaller without considering that two negatives multiply to a positive",
+        null,
+        "Students may think that multiplying by a number greater than 1 always increases the product, ignoring the effect of the number between 0 and 1",
+        "Student thinks multiplying two numbers less than 1 will always result in a larger number"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1. When both numbers are between 0 and 1, their product is indeed less than both numbers. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.2 Decimal Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:43:07.697Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What happens when we regroup Ones into Tenths during division?",
+      "choices": [
+        "The quotient gets a decimal point",
+        "The dividend becomes larger",
+        "The divisor changes",
+        "The remainder increases"
+      ],
+      "answerIndex": 0,
+      "solution": "When Ones are regrouped into Tenths during division, a decimal point is added to the quotient to show the transition from whole numbers to fractions. The other options are incorrect because regrouping does not change the value of the dividend, the divisor remains the same, and the remainder does not necessarily increase.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भाग के दौरान एकाधिक को दशमलव में फिर से समूहित करने पर क्या होता है?",
+          "choices": [
+            "भागफल में दशमलव बिंदु जुड़ जाता है",
+            "भाज्य बड़ा हो जाता है",
+            "भाजक बदल जाता है",
+            "शेष बढ़ जाता है"
+          ],
+          "solution": "भाग के दौरान एकाधिक को दशमलव में फिर से समूहित करने पर भागफल में दशमलव बिंदु जुड़ जाता है जो पूर्ण संख्याओं से भिन्न संख्याओं में संक्रमण को दर्शाता है। अन्य विकल्प गलत हैं क्योंकि फिर से समूहित करना भाज्य के मान को नहीं बदलता, भाजक एक ही रहता है और शेष आवश्यक नहीं है कि बढ़े।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भागाकारात एककांना दशांशांमध्ये पुनर्गटवल्यास काय होते?",
+          "choices": [
+            "भागाकाराला दशांश बिंदू मिळतो",
+            "भाज्य अधिक होतो",
+            "भाजक बदलतो",
+            "उर्वरक वाढतो"
+          ],
+          "solution": "भागाकारात एककांना दशांशांमध्ये पुनर्गटवल्यास भागाकाराला दशांश बिंदू मिळतो जेणेकरून पूर्ण संख्यांपासून अपूर्णांकांकडे जाण्याचा प्रसंग दर्शवला जातो. इतर विकल्प अयोग्य आहेत कारण पुनर्गटवणे भाज्याच्या मूल्यात बदल करत नाही, भाजक अचल राहतो आणि उर्वरक अवश्य वाढत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, maintaining the intended mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the role of decimal points",
+        "Misunderstands the effect of regrouping",
+        "Incorrectly assumes the dividend changes during regrouping"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as regrouping Ones into Tenths during division introduces a decimal point in the quotient. The other options reflect common misconceptions about the effects of regrouping.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:43:07.697Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the length of 5.5 km in meters?",
+      "choices": [
+        "5500",
+        "550",
+        "55",
+        "55000"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 1 kilometer equals 1000 meters, multiplying 5.5 by 1000 gives 5500 meters. This is the correct conversion. The other options are not equivalent to 5.5 km when converted properly.",
+      "checkExpr": "5.5*1000",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5.5 किमी की लंबाई मीटर में कितनी होती है?",
+          "choices": [
+            "5500",
+            "550",
+            "55",
+            "55000"
+          ],
+          "solution": "चूंकि 1 किलोमीटर के बराबर 1000 मीटर होता है, 5.5 को 1000 से गुणा करने पर 5500 मीटर प्राप्त होता है। यह सही रूपांतरण है। अन्य विकल्प सही रूपांतरण के बाद 5.5 किमी के बराबर नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5.5 किमी ची लांबी मीटर मध्ये किती आहे?",
+          "choices": [
+            "5500",
+            "550",
+            "55",
+            "55000"
+          ],
+          "solution": "1 किलोमीटर 1000 मीटर बरोबर असते, म्हणून 5.5 ला 1000 ने गुणल्यास 5500 मीटर मिळते. ही योग्य परिवर्तन आहे. इतर विकल्प योग्य परिवर्तन केल्यानंतर 5.5 किमी च्या बरोबर नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "moves the decimal one place incorrectly",
+        "moves the decimal two places incorrectly",
+        "moves the decimal three places incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The conversion from kilometers to meters is properly explained, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 13,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.4 Look Before You Leap!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 14,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.4 Look Before You Leap!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 15,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.4 Look Before You Leap!",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:43:07.697Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the price of 1 kg of oranges is ₹56.50, what is the price of 2.250 kg of oranges?",
+      "choices": [
+        "₹127.125",
+        "₹127.12",
+        "₹127.1",
+        "₹127.13"
+      ],
+      "answerIndex": 0,
+      "solution": "The price of 2.250 kg of oranges is calculated by multiplying 56.50 by 2.250, which equals 127.125. The correct option reflects the exact result of this multiplication. The other options are rounded versions of the correct value, which are not precise.",
+      "checkExpr": "56.5*2.25",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 1 किग्रा संतरों की कीमत ₹56.50 है, तो 2.250 किग्रा संतरों की कीमत क्या होगी?",
+          "choices": [
+            "₹127.125",
+            "₹127.12",
+            "₹127.1",
+            "₹127.13"
+          ],
+          "solution": "2.250 किग्रा संतरों की कीमत 56.50 को 2.250 से गुणा करके निकाली जाती है, जो 127.125 के बराबर होता है। सही विकल्प इस गुणा के ठीक परिणाम को दर्शाता है। अन्य विकल्प सही मान के बराबर होते हैं, जो ठीक नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate numerical and currency formatting as in the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1 किलो आंब्याची किंमत ₹56.50 असल्यास, 2.250 किलो आंब्याची किंमत किती असेल?",
+          "choices": [
+            "₹127.125",
+            "₹127.12",
+            "₹127.1",
+            "₹127.13"
+          ],
+          "solution": "2.250 किलो आंब्याची किंमत 56.50 ला 2.250 ने गुणून काढली जाते, जे 127.125 च्या बरोबर येते. योग्य विकल्प हा गुणाकाराचा अचूक निकाल दर्शवतो. इतर विकल्प हा अचूक मूल्याचे फेरफटके असतात, जे अचूक नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for mathematical and monetary contexts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Pupil rounds down instead of rounding correctly to two decimal places",
+        "Student rounds down to one decimal place incorrectly",
+        "Confuses rounding rules, thinking that 0.125 rounds up to 0.13 instead of 0.12"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The calculation is correct: 56.50 × 2.250 = 127.125. The correct answer is ₹127.125, and the other options represent common rounding errors.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.2 Decimal Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:43:07.697Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In which of the following multiplications is the product less than 1?",
+      "choices": [
+        "0.7 × 6",
+        "1: 7 × 0.6",
+        "0.7 × 0.6",
+        "0.07 × 6"
+      ],
+      "answerIndex": 2,
+      "solution": "The product of two numbers less than 1 is always less than 1, which is true for 0.7 × 0.6. The other options include at least one number greater than 1, so their products will be greater than 1. Multiplying a number less than 1 by a number greater than 1 can result in a product greater than or less than 1, depending on the values. However, only 0.7 × 0.6 guarantees a product less than 1.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस गुणन में गुणनफल 1 से कम है?",
+          "choices": [
+            "0.7 × 6",
+            "7 × 0.6",
+            "0.7 × 0.6",
+            "0.07 × 6"
+          ],
+          "solution": "1 से कम दो संख्याओं का गुणनफल हमेशा 1 से कम होता है, जो 0.7 × 0.6 के लिए सत्य है। अन्य विकल्पों में कम से कम एक संख्या 1 से बड़ी होती है, इसलिए उनके गुणनफल 1 से बड़े होंगे। 1 से कम एक संख्या को 1 से बड़ी संख्या से गुणा करने पर गुणनफल 1 से बड़ा या कम हो सकता है, मान निर्भर करता है। हालांकि, केवल 0.7 × 0.6 गुणनफल 1 से कम होने की गारंटी देता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील कोणत्या गुणाकारामध्ये गुणाकार 1 पेक्षा कमी आहे?",
+          "choices": [
+            "0.7 × 6",
+            "7 × 0.6",
+            "0.7 × 0.6",
+            "0.07 × 6"
+          ],
+          "solution": "1 पेक्षा कमी असलेल्या दोन संख्यांचा गुणाकार नेहमी 1 पेक्षा कमी असतो, जे 0.7 × 0.6 ला लागू होते. इतर विकल्पांमध्ये कमीत कमी एक संख्या 1 पेक्षा मोठी असते, म्हणून त्यांचा गुणाकार 1 पेक्षा मोठा असतो. 1 पेक्षा कमी असलेल्या संख्येला 1 पेक्षा मोठ्या संख्येने गुणिल्यास गुणाकार 1 पेक्षा मोठा किंवा कमी असू शकतो, ज्यावर त्या संख्यांवर अवलंबून असतो. मात्र केवळ 0.7 × 0.6 चा गुणाकार नक्की 1 पेक्षा कमी असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes multiplying by a decimal always makes the product smaller, not considering the whole number factor",
+        "A student might think that multiplying by a decimal always increases the product, not realizing that multiplying a whole number by a decimal less than 1 reduces the value.",
+        null,
+        "Student thinks multiplying by a decimal less than 1 doesn't affect the product much, so they ignore the decimal and just multiply the numbers as if they were whole numbers."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (0.7 × 0.6), as both numbers are less than 1, and their product is 0.42, which is less than 1. The other options involve at least one number greater than 1, so their products are greater than 1. The author's reasoning is sound, and the misconceptions described for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.2 Decimal Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp204.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Another Peek Beyond the Point",
+            "4.3 Decimal Division"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:43:07.697Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

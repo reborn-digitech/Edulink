@@ -2684,6 +2684,1061 @@
       "generatedAt": "2026-10-23T06:26:42.292Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the enthalpy change when a reaction occurs at constant pressure?",
+      "choices": [
+        "Heat of reaction",
+        "Work of reaction",
+        "Volume of reaction",
+        "Pressure of reaction"
+      ],
+      "answerIndex": 0,
+      "solution": "The enthalpy change for a reaction at constant pressure is referred to as the heat of reaction. The other options are incorrect because they do not describe the enthalpy change associated with a reaction under constant pressure conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिक्रिया में नियत दाब पर होने वाले एन्थैल्पी परिवर्तन के लिए उपयोग किए जाने वाले शब्द क्या है?",
+          "choices": [
+            "अभिक्रिया की ऊष्मा",
+            "अभिक्रिया का कार्य",
+            "अभिक्रिया का आयतन",
+            "अभिक्रिया का दाब"
+          ],
+          "solution": "नियत दाब पर अभिक्रिया के लिए एन्थैल्पी परिवर्तन को अभिक्रिया की ऊष्मा कहा जाता है। अन्य विकल्प गलत हैं क्योंकि वे नियत दाब की स्थिति में अभिक्रिया से जुड़े एन्थैल्पी परिवर्तन को नहीं दर्शाते हैं।",
+          "imageAlt": "नियत दाब पर ऊष्मा परिवर्तनों को मापने के लिए उपयोग किए जाने वाले बीकर का चित्र।",
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अचल दाबावर एक प्रतिक्रिया घडत असताना एन्थॅल्पी बदलाचा शब्द काय असतो?",
+          "choices": [
+            "प्रतिक्रियेचा उष्मा",
+            "प्रतिक्रियेचे कार्य",
+            "प्रतिक्रियेचा आयतन",
+            "प्रतिक्रियेचा दाब"
+          ],
+          "solution": "अचल दाबावर प्रतिक्रियेचा एन्थॅल्पी बदल प्रतिक्रियेचा उष्मा म्हणून ओळखला जातो. इतर विकल्प अचल दाबाच्या परिस्थितीत प्रतिक्रियेशी संबंधित एन्थॅल्पी बदलाचे वर्णन करत नाहीत.",
+          "imageAlt": "अचल दाबावर उष्मा बदल मोजण्यासाठी वापरल्या जाणार्या एका भांड्याचा आकृती.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram of a beaker used to measure heat changes at constant pressure.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "beaker",
+              "x": 50,
+              "y": 30,
+              "size": 30,
+              "labels": [
+                "beaker"
+              ],
+              "text": {}
+            }
+          ],
+          "arrows": [],
+          "texts": []
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses heat with work",
+        "Incorrectly associates reaction with volume",
+        "Incorrectly associates reaction with pressure"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer (0) is clearly supported. The distractors reflect common misconceptions about thermodynamic quantities.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 13,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 15,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "For a process to occur under adiabatic conditions, what is the correct condition?",
+      "choices": [
+        "∆T = 0",
+        "∆p = 0",
+        "q = 0",
+        "w = 0"
+      ],
+      "answerIndex": 2,
+      "solution": "Under adiabatic conditions, no heat is transferred into or out of the system. The correct condition is that the heat transfer (q) must be zero. Other options like ∆T, ∆p, and w are not necessarily zero because temperature, pressure, and work can change during the process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक एडियाबैटिक परिस्थितियों के तहत एक प्रक्रिया होने के लिए, सही शर्त क्या है?",
+          "choices": [
+            "∆T = 0",
+            "∆p = 0",
+            "q = 0",
+            "w = 0"
+          ],
+          "solution": "एडियाबैटिक परिस्थितियों में, प्रणाली में ऊष्मा का कोई आदान-प्रदान नहीं होता है। सही शर्त ऊष्मा स्थानांतरण (q) के शून्य होने की है। अन्य विकल्पों जैसे ∆T, ∆p और w आवश्यक रूप से शून्य नहीं होते क्योंकि प्रक्रिया के दौरान तापमान, दबाव और कार्य बदल सकते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अदियाबॅटिक अटींखाली एक प्रक्रिया घडून येण्यासाठी, योग्य अट कोणती आहे?",
+          "choices": [
+            "∆T = 0",
+            "∆p = 0",
+            "q = 0",
+            "w = 0"
+          ],
+          "solution": "अदियाबॅटिक अटींखाली, प्रणालीतून उष्मा जाऊ दिली जात नाही. उष्मा विनिमय (q) शून्य असणे आवश्यक आहे. इतर विकल्पांमध्ये ∆T, ∆p आणि w शून्य असणे आवश्यक नाही, कारण प्रक्रियेदरम्यान तापमान, दाब आणि कार्य बदलू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi scientific terminology and maintains the original meaning and structure of the question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses temperature change with adiabatic condition",
+        "Confuses pressure change with adiabatic condition",
+        null,
+        "Incorrectly assumes work is zero in adiabatic condition"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2 (q = 0), as adiabatic means no heat transfer. The other options are common misconceptions about temperature, pressure, and work in adiabatic processes.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 34,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 35,
+          "pageStart": 29,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 36,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the SI unit of enthalpy?",
+      "choices": [
+        "Joule",
+        "Kilogram",
+        "Kelvin",
+        "Newton"
+      ],
+      "answerIndex": 0,
+      "solution": "The SI unit of enthalpy is the joule (J). The correct answer is joule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एन्थैल्पी का एसआई मात्रक क्या है?",
+          "choices": [
+            "जूल",
+            "किलोग्राम",
+            "केल्विन",
+            "न्यूटन"
+          ],
+          "solution": "एन्थैल्पी का एसआई मात्रक जूल (जे) है। सही उत्तर जूल है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एन्थॅल्पीचे एसआय एकक कोणते आहे?",
+          "choices": [
+            "जूल",
+            "किलोग्रॅम",
+            "केल्व्हिन",
+            "न्यूटन"
+          ],
+          "solution": "एन्थॅल्पीचे एसआय एकक जूल (जे) आहे. योग्य उत्तर जूल आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the unit of energy with mass",
+        "Confuses the unit of temperature with enthalpy",
+        "Confuses the unit of force with enthalpy"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and correctly answered. The SI unit of enthalpy is indeed the joule, and the distractors represent common misconceptions about units of mass, temperature, and force.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 37,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 38,
+          "pageStart": 32,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main focus of thermodynamics?",
+      "choices": [
+        "The rate at which energy transformations occur",
+        "The energy changes in macroscopic systems",
+        "The microscopic properties of individual molecules",
+        "The chemical reactions of a single molecule"
+      ],
+      "answerIndex": 1,
+      "solution": "Thermodynamics focuses on energy changes in systems composed of a large number of molecules, which are observable on a macroscopic scale. The other options are incorrect because they focus on rates of change, individual molecules, or chemical reactions, which are not the primary concerns of thermodynamics.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ऊष्मागतिकी का मुख्य ध्यान क्या है?",
+          "choices": [
+            "ऊर्जा रूपांतरण की दर",
+            "अणुओं के बड़े पैमाने पर ऊर्जा परिवर्तन",
+            "अलग-अलग अणुओं के छोटे पैमाने पर गुण",
+            "एक अणु की रासायनिक अभिक्रियाएं"
+          ],
+          "solution": "ऊष्मागतिकी एक बड़ी संख्या में अणुओं से बने प्रणालियों में ऊर्जा परिवर्तन पर ध्यान केंद्रित करती है, जो एक बड़े पैमाने पर दृश्यमान होते हैं। अन्य विकल्प गलत हैं क्योंकि वे बदलाव की दर, अलग-अलग अणुओं या रासायनिक अभिक्रियाओं पर ध्यान केंद्रित करते हैं, जो ऊष्मागतिकी के प्राथमिक ध्यान के विषय नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "थर्मोडायनॅमिक्सचा मुख्य लक्ष ठेवतो?",
+          "choices": [
+            "ऊर्जा रूपांतराच्या दरावर",
+            "मॅक्रोस्कॉपिक प्रणालीमधील ऊर्जा बदलांवर",
+            "एका अणूच्या छोट्या पातळीच्या गुणधर्मांवर",
+            "एका अणूच्या रासायनिक अभिक्रियांवर"
+          ],
+          "solution": "थर्मोडायनॅमिक्स ही एका मोठ्या संख्येने अणूंच्या प्रणालीमधील ऊर्जा बदलांवर लक्ष केंद्रित करते, जे मॅक्रोस्कॉपिक पातळीवर नोंदवता येतात. इतर विकल्प चुकीचे आहेत कारण ते बदलाच्या दरावर, एका अणूवर किंवा रासायनिक अभिक्रियांवर लक्ष केंद्रित करतात, जे थर्मोडायनॅमिक्सच्या मुख्य ध्येयाचे नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "focuses on the rate of transformation, which is not the focus of thermodynamics",
+        null,
+        "incorrectly refers to microscopic systems",
+        "refers to a single molecule, which is not the subject of thermodynamics"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as thermodynamics focuses on energy changes in macroscopic systems. The other options are correctly identified as misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes a state function in thermodynamics?",
+      "choices": [
+        "A property that depends on the path taken during a change",
+        "A property that depends on the initial and final states of the system",
+        "A property that changes with time",
+        "A property that depends on the surroundings"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'A property that depends on the initial and final states of the system' because state functions in thermodynamics depend only on the current state of the system, not on the path taken to reach that state. The other options are incorrect because they either describe path functions (which depend on the path) or properties that are not related to state functions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा थर्मोडायनामिक्स में एक अवस्था फलन का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "एक गुण जो परिवर्तन के दौरान लिए गए पथ पर निर्भर करता है",
+            "एक गुण जो प्रणाली की प्रारंभिक एवं अंतिम अवस्थाओं पर निर्भर करता है",
+            "एक गुण जो समय के साथ बदलता है",
+            "एक गुण जो परिवेश पर निर्भर करता है"
+          ],
+          "solution": "सही उत्तर 'एक गुण जो प्रणाली की प्रारंभिक एवं अंतिम अवस्थाओं पर निर्भर करता है' है क्योंकि थर्मोडायनामिक्स में अवस्था फलन केवल प्रणाली की वर्तमान अवस्था पर निर्भर करते हैं, इसके अंतर्गत आने वाले मार्ग पर नहीं। अन्य विकल्प गलत हैं क्योंकि वे या तो पथ फलनों (जो मार्ग पर निर्भर करते हैं) का वर्णन करते हैं या अवस्था फलनों से संबंधित गुण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. All options are correctly translated and maintain their original logical relationship with the solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "थर्मोडायनॅमिक्स मध्ये एक राज्य फंक्शन कोणत्या प्रकारे सर्वोत्तम वर्णन करते?",
+          "choices": [
+            "एक गुणधर्म जो बदलादरम्यान मार्गावर अवलंबून असतो",
+            "एक गुणधर्म जो प्रणालीच्या प्रारंभिक आणि अंतिम स्थितीवर अवलंबून असतो",
+            "एक गुणधर्म जो वेळेसह बदलतो",
+            "एक गुणधर्म जो आजूबाजूंवर अवलंबून असतो"
+          ],
+          "solution": "सही उत्तर 'प्रणालीच्या प्रारंभिक आणि अंतिम स्थितीवर अवलंबून असणारा एक गुणधर्म' आहे कारण थर्मोडायनॅमिक्स मध्ये राज्य फंक्शन प्रणालीच्या वर्तमान स्थितीवर अवलंबून असते, मार्गावर नाही. इतर विकल्प चुकीचे आहेत कारण ते मार्ग फंक्शन (जे मार्गावर अवलंबून असतात) वर्णन करतात किंवा राज्य फंक्शनशी संबंधित नसलेल्या गुणधर्मांचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for thermodynamics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses state functions with path functions",
+        null,
+        "Misunderstands the definition of state functions",
+        "Incorrectly assumes time-dependent properties are state functions"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies the definition of a state function. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which type of system allows the exchange of energy but not matter?",
+      "choices": [
+        "Open system",
+        "Closed system",
+        "Isolated system",
+        "Surrounding system"
+      ],
+      "answerIndex": 1,
+      "solution": "A closed system allows the exchange of energy but not matter, as energy can pass through its boundaries while matter cannot. An open system allows both energy and matter to be exchanged, and an isolated system prevents both energy and matter from being exchanged. The surrounding system is not a standard classification in thermodynamics.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा प्रणाली ऊर्जा के आदान-प्रदान की अनुमति देता है लेकिन पदार्थ के आदान-प्रदान की अनुमति नहीं देता?",
+          "choices": [
+            "खुला प्रणाली",
+            "बंद प्रणाली",
+            "आइसोलेटेड प्रणाली",
+            "परिवेश प्रणाली"
+          ],
+          "solution": "बंद प्रणाली ऊर्जा के आदान-प्रदान की अनुमति देता है लेकिन पदार्थ के आदान-प्रदान की अनुमति नहीं देता, क्योंकि ऊर्जा इसकी सीमा के माध्यम से गुजर सकती है जबकि पदार्थ नहीं। खुली प्रणाली ऊर्जा और पदार्थ दोनों के आदान-प्रदान की अनुमति देती है, और आइसोलेटेड प्रणाली ऊर्जा और पदार्थ दोनों के आदान-प्रदान को रोकती है। परिवेश प्रणाली ऊष्मागतिकी में मानक वर्गीकरण नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारचा प्रणाली ऊर्जा बदलतो पण पदार्थ बदलत नाही?",
+          "choices": [
+            "उघड प्रणाली",
+            "बंद प्रणाली",
+            "आइसोलेटेड प्रणाली",
+            "सुदूर प्रणाली"
+          ],
+          "solution": "बंद प्रणाली ऊर्जा बदलते पण पदार्थ बदलत नाही, कारण ऊर्जा तिच्या सीमा मार्गे जाऊ शकते पण पदार्थ नाही. उघड प्रणाली ऊर्जा आणि पदार्थ दोन्ही बदलते, आणि आइसोलेटेड प्रणाली ऊर्जा आणि पदार्थ दोन्ही बदलत नाहीत. सुदूर प्रणाली ही थर्मोडायनॅमिक्समध्ये मानक वर्गीकरण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for thermodynamic systems. 'आइसोलेटेड' is a direct transliteration, but it's commonly used in Marathi scientific contexts. 'सुदूर प्रणाली' is not standard terminology, which matches the English original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "describes an open system which allows both energy and matter exchange",
+        null,
+        "describes an isolated system which allows neither energy nor matter exchange",
+        "is not a recognized type of system in thermodynamics"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Closed system' as it allows energy exchange but not matter. The author's reasoning aligns with standard thermodynamic definitions. The distractors are all common misconceptions or incorrect terms.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following statements is true about the state function enthalpy (H)?",
+      "choices": [
+        "It depends on the path taken during a process",
+        "It is a measure of the heat absorbed at constant volume",
+        "It is a state function because it depends on internal energy, pressure, and volume",
+        "It is always less than the internal energy (U) of a system"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that enthalpy (H) is a state function because it depends on internal energy (U), pressure (p), and volume (V), which are all state functions. The other options are incorrect because enthalpy is not path-dependent, it is not specifically measured at constant volume, and it is not always less than internal energy. Enthalpy accounts for the energy required to do work against pressure, so it can be greater than internal energy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन अवस्था फलन एन्थैल्पी (H) के बारे में सही है?",
+          "choices": [
+            "इसका मान प्रक्रिया के दौरान लिए गए पथ पर निर्भर करता है",
+            "इसका मापन नियत आयतन पर अवशोषित ऊष्मा के मापन के लिए किया जाता है",
+            "यह एक अवस्था फलन है क्योंकि यह आंतरिक ऊर्जा, दाब और आयतन पर निर्भर करता है",
+            "इसका मान किसी प्रणाली के आंतरिक ऊर्जा (U) से हमेशा कम होता है"
+          ],
+          "solution": "सही उत्तर यह है कि एन्थैल्पी (H) एक अवस्था फलन है क्योंकि यह आंतरिक ऊर्जा (U), दाब (p) और आयतन (V) पर निर्भर करता है, जो सभी अवस्था फलन हैं। अन्य विकल्प गलत हैं क्योंकि एन्थैल्पी पथ पर निर्भर नहीं करती है, यह विशेष रूप से नियत आयतन पर मापा नहीं जाता है, और यह हमेशा आंतरिक ऊर्जा से कम नहीं होता है। एन्थैल्पी दाब के विरुद्ध कार्य करने के लिए आवश्यक ऊर्जा को ध्यान में रखती है, इसलिए यह आंतरिक ऊर्जा से अधिक हो सकती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान अंतःस्थिती एन्थॅल्पी (H) बद्दल खरा आहे?",
+          "choices": [
+            "त्याचा प्रक्रियेदरम्यान घेतलेल्या मार्गावर अवलंबून असतो",
+            "त्याचा खालच्या आयतात शोषलेल्या ऊष्मा द्वारे मापन केले जाते",
+            "त्याला अंतःस्थिती फलन म्हणतात कारण ते आंतरिक ऊर्जा, दाब आणि आयताच्या वर अवलंबून असते",
+            "ते एखाद्या प्रणालीच्या आंतरिक ऊर्जेपेक्षा नेहमी लहान असते"
+          ],
+          "solution": "एन्थॅल्पी (H) अंतःस्थिती फलन आहे कारण ती आंतरिक ऊर्जा (U), दाब (p) आणि आयताच्या वर अवलंबून असते, जे सर्व अंतःस्थिती फलन आहेत. इतर विकल्प अयोग्य आहेत कारण एन्थॅल्पी रास्ता अवलंबून नसते, ती खालच्या आयतात विशेषतः मापन केली जात नाही, आणि ती आंतरिक ऊर्जेपेक्षा नेहमी लहान असत नाही. एन्थॅल्पी दाबाविरुद्ध कार्य करण्यासाठी आवश्यक ऊर्जेचा ध्यान घेते, त्यामुळे ती आंतरिक ऊर्जेपेक्षा मोठी असू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses state functions with path functions",
+        "Confuses enthalpy with heat at constant volume",
+        null,
+        "Incorrectly assumes enthalpy is always less than internal energy"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, which correctly identifies that enthalpy is a state function because it depends on internal energy, pressure, and volume. The other options reflect common misconceptions about enthalpy, such as confusing it with path-dependent functions, mistaking it for heat at constant volume, or incorrectly assuming it is always less than internal energy.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 12,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following reactions is spontaneous at all temperatures at standard pressure and concentration?",
+      "choices": [
+        "Exothermic reaction with a decrease in entropy",
+        "Exothermic reaction with an increase in entropy",
+        "Endothermic reaction with a decrease in entropy",
+        "Endothermic reaction with an increase in entropy"
+      ],
+      "answerIndex": 1,
+      "solution": "An exothermic reaction with an increase in entropy is spontaneous at all temperatures because both the enthalpy change (ΔH) and entropy change (ΔS) are favorable. The other options involve either a decrease in entropy or an endothermic process, which may not be spontaneous at all temperatures. The correct answer is the one that satisfies both favorable ΔH and ΔS.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी अभिक्रिया मानक दबाव एवं सांद्रता पर सभी तापमान पर स्वतः होती है?",
+          "choices": [
+            "एंथैल्पी घटाने वाली अभिक्रिया जिसमें एंट्रॉपी कम होती है",
+            "एंथैल्पी घटाने वाली अभिक्रिया जिसमें एंट्रॉपी बढ़ती है",
+            "एंथैल्पी बढ़ाने वाली अभिक्रिया जिसमें एंट्रॉपी कम होती है",
+            "एंथैल्पी बढ़ाने वाली अभिक्रिया जिसमें एंट्रॉपी बढ़ती है"
+          ],
+          "solution": "एंथैल्पी घटाने वाली अभिक्रिया जिसमें एंट्रॉपी बढ़ती है सभी तापमान पर स्वतः होती है क्योंकि एंथैल्पी परिवर्तन (ΔH) एवं एंट्रॉपी परिवर्तन (ΔS) दोनों अनुकूल होते हैं। अन्य विकल्पों में या तो एंट्रॉपी में कमी होती है या एंथैल्पी में वृद्धि होती है, जो सभी तापमान पर स्वतः नहीं हो सकती। सही उत्तर वह है जो दोनों अनुकूल ΔH एवं ΔS की शर्त पूरी करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology for thermodynamics.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणती अभिक्रिया मानक दाब आणि एकाग्रतेवर सर्व तापमानांवर प्राकृतिक असते?",
+          "choices": [
+            "उष्माक्षेपक अभिक्रिया ज्यामध्ये एंट्रॉपीमध्ये घट झालेली आहे",
+            "उष्माक्षेपक अभिक्रिया ज्यामध्ये एंट्रॉपीमध्ये वाढ झालेली आहे",
+            "ऊष्माशोषक अभिक्रिया ज्यामध्ये एंट्रॉपीमध्ये घट झालेली आहे",
+            "ऊष्माशोषक अभिक्रिया ज्यामध्ये एंट्रॉपीमध्ये वाढ झालेली आहे"
+          ],
+          "solution": "उष्माक्षेपक अभिक्रिया ज्यामध्ये एंट्रॉपीमध्ये वाढ झालेली आहे, सर्व तापमानांवर प्राकृतिक असते कारण एंथॅल्पी बदल (ΔH) आणि एंट्रॉपी बदल (ΔS) दोन्ही अनुकूल असतात. इतर विकल्पांमध्ये एंट्रॉपीमध्ये घट किंवा ऊष्माशोषक प्रक्रिया असते, जी सर्व तापमानांवर प्राकृतिक नसू शकते. योग्य उत्तर असे असते जे दोन्ही अनुकूल ΔH आणि ΔS ची पूर्तता करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for thermodynamics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of entropy change on spontaneity",
+        null,
+        "Fails to consider the combined effect of ΔH and ΔS",
+        "Misunderstands the role of enthalpy in spontaneity and entropy in the other direction of the process, not both being favorable"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1. A reaction is spontaneous at all temperatures when ΔH is negative (exothermic) and ΔS is positive (increase in entropy). This matches option 1. The other options fail to meet both criteria for spontaneity at all temperatures.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 37,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 38,
+          "pageStart": 32,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A system undergoes a process in which no heat is absorbed by the system from the surroundings, but work is done on the system. What type of wall does the system have?",
+      "choices": [
+        "Diathermic",
+        "Adiabatic",
+        "Rigid",
+        "Flexible"
+      ],
+      "answerIndex": 1,
+      "solution": "An adiabatic system is one that does not allow heat to pass through its walls. Since no heat is absorbed by the system, the walls must be adiabatic. The first option is incorrect because diathermic walls allow heat transfer. The third and fourth options describe physical properties of the walls, not their thermodynamic behavior.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रणाली एक प्रक्रिया में गुजरती है जिसमें प्रणाली अपने आसपास से कोई ऊष्मा अवशोषित नहीं करती है, लेकिन प्रणाली पर कार्य किया जाता है। प्रणाली के किस प्रकार की दीवार होगी?",
+          "choices": [
+            "थर्मीय",
+            "एडियाबैटिक",
+            "कठोर",
+            "लचीला"
+          ],
+          "solution": "एक एडियाबैटिक प्रणाली वह होती है जिसकी दीवारें ऊष्मा के पारगमन की अनुमति नहीं देती हैं। चूंकि प्रणाली द्वारा कोई ऊष्मा अवशोषित नहीं की जाती है, तो दीवारें एडियाबैटिक होनी चाहिए। पहला विकल्प गलत है क्योंकि थर्मीय दीवारें ऊष्मा के पारगमन की अनुमति देती हैं। तीसरा और चौथा विकल्प दीवारों के भौतिक गुणों का वर्णन करते हैं, न कि उनके ऊष्मागतिक व्यवहार का।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are correctly rendered in Hindi, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रणालीला वातावरणापासून कोणताही उष्णता शोषला जात नाही, परंतु प्रणालीवर कार्य केले जाते. प्रणालीला कोणत्या प्रकारची भिंत असेल?",
+          "choices": [
+            "थर्मल भेदक",
+            "आदियाबॅटिक",
+            "कठोर",
+            "लचका"
+          ],
+          "solution": "आदियाबॅटिक प्रणाली ही एक प्रणाली आहे जी आपल्या भिंतींमार्फत उष्णता पार करू देत नाही. कारण प्रणालीने कोणताही उष्णता शोषला जात नाही, तर भिंती आदियाबॅटिक असल्याचे निश्चित केले जाऊ शकते. पहिला विकल्प अयोग्य आहे कारण थर्मल भेदक भिंती उष्णता हस्तांतरित करू देतात. तिसरा आणि चौथा विकल्प भिंतीच्या भौतिक गुणधर्मांचे वर्णन करतात, त्यांच्या ऊष्मागतिक वर्तनाचे नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are correctly rendered in Marathi, and the logic of the solution matches the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses adiabatic with diathermic walls, which allow heat transfer",
+        null,
+        "Misunderstands the concept of adiabatic walls as not allowing any form of energy transfer",
+        "Incorrectly assumes that rigid or flexible walls relate to heat transfer"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that adiabatic walls prevent heat transfer, which matches the scenario described. The reasoning for the other options is valid, as they reflect common misconceptions about thermodynamic walls.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a system is isolated, what happens to the energy and matter within it?",
+      "choices": [
+        "Energy and matter can be exchanged with the surroundings",
+        "Only energy can be exchanged with the surroundings",
+        "Only matter can be exchanged with the surroundings",
+        "Neither energy nor matter can be exchanged with the surroundings"
+      ],
+      "answerIndex": 3,
+      "solution": "An isolated system does not allow the transfer of either energy or matter to or from its surroundings, as defined by the principles of thermodynamics. The other options are incorrect because they suggest some form of exchange, which contradicts the fundamental property of an isolated system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई प्रणाली अलग (isolated) है, तो इसके भीतर ऊर्जा और पदार्थ पर क्या होता है?",
+          "choices": [
+            "ऊर्जा और पदार्थ आसपास के वातावरण के साथ बदला जा सकता है",
+            "केवल ऊर्जा आसपास के वातावरण के साथ बदला जा सकता है",
+            "केवल पदार्थ आसपास के वातावरण के साथ बदला जा सकता है",
+            "ऊर्जा और पदार्थ दोनों ही आसपास के वातावरण के साथ बदला नहीं जा सकता है"
+          ],
+          "solution": "एक अलग प्रणाली ऊर्जा या पदार्थ के आसपास के वातावरण के साथ स्थानांतरण की अनुमति नहीं देती, जैसा कि ऊष्मागतिकी के सिद्धांतों द्वारा परिभाषित किया गया है। अन्य विकल्प गलत हैं क्योंकि वे किसी भी प्रकार के विनिमय का संकेत देते हैं, जो एक अलग प्रणाली के मूल गुण के विरोधी है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा प्रणाली विलग असेल, तर तिच्या आजूबाजूच्या ऊर्जा आणि पदार्थावर काय परिणाम होतो?",
+          "choices": [
+            "ऊर्जा आणि पदार्थ आजूबाजूशी बदलू शकतात",
+            "मात्र ऊर्जा आजूबाजूशी बदलू शकते",
+            "मात्र पदार्थ आजूबाजूशी बदलू शकते",
+            "ऊर्जा किंवा पदार्थ आजूबाजूशी बदलू शकत नाहीत"
+          ],
+          "solution": "एक विलग प्रणाली ऊर्जा किंवा पदार्थाच्या आजूबाजूशी बदलाची परवानगी देत नाही, जेणेकरून ऊष्मागतिकीच्या नियमांनुसार ती विलग प्रणाली असते. इतर विकल्प चुकीचे आहेत कारण ते काही प्रकारच्या बदलाचा अंदाज घेतात, जे विलग प्रणालीच्या मूलभूत गुणधर्मांच्या विरोधात आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer (option 3) is in the same position as in the English version. All distractors remain incorrect and distinct.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "describes an open system, which allows both energy and matter exchange",
+        "describes a closed system, which allows energy exchange but not matter",
+        "describes a closed system, which allows energy exchange but not matter",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the key is correct. The solution is sound and the reasoning for the distractors aligns with common misconceptions about system types.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "For a reaction at constant pressure, the enthalpy change (ΔH) is equal to the heat exchanged with the surroundings. Which of the following scenarios is most likely to result in a negative ΔH?",
+      "choices": [
+        "The reaction is endothermic and the surroundings lose heat",
+        "The reaction is exothermic and the surroundings gain heat",
+        "The reaction is endothermic and the surroundings gain heat",
+        "The reaction is exothermic and the surroundings lose heat"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'The reaction is exothermic and the surroundings gain heat' because in an exothermic reaction, heat is released by the system into the surroundings, resulting in a negative ΔH. The other options are incorrect because they misrepresent the relationship between the system and surroundings in exothermic or endothermic reactions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अभिक्रिया में नियत दाब पर, एन्थैल्पी परिवर्तन (ΔH) परिवेश के साथ ऊष्मा के आदान-प्रदान के बराबर होता है। निम्नलिखित में से कौन सी स्थिति ऋणात्मक ΔH के लिए सबसे अधिक संभावित है?",
+          "choices": [
+            "अभिक्रिया ऊष्माशोषी है और परिवेश ऊष्मा खोता है",
+            "अभिक्रिया ऊष्माक्षेपी है और परिवेश ऊष्मा प्राप्त करता है",
+            "अभिक्रिया ऊष्माशोषी है और परिवेश ऊष्मा प्राप्त करता है",
+            "अभिक्रिया ऊष्माक्षेपी है और परिवेश ऊष्मा खोता है"
+          ],
+          "solution": "सही उत्तर 'अभिक्रिया ऊष्माक्षेपी है और परिवेश ऊष्मा प्राप्त करता है' है क्योंकि ऊष्माक्षेपी अभिक्रिया में प्रणाली द्वारा परिवेश में ऊष्मा निकलती है, जिसके परिणामस्वरूप ऋणात्मक ΔH होता है। अन्य विकल्प गलत हैं क्योंकि वे ऊष्माक्षेपी या ऊष्माशोषी अभिक्रियाओं में प्रणाली और परिवेश के बीच संबंध को गलत तरीके से दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for chemical processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दाबाच्या खालोखाल एका अभिक्रियेसाठी, एन्थॅल्पी बदल (ΔH) हा परिसराशी बदललेल्या ऊष्मेइतकाच असतो. खालील पैकी कोणता परिस्थितीत ऋण ΔH असण्याची शक्यता सर्वात जास्त असते?",
+          "choices": [
+            "अभिक्रिया अंतःक्षेपी असून परिसर ऊष्मा गमावतो",
+            "अभिक्रिया बहिर्क्षेपी असून परिसर ऊष्मा मिळतो",
+            "अभिक्रिया अंतःक्षेपी असून परिसर ऊष्मा मिळतो",
+            "अभिक्रिया बहिर्क्षेपी असून परिसर ऊष्मा गमावतो"
+          ],
+          "solution": "सही उत्तर 'अभिक्रिया बहिर्क्षेपी असून परिसर ऊष्मा मिळतो' आहे कारण बहिर्क्षेपी अभिक्रियेत, प्रणाली परिसरात ऊष्मा बाहेर काढते, ज्यामुळे ऋण ΔH निर्माण होतो. इतर विकल्प अशक्य आहेत कारण ते बहिर्क्षेपी किंवा अंतःक्षेपी अभिक्रियांमध्ये प्रणाली आणि परिसरच्या संबंधाचे गैरसमज दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for thermodynamic concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly associates endothermic reactions with negative ΔH",
+        null,
+        "Confuses the direction of heat transfer in endothermic reactions",
+        "Misinterprets the effect of heat exchange on ΔH"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1. The author's reasoning is sound: exothermic reactions release heat to the surroundings, resulting in a negative ΔH. The other options reflect common misconceptions about the direction of heat flow and the sign of ΔH.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:19:17.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

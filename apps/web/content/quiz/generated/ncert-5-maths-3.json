@@ -1074,6 +1074,807 @@
       "generatedAt": "2026-10-23T00:06:19.762Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the angle that looks like a straight line?",
+      "choices": [
+        "Acute angle",
+        "Right angle",
+        "Obtuse angle",
+        "Straight angle"
+      ],
+      "answerIndex": 3,
+      "solution": "A straight angle is the name of the angle that looks like a straight line. An acute angle is smaller than a right angle, an obtuse angle is larger than a right angle but smaller than a straight angle, and a right angle is exactly 90 degrees.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कोण का नाम क्या होता है जो एक सीधी रेखा की तरह दिखाई देता है?",
+          "choices": [
+            "न्यून कोण",
+            "समकोण",
+            "अधिक कोण",
+            "सीधा कोण"
+          ],
+          "solution": "एक सीधा कोण वह कोण होता है जो एक सीधी रेखा की तरह दिखाई देता है। एक न्यून कोण समकोण से छोटा होता है, अधिक कोण समकोण से बड़ा लेकिन सीधे कोण से छोटा होता है और समकोण बिल्कुल 90 डिग्री होता है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology used for angles.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सरळ रेषेसारखा दिसणाऱ्या कोनाचे नाव काय आहे?",
+          "choices": [
+            "तीव्र कोन",
+            "समकोन",
+            "अधिक कोन",
+            "सरळ कोन"
+          ],
+          "solution": "सरळ कोन हा कोनाचा नाव आहे जो सरळ रेषेसारखा दिसतो. तीव्र कोन समकोनापेक्षा लहान असतो, अधिक कोन समकोनापेक्षा मोठा पण सरळ कोनापेक्षा लहान असतो आणि समकोन तेरा अंशांचा असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for angles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses acute with straight",
+        "Confuses right with straight",
+        "Confuses obtuse with straight",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies the straight angle as the one that looks like a straight line. The distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "When the minute hand moves by 45 minutes, it has made a _______ turn of the circle.",
+      "choices": [
+        "quarter",
+        "half",
+        "three-quarters",
+        "full"
+      ],
+      "answerIndex": 2,
+      "solution": "The minute hand moves 60 minutes to complete a full circle. So, 45 minutes is three-quarters of a full turn. A quarter turn is 15 minutes, a half turn is 30 minutes, and a full turn is 60 minutes. Therefore, 45 minutes is three-quarters of a full turn. The other options are incorrect because they do not match the 45-minute movement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब मिनट की सुई 45 मिनट तक चलती है, तो यह वृत्त का _______ घूर्णन करती है।",
+          "choices": [
+            "चौथाई",
+            "आधा",
+            "तीन-चौथाई",
+            "पूरा"
+          ],
+          "solution": "मिनट की सुई एक पूरा घूर्णन पूरा करने में 60 मिनट लेती है। इसलिए, 45 मिनट एक पूरे घूर्णन की तीन-चौथाई है। एक चौथाई घूर्णन 15 मिनट के बराबर होता है, आधा घूर्णन 30 मिनट के बराबर होता है, और पूरा घूर्णन 60 मिनट के बराबर होता है। इसलिए, 45 मिनट एक पूरे घूर्णन की तीन-चौथाई है। अन्य विकल्प गलत हैं क्योंकि वे 45 मिनट के घूर्णन के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जेव्हा मिनिटाच्या हाताने 45 मिनिटे जातात, तेव्हा तो वर्तुळाचा _______ फिरतो.",
+          "choices": [
+            "चौथाई",
+            "अर्धा",
+            "तीन चौथाई",
+            "पूर्ण"
+          ],
+          "solution": "मिनिटाच्या हाताने वर्तुळ पूर्ण करण्यास 60 मिनिटे लागतात. म्हणून, 45 मिनिटे हे पूर्ण फिरताना तीन चौथाई असते. एक चौथाई फिरतो हा 15 मिनिटे, अर्धा फिरतो हा 30 मिनिटे आणि पूर्ण फिरतो हा 60 मिनिटे असतो. म्हणून, 45 मिनिटे हे पूर्ण फिरताना तीन चौथाई असते. इतर विकल्प चुकीचे आहेत कारण ते 45 मिनिटांच्या गतीशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for fractions and clock concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 45 minutes with a quarter turn (15 minutes).",
+        "Confuses 45 minutes with a half turn (30 minutes).",
+        null,
+        "Confuses 45 minutes with a full turn (60 minutes)."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically explains that 45 minutes is three-quarters of a full circle, as 60 minutes is a full turn. The distractors are based on common misconceptions about the relationship between time and fractional turns.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "When the minute hand has turned a full-circle, it has moved by ______ minutes.",
+      "choices": [
+        "15",
+        "30",
+        "45",
+        "60"
+      ],
+      "answerIndex": 3,
+      "solution": "A full circle of the minute hand takes 60 minutes. The other options are incorrect because they are less than 60 minutes, which is the time required for a full circle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब मिनट की सुई एक पूर्ण वृत्त घूम जाती है, तो यह ______ मिनट तक चली गई।",
+          "choices": [
+            "15",
+            "30",
+            "45",
+            "60"
+          ],
+          "solution": "मिनट की सुई के एक पूर्ण वृत्त घूमने में 60 मिनट लगते हैं। अन्य विकल्प गलत हैं क्योंकि वे 60 मिनट से कम हैं, जो एक पूर्ण वृत्त घूमने के लिए आवश्यक समय है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard terminology found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जेव्हा मिनिटाचा हात एका पूर्ण वर्तुळाने फिरला, तेव्हा तो ______ मिनिटे गेला आहे.",
+          "choices": [
+            "15",
+            "30",
+            "45",
+            "60"
+          ],
+          "solution": "मिनिटाच्या हाताचे एक पूर्ण वर्तुळ 60 मिनिटे घेते. इतर विकल्प अयोग्य आहेत कारण ते 60 मिनिटांपेक्षा कमी आहेत, जे पूर्ण वर्तुळासाठी आवश्यक असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for clock-related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a full turn with a quarter turn (15 minutes).",
+        "Confuses a full turn with a half turn (30 minutes).",
+        "Confuses a full turn with three-quarters turn (45 minutes).",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of how long it takes for the minute hand to complete a full circle. The correct answer is 60 minutes, and the distractors correspond to common misconceptions about fractions of a circle.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the angle that is formed when the minute hand moves from 12 to 6 on a clock?",
+      "choices": [
+        "Full turn",
+        "Half turn",
+        "Quarter turn",
+        "Three-quarter turn"
+      ],
+      "answerIndex": 1,
+      "solution": "A half turn is the name of the angle formed when the minute hand moves from 12 to 6 on a clock. A full turn is when the minute hand completes a full circle, a quarter turn is when it moves from 12 to 3, and a three-quarter turn is when it moves from 12 to 9.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "घड़ी पर मिनट की सुई 12 से 6 तक जाने पर बनने वाले कोण का नाम क्या है?",
+          "choices": [
+            "पूर्ण घूर्णन",
+            "अर्ध घूर्णन",
+            "चौथाई घूर्णन",
+            "तीन-चौथाई घूर्णन"
+          ],
+          "solution": "घड़ी पर मिनट की सुई 12 से 6 तक जाने पर बनने वाले कोण का नाम अर्ध घूर्णन है। एक पूर्ण घूर्णन तब होता है जब मिनट की सुई पूर्ण वृत्त पूरा कर ले, चौथाई घूर्णन तब होता है जब वह 12 से 3 तक जाती है और तीन-चौथाई घूर्णन तब होता है जब वह 12 से 9 तक जाती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for angles and clock movements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तासाच्या सूईने 12 पासून 6 पर्यंत जाताना तयार होणाऱ्या कोनाचे नाव काय आहे?",
+          "choices": [
+            "पूर्ण फिरणे",
+            "अर्धा फिरणे",
+            "एक चौथाई फिरणे",
+            "तीन चौथाई फिरणे"
+          ],
+          "solution": "तासाच्या सूईने 12 पासून 6 पर्यंत जाताना अर्धा फिरणे हा कोन तयार होतो. पूर्ण फिरणे हा तासाच्या सूईचा एक पूर्ण वर्तुळ पूर्ण करणे आहे, एक चौथाई फिरणे हा तासाच्या सूईने 12 पासून 3 पर्यंत जाणे आहे आणि तीन चौथाई फिरणे हा तासाच्या सूईने 12 पासून 9 पर्यंत जाणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terms for clock movements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses full turn with half",
+        null,
+        "Confuses quarter turn with half",
+        "Confuses three-quarter turn with half"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 'Half turn' as the minute hand moves from 12 to 6, which is exactly half of the clock face. The distractors represent common misconceptions about how much of the clock face corresponds to different turns.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following describes a full turn?",
+      "choices": [
+        "A turn that is less than a quarter",
+        "A turn that is exactly half",
+        "A turn that is exactly a quarter",
+        "A turn that brings you back to the starting position"
+      ],
+      "answerIndex": 3,
+      "solution": "A full turn is when something completes a 360-degree rotation and returns to its original position. The other options describe partial turns that do not complete the full rotation. A half turn is 180 degrees, and a quarter turn is 90 degrees, neither of which brings you back to the starting point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक पूर्ण घूर्णन का वर्णन करता है?",
+          "choices": [
+            "एक घूर्णन जो एक चौथाई से कम हो",
+            "एक घूर्णन जो ठीक आधा हो",
+            "एक घूर्णन जो ठीक एक चौथाई हो",
+            "एक घूर्णन जो आपको शुरुआती स्थिति में वापस ले आए"
+          ],
+          "solution": "एक पूर्ण घूर्णन वह होता है जब कोई वस्तु 360 डिग्री के घूर्णन को पूरा करती है और अपनी मूल स्थिति में वापस आ जाती है। अन्य विकल्प पूर्ण घूर्णन के आंशिक घूर्णनों का वर्णन करते हैं जो पूर्ण घूर्णन को पूरा नहीं करते। एक आधा घूर्णन 180 डिग्री होता है, और एक चौथाई घूर्णन 90 डिग्री होता है, जो दोनों ही आपको शुरुआती स्थिति में वापस नहीं ले जाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक पूर्ण फिरत वर्णन करते?",
+          "choices": [
+            "एक फिरत जी की चौथाईपेक्षा कमी आहे",
+            "एक फिरत जी बरोबर अर्धा आहे",
+            "एक फिरत जी बरोबर चौथाई आहे",
+            "एक फिरत जी तुम्हाला प्रारंभीच्या स्थितीत परत आणते"
+          ],
+          "solution": "एक पूर्ण फिरत हे असे आहे जेव्हा काहीतरी 360 अंशाचा फिरत आहे आणि त्याच्या मूळ स्थितीत परत येते. इतर विकल्प पूर्ण फिरत नसलेल्या अर्धा फिरत वर्णन करतात. अर्धा फिरत 180 अंश असतो, आणि चौथाई फिरत 90 अंश असतो, जे दोन्ही प्रारंभीच्या स्थितीत परत आणत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a full turn with a smaller portion",
+        "Thinks a half turn is a full turn",
+        "Thinks a quarter turn is a full turn",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as a full turn brings you back to the starting position. The other options represent smaller turns, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "The direction in which the hands of the clock move is called ______ movement.",
+      "choices": [
+        "Clockwise",
+        "Right-hand",
+        "Upward",
+        "Anti-clockwise"
+      ],
+      "answerIndex": 0,
+      "solution": "The direction in which the hands of the clock move is called clockwise movement. This is the standard term used to describe the rotation of clock hands. The other options do not accurately describe the typical direction of clock movement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "घड़ी की सुइयों के चलने वाले दिशा को ______ गति कहा जाता है।",
+          "choices": [
+            "घड़ी के दिशा में",
+            "दाहिने हाथ के",
+            "ऊपर की ओर",
+            "विपरीत घड़ी के दिशा में"
+          ],
+          "solution": "घड़ी की सुइयों के चलने वाले दिशा को घड़ी के दिशा में गति कहा जाता है। यह मानक शब्द है जो घड़ी की सुइयों के घूर्णन को वर्णित करता है। अन्य विकल्प घड़ी की गति के सामान्य दिशा को सही ढंग से वर्णित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and options. The correct answer is in the same position (option 1), and the terminology used is standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तास मोजणार्‍या घड्यालाच्या हातांच्या दिशेला ______ चलन म्हणतात.",
+          "choices": [
+            "घड्यालाच्या दिशेने",
+            "उजव्या हाताच्या",
+            "उपर दिशेने",
+            "घड्यालाच्या विरुद्ध दिशेने"
+          ],
+          "solution": "तास मोजणार्‍या घड्यालाच्या हातांच्या दिशेला घड्यालाच्या दिशेने चलन म्हणतात. हे घड्यालाच्या हातांच्या फिरण्याच्या सामान्य दिशेला संबोधित करते. इतर विकल्प घड्यालाच्या हातांच्या सामान्य दिशेला योग्य रीतीने संबोधित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately conveys the meaning of the original English question, with appropriate terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes direction is determined by hand preference rather than rotation direction",
+        "Believes movement directions are based on vertical orientation rather than rotational direction",
+        "Confuses the direction of clock movement with the opposite direction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's reasoning for the distractors aligns with common misconceptions about the direction of clock movement.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a door is opened to form an angle of 90 degrees, what type of angle is this?",
+      "choices": [
+        "Acute angle",
+        "Right angle",
+        "Obtuse angle",
+        "Straight angle"
+      ],
+      "answerIndex": 1,
+      "solution": "A right angle is formed when a door is opened to 90 degrees. An acute angle is smaller than 90 degrees, an obtuse angle is larger than 90 degrees but less than 180 degrees, and a straight angle is exactly 180 degrees.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक दरवाजा 90 डिग्री के कोण बनाने के लिए खोला जाता है, तो यह किस प्रकार का कोण है?",
+          "choices": [
+            "न्यून कोण",
+            "समकोण",
+            "अधिक कोण",
+            "सीधा कोण"
+          ],
+          "solution": "जब एक दरवाजा 90 डिग्री खोला जाता है तो समकोण बनता है। एक न्यून कोण 90 डिग्री से छोटा होता है, एक अधिक कोण 90 डिग्री से बड़ा लेकिन 180 डिग्री से छोटा होता है और एक सीधा कोण ठीक 180 डिग्री होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दरवाजा 90 अंशाचा कोन बनवून उघडला जातो, तर या प्रकारचा कोन कोणता असतो?",
+          "choices": [
+            "तीव्र कोन",
+            "समकोन",
+            "अधिक कोन",
+            "सरल कोन"
+          ],
+          "solution": "जेव्हा दरवाजा 90 अंशाचा कोन बनवून उघडला जातो तेव्हा समकोन तयार होतो. तीव्र कोन 90 अंशापेक्षा लहान असतो, अधिक कोन 90 अंशापेक्षा मोठा पण 180 अंशापेक्षा लहान असतो आणि सरल कोन तर 180 अंश असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses acute with right",
+        null,
+        "Confuses obtuse with right",
+        "Confuses straight with right"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The correct answer is 'Right angle' as 90 degrees defines a right angle. The distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the given scenario, if Reema takes two half turns in the same direction, what type of turn is this equivalent to?",
+      "choices": [
+        "A quarter turn",
+        "A half turn",
+        "A full turn",
+        "A three-quarter turn"
+      ],
+      "answerIndex": 2,
+      "solution": "A half turn is 180 degrees. Taking two half turns in the same direction adds up to 360 degrees, which is a full turn. A quarter turn is 90 degrees, a half turn is 180 degrees, and a three-quarter turn is 270 degrees, none of which equal 360 degrees.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिए गए परिदृश्य में, यदि रीमा एक ही दिशा में दो अर्ध घुमाव लेती है, तो यह किस प्रकार के घुमाव के बराबर होता है?",
+          "choices": [
+            "एक चौथाई घुमाव",
+            "एक अर्ध घुमाव",
+            "एक पूर्ण घुमाव",
+            "तीन चौथाई घुमाव"
+          ],
+          "solution": "एक अर्ध घुमाव 180 डिग्री होता है। एक ही दिशा में दो अर्ध घुमाव लेना 360 डिग्री के बराबर होता है, जो एक पूर्ण घुमाव होता है। एक चौथाई घुमाव 90 डिग्री होता है, एक अर्ध घुमाव 180 डिग्री होता है और तीन चौथाई घुमाव 270 डिग्री होता है, जिनमें से कोई भी 360 डिग्री के बराबर नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the technical terms used are standard in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिलेल्या परिस्थितीत, रीमा जर एकाच दिशेने दोन अर्धे फिरणे करते, तर हे कोणत्या प्रकारचे फिरणे बरोबर आहे?",
+          "choices": [
+            "एक चौथाई फिरणे",
+            "अर्धा फिरणे",
+            "पूर्ण फिरणे",
+            "तीन चौथाई फिरणे"
+          ],
+          "solution": "अर्धा फिरणे 180 अंश आहे. एकाच दिशेने दोन अर्धे फिरणे एकूण 360 अंश असतात, जे पूर्ण फिरणे आहे. एक चौथाई फिरणे 90 अंश, अर्धा फिरणे 180 अंश आणि तीन चौथाई फिरणे 270 अंश आहे, जे कोणतेही 360 अंश बरोबर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks two half turns make a quarter turn",
+        "Thinks two half turns make a half turn",
+        null,
+        "Thinks two half turns make a three-quarter turn"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. Two half turns (180° each) equal 360°, which is a full turn. The distractors reflect common misconceptions about angle addition.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the minute hand of a clock moves from 12 to 4, what is the angle of the turn in degrees?",
+      "choices": [
+        "90°",
+        "120°",
+        "180°",
+        "270°"
+      ],
+      "answerIndex": 1,
+      "solution": "A clock is divided into 12 numbers, each representing 30 degrees (360/12). When the minute hand moves from 12 to 4, it passes 4 numbers, which equals 4 × 30 = 120 degrees. The other options do not match the calculation based on the equal division of a circle into 12 parts.",
+      "checkExpr": "4*30",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि घड़ी की मिनट की सुई 12 से 4 तक चलती है, तो घुमाव का कोण डिग्री में क्या है?",
+          "choices": [
+            "90°",
+            "120°",
+            "180°",
+            "270°"
+          ],
+          "solution": "एक घड़ी 12 संख्याओं में विभाजित होती है, जिसमें प्रत्येक 30 डिग्री का कोण बनाती है (360/12)। जब मिनट की सुई 12 से 4 तक चलती है, तो यह 4 संख्याओं को पार करती है, जो 4 × 30 = 120 डिग्री के बराबर होता है। अन्य विकल्प वृत्त के 12 भागों में बराबर विभाजन के आधार पर गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used for clock parts and angles.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर घड्याच्या मिनिटाच्या सूई 12 पासून 4 वर जात असेल तर फिरण्याचा कोन डिग्रीमध्ये किती असेल?",
+          "choices": [
+            "90°",
+            "120°",
+            "180°",
+            "270°"
+          ],
+          "solution": "एका घड्याची 12 भागांमध्ये विभागलेली असते, ज्यापैकी प्रत्येक 30 अंशांचा असतो (360/12). जेव्हा मिनिटाच्या सूई 12 पासून 4 वर जाते, तेव्हा ती 4 भागांवर जाते, जे 4 × 30 = 120 अंशांच्या बरोबरीत येते. इतर विकल्प वर्तुळाच्या 12 भागांमध्ये समान विभागाच्या गणनेनुसार जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for clock-related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the movement covers 90 degrees",
+        null,
+        "Thinks the movement covers 180 degrees",
+        "Thinks the movement covers 270 degrees"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A clock is a circle of 360 degrees, and each hour mark represents 30 degrees (360/12). Moving from 12 to 4 is 4 intervals, which is 4 × 30 = 120 degrees.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm103.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Angles as Turns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:53:26.227Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

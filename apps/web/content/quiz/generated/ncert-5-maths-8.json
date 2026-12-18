@@ -846,6 +846,554 @@
       "generatedAt": "2026-10-23T00:36:21.915Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the total capacity of 8 glasses if each glass has a capacity of 360 ml?",
+      "choices": [
+        "2,880 ml",
+        "2,700 ml",
+        "2,800 ml",
+        "2,600 ml"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the total capacity of 8 glasses, multiply the capacity of one glass (360 ml) by 8. 360 × 8 = 2,880 ml. The other options result from incorrect multiplication or addition.",
+      "checkExpr": "360*8",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "8 ग्लास की कुल क्षमता क्या है यदि प्रत्येक ग्लास की क्षमता 360 मिलीलीटर है?",
+          "choices": [
+            "2,880 मिलीलीटर",
+            "2,700 मिलीलीटर",
+            "2,800 मिलीलीटर",
+            "2,600 मिलीलीटर"
+          ],
+          "solution": "8 ग्लास की कुल क्षमता ज्ञात करने के लिए एक ग्लास की क्षमता (360 मिलीलीटर) को 8 से गुणा करें। 360 × 8 = 2,880 मिलीलीटर। अन्य विकल्प गलत गुणा या जोड़ के कारण आते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "8 ग्लासची एकूण क्षमता किती आहे जर प्रत्येक ग्लासची क्षमता 360 मिली असेल?",
+          "choices": [
+            "2,880 मिली",
+            "2,700 मिली",
+            "2,800 मिली",
+            "2,600 मिली"
+          ],
+          "solution": "8 ग्लासची एकूण क्षमता शोधण्यासाठी, एका ग्लासची क्षमता (360 मिली) ला 8 ने गुणाला. 360 × 8 = 2,880 मिली. इतर विकल्प चुकीच्या गुणाकार किंवा बेरजेमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms (e.g., 'क्षमता' for 'capacity', 'मिली' for 'ml').",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "multiplies 350 × 8 instead of 360 × 8",
+        "adds 360 + 8 instead of multiplying",
+        "adds 360 + 80 instead of multiplying"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2,880 ml, which is obtained by multiplying 360 ml by 8. The distractors reflect common errors such as using 350 instead of 360, adding instead of multiplying, or adding 360 and 80 instead of multiplying.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 6,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:38:05.823Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How many grams are there in 3 kg 500 g?",
+      "choices": [
+        "3,500 g",
+        "3,000 g",
+        "5,000 g",
+        "2,500 g"
+      ],
+      "answerIndex": 0,
+      "solution": "3 kg is equivalent to 3,000 grams, and adding 500 grams gives a total of 3,500 grams. The option 3,000 g only accounts for the kilograms, not the additional grams. The option 5,000 g is much higher than the actual total, and 2,500 g is less than the correct value.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "3 किग्रा 500 ग्राम में कितने ग्राम होते हैं?",
+          "choices": [
+            "3,500 ग्राम",
+            "3,000 ग्राम",
+            "5,000 ग्राम",
+            "2,500 ग्राम"
+          ],
+          "solution": "3 किग्रा के बराबर 3,000 ग्राम होते हैं और 500 ग्राम जोड़ने पर कुल 3,500 ग्राम प्राप्त होते हैं। विकल्प 3,000 ग्राम केवल किलोग्राम को ध्यान में रखता है, अतिरिक्त ग्राम को नहीं। विकल्प 5,000 ग्राम वास्तविक कुल से बहुत अधिक है और 2,500 ग्राम सही मान से कम है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3 किलोग्रॅम 500 ग्रॅम मध्ये किती ग्रॅम असतात?",
+          "choices": [
+            "3,500 ग्रॅम",
+            "3,000 ग्रॅम",
+            "5,000 ग्रॅम",
+            "2,500 ग्रॅम"
+          ],
+          "solution": "3 किलोग्रॅम 3,000 ग्रॅम च्या बरोबरीत असतो, आणि 500 ग्रॅम मिळवल्याने एकूण 3,500 ग्रॅम होतो. 3,000 ग्रॅम ची पर्याय केवळ किलोग्रॅम लक्षात घेतो, तर जोडलेल्या ग्रॅम लक्षात घेत नाही. 5,000 ग्रॅम हा खर्च एकूण च्या तुलनेत जास्त असतो, आणि 2,500 ग्रॅम हा खर्च एकूण च्या तुलनेत कमी असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for units (किलोग्रॅम, ग्रॅम) and the structure mirrors the English version precisely.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "only converts the kilograms and forgets the extra grams",
+        "incorrectly adds the kilograms and grams separately",
+        "confuses the weight with a different value"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. 3 kg is 3,000 g, and adding 500 g gives 3,500 g. The distractors represent common misconceptions: forgetting the grams, adding incorrectly, or using a random value.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:38:05.823Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How many milligrams are there in 4 g 100 mg?",
+      "choices": [
+        "4,100 mg",
+        "4,000 mg",
+        "5,100 mg",
+        "5,000 mg"
+      ],
+      "answerIndex": 0,
+      "solution": "4 grams is equivalent to 4,000 milligrams, and adding 100 milligrams gives a total of 4,100 milligrams. The option 4,000 mg only accounts for the grams and ignores the additional milligrams. The options 5,100 mg and 5,000 mg are higher than the correct total and do not match the given values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "4 ग्राम 100 मिलीग्राम में कितने मिलीग्राम होते हैं?",
+          "choices": [
+            "4,100 मिलीग्राम",
+            "4,000 मिलीग्राम",
+            "5,100 मिलीग्राम",
+            "5,000 मिलीग्राम"
+          ],
+          "solution": "4 ग्राम के बराबर 4,000 मिलीग्राम होते हैं, और 100 मिलीग्राम जोड़ने से कुल 4,100 मिलीग्राम प्राप्त होते हैं। विकल्प 4,000 मिलीग्राम केवल ग्राम की गणना करता है और अतिरिक्त मिलीग्राम को नजरअंदाज कर देता है। 5,100 मिलीग्राम और 5,000 मिलीग्राम विकल्प सही कुल से अधिक हैं और दिए गए मानों के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi technical terms for units of measurement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4 ग्रॅम 100 मिलीग्रॅम मध्ये किती मिलीग्रॅम आहेत?",
+          "choices": [
+            "4,100 मिलीग्रॅम",
+            "4,000 मिलीग्रॅम",
+            "5,100 मिलीग्रॅम",
+            "5,000 मिलीग्रॅम"
+          ],
+          "solution": "4 ग्रॅम 4,000 मिलीग्रॅम च्या बरोबरीचे आहे आणि 100 मिलीग्रॅम जोडल्याने एकूण 4,100 मिलीग्रॅम मिळतात. 4,000 मिलीग्रॅम या विकल्पाने फक्त ग्रॅम लक्षात घेतले आहेत आणि अतिरिक्त मिलीग्रॅम टाळले आहेत. 5,100 मिलीग्रॅम आणि 5,000 मिलीग्रॅम या विकल्प खरे एकूणांपेक्षा जास्त आहेत आणि दिलेल्या मूल्यांशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Marathi technical terms for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "only converts the grams and ignores the milligrams",
+        "adds the grams and milligrams incorrectly",
+        "incorrectly adds an extra 1,000 mg"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 4,100 mg, as 4 grams equals 4,000 milligrams, and adding 100 mg gives 4,100 mg. The other options reflect common errors such as ignoring the milligrams, incorrect addition, or adding an extra 1,000 mg.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:38:05.823Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 4 kg 500 g of sand is used from a sack weighing 10 kg, how much sand is left in the sack?",
+      "choices": [
+        "5 kg 500 g",
+        "5 kg 200 g",
+        "6 kg 500 g",
+        "6 kg 200 g"
+      ],
+      "answerIndex": 0,
+      "solution": "The total weight of the sack is 10 kg, and 4 kg 500 g is used. Converting 10 kg to grams gives 10,000 g, and 4 kg 500 g is 4,500 g. Subtracting 4,500 g from 10,000 g gives 5,500 g, which is 5 kg 500 g. The other options are incorrect because they either subtract incorrectly or do not convert properly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 10 किग्रा वजन वाले थैले से 4 किग्रा 500 ग्राम रेत का उपयोग किया जाता है, तो थैले में कितनी रेत बचती है?",
+          "choices": [
+            "5 किग्रा 500 ग्राम",
+            "5 किग्रा 200 ग्राम",
+            "6 किग्रा 500 ग्राम",
+            "6 किग्रा 200 ग्राम"
+          ],
+          "solution": "थैले का कुल वजन 10 किग्रा है, और 4 किग्रा 500 ग्राम का उपयोग किया गया है। 10 किग्रा को ग्राम में बदलने पर 10,000 ग्राम प्राप्त होता है, और 4 किग्रा 500 ग्राम 4,500 ग्राम होता है। 4,500 ग्राम को 10,000 ग्राम में से घटाने पर 5,500 ग्राम प्राप्त होता है, जो 5 किग्रा 500 ग्राम होता है। अन्य विकल्प गलत हैं क्योंकि वे या तो गलत घटाते हैं या सही रूप से परिवर्तित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 किलोग्रॅम वजन असलेल्या थैलीमधून 4 किलोग्रॅम 500 ग्रॅम रेती वापरली गेली, तर थैलीमध्ये किती रेती उरली?",
+          "choices": [
+            "5 किलोग्रॅम 500 ग्रॅम",
+            "5 किलोग्रॅम 200 ग्रॅम",
+            "6 किलोग्रॅम 500 ग्रॅम",
+            "6 किलोग्रॅम 200 ग्रॅम"
+          ],
+          "solution": "थैलीचे एकूण वजन 10 किलोग्रॅम आहे, आणि 4 किलोग्रॅम 500 ग्रॅम वापरले गेले. 10 किलोग्रॅम ग्रॅममध्ये बदलल्यास 10,000 ग्रॅम होते, आणि 4 किलोग्रॅम 500 ग्रॅम हे 4,500 ग्रॅम आहे. 4,500 ग्रॅम चे 10,000 ग्रॅम मधून बेरीज केल्यास 5,500 ग्रॅम मिळते, जे 5 किलोग्रॅम 500 ग्रॅम आहे. इतर विकल्प चुकीचे आहेत कारण ते बेरीज चुकीची करतात किंवा योग्य प्रकारे बदलत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution is correctly aligned with the options.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "subtracts the kilograms and grams separately without proper conversion",
+        "subtracts the kilograms and grams separately without proper conversion",
+        "subtracts the kilograms and grams separately without proper conversion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and the key is accurate. The correct answer is 5 kg 500 g, and the distractors are explained by a common misconception of subtracting kilograms and grams separately without proper conversion.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:38:05.823Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How many full glasses can the juice vendor serve if each glass has a capacity of 250 ml and the container has 5 l of juice?",
+      "choices": [
+        "20",
+        "22",
+        "24",
+        "26"
+      ],
+      "answerIndex": 0,
+      "solution": "Convert 5 l to milliliters: 5 * 1000 = 5000 ml. Divide 5000 ml by 250 ml per glass to get 20 glasses. The other options are incorrect due to miscalculations or misunderstanding the conversion from liters to milliliters.",
+      "checkExpr": "5*1000/250",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि प्रत्येक ग्लास की क्षमता 250 मिलीलीटर है और कंटेनर में 5 लीटर रस है तो रस विक्रेता कितने पूर्ण ग्लास सेव कर सकता है?",
+          "choices": [
+            "20",
+            "22",
+            "24",
+            "26"
+          ],
+          "solution": "5 लीटर को मिलीलीटर में बदलें: 5 * 1000 = 5000 मिलीलीटर। 5000 मिलीलीटर को 250 मिलीलीटर प्रति ग्लास से विभाजित करें जिससे 20 ग्लास प्राप्त होते हैं। अन्य विकल्प गलत गणना या लीटर से मिलीलीटर में रूपांतरण के बारे में गलत समझ के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terms for units (लीटर, मिलीलीटर).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जेव्हा प्रत्येक ग्लासची क्षमता 250 मिली आहे आणि कंटेनरमध्ये 5 लीटर रस आहे, तेव्हा रस विक्रेता किती पूर्ण ग्लास देऊ शकतो?",
+          "choices": [
+            "20",
+            "22",
+            "24",
+            "26"
+          ],
+          "solution": "5 लीटर एमिलीमध्ये बदला: 5 * 1000 = 5000 मिली. 250 मिली प्रति ग्लास च्या 5000 मिली भागाचे भागाकार करा आणि 20 ग्लास मिळतील. इतर विकल्प चुकीच्या गणनेमुळे किंवा लीटर पासून मिली मध्ये रूपांतराच्या असमजमुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms (e.g., 'लीटर' for liter, 'मिली' for millilitre).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "divides 5000 by 200 instead of 250",
+        "divides 5000 by 220",
+        "adds 200 to 5000"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The conversion from liters to milliliters is accurate, and dividing 5000 by 250 gives 20. The distractors reflect common errors such as dividing by the wrong number or adding incorrectly.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 6,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:38:05.823Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a box of books weighs 14 kg 750 g and after removing some books, the weight is 10 kg 500 g, what is the weight of the books removed?",
+      "choices": [
+        "4 kg 250 g",
+        "4 kg 350 g",
+        "4 kg 200 g",
+        "4 kg 300 g"
+      ],
+      "answerIndex": 0,
+      "solution": "The initial weight is 14 kg 750 g, and the final weight is 10 kg 500 g. Subtracting the final weight from the initial weight gives 4 kg 250 g. The other options are incorrect because they either subtract incorrectly or do not convert properly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक किताब के डिब्बे का वजन 14 किग्रा 750 ग्राम है और कुछ किताबें निकालने के बाद वजन 10 किग्रा 500 ग्राम हो जाता है, तो निकाली गई किताबों का वजन क्या है?",
+          "choices": [
+            "4 किग्रा 250 ग्राम",
+            "4 किग्रा 350 ग्राम",
+            "4 किग्रा 200 ग्राम",
+            "4 किग्रा 300 ग्राम"
+          ],
+          "solution": "प्रारंभिक वजन 14 किग्रा 750 ग्राम है और अंतिम वजन 10 किग्रा 500 ग्राम है। अंतिम वजन को प्रारंभिक वजन में से घटाने पर 4 किग्रा 250 ग्राम प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि ये या तो गलत घटाव करते हैं या सही रूप से परिवर्तित नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terms for weight measurements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पुस्तकांच्या बॉक्सचे वजन 14 किलोग्राम 750 ग्रॅम आहे आणि काही पुस्तके काढून टाकल्यानंतर वजन 10 किलोग्राम 500 ग्रॅम आहे, तर काढून टाकलेल्या पुस्तकांचे वजन किती आहे?",
+          "choices": [
+            "4 किलोग्राम 250 ग्रॅम",
+            "4 किलोग्राम 350 ग्रॅम",
+            "4 किलोग्राम 200 ग्रॅम",
+            "4 किलोग्राम 300 ग्रॅम"
+          ],
+          "solution": "प्रारंभिक वजन 14 किलोग्राम 750 ग्रॅम आहे आणि अंतिम वजन 10 किलोग्राम 500 ग्रॅम आहे. अंतिम वजनाची वजनापासून वजा करून 4 किलोग्राम 250 ग्रॅम मिळते. इतर विकल्प चुकीचे आहेत कारण ते वजा करताना चूक करतात किंवा योग्य प्रकारे परिवर्तन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terms for weight measurements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "subtracts the kilograms and grams separately without proper conversion",
+        "subtracts the kilograms and grams separately without proper conversion",
+        "subtracts the kilograms and grams separately without proper conversion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 4 kg 250 g, as the subtraction of 10 kg 500 g from 14 kg 750 g yields this result. The other options are incorrect due to improper subtraction of kilograms and grams separately, which is a common misconception.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm108.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Weight and Capacity",
+            "Check! Check!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:38:05.823Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

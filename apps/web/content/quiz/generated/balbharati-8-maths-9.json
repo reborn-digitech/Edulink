@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:29:33.363Z",
+  "generatedAt": "2026-11-07T19:28:11.274Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1271,6 +1271,377 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:40:17.879Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the reduction given on the marked price?",
+      "choices": [
+        "Discount",
+        "Profit",
+        "Marked Price",
+        "Commission"
+      ],
+      "answerIndex": 0,
+      "solution": "Discount is the term for the reduction given on the marked price. Profit refers to the gain made from a transaction, marked price is the original price before any reduction, and commission is a payment for services rendered, not a reduction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चिह्नित मूल्य पर दिए गए कटौती के लिए शब्द क्या है?",
+          "choices": [
+            "छूट",
+            "लाभ",
+            "चिह्नित मूल्य",
+            "कमीशन"
+          ],
+          "solution": "छूट चिह्नित मूल्य पर दी गई कटौती के लिए शब्द है। लाभ एक लेन-देन से हुए लाभ के लिए है, चिह्नित मूल्य वह मूल्य है जो कटौती से पहले होता है और कमीशन सेवाओं के लिए भुगतान है, लेकिन कटौती नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बाजार दरावर दिल जाणारा कपातीचा शब्द काय आहे?",
+          "choices": [
+            "कपात",
+            "फायदा",
+            "बाजार दर",
+            "कमिशन"
+          ],
+          "solution": "कपात हा बाजार दरावर दिल जाणारा कपातीचा शब्द आहे. फायदा हा व्यवहारातून मिळणारा लाभ आहे, बाजार दर हा कपात न केल्याचा मूळ दर आहे आणि कमिशन हा सेवांबद्दल दिल जाणारा भरणा आहे, कपात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student confuses discount with profit, thinking it's the gain made from a sale",
+        "Confuses marked price with the reduction given on it",
+        "Confuses discount with a payment made to an agent or salesperson"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's solution and reasoning for the distractors are accurate and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 38,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 39,
+          "pageStart": 62,
+          "pageEnd": 64,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 40,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:28:11.274Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If a 20% discount is given on an item, what percentage of the marked price does the customer pay?",
+      "choices": [
+        "20%",
+        "40%",
+        "60%",
+        "80%"
+      ],
+      "answerIndex": 3,
+      "solution": "A 20% discount means the customer pays 100% - 20% = 80% of the marked price. The other options do not correctly represent the remaining percentage after a 20% discount. 20% is the discount itself, 40% and 60% are not relevant to the calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी वस्तु पर 20% की छूट दी जाती है, तो ग्राहक अंकित मूल्य का कितना प्रतिशत भुगतान करता है?",
+          "choices": [
+            "20%",
+            "40%",
+            "60%",
+            "80%"
+          ],
+          "solution": "20% की छूट का अर्थ है कि ग्राहक अंकित मूल्य का 100% - 20% = 80% भुगतान करता है। अन्य विकल्प छूट के बाद शेष प्रतिशत को सही ढंग से नहीं दर्शाते हैं। 20% छूट के स्वयं है, 40% और 60% गणना से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution. All terms are standard in Hindi textbooks. The correct answer remains option (4) in both versions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वस्तूवर 20% सूट दिल्यास, ग्राहक मार्केटेड किंमतेच्या किती टक्के भरतो?",
+          "choices": [
+            "20%",
+            "40%",
+            "60%",
+            "80%"
+          ],
+          "solution": "20% सूट म्हणजे ग्राहक मार्केटेड किंमतेच्या 100% - 20% = 80% भरतो. इतर विकल्प चुकीच्या रूपात मार्केटेड किंमतीच्या उरलेल्या टक्क्याचे प्रतिनिधित्व करत नाहीत. 20% सूट आहे, 40% आणि 60% गणनेशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses discount with the percentage paid",
+        "Confuses discount with the percentage paid",
+        "Confuses discount with the percentage paid",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. The customer pays 80% of the marked price after a 20% discount, and the reasoning for the distractors is valid as they all reflect the common misconception of confusing the discount with the amount paid.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 38,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 39,
+          "pageStart": 62,
+          "pageEnd": 64,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 40,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:28:11.274Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A customer gets a discount of Rs. 140 on an item with a marked price of Rs. 1750. What is the percentage of discount given?",
+      "choices": [
+        "8%",
+        "10%",
+        "12%",
+        "14%"
+      ],
+      "answerIndex": 0,
+      "solution": "The discount percentage is (140 / 1750) × 100 = 8%. The other options do not match the calculated value. 10%, 12%, and 14% would result in different discount amounts.",
+      "checkExpr": "(140*100)/1750",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ग्राहक को एक वस्तु पर चिह्नित मूल्य रु. 1750 पर रु. 140 की छूट मिलती है। दी गई छूट का प्रतिशत क्या है?",
+          "choices": [
+            "8%",
+            "10%",
+            "12%",
+            "14%"
+          ],
+          "solution": "छूट प्रतिशत (140 / 1750) × 100 = 8% है। अन्य विकल्प गणना के मान के बराबर नहीं हैं। 10%, 12% और 14% अलग-अलग छूट राशि के परिणाम देंगे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका ग्राहकाला एका वस्तूवर रु. 140 ची छूट मिळते, ज्याची निर्दिष्ट किंमत रु. 1750 आहे. दिलेल्या छूटेचे शेकडा किती आहे?",
+          "choices": [
+            "8%",
+            "10%",
+            "12%",
+            "14%"
+          ],
+          "solution": "छूट शेकडा (140 / 1750) × 100 = 8% आहे. इतर विकल्प गणिताने मिळालेल्या मूल्याशी जुळत नाहीत. 10%, 12% आणि 14% च्या छूट रकमा वेगवेगळ्या असतील.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student calculates discount as (discount / selling price) instead of (discount / marked price)",
+        "Calculates discount as (140 / 1750) * 100 = 8%, but mistakenly adds 4% due to confusion with 140/175 = 0.8",
+        "Confuses the discount amount with the percentage by forgetting to divide by the marked price"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The calculation (140 / 1750) × 100 = 8% is accurate. The reasons for the wrong options are valid misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 38,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 39,
+          "pageStart": 62,
+          "pageEnd": 64,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 40,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:28:11.274Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A house was sold for Rs. 7,50,000 through an agent, and the agent charged 2% brokerage from both the buyer and the seller. How much did the agent receive in total?",
+      "choices": [
+        "Rs. 15000",
+        "Rs. 20000",
+        "Rs. 30000",
+        "Rs. 40000"
+      ],
+      "answerIndex": 2,
+      "solution": "The brokerage from each party is 2% of 7,50,000, which is 15000. The total brokerage received is 15000 + 15000 = 30000. The correct answer is 'Rs. 30000'. The other options are incorrect as they do not match the calculation.",
+      "checkExpr": "750000*2/100*2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घर को एक एजेंट के माध्यम से 7,50,000 रुपए में बेचा गया और एजेंट खरीदार और बेचने वाले दोनों से 2% ब्रोकरेज लिया। एजेंट कुल कितना प्राप्त करता है?",
+          "choices": [
+            "75000 रुपए",
+            "20000 रुपए",
+            "30000 रुपए",
+            "40000 रुपए"
+          ],
+          "solution": "प्रत्येक पक्ष से ब्रोकरेज 7,50,000 के 2% है, जो 15000 है। कुल ब्रोकरेज प्राप्त 15000 + 15000 = 30000 है। सही उत्तर '30000 रुपए' है। अन्य विकल्प गलत हैं क्योंकि वे गणना के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology and correct answer position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीने एजंटमार्फत रु. 7,50,000 मध्ये घर विकले आणि एजंटने खरेदीदार आणि विक्रेत्याकडून दर्याच 2% एजंट फी घेतली. एजंटला एकूण किती मिळाले?",
+          "choices": [
+            "रु. 15000",
+            "रु. 20000",
+            "रु. 30000",
+            "रु. 40000"
+          ],
+          "solution": "प्रत्येक बाजूकडून एजंट फी 7,50,000 च्या 2% आहे, जो 15000 आहे. एजंटला मिळालेली एकूण एजंट फी 15000 + 15000 = 30000 आहे. योग्य उत्तर 'रु. 30000' आहे. इतर उत्तरे अयोग्य आहेत कारण ते गणनेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for 'brokerage' and 'agent fee'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculates 2% only once instead of twice (from both buyer and seller)",
+        "Fails to consider both the buyer and the seller",
+        null,
+        "Multiplies by a different percentage"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The agent receives 2% from both the buyer and the seller, which totals 4% of 7,50,000, equaling Rs. 30,000.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 41,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 42,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Discount and Commission"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:28:11.274Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

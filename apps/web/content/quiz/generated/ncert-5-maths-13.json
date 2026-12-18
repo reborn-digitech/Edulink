@@ -780,6 +780,662 @@
       "generatedAt": "2026-10-23T00:55:57.475Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the least common multiple of 2 and 3?",
+      "choices": [
+        "6",
+        "4",
+        "9",
+        "12"
+      ],
+      "answerIndex": 0,
+      "solution": "The least common multiple of 2 and 3 is 6. 6 is the smallest number that both 2 and 3 can divide into without a remainder. 4 is a multiple of 2 but not of 3. 9 is a multiple of 3 but not of 2. 12 is a common multiple of 2 and 3, but not the least.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2 और 3 का लघुत्तम समापवर्त्य क्या है?",
+          "choices": [
+            "6",
+            "4",
+            "9",
+            "12"
+          ],
+          "solution": "2 और 3 का लघुत्तम समापवर्त्य 6 है। 6 वह सबसे छोटी संख्या है जिसे 2 और 3 शेष बिना विभाजित कर सकते हैं। 4, 2 का एक समापवर्त्य है लेकिन 3 का नहीं। 9, 3 का एक समापवर्त्य है लेकिन 2 का नहीं। 12, 2 और 3 का एक सामान्य समापवर्त्य है, लेकिन सबसे छोटा नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2 आणि 3 चा सर्वात लहान सामाईक गुणक काय आहे?",
+          "choices": [
+            "6",
+            "4",
+            "9",
+            "12"
+          ],
+          "solution": "2 आणि 3 चा सर्वात लहान सामाईक गुणक 6 आहे. 6 हा असा लहानतम संख्या आहे ज्याने 2 आणि 3 दोन्ही भाग जात नाहीत. 4 हा 2 चा गुणक आहे पण 3 चा नाही. 9 हा 3 चा गुणक आहे पण 2 चा नाही. 12 हा 2 आणि 3 चा सामाईक गुणक आहे पण सर्वात लहान नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a multiple of 2 but not of 3",
+        "Chooses a multiple of 3 but not of 2",
+        "Chooses a larger common multiple than the least"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The LCM of 2 and 3 is indeed 6, and the explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Find the hidden numbers."
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:04:43.129Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the definition of a factor of a number?",
+      "choices": [
+        "A number that divides another number completely",
+        "A number that is the product of two other numbers",
+        "A number that is the same as the original number",
+        "A number that is not divisible by any other number"
+      ],
+      "answerIndex": 0,
+      "solution": "A factor of a number is a number that divides another number completely without leaving a remainder. The other options do not accurately describe what a factor is.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी संख्या के गुणनखंड की परिभाषा क्या है?",
+          "choices": [
+            "एक संख्या जो किसी अन्य संख्या को पूर्णतः विभाजित करती है",
+            "एक संख्या जो दूसरी दो संख्याओं के गुणनफल होती है",
+            "एक संख्या जो मूल संख्या के समान होती है",
+            "एक संख्या जो किसी अन्य संख्या से विभाज्य नहीं होती"
+          ],
+          "solution": "किसी संख्या का गुणनखंड वह संख्या होती है जो किसी अन्य संख्या को पूर्णतः बिना किसी शेष के विभाजित करती है। अन्य विकल्प सही रूप से गुणनखंड की परिभाषा नहीं देते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एखाद्या संख्येच्या घटकाची व्याख्या काय आहे?",
+          "choices": [
+            "एखाद्या दुसर्या संख्येला पूर्णपणे भागलेली संख्या",
+            "दुसर्या दोन संख्यांचा गुणाकार असलेली संख्या",
+            "मूळ संख्येसारखी असलेली संख्या",
+            "कोणत्याही दुसर्या संख्येने भाग न जाणारी संख्या"
+          ],
+          "solution": "एखाद्या संख्येचा घटक एखाद्या दुसर्या संख्येला पूर्णपणे भागलेली संख्या आहे, ज्यामुळे शिल्लक राहत नाही. इतर विकल्प घटकाच्या खर्या व्याख्येच्या तुलनेत अचूक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the concept of division",
+        "Confuses factors with products",
+        "Confuses factors with the number itself"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as a factor is a number that divides another number completely. The other options represent common misconceptions about factors.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Find the hidden numbers."
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:04:43.129Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a rabbit takes jumps of 4 and a frog takes jumps of 3, what is the first number they both touch on the number line?",
+      "choices": [
+        "12",
+        "9",
+        "6",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "The first common multiple of 3 and 4 is 12. 12 is the first number that both the rabbit and the frog will touch. 9 is a multiple of 3 but not of 4. 6 is a multiple of 3 but not of 4. 15 is a multiple of 3 but not of 4.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक खरगोश 4 के कूद लेता है और एक मेंढक 3 के कूद लेता है, तो संख्या रेखा पर वे दोनों पहली कौन सी संख्या छूते हैं?",
+          "choices": [
+            "12",
+            "9",
+            "6",
+            "15"
+          ],
+          "solution": "3 और 4 का पहला सामान्य गुणज 12 है। 12 वह पहली संख्या है जो खरगोश और मेंढक दोनों छूते हैं। 9, 3 का गुणज है लेकिन 4 का नहीं। 6, 3 का गुणज है लेकिन 4 का नहीं। 15, 3 का गुणज है लेकिन 4 का नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक खरगोश 4 च्या लेपांमध्ये आणि एक बावल 3 च्या लेपांमध्ये जात असेल, तर संख्या रेषेवर ते दोघे एकत्र पहिल्यांदा कोणती संख्या स्पर्श करतील?",
+          "choices": [
+            "12",
+            "9",
+            "6",
+            "15"
+          ],
+          "solution": "3 आणि 4 चा पहिला सामायिक गुणक 12 आहे. 12 ही एकत्रितपणे खरगोश आणि बावल द्वारे स्पर्श केली जाणारी पहिली संख्या आहे. 9 ही 3 चा गुणक आहे पण 4 चा नाही. 6 ही 3 चा गुणक आहे पण 4 चा नाही. 15 ही 3 चा गुणक आहे पण 4 चा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the first multiple of 3",
+        "Chooses the first multiple of 3",
+        "Confuses the least common multiple of 3 and 4 with a multiple of only one of the numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question asks for the first number both the rabbit (jumping 4) and the frog (jumping 3) touch on the number line, which is the least common multiple of 4 and 3. The solution correctly identifies 12 as the LCM, and the reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Find the hidden numbers."
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:04:43.129Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "On a number line, a frog jumps by 3 steps and a rabbit jumps by 4 steps. Which of the following numbers will they both land on?",
+      "choices": [
+        "9",
+        "12",
+        "15",
+        "18"
+      ],
+      "answerIndex": 1,
+      "solution": "The number 12 is a common multiple of 3 and 4, so both the frog and the rabbit will land on it. The other numbers are either multiples of only one of the numbers or not multiples at all.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक संख्या रेखा पर, एक मेंढक 3 कदम कूदता है और एक खरगोश 4 कदम कूदता है। निम्नलिखित में से कौन सी संख्या वे दोनों एक साथ रहेंगे?",
+          "choices": [
+            "9",
+            "12",
+            "15",
+            "18"
+          ],
+          "solution": "संख्या 12, 3 और 4 का एक सामान्य गुणज है, इसलिए मेंढक और खरगोश दोनों इस पर रहेंगे। अन्य संख्याएं या तो केवल एक संख्या के गुणज हैं या कोई गुणज नहीं हैं।",
+          "imageAlt": "0 से 20 तक के एक संख्या रेखा में 3 और 4 कदम कूदते हुए दिखाए गए हैं",
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्या रेषेवर एक बग तीन टप्पे आणि एक खरा चार टप्पे उडी मारतो. खालीलपैकी कोणती संख्या दोन्ही त्यांना लागेल?",
+          "choices": [
+            "9",
+            "12",
+            "15",
+            "18"
+          ],
+          "solution": "संख्या 12 ही 3 आणि 4 ची सामाईक गुणित आहे, म्हणून बग आणि खरा दोन्ही तिथे जाईल. इतर संख्या केवळ एका संख्येची गुणित आहेत किंवा एकही गुणित नाहीत.",
+          "imageAlt": "0 ते 20 पर्यंत संख्या रेषा ज्यात तीन आणि चार टप्पे दर्शवले आहेत",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A number line from 0 to 20 showing jumps of 3 and 4 steps",
+      "figure": {
+        "kind": "numberline",
+        "spec": {
+          "min": 0,
+          "max": 20,
+          "step": 1
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Chooses a multiple of 3 only",
+        null,
+        "Chooses a multiple of 4 only",
+        "Chooses a number that is not a multiple of either"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies 12 as the least common multiple of 3 and 4, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Find the hidden numbers."
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:04:43.129Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a spider takes a jump of 3 and a grasshopper takes a jump of 6, what is the least common multiple of 3 and 6?",
+      "choices": [
+        "6",
+        "12",
+        "9",
+        "18"
+      ],
+      "answerIndex": 0,
+      "solution": "The least common multiple of 3 and 6 is 6. This is the first number that both the spider and the grasshopper will touch. 12 is the next common multiple, but not the least. 9 is not a multiple of 6. 18 is a common multiple but not the least.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक मक्खी 3 कूद लेती है और एक कूदनेवाला चींटी 6 कूद लेता है, 3 और 6 का लघुत्तम समापवर्त्य क्या है?",
+          "choices": [
+            "6",
+            "12",
+            "9",
+            "18"
+          ],
+          "solution": "3 और 6 का लघुत्तम समापवर्त्य 6 है। यह पहला संख्या है जिसे दोनों मक्खी और कूदनेवाला चींटी छू जाते हैं। 12 अगला सामान्य समापवर्त्य है, लेकिन सबसे कम नहीं है। 9, 6 का एक समापवर्त्य नहीं है। 18 एक सामान्य समापवर्त्य है लेकिन सबसे कम नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका कोबऱ्याने 3 चा उछाट घेतला आणि एका गायराने 6 चा उछाट घेतला, तर 3 आणि 6 चा लहानतम सामाईक गुणक किती आहे?",
+          "choices": [
+            "6",
+            "12",
+            "9",
+            "18"
+          ],
+          "solution": "3 आणि 6 चा लहानतम सामाईक गुणक 6 आहे. हा एक असा संख्या आहे ज्याला दोन्ही कोबरा आणि गायरा स्पर्श करतात. 12 हा अगला सामाईक गुणक आहे, परंतु सर्वात लहान नाही. 9 हा 6 चा गुणक नाही. 18 हा सामाईक गुणक आहे परंतु सर्वात लहान नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the next common multiple after the least",
+        "Chooses a number that is not a multiple of both 3 and 6",
+        "Chooses a number that is not a multiple of 6"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the solution is correct. The LCM of 3 and 6 is indeed 6, and the explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Find the hidden numbers."
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:04:43.129Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If 10 is a common factor of certain numbers, which of the following numbers could be included?",
+      "choices": [
+        "10, 20, 30, 40",
+        "10, 20, 30, 45",
+        "10, 25, 30, 40",
+        "10, 20, 35, 40"
+      ],
+      "answerIndex": 0,
+      "solution": "If 10 is a common factor of the numbers, they must all be divisible by 10. 10, 20, 30, and 40 are all divisible by 10. 45 is not divisible by 10. 25 is not divisible by 10. 35 is not divisible by 10.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 10 कुछ संख्याओं का एक सामान्य गुणनखंड है, तो निम्नलिखित में से कौन-सी संख्याएं शामिल की जा सकती हैं?",
+          "choices": [
+            "10, 20, 30, 40",
+            "10, 20, 30, 45",
+            "10, 25, 30, 40",
+            "10, 20, 35, 40"
+          ],
+          "solution": "यदि 10 संख्याओं का एक सामान्य गुणनखंड है, तो वे सभी 10 से विभाज्य होनी चाहिए। 10, 20, 30 और 40 सभी 10 से विभाज्य हैं। 45, 10 से विभाज्य नहीं है। 25, 10 से विभाज्य नहीं है। 35, 10 से विभाज्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 10 एक आम घटक असेल तर खालीलपैकी कोणत्या संख्यांमध्ये समाविष्ट करता येईल?",
+          "choices": [
+            "10, 20, 30, 40",
+            "10, 20, 30, 45",
+            "10, 25, 30, 40",
+            "10, 20, 35, 40"
+          ],
+          "solution": "जर 10 एक आम घटक असेल तर त्या संख्या 10 ने भाग जाणे आवश्यक आहे. 10, 20, 30 आणि 40 ह्या सर्व 10 ने भाग जातात. 45 10 ने भाग जात नाही. 25 10 ने भाग जात नाही. 35 10 ने भाग जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Includes a number not divisible by 10",
+        "Includes a number not divisible by 10",
+        "Includes a number not divisible by 10"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 0, as all numbers in that option are divisible by 10. The other options contain numbers (45, 25, 35) that are not divisible by 10, which is a common misconception among students who may not fully understand the concept of common factors.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Find the hidden numbers."
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: Animal Jumps",
+            "Let Us Do"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:04:43.129Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

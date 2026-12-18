@@ -21,7 +21,7 @@ export const MINE = (over: Record<string, unknown> = {}) =>
 /* ---- paid seats through Razorpay Route (decision 0004, third amendment) ---- */
 
 /** The paid gate as the server reads it: every condition met but the mentoring offer. */
-export const GATE = { paymentsOn: true, kycVerified: true, payoutActive: true, mentoringOffer: false, dutyDone: true, oneToOnesOwed: 0, canCharge: false, seatPriceMinPaise: 5000, seatPriceMaxPaise: 30000, commissionPercent: 15 };
+export const GATE = { paymentsOn: true, kycVerified: true, payoutActive: false, canCharge: false, seatPriceMinPaise: 5000, seatPriceMaxPaise: 30000, commissionPercent: 15 };
 /** A linked account that does not exist yet. */
 export const ROUTE_NONE = { status: "NONE", requirements: [], linked: false, needsResend: false, readyToLink: false, locked: false, checkedAt: null, error: null };
 const PAYEE_NONE = { status: "NONE", payeeName: null, upiId: null, bankLast4: null, ifsc: null, panLast4: null, addressLine: null, city: null, postalCode: null, phone: null, gstStateCode: null, gstin: null, note: null, kycVerified: true, transport: "devbox", route: ROUTE_NONE };

@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash-II",
   "edition": "2025 edition (the site's Last-Modified)",
-  "generatedAt": "2026-11-02T02:18:13.176Z",
+  "generatedAt": "2026-11-07T12:21:05.506Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1169,6 +1169,1120 @@
       ],
       "edition": "2025 edition (the site's Last-Modified)",
       "generatedAt": "2026-10-31T14:19:28.389Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of the commutative property of multiplication for integers?",
+      "choices": [
+        "3 × -4 = -12 and -4 × 3 = 12",
+        "-30 × 12 = -360 and 12 × -30 = -360",
+        "-15 × -8 = 120 and -8 × -15 = -120",
+        "14 × -5 = -70 and -5 × 14 = 70"
+      ],
+      "answerIndex": 1,
+      "solution": "The commutative property of multiplication states that the product remains the same when the order of the numbers is changed. Option B correctly shows this because -30 × 12 and 12 × -30 both result in -360. The other options either change the sign or the magnitude incorrectly, which violates the property.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा पूर्णांकों के गुणन के क्रमविनिमेय गुणधर्म का उदाहरण है?",
+          "choices": [
+            "3 × -4 = -12 और -4 × 3 = 12",
+            "-30 × 12 = -360 और 12 × -30 = -360",
+            "-15 × -8 = 120 और -8 × -15 = -120",
+            "14 × -5 = -70 और -5 × 14 = 70"
+          ],
+          "solution": "गुणन के क्रमविनिमेय गुणधर्म के अनुसार संख्याओं के क्रम को बदलने पर गुणनफल अपरिवर्तित रहता है। विकल्प B सही रूप से इसे दर्शाता है क्योंकि -30 × 12 और 12 × -30 दोनों -360 परिणाम देते हैं। अन्य विकल्प या चिन्ह या परिमाण को गलत तरीके से बदल देते हैं, जो गुणधर्म के विरुद्ध है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves mathematical meaning, terminology, and logic. Option B is correctly identified as the correct answer. All distractors remain incorrect in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते पूर्णांकांच्या गुणाकाराच्या स्थानांतरण गुणधर्माचे उदाहरण आहे?",
+          "choices": [
+            "3 × -4 = -12 आणि -4 × 3 = 12",
+            "-30 × 12 = -360 आणि 12 × -30 = -360",
+            "-15 × -8 = 120 आणि -8 × -15 = -120",
+            "14 × -5 = -70 आणि -5 × 14 = 70"
+          ],
+          "solution": "गुणाकाराचा स्थानांतरण गुणधर्म सांगतो की संख्यांच्या क्रमाच्या बदलानंतर गुणाकार तोच रहातो. विकल्प बी हे योग्य दर्शवते कारण -30 × 12 आणि 12 × -30 दोन्ही -360 चा गुणाकार देतात. इतर विकल्प चुकीच्या चिन्हाचा किंवा मूल्याचा बदल करतात, जे गुणधर्माच्या उल्लंघनाचा अर्थ आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the sign of the product when the order is changed",
+        null,
+        "Incorrectly assumes the product changes when the numbers are swapped",
+        "Misunderstands the commutative property by changing the sign of the product"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as it correctly demonstrates the commutative property of multiplication by showing that the product remains the same when the order of the integers is changed. The other options contain errors in sign or magnitude, which are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the result of -16 × -5?",
+      "choices": [
+        "-80",
+        "-11",
+        "80",
+        "11"
+      ],
+      "answerIndex": 2,
+      "solution": "When two negative integers are multiplied, the result is a positive integer. Therefore, -16 × -5 = 80. The other options either have the wrong sign or the wrong magnitude.",
+      "checkExpr": "-16*-5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "−16 × −5 का परिणाम क्या है?",
+          "choices": [
+            "-80",
+            "-11",
+            "80",
+            "11"
+          ],
+          "solution": "जब दो ऋणात्मक पूर्णांक गुणा किए जाते हैं, तो परिणाम एक धनात्मक पूर्णांक होता है। अतः −16 × −5 = 80। अन्य विकल्प गलत चिह्न या गलत परिमाण के हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "−16 × −5 चा परिणाम किती आहे?",
+          "choices": [
+            "-80",
+            "-11",
+            "80",
+            "11"
+          ],
+          "solution": "दोन ऋण पूर्णांकांचा गुणाकार केल्यास निकाल धनात्मक पूर्णांक असतो. त्यामुळे, −16 × −5 = 80. इतर विकल्पांमध्ये चूक चिन्ह किंवा चूक माप असते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains mathematical meaning, with appropriate Marathi terminology for integers and operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the product is negative",
+        "Fails to multiply correctly",
+        null,
+        "Mistakenly adds the numbers instead of multiplying them"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning aligns with standard integer multiplication rules.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the result of 36 ÷ -18?",
+      "choices": [
+        "-2",
+        "2",
+        "-18",
+        "18"
+      ],
+      "answerIndex": 0,
+      "solution": "When a positive integer is divided by a negative integer, the result is a negative integer. Therefore, 36 ÷ -18 = -2. The other options either have the wrong sign or the wrong magnitude.",
+      "checkExpr": "36/-18",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "36 ÷ -18 का परिणाम क्या है?",
+          "choices": [
+            "-2",
+            "2",
+            "-18",
+            "18"
+          ],
+          "solution": "जब एक धनात्मक पूर्णांक को एक ऋणात्मक पूर्णांक से विभाजित किया जाता है, तो परिणाम एक ऋणात्मक पूर्णांक होता है। इसलिए, 36 ÷ -18 = -2। अन्य विकल्प या तो गलत चिह्न या गलत परिमाण रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "36 ÷ -18 चा परिणाम काय आहे?",
+          "choices": [
+            "-2",
+            "2",
+            "-18",
+            "18"
+          ],
+          "solution": "एका धनात्मक पूर्णांकाला ऋणात्मक पूर्णांकने भागल्यास परिणाम ऋणात्मक पूर्णांक येतो. त्यामुळे, 36 ÷ -18 = -2. इतर विकल्पांमध्ये चूक चिन्ह किंवा चूक मोठेपण असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes the result is positive",
+        "Fails to divide correctly",
+        "Mistakenly assumes the result is the same as the divisor"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning aligns with standard integer division rules.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the result of (-46) ÷ (-23)?",
+      "choices": [
+        "-2",
+        "-1",
+        "2",
+        "1"
+      ],
+      "answerIndex": 2,
+      "solution": "When two negative integers are divided, the result is a positive integer. Therefore, (-46) ÷ (-23) = 2. The other options either have the wrong sign or the wrong magnitude.",
+      "checkExpr": "-46/-23",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "(-46) ÷ (-23) का परिणाम क्या है?",
+          "choices": [
+            "-2",
+            "-1",
+            "2",
+            "1"
+          ],
+          "solution": "जब दो ऋणात्मक पूर्णांकों का भाग दिया जाता है, तो परिणाम एक धनात्मक पूर्णांक होता है। अतः (-46) ÷ (-23) = 2। अन्य विकल्प या गलत चिह्न या गलत परिमाण रखते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "(-46) ÷ (-23) चा निकाल काय आहे?",
+          "choices": [
+            "-2",
+            "-1",
+            "2",
+            "1"
+          ],
+          "solution": "दोन ऋण पूर्णांकांच्या भागाकाराने धन पूर्णांक मिळतो. त्यामुळे (-46) ÷ (-23) = 2. इतर विकल्पांमध्ये चूक चिन्ह किंवा चूक माप आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the result is negative",
+        "Believes that dividing two negative numbers results in a negative number",
+        null,
+        "Mistakenly assumes the result is the same as the divisor"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the rule that dividing two negative numbers yields a positive result. The correct answer is 2, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the value of the expression 5 × –3 × 4?",
+      "choices": [
+        "–60",
+        "60",
+        "–12",
+        "12"
+      ],
+      "answerIndex": 0,
+      "solution": "The expression 5 × –3 × 4 can be evaluated as (5 × –3) × 4 = –15 × 4 = –60. Alternatively, it can also be evaluated as 5 × (–3 × 4) = 5 × –12 = –60. Both ways give the same result. Option '60' is incorrect because it ignores the negative sign. Option '–12' is incorrect because it results from multiplying 5 × –3 but not the full expression. Option '12' is incorrect because it ignores both negative signs.",
+      "checkExpr": "5*-3*4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिव्यक्ति 5 × –3 × 4 का मान क्या है?",
+          "choices": [
+            "–60",
+            "60",
+            "–12",
+            "12"
+          ],
+          "solution": "अभिव्यक्ति 5 × –3 × 4 को (5 × –3) × 4 = –15 × 4 = –60 के रूप में मूल्यांकन किया जा सकता है। या फिर 5 × (–3 × 4) = 5 × –12 = –60 के रूप में भी मूल्यांकन किया जा सकता है। दोनों तरीकों से एक ही परिणाम प्राप्त होता है। विकल्प '60' गलत है क्योंकि यह ऋणात्मक चिह्न को अनदेखा करता है। विकल्प '–12' गलत है क्योंकि यह 5 × –3 के गुणनफल से प्राप्त होता है लेकिन पूर्ण अभिव्यक्ति के गुणनफल के रूप में नहीं। विकल्प '12' गलत है क्योंकि यह दोनों ऋणात्मक चिह्नों को अनदेखा करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अभिव्यक्ती 5 × –3 × 4 ची किंमत किती आहे?",
+          "choices": [
+            "–60",
+            "60",
+            "–12",
+            "12"
+          ],
+          "solution": "अभिव्यक्ती 5 × –3 × 4 ची गणना (5 × –3) × 4 = –15 × 4 = –60 अशी केली जाऊ शकते. दुसरीकडे, ती 5 × (–3 × 4) = 5 × –12 = –60 अशी देखील गणना केली जाऊ शकते. दोन्ही पद्धतींनी एकसारखा निकाल मिळतो. विकल्प '60' अचूक नाही कारण तो ऋण चिन्ह नजरेसमोर ठेवत नाही. विकल्प '–12' अचूक नाही कारण तो 5 × –3 ची गणना करतो पण पूर्ण अभिव्यक्ती नाही. विकल्प '12' अचूक नाही कारण तो दोन्ही ऋण चिन्हांना नजरेसमोर ठेवत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "ignores the negative sign",
+        "incorrectly multiplies 5 × –3 only",
+        "incorrectly multiplies 5 × –3 and ignores the final multiplication with 4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is –60. The solution is sound and correctly explains why the other options are wrong. All distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the value of 14 × (– 15)?",
+      "choices": [
+        "–150",
+        "–210",
+        "150",
+        "210"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is –210. Multiplying 14 by –15 gives –210 because 14 × 15 = 210, and the product of a positive and a negative number is negative. The option –150 is incorrect because it would be the result of 10 × –15. The option 150 is incorrect because it ignores the negative sign. The option 210 is incorrect because it does not account for the negative multiplier.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "14 × (– 15) का मान क्या है?",
+          "choices": [
+            "–150",
+            "–210",
+            "150",
+            "210"
+          ],
+          "solution": "सही उत्तर –210 है। 14 को –15 से गुणा करने पर –210 प्राप्त होता है क्योंकि 14 × 15 = 210 और एक धनात्मक और एक ऋणात्मक संख्या का गुणनफल ऋणात्मक होता है। विकल्प –150 गलत है क्योंकि यह 10 × –15 के परिणाम के बराबर है। विकल्प 150 गलत है क्योंकि यह ऋणात्मक चिह्न को अनदेखा करता है। विकल्प 210 गलत है क्योंकि यह ऋणात्मक गुणक के प्रभाव को ध्यान में नहीं रखता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "14 × (– 15) ची किंमत काय आहे?",
+          "choices": [
+            "–150",
+            "–210",
+            "150",
+            "210"
+          ],
+          "solution": "बरोबर उत्तर –210 आहे. 14 ला –15 ने गुणल्यास –210 मिळतो कारण 14 × 15 = 210, आणि एका धनात्मक आणि ऋणात्मक संख्येचा गुणाकार ऋणात्मक असतो. –150 हे अपयशी उत्तर आहे कारण ते 10 × –15 चे निकाल असते. 150 हे अपयशी उत्तर आहे कारण ते ऋणात्मक चिन्ह नकारते. 210 हे अपयशी उत्तर आहे कारण ते ऋणात्मक गुणकाचा विचार करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "multiplies 10 × –15 instead of 14 × –15",
+        null,
+        "Believes the product of a positive and a negative number is positive",
+        "ignores the negative sign in the multiplier (14 × 15 = 210, but 14 × –15 = –210)"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is –210. The solution is sound and matches the author's reasoning. The distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the product of (– 2) × (– 1) × (– 5) × (– 3) is calculated, what is the result?",
+      "choices": [
+        "30",
+        "–30",
+        "–15",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "Multiplying two negative numbers gives a positive result. So (–2) × (–1) = 2, and (–5) × (–3) = 15. Then 2 × 15 = 30. Option '–30' is incorrect because it assumes an odd number of negative signs, but there are actually four. Option '–15' is incorrect because it results from multiplying only some of the numbers. Option '15' is incorrect because it also ignores one pair of negative numbers.",
+      "checkExpr": "(-2)*(-1)*(-5)*(-3)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (– 2) × (– 1) × (– 5) × (– 3) का गुणनफल निकाला जाए, तो परिणाम क्या होगा?",
+          "choices": [
+            "30",
+            "–30",
+            "–15",
+            "15"
+          ],
+          "solution": "दो ऋणात्मक संख्याओं का गुणनफल धनात्मक होता है। इसलिए (–2) × (–1) = 2, और (–5) × (–3) = 15। फिर 2 × 15 = 30। विकल्प '–30' गलत है क्योंकि यह विषम संख्या में ऋणात्मक चिह्नों की गणना करता है, लेकिन वास्तव में चार हैं। विकल्प '–15' गलत है क्योंकि यह केवल कुछ संख्याओं के गुणनफल से प्राप्त होता है। विकल्प '15' गलत है क्योंकि यह एक जोड़े ऋणात्मक संख्याओं को अनदेखा कर देता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (– 2) × (– 1) × (– 5) × (– 3) चा गुणाकार केला गेला, तर निकाल काय असेल?",
+          "choices": [
+            "30",
+            "–30",
+            "–15",
+            "15"
+          ],
+          "solution": "दोन ऋणात्मक संख्यांचा गुणाकार धनात्मक असतो. म्हणून (–2) × (–1) = 2, आणि (–5) × (–3) = 15. नंतर 2 × 15 = 30. विकल्प '–30' अयोग्य आहे कारण तो विषम संख्येच्या ऋण चिन्हांचा अंदाज घेतो, परंतु खरंतर चार ऋण चिन्हे आहेत. विकल्प '–15' अयोग्य आहे कारण तो केवळ काही संख्यांच्या गुणाकारापासून निर्माण होतो. विकल्प '15' अयोग्य आहे कारण तो एक जोडी ऋण संख्यांचा निर्णय घेत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly assumes an odd number of negative signs",
+        "multiplies only some of the numbers",
+        "ignores one pair of negative numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The product of four negative numbers is positive, and the calculation (–2) × (–1) × (–5) × (–3) = 30 is accurate. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a carrom coin is struck twice, and the first strike moves it by 4 units and the second strike moves it by 3 units, what is the final position?",
+      "choices": [
+        "7",
+        "12",
+        "–7",
+        "–12"
+      ],
+      "answerIndex": 0,
+      "solution": "The final position is 7. Adding the movements 4 and 3 gives 7. Option 12 is incorrect because it multiplies the movements instead of adding them. Option –7 is incorrect because it subtracts the movements. Option –12 is incorrect because it multiplies the movements and takes the negative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक करम के सिक्के को दो बार मारा जाता है, और पहली बार मारने से यह 4 इकाई आगे बढ़ जाता है और दूसरी बार मारने से यह 3 इकाई आगे बढ़ जाता है, तो अंतिम स्थिति क्या होगी?",
+          "choices": [
+            "7",
+            "12",
+            "–7",
+            "–12"
+          ],
+          "solution": "अंतिम स्थिति 7 है। गतियों 4 और 3 को जोड़ने से 7 प्राप्त होता है। विकल्प 12 गलत है क्योंकि इसमें गतियों को गुणा कर दिया जाता है। विकल्प –7 गलत है क्योंकि इसमें गतियों को घटा दिया जाता है। विकल्प –12 गलत है क्योंकि इसमें गतियों को गुणा करके ऋणात्मक ले लिया जाता है।",
+          "imageAlt": "एक संख्या रेखा जिस पर सिक्का 0 से शुरू होता है, पहली बार मारने के बाद 4 पर जाता है, और दूसरी बार मारने के बाद 7 पर जाता है।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कारम चौकटीच्या नाण्याला दोनदा मारले गेले, आणि पहिल्या माराने तो 4 एकक खेचला गेला आणि दुसऱ्या माराने 3 एकक खेचला गेला, तर अंतिम स्थिती काय असेल?",
+          "choices": [
+            "7",
+            "12",
+            "–7",
+            "–12"
+          ],
+          "solution": "अंतिम स्थिती 7 आहे. गतींचे जोडणे 4 आणि 3 चे योग 7 देते. पर्याय 12 अयोग्य आहे कारण तो गतींचे गुणाकार करतो आणि जोडत नाही. पर्याय –7 अयोग्य आहे कारण तो गतींचे वजाबाकी करतो. पर्याय –12 अयोग्य आहे कारण तो गतींचे गुणाकार करतो आणि ऋणात्मक घेतो.",
+          "imageAlt": "एका संख्या रेषेवर नाण्याची सुरुवातीची स्थिती 0 आहे, पहिल्या मारानंतर 4 वर जाते आणि दुसऱ्या मारानंतर 7 वर जाते.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A number line showing the coin starting at 0, moving to 4 after the first strike, and then to 7 after the second strike.",
+      "figure": {
+        "kind": "numberline",
+        "spec": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "points": [
+            {
+              "value": 0,
+              "label": "Start"
+            },
+            {
+              "value": 4,
+              "label": "First"
+            },
+            {
+              "value": 7,
+              "label": "Final"
+            }
+          ],
+          "intervals": [
+            {
+              "from": 0,
+              "to": 4,
+              "closedFrom": true,
+              "closedTo": true
+            },
+            {
+              "from": 4,
+              "to": 7,
+              "closedFrom": true,
+              "closedTo": true
+            }
+          ]
+        },
+        "labels": {
+          "Start": {
+            "en": "Start Position",
+            "hi": "शुरू की स्थिति",
+            "mr": "सुरुवातीची स्थिती"
+          },
+          "First": {
+            "en": "First Strike Position",
+            "hi": "पहली बार मारने की स्थिति",
+            "mr": "पहिल्या माराची स्थिती"
+          },
+          "Final": {
+            "en": "Final Position",
+            "hi": "अंतिम स्थिति",
+            "mr": "अंतिम स्थिती"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "incorrectly multiplies the movements",
+        "incorrectly subtracts the movements",
+        "incorrectly takes the negative of the sum"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the solution is correct. The correct answer is 7, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 123 × 456 = 56088, what is the value of (– 123) × (– 456) without calculating?",
+      "choices": [
+        "–56088",
+        "56088",
+        "–123",
+        "456"
+      ],
+      "answerIndex": 1,
+      "solution": "When multiplying two negative numbers, the result is positive. Since 123 × 456 = 56088, the product of (–123) × (–456) must also be 56088. Choosing –56088 would incorrectly assume the product is negative, while –123 and 456 are unrelated to the actual multiplication result.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 123 × 456 = 56088, तो (– 123) × (– 456) का मान बिना गणना किए क्या होगा?",
+          "choices": [
+            "–56088",
+            "56088",
+            "–123",
+            "456"
+          ],
+          "solution": "दो ऋणात्मक संख्याओं के गुणनफल के रूप में धनात्मक परिणाम होता है। चूंकि 123 × 456 = 56088, तो (–123) × (–456) का गुणनफल भी 56088 होगा। –56088 चुनना गलत तरीके से गुणनफल ऋणात्मक मान लेना है, जबकि –123 और 456 वास्तविक गुणनफल से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "123 × 456 = 56088 असल्यास, (– 123) × (– 456) ची किंमत काल्पनिक गणना न करता किती असेल?",
+          "choices": [
+            "–56088",
+            "56088",
+            "–123",
+            "456"
+          ],
+          "solution": "दोन ऋणात्मक संख्यांच्या गुणाकाराने धनात्मक फल मिळते. 123 × 456 = 56088 असल्यामुळे, (–123) × (–456) चा गुणाकार 56088 असेल. –56088 निवडल्यास गुणाकार ऋणात्मक असेल असे चूकीचे अंदाज घेतला जाईल, तर –123 आणि 456 ही खासगी गणिताशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for negative numbers and multiplication.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakes the sign rule for negative numbers",
+        null,
+        "confuses the values in the multiplication",
+        "misinterprets the question"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the rule that the product of two negative numbers is positive. The correct answer is 56088, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a player wants to ensure they win by capturing all their opponent’s coins, what must they do?",
+      "choices": [
+        "Move their coins in random directions.",
+        "Block all the opponent’s possible moves.",
+        "Capture the opponent’s coins one by one.",
+        "Avoid making any captures."
+      ],
+      "answerIndex": 1,
+      "solution": "To ensure victory by capturing all the opponent’s coins, a player must block all possible moves the opponent can make. This prevents the opponent from escaping or continuing the game, leading to an immediate win. Moving in random directions or avoiding captures does not achieve the goal, and capturing one by one is inefficient compared to forcing a win through blocking.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक खिलाड़ी अपने विरोधी के सभी सिक्कों को गिरफ्तार करके जीतना सुनिश्चित करना चाहता है, तो वह क्या करे?",
+          "choices": [
+            "अपने सिक्कों को यादृच्छिक दिशाओं में चलाएं।",
+            "विरोधी के सभी संभावित गतियों को रोकें।",
+            "विरोधी के सिक्कों को एक-एक करके गिरफ्तार करें।",
+            "किसी भी गिरफ्तारी के बचने का प्रयास करें।"
+          ],
+          "solution": "सभी विरोधी सिक्कों को गिरफ्तार करके जीत को सुनिश्चित करने के लिए, खिलाड़ी को विरोधी के सभी संभावित गतियों को रोकना चाहिए। इससे विरोधी भागने या खेल जारी रखने में असमर्थ हो जाता है, जिससे तत्काल जीत हो जाती है। यादृच्छिक दिशाओं में चलना या गिरफ्तारी से बचना लक्ष्य को प्राप्त नहीं करता है, और एक-एक करके गिरफ्तार करना गतिरोध द्वारा जीत के लिए बल्कि असमर्थ होता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option (2) in both versions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर खेळाडू आपल्या विरोधीच्या सर्व नाणी जिंकण्याच्या खेळात विजय मिळवण्याचा खात्री करू इच्छित असेल तर त्यांनी काय करावे लागेल?",
+          "choices": [
+            "आपल्या नाणी अचानक दिशांमध्ये हलवावीत.",
+            "विरोधीच्या सर्व शक्य चाली अडवाव्यात.",
+            "विरोधीच्या नाणी एकेकाळी जिंकावीत.",
+            "कोणत्याही जबाबदारी टाळावीत."
+          ],
+          "solution": "आपल्या विरोधीच्या सर्व नाणी जिंकण्याच्या खेळात विजय मिळवण्यासाठी, खेळाडूने विरोधीच्या सर्व शक्य चाली अडवाव्यात. हे विरोधीला फरार होण्याची किंवा खेळ सुरू ठेवण्याची शक्यता नाहीशी करते, ज्यामुळे तात्काळ विजय मिळतो. अचानक दिशांमध्ये हलवणे किंवा जबाबदारी टाळणे लक्ष्य गाठत नाही, आणि एकेकाळी जिंकणे अडवण्यापेक्षा अक्षम आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for game mechanics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes that random moves can lead to a win.",
+        null,
+        "Misunderstands the strategy required to win.",
+        "Believes that capturing one coin at a time is the best strategy.', 'Fails to recognize that not capturing leads to losing.']"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is logically sound and aligns with the reasoning that blocking all opponent moves ensures victory. The author's reasoning for the wrong options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 12,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 13,
+          "pageStart": 23,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a × b = b × a for all integers a and b, what property of integer multiplication does this demonstrate?",
+      "choices": [
+        "Commutative property",
+        "Associative property",
+        "Distributive property",
+        "Identity property"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation a × b = b × a demonstrates the commutative property of integer multiplication. This property states that the order of the integers in a multiplication does not affect the product. The other options are incorrect because they describe different properties of multiplication.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि सभी पूर्णांकों a और b के लिए a × b = b × a, तो यह पूर्णांक गुणन के किस गुण को दर्शाता है?",
+          "choices": [
+            "क्रमविनिमेय गुण",
+            "साहचर्य गुण",
+            "वितरण गुण",
+            "तत्समक गुण"
+          ],
+          "solution": "समीकरण a × b = b × a पूर्णांक गुणन के क्रमविनिमेय गुण को दर्शाता है। इस गुण का अर्थ है कि गुणन में पूर्णांकों के क्रम में कोई अंतर उत्पाद पर प्रभाव नहीं डालता। अन्य विकल्प गलत हैं क्योंकि वे गुणन के अलग-अलग गुणों का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर a × b = b × a सर्व पूर्णांक a आणि b साठी, तर या समीकरणाने पूर्णांक गुणाकाराच्या कोणत्या गुणधर्माची दर्शने करते?",
+          "choices": [
+            "क्रमविनिमय गुणधर्म",
+            "सामावेश गुणधर्म",
+            "वितरक गुणधर्म",
+            "संख्या गुणधर्म"
+          ],
+          "solution": "समीकरण a × b = b × a पूर्णांक गुणाकाराच्या क्रमविनिमय गुणधर्माची दर्शने करते. हा गुणधर्म सांगतो की गुणाकारात पूर्णांकांचा क्रम उत्पादकावर प्रभाव टाकत नाही. इतर विकल्प चुकीचे आहेत कारण ते गुणाकाराच्या वेगवेगळ्या गुणधर्मांचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the commutative property with the associative property.",
+        "Confuses the commutative property with the distributive property.",
+        "Confuses the commutative property with the identity property."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the correct answer is correctly identified. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 12,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp202.pdf",
+          "ordinal": 13,
+          "pageStart": 23,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 2: Operations with Integers",
+            "2.1 A Quick Recap of Integers",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:21:05.506Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

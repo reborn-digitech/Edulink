@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T18:42:52.894Z",
+  "generatedAt": "2026-11-07T06:59:47.866Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -5996,6 +5996,896 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T19:11:22.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of a plant that has thick and fleshy stems to store water?",
+      "choices": [
+        "Cactus",
+        "Deodar",
+        "Rhododendron",
+        "Camel"
+      ],
+      "answerIndex": 0,
+      "solution": "Cactus is a plant that has thick and fleshy stems to store water, which is a key adaptation for surviving in arid environments. Other options like Deodar and Rhododendron are trees that do not have this specific feature, and Camel is an animal, not a plant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक पौधा है जिसके मोटे और मांसल तने होते हैं जो पानी के भंडारण के लिए होते हैं?",
+          "choices": [
+            "कैक्टस",
+            "देवदार",
+            "रोडोडेंड्रॉन",
+            "ऊंट"
+          ],
+          "solution": "कैक्टस एक पौधा है जिसके मोटे और मांसल तने होते हैं जो पानी के भंडारण के लिए होते हैं, जो शुष्क वातावरण में जीवित रहने के लिए एक महत्वपूर्ण अनुकूलन है। अन्य विकल्पों जैसे देवदार और रोडोडेंड्रॉन पेड़ हैं जिनके पास इस विशिष्ट विशेषता नहीं होती है, और ऊंट एक जानवर है, पौधा नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi botanical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक वनस्पतीचे उदाहरण आहे ज्याचे मोठे आणि मांसल तंतू असतात जे पाणी जमा करतात?",
+          "choices": [
+            "कॅक्टस",
+            "देवदार",
+            "रोडोडेंड्रॉन",
+            "ऊंट"
+          ],
+          "solution": "कॅक्टस ही एक वनस्पती आहे ज्याचे मोठे आणि मांसल तंतू असतात जे पाणी जमा करतात, जे शुष्क वातावरणात जगण्यासाठी महत्वपूर्ण समायोजन आहे. देवदार आणि रोडोडेंड्रॉन अशा झाडांच्या तुलनेत याचा विशिष्ट लक्षण नसते आणि ऊंट हे एक जीव आहे, वनस्पती नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for botanical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses coniferous trees with water-storing plants",
+        "Confuses a plant with a specific shape or habitat with one that stores water in its stems",
+        "Student thinks animals can be examples of plants with water-storing stems"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly supported by the text. The distractors are plausible for students who may confuse plant types or misidentify animals as plants.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used to describe the variety of plants and animals in an area?",
+      "choices": [
+        "Habitat",
+        "Adaptation",
+        "Biodiversity",
+        "Environment"
+      ],
+      "answerIndex": 2,
+      "solution": "Biodiversity is the term that describes the variety of plants and animals in an area. A habitat is the place where organisms live, adaptation refers to traits that help organisms survive, and environment is the surrounding conditions. Biodiversity directly relates to the range of life forms present.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस क्षेत्र में पौधों और जानवरों के विविधता के लिए शब्द क्या है?",
+          "choices": [
+            "आवास",
+            "अनुकूलन",
+            "जैव विविधता",
+            "पर्यावरण"
+          ],
+          "solution": "जैव विविधता किसी क्षेत्र में पौधों और जानवरों के विविधता के लिए शब्द है। आवास वह स्थान है जहां जीव रहते हैं, अनुकूलन उन गुणों को कहते हैं जो जीवों के जीवित रहने में मदद करते हैं, और पर्यावरण वातावरण की स्थिति है। जैव विविधता सीधे उपस्थित जीवन रूपों की सीमा से संबंधित है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विस्तारातील वनस्पती आणि प्राण्यांच्या विविधतेच्या शब्दाचा उल्लेख करण्यासाठी कोणता शब्द वापरला जातो?",
+          "choices": [
+            "हायबिटॅट",
+            "अॅडॅप्टेशन",
+            "बायोडायवर्सिटी",
+            "वातावरण"
+          ],
+          "solution": "बायोडायवर्सिटी हा शब्द एका विस्तारातील वनस्पती आणि प्राण्यांच्या विविधतेच्या वर्णनासाठी वापरला जातो. हायबिटॅट हा सजीवांच्या रहिवासाचा ठिकाण आहे, अॅडॅप्टेशन हा सजीवांच्या जगण्यासाठी मदत करणारे गुण दर्शवतो आणि वातावरण हा परिस्थितींचा विस्तार आहे. बायोडायवर्सिटी सीधा जीवनरूपांच्या विस्ताराशी संबंधित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning. Technical terms like 'biodiversity' are correctly translated as 'बायोडायवर्सिटी' which is the standard term used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses habitat with biodiversity",
+        "Confuses adaptation with biodiversity",
+        null,
+        "Confuses environment with biodiversity"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Biodiversity' as it directly refers to the variety of life in an area. The other options are common misconceptions, as they refer to different concepts (habitat, adaptation, environment) that are related but not synonymous with biodiversity.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 12,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings",
+            "Keywords"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 14,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings",
+            "Let us enhance our learning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a plant that has fibrous roots?",
+      "choices": [
+        "Duck",
+        "Pigeon",
+        "Taproot",
+        "Fibrous roots"
+      ],
+      "answerIndex": 3,
+      "solution": "Fibrous roots are a type of root system found in certain plants, characterized by a network of thin, similar-sized roots. The other options are not plant root systems; 'Duck' and 'Pigeon' are animals, and 'Taproot' refers to a different type of root system found in dicots. The correct answer is 'Fibrous roots' because it directly describes this specific root structure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक पौधा है जिसकी जड़ें बाल जड़ें होती हैं?",
+          "choices": [
+            "बतख",
+            "कबूतर",
+            "मुख्य जड़",
+            "बाल जड़ें"
+          ],
+          "solution": "बाल जड़ें कुछ पौधों में पाई जाने वाली जड़ प्रणाली के प्रकार हैं, जिनकी विशेषता पतली, लगभग समान आकार की जड़ों के जाल के रूप में होती है। अन्य विकल्प पौधों की जड़ प्रणाली नहीं हैं; 'बतख' और 'कबूतर' जानवर हैं, और 'मुख्य जड़' द्विबीजपत्री पौधों में पाई जाने वाली अलग जड़ प्रणाली को संदर्भित करता है। सही उत्तर 'बाल जड़ें' है क्योंकि यह इस विशिष्ट जड़ संरचना का सीधा वर्णन करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक फाइब्रस जडदांड असलेल्या वनस्पतीचे उदाहरण आहे?",
+          "choices": [
+            "बकरी",
+            "कौआ",
+            "एकक जडदांड",
+            "फाइब्रस जडदांड"
+          ],
+          "solution": "फाइब्रस जडदांड हा एक प्रकारचा जडदांड प्रणाली आहे जे काही वनस्पतींमध्ये आढळून येतो, ज्याची वैशिष्ट्ये असे निर्माण होते की त्यामध्ये पातळ, एकसारख्या आकाराच्या जडदांडांचा जाळा असतो. इतर विकल्प वनस्पतींच्या जडदांड प्रणाली नाहीत; 'बकरी' आणि 'कौआ' हे प्राणी आहेत, आणि 'एकक जडदांड' हा द्विबीजपत्री वनस्पतींमध्ये आढळणारा वेगळा जडदांड प्रकार दर्शवतो. योग्य उत्तर 'फाइब्रस जडदांड' आहे कारण ते विशिष्ट जडदांड संरचनेचे थेट वर्णन करते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology for plant root systems.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to bird names",
+        "Refers to bird names",
+        "Identifies dicot trait",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is flawed because option 3 ('Fibrous roots') is not an example of a plant, but a description of a root system. The correct answer should be a plant with fibrous roots, such as a grass or wheat. The author's key is technically incorrect because it selects a descriptor rather than an example.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 15,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following animals is an amphibian?",
+      "choices": [
+        "Fish",
+        "Bird",
+        "Frog",
+        "Dog"
+      ],
+      "answerIndex": 2,
+      "solution": "Frogs are amphibians because they can live both in water and on land, which is a defining characteristic of amphibians. Fish are not amphibians because they live exclusively in water. Birds and dogs are not amphibians because they live exclusively on land.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जंतु एक उभयचर है?",
+          "choices": [
+            "मछली",
+            "पक्षी",
+            "मेंढक",
+            "कुत्ता"
+          ],
+          "solution": "मेंढक उभयचर होते हैं क्योंकि वे पानी और भूमि दोनों पर रह सकते हैं, जो उभयचर की परिभाषात्मक विशेषता है। मछली उभयचर नहीं होतीं क्योंकि वे केवल पानी में रहती हैं। पक्षी और कुत्ता उभयचर नहीं होते क्योंकि वे केवल भूमि पर रहते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in Indian science education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्राणी एक उभयचर आहे?",
+          "choices": [
+            "मासा",
+            "पक्षी",
+            "मेंढक",
+            "कुत्रा"
+          ],
+          "solution": "मेंढक उभयचर आहेत कारण ते पाण्यात आणि जमीनीवर दोन्ही ठिकाणी राहू शकतात, हे उभयचरांचे निर्णायक लक्षण आहे. मासे उभयचर नाहीत कारण ते पाण्यातच राहतात. पक्षी आणि कुत्रे उभयचर नाहीत कारण ते जमीनीवरच राहतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fish with amphibians",
+        "Confuses bird with amphibians",
+        null,
+        "Confuses dog with amphibians"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly frog (option 2), and the explanations for the other options reflect common misconceptions about amphibians.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 12,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings",
+            "Keywords"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 14,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings",
+            "Let us enhance our learning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following animals is adapted to live in a cold desert?",
+      "choices": [
+        "Camel with one hump",
+        "Camel with two humps",
+        "Fish",
+        "Goat"
+      ],
+      "answerIndex": 1,
+      "solution": "Camels with two humps are adapted to live in cold deserts because they can store more fat in their humps, which helps them survive in harsh, cold environments with limited food. Camels with one hump are typically found in hot deserts and are not suited for cold climates. Fish are aquatic animals and cannot live in desert environments, while goats, though adaptable, are not specifically adapted to cold deserts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जानवर ठंडे रेगिस्तान में रहने के लिए अनुकूलित है?",
+          "choices": [
+            "एक होंठ वाला ऊंट",
+            "दो होंठ वाला ऊंट",
+            "मछली",
+            "बकरी"
+          ],
+          "solution": "दो होंठ वाले ऊंट ठंडे रेगिस्तान में रहने के लिए अनुकूलित होते हैं क्योंकि वे अपने होंठों में अधिक वसा संग्रहित कर सकते हैं, जो उन्हें कम भोजन वाले कठिन ठंडे वातावरण में जीवित रहने में मदद करता है। एक होंठ वाले ऊंट आमतौर पर गर्म रेगिस्तान में पाए जाते हैं और ठंडे जलवायु के लिए उपयुक्त नहीं होते। मछली जलीय जानवर हैं और रेगिस्तानी वातावरण में रह नहीं सकतीं, जबकि बकरियां अनुकूलित होती हैं लेकिन ठंडे रेगिस्तानों के लिए विशेष रूप से अनुकूलित नहीं होतीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्राणी थंड रेगिस्तानात राहण्यास अनुकूलित आहे?",
+          "choices": [
+            "एक हंडी असलेला गायरा",
+            "दोन हंडी असलेला गायरा",
+            "मासा",
+            "बकरी"
+          ],
+          "solution": "दोन हंडी असलेला गायरा थंड रेगिस्तानात राहण्यास अनुकूलित आहे कारण त्यांच्या हंडीत अधिक चरबी जमा करता येते, जी थंड आणि अवास्तव वातावरणात खाद्याच्या कमतरतेमुळे जगू शकते. एक हंडी असलेला गायरा सामान्यतः उकडलेल्या रेगिस्तानात आढळतो आणि थंड वातावरणासाठी अनुकूलित नाही. मासे जलीय प्राणी आहेत आणि रेगिस्तानात राहू शकत नाहीत, तर बकरी जास्त अनुकूलित असली तरी थंड रेगिस्तानासाठी विशिष्टरित्या अनुकूलित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to a camel from a hot desert",
+        null,
+        "Refers to a desert animal with one hump",
+        "Describes an animal from a grassy area"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Camel with two humps), as camels in cold deserts have two humps. The other options are incorrect because camels with one hump are from hot deserts, fish are not desert animals, and goats are not adapted to cold deserts.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is an adaptation of a plant in the desert?",
+      "choices": [
+        "Fleshy stems to store water",
+        "Conical shape to let snow slide off",
+        "Flexible and sloping branches",
+        "Tall height to survive wind"
+      ],
+      "answerIndex": 0,
+      "solution": "Fleshy stems to store water is correct because it allows plants to retain water in dry environments. Conical shape to let snow slide off is for cold climates, not deserts. Flexible and sloping branches are adaptations for areas with heavy snow, not arid regions. Tall height to survive wind is more relevant for open plains or forests, not deserts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन रेगिस्तान में एक पौधे के अनुकूलन है?",
+          "choices": [
+            "जल संग्रह के लिए मांसल तना",
+            "हिम पर ले जाने के लिए शंक्वाकार आकृति",
+            "लचीले और झुके हुए शाखाएं",
+            "हवा में जीवित रहने के लिए ऊंचाई"
+          ],
+          "solution": "जल संग्रह के लिए मांसल तना सही है क्योंकि यह शुष्क वातावरण में पानी को बरकरार रखने की अनुमति देता है। हिम पर ले जाने के लिए शंक्वाकार आकृति ठंडे जलवायु के लिए होती है, रेगिस्तान के लिए नहीं। लचीले और झुके हुए शाखाएं भारी हिम वाले क्षेत्रों के लिए अनुकूलन हैं, रेगिस्तान के लिए नहीं। हवा में जीवित रहने के लिए ऊंचाई खुले मैदानों या वनों के लिए अधिक संबंधित है, रेगिस्तान के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रेगिस्तानातील वनस्पतीचे अनुकूलन आहे?",
+          "choices": [
+            "पाणी जमा करण्यासाठी मांसल तंतू",
+            "बर्फ घासून जाण्यासाठी शंकू आकार",
+            "लवचिक आणि झुकलेले शाखा",
+            "वाऱ्याला टिकण्यासाठी उंच उंची"
+          ],
+          "solution": "मांसल तंतू पाणी जमा करण्यासाठी योग्य आहे कारण ते शुष्क वातावरणात पाणी राखण्यास मदत करतात. बर्फ घासून जाण्यासाठी शंकू आकार हे थंड जंगलांसाठी आहे, रेगिस्तानासाठी नाही. लवचिक आणि झुकलेल्या शाखांचे अनुकूलन जास्त बर्फ असलेल्या भागांसाठी आहे, रेगिस्तानासाठी नाही. वाऱ्याला टिकण्यासाठी उंच उंची हे उघड खेडे किंवा जंगलांसाठी अधिक उपयुक्त आहे, रेगिस्तानासाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses adaptations for different regions",
+        "Confuses adaptations for different regions",
+        "Confuses adaptations for different regions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as fleshy stems are a well-known desert adaptation for water storage. The other options describe adaptations for cold or mountainous environments, which matches the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best explains why biodiversity varies from one region to another?",
+      "choices": [
+        "Different types of animals in each region",
+        "Different adaptations of plants and animals to their environment",
+        "Different names of plants and animals",
+        "Different ways of movement in plants and animals"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that different adaptations of plants and animals to their environment explain why biodiversity varies, as these adaptations allow species to survive in specific conditions. Other options are incorrect because they focus on superficial differences like names or movement, which do not account for the underlying reasons for biodiversity variation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विविधता के कारण एक क्षेत्र से दूसरे क्षेत्र में भिन्नता होती है, इसकी सबसे अच्छी व्याख्या करता है?",
+          "choices": [
+            "प्रत्येक क्षेत्र में विभिन्न प्रकार के जानवर",
+            "पौधों और जानवरों के अपने वातावरण के लिए अलग-अलग अनुकूलन",
+            "पौधों और जानवरों के अलग-अलग नाम",
+            "पौधों और जानवरों के अलग-अलग गति के तरीके"
+          ],
+          "solution": "सही उत्तर यह है कि पौधों और जानवरों के अपने वातावरण के लिए अलग-अलग अनुकूलन विविधता के कारण एक क्षेत्र से दूसरे क्षेत्र में भिन्नता होती है, क्योंकि ये अनुकूलन विशिष्ट स्थितियों में प्रजातियों के जीवित रहने में सहायता करते हैं। अन्य विकल्प गलत हैं क्योंकि वे नाम या गति जैसी सतही भिन्नताओं पर केंद्रित हैं, जो विविधता के कारण भिन्नता की व्याख्या नहीं करती हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विधान एका वस्तुस्थितीतून दुसर्‍या वस्तुस्थितीत जैवविविधता का बदलते याचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "प्रत्येक वस्तुस्थितीत विविध प्रकारचे प्राणी",
+            "वनस्पती आणि प्राण्यांची त्यांच्या वातावरणाशी अनुकूलने",
+            "वनस्पती आणि प्राण्यांचे विविध नावे",
+            "वनस्पती आणि प्राण्यांमधील विविध गती"
+          ],
+          "solution": "बरोबर उत्तर हे आहे की वनस्पती आणि प्राण्यांची त्यांच्या वातावरणाशी अनुकूलने जैवविविधता का बदलते याचे स्पष्टीकरण देतात, कारण या अनुकूलनामुळे प्रजाती विशिष्ट परिस्थितीत जगू शकतात. इतर विकल्प चुकीचे आहेत कारण ते नावे किंवा गती यासारख्या सतही फरकांवर लक्ष केंद्रित करतात, जे जैवविविधता बदलण्याच्या मूळ कारणांचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintaining the original meaning, correct answer position, and appropriate terminology used in Marathi science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mentions only the presence of different animals",
+        null,
+        "Refers to a characteristic of all living things",
+        "Describes a feature of movement in animals"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as it directly addresses the role of adaptations in explaining biodiversity variation. The other options are either too vague or describe characteristics that are not specific to biodiversity variation.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following best explains why plants and animals in a region contribute to biodiversity?",
+      "choices": [
+        "Because they all live in the same place and eat the same food",
+        "Because they have different roles and depend on each other for survival",
+        "Because they all look the same and behave in similar ways",
+        "Because they are all the same type of organism"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that plants and animals contribute to biodiversity because they have different roles and depend on each other for survival. This is because different species perform unique functions in an ecosystem, such as producing oxygen or controlling populations, which supports a variety of life. The other options are incorrect because they suggest uniformity or lack of interaction, which do not reflect how ecosystems function.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विविधता के लिए एक क्षेत्र में पौधे और जानवरों के योगदान को सबसे अच्छा समझाता है?",
+          "choices": [
+            "क्योंकि वे सभी एक ही जगह पर रहते हैं और एक ही खाना खाते हैं",
+            "क्योंकि वे अलग-अलग कार्य करते हैं और अपने जीवित रहने के लिए एक दूसरे पर निर्भर करते हैं",
+            "क्योंकि वे सभी एक जैसे दिखते हैं और समान तरीके से व्यवहार करते हैं",
+            "क्योंकि वे सभी एक ही प्रकार के जीव हैं"
+          ],
+          "solution": "सही उत्तर यह है कि पौधे और जानवर विविधता के लिए अपने अलग-अलग कार्यों और अपने जीवित रहने के लिए एक दूसरे पर निर्भर होने के कारण योगदान करते हैं। इसका कारण यह है कि विभिन्न प्रजातियां पारिस्थितिकी तंत्र में अद्वितीय कार्य करती हैं, जैसे कि ऑक्सीजन उत्पादन या जनसंख्या नियंत्रण, जो विविध जीवन के समर्थन में मदद करता है। अन्य विकल्प गलत हैं क्योंकि वे एकरूपता या अंतर के अभाव को सुझाते हैं, जो पारिस्थितिकी तंत्र के कार्य करने के तरीके को दर्शाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and technical terms of the original English question. The correct answer remains option (2), and the distractors are still incorrect. The terminology used is appropriate for a Hindi-medium science curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विधान एका विस्तारातील वनस्पती आणि प्राणी बायोमासच्या विविधतेवर योगदान देतात याचे सर्वात चांगले स्पष्टीकरण दर्शविते?",
+          "choices": [
+            "कारण ते सर्व एकाच ठिकाणी राहतात आणि एकाच प्रकारचे खाद्य खातात",
+            "कारण ते वेगवेगळ्या भूमिका बजावतात आणि जीवनासाठी एकमेकांवर अवलंबून असतात",
+            "कारण ते सर्व एकसारखे दिसतात आणि समान प्रकारे वागतात",
+            "कारण ते सर्व एकाच प्रकारचे जीव आहेत"
+          ],
+          "solution": "बरोबर उत्तर हे आहे की वनस्पती आणि प्राणी बायोमासच्या विविधतेवर योगदान देतात कारण ते वेगवेगळ्या भूमिका बजावतात आणि जीवनासाठी एकमेकांवर अवलंबून असतात. हे कारण असे आहे की विविध प्रजाती एका पर्यावरणात विशिष्ट कार्य करतात, उदाहरणार्थ ऑक्सिजन तयार करणे किंवा लोकसंख्या नियंत्रित करणे, जे विविध जीवनाला समर्थन करते. इतर विकल्प चुकीचे आहेत कारण ते एकरूपता किंवा परस्पर संबंधाचा अभाव दर्शवतात, जे पर्यावरणाच्या कार्यपद्धतीचे योग्य वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and technical terms. The correct answer (option 2) is in the same position, and the distractors remain incorrect. 'बायोमास' is a term used in Marathi science textbooks, not a transliteration.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the concept of biodiversity with similarity",
+        null,
+        "Misunderstands the idea of interdependence",
+        "Fails to recognize the importance of variety in biodiversity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as it accurately reflects the concept of biodiversity through interdependence and varied roles. The distractors reflect common misconceptions about similarity, uniformity, and lack of interdependence.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "छायामनयसय कुर्वननति नतिष्ठन नति सरयमातिपे । फलानयनप परारा्वय रकृााः सतपुरुषा इ र ॥",
+            "(सुभानषति)"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.1 Diversity in Plants and Animals Around Us"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.1 Diversity in Plants and Animals Around Us"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do rhododendrons in the Shola forests have smaller leaves compared to those in Sikkim?",
+      "choices": [
+        "To reduce water loss",
+        "To absorb more sunlight",
+        "To attract pollinators",
+        "To grow taller"
+      ],
+      "answerIndex": 0,
+      "solution": "Rhododendrons in the Shola forests have smaller leaves to reduce water loss, which is essential in their environment. Smaller leaves minimize the surface area through which water can evaporate, helping the plant conserve moisture. The other options, such as absorbing more sunlight or attracting pollinators, do not directly relate to the structural adaptation of leaf size for water conservation. Growing taller is not a direct result of having smaller leaves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शोला वनों में रोडोडेंड्रॉन के पत्ते सिक्किम में पाए जाने वाले रोडोडेंड्रॉन की तुलना में छोटे क्यों होते हैं?",
+          "choices": [
+            "जल के नुकसान को कम करने के लिए",
+            "अधिक सूर्य के प्रकाश को अवशोषित करने के लिए",
+            "परागकर्ताओं को आकर्षित करने के लिए",
+            "ऊंचा बढ़ने के लिए"
+          ],
+          "solution": "शोला वनों में रोडोडेंड्रॉन के पत्ते छोटे होते हैं जल के नुकसान को कम करने के लिए, जो उनके वातावरण में आवश्यक है। छोटे पत्ते जल के वाष्पीकरण के लिए सतह क्षेत्र को कम करते हैं, जिससे पौधा नमी को बचाता है। अन्य विकल्प, जैसे अधिक सूर्य के प्रकाश को अवशोषित करना या परागकर्ताओं को आकर्षित करना, पत्ते के आकार के संरचनात्मक अनुकूलन के सीधे संबंध में नहीं हैं। ऊंचा बढ़ना पत्ते के छोटा होने का सीधा परिणाम नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate botanical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शोला वनांमधील रोडोडेंड्रॉन्सच्या पानांचा आकार सिक्किममधील रोडोडेंड्रॉन्सच्या पानांच्या तुलनेत लहान का असतो?",
+          "choices": [
+            "पाणी निर्वहन कमी करण्यासाठी",
+            "अधिक सूर्यप्रकाश शोषून घेण्यासाठी",
+            "परागकोशिकांना आकर्षित करण्यासाठी",
+            "उंच वाढण्यासाठी"
+          ],
+          "solution": "शोला वनांमधील रोडोडेंड्रॉन्सच्या पानांचा आकार लहान असतो कारण ते पाणी निर्वहन कमी करतात, जे त्यांच्या वातावरणासाठी आवश्यक असते. लहान पाने पाणी वाफ बनून बाहेर पडण्याच्या सतही वर कमी करतात, जेणेकरून वनस्पती पाणी बचत करू शकते. इतर विकल्प, जसे की अधिक सूर्यप्रकाश शोषून घेणे किंवा परागकोशिकांना आकर्षित करणे, पानांच्या आकाराच्या संरचनात्मक अनुकूलनाशी सीधा संबंध नसतो. उंच वाढणे पानांच्या आकाराच्या लहानपणाचा सीधा परिणाम नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses plant adaptations with other functions",
+        "Confuses plant adaptations with other functions",
+        "Confuses plant adaptations with other functions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as smaller leaves help reduce water loss and protect against wind, which aligns with the explanation in the author's solution. The other options represent common misconceptions about plant adaptations.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Diversity in the Living World",
+            "2.3 Plants and Animals in Different",
+            "Surroundings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T06:59:47.866Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T19:29:55.767Z",
+  "generatedAt": "2026-11-07T07:35:19.935Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4580,6 +4580,1052 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T19:55:36.691Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "When an object moves along a straight line, its motion is called",
+      "choices": [
+        "circular motion",
+        "oscillatory motion",
+        "linear motion",
+        "periodic motion"
+      ],
+      "answerIndex": 2,
+      "solution": "Linear motion is the term used when an object moves along a straight path. Circular motion involves movement along a circular path, not a straight one. Oscillatory motion refers to back-and-forth movement around a fixed point, and periodic motion describes motion that repeats at regular intervals, which does not necessarily involve a straight line.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब कोई वस्तु सीधी रेखा के साथ गति करती है, तो इस गति को कहा जाता है",
+          "choices": [
+            "वृत्तीय गति",
+            "दोलनी गति",
+            "रैखिक गति",
+            "आवर्ती गति"
+          ],
+          "solution": "रैखिक गति वह शब्द है जब कोई वस्तु सीधी पथ के साथ गति करती है। वृत्तीय गति में गति एक वृत्ताकार पथ के साथ होती है, जो सीधी रेखा नहीं होती। दोलनी गति एक निश्चित बिंदु के आसपास आगे-पीछे गति को कहते हैं और आवर्ती गति वह गति है जो नियमित अंतराल पर दोहराई जाती है, जो आवश्यक रूप से सीधी रेखा के साथ नहीं होती।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वस्तू सीध्या रेषेवर गती करत असल्यास तिच्या गतीला म्हणतात",
+          "choices": [
+            "वर्तुळाकार गती",
+            "दोलन गती",
+            "रेषीय गती",
+            "आवर्त गती"
+          ],
+          "solution": "रेषीय गती हा शब्द वापरला जातो जेव्हा एक वस्तू सीध्या मार्गावर गती करते. वर्तुळाकार गतीमध्ये वर्तुळाकार मार्गावर गती होते, जो सीधा नाही. दोलन गती ही एक निश्चित बिंदूच्या आजूबाजूच्या आगळ्यावळ्या गतीला संबोधते आणि आवर्त गती ही नियमित अंतरावर दोहरल्या जाणार्या गतीला संबोधते, जी निश्चितपणे सीध्या रेषेचा अंगभूत नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses linear motion with circular motion",
+        "Confuses linear motion with oscillatory motion",
+        null,
+        "-\",\"Confuses linear motion with periodic motion"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is linear motion, as the question explicitly defines it. The other options are common misconceptions about different types of motion.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.6 Moving Things"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Summary"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a standard unit of length in the International System of Units (SI)?",
+      "choices": [
+        "Handspan",
+        "Foot",
+        "Angula",
+        "Metre"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is Metre. The metre is the standard unit of length in the International System of Units. The other options are non-standard units of measurement that vary from person to person or from place to place.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अंतरराष्ट्रीय मापन प्रणाली (एसआई) में लंबाई की मानक इकाई है?",
+          "choices": [
+            "हाथ का फैलाव",
+            "पैर",
+            "अंगुल",
+            "मीटर"
+          ],
+          "solution": "सही उत्तर मीटर है। मीटर अंतरराष्ट्रीय मापन प्रणाली में लंबाई की मानक इकाई है। अन्य विकल्प मानक नहीं हैं जो व्यक्ति या स्थान के आधार पर बदल सकते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Hindi equivalents for technical terms like 'metre' (मीटर) and 'International System of Units' (अंतरराष्ट्रीय मापन प्रणाली).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते आंतरराष्ट्रीय एकक पद्धतीत (SI) लांबीचे मानक एकक आहे?",
+          "choices": [
+            "हातफेर",
+            "पाय",
+            "अंगुल",
+            "मीटर"
+          ],
+          "solution": "बरोबर उत्तर मीटर आहे. मीटर हे आंतरराष्ट्रीय एकक पद्धतीत लांबीचे मानक एकक आहे. इतर विकल्प मानक नसलेले एकक आहेत जे व्यक्ती किंवा ठिकाणांवरून बदलतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. 'मीटर' is the standard term used in Marathi textbooks for 'metre'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A non-standard unit of measurement that varies from person to person",
+        "A non-standard unit of measurement that is not part of the SI system",
+        "A non-standard unit of measurement used in some traditional contexts",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly 'Metre' as the SI unit of length. The other options are indeed non-standard units, and the author's explanations for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.1 How do we Measure?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.2 Standard Units"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.2 Standard Units"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In which of the following scenarios is the motion of an object linear?",
+      "choices": [
+        "A ball rolling on a curved surface",
+        "A car moving on a straight road",
+        "A wheel rotating on its axis",
+        "A pendulum swinging"
+      ],
+      "answerIndex": 1,
+      "solution": "A car moving on a straight road moves in a straight path, which is linear motion. A ball rolling on a curved surface shows curved motion, a wheel rotating on its axis shows circular motion, and a pendulum swinging is oscillatory.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस परिस्थिति में वस्तु की गति रेखीय होती है?",
+          "choices": [
+            "एक गेंद एक वक्र सतह पर लुढ़कती है",
+            "एक कार एक सीधी सड़क पर चलती है",
+            "एक पहिया अपनी धुरी पर घूमता है",
+            "एक लोलक झूलता है"
+          ],
+          "solution": "एक कार एक सीधी सड़क पर एक सीधी पथ पर चलती है, जो रेखीय गति है। एक गेंद एक वक्र सतह पर लुढ़कती है, जो वक्र गति दर्शाती है, एक पहिया अपनी धुरी पर घूमता है, जो वृत्तीय गति दर्शाता है, और एक लोलक झूलता है, जो दोलनी गति है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील परिस्थितींमध्ये कोणत्याच वस्तूच्या गतीला रेषीय मानले जाते?",
+          "choices": [
+            "एका वक्र सतहीवर फुंकत जाणारा फुलाचा गोला",
+            "एका सरळ रस्त्यावर जाणारी गाडी",
+            "आपल्या अक्षावर फिरणारा चक्का",
+            "एका दोलकाचे दोलन करणे"
+          ],
+          "solution": "सरळ रस्त्यावर जाणारी गाडी सरळ मार्गावर जाते, जे रेषीय गती आहे. वक्र सतहीवर फुंकत जाणारा फुलाचा गोला वक्र गती दर्शवतो, आपल्या अक्षावर फिरणारा चक्का वर्तुळीय गती दर्शवतो आणि दोलकाचे दोलन दोलक गती आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses curved motion with linear motion",
+        null,
+        "Incorrectly identifies linear motion as circular",
+        "Confuses oscillatory motion with linear motion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as a car moving on a straight road exhibits linear motion. The other options describe curved, circular, and oscillatory motion, respectively. The author's reasoning aligns with standard physics definitions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "When measuring the length of a leaf, which unit of length is most suitable to use?",
+      "choices": [
+        "Kilometre",
+        "Metre",
+        "Centimetre",
+        "Millimetre"
+      ],
+      "answerIndex": 2,
+      "solution": "The length of a leaf is typically small, so centimetres are the most suitable unit. Kilometres and metres are used for longer distances, and millimetres are used for very small measurements.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पत्ती की लंबाई मापते समय, कौन सी लंबाई की इकाई सबसे उपयुक्त है?",
+          "choices": [
+            "किलोमीटर",
+            "मीटर",
+            "सेंटीमीटर",
+            "मिलीमीटर"
+          ],
+          "solution": "पत्ती की लंबाई आमतौर पर छोटी होती है, इसलिए सेंटीमीटर सबसे उपयुक्त इकाई है। किलोमीटर और मीटर लंबी दूरी के लिए उपयोग किए जाते हैं, और मिलीमीटर बहुत छोटी माप के लिए उपयोग किए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terms for units of measurement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पानाची लांबी मोजताना, कोणता लांबीचा एकक सर्वात उपयुक्त असेल?",
+          "choices": [
+            "किलोमीटर",
+            "मीटर",
+            "सेंटीमीटर",
+            "मिलीमीटर"
+          ],
+          "solution": "पानाची लांबी सामान्यतः लहान असते, म्हणून सेंटीमीटर हे सर्वात उपयुक्त एकक असते. किलोमीटर आणि मीटर लांब अंतरांसाठी वापरले जातात, आणि मिलीमीटर खूप लहान मोजणीसाठी वापरले जातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a unit for very large distances",
+        "Chooses a unit for large distances",
+        null,
+        "Chooses a unit for very small measurements"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and aligns with the correct answer. The reasoning correctly identifies that centimetres are appropriate for measuring the length of a leaf, while the other options are either too large or too small.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which type of motion is described as moving to and fro about a fixed position?",
+      "choices": [
+        "Linear motion",
+        "Circular motion",
+        "Oscillatory motion",
+        "Periodic motion"
+      ],
+      "answerIndex": 2,
+      "solution": "Oscillatory motion is characterized by movement to and fro about a fixed position, which matches the description given. Linear motion occurs along a straight path, circular motion follows a circular path, and periodic motion refers to repetitive motion over time, but not necessarily about a fixed point. Therefore, the correct answer is Oscillatory motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार की गति को एक निश्चित स्थिति के आसपास आगे-पीछे गति के रूप में वर्णित किया जाता है?",
+          "choices": [
+            "रैखिक गति",
+            "वृत्तीय गति",
+            "दोलनी गति",
+            "आवर्ती गति"
+          ],
+          "solution": "दोलनी गति एक निश्चित स्थिति के आसपास आगे-पीछे गति के रूप में वर्णित होती है, जो दिए गए वर्णन के साथ मेल खाती है। रैखिक गति एक सीधी पथ के साथ होती है, वृत्तीय गति एक वृत्ताकार पथ के साथ होती है और आवर्ती गति समय के साथ दोहराई जाने वाली गति को कहते हैं, लेकिन आवश्यक नहीं कि एक निश्चित बिंदु के आसपास हो। इसलिए, सही उत्तर दोलनी गति है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या गतीचे वर्णन फिक्स्ड ठिकाणापासून आगळी-वागळी चालत असते?",
+          "choices": [
+            "रेखीय गती",
+            "वृत्तीय गती",
+            "दोलनीय गती",
+            "आवर्ती गती"
+          ],
+          "solution": "दोलनीय गती ही फिक्स्ड ठिकाणापासून आगळी-वागळी चालत असलेल्या गतीचे वर्णन करते, जे दिलेल्या वर्णनाशी जुळते. रेखीय गती सरळ मार्गावर होते, वृत्तीय गती वर्तुळाकार मार्गावर होते आणि आवर्ती गती वेळानुसार पुनरावृत्ती होणारी गती असते, परंतु फिक्स्ड बिंदूपासून नक्कीच नसते. म्हणूनच योग्य उत्तर दोलनीय गती आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms consistent with standard textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes linear motion",
+        "Describes circular motion",
+        null,
+        "Confuses with periodic motion"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors. The solution correctly identifies oscillatory motion as the correct answer and explains the other options accurately.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.6 Moving Things"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Summary"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a reason for using standard units of measurement?",
+      "choices": [
+        "They are easier to use than non-standard units",
+        "They are used by all countries in the world",
+        "They give consistent results regardless of who measures",
+        "They are the only units that can be used in science"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is They give consistent results regardless of who measures. Standard units ensure that measurements of the same length are the same no matter who measures them. The other options are incorrect because they either overstate the use of standard units or misunderstand their purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा मापन के मानक इकाइयों के उपयोग का कारण है?",
+          "choices": [
+            "वे गैर-मानक इकाइयों की तुलना में आसान होते हैं",
+            "सभी देश दुनिया में इनका उपयोग करते हैं",
+            "किसी भी व्यक्ति द्वारा मापने पर वे संगत परिणाम देते हैं",
+            "वे विज्ञान में उपयोग किए जा सकने वाली केवल इकाइयाँ हैं"
+          ],
+          "solution": "सही उत्तर वे संगत परिणाम देते हैं जिनके द्वारा किसी भी व्यक्ति द्वारा मापा जाता है। मानक इकाइयाँ सुनिश्चित करती हैं कि समान लंबाई के मापन एक ही होते हैं चाहे कोई भी व्यक्ति उनका मापन क्यों न करे। अन्य विकल्प गलत हैं क्योंकि वे मानक इकाइयों के उपयोग को अत्यधिक बताते हैं या उनके उद्देश्य को गलत समझते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer is in the same position (option 2), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वस्तुमानाच्या मानक एककांचा वापर करण्याचे कारण आहे?",
+          "choices": [
+            "ते अमानक एककांपेक्षा सोपे आहेत",
+            "जगातील सर्व देश त्यांचा वापर करतात",
+            "कोणीही मोजल्यास ते एकसारखे निकाल देतात",
+            "ते विज्ञानात वापरता येणारे एकमात्र एकक आहेत"
+          ],
+          "solution": "बरोबर उत्तर ते एकसारखे निकाल देतात. मानक एककांमुळे एकाच लांबीच्या मोजणीत कोणीही मोजल्यास एकसारखे निकाल मिळतात. इतर विकल्प चुकीचे आहेत कारण ते मानक एककांच्या वापराचा अतिरेक करतात किंवा त्यांच्या उद्देशाचे अपूर्ण ज्ञान दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that standard units are easier to use than non-standard ones",
+        "Incorrectly assumes that all countries use standard units",
+        null,
+        "Misunderstands the purpose of standard units and thinks they are only used in science"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as standard units ensure consistency in measurements regardless of who performs them. The other options contain misconceptions about the purpose and scope of standard units.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.1 How do we Measure?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.2 Standard Units"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.2 Standard Units"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an object moves along a circular path, what type of motion is it said to have?",
+      "choices": [
+        "Linear motion",
+        "Circular motion",
+        "Oscillatory motion",
+        "Periodic motion"
+      ],
+      "answerIndex": 1,
+      "solution": "Circular motion is the term used when an object moves along a circular path. Linear motion refers to movement in a straight line, oscillatory motion involves back-and-forth movement, and periodic motion is movement that repeats at regular intervals. Therefore, the correct answer is Circular motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई वस्तु एक वृत्ताकार पथ के अनुदिश गति करती है, तो इसे किस प्रकार की गति माना जाता है?",
+          "choices": [
+            "रैखिक गति",
+            "वृत्ताकार गति",
+            "दोलनी गति",
+            "आवर्ती गति"
+          ],
+          "solution": "जब कोई वस्तु एक वृत्ताकार पथ के अनुदिश गति करती है, तो इसे वृत्ताकार गति कहा जाता है। रैखिक गति सीधी रेखा में गति को संदर्भित करती है, दोलनी गति पीछे-आगे की गति को संदर्भित करती है, और आवर्ती गति नियमित अंतराल पर दोहराई जाने वाली गति को संदर्भित करती है। अतः सही उत्तर वृत्ताकार गति है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi curriculum, and the structure mirrors the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वस्तु वर्तुळाकार मार्गावर चालत असल्यास, तिला कोणत्या प्रकारचा गती म्हणतात?",
+          "choices": [
+            "रेषीय गती",
+            "वर्तुळाकार गती",
+            "दोलक गती",
+            "आवर्ती गती"
+          ],
+          "solution": "जेव्हा एखादी वस्तू वर्तुळाकार मार्गावर चालते, तेव्हा तिला वर्तुळाकार गती म्हणतात. रेषीय गती ही सरळ रेषेत चालने आहे, दोलक गती ही आगळी-वागळी गती आहे आणि आवर्ती गती ही नियमित अंतरावर पुनरावृत्ती होणारी गती आहे. म्हणून, योग्य उत्तर वर्तुळाकार गती आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms as used in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes linear motion",
+        null,
+        "Confuses with oscillatory motion",
+        "Confuses with periodic motion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is Circular motion, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.6 Moving Things"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Summary"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is an example of a non-standard unit of measurement?",
+      "choices": [
+        "Metre",
+        "Centimetre",
+        "Millimetre",
+        "Handspan"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Handspan' because it is a body part used for measurement, which varies from person to person and is not a standard unit. Metre, centimetre, and millimetre are standard units of length in the SI system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा मापन की गैर-मानक इकाई का उदाहरण है?",
+          "choices": [
+            "मीटर",
+            "सेंटीमीटर",
+            "मिलीमीटर",
+            "हाथ का फैलाव"
+          ],
+          "solution": "सही उत्तर 'हाथ का फैलाव' है क्योंकि यह एक शारीरिक अंग है जिसका उपयोग मापन के लिए किया जाता है, जो व्यक्ति-विशेष से व्यक्ति-विशेष भिन्न हो सकता है और मानक इकाई नहीं है। मीटर, सेंटीमीटर और मिलीमीटर SI प्रणाली में लंबाई की मानक इकाइयाँ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अप्रमाणित एककाचे उदाहरण आहे?",
+          "choices": [
+            "मीटर",
+            "सेंटीमीटर",
+            "मिलीमीटर",
+            "हाताचा अंतर"
+          ],
+          "solution": "बरोबर उत्तर 'हाताचा अंतर' आहे कारण हे शरीराच्या भागाचे उपयोग केलेले मापन आहे जे व्यक्तीपासून व्यक्तीला बदलते आणि अप्रमाणित एकक आहे. मीटर, सेंटीमीटर आणि मिलीमीटर हे एसआय प्रणालीमधील लांबीचे प्रमाणित एकक आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses standard terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses standard and non-standard units",
+        "Confuses standard and non-standard units",
+        "Confuses standard and non-standard units",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies 'Handspan' as a non-standard unit, as it varies between individuals. The other options are standard SI units, and the author's reasoning for the wrong options is valid.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.1 How do we Measure?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.2 Standard Units"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.2 Standard Units"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a reference point is not fixed, then an object's motion cannot be determined. Which of the following scenarios illustrates this concept?",
+      "choices": [
+        "A person standing on the ground sees a bus moving",
+        "A person on a bus sees a tree outside moving",
+        "A person on a bus sees another person inside the bus moving",
+        "A person on a bus sees a bird flying outside moving"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct scenario is when a person on a bus sees a tree outside moving, because the bus is the reference point, which is not fixed, making the tree's motion relative. If the reference point is not fixed, like the moving bus, the perception of motion changes. Other options involve reference points that are fixed relative to the observer, such as another person inside the bus or the ground.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक संदर्भ बिंदु निश्चित नहीं है, तो एक वस्तु की गति निर्धारित नहीं की जा सकती। निम्नलिखित में से कौन-सा परिदृश्य इस अवधारणा को दर्शाता है?",
+          "choices": [
+            "जमीन पर खड़ा व्यक्ति एक बस गतिशील देखता है",
+            "बस पर बैठा व्यक्ति बाहर के पेड़ को गतिशील देखता है",
+            "बस पर बैठा व्यक्ति बस के भीतर एक अन्य व्यक्ति को गतिशील देखता है",
+            "बस पर बैठा व्यक्ति बाहर के पक्षी को गतिशील देखता है"
+          ],
+          "solution": "सही परिदृश्य वह है जहाँ बस पर बैठा व्यक्ति बाहर के पेड़ को गतिशील देखता है, क्योंकि बस संदर्भ बिंदु है, जो निश्चित नहीं है, जिसके कारण पेड़ की गति सापेक्ष होती है। यदि संदर्भ बिंदु निश्चित नहीं है, जैसे कि गतिशील बस, तो गति की धारणा बदल जाती है। अन्य विकल्पों में संदर्भ बिंदु निरीक्षक के सापेक्ष निश्चित होते हैं, जैसे कि बस के भीतर एक अन्य व्यक्ति या जमीन।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for physics concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक निर्देशक बिंदू फिक्स केलेला नसेल, तर वस्तूच्या गतीचे निर्धारण करता येत नाही. खालीलपैकी कोणता परिस्थिती हा अंश दर्शवितो?",
+          "choices": [
+            "जमिनीवर उभा असलेला व्यक्ती बस चालत असल्याचे दिसते",
+            "बसवर असलेला व्यक्ती बाहेरील झाड चालत असल्याचे दिसते",
+            "बसवर असलेला व्यक्ती बसमधील दुसरा व्यक्ती चालत असल्याचे दिसते",
+            "बसवर असलेला व्यक्ती बाहेरील पक्षी चालत असल्याचे दिसते"
+          ],
+          "solution": "बसवर असलेला व्यक्ती बाहेरील झाड चालत असल्याचे दिसते, कारण बस हा निर्देशक बिंदू आहे, जो फिक्स नाही, ज्यामुळे झाडाच्या गतीची गृहीत धरली जाते. जर निर्देशक बिंदू फिक्स नसेल, जसे की चालत असलेली बस, तर गतीची धारणा बदलते. इतर विकल्पांमध्ये निरीक्षकासाठी फिक्स निर्देशक बिंदू असतात, जसे की बसमधील दुसरा व्यक्ती किंवा जमीन.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses reference point with fixed object",
+        null,
+        "-\",\"Confuses reference point with moving object",
+        "Confuses reference point with fixed object"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as it shows a moving reference point (the bus) causing the tree to appear in motion. The other options involve fixed reference points (ground, bus interior, or bird), which do not illustrate the concept of an unfixed reference point. The author's reasoning aligns with the correct understanding of reference frames.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.6 Moving Things"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Summary"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a car moves along a circular path at a constant speed, which of the following is true?",
+      "choices": [
+        "It is not in motion",
+        "Its velocity is constant",
+        "Its direction changes",
+        "Its acceleration is zero"
+      ],
+      "answerIndex": 2,
+      "solution": "Even though the car is moving at a constant speed, its direction changes continuously as it follows a circular path. This means the velocity is not constant (as velocity is a vector quantity). The car is in motion, and it experiences centripetal acceleration. Therefore, the correct answer is Its direction changes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कार एक स्थिर गति पर एक वृत्ताकार पथ पर चलती है, तो निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "यह गति में नहीं है",
+            "इसका वेग स्थिर है",
+            "इसकी दिशा बदलती है",
+            "इसका त्वरण शून्य है"
+          ],
+          "solution": "यद्यपि कार स्थिर गति पर चल रही है, लेकिन यह वृत्ताकार पथ के अनुसार लगातार अपनी दिशा बदलती है। इसका अर्थ है कि वेग स्थिर नहीं है (क्योंकि वेग एक सदिश राशि है)। कार गति में है और इसे अभिकेंद्र त्वरण का अनुभव होता है। इसलिए सही उत्तर है इसकी दिशा बदलती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक गाडी एका वृत्ताकार मार्गावर एकसारख्या वेगाने चालत असल्यास, खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "ती गतीत नाही",
+            "तिचा वेग एकसारखा आहे",
+            "तिचा दिशा बदलतो",
+            "तिचा त्वरण शून्य आहे"
+          ],
+          "solution": "गाडी एकसारख्या वेगाने चालत असली तरी, ती वृत्ताकार मार्गावर जात असल्यामुळे तिचा दिशा सतत बदलत राहतो. हे अर्थ असा की वेग एकसारखा नाही (कारण वेग एक वेक्टर राशी आहे). गाडी गतीत असते आणि तिला अभिकेंद्रीय त्वरण असतो. त्यामुळे योग्य उत्तर आहे: तिचा दिशा बदलतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes motion is not present",
+        "Confuses speed with velocity",
+        null,
+        "Incorrectly assumes no acceleration"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that while speed is constant, velocity changes due to direction, and acceleration is not zero. The reasoning aligns with physics principles.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.6 Moving Things"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu105.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Measurement of Length and Motion",
+            "5.7 Types of Motion",
+            "Summary"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:35:19.935Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

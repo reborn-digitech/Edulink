@@ -1,0 +1,696 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 10 — Geometric Constructions",
+  "name": "Geometric Constructions",
+  "slug": "balbharati-maths-10-geometric-constructions",
+  "summary": "This chapter teaches how to construct different geometric figures using a compass and ruler.",
+  "position": 10,
+  "source": "generated against Balbharati Mathematics, Class 10, chapter 10 (\"१० वी गणित भाग - २ इंग्रजी\", chapter 4) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 10 - भूमितीय रचनाएँ।",
+      "summary": "इस अध्याय में एक कम्पास और रूलर का उपयोग करके विभिन्न भूमितीय आकृतियाँ बनाना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 10 - भूमितीय रचना.",
+      "summary": "हा अध्याय एक कंपास आणि रूलर वापरून विविध भूमितीय आकृती बनवण्याचे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "१० वी गणित भाग - २ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-10T18:27:43.675Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a necessary step when constructing a triangle similar to a given triangle?",
+      "choices": [
+        "Using a protractor to measure all angles",
+        "Dividing a line segment into equal parts",
+        "Drawing the angle bisector of all angles",
+        "Constructing a triangle with the same area"
+      ],
+      "answerIndex": 1,
+      "solution": "Dividing a line segment into equal parts is a necessary step when constructing a triangle similar to a given triangle. This is because it helps in maintaining the proportional relationship between the sides of the original and the new triangle. Measuring angles, drawing perpendicular bisectors, and constructing triangles with the same area are not directly related to the similarity construction process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक आवश्यक कदम है जब एक दिए गए त्रिभुज के समान एक त्रिभुज का निर्माण करते हैं?",
+          "choices": [
+            "सभी कोणों को मापने के लिए प्रोट्रैक्टर का उपयोग करना",
+            "एक रेखा खंड को समान भागों में विभाजित करना",
+            "सभी कोणों के कोण समद्विभाजक खींचना",
+            "समान क्षेत्रफल के साथ एक त्रिभुज बनाना"
+          ],
+          "solution": "एक रेखा खंड को समान भागों में विभाजित करना एक आवश्यक कदम है जब एक दिए गए त्रिभुज के समान एक त्रिभुज का निर्माण करते हैं। इसका कारण यह है कि यह मूल त्रिभुज और नए त्रिभुज के भुजाओं के बीच अनुपाती संबंध को बनाए रखने में मदद करता है। कोणों को मापना, सभी कोणों के कोण समद्विभाजक खींचना और समान क्षेत्रफल के साथ एक त्रिभुज बनाना समानता निर्माण प्रक्रिया से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक दिलेल्या त्रिकोणासमान त्रिकोण रचण्याच्या प्रक्रियेत आवश्यक टप्पा आहे?",
+          "choices": [
+            "सर्व कोन तपासण्यासाठी प्रोट्रॅक्टर वापरणे",
+            "रेषाखंडाला समान भागांमध्ये विभागणे",
+            "सर्व कोनांच्या कोनदुभाजकाची रचना करणे",
+            "समान क्षेत्रफळ असलेला त्रिकोण रचणे"
+          ],
+          "solution": "दिलेल्या त्रिकोणासमान त्रिकोण रचण्याच्या प्रक्रियेत रेषाखंडाला समान भागांमध्ये विभागणे हा आवश्यक टप्पा आहे. हे असे कारण आहे की ते मूळ आणि नवीन त्रिकोणच्या बाजूंमधील प्रमाणात बनावट राखण्यास मदत करते. कोन मोजणे, सर्व कोनांच्या कोनदुभाजकांची रचना करणे आणि समान क्षेत्रफळ असलेला त्रिकोण रचणे हे समानता रचनेशी सीधा संबंध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the concept of similarity with angle measurement",
+        null,
+        "Students may confuse angle bisectors with the necessary steps for similarity, thinking they are required to ensure proportional sides.",
+        "Confuses the concept of similarity with perpendicular bisectors"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as dividing a line segment into equal parts is essential for maintaining proportionality in similar triangles. The other options reflect common misconceptions about similarity, such as confusing angle measurement, angle bisectors, or area with the actual requirements for similarity.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 44,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 45,
+          "pageStart": 102,
+          "pageEnd": 104,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 46,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:27:43.675Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a triangle is to be constructed with sides in the ratio 2:3, what should be the first step in the process?",
+      "choices": [
+        "Draw the largest side first",
+        "Divide a line segment in the ratio 2:3",
+        "Draw the smallest side first",
+        "Measure all sides with a scale"
+      ],
+      "answerIndex": 1,
+      "solution": "The first step in constructing a triangle with sides in the ratio 2:3 is to divide a line segment in that ratio, as this ensures the correct proportions for the sides. Drawing the largest or smallest side first does not establish the necessary proportional relationship. Measuring all sides with a scale does not address the need to maintain the given ratio during construction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक त्रिभुज के भुजाएं 2:3 के अनुपात में होनी चाहिए, तो प्रक्रिया में पहला कदम क्या होना चाहिए?",
+          "choices": [
+            "सबसे बड़ी भुजा पहले खींचें",
+            "एक रेखा खंड को 2:3 में विभाजित करें",
+            "सबसे छोटी भुजा पहले खींचें",
+            "सभी भुजाओं को एक पैमाने से मापें"
+          ],
+          "solution": "2:3 के अनुपात में भुजाओं वाले एक त्रिभुज के निर्माण में पहला कदम एक रेखा खंड को उस अनुपात में विभाजित करना होता है, क्योंकि यह भुजाओं के सही अनुपात को सुनिश्चित करता है। सबसे बड़ी या सबसे छोटी भुजा पहले खींचना आवश्यक अनुपाती संबंध स्थापित नहीं करता। सभी भुजाओं को पैमाने से मापना निर्माण के दौरान दिए गए अनुपात को बनाए रखने की आवश्यकता को संबोधित नहीं करता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर त्रिकोण बनविण्याची बाजू 2:3 च्या गुणोत्तरात असेल, तर प्रक्रियेचा पहिला टप्पा काय असावा?",
+          "choices": [
+            "सर्वात मोठी बाजू पहिली आखावी",
+            "एका रेषाखंडाला 2:3 च्या गुणोत्तरात विभागावा",
+            "सर्वात लहान बाजू पहिली आखावी",
+            "सर्व बाजू अंतरमापकाने मोजाव्यात"
+          ],
+          "solution": "2:3 च्या गुणोत्तरात बाजू असलेल्या त्रिकोणाच्या निर्मितीचा पहिला टप्पा एका रेषाखंडाला 2:3 च्या गुणोत्तरात विभागणे असतो, कारण हे बाजूंच्या योग्य प्रमाणाची खात्री करते. सर्वात मोठी किंवा सर्वात लहान बाजू पहिली आखणे आवश्यक प्रमाणाची निर्मिती करत नाही. सर्व बाजू अंतरमापकाने मोजणे हे दिलेल्या गुणोत्तराचे निर्माण करण्याच्या आवश्यकतेला आव्हान देत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the largest side is drawn first",
+        null,
+        "Confuses the initial step with measuring sides",
+        "Ignores the need for division in the ratio"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as dividing a line segment in the given ratio is a standard first step in constructing a triangle with sides in a given ratio. The other options are incorrect and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 44,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 45,
+          "pageStart": 102,
+          "pageEnd": 104,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 46,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:27:43.675Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How is a tangent to a circle at a point on the circle constructed without using the centre of the circle?",
+      "choices": [
+        "By drawing a line through the point and the centre",
+        "By drawing a perpendicular to the radius at the point",
+        "By drawing a line through two points on the circle",
+        "By drawing a line parallel to the radius"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct method involves drawing a line perpendicular to the radius at the point on the circle, as this ensures the line touches the circle at exactly one point. Drawing a line through the point and the centre would create a radius, not a tangent. Drawing a line through two points on the circle creates a chord, not a tangent. Drawing a line parallel to the radius would not meet the definition of a tangent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त के एक बिंदु पर स्पर्श रेखा कैसे खींची जाती है, जब वृत्त के केंद्र का उपयोग नहीं किया जाता है?",
+          "choices": [
+            "केंद्र और बिंदु से गुजरने वाली रेखा खींचकर",
+            "त्रिज्या के लंबवत बिंदु पर रेखा खींचकर",
+            "वृत्त पर दो बिंदुओं से गुजरने वाली रेखा खींचकर",
+            "त्रिज्या के समांतर रेखा खींचकर"
+          ],
+          "solution": "सही विधि वृत्त पर बिंदु पर त्रिज्या के लंबवत रेखा खींचना है, क्योंकि यह सुनिश्चित करता है कि रेखा वृत्त को केवल एक बिंदु पर स्पर्श करती है। बिंदु और केंद्र से गुजरने वाली रेखा एक त्रिज्या बनाती है, स्पर्श रेखा नहीं। वृत्त पर दो बिंदुओं से गुजरने वाली रेखा एक जीवा बनाती है, स्पर्श रेखा नहीं। त्रिज्या के समांतर रेखा खींचने से स्पर्श रेखा की परिभाषा पूरी नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाच्या एका बिंदूवर एका स्पर्श रेषेचे निर्माण कसे केले जाते? वर्तुळाच्या केंद्राचा वापर न करता.",
+          "choices": [
+            "बिंदू आणि केंद्रामार्फत रेषा काढणे",
+            "त्रिज्येला लंब रेषा काढणे",
+            "वर्तुळावरील दोन बिंदूंमार्फत रेषा काढणे",
+            "त्रिज्येला समांतर रेषा काढणे"
+          ],
+          "solution": "योग्य पद्धतीने त्रिज्येला लंब रेषा काढली जाते, जेणेकरून रेषा वर्तुळाला ठिक एका बिंदूवर स्पर्श करते. बिंदू आणि केंद्रामार्फत रेषा काढल्याने त्रिज्या बनते, स्पर्श रेषा नव्हे. वर्तुळावरील दोन बिंदूंमार्फत रेषा काढल्याने जीवा बनते, स्पर्श रेषा नव्हे. त्रिज्येला समांतर रेषा काढल्याने स्पर्श रेषेच्या निर्वचनाला अनुरूप नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly uses the centre of the circle",
+        null,
+        "Confuses a tangent with a parallel line",
+        "Incorrectly assumes two points are sufficient"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as a tangent at a point on a circle is constructed by drawing a line perpendicular to the radius at that point. The other options either rely on the center (which is not allowed) or misunderstand the geometric properties of tangents.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 44,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 45,
+          "pageStart": 102,
+          "pageEnd": 104,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 46,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:27:43.675Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a circle has a chord AB and a tangent at point A, what is the relationship between the angle between the chord AB and the tangent at A, and the angle subtended by the chord AB at the circumference?",
+      "choices": [
+        "They are equal",
+        "They are supplementary",
+        "They are complementary",
+        "They are twice as large"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is They are equal. According to the tangent-secant theorem, the angle between a tangent and a chord at the point of contact is equal to the angle subtended by the chord at the circumference. The other options are incorrect because they do not match this theorem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वृत्त में एक जीवा AB है और बिंदु A पर स्पर्श रेखा है, तो जीवा AB और A पर स्पर्श रेखा के बीच कोण तथा जीवा AB द्वारा परिधि पर अंतरित कोण के बीच क्या संबंध है?",
+          "choices": [
+            "वे बराबर हैं",
+            "वे पूरक हैं",
+            "वे संपूरक हैं",
+            "वे दोगुने हैं"
+          ],
+          "solution": "सही उत्तर वे बराबर हैं। स्पर्श रेखा-छेदक प्रमेय के अनुसार, स्पर्श रेखा और जीवा के बीच कोण जो स्पर्श बिंदु पर होता है, जीवा द्वारा परिधि पर अंतरित कोण के बराबर होता है। अन्य विकल्प गलत हैं क्योंकि वे इस प्रमेय के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the correct answer position, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाच्या जीवा AB आणि A बिंदूवर स्पर्श रेषा असल्यास, AB जीवा आणि A बिंदूवरील स्पर्श रेषेमधील कोन आणि AB जीवा द्वारा परिघावर बनलेला कोन यांच्यातील संबंध काय असेल?",
+          "choices": [
+            "ते बरोबर आहेत",
+            "ते पूरक आहेत",
+            "ते पूरक आहेत",
+            "ते दुप्पट आहेत"
+          ],
+          "solution": "योग्य उत्तर बरोबर आहेत. स्पर्श रेषा-खंड प्रमेयानुसार, स्पर्श रेषा आणि जीवा यांच्यातील कोन ज्या बिंदूवर ते स्पर्श करतात त्या बिंदूवर जीवा द्वारा परिघावर बनलेल्या कोनाइतकाच असतो. इतर उत्तर चुकीचे आहेत कारण ते या प्रमेयाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi textbooks. The options are correctly translated, and the solution matches the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks the angle between tangent and chord is related to the supplementary angle of the inscribed angle",
+        "Student confuses the tangent-chord angle relationship with complementary angles instead of equal or supplementary",
+        "A pupil might think the angle between the tangent and chord is double the inscribed angle due to confusion with the central angle theorem"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the tangent-secant theorem, which states that the angle between a tangent and a chord at the point of contact is equal to the angle subtended by the chord at the circumference. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 47,
+          "pageStart": 107,
+          "pageEnd": 108,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 48,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 49,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "4. Geometric Constructions",
+            "Problem set 4"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:27:43.675Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a construction where a triangle is similar to the given triangle and shares a common vertex, which step is most crucial to ensure similarity?",
+      "choices": [
+        "Drawing the longest side first",
+        "Dividing a line segment in the given ratio",
+        "Drawing a line parallel to a side",
+        "Measuring angles with a protractor"
+      ],
+      "answerIndex": 2,
+      "solution": "Drawing a line parallel to a side is crucial because it ensures corresponding angles are equal, which is necessary for similarity. This method maintains the proportional relationships between sides. The other options do not directly guarantee the angle or side proportionality required for similar triangles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक निर्माण में जहां एक त्रिभुज दिए गए त्रिभुज के समरूप है और एक सामान्य शीर्ष साझा करता है, समरूपता सुनिश्चित करने के लिए कौन सा चरण सबसे महत्वपूर्ण है?",
+          "choices": [
+            "सबसे लंबी भुजा पहले खींचना",
+            "एक रेखा खंड को दिए गए अनुपात में विभाजित करना",
+            "एक भुजा के समांतर एक रेखा खींचना",
+            "प्रोट्रैक्टर के साथ कोणों को मापना"
+          ],
+          "solution": "एक भुजा के समांतर एक रेखा खींचना आवश्यक है क्योंकि यह संगत कोणों के बराबर होने की गारंटी देता है, जो समरूपता के लिए आवश्यक है। इस विधि से भुजाओं के अनुपाती संबंध बने रहते हैं। अन्य विकल्प कोण या भुजा के अनुपाती संबंध की आवश्यकता के लिए सीधे गारंटी नहीं देते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिलेल्या त्रिकोणाशी समरूप असलेल्या एका रचनेत, ज्यात एक सामान्य शिरोबिंदू आहे, समरूपता खात्री करण्यासाठी कोणता टप्पा सर्वात महत्वाचा असतो?",
+          "choices": [
+            "सर्वांत लांब बाजू प्रथम आखावी",
+            "एका रेषाखंडाला दिलेल्या गुणोत्तरात विभागावे",
+            "एका बाजूला समांतर रेषा काढावी",
+            "प्रोट्रॅक्टर वापरून कोन मोजावे"
+          ],
+          "solution": "एका बाजूला समांतर रेषा काढणे महत्वाचे आहे कारण ते संगत कोन समान ठेवते, जे समरूपतेसाठी आवश्यक आहे. ह्या पद्धतीने बाजूंमधील प्रमाणात बदल होत नाही. इतर पर्याय त्रिकोणांच्या कोन किंवा बाजूंच्या प्रमाणात निश्चितता देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the longest side determines similarity",
+        "Ignores the role of proportionality",
+        null,
+        "Incorrectly relies on measuring angles"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as drawing a line parallel to a side ensures similarity via the basic proportionality theorem. The other options are invalid because they do not directly contribute to ensuring similarity in this construction.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 44,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 45,
+          "pageStart": 102,
+          "pageEnd": 104,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 46,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:27:43.675Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a point P lies inside the angle AOB, and a line CD passes through P such that CP:PD = 1:2, what geometric construction technique is most likely used to find such a line?",
+      "choices": [
+        "Angle bisector",
+        "Median of a triangle",
+        "Perpendicular bisector",
+        "Similar triangles"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is Similar triangles. The given ratio CP:PD = 1:2 suggests that similar triangles might be used to construct the line CD through P. The other options are incorrect because they do not directly apply to constructing a line with a given ratio.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि बिंदु P कोण AOB के अंदर स्थित है, और एक रेखा CD, P से गुजरती है जैसे कि CP:PD = 1:2 है, तो ऐसी रेखा खोजने के लिए सबसे संभावित ज्यामितीय निर्माण तकनीक क्या है?",
+          "choices": [
+            "कोण के समद्विभाजक",
+            "त्रिभुज की माध्यिका",
+            "लंब समद्विभाजक",
+            "समरूप त्रिभुज"
+          ],
+          "solution": "सही उत्तर समरूप त्रिभुज है। दिए गए अनुपात CP:PD = 1:2 से यह संकेत मिलता है कि रेखा CD के निर्माण के लिए समरूप त्रिभुज का उपयोग किया जा सकता है। अन्य विकल्प गलत हैं क्योंकि वे एक दिए गए अनुपात के साथ रेखा बनाने के लिए सीधे लागू नहीं होते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are standard in Hindi textbooks, and the correct answer remains option (4).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोन AOB अंतर्गत बिंदू P असेल आणि CD रेषा P मार्फत जाईल जेणेकरून CP:PD = 1:2 असेल, अशी रेषा शोधण्यासाठी वापरली जाणारी भौमितिक रचना तंत्र कोणते असेल?",
+          "choices": [
+            "कोनाचे दुभाजक",
+            "त्रिकोणाचे मध्यगा",
+            "लंबदुभाजक",
+            "समरूप त्रिकोण"
+          ],
+          "solution": "हे बरोबर उत्तर समरूप त्रिकोण आहे. दिलेले गुणोत्तर CP:PD = 1:2 सूचित करते की रेषा CD बनवण्यासाठी समरूप त्रिकोणाचा वापर केला जाऊ शकतो. इतर विकल्प चुकीचे आहेत कारण ते दिलेल्या गुणोत्तरासह रेषा बनवण्यासाठी सीधा लागू होत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the construction involves dividing the angle into equal parts.",
+        "Thinks the construction involves finding the midpoint of a segment.",
+        "Thinks the construction involves creating a perpendicular line.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed, and the correct answer is indeed 'Similar triangles.' The ratio CP:PD = 1:2 implies a proportional relationship, which is best achieved through similar triangles. The other options do not directly address the ratio requirement.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 47,
+          "pageStart": 107,
+          "pageEnd": 108,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 48,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 49,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "4. Geometric Constructions",
+            "Problem set 4"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:27:43.675Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a triangle is to be constructed such that its sides are in the ratio 5:3 with respect to the given triangle, what is the key geometric idea that allows this construction?",
+      "choices": [
+        "Using the concept of congruence",
+        "Using the concept of parallel lines",
+        "Using the concept of proportionality",
+        "Using the concept of perpendicularity"
+      ],
+      "answerIndex": 2,
+      "solution": "The key idea is the use of parallel lines to maintain proportionality between corresponding sides of similar triangles. This is based on the basic proportionality theorem, which ensures the construction is accurate. The other options do not address the main concept of proportionality.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी त्रिभुज का निर्माण इस प्रकार किया जाए कि इसकी भुजाएं दिए गए त्रिभुज के सापेक्ष 5:3 के अनुपात में हों, तो इस निर्माण की अनुमति देने वाला मुख्य ज्यामितीय विचार क्या है?",
+          "choices": [
+            "सर्वांगसमता की अवधारणा का उपयोग करना",
+            "समांतर रेखाओं की अवधारणा का उपयोग करना",
+            "अनुपात की अवधारणा का उपयोग करना",
+            "लंबाई की अवधारणा का उपयोग करना"
+          ],
+          "solution": "मुख्य विचार समरूप त्रिभुजों की संगत भुजाओं के बीच अनुपात को बनाए रखने के लिए समांतर रेखाओं के उपयोग करना है। यह मूल अनुपात प्रमेय पर आधारित है, जो निर्माण की सटीकता सुनिश्चित करता है। अन्य विकल्प समानुपात के मुख्य अवधारणा को संबोधित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, technical terms, and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर त्रिकोण बनविण्याची आवश्यकता असेल ज्याच्या बाजू दिलेल्या त्रिकोणाशी गुणोत्तरात 5:3 असतील, तर या निर्माणासाठी अवश्य असलेली भौमितिक विचार शोधा?",
+          "choices": [
+            "समरूपतेच्या संकल्पनेचा वापर करणे",
+            "समांतर रेषांच्या संकल्पनेचा वापर करणे",
+            "प्रमाणाच्या संकल्पनेचा वापर करणे",
+            "लंबत्वाच्या संकल्पनेचा वापर करणे"
+          ],
+          "solution": "मुख्य विचार म्हणजे समरूप त्रिकोणाच्या संगत बाजूंमध्ये प्रमाण राखण्यासाठी समांतर रेषांचा वापर करणे. हे आधारी प्रमाण थिओरम वर आधारित आहे, जे निर्माण अचूक ठरवते. इतर विकल्प प्रमाणाच्या मुख्य संकल्पनेला नाही विचारतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses similarity with congruence",
+        "Ignores the importance of proportionality",
+        null,
+        "Incorrectly assumes perpendicularity is the basis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as proportionality is the key idea in constructing a triangle with sides in a given ratio. The author's reasoning is sound, and the misconceptions listed for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 44,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 45,
+          "pageStart": 102,
+          "pageEnd": 104,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 46,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "4. Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:27:43.675Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

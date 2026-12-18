@@ -1618,6 +1618,526 @@
       "generatedAt": "2026-10-21T06:00:44.494Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following was a key factor in Korea's economic growth in the 1960s?",
+      "choices": [
+        "Relying on import substitution industrialisation",
+        "Focusing on light industries",
+        "Adopting a state-led export-oriented policy",
+        "Reducing foreign investment"
+      ],
+      "answerIndex": 2,
+      "solution": "Adopting a state-led export-oriented policy was a key factor in Korea's economic growth in the 1960s because it encouraged the production of goods for international markets, boosting industrial development and economic expansion. Import substitution industrialisation involves protecting domestic industries from foreign competition, which was not the focus. Focusing on light industries was not the primary strategy, and reducing foreign investment would have hindered economic growth by limiting access to capital and technology.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन छह दशक में कोरिया के आर्थिक विकास का एक मुख्य कारक रहा?",
+          "choices": [
+            "आयात-प्रतिस्थापन औद्योगिकरण पर निर्भर करना",
+            "हल्के उद्योगों पर ध्यान केंद्रित करना",
+            "राज्य-नेतृत्व वाली निर्यात-उन्मुख नीति के अपनाना",
+            "विदेशी निवेश कम करना"
+          ],
+          "solution": "छह दशक में कोरिया के आर्थिक विकास का एक मुख्य कारक राज्य-नेतृत्व वाली निर्यात-उन्मुख नीति के अपनाना रहा क्योंकि यह अंतरराष्ट्रीय बाजारों के लिए वस्तुओं के उत्पादन को प्रोत्साहित करती थी, औद्योगिक विकास और आर्थिक विस्तार को बढ़ावा देती थी। आयात-प्रतिस्थापन औद्योगिकरण में विदेशी प्रतिस्पर्धा से घरेलू उद्योगों की रक्षा करना शामिल होता है, जो कि ध्यान का केंद्र नहीं रहा। हल्के उद्योगों पर ध्यान केंद्रित करना प्रमुख रणनीति नहीं रहा, और विदेशी निवेश कम करना आर्थिक विकास को रोक सकता था क्योंकि यह पूंजी और प्रौद्योगिकी तक पहुंच को सीमित कर सकता था।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with Indian educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोरियाच्या 1960 च्या दशकातील आर्थिक वाढीचा मुख्य कारण कोणता होता?",
+          "choices": [
+            "आयातीच्या बदल्यात औद्योगिकरणावर अवलंबून राहणे",
+            "हलक्या औद्योगिकरणावर लक्ष केंद्रित करणे",
+            "राज्य-नेतृत्वाखाली निर्यात-केंद्रित नीती अवलंबणे",
+            "विदेशी गुंतवणुकीत कपात करणे"
+          ],
+          "solution": "कोरियाच्या 1960 च्या दशकातील आर्थिक वाढीचा मुख्य कारण राज्य-नेतृत्वाखाली निर्यात-केंद्रित नीती अवलंबणे होते कारण त्याने आंतरराष्ट्रीय बाजारांसाठी वस्तूंच्या उत्पादनाला प्रोत्साहन दिले, औद्योगिक विकास आणि आर्थिक विस्तार वाढवला. आयातीच्या बदल्यात औद्योगिकरणाचा अर्थ आंतरराष्ट्रीय प्रतिस्पर्धेपासून घरेलू औद्योगिकरणाची रक्षण करणे, हा धोरण नव्हता. हलक्या औद्योगिकरणावर लक्ष केंद्रित करणे हा प्राथमिक विचारसरणी नव्हता, आणि विदेशी गुंतवणुकीत कपात करणे आर्थिक विकासाला अडथळा निर्माण करेल असे विदेशी पैसा आणि तंत्रज्ञानाच्या प्रवेशाला अडवेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi economic terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the earlier policy with the later one",
+        "mistakenly assumes the focus was on light industries",
+        null,
+        "Believing that economic growth requires self-reliance and avoiding foreign influence"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as Korea shifted from import substitution to export-oriented policies in the 1960s. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 25,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "The Story of Taiwan"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 26,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "A Post-War Nation"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 27,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Rapid Industrialisation under Strong Leadership"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 28,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Rapid Industrialisation under Strong Leadership"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T09:02:20.842Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a Japanese student in the 1870s wanted to study in Europe, what would most likely happen?",
+      "choices": [
+        "They would be forced to stay in Japan",
+        "They would be sent abroad by the government",
+        "They would be forced to learn only Japanese history",
+        "They would have to pay for their own travel"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is that they would be sent abroad by the government, as historical records show that the Japanese government actively supported the education of students in Europe during this period. The other options are incorrect because there is no evidence that students were forced to stay in Japan, restricted from learning other subjects, or required to pay for their own travel.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1870 के दशक में जापानी छात्र यूरोप में अध्ययन करना चाहता तो सबसे अधिक संभावना क्या होती?",
+          "choices": [
+            "उन्हें जापान में ही रहना पड़ता",
+            "सरकार उन्हें विदेश भेजती",
+            "उन्हें केवल जापानी इतिहास सीखने के लिए मजबूर कर दिया जाता",
+            "उन्हें अपनी यात्रा के लिए खुद भुगतान करना पड़ता"
+          ],
+          "solution": "सही विकल्प यह है कि उन्हें सरकार विदेश भेजती, क्योंकि ऐतिहासिक रिकॉर्ड दर्शाते हैं कि 1870 के दशक में जापानी सरकार छात्रों के यूरोप में शिक्षा के समर्थन में सक्रिय रही। अन्य विकल्प गलत हैं क्योंकि छात्रों को जापान में रहने के लिए मजबूर किए जाने के कोई सबूत नहीं है, अन्य विषयों के अध्ययन की सीमा लगाई जाने के कोई सबूत नहीं हैं या अपनी यात्रा के लिए भुगतान करने के लिए छात्रों को मजबूर किए जाने के कोई सबूत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for historical context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1870 च्या दशकात जपानी विद्यार्थी युरोपमध्ये अभ्यास करायचा असल्यास, त्यांना सर्वात जास्त काय होईल?",
+          "choices": [
+            "त्यांना जपानमध्ये राहण्यास भाग पाडले जाईल",
+            "सरकारकडून त्यांना बाहेर नेण्यात येईल",
+            "त्यांना केवळ जपानी इतिहास शिकण्यास भाग पाडले जाईल",
+            "त्यांना स्वतःचे प्रवास भागवावे लागेल"
+          ],
+          "solution": "सरकारकडून त्यांना बाहेर नेण्यात येईल, कारण इतिहासाच्या नोंदीत जपानी सरकारने या काळात युरोपमध्ये विद्यार्थ्यांच्या शिक्षणाचा समर्थन केला होता. इतर विकल्प अयोग्य आहेत कारण जपानमध्ये राहण्यास भाग पाडले जाणे, इतर विषयांच्या शिक्षणाची बंधने असणे किंवा स्वतःचे प्रवास भागवावे लागणे अशा प्रमाणात कोणतीही पुष्टी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology and logical structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believing that Japan was isolated and closed to foreign travel during the Meiji period",
+        null,
+        "Believes studying abroad meant avoiding foreign culture",
+        "Belief that the government did not support education abroad during the Meiji era"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage explicitly states that Japanese students were sent abroad. The reasoning for the other options reflects common misconceptions about Japan's openness during the Meiji period and the government's role in education.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Modernising the Economy"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 10,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Industrial Workers"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "‘Westernisation’ and ‘Tradition’"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T09:02:20.842Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What was the main reason for the division of the Korean Peninsula after World War II?",
+      "choices": [
+        "The decision of the United Nations",
+        "The influence of foreign powers",
+        "The desire of the Korean people",
+        "The economic policies of the South"
+      ],
+      "answerIndex": 1,
+      "solution": "The division of the Korean Peninsula after World War II was primarily due to the influence of foreign powers, as different nations took control of different regions following the war. The United Nations was involved in the administration of the South, but it was not the main reason for the division. The desire of the Korean people and the economic policies of the South are not supported as the primary causes by historical events.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्वितीय विश्व युद्ध के बाद कोरियाई प्रायद्वीप के विभाजन का मुख्य कारण क्या था?",
+          "choices": [
+            "संयुक्त राष्ट्र के निर्णय",
+            "विदेशी शक्तियों का प्रभाव",
+            "कोरियाई लोगों की इच्छा",
+            "दक्षिण की आर्थिक नीतियां"
+          ],
+          "solution": "द्वितीय विश्व युद्ध के बाद कोरियाई प्रायद्वीप के विभाजन का मुख्य कारण विदेशी शक्तियों का प्रभाव रहा, क्योंकि युद्ध के बाद विभिन्न देशों ने अलग-अलग क्षेत्रों पर नियंत्रण कर लिया। संयुक्त राष्ट्र दक्षिण के प्रशासन में शामिल रहा, लेकिन यह विभाजन का मुख्य कारण नहीं रहा। कोरियाई लोगों की इच्छा और दक्षिण की आर्थिक नीतियां ऐतिहासिक घटनाओं द्वारा मुख्य कारण के रूप में समर्थित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Hindi educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्वितीय महायुद्धानंतर कोरियाच्या उपद्वीपाचे विभाजनाचे मुख्य कारण काय होते?",
+          "choices": [
+            "संयुक्त राष्ट्रांचा निर्णय",
+            "विदेशी शक्तींचा प्रभाव",
+            "कोरियाच्या लोकांची इच्छा",
+            "दक्षिणेच्या आर्थिक नीती"
+          ],
+          "solution": "द्वितीय महायुद्धानंतर कोरियाच्या उपद्वीपाचे विभाजन मुख्यतः विदेशी शक्तींच्या प्रभावामुळे झाले, कारण युद्धानंतर विविध देशांनी वेगवेगळ्या प्रदेशांवर नियंत्रण घेतले. संयुक्त राष्ट्रांनी दक्षिणेच्या प्रशासनात भाग घेतला होता, परंतु ते विभाजनाचे मुख्य कारण नव्हते. कोरियाच्या लोकांची इच्छा आणि दक्षिणेच्या आर्थिक नीती हे इतिहासाच्या घटनांमुळे प्राथमिक कारण मानले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for historical and political concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "overlooks the role of foreign powers in the division",
+        null,
+        "misinterprets the role of the United Nations",
+        "Believing that the South's economic choices directly caused the division of Korea"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the division of the Korean Peninsula was indeed due to the influence of foreign powers (Soviet Union and the U.N.). The other options are correctly identified as incorrect by the author, and the reasons provided align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 25,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "The Story of Taiwan"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 26,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "A Post-War Nation"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 27,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Rapid Industrialisation under Strong Leadership"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 28,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Rapid Industrialisation under Strong Leadership"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T09:02:20.842Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What was the significance of the Saemaul Movement in South Korea's development?",
+      "choices": [
+        "It led to political instability",
+        "It focused on heavy industries",
+        "It aimed to modernise the rural sector",
+        "It focused on urban infrastructure development"
+      ],
+      "answerIndex": 2,
+      "solution": "The Saemaul Movement was designed to improve the living conditions and productivity of rural areas, which aligns with the idea of modernising the rural sector. Other options are incorrect because the movement did not cause political instability, nor did it focus on heavy industries or urban infrastructure, which were not its primary goals.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दक्षिण कोरिया के विकास में साएमाऊल आंदोलन का क्या महत्व रहा?",
+          "choices": [
+            "इसने राजनीतिक अस्थिरता का कारण बना",
+            "इसका केंद्र भारी उद्योग पर रहा",
+            "इसका उद्देश्य कृषि क्षेत्र के आधुनिकीकरण का रहा",
+            "इसका केंद्र शहरी बुनियादी ढांचे विकास पर रहा"
+          ],
+          "solution": "साएमाऊल आंदोलन का उद्देश्य कृषि क्षेत्र के जीवन निर्वाह और उत्पादकता में सुधार करना रहा, जो कृषि क्षेत्र के आधुनिकीकरण के विचार के अनुरूप है। अन्य विकल्प गलत हैं क्योंकि आंदोलन ने राजनीतिक अस्थिरता का कारण नहीं बनाया, न ही इसका केंद्र भारी उद्योग या शहरी बुनियादी ढांचे पर रहा, जो कि इसके प्राथमिक लक्ष्य नहीं रहे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer (option 3) maintaining its position and validity. The technical terms like 'साएमाऊल आंदोलन' and 'कृषि क्षेत्र के आधुनिकीकरण' are appropriate for a Hindi-medium textbook.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दक्षिण कोरियाच्या विकासातील सेमाऊल चळवळीचे काय महत्व होते?",
+          "choices": [
+            "ती राजकीय अस्थिरतेला नेत नाही",
+            "ती भारी उद्योगांवर लक्ष केंद्रित करते",
+            "ती ग्रामीण क्षेत्राचे आधुनिकीकरण करण्याच्या उद्देशाने होती",
+            "ती शहरी अवकाश विकासावर लक्ष केंद्रित करते"
+          ],
+          "solution": "सेमाऊल चळवळीचा उद्देश ग्रामीण क्षेत्रातील जीवन शैली आणि उत्पादकता सुधारणा होता, जे ग्रामीण क्षेत्राचे आधुनिकीकरण या विचाराशी जुळते. इतर विकल्प चुकीचे आहेत कारण चळवळीमुळे राजकीय अस्थिरता निर्माण झाली नाही, आणि ती भारी उद्योगांवर किंवा शहरी अवकाश विकासावर लक्ष केंद्रित नव्हती, जे तिचे प्राथमिक उद्देश नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical and economic concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the objectives of the Saemaul Movement with other policies",
+        "mistakenly associates the movement with heavy industries",
+        null,
+        "students confuse rural modernization with urban development"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as the Saemaul Movement was indeed focused on rural modernization. The other options are incorrect and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 25,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "The Story of Taiwan"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 26,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "A Post-War Nation"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 27,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Rapid Industrialisation under Strong Leadership"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 28,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Rapid Industrialisation under Strong Leadership"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T09:02:20.842Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What can be inferred about the impact of the June Democracy Movement on South Korea's political development?",
+      "choices": [
+        "It delayed the implementation of economic reforms",
+        "It strengthened the power of the military regime",
+        "It led to a temporary rollback of civil liberties",
+        "It played a crucial role in the transition to democracy"
+      ],
+      "answerIndex": 3,
+      "solution": "The June Democracy Movement is widely recognized as a pivotal event that contributed to the shift toward democratic governance in South Korea. It is associated with the establishment of more open political processes and the end of authoritarian rule. The other options contradict historical accounts of the movement's positive impact on democratic development.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दक्षिण कोरिया के राजनीतिक विकास पर जून लोकतंत्र आंदोलन के प्रभाव के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "इसने आर्थिक सुधारों के कार्यान्वयन को देरी हुई",
+            "इसने सैन्य राजतंत्र की शक्ति को मजबूत किया",
+            "इसने नागरिक स्वतंत्रताओं के अस्थायी पीछे हटाव का कारण बना",
+            "इसने लोकतंत्र की ओर बदलाव में महत्वपूर्ण भूमिका निभाई"
+          ],
+          "solution": "जून लोकतंत्र आंदोलन को दक्षिण कोरिया में लोकतांत्रिक शासन के अभियान में एक महत्वपूर्ण घटना के रूप में व्यापक रूप से मान्यता प्राप्त है। इसे अधिक खुले राजनीतिक प्रक्रियाओं के स्थापना और आतंकवादी शासन के अंत के साथ जोड़ा जाता है। अन्य विकल्प आंदोलन के लोकतांत्रिक विकास पर सकारात्मक प्रभाव के ऐतिहासिक गवाही के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दक्षिण कोरियाच्या राजकीय विकासावर जून लोकशाही चळवळीचा परिणाम काय असू शकतो?",
+          "choices": [
+            "त्याने आर्थिक सुधारणांच्या कार्यान्विततेमध्ये विलंब केला",
+            "त्याने सैन्य विरोधी सत्तेची शक्ती वाढवली",
+            "त्यामुळे नागरी स्वातंत्र्याचा अंतर्गत विस्थापन झाला",
+            "त्याने लोकशाहीकडे जाण्याच्या तार्किक प्रक्रियेमध्ये महत्वपूर्ण भूमिका बजावली"
+          ],
+          "solution": "जून लोकशाही चळवळ ही दक्षिण कोरियामध्ये लोकशाही शासनाकडे जाण्याच्या प्रक्रियेत निर्णायक घटना मानली जाते. ती अधिक उघड राजकीय प्रक्रियांच्या स्थापनेसह अधिपत्यात्मक शासनाच्या अंताच्या संबंधीत आहे. इतर विकल्प चळवळच्या लोकशाही विकासावर धनात्मक परिणामांच्या ऐतिहासिक लेखाच्या विरुद्ध आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for political concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "students and citizens focused on political demands rather than economic issues",
+        "students and citizens who opposed the regime are often mistaken for supporting the military",
+        "students mistakenly believe that democratic movements only result in short-term restrictions on freedoms",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the June Democracy Movement is directly linked to the transition to democracy. The author's reasoning is sound and aligns with historical facts. The misconceptions provided for the distractors are plausible for students who may misunderstand the effects of democratic movements.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 29,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Rapid Industrialisation under Strong Leadership"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 30,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Continued Economic Growth and Calls for Democratisation"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs107.pdf",
+          "ordinal": 31,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 7: Odernisation",
+            "Korean Democracy and the IMF Crisis"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T09:02:20.842Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

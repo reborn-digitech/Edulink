@@ -2052,6 +2052,810 @@
       "generatedAt": "2026-10-21T03:37:20.317Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which phase of the cell cycle involves the replication of DNA?",
+      "choices": [
+        "Interphase",
+        "M Phase",
+        "G1 phase",
+        "S phase"
+      ],
+      "answerIndex": 3,
+      "solution": "The S phase is the correct answer because it is during this stage that the cell's DNA is replicated. Interphase includes the S phase, but it is not the specific stage where replication occurs. The M phase is when the cell divides, and the G1 phase is before DNA replication begins.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिका चक्र के किस चरण में डीएनए की प्रतिलिपि बनती है?",
+          "choices": [
+            "अंतराल चरण",
+            "एम चरण",
+            "जी1 चरण",
+            "एस चरण"
+          ],
+          "solution": "एस चरण सही उत्तर है क्योंकि इस चरण के दौरान कोशिका के डीएनए की प्रतिलिपि बनती है। अंतराल चरण में एस चरण शामिल होता है, लेकिन यह वह विशिष्ट चरण नहीं है जिस पर प्रतिलिपि बनती है। एम चरण के दौरान कोशिका विभाजित होती है, और जी1 चरण डीएनए प्रतिलिपि के पहले होता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original content with appropriate Hindi terminology used for cell cycle phases.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिका चक्राच्या कोणत्या टप्प्यात DNA चे प्रतिकृतीकरण होते?",
+          "choices": [
+            "अंतराळ",
+            "M टप्पा",
+            "G1 टप्पा",
+            "S टप्पा"
+          ],
+          "solution": "S टप्पा हे योग्य उत्तर आहे कारण ह्या टप्प्यात कोशिकेचे DNA प्रतिकृतीकरण होते. अंतराळ S टप्प्याचा समावेश करते, परंतु हे विशिष्ट टप्पा नाही जेथे प्रतिकृतीकरण होते. M टप्पा हा कोशिकेच्या विभाजनाचा टप्पा आहे, आणि G1 टप्पा हा DNA प्रतिकृतीकरण पूर्वीचा टप्पा आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Marathi-medium biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the overall interphase with the specific S phase",
+        "Misunderstands the M phase as the phase of DNA replication",
+        "Does not know the specific role of the G1 phase in the cell cycle",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is the S phase, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:31:22.107Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main function of the S phase in the cell cycle?",
+      "choices": [
+        "DNA replication",
+        "Cell growth",
+        "Nuclear division",
+        "Cytoplasmic division"
+      ],
+      "answerIndex": 0,
+      "solution": "The S phase is specifically responsible for DNA replication, where the cell's genetic material is duplicated. Cell growth occurs during the G1 and G2 phases, not the S phase. Nuclear division and cytoplasmic division take place during the M phase, not the S phase.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिका चक्र के S चरण का मुख्य कार्य क्या है?",
+          "choices": [
+            "डीएनए प्रतिकृति",
+            "कोशिका वृद्धि",
+            "नाभिकीय विभाजन",
+            "साइटोप्लाज्मिक विभाजन"
+          ],
+          "solution": "S चरण विशेष रूप से डीएनए प्रतिकृति के लिए उत्तरदायी होता है, जहां कोशिका का आनुवंशिक सामग्री दोहराई जाती है। कोशिका वृद्धि G1 और G2 चरण में होती है, S चरण में नहीं। नाभिकीय विभाजन और साइटोप्लाज्मिक विभाजन M चरण में होते हैं, S चरण में नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi biology terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिका चक्राच्या S टप्प्याचे मुख्य कार्य काय आहे?",
+          "choices": [
+            "DNA प्रतिकृतीकरण",
+            "कोशिका वाढ",
+            "न्यूक्लियस विभाजन",
+            "कोशिकाद्रव्य विभाजन"
+          ],
+          "solution": "S टप्पा DNA प्रतिकृतीकरणसाठी विशिष्टपणे जबाबदार असतो, जेथे कोशिकेचे आनुवंशिक विषय दुप्पट केला जातो. कोशिका वाढ G1 आणि G2 टप्प्यात होते, S टप्प्यात नाही. न्यूक्लियस विभाजन आणि कोशिकाद्रव्य विभाजन M टप्प्यात होते, S टप्प्यात नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the S phase with the overall growth phase",
+        "Refers to the G1 and G2 phases",
+        "Refers to the M phase"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the S phase as the time of DNA replication and correctly explains why the other options are incorrect. The reasoning aligns with standard biology knowledge.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:31:22.107Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a key feature of mitosis?",
+      "choices": [
+        "Reduction in chromosome number",
+        "Production of two daughter cells",
+        "Equal distribution of genetic material",
+        "Pairing of homologous chromosomes"
+      ],
+      "answerIndex": 2,
+      "solution": "Mitosis results in the equal distribution of genetic material to two daughter cells. Meiosis reduces the chromosome number and produces four daughter cells, while pairing of homologous chromosomes occurs in meiosis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी माइटोसिस की मुख्य विशेषता है?",
+          "choices": [
+            "क्रोमोसोम संख्या में कमी",
+            "दो दुहरे कोशिकाओं का उत्पादन",
+            "आनुवंशिक सामग्री का समान वितरण",
+            "समजात गुणसूत्रों का जोड़ा बनाना"
+          ],
+          "solution": "माइटोसिस आनुवंशिक सामग्री के दो दुहरे कोशिकाओं में समान वितरण के कारण होता है। मेयोसिस क्रोमोसोम संख्या कम कर देता है और चार दुहरे कोशिकाओं का उत्पादन करता है, जबकि समजात गुणसूत्रों का जोड़ा बनाना मेयोसिस में होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Hindi-medium biology curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते माइटोसिसचे मुख्य लक्षण आहे?",
+          "choices": [
+            "क्रोमोझोम संख्येत कमी",
+            "दोन पुत्री कोशिकांचे उत्पादन",
+            "आनुवंशिक विभाजनाचे समान वितरण",
+            "समजावू गुणसूत्रांचे जोडले जाणे"
+          ],
+          "solution": "माइटोसिसमुळे आनुवंशिक विभाजनाचे समान वितरण दोन पुत्री कोशिकांमध्ये होते. मीओसिसमुळे क्रोमोझोम संख्येत कमी होते आणि चार पुत्री कोशिकांचे उत्पादन होते, तर समजावू गुणसूत्रांचे जोडले जाणे मीओसिसमध्ये होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "describes meiosis",
+        "Confuses mitosis with meiosis, thinking mitosis produces fewer cells",
+        null,
+        "describes meiosis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as mitosis ensures equal distribution of genetic material. The other options are correctly identified as features of meiosis or misunderstandings of mitosis.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:31:22.107Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a cell has 24 chromosomes in its diploid state, how many chromosomes will each daughter cell have after meiosis II?",
+      "choices": [
+        "12",
+        "24",
+        "48",
+        "6"
+      ],
+      "answerIndex": 0,
+      "solution": "Meiosis reduces the chromosome number by half. If the diploid number is 24, then after meiosis I the cells are haploid with 12 chromosomes. Meiosis II does not reduce the number further, so each daughter cell will have 12 chromosomes. 24 is the diploid number, 48 is double the diploid, and 6 is a third of the diploid, which is incorrect.",
+      "checkExpr": "24/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी कोशिका में डिप्लॉइड अवस्था में 24 गुणसूत्र हैं, तो माइटोसिस II के बाद प्रत्येक पुत्री कोशिका में कितने गुणसूत्र होंगे?",
+          "choices": [
+            "12",
+            "24",
+            "48",
+            "6"
+          ],
+          "solution": "माइटोसिस गुणसूत्र संख्या को आधा कर देता है। यदि डिप्लॉइड संख्या 24 है, तो माइटोसिस I के बाद कोशिकाएं हैप्लॉइड हो जाती हैं जिनमें 12 गुणसूत्र होते हैं। माइटोसिस II आगे गुणसूत्र संख्या कम नहीं करता, इसलिए प्रत्येक पुत्री कोशिका में 12 गुणसूत्र होंगे। 24 डिप्लॉइड संख्या है, 48 डिप्लॉइड का दोगुना है और 6 डिप्लॉइड का एक तिहाई है, जो गलत है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English question and solution, with appropriate biological terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोशिकेत 24 गुणसूत्रे डिप्लॉइड अवस्थेत असतील, तर मीओसिस II नंतर प्रत्येक डॉटर कोशिकेत किती गुणसूत्रे असतील?",
+          "choices": [
+            "12",
+            "24",
+            "48",
+            "6"
+          ],
+          "solution": "मीओसिसमुळे गुणसूत्रांची संख्या अर्धी होते. जर डिप्लॉइड संख्या 24 असेल, तर मीओसिस I नंतर कोशिका हॅप्लॉइड असते आणि 12 गुणसूत्रे असतात. मीओसिस II अधिक घटवत नाही, त्यामुळे प्रत्येक डॉटर कोशिकेत 12 गुणसूत्रे असतील. 24 ही डिप्लॉइड संख्या आहे, 48 ही डिप्लॉइडच्या दुप्पट आहे आणि 6 ही डिप्लॉइडच्या तृतीयांश आहे, जे चुकीचे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Mistakenly believes the number remains the same after meiosis",
+        "Confuses diploid with haploid",
+        "Incorrectly divides the number by 4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that meiosis I reduces the chromosome number by half, and meiosis II does not further reduce it. The correct answer is 12, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:31:22.107Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following events occurs only during meiosis and not in mitosis?",
+      "choices": [
+        "Crossing over of homologous chromosomes",
+        "Separation of homologous chromosomes",
+        "Separation of sister chromatids",
+        "Separation of homologous chromosomes during anaphase II"
+      ],
+      "answerIndex": 0,
+      "solution": "Crossing over of homologous chromosomes occurs only during meiosis, specifically in the Pachytene stage of Prophase I. The other events—formation of the spindle apparatus, separation of sister chromatids, and disappearance of the nuclear envelope—occur in both meiosis and mitosis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न में से कौन-सी घटना केवल मीओसिस में होती है और मिटोसिस में नहीं?",
+          "choices": [
+            "समान गुणसूत्रों के बीच क्रॉसिंग ओवर",
+            "समान गुणसूत्रों के अलग होना",
+            "सहेली गुणसूत्रों के अलग होना",
+            "अनाफेज II में समान गुणसूत्रों के अलग होना"
+          ],
+          "solution": "समान गुणसूत्रों के बीच क्रॉसिंग ओवर केवल मीओसिस में होता है, विशेष रूप से प्रोफेज I के पैकीटीन चरण में। अन्य घटनाएं- स्पिंडल एपरेटस का निर्माण, सहेली गुणसूत्रों के अलग होना, और केंद्रक झिल्ली के लुप्त होना- दोनों मीओसिस और मिटोसिस में होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi biology terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता घटना केवळ मियोसिसमध्ये घडते आणि माइटोसिसमध्ये घडत नाही?",
+          "choices": [
+            "समजूतदार गुणसूत्रांचा अदलाबदल",
+            "समजूतदार गुणसूत्रांचे विभाजन",
+            "संप्रसारक गुणसूत्रांचे विभाजन",
+            "अॅनाफेज II मध्ये समजूतदार गुणसूत्रांचे विभाजन"
+          ],
+          "solution": "समजूतदार गुणसूत्रांचा अदलाबदल केवळ मियोसिसमध्ये होतो, विशेषतः प्रोफेज I च्या पॅचिटीन स्टेजमध्ये. इतर घटना- स्पिंडल अॅपरेटसची निर्मिती, संप्रसारक गुणसूत्रांचे विभाजन आणि न्यूक्लियर आवरणाचे लोप होतो जे मियोसिस आणि माइटोसिस दोन्हीमध्ये होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for meiosis and mitosis. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confusing meiosis I with mitosis, thinking homologous chromosomes separate in meiosis but not in mitosis",
+        "Believes sister chromatids separate in meiosis but not in mitosis",
+        "Confuses meiosis II with meiosis I, thinking homologous chromosomes separate in meiosis II instead of meiosis I"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as crossing over occurs only in meiosis. The author's solution is accurate, and the reasons for the distractors reflect common misconceptions about meiosis and mitosis.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:31:22.107Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is a characteristic feature of the M phase of the cell cycle?",
+      "choices": [
+        "DNA replication occurs",
+        "Cell growth occurs",
+        "Nuclear division takes place",
+        "Chromosomes condense"
+      ],
+      "answerIndex": 2,
+      "solution": "The M phase of the cell cycle is characterized by nuclear division, which involves the separation of chromosomes into two daughter nuclei. DNA replication occurs during the S phase, cell growth happens during interphase, and chromosome condensation occurs during prophase, which is part of the M phase but not its defining feature.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी कोशिका चक्र के M चरण की विशेषता है?",
+          "choices": [
+            "डीएनए प्रतिकृति होती है",
+            "कोशिका वृद्धि होती है",
+            "नाभिकीय विभाजन होता है",
+            "गुणसूत्र संघनित होते हैं"
+          ],
+          "solution": "कोशिका चक्र के M चरण की विशेषता नाभिकीय विभाजन है, जिसमें गुणसूत्रों के दो बेटी नाभिकों में विभाजन होता है। डीएनए प्रतिकृति S चरण में होती है, कोशिका वृद्धि अंतराल चरण में होती है, और गुणसूत्र संघनन प्रोफेज में होता है, जो M चरण का हिस्सा है लेकिन इसकी परिभाषा विशेषता नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the same meaning, and uses standard biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विषय मोजकी चक्राच्या M टप्प्याचे वैशिष्ट्य आहे?",
+          "choices": [
+            "DNA प्रतिकृती होते",
+            "कोशिका वाढते",
+            "न्यूक्लियस विभाजित होते",
+            "गुणसूत्रे घन होतात"
+          ],
+          "solution": "मोजकी चक्राच्या M टप्प्याचे वैशिष्ट्य न्यूक्लियस विभाजन आहे, ज्यामध्ये गुणसूत्रांचे दोन डॉटर न्यूक्लियस मध्ये विभाजन होते. DNA प्रतिकृती S टप्प्यामध्ये होते, कोशिका वाढ अंतराळी टप्प्यामध्ये होते आणि गुणसूत्रांचे घन होणे M टप्प्याच्या प्रोफेज टप्प्यामध्ये होते पण त्याचे निर्णायक वैशिष्ट्य नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the M phase with the S phase",
+        "Mixes up the functions of interphase and the M phase",
+        null,
+        "Mistakes a specific event in the M phase for the overall M phase"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as nuclear division (karyokinesis) is the defining feature of the M phase. The other options are either part of other phases (S phase, interphase) or specific events within the M phase, not its overall defining characteristic.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:31:22.107Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is meiosis referred to as a reduction division?",
+      "choices": [
+        "Because it reduces the number of chromosomes by half",
+        "Because it reduces the size of the cell",
+        "Because it reduces the number of daughter cells",
+        "Because it reduces the DNA content in the cell"
+      ],
+      "answerIndex": 0,
+      "solution": "Meiosis is referred to as a reduction division because it reduces the number of chromosomes by half, producing haploid cells. The other options are incorrect as they do not accurately describe the purpose of meiosis. The correct answer is that it reduces the number of chromosomes by half.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेयोसिस को क्यों कमी विभाजन कहा जाता है?",
+          "choices": [
+            "क्योंकि यह गुणसूत्रों की संख्या को आधा कर देता है",
+            "क्योंकि यह कोशिका के आकार को कम कर देता है",
+            "क्योंकि यह डॉटर कोशिकाओं की संख्या को कम कर देता है",
+            "क्योंकि यह कोशिका में डीएनए की मात्रा को कम कर देता है"
+          ],
+          "solution": "मेयोसिस को कमी विभाजन कहा जाता है क्योंकि यह गुणसूत्रों की संख्या को आधा कर देता है और हैप्लॉइड कोशिकाएं बनाता है। अन्य विकल्प गलत हैं क्योंकि वे मेयोसिस के उद्देश्य का सही वर्णन नहीं करते। सही उत्तर यह है कि यह गुणसूत्रों की संख्या को आधा कर देता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेयोसिस ला घटनात्मक विभाजन म्हणतात का?",
+          "choices": [
+            "कारण ते क्रोमोसोमच्या संख्येला अर्ध्यापर्यंत घटवते",
+            "कारण ते कोशिकेच्या आकाराला घटवते",
+            "कारण ते दुहेरी कोशिकांच्या संख्येला घटवते",
+            "कारण ते कोशिकेतील DNA च्या प्रमाणाला घटवते"
+          ],
+          "solution": "मेयोसिस ला घटनात्मक विभाजन म्हणतात कारण ते क्रोमोसोमच्या संख्येला अर्ध्यापर्यंत घटवते आणि हप्लॉइड कोशिका तयार करते. इतर विकल्प चुकीचे आहेत कारण ते मेयोसिसच्या उद्देशाचे योग्य वर्णन करत नाहीत. योग्य उत्तर असे आहे की ते क्रोमोसोमच्या संख्येला अर्ध्यापर्यंत घटवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the purpose of meiosis with cell size reduction",
+        "Misunderstands the outcome of meiosis",
+        "Incorrectly attributes the reduction to DNA content instead of chromosome number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors that reflect common misconceptions about meiosis.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:31:22.107Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In which of the following organisms would meiosis most likely occur in the gonads?",
+      "choices": [
+        "Liver",
+        "Spleen",
+        "Bone marrow",
+        "Gonads"
+      ],
+      "answerIndex": 3,
+      "solution": "Meiosis occurs in the gonads, as it is the process by which gametes are formed. The liver and spleen are involved in other functions, and bone marrow is mainly for blood cell production. Gonads are the correct site for meiosis, as they are the reproductive organs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस जीव में गोनेड्स में मीओसिस सबसे अधिक संभावना है?",
+          "choices": [
+            "यकृत",
+            "प्लीहा",
+            "अस्थि मज्जा",
+            "गोनेड्स"
+          ],
+          "solution": "मीओसिस गोनेड्स में होता है, क्योंकि यह गैमीट्स के निर्माण की प्रक्रिया है। यकृत और प्लीहा अन्य कार्यों में शामिल हैं, और अस्थि मज्जा रक्त कोशिका उत्पादन के लिए मुख्य रूप से होती है। गोनेड्स मीओसिस के लिए सही स्थान हैं, क्योंकि ये जनन अंग हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील प्राण्यांमध्ये कोणत्या अवयवात मेयोसिस सर्वात जास्त घडू शकते?",
+          "choices": [
+            "यकृत",
+            "प्लीहा",
+            "हड्डी मज्जा",
+            "जननांग"
+          ],
+          "solution": "मेयोसिस जननांगात होते, कारण हे गॅमेट तयार करण्याची प्रक्रिया आहे. यकृत आणि प्लीहा इतर कार्यांमध्ये संलग्न असतात, आणि हड्डी मज्जा रक्ताच्या कोशिका तयार करण्यासाठी असते. जननांग हे मेयोसिसचे योग्य अवयव आहेत, कारण ते लैंगिक अवयव आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses organ functions",
+        "Confuses organ functions",
+        "Confuses organ functions",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the solution is correct. Meiosis occurs in the gonads, and the other options are incorrect because they are not the sites of gamete formation.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo110.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10",
+            "M P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:31:22.107Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

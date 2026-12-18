@@ -1,0 +1,510 @@
+{
+  "subject": "MATHS",
+  "classLevel": 9,
+  "chapter": "Chapter 14 — Co-ordinate Geometry",
+  "name": "Co-ordinate Geometry",
+  "slug": "balbharati-maths-9-co-ordinate-geometry",
+  "summary": "This chapter introduces coordinate geometry, including the use of ICT tools to plot points and understand the coordinate plane.",
+  "position": 14,
+  "source": "generated against Balbharati Mathematics, Class 9, chapter 14 (\"९ वी गणित भाग-२ इंग्रजी\", chapter 7) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 14 - निर्देशांक ज्यामिति",
+      "summary": "इस अध्याय में निर्देशांक ज्यामिति का परिचय दिया गया है, जिसमें बिंदुओं को निर्देशांक तल पर दर्शाने और आईसीटी उपकरणों के उपयोग के बारे में बताया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 14 - निर्देशांक ज्यामिती",
+      "summary": "हा अध्याय निर्देशांक ज्यामितीचा परिचय देतो, ज्यामध्ये बिंदूंचे निर्देशांक क्षेत्रात दर्शविण्यासाठी आयटी साधनांचा वापर करण्याचे विषय आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी गणित भाग-२ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-08T05:30:22.819Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the form of coordinates of a point on the X-axis?",
+      "choices": [
+        "(a, b)",
+        "(0, b)",
+        "(a, 0)",
+        "(0, 0)"
+      ],
+      "answerIndex": 2,
+      "solution": "The X-axis is the horizontal line where the y-coordinate is always 0. So, any point on the X-axis has the form (a, 0). The other options do not match this definition. For example, (a, b) is a general point, (0, b) is on the Y-axis, and (0, 0) is the origin.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "X-अक्ष पर किसी बिंदु के निर्देशांक का रूप क्या होता है?",
+          "choices": [
+            "(a, b)",
+            "(0, b)",
+            "(a, 0)",
+            "(0, 0)"
+          ],
+          "solution": "X-अक्ष क्षैतिज रेखा होती है जहां y-निर्देशांक हमेशा 0 होता है। अतः X-अक्ष पर किसी बिंदु का रूप (a, 0) होता है। अन्य विकल्प इस परिभाषा के अनुरूप नहीं हैं। उदाहरण के लिए, (a, b) एक सामान्य बिंदु है, (0, b) Y-अक्ष पर होता है, और (0, 0) मूल बिंदु है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate use of Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "X-अक्षावरील बिंदूच्या सुमारे स्थानांकाची रूपे काय आहे?",
+          "choices": [
+            "(a, b)",
+            "(0, b)",
+            "(a, 0)",
+            "(0, 0)"
+          ],
+          "solution": "X-अक्ष हा अक्ष आहे जेथे y-स्थानांक सदैव 0 असतो. म्हणून, X-अक्षावरील कोणताही बिंदू (a, 0) च्या रूपात असतो. इतर विकल्प या व्याख्येशी जुळत नाहीत. उदाहरणार्थ, (a, b) हा सामान्य बिंदू आहे, (0, b) हा Y-अक्षावर असतो आणि (0, 0) मूल बिंदू आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses standard mathematical terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses general coordinates with specific ones",
+        "mistakes Y-axis points for X-axis points",
+        null,
+        "does not know the definition of X-axis points"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the mathematical understanding that points on the X-axis have a y-coordinate of 0.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 65,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "7. Co-ordinate Geometry",
+            "ICT Tools or Links"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 66,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "7. Co-ordinate Geometry",
+            "o, a"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:30:22.819Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "In which quadrant does the point (-4, -3) lie?",
+      "choices": [
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      "answerIndex": 2,
+      "solution": "The point (-4, -3) has both x and y coordinates negative, which places it in the third quadrant. The other options do not match the signs of the coordinates. First quadrant has both positive, second has x negative and y positive, and fourth has x positive and y negative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदु (-4, -3) किस चतुर्थांश में स्थित है?",
+          "choices": [
+            "प्रथम",
+            "द्वितीय",
+            "तृतीय",
+            "चतुर्थ"
+          ],
+          "solution": "बिंदु (-4, -3) के दोनों x और y निर्देशांक ऋणात्मक हैं, जो इसे तृतीय चतुर्थांश में रखता है। अन्य विकल्प निर्देशांक के चिह्नों के अनुरूप नहीं हैं। प्रथम चतुर्थांश में दोनों धनात्मक होते हैं, द्वितीय चतुर्थांश में x ऋणात्मक और y धनात्मक होता है, और चतुर्थ चतुर्थांश में x धनात्मक और y ऋणात्मक होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains mathematical meaning, and uses standard Hindi terminology for quadrants.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बिंदू (-4, -3) कोणत्या चतुर्थांशात आहे?",
+          "choices": [
+            "पहिला",
+            "दुसरा",
+            "तिसरा",
+            "चौथा"
+          ],
+          "solution": "बिंदू (-4, -3) च्या x आणि y निर्देशक दोन्ही ऋण असल्याने तो तिसर्‍या चतुर्थांशात आहे. इतर विकल्प निर्देशकांच्या चिन्हांसोबत जुमानत नाहीत. पहिल्या चतुर्थांशात दोन्ही धन असतात, दुसर्‍या चतुर्थांशात x ऋण आणि y धन असतो आणि चौथ्या चतुर्थांशात x धन आणि y ऋण असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses signs of coordinates",
+        "mistakes second quadrant for third",
+        null,
+        "does not know quadrant definitions"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The point (-4, -3) lies in the third quadrant because both coordinates are negative.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 65,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "7. Co-ordinate Geometry",
+            "ICT Tools or Links"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 66,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "7. Co-ordinate Geometry",
+            "o, a"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:30:22.819Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which quadrant contains the point (-3, 2)?",
+      "choices": [
+        "Quadrant I",
+        "Quadrant II",
+        "Quadrant III",
+        "Quadrant IV"
+      ],
+      "answerIndex": 1,
+      "solution": "The point (-3, 2) has a negative x-coordinate and a positive y-coordinate, which places it in Quadrant II. A student might confuse the signs and select Quadrant I if they thought both coordinates were positive, or Quadrant IV if they thought the y-coordinate was negative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा चतुर्थांश बिंदु (-3, 2) को रखता है?",
+          "choices": [
+            "प्रथम चतुर्थांश",
+            "द्वितीय चतुर्थांश",
+            "तृतीय चतुर्थांश",
+            "चतुर्थ चतुर्थांश"
+          ],
+          "solution": "बिंदु (-3, 2) के एक ऋणात्मक x-निर्देशांक और एक धनात्मक y-निर्देशांक है, जो इसे द्वितीय चतुर्थांश में रखता है। एक छात्र शायद चिह्नों को गलत तरीके से समझ लें और प्रथम चतुर्थांश चुन लें यदि वे सोचें कि दोनों निर्देशांक धनात्मक हैं, या चतुर्थ चतुर्थांश चुन लें यदि वे सोचें कि y-निर्देशांक ऋणात्मक है।",
+          "imageAlt": "एक निर्देशांक तल जिस पर बिंदु A (-3, 2) पर है",
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original logical relationships. The solution clearly explains the correct answer and common misconceptions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चौथाई कोणत्या चौथाईत बिंदू (-3, 2) आहे?",
+          "choices": [
+            "चौथाई I",
+            "चौथाई II",
+            "चौथाई III",
+            "चौथाई IV"
+          ],
+          "solution": "बिंदू (-3, 2) च्या x-निर्देशकाचा ऋण असून y-निर्देशकाचा धन असल्यामुळे तो चौथाई II मध्ये आहे. एका विद्यार्थी चौथाई I निवडू शकतो जर त्याला वाटले की दोन्ही निर्देशक धन आहेत, किंवा चौथाई IV जर त्याला वाटले की y-निर्देशक ऋण आहे.",
+          "imageAlt": "एक निर्देशक पट्टी ज्यावर बिंदू A (-3, 2) आहे",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A coordinate plane with a point A at (-3, 2)",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": -5,
+            "xMax": 5,
+            "yMin": -5,
+            "yMax": 5,
+            "unit": "units"
+          },
+          "grid": true,
+          "points": [
+            {
+              "id": "A",
+              "x": -3,
+              "y": 2,
+              "label": "A"
+            }
+          ],
+          "segments": [],
+          "polygons": [],
+          "circles": [],
+          "arcs": [],
+          "angles": [],
+          "texts": []
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses the signs of the coordinates",
+        null,
+        "Confuses the signs of coordinates, thinking negative x and positive y are in quadrant III",
+        "Thinks the x-coordinate is positive and y-coordinate is negative"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that a point with a negative x-coordinate and positive y-coordinate lies in Quadrant II. The reasoning for the distractors aligns with common misconceptions about coordinate signs.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 62,
+          "pageStart": 102,
+          "pageEnd": 104,
+          "headingPath": [
+            "7. Co-ordinate Geometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 63,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "7. Co-ordinate Geometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 64,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "7. Co-ordinate Geometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:30:22.819Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the equation of the X-axis?",
+      "choices": [
+        "x = 0",
+        "y = 0",
+        "x + y = 0",
+        "x - y = 0"
+      ],
+      "answerIndex": 1,
+      "solution": "The X-axis is the horizontal line where the y-coordinate is always 0, so its equation is y = 0. The other options represent different lines or relationships. x = 0 is the Y-axis, x + y = 0 is a diagonal line, and x - y = 0 is another diagonal line.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "X-अक्ष का समीकरण क्या है?",
+          "choices": [
+            "x = 0",
+            "y = 0",
+            "x + y = 0",
+            "x - y = 0"
+          ],
+          "solution": "X-अक्ष क्षैतिज रेखा है जहां y-निर्देशांक हमेशा 0 होता है, इसलिए इसका समीकरण y = 0 है। अन्य विकल्प अलग-अलग रेखाओं या संबंधों का प्रतिनिधित्व करते हैं। x = 0 Y-अक्ष है, x + y = 0 एक विकर्ण रेखा है, और x - y = 0 एक अन्य विकर्ण रेखा है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "X-अक्षाची समीकरण काय आहे?",
+          "choices": [
+            "x = 0",
+            "y = 0",
+            "x + y = 0",
+            "x - y = 0"
+          ],
+          "solution": "X-अक्ष म्हणजे अशी आंतरिक रेषा जिथे y-निर्देशांक सदैव 0 असतो, म्हणून त्याचे समीकरण y = 0 आहे. इतर विकल्पांमध्ये वेगवेगळ्या रेषा किंवा संबंध असतात. x = 0 हा Y-अक्ष आहे, x + y = 0 ही एक विकर्ण रेषा आहे आणि x - y = 0 ही दुसरी विकर्ण रेषा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the X-axis with the Y-axis",
+        null,
+        "Does not understand the definition of the X-axis",
+        "Does not know the correct equation for the X-axis"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The X-axis is the horizontal line where y = 0, so the correct answer is option 1. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 65,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "7. Co-ordinate Geometry",
+            "ICT Tools or Links"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 66,
+          "pageStart": 109,
+          "pageEnd": 109,
+          "headingPath": [
+            "7. Co-ordinate Geometry",
+            "o, a"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:30:22.819Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the equation of a line parallel to the Y-axis at a distance of 3 units to its right?",
+      "choices": [
+        "x = 3",
+        "x = -3",
+        "y = 3",
+        "y = -3"
+      ],
+      "answerIndex": 0,
+      "solution": "A line parallel to the Y-axis has the form x = a, where a is the distance from the Y-axis. If the line is 3 units to the right, then a = 3. Therefore, the equation is x = 3. The other options represent lines parallel to the Y-axis but at different positions or are equations of lines parallel to the X-axis, not the Y-axis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "Y-अक्ष के समांतर एक रेखा का समीकरण क्या है जो इसके दाईं ओर 3 इकाई की दूरी पर है?",
+          "choices": [
+            "x = 3",
+            "x = -3",
+            "y = 3",
+            "y = -3"
+          ],
+          "solution": "Y-अक्ष के समांतर एक रेखा का रूप x = a होता है, जहां a Y-अक्ष से दूरी है। यदि रेखा 3 इकाई दाईं ओर है, तो a = 3 होगा। अतः समीकरण x = 3 है। अन्य विकल्प Y-अक्ष के समांतर रेखाएं हैं लेकिन अलग-अलग स्थितियों में हैं या X-अक्ष के समांतर रेखाओं के समीकरण हैं, Y-अक्ष के समांतर नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "Y-अक्षाला समांतर असलेल्या रेषेचे समीकरण काय असेल, जी Y-अक्षापासून तिच्या उजवीकडे 3 एककाच्या अंतरावर असेल?",
+          "choices": [
+            "x = 3",
+            "x = -3",
+            "y = 3",
+            "y = -3"
+          ],
+          "solution": "Y-अक्षाला समांतर असलेल्या रेषेचे स्वरूप x = a असते, जेथे a हा Y-अक्षापासून अंतर असते. जर रेषा Y-अक्षापासून उजवीकडे 3 एककाच्या अंतरावर असेल, तर a = 3 असेल. म्हणूनच रेषेचे समीकरण x = 3 असेल. इतर विकल्प Y-अक्षाला समांतर असलेल्या रेषा दर्शवतात परंतु वेगळ्या जागी असतात किंवा X-अक्षाला समांतर असलेल्या रेषांचे समीकरण असतात, Y-अक्षाला समांतर नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the direction of the axis and thinks negative x-values are to the right of the y-axis",
+        "Confuses the direction of the line, thinking vertical lines are described by y = constant instead of x = constant",
+        "Confuses the direction of the axis, thinking vertical lines are described by y = constant instead of x = constant"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. A line parallel to the Y-axis has the form x = a, and being 3 units to the right of the Y-axis means a = 3.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 62,
+          "pageStart": 102,
+          "pageEnd": 104,
+          "headingPath": [
+            "7. Co-ordinate Geometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 63,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "7. Co-ordinate Geometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 64,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "7. Co-ordinate Geometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:30:22.819Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

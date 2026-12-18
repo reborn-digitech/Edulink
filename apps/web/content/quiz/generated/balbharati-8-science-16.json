@@ -2564,6 +2564,825 @@
       "generatedAt": "2026-10-19T10:28:02.059Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term for the ray that falls on a surface?",
+      "choices": [
+        "Reflected ray",
+        "Incident ray",
+        "Normal ray",
+        "Refracted ray"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is incident ray. This is the term used to describe the ray that strikes a surface. The reflected ray is the one that bounces off the surface, the normal is an imaginary line perpendicular to the surface, and the refracted ray is the one that changes direction when entering a new medium.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस पृष्ठ पर गिरने वाली किरण के लिए शब्द क्या है?",
+          "choices": [
+            "परावर्तित किरण",
+            "आपतित किरण",
+            "अभिलम्ब किरण",
+            "अपवर्तित किरण"
+          ],
+          "solution": "सही उत्तर आपतित किरण है। यह शब्द पृष्ठ पर टकराने वाली किरण के लिए प्रयोग किया जाता है। परावर्तित किरण वह है जो पृष्ठ से वापस लौट जाती है, अभिलम्ब एक कल्पित रेखा है जो पृष्ठ के लंबवत होती है, और अपवर्तित किरण वह है जो नए माध्यम में प्रवेश करते समय दिशा बदल देती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एखाद्या पृष्ठभागावर पडणाऱ्या तीराच्या संदर्भात कोणते नाव आहे?",
+          "choices": [
+            "प्रतिबिंबित तीर",
+            "आपतन तीर",
+            "सामान्य तीर",
+            "अपवर्तित तीर"
+          ],
+          "solution": "योग्य उत्तर आपतन तीर आहे. हा शब्द एखाद्या पृष्ठभागावर पडणाऱ्या तीरासाठी वापरला जातो. प्रतिबिंबित तीर हा पृष्ठभागावरून परत जाणाऱ्या तीरासाठी आहे, सामान्य एखाद्या पृष्ठभागाला लंब असलेल्या काल्पनिक रेषेसाठी आहे आणि अपवर्तित तीर हा नवीन माध्यमात जात असलेल्या तीरासाठी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "This is the ray that bounces back after touching the surface.",
+        null,
+        "This is a perpendicular line drawn at the point of incidence.",
+        "This refers to the change in direction of light when it passes from one medium to another."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 'incident ray'. The author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 144,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 145,
+          "pageStart": 120,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 146,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 147,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i r"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:15:46.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term for the ray that bounces back after touching a surface?",
+      "choices": [
+        "Reflected ray",
+        "Incident ray",
+        "Normal ray",
+        "Refracted ray"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is reflected ray. A reflected ray is the ray that bounces back after touching a surface. The incident ray is the ray that strikes the surface, the normal is an imaginary line perpendicular to the surface, and the refracted ray is the ray that bends as it passes into a different medium.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकाश किरण के लिए शब्द है जो किसी सतह को छूने के बाद वापस लौट जाती है?",
+          "choices": [
+            "परावर्तित किरण",
+            "आपतित किरण",
+            "अभिलम्ब किरण",
+            "अपवर्तित किरण"
+          ],
+          "solution": "सही उत्तर परावर्तित किरण है। परावर्तित किरण वह किरण है जो किसी सतह को छूने के बाद वापस लौट जाती है। आपतित किरण वह किरण है जो सतह पर टकराती है, अभिलम्ब एक कल्पित रेखा है जो सतह के लंबवत होती है और अपवर्तित किरण वह किरण है जो अलग माध्यम में प्रवेश करते समय झुक जाती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पृष्ठभागावर स्पर्श केल्यानंतर परत येणाऱ्या तीराच्या नावाचा शब्द काय आहे?",
+          "choices": [
+            "परावर्तित तीर",
+            "आपतन तीर",
+            "सामान्य तीर",
+            "अपवर्तित तीर"
+          ],
+          "solution": "बरोबर उत्तर परावर्तित तीर आहे. परावर्तित तीर म्हणजे पृष्ठभागावर स्पर्श केल्यानंतर परत येणारा तीर आहे. आपतन तीर म्हणजे पृष्ठभागावर स्पर्श करणारा तीर आहे, सामान्य एक काल्पनिक रेषा आहे जी पृष्ठभागाला लंब असते आणि अपवर्तित तीर म्हणजे वेगळ्या माध्यमात जाताना वाकलेला तीर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "This is the ray that falls on the surface.",
+        "This is a perpendicular line drawn at the point of incidence.",
+        "This refers to the change in direction of light when it passes from one medium to another."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The distractors are all common misconceptions about light reflection terminology.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 144,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 145,
+          "pageStart": 120,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 146,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 147,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i r"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:15:46.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to light rays when they hit a smooth surface?",
+      "choices": [
+        "They scatter in all directions",
+        "They bend and change direction",
+        "They are absorbed by the surface",
+        "They reflect back in a regular pattern"
+      ],
+      "answerIndex": 3,
+      "solution": "When light rays hit a smooth surface, they reflect back in a regular pattern because the surface is even, allowing the rays to bounce off in a predictable way. Scattering happens on rough surfaces, bending occurs during refraction, and absorption would mean the light is taken in rather than reflected, which is not the case here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब प्रकाश की किरणें चिकनी सतह पर टकराती हैं तो क्या होता है?",
+          "choices": [
+            "वे सभी दिशाओं में बिखर जाती हैं",
+            "वे मुड़ जाती हैं और दिशा बदल जाती है",
+            "वे सतह द्वारा अवशोषित कर ली जाती हैं",
+            "वे एक नियमित पैटर्न में वापस परावर्तित हो जाती हैं"
+          ],
+          "solution": "जब प्रकाश की किरणें चिकनी सतह पर टकराती हैं, तो वे एक नियमित पैटर्न में वापस परावर्तित हो जाती हैं क्योंकि सतह समान होती है, जिससे किरणें एक पूर्वानुमानित तरीके से टकराकर वापस लौट जाती हैं। असमान सतहों पर बिखराव होता है, अपवर्तन के दौरान मुड़ाव होता है, और अवशोषण का मतलब होता है कि प्रकाश को ले लिया जाता है, जो यहां नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms like 'परावर्तित' (reflect), 'अवशोषित' (absorbed), and 'अपवर्तन' (refraction) are appropriate for a Hindi-medium science curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रकाशाचे किरण काचेच्या चकचकीत सतहला लागल्यास काय होते?",
+          "choices": [
+            "ते सर्व दिशांना बिखेरतात",
+            "ते मोडतात आणि दिशा बदलतात",
+            "ते सतहद्वारे शोषले जातात",
+            "ते नियमित पॅटर्नमध्ये परत येतात"
+          ],
+          "solution": "जेव्हा प्रकाशाचे किरण काचेच्या चकचकीत सतहला लागतात, तेव्हा ते नियमित पॅटर्नमध्ये परत येतात कारण सतह समान असते आणि किरणांना अपेक्षित पद्धतीने परत फिरविण्याची संधी असते. असमान सतहींवर बिखेरणे होते, अपवर्तनादरम्यान मोडतात आणि शोषणाचा अर्थ असा होतो की प्रकाश शोषला जातो आणि परत न फिरता, हे येथे नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes irregular reflection",
+        "Describes refraction or bending",
+        "Describes absorption of light",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as light reflects off smooth surfaces in a regular pattern. The other options describe different phenomena (scattering, refraction, absorption) that do not apply to smooth surfaces. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 144,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 145,
+          "pageStart": 120,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 146,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 147,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i r"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:15:46.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A light ray is incident on a smooth surface. According to the laws of reflection, what happens to the reflected rays?",
+      "choices": [
+        "They converge at a point",
+        "They diverge in different directions",
+        "They remain parallel to each other",
+        "They scatter randomly"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the reflected rays remain parallel to each other. This is because, in regular reflection, the angles of incidence and reflection are the same for all parallel rays. The other options are incorrect: light rays do not converge or diverge in this case, and they do not change colour due to reflection.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रकाश किरण एक चिकनी सतह पर आपतित होती है। परावर्तन के नियमों के अनुसार, परावर्तित किरणें क्या होती हैं?",
+          "choices": [
+            "वे एक बिंदु पर अभिसरित हो जाती हैं",
+            "वे विभिन्न दिशाओं में अपसारित हो जाती हैं",
+            "वे एक दूसरे के समांतर रहती हैं",
+            "वे यादृच्छिक रूप से बिखर जाती हैं"
+          ],
+          "solution": "सही उत्तर यह है कि परावर्तित किरणें एक दूसरे के समांतर रहती हैं। इसका कारण यह है कि नियमित परावर्तन में सभी समांतर किरणों के आपतन कोण और परावर्तन कोण समान होते हैं। अन्य विकल्प गलत हैं: इस मामले में प्रकाश किरणें अभिसरित या अपसारित नहीं होती हैं, और वे परावर्तन के कारण रंग नहीं बदलती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक प्रकाश किरण चिकट सतहवर आपतित होतो. प्रतिबिंबाच्या कायद्यानुसार, परावर्तित किरणांचा काय विचार होतो?",
+          "choices": [
+            "ते एका बिंदूवर एकत्रित होतात",
+            "ते विविध दिशांमध्ये विखुरलेले असतात",
+            "ते एकमेकांशी समांतर राहतात",
+            "ते अयोग्यरित्या विखुरलेले असतात"
+          ],
+          "solution": "बरोबर उत्तर असे आहे की परावर्तित किरण एकमेकांशी समांतर राहतात. हे नियमित परावर्तनामुळे होते, जेथे सर्व समांतर किरणांच्या आपतन आणि परावर्तन कोनांचे मूल्य समान असते. इतर विकल्प चुकीचे आहेत: या परिस्थितीत प्रकाश किरण एकत्रित होत नाहीत किंवा विखुरलेले नाहीत, आणि परावर्तनमुळे त्यांचा रंग बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "This is a misconception about converging rays, which occurs in focusing mirrors or lenses, not in regular reflection.",
+        "This describes irregular reflection, which is not the case here as the surface is smooth.",
+        null,
+        "Confuses reflection with diffusion or scattering from rough surfaces"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Regular reflection on a smooth surface results in reflected rays that remain parallel, as the law of reflection ensures equal angles of incidence and reflection for all rays. The other options describe different phenomena (converging, diverging, or scattering) that do not apply to regular reflection.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 144,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 145,
+          "pageStart": 120,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 146,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 147,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i r"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:15:46.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the angle between the incident ray and the reflected ray is 90 degrees, what is the angle of incidence?",
+      "choices": [
+        "30 degrees",
+        "45 degrees",
+        "60 degrees",
+        "90 degrees"
+      ],
+      "answerIndex": 1,
+      "solution": "The angle between the incident ray and the reflected ray is the sum of the angle of incidence and the angle of reflection. According to the law of reflection, the angle of incidence equals the angle of reflection. So, if their sum is 90 degrees, each must be 45 degrees. A pupil who adds the angles instead of dividing would pick 90 degrees. A pupil who confuses the angle of incidence with the angle between the rays would pick 30 or 60 degrees.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आपतित किरण और परावर्तित किरण के बीच कोण 90 डिग्री है, तो आपतन कोण क्या है?",
+          "choices": [
+            "30 डिग्री",
+            "45 डिग्री",
+            "60 डिग्री",
+            "90 डिग्री"
+          ],
+          "solution": "आपतित किरण और परावर्तित किरण के बीच कोण आपतन कोण और परावर्तन कोण के योग के बराबर होता है। परावर्तन के नियम के अनुसार, आपतन कोण परावर्तन कोण के बराबर होता है। इसलिए, यदि उनका योग 90 डिग्री है, तो प्रत्येक 45 डिग्री होगा। एक छात्र जो कोणों को जोड़ देता है बजाय विभाजित करने के, 90 डिग्री चुन लेगा। एक छात्र जो आपतन कोण के स्थान पर किरणों के बीच कोण को गलती से समझ लेता है, 30 या 60 डिग्री चुन लेगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर आपात शिकाच्या किरणाचा आणि परावर्तित किरणाचा कोन 90 अंश असेल, तर आपात कोन किती असेल?",
+          "choices": [
+            "30 अंश",
+            "45 अंश",
+            "60 अंश",
+            "90 अंश"
+          ],
+          "solution": "आपात किरणाचा आणि परावर्तित किरणाचा कोन आपात कोन आणि परावर्तन कोनाच्या बेरजेच्या बरोबर असतो. परावर्तनाच्या कायद्यानुसार, आपात कोन परावर्तन कोनाच्या बरोबर असतो. म्हणून, जर त्यांची बेरीज 90 अंश असेल, तर प्रत्येक 45 अंश असेल. एखादा विद्यार्थी कोन जोडले जातात असे समजून तो 90 अंश निवडेल. एखादा विद्यार्थी आपात कोन आणि किरणांच्या कोनाच्या विषयी गोंधळून तो 30 किंवा 60 अंश निवडेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the sum of angles with the individual angle",
+        null,
+        "adds the angles instead of dividing",
+        "confuses the angle of incidence with the angle between the rays"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The angle between the incident and reflected rays is the sum of the angle of incidence and the angle of reflection. Since both are equal, each must be 45 degrees when their sum is 90 degrees.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 148,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i =r , i =r ,..."
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 149,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i =r , i =r ,..."
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 150,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "16. Reflection of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:15:46.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a periscope, what is the angle between the two mirrors?",
+      "choices": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answerIndex": 1,
+      "solution": "In a periscope, the two mirrors are placed at an angle of 45° to each other. This allows the light to be reflected twice and the image to be seen. The correct answer is '45°'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पेरिस्कोप में दोनों दर्पणों के बीच कोण क्या होता है?",
+          "choices": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "पेरिस्कोप में दोनों दर्पण एक दूसरे के 45° के कोण पर रखे जाते हैं। इससे प्रकाश के दो बार परावर्तन होता है और छवि देखी जा सकती है। सही उत्तर '45°' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate technical terms and correct answer placement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पेरिस्कोपमध्ये दोन दर्पणांमध्ये कोन किती असतो?",
+          "choices": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "पेरिस्कोपमध्ये दोन दर्पणांना 45° कोनात ठेवले जाते. हे प्रकाशाला दुपटी फुलकत जाण्यास परवानगी देते आणि छायाचित्र पाहण्यास मदत होते. योग्य उत्तर '45°' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student assumes the angle is related to common triangle angles rather than the 45° needed for light reflection in a periscope",
+        null,
+        "Student confuses the angle of mirrors in a periscope with the angles in a triangular kaleidoscope.",
+        "Believes mirrors must be perpendicular to reflect light directly back"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 45°, as mirrors in a periscope are placed at 45° to each other to reflect light twice and allow the image to be seen. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 148,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i =r , i =r ,..."
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 149,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i =r , i =r ,..."
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 150,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "16. Reflection of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:15:46.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes that when light rays fall on a surface, they scatter in different directions. Which phenomenon is responsible for this?",
+      "choices": [
+        "Regular reflection",
+        "Irregular reflection",
+        "Refraction",
+        "Diffraction"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is irregular reflection. This occurs when light reflects off a rough surface, causing the rays to scatter in different directions. Regular reflection occurs on smooth surfaces, where rays remain parallel. Refraction and diffraction are different phenomena and do not explain the scattering of light in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र देखता है कि जब प्रकाश की किरणें एक सतह पर गिरती हैं, तो वे विभिन्न दिशाओं में बिखर जाती हैं। इसके लिए उत्तरदायी घटना कौन-सी है?",
+          "choices": [
+            "नियमित परावर्तन",
+            "अनियमित परावर्तन",
+            "अपवर्तन",
+            "विवर्तन"
+          ],
+          "solution": "सही उत्तर अनियमित परावर्तन है। यह तब होता है जब प्रकाश एक असमतल सतह पर परावर्तित होता है, जिससे किरणें विभिन्न दिशाओं में बिखर जाती हैं। नियमित परावर्तन चिकनी सतह पर होता है, जहां किरणें समांतर रहती हैं। अपवर्तन और विवर्तन अलग-अलग घटनाएं हैं और इस मामले में प्रकाश के बिखराव की व्याख्या नहीं करती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi textbook usage, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने लक्षात घेतले की प्रकाशाचे किरण एका पृष्ठभागावर पडतात तेव्हा ते विविध दिशांमध्ये प्रकीर्णित होतात. ह्याची जबाबदार घटना कोणती आहे?",
+          "choices": [
+            "सामान्य प्रतिबिंब",
+            "असामान्य प्रतिबिंब",
+            "अपवर्तन",
+            "विवर्तन"
+          ],
+          "solution": "योग्य उत्तर असामान्य प्रतिबिंब आहे. हे तेव्हा होते जेव्हा प्रकाश खराब पृष्ठभागावर परावर्तित होतो, ज्यामुळे किरण विविध दिशांमध्ये प्रकीर्णित होतात. सामान्य प्रतिबिंब मऊ पृष्ठभागांवर होते, जेथे किरण समांतर राहतात. अपवर्तन आणि विवर्तन ह्या वेगवेगळ्या घटना आहेत आणि ह्यांमुळे प्रकाशाचे प्रकीर्णन या प्रकरणात स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Regular reflection results in parallel rays, not scattered ones.",
+        null,
+        "Refraction involves the bending of light as it passes through different media, not scattering.",
+        "Diffraction is the bending of light around obstacles, which is not what is described here."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 'Irregular reflection,' and the reasoning provided by the author is accurate. The distractors are all plausible and based on common misconceptions about light phenomena.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 144,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 145,
+          "pageStart": 120,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 146,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 147,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i r"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:15:46.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a light ray is incident on a mirror at an angle of 40°, what is the angle between the reflected ray and the mirror?",
+      "choices": [
+        "40°",
+        "50°",
+        "60°",
+        "90°"
+      ],
+      "answerIndex": 1,
+      "solution": "The angle of incidence is 40°, so the angle of reflection is also 40°. The angle between the reflected ray and the mirror is 90° - 40° = 50°. The correct answer is '50°'.",
+      "checkExpr": "90-40",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक प्रकाश किरण एक दर्पण पर 40° के कोण पर आपतित होती है, तो परावर्तित किरण तथा दर्पण के बीच कोण क्या होगा?",
+          "choices": [
+            "40°",
+            "50°",
+            "60°",
+            "90°"
+          ],
+          "solution": "आपतन कोण 40° है, अतः परावर्तन कोण भी 40° है। परावर्तित किरण तथा दर्पण के बीच कोण 90° - 40° = 50° है। सही उत्तर '50°' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology appropriate for Hindi-medium education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक प्रकाश किरण 40° कोनावर दर्पणावर आपतित होत असेल, तर परावर्तित किरण आणि दर्पण यांच्यातील कोन किती असेल?",
+          "choices": [
+            "40°",
+            "50°",
+            "60°",
+            "90°"
+          ],
+          "solution": "आपतन कोन 40° आहे, म्हणून परावर्तन कोन 40° देखील असेल. परावर्तित किरण आणि दर्पण यांच्यातील कोन 90° - 40° = 50° असेल. योग्य उत्तर '50°' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakenly assumes that the angle between the reflected ray and the mirror is the same as the angle of incidence",
+        null,
+        "Confuses the angle of reflection with the angle between the reflected ray and the mirror",
+        "Confuses the angle of reflection with the angle between the reflected ray and the normal"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the angle between the reflected ray and the mirror as 90° - 40° = 50°, which matches the key. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 148,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i =r , i =r ,..."
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 149,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "16. Reflection of Light",
+            "i =r , i =r ,..."
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 150,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "16. Reflection of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:15:46.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

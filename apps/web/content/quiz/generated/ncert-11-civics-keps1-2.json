@@ -994,6 +994,428 @@
       "generatedAt": "2026-10-21T07:48:35.840Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which term in Indian political thought is analogous to the concept of freedom?",
+      "choices": [
+        "Swaraj",
+        "Democracy",
+        "Republic",
+        "Autonomy"
+      ],
+      "answerIndex": 0,
+      "solution": "Swaraj refers to self-rule and is deeply rooted in the idea of individual and collective freedom in Indian political thought. Unlike Democracy, Republic, and Autonomy, which are broader or more general terms, Swaraj specifically embodies the concept of freedom as understood in the context of Indian history and philosophy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भारतीय राजनीतिक विचार में मुक्ति के अवधारणा के समान कौन सा शब्द है?",
+          "choices": [
+            "स्वराज",
+            "लोकतंत्र",
+            "गणराज्य",
+            "स्वायत्तता"
+          ],
+          "solution": "स्वराज का अर्थ है स्वयं के शासन और भारतीय राजनीतिक विचार में व्यक्तिगत और सामूहिक मुक्ति के विचार में गहराई से जुड़ा हुआ है। लोकतंत्र, गणराज्य और स्वायत्तता जैसे व्यापक या अधिक सामान्य शब्दों के विपरीत, स्वराज विशेष रूप से भारतीय इतिहास और दर्शन के संदर्भ में मुक्ति की अवधारणा को एकत्र करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and terminology of the original English question. All terms used are standard in Indian political discourse.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भारतीय राजकीय विचारात कोणता शब्द स्वातंत्र्याच्या संकल्पनेसारखा आहे?",
+          "choices": [
+            "स्वराज",
+            "लोकशाही",
+            "गणराज्य",
+            "स्वायत्तता"
+          ],
+          "solution": "स्वराज म्हणजे स्वतःचे शासन आहे आणि भारतीय राजकीय विचारात व्यक्तिगत आणि सामूहिक स्वातंत्र्याच्या विचाराशी घनिष्ठ रित्या जुडलेला आहे. लोकशाही, गणराज्य आणि स्वायत्तता या शब्दांपेक्षा स्वराज हा विशिष्ट शब्द आहे जो भारतीय इतिहास आणि दर्शनाच्या संदर्भात स्वातंत्र्याच्या संकल्पनेला जणू अभिव्यक्त करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi political terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses democracy with freedom",
+        "refers to a related but distinct concept",
+        "refers to a different political concept"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Swaraj' as it is explicitly stated in the passage as analogous to freedom. The other options are either distinct concepts or not directly equivalent to freedom.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.2"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.2"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.3"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:04:09.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following scenarios best illustrates the idea of negative liberty?",
+      "choices": [
+        "A student is allowed to choose their own career path after completing school",
+        "A person is not allowed to express their views in public due to government censorship",
+        "A citizen is not allowed to participate in the decision-making process of the government",
+        "A person is free to wear any clothes they choose without interference"
+      ],
+      "answerIndex": 3,
+      "solution": "Negative liberty refers to the absence of external constraints on an individual's actions. Wearing any clothes without interference exemplifies this, as it reflects freedom from external control. The other options involve restrictions or active support, which relate to positive liberty or lack of freedom, not negative liberty.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा परिदृश्य नकारात्मक स्वतंत्रता के विचार को सबसे अच्छा दर्शाता है?",
+          "choices": [
+            "एक छात्र स्कूल पूरा करने के बाद अपना स्वयं का करियर मार्ग चुनने की अनुमति पाता है",
+            "एक व्यक्ति सरकारी सीमांकन के कारण सार्वजनिक रूप से अपने विचार व्यक्त करने की अनुमति नहीं दिया जाता है",
+            "एक नागरिक सरकार के निर्णय-निर्माण प्रक्रिया में भाग लेने की अनुमति नहीं दिया जाता है",
+            "एक व्यक्ति किसी भी कपड़े पहनने की स्वतंत्रता रखता है बिना किसी हस्तक्षेप के"
+          ],
+          "solution": "नकारात्मक स्वतंत्रता का अर्थ है व्यक्ति के कार्यों पर बाहरी बाधाओं की अनुपस्थिति। किसी भी कपड़े पहनने में बिना किसी हस्तक्षेप के स्वतंत्रता इसका उदाहरण है, क्योंकि यह बाहरी नियंत्रण से मुक्ति को दर्शाता है। अन्य विकल्प सीमाबद्धता या सक्रिय समर्थन शामिल करते हैं, जो सकारात्मक स्वतंत्रता या अस्वतंत्रता से संबंधित हैं, नकारात्मक स्वतंत्रता से नहीं।",
+          "imageAlt": null,
+          "critique": "Translation accurately conveys the original meaning, technical terms are appropriately translated, and the correct answer remains option 3.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता परिस्थिती नकारात्मक स्वातंत्र्याच्या अर्थाचे उत्तम उदाहरण दर्शवितो?",
+          "choices": [
+            "शाळा पूर्ण केल्यानंतर एका विद्यार्थीला त्यांच्या आवडीनुसार करिअरची निवड करण्याची परवानगी दिली जाते",
+            "सरकारी नियंत्रणामुळे एखाद्या व्यक्तीला सार्वजनिक व्यक्ती विचार व्यक्त करण्यास मनाई आहे",
+            "एखाद्या नागरिकाला सरकारच्या निर्णय घेण्याच्या प्रक्रियेत सहभाग घेण्यास मनाई आहे",
+            "एखाद्या व्यक्तीला कोणतेही कपडे घालण्याची स्वातंत्र्य आहे ज्यांना बाह्य हस्तक्षेप नाही"
+          ],
+          "solution": "नकारात्मक स्वातंत्र्य म्हणजे व्यक्तीच्या कृतीवर बाह्य अडथळा नसणे. कोणतेही कपडे घालण्याची स्वातंत्र्य बाह्य नियंत्रणापासून मुक्तता दर्शविते. इतर पर्यायांमध्ये अडथळे किंवा सकारात्मक सहाय्य असते, जे नकारात्मक स्वातंत्र्याऐवजी सकारात्मक स्वातंत्र्य किंवा स्वातंत्र्याच्या अभावाशी संबंधित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for political concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "refers to a scenario that involves positive liberty",
+        "describes a restriction on freedom, not the absence of external constraints",
+        "refers to a scenario involving participation and decision-making, which is more related to positive liberty",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer (3) aligns with the definition of negative liberty as the absence of external constraints. The other options either describe restrictions (1 and 2) or involve positive liberty (0). The author's reasoning is sound and matches the standard understanding of negative liberty.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.5"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:04:09.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a scenario where a group of students is banned from wearing religious attire at school, which of the following arguments would support the restriction?",
+      "choices": [
+        "It promotes equality among students",
+        "It ensures the safety of all students",
+        "It prevents discrimination among students",
+        "It maintains a secular environment"
+      ],
+      "answerIndex": 3,
+      "solution": "The argument that maintains a secular environment supports the restriction because it ensures that no single religion is given preference in a public institution. Promoting equality, ensuring safety, and preventing discrimination are important values, but they do not directly justify a ban on religious attire in the context of maintaining neutrality in educational settings.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक स्थिति में जहां छात्रों के विद्यालय में धार्मिक वस्त्र पहनने पर प्रतिबंध लगा दिया जाता है, निम्नलिखित में से कौन-सा तर्क प्रतिबंध के समर्थन में होगा?",
+          "choices": [
+            "यह छात्रों के बीच समानता को बढ़ावा देता है",
+            "यह सभी छात्रों की सुरक्षा सुनिश्चित करता है",
+            "यह छात्रों के बीच भेदभाव को रोकता है",
+            "यह एक धार्मिक वातावरण बनाए रखता है"
+          ],
+          "solution": "धार्मिक वातावरण बनाए रखने वाला तर्क प्रतिबंध के समर्थन में है क्योंकि यह यह सुनिश्चित करता है कि एक सार्वजनिक संस्थान में किसी एक धर्म को प्राथमिकता न दी जाए। समानता को बढ़ावा देना, सुरक्षा सुनिश्चित करना और भेदभाव रोकना महत्वपूर्ण मूल्य हैं, लेकिन शैक्षिक स्थानों में उदासीनता बनाए रखने के संदर्भ में धार्मिक वस्त्र पर प्रतिबंध लगाने के लिए ये सीधे रूप से उचित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology for educational and legal contexts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाळेत धार्मिक वस्त्र घालण्यास विद्यार्थी गटाला बंदी घालल्याच्या परिस्थितीत, खालीलपैकी कोणता तर्क बंदीला अनुकूल असेल?",
+          "choices": [
+            "ते विद्यार्थ्यांमध्ये समानता प्रोत्साहित करते",
+            "ते सर्व विद्यार्थ्यांच्या सुरक्षेची खात्री देते",
+            "ते विद्यार्थ्यांमध्ये भेदभाव रोखते",
+            "ते धार्मिक निष्पक्षता राखते"
+          ],
+          "solution": "धार्मिक निष्पक्षता राखणारा तर्क बंदीला अनुकूल असतो कारण तो सार्वजनिक संस्थेत एका धर्माला प्राधान्य देण्याची नाहीशी करतो. समानता प्रोत्साहित करणे, सुरक्षा खात्री करणे आणि भेदभाव रोखणे अत्यंत महत्वाचे मूल्य आहेत, परंतु शैक्षणिक संस्थांमध्ये निष्पक्षता राखण्याच्या संदर्भात धार्मिक वस्त्रांवर बंदी घालण्याचे निर्णय त्यांच्याशी सीधा संबंध ठेवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for educational and legal contexts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that the restriction is about equality",
+        "Misinterprets the purpose of the restriction as safety",
+        "Confuses preventing discrimination with maintaining a secular environment",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as maintaining a secular environment is a valid justification for restricting religious attire in a school setting. The author's reasoning aligns with this, and the misconceptions listed for the other options are plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.4"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.4"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.4"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.4"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:04:09.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a government imposes a restriction on freedom of expression to prevent the spread of hate speech, which of the following best explains why this could be considered a reasonable restriction?",
+      "choices": [
+        "It protects the rights of the majority",
+        "It upholds the principle of state authority",
+        "It prevents serious harm to others",
+        "It ensures social harmony"
+      ],
+      "answerIndex": 2,
+      "solution": "The restriction is reasonable because hate speech can cause serious harm to individuals or groups, such as through violence or discrimination. This aligns with the idea that freedom of expression is not absolute when it risks significant harm. Options about protecting the majority, upholding state authority, or ensuring social harmony are less directly tied to the core justification of preventing harm.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक सरकार हिंसक भाषण के प्रसार को रोकने के लिए व्यक्ति के विचार व्यक्त करने की स्वतंत्रता पर प्रतिबंध लगाती है, तो निम्नलिखित में से कौन-सा सबसे अच्छा स्पष्टीकरण है कि इसे एक उचित प्रतिबंध माना जा सकता है?",
+          "choices": [
+            "यह बहुमत के अधिकारों की रक्षा करता है",
+            "यह राज्य के अधिकार के सिद्धांत को स्थापित करता है",
+            "यह अन्य लोगों को गंभीर हानि से बचाता है",
+            "यह सामाजिक समानता की गारंटी देता है"
+          ],
+          "solution": "यह प्रतिबंध उचित है क्योंकि हिंसक भाषण व्यक्तियों या समूहों को अत्याचार या भेदभाव के माध्यम से गंभीर हानि पहुंचा सकता है। इसका अर्थ यह है कि व्यक्ति की विचार व्यक्त करने की स्वतंत्रता तब निर्दोष नहीं होती जब इसके कारण महत्वपूर्ण हानि के खतरे होते हैं। बहुमत की रक्षा, राज्य के अधिकार के सिद्धांत को स्थापित करना या सामाजिक समानता की गारंटी देना इस मूल तर्क के सीधे संबंध में नहीं हैं कि हानि रोकना।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English meaning, with appropriate terminology used in a Hindi-medium context. The correct answer remains option (2), and the distractors are still incorrect as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर सरकार नफरतीच्या भाषणाच्या पसरण्याच्या रोखण्यासाठी व्यक्तिमत्वाच्या स्वातंत्र्यावर बंधन घालत असेल, तर खालीलपैकी कोणते विधान याला एक युक्तिमत्तेचे बंधन मानण्याचे सर्वात चांगले कारण असू शकते?",
+          "choices": [
+            "ते बहुसंख्यांच्या अधिकारांचा रक्षण करते",
+            "ते राज्याच्या प्रभुत्वाच्या तत्त्वाचे उच्चारण करते",
+            "ते इतरांना गंभीर नुकसान होऊ देत नाही",
+            "ते सामाजिक समाधान खात्री करते"
+          ],
+          "solution": "हे बंधन युक्तिमत्तेचे आहे कारण नफरतीचे भाषण व्यक्ती किंवा गटांना अशा प्रकारे गंभीर नुकसान होऊ शकते, जसे की छळ किंवा अत्याचार. हे स्वातंत्र्याचे असामायिक असल्याच्या विचाराशी जुळते. बहुसंख्यांच्या अधिकारांचा रक्षण करण्याच्या, राज्याच्या प्रभुत्वाच्या तत्त्वाचे उच्चारण करण्याच्या किंवा सामाजिक समाधान खात्री करण्याच्या विधानांमध्ये नुकसान टाळण्याच्या मूलभूत तर्काशी कमी सीधा संबंध असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for legal and political concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the justification for the restriction as protecting the majority",
+        "Confuses the principle of state authority with the harm principle",
+        null,
+        "Misinterprets the goal of social harmony as the basis for the restriction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the harm principle justifies restrictions to prevent serious harm to others. The author's solution is flawed, as it incorrectly identifies option 3 as correct, but the correct answer according to the stem and standard political theory is 2.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.4"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.4"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.4"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps102.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: Freedom",
+            "2.4"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:04:09.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

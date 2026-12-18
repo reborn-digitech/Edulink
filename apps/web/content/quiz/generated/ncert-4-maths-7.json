@@ -1,0 +1,673 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 7 — The Cleanest Village",
+  "name": "The Cleanest Village",
+  "slug": "maths-4-the-cleanest-village",
+  "summary": "This chapter teaches how to add and subtract money amounts using a price list from a school trip.",
+  "position": 7,
+  "source": "generated against NCERT Mathematics, Class 4, chapter 7 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "स्वच्छ गाँव अध्याय 7",
+      "summary": "इस अध्याय में एक स्कूल यात्रा से एक मूल्य सूची के माध्यम से धन राशि को जोड़ना और घटाना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "स्वच्छ गाव अध्याय 7",
+      "summary": "हा अध्याय एक शाळा यात्रेतून मूल्य यादी वापरून रक्कम जोडणे आणि वजा करणे शिकवतो."
+    }
+  },
+  "board": "NCERT",
+  "book": "Math-Mela",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-12T17:18:05.659Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is NOT a main attraction in Mawlynnong?",
+      "choices": [
+        "Jingmaham",
+        "Living Root Bridge",
+        "Church of the Epiphany",
+        "Mawlynnong Waterfall"
+      ],
+      "answerIndex": 0,
+      "solution": "The Living Root Bridge, Church of the Epiphany, and Mawlynnong Waterfall are all recognized natural or cultural landmarks. Jingmaham is not a known attraction associated with the area. Therefore, the correct answer is Jingmaham.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन मावल्यनॉंग में मुख्य आकर्षण नहीं है?",
+          "choices": [
+            "जिंगमहम",
+            "जीवित मूल पुल",
+            "एपिफेनी के चर्च",
+            "मावल्यनॉंग जलप्रपात"
+          ],
+          "solution": "जीवित मूल पुल, एपिफेनी के चर्च, और मावल्यनॉंग जलप्रपात सभी स्वाभाविक या सांस्कृतिक स्थल हैं। जिंगमहम क्षेत्र से जुड़े एक परिचित आकर्षण नहीं है। इसलिए, सही उत्तर जिंगमहम है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for landmarks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते मावलिनॉंगमधील मुख्य आकर्षण नाही?",
+          "choices": [
+            "जिंगमहम",
+            "लिव्हिंग रूट ब्रिज",
+            "एपिफॅनी चर्च",
+            "मावलिनॉंग फॉल"
+          ],
+          "solution": "लिव्हिंग रूट ब्रिज, एपिफॅनी चर्च आणि मावलिनॉंग फॉल हे सर्व ओळखले जाणारे प्राकृतिक किंवा सांस्कृतिक स्थळे आहेत. जिंगमहम हे क्षेत्राशी संबंधित ओळखले जाणारे आकर्षण नाही. म्हणून, योग्य उत्तर जिंगमहम आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for the landmarks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the attractions with other terms",
+        "Remembers part of the list",
+        "Remembers part of the list"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'Jingmaham' as the correct answer since it is not listed as a main attraction. The reasoning for the distractors is plausible, as students might confuse or misremember parts of the list.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "SCHOOL TRIP: December 30, 2025"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:18:05.659Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the total money Daisy and Lou took for the trip if they had ₹185 in their piggy bank and their mother gave them ₹125 more?",
+      "choices": [
+        "₹185",
+        "₹125",
+        "₹210",
+        "₹310"
+      ],
+      "answerIndex": 3,
+      "solution": "The total money is the sum of ₹185 and ₹125, which equals ₹310. The correct option is ₹310. ₹185 and ₹125 are individual amounts, not the total. ₹210 is a wrong addition of the numbers.",
+      "checkExpr": "185+125",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डेसी और लू ने यात्रा के लिए कुल कितनी धनराशि ली अगर उनके पास एक बैंक में ₹185 थे और उनकी माँ ने उन्हें ₹125 अधिक दे दिए?",
+          "choices": [
+            "₹185",
+            "₹125",
+            "₹210",
+            "₹310"
+          ],
+          "solution": "कुल धनराशि ₹185 और ₹125 के योग के बराबर है, जो ₹310 के बराबर है। सही विकल्प ₹310 है। ₹185 और ₹125 अलग-अलग राशि हैं, कुल नहीं। ₹210 संख्याओं का गलत योग है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate use of local terms like 'धनराशि' and 'बैंक'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डेसी आणि लू या तिरंदाजीसाठी किती एकूण पैसे घेतले गेले जर त्यांच्या बॅगल बँकेत ₹185 होते आणि त्यांच्या आईने त्यांना ₹125 अधिक दिले?",
+          "choices": [
+            "₹185",
+            "₹125",
+            "₹210",
+            "₹310"
+          ],
+          "solution": "एकूण पैसे ₹185 आणि ₹125 च्या बेरजेने मिळतात, जे ₹310 एवढे आहे. योग्य पर्याय ₹310 आहे. ₹185 आणि ₹125 हे विशिष्ट रकमा आहेत, एकूण नाहीत. ₹210 ही अशुद्ध बेरजा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for money and arithmetic.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the amount in the piggy bank with the total",
+        "confuses the amount given by the mother with the total",
+        "adds 185 and 125 incorrectly as 210 instead of 310",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, as 185 + 125 = 310. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Add Up"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 5,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 6,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:18:05.659Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 15 more girls join the music school and they want to learn to play the tabla, and initially 20 girls were learning, how many girls play the tabla now?",
+      "choices": [
+        "20",
+        "15",
+        "35",
+        "5"
+      ],
+      "answerIndex": 2,
+      "solution": "The total number of girls playing the tabla is the sum of 20 and 15, which equals 35. The correct option is 35. 20 and 15 are individual numbers, not the total. 5 is the difference between the two numbers.",
+      "checkExpr": "20+15",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 15 लड़कियां संगीत स्कूल में शामिल हो जाती हैं और वे ताल बजाना सीखना चाहती हैं, और शुरू में 20 लड़कियां सीख रही थीं, तो अब कितनी लड़कियां ताल बजाती हैं?",
+          "choices": [
+            "20",
+            "15",
+            "35",
+            "5"
+          ],
+          "solution": "ताल बजाने वाली लड़कियों की कुल संख्या 20 और 15 के योग के बराबर है, जो 35 है। सही विकल्प 35 है। 20 और 15 अलग-अलग संख्याएं हैं, न कि कुल संख्या। 5 दोनों संख्याओं का अंतर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "15 अधिक विद्यार्थिनी वाद्य शाळेत जॉईन होतात आणि त्यांना ताल शिकायचा आहे, आणि आधी 20 विद्यार्थिनी शिकत होत्या, तर आता किती विद्यार्थिनी ताल खेळतात?",
+          "choices": [
+            "20",
+            "15",
+            "35",
+            "5"
+          ],
+          "solution": "ताल खेळणाऱ्या विद्यार्थिनींची एकूण संख्या 20 आणि 15 च्या बेरजेने मिळते, जी 35 आहे. योग्य पर्याय 35 आहे. 20 आणि 15 विलक्षण संख्या आहेत, नाहीतर एकूण.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for 'tabla' and 'music school'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the initial number of girls with the total",
+        "confuses the number of girls who joined with the total",
+        null,
+        "subtracts 20 - 15 instead of adding"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 35, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Add Up"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 5,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 6,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:18:05.659Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How many children are waiting to visit the Living Roots Bridge if 438 children decided to visit and 215 went first?",
+      "choices": [
+        "223",
+        "215",
+        "438",
+        "653"
+      ],
+      "answerIndex": 0,
+      "solution": "The number of children waiting is the difference between 438 and 215, which equals 223. The correct option is 223. 215 and 438 are the individual numbers, not the result of the subtraction. 653 is the sum of the two numbers.",
+      "checkExpr": "438-215",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 438 बच्चों ने जीवित मूल पुल का दौरा करने का निर्णय लिया और 215 पहले गए तो कितने बच्चे इंतजार कर रहे हैं?",
+          "choices": [
+            "223",
+            "215",
+            "438",
+            "653"
+          ],
+          "solution": "इंतजार कर रहे बच्चों की संख्या 438 और 215 के अंतर के बराबर है, जो 223 के बराबर है। सही विकल्प 223 है। 215 और 438 अलग-अलग संख्याएं हैं, न कि घटाव का परिणाम। 653 दोनों संख्याओं का योग है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जिथे 438 मुलांनी भेट देण्याचा निर्णय घेतला आहे आणि 215 मुलांनी सर्वप्रथम गेले, तर लिव्हिंग रूट्स ब्रिज भेट देण्यासाठी किती मुले वाट पाहत आहेत?",
+          "choices": [
+            "223",
+            "215",
+            "438",
+            "653"
+          ],
+          "solution": "वाट पाहणाऱ्या मुलांची संख्या 438 आणि 215 च्या फरकाच्या बरोबर आहे, जी 223 च्या बरोबर आहे. योग्य पर्याय 223 आहे. 215 आणि 438 हे विशिष्ट संख्या आहेत, जे बाद करण्याचा परिणाम नाहीत. 653 ही दोन संख्यांची बेरीज आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for numbers and operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the number of children who went first with the number waiting",
+        "confuses the total number of children with the number waiting",
+        "adds 438 and 215 instead of subtracting"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly subtracts 215 from 438 to get 223, which is the number of children waiting. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Add Up"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 5,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 6,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:18:05.659Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a customer paid ₹200 for a cost of ₹185, what is the balance?",
+      "choices": [
+        "₹15",
+        "₹13",
+        "₹17",
+        "₹19"
+      ],
+      "answerIndex": 0,
+      "solution": "The balance is calculated as 200 - 185 = ₹15. The other options are incorrect results of subtraction or misreading the numbers in the question.",
+      "checkExpr": "200-185",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक ग्राहक ₹185 के लागत के लिए ₹200 भुगतान करता है, तो शेष क्या है?",
+          "choices": [
+            "₹15",
+            "₹13",
+            "₹17",
+            "₹19"
+          ],
+          "solution": "शेष की गणना 200 - 185 = ₹15 के रूप में की जाती है। अन्य विकल्प प्रश्न में संख्याओं के गलत पाठ या घटाव के गलत परिणाम हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate numerical and mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका ग्राहकाने ₹185 च्या खर्चासाठी ₹200 भरले, तर त्याचा बॅलन्स किती असेल?",
+          "choices": [
+            "₹15",
+            "₹13",
+            "₹17",
+            "₹19"
+          ],
+          "solution": "बॅलन्स 200 - 185 = ₹15 असे गणित केले जाते. इतर विकल्प वजाबाकीचे चुकीचे निकाल किंवा प्रश्नातील संख्यांचे चुकीचे वाचन असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "subtracts 185 - 200 and gives a negative value, which is incorrect",
+        "misreads the numbers and subtracts 188 - 200",
+        "misreads the numbers and subtracts 183 - 200"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The calculation 200 - 185 = 15 is correct. The distractors suggest common errors like reversing the numbers or misreading them, which are plausible misconceptions for students.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "SCHOOL TRIP: December 30, 2025"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:18:05.659Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "How much money have Lou and Daisy spent if they brought ₹310 and are left with ₹179?",
+      "choices": [
+        "₹131",
+        "₹179",
+        "₹310",
+        "₹489"
+      ],
+      "answerIndex": 0,
+      "solution": "The money spent is the difference between ₹310 and ₹179, which equals ₹131. The correct option is ₹131. ₹179 and ₹310 are the individual amounts, not the difference. ₹489 is the sum of the two amounts.",
+      "checkExpr": "310-179",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लू और डेजी ने कितना पैसा खर्च किया अगर वे ₹310 लेकर गए और ₹179 बचे हैं?",
+          "choices": [
+            "₹131",
+            "₹179",
+            "₹310",
+            "₹489"
+          ],
+          "solution": "खर्च किया गया पैसा ₹310 और ₹179 के अंतर के बराबर है, जो ₹131 के बराबर है। सही विकल्प ₹131 है। ₹179 और ₹310 अलग-अलग राशि हैं, न कि अंतर। ₹489 दोनों राशियों का योग है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लू आणि डेजी एकूण ₹310 घेऊन गेले आणि ₹179 उरले, तर त्यांनी किती पैसे खर्च केले?",
+          "choices": [
+            "₹131",
+            "₹179",
+            "₹310",
+            "₹489"
+          ],
+          "solution": "खर्च केलेले पैसे ₹310 आणि ₹179 च्या फरकाच्या बरोबर आहेत, जे ₹131 च्या बरोबर आहे. योग्य विकल्प ₹131 आहे. ₹179 आणि ₹310 हे विशिष्ट रकमा आहेत, फरक नाही. ₹489 ही दोन रकमांची बेरीज आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position, and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the amount left with the money spent",
+        "confuses the total amount brought with the money spent",
+        "adds 310 and 179 instead of subtracting"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The money spent is the difference between the amount brought and the amount left, which is 310 - 179 = 131.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Add Up"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 5,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm107.pdf",
+          "ordinal": 6,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: The Cleanest Village",
+            "PRICE LIST",
+            "Subtract It"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:18:05.659Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

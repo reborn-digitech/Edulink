@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T17:20:40.098Z",
+  "generatedAt": "2026-11-07T05:54:23.531Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -3771,6 +3771,916 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T19:42:48.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the state of a substance when its particles are tightly bound to each other?",
+      "choices": [
+        "Gas",
+        "Liquid",
+        "Solid",
+        "Plasma"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is solid. In a solid, particles are tightly bound to each other, which gives the substance a fixed shape and volume. Liquids have particles that are close but can move past each other, gases have particles that are far apart and move freely, and plasma consists of ionized particles that are not bound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी पदार्थ की अवस्था क्या होती है जब इसके कण एक दूसरे के साथ मजबूती से बंधे रहते हैं?",
+          "choices": [
+            "गैस",
+            "तरल",
+            "ठोस",
+            "प्लाज्मा"
+          ],
+          "solution": "सही उत्तर ठोस है। ठोस में कण एक दूसरे के साथ मजबूती से बंधे रहते हैं, जो पदार्थ के निश्चित आकार और आयतन को देता है। तरल में कण निकट होते हैं लेकिन एक दूसरे के ऊपर चले जा सकते हैं, गैस में कण दूर रहते हैं और मुक्त रूप से चल सकते हैं, और प्लाज्मा में आयनीकृत कण होते हैं जो बंधे नहीं रहते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एखाद्या पदार्थाची अवस्था काय असते जेव्हा त्याचे कण घटक एकमेकांशी घटक असतात?",
+          "choices": [
+            "गॅस",
+            "द्रव",
+            "कठिन",
+            "प्लाझ्मा"
+          ],
+          "solution": "बरोबर उत्तर कठिन आहे. कठिन अवस्थेत, कण एकमेकांशी घटक असतात, जे पदार्थाला निश्चित आकार आणि आयतन देते. द्रवात कण जवळ असतात परंतु एकमेकांच्या मागे जाऊ शकतात, गॅसमध्ये कण दूर असतात आणि मुक्तपणे चालू शकतात, आणि प्लाझ्मामध्ये आयनीकृत कण असतात जे बंधनात नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses gas with solid",
+        "confuses liquid with solid",
+        null,
+        "confuses plasma with solid"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and aligns with basic science knowledge. The correct answer is solid, as particles in solids are tightly bound. The distractors reflect common misconceptions about the states of matter.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 59,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 60,
+          "pageStart": 71,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a transparent substance?",
+      "choices": [
+        "Butter paper",
+        "Notebook-cardboard",
+        "Piece of glass",
+        "Sandpaper"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is piece of glass. A transparent substance allows light to pass through it clearly. Glass is transparent because it lets light pass without scattering it, while butter paper, notebook-cardboard, and sandpaper do not allow light to pass through clearly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक पारदर्शी पदार्थ है?",
+          "choices": [
+            "मक्खन कागज",
+            "नोटबुक-कार्डबोर्ड",
+            "कांच का टुकड़ा",
+            "रेत का कागज"
+          ],
+          "solution": "सही उत्तर कांच का टुकड़ा है। एक पारदर्शी पदार्थ प्रकाश को बिना बिखराए स्पष्ट रूप से गुजरने देता है। कांच पारदर्शी होता है क्योंकि यह प्रकाश को बिखराए बिना गुजरने देता है, जबकि मक्खन कागज, नोटबुक-कार्डबोर्ड और रेत का कागज प्रकाश को स्पष्ट रूप से गुजरने नहीं देते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the technical terms used are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक पारदर्शक पदार्थ आहे?",
+          "choices": [
+            "मक्खनाचा कागद",
+            "नोटबुक-कार्डबोर्ड",
+            "काचेचा तुकडा",
+            "रेशमी कागद"
+          ],
+          "solution": "बरोबर उत्तर काचेचा तुकडा आहे. पारदर्शक पदार्थामुळे प्रकाश त्यामधून स्पष्टपणे जातो. काच पारदर्शक आहे कारण ती प्रकाश बिस्कट न करता जाऊ देते, तर मक्खनाचा कागद, नोटबुक-कार्डबोर्ड आणि रेशमी कागद प्रकाश त्यामधून स्पष्टपणे जाऊ देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses translucent with transparent",
+        "confuses opaque with transparent",
+        null,
+        "confuses another material with transparent"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (piece of glass), as it is transparent. The author's reasoning is sound, and the misconceptions described for the other options are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 59,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 60,
+          "pageStart": 71,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about the particles of a substance in the liquid state?",
+      "choices": [
+        "They are very close to each other and hold each other tightly",
+        "They are slightly further apart and loosely bound",
+        "They are independent of each other and scatter everywhere",
+        "They are in fixed positions"
+      ],
+      "answerIndex": 1,
+      "solution": "In the liquid state, particles are slightly further apart and loosely bound, which allows them to move past one another while still maintaining some cohesion. The first option describes a solid, where particles are very close and tightly held. The third option refers to a gas, where particles are independent and spread out. The fourth option is incorrect because liquids do not have particles in fixed positions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा द्रव अवस्था में एक पदार्थ के कणों के बारे में सही है?",
+          "choices": [
+            "वे एक दूसरे के बहुत निकट होते हैं और एक दूसरे को ढकेलते हैं",
+            "वे थोड़ा दूर होते हैं और ढीले बंधे रहते हैं",
+            "वे एक दूसरे से स्वतंत्र होते हैं और हर जगह फैल जाते हैं",
+            "वे निश्चित स्थिति में होते हैं"
+          ],
+          "solution": "द्रव अवस्था में कण थोड़ा दूर होते हैं और ढीले बंधे रहते हैं, जिससे वे एक दूसरे के पास गति कर सकते हैं जबकि कुछ संगति बनाए रखते हैं। पहला विकल्प ठोस के लिए सही है, जहाँ कण बहुत निकट होते हैं और एक दूसरे को ढकेलते हैं। तीसरा विकल्प गैस के लिए संदर्भित है, जहाँ कण स्वतंत्र रूप से फैल जाते हैं। चौथा विकल्प गलत है क्योंकि द्रव में कण निश्चित स्थिति में नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते द्रव अवस्थेतील पदार्थाच्या कणांबद्दल खरे आहे?",
+          "choices": [
+            "ते एकमेकांशी खूप जवळ असतात आणि एकमेकांना घट्टपणे बांधलेले असतात",
+            "ते थोडे दूर असतात आणि ढिल्ला बांधलेले असतात",
+            "ते एकमेकांशी स्वतंत्र असतात आणि विविध दिशांना पसरलेले असतात",
+            "ते निश्चित ठिकाणी असतात"
+          ],
+          "solution": "द्रव अवस्थेत, कण थोडे दूर असतात आणि ढिल्ला बांधलेले असतात, जे एकमेकांच्या मागे जाण्यास परवानगी देते जरी ते काही संस्पर्शाच्या असतात. पहिला विकल्प घन अवस्थेच्या कणांचे वर्णन करतो, जेथे कण खूप जवळ असतात आणि घट्टपणे बांधलेले असतात. तिसरा विकल्प वायूच्या कणांचे वर्णन करतो, जेथे कण स्वतंत्र असतात आणि पसरलेले असतात. चौथा विकल्प चुकीचा आहे कारण द्रवांमध्ये कण निश्चित ठिकाणी असत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses solid with liquid state",
+        null,
+        "Misunderstands the nature of gaseous state",
+        "Does not understand that liquids do not have fixed positions"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as liquid particles are slightly further apart and loosely bound, allowing them to flow. The other options describe solid, gaseous, and incorrect states respectively.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 53,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 54,
+          "pageStart": 65,
+          "pageEnd": 66,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 55,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a property of a substance in the gaseous state?",
+      "choices": [
+        "It has a fixed shape",
+        "It flows and takes the shape of the container",
+        "It has particles that are close together",
+        "It can be compressed easily"
+      ],
+      "answerIndex": 3,
+      "solution": "Gases can be compressed easily because their particles are far apart and move freely. The option stating it has a fixed shape describes solids, and the one about particles being close together also describes solids. The option about flowing and taking the shape of the container describes liquids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गैसीय अवस्था में एक पदार्थ का गुण है?",
+          "choices": [
+            "इसका निश्चित आकार होता है",
+            "यह बहता है और बर्तन के आकार को ले लेता है",
+            "इसके कण एक दूसरे के निकट होते हैं",
+            "इसे आसानी से संपीडित किया जा सकता है"
+          ],
+          "solution": "गैसों को आसानी से संपीडित किया जा सकता है क्योंकि इनके कण दूर-दूर होते हैं और स्वतंत्र रूप से गति करते हैं। उस विकल्प का जो बताता है कि इसका निश्चित आकार होता है, ठोस के गुण को दर्शाता है, और जो बताता है कि कण एक दूसरे के निकट होते हैं, ठोस के गुण को भी दर्शाता है। जो विकल्प बताता है कि यह बहता है और बर्तन के आकार को ले लेता है, तरल के गुण को दर्शाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक द्रव्याच्या गॅसीय अवस्थेचे गुणधर्म आहे?",
+          "choices": [
+            "त्याचे निश्चित आकार आहे",
+            "ते वाहते आणि वासरा आकार घेते",
+            "त्याचे कण जवळ असतात",
+            "ते सहज दाबले जाऊ शकते"
+          ],
+          "solution": "गॅस सहज दाबले जाऊ शकतात कारण त्यांचे कण दूर असतात आणि मुक्तपणे चालतात. त्याचे निश्चित आकार असल्याचे विधान घन पदार्थांचे वर्णन करते, आणि कण जवळ असल्याचे विधान घन पदार्थांचे वर्णन करते. वाहते आणि वासरा आकार घेते असे विधान द्रवांचे वर्णन करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses solid with gas",
+        "Misunderstands liquid properties",
+        "Does not know that gases are compressible",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as gases are compressible due to the large spaces between their particles. The author's solution correctly identifies the misconceptions in the other options.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 53,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 54,
+          "pageStart": 65,
+          "pageEnd": 66,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 55,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the reason for the difference in the amount of light passing through transparent and opaque substances?",
+      "choices": [
+        "The amount of light is the same in both",
+        "Transparent substances allow light to pass through",
+        "Opaque substances allow light to pass through",
+        "Transparent substances do not allow light to pass through"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that transparent substances allow light to pass through. This is because transparency refers to the ability of a material to let light pass through it. Opaque substances block light, and the other options either contradict this property or state the opposite.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पारदर्शी और अपारदर्शी पदार्थों से गुजरने वाली प्रकाश की मात्रा में अंतर का क्या कारण है?",
+          "choices": [
+            "दोनों में प्रकाश की मात्रा समान है",
+            "पारदर्शी पदार्थ प्रकाश को गुजरने देते हैं",
+            "अपारदर्शी पदार्थ प्रकाश को गुजरने देते हैं",
+            "पारदर्शी पदार्थ प्रकाश को गुजरने नहीं देते"
+          ],
+          "solution": "सही उत्तर यह है कि पारदर्शी पदार्थ प्रकाश को गुजरने देते हैं। यह इसलिए है क्योंकि पारदर्शिता किसी सामग्री के प्रकाश को गुजरने की क्षमता को संदर्भित करती है। अपारदर्शी पदार्थ प्रकाश को रोक देते हैं, और अन्य विकल्प इस गुण के विरोध करते हैं या विपरीत कहते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पारदर्शक आणि अपारदर्शक पदार्थांमध्ये प्रकाशाच्या मात्रेत का फरक असतो?",
+          "choices": [
+            "दोन्हीमध्ये प्रकाशाची मात्रा समान असते",
+            "पारदर्शक पदार्थ प्रकाशाला पार करतात",
+            "अपारदर्शक पदार्थ प्रकाशाला पार करतात",
+            "पारदर्शक पदार्थ प्रकाशाला पार करत नाहीत"
+          ],
+          "solution": "सही उत्तर हे आहे की पारदर्शक पदार्थ प्रकाशाला पार करतात. हे त्यांच्या पारदर्शकतेमुळे असते, जी एखाद्या सामग्रीच्या प्रकाशाला पार करण्याच्या क्षमतेला संदर्भित करते. अपारदर्शक पदार्थ प्रकाशाला अडवतात, आणि इतर विकल्प या गुणधर्माशी विरोधात असतात किंवा उलट विधान करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'पारदर्शक' (transparent) and 'अपारदर्शक' (opaque).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the properties of transparent and opaque materials, thinking they behave similarly",
+        null,
+        "contradicts the definition of opaque substances",
+        "confuses the properties of transparent and opaque substances"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as transparent substances are defined as allowing light to pass through. The other options either contradict the definition or show confusion between transparent and opaque materials.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 59,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 60,
+          "pageStart": 71,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the density of a substance is 19.3 g/cm³, which of the following is it most likely to be?",
+      "choices": [
+        "Water",
+        "Gold",
+        "Iron",
+        "Wood"
+      ],
+      "answerIndex": 1,
+      "solution": "Gold has a density of 19.3 g/cm³, which matches the given value. Water has a much lower density, around 1 g/cm³, and iron has a density of about 7.8 g/cm³. Wood also has a lower density than water, making it unlikely to match the given value.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी पदार्थ का घनत्व 19.3 ग्राम/घन सेमी है, तो निम्नलिखित में से यह सबसे अधिक संभावना क्या होगा?",
+          "choices": [
+            "जल",
+            "सोना",
+            "लोहा",
+            "लकड़ी"
+          ],
+          "solution": "सोना का घनत्व 19.3 ग्राम/घन सेमी होता है, जो दिए गए मान के साथ मेल खाता है। जल का घनत्व बहुत कम होता है, लगभग 1 ग्राम/घन सेमी और लोहे का घनत्व लगभग 7.8 ग्राम/घन सेमी होता है। लकड़ी का घनत्व भी जल के घनत्व से कम होता है, जिसके कारण यह दिए गए मान के साथ मेल नहीं खाता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. The correct answer remains in the same position, and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोणत्याही द्रव्याची घनता 19.3 ग्रॅम/घन सेंमी असेल, तर खालीलपैकी कोणते ते असण्याची शक्यता आहे?",
+          "choices": [
+            "पाणी",
+            "सोने",
+            "लोह",
+            "लाकूड"
+          ],
+          "solution": "सोन्याची घनता 19.3 ग्रॅम/घन सेंमी असते, जी दिलेल्या मूल्याशी जुळते. पाण्याची घनता खूप कमी असते, जवळपास 1 ग्रॅम/घन सेंमी आहे, आणि लोहाची घनता जवळपास 7.8 ग्रॅम/घन सेंमी असते. लाकूडही पाण्यापेक्षा कमी घनता असल्यामुळे, ते दिलेल्या मूल्याशी जुळण्याची शक्यता नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the density of water with that of gold",
+        null,
+        "Incorrectly assumes the density of iron is 19.3 g/cm³",
+        "Incorrectly assumes the density of wood is 19.3 g/cm³"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the known density of gold. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 56,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 57,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 58,
+          "pageStart": 69,
+          "pageEnd": 69,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a substance floats on water, what can be said about its density compared to water?",
+      "choices": [
+        "It is less than the density of water",
+        "It is equal to the density of water",
+        "It is greater than the density of water",
+        "It is not related to the density of water"
+      ],
+      "answerIndex": 0,
+      "solution": "If a substance floats on water, its density is less than the density of water. A pupil who thinks floating means the same density might choose 'It is equal to the density of water'. A pupil who thinks floating means higher density might choose 'It is greater than the density of water'. A pupil who does not understand the concept might choose 'It is not related to the density of water'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई पदार्थ पानी पर तैरता है, तो इसके घनत्व के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "इसका घनत्व पानी के घनत्व से कम होता है",
+            "इसका घनत्व पानी के घनत्व के बराबर होता है",
+            "इसका घनत्व पानी के घनत्व से अधिक होता है",
+            "इसका घनत्व पानी के घनत्व से संबंधित नहीं होता है"
+          ],
+          "solution": "यदि कोई पदार्थ पानी पर तैरता है, तो इसका घनत्व पानी के घनत्व से कम होता है। एक छात्र जो मानता है कि तैरना घनत्व के बराबर होने के अर्थ में है, 'इसका घनत्व पानी के घनत्व के बराबर होता है' चुन सकता है। एक छात्र जो मानता है कि तैरना अधिक घनत्व के अर्थ में है, 'इसका घनत्व पानी के घनत्व से अधिक होता है' चुन सकता है। एक छात्र जो अवधारणा नहीं समझता है, 'इसका घनत्व पानी के घनत्व से संबंधित नहीं होता है' चुन सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा पदार्थ पाण्यावर तरंगत असेल, तर त्याच्या घनतेबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "ती पाण्याच्या घनतेपेक्षा कमी आहे",
+            "ती पाण्याच्या घनतेसारखी आहे",
+            "ती पाण्याच्या घनतेपेक्षा जास्त आहे",
+            "ती पाण्याच्या घनतेशी संबंधित नाही"
+          ],
+          "solution": "जर एखादा पदार्थ पाण्यावर तरंगत असेल, तर त्याची घनता पाण्याच्या घनतेपेक्षा कमी असते. एखादा विद्यार्थी जो तरंगणे हे घनतेच्या समानतेचे अर्थ समजतो तो 'ती पाण्याच्या घनतेसारखी आहे' निवडू शकतो. एखादा विद्यार्थी जो तरंगणे हे घनतेच्या जास्तीचे अर्थ समजतो तो 'ती पाण्याच्या घनतेपेक्षा जास्त आहे' निवडू शकतो. एखादा विद्यार्थी जो अवधारणेचा अभ्यास करत नाही तो 'ती पाण्याच्या घनतेशी संबंधित नाही' निवडू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and options are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "thinks floating means same density",
+        "thinks floating means higher density",
+        "does not understand the concept"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as an object floats when its density is less than that of water. The author's reasoning for the distractors aligns with common misconceptions among students.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 59,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 60,
+          "pageStart": 71,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student performed an experiment and found that a substance had a density of 0.8 g/cm³. Which of the following can be concluded about the substance?",
+      "choices": [
+        "It is heavier than water",
+        "It is lighter than water",
+        "It is a metal",
+        "It is a solid"
+      ],
+      "answerIndex": 1,
+      "solution": "Water has a density of 1 g/cm³, and since the substance's density is 0.8 g/cm³, it is less dense and therefore lighter than water. Metals typically have higher densities than water, so this substance is unlikely to be a metal. The density alone does not provide enough information to determine if the substance is a solid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने एक प्रयोग किया और पाया कि कोई पदार्थ 0.8 ग्राम/घन सेमी के घनत्व वाला है। निम्नलिखित में से कौन-सा निष्कर्ष पदार्थ के बारे में किया जा सकता है?",
+          "choices": [
+            "यह पानी से भारी है",
+            "यह पानी से हल्का है",
+            "यह धातु है",
+            "यह ठोस है"
+          ],
+          "solution": "पानी का घनत्व 1 ग्राम/घन सेमी होता है, और चूंकि पदार्थ का घनत्व 0.8 ग्राम/घन सेमी है, इसलिए यह कम घनत्व वाला है और इसलिए पानी से हल्का है। धातुओं का घनत्व आमतौर पर पानी से अधिक होता है, इसलिए इस पदार्थ के धातु होने की संभावना कम है। घनत्व अकेले पदार्थ के ठोस होने के बारे में निर्धारित करने के लिए पर्याप्त जानकारी प्रदान नहीं करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका प्रयोग केला आणि एका पदार्थाची घनता 0.8 ग्रॅम/घन सेंमी असल्याचे शोधले. खालीलपैकी काय असे निष्कर्ष काढता येईल?",
+          "choices": [
+            "तो पाण्यापेक्षा भारी आहे",
+            "तो पाण्यापेक्षा हलका आहे",
+            "तो धातू आहे",
+            "तो घन पदार्थ आहे"
+          ],
+          "solution": "पाण्याची घनता 1 ग्रॅम/घन सेंमी असते, आणि पदार्थाची घनता 0.8 ग्रॅम/घन सेंमी असल्याने ती कमी घनता असल्याने पाण्यापेक्षा हलका आहे. धातूंची पाण्यापेक्षा जास्त घनता असते, म्हणून हा पदार्थ धातू असण्याची शक्यता नाही. घनता एकटीच तपासून तो घन पदार्थ आहे की नाही हे ठरवता येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes a lower density means heavier",
+        null,
+        "Incorrectly assumes the density of a substance indicates it is a metal",
+        "Incorrectly assumes that all substances with a low density are solids"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly uses the known density of water (1 g/cm³) to conclude that a substance with 0.8 g/cm³ is lighter. The reasoning for the wrong options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 56,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 57,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 58,
+          "pageStart": 69,
+          "pageEnd": 69,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following substances is most likely to be magnetic?",
+      "choices": [
+        "Glass",
+        "Plastic",
+        "Wood",
+        "Iron"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Iron' because iron is a ferromagnetic material, meaning it can be strongly attracted to magnets and can retain magnetic properties. Glass, plastic, and wood are non-magnetic materials that do not interact with magnets in the same way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित पदार्थों में से कौन-सा पदार्थ चुंबकीय होने की संभावना सबसे अधिक है?",
+          "choices": [
+            "कांच",
+            "प्लास्टिक",
+            "लकड़ी",
+            "लोहा"
+          ],
+          "solution": "सही उत्तर 'लोहा' है क्योंकि लोहा एक लौहचुंबकीय पदार्थ है, जिसका अर्थ है कि यह चुंबकों से मजबूती से आकर्षित हो सकता है और चुंबकीय गुण बरकरार रख सकता है। कांच, प्लास्टिक और लकड़ी गैर-चुंबकीय पदार्थ हैं जो चुंबकों के साथ इस तरह से अंतःक्रिया नहीं करते।",
+          "imageAlt": null,
+          "critique": "All terms are standard Hindi scientific terms used in textbooks. The translation is accurate and maintains the original meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पदार्थ चुंबकीय असण्यास शक्यता असते?",
+          "choices": [
+            "काच",
+            "प्लास्टिक",
+            "लाकडे",
+            "लोखंड"
+          ],
+          "solution": "बरोबर उत्तर 'लोखंड' आहे कारण लोखंड एक फेरोमॅग्नेटिक पदार्थ आहे, जे चुंबकांशी जोडल्यास ती जोरदार आकर्षित होऊ शकते आणि चुंबकीय गुण राखू शकते. काच, प्लास्टिक आणि लाकडे अचुंबकीय पदार्थ आहेत जे चुंबकांशी जोरदार प्रतिक्रिया देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the magnetic properties of materials",
+        "Confuses the magnetic properties of materials",
+        "Confuses the magnetic properties of materials",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. Iron is a known magnetic material, while glass, plastic, and wood are not.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 56,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 57,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 58,
+          "pageStart": 69,
+          "pageEnd": 69,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student is given two boxes of the same size, one filled with stones and the other with sponges. How can the student identify which box contains what?",
+      "choices": [
+        "By shaking the boxes",
+        "By listening to the sound",
+        "By weighing the boxes",
+        "By looking at the color"
+      ],
+      "answerIndex": 2,
+      "solution": "By weighing the boxes, the student can identify which contains stones (heavier) and which contains sponges (lighter). A pupil who thinks shaking or listening helps might choose 'By shaking the boxes' or 'By listening to the sound'. A pupil who thinks color helps might choose 'By looking at the color'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को दो बराबर आकार के बक्से दिए जाते हैं, एक में पत्थर और दूसरे में स्पंज होते हैं। छात्र कैसे पहचान सकता है कि कौन-सा बक्सा क्या रखता है?",
+          "choices": [
+            "बक्सों को हिलाकर",
+            "आवाज सुनकर",
+            "बक्सों के भार के आधार पर",
+            "रंग के आधार पर"
+          ],
+          "solution": "बक्सों के भार के आधार पर, छात्र पता लगा सकता है कि कौन-सा पत्थर वाला है (भारी) और कौन-सा स्पंज वाला है (हल्का)। छात्र जो हिलाने या आवाज सुनने के आधार पर सोचता है कि यह सही तरीका है, 'बक्सों को हिलाकर' या 'आवाज सुनकर' चुन सकता है। रंग के आधार पर सोचने वाला छात्र 'रंग के आधार पर' चुन सकता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला एका आकाराचे दोन बॉक्स दिले जातात, एका मध्ये शिले आणि दुसऱ्यामध्ये स्पंज असतात. विद्यार्थी या बॉक्समध्ये काय आहे ते कसे ओळखू शकेल?",
+          "choices": [
+            "बॉक्स झाल्याचे तपासणे",
+            "आवाज ऐकणे",
+            "बॉक्स वजन करणे",
+            "रंगावर लक्ष देणे"
+          ],
+          "solution": "बॉक्स वजन करून, विद्यार्थी ओळखू शकेल की जो बॉक्स भारी आहे तो शिले आहे आणि जो लहान आहे तो स्पंज आहे. जर विद्यार्थी झाल्याचे तपासणे किंवा आवाज ऐकणे मदत करते असे विचार करत असेल तर तो 'बॉक्स झाल्याचे तपासणे' किंवा 'आवाज ऐकणे' निवडेल. जर विद्यार्थी रंगाच्या आधारे ओळखतो असे विचार करत असेल तर तो 'रंगावर लक्ष देणे' निवडेल.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and natural in Marathi, with appropriate technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks shaking helps",
+        "thinks listening helps",
+        null,
+        "thinks color helps"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as weighing the boxes would reveal the difference in mass between stones and sponges. The other options are based on misconceptions or irrelevant properties.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 59,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 60,
+          "pageStart": 71,
+          "pageEnd": 71,
+          "headingPath": [
+            "6. Properties of Substances",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:54:23.531Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -1,0 +1,740 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 11 — Perimeter and Area",
+  "name": "Perimeter and Area",
+  "slug": "balbharati-maths-4-perimeter-and-area",
+  "summary": "This chapter explains how to calculate the perimeter and area of simple shapes like rectangles and squares.",
+  "position": 11,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 11 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 11 - परिमाप और क्षेत्रफल।",
+      "summary": "इस अध्याय में सरल आकृतियों जैसे आयत और वर्ग के परिमाप और क्षेत्रफल की गणना कैसे करें, इसकी व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "अध्याय 11 - परिमाप आणि क्षेत्रफळ.",
+      "summary": "हा अध्याय सरळ आकृती जसे आयत आणि चौरस यांच्या परिमाप आणि क्षेत्रफळाची गणना कशी करायची हे सांगतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T16:25:34.407Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What is the term used to describe the total length of the edges of a closed figure?",
+      "choices": [
+        "Area",
+        "Perimeter",
+        "Circumference",
+        "Volume"
+      ],
+      "answerIndex": 1,
+      "solution": "The term used to describe the total length of the edges of a closed figure is perimeter. Perimeter specifically refers to the sum of all the sides of a shape. Area measures the space inside a shape, circumference is the perimeter of a circle, and volume measures the space inside a 3D object.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बंद आकृति के किनारों की कुल लंबाई के लिए उपयोग किया जाने वाला शब्द क्या है?",
+          "choices": [
+            "क्षेत्रफल",
+            "परिमाप",
+            "परिधि",
+            "आयतन"
+          ],
+          "solution": "एक बंद आकृति के किनारों की कुल लंबाई के लिए उपयोग किया जाने वाला शब्द परिमाप है। परिमाप विशेष रूप से किसी आकृति के सभी पक्षों के योग को संदर्भित करता है। क्षेत्रफल आकृति के अंदर के स्थान को मापता है, परिधि एक वृत्त के परिमाप को संदर्भित करती है, और आयतन एक 3 आयामी वस्तु के अंदर के स्थान को मापता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बंद आकृतीच्या किनार्यांच्या एकूण लांबीला कोणत्या शब्दाने ओळखले जाते?",
+          "choices": [
+            "क्षेत्रफळ",
+            "परिमाण",
+            "वर्तुळाचा परिघ",
+            "आयतन"
+          ],
+          "solution": "एका बंद आकृतीच्या किनार्यांच्या एकूण लांबीला परिमाण म्हणतात. परिमाण हा आकृतीच्या सर्व बाजूंच्या बेरजेला संदर्भित करतो. क्षेत्रफळ ही आकृतीच्या आतील जागेचे मोजमाप आहे, वर्तुळाचा परिघ हा वर्तुळाच्या परिमाणाला संदर्भित करतो आणि आयतन ही 3D वस्तूच्या आतील जागेचे मोजमाप आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses perimeter with area",
+        null,
+        "Does not understand the definition of perimeter",
+        "Thinks circumference is the general term for all shapes' edges, not specific to circles only"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the correct answer is clearly 1 (Perimeter). The explanations for the distractors are valid and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 55,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 56,
+          "pageStart": 106,
+          "pageEnd": 109,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 57,
+          "pageStart": 109,
+          "pageEnd": 111,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 58,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:25:34.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A rectangle has a length of 8 cm and a breadth of 5 cm. What is its perimeter?",
+      "choices": [
+        "13 cm",
+        "26 cm",
+        "40 cm",
+        "65 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "The formula for the perimeter of a rectangle is 2 × (length + breadth). Substituting the given values, 2 × (8 + 5) = 2 × 13 = 26 cm. '13 cm' is the sum of the length and breadth, not the perimeter. '40 cm' is the area, not the perimeter. '65 cm' is not calculated correctly.",
+      "checkExpr": "2*(8+5)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयत की लंबाई 8 सेमी और चौड़ाई 5 सेमी है। इसका परिमाप क्या है?",
+          "choices": [
+            "13 सेमी",
+            "26 सेमी",
+            "40 सेमी",
+            "65 सेमी"
+          ],
+          "solution": "आयत के परिमाप का सूत्र 2 × (लंबाई + चौड़ाई) है। दिए गए मानों को प्रतिस्थापित करने पर, 2 × (8 + 5) = 2 × 13 = 26 सेमी। '13 सेमी' लंबाई और चौड़ाई का योग है, परिमाप नहीं। '40 सेमी' क्षेत्रफल है, परिमाप नहीं। '65 सेमी' सही से गणना नहीं की गई है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with no ambiguity or distortion.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका आयताची लांबी 8 सेमी आणि रुंदी 5 सेमी आहे. त्याची परिमिती किती आहे?",
+          "choices": [
+            "13 सेमी",
+            "26 सेमी",
+            "40 सेमी",
+            "65 सेमी"
+          ],
+          "solution": "आयताच्या परिमितीचा सूत्र 2 × (लांबी + रुंदी) आहे. दिलेल्या मूल्यांचा वापर करून, 2 × (8 + 5) = 2 × 13 = 26 सेमी. '13 सेमी' ही लांबी आणि रुंदीची बेरीज आहे, परिमिती नाही. '40 सेमी' ही क्षेत्रफळ आहे, परिमिती नाही. '65 सेमी' हे चुकीचे गणना आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds length and breadth instead of doubling the sum",
+        null,
+        "Multiplies length and breadth instead of adding",
+        "Adds length and breadth and then multiplies incorrectly"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 26 cm, calculated using the perimeter formula for a rectangle. The author's solution and reasoning are accurate and align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 55,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 56,
+          "pageStart": 106,
+          "pageEnd": 109,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 57,
+          "pageStart": 109,
+          "pageEnd": 111,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 58,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:25:34.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A square has a side of 6 cm. What is its perimeter?",
+      "choices": [
+        "12 cm",
+        "18 cm",
+        "24 cm",
+        "36 cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The perimeter of a square is 4 × side. So, 4 × 6 = 24 cm. '12 cm' is double the side, not four times. '18 cm' is 3 × 6, not 4 × 6. '36 cm' is 6², which is the area, not the perimeter.",
+      "checkExpr": "4*6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग की भुजा 6 सेमी है। इसका परिमाप क्या है?",
+          "choices": [
+            "12 सेमी",
+            "18 सेमी",
+            "24 सेमी",
+            "36 सेमी"
+          ],
+          "solution": "एक वर्ग का परिमाप 4 × भुजा होता है। अतः 4 × 6 = 24 सेमी। '12 सेमी' भुजा का दोगुना है, चार गुना नहीं। '18 सेमी' 3 × 6 है, चार गुना नहीं। '36 सेमी' 6² है, जो कि क्षेत्रफल है, परिमाप नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरसाच्या बाजूची लांबी 6 सेंमी आहे. त्याचा परिमाण किती आहे?",
+          "choices": [
+            "12 सेंमी",
+            "18 सेंमी",
+            "24 सेंमी",
+            "36 सेंमी"
+          ],
+          "solution": "चौरसाचा परिमाण 4 × बाजू असतो. म्हणून, 4 × 6 = 24 सेंमी. '12 सेंमी' हा बाजूच्या दुप्पट आहे, नाही की चौपट. '18 सेंमी' हा 3 × 6 आहे, नाही की 4 × 6. '36 सेंमी' हा 6² आहे, जो की क्षेत्रफळ आहे, परिमाण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies side by 2 instead of 4",
+        "Multiplies side by 3 instead of 4",
+        null,
+        "Calculates the area instead of the perimeter"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the perimeter of a square as 4 × side, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 55,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 56,
+          "pageStart": 106,
+          "pageEnd": 109,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 57,
+          "pageStart": 109,
+          "pageEnd": 111,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 58,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:25:34.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The figure below is a rectangle with length 10 cm and width 6 cm. What is its perimeter?",
+      "choices": [
+        "16 cm",
+        "26 cm",
+        "32 cm",
+        "60 cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The perimeter of a rectangle is calculated as 2 × (length + width). So, 2 × (10 + 6) = 2 × 16 = 32 cm. '16 cm' is the sum of the length and width, not the perimeter. '26 cm' is not calculated correctly. '60 cm' is the area, not the perimeter.",
+      "checkExpr": "2*(10+6)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "नीचे दिए गए आकृति एक आयत है जिसकी लंबाई 10 सेमी और चौड़ाई 6 सेमी है। इसका परिमाप क्या है?",
+          "choices": [
+            "16 सेमी",
+            "26 सेमी",
+            "32 सेमी",
+            "60 सेमी"
+          ],
+          "solution": "एक आयत का परिमाप 2 × (लंबाई + चौड़ाई) के रूप में गणना की जाती है। इसलिए, 2 × (10 + 6) = 2 × 16 = 32 सेमी। '16 सेमी' लंबाई और चौड़ाई के योग के बराबर है, परिमाप नहीं। '26 सेमी' गलत तरीके से गणना की गई है। '60 सेमी' क्षेत्रफल है, परिमाप नहीं।",
+          "imageAlt": "एक आयत जिसकी लंबाई 10 सेमी और चौड़ाई 6 सेमी है",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium schools.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील आकृती एक आयत आहे ज्याची लांबी 10 सेमी आणि रुंदी 6 सेमी आहे. त्याचा परिमाण किती आहे?",
+          "choices": [
+            "16 सेमी",
+            "26 सेमी",
+            "32 सेमी",
+            "60 सेमी"
+          ],
+          "solution": "आयताचा परिमाण 2 × (लांबी + रुंदी) असे काढला जातो. म्हणून, 2 × (10 + 6) = 2 × 16 = 32 सेमी. '16 सेमी' हे लांबी आणि रुंदीचे बेरजा आहे, परिमाण नाही. '26 सेमी' हे चुकीचे गणना केलेले आहे. '60 सेमी' हे क्षेत्रफळ आहे, परिमाण नाही.",
+          "imageAlt": "लांबी 10 सेमी आणि रुंदी 6 सेमी असलेला आयत",
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A rectangle with length 10 cm and width 6 cm",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 12,
+            "yMin": 0,
+            "yMax": 8,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 11,
+              "y": 1,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 11,
+              "y": 7,
+              "label": "C"
+            },
+            {
+              "id": "D",
+              "x": 1,
+              "y": 7,
+              "label": "D"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "length": {
+                "value": 10,
+                "unit": "cm"
+              },
+              "label": "length"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "length": {
+                "value": 6,
+                "unit": "cm"
+              },
+              "label": "width"
+            },
+            {
+              "from": "C",
+              "to": "D",
+              "length": {
+                "value": 10,
+                "unit": "cm"
+              },
+              "label": "length"
+            },
+            {
+              "from": "D",
+              "to": "A",
+              "length": {
+                "value": 6,
+                "unit": "cm"
+              },
+              "label": "width"
+            }
+          ]
+        },
+        "labels": {
+          "length": {
+            "en": "length",
+            "hi": "लंबाई",
+            "mr": "लांबी"
+          },
+          "width": {
+            "en": "width",
+            "hi": "चौड़ाई",
+            "mr": "रुंदी"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Adds the length and width instead of doubling the sum",
+        "Adds the length and width and then multiplies incorrectly",
+        null,
+        "Calculates the area instead of the perimeter"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the perimeter using the formula 2 × (length + width), and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 55,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 56,
+          "pageStart": 106,
+          "pageEnd": 109,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 57,
+          "pageStart": 109,
+          "pageEnd": 111,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 58,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:25:34.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The perimeter of a square is 40 cm. What is the length of one side?",
+      "choices": [
+        "10 cm",
+        "20 cm",
+        "40 cm",
+        "80 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of a square is 4 × side. So, 4 × side = 40 cm. Therefore, side = 40 ÷ 4 = 10 cm. '20 cm' is double the side, not the actual length. '40 cm' is the perimeter. '80 cm' is four times the perimeter, which is incorrect.",
+      "checkExpr": "40/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग का परिमाप 40 सेमी है। एक भुजा की लंबाई क्या है?",
+          "choices": [
+            "10 सेमी",
+            "20 सेमी",
+            "40 सेमी",
+            "80 सेमी"
+          ],
+          "solution": "एक वर्ग का परिमाप 4 × भुजा होता है। इसलिए, 4 × भुजा = 40 सेमी। अतः, भुजा = 40 ÷ 4 = 10 सेमी। '20 सेमी' भुजा का दोगुना है, वास्तविक लंबाई नहीं। '40 सेमी' परिमाप है। '80 सेमी' परिमाप का चार गुना है, जो गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरसाचा परिमाण 40 सेंमी आहे. एका बाजूची लांबी किती आहे?",
+          "choices": [
+            "10 सेंमी",
+            "20 सेंमी",
+            "40 सेंमी",
+            "80 सेंमी"
+          ],
+          "solution": "चौरसाचा परिमाण 4 × बाजू असतो. म्हणून, 4 × बाजू = 40 सेंमी. तर, बाजू = 40 ÷ 4 = 10 सेंमी. '20 सेंमी' ही बाजूच्या दुप्पट आहे, परंतु खरी लांबी नाही. '40 सेंमी' हे परिमाण आहे. '80 सेंमी' हे परिमाणाच्या चार पट आहे, जे चूक आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Multiplies the perimeter by 2 instead of dividing",
+        "Confuses perimeter with side length",
+        "Multiplies the perimeter by 2 instead of dividing"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically leads to the correct answer. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 55,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 56,
+          "pageStart": 106,
+          "pageEnd": 109,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 57,
+          "pageStart": 109,
+          "pageEnd": 111,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 58,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:25:34.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A square and a rectangle have the same perimeter. The rectangle has a length of 12 cm and a width of 8 cm. What is the side of the square?",
+      "choices": [
+        "10 cm",
+        "20 cm",
+        "40 cm",
+        "80 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of the rectangle is 2 × (12 + 8) = 2 × 20 = 40 cm. Since the square has the same perimeter, its side is 40 ÷ 4 = 10 cm. '20 cm' is the sum of the rectangle's length and width. '40 cm' is the perimeter. '80 cm' is double the perimeter, which is incorrect.",
+      "checkExpr": "(2*(12+8))/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग और एक आयत की परिमाप समान है। आयत की लंबाई 12 सेमी और चौड़ाई 8 सेमी है। वर्ग की भुजा क्या है?",
+          "choices": [
+            "10 सेमी",
+            "20 सेमी",
+            "40 सेमी",
+            "80 सेमी"
+          ],
+          "solution": "आयत की परिमाप 2 × (12 + 8) = 2 × 20 = 40 सेमी है। चूंकि वर्ग की परिमाप समान है, इसकी भुजा 40 ÷ 4 = 10 सेमी है। '20 सेमी' आयत की लंबाई और चौड़ाई का योग है। '40 सेमी' परिमाप है। '80 सेमी' परिमाप का दोगुना है, जो गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक चौरस आणि एक आयत यांचा समान परिमाण आहे. आयताची लांबी 12 सेमी आणि रुंदी 8 सेमी आहे. चौरसाची बाजू किती आहे?",
+          "choices": [
+            "10 सेमी",
+            "20 सेमी",
+            "40 सेमी",
+            "80 सेमी"
+          ],
+          "solution": "आयताचे परिमाण 2 × (12 + 8) = 2 × 20 = 40 सेमी आहे. चौरसाचे परिमाण समान असल्यामुळे त्याची बाजू 40 ÷ 4 = 10 सेमी आहे. '20 सेमी' हे आयताच्या लांबी आणि रुंदीचे बेरजा आहे. '40 सेमी' हे परिमाण आहे. '80 सेमी' हे परिमाणाचे दुप्पट आहे, जे चूक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terms for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the length and width instead of doubling the sum",
+        "Confuses perimeter with side length",
+        "Multiplies the perimeter by 2 instead of dividing"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the perimeter of the rectangle and divides by 4 to find the square's side. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 55,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 56,
+          "pageStart": 106,
+          "pageEnd": 109,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 57,
+          "pageStart": 109,
+          "pageEnd": 111,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 58,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "11. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:25:34.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

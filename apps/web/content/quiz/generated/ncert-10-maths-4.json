@@ -405,6 +405,580 @@
       "generatedAt": "2026-10-22T17:18:59.248Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the nature of the roots of the quadratic equation x^2 + 7x - 60 = 0?",
+      "choices": [
+        "No real roots",
+        "Two equal real roots",
+        "Two distinct real roots",
+        "More than two real roots"
+      ],
+      "answerIndex": 2,
+      "solution": "The discriminant of a quadratic equation ax^2 + bx + c = 0 is b^2 - 4ac. For the equation x^2 + 7x - 60 = 0, the discriminant is 7^2 - 4(1)(-60) = 49 + 240 = 289, which is greater than 0. This means the equation has two distinct real roots. The option 'No real roots' is incorrect because the discriminant is positive. The option 'Two equal real roots' is incorrect because the discriminant is not zero. The option 'More than two real roots' is incorrect because a quadratic equation can have at most two roots.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्विघात समीकरण x^2 + 7x - 60 = 0 के मूलों की प्रकृति क्या है?",
+          "choices": [
+            "कोई वास्तविक मूल नहीं",
+            "दो समान वास्तविक मूल",
+            "दो भिन्न वास्तविक मूल",
+            "दो से अधिक वास्तविक मूल"
+          ],
+          "solution": "द्विघात समीकरण ax^2 + bx + c = 0 का विवेचक b^2 - 4ac होता है। समीकरण x^2 + 7x - 60 = 0 के लिए विवेचक 7^2 - 4(1)(-60) = 49 + 240 = 289 है, जो शून्य से अधिक है। इसका अर्थ है कि समीकरण के दो भिन्न वास्तविक मूल हैं। विकल्प 'कोई वास्तविक मूल नहीं' गलत है क्योंकि विवेचक धनात्मक है। विकल्प 'दो समान वास्तविक मूल' गलत है क्योंकि विवेचक शून्य नहीं है। विकल्प 'दो से अधिक वास्तविक मूल' गलत है क्योंकि एक द्विघात समीकरण के अधिकतम दो मूल हो सकते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are standard in Hindi textbooks, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील द्विघात समीकरणाच्या मूळांची प्रकृती काय आहे? x^2 + 7x - 60 = 0?",
+          "choices": [
+            "खरे मूळ नाहीत",
+            "दोन समान खरे मूळ",
+            "दोन विविध खरे मूळ",
+            "दोनपेक्षा जास्त खरे मूळ"
+          ],
+          "solution": "द्विघात समीकरणाचा विचलन ax^2 + bx + c = 0 असतो. x^2 + 7x - 60 = 0 साठी, विचलन 7^2 - 4(1)(-60) = 49 + 240 = 289 आहे, जे 0 पेक्षा जास्त आहे. हे समीकरणाला दोन विविध खरे मूळ असल्याचे दर्शवते. विकल्प 'खरे मूळ नाहीत' अयोग्य आहे कारण विचलन धनात्मक आहे. विकल्प 'दोन समान खरे मूळ' अयोग्य आहे कारण विचलन शून्य नाही. विकल्प 'दोनपेक्षा जास्त खरे मूळ' अयोग्य आहे कारण द्विघात समीकरणाला अधिकतम दोन मूळ असू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a positive discriminant with no real roots",
+        "Confuses a zero discriminant with equal roots",
+        null,
+        "Believes a quadratic equation can have more than two roots"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the discriminant and uses it to determine the nature of the roots. All reasoning aligns with standard mathematical principles.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations",
+            "OTE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:32:58.812Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the discriminant of a quadratic equation is zero, what can be said about its roots?",
+      "choices": [
+        "It has no real roots",
+        "It has two equal real roots",
+        "It has two distinct real roots",
+        "It has more than two real roots"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It has two equal real roots' because when the discriminant (b² - 4ac) is zero, the quadratic equation has two equal real roots. The other options are incorrect because if the discriminant is zero, the equation does not have no real roots, distinct real roots, or more than two real roots.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि द्विघात समीकरण का विवेचक शून्य है, तो इसके मूलों के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "इसके कोई वास्तविक मूल नहीं हैं",
+            "इसके दो समान वास्तविक मूल हैं",
+            "इसके दो अलग-अलग वास्तविक मूल हैं",
+            "इसके दो से अधिक वास्तविक मूल हैं"
+          ],
+          "solution": "सही उत्तर 'इसके दो समान वास्तविक मूल हैं' है क्योंकि जब विवेचक (b² - 4ac) शून्य होता है, तो द्विघात समीकरण के दो समान वास्तविक मूल होते हैं। अन्य विकल्प गलत हैं क्योंकि जब विवेचक शून्य होता है, तो समीकरण के कोई वास्तविक मूल नहीं होते, अलग-अलग वास्तविक मूल नहीं होते या दो से अधिक वास्तविक मूल नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका द्विघात समीकरणाचा विवेचक शून्य असेल, तर त्याच्या मूळांबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "त्याला वास्तविक मूळ नाहीत",
+            "त्याला दोन समान वास्तविक मूळ आहेत",
+            "त्याला दोन वेगळी वास्तविक मूळ आहेत",
+            "त्याला दोनपेक्षा जास्त वास्तविक मूळ आहेत"
+          ],
+          "solution": "बरोबर उत्तर 'त्याला दोन समान वास्तविक मूळ आहेत' आहे कारण जेव्हा विवेचक (b² - 4ac) शून्य असतो तेव्हा द्विघात समीकरणाला दोन समान वास्तविक मूळ असतात. इतर विकल्प चुकीचे आहेत कारण जेव्हा विवेचक शून्य असतो तेव्हा समीकरणाला वास्तविक मूळ नसतात, वेगळी वास्तविक मूळ नसतात किंवा दोनपेक्षा जास्त वास्तविक मूळ नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misunderstands the condition for no real roots",
+        null,
+        "confuses the case for distinct real roots",
+        "confuses the case for more than two real roots"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'It has two equal real roots' when the discriminant is zero. The distractors reflect common misconceptions about the discriminant's role in determining the nature of the roots.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:32:58.812Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A quadratic equation has roots that are real and equal. Which of the following must be true about its discriminant?",
+      "choices": [
+        "It is less than 0",
+        "It is equal to 0",
+        "It is greater than 0",
+        "It is not defined"
+      ],
+      "answerIndex": 1,
+      "solution": "For a quadratic equation, if the discriminant is equal to 0, the equation has two equal real roots. The option 'It is less than 0' is incorrect because a negative discriminant implies no real roots. The option 'It is greater than 0' is incorrect because a positive discriminant implies two distinct real roots. The option 'It is not defined' is incorrect because the discriminant is always defined for a quadratic equation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक द्विघात समीकरण के मूल वास्तविक एवं समान हैं। इसके विवेचक के बारे में निम्नलिखित में से कौन-सा आवश्यक रूप से सत्य होगा?",
+          "choices": [
+            "इसका मान 0 से कम है",
+            "इसका मान 0 के बराबर है",
+            "इसका मान 0 से अधिक है",
+            "इसका मान परिभाषित नहीं है"
+          ],
+          "solution": "एक द्विघात समीकरण के लिए, यदि विवेचक 0 के बराबर होता है, तो समीकरण के दो समान वास्तविक मूल होते हैं। विकल्प 'इसका मान 0 से कम है' गलत है क्योंकि ऋणात्मक विवेचक के अर्थ में कोई वास्तविक मूल नहीं होते। विकल्प 'इसका मान 0 से अधिक है' गलत है क्योंकि धनात्मक विवेचक के अर्थ में दो अलग-अलग वास्तविक मूल होते हैं। विकल्प 'इसका मान परिभाषित नहीं है' गलत है क्योंकि द्विघात समीकरण के लिए विवेचक हमेशा परिभाषित होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वर्गीय समीकरणाचे मूल्य वास्तविक आणि समान आहेत. त्याच्या विवेचकाबद्दल खालीलपैकी कोणते खात्रीने खरे असेल?",
+          "choices": [
+            "ते 0 पेक्षा लहान आहे",
+            "ते 0 बरोबर आहे",
+            "ते 0 पेक्षा मोठे आहे",
+            "ते अनिश्चित आहे"
+          ],
+          "solution": "वर्गीय समीकरणासाठी, जर विवेचक 0 बरोबर असेल तर समीकरणाला दोन समान वास्तविक मूल्य असतात. ऑप्शन 'ते 0 पेक्षा लहान आहे' चूक आहे कारण ऋण विवेचकाचा अर्थ वास्तविक मूल्य नसल्याचा असतो. ऑप्शन 'ते 0 पेक्षा मोठे आहे' चूक आहे कारण धन विवेचकाचा अर्थ दोन वेगवेगळे वास्तविक मूल्य असल्याचा असतो. ऑप्शन 'ते अनिश्चित आहे' चूक आहे कारण वर्गीय समीकरणासाठी विवेचक हमेशा निश्चित असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for quadratic equations and discriminants.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses negative discriminant with equal roots",
+        null,
+        "Confuses positive discriminant with equal roots",
+        "Misunderstands the definition of discriminant"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution correctly identifies that a discriminant of 0 corresponds to equal real roots. The reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations",
+            "OTE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:32:58.812Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The quadratic equation 3x^2 - 4x + 1 = 0 has two real roots. What is the sum of these roots?",
+      "choices": [
+        "4/3",
+        "3/4",
+        "-4/3",
+        "-3/4"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the roots of a quadratic equation ax^2 + bx + c = 0 is given by -b/a. For the equation 3x^2 - 4x + 1 = 0, the sum of the roots is -(-4)/3 = 4/3. The option '3/4' is incorrect because it reverses the numerator and denominator. The option '-4/3' is incorrect because it misapplies the sign. The option '-3/4' is incorrect because it misapplies both the sign and the fraction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्विघात समीकरण 3x^2 - 4x + 1 = 0 के दो वास्तविक मूल हैं। इन मूलों का योग क्या है?",
+          "choices": [
+            "4/3",
+            "3/4",
+            "-4/3",
+            "-3/4"
+          ],
+          "solution": "द्विघात समीकरण ax^2 + bx + c = 0 के मूलों का योग -b/a द्वारा दिया जाता है। समीकरण 3x^2 - 4x + 1 = 0 के लिए, मूलों का योग -(-4)/3 = 4/3 है। विकल्प '3/4' गलत है क्योंकि यह अंश और हर को उलट देता है। विकल्प '-4/3' गलत है क्योंकि यह चिह्न का गलत उपयोग करता है। विकल्प '-3/4' गलत है क्योंकि यह चिह्न और भिन्न दोनों का गलत उपयोग करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिपदी समीकरण 3x^2 - 4x + 1 = 0 च्या दोन वास्तविक मूलांची बेरीज किती आहे?",
+          "choices": [
+            "4/3",
+            "3/4",
+            "-4/3",
+            "-3/4"
+          ],
+          "solution": "त्रिपदी समीकरण ax^2 + bx + c = 0 च्या मूलांची बेरीज -b/a असते. समीकरण 3x^2 - 4x + 1 = 0 साठी, मूलांची बेरीज -(-4)/3 = 4/3 आहे. पर्याय '3/4' असा चुकीचा आहे कारण तो अंश आणि हर चुकून फिरवतो. पर्याय '-4/3' असा चुकीचा आहे कारण तो चिन्ह चुकून लावतो. पर्याय '-3/4' असा चुकीचा आहे कारण तो चिन्ह आणि अंश-हर दोन्ही चुकून लावतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for quadratic equations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Reverses the numerator and denominator",
+        "Applies the negative sign incorrectly",
+        "Applies both the negative sign and the fraction incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the formula for the sum of the roots of a quadratic equation, -b/a, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations",
+            "OTE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:32:58.812Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "The roots of the quadratic equation 3x² – 4√3x + 4 = 0 are:",
+      "choices": [
+        "Not real",
+        "Real and equal",
+        "Rational and distinct",
+        "Irrational and distinct"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is 'Real and equal' because the discriminant (b² – 4ac) is zero. For this equation, the discriminant is (–4√3)² – 4(3)(4) = 48 – 48 = 0. This indicates that the equation has equal real roots. The other options are incorrect because the discriminant is not positive or negative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्विघात समीकरण 3x² – 4√3x + 4 = 0 के मूल हैं:",
+          "choices": [
+            "वास्तविक नहीं",
+            "वास्तविक और समान",
+            "परिमेय और अलग-अलग",
+            "अपरिमेय और अलग-अलग"
+          ],
+          "solution": "सही विकल्प 'वास्तविक और समान' है क्योंकि विवेचक (b² – 4ac) शून्य है। इस समीकरण के लिए, विवेचक (–4√3)² – 4(3)(4) = 48 – 48 = 0 है। इससे स्पष्ट होता है कि समीकरण के समान वास्तविक मूल हैं। अन्य विकल्प गलत हैं क्योंकि विवेचक धनात्मक या ऋणात्मक नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, but the key is incorrect. The correct answer should be (1) 'Not real' (वास्तविक नहीं), not (2). The solution also incorrectly states that the discriminant is zero, which would make the roots real and equal, but the discriminant calculation is correct (48 - 48 = 0). This is a contradiction in the solution.",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "त्रिपदी समीकरण 3x² – 4√3x + 4 = 0 चे मूळ आहेत:",
+          "choices": [
+            "अवास्तव",
+            "वास्तव आणि समान",
+            "परिमेय आणि भिन्न",
+            "अपरिमेय आणि भिन्न"
+          ],
+          "solution": "सही विकल्प 'वास्तव आणि समान' आहे कारण विवेचक (b² – 4ac) शून्य आहे. या समीकरणासाठी, विवेचक (–4√3)² – 4(3)(4) = 48 – 48 = 0 आहे. हे समीकरणाला समान वास्तव मूळ असल्याचे सूचित करते. इतर विकल्प अचूक नाहीत कारण विवेचक धनात्मक किंवा ऋण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the discriminant value",
+        null,
+        "Confuses equal roots with distinct roots",
+        "Incorrectly identifies the nature of roots"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The discriminant is indeed zero, which confirms that the roots are real and equal. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:32:58.812Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "The quadratic equation x^2 - 5x + 6 = 0 has roots that are real and distinct. What is the product of the roots?",
+      "choices": [
+        "-6",
+        "-5",
+        "5",
+        "6"
+      ],
+      "answerIndex": 3,
+      "solution": "The product of the roots of a quadratic equation ax^2 + bx + c = 0 is given by c/a. For the equation x^2 - 5x + 6 = 0, the product of the roots is 6/1 = 6. The option '-6' is incorrect because it misapplies the sign. The option '-5' is incorrect because it is the negative of the coefficient of x. The option '5' is incorrect because it is the coefficient of x.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्विघात समीकरण x^2 - 5x + 6 = 0 के मूल वास्तविक एवं अलग-अलग हैं। मूलों का गुणनफल क्या है?",
+          "choices": [
+            "-6",
+            "-5",
+            "5",
+            "6"
+          ],
+          "solution": "द्विघात समीकरण ax^2 + bx + c = 0 के मूलों का गुणनफल c/a द्वारा दिया जाता है। समीकरण x^2 - 5x + 6 = 0 के लिए मूलों का गुणनफल 6/1 = 6 है। विकल्प '-6' गलत है क्योंकि इसमें चिह्न का गलत उपयोग किया गया है। विकल्प '-5' गलत है क्योंकि यह x के गुणांक के ऋणात्मक है। विकल्प '5' गलत है क्योंकि यह x के गुणांक है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्विघात समीकरण x^2 - 5x + 6 = 0 चे मूल वास्तविक आणि भिन्न आहेत. मूलांचा गुणाकार किती आहे?",
+          "choices": [
+            "-6",
+            "-5",
+            "5",
+            "6"
+          ],
+          "solution": "द्विघात समीकरण ax^2 + bx + c = 0 च्या मूलांचा गुणाकार c/a द्वारे दिला जातो. x^2 - 5x + 6 = 0 समीकरणासाठी, मूलांचा गुणाकार 6/1 = 6 आहे. '-6' विकल्प अश्या प्रकारे चुकीचा आहे कारण तो चिन्हाचा चुकीचा वापर करतो. '-5' विकल्प अश्या प्रकारे चुकीचा आहे कारण तो x च्या गुणकाच्या ऋणात्मक आहे. '5' विकल्प अश्या प्रकारे चुकीचा आहे कारण तो x च्या गुणकाच्या आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for quadratic equations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misapplies the sign of the product",
+        "Confuses the coefficient of x with the product of the roots",
+        "Confuses the coefficient of x with the product of the roots",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the formula for the product of roots (c/a) and identifies the correct answer as 6. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh104.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Quadratic Equations",
+            "OTE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:32:58.812Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

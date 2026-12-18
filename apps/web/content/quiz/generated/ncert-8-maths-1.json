@@ -4205,6 +4205,438 @@
       "generatedAt": "2026-10-19T06:29:09.844Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a perfect square?",
+      "choices": [
+        "49",
+        "30",
+        "22",
+        "18"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 49 because 49 = 7 × 7. The other options are not perfect squares as they cannot be expressed as the product of an integer with itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक पूर्ण वर्ग है?",
+          "choices": [
+            "49",
+            "30",
+            "22",
+            "18"
+          ],
+          "solution": "सही उत्तर 49 है क्योंकि 49 = 7 × 7। अन्य विकल्प पूर्ण वर्ग नहीं हैं क्योंकि उन्हें एक पूर्णांक के स्वयं के गुणनफल के रूप में व्यक्त नहीं किया जा सकता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक पूर्ण वर्ग आहे?",
+          "choices": [
+            "49",
+            "30",
+            "22",
+            "18"
+          ],
+          "solution": "बरोबर उत्तर 49 आहे कारण 49 = 7 × 7. उरलेल विकल्प पूर्ण वर्ग नाहीत कारण ते एका पूर्णांकाच्या वर्गाच्या रूपात व्यक्त करता येत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses square numbers with multiples of 5",
+        "does not recognize perfect squares",
+        "does not recognize perfect squares"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. 49 is a perfect square (7 × 7), while the others are not.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.1 Square Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.1 Square Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.2 Cubic Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.2 Cubic Numbers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:11:23.216Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the cube of 12?",
+      "choices": [
+        "144",
+        "1728",
+        "120",
+        "121"
+      ],
+      "answerIndex": 1,
+      "solution": "The cube of 12 is 12 × 12 × 12 = 1728. The other options are incorrect because they are not the result of multiplying 12 by itself three times.",
+      "checkExpr": "12*12*12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "12 का घन क्या है?",
+          "choices": [
+            "144",
+            "1728",
+            "120",
+            "121"
+          ],
+          "solution": "12 का घन 12 × 12 × 12 = 1728 है। अन्य विकल्प गलत हैं क्योंकि वे 12 को तीन बार गुणा करने के परिणाम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "All elements match the original English version in meaning, structure, and terminology. The Hindi translation uses standard mathematical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "12 चा घन किती आहे?",
+          "choices": [
+            "144",
+            "1728",
+            "120",
+            "121"
+          ],
+          "solution": "12 चा घन 12 × 12 × 12 = 1728 आहे. इतर विकल्प चूक आहेत कारण ते 12 च्या तीन वेळा गुणाकाराचा परिणाम नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses square with cube",
+        null,
+        "adds 12 three times",
+        "confuses 12 with 11"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1728, and the author's reasoning aligns with standard mathematical understanding. The distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.1 Square Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.1 Square Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.2 Cubic Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.2 Cubic Numbers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:11:23.216Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the largest possible side length of a square handkerchief that can be cut from a square piece of cloth with an area of 125 cm²?",
+      "choices": [
+        "11 cm",
+        "12 cm",
+        "13 cm",
+        "14 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 11 cm because 11² = 121 and 12² = 144. Since 125 is between these two, the largest integer side length is 11 cm. The other options are incorrect because they either exceed the area or do not match the constraints of the problem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "125 वर्ग सेमी क्षेत्रफल वाले एक वर्गाकार कपड़े से काटे जा सकने वाले एक वर्गाकार हैंडकैच की सबसे बड़ी संभव भुजा की लंबाई क्या है?",
+          "choices": [
+            "11 सेमी",
+            "12 सेमी",
+            "13 सेमी",
+            "14 सेमी"
+          ],
+          "solution": "सही उत्तर 11 सेमी है क्योंकि 11² = 121 और 12² = 144 है। चूंकि 125 इन दोनों के बीच है, तो सबसे बड़ी पूर्ण संख्या भुजा की लंबाई 11 सेमी है। अन्य विकल्प गलत हैं क्योंकि वे क्षेत्रफल को पार कर जाते हैं या समस्या के अवधारणाओं के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "125 चौरस सेंटीमीटर क्षेत्रफळ असलेल्या चौरस कपड्यापासून काढलेल्या चौरस हाताच्या तौलियाच्या सर्वात मोठ्या बाजूची लांबी किती असू शकते?",
+          "choices": [
+            "11 सेंटीमीटर",
+            "12 सेंटीमीटर",
+            "13 सेंटीमीटर",
+            "14 सेंटीमीटर"
+          ],
+          "solution": "बरोबर उत्तर 11 सेंटीमीटर आहे कारण 11² = 121 आणि 12² = 144. 125 हे या दोन मध्ये असल्याने, सर्वात मोठी पूर्णांक बाजूची लांबी 11 सेंटीमीटर आहे. इतर विकल्प चूक आहेत कारण ते क्षेत्रफळ ओलांडतात किंवा समस्येच्या अटींशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "chooses the next higher square",
+        "chooses the next higher square",
+        "chooses the next higher square"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The largest integer side length of a square that can be cut from a 125 cm² cloth is 11 cm, as 11² = 121 < 125 and 12² = 144 > 125. The distractors are all higher than 11, which is a common misconception where students choose the next higher square without considering the area constraint.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.1 Square Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.1 Square Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.2 Cubic Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.2 Cubic Numbers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:11:23.216Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following numbers is a taxicab number?",
+      "choices": [
+        "1729",
+        "125",
+        "64",
+        "216"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 1729 because it is the smallest number that can be expressed as the sum of two cubes in two different ways. The other options are perfect cubes but do not have the property of being expressible as the sum of two cubes in more than one way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या टैक्सीकैब संख्या है?",
+          "choices": [
+            "1729",
+            "125",
+            "64",
+            "216"
+          ],
+          "solution": "सही उत्तर 1729 है क्योंकि यह वह छोटी से छोटी संख्या है जिसे दो घनों के योग के रूप में दो अलग-अलग तरीकों से व्यक्त किया जा सकता है। अन्य विकल्प पूर्ण घन हैं लेकिन इनके पास दो से अधिक तरीकों से दो घनों के योग के रूप में व्यक्त करने का गुण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या टॅक्सीकॅब संख्या आहे?",
+          "choices": [
+            "1729",
+            "125",
+            "64",
+            "216"
+          ],
+          "solution": "बरोबर उत्तर 1729 आहे कारण ही एक छोटीतर अशी संख्या आहे जी दोन वेगवेगळ्या पद्धतीने दोन घनांच्या बेरजेच्या रूपात व्यक्त केली जाऊ शकते. इतर विकल्प पूर्ण घन आहेत पण त्यांना एकापेक्षा जास्त पद्धतीने दोन घनांच्या बेरजेच्या रूपात व्यक्त करता येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "is a perfect cube",
+        "is a perfect cube",
+        "is a perfect cube"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. 1729 is the smallest taxicab number, expressible as the sum of two cubes in two different ways. The other options are perfect cubes but not taxicab numbers.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.1 Square Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.1 Square Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.2 Cubic Numbers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp101.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: A Square and a Cube",
+            "1.2 Cubic Numbers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:11:23.216Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

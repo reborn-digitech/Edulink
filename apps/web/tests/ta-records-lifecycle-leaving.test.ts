@@ -28,6 +28,7 @@ import { recordDeparture, runDueDepartures, scheduleDeparture, undoDeparture } f
 import { recordOrScheduleLeaving } from "@/lib/leaving";
 import { settleOnLeaving, leavingSettlementFor } from "@/lib/leaving-settlement";
 import { addDaysToKey, todayKey } from "@/lib/dates";
+import { DEMAND_ORDER } from "@/lib/fees";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -75,7 +76,7 @@ async function instalments(pupil: string, partPaidLater = false): Promise<void> 
 }
 
 const statuses = async (pupil: string) =>
-  (await db.feeDemand.findMany({ where: { studentMembershipId: ids[`${pupil}M`] }, orderBy: { dueDate: "asc" }, select: { label: true, status: true } })).map((d) => `${d.label}:${d.status}`);
+  (await db.feeDemand.findMany({ where: { studentMembershipId: ids[`${pupil}M`] }, orderBy: DEMAND_ORDER, select: { label: true, status: true } })).map((d) => `${d.label}:${d.status}`);
 
 beforeAll(async () => {
   ids.school = (await db.school.create({ data: { name: `ZZ TA-RL Leaving ${STAMP}`, slug: `zz-ta-rl-leaving-${STAMP}`, code: `ZZRLL${STAMP}`, contactEmail: MAIL("office"), timezone: TZ, isTestFixture: true }, select: { id: true } })).id;

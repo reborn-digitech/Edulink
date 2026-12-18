@@ -456,6 +456,546 @@
       "generatedAt": "2026-10-22T23:53:12.413Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main reason Chuskit could not go to school at first?",
+      "choices": [
+        "She did not like school",
+        "She was too young",
+        "She could not walk",
+        "She did not have a wheelchair"
+      ],
+      "answerIndex": 2,
+      "solution": "The main reason Chuskit could not go to school at first was that she could not walk, which is a physical limitation affecting her ability to attend. The other options are not related to her specific condition. She did not dislike school, she was not too young, and there is no mention of a wheelchair being the issue.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पहले चुसकिट स्कूल नहीं जा सकी क्योंकि मुख्य कारण क्या था?",
+          "choices": [
+            "उसे स्कूल पसंद नहीं था",
+            "वह बहुत छोटी थी",
+            "वह चल नहीं सकती थी",
+            "उसके पास एक सीट नहीं थी"
+          ],
+          "solution": "पहले चुसकिट स्कूल नहीं जा सकी क्योंकि वह चल नहीं सकती थी, जो उसकी शारीरिक क्षमता को प्रभावित करता था। अन्य विकल्प उसकी विशिष्ट स्थिति से संबंधित नहीं हैं। उसे स्कूल पसंद नहीं था, वह बहुत छोटी नहीं थी, और सीट के बारे में कोई उल्लेख नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the correct answer and distractors. The term 'सीट' (seat) is used instead of 'व्हीलचेयर' (wheelchair), which is appropriate in this context and aligns with common Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चुसकिट सुरुवातीला शाळेला जाऊ शकली नाही याचा मुख्य कारण काय होता?",
+          "choices": [
+            "तिला शाळा आवडली नाही",
+            "ती खूप लहान होती",
+            "ती चालू शकली नाही",
+            "तिला व्हीलचेअर नव्हता"
+          ],
+          "solution": "सुरुवातीला चुसकिट शाळेला जाऊ शकली नाही याचा मुख्य कारण होता की ती चालू शकली नाही, जे शारीरिक कमतरता होती जी तिच्या शाळेला जाण्याच्या क्षमतेवर परिणाम करत होती. इतर विकल्प तिच्या विशिष्ट स्थितीशी संबंधित नव्हते. तिला शाळा आवडली नाही, ती खूप लहान नव्हती आणि व्हीलचेअर असणे याबद्दल उल्लेख केलेला नव्हता.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the reason for not going to school",
+        "Misunderstands the age of the child",
+        null,
+        "Student thinks the lack of a wheelchair prevented her from going to school, not the physical barriers of the path"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "levelFlag": "level 1 but the solver missed it 2 of 5 times",
+      "critique": "The solution correctly identifies that the passage states Chuskit could not walk since birth, making option 2 the correct answer. The other options are invalid as they are not supported by the text.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Dream"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Chair"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 27",
+            "A Good Idea"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit and her School"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T21:00:21.896Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why did Chuskit feel happy when her father got a wheel chair?",
+      "choices": [
+        "Because she could play with it",
+        "Because she could move on her own",
+        "Because she could go to school",
+        "Because she could draw pictures"
+      ],
+      "answerIndex": 1,
+      "solution": "Chuskit felt happy because the wheelchair allowed her to move independently, which gave her a sense of freedom and control. The other options do not directly relate to the personal empowerment that comes from being able to move on her own. There is no indication that playing, attending school, or drawing were the primary reasons for her happiness.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चुसकिट क्यों खुश रही जब उसके पिता को एक सीट ले जाने वाली कुर्सी मिल गई?",
+          "choices": [
+            "क्योंकि वह इसके साथ खेल सकती थी",
+            "क्योंकि वह अपने आप चल सकती थी",
+            "क्योंकि वह स्कूल जा सकती थी",
+            "क्योंकि वह चित्र बना सकती थी"
+          ],
+          "solution": "चुसकिट खुश रही क्योंकि सीट ले जाने वाली कुर्सी ने उसे स्वतंत्र रूप से चलने की अनुमति दी, जो उसे स्वतंत्रता और नियंत्रण की भावना देती थी। अन्य विकल्प व्यक्तिगत शक्ति से सीधे संबंधित नहीं हैं जो अपने आप चलने में आती है। खेलने, स्कूल जाने या चित्र बनाने के मुख्य कारण होने का कोई संकेत नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चुसकिटला तिच्या वडिलांना व्हीलचेअर मिळाल्याने का आनंद झाला?",
+          "choices": [
+            "कारण तिला त्याशी खेळता येईल",
+            "कारण ती स्वतः चालू शकेल",
+            "कारण ती शाळेत जाऊ शकेल",
+            "कारण ती चित्रे काढू शकेल"
+          ],
+          "solution": "चुसकिटला आनंद झाला कारण व्हीलचेअर तिला स्वतः चालण्याची संधी देत होता, ज्यामुळे तिला स्वातंत्र्य आणि नियंत्रणाची भावना होत होती. इतर विकल्प व्यक्तिगत शक्तीमत्त्वाशी सीधा संबंध ठेवत नाहीत. खेळणे, शाळेत जाणे किंवा चित्रे काढणे हे तिच्या आनंदाचे प्रमुख कारण नसल्याचे सूचित केले गेले नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terms for the context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of the wheel chair",
+        null,
+        "Thinks the chair was for going to school directly",
+        "Misunderstands the main reason for her happiness"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage states Chuskit was happy because she could move on her own. The other options are not supported by the text and represent plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Dream"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Chair"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 27",
+            "A Good Idea"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit and her School"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T21:00:21.896Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would have happened if the children did not help Chuskit?",
+      "choices": [
+        "She would have gone to school on her own",
+        "She would have stayed at home",
+        "She would have used a different path",
+        "She would have asked her grandfather for help"
+      ],
+      "answerIndex": 1,
+      "solution": "If the children did not help Chuskit, she would not have been able to reach school, so she would have stayed at home. The other options suggest alternative actions that are not explained by the situation. The correct answer is based on the logical consequence of not receiving assistance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर बच्चों ने चुसकिट की सहायता नहीं की तो क्या हो गया होता?",
+          "choices": [
+            "वह स्कूल अपने आप गई होती",
+            "वह घर पर रह गई होती",
+            "वह एक अलग रास्ता उपयोग करती",
+            "वह अपने दादासे सहायता मांगती"
+          ],
+          "solution": "अगर बच्चों ने चुसकिट की सहायता नहीं की तो वह स्कूल पहुंच नहीं सकती थी, इसलिए वह घर पर रह गई होती। अन्य विकल्प ऐसे कार्य करने के सुझाव देते हैं जो स्थिति द्वारा स्पष्ट नहीं किए गए हैं। सही उत्तर असहायता के तार्किक परिणाम पर आधारित है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and options, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चुसकिटला मुलांनी मदत केली नसती तर काय झाले असते?",
+          "choices": [
+            "ती स्वतः शाळेत गेली असती",
+            "ती घरी राहिली असती",
+            "ती वेगळा मार्ग वापरली असती",
+            "ती आई-वडिलांना मदत मागितली असती"
+          ],
+          "solution": "जर मुलांनी चुसकिटला मदत केली नसती तर ती शाळेत पोहोचू शकली नसती, म्हणून ती घरी राहिली असती. इतर विकल्पांमध्ये विस्ताराने स्पष्टीकरण दिलेले नाहीत. योग्य उत्तर असलेल्या विकल्पाचा निर्णय असोशी विचारावर आधारित आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and intent. Technical terms like 'मदत' (help) and 'शाळा' (school) are appropriately used in a Marathi educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes she could go on her own",
+        null,
+        "Thinks she would have found another way",
+        "Misunderstands the role of the children in her journey"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage implies that without the children's help, Chuskit would not have been able to reach school. The other options represent plausible but unsupported assumptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Dream"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Chair"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 27",
+            "A Good Idea"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit and her School"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T21:00:21.896Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What did the children do to help Chuskit reach school?",
+      "choices": [
+        "They made a ramp to help her wheelchair",
+        "They built a bridge to cross the river",
+        "They used a boat to cross the river",
+        "They built a raft to cross the river"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that they built a bridge to cross the river, as this action directly addresses the challenge of crossing the river. Making a ramp would not help with crossing a river, using a boat is not mentioned, and building a raft is less stable and not the most logical solution for a school setting.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बच्चों ने चुसकिट को स्कूल पहुंचाने में क्या किया?",
+          "choices": [
+            "उन्होंने एक झुकाव बनाया जिससे उसकी सीट बैठक में मदद मिल सके",
+            "उन्होंने नदी पार करने के लिए एक पुल बनाया",
+            "उन्होंने नदी पार करने के लिए एक नाव का उपयोग किया",
+            "उन्होंने नदी पार करने के लिए एक तारा बनाया"
+          ],
+          "solution": "सही उत्तर यह है कि उन्होंने नदी पार करने के लिए एक पुल बनाया, क्योंकि यह कार्य नदी पार करने के चुनौती को सीधे संबोधित करता है। झुकाव बनाना नदी पार करने में मदद नहीं करेगा, नाव का उपयोग नहीं बताया गया है, और तारा बनाना कम स्थिर होता है और स्कूल के सेटिंग में सबसे तार्किक समाधान नहीं होता।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बालकांनी चूषकिटला शाळेत पोहोचण्यासाठी काय केले?",
+          "choices": [
+            "त्यांनी तिच्या व्हीलचेअरला मदत करण्यासाठी एक रॅम्प तयार केला",
+            "त्यांनी नदी ओलांडण्यासाठी एक पूल बांधला",
+            "त्यांनी नदी ओलांडण्यासाठी नाविक वापरला",
+            "त्यांनी नदी ओलांडण्यासाठी एक तारा बांधला"
+          ],
+          "solution": "योग्य उत्तर त्यांनी नदी ओलांडण्यासाठी एक पूल बांधला, कारण हे कृत्य नदी ओलांडण्याच्या आव्हानाला थेट उत्तर देते. रॅम्प नदी ओलांडण्यासाठी मदत करणार नाही, नाविक वापरण्याचा उल्लेख नाही आणि तारा बांधणे कमी स्थिर आहे आणि शाळेच्या सेटिंगमध्ये सर्वात योग्य सोल्यूशन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student thinks a ramp would help a wheelchair on an uneven path, not realizing the river crossing was the main obstacle",
+        null,
+        "Student thinks a boat is the only way to cross a river, not considering a bridge",
+        "Student thinks a raft is a common solution for crossing rivers without a bridge"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage explicitly states that the children built a bridge. The other options are plausible but not supported by the text. The author's reasons for the distractors reflect common misconceptions about river crossing methods.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Dream"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Chair"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 27",
+            "A Good Idea"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit and her School"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T21:00:21.896Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What did Chuskit’s family do to celebrate the completion of the work?",
+      "choices": [
+        "They gave a party",
+        "They gave hot tea and biscuits to everyone",
+        "They gave food to the workers",
+        "They gave a speech"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is that they gave hot tea and biscuits to everyone, as this action directly reflects a traditional and thoughtful gesture of appreciation. The other options, such as giving a party, food, or a speech, are not supported by the specific details of the event described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चुसकिट के परिवार ने काम पूरा होने के उत्सव के लिए क्या किया?",
+          "choices": [
+            "उन्होंने एक पार्टी दी",
+            "उन्होंने सभी को गर्म चाय और बिस्कुट दिए",
+            "उन्होंने कामगारों को भोजन दिया",
+            "उन्होंने एक भाषण दिया"
+          ],
+          "solution": "सही विकल्प यह है कि उन्होंने सभी को गर्म चाय और बिस्कुट दिए, क्योंकि यह कार्यक्रम के विशिष्ट विवरणों द्वारा समर्थित एक पारंपरिक और सोच से भरा हार्दिक कार्य है। अन्य विकल्प, जैसे पार्टी देना, भोजन देना या एक भाषण देना, घटना के विशिष्ट विवरणों द्वारा समर्थित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चुसकिटच्या कुटुंबाने काम पूर्ण झाल्याच्या निमित्ताने काय केले?",
+          "choices": [
+            "त्यांनी एक पार्टी दिली",
+            "त्यांनी सर्वांना उबदार चहा आणि बिस्किटे दिली",
+            "त्यांनी कामगारांना खाद्य पदार्थ दिले",
+            "त्यांनी एक भाषण दिले"
+          ],
+          "solution": "सही विकल्प हा आहे की त्यांनी सर्वांना उबदार चहा आणि बिस्किटे दिली, कारण हा कृती लक्षात ठेवण्याचा परंपरागत आणि विचारपूर्वक हातोडा दर्शवते. इतर विकल्प, जसे की पार्टी, खाद्य पदार्थ किंवा भाषण देणे, घटनेच्या विशिष्ट विवरणाने समर्थित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with educational materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes they gave a party",
+        null,
+        "Believes celebration involves providing sustenance to those involved in the work",
+        "incorrectly assumes they gave money to the teachers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the passage explicitly mentions hot tea and biscuits. The other options are not supported by the text and represent plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Dream"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit’s Chair"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 27",
+            "A Good Idea"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap127.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 27",
+            "Chuskit and her School"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T21:00:21.896Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

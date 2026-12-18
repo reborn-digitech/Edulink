@@ -1449,6 +1449,576 @@
       "generatedAt": "2026-10-23T06:14:31.100Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name given to the attractive force that holds atoms together in a molecule?",
+      "choices": [
+        "Chemical bond",
+        "Physical bond",
+        "Magnetic force",
+        "Electrostatic force"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is chemical bond, which is the term used to describe the force that holds atoms together in a molecule. Physical bond is not a recognized term in this context. Magnetic force and electrostatic force refer to different types of forces that do not specifically describe the bonding between atoms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अणु में परमाणुओं को एक साथ रखने वाले आकर्षण बल के लिए क्या नाम दिया जाता है?",
+          "choices": [
+            "रासायनिक बंध",
+            "भौतिक बंध",
+            "चुंबकीय बल",
+            "स्थिर वैद्युत बल"
+          ],
+          "solution": "सही उत्तर रासायनिक बंध है, जिसका उपयोग अणु में परमाणुओं को एक साथ रखने वाले बल के रूप में किया जाता है। भौतिक बंध इस संदर्भ में एक मान्य शब्द नहीं है। चुंबकीय बल और स्थिर वैद्युत बल अलग-अलग प्रकार के बल हैं जो परमाणुओं के बीच बंधन को विशिष्ट रूप से वर्णित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अणूमध्ये परमाणूंना एकत्र ठेवणारा आकर्षक बलाचे नाव काय आहे?",
+          "choices": [
+            "रासायनिक बंध",
+            "भौतिक बंध",
+            "चुंबकीय बल",
+            "विद्युतस्थैतिक बल"
+          ],
+          "solution": "योग्य उत्तर रासायनिक बंध आहे, जे अणूमध्ये परमाणूंना एकत्र ठेवणारा बल दर्शविण्यासाठी वापरले जाते. भौतिक बंध हा या संदर्भात ओळखला जाणारा शब्द नाही. चुंबकीय बल आणि विद्युतस्थैतिक बल हे वेगवेगळ्या प्रकारची बले आहेत जी परमाणूंमधील बंधनाचे विशिष्ट वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses chemical bond with physical bond",
+        "Confuses chemical bond with magnetic force",
+        "Confuses chemical bond with electrostatic force"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of a basic definition. The correct answer is clearly 'Chemical bond' as per the author's solution, and the distractors represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:01:38.909Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which theory explains the formation of a covalent bond by the sharing of an electron pair between two atoms?",
+      "choices": [
+        "Valence Bond Theory",
+        "VSEPR Theory",
+        "Lewis Theory",
+        "Hybridization Theory"
+      ],
+      "answerIndex": 0,
+      "solution": "Valence Bond Theory explains the formation of a covalent bond through the sharing of an electron pair between two atoms. VSEPR Theory is concerned with predicting molecular geometry, not bond formation. Lewis Theory focuses on electron dot structures and bonding in terms of electron pairs, but does not specifically address the mechanism of bond formation. Hybridization is a concept within Valence Bond Theory that describes the mixing of atomic orbitals, not a separate theory of bond formation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा सिद्धांत दो परमाणुओं के बीच इलेक्ट्रॉन युग्म के साझा करने द्वारा सहसंयोजक बंध के निर्माण को समझाता है?",
+          "choices": [
+            "संयोजकता बॉन्ड सिद्धांत",
+            "VSEPR सिद्धांत",
+            "लुईस सिद्धांत",
+            "संकरण सिद्धांत"
+          ],
+          "solution": "संयोजकता बॉन्ड सिद्धांत दो परमाणुओं के बीच इलेक्ट्रॉन युग्म के साझा करने द्वारा सहसंयोजक बंध के निर्माण को समझाता है। VSEPR सिद्धांत अणु के ज्यामितीय आकार के अनुमान के साथ संबंधित है, बंध निर्माण के साथ नहीं। लुईस सिद्धांत इलेक्ट्रॉन डॉट संरचनाओं और इलेक्ट्रॉन युग्मों के रूप में बंधन पर केंद्रित है, लेकिन बंध निर्माण के तकनीकी तरीके के बारे में विशिष्ट रूप से नहीं। संकरण संयोजकता बॉन्ड सिद्धांत के भीतर एक अवधारणा है जो परमाणु कक्षकों के मिश्रण का वर्णन करती है, बंध निर्माण के एक अलग सिद्धांत नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोव्हलेंट बॉंड बनविण्याच्या प्रक्रियेचे वर्णन कोणत्या सिद्धांताने केले जाते ज्यामध्ये दोन परमाणूंमध्ये इलेक्ट्रॉन जोडीचे शेअर केले जाते?",
+          "choices": [
+            "व्हॅलेन्स बॉंड सिद्धांत",
+            "VSEPR सिद्धांत",
+            "लिओन्स सिद्धांत",
+            "हायब्रिडायझेशन सिद्धांत"
+          ],
+          "solution": "व्हॅलेन्स बॉंड सिद्धांत दोन परमाणूंमध्ये इलेक्ट्रॉन जोडीचे शेअर करून कोव्हलेंट बॉंड बनविण्याचे वर्णन करतो. VSEPR सिद्धांत अणुच्या आकृतीचे पूर्वानुमान घेण्याशी संबंधित आहे, बॉंड बनविण्याशी नाही. लिओन्स सिद्धांत इलेक्ट्रॉन डॉट संरचना आणि इलेक्ट्रॉन जोडींच्या आधारावर बॉंडिंगच्या बाबतीत केंद्रित आहे, परंतु बॉंड बनविण्याच्या यंत्रणेचे विशिष्ट वर्णन करत नाही. हायब्रिडायझेशन हा व्हॅलेन्स बॉंड सिद्धांतातील एक संकल्पना आहे जी परमाणू ऑर्बिटलच्या मिश्रणाचे वर्णन करते, बॉंड बनविण्याचा एक स्वतंत्र सिद्धांत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for chemistry concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses VSEPR with the covalent bond formation concept.",
+        "Focuses on electron configurations rather than bond formation.",
+        "Refers to a part of the Valence Bond Theory, not the main theory."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. Valence Bond Theory correctly explains covalent bond formation through electron pair sharing. The distractors reflect common misconceptions about the roles of VSEPR, Lewis, and hybridization theories.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 19,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 20,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:01:38.909Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a molecule has a bond order of 1, what can be predicted about its stability?",
+      "choices": [
+        "It is stable but with a double bond",
+        "It is unstable",
+        "It is stable but with a single bond",
+        "It is stable but with a triple bond"
+      ],
+      "answerIndex": 2,
+      "solution": "A bond order of 1 indicates that the molecule is stable but with a single bond. A bond order of 1 means there is a single bond between the atoms, which is stable. A bond order of 0 or negative indicates instability, while a bond order of 2 or 3 indicates double or triple bonds, respectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक अणु का बंध क्रम 1 है, तो इसकी स्थायित्व के बारे में क्या भविष्यवाणी की जा सकती है?",
+          "choices": [
+            "यह स्थायी है लेकिन एक द्विबंध है",
+            "यह अस्थायी है",
+            "यह स्थायी है लेकिन एक एकल बंध है",
+            "यह स्थायी है लेकिन एक त्रिबंध है"
+          ],
+          "solution": "बंध क्रम 1 का अर्थ है कि अणु स्थायी है लेकिन एकल बंध है। बंध क्रम 1 का अर्थ है कि परमाणुओं के बीच एकल बंध है, जो स्थायी है। बंध क्रम 0 या ऋणात्मक होने पर अस्थायित्व होता है, जबकि बंध क्रम 2 या 3 के अनुरूप क्रमशः द्विबंध या त्रिबंध होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अणूच्या बॉन्ड ऑर्डर 1 असल्यास, त्याच्या स्थिरतेबद्दल काय अंदाज लावता येईल?",
+          "choices": [
+            "तो अस्थिर आहे परंतु द्विबंध असतो",
+            "तो अस्थिर आहे",
+            "तो स्थिर आहे परंतु एकांतर बंध असतो",
+            "तो स्थिर आहे परंतु त्रिबंध असतो"
+          ],
+          "solution": "बॉन्ड ऑर्डर 1 असल्यास अणू स्थिर असतो परंतु एकांतर बंध असतो. बॉन्ड ऑर्डर 1 म्हणजे अणूमध्ये परमाणूंमध्ये एकांतर बंध असतो, जो स्थिर असतो. बॉन्ड ऑर्डर 0 किंवा नकारात्मक असल्यास अस्थिरता असते, तर बॉन्ड ऑर्डर 2 किंवा 3 असल्यास क्रमाने द्विबंध किंवा त्रिबंध असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses bond order with bond type, thinking higher bond order equals more bonds",
+        "Confuses bond order with instability, which is only true for bond orders of 0 or negative",
+        null,
+        "Misinterprets a bond order of 1 as a triple bond, which is incorrect because a triple bond has a bond order of 3\",\"Confuses bond order with the type of bond and misinterprets it as a triple bond."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as a bond order of 1 corresponds to a single bond, which is stable. The author's solution is accurate, and the misconceptions listed for the distractors are plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 34,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 35,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 36,
+          "pageStart": 31,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:01:38.909Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Based on the electronic configuration of O₂, what can be said about its magnetic nature?",
+      "choices": [
+        "It is diamagnetic",
+        "It is paramagnetic",
+        "It is ferromagnetic",
+        "It is anti-ferromagnetic"
+      ],
+      "answerIndex": 1,
+      "solution": "O₂ is paramagnetic because its electronic configuration shows two unpaired electrons in the π*2p orbitals. Diamagnetic substances have all electrons paired, while paramagnetic substances have unpaired electrons that are attracted to a magnetic field. Ferromagnetism and anti-ferromagnetism are not relevant to O₂ in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "O₂ के इलेक्ट्रॉनिक विन्यास के आधार पर, इसकी चुंबकीय प्रकृति के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "इसके अनुचुंबकीय होने का कहा जा सकता है",
+            "इसके चुंबकीय होने का कहा जा सकता है",
+            "इसके लौहचुंबकीय होने का कहा जा सकता है",
+            "इसके विलोहचुंबकीय होने का कहा जा सकता है"
+          ],
+          "solution": "O₂ अनुचुंबकीय होता है क्योंकि इसके इलेक्ट्रॉनिक विन्यास में π*2p कक्षकों में दो अयुग्मित इलेक्ट्रॉन होते हैं। अनुचुंबकीय पदार्थों में सभी इलेक्ट्रॉन युग्मित होते हैं, जबकि अनुचुंबकीय पदार्थों में अयुग्मित इलेक्ट्रॉन होते हैं जो चुंबकीय क्षेत्र से आकर्षित होते हैं। लौहचुंबकत्व और विलोहचुंबकत्व O₂ के लिए इस संदर्भ में संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the correct answer position, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ओ₂ च्या इलेक्ट्रॉन विन्यासावर आधारित, त्याच्या चुंबकीय प्रकृतीबद्दल काय म्हणता येईल?",
+          "choices": [
+            "ते अनुचुंबकीय आहे",
+            "ते अनुचुंबकीय आहे",
+            "ते लौहचुंबकीय आहे",
+            "ते विलोहचुंबकीय आहे"
+          ],
+          "solution": "ओ₂ अनुचुंबकीय आहे कारण त्याच्या इलेक्ट्रॉन विन्यासामुळे पाई*2पी कक्षकांमध्ये दोन अयुग्मित इलेक्ट्रॉन असतात. अनुचुंबकीय पदार्थांमध्ये सर्व इलेक्ट्रॉन जोडलेले असतात, तर अनुचुंबकीय पदार्थांमध्ये अयुग्मित इलेक्ट्रॉन असतात जे चुंबकीय क्षेत्राला आकर्षित होतात. लौहचुंबकत्व आणि विलोहचुंबकत्व हे ओ₂ बद्दल ह्या संदर्भात अस्वीकार्य आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation has a critical error: options (1) and (2) are identical ('ते अनुचुंबकीय आहे'), making the question invalid. This violates the 'oneAnswer' and 'distractorsStillWrong' criteria.",
+          "flag": "translation critique: not one answer at the same position; a distractor no longer wrong"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes all molecules are diamagnetic, which is not the case for O₂",
+        null,
+        "Confuses the magnetic nature of O₂ with diamagnetism, which is incorrect",
+        "Incorrectly classifies O₂ as ferromagnetic, which is not applicable to diatomic molecules like O₂\",\"Misunderstands the magnetic behavior of O₂ and incorrectly classifies it as anti-ferromagnetic."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that O₂ has unpaired electrons in its π*2p orbitals, making it paramagnetic. The reasoning for the distractors aligns with common misconceptions about molecular magnetism.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 34,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 35,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 36,
+          "pageStart": 31,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:01:38.909Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a molecule has a bond order of 0, what can be said about its stability?",
+      "choices": [
+        "It is stable",
+        "It is unstable",
+        "It is highly stable",
+        "It is weakly stable"
+      ],
+      "answerIndex": 1,
+      "solution": "A bond order of 0 means that the number of bonding electrons is equal to the number of antibonding electrons, resulting in no net bonding. This makes the molecule unstable and prevents it from existing. A bond order greater than 0 indicates stability, while a bond order of 0 or negative indicates instability.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक अणु का बंध क्रम 0 है, तो इसकी स्थायित्व के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "यह स्थायी है",
+            "यह अस्थायी है",
+            "यह अत्यधिक स्थायी है",
+            "यह कमजोर रूप से स्थायी है"
+          ],
+          "solution": "बंध क्रम 0 का अर्थ है कि बंधन इलेक्ट्रॉनों की संख्या एंटीबंधन इलेक्ट्रॉनों की संख्या के बराबर है, जिसके परिणामस्वरूप कोई भी शुद्ध बंधन नहीं होता है। इससे अणु अस्थायी हो जाता है और इसके अस्तित्व की अनुमति नहीं होती है। बंध क्रम शून्य से अधिक होने पर स्थायित्व होता है, जबकि बंध क्रम शून्य या ऋणात्मक होने पर अस्थायित्व होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अणूच्या बंध क्रमाचे 0 असल्यास, त्याच्या स्थिरतेबद्दल काय म्हणता येईल?",
+          "choices": [
+            "तो स्थिर आहे",
+            "तो अस्थिर आहे",
+            "तो उच्च स्थिर आहे",
+            "तो कमी स्थिर आहे"
+          ],
+          "solution": "बंध क्रम 0 असल्यास, बंधनकारक इलेक्ट्रॉनांची संख्या अंतर्बंधनकारक इलेक्ट्रॉनांच्या संख्येसारखी असते, ज्यामुळे कोणताही नेट बंधन निर्माण होत नाही. हे अणूची अस्थिरता दर्शवते आणि त्याच्या अस्तित्वाला अडथळा आहे. बंध क्रम 0 किंवा नकारात्मक असल्यास अस्थिरता असते, जर बंध क्रम 0 पेक्षा जास्त असेल तर स्थिरता असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemistry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes that a bond order of 0 implies stability, which is incorrect",
+        null,
+        "Misinterprets the meaning of a bond order of 0 and assumes it indicates stability",
+        "Confuses a bond order of 0 with high stability, which is not true\",\"Misunderstands the concept of bond order and assumes that a value of 0 implies weak stability."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that a bond order of 0 implies no net bonding and thus instability. All distractors reflect common misconceptions about bond order.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 34,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 35,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 36,
+          "pageStart": 31,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:01:38.909Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following best explains the stability of a molecule with resonance?",
+      "choices": [
+        "Resonance structures have the same energy and are in equilibrium.",
+        "Resonance stabilizes the molecule by averaging bond characteristics.",
+        "Resonance structures are more stable than the actual molecule.",
+        "Resonance increases the energy of the molecule."
+      ],
+      "answerIndex": 1,
+      "solution": "Resonance stabilizes the molecule by averaging bond characteristics because it allows the molecule to distribute electron density more evenly, leading to a lower overall energy. The other options are incorrect because resonance structures do not have the same energy, they are not more stable than the actual molecule, and resonance does not increase the energy of the molecule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक अणु की स्थायित्व के लिए अनुनाद के सबसे अच्छे स्पष्टीकरण का प्रतिनिधित्व करता है?",
+          "choices": [
+            "अनुनादी संरचनाएं समान ऊर्जा रखती हैं और साम्यावस्था में होती हैं।",
+            "अनुनाद बंध विशेषताओं के औसतन वितरण द्वारा अणु को स्थायित्व प्रदान करता है।",
+            "अनुनादी संरचनाएं वास्तविक अणु की तुलना में अधिक स्थायी होती हैं।",
+            "अनुनाद अणु की ऊर्जा बढ़ा देता है।"
+          ],
+          "solution": "अनुनाद बंध विशेषताओं के औसतन वितरण द्वारा अणु को स्थायित्व प्रदान करता है क्योंकि यह अणु के इलेक्ट्रॉन घनत्व के समान वितरण की अनुमति देता है, जिसके परिणामस्वरूप कुल ऊर्जा कम हो जाती है। अन्य विकल्प गलत हैं क्योंकि अनुनादी संरचनाएं समान ऊर्जा नहीं रखती हैं, वे वास्तविक अणु की तुलना में अधिक स्थायी नहीं होती हैं और अनुनाद अणु की ऊर्जा नहीं बढ़ाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रेसोनन्स असलेल्या अणूच्या स्थिरतेचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "रेसोनन्स संरचना समान ऊर्जेच्या असतात आणि संतुलनात असतात.",
+            "रेसोनन्स द्वारे बॉन्ड विशेषता एकरूप करून अणू स्थिर करते.",
+            "रेसोनन्स संरचना खर्या अणूपेक्षा जास्त स्थिर असतात.",
+            "रेसोनन्स अणूच्या ऊर्जेची वाढ करते."
+          ],
+          "solution": "रेसोनन्स द्वारे बॉन्ड विशेषता एकरूप करून अणू स्थिर करते कारण ते अणूमध्ये इलेक्ट्रॉन घनता जास्त समानरूपे वितरीत करण्याची परवानगी देते, ज्यामुळे एकूण ऊर्जा कमी होते. इतर विकल्प अयोग्य आहेत कारण रेसोनन्स संरचना समान ऊर्जेच्या नसतात, त्या खर्या अणूपेक्षा जास्त स्थिर नसतात आणि रेसोनन्स अणूच्या ऊर्जेची वाढ करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning, with appropriate Marathi terminology for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes resonance structures are in equilibrium",
+        null,
+        "Believes resonance structures are more stable than the actual molecule",
+        "Believes resonance increases the energy of the molecule"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, which accurately reflects that resonance stabilizes a molecule by averaging bond characteristics. The other options reflect common misconceptions about resonance.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 13,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech104.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Chemical Bonding and Molecular Structure"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:01:38.909Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

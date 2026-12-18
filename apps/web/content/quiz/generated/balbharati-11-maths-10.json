@@ -1,0 +1,807 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 10 — Complex Numbers",
+  "name": "Complex Numbers",
+  "slug": "balbharati-maths-11-complex-numbers",
+  "summary": "This chapter explains the concept of complex numbers and their properties.",
+  "position": 10,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 10 (\"११ वी गणित कला-विज्ञान भा-२ इंग्रजी\", chapter 1) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 10 - सम्मिश्र संख्याएं।",
+      "summary": "इस अध्याय में सम्मिश्र संख्याओं और उनके गुणों की अवधारणा समझाई गई है।"
+    },
+    "mr": {
+      "name": "अध्याय 10 - समिश्र संख्या.",
+      "summary": "हा अध्याय समिश्र संख्या आणि त्यांच्या गुणांच्या संकल्पनेचे वर्णन करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-२ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T00:57:47.698Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the form z = r(cosq + isinq) of a complex number?",
+      "choices": [
+        "Polar form",
+        "Exponential form",
+        "Rectangular form",
+        "Modular form"
+      ],
+      "answerIndex": 0,
+      "solution": "The form z = r(cosq + isinq) is known as the polar form of a complex number because it represents the number in terms of its magnitude and angle. Exponential form uses Euler's formula, rectangular form uses real and imaginary components, and modular form is not a standard term for complex numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जटिल संख्या के रूप z = r(cosq + isinq) का नाम क्या है?",
+          "choices": [
+            "ध्रुवीय रूप",
+            "घातांकीय रूप",
+            "आयताकार रूप",
+            "मॉड्यूलर रूप"
+          ],
+          "solution": "रूप z = r(cosq + isinq) को जटिल संख्या का ध्रुवीय रूप कहा जाता है क्योंकि यह संख्या के परिमाण और कोण के आधार पर प्रस्तुत करता है। घातांकीय रूप आयलर के सूत्र का उपयोग करता है, आयताकार रूप वास्तविक और काल्पनिक घटकों का उपयोग करता है, और मॉड्यूलर रूप जटिल संख्याओं के लिए एक मानक शब्द नहीं है।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi mathematics textbooks. 'Polar form' is correctly translated as 'ध्रुवीय रूप', 'exponential form' as 'घातांकीय रूप', 'rectangular form' as 'आयताकार रूप', and 'modular form' as 'मॉड्यूलर रूप'. The solution correctly identifies option (1) as the correct answer.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सम्मिश्र संख्येच्या z = r(cosq + isinq) रूपाचे नाव काय आहे?",
+          "choices": [
+            "ध्रुवीय रूप",
+            "एक्स्पोनेन्शियल रूप",
+            "आयताकृती रूप",
+            "मॉड्युलर रूप"
+          ],
+          "solution": "z = r(cosq + isinq) रूप सम्मिश्र संख्येचे ध्रुवीय रूप म्हणून ओळखले जाते कारण ते संख्येच्या परिमाण आणि कोनातून प्रतिनिधित्व करते. एक्स्पोनेन्शियल रूप ऑयलरच्या सूत्राचा वापर करते, आयताकृती रूप वास्तविक आणि काल्पनिक घटकांचा वापर करते आणि मॉड्युलर रूप सम्मिश्र संख्यांसाठी मानक शब्द नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms as used in standard textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the form with exponential form",
+        "Refers to the exponential form",
+        "Refers to the rectangular form of a complex number which is a + ib, not r(cosq + isinq)."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly 0 (Polar form). The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 13,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 14,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 15,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:57:47.698Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the standard form of a complex number?",
+      "choices": [
+        "a + ib",
+        "a + b",
+        "a + i",
+        "a + ibi"
+      ],
+      "answerIndex": 0,
+      "solution": "The standard form of a complex number is a + ib, where a and b are real numbers and i is the imaginary unit. The other options do not correctly represent the standard form of a complex number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक सम्मिश्र संख्या का मानक रूप क्या है?",
+          "choices": [
+            "a + ib",
+            "a + b",
+            "a + i",
+            "a + ibi"
+          ],
+          "solution": "एक सम्मिश्र संख्या का मानक रूप a + ib होता है, जहां a और b वास्तविक संख्याएं होती हैं और i काल्पनिक इकाई होती है। अन्य विकल्प सम्मिश्र संख्या के मानक रूप को सही तरीके से प्रस्तुत नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, retains the same meaning, and uses appropriate technical terms like 'सम्मिश्र संख्या' (complex number) and 'काल्पनिक इकाई' (imaginary unit).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका संकीर्ण संख्येची मानक रूपे काय आहे?",
+          "choices": [
+            "a + ib",
+            "a + b",
+            "a + i",
+            "a + ibi"
+          ],
+          "solution": "संकीर्ण संख्येची मानक रूपे a + ib आहे, जेथे a आणि b वास्तविक संख्या आहेत आणि i काल्पनिक एकक आहे. इतर विकल्प संकीर्ण संख्येच्या मानक रूपाला बरोबर रूपात दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi technical terms used for 'complex number' (संकीर्ण संख्या), 'standard form' (मानक रूपे), 'imaginary unit' (काल्पनिक एकक), and 'real numbers' (वास्तविक संख्या).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the form of a complex number with a real number.",
+        "Omits the imaginary unit i.",
+        "Incorrectly adds an extra i in the form of the number, making it invalid for standard representation."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of the standard form of a complex number. The correct answer is clearly a + ib, and the author's reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:57:47.698Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If z = 1 + 3i, what is the argument of z?",
+      "choices": [
+        "tan⁻¹(1/3)",
+        "tan⁻¹(3)",
+        "tan⁻¹(3/1)",
+        "tan⁻¹(1)"
+      ],
+      "answerIndex": 1,
+      "solution": "The argument of a complex number z = a + ib is calculated as arg(z) = tan⁻¹(b/a). For z = 1 + 3i, a = 1 and b = 3. So, arg(z) = tan⁻¹(3/1) = tan⁻¹(3). The other options are incorrect because they use the wrong ratio of b and a.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि z = 1 + 3i है, तो z का कोण क्या है?",
+          "choices": [
+            "tan⁻¹(1/3)",
+            "tan⁻¹(3)",
+            "tan⁻¹(3/1)",
+            "tan⁻¹(1)"
+          ],
+          "solution": "जटिल संख्या z = a + ib का कोण arg(z) = tan⁻¹(b/a) के रूप में गणना किया जाता है। z = 1 + 3i के लिए, a = 1 और b = 3 है। इसलिए, arg(z) = tan⁻¹(3/1) = tan⁻¹(3)। अन्य विकल्प गलत हैं क्योंकि वे b और a के गलत अनुपात का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर z = 1 + 3i असेल, तर z चा विचलन किती आहे?",
+          "choices": [
+            "tan⁻¹(1/3)",
+            "tan⁻¹(3)",
+            "tan⁻¹(3/1)",
+            "tan⁻¹(1)"
+          ],
+          "solution": "जटिल संख्या z = a + ib चा विचलन arg(z) = tan⁻¹(b/a) असे गणले जाते. z = 1 + 3i बद्दल, a = 1 आणि b = 3 आहे. म्हणून, arg(z) = tan⁻¹(3/1) = tan⁻¹(3). इतर विकल्प चुकीचे आहेत कारण ते b आणि a च्या चुकीच्या गुणोत्तराचा वापर करतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (2), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the ratio of a and b",
+        null,
+        "Uses the inverse of the correct ratio",
+        "Fails to consider the correct ratio of b and a"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the argument of a complex number as tan⁻¹(b/a), and the correct answer is tan⁻¹(3). The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 12,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:57:47.698Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the equation |z - 5 + 6i| = 5 represent in the complex plane?",
+      "choices": [
+        "A straight line",
+        "A circle with radius 5",
+        "A parabola",
+        "A hyperbola"
+      ],
+      "answerIndex": 1,
+      "solution": "The equation |z - 5 + 6i| = 5 represents a circle in the complex plane. This is because the modulus of a complex number represents its distance from a fixed point, and the equation given describes all points z such that their distance from the point 5 - 6i is 5. Therefore, the correct answer is that it represents a circle with radius 5. The other options are incorrect because the equation does not describe a line, parabola, or hyperbola.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण |z - 5 + 6i| = 5 सम्मिश्र तल में क्या प्रस्तुत करता है?",
+          "choices": [
+            "एक सीधी रेखा",
+            "त्रिज्या 5 वाला एक वृत्त",
+            "एक परवलय",
+            "एक अतिपरवलय"
+          ],
+          "solution": "समीकरण |z - 5 + 6i| = 5 सम्मिश्र तल में एक वृत्त का प्रतिनिधित्व करता है। इसका कारण यह है कि एक सम्मिश्र संख्या का मापांक एक निश्चित बिंदु से इसकी दूरी का प्रतिनिधित्व करता है, और दी गई समीकरण सभी बिंदुओं z का वर्णन करती है जिनकी बिंदु 5 - 6i से दूरी 5 है। अतः सही उत्तर यह है कि यह त्रिज्या 5 वाले एक वृत्त का प्रतिनिधित्व करता है। अन्य विकल्प गलत हैं क्योंकि समीकरण एक रेखा, परवलय या अतिपरवलय का वर्णन नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All mathematical terms are correctly translated and match standard Hindi-medium textbook usage.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण |z - 5 + 6i| = 5 अवास्तव समतलात काय दर्शवते?",
+          "choices": [
+            "एक सरळ रेषा",
+            "त्रिज्या 5 असलेले वर्तुळ",
+            "एक परवलय",
+            "एक अतिवलय"
+          ],
+          "solution": "समीकरण |z - 5 + 6i| = 5 अवास्तव समतलात वर्तुळ दर्शवते. कारण अवास्तव संख्येचा मॉड्यूलस त्याच्या निश्चित बिंदूपासून अंतर दर्शवतो आणि दिलेले समीकरण सर्व बिंदू z चे वर्णन करते ज्यांचे 5 - 6i बिंदूपासून अंतर 5 आहे. त्यामुळे, योग्य उत्तर असे आहे की ते त्रिज्या 5 असलेले वर्तुळ दर्शवते. उर्वरित विकल्प अचूक नाहीत कारण समीकरण रेषा, परवलय किंवा अतिवलय दर्शवत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for complex numbers and geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the equation as a straight line",
+        null,
+        "Incorrectly identifies the shape as a parabola",
+        "Incorrectly identifies the shape as a hyperbola"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the equation as representing a circle with radius 5, based on the geometric interpretation of the modulus in the complex plane.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 16,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 17,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 18,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 19,
+          "pageStart": 32,
+          "pageEnd": 32,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:57:47.698Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If z = x + iy and |z - zi| = 1, then where does z lie?",
+      "choices": [
+        "z lies on X-axis",
+        "z lies on Y-axis",
+        "z lies on a rectangle",
+        "z lies on a circle"
+      ],
+      "answerIndex": 3,
+      "solution": "The equation |z - zi| = 1 represents a circle in the complex plane. This is because the modulus of a complex number represents its distance from the origin, and the equation given describes all points z such that their distance from zi is 1. Therefore, the correct answer is that z lies on a circle. The other options are incorrect because the equation does not represent a line or a rectangle, and it is not restricted to the axes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि z = x + iy और |z - zi| = 1, तो z कहाँ स्थित है?",
+          "choices": [
+            "z, X-अक्ष पर स्थित है",
+            "z, Y-अक्ष पर स्थित है",
+            "z, एक आयत पर स्थित है",
+            "z, एक वृत्त पर स्थित है"
+          ],
+          "solution": "समीकरण |z - zi| = 1 सम्मिश्र तल में एक वृत्त का प्रतिनिधित्व करता है। इसका कारण यह है कि सम्मिश्र संख्या का मापांक इसके मूल बिंदु से दूरी का प्रतिनिधित्व करता है, और दिए गए समीकरण ऐसे सभी बिंदुओं z का वर्णन करता है जिनकी zi से दूरी 1 है। इसलिए, सही उत्तर यह है कि z एक वृत्त पर स्थित है। अन्य विकल्प गलत हैं क्योंकि समीकरण एक रेखा या आयत का प्रतिनिधित्व नहीं करता है और यह अक्षों तक सीमित नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर z = x + iy आणि |z - zi| = 1, तर z कुठे असेल?",
+          "choices": [
+            "z X-अक्षावर असते",
+            "z Y-अक्षावर असते",
+            "z एका आयतावर असते",
+            "z एका वर्तुळावर असते"
+          ],
+          "solution": "समीकरण |z - zi| = 1 समजूतीतील समतलात वर्तुळ दर्शवते. हे त्यामुळे कारण जटिल संख्येचा मॉड्यूलस त्याच्या मूलबिंदूपासून अंतर दर्शवतो, आणि दिलेले समीकरण अशा सर्व बिंदूंना दर्शवते ज्यांचे zi पासून अंतर 1 आहे. म्हणून, योग्य उत्तर म्हणजे z एका वर्तुळावर असते. इतर विकल्प अयोग्य आहेत कारण समीकरण रेषा किंवा आयत दर्शवत नाही, आणि ते अक्षांवर मर्यादित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the equation with a line on the X-axis",
+        "Confuses the equation with a line on the Y-axis",
+        "Incorrectly assumes the shape is a rectangle",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The equation |z - zi| = 1 simplifies to |z(1 - i)| = 1, which becomes |z| * |1 - i| = 1, or |z| = 1/√2. This represents a circle of radius 1/√2 centered at the origin.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 16,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 17,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 18,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 19,
+          "pageStart": 32,
+          "pageEnd": 32,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:57:47.698Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the complex numbers 2 + 3i and x + yi are equal, what is the value of x?",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answerIndex": 0,
+      "solution": "For two complex numbers to be equal, their real parts must be equal and their imaginary parts must be equal. Since the real part of 2 + 3i is 2, x must be 2. The other options are incorrect because they represent the imaginary part or other unrelated values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि सम्मिश्र संख्याएं 2 + 3i और x + yi समान हैं, तो x का मान क्या है?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "दो सम्मिश्र संख्याएं समान होती हैं यदि उनके वास्तविक भाग बराबर हों और उनके काल्पनिक भाग बराबर हों। 2 + 3i के वास्तविक भाग 2 है, अतः x का मान 2 होना चाहिए। अन्य विकल्प गलत हैं क्योंकि वे काल्पनिक भाग या अन्य असंबंधित मान प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर जटिल संख्या 2 + 3i आणि x + yi समान असतील, तर x चे मूल्य किती असेल?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "दोन जटिल संख्या समान असल्यास, त्यांचे वास्तविक भाग समान असावेत आणि त्यांचे काल्पनिक भाग समान असावेत. 2 + 3i चा वास्तविक भाग 2 असल्याने x ला 2 असावे लागेल. इतर विकल्प चुकीचे असतील कारण ते काल्पनिक भाग किंवा इतर असंबंधित मूल्य दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "chooses the imaginary part instead of the real part",
+        "chooses a different value not related to the real part",
+        "chooses a different value not related to the real part"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies the real part of the complex number. The distractors reflect common misconceptions, such as confusing real and imaginary parts or choosing arbitrary values.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:57:47.698Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the conjugate of the complex number 5 + 7i?",
+      "choices": [
+        "5 - 7i",
+        "5 + 7i",
+        "-5 + 7i",
+        "-5 - 7i"
+      ],
+      "answerIndex": 0,
+      "solution": "The conjugate of a complex number is formed by changing the sign of the imaginary part while keeping the real part the same. For 5 + 7i, this results in 5 - 7i. The other options either keep the imaginary part positive or change both signs, which does not match the definition of a conjugate.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जटिल संख्या 5 + 7i का संयुग्मी क्या है?",
+          "choices": [
+            "5 - 7i",
+            "5 + 7i",
+            "-5 + 7i",
+            "-5 - 7i"
+          ],
+          "solution": "एक जटिल संख्या का संयुग्मी वास्तविक भाग के साथ आयामी भाग के चिह्न को बदलकर बनाया जाता है। 5 + 7i के लिए, इससे 5 - 7i प्राप्त होता है। अन्य विकल्प या तो आयामी भाग को धनात्मक रखते हैं या दोनों चिह्नों को बदल देते हैं, जो संयुग्मी की परिभाषा के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जटिल संख्या 5 + 7i चा संयुग्म हा कोणता आहे?",
+          "choices": [
+            "5 - 7i",
+            "5 + 7i",
+            "-5 + 7i",
+            "-5 - 7i"
+          ],
+          "solution": "जटिल संख्येचा संयुग्म हा असा तयार केला जातो की अवास्तव भागाचा चिन्ह बदलला जातो आणि वास्तविक भाग त्याच राहतो. 5 + 7i च्या बाबतीत, हे 5 - 7i मध्ये बदलते. इतर विकल्पांमध्ये अवास्तव भाग धन राहतो किंवा दोन्ही चिन्ह बदलले जातात, जे संयुग्माच्या व्याख्येशी जुळत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the complex number with its conjugate, thinking they are the same",
+        "chooses a number with both signs changed",
+        "chooses a number with both signs changed"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the mathematical definition of a complex conjugate. The correct answer is 5 - 7i, and the reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:57:47.698Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a complex number z has real part 5 and imaginary part -3, what is the value of z?",
+      "choices": [
+        "5-3i",
+        "5+3i",
+        "-5-3i",
+        "-5+3i"
+      ],
+      "answerIndex": 0,
+      "solution": "The complex number z is given in the form a + ib, where a is the real part and b is the imaginary part. Here, a = 5 and b = -3, so z = 5 + (-3)i = 5 - 3i. The option '5+3i' incorrectly uses a positive imaginary part. The options '-5-3i' and '-5+3i' incorrectly use a negative real part.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक सम्मिश्र संख्या z के वास्तविक भाग 5 और काल्पनिक भाग -3 है, तो z का मान क्या है?",
+          "choices": [
+            "5-3i",
+            "5+3i",
+            "-5-3i",
+            "-5+3i"
+          ],
+          "solution": "सम्मिश्र संख्या z के रूप में दी गई है a + ib, जहां a वास्तविक भाग है और b काल्पनिक भाग है। यहां, a = 5 और b = -3, इसलिए z = 5 + (-3)i = 5 - 3i। विकल्प '5+3i' काल्पनिक भाग के रूप में धनात्मक गलत उपयोग करता है। विकल्प '-5-3i' और '-5+3i' वास्तविक भाग के रूप में ऋणात्मक गलत उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक जटिल संख्या z चा वास्तविक भाग 5 आहे आणि काल्पनिक भाग -3 आहे, तर z चे मूल्य काय आहे?",
+          "choices": [
+            "5-3i",
+            "5+3i",
+            "-5-3i",
+            "-5+3i"
+          ],
+          "solution": "जटिल संख्या z चे रूप a + ib असते, जेथे a हा वास्तविक भाग आहे आणि b हा काल्पनिक भाग आहे. इथे, a = 5 आणि b = -3, म्हणून z = 5 + (-3)i = 5 - 3i. ऑप्शन '5+3i' हा काल्पनिक भाग चुकीच्या प्रतिकात वापरतो. ऑप्शन '-5-3i' आणि '-5+3i' हे वास्तविक भाग चुकीच्या प्रतिकात वापरतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the sign of the imaginary part",
+        "uses the wrong sign for the imaginary part",
+        "uses the wrong sign for the real part"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 5 - 3i, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Complex Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:57:47.698Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

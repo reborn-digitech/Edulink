@@ -4211,6 +4211,307 @@
       "generatedAt": "2026-10-19T11:22:41.696Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is defined as a condition that affects the normal functioning of the body or mind?",
+      "choices": [
+        "Pathogen",
+        "Disease",
+        "Parasite",
+        "Virus"
+      ],
+      "answerIndex": 1,
+      "solution": "Disease is defined as a condition that affects the normal functioning of the body or mind. A pathogen is an organism that causes disease, a parasite is an organism that lives off another organism, and a virus is a type of pathogen that replicates inside host cells.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी एक ऐसी स्थिति है जो शरीर या मन के सामान्य कार्य को प्रभावित करती है?",
+          "choices": [
+            "पैथोजन",
+            "रोग",
+            "परजीवी",
+            "वायरस"
+          ],
+          "solution": "रोग शरीर या मन के सामान्य कार्य को प्रभावित करने वाली एक स्थिति के रूप में परिभाषित किया जाता है। एक पैथोजन एक ऐसा जीव होता है जो रोग का कारण बनता है, एक परजीवी एक ऐसा जीव होता है जो दूसरे जीव के ऊपर रहता है, और एक वायरस एक पैथोजन के प्रकार होता है जो मेजबान कोशिकाओं के अंदर प्रतिकृति बनाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with textbook usage.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते शरीराच्या किंवा मानसिक कार्याच्या सामान्य कार्यावर प्रभाव टाकणारी स्थिती म्हणून वर्णन केले जाते?",
+          "choices": [
+            "पॅथॉजन",
+            "रोग",
+            "परजीवी",
+            "व्हायरस"
+          ],
+          "solution": "रोग म्हणजे शरीराच्या किंवा मानसिक कार्याच्या सामान्य कार्यावर प्रभाव टाकणारी स्थिती आहे. पॅथॉजन हा रोग उत्पन्न करणारा जीव आहे, परजीवी हा एखाद्या जीवावर रहाणारा जीव आहे आणि व्हायरस हा पॅथॉजनचा एक प्रकार आहे जो होस्ट कोशिकांमध्ये प्रतिकृती करतो.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original English content with appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pathogen is a disease-causing organism",
+        null,
+        "A parasite is an organism that lives on or in another organism",
+        "A virus is a type of pathogen"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly 1. The author's reasoning aligns with the definition of 'disease' as a condition affecting normal functioning, and the distractors are all related to causes or types of disease, which is a common misconception among students.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.4 Diseases: What Are the Causes and Types?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.4 Diseases: What Are the Causes and Types?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.4 Diseases: What Are the Causes and Types?",
+            "Activity 3.4: Let us find out"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:24:07.683Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a correct statement about antibiotics?",
+      "choices": [
+        "They are effective against all types of diseases",
+        "They can be used without a doctor's prescription",
+        "They target parts of bacterial cells that are different from human cells",
+        "They are used to treat viral infections"
+      ],
+      "answerIndex": 2,
+      "solution": "Antibiotics are designed to target bacterial cells specifically, as they have structures that are different from human or animal cells. This is why they are only effective against bacterial infections and not viral or protozoan infections. The other options are incorrect because they either overstate the use of antibiotics or misrepresent their purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एंटीबायोटिक्स के बारे में सही कथन है?",
+          "choices": [
+            "वे सभी प्रकार के रोगों पर प्रभावी होते हैं",
+            "उन्हें डॉक्टर की निर्देशन के बिना उपयोग किया जा सकता है",
+            "वे बैक्टीरियल कोशिकाओं के विशिष्ट हिस्सों पर लक्षित करते हैं जो मनुष्य कोशिकाओं से अलग होते हैं",
+            "वे विषाणु संक्रमण के उपचार के लिए उपयोग किए जाते हैं"
+          ],
+          "solution": "एंटीबायोटिक्स को विशेष रूप से बैक्टीरियल कोशिकाओं पर लक्षित करने के लिए डिज़ाइन किया गया है क्योंकि वे मनुष्य या जानवर कोशिकाओं से अलग संरचनाओं के साथ होते हैं। इसलिए वे केवल बैक्टीरियल संक्रमण पर ही प्रभावी होते हैं और विषाणु या प्रोटोज़ोआ संक्रमण पर नहीं। अन्य विकल्प गलत हैं क्योंकि वे एंटीबायोटिक्स के उपयोग को अत्यधिक बताते हैं या उनके उद्देश्य को गलत तरीके से प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक एंटीबायोटिकबद्दल बरोबर विधान आहे?",
+          "choices": [
+            "ते सर्व प्रकारच्या आजारांवर प्रभावी आहेत",
+            "त्यांना डॉक्टरांच्या निर्धाराशिवाय वापरता येते",
+            "ते बॅक्टेरियल कोशिकांच्या मानव कोशिकांपासून वेगळ्या भागांवर लक्ष केंद्रित करतात",
+            "त्यांना व्हायरल आजारांच्या उपचारासाठी वापरतात"
+          ],
+          "solution": "एंटीबायोटिक्स बॅक्टेरियल कोशिकांवर विशेषतः लक्ष केंद्रित करण्यासाठी डिझाइन केले गेले आहेत, कारण त्यांची संरचना मानव किंवा प्राण्यांच्या कोशिकांपासून वेगळी असते. हे कारण आहे की ते केवळ बॅक्टेरियल आजारांवर प्रभावी असतात आणि व्हायरल किंवा प्रोटोजोआन आजारांवर प्रभावी नसतात. इतर विकल्प बरोबर नाहीत कारण ते एंटीबायोटिक्सच्या वापराची अतिशयोक्ती करतात किंवा त्यांच्या उद्देशाचे अपुरे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "overgeneralizes the use of antibiotics",
+        "suggests improper use without medical guidance",
+        null,
+        "Believes antibiotics work on all types of infections, not just bacterial"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as antibiotics target bacterial structures not found in human cells. The other options reflect common misconceptions about antibiotic use.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.5 How to Prevent and Control Diseases?",
+            "Activity 3.6: Let us read"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.5 How to Prevent and Control Diseases?",
+            "Activity 3.6: Let us read"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.5 How to Prevent and Control Diseases?",
+            "Activity 3.7: Let us infer"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:24:07.683Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a person has diabetes, what is the most likely effect on their body?",
+      "choices": [
+        "Increased energy levels",
+        "Frequent urination",
+        "Decreased appetite",
+        "Improved immunity"
+      ],
+      "answerIndex": 1,
+      "solution": "Frequent urination is a common effect of diabetes because high blood sugar levels cause the kidneys to work harder to remove excess glucose, leading to increased urine production. Other options like increased energy levels or improved immunity are not typically associated with diabetes. Decreased appetite is not a primary symptom of the condition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति को मधुमेह होता है, तो उनके शरीर पर सबसे संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "ऊर्जा स्तर में वृद्धि",
+            "अक्सर मूत्रत्याग",
+            "आहार के प्रति कम इच्छा",
+            "प्रतिरोधक क्षमता में सुधार"
+          ],
+          "solution": "मधुमेह के कारण रक्त में शर्करा के स्तर बढ़ जाते हैं जिसके कारण किडनी अधिक काम करती हैं और अधिक मूत्र उत्पन्न होता है। अतः अक्सर मूत्रत्याग एक सामान्य प्रभाव है। अन्य विकल्प जैसे ऊर्जा स्तर में वृद्धि या प्रतिरोधक क्षमता में सुधार मधुमेह के साथ आमतौर पर जुड़े नहीं होते। आहार के प्रति कम इच्छा इस स्थिति का प्राथमिक लक्षण नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीला डायबिटीस असेल, तर त्याच्या शरीरावर सर्वात जास्त असंभाव्य परिणाम काय असेल?",
+          "choices": [
+            "ऊर्जा वाढलेली असेल",
+            "मूत्रत्याग वारंवार होईल",
+            "आहार इच्छा कमी होईल",
+            "प्रतिकारशक्ती सुधारेल"
+          ],
+          "solution": "डायबिटीसमुळे रक्तातील शर्करा वाढते, ज्यामुळे किडनी अतिरिक्त ग्लूकोज दूर करण्यासाठी जास्त काम करतात आणि मूत्र उत्पादन वाढते. त्यामुळे मूत्रत्याग वारंवार होतो. ऊर्जा वाढलेली किंवा प्रतिकारशक्ती सुधारलेली असणे डायबिटीससोबत जुळत नाही. आहार इच्छा कमी होणे हा रोगाचा प्राथमिक लक्षण नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate medical terminology used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses symptoms of other diseases",
+        null,
+        "Believes diabetes causes loss of hunger instead of weight loss or other symptoms",
+        "Confuses symptoms of other diseases"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1 (Frequent urination), which is a well-documented symptom of diabetes. The other options are incorrect and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.4 Diseases: What Are the Causes and Types?",
+            "Activity 3.4: Let us find out"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.5 How to Prevent and Control Diseases?",
+            "Activity 3.6: Let us read"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu103.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: — Health: The Ultimate Treasure",
+            "3.5 How to Prevent and Control Diseases?",
+            "Activity 3.6: Let us read"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:24:07.683Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

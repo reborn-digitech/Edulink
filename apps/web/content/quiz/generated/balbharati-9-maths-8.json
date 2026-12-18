@@ -1294,6 +1294,1108 @@
       "generatedAt": "2026-11-02T16:42:26.708Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the theorem that states that opposite angles formed by two intersecting lines are equal?",
+      "choices": [
+        "Vertically opposite angles theorem",
+        "Linear pair theorem",
+        "Corresponding angles theorem",
+        "Alternate interior angles theorem"
+      ],
+      "answerIndex": 0,
+      "solution": "The theorem states that opposite angles formed by two intersecting lines are of equal measures. This is known as the vertically opposite angles theorem. The other options refer to different concepts like linear pairs, corresponding angles, and alternate interior angles, which are not directly related to the given statement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो प्रतिच्छेदी रेखाओं द्वारा बने विपरीत कोण बराबर होते हैं, इस प्रमेय का नाम क्या है?",
+          "choices": [
+            "लंबावत विपरीत कोण प्रमेय",
+            "रैखिक युग्म प्रमेय",
+            "संगत कोण प्रमेय",
+            "एकांतर आंतरिक कोण प्रमेय"
+          ],
+          "solution": "यह प्रमेय बताता है कि दो प्रतिच्छेदी रेखाओं द्वारा बने विपरीत कोण बराबर माप के होते हैं। इसे लंबावत विपरीत कोण प्रमेय कहा जाता है। अन्य विकल्प रैखिक युग्म, संगत कोण और एकांतर आंतरिक कोण जैसी अलग अवधारणाओं को संदर्भित करते हैं, जो दिए गए कथन से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate and uses standard terminology from Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन छेदिलेल्या रेषांमुळे तयार होणाऱ्या विरुद्ध कोनांच्या बरोबरीचा नियम कोणता असतो?",
+          "choices": [
+            "लंबकोनांचा नियम",
+            "रेषीय जोडीचा नियम",
+            "अनुरूप कोनांचा नियम",
+            "विरुद्ध आंतरिक कोनांचा नियम"
+          ],
+          "solution": "हा नियम असा आहे की दोन छेदिलेल्या रेषांमुळे तयार होणाऱ्या विरुद्ध कोनांचे माप समान असतात. हा नियम लंबकोनांचा नियम म्हणून ओळखला जातो. इतर नियमांचा संदर्भ रेषीय जोडी, अनुरूप कोन आणि विरुद्ध आंतरिक कोन यांसारख्या वेगळ्या संकल्पनांशी असतो, जे दिलेल्या विधानाशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the theorem with the linear pair theorem",
+        "Confuses the theorem with the corresponding angles theorem",
+        "Confuses the theorem with the alternate interior angles theorem"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly 0. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 12,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a property of intersecting lines?",
+      "choices": [
+        "They form two pairs of congruent angles",
+        "They form four right angles",
+        "They are always parallel",
+        "They never meet"
+      ],
+      "answerIndex": 0,
+      "solution": "When two lines intersect, they create opposite angles that are equal, forming two pairs of congruent angles. The other options are incorrect because intersecting lines do not always form right angles, they are not parallel, and they do meet at a point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा प्रतिच्छेदी रेखाओं का गुण है?",
+          "choices": [
+            "वे दो युग्म सर्वांगसम कोण बनाती हैं",
+            "वे चार समकोण बनाती हैं",
+            "वे हमेशा समांतर होती हैं",
+            "वे कभी मिलती नहीं हैं"
+          ],
+          "solution": "जब दो रेखाएं प्रतिच्छेद करती हैं, तो वे बराबर विपरीत कोण बनाती हैं, जिससे दो युग्म सर्वांगसम कोण बनते हैं। अन्य विकल्प गलत हैं क्योंकि प्रतिच्छेदी रेखाएं हमेशा समकोण नहीं बनाती हैं, वे समांतर नहीं होती हैं, और वे एक बिंदु पर मिलती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते छेदक रेषांचे गुणधर्म आहे?",
+          "choices": [
+            "ते दोन जोड्या सर्वसम कोन तयार करतात",
+            "ते चार लंब कोन तयार करतात",
+            "ते नेहमी समांतर असतात",
+            "ते कधीही भेटत नाहीत"
+          ],
+          "solution": "जेव्हा दोन रेषा छेदतात, तेव्हा त्यांनी विरुद्ध कोन तयार केले जातात जे समान असतात, ज्यामुळे दोन जोड्या सर्वसम कोन तयार होतात. इतर विकल्प चुकीचे आहेत कारण छेदक रेषा नेहमी लंब कोन तयार करत नाहीत, ते समांतर नसतात आणि ते एका बिंदूवर भेटतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the property of intersecting lines with that of perpendicular lines",
+        "Assumes all intersecting lines form right angles",
+        "Incorrectly states that intersecting lines are parallel, which is not possible by definition"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as intersecting lines always form two pairs of congruent vertical angles. The other options are incorrect: option 1 confuses intersecting with perpendicular lines, option 2 is false because not all intersecting lines form right angles, and option 3 contradicts the definition of intersecting lines.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 12,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the union of all points on a segment AB and the points P such that A-B-P?",
+      "choices": [
+        "Ray AB",
+        "Line AB",
+        "Segment AB",
+        "Point AB"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct term is 'Ray AB' because a ray consists of all points on a segment AB and extends infinitely in one direction beyond B. A line extends infinitely in both directions, a segment only includes the points between A and B, and a point is not a line or ray.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "AB रेखाखंड पर सभी बिंदुओं और बिंदु P जहाँ A-B-P के संयोजन के लिए क्या शब्द है?",
+          "choices": [
+            "किरण AB",
+            "रेखा AB",
+            "रेखाखंड AB",
+            "बिंदु AB"
+          ],
+          "solution": "सही शब्द 'किरण AB' है क्योंकि एक किरण AB रेखाखंड पर सभी बिंदुओं के साथ B के एक दिशा में अनंत तक फैलती है। एक रेखा दोनों दिशाओं में अनंत तक फैलती है, एक रेखाखंड केवल A और B के बीच के बिंदुओं को शामिल करता है, और एक बिंदु एक रेखा या किरण नहीं होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "AB रेखेवरील सर्व बिंदूंच्या एकत्रित बिंदूंमध्ये A-B-P असलेल्या P बिंदूंचा समावेश करणारा शब्द काय आहे?",
+          "choices": [
+            "किरण AB",
+            "रेषा AB",
+            "रेखा AB",
+            "बिंदू AB"
+          ],
+          "solution": "सही शब्द 'किरण AB' आहे कारण किरण AB रेखेवरील सर्व बिंदूंमध्ये B च्या बाजूने अनंतपर्यंत विस्तारलेल्या बिंदूंचा समावेश करतो. रेषा दोन्ही बाजूंनी अनंतपर्यंत विस्तारते, रेखा केवळ A आणि B दरम्यानच्या बिंदूंचा समावेश करते आणि बिंदू रेषा किंवा किरण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses ray with line",
+        "confuses ray with segment",
+        "incorrectly assumes a point can be a ray"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The definition of a ray as the union of a segment AB and points P such that A-B-P matches the description in the question. The other options are correctly dismissed.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 11,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of an indirect proof?",
+      "choices": [
+        "Proving that two angles are equal by measuring them",
+        "Proving that two lines are parallel by using corresponding angles",
+        "Assuming the opposite of what needs to be proved and showing a contradiction",
+        "Proving that a triangle has three sides by counting them"
+      ],
+      "answerIndex": 2,
+      "solution": "An indirect proof starts with an assumption that the consequence is false and then shows that this assumption leads to a contradiction. This is what makes it an indirect proof. The other options are examples of direct proofs or simple observations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन अप्रत्यक्ष प्रमाण का उदाहरण है?",
+          "choices": [
+            "दो कोणों के बराबर होने का प्रमाण उनके माप करके देना",
+            "संगत कोणों के उपयोग द्वारा दो रेखाओं के समांतर होने का प्रमाण देना",
+            "सिद्ध करने के विपरीत मान लेना और एक विरोधाभास दिखाना",
+            "उनकी गिनती करके त्रिभुज के तीन भुजाओं होने का प्रमाण देना"
+          ],
+          "solution": "अप्रत्यक्ष प्रमाण एक असमानता से शुरू होता है जिसमें निष्कर्ष गलत है और फिर यह दिखाया जाता है कि यह असमानता एक विरोधाभास के कारण होती है। यही कारण है कि इसे अप्रत्यक्ष प्रमाण कहा जाता है। अन्य विकल्प प्रत्यक्ष प्रमाण या सरल अवलोकन के उदाहरण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the meaning of the original English question and options. Technical terms like 'अप्रत्यक्ष प्रमाण' (indirect proof) and 'संगत कोण' (corresponding angles) are correctly used as per standard Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अप्रत्यक्ष उपपत्तीचे उदाहरण आहे?",
+          "choices": [
+            "दोन कोन समान आहेत असे त्यांच्या मोजणीद्वारे सिद्ध करणे",
+            "अनुरूप कोनांच्या वापराद्वारे दोन रेषा समांतर आहेत असे सिद्ध करणे",
+            "सिद्ध करायचे असलेल्या निष्कर्षाच्या विरुद्ध असलेली असमाधान घेऊन विरोधाभास दाखवणे",
+            "तीन बाजू असल्याचे त्रिकोणाच्या बाजू गणून सिद्ध करणे"
+          ],
+          "solution": "अप्रत्यक्ष उपपत्ती संभाव्य निष्कर्ष खोटा असल्याची असमाधान घेऊन सुरू होते आणि ती असमाधान विरोधाभासाकडे नेते असे दाखवते. हेच अप्रत्यक्ष उपपत्ती बनवते. इतर विकल्प थेट उपपत्ती किंवा साध्या निरीक्षणाचे उदाहरण आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to a direct proof",
+        "Refers to a direct proof using properties of parallel lines",
+        null,
+        "Refers to a simple observation or counting method"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies option 2 as the definition of an indirect proof. The other options are correctly labeled as direct proofs or observations. The reasoning aligns with standard mathematical definitions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 12,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If l(AB) = 5, what does this notation mean?",
+      "choices": [
+        "The length of segment AB is 5 units",
+        "The length of ray AB is 5 units",
+        "The length of line AB is 5 units",
+        "The length of point AB is 5 units"
+      ],
+      "answerIndex": 0,
+      "solution": "The notation l(AB) refers to the length of the segment between points A and B, which is 5 units. Rays and lines extend infinitely in one or both directions, so they do not have a finite length. A point has no size or length, so it cannot have a length of 5 units.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि l(AB) = 5, तो इस प्रतीक लेखन का क्या अर्थ है?",
+          "choices": [
+            "खंड AB की लंबाई 5 इकाई है",
+            "किरण AB की लंबाई 5 इकाई है",
+            "रेखा AB की लंबाई 5 इकाई है",
+            "बिंदु AB की लंबाई 5 इकाई है"
+          ],
+          "solution": "प्रतीक l(AB) बिंदु A और B के बीच खंड की लंबाई को दर्शाता है, जो 5 इकाई है। किरणें और रेखाएं एक या दोनों दिशाओं में अनंत तक फैली रहती हैं, इसलिए उनकी एक सीमित लंबाई नहीं होती। एक बिंदु का कोई आकार या लंबाई नहीं होता, इसलिए इसकी लंबाई 5 इकाई नहीं हो सकती।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question with appropriate geometric terminology used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "l(AB) = 5 असल्यास ही नोटेशन काय दर्शविते?",
+          "choices": [
+            "खंड AB ची लांबी 5 एकक आहे",
+            "किरण AB ची लांबी 5 एकक आहे",
+            "रेषा AB ची लांबी 5 एकक आहे",
+            "बिंदू AB ची लांबी 5 एकक आहे"
+          ],
+          "solution": "l(AB) ची नोटेशन बिंदू A आणि B दरम्यानच्या खंडाची लांबी दर्शविते, जी 5 एकक आहे. किरण आणि रेषा एका किंवा दोन्ही दिशांमध्ये अनंतपर्यंत विस्तारतात, म्हणून त्यांची अंतिम लांबी नसते. बिंदूला कोणतीही आकार आणि लांबी नसते, म्हणून त्याची लांबी 5 एकक असू शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the notation for a ray with that of a segment",
+        "Confuses the notation for a line with that of a segment",
+        "Misunderstands that points have length"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The notation l(AB) refers to the length of segment AB, and the distractors reflect common misconceptions about geometric notation.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 11,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the length of segment AB is equal to the length of segment CD, what term describes this relationship?",
+      "choices": [
+        "Congruent segments",
+        "Parallel segments",
+        "Perpendicular segments",
+        "Intersecting segments"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct term is 'Congruent segments' because congruence in geometry refers to figures that have the same size and shape, including segments of equal length. The other options describe different spatial relationships, such as parallel lines never meeting or perpendicular lines forming right angles, which are not related to equal length.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि खंड AB की लंबाई खंड CD की लंबाई के बराबर है, तो इस संबंध को किस शब्द से वर्णित किया जाता है?",
+          "choices": [
+            "सर्वांगसम खंड",
+            "समांतर खंड",
+            "लंब खंड",
+            "छेदक खंड"
+          ],
+          "solution": "सही शब्द 'सर्वांगसम खंड' है क्योंकि ज्यामिति में सर्वांगसमता का अर्थ है कि आकृतियां समान आकार और आकृति रखती हैं, जिसमें समान लंबाई वाले खंड भी शामिल हैं। अन्य विकल्पों द्वारा अलग-अलग अंतरिक्षीय संबंध वर्णित किए जाते हैं, जैसे कि समांतर रेखाएं कभी मिलती नहीं हैं या लंब रेखाएं समकोण बनाती हैं, जो बराबर लंबाई से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard geometric terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर खंड AB ची लांबी काढलेल्या खंड CD च्या लांबीसारखी आहे, तर या संबंधाला कोणते शब्द विवरित करतो?",
+          "choices": [
+            "सर्वसम खंड",
+            "समांतर खंड",
+            "लंब खंड",
+            "छेदक खंड"
+          ],
+          "solution": "योग्य शब्द 'सर्वसम खंड' आहे कारण ज्यामितीमध्ये सर्वसमता म्हणजे एकसारख्या आकाराच्या आणि आकाराच्या आकृतींना संबोधित करते, ज्यामध्ये समान लांबीच्या खंडांचा समावेश होतो. इतर विकल्पांमध्ये वेगवेगळ्या अंतराच्या संबंधांचे वर्णन होते, जसे की समांतर रेषा कधीही मिळत नाहीत किंवा लंब रेषा लंब कोन तयार करतात, जे समान लांबीशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses congruence with parallelism",
+        "confuses congruence with perpendicularity",
+        "confuses congruence with intersection"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 'Congruent segments,' and the distractors represent common misconceptions about geometric relationships.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 11,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two lines intersect and form a linear pair of angles, what is the sum of their measures?",
+      "choices": [
+        "90 degrees",
+        "180 degrees",
+        "270 degrees",
+        "360 degrees"
+      ],
+      "answerIndex": 1,
+      "solution": "A linear pair of angles refers to two adjacent angles that form a straight line. The sum of their measures is always 180 degrees. The other options do not represent the sum of a linear pair.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो रेखाएं एक दूसरे को काटती हैं और एक रैखिक युग्म के कोण बनाती हैं, तो उनके मापों का योग क्या है?",
+          "choices": [
+            "90 डिग्री",
+            "180 डिग्री",
+            "270 डिग्री",
+            "360 डिग्री"
+          ],
+          "solution": "एक रैखिक युग्म के कोण का अर्थ दो संलग्न कोण होता है जो एक सीधी रेखा बनाते हैं। उनके मापों का योग हमेशा 180 डिग्री होता है। अन्य विकल्प रैखिक युग्म के योग का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन रेषा एकमेकांना छेदत असतील आणि त्यांनी एका रेषीय जोडीचे कोन तयार केले असतील, तर त्यांच्या मापांची बेरीज किती असेल?",
+          "choices": [
+            "90 अंश",
+            "180 अंश",
+            "270 अंश",
+            "360 अंश"
+          ],
+          "solution": "रेषीय जोडीचे कोन म्हणजे दोन जवळचे कोन जे एका सरळ रेषेचा भाग बनवतात. त्यांच्या मापांची बेरीज नेहमी 180 अंश असते. इतर विकल्प रेषीय जोडीच्या बेरजेचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to a right angle",
+        null,
+        "Refers to a reflex angle",
+        "Refers to a full angle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is correct. The correct answer is 180 degrees, as a linear pair of angles forms a straight line.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 12,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the coordinate of point A is -5 and the coordinate of point B is -3, what is the distance between them?",
+      "choices": [
+        "2",
+        "-2",
+        "5",
+        "3"
+      ],
+      "answerIndex": 0,
+      "solution": "The distance between two points on a number line is the absolute value of the difference between their coordinates. Here, the coordinates are -5 and -3, so the distance is |-3 - (-5)| = |2| = 2. Subtracting in the wrong order gives -2, which is incorrect because distance is always positive. Choosing 5 or 3 results from incorrect counting or calculation.",
+      "checkExpr": "-3 - (-5)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि बिंदु A का निर्देशांक -5 है और बिंदु B का निर्देशांक -3 है, तो उनके बीच की दूरी क्या है?",
+          "choices": [
+            "2",
+            "-2",
+            "5",
+            "3"
+          ],
+          "solution": "एक संख्या रेखा पर दो बिंदुओं के बीच की दूरी उन निर्देशांकों के अंतर के निरपेक्ष मान के बराबर होती है। यहां निर्देशांक -5 और -3 हैं, अतः दूरी |-3 - (-5)| = |2| = 2 है। गलत क्रम में घटाने से -2 प्राप्त होता है, जो गलत है क्योंकि दूरी हमेशा धनात्मक होती है। 5 या 3 चुनना गलत गणना या गणित के कारण होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बिंदू A ची निर्देशक -5 आहे आणि बिंदू B ची निर्देशक -3 आहे, तर त्यांच्यातील अंतर किती आहे?",
+          "choices": [
+            "2",
+            "-2",
+            "5",
+            "3"
+          ],
+          "solution": "संख्या रेषेवर दोन बिंदूंमधील अंतर त्यांच्या निर्देशकांच्या फरकाचे निरपेक्ष मूल्य असते. येथे निर्देशक -5 आणि -3 आहेत, म्हणून अंतर |-3 - (-5)| = |2| = 2 असेल. चुकीच्या क्रमाने बाजूस घेतल्यास -2 मिळतो, जो अंतर हमखास धनात्मक असतो म्हणून चुकीचा आहे. 5 किंवा 3 निवडणे चुकीच्या गणनेमुळे होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "subtracts in the wrong order",
+        "miscounts the distance",
+        "miscalculates the result"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The distance between two points on a number line is the absolute value of the difference of their coordinates. Here, |-3 - (-5)| = |2| = 2. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Basic Concepts in Geometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Basic Concepts in Geometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If point M is the midpoint of seg AB, and AB = 8, what is the length of AM?",
+      "choices": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answerIndex": 1,
+      "solution": "If M is the midpoint of seg AB, then AM is half of AB. Since AB = 8, AM = 8 / 2 = 4. '2' is a quarter of 8, '8' is the full length, and '16' is double the length.",
+      "checkExpr": "8/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि बिंदु M खंड AB का मध्य बिंदु है, और AB = 8, तो AM की लंबाई क्या है?",
+          "choices": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "solution": "यदि M खंड AB का मध्य बिंदु है, तो AM AB का आधा होता है। चूंकि AB = 8, तो AM = 8 / 2 = 4। '2' 8 का एक चौथाई है, '8' पूरी लंबाई है, और '16' लंबाई का दुगुना है।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi mathematics textbooks. The translation is accurate and maintains the original meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बिंदू M खंड AB चा मध्यबिंदू असेल आणि AB = 8, तर AM ची लांबी किती असेल?",
+          "choices": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "solution": "जर M खंड AB चा मध्यबिंदू असेल, तर AM हा AB च्या अर्ध्या असेल. AB = 8 असल्याने, AM = 8 / 2 = 4. '2' हा 8 चा चौथांश आहे, '8' हा पूर्ण लांबी आहे, आणि '16' हा लांबीचा दुप्पट आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the midpoint divides the segment into quarters",
+        null,
+        "Misunderstands the definition of midpoint",
+        "Misinterprets the midpoint as doubling the length"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 11,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If ∠AOC = 120°, what is the measure of ∠BOC?",
+      "choices": [
+        "60°",
+        "120°",
+        "180°",
+        "90°"
+      ],
+      "answerIndex": 0,
+      "solution": "If ∠AOC is 120° and ∠BOC forms a linear pair with it, then they must add up to 180°. Therefore, ∠BOC = 180° - 120° = 60°. The other options do not satisfy the condition that a linear pair sums to 180°.",
+      "checkExpr": "180-120",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि ∠AOC = 120° है, तो ∠BOC का माप क्या है?",
+          "choices": [
+            "60°",
+            "120°",
+            "180°",
+            "90°"
+          ],
+          "solution": "यदि ∠AOC 120° है और ∠BOC इसके रैखिक युग्म बनाता है, तो इनका योग 180° होना चाहिए। अतः ∠BOC = 180° - 120° = 60°। अन्य विकल्प इस शर्त को पूरा नहीं करते कि रैखिक युग्म का योग 180° होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर ∠AOC = 120°, तर ∠BOC चे माप किती?",
+          "choices": [
+            "60°",
+            "120°",
+            "180°",
+            "90°"
+          ],
+          "solution": "जर ∠AOC 120° असेल आणि ∠BOC त्याशी रेषीय जोडी बनवत असेल, तर त्यांचे बेरीज 180° असेल. म्हणून, ∠BOC = 180° - 120° = 60°. इतर विकल्प रेषीय जोडीच्या बेरजेच्या अटीला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'रेषीय जोडी' for 'linear pair'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses ∠BOC with ∠AOC due to misapplying the vertical angles theorem.",
+        "Believes that any two angles formed by intersecting lines must be supplementary",
+        "Student thinks that angles formed by intersecting lines are always right angles"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the linear pair property, and the reasoning aligns with the key. The distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 12,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(I) and (II)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the figure, seg DE and seg AB are on a number line. If the coordinates of D, E, A, and B are given, what determines whether the segments are congruent?",
+      "choices": [
+        "The direction of the segments",
+        "The length of the segments",
+        "The position of the segments",
+        "The angle between the segments"
+      ],
+      "answerIndex": 1,
+      "solution": "Congruent segments are determined by having the same length, regardless of their direction, position, or angle. The direction and position do not affect whether two segments are congruent. The angle between segments is irrelevant in this context because segments on a number line are straight and do not form angles with each other.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आकृति में, सेग डीई और सेग एबी एक संख्या रेखा पर हैं। यदि डी, ई, ए, और बी के निर्देशांक दिए गए हैं, तो अंतर क्या निर्धारित करता है कि खंड सर्वांगसम हैं?",
+          "choices": [
+            "खंडों की दिशा",
+            "खंडों की लंबाई",
+            "खंडों की स्थिति",
+            "खंडों के बीच का कोण"
+          ],
+          "solution": "सर्वांगसम खंड उनकी समान लंबाई द्वारा निर्धारित किए जाते हैं, चाहे उनकी दिशा, स्थिति या कोण क्या भी हो। खंडों की दिशा और स्थिति दोनों ही खंडों के सर्वांगसम होने के लिए प्रभावित नहीं करते हैं। कोण खंडों के बीच इस संदर्भ में असार है क्योंकि संख्या रेखा पर खंड सीधे होते हैं और एक दूसरे के साथ कोण नहीं बनाते हैं।",
+          "imageAlt": "एक संख्या रेखा जिस पर बिंदु डी -3 पर, ई -1 पर, ए 2 पर और बी 4 पर हैं",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत, खुंटी DE आणि खुंटी AB एका संख्या रेषेवर आहेत. जर D, E, A आणि B चे निर्देशांक दिले असतील, तर खुंट्यांच्या एकरूपतेचे निर्धार करते काय?",
+          "choices": [
+            "खुंट्यांची दिशा",
+            "खुंट्यांची लांबी",
+            "खुंट्यांची जागा",
+            "खुंट्यांमधील कोन"
+          ],
+          "solution": "एकरूप खुंट्यांचे निर्धार त्यांच्या समान लांबीमुळे होते, त्यांच्या दिशा, जागा किंवा कोनापेक्षा विना. खुंट्यांची दिशा आणि जागा एकरूपतेच्या निर्धारावर प्रभाव टाकत नाहीत. खुंट्यांमधील कोन हा या संदर्भात असंबंधित आहे कारण संख्या रेषेवर खुंट्या सरळ असतात आणि एकमेकांशी कोन बनवत नाहीत.",
+          "imageAlt": "एका संख्या रेषेवर बिंदू D -3 वर, E -1 वर, A 2 वर आणि B 4 वर आहेत.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A number line with points D at -3, E at -1, A at 2, and B at 4",
+      "figure": {
+        "kind": "numberline",
+        "spec": {
+          "min": -5,
+          "max": 5,
+          "step": 1,
+          "points": [
+            {
+              "value": -3,
+              "label": "D"
+            },
+            {
+              "value": -1,
+              "label": "E"
+            },
+            {
+              "value": 2,
+              "label": "A"
+            },
+            {
+              "value": 4,
+              "label": "B"
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses the direction of segments with congruence",
+        null,
+        "Confuses the position of segments with congruence",
+        "Confuses the angle between segments with congruence"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is clearly 1, as congruence of segments is determined by their length. The distractors reflect common misconceptions about direction, position, and angle, which are all valid errors for students to make.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "(A, B) = 5, (B,C) = 11 and (A, C) = 6."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 11,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Basic Concepts in Geometry",
+            "S R"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:36:56.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

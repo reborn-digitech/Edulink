@@ -1,0 +1,124 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 7 — Gravitation",
+  "name": "Gravitation",
+  "slug": "physics-11-gravitation",
+  "summary": "The chapter explains the concept of gravitation, including Newton's law of gravitation, gravitational force, and its effects on celestial bodies.",
+  "position": 7,
+  "source": "generated against NCERT Physics, Class 11, chapter 7 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 7 — गुरुत्वाकर्षण",
+      "summary": "अध्याय गुरुत्वाकर्षण के अवधारणा, न्यूटन के गुरुत्वाकर्षण के नियम, गुरुत्वाकर्षण बल और खगोलीय पिंडों पर इसके प्रभाव के बारे में समझाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 7 - गुरुत्वाकर्षण",
+      "summary": "हा अध्याय गुरुत्वाकर्षणाची अवधारणा, न्यूटनचा गुरुत्वाकर्षणाचा नियम, गुरुत्वाकर्षण बल आणि खगोलीय वस्तूंवर त्याचे परिणाम याबद्दल समज देतो."
+    }
+  },
+  "board": "NCERT",
+  "book": "Physics Part-I",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-14T10:56:56.837Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": false,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What is the relationship between the kinetic energy and the potential energy of a satellite in a circular orbit around the Earth?",
+      "choices": [
+        "Kinetic energy is half the potential energy",
+        "Potential energy is twice the kinetic energy",
+        "Kinetic energy is equal to potential energy",
+        "Potential energy is four times the kinetic energy"
+      ],
+      "answerIndex": 0,
+      "solution": "In a circular orbit, the kinetic energy of a satellite is half the magnitude of its potential energy, but the potential energy is negative while the kinetic energy is positive. This makes the kinetic energy half the potential energy in magnitude. The other options do not match the established relationship between kinetic and potential energy in orbital mechanics.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पृथ्वी के चारों ओर वृत्ताकार कक्षा में उपग्रह की गतिज ऊर्जा एवं स्थितिज ऊर्जा के बीच संबंध क्या है?",
+          "choices": [
+            "गतिज ऊर्जा स्थितिज ऊर्जा के आधे होती है",
+            "स्थितिज ऊर्जा गतिज ऊर्जा के दोगुने होती है",
+            "गतिज ऊर्जा स्थितिज ऊर्जा के बराबर होती है",
+            "स्थितिज ऊर्जा गतिज ऊर्जा के चार गुने होती है"
+          ],
+          "solution": "वृत्ताकार कक्षा में, उपग्रह की गतिज ऊर्जा इसकी स्थितिज ऊर्जा के परिमाण के आधे होती है, लेकिन स्थितिज ऊर्जा ऋणात्मक होती है जबकि गतिज ऊर्जा धनात्मक होती है। इससे गतिज ऊर्जा स्थितिज ऊर्जा के परिमाण में आधी हो जाती है। अन्य विकल्प बृहत गतिकी में गतिज एवं स्थितिज ऊर्जा के बीच स्थापित संबंध के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the technical terms used in Hindi textbooks, and preserves the logical structure and meaning of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वृत्ताकार ओरबिटमध्ये पृथ्वी भोवती फिरणाऱ्या उपग्रहाच्या गतीशील ऊर्जेचा आणि गुरुत्वीय गुरुत्वीय ऊर्जेचा संबंध काय आहे?",
+          "choices": [
+            "गतीशील ऊर्जा गुरुत्वीय ऊर्जेच्या अर्ध्या आहे",
+            "गुरुत्वीय ऊर्जा गतीशील ऊर्जेच्या दुप्पट आहे",
+            "गतीशील ऊर्जा गुरुत्वीय ऊर्जेच्या समान आहे",
+            "गुरुत्वीय ऊर्जा गतीशील ऊर्जेच्या चौपट आहे"
+          ],
+          "solution": "वृत्ताकार ओरबिटमध्ये, उपग्रहाची गतीशील ऊर्जा त्याच्या गुरुत्वीय ऊर्जेच्या परिमाणाच्या अर्ध्या आहे, परंतु गुरुत्वीय ऊर्जा ऋण असते आणि गतीशील ऊर्जा धन असते. हे गतीशील ऊर्जा गुरुत्वीय ऊर्जेच्या परिमाणाच्या अर्ध्या असते. इतर विकल्प ओरबिटल यंत्रांमध्ये गतीशील आणि गुरुत्वीय ऊर्जेच्या संबंधाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi textbooks. The solution explanation is clear and matches the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Mistakenly assumes the potential energy is twice the kinetic energy",
+        "Misinterprets the relationship between the energies",
+        "Misunderstands the energy relationship"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0. The solution correctly identifies that kinetic energy is half the magnitude of the potential energy, which is consistent with the physics of a satellite in a circular orbit. The reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph107.pdf",
+          "ordinal": 14,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph107.pdf",
+          "ordinal": 15,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph107.pdf",
+          "ordinal": 16,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:56:56.837Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

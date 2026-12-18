@@ -1,0 +1,1359 @@
+{
+  "subject": "GEOGRAPHY",
+  "classLevel": 11,
+  "chapter": "Chapter 3 (Fundamentals of Physical Geography) — Interior of the Earth",
+  "name": "Interior of the Earth",
+  "slug": "geography-11-interior-of-the-earth",
+  "summary": "The chapter explains the structure and composition of the Earth's interior, including the crust, mantle, and core.",
+  "position": 3,
+  "source": "generated against NCERT Geography, Class 11, chapter 3 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "पृथ्वी का आंतरिक भाग।",
+      "summary": "अंतर्गत संरचना और बनावट के बारे में अध्याय समझाता है, जिसमें क्रस्ट, मैंटल और कोर शामिल हैं।"
+    },
+    "mr": {
+      "name": "पृथ्वीचा आंतरिक भाग.",
+      "summary": "या अध्यायात पृथ्वीच्या आंतरिक भागाची संरचना आणि रचना समजावून सांगितली आहे, ज्यामध्ये क्रस्ट, मॅंटल आणि कोर समाविष्ट आहेत."
+    }
+  },
+  "board": "NCERT",
+  "book": "Fundamental of Physical Geography",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-15T12:08:40.138Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about the focus of an earthquake?",
+      "choices": [
+        "It is the point on the surface directly above the epicentre",
+        "It is the source of energy that causes an earthquake",
+        "It is the first point to experience earthquake waves",
+        "It is the zone where earthquake waves are not reported"
+      ],
+      "answerIndex": 1,
+      "solution": "The focus of an earthquake is the source of energy that causes the earthquake, as it is where the seismic waves originate. The point directly above the focus is called the epicentre, not the focus itself. The first point to experience earthquake waves is the epicentre, not the focus. The zone where earthquake waves are not reported is known as the shadow zone, which is unrelated to the focus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा भूकंप के केंद्र के बारे में सही कथन है?",
+          "choices": [
+            "यह भूकंप के अधिकेंद्र के ठीक ऊपर सतह का बिंदु है",
+            "यह भूकंप के कारण ऊर्जा का स्रोत है",
+            "यह भूकंप तरंगों को पहले अनुभव करने वाला बिंदु है",
+            "यह वह क्षेत्र है जहां भूकंप तरंगों की रिपोर्ट नहीं की जाती है"
+          ],
+          "solution": "भूकंप का केंद्र ऊर्जा का स्रोत है जो भूकंप के कारण होता है, क्योंकि यह वह स्थान है जहां भूकंप तरंगें उत्पन्न होती हैं। ठीक ऊपर सतह का बिंदु अधिकेंद्र कहलाता है, न कि केंद्र स्वयं। भूकंप तरंगों को पहले अनुभव करने वाला बिंदु अधिकेंद्र है, न कि केंद्र। वह क्षेत्र जहां भूकंप तरंगों की रिपोर्ट नहीं की जाती है, छाया क्षेत्र कहलाता है, जो केंद्र से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Hindi textbooks. The meaning, options, and solution are consistent with the original English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता भूकंपाच्या केंद्राबद्दल बरोबर विधान आहे?",
+          "choices": [
+            "ते इ.म. (एपिसेंटर) च्या थेट वर असलेले बिंदू आहे",
+            "ते भूकंप निर्माण करणारा ऊर्जा स्रोत आहे",
+            "ते भूकंप तरंगांचा पहिला बिंदू असतो",
+            "ते भूकंप तरंगांची नोंद न केल्याचे क्षेत्र आहे"
+          ],
+          "solution": "भूकंपाचे केंद्र हे भूकंप निर्माण करणारा ऊर्जा स्रोत आहे, कारण तेथे भूकंप तरंग उत्पन्न होतात. थेट वर असलेला बिंदू इ.म. असतो, केंद्र नव्हे. भूकंप तरंगांचा पहिला बिंदू इ.म. असतो, केंद्र नव्हे. भूकंप तरंगांची नोंद न केल्याचे क्षेत्र हे छायाक्षेत्र म्हणून ओळखले जाते, जे केंद्राशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses focus with epicentre",
+        null,
+        "Incorrectly identifies focus as the first point to experience waves",
+        "Confuses focus with the shadow zone"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the focus is indeed the source of energy that causes an earthquake. The author's reasoning is accurate and matches standard geological definitions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about the Earth's mantle?",
+      "choices": [
+        "It is the outermost layer of the Earth",
+        "It is made up of very heavy materials like nickel and iron",
+        "It is the main source of magma",
+        "It is thinner under the continents than under the oceans"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the mantle is the main source of magma. The other options are incorrect because the crust is the outermost layer, the core contains nickel and iron, and the mantle is thicker under the continents.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा भू-आवरण के बारे में सही कथन है?",
+          "choices": [
+            "यह पृथ्वी की बाहरी परत है",
+            "यह निकेल और लोहे जैसे भारी सामग्री से बना हुआ है",
+            "यह मैग्मा का मुख्य स्रोत है",
+            "यह महाद्वीपों के नीचे समुद्र के नीचे की तुलना में पतला है"
+          ],
+          "solution": "सही उत्तर यह है कि आवरण मैग्मा का मुख्य स्रोत है। अन्य विकल्प गलत हैं क्योंकि क्रस्ट बाहरी परत है, कोर में निकेल और लोहा होता है, और आवरण महाद्वीपों के नीचे महासागर के नीचे की तुलना में मोटा होता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता भूतालाच्या बाबतीत बरोबर विधान आहे?",
+          "choices": [
+            "तो भूतालाचा बाह्यतम पर्ती आहे",
+            "तो निकेल आणि लोह यासारख्या खूप भारी पदार्थांनी बनलेला आहे",
+            "तो मॅग्माचा मुख्य स्रोत आहे",
+            "तो महाद्वीपाखाली समुद्राखाली तुलनेने थोडा जास्त असतो"
+          ],
+          "solution": "बरोबर उत्तर हे असे आहे की ताल हा मॅग्माचा मुख्य स्रोत आहे. इतर विधाने चूक आहेत कारण क्रस्ट हा बाह्यतम पर्ती आहे, कोरमध्ये निकेल आणि लोह आहे, आणि ताल महाद्वीपाखाली जास्त जास्त असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the mantle with the crust",
+        "Confuses the composition of the mantle with that of the core",
+        null,
+        "Incorrectly states the thickness of the mantle"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as the mantle is indeed the main source of magma. The other options reflect common misconceptions about the Earth's layers.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 6,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How do scientists estimate the temperature and pressure at different depths inside the earth?",
+      "choices": [
+        "By analyzing the material from meteors",
+        "By studying the structure of volcanoes",
+        "By examining the properties of rocks in shallow surface layers",
+        "By using data from deep drilling projects"
+      ],
+      "answerIndex": 3,
+      "solution": "Scientists use data from deep drilling projects to estimate temperature and pressure at different depths inside the Earth because these projects provide direct measurements from deep within the planet. The other options do not offer the same level of direct or accurate data about deep Earth conditions. Analyzing meteor materials, studying volcanoes, or examining surface rocks does not provide the necessary depth-specific information.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वैज्ञानिक पृथ्वी के अंदर विभिन्न गहराइयों पर तापमान और दबाव का अनुमान कैसे लगाते हैं?",
+          "choices": [
+            "मीटियरों के सामग्री के विश्लेषण द्वारा",
+            "ज्वालामुखी की संरचना के अध्ययन द्वारा",
+            "सतह की गहराई में चट्टानों के गुणों के अध्ययन द्वारा",
+            "गहरे बोरिंग परियोजनाओं से डेटा का उपयोग करके"
+          ],
+          "solution": "वैज्ञानिक गहरे बोरिंग परियोजनाओं से डेटा का उपयोग करके पृथ्वी के अंदर विभिन्न गहराइयों पर तापमान और दबाव का अनुमान लगाते हैं क्योंकि इन परियोजनाओं से ग्रह के अंदर सीधे मापदंड प्राप्त होते हैं। अन्य विकल्प गहरे पृथ्वी की स्थिति के बारे में आवश्यक गहराई-विशिष्ट जानकारी प्रदान नहीं करते हैं। मीटियरों के सामग्री के विश्लेषण, ज्वालामुखी के अध्ययन या सतही चट्टानों के अध्ययन गहराई-विशिष्ट जानकारी प्रदान नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूगोल विषयातील विद्यार्थी भूमिगत विविध गहनतांवर तापमान आणि दाबाचे अंदाज कसे ठरवतात?",
+          "choices": [
+            "मीटिओरच्या सामग्रीचा विश्लेषण करून",
+            "ज्वालामुखीच्या संरचनेचा अभ्यास करून",
+            "उथळ सतही थरातील बटाट्यांच्या गुणधर्मांचा अभ्यास करून",
+            "खोल बोअरिंग प्रकल्पांच्या डेटाचा वापर करून"
+          ],
+          "solution": "भूमिगत विविध गहनतांवर तापमान आणि दाबाचे अंदाज ठरवण्यासाठी विज्ञानी खोल बोअरिंग प्रकल्पांच्या डेटाचा वापर करतात कारण या प्रकल्पांमुळे ग्रहाच्या आतल्या भागातील थेट मोजणी मिळते. इतर विकल्पांमुळे गहन भूमिगत अवस्थांबद्दल थेट किंवा अचूक डेटा मिळत नाही. मीटिओरच्या सामग्रीचा विश्लेषण करणे, ज्वालामुखीचा अभ्यास करणे किंवा सतही बटाट्यांचा अभ्यास करणे गहनतासंबंधी महत्वाची माहिती प्रदान करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believing that meteor materials represent Earth's interior composition",
+        "Believing that volcanic structures directly reveal deep Earth conditions without considering indirect methods",
+        "students may think surface rocks represent deep Earth conditions",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as deep drilling projects provide direct data on temperature and pressure at different depths. The other options are incorrect because they rely on indirect or misleading assumptions about the Earth's interior.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why do S-waves not travel through the Earth's outer core?",
+      "choices": [
+        "Because the outer core is a liquid layer",
+        "Because the outer core is a solid layer",
+        "Because the outer core is not dense enough",
+        "Because the outer core is too hot"
+      ],
+      "answerIndex": 0,
+      "solution": "S-waves cannot travel through liquids, and the outer core is a liquid layer, which is why they do not pass through it. The outer core is not solid, so the option suggesting it is a solid layer is incorrect. Density and temperature alone do not determine whether S-waves can travel through a material.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भूमिगत बाह्य कोर से एस-तरंगें क्यों नहीं गुजरतीं?",
+          "choices": [
+            "क्योंकि बाह्य कोर एक द्रव पर слेन है",
+            "क्योंकि बाह्य कोर एक ठोस परत है",
+            "क्योंकि बाह्य कोर पर्याप्त घनत्व नहीं है",
+            "क्योंकि बाह्य कोर बहुत गर्म है"
+          ],
+          "solution": "एस-तरंगें द्रवों से नहीं गुजर सकतीं, और बाह्य कोर एक द्रव परत है, जिसके कारण वे इसमें से नहीं गुजरतीं। बाह्य कोर ठोस नहीं है, इसलिए वह विकल्प गलत है जो इसे एक ठोस परत मानता है। घनत्व और तापमान अकेले किसी सामग्री से एस-तरंगों के गुजरने के निर्धारण में महत्वपूर्ण नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमिगत बाह्य कोरमधून एस-तरंग का पसरत नाहीत?",
+          "choices": [
+            "कारण बाह्य कोर हा द्रव परत आहे",
+            "कारण बाह्य कोर हा घन परत आहे",
+            "कारण बाह्य कोर पुरेसा घन नाही",
+            "कारण बाह्य कोर खूप उबदार आहे"
+          ],
+          "solution": "एस-तरंग द्रवांमधून पसरू शकत नाहीत, आणि बाह्य कोर हा द्रव परत आहे, ज्यामुळे ते त्यामधून पसरत नाहीत. बाह्य कोर घन नाही, म्हणून त्याचा घन परत असल्याचा विकल्प चुकीचा आहे. घनता आणि तापमान एकट्याने एस-तरंगांच्या पसरणाच्या निर्णयावर परिणाम करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes the outer core is solid",
+        "Misunderstands the effect of density on S-waves",
+        "Misunderstands the effect of temperature on S-waves"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as S-waves cannot travel through liquids. The author's reasoning is accurate and aligns with scientific understanding. The distractors reflect common misconceptions about the properties of the Earth's outer core.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an earthquake occurs in an area with a high geothermal gradient, what is the first step in the process of generating geothermal energy?",
+      "choices": [
+        "Groundwater absorbs heat from the rocks and becomes hot",
+        "Steam is used to drive turbines and generate electricity",
+        "The Earth grows progressively hotter with increasing depth",
+        "The steam turns into lava"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is that groundwater in such areas absorbs heat from the rocks and becomes hot. This is the first step in the geothermal energy generation process, as the heat from the rocks is transferred to the groundwater. The other options describe later steps or are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक क्षेत्र में ज्वालामुखीय तापीय प्रवणता उच्च होती है, तो ज्वालामुखीय ऊर्जा के उत्पादन की प्रक्रिया में पहला चरण क्या है?",
+          "choices": [
+            "भूजल चट्टानों से गर्मी अवशोषित कर गर्म हो जाता है",
+            "भाप टर्बाइन को चलाने और बिजली उत्पन्न करने के लिए उपयोग की जाती है",
+            "भूमि के गहराई के साथ धीरे-धीरे गर्म हो जाती है",
+            "भाप लावा में बदल जाती है"
+          ],
+          "solution": "सही उत्तर यह है कि इस तरह के क्षेत्रों में भूजल चट्टानों से गर्मी अवशोषित कर गर्म हो जाता है। यह ज्वालामुखीय ऊर्जा उत्पादन प्रक्रिया में पहला चरण है, क्योंकि चट्टानों से ऊष्मा भूजल में स्थानांतरित हो जाती है। अन्य विकल्प बाद के चरणों का वर्णन करते हैं या गलत हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate technical terms used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका उच्च भूतापीय ढाल असलेल्या भागात भूकंप घडल्यास, भूतापीय ऊर्जेच्या उत्पादनाच्या प्रक्रियेत पहिला टप्पा काय असेल?",
+          "choices": [
+            "भूजल रॉकमधून ऊष्मा शोषून उबदार होते",
+            "भाप टर्बाइन्स चालवण्यासाठी वापरली जाते आणि विद्युत उत्पादन होते",
+            "भूमिमापनासह भूमितल अधिक उबदार होत जाते",
+            "भाप लावा मध्ये बदलते"
+          ],
+          "solution": "योग्य उत्तर असे आहे की अशा भागात भूजल रॉकमधून ऊष्मा शोषून उबदार होते. हे भूतापीय ऊर्जेच्या उत्पादनाच्या प्रक्रियेत पहिला टप्पा आहे, कारण रॉकमधून ऊष्मा भूजलामध्ये प्रसारित होते. इतर विकल्पांमध्ये नंतरच्या टप्प्यांचे वर्णन केले आहे किंवा ते अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original English content with appropriate Marathi terminology for geothermal concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sequence of steps",
+        "Incorrectly identifies the final outcome as the first step",
+        "Misunderstands the relationship between heat and geothermal energy"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as groundwater absorbing heat from rocks is indeed the first step in geothermal energy generation. The other options either describe later steps or contain misconceptions about the process.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 6,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following intrusive forms is a large dome-shaped body of igneous rock?",
+      "choices": [
+        "Batholith",
+        "Sill",
+        "Dyke",
+        "Lacolith"
+      ],
+      "answerIndex": 3,
+      "solution": "Lacoliths are large, dome-shaped bodies of igneous rock formed when magma intrudes into a crustal layer. Batholiths are much larger and not specifically dome-shaped, sills are horizontal layers, and dykes are vertical. Therefore, the correct answer is lacolith.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अंतर्निहित रूप अग्निमुखी चट्टान के एक बड़े डोम-आकार वाले निर्माण का प्रतिनिधित्व करता है?",
+          "choices": [
+            "बैथोलिथ",
+            "सिल",
+            "डाइक",
+            "लैकोलिथ"
+          ],
+          "solution": "लैकोलिथ अग्निमुखी चट्टान के एक बड़े डोम-आकार वाले निर्माण होते हैं जब मैग्मा भूपटल की परत में प्रवेश करता है। बैथोलिथ बहुत बड़े होते हैं और विशेष रूप से डोम-आकार नहीं होते, सिल क्षैतिज परतें होती हैं और डाइक क्षैतिज होती हैं। इसलिए, सही उत्तर लैकोलिथ है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are correctly translated and match standard Hindi geological vocabulary.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अंतर्निहित आकार अग्निशिल्ल च्या घटकांचा मोठा डोम-आकाराचा भाग आहे?",
+          "choices": [
+            "बॅथोलिथ",
+            "सिल",
+            "डायक",
+            "लॅकोलिथ"
+          ],
+          "solution": "लॅकोलिथ हे अग्निशिल्ल च्या घटकांचा मोठा, डोम-आकाराचा भाग आहे जो जमिनीच्या थरात ज्वालामुखीच्या ज्वाला अंतर्निहित होऊन तयार होतो. बॅथोलिथ मोठे असतात आणि विशिष्टपणे डोम-आकाराचे नसतात, सिल हे उभे थर असतात आणि डायक खोल असतात. म्हणूनच योग्य उत्तर लॅकोलिथ आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi geological terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses lacolith with batholith, which is a large granitic body",
+        "Confuses lacolith with sill, which is a horizontal intrusive rock layer",
+        "Confuses lacolith with dyke, which is a vertical intrusive structure\",\"Correct answer, no reason needed for distractor\"]},{",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the author's key. Lacolith is indeed a large dome-shaped intrusive igneous body, while batholiths are larger and more massive, sills are horizontal, and dykes are vertical.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the primary reason scientists use seismic waves to study the earth's interior?",
+      "choices": [
+        "To locate underground water sources for mining",
+        "To predict the timing of volcanic eruptions",
+        "To determine the age of the earth's crust",
+        "To gain insight into the layered structure of the earth"
+      ],
+      "answerIndex": 3,
+      "solution": "Seismic waves travel through different materials in the Earth and change speed or direction, allowing scientists to deduce the composition and structure of the Earth's layers. The other options do not align with how seismic waves are used in geological studies. The primary purpose is to understand the Earth's internal structure, not to locate water, predict eruptions, or determine the age of the crust.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भूगोल के विज्ञानी भूमि के आंतरिक हिस्से के अध्ययन के लिए भूकंपीय तरंगों का उपयोग क्यों करते हैं?",
+          "choices": [
+            "खनन के लिए भूमिगत जल स्रोतों की स्थिति ज्ञात करने के लिए",
+            "ज्वालामुखी उद्गार के समय का अनुमान लगाने के लिए",
+            "भूपटल की आयु निर्धारित करने के लिए",
+            "भूमि की परतदार संरचना के बारे में जानकारी प्राप्त करने के लिए"
+          ],
+          "solution": "भूकंपीय तरंगें भूमि में विभिन्न सामग्रियों के माध्यम से यात्रा करती हैं और गति या दिशा में बदलाव लाती हैं, जिससे वैज्ञानिक भूमि की परतों के संघटन और संरचना का अनुमान लगा सकते हैं। अन्य विकल्प भूकंपीय तरंगों के भूगोलीय अध्ययन में उपयोग के साथ मेल नहीं खाते। मुख्य उद्देश्य भूमि की आंतरिक संरचना को समझना है, न कि जल की स्थिति ज्ञात करना, उद्गार का अनुमान लगाना या भूपटल की आयु निर्धारित करना।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूगोल वर्ग 11. लक्ष्य भाषा: मराठी. भूमिगत भागाच्या अभ्यासासाठी वैज्ञानिक का भूकंप तरंगांचा वापर करतात?",
+          "choices": [
+            "खालच्या जमिनीवर जल स्रोत शोधण्यासाठी खनन करण्यासाठी",
+            "ज्वालामुखी उफाळण्याच्या वेळेचा अंदाज घेण्यासाठी",
+            "भूपटलाच्या वयाचा निर्धार करण्यासाठी",
+            "भूमिगत भागाच्या थरलेल्या संरचनेचा अभ्यास करण्यासाठी"
+          ],
+          "solution": "भूकंप तरंग भूमिगत विविध पदार्थांमधून जातात आणि वेग किंवा दिशा बदलतात, ज्यामुळे वैज्ञानिकांना भूमिगत थरांचा घटक आणि संरचना अंदाज करता येते. इतर विकल्प भूगोलीय अभ्यासात भूकंप तरंगांच्या वापराशी संगत नाहीत. प्राथमिक उद्देश भूमिगत भागाच्या संरचनेचा अभ्यास करणे आहे, जल स्रोत शोधणे, ज्वालामुखी उफाळण्याचा अंदाज घेणे किंवा भूपटलाच्या वयाचा निर्धार करणे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "students confuse seismic waves with methods used in resource exploration",
+        "Belief that seismic waves are used to forecast specific geological events like eruptions",
+        "Confuses seismic waves' use for structure with dating methods like radiometric dating",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as seismic waves are used to infer the Earth's layered structure. The other options represent common misconceptions about the purpose of seismic wave studies.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a volcanic landform that is formed when lava cools in a horizontal direction in a weak plane?",
+      "choices": [
+        "Caldera",
+        "Lacolith",
+        "Batholith",
+        "Sill"
+      ],
+      "answerIndex": 3,
+      "solution": "A sill is a volcanic landform formed when magma cools in a horizontal direction within a weak plane. Calderas are large depressions formed by volcanic collapse, lacoliths are dome-shaped intrusive igneous bodies, and batholiths are large masses of intrusive igneous rock. Therefore, the correct answer is sill.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ज्वालामुखीय भूआकृति है जो जब लावा एक कमजोर तल पर क्षैतिज दिशा में ठंडा होता है?",
+          "choices": [
+            "कैलडेरा",
+            "लैकोलिथ",
+            "बैथोलिथ",
+            "सिल"
+          ],
+          "solution": "एक सिल ज्वालामुखीय भूआकृति है जो जब मैग्मा एक कमजोर तल में क्षैतिज दिशा में ठंडा होता है। कैलडेरा ज्वालामुखीय गिरावट के कारण बने बड़े अवनमन होते हैं, लैकोलिथ एक डोम आकार के आंतरिक आग्नेय शरीर होते हैं, और बैथोलिथ आंतरिक आग्नेय चट्टान के बड़े द्रव्यमान होते हैं। इसलिए, सही उत्तर सिल है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate geological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ज्वालामुखीचे भूआकृती आहे जे असे बल कमजोर तलावात असताना ज्वालामुखी विसर्जन ठार राहतात?",
+          "choices": [
+            "कॅल्डेरा",
+            "लॅकॉलिथ",
+            "बॅथॉलिथ",
+            "सिल"
+          ],
+          "solution": "सिल ही ज्वालामुखीची भूआकृती आहे जी मॅग्मा बल कमजोर तलावात असताना ठार राहतात. कॅल्डेरा ही ज्वालामुखी विसर्जनामुळे बनलेली मोठी खांब आहे, लॅकॉलिथ ही गोलाकार आंतरिक ज्वालामुखी शरीर आहे आणि बॅथॉलिथ ही आंतरिक ज्वालामुखी चट्टा आहे. म्हणूनच, योग्य उत्तर सिल आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the technical terms used in Marathi geology textbooks. The structure and meaning of the question and options match the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses sill with caldera, which is a collapsed depression",
+        "Confuses sill with lacolith, which is a dome-shaped intrusive body",
+        "Confuses sill with batholith, which is a large granitic body\",\"Correct answer, no reason needed for distractor\"]},{",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3 (Sill), as sills are indeed horizontal intrusive igneous rock formations. The author's reasoning is accurate and matches the geological definitions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is an example of an indirect source of information about the earth's interior?",
+      "choices": [
+        "Volcanic eruptions",
+        "Gold mines in South Africa",
+        "Analysis of seismic waves",
+        "Direct drilling into the earth's crust"
+      ],
+      "answerIndex": 2,
+      "solution": "Analysis of seismic waves is an indirect source of information because it involves studying how waves travel through the Earth without physically accessing its interior. Volcanic eruptions and direct drilling provide direct samples or observations, while gold mines in South Africa are also a direct method of accessing Earth's layers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा पृथ्वी के आंतरिक भाग के बारे में जानकारी के अप्रत्यक्ष स्रोत का उदाहरण है?",
+          "choices": [
+            "ज्वालामुखी फूटना",
+            "दक्षिण अफ्रीका में सोने के खाने",
+            "भूकंपीय तरंगों के विश्लेषण",
+            "पृथ्वी की पपड़ी में सीधा बोरिंग"
+          ],
+          "solution": "भूकंपीय तरंगों के विश्लेषण एक अप्रत्यक्ष स्रोत है क्योंकि इसमें पृथ्वी के आंतरिक भाग में बिना भौतिक रूप से पहुंचे तरंगों के यात्रा का अध्ययन किया जाता है। ज्वालामुखी फूटना और सीधा बोरिंग प्रत्यक्ष नमूने या अवलोकन प्रदान करते हैं, जबकि दक्षिण अफ्रीका में सोने के खाने भी पृथ्वी की परतों तक पहुंचने की एक प्रत्यक्ष विधि है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते भूगोलाच्या आतील भागाबद्दल माहितीचे अप्रत्यक्ष स्रोत आहे?",
+          "choices": [
+            "ज्वालामुखींचे उफाळ",
+            "दक्षिण आफ्रिकेतील सोन्याचे खाणे",
+            "भूकंप तरंगांचा विश्लेषण",
+            "भूमिगत परत खोदणे"
+          ],
+          "solution": "भूकंप तरंगांचा विश्लेषण अप्रत्यक्ष माहितीचा स्रोत आहे कारण ते भूमिगत भागाच्या आत तरंगांच्या प्रवासाचा अभ्यास करते. ज्वालामुखींचे उफाळ आणि भूमिगत परत खोदणे भूमिगत भागाच्या नमुन्यांचे किंवा निरीक्षणाचे प्रत्यक्ष नमुने प्रदान करतात, तर दक्षिण आफ्रिकेतील सोन्याचे खाणे भूमिगत भागाच्या परत जाण्याच्या प्रत्यक्ष पद्धती आहेत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Volcanic eruptions are a direct source of material for analysis.",
+        "Gold mines in South Africa are direct sources of information.",
+        null,
+        "Drilling into the earth's crust is a direct method of obtaining information."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (Analysis of seismic waves), as it is an indirect method of studying the Earth's interior. The other options are direct methods, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If an earthquake occurs and the shadow zone for S-waves is larger than for P-waves, what might this suggest about the Earth's interior?",
+      "choices": [
+        "The Earth has a larger liquid core",
+        "The Earth has a smaller liquid core",
+        "The Earth has a solid inner core",
+        "The Earth has a magnetic field"
+      ],
+      "answerIndex": 0,
+      "solution": "The larger shadow zone for S-waves suggests that they are blocked more extensively, which occurs when they encounter a liquid layer, such as the outer core. This is consistent with the understanding that the Earth's outer core is liquid. The other options are not directly supported by the size of the shadow zone for S-waves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि भूकंप होता है और एस-तरंगों के छाया क्षेत्र, पी-तरंगों के छाया क्षेत्र की तुलना में बड़ा होता है, तो इसका अर्थ पृथ्वी के आंतरिक भाग के बारे में क्या हो सकता है?",
+          "choices": [
+            "पृथ्वी के पास एक बड़ा तरल कोर है",
+            "पृथ्वी के पास एक छोटा तरल कोर है",
+            "पृथ्वी के पास एक ठोस आंतरिक कोर है",
+            "पृथ्वी के पास एक चुंबकीय क्षेत्र है"
+          ],
+          "solution": "एस-तरंगों के छाया क्षेत्र का बड़ा होना इस बात का संकेत देता है कि वे अधिक व्यापक रूप से बाधित होती हैं, जो तब होता है जब वे तरल पर слой, जैसे बाहरी कोर के संपर्क में आती हैं। इसका अर्थ है कि पृथ्वी के बाहरी कोर तरल है। अन्य विकल्प एस-तरंगों के छाया क्षेत्र के आकार से सीधे समर्थित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, technical terms, and logical structure. The correct answer remains option (1), and the distractors are still incorrect in the translated version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर भूकंप घडला आणि S-तरंगांचा छाया क्षेत्र P-तरंगांच्या तुलनेत मोठा असेल, तर हे पृथ्वीच्या आंतरिक भागाबद्दल काय सूचित करू शकते?",
+          "choices": [
+            "पृथ्वीला मोठा द्रव कोर आहे",
+            "पृथ्वीला लहान द्रव कोर आहे",
+            "पृथ्वीला घन आंतरिक कोर आहे",
+            "पृथ्वीला चुंबकीय क्षेत्र आहे"
+          ],
+          "solution": "S-तरंगांचा छाया क्षेत्र मोठा असल्यामुळे ते अधिक विस्तृतपणे अडवले जातात, जे द्रव परत भागाशी भेडसावल्यास घडते, जसे बाह्य कोर. हे पृथ्वीच्या बाह्य कोर द्रव असल्याच्या ज्ञानाशी अनुरूप आहे. इतर विकल्पांच्या छाया क्षेत्राच्या आकाराशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes that a larger shadow zone implies a smaller liquid core",
+        "Misunderstands the relationship between shadow zones and core structure",
+        "Knows about the core but not its implications for shadow zones\",\"Confuses the role of the magnetic field with wave propagation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that S-waves cannot travel through liquids, so a larger shadow zone implies a larger liquid core. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following statements about earthquake waves is correct?",
+      "choices": [
+        "P-waves travel slower than S-waves",
+        "S-waves can travel through gases, liquids, and solids",
+        "P-waves are longitudinal waves",
+        "S-waves are the most destructive"
+      ],
+      "answerIndex": 2,
+      "solution": "P-waves are longitudinal waves because they move in the same direction as the wave propagation, similar to sound waves. S-waves cannot travel through gases because they require a rigid medium to move, and they are transverse waves. S-waves are not the most destructive; surface waves typically cause the most damage during an earthquake.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा भूकंप तरंगों के बारे में कथन सही है?",
+          "choices": [
+            "P-तरंगें S-तरंगों की तुलना में धीमी गति से यात्रा करती हैं",
+            "S-तरंगें गैसों, तरलों और ठोसों में यात्रा कर सकती हैं",
+            "P-तरंगें अनुदैर्ध्य तरंगें हैं",
+            "S-तरंगें सबसे अधिक विनाशकारी हैं"
+          ],
+          "solution": "P-तरंगें अनुदैर्ध्य तरंगें हैं क्योंकि वे तरंग प्रसार की दिशा में गति करती हैं, जैसे कि ध्वनि तरंगें। S-तरंगें गैसों में यात्रा नहीं कर सकती हैं क्योंकि उन्हें कठोर माध्यम की आवश्यकता होती है और वे अनुप्रस्थ तरंगें हैं। S-तरंगें सबसे अधिक विनाशकारी नहीं हैं; भूकंप के दौरान सतही तरंगें अक्सर सबसे अधिक क्षति करती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi terminology for seismic waves.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता भूकंपाच्या तरंगांबद्दलचा विधान बरोबर आहे?",
+          "choices": [
+            "P-तरंग S-तरंगांपेक्षा वेगवान जातात",
+            "S-तरंग वायू, द्रव आणि घन पदार्थांमधून जाऊ शकतात",
+            "P-तरंग अनुदैर्घ्य तरंग आहेत",
+            "S-तरंग अतिशय नुकसानकारक आहेत"
+          ],
+          "solution": "P-तरंग अनुदैर्घ्य तरंग आहेत कारण ते तरंग प्रसाराच्या दिशेत चालतात, जे ध्वनी तरंगांसारखे आहे. S-तरंग वायूमधून जाऊ शकत नाहीत कारण त्यांना कठोर माध्यम आवश्यक असतो आणि ते अनुलंब तरंग आहेत. S-तरंग अतिशय नुकसानकारक नसतात; भूकंपादरम्यान सर्वात जास्त नुकसान ओलांडणारे तरंग होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for seismic waves.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the speed of P and S-waves",
+        "Misunderstands the medium through which S-waves can travel",
+        null,
+        "Confuses surface waves with S-waves"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as P-waves are indeed longitudinal waves, similar to sound waves. The author's solution is accurate, and the reasons for the incorrect options align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why are surface waves considered the most damaging type of earthquake wave?",
+      "choices": [
+        "Because they travel the fastest",
+        "Because they cause displacement of rocks and collapse of structures",
+        "Because they are the first to arrive at the surface",
+        "Because they are the least destructive"
+      ],
+      "answerIndex": 1,
+      "solution": "Surface waves are the most damaging because they cause displacement of rocks and collapse of structures. They are not the fastest or the first to arrive, and they are not the least destructive, as their movement along the Earth's surface leads to significant damage.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भूकम्प तरंगों के सबसे क्षतिकारक प्रकार के रूप में सतही तरंगों को क्यों माना जाता है?",
+          "choices": [
+            "क्योंकि वे सबसे तेज यात्रा करती हैं",
+            "क्योंकि वे चट्टानों के विस्थापन और संरचनाओं के ढहने के कारण होती हैं",
+            "क्योंकि वे सतह पर पहुंचने वाली पहली होती हैं",
+            "क्योंकि वे सबसे कम विनाशकारी होती हैं"
+          ],
+          "solution": "सतही तरंगें सबसे क्षतिकारक मानी जाती हैं क्योंकि वे चट्टानों के विस्थापन और संरचनाओं के ढहने के कारण होती हैं। वे सबसे तेज या पहले नहीं होती हैं, और वे सबसे कम विनाशकारी नहीं होती हैं, क्योंकि उनकी धरती की सतह पर गति बड़े नुकसान के कारण होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for seismic waves.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूकंपाच्या लहरी असे का विचारले जातात की ते भूकंपाच्या सर्वात नुकसानकारक प्रकार आहेत?",
+          "choices": [
+            "कारण ते सर्वात वेगाने पसरतात",
+            "कारण ते बटाट्यांच्या विस्थापन आणि इमारतींच्या कोलमडून जाण्याचे कारण बनतात",
+            "कारण ते पृष्ठभागावर पहिल्यांदा पोहोचतात",
+            "कारण ते सर्वात कमी नुकसानकारक आहेत"
+          ],
+          "solution": "पृष्ठभागाच्या लहरी एकूण नुकसानकारक असतात कारण त्या बटाट्यांच्या विस्थापन आणि इमारतींच्या कोलमडून जाण्याचे कारण बनतात. त्या सर्वात वेगाने पसरत नाहीत आणि पृष्ठभागावर पहिल्यांदा पोहोचत नाहीत, आणि त्या सर्वात कमी नुकसानकारक नाहीत, कारण त्यांचे धरतीच्या पृष्ठभागावरील चालन अतिशय नुकसानकारक असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for seismic waves and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses surface waves with P-waves",
+        null,
+        "Knows about the effects of surface waves but not the specific reason for their damage\",\"Misunderstands the sequence of wave arrival\",\"Misinterprets the overall destructiveness of surface waves\"]}]}jsonData: {",
+        "items"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as surface waves cause displacement and structural collapse. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If an earthquake occurs at a point on Earth, which of the following would be the most accurate way to determine its shadow zone?",
+      "choices": [
+        "By measuring the gravitational pull at different locations",
+        "By studying the magnetic field variations",
+        "By analyzing the arrival times of seismic waves at different seismograph stations",
+        "By observing the distribution of magnetic materials in the crust"
+      ],
+      "answerIndex": 2,
+      "solution": "Analyzing the arrival times of seismic waves at different seismograph stations allows scientists to determine how the waves travel through Earth's layers, revealing the shadow zone where certain waves do not reach. Gravitational pull, magnetic field variations, and magnetic material distribution do not directly relate to how seismic waves are affected by Earth's internal structure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि पृथ्वी पर किसी बिंदु पर भूकंप होता है, तो निम्नलिखित में से कौन-सा उपाय इसके छाया क्षेत्र को निर्धारित करने के लिए सबसे सटीक होगा?",
+          "choices": [
+            "अलग-अलग स्थानों पर गुरुत्वाकर्षण बल के मापन द्वारा",
+            "चुंबकीय क्षेत्र के भिन्नताओं के अध्ययन द्वारा",
+            "अलग-अलग भूकंप मापक स्टेशनों पर भूकंप तरंगों के आगमन के समय के विश्लेषण द्वारा",
+            "क्रस्ट में चुंबकीय सामग्री के वितरण के अवलोकन द्वारा"
+          ],
+          "solution": "अलग-अलग भूकंप मापक स्टेशनों पर भूकंप तरंगों के आगमन के समय के विश्लेषण द्वारा वैज्ञानिक भूमि की परतों में तरंगों के यात्रा के बारे में जान सकते हैं, जो छाया क्षेत्र को दर्शाता है जहां कुछ तरंगें नहीं पहुंचतीं। गुरुत्वाकर्षण बल, चुंबकीय क्षेत्र के भिन्नताओं और चुंबकीय सामग्री के वितरण के बराबर भूमिगत संरचना के तरंगों पर प्रभाव के सीधे संबंध नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा भूकंप जमीनीवरील एखाद्या बिंदूवर घडला, तर खालीलपैकी कोणता सर्वात अचूक पद्धतीने त्याच्या छाया क्षेत्राचे निर्धारण करेल?",
+          "choices": [
+            "विविध जागांवर गुरुत्वाकर्षणाच्या खांबाचे मोजणे",
+            "चुंबकीय क्षेत्राच्या विचलनांचा अभ्यास करणे",
+            "विविध सिस्मोग्राफ स्टेशनवर भूकंप तरंगांच्या आगमन वेळा विश्लेषित करणे",
+            "क्रस्टमध्ये चुंबकीय पदार्थांच्या वितरणाचा अवलोकन करणे"
+          ],
+          "solution": "विविध सिस्मोग्राफ स्टेशनवर भूकंप तरंगांच्या आगमन वेळांचा विश्लेषण करणे वैज्ञानिकांना पृथ्वीच्या थरांमधून तरंगांच्या प्रवासाचे निर्धारण करण्यास मदत करते, जे छाया क्षेत्राचे निर्धारण करते जेथे काही तरंग जाऊ शकत नाहीत. गुरुत्वाकर्षणाच्या खांबांचा, चुंबकीय क्षेत्राच्या विचलनांचा आणि चुंबकीय पदार्थांच्या वितरणाचा विचार करणे पृथ्वीच्या आंतरिक संरचनेमुळे भूकंप तरंगांच्या प्रभावाशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses gravity with seismic wave analysis",
+        "Misunderstands the role of magnetic surveys",
+        null,
+        "Misunderstands the purpose of magnetic material distribution studies"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as seismic wave arrival times are used to determine the shadow zone. The other options are unrelated to this purpose, and the author's reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the asthenosphere considered to be the main source of magma?",
+      "choices": [
+        "Because it is the thickest layer of the Earth",
+        "Because it is a solid layer",
+        "Because it contains molten rock materials",
+        "Because it is the outermost layer of the Earth"
+      ],
+      "answerIndex": 2,
+      "solution": "The asthenosphere is considered the main source of magma because it contains molten rock materials. The other options are incorrect because the asthenosphere is not the thickest layer, it is not solid, and it is not the outermost layer of the Earth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अस्थेनोस्फीयर को मैग्मा का मुख्य स्रोत क्यों माना जाता है?",
+          "choices": [
+            "क्योंकि यह पृथ्वी की सबसे मोटी परत है",
+            "क्योंकि यह एक ठोस परत है",
+            "क्योंकि इसमें द्रवित चट्टान के पदार्थ होते हैं",
+            "क्योंकि यह पृथ्वी की बाहरी परत है"
+          ],
+          "solution": "अस्थेनोस्फीयर को मैग्मा का मुख्य स्रोत माना जाता है क्योंकि इसमें द्रवित चट्टान के पदार्थ होते हैं। अन्य विकल्प गलत हैं क्योंकि अस्थेनोस्फीयर सबसे मोटी परत नहीं है, यह ठोस परत नहीं है और यह पृथ्वी की बाहरी परत नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option 2. The distractors are still incorrect in the Hindi version, and the technical terms used are appropriate for a Hindi-medium textbook.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अस्थेनोस्फिअर ला मॅग्मा चा मुख्य स्रोत मानले जाते कारण काय?",
+          "choices": [
+            "कारण तो धरतीचा सर्वात जास्त मोठा पर्पटी आहे",
+            "कारण तो घन पर्पटी आहे",
+            "कारण त्यामध्ये द्रव खनिज पदार्थ असतात",
+            "कारण तो धरतीचा बाहेरील पर्पटी आहे"
+          ],
+          "solution": "अस्थेनोस्फिअर ला मॅग्मा चा मुख्य स्रोत मानले जाते कारण त्यामध्ये द्रव खनिज पदार्थ असतात. इतर विकल्प चुकीचे आहेत कारण अस्थेनोस्फिअर सर्वात जास्त मोठा पर्पटी नाही, तो घन पर्पटी नाही आणि तो धरतीचा बाहेरील पर्पटी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the thickness of the asthenosphere with other layers",
+        "Misunderstands the physical state of the asthenosphere",
+        null,
+        "Confuses the location of the asthenosphere with the crust"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 because the asthenosphere contains partially molten rock, which is the source of magma. The other options reflect common misconceptions about the asthenosphere's thickness, physical state, and position in the Earth's structure.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 6,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy203.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Interior of the Earth"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:08:40.138Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

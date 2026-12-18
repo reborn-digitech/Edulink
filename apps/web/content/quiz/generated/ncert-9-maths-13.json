@@ -1760,6 +1760,892 @@
       "generatedAt": "2026-10-22T12:37:59.535Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the method called when we eliminate one variable to solve a pair of linear equations?",
+      "choices": [
+        "Substitution Method",
+        "Graphical Method",
+        "Elimination Method",
+        "Comparison Method"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct method is called the Elimination Method because it involves removing one variable to solve the system of equations. Substitution Method involves replacing one variable with an expression, Graphical Method uses plotting to find solutions, and Comparison Method is not a standard term for this process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रैखिक समीकरण युग्म को हल करने के लिए एक चर को हटाने की विधि क्या कहलाती है?",
+          "choices": [
+            "प्रतिस्थापन विधि",
+            "ग्राफीय विधि",
+            "हटाव विधि",
+            "तुलना विधि"
+          ],
+          "solution": "सही विधि को हटाव विधि कहा जाता है क्योंकि इसमें समीकरणों के निकाय को हल करने के लिए एक चर को हटाया जाता है। प्रतिस्थापन विधि में एक चर को एक अभिव्यक्ति से बदल दिया जाता है, ग्राफीय विधि में हल खोजने के लिए बिंदु खींचे जाते हैं, और तुलना विधि इस प्रक्रिया के लिए एक मानक शब्द नहीं है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका रेषीय समीकरण जोडी सोडवण्यासाठी एक चल निर्मूलन करण्याच्या पद्धतीला काय म्हणतात?",
+          "choices": [
+            "प्रतिस्थापन पद्धती",
+            "आलेखीय पद्धती",
+            "निर्मूलन पद्धती",
+            "तुलना पद्धती"
+          ],
+          "solution": "योग्य पद्धतीला निर्मूलन पद्धती म्हणतात कारण ती समीकरणांच्या प्रणाली सोडवण्यासाठी एक चल निर्मूलन करते. प्रतिस्थापन पद्धतीमध्ये एक चल एका व्यंजकाने बदलला जातो, आलेखीय पद्धतीमध्ये सोडवण्यासाठी आलेख वापरला जातो आणि तुलना पद्धती हा या प्रक्रियेसाठी मानक शब्द नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used in a Marathi-medium educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the method with substitution",
+        "Incorrectly assumes it is a graphical approach",
+        null,
+        "Students often confuse elimination with comparison, thinking it refers to comparing equations directly instead of removing a variable."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is the Elimination Method, as it involves eliminating one variable. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 14,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 5",
+            "13.5 Finding Solutions to a Pair of Linear Equations"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 15,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 5",
+            "13.5 Finding Solutions to a Pair of Linear Equations"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 16,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 5",
+            "13.5 Finding Solutions to a Pair of Linear Equations"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:41:28.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used in mathematics to describe the 'steepness' of a line?",
+      "choices": [
+        "Gradient",
+        "Length",
+        "Angle",
+        "Distance"
+      ],
+      "answerIndex": 0,
+      "solution": "In mathematics, the term used to describe the 'steepness' of a line is 'gradient,' which measures how much a line rises or falls over a given horizontal distance. 'Length' refers to the total size of a line, 'angle' describes the space between two intersecting lines, and 'distance' is a measure of how far apart two points are. Therefore, 'Gradient' is the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गणित में एक रेखा की 'ढाल' के वर्णन के लिए कौन सा शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "ढाल",
+            "लंबाई",
+            "कोण",
+            "दूरी"
+          ],
+          "solution": "गणित में एक रेखा की 'ढाल' के वर्णन के लिए 'ढाल' शब्द का प्रयोग किया जाता है, जो एक दिए गए क्षैतिज दूरी पर रेखा के कितना ऊपर या नीचे बढ़ने या गिरने का माप होता है। 'लंबाई' एक रेखा के कुल आकार को संदर्भित करता है, 'कोण' दो प्रतिच्छेदी रेखाओं के बीच के स्थान को वर्णित करता है, और 'दूरी' दो बिंदुओं के बीच कितनी दूर होने का माप होता है। इसलिए, 'ढाल' सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology as taught in Hindi-medium curricula.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गणितात रेषेच्या 'खालाबाजू' चे वर्णन करण्यासाठी वापरल्या जाणार्‍या शब्दाचे नाव काय आहे?",
+          "choices": [
+            "ग्रेडिएंट",
+            "लांबी",
+            "कोन",
+            "अंतर"
+          ],
+          "solution": "गणितात, रेषेच्या 'खालाबाजू' चे वर्णन करण्यासाठी वापरल्या जाणार्‍या शब्दाचे नाव 'ग्रेडिएंट' आहे, जो दिलेल्या क्षैतिज अंतरावर रेषेच्या वाढी किंवा घटीचे मापन करतो. 'लांबी' म्हणजे रेषेच्या कुल आकाराचे वर्णन आहे, 'कोन' हा दोन छेदक रेषांमधील स्थानाचे वर्णन आहे, आणि 'अंतर' हा दोन बिंदूंमधील दूरत्वाचे मापन आहे. म्हणून, 'ग्रेडिएंट' हे योग्य उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning. Technical terms like 'ग्रेडिएंट' (gradient) are correctly used in Marathi mathematical context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the term with a general measurement",
+        "Refers to a general measurement of size",
+        "Refers to a geometric property but not the correct one"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Gradient' as it is the mathematical term for the steepness of a line. The other options are not related to this concept and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5",
+            "13.3 Slope-intercept form of a Linear Equation",
+            "in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5",
+            "13.3 Slope-intercept form of a Linear Equation",
+            "in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5",
+            "13.3 Slope-intercept form of a Linear Equation",
+            "in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5",
+            "13.3 Slope-intercept form of a Linear Equation",
+            "in Two Variables"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:41:28.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the solution to a pair of linear equations in two variables?",
+      "choices": [
+        "An ordered pair that satisfies both equations",
+        "A single value that satisfies one equation",
+        "A graph that represents the equations",
+        "A table that lists possible combinations"
+      ],
+      "answerIndex": 0,
+      "solution": "The solution to a pair of linear equations in two variables is an ordered pair that makes both equations true when substituted. A single value only satisfies one equation, a graph represents the equations visually, and a table lists possible values but does not define the solution.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो चर वाले रैखिक समीकरणों के एक जोड़े का हल क्या है?",
+          "choices": [
+            "एक क्रमित युग्म जो दोनों समीकरणों को संतुष्ट करता है",
+            "एक एकल मान जो एक समीकरण को संतुष्ट करता है",
+            "एक ग्राफ जो समीकरणों का प्रतिनिधित्व करता है",
+            "एक सारणी जो संभावित संयोजनों की सूची देती है"
+          ],
+          "solution": "दो चर वाले रैखिक समीकरणों के एक जोड़े का हल एक क्रमित युग्म होता है जो दोनों समीकरणों को जब प्रतिस्थापित किया जाता है तो दोनों समीकरण सत्य हो जाते हैं। एक एकल मान केवल एक समीकरण को संतुष्ट करता है, एक ग्राफ समीकरणों का दृश्य प्रतिनिधित्व करता है और एक सारणी संभावित मानों की सूची देती है लेकिन हल को परिभाषित नहीं करती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन चलांमधील रेषीय समीकरणांचे उत्तर काय असते?",
+          "choices": [
+            "जे दोन्ही समीकरणांना पूर्ण करते असे क्रमवार जोडा",
+            "जे एका समीकरणाला पूर्ण करते असे एकल मूल्य",
+            "समीकरणांचे चित्ररूप दर्शविणारा आलेख",
+            "संभाव्य जोड्या दर्शविणारा टेबल"
+          ],
+          "solution": "दोन चलांमधील रेषीय समीकरणांचे उत्तर असे क्रमवार जोडा असते जे दोन्ही समीकरणांना विस्तारित केल्यास खरे ठरते. एकल मूल्य फक्त एका समीकरणाला पूर्ण करते, आलेख समीकरणांचे दृश्य रूप दर्शवितो आणि टेबल संभाव्य मूल्यांची यादी दर्शवितो परंतु उत्तर निश्चित करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation maintains the original meaning, technical terms, and structure. All options are correctly translated and retain their original logical status as correct or incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "describes the process of solving equations instead of the definition of a solution",
+        "refers to a single variable solution, not a pair",
+        "refers to a visual or tabular representation, not the actual solution"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is the ordered pair that satisfies both equations. The other options describe representations or parts of the process, not the solution itself.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 10,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5",
+            "13.4. Pair of Linear Equations in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 11,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5",
+            "13.4. Pair of Linear Equations in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 12,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 5",
+            "13.5 Finding Solutions to a Pair of Linear Equations"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 13,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 5",
+            "13.5 Finding Solutions to a Pair of Linear Equations"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:41:28.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If a line has a negative slope, what does it indicate about the line?",
+      "choices": [
+        "The line is horizontal",
+        "The line is vertical",
+        "The line goes upward from left to right",
+        "The line goes downward from left to right"
+      ],
+      "answerIndex": 3,
+      "solution": "A negative slope indicates that as the x-value increases, the y-value decreases, causing the line to go downward from left to right. A horizontal line has no slope change, so its slope is zero, and a vertical line has an undefined slope because there is no horizontal change. A line that goes upward from left to right has a positive slope, not a negative one.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी रेखा की ढाल ऋणात्मक है, तो रेखा के बारे में क्या संकेत देती है?",
+          "choices": [
+            "रेखा क्षैतिज है",
+            "रेखा लंबवत है",
+            "रेखा बाएं से दाएं ऊपर की ओर जाती है",
+            "रेखा बाएं से दाएं नीचे की ओर जाती है"
+          ],
+          "solution": "ऋणात्मक ढाल यह संकेत देता है कि जैसे-जैसे x-मान बढ़ता है, y-मान घटता है, जिसके कारण रेखा बाएं से दाएं नीचे की ओर जाती है। एक क्षैतिज रेखा में ढाल में कोई परिवर्तन नहीं होता, इसलिए इसकी ढाल शून्य होती है, और एक लंबवत रेखा की ढाल अपरिभाषित होती है क्योंकि क्षैतिज में कोई परिवर्तन नहीं होता। एक रेखा जो बाएं से दाएं ऊपर की ओर जाती है, उसकी ढाल धनात्मक होती है, न कि ऋणात्मक।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका रेषेचा ऋणात्मक ढाल असेल, तर तो रेषेबद्दल काय सूचित करतो?",
+          "choices": [
+            "रेषा आडवी असते",
+            "रेषा उभी असते",
+            "रेषा डावीकडून उजवीकडे वर जाते",
+            "रेषा डावीकडून उजवीकडे खाली जाते"
+          ],
+          "solution": "ऋणात्मक ढाल सूचित करतो की x-मूल्य वाढत असताना y-मूल्य कमी होते, ज्यामुळे रेषा डावीकडून उजवीकडे खाली जाते. आडवी रेषेचा ढाल बदलत नाही, म्हणून त्याचा ढाल शून्य असतो, आणि उभी रेषेचा ढाल अनिश्चित असतो कारण त्याच्याकडे आडवा बदल नसतो. डावीकडून उजवीकडे वर जाणारी रेषा धनात्मक ढाल असते, नकारात्मक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly associates horizontal with negative slope",
+        "Incorrectly associates vertical with negative slope",
+        "Confuses positive slope with negative slope",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that a negative slope means the line goes downward from left to right, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5",
+            "13.3 Slope-intercept form of a Linear Equation",
+            "in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5",
+            "13.3 Slope-intercept form of a Linear Equation",
+            "in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5",
+            "13.3 Slope-intercept form of a Linear Equation",
+            "in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5",
+            "13.3 Slope-intercept form of a Linear Equation",
+            "in Two Variables"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:41:28.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The graph of a pair of linear equations in two variables is given. The lines are parallel. Which of the following is true about the solution of the pair of equations?",
+      "choices": [
+        "There is exactly one solution.",
+        "There are infinitely many solutions.",
+        "There is no solution.",
+        "There are two solutions."
+      ],
+      "answerIndex": 2,
+      "solution": "If the lines are parallel, they do not intersect, so the pair of equations has no solution. The option 'There is no solution' is correct. The option 'There is exactly one solution' is incorrect because the lines do not intersect. The option 'There are infinitely many solutions' is incorrect because the lines are not coincident. The option 'There are two solutions' is incorrect because the lines do not intersect at two points.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो चरों वाले रैखिक समीकरणों का ग्राफ दिया गया है। रेखाएँ समांतर हैं। निम्नलिखित में से कौन-सा समीकरणों के युग्म के हल के बारे में सही है?",
+          "choices": [
+            "केवल एक हल है।",
+            "अनंत रूप से बहुत सारे हल हैं।",
+            "कोई हल नहीं है।",
+            "दो हल हैं।"
+          ],
+          "solution": "यदि रेखाएँ समांतर हैं, तो वे परस्पर काटती नहीं हैं, अतः समीकरणों के युग्म का कोई हल नहीं होता। विकल्प 'कोई हल नहीं है' सही है। विकल्प 'केवल एक हल है' गलत है क्योंकि रेखाएँ परस्पर काटती नहीं हैं। विकल्प 'अनंत रूप से बहुत सारे हल हैं' गलत है क्योंकि रेखाएँ संपाती नहीं हैं। विकल्प 'दो हल हैं' गलत है क्योंकि रेखाएँ दो बिंदुओं पर काटती नहीं हैं।",
+          "imageAlt": "दो समांतर रेखाओं के ग्राफ को दर्शाता है जिन्हें L1 और L2 लेबल किया गया है।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, uses standard mathematical terminology, and preserves the structure and logic of the original question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन चलांमधील रेषीय समीकरणांचा आलेख दिला आहे. रेषा समांतर आहेत. खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "एकापेक्षा अधिक उत्तर आहे.",
+            "अनंत उत्तरे आहेत.",
+            "कोणतेही उत्तर नाही.",
+            "दोन उत्तरे आहेत."
+          ],
+          "solution": "जर रेषा समांतर असतील, तर त्या एकमेकांना छेदत नाहीत, म्हणून समीकरणांचे उत्तर नाही. 'कोणतेही उत्तर नाही' विकल्प बरोबर आहे. 'एकापेक्षा अधिक उत्तर आहे' विकल्प चुकीचा आहे कारण रेषा एकमेकांना छेदत नाहीत. 'अनंत उत्तरे आहेत' विकल्प चुकीचा आहे कारण रेषा एकरूप नाहीत. 'दोन उत्तरे आहेत' विकल्प चुकीचा आहे कारण रेषा दोन बिंदूंवर छेदत नाहीत.",
+          "imageAlt": "दोन समांतर रेषा दर्शविणारा आलेख, ज्यांना L1 आणि L2 नाव दिले आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A graph showing two parallel lines labeled L1 and L2.",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "label": "x"
+          },
+          "y": {
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "label": "y"
+          },
+          "grid": true,
+          "curves": [
+            {
+              "poly": [
+                1,
+                2,
+                3
+              ],
+              "dashed": false,
+              "label": "L1"
+            },
+            {
+              "poly": [
+                2,
+                4,
+                6
+              ],
+              "dashed": false,
+              "label": "L2"
+            }
+          ]
+        },
+        "labels": {
+          "x": {
+            "en": "x-axis"
+          },
+          "y": {
+            "en": "y-axis"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses parallel lines with intersecting lines.",
+        "Confuses parallel lines with coincident lines.",
+        null,
+        "Assumes that parallel lines can intersect at two points."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that parallel lines do not intersect, so there is no solution. The reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 23,
+          "pageStart": 38,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 5",
+            "End-of-c",
+            "Chapter Summary"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:41:28.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the equations of two lines are given by y = mx + c1 and y = mx + c2, where m is the same for both, what can be said about the lines?",
+      "choices": [
+        "They intersect at one point",
+        "They are coincident",
+        "They are parallel",
+        "They are perpendicular"
+      ],
+      "answerIndex": 2,
+      "solution": "If the equations of two lines are y = mx + c1 and y = mx + c2, and m is the same for both, then the lines have the same slope and are therefore parallel. The lines will be coincident only if c1 = c2, and they will intersect only if their slopes are different. Perpendicular lines have slopes that are negative reciprocals of each other.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो रेखाओं के समीकरण y = mx + c1 और y = mx + c2 हैं, जहां दोनों के लिए m एक ही है, तो रेखाओं के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "वे एक बिंदु पर प्रतिच्छेद करती हैं",
+            "वे संपाती हैं",
+            "वे समांतर हैं",
+            "वे लंबवत हैं"
+          ],
+          "solution": "यदि दो रेखाओं के समीकरण y = mx + c1 और y = mx + c2 हैं, और m दोनों के लिए एक ही है, तो रेखाओं के ढाल समान होते हैं और इसलिए वे समांतर होती हैं। रेखाएं केवल तभी संपाती होती हैं जब c1 = c2 होता है, और वे केवल तभी प्रतिच्छेद करती हैं जब उनके ढाल अलग होते हैं। लंबवत रेखाओं के ढाल एक दूसरे के ऋणात्मक व्युत्क्रम होते हैं।",
+          "imageAlt": "एक ग्राफ जो दो समांतर रेखाओं को दर्शाता है जिनके ढाल समान हैं लेकिन y-अंतःखंड अलग हैं।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन रेषांचे समीकरण y = mx + c1 आणि y = mx + c2 दिले आहेत, जेथे m दोन्हीसाठी एकसारखा आहे, तर रेषांबद्दल काय म्हणता येईल?",
+          "choices": [
+            "त्या एका बिंदूत छेदतात",
+            "त्या एकरूप आहेत",
+            "त्या समांतर आहेत",
+            "त्या लंब आहेत"
+          ],
+          "solution": "जर दोन रेषांचे समीकरण y = mx + c1 आणि y = mx + c2 असून m दोन्हीसाठी एकसारखा असेल, तर रेषांचा ढाल समान असेल आणि त्यामुळे ते समांतर असतील. रेषा एकरूप असतील जर c1 = c2 असेल. त्यांचा छेद होईल जर त्यांचा ढाल वेगळा असेल. लंब रेषांचा ढाल एकमेकांच्या नकारात्मक व्यस्त असतो.",
+          "imageAlt": "एक आलेख ज्यामध्ये एकसारखा ढाल असलेल्या दोन रेषा आहेत परंतु वेगळे y-छेद आहेत, जे त्यांच्या समांतरतेचे द्योतक आहे.",
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A graph showing two lines with the same slope but different y-intercepts, indicating they are parallel.",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "label": "x"
+          },
+          "y": {
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "label": "y"
+          },
+          "grid": true,
+          "curves": [
+            {
+              "poly": [
+                1,
+                0,
+                1
+              ],
+              "from": 0,
+              "to": 5,
+              "dashed": false,
+              "label": "line1"
+            },
+            {
+              "poly": [
+                1,
+                0,
+                2
+              ],
+              "from": 0,
+              "to": 5,
+              "dashed": false,
+              "label": "line2"
+            }
+          ]
+        },
+        "labels": {
+          "line1": {
+            "en": "y = x + 1",
+            "hi": "y = x + 1",
+            "mr": "y = x + 1"
+          },
+          "line2": {
+            "en": "y = x + 2",
+            "hi": "y = x + 2",
+            "mr": "y = x + 2"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses intersecting lines with parallel lines",
+        "Confuses coincident lines with parallel lines",
+        null,
+        "Believes that same slope implies perpendicularity instead of parallelism"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that lines with the same slope are parallel. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 17,
+          "pageStart": 28,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 5",
+            "13.6 Graphical Method for Solving A Pair of Linear",
+            "Equations in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 18,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 5",
+            "13.6 Graphical Method for Solving A Pair of Linear",
+            "Equations in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 19,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 5",
+            "13.6 Graphical Method for Solving A Pair of Linear",
+            "Equations in Two Variables"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:41:28.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A pair of equations is given: 2x + 3y = 10 and 4x + 6y = 20. What can be said about these equations, and what is the value of x + y?",
+      "choices": [
+        "They are coincident, and x + y = 5",
+        "They are parallel, and x + y = 5",
+        "They are coincident, and x + y = 10",
+        "They are parallel, and x + y = 10"
+      ],
+      "answerIndex": 0,
+      "solution": "The equations 2x + 3y = 10 and 4x + 6y = 20 are multiples of each other, so they are coincident. Since they are the same line, there are infinitely many solutions, and any solution will satisfy x + y = 5. A pupil might think they are parallel if they do not recognize the proportional relationship, or incorrectly calculate x + y = 10 if they add the constants instead of solving for x and y.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो समीकरण दिए गए हैं: 2x + 3y = 10 और 4x + 6y = 20। इन समीकरणों के बारे में क्या कहा जा सकता है, और x + y का मान क्या है?",
+          "choices": [
+            "वे संपाती हैं, और x + y = 5",
+            "वे समांतर हैं, और x + y = 5",
+            "वे संपाती हैं, और x + y = 10",
+            "वे समांतर हैं, और x + y = 10"
+          ],
+          "solution": "समीकरण 2x + 3y = 10 और 4x + 6y = 20 एक दूसरे के गुणांक हैं, इसलिए वे संपाती हैं। चूंकि वे एक ही रेखा हैं, इसलिए अनंत हल हैं, और कोई भी हल x + y = 5 को संतुष्ट करेगा। एक छात्र यह सोच सकता है कि वे समांतर हैं अगर वे अनुपाती संबंध को नहीं देखते, या असत्य रूप से x + y = 10 की गणना कर सकते हैं अगर वे नियतांकों को जोड़ते हैं बजाय x और y के लिए हल करने के।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2x + 3y = 10 आणि 4x + 6y = 20 असे दोन समीकरण दिले आहेत. या समीकरणांबद्दल काय म्हणायला शकता आणि x + y ची किंमत किती आहे?",
+          "choices": [
+            "ते संपाती आहेत आणि x + y = 5",
+            "ते समांतर आहेत आणि x + y = 5",
+            "ते संपाती आहेत आणि x + y = 10",
+            "ते समांतर आहेत आणि x + y = 10"
+          ],
+          "solution": "2x + 3y = 10 आणि 4x + 6y = 20 या समीकरणे एकमेकांच्या गुणक आहेत, म्हणून ते संपाती आहेत. कारण ते एकाच रेषा आहेत, त्यामुळे अनंत समाधाने आहेत, आणि कोणतेही समाधान x + y = 5 ची पूर्तता करेल. एखादा विद्यार्थी ते समांतर मानू शकतो जर तो अनुपाती संबंध ओळखू शकला नाही, किंवा x + y = 10 ची चूक करू शकतो जर तो स्थिरांकांची बेरीज केली तर नक्कीच ते बरोबर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to recognize the proportional relationship between the equations",
+        "Incorrectly adds the constants instead of solving for x and y",
+        "Student thinks that if the constants are different, the lines must be parallel, not recognizing that the equations are multiples of each other."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The equations are multiples of each other, so they are coincident. Any solution to one equation satisfies the other, and x + y = 5 is a valid result for some solutions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 20,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 5",
+            "13.6 Graphical Method for Solving A Pair of Linear",
+            "Equations in Two Variables"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 21,
+          "pageStart": 34,
+          "pageEnd": 36,
+          "headingPath": [
+            "Chapter 5",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 22,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 5",
+            "End-of-c"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:41:28.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Two linear equations in two variables are given. One equation is 4x + 5y = 20. The second equation is 8x + 10y = 40. A student claims that these equations have infinitely many solutions. Is this claim correct?",
+      "choices": [
+        "Yes, because the lines are coincident.",
+        "No, because the lines are parallel.",
+        "Yes, because the lines intersect at one point.",
+        "No, because the equations are inconsistent."
+      ],
+      "answerIndex": 0,
+      "solution": "The second equation is exactly twice the first equation, meaning the lines are coincident, and thus there are infinitely many solutions. The option 'Yes, because the lines are coincident' is correct. The option 'No, because the lines are parallel' is incorrect because the lines are not parallel but coincident. The option 'Yes, because the lines intersect at one point' is incorrect because the lines are coincident, not intersecting at one point. The option 'No, because the equations are inconsistent' is incorrect because the equations are consistent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो चरों में दो रैखिक समीकरण दिए गए हैं। एक समीकरण 4x + 5y = 20 है। दूसरा समीकरण 8x + 10y = 40 है। एक छात्र का दावा है कि इन समीकरणों के अनंत हल हैं। क्या यह दावा सही है?",
+          "choices": [
+            "हाँ, क्योंकि रेखाएँ संपाती हैं।",
+            "नहीं, क्योंकि रेखाएँ समांतर हैं।",
+            "हाँ, क्योंकि रेखाएँ एक बिंदु पर प्रतिच्छेद करती हैं।",
+            "नहीं, क्योंकि समीकरण असंगत हैं।"
+          ],
+          "solution": "दूसरा समीकरण पहले समीकरण का ठीक दोगुना है, जिसका अर्थ है कि रेखाएँ संपाती हैं, इसलिए अनंत हल हैं। 'हाँ, क्योंकि रेखाएँ संपाती हैं' विकल्प सही है। 'नहीं, क्योंकि रेखाएँ समांतर हैं' विकल्प गलत है क्योंकि रेखाएँ समांतर नहीं हैं बल्कि संपाती हैं। 'हाँ, क्योंकि रेखाएँ एक बिंदु पर प्रतिच्छेद करती हैं' विकल्प गलत है क्योंकि रेखाएँ संपाती हैं, एक बिंदु पर प्रतिच्छेद नहीं करती हैं। 'नहीं, क्योंकि समीकरण असंगत हैं' विकल्प गलत है क्योंकि समीकरण संगत हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन चलांमधील रेषीय समीकरणांचे दोन समीकरण दिले आहेत. एक समीकरण 4x + 5y = 20 आहे. दुसरे समीकरण 8x + 10y = 40 आहे. एका विद्यार्थ्याने दावा केला की या समीकरणांचे अनंत उकली आहेत. काय या दाव्याची खात्री आहे?",
+          "choices": [
+            "होय, कारण रेषा एकरूप आहेत.",
+            "नाही, कारण रेषा समांतर आहेत.",
+            "होय, कारण रेषा एका बिंदूत छेदतात.",
+            "नाही, कारण समीकरण असंगत आहेत."
+          ],
+          "solution": "दुसरे समीकरण पहिल्या समीकरणाच्या दुप्पट आहे, जे रेषा एकरूप आहेत हे दर्शवते, आणि म्हणूनच अनंत उकली आहेत. 'होय, कारण रेषा एकरूप आहेत' हा विकल्प बरोबर आहे. 'नाही, कारण रेषा समांतर आहेत' हा विकल्प चुकीचा आहे कारण रेषा समांतर नाहीत तर एकरूप आहेत. 'होय, कारण रेषा एका बिंदूत छेदतात' हा विकल्प चुकीचा आहे कारण रेषा एकरूप आहेत, एका बिंदूत छेदत नाहीत. 'नाही, कारण समीकरण असंगत आहेत' हा विकल्प चुकीचा आहे कारण समीकरण संगत आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses coincident lines with parallel lines.",
+        "Confuses coincident lines with intersecting lines.",
+        "Confuses consistent equations with inconsistent equations."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The second equation is a scalar multiple of the first, so the lines are coincident, leading to infinitely many solutions. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh205.pdf",
+          "ordinal": 23,
+          "pageStart": 38,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 5",
+            "End-of-c",
+            "Chapter Summary"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:41:28.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

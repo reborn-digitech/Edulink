@@ -1544,6 +1544,671 @@
       "generatedAt": "2026-10-22T22:01:59.484Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the fraction of Classic potato topping in a dosa if it is mentioned as 1/2?",
+      "choices": [
+        "1/2",
+        "2/1",
+        "2/3",
+        "1/4"
+      ],
+      "answerIndex": 0,
+      "solution": "The fraction of Classic potato topping is given as 1/2, which directly matches the correct option. The other options represent different values and do not align with the stated fraction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डोसा में क्लासिक आलू टॉपिंग का भिन्न क्या है यदि इसे 1/2 के रूप में बताया गया है?",
+          "choices": [
+            "1/2",
+            "2/1",
+            "2/3",
+            "1/4"
+          ],
+          "solution": "क्लासिक आलू टॉपिंग का भिन्न 1/2 दिया गया है, जो सीधे सही विकल्प के साथ मेल खाता है। अन्य विकल्प अलग-अलग मान दर्शाते हैं और बताए गए भिन्न के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer is in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डॉसामध्ये क्लासिक आलू टॉपिंगचा भाग किती असेल जर तो 1/2 असेल?",
+          "choices": [
+            "1/2",
+            "2/1",
+            "2/3",
+            "1/4"
+          ],
+          "solution": "क्लासिक आलू टॉपिंगचा भाग 1/2 दिलेला आहे, जो बरोबर विकल्पाशी थेट मेळ खातो. इतर विकल्पांमध्ये वेगळी मूल्ये असून त्यांचा दिलेल्या भागाशी मेळ नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for fractions and food items.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses numerator and denominator, thinking the fraction is inverted",
+        "Confuses the numerator and denominator, thinking 1/2 means 2 parts out of 3",
+        "Confuses the fraction with a part of a different whole, thinking 1/2 means 1 out of 4 instead of 1 out of 2."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward, with the correct answer clearly stated in the stem. The distractors reflect common misconceptions about fractions, such as inverting the numerator and denominator or misunderstanding the meaning of the fraction.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 5,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:05:18.641Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a paper is divided into 5 equal parts, how would you write the fraction for each part?",
+      "choices": [
+        "1/4",
+        "1/5",
+        "1/2",
+        "1/3"
+      ],
+      "answerIndex": 1,
+      "solution": "When an object is divided into 5 equal parts, each part represents one of those five equal sections. Therefore, the fraction for each part is 1/5. The other options, like 1/4, 1/2, and 1/3, represent different numbers of parts and do not match the division into 5 equal sections.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कागज को 5 बराबर भागों में विभाजित किया जाता है, तो प्रत्येक भाग के लिए भिन्न कैसे लिखेंगे?",
+          "choices": [
+            "1/4",
+            "1/5",
+            "1/2",
+            "1/3"
+          ],
+          "solution": "जब किसी वस्तु को 5 बराबर भागों में विभाजित किया जाता है, तो प्रत्येक भाग उन पांच बराबर भागों में से एक का प्रतिनिधित्व करता है। इसलिए प्रत्येक भाग के लिए भिन्न 1/5 होता है। अन्य विकल्प, जैसे 1/4, 1/2 और 1/3, अलग-अलग संख्या के भागों का प्रतिनिधित्व करते हैं और 5 बराबर भागों में विभाजन के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कागद 5 समान भागांमध्ये विभागला गेला असेल, तर प्रत्येक भागासाठी अपूर्णांक कसा लिहायचा?",
+          "choices": [
+            "1/4",
+            "1/5",
+            "1/2",
+            "1/3"
+          ],
+          "solution": "जेव्हा एखादा वस्तू 5 समान भागांमध्ये विभागली जाते, तेव्हा प्रत्येक भाग ह्या पाच समान भागांपैकी एक असतो. म्हणून, प्रत्येक भागासाठी अपूर्णांक 1/5 असतो. उरलेल्या विकल्पांमध्ये 1/4, 1/2 आणि 1/3 हे विविध संख्येच्या भागांना दर्शवतात आणि 5 समान भागांमध्ये विभागलेल्या वस्तूशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 5 parts with 4",
+        null,
+        "Student thinks dividing into 5 parts means one part is half of the whole",
+        "Confuses 5 parts with 2 parts, which is a half, and 3 parts, which is a third"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution is correct. The correct answer is 1/5, and the distractors are plausible misconceptions for students learning fractions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 1,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 2,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:05:18.641Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a ribbon is divided into 8 equal parts and 3 parts are used, what fraction of the ribbon is used?",
+      "choices": [
+        "3/8",
+        "3/4",
+        "5/8",
+        "1/8"
+      ],
+      "answerIndex": 0,
+      "solution": "If the ribbon is divided into 8 equal parts and 3 parts are used, the fraction used is 3/8. The other options are incorrect because they do not match the given information.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक रिबन को 8 बराबर भागों में बांटा जाता है और 3 भाग का उपयोग कर लिया जाता है, तो रिबन का कौन-सा भिन्न उपयोग किया गया?",
+          "choices": [
+            "3/8",
+            "3/4",
+            "5/8",
+            "1/8"
+          ],
+          "solution": "यदि रिबन को 8 बराबर भागों में बांटा जाता है और 3 भाग का उपयोग कर लिया जाता है, तो उपयोग किए गए भिन्न का मान 3/8 होता है। अन्य विकल्प गलत हैं क्योंकि वे दी गई जानकारी के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रिबन 8 समान भागांमध्ये विभागले गेले आहे आणि 3 भाग वापरले गेले आहेत, तर रिबनच्या किती भागाचा वापर केला गेला?",
+          "choices": [
+            "3/8",
+            "3/4",
+            "5/8",
+            "1/8"
+          ],
+          "solution": "रिबन 8 समान भागांमध्ये विभागले गेले आहे आणि 3 भाग वापरले गेले आहेत, तर वापरलेला भाग 3/8 आहे. इतर विकल्प चुकीचे आहेत कारण ते दिलेल्या माहितीशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the number of parts used with the total parts, thinking 3 out of 4 parts are used instead of 3 out of 8",
+        "Confuses the number of parts used with the number of parts remaining",
+        "student thinks the fraction is based on the number of parts used rather than the total parts"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 3/8, and the author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 5,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:05:18.641Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the dhokla is shared among 9 people, what fraction of the dhokla does Sumedha get?",
+      "choices": [
+        "1/3",
+        "1/4",
+        "1/5",
+        "1/9"
+      ],
+      "answerIndex": 3,
+      "solution": "If the dhokla is shared equally among 9 people, each person receives an equal part, which is 1/9 of the whole. This is because dividing something into 9 equal parts means each part is 1/9. The other options represent different divisions that do not match the given number of people.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि डोकला 9 लोगों के बीच बांटा जाए, तो सुमेधा को डोकला का कौन-सा भाग मिलेगा?",
+          "choices": [
+            "1/3",
+            "1/4",
+            "1/5",
+            "1/9"
+          ],
+          "solution": "यदि डोकला 9 लोगों के बीच बराबर बांटा जाए, तो प्रत्येक व्यक्ति को पूरे का बराबर हिस्सा मिलेगा, जो कि 1/9 होगा। ऐसा इसलिए है क्योंकि कुछ को 9 बराबर भागों में विभाजित करने का अर्थ है कि प्रत्येक भाग 1/9 होगा। अन्य विकल्प विभिन्न विभाजनों का प्रतिनिधित्व करते हैं जो दिए गए लोगों की संख्या के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position (option 3) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर डोकला 9 लोगांमध्ये वाटला जात असेल, तर सुमेधाला डोकलाचा किती भाग मिळेल?",
+          "choices": [
+            "1/3",
+            "1/4",
+            "1/5",
+            "1/9"
+          ],
+          "solution": "जर डोकला 9 लोगांमध्ये समान रूपाने वाटला जात असेल, तर प्रत्येक व्यक्तीला समान भाग मिळतो, जो पूर्णांकाचा 1/9 भाग असतो. हे कारण असे आहे की 9 समान भागांमध्ये विभाजित करणे अर्थात प्रत्येक भाग 1/9 असतो. इतर विकल्प समान विभाजनाच्या विपरीत विभाजनांना दर्शवतात जे दिलेल्या लोगांच्या संख्येशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer (3) is in the same position, and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fraction for three people",
+        "Fraction for four people",
+        "Fraction for five people', 'Correct answer",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward, and the correct answer is clearly 1/9. The author's reasoning is sound, and the distractors reflect common misconceptions about dividing a whole into equal parts.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 1,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 2,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:05:18.641Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If Idha and Vinayak give their shares of the dhokla to Sumedha, what fraction of the dhokla will she get?",
+      "choices": [
+        "1/2",
+        "1/3",
+        "1/4",
+        "3/4"
+      ],
+      "answerIndex": 3,
+      "solution": "If Idha and Vinayak each have one-fourth of the dhokla, giving their shares to Sumedha would add 1/4 + 1/4 to her existing 1/4, totaling 3/4. The correct answer is 3/4 because it represents the sum of all three shares. The other options do not account for the combined portions from Idha and Vinayak.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर इधा और विनायक अपने डोकला के हिस्से को सुमेधा को दे दें, तो सुमेधा को डोकला का कौन-सा भाग मिलेगा?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "1/4",
+            "3/4"
+          ],
+          "solution": "अगर इधा और विनायक के पास डोकला के एक-चौथाई हिस्से हैं, तो उनके हिस्से सुमेधा को देने से उसके मौजूदा एक-चौथाई में 1/4 + 1/4 जुड़ जाएगा, जिसके परिणामस्वरूप कुल 3/4 होगा। सही उत्तर 3/4 है क्योंकि यह तीनों हिस्सों के योग का प्रतिनिधित्व करता है। अन्य विकल्प इधा और विनायक के संयुक्त हिस्सों को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "इदा आणि विनायक आपला डोकला शेअर सुमेधाला दिल्यास, तिला डोकलाचा किती भाग मिळेल?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "1/4",
+            "3/4"
+          ],
+          "solution": "जर इदा आणि विनायक दोघांनाही डोकलाचा एक-चौथांश असेल, तर त्यांचे शेअर सुमेधाला देणे तिच्या असलेल्या एक-चौथांश नक्कीच जोडले जाईल, जे एकूण 3/4 असेल. योग्य उत्तर 3/4 असेल कारण ते तिच्या तीनही शेअरचा बेरीज दर्शवते. इतर उत्तरे इदा आणि विनायकच्या एकूण भागाचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for fractions and the context of sharing a dhokla. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrect assumption about sharing among two people",
+        "Incorrect assumption about sharing among three people",
+        "Incorrect assumption about sharing among four people",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The passage states that the dhokla is divided into four equal parts, and each person gets one-fourth. If Idha and Vinayak give their shares to Sumedha, she would get 1/4 + 1/4 = 3/4. The author's reasoning for the distractors is valid, as they reflect common misconceptions about sharing among different numbers of people.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 1,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 2,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:05:18.641Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a dosa has 1/2 of Spicy onion and 1/4 of Classic potato, what fraction of the dosa is covered by these toppings combined?",
+      "choices": [
+        "3/4",
+        "1/4",
+        "2/4",
+        "1/2"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 1/2 and 1/4 gives 3/4. The other options are incorrect because they do not represent the sum of the two fractions.",
+      "checkExpr": "1/2+1/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक डोसा में 1/2 मसालेदार प्याज और 1/4 क्लासिक आलू है, तो इन टॉपिंग्स द्वारा डोसा का कौन सा भाग कवर किया गया है?",
+          "choices": [
+            "3/4",
+            "1/4",
+            "2/4",
+            "1/2"
+          ],
+          "solution": "1/2 और 1/4 को जोड़ने पर 3/4 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे दोनों भिन्नों के योग का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर डोसामध्ये 1/2 तीव्र बटाटा आणि 1/4 क्लासिक बटाटा असेल, तर या टॉपिंग्सने डोसाच्या किती भागाला झाकले गेले आहे?",
+          "choices": [
+            "3/4",
+            "1/4",
+            "2/4",
+            "1/2"
+          ],
+          "solution": "1/2 आणि 1/4 जोडल्याने 3/4 मिळते. इतर विकल्प अयोग्य आहेत कारण ते दोन अपूर्णांकांच्या बेरजेला प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses adding fractions with taking the smaller fraction",
+        "Student adds numerators but keeps denominator as 4 instead of finding a common denominator",
+        "Confuses adding fractions with taking the larger of the two fractions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The correct answer is 3/4, and the distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 5,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:05:18.641Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a paper is folded into three equal parts and one part is shaded, then folded in half again, what fraction of the paper is shaded?",
+      "choices": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "1/4"
+      ],
+      "answerIndex": 0,
+      "solution": "The paper is first folded into three equal parts, so one part is 1/3 of the paper. Then it is folded in half, making the shaded part 1/3 of 1/2, which is 1/6. The correct answer is 1/6. The other options are incorrect because they do not represent the correct multiplication of the fractions.",
+      "checkExpr": "(1/3)*(1/2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कागज को तीन समान भागों में मोड़ा जाता है और एक भाग छायांकित कर दिया जाता है, फिर इसे फिर से आधा में मोड़ दिया जाता है, तो कागज का कौन सा भाग छायांकित होगा?",
+          "choices": [
+            "1/6",
+            "1/3",
+            "1/2",
+            "1/4"
+          ],
+          "solution": "कागज को पहले तीन समान भागों में मोड़ा गया, इसलिए एक भाग कागज के 1/3 होता है। फिर इसे आधा में मोड़ा गया, जिससे छायांकित भाग 1/3 के 1/2 हो जाता है, जो 1/6 होता है। सही उत्तर 1/6 है। अन्य विकल्प गलत हैं क्योंकि वे भिन्नों के सही गुणन को नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कागद तीन समान भागांमध्ये मोडला जातो आणि एक भाग छायाटिप्पणी केला जातो, तर नंतर अर्ध्यात मोडला जातो, तर कागदाच्या किती भागाची छायाटिप्पणी केली जाते?",
+          "choices": [
+            "1/6",
+            "1/3",
+            "1/2",
+            "1/4"
+          ],
+          "solution": "कागद तीन समान भागांमध्ये मोडला जातो, म्हणून एक भाग हा कागदाच्या 1/3 असतो. नंतर तो अर्ध्यात मोडला जातो, ज्यामुळे छायाटिप्पणी केलेला भाग 1/3 चा 1/2 असतो, जो 1/6 च्या बरोबर असतो. योग्य उत्तर 1/6 आहे. इतर उत्तरे अयोग्य आहेत कारण ते अपूर्णांकांच्या योग्य गुणाकाराचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for fractions and folding.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds the fractions instead of multiplying",
+        "assumes the shaded part remains 1/3 after folding",
+        "mistakenly divides the shaded part by 3 instead of 2"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly multiplies 1/3 by 1/2 to get 1/6. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm105.pdf",
+          "ordinal": 5,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Sharing and Measuring"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:05:18.641Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

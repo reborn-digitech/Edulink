@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T12:59:26.396Z",
+  "generatedAt": "2026-12-07T12:39:14.019Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1732,6 +1732,861 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T13:10:30.740Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the least common multiple of 8, 12 and 16?",
+      "choices": [
+        "24",
+        "48",
+        "36",
+        "96"
+      ],
+      "answerIndex": 1,
+      "solution": "The least common multiple of 8, 12, and 16 is 48 because it is the smallest number that all three numbers divide into without leaving a remainder. 24 is too small because 16 does not divide evenly into it. 36 is not divisible by 8, and 96 is a common multiple but not the least one.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "8, 12 और 16 का लघुत्तम समापवर्त्य क्या है?",
+          "choices": [
+            "24",
+            "48",
+            "36",
+            "96"
+          ],
+          "solution": "8, 12 और 16 का लघुत्तम समापवर्त्य 48 है क्योंकि यह वह सबसे छोटी संख्या है जिसमें तीनों संख्याएं बिना शेष बिना विभाजित हो जाती हैं। 24 बहुत छोटी है क्योंकि 16 इसमें बराबर विभाजित नहीं होती है। 36, 8 से विभाजित नहीं होती है, और 96 एक सामान्य समापवर्त्य है लेकिन सबसे कम नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "8, 12 आणि 16 चा सर्वात लहान सामाईक गुणक किती आहे?",
+          "choices": [
+            "24",
+            "48",
+            "36",
+            "96"
+          ],
+          "solution": "8, 12 आणि 16 चा सर्वात लहान सामाईक गुणक 48 आहे कारण हे सर्व तीन संख्यांनी भाग जाणारा सर्वात लहान संख्या आहे. 24 लहान आहे कारण 16 त्यात बरोबर भाग जात नाही. 36 ला 8 भाग जात नाही, आणि 96 एक सामाईक गुणक आहे पण सर्वात लहान नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "chooses the LCM of only 8 and 12",
+        null,
+        "Student incorrectly multiplies the common factors but forgets to include all necessary prime factors.",
+        "chooses a higher multiple than the LCM"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 48. The LCM of 8, 12, and 16 is indeed 48, and the author's reasoning aligns with standard LCM calculation methods. The distractors reflect common misconceptions, such as calculating LCM of only two numbers, incomplete prime factorization, or selecting a larger multiple.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 36,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 37,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 38,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:51:44.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the maximum length of a tile that can be used to completely cover a room with a length of 15 meters and a breadth of 9 meters?",
+      "choices": [
+        "3 meters",
+        "5 meters",
+        "9 meters",
+        "15 meters"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the maximum length of a tile that can completely cover the room, we need to find the greatest common divisor (GCD) of 15 and 9. The GCD of 15 and 9 is 3, which means the maximum length of the tile is 3 meters. The other options (5, 9, 15) are not the GCD of 15 and 9, so they cannot be used to completely cover the room.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कमरे को पूरी तरह से कवर करने के लिए उपयोग किए जा सकने वाले टाइल की अधिकतम लंबाई क्या है, जिसकी लंबाई 15 मीटर और चौड़ाई 9 मीटर है?",
+          "choices": [
+            "3 मीटर",
+            "5 मीटर",
+            "9 मीटर",
+            "15 मीटर"
+          ],
+          "solution": "कमरे को पूरी तरह से कवर करने वाले टाइल की अधिकतम लंबाई ज्ञात करने के लिए हमें 15 और 9 के महत्तम समापवर्तक (GCD) की आवश्यकता होती है। 15 और 9 का GCD 3 है, जिसका अर्थ है कि टाइल की अधिकतम लंबाई 3 मीटर है। अन्य विकल्प (5, 9, 15) 15 और 9 के GCD नहीं हैं, इसलिए वे कमरे को पूरी तरह से कवर नहीं कर सकते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "15 मीटर लांबी आणि 9 मीटर रुंदी असलेल्या एका खोलीला पूर्णपणे झाकणाऱ्या टाइलची अधिकतम लांबी किती असेल?",
+          "choices": [
+            "3 मीटर",
+            "5 मीटर",
+            "9 मीटर",
+            "15 मीटर"
+          ],
+          "solution": "खोलीला पूर्णपणे झाकणाऱ्या टाइलची अधिकतम लांबी शोधण्यासाठी, आम्हाला 15 आणि 9 चा महत्तम सामाईक भाजक (GCD) शोधणे आवश्यक आहे. 15 आणि 9 चा GCD 3 आहे, ज्यामुळे टाइलची अधिकतम लांबी 3 मीटर असेल. उरलेल्या विकल्पांमध्ये (5, 9, 15) 15 आणि 9 चा GCD नाही, त्यामुळे त्यांना खोलीला पूर्णपणे झाकण्यासाठी वापरता येणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the greatest common divisor with a random factor of one dimension",
+        "Confuses the breadth with the greatest common divisor",
+        "Student mistakes the length of the room as the maximum tile size, not considering the need for the tile to divide both dimensions evenly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies that the maximum tile size is the GCD of 15 and 9, which is 3. The reasoning and explanations for the distractors are valid and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 33,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 34,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 35,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:51:44.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A room has a length of 15 meters and a breadth of 9 meters. What is the maximum length of square tiles that can be used to cover the floor without cutting any tiles?",
+      "choices": [
+        "3",
+        "5",
+        "9",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "The maximum length of square tiles that can be used to cover the floor without cutting any tiles is the greatest common divisor (GCD) of 15 and 9, which is 3. 5, 9, and 15 are not the GCD of 15 and 9.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कमरे की लंबाई 15 मीटर और चौड़ाई 9 मीटर है। बिना किसी टाइल काटे फर्श को कवर करने के लिए अधिकतम लंबाई वाली वर्ग टाइल क्या होगी?",
+          "choices": [
+            "3",
+            "5",
+            "9",
+            "15"
+          ],
+          "solution": "बिना किसी टाइल काटे फर्श को कवर करने वाली वर्ग टाइल की अधिकतम लंबाई 15 और 9 के महत्तम समापवर्तक (म.स.प.) होगी, जो 3 है। 5, 9 और 15, 15 और 9 के म.स.प. नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology (म.स.प. for GCD) used in line with Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका खोलीची लांबी 15 मीटर आणि रुंदी 9 मीटर आहे. खोलीच्या मागावर बिनकाट टाइल्स वापरून कव्हर करण्यासाठी चौरस टाइल्सची अधिकतम लांबी किती असेल?",
+          "choices": [
+            "3",
+            "5",
+            "9",
+            "15"
+          ],
+          "solution": "खोलीच्या मागावर बिनकाट टाइल्स वापरून कव्हर करण्यासाठी चौरस टाइल्सची अधिकतम लांबी ही 15 आणि 9 चा महत्तम सामाईक भाजक (GCD) असतो, जो 3 आहे. 5, 9 आणि 15 हे 15 आणि 9 चा GCD नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'महत्तम सामाईक भाजक' for GCD. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses GCD with a number that is not the greatest common divisor",
+        "confuses GCD with a larger number that is not the greatest common divisor",
+        "confuses GCD with a larger number that is not the greatest common divisor"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question correctly identifies that the GCD of 15 and 9 is 3, and the solution is sound. The distractors are reasonable misconceptions, such as confusing GCD with a larger number or a factor that is not the greatest.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 33,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 34,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 35,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:51:44.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a divisor of 12?",
+      "choices": [
+        "10",
+        "5",
+        "4",
+        "9"
+      ],
+      "answerIndex": 2,
+      "solution": "The divisors of 12 are 1, 2, 3, 4, 6, and 12. The number 4 divides 12 without leaving a remainder. 10, 5, and 9 do not divide 12 evenly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 12 का भाजक है?",
+          "choices": [
+            "10",
+            "5",
+            "4",
+            "9"
+          ],
+          "solution": "12 के भाजक 1, 2, 3, 4, 6 और 12 हैं। संख्या 4, 12 को शेष बिना विभाजित करती है। 10, 5 और 9, 12 को समान रूप से विभाजित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता 12 चा भाजक आहे?",
+          "choices": [
+            "10",
+            "5",
+            "4",
+            "9"
+          ],
+          "solution": "12 चे भाजक 1, 2, 3, 4, 6 आणि 12 आहेत. संख्या 4 ही 12 ला शिल्लक न राहता भागते. 10, 5 आणि 9 ही 12 ला बरोबर भागत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the concept of a multiple with a divisor",
+        "Thinks 5 is a divisor of 12",
+        null,
+        "Confuses divisors with numbers that are multiples of the original number"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 4, as it divides 12 without a remainder. The author's solution is accurate, and the reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 33,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 34,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 35,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:11:11.208Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the least common divisor of the numbers 17 and 18?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 0,
+      "solution": "The least common divisor of 17 and 18 is 1. Both 17 and 18 are prime or have no common divisors other than 1. 2, 3, and 4 are not divisors of both numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "17 और 18 संख्याओं का सबसे छोटा सामान्य भाजक क्या है?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "17 और 18 का सबसे छोटा सामान्य भाजक 1 है। 17 और 18 दोनों अभाज्य हैं या दोनों के केवल 1 के अतिरिक्त कोई अन्य सामान्य भाजक नहीं है। 2, 3 और 4 दोनों संख्याओं के भाजक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "17 आणि 18 चा सर्वांत लहान भाजक किती आहे?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "17 आणि 18 चा सर्वांत लहान भाजक 1 आहे. 17 आणि 18 दोन्ही अविभाज्य आहेत किंवा त्यांचा एकमेव भाजक 1 आहे. 2, 3 आणि 4 दोन्ही संख्यांचे भाजक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that even numbers have 2 as a common divisor, ignoring that 17 is prime and odd",
+        "Chooses a number that divides one but not both",
+        "Chooses a number that divides one but not both"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question contains an error: 'least common divisor' is not a standard mathematical term. The correct term is 'greatest common divisor' (GCD). However, the intended answer is 1, which is the only common divisor of 17 and 18. The reasoning is sound, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 36,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 37,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 38,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:11:11.208Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is a multiple of 2?",
+      "choices": [
+        "13",
+        "15",
+        "17",
+        "18"
+      ],
+      "answerIndex": 3,
+      "solution": "A multiple of 2 is any number that is divisible by 2. 18 is divisible by 2, so it is a multiple of 2. 13, 15, and 17 are not divisible by 2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या 2 का गुणज है?",
+          "choices": [
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "solution": "2 का गुणज वह संख्या होती है जो 2 से विभाज्य हो। 18, 2 से विभाज्य है, अतः यह 2 का गुणज है। 13, 15 और 17, 2 से विभाज्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 2 चा गुणक आहे?",
+          "choices": [
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "solution": "2 चा गुणक म्हणजे 2 ने भागल्यास शिल्लक न राहणारी संख्या. 18 ला 2 ने भागल्यास शिल्लक नाही, म्हणून तो 2 चा गुणक आहे. 13, 15 आणि 17 ला 2 ने भागल्यास शिल्लक राहते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks 13 is even",
+        "Thinks 15 is even",
+        "Thinks 17 is even",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 18, which is divisible by 2. The distractors are based on common misconceptions where students might incorrectly believe odd numbers are even.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 33,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 34,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 35,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:11:11.208Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the GCD of 12 and 16?",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answerIndex": 1,
+      "solution": "The GCD of 12 and 16 is the largest number that divides both 12 and 16 without leaving a remainder. The common divisors are 1, 2, and 4, and the largest is 4. 2 is a common divisor, but not the greatest. 6 and 8 do not divide 16 evenly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "12 और 16 का म.स. क्या है?",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "solution": "12 और 16 का म.स. वह सबसे बड़ी संख्या है जो 12 और 16 को शेष बिना विभाजित करती है। सामान्य भाजक 1, 2 और 4 हैं, और सबसे बड़ा 4 है। 2 एक सामान्य भाजक है, लेकिन सबसे बड़ा नहीं है। 6 और 8, 16 को समान रूप से विभाजित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and correct answer placement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "12 आणि 16 चा गसाव किती आहे?",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "solution": "12 आणि 16 चा गसाव असा मोठा संख्या आहे जी 12 आणि 16 दोन्ही ला शिल्लक न ठेवता विभाजित करते. सामायिक भाजक 1, 2 आणि 4 आहेत आणि सर्वात मोठा 4 आहे. 2 सामायिक भाजक आहे, परंतु सर्वात मोठा नाही. 6 आणि 8 16 ला समान रीतीने विभाजित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a smaller common divisor",
+        null,
+        "Confuses common divisors with multiples or incorrectly identifies a divisor that is not common to both numbers",
+        "Chooses a number that does not divide 16"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the GCD as 4, and the reasoning aligns with standard mathematical principles. The distractors are all plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 33,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 34,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 35,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:11:11.208Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the least common multiple (LCM) of 16 and 24?",
+      "choices": [
+        "48",
+        "72",
+        "96",
+        "144"
+      ],
+      "answerIndex": 0,
+      "solution": "The least common multiple (LCM) is the smallest number that both 16 and 24 can divide into. The multiples of 16 are 16, 32, 48, 64, 80, 96, ... and the multiples of 24 are 24, 48, 72, 96, ... The smallest common multiple is 48. The option '72' is incorrect because it is not the smallest. The option '96' is incorrect because it is not the smallest. The option '144' is incorrect because it is not the smallest.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "16 और 24 का लघुत्तम समापवर्तक (LCM) क्या है?",
+          "choices": [
+            "48",
+            "72",
+            "96",
+            "144"
+          ],
+          "solution": "लघुत्तम समापवर्तक (LCM) वह सबसे छोटी संख्या होती है जिसमें 16 और 24 दोनों विभाजित हो जाते हैं। 16 के गुणज 16, 32, 48, 64, 80, 96, ... हैं और 24 के गुणज 24, 48, 72, 96, ... हैं। सबसे छोटा सामान्य गुणज 48 है। विकल्प '72' गलत है क्योंकि यह सबसे छोटा नहीं है। विकल्प '96' गलत है क्योंकि यह सबसे छोटा नहीं है। विकल्प '144' गलत है क्योंकि यह सबसे छोटा नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "16 आणि 24 चा लघुत्तम सामाईक अपवर्तक (LCM) किती आहे?",
+          "choices": [
+            "48",
+            "72",
+            "96",
+            "144"
+          ],
+          "solution": "लघुत्तम सामाईक अपवर्तक (LCM) हा एक अशा संख्या आहे ज्याने 16 आणि 24 दोन्ही भाग जातात. 16 चे गुणक 16, 32, 48, 64, 80, 96, ... आहेत आणि 24 चे गुणक 24, 48, 72, 96, ... आहेत. सर्वात लहान सामाईक गुणक 48 आहे. विकल्प '72' चूक आहे कारण तो सर्वात लहान नाही. विकल्प '96' चूक आहे कारण तो सर्वात लहान नाही. विकल्प '144' चूक आहे कारण तो सर्वात लहान नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly selects a larger multiple",
+        "incorrectly selects a larger multiple",
+        "incorrectly selects a larger multiple"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and clearly identifies 48 as the LCM of 16 and 24. The reasoning for the distractors is valid, as they all represent larger common multiples.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 36,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 37,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 38,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:39:14.019Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The product of two numbers is 540 and their GCD is 6. What is their LCM?",
+      "choices": [
+        "90",
+        "120",
+        "180",
+        "270"
+      ],
+      "answerIndex": 0,
+      "solution": "The LCM of the two numbers is 90. This is because the product of the two numbers is equal to the product of their GCD and LCM, so 540 = 6 × LCM, which gives LCM = 90. The option '120' is incorrect because it does not satisfy the relationship. The option '180' is incorrect because it does not satisfy the relationship. The option '270' is incorrect because it does not satisfy the relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो संख्याओं का गुणनफल 540 है और उनका महत्तम समापवर्तक 6 है। उनका लघुत्तम समापवर्तक क्या है?",
+          "choices": [
+            "90",
+            "120",
+            "180",
+            "270"
+          ],
+          "solution": "दो संख्याओं का लघुत्तम समापवर्तक 90 है। ऐसा इसलिए है क्योंकि दो संख्याओं का गुणनफल उनके महत्तम समापवर्तक और लघुत्तम समापवर्तक के गुणनफल के बराबर होता है, अतः 540 = 6 × लघुत्तम समापवर्तक, जिसके फलस्वरूप लघुत्तम समापवर्तक = 90। विकल्प '120' गलत है क्योंकि यह संबंध को संतुष्ट नहीं करता। विकल्प '180' गलत है क्योंकि यह संबंध को संतुष्ट नहीं करता। विकल्प '270' गलत है क्योंकि यह संबंध को संतुष्ट नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन संख्यांचा गुणाकार 540 आहे आणि त्यांचा महा.सा. (GCD) 6 आहे. त्यांचा लि.सा. (LCM) किती आहे?",
+          "choices": [
+            "90",
+            "120",
+            "180",
+            "270"
+          ],
+          "solution": "दोन संख्यांचा लि.सा. 90 आहे. हे असे कारण आहे की दोन संख्यांचा गुणाकार त्यांच्या महा.सा. आणि लि.सा. च्या गुणाकाराबरोबर असतो, म्हणून 540 = 6 × लि.सा., ज्यामुळे लि.सा. = 90. विकल्प '120' अयोग्य आहे कारण तो संबंध पूर्ण करत नाही. विकल्प '180' अयोग्य आहे कारण तो संबंध पूर्ण करत नाही. विकल्प '270' अयोग्य आहे कारण तो संबंध पूर्ण करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student multiplies GCD by the product instead of dividing.",
+        "Confuses LCM with the product of GCD and one of the numbers instead of the other",
+        "Confuses LCM with half the product of the numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The relationship between GCD, LCM, and the product of two numbers is correctly applied. The correct answer is 90, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 36,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 37,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 38,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "5. GCD and LCM"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:39:14.019Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

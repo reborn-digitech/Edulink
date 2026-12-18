@@ -623,6 +623,213 @@
       "generatedAt": "2026-10-21T07:41:09.400Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of the application of the principle of equality in the Indian Constitution?",
+      "choices": [
+        "Freedom of speech",
+        "Abolition of untouchability",
+        "Right to property",
+        "Right to education"
+      ],
+      "answerIndex": 1,
+      "solution": "The principle of equality in the Indian Constitution is reflected in the abolition of untouchability, as it ensures that all individuals are treated equally without social discrimination. Freedom of speech, right to property, and right to education, while fundamental, are not specifically tied to the principle of equality in the same way. The abolition of untouchability directly addresses social inequality and promotes equal treatment for all citizens.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन भारतीय संविधान के समानता के स principio के अनुप्रयोग का एक उदाहरण है?",
+          "choices": [
+            "भाषा की स्वतंत्रता",
+            "अछूतता के उन्मूलन",
+            "संपत्ति का अधिकार",
+            "शिक्षा का अधिकार"
+          ],
+          "solution": "भारतीय संविधान में समानता के सिद्धांत का अनुप्रयोग अछूतता के उन्मूलन में देखा जा सकता है, क्योंकि यह सामाजिक भेदभाव के बिना सभी व्यक्तियों के समान व्यवहार को सुनिश्चित करता है। भाषा की स्वतंत्रता, संपत्ति का अधिकार और शिक्षा का अधिकार, ये आवश्यक अधिकार हैं, लेकिन इनमें से कोई भी समानता के सिद्धांत के साथ इतना सीधा संबंध नहीं रखता। अछूतता के उन्मूलन से सामाजिक असमानता का सीधा सामना किया जाता है और सभी नागरिकों के लिए समान व्यवहार को बढ़ावा दिया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते भारतीय संविधानातील समानतेच्या तत्त्वाच्या अंमलात आणण्याचे उदाहरण आहे?",
+          "choices": [
+            "मते स्वातंत्र्य",
+            "अनुसूचित जातींचा उच्छेद",
+            "संपत्तीचा अधिकार",
+            "शिक्षणाचा अधिकार"
+          ],
+          "solution": "भारतीय संविधानातील समानतेच्या तत्त्वाचे उदाहरण अनुसूचित जातींचा उच्छेद आहे, कारण ते सामाजिक भेदभावाशिवाय सर्व व्यक्तींचे समान वागणे खात्री करते. मते स्वातंत्र्य, संपत्तीचा अधिकार आणि शिक्षणाचा अधिकार जीवनातील मूलभूत अधिकार असले तरी, ते समानतेच्या तत्त्वाशी एवढे जास्त जोडलेले नाहीत. अनुसूचित जातींचा उच्छेद सामाजिक असमानतेवर लक्ष देऊन सर्व नागरिकांसाठी समान वागणूक वाढवतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for constitutional concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a different principle with equality",
+        null,
+        "Incorrectly identifies a constitutional provision",
+        "Confuses a different principle with equality"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Abolition of untouchability), as it directly reflects the principle of equality in the Indian Constitution. The other options, while important, are not explicitly tied to equality in the context of the question.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps101.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: Equality",
+            "1.2"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps101.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Equality",
+            "1.2"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps101.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Equality",
+            "1.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T16:53:11.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student is interested in becoming a journalist, how might political theory be useful to them?",
+      "choices": [
+        "It helps in writing news articles about politics",
+        "It helps in understanding political ideas that shape the world",
+        "It helps in understanding how to manipulate public opinion",
+        "It helps in learning how to write persuasive essays"
+      ],
+      "answerIndex": 1,
+      "solution": "Understanding political ideas that shape the world helps a journalist analyze and interpret the underlying principles behind political events and decisions. This knowledge allows them to provide deeper context and more informed reporting. The other options focus on specific writing skills or manipulation, which are not the primary benefits of political theory for journalism.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक पत्रकार बनने में रुचि रखता है, तो राजनीतिक सिद्धांत उनके लिए कैसे उपयोगी हो सकता है?",
+          "choices": [
+            "यह राजनीति के बारे में समाचार लेखन में सहायता करता है",
+            "यह विश्व के आकार देने वाले राजनीतिक विचारों के बोझ को समझने में सहायता करता है",
+            "यह जनमत के आकर्षण के तरीके को समझने में सहायता करता है",
+            "यह आग्रहपूर्ण निबंध लेखन के तरीके को सीखने में सहायता करता है"
+          ],
+          "solution": "विश्व के आकार देने वाले राजनीतिक विचारों को समझना एक पत्रकार के लिए राजनीतिक घटनाओं और निर्णयों के पीछे के आधारभूत सिद्धांतों के विश्लेषण और अंतर्दृष्टि प्रदान करता है। इस ज्ञान के कारण वे गहरा संदर्भ और अधिक ज्ञानपूर्ण रिपोर्टिंग प्रदान कर सकते हैं। अन्य विकल्प विशिष्ट लेखन कौशल या जनमत के आकर्षण पर केंद्रित हैं, जो राजनीतिक सिद्धांत के लिए पत्रकारिता के लिए प्राथमिक लाभ नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for political theory and journalism concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला अखबार लेखक बनायचा असेल तर राजकीय सिद्धांत त्याला कशाप्रकारे उपयोगी पडू शकतो?",
+          "choices": [
+            "राजकीय घटनांबद्दल बातम्या लिहण्यात मदत होते",
+            "राजकीय विचार ज्यामुळे जग बदलत आहे ते समजून घेण्यात मदत होते",
+            "जनमताचा गैरवापर करण्याची पद्धत समजून घेण्यात मदत होते",
+            "लोकप्रिय निबंध लिहण्याची शिकवण घेण्यात मदत होते"
+          ],
+          "solution": "जगाच्या राजकीय विचारांची समज अखबार लेखकाला राजकीय घटनांच्या आणि निर्णयांच्या मागील तत्वांचे विश्लेषण आणि अर्थ समजून घेण्यास मदत करते. ही ज्ञान त्याला अधिक गहन आणि सूचक रिपोर्ट देण्यास मदत करते. इतर विकल्पांमध्ये विशिष्ट लेखन कौशल्यांचा किंवा जनमताच्या गैरवापराचा भाग असतो, जे राजकीय सिद्धांताच्या अखबार लेखकासाठी मुख्य फायद्यांचा भाग नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for political theory and journalism concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "students may confuse political theory with just covering political events, not understanding its role in analyzing underlying ideas",
+        null,
+        "students might think political theory is about controlling others rather than understanding ideas",
+        "students may confuse political theory with rhetoric or persuasive writing"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as political theory helps in understanding the political ideas that shape the world, which is essential for a journalist. The other options reflect common misconceptions about the role of political theory.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps101.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: Equality",
+            "1.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps101.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: Equality",
+            "1.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps101.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Equality",
+            "1.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps101.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 1: Equality",
+            "1.3",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T16:53:11.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

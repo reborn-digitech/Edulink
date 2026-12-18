@@ -289,6 +289,671 @@
       "generatedAt": "2026-11-02T10:09:58.457Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the largest product when the digits 2, 3, and 5 are used once each?",
+      "choices": [
+        "23 × 5",
+        "25 × 3",
+        "32 × 5",
+        "53 × 2"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 32 × 5. By evaluating the given options, 32 × 5 equals 160, which is the largest product. The other options are smaller: 23 × 5 = 115, 25 × 3 = 75, and 53 × 2 = 106. Therefore, 32 × 5 is the largest. The distractors are incorrect because they represent smaller products.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गुणनफल सबसे बड़ा है जब 2, 3 और 5 के अंकों का प्रत्येक बार एक बार प्रयोग किया जाता है?",
+          "choices": [
+            "23 × 5",
+            "25 × 3",
+            "32 × 5",
+            "53 × 2"
+          ],
+          "solution": "सही उत्तर 32 × 5 है। दिए गए विकल्पों के मूल्यांकन से, 32 × 5 के बराबर 160 है, जो सबसे बड़ा गुणनफल है। अन्य विकल्प छोटे हैं: 23 × 5 = 115, 25 × 3 = 75, और 53 × 2 = 106। इसलिए, 32 × 5 सबसे बड़ा है। भ्रम के कारण अन्य विकल्प गलत हैं क्योंकि वे छोटे गुणनफल प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता उत्पादन एका वेळी 2, 3 आणि 5 अंकांचा वापर करून सर्वात मोठा असेल?",
+          "choices": [
+            "23 × 5",
+            "25 × 3",
+            "32 × 5",
+            "53 × 2"
+          ],
+          "solution": "सही उत्तर 32 × 5 आहे. दिलेल्या विकल्पांचे मूल्यांकन करून, 32 × 5 चे मूल्य 160 आहे, जे सर्वात मोठा उत्पादन आहे. इतर विकल्प लहान आहेत: 23 × 5 = 115, 25 × 3 = 75 आणि 53 × 2 = 106. म्हणून, 32 × 5 सर्वात मोठा आहे. गैर विकल्प चुकीचे आहेत कारण ते लहान उत्पादन दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, structure, and terminology. The solution and options are correctly translated and preserve the mathematical intent.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the order of digits in the multiplicand",
+        "Confuses the multiplier and multiplicand",
+        null,
+        "Chooses the second largest product"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 32 × 5 = 160, which is indeed the largest product. The author's reasoning is sound and matches the correct solution. The distractors are explained with plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.5 The Largest Product"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:06:01.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the relationship between the bottom row and the top number in a three-row pyramid?",
+      "choices": [
+        "Sum of the bottom row",
+        "Sum of the bottom row multiplied by 2",
+        "Sum of the bottom row multiplied by 3",
+        "Sum of the bottom row multiplied by 4"
+      ],
+      "answerIndex": 0,
+      "solution": "The top number is the sum of the numbers in the bottom row. This is because each row is built by adding adjacent numbers, leading to the final sum being the same as the sum of the bottom row. The other options incorrectly assume a different relationship or multiplier.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तीन-पंक्ति वाले पिरामिड में निचली पंक्ति और शीर्ष संख्या के बीच संबंध क्या है?",
+          "choices": [
+            "निचली पंक्ति का योग",
+            "निचली पंक्ति के योग का दोगुना",
+            "निचली पंक्ति के योग का तीन गुना",
+            "निचली पंक्ति के योग का चार गुना"
+          ],
+          "solution": "शीर्ष संख्या निचली पंक्ति की संख्याओं के योग के बराबर होती है। इसका कारण यह है कि प्रत्येक पंक्ति के आसन्न संख्याओं को जोड़कर बनाया जाता है, जिससे अंततः योग निचली पंक्ति के योग के बराबर हो जाता है। अन्य विकल्प गलत संबंध या गुणक की कल्पना करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन-ओळीच्या पिरामिडमध्ये खालच्या ओळी आणि वरच्या संख्येमध्ये काय संबंध असतो?",
+          "choices": [
+            "खालच्या ओळीचा बेरीज",
+            "खालच्या ओळीचा बेरीज 2 ने गुणिलेला",
+            "खालच्या ओळीचा बेरीज 3 ने गुणिलेला",
+            "खालच्या ओळीचा बेरीज 4 ने गुणिलेला"
+          ],
+          "solution": "वरच्या संख्येचा बेरीज खालच्या ओळीतील संख्यांचा बेरीज असतो. कारण प्रत्येक ओळ जवळच्या संख्यांच्या बेरजेने बांधली जाते, ज्यामुळे अंतिम बेरीज खालच्या ओळीच्या बेरजेसारखी असते. इतर विकल्प चुकीच्या संबंधाची किंवा गुणकाची असंधान करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes a multiplication factor",
+        "Fails to recognize the direct relationship",
+        "Confuses the sum with a different operation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the top number in a three-row pyramid is the sum of the bottom row. The reasoning aligns with the mathematical structure of pyramids where each row is formed by adding adjacent numbers from the row below.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 6: Algebra Play"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.2 Thinking about ‘Think of a Number’ Tricks"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.3 Number Pyramids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.4 Fun with Grids"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:06:01.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of algebra being used to model a real-life scenario?",
+      "choices": [
+        "Solving a linear equation",
+        "Calculating the area of a triangle",
+        "Understanding the properties of a parallelogram",
+        "Analyzing a 'Think of a Number' trick"
+      ],
+      "answerIndex": 3,
+      "solution": "Analyzing a 'Think of a Number' trick is an example of algebra being used to model a real-life scenario. The distractor 'Solving a linear equation' is chosen by someone who thinks algebra is only about equations. The distractor 'Calculating the area of a triangle' is chosen by someone who thinks algebra is only about geometry. The distractor 'Understanding the properties of a parallelogram' is chosen by someone who thinks algebra is only about shapes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा बीजगणित के उपयोग का एक वास्तविक जीवन के परिदृश्य के मॉडल के रूप में उदाहरण है?",
+          "choices": [
+            "एक रैखिक समीकरण को हल करना",
+            "एक त्रिभुज के क्षेत्रफल की गणना करना",
+            "एक समांतर चतुर्भुज के गुणों को समझना",
+            "एक 'एक संख्या सोचो' चमत्कार का विश्लेषण करना"
+          ],
+          "solution": "एक 'एक संख्या सोचो' चमत्कार का विश्लेषण बीजगणित के उपयोग का एक वास्तविक जीवन के परिदृश्य के मॉडल के रूप में उदाहरण है। झूठा विकल्प 'एक रैखिक समीकरण को हल करना' को कोई ऐसा चुनता है जो सोचता है कि बीजगणित केवल समीकरणों के बारे में है। झूठा विकल्प 'एक त्रिभुज के क्षेत्रफल की गणना करना' को कोई ऐसा चुनता है जो सोचता है कि बीजगणित केवल ज्यामिति के बारे में है। झूठा विकल्प 'एक समांतर चतुर्भुज के गुणों को समझना' को कोई ऐसा चुनता है जो सोचता है कि बीजगणित केवल आकृतियों के बारे में है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते बीजगणिताचा वापर खर्ची वातावरणाचे मॉडेल करण्यासाठी केला जातो?",
+          "choices": [
+            "रेषीय समीकरण सोडवणे",
+            "त्रिकोणाचे क्षेत्रफळ काढणे",
+            "समांतरभुज चौकोनाच्या गुणधर्मांचे अभ्यास करणे",
+            "एका 'संख्या विचार करा' तांत्रिकतेचा विश्लेषण करणे"
+          ],
+          "solution": "एका 'संख्या विचार करा' तांत्रिकतेचा विश्लेषण करणे हे बीजगणिताचा वापर खर्ची वातावरणाचे मॉडेल करण्यासाठी केला जातो. विस्तारक 'रेषीय समीकरण सोडवणे' हा असा निवड केला जातो जो बीजगणित हे केवळ समीकरणांबरोबर असल्याचा विचार करतो. विस्तारक 'त्रिकोणाचे क्षेत्रफळ काढणे' हा असा निवड केला जातो जो बीजगणित हे केवळ ज्यामितीबरोबर असल्याचा विचार करतो. विस्तारक 'समांतरभुज चौकोनाच्या गुणधर्मांचे अभ्यास करणे' हा असा निवड केला जातो जो बीजगणित हे केवळ आकृतींबरोबर असल्याचा विचार करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks algebra is only about equations",
+        "thinks algebra is only about geometry",
+        "thinks algebra is only about shapes",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as analyzing a 'Think of a Number' trick involves using algebraic expressions to model a real-life scenario. The other options are common misconceptions about the scope of algebra.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:06:01.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the algebraic explanation, what is the main reason the expression qp × r gives the largest product?",
+      "choices": [
+        "Because q is the smallest digit",
+        "Because r is the largest digit",
+        "Because p is the largest digit",
+        "Because r is the smallest digit"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is Because r is the largest digit. Multiplying the largest digit by another number generally results in the largest product. The other options are incorrect because they suggest that a smaller or less significant digit should be used, which would not yield the maximum product.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बीजगणितीय स्पष्टीकरण में, व्यंजक qp × r के द्वारा सबसे बड़ा गुणनफल क्यों प्राप्त होता है?",
+          "choices": [
+            "क्योंकि q सबसे छोटा अंक है",
+            "क्योंकि r सबसे बड़ा अंक है",
+            "क्योंकि p सबसे बड़ा अंक है",
+            "क्योंकि r सबसे छोटा अंक है"
+          ],
+          "solution": "सही उत्तर क्योंकि r सबसे बड़ा अंक है। सामान्य रूप से सबसे बड़े अंक के साथ एक अन्य संख्या को गुणा करने से सबसे बड़ा गुणनफल प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे यह सुझाव देते हैं कि एक छोटा या कम महत्वपूर्ण अंक का उपयोग किया जाए, जो अधिकतम गुणनफल नहीं देगा।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बीजगणितीय स्पष्टीकरणामध्ये, व्यंजक qp × r चा मोठातम गुणाकार मिळविण्याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "कारण q सर्वात लहान अंक आहे",
+            "कारण r सर्वात मोठा अंक आहे",
+            "कारण p सर्वात मोठा अंक आहे",
+            "कारण r सर्वात लहान अंक आहे"
+          ],
+          "solution": "बरोबर उत्तर कारण r सर्वात मोठा अंक आहे. सर्वात मोठा अंक दुसऱ्या संख्येने गुणल्यास सामान्यतः मोठातम गुणाकार मिळतो. इतर विकल्प चुकीचे आहेत कारण ते सर्वात लहान किंवा कमी महत्वाचा अंक वापरण्याचा दावा करतात, जो महत्तम गुणाकार मिळविणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of the smallest digit",
+        null,
+        "Misunderstands the role of the smallest digit as the multiplier",
+        "Misinterprets the digit roles"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and aligns with the key. The reasoning that the largest digit should be the multiplier to maximize the product is correct. The other options are invalid because they contradict this principle.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.5 The Largest Product"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:06:01.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the digits 3, 5, and 9 are used once each to form the largest product, what is the product?",
+      "choices": [
+        "95 × 3",
+        "93 × 5",
+        "59 × 3",
+        "53 × 9"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 93 × 5. To maximize the product, the largest digit (9) should be placed in the multiplier, and the remaining digits (3 and 5) should be arranged in descending order to form the multiplicand (93). This gives 93 × 5 = 465, which is the largest possible product. Other options either place the largest digit in the wrong position or do not arrange the digits optimally.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि अंक 3, 5 और 9 का एक बार प्रयोग करके सबसे बड़ा गुणनफल बनाया जाए, तो गुणनफल क्या होगा?",
+          "choices": [
+            "95 × 3",
+            "93 × 5",
+            "59 × 3",
+            "53 × 9"
+          ],
+          "solution": "सही उत्तर 93 × 5 है। गुणनफल को अधिकतम करने के लिए सबसे बड़ा अंक (9) गुणक में रखा जाना चाहिए, और शेष अंक (3 और 5) को अवरोही क्रम में व्यवस्थित करके गुण्य (93) बनाया जाना चाहिए। इससे 93 × 5 = 465 प्राप्त होता है, जो सबसे बड़ा संभव गुणनफल है। अन्य विकल्प या तो सबसे बड़ा अंक गलत स्थान पर रखते हैं या अंकों को आदर्श रूप से व्यवस्थित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 3, 5 आणि 9 अंकांचा एकदा प्रत्येक वापरून सर्वात मोठा गुणाकार तयार करायचा असेल, तर गुणाकार काय असेल?",
+          "choices": [
+            "95 × 3",
+            "93 × 5",
+            "59 × 3",
+            "53 × 9"
+          ],
+          "solution": "बरोबर उत्तर 93 × 5 आहे. गुणाकार मोठा करण्यासाठी, सर्वात मोठा अंक (9) गुणविधीत ठेवावा लागेल, आणि उरलेल्या अंकां (3 आणि 5) ला घटत्या क्रमाने व्यवस्थित करावे लागेल जेणेकरून गुण्याची संख्या तयार होईल (93). हे 93 × 5 = 465 देते, जे सर्वात मोठा शक्य गुणाकार आहे. इतर विकल्पांमध्ये सर्वात मोठा अंक चुकीच्या जागी ठेवला गेला आहे किंवा अंक उत्तम प्रकारे व्यवस्थित केले गेले नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses the second largest digit as the multiplier",
+        null,
+        "Chooses the second largest product",
+        "Chooses the smallest product"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 93 × 5 = 465. The reasoning aligns with the principle that to maximize the product, the largest digit should be the multiplier, and the remaining digits should be arranged in descending order to form the multiplicand.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.5 The Largest Product"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:06:01.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Karim wants to increase the number of coins after each round. What should be the cost per round for this to happen?",
+      "choices": [
+        "Less than 8 coins",
+        "Exactly 8 coins",
+        "More than 8 coins",
+        "No coins"
+      ],
+      "answerIndex": 0,
+      "solution": "To increase the number of coins after each round, the cost per round must be less than the amount gained from doubling. If the cost is less than 8, the net gain after each round will be positive. The other options either keep the number of coins the same or cause a loss.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "करीम को प्रत्येक राउंड के बाद सिक्कों की संख्या बढ़ानी है। इसके लिए प्रति राउंड लागत क्या होनी चाहिए?",
+          "choices": [
+            "8 सिक्कों से कम",
+            "ठीक 8 सिक्के",
+            "8 सिक्कों से अधिक",
+            "कोई सिक्का नहीं"
+          ],
+          "solution": "प्रत्येक राउंड के बाद सिक्कों की संख्या बढ़ाने के लिए, प्रति राउंड लागत डबल करने से प्राप्त राशि से कम होनी चाहिए। यदि लागत 8 से कम है, तो प्रत्येक राउंड के बाद शुद्ध लाभ धनात्मक होगा। अन्य विकल्प या तो सिक्कों की संख्या को अपरिवर्तित रखते हैं या हानि का कारण बनते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology common in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "करीम राउंड नंतर नाणींची संख्या वाढवायला हवी. हे घडायला हवे तर राउंडची किंमत काय असावी?",
+          "choices": [
+            "8 नाणीपेक्षा कमी",
+            "तर बरोबर 8 नाणी",
+            "8 नाणीपेक्षा जास्त",
+            "कोणतेही नाणी नाही"
+          ],
+          "solution": "राउंड नंतर नाणींची संख्या वाढवायला हवी तर राउंडची किंमत दुप्पट केलेल्या रकमेपेक्षा कमी असावी. जर खर्च 8 पेक्षा कमी असेल तर प्रत्येक राउंड नंतर शुद्ध नफा असेल. इतर विकल्प नाणींची संख्या तेच ठेवतात किंवा नुकसान होतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer (option 1) is in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes the cost must be the same as the gain",
+        "Chooses the cost that keeps the coins constant",
+        "Believes no cost would lead to an increase"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the cost must be less than 8 to ensure a net gain. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:06:01.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "The genie knows the number of coins Karim has. What should the cost per round be so that the genie gets all of Karim’s coins?",
+      "choices": [
+        "Equal to the number of coins",
+        "Half the number of coins",
+        "One coin",
+        "Twice the number of coins"
+      ],
+      "answerIndex": 0,
+      "solution": "If the cost per round is equal to the number of coins Karim has, then after doubling, he will have 2x coins, and giving x coins to the genie will leave him with x coins, which is the same as the cost. This ensures the genie gets all the coins. Other options do not guarantee the genie takes all the coins.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जीनी के पास करीम के सिक्कों की संख्या पता है। कोई घेरा प्रति लाइन कितना होना चाहिए ताकि जीनी करीम के सभी सिक्के ले जाए?",
+          "choices": [
+            "सिक्कों की संख्या के बराबर",
+            "सिक्कों की संख्या के आधे",
+            "एक सिक्का",
+            "सिक्कों की संख्या के दोगुने"
+          ],
+          "solution": "यदि प्रति घेरा मूल्य सिक्कों की संख्या के बराबर है, तो दोगुना होने के बाद उसके पास 2x सिक्के होंगे, और x सिक्के जीनी को देने के बाद उसके पास x सिक्के रह जाएंगे, जो लागत के बराबर होगा। इससे यह सुनिश्चित होता है कि जीनी सभी सिक्के ले जाए। अन्य विकल्प जीनी को सभी सिक्के लेने की गारंटी नहीं देते।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate, and the correct answer is in the same position. Distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जिनीला करीमच्या नाण्यांची संख्या माहित आहे. जेणेकरून जिनीला करीमच्या सर्व नाण्यांचा मिळेल तर प्रत्येक फेरीची किंमत किती असावी?",
+          "choices": [
+            "नाण्यांच्या संख्येबरोबर",
+            "नाण्यांच्या संख्येच्या अर्ध्या बरोबर",
+            "एक नाणे",
+            "नाण्यांच्या संख्येच्या दुप्पट बरोबर"
+          ],
+          "solution": "जर प्रत्येक फेरीची किंमत करीमच्या नाण्यांच्या संख्येबरोबर असेल, तर दुप्पट केल्यानंतर त्याला 2x नाणी असतील आणि x नाणी जिनीला देऊन त्याला x नाणी राहतील, जे कीमतीबरोबर असेल. हे खात्री देते की जिनीला सर्व नाणी मिळतील. इतर विकल्पांमध्ये जिनीला सर्व नाणी मिळतील असे खात्री नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes the cost should be half of what Karim has",
+        "Chooses a fixed amount that does not depend on the coins",
+        "Believes doubling the cost would lead to losing all coins"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is logically sound and matches the correct answer. The reasoning explains why the cost per round must equal the number of coins for the genie to get all of them.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "6.6 Decoding Divisibility Tricks"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp206.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Algebra Play",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:06:01.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T06:31:20.206Z",
+  "generatedAt": "2026-11-07T17:58:00.566Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -5835,6 +5835,1053 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T05:51:38.103Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the process by which plants prepare their food in the presence of sunlight and chlorophyll?",
+      "choices": [
+        "Respiration",
+        "Transpiration",
+        "Photosynthesis",
+        "Excretion"
+      ],
+      "answerIndex": 2,
+      "solution": "Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose and oxygen, which they use for food. Respiration is the process of breaking down food to release energy, transpiration is the loss of water through leaves, and excretion refers to the removal of waste products from the body.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे सूर्य के प्रकाश और क्लोरोफिल की उपस्थिति में अपना भोजन किस प्रक्रिया द्वारा तैयार करते हैं?",
+          "choices": [
+            "श्वसन",
+            "वाष्पोत्सर्जन",
+            "प्रकाश संश्लेषण",
+            "उत्सर्जन"
+          ],
+          "solution": "प्रकाश संश्लेषण पौधों द्वारा सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड के उपयोग से ग्लूकोज और ऑक्सीजन के उत्पादन की प्रक्रिया है, जिसका उपयोग वे भोजन के लिए करते हैं। श्वसन भोजन के विघटन द्वारा ऊर्जा के मुक्त होने की प्रक्रिया है, वाष्पोत्सर्जन पत्तियों के माध्यम से जल के ह्रास की प्रक्रिया है, और उत्सर्जन शरीर से अपशिष्ट पदार्थों के निष्कासन को कहते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उन्हाच्या उपस्थितीत आणि क्लोरोफिलच्या अभावी पौष्टिक पदार्थ तयार करण्याचा प्रक्रिया काय आहे?",
+          "choices": [
+            "श्वसन",
+            "वाष्पोत्सर्जन",
+            "प्रकाशसंश्लेषण",
+            "उत्सर्जन"
+          ],
+          "solution": "प्रकाशसंश्लेषण ही एक प्रक्रिया आहे ज्यामध्ये वनस्पती उन्हाचा, पाणी आणि कार्बन डायऑक्साइडचा उपयोग करून ग्लूकोज आणि ऑक्सीजन तयार करतात, ज्याचा त्यांच्या खाद्यासाठी उपयोग होतो. श्वसन ही खाद्याचे विघटन करून ऊर्जा निर्माण करण्याची प्रक्रिया आहे, वाष्पोत्सर्जन हे पानांमार्फत पाण्याचे नुकसान आहे, आणि उत्सर्जन हे शरीरातून अपशिष्ट पदार्थांचे निर्मोचन दर्शविते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the correct answer position, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses respiration with photosynthesis",
+        "Incorrectly identifies transpiration as the process of food preparation",
+        null,
+        "Does not know the term for food preparation in plants"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is photosynthesis, and the distractors reflect common misconceptions about plant processes.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main difference between how animals and plants obtain their food?",
+      "choices": [
+        "Animals eat food, while plants absorb it from the soil",
+        "Animals get food from plants, while plants get it from the air",
+        "Animals take in food through their mouth, while plants prepare their own food",
+        "Animals need sunlight, while plants do not"
+      ],
+      "answerIndex": 2,
+      "solution": "Animals take in food through their mouth, while plants prepare their own food. This is correct because animals consume other organisms for energy, whereas plants use sunlight, water, and carbon dioxide to create their own food through photosynthesis. The other options are incorrect because they misrepresent how plants obtain nutrients or incorrectly assign roles between animals and plants.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जानवर और पौधे अपना भोजन कैसे प्राप्त करते हैं, इसका मुख्य अंतर क्या है?",
+          "choices": [
+            "जानवर भोजन खाते हैं, जबकि पौधे मिट्टी से अवशोषित करते हैं",
+            "जानवर पौधों से भोजन प्राप्त करते हैं, जबकि पौधे हवा से भोजन प्राप्त करते हैं",
+            "जानवर अपने मुँह से भोजन लेते हैं, जबकि पौधे अपना भोजन तैयार करते हैं",
+            "जानवर को सूर्य की आवश्यकता होती है, जबकि पौधों को नहीं होती"
+          ],
+          "solution": "जानवर अपने मुँह से भोजन लेते हैं, जबकि पौधे अपना भोजन तैयार करते हैं। यह सही है क्योंकि जानवर ऊर्जा के लिए अन्य जीवों को खाते हैं, जबकि पौधे सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड का उपयोग करके स्वयं अपना भोजन बनाते हैं। अन्य विकल्प गलत हैं क्योंकि वे पौधों के पोषक तत्व प्राप्त करने के तरीके को गलत तरीके से प्रस्तुत करते हैं या जानवरों और पौधों के कार्यों को गलत तरीके से आवंटित करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terminology commonly found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्राणी आणि वनस्पती कसे आपले खाद्य मिळवतात यामध्ये मुख्य फरक काय आहे?",
+          "choices": [
+            "प्राणी खाद्य खातात, तर वनस्पती जमीनातून अवशोषित करतात",
+            "प्राणी वनस्पतींपासून खाद्य मिळवतात, तर वनस्पती वायूपासून मिळवतात",
+            "प्राणी आपल्या मुखाद्वारे खाद्य घेतात, तर वनस्पती आपले खाद्य तयार करतात",
+            "प्राणी उजेड आवश्यक आहे, तर वनस्पतींना नाही"
+          ],
+          "solution": "प्राणी आपल्या मुखाद्वारे खाद्य घेतात, तर वनस्पती आपले खाद्य तयार करतात. हे बरोबर आहे कारण प्राणी ऊर्जा मिळवण्यासाठी इतर जीवांचे खातात, तर वनस्पती सूर्यप्रकाश, पाणी आणि कार्बन डायऑक्साइडच्या साहाय्याने आपले खाद्य फोटोसिंथेसिसच्या माध्यमातून तयार करतात. इतर विकल्प बरोबर नाहीत कारण ते वनस्पतींच्या पोषक तत्वांच्या मिळवण्याच्या प्रक्रियेचे चुकीचे वर्णन करतात किंवा प्राणी आणि वनस्पतींच्या भूमिका चुकीच्या पद्धतीने विभागतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the way plants absorb food",
+        "Confuses the source of food for plants",
+        null,
+        "Misunderstands the role of sunlight in plant nutrition"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as it correctly identifies that animals take in food through their mouth, while plants prepare their own food through photosynthesis. The other options contain misconceptions about plant nutrition and food sources.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.1 How Do Plants Grow?"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.1 How Do Plants Grow?"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which gas is essential for the process of photosynthesis according to Activity 10.4?",
+      "choices": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Hydrogen"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Carbon dioxide.' Carbon dioxide is necessary for photosynthesis as it is used by plants to produce glucose and oxygen. The other options are not directly involved in the chemical process of photosynthesis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गतिविधि 10.4 के अनुसार प्रकाश संश्लेषण की प्रक्रिया के लिए कौन सी गैस आवश्यक है?",
+          "choices": [
+            "ऑक्सीजन",
+            "नाइट्रोजन",
+            "कार्बन डाइऑक्साइड",
+            "हाइड्रोजन"
+          ],
+          "solution": "सही उत्तर 'कार्बन डाइऑक्साइड' है। कार्बन डाइऑक्साइड प्रकाश संश्लेषण के लिए आवश्यक है क्योंकि यह पौधों द्वारा ग्लूकोज और ऑक्सीजन उत्पादित करने के लिए उपयोग किया जाता है। अन्य विकल्प प्रकाश संश्लेषण की रासायनिक प्रक्रिया में सीधे शामिल नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता वायू फोटोसिंथेसिसच्या प्रक्रियेसाठी आवश्यक आहे असे अभ्यास 10.4 नुसार?",
+          "choices": [
+            "ऑक्सीजन",
+            "नाइट्रोजन",
+            "कार्बन डायऑक्साइड",
+            "हायड्रोजन"
+          ],
+          "solution": "योग्य उत्तर 'कार्बन डायऑक्साइड' आहे. कार्बन डायऑक्साइड फोटोसिंथेसिससाठी आवश्यक असतो कारण तो वनस्पतींनी ग्लुकोज आणि ऑक्सीजन तयार करण्यासाठी वापरला जातो. इतर विकल्प फोटोसिंथेसिसच्या रासायनिक प्रक्रियेशी सीधा संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses oxygen with the gas needed for photosynthesis",
+        "Incorrectly identifies nitrogen as the essential gas",
+        null,
+        "Believes hydrogen is necessary for photosynthesis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly supported by the explanation, and the distractors reflect common misconceptions about the gases involved in photosynthesis.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In which part of the plant does photosynthesis mainly occur?",
+      "choices": [
+        "Roots",
+        "Stems",
+        "Leaves",
+        "Flowers"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Leaves.' Leaves are the primary site for photosynthesis because they contain chlorophyll, which is necessary for the process. The other options are incorrect because roots, stems, and flowers do not have the necessary chlorophyll or structure for photosynthesis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे के किस भाग में प्रकाश संश्लेषण मुख्य रूप से होता है?",
+          "choices": [
+            "जड़ें",
+            "तने",
+            "पत्तियाँ",
+            "फूल"
+          ],
+          "solution": "सही उत्तर 'पत्तियाँ' है। पत्तियाँ प्रकाश संश्लेषण के लिए मुख्य स्थान हैं क्योंकि वे क्लोरोफिल रखती हैं, जो प्रक्रिया के लिए आवश्यक है। अन्य विकल्प गलत हैं क्योंकि जड़ें, तने और फूल के पास प्रकाश संश्लेषण के लिए आवश्यक क्लोरोफिल या संरचना नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतीच्या कोणत्या भागात प्रकाशसंश्लेषण मुख्यतः होते?",
+          "choices": [
+            "मूळे",
+            "कांडे",
+            "पाने",
+            "पुष्पे"
+          ],
+          "solution": "बरोबर उत्तर 'पाने' आहे. पाने प्रकाशसंश्लेषणाचे प्रमुख ठिकाण आहेत कारण त्यांमध्ये प्रकाशसंश्लेषणासाठी आवश्यक क्लोरोफिल असतो. इतर विकल्प चुकीचे आहेत कारण मूळे, कांडे आणि पुष्पे प्रकाशसंश्लेषणासाठी आवश्यक क्लोरोफिल किंवा संरचना नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi botanical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of roots in absorbing water",
+        "Incorrectly assumes stems are the main site for photosynthesis",
+        null,
+        "Believes flowers are involved in food production"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions for the distractors. The solution is accurate and aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In an experiment, a plant is kept in a dark room with adequate water. What would be the most likely outcome after two weeks?",
+      "choices": [
+        "The plant will grow taller and have more leaves",
+        "The plant will turn yellow and show poor growth",
+        "The plant will grow faster than plants in sunlight",
+        "The plant will start producing fruits"
+      ],
+      "answerIndex": 1,
+      "solution": "Plants need sunlight to perform photosynthesis, which allows them to produce the food they need for growth. Without sunlight, they cannot make this food, leading to yellowing and stunted growth. The other options are incorrect because they suggest growth or fruit production without the necessary energy source from sunlight.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक पौधे को उचित पानी के साथ अंधेरे कमरे में रखा जाता है। दो सप्ताह बाद सबसे संभावित परिणाम क्या होगा?",
+          "choices": [
+            "पौधा ऊंचा हो जाएगा और अधिक पत्तियां होंगी",
+            "पौधा पीला हो जाएगा और खराब वृद्धि दिखाएगा",
+            "पौधा सूर्य के प्रकाश में रखे पौधों की तुलना में तेजी से बढ़ेगा",
+            "पौधा फल उत्पन्न करना शुरू कर देगा"
+          ],
+          "solution": "पौधों को प्रकाश संश्लेषण करने के लिए सूर्य के प्रकाश की आवश्यकता होती है, जो उन्हें वृद्धि के लिए आवश्यक भोजन बनाने में सक्षम बनाता है। अंधेरे में उन्हें इस भोजन का उत्पादन नहीं करना होता है, जिसके कारण पीला हो जाता है और वृद्धि रुक जाती है। अन्य विकल्प गलत हैं क्योंकि वे सूर्य के प्रकाश से आवश्यक ऊर्जा के बिना वृद्धि या फल उत्पादन के बारे में कहते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, एका वनस्पतीला आवश्यक पाणी असलेल्या अंधार खोलीत ठेवले जाते. दोन आठवड्यांनंतर अपेक्षित निकाल काय असेल?",
+          "choices": [
+            "वनस्पती उंच वाढेल आणि अधिक पाने असतील",
+            "वनस्पती पांढरी होईल आणि खराब वाढ दाखवेल",
+            "वनस्पती सूर्यप्रकाशातल्या वनस्पतींपेक्षा जलद वाढेल",
+            "वनस्पती फळे तयार करू लागेल"
+          ],
+          "solution": "वनस्पतींना सूर्यप्रकाशाची आवश्यकता असते जेणेकरून त्यांना पोषण तयार करण्यासाठी प्रकाशसंश्लेषण करता येईल. सूर्यप्रकाश नसल्यास त्यांना अशा पोषणाची तयारी करता येत नाही, ज्यामुळे त्यांची पांढरी होणे आणि खराब वाढ होते. इतर विकल्प अयोग्य आहेत कारण ते सूर्यप्रकाशाच्या ऊर्जेच्या आवश्यकतेशिवाय वाढ किंवा फळ तयार करण्याचा दावा करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes that water alone is sufficient for growth",
+        null,
+        "Assumes that darkness accelerates growth",
+        "Assumes that plants can produce fruits without sunlight"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that plants need sunlight for photosynthesis, and without it, they will not grow properly. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.1 How Do Plants Grow?"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.1 How Do Plants Grow?"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a plant is kept in complete darkness, what would happen to its ability to perform photosynthesis?",
+      "choices": [
+        "It would continue to perform photosynthesis at the same rate",
+        "It would stop performing photosynthesis",
+        "It would perform photosynthesis more efficiently",
+        "It would start performing respiration only"
+      ],
+      "answerIndex": 1,
+      "solution": "Photosynthesis requires sunlight to convert carbon dioxide and water into glucose and oxygen. Without sunlight, the process cannot occur, so the plant would stop performing photosynthesis. The other options are incorrect because photosynthesis cannot happen without light, and respiration is a separate process that occurs regardless of light.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे को पूर्ण अंधकार में रखा जाए, तो इसकी प्रकाश संश्लेषण करने की क्षमता पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह प्रकाश संश्लेषण को समान दर पर जारी रखेगा",
+            "यह प्रकाश संश्लेषण करना बंद कर देगा",
+            "यह प्रकाश संश्लेषण को अधिक कुशलता से करेगा",
+            "यह केवल श्वसन करना शुरू कर देगा"
+          ],
+          "solution": "प्रकाश संश्लेषण में सूर्य के प्रकाश की आवश्यकता होती है जो कार्बन डाइऑक्साइड और पानी को ग्लूकोज और ऑक्सीजन में बदल देता है। प्रकाश के बिना, यह प्रक्रिया नहीं हो सकती, इसलिए पौधा प्रकाश संश्लेषण करना बंद कर देगा। अन्य विकल्प गलत हैं क्योंकि प्रकाश के बिना प्रकाश संश्लेषण नहीं हो सकता है, और श्वसन एक अलग प्रक्रिया है जो प्रकाश के बिना भी होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला पूर्ण अंधारात ठेवले गेले तर तिच्या प्रकाशसंश्लेषण करण्याच्या क्षमतेवर काय परिणाम होईल?",
+          "choices": [
+            "ती प्रकाशसंश्लेषण त्याच दराने करत राहील",
+            "ती प्रकाशसंश्लेषण थांबवित राहील",
+            "ती प्रकाशसंश्लेषण अधिक दक्षतेने करत राहील",
+            "ती केवळ श्वसन करत राहील"
+          ],
+          "solution": "प्रकाशसंश्लेषणाला सूर्यप्रकाशाची आवश्यकता असते जेणेकरून कार्बन डायऑक्साइड आणि पाणी ग्लूकोज आणि ऑक्सीजनमध्ये बदलले जाते. प्रकाश नसल्यास, प्रक्रिया घडू शकत नाही, म्हणून वनस्पती प्रकाशसंश्लेषण थांबवित राहील. इतर विकल्प चुकीचे आहेत कारण प्रकाश नसल्यास प्रकाशसंश्लेषण होऊ शकत नाही, आणि श्वसन ही एक वेगळी प्रक्रिया आहे जी प्रकाशाच्या अभावातही होते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks plants can perform photosynthesis without sunlight, which is not true as the process requires light",
+        null,
+        "Thinks plants would perform photosynthesis more efficiently in darkness, which is not correct as photosynthesis is light-dependent",
+        "Thinks plants would stop respiration, but respiration occurs regardless of light"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that photosynthesis requires sunlight and that darkness would stop the process. The reasoning for the distractors aligns with common misconceptions about plant processes.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 13,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.4 Do Plants Respire?"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 14,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.4 Do Plants Respire?",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 15,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.4 Do Plants Respire?",
+            "Let Us Enhance Our Learning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a plant is kept in a dark room, which process will stop first?",
+      "choices": [
+        "Transpiration",
+        "Photosynthesis",
+        "Respiration",
+        "Growth"
+      ],
+      "answerIndex": 1,
+      "solution": "Photosynthesis requires light, so it will stop first when a plant is kept in a dark room. Transpiration, respiration, and growth can continue for some time without light. The other options are processes that do not depend on light in the same way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे को अंधेरे कमरे में रखा जाए, तो कौन सी प्रक्रिया पहले बंद हो जाएगी?",
+          "choices": [
+            "वाष्पोत्सर्जन",
+            "प्रकाश संश्लेषण",
+            "श्वसन",
+            "वृद्धि"
+          ],
+          "solution": "प्रकाश संश्लेषण के लिए प्रकाश की आवश्यकता होती है, इसलिए जब एक पौधे को अंधेरे कमरे में रखा जाता है तो यह पहले बंद हो जाता है। वाष्पोत्सर्जन, श्वसन और वृद्धि कुछ समय तक प्रकाश के बिना भी जारी रह सकती हैं। अन्य विकल्प प्रकाश के बिना भी चल सकते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वाढत्या वृक्षाला अंधाराच्या खोलीत ठेवले गेले, तर कोणता प्रक्रिया सर्वात पहिली थांबेल?",
+          "choices": [
+            "वाफीकरण",
+            "प्रकाशसंश्लेषण",
+            "श्वसन",
+            "वाढ"
+          ],
+          "solution": "प्रकाशसंश्लेषणला प्रकाश आवश्यक असतो, म्हणून जेव्हा वृक्ष अंधाराच्या खोलीत ठेवला जातो तेव्हा तो सर्वात पहिला थांबतो. वाफीकरण, श्वसन आणि वाढ अंधाराशिवाय काही काळ चालू राहू शकतात. इतर विकल्प ह्या प्रकारापेक्षा प्रकाशावर अवलंबून नसलेल्या प्रक्रिया आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses transpiration with photosynthesis",
+        null,
+        "refers to a process that occurs in all conditions",
+        "refers to a process that is not directly affected by light"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies photosynthesis as the process that stops first in the absence of light. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 16,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.4 Do Plants Respire?",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In Activity 10.4, what was the effect of keeping a plant in the dark before the experiment?",
+      "choices": [
+        "It increased the amount of starch in the plant",
+        "It removed any stored starch in the plant",
+        "It made the plant more sensitive to light",
+        "It increased the chlorophyll content in the plant"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It removed any stored starch in the plant.' Keeping a plant in the dark prevents photosynthesis, which stops the production of starch and allows any existing starch to be used up. The other options are incorrect because they suggest effects that are not related to the process of destarching, such as increasing starch, making the plant more light-sensitive, or increasing chlorophyll.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्रियाकलाप 10.4 में, प्रयोग से पहले एक पौधे को अंधेरे में रखने का क्या प्रभाव रहा?",
+          "choices": [
+            "इसने पौधे में स्टार्च की मात्रा बढ़ा दी",
+            "इसने पौधे में किसी भी भंडारित स्टार्च को हटा दिया",
+            "इसने पौधे को प्रकाश के प्रति अधिक संवेदनशील बना दिया",
+            "इसने पौधे में क्लोरोफिल की मात्रा बढ़ा दी"
+          ],
+          "solution": "सही उत्तर 'इसने पौधे में किसी भी भंडारित स्टार्च को हटा दिया' है। एक पौधे को अंधेरे में रखने से प्रकाश संश्लेषण रुक जाता है, जो स्टार्च के उत्पादन को रोक देता है और किसी भी मौजूद स्टार्च के उपयोग की अनुमति दे देता है। अन्य विकल्प गलत हैं क्योंकि वे ऐसे प्रभावों के संकेत देते हैं जो भंडारित स्टार्च की प्रक्रिया से संबंधित नहीं हैं, जैसे स्टार्च बढ़ाना, पौधे को अधिक प्रकाश संवेदनशील बनाना, या क्लोरोफिल की मात्रा बढ़ाना।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "क्रियाकलाप 10.4 मध्ये, प्रयोगापूर्वी एका वनस्पतीला अंधारात ठेवण्याचा परिणाम काय होता?",
+          "choices": [
+            "त्याने वनस्पतीतील स्टार्चची रक्कम वाढवली",
+            "त्याने वनस्पतीतील कोणताही भंडारित स्टार्च काढून टाकला",
+            "त्याने वनस्पतीला प्रकाशास प्रतिसाद देण्यास अधिक संवेदनशील बनवले",
+            "त्याने वनस्पतीतील क्लोरोफिलची रक्कम वाढवली"
+          ],
+          "solution": "बरोबर उत्तर 'त्याने वनस्पतीतील कोणताही भंडारित स्टार्च काढून टाकला' आहे. वनस्पतीला अंधारात ठेवण्याने प्रकाशसंश्लेषण थांबते, जे स्टार्च तयार करण्याच्या प्रक्रियेला थांबवते आणि असलेल्या स्टार्चचा वापर होऊ देते. इतर विकल्प चुकीचे आहेत कारण ते डेस्टार्चिंगच्या प्रक्रियेशी संबंधित नसलेल्या परिणामांचा दावा करतात, जसे की स्टार्च वाढवणे, वनस्पतीला प्रकाशास अधिक संवेदनशील बनवणे किंवा क्लोरोफिल वाढवणे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes darkness increases starch production",
+        null,
+        "Confuses the purpose of the experiment with sensitivity to light",
+        "Incorrectly assumes darkness increases chlorophyll"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as keeping a plant in the dark removes stored starch, ensuring any starch detected during the experiment is newly produced. The other options reflect common misconceptions about plant processes.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.1 Leaves: the ̒ food factories̓ of plants"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do plants not show rapid movement like animals?",
+      "choices": [
+        "They have no nervous system",
+        "They do not need to move",
+        "They grow very slowly",
+        "They cannot feel pain"
+      ],
+      "answerIndex": 0,
+      "solution": "Plants do not have a nervous system like animals, which is why they do not show rapid movement. The other options are not the primary reasons for the lack of rapid movement in plants.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे जानवरों की तरह तेज गति नहीं दिखाते क्यों?",
+          "choices": [
+            "उनके पास कोई तंत्रिका तंत्र नहीं होता",
+            "उन्हें गति की आवश्यकता नहीं होती",
+            "वे बहुत धीरे-धीरे बढ़ते हैं",
+            "वे दर्द महसूस नहीं कर सकते"
+          ],
+          "solution": "पौधों में जानवरों के जैसा कोई तंत्रिका तंत्र नहीं होता, इसलिए वे तेज गति नहीं दिखाते। अन्य विकल्प पौधों में तेज गति के अभाव के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतींना प्राण्यांप्रमाणे त्वरित गती दाखवत नाहीत कारण?",
+          "choices": [
+            "त्यांना तंत्रिका प्रणाली नाही",
+            "त्यांना गतीची आवश्यकता नाही",
+            "ते खूप धीम्या प्रकारे वाढतात",
+            "ते वेदना जाणवत नाही"
+          ],
+          "solution": "वनस्पतींना प्राण्यांप्रमाणे तंत्रिका प्रणाली नसते, ज्यामुळे ते त्वरित गती दाखवत नाहीत. इतर विकल्प वनस्पतींमध्ये त्वरित गतीच्या अभावाचे प्रमुख कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology as used in standard textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "refers to a misconception about plant behavior",
+        "refers to a false assumption about plant needs",
+        "refers to a non-scientific explanation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as plants lack a nervous system, which is the primary reason for their lack of rapid movement. The other options reflect misconceptions or incorrect reasoning.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 16,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.4 Do Plants Respire?",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a plant is deprived of sunlight, what will happen to the process of photosynthesis?",
+      "choices": [
+        "It will increase",
+        "It will stop",
+        "It will continue normally",
+        "It will become faster"
+      ],
+      "answerIndex": 1,
+      "solution": "Photosynthesis requires sunlight to occur, so without it, the process cannot take place. The correct answer is that it will stop. The other options are incorrect because they suggest photosynthesis can happen without sunlight or at an increased rate, which contradicts the fundamental role of sunlight in the process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे को सूर्य के प्रकाश से वंचित कर दिया जाए, तो प्रकाश संश्लेषण की प्रक्रिया क्या होगी?",
+          "choices": [
+            "यह बढ़ जाएगा",
+            "यह रुक जाएगा",
+            "यह सामान्य रूप से जारी रहेगा",
+            "यह तेज हो जाएगा"
+          ],
+          "solution": "प्रकाश संश्लेषण के लिए सूर्य के प्रकाश की आवश्यकता होती है, इसलिए इसके बिना प्रक्रिया हो नहीं सकती। सही उत्तर यह है कि यह रुक जाएगा। अन्य विकल्प गलत हैं क्योंकि वे सुझाते हैं कि प्रकाश संश्लेषण प्रकाश के बिना हो सकता है या एक बढ़ी हुई दर पर हो सकता है, जो प्रकाश के मूल कार्य के विरोध में है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately used, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला सूर्यप्रकाशापासून वंचित केले गेले तर प्रकाशसंश्लेषणाच्या प्रक्रियेवर काय परिणाम होईल?",
+          "choices": [
+            "ते वाढेल",
+            "ते थांबेल",
+            "ते सामान्यपणे चालू राहील",
+            "ते जलद होईल"
+          ],
+          "solution": "प्रकाशसंश्लेषणास सूर्यप्रकाशाची आवश्यकता असते, म्हणून त्याशिवाय प्रक्रिया घडू शकत नाही. योग्य उत्तर हे आहे की ते थांबेल. इतर विकल्प चुकीचे आहेत कारण ते प्रकाशसंश्लेषण सूर्यप्रकाशाशिवाय होऊ शकते किंवा त्याच्या वेगात वाढ होईल असे सूचित करतात, जे प्रकाशसंश्लेषणाच्या प्रक्रियेमध्ये सूर्यप्रकाशाच्या मूलभूत भूमिकेला विरोध करते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology. The correct answer is in the same position (option 2) and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes sunlight enhances photosynthesis beyond its necessity.",
+        null,
+        "Believes sunlight is not necessary for photosynthesis",
+        "Incorrectly assumes photosynthesis is unaffected by sunlight."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as photosynthesis requires sunlight and will stop without it. The author's reasoning aligns with scientific understanding, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.2 Role of air in the preparation of food"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.3 Photosynthesis: in a",
+            "nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.2 How Do Plants Get Food for their",
+            "10.2.4 How do leaves exchange gases during",
+            "photosynthesis?"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.3 Transport in Plants",
+            "10.3.1 Transport of water and minerals"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu110.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 10: Life Processes in Plants",
+            "10.3 Transport in Plants",
+            "10.3.2 Transport of food"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:58:00.566Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

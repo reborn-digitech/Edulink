@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T23:16:52.736Z",
+  "generatedAt": "2026-11-07T10:18:23.102Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -687,6 +687,101 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T12:18:45.663Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The perimeter of a square is 96 cm. What is the length of its side?",
+      "choices": [
+        "24 cm",
+        "20 cm",
+        "16 cm",
+        "12 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of a square is 4 times the length of one side. So, 4 × side = 96 → side = 96 / 4 = 24 cm. A student might divide 96 by 2 or 3 by mistake, leading to incorrect answers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग का परिमाप 96 सेमी है। इसकी भुजा की लंबाई क्या है?",
+          "choices": [
+            "24 सेमी",
+            "20 सेमी",
+            "16 सेमी",
+            "12 सेमी"
+          ],
+          "solution": "एक वर्ग का परिमाप एक भुजा की लंबाई के चार गुना होता है। अतः 4 × भुजा = 96 → भुजा = 96 / 4 = 24 सेमी। एक छात्र गलती से 96 को 2 या 3 से भाग दे सकता है, जिसके कारण गलत उत्तर प्राप्त होता है।",
+          "imageAlt": null,
+          "critique": "All elements match the original. Hindi uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरसाचा परिमाण 96 सेमी आहे. त्याच्या बाजूची लांबी किती आहे?",
+          "choices": [
+            "24 सेमी",
+            "20 सेमी",
+            "16 सेमी",
+            "12 सेमी"
+          ],
+          "solution": "एका चौरसाचा परिमाण एका बाजूच्या लांबीच्या 4 पट असतो. म्हणून, 4 × बाजू = 96 → बाजू = 96 / 4 = 24 सेमी. एका विद्यार्थ्याला 96 ला 2 किंवा 3 ने भागल्यास चुकीचे उत्तर मिळू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "divides by 2 instead of 4",
+        "divides by 3 instead of 4",
+        "divides by 8 instead of 4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the side length by dividing the perimeter by 4. The distractors reflect common misconceptions such as dividing by 2, 3, or 8 instead of 4.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 58,
+          "pageStart": 90,
+          "pageEnd": 91,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 59,
+          "pageStart": 91,
+          "pageEnd": 92,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 60,
+          "pageStart": 92,
+          "pageEnd": 94,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:18:23.102Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:00:12.003Z",
+  "generatedAt": "2026-11-07T18:38:42.508Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -541,6 +541,438 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:02:57.615Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an irrational number?",
+      "choices": [
+        "1/2",
+        "2/3",
+        "3/4",
+        "√2"
+      ],
+      "answerIndex": 3,
+      "solution": "The number √2 is an irrational number because it cannot be expressed in the form p/q where p and q are integers and q is not zero. The other options are rational numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक अपरिमेय संख्या है?",
+          "choices": [
+            "1/2",
+            "2/3",
+            "3/4",
+            "√2"
+          ],
+          "solution": "संख्या √2 एक अपरिमेय संख्या है क्योंकि इसे p/q के रूप में व्यक्त नहीं किया जा सकता जहां p और q पूर्णांक हैं और q शून्य नहीं है। अन्य विकल्प परिमेय संख्याएं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अपरिमेय संख्या आहे?",
+          "choices": [
+            "1/2",
+            "2/3",
+            "3/4",
+            "√2"
+          ],
+          "solution": "संख्या √2 अपरिमेय संख्या आहे कारण ती p/q च्या रूपात व्यक्त करता येत नाही जेथे p आणि q पूर्णांक असतात आणि q शून्यास समान नसतो. इतर विकल्प परिमेय संख्या आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a rational number",
+        "Chooses a rational number",
+        "Chooses a rational number",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies √2 as irrational and explains that the other options are rational. The reasoning matches the definition of irrational numbers.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:38:42.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following numbers lies between 1/2 and 3/4 on a number line?",
+      "choices": [
+        "1/4",
+        "3/8",
+        "5/8",
+        "7/4"
+      ],
+      "answerIndex": 2,
+      "solution": "To find a number between 1/2 and 3/4, we convert them to a common denominator. 1/2 = 4/8 and 3/4 = 6/8. So, a number between them is 5/8. The other options are either less than 1/2 or greater than 3/4.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या एक संख्या रेखा पर 1/2 और 3/4 के बीच में होती है?",
+          "choices": [
+            "1/4",
+            "3/8",
+            "5/8",
+            "7/4"
+          ],
+          "solution": "1/2 और 3/4 के बीच की संख्या ज्ञात करने के लिए, हम इन्हें एक सामान्य हर में बदलते हैं। 1/2 = 4/8 और 3/4 = 6/8। इसलिए, इनके बीच की संख्या 5/8 है। अन्य विकल्प या तो 1/2 से कम हैं या 3/4 से अधिक हैं।",
+          "imageAlt": "0 से 1 तक की एक संख्या रेखा जिस पर बिंदु 1/2, 3/4 और 5/8 के रूप में चिह्नित हैं",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या संख्या रेषेवर 1/2 आणि 3/4 दरम्यान आहे?",
+          "choices": [
+            "1/4",
+            "3/8",
+            "5/8",
+            "7/4"
+          ],
+          "solution": "1/2 आणि 3/4 दरम्यान एक संख्या शोधण्यासाठी, आम्ही त्यांना सामान्य छेदात बदलतो. 1/2 = 4/8 आणि 3/4 = 6/8. म्हणून, त्यांच्या दरम्यान एक संख्या 5/8 आहे. इतर विकल्प 1/2 पेक्षा कमी किंवा 3/4 पेक्षा जास्त आहेत.",
+          "imageAlt": "0 ते 1 दरम्यान एक संख्या रेषा ज्यावर 1/2, 3/4 आणि 5/8 चिन्हांनी चिन्हांकित केले आहे",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A number line from 0 to 1 with points labeled 1/2, 3/4, and 5/8",
+      "figure": {
+        "kind": "numberline",
+        "spec": {
+          "min": 0,
+          "max": 1,
+          "step": 0.125,
+          "points": [
+            {
+              "value": 0.5,
+              "label": "A"
+            },
+            {
+              "value": 0.75,
+              "label": "B"
+            },
+            {
+              "value": 0.625,
+              "label": "C"
+            }
+          ],
+          "intervals": [
+            {
+              "from": 0.5,
+              "to": 0.75,
+              "closedFrom": true,
+              "closedTo": true
+            }
+          ]
+        },
+        "labels": {
+          "A": {
+            "en": "1/2"
+          },
+          "B": {
+            "en": "3/4"
+          },
+          "C": {
+            "en": "5/8"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Chooses a number that is less than 1/2",
+        "Chooses a number that is less than 1/2",
+        null,
+        "Confuses the direction of fractions and thinks larger denominators mean larger values"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Converting 1/2 and 3/4 to a common denominator (8) gives 4/8 and 6/8, so 5/8 lies between them. The other options are either less than 1/2 or greater than 3/4.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:38:42.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a number is irrational, which of the following must be true?",
+      "choices": [
+        "It can be expressed as a fraction of two integers.",
+        "It has a terminating decimal form.",
+        "It has a non-terminating and non-recurring decimal form.",
+        "It can be shown on a number line."
+      ],
+      "answerIndex": 2,
+      "solution": "An irrational number cannot be expressed as a fraction of two integers, which means it does not have a terminating or repeating decimal form. Instead, its decimal form is non-terminating and non-recurring. While irrational numbers can be placed on a number line, this is not a defining characteristic. The only statement that must always be true is that it has a non-terminating and non-recurring decimal form.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या अपरिमेय है, तो निम्नलिखित में से कौन-सा आवश्यक रूप से सत्य होगा?",
+          "choices": [
+            "इसे दो पूर्णांकों के अनुपात के रूप में व्यक्त किया जा सकता है।",
+            "इसका दशमलव रूप अंतिम होता है।",
+            "इसका दशमलव रूप असांत आवर्ती नहीं होता है।",
+            "इसे एक संख्या रेखा पर दर्शाया जा सकता है।"
+          ],
+          "solution": "एक अपरिमेय संख्या को दो पूर्णांकों के अनुपात के रूप में व्यक्त नहीं किया जा सकता है, जिसका अर्थ है कि इसका दशमलव रूप अंतिम या पुनरावृत्ति वाला नहीं होता है। बल्कि इसका दशमलव रूप असांत आवर्ती नहीं होता है। यद्यपि अपरिमेय संख्याओं को संख्या रेखा पर दर्शाया जा सकता है, लेकिन यह एक परिभाषात्मक विशेषता नहीं है। केवल वह कथन जो हमेशा सत्य होगा, वह यह है कि इसका दशमलव रूप असांत आवर्ती नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology appropriate for Hindi-medium education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका संख्या अपरिमेय असल्यास, खालीलपैकी कोणते खात्रीने खरे असेल?",
+          "choices": [
+            "ती दोन पूर्णांकांच्या अपूर्णांकाच्या रूपात व्यक्त केली जाऊ शकते.",
+            "तिचे दशांश रूप अंतिम असते.",
+            "तिचे दशांश रूप अंतिम नसते आणि पुनरावृत्ती नसते.",
+            "ती संख्यारेषेवर दाखविता येऊ शकते."
+          ],
+          "solution": "अपरिमेय संख्या दोन पूर्णांकांच्या अपूर्णांकाच्या रूपात व्यक्त करता येऊ शकत नाही, ज्यामुळे तिचे दशांश रूप अंतिम किंवा पुनरावृत्ती नसते. त्याऐवजी, तिचे दशांश रूप अंतिम नसते आणि पुनरावृत्ती नसते. अपरिमेय संख्या संख्यारेषेवर दाखविता येऊ शकतात, परंतु हे त्यांचे वैशिष्ट्य नाही. खालीलपैकी केवळ एक विधान खात्रीने खरे असेल की तिचे दशांश रूप अंतिम नसते आणि पुनरावृत्ती नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of a rational number with that of an irrational number",
+        "Misunderstands the decimal form of irrational numbers",
+        null,
+        "Chooses a statement that is true but not the defining characteristic of an irrational number"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as irrational numbers are defined by having non-terminating and non-recurring decimal expansions. The author's solution is sound and correctly identifies the defining characteristic of irrational numbers.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:38:42.508Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following rational numbers has a terminating decimal representation?",
+      "choices": [
+        "1/3",
+        "2/7",
+        "3/8",
+        "5/9"
+      ],
+      "answerIndex": 2,
+      "solution": "The rational number 3/8 has a terminating decimal representation because the denominator is of the form 2^n. The other options have denominators that are not of the form 2^n, resulting in non-terminating decimals.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी परिमेय संख्या एक अंतिम दशमलव प्रतिनिधित्व रखती है?",
+          "choices": [
+            "1/3",
+            "2/7",
+            "3/8",
+            "5/9"
+          ],
+          "solution": "परिमेय संख्या 3/8 एक अंतिम दशमलव प्रतिनिधित्व रखती है क्योंकि हर के रूप में 2^n है। अन्य विकल्पों के हर 2^n के रूप में नहीं हैं, जिसके परिणामस्वरूप गैर-अंतिम दशमलव बनते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अपरिमेय संख्या एक अंतिम दशांश प्रतिनिधित्व असतो?",
+          "choices": [
+            "1/3",
+            "2/7",
+            "3/8",
+            "5/9"
+          ],
+          "solution": "अपरिमेय संख्या 3/8 चे अंतिम दशांश प्रतिनिधित्व असते कारण छेद 2^n च्या स्वरूपात असतो. उरलेल्या विकल्पांमध्ये छेद 2^n च्या स्वरूपात नसल्यामुळे अंतिम दशांश प्रतिनिधित्व नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintaining the mathematical meaning and terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a rational number with a non-terminating decimal",
+        "Chooses a rational number with a non-terminating decimal",
+        null,
+        "Chooses a rational number with a non-terminating decimal"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A rational number has a terminating decimal if and only if the denominator (in simplest form) is of the form 2^n or 5^n. Only 3/8 meets this condition.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Rational and Irrational numbers",
+            "Part 1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:38:42.508Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

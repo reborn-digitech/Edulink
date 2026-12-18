@@ -1,0 +1,979 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 2 — Trigonometry - I",
+  "name": "Trigonometry - I",
+  "slug": "balbharati-maths-11-trigonometry-i",
+  "summary": "This chapter covers the basics of trigonometry, including angles, trigonometric ratios, and their properties.",
+  "position": 2,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 2 (\"११ वी गणित कला-विज्ञान भा-१ इंग्रजी\", chapter 2) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 2 - त्रिकोणमिति - I।",
+      "summary": "इस अध्याय में कोण, त्रिकोणमितीय अनुपात और उनके गुणों के बुनियादी बातें शामिल हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 2 - त्रिकोणमिती - I.",
+      "summary": "हा अध्याय त्रिकोणमितीच्या मूलभूत बाबींचा अभ्यास करतो, ज्यामध्ये कोन, त्रिकोणमितीय गुणोत्तर आणि त्यांचे गुण यांचा समावेश आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-१ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-13T23:06:43.605Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the value of tan²θ + 1?",
+      "choices": [
+        "sec²θ",
+        "cos²θ",
+        "sin²θ",
+        "cot²θ"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is sec²θ. This is a standard trigonometric identity, which states that tan²θ + 1 = sec²θ. The other options are incorrect because they do not match this identity. Cos²θ and sin²θ are not related directly to tan²θ in this way, and cot²θ is the reciprocal of tan²θ, not the sum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "tan²θ + 1 का मान क्या है?",
+          "choices": [
+            "sec²θ",
+            "cos²θ",
+            "sin²θ",
+            "cot²θ"
+          ],
+          "solution": "सही उत्तर sec²θ है। यह एक मानक त्रिकोणमितीय सर्वसमिका है, जो कहती है कि tan²θ + 1 = sec²θ। अन्य विकल्प गलत हैं क्योंकि वे इस सर्वसमिका के साथ मेल नहीं खाते। cos²θ और sin²θ इस तरह से tan²θ से सीधे संबंधित नहीं हैं, और cot²θ, tan²θ के व्युत्क्रम है, न कि योग।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard trigonometric terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "tan²θ + 1 ची किंमत किती आहे?",
+          "choices": [
+            "sec²θ",
+            "cos²θ",
+            "sin²θ",
+            "cot²θ"
+          ],
+          "solution": "बरोबर उत्तर sec²θ आहे. हे एक मानक त्रिकोणमितीय अभेद आहे, जे असे म्हणते की tan²θ + 1 = sec²θ. इतर विकल्प अयोग्य आहेत कारण ते या अभेदाशी जुळत नाहीत. cos²θ आणि sin²θ हे tan²θ शी ह्या प्रकारे संबंधित नाहीत, आणि cot²θ हा tan²θ चा व्यस्त आहे, नाहीतर बेरीज.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses tan²θ + 1 with cos²θ",
+        "confuses tan²θ + 1 with sin²θ",
+        "confuses tan²θ + 1 with cot²θ"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests a standard trigonometric identity. The correct answer is sec²θ, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 23,
+          "pageStart": 36,
+          "pageEnd": 38,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 24,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 25,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of sin²θ + cos²θ?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "-1"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 1. This is a fundamental trigonometric identity that states the sum of the squares of sine and cosine of an angle is always 1. The other options are incorrect because they do not match this identity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "sin²θ + cos²θ का मान क्या है?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "-1"
+          ],
+          "solution": "सही उत्तर 1 है। यह एक मूलभूत त्रिकोणमितीय सर्वसमिका है जो एक कोण के ज्या और कोज्या के वर्गों के योग के हमेशा 1 होने का कहती है। अन्य विकल्प गलत हैं क्योंकि वे इस सर्वसमिका के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "sin²θ + cos²θ ची किंमत किती आहे?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "-1"
+          ],
+          "solution": "हे बरोबर उत्तर 1 आहे. हे एक आधारभूत त्रिकोणमितीय ओळख आहे जी सिन आणि कॉसाइनच्या कोनाच्या वर्गांच्या बेरजेची 1 असते. इतर विकल्प चुकीचे आहेत कारण ते या ओळखीशी मेळ बसत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for trigonometric functions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the identity with sinθ + cosθ",
+        null,
+        "Forgets the square",
+        "Mistakenly assumes the sum is negative"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests a fundamental trigonometric identity. The correct answer is 1, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 26,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 27,
+          "pageStart": 42,
+          "pageEnd": 44,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 28,
+          "pageStart": 44,
+          "pageEnd": 44,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which trigonometric function is positive in the second quadrant?",
+      "choices": [
+        "cosθ",
+        "tanθ",
+        "sinθ",
+        "secθ"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is sinθ. In the second quadrant, only sine is positive, while cosine and tangent are negative. The other options are incorrect because they are negative in the second quadrant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्वितीय चतुर्थांश में कौन-सा त्रिकोणमितीय फलन धनात्मक होता है?",
+          "choices": [
+            "cosθ",
+            "tanθ",
+            "sinθ",
+            "secθ"
+          ],
+          "solution": "सही उत्तर sinθ है। द्वितीय चतुर्थांश में केवल ज्या धनात्मक होती है, जबकि कोज्या और स्पर्शज्या ऋणात्मक होती हैं। अन्य विकल्प गलत हैं क्योंकि वे द्वितीय चतुर्थांश में ऋणात्मक होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Hindi technical terms (ज्या, कोज्या, स्पर्शज्या) used for trigonometric functions. The structure and meaning match the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दुसर्‍या चतुर्थांशात कोणता त्रिकोणमितीय फलन धनात्मक असतो?",
+          "choices": [
+            "कॉसθ",
+            "टॅनθ",
+            "साइनθ",
+            "सेकθ"
+          ],
+          "solution": "बरोबर उत्तर साइनθ आहे. दुसर्‍या चतुर्थांशात केवळ साइन धनात्मक असतो, तर कॉस आणि टॅन ऋणात्मक असतात. इतर विकल्प चुकीचे आहेत कारण दुसर्‍या चतुर्थांशात ते ऋणात्मक असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate use of standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Cosine is negative in the second quadrant",
+        "Tangent is negative in the second quadrant",
+        null,
+        "Secant is negative in the second quadrant"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. In the second quadrant, only sine is positive, and the reasoning about the other functions being negative is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 26,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 27,
+          "pageStart": 42,
+          "pageEnd": 44,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 28,
+          "pageStart": 44,
+          "pageEnd": 44,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true?",
+      "choices": [
+        "cosθ + sinθ = 1",
+        "cos²θ + sin²θ = 1",
+        "tanθ + cotθ = 1",
+        "secθ + cosecθ = 1"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is cos²θ + sin²θ = 1. This is a fundamental trigonometric identity. The other options are incorrect because they do not hold true for all values of θ. Cosθ + sinθ is not always equal to 1, and tanθ + cotθ and secθ + cosecθ do not simplify to 1 in general.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "cosθ + sinθ = 1",
+            "cos²θ + sin²θ = 1",
+            "tanθ + cotθ = 1",
+            "secθ + cosecθ = 1"
+          ],
+          "solution": "सही उत्तर cos²θ + sin²θ = 1 है। यह एक मूलभूत त्रिकोणमितीय सर्वसमिका है। अन्य विकल्प गलत हैं क्योंकि वे θ के सभी मानों के लिए सत्य नहीं होते। cosθ + sinθ हमेशा 1 के बराबर नहीं होता है, और tanθ + cotθ और secθ + cosecθ सामान्य रूप से 1 में सरल नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard trigonometric terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "कॉसथीटा + सिनथीटा = 1",
+            "कॉस²थीटा + सिन²थीटा = 1",
+            "टॅनथीटा + कॉटथीटा = 1",
+            "सेकथीटा + कॉसेकथीटा = 1"
+          ],
+          "solution": "सही उत्तर कॉस²थीटा + सिन²थीटा = 1 आहे. हे एक मूलभूत त्रिकोणमितीय ओळख आहे. इतर विकल्प खरे नाहीत कारण ते थीटाच्या सर्व मूल्यांसाठी खरे नाहीत. कॉसथीटा + सिनथीटा नेहमी 1 बरोबर असत नाही, आणि टॅनथीटा + कॉटथीटा आणि सेकथीटा + कॉसेकथीटा सामान्यतः 1 मध्ये सोपे करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes cosθ + sinθ = 1",
+        null,
+        "confuses tanθ + cotθ with 1",
+        "confuses secθ + cosecθ with 1"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is the Pythagorean identity, which is a fundamental trigonometric identity. The other options represent common misconceptions or incorrect equations that do not hold for all θ.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 23,
+          "pageStart": 36,
+          "pageEnd": 38,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 24,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 25,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an angle θ is in the second quadrant, what is the sign of tanθ?",
+      "choices": [
+        "positive",
+        "negative",
+        "zero",
+        "undefined"
+      ],
+      "answerIndex": 1,
+      "solution": "In the second quadrant, the x-coordinate (cosθ) is negative and the y-coordinate (sinθ) is positive. Since tanθ = sinθ/cosθ, the result is negative. A pupil might think it is positive if they confuse the signs in different quadrants. Another might think it is zero if they misunderstand the relationship between coordinates and trigonometric functions. A third might think it is undefined if they believe tanθ is never negative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोण θ द्वितीय चतुर्थांश में है, तो tanθ का चिह्न क्या होगा?",
+          "choices": [
+            "धनात्मक",
+            "ऋणात्मक",
+            "शून्य",
+            "अपरिभाषित"
+          ],
+          "solution": "द्वितीय चतुर्थांश में x-निर्देशांक (cosθ) ऋणात्मक और y-निर्देशांक (sinθ) धनात्मक होता है। चूंकि tanθ = sinθ/cosθ, परिणाम ऋणात्मक होता है। एक छात्र यह सोच सकता है कि यह धनात्मक है यदि वह विभिन्न चतुर्थांशों में चिह्नों को गलती से समझ ले। एक अन्य छात्र यह सोच सकता है कि यह शून्य है यदि वह निर्देशांकों और त्रिकोणमितीय फलनों के बीच संबंध को गलती से समझ ले। एक तीसरा छात्र यह सोच सकता है कि यह अपरिभाषित है यदि वह मानता है कि tanθ कभी ऋणात्मक नहीं होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोन θ दुसर्‍या चतुर्थांशात असेल, तर tanθ चे चिन्ह काय असेल?",
+          "choices": [
+            "धनात्मक",
+            "ऋणात्मक",
+            "शून्य",
+            "अअर्थपूर्ण"
+          ],
+          "solution": "दुसर्‍या चतुर्थांशात, x-निर्देशांक (cosθ) ऋणात्मक असतो आणि y-निर्देशांक (sinθ) धनात्मक असतो. कारण tanθ = sinθ/cosθ, फलित ऋणात्मक असते. एक विद्यार्थी विविध चतुर्थांशांमधील चिन्हांच्या चुकीच्या ओळखीमुळे ते धनात्मक असेल असे समजू शकतो. दुसरा विद्यार्थी निर्देशकांच्या संबंधांच्या चुकीच्या समजुतीमुळे ते शून्य असेल असे समजू शकतो. तिसरा विद्यार्थी tanθ कधीही ऋणात्मक नसतो असे विश्वास करून ते अअर्थपूर्ण असेल असे समजू शकतो.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses signs in different quadrants",
+        null,
+        "misunderstands the relationship between coordinates and trigonometric functions",
+        "believes tanθ is never negative"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that tanθ = sinθ/cosθ, and in the second quadrant, sinθ is positive and cosθ is negative, making tanθ negative. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 14,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 15,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 16,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If sinθ = -1/2 and θ lies in the third quadrant, what is the value of cosθ?",
+      "choices": [
+        "-√3/2",
+        "-1/2",
+        "√3/2",
+        "1/2"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is -√3/2. Since sinθ = -1/2, we use the Pythagorean identity sin²θ + cos²θ = 1 to find cosθ. Squaring -1/2 gives 1/4, so cos²θ = 1 - 1/4 = 3/4, and taking the square root gives √3/2. In the third quadrant, cosine is negative, so cosθ = -√3/2. The other options are incorrect because they either ignore the sign of cosine in the third quadrant or provide the positive square root instead.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sinθ = -1/2 और θ तीसरे चतुर्थांश में स्थित है, तो cosθ का मान क्या है?",
+          "choices": [
+            "-√3/2",
+            "-1/2",
+            "√3/2",
+            "1/2"
+          ],
+          "solution": "सही उत्तर -√3/2 है। चूंकि sinθ = -1/2, हम पाइथागोरस पहचान sin²θ + cos²θ = 1 का उपयोग करके cosθ ज्ञात करते हैं। -1/2 का वर्ग देता है 1/4, इसलिए cos²θ = 1 - 1/4 = 3/4, और वर्गमूल लेने पर √3/2 मिलता है। तीसरे चतुर्थांश में कोसाइन ऋणात्मक होता है, इसलिए cosθ = -√3/2। अन्य विकल्प गलत हैं क्योंकि वे या तो तीसरे चतुर्थांश में कोसाइन के चिह्न को अनदेखा करते हैं या सकारात्मक वर्गमूल प्रदान करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sinθ = -1/2 आणि θ तृतीय चतुर्थांशात असेल, तर cosθ ची किंमत काय असेल?",
+          "choices": [
+            "-√3/2",
+            "-1/2",
+            "√3/2",
+            "1/2"
+          ],
+          "solution": "सही उत्तर -√3/2 आहे. जर sinθ = -1/2 असेल, तर आम्ही पायथागोरस ओळख sin²θ + cos²θ = 1 वापरून cosθ शोधतो. -1/2 चा वर्ग 1/4 असतो, म्हणून cos²θ = 1 - 1/4 = 3/4, आणि वर्गमूळ घेतल्यास √3/2 मिळतो. तृतीय चतुर्थांशात कॉसाईन नकारात्मक असतो, म्हणून cosθ = -√3/2. इतर उत्तरे चुकीची आहेत कारण ते कॉसाईन च्या चिन्हाचा अनुसरण करत नाहीत किंवा धनात्मक वर्गमूळ देतात.",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves mathematical meaning, technical terms, and logical structure of the original question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sign of cosine in the third quadrant",
+        "Confuses the cosine value with that of a 30° angle instead of a 225° angle",
+        "Forgets the negative sign in the third quadrant"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically follows from the identity and quadrant information. The correct answer is -√3/2, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 17,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the second quadrant, what is the value of tanθ if cosθ = -√3/2?",
+      "choices": [
+        "-1/√3",
+        "-√3",
+        "1/√3",
+        "√3"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is -1/√3. In the second quadrant, cosine is negative and sine is positive. Given cosθ = -√3/2, we can use the identity sin²θ + cos²θ = 1 to find sinθ. Squaring -√3/2 gives 3/4, and subtracting from 1 gives 1/4, so sinθ = 1/2. Then, tanθ = sinθ / cosθ = (1/2) / (-√3/2) = -1/√3. The other options are incorrect because they do not consider the sign of tanθ in the second quadrant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्वितीय चतुर्थांश में tanθ का मान क्या होगा यदि cosθ = -√3/2 है?",
+          "choices": [
+            "-1/√3",
+            "-√3",
+            "1/√3",
+            "√3"
+          ],
+          "solution": "सही उत्तर -1/√3 है। द्वितीय चतुर्थांश में कोसाइन ऋणात्मक और साइन धनात्मक होता है। cosθ = -√3/2 दिया गया है, हम पहचान sin²θ + cos²θ = 1 का उपयोग करके sinθ ज्ञात कर सकते हैं। -√3/2 का वर्ग 3/4 देता है, और 1 में से घटाने पर 1/4 बचता है, इसलिए sinθ = 1/2 होता है। फिर, tanθ = sinθ / cosθ = (1/2) / (-√3/2) = -1/√3। अन्य विकल्प गलत हैं क्योंकि वे द्वितीय चतुर्थांश में tanθ के चिह्न को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दुसऱ्या चतुर्थांशात, tanθ ची किंमत काय असेल जर cosθ = -√3/2 असेल?",
+          "choices": [
+            "-1/√3",
+            "-√3",
+            "1/√3",
+            "√3"
+          ],
+          "solution": "बरोबर उत्तर -1/√3 आहे. दुसऱ्या चतुर्थांशात, कोसाइन नकारात्मक असतो आणि साइन धनात्मक असतो. cosθ = -√3/2 दिल्यास, आम्ही ओळख sin²θ + cos²θ = 1 वापरून sinθ शोधू शकतो. -√3/2 चा वर्ग 3/4 असतो, आणि 1 मधून 3/4 वजा केल्यास 1/4 मिळतो, म्हणून sinθ = 1/2 असतो. नंतर, tanθ = sinθ / cosθ = (1/2) / (-√3/2) = -1/√3. इतर उत्तरे चुकीची आहेत कारण ते दुसऱ्या चतुर्थांशात tanθ च्या चिन्हाची दखल घेत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for trigonometric functions and quadrants.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sign of tangent in the second quadrant",
+        "Fails to calculate the correct ratio of sine to cosine",
+        "Forgets the negative sign in the second quadrant"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically leads to the answer -1/√3. The reasoning about the signs and the identity is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 17,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If sinθ + cosθ = √2, what is the value of tanθ + cotθ?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answerIndex": 2,
+      "solution": "Squaring both sides of the equation sinθ + cosθ = √2 gives sin²θ + 2sinθcosθ + cos²θ = 2. Using the identity sin²θ + cos²θ = 1, we find 1 + 2sinθcosθ = 2, so 2sinθcosθ = 1 and sinθcosθ = 1/2. Then tanθ + cotθ = (sinθ/cosθ) + (cosθ/sinθ) = (sin²θ + cos²θ)/(sinθcosθ) = 1/(1/2) = 2. A pupil might think it is 0 if they assume sinθ and cosθ cancel out. Another might choose 1 if they misunderstand the identity. A third might choose 3 if they make an arithmetic mistake.",
+      "checkExpr": "1/(1/2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sinθ + cosθ = √2 है, तो tanθ + cotθ का मान क्या है?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "solution": "समीकरण sinθ + cosθ = √2 के दोनों पक्षों का वर्ग करने पर sin²θ + 2sinθcosθ + cos²θ = 2 प्राप्त होता है। सर्वसमिका sin²θ + cos²θ = 1 का उपयोग करके हम पाते हैं कि 1 + 2sinθcosθ = 2, अतः 2sinθcosθ = 1 और sinθcosθ = 1/2 होता है। फिर tanθ + cotθ = (sinθ/cosθ) + (cosθ/sinθ) = (sin²θ + cos²θ)/(sinθcosθ) = 1/(1/2) = 2। एक छात्र यह सोच सकता है कि यह 0 है यदि वह मान ले कि sinθ और cosθ एक दूसरे को रद्द कर देते हैं। एक अन्य छात्र यह चुन सकता है कि 1 यदि वह सर्वसमिका को गलती से समझता है। एक तीसरा छात्र यह 3 चुन सकता है यदि वह अंकगणितीय त्रुटि करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sinθ + cosθ = √2, तर tanθ + cotθ ची किंमत काय असेल?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "solution": "समीकरण sinθ + cosθ = √2 च्या दोन्ही बाजूंचा वर्ग करून sin²θ + 2sinθcosθ + cos²θ = 2 मिळतो. ओळख sin²θ + cos²θ = 1 वापरून, आम्ही 1 + 2sinθcosθ = 2 शोधतो, म्हणून 2sinθcosθ = 1 आणि sinθcosθ = 1/2 मिळतो. नंतर tanθ + cotθ = (sinθ/cosθ) + (cosθ/sinθ) = (sin²θ + cos²θ)/(sinθcosθ) = 1/(1/2) = 2. एका विद्यार्थ्याला 0 असेल असे वाटू शकते जर तो sinθ आणि cosθ रद्द होतील असे मानले. दुसरा विद्यार्थी ओळख चुकून 1 निवडू शकतो. तिसरा विद्यार्थी गणितातील चूक करून 3 निवडू शकतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes sinθ and cosθ cancel out",
+        "misunderstands the identity",
+        null,
+        "makes an arithmetic mistake"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically sound, leading to the correct answer of 2. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 14,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 15,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 16,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If secθ = -2 and θ lies in the second quadrant, what is the value of sinθ?",
+      "choices": [
+        "√3/2",
+        "-√3/2",
+        "1/2",
+        "-1/2"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is √3/2. Since secθ = -2, we know cosθ = -1/2. In the second quadrant, sine is positive. Using the identity sin²θ + cos²θ = 1, we square -1/2 to get 1/4. Subtracting from 1 gives 3/4, and the square root of 3/4 is √3/2. The other options are incorrect because they either take the wrong sign or misinterpret the quadrant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि secθ = -2 और θ द्वितीय चतुर्थांश में है, तो sinθ का मान क्या है?",
+          "choices": [
+            "√3/2",
+            "-√3/2",
+            "1/2",
+            "-1/2"
+          ],
+          "solution": "सही उत्तर √3/2 है। क्योंकि secθ = -2, हम जानते हैं कि cosθ = -1/2। द्वितीय चतुर्थांश में ज्या धनात्मक होती है। पहचान sin²θ + cos²θ = 1 का उपयोग करके, हम -1/2 का वर्ग लेते हैं जो 1/4 होता है। 1 से घटाने पर 3/4 प्राप्त होता है, और 3/4 का वर्गमूल √3/2 होता है। अन्य विकल्प गलत हैं क्योंकि वे या तो गलत चिह्न लेते हैं या चतुर्थांश की गलत व्याख्या करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains mathematical meaning, and uses standard Hindi terminology for trigonometric functions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर secθ = -2 आणि θ दुसर्‍या चतुर्थांशात आहे, तर sinθ चे मूल्य किती आहे?",
+          "choices": [
+            "√3/2",
+            "-√3/2",
+            "1/2",
+            "-1/2"
+          ],
+          "solution": "बरोबर उत्तर √3/2 आहे. कारण secθ = -2, आम्हाला माहित आहे की cosθ = -1/2. दुसर्‍या चतुर्थांशात, साइन धन असतो. परिच्छेदाच्या ओळी sin²θ + cos²θ = 1 वापरून, आम्ही -1/2 चा वर्ग करून 1/4 मिळतो. 1 मधून 1/4 वजा करून 3/4 मिळतो, आणि 3/4 चा वर्गमूळ √3/2 आहे. इतर उत्तरे चुकीची आहेत कारण ते चुकीचा चिन्ह घेतात किंवा चतुर्थांश चुकून वाटतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for trigonometric functions and quadrants.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sign of sine in the second quadrant",
+        "Confuses the reference angle with the actual value in the second quadrant",
+        "Forgets the positive sign in the second quadrant"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The key is also correct, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 17,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If tanθ = 1 and θ lies in the third quadrant, what is the value of sinθ?",
+      "choices": [
+        "-1/√2",
+        "-√2/2",
+        "1/√2",
+        "√2/2"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is -1/√2. In the third quadrant, both sine and cosine are negative. Since tanθ = 1, which is sinθ / cosθ, we know that sinθ = cosθ. Using the identity sin²θ + cos²θ = 1, we substitute sinθ for cosθ, giving 2sin²θ = 1. Solving gives sin²θ = 1/2, so sinθ = ±1/√2. Since sine is negative in the third quadrant, the answer is -1/√2. The other options are incorrect because they either take the wrong sign or misinterpret the quadrant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि tanθ = 1 और θ तीसरे चतुर्थांश में है, तो sinθ का मान क्या है?",
+          "choices": [
+            "-1/√2",
+            "-√2/2",
+            "1/√2",
+            "√2/2"
+          ],
+          "solution": "सही उत्तर -1/√2 है। तीसरे चतुर्थांश में, ज्या और कोज्या दोनों ऋणात्मक होते हैं। चूंकि tanθ = 1, जो sinθ / cosθ है, हम जानते हैं कि sinθ = cosθ। पहचान sin²θ + cos²θ = 1 का उपयोग करके, हम sinθ के स्थान पर cosθ को रखते हैं, जिससे 2sin²θ = 1 प्राप्त होता है। हल करने पर sin²θ = 1/2 प्राप्त होता है, अतः sinθ = ±1/√2। चूंकि तीसरे चतुर्थांश में ज्या ऋणात्मक होता है, उत्तर -1/√2 है। अन्य विकल्प गलत हैं क्योंकि वे गलत चिह्न लेते हैं या चतुर्थांश की गलत व्याख्या करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "tanθ = 1 आणि θ तृतीय चतुर्थांशात आहे, तर sinθ ची किंमत काय आहे?",
+          "choices": [
+            "-1/√2",
+            "-√2/2",
+            "1/√2",
+            "√2/2"
+          ],
+          "solution": "बरोबर उत्तर -1/√2 आहे. तृतीय चतुर्थांशात, जिथे ज्या आणि कोज्या दोन्ही ऋण असतात. tanθ = 1 असल्यामुळे, ज्याθ / कोज्याθ असल्यामुळे, आम्हाला ज्याθ = कोज्याθ माहीत आहे. ओळख sin²θ + cos²θ = 1 वापरून, आम्ही sinθ ला cosθ च्या जागी ठेवतो, ज्यामुळे 2sin²θ = 1 मिळते. उत्तर शोधल्यास sin²θ = 1/2 मिळते, तर sinθ = ±1/√2 मिळते. तृतीय चतुर्थांशात ज्या ऋण असते, तर उत्तर -1/√2 असते. इतर उत्तरे चुकीची आहेत कारण ते चुकीचा चिन्ह घेतात किंवा चतुर्थांश चुकीचा व्याख्यात करतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sign of sine in the third quadrant",
+        "Fails to recognize that tanθ = 1 implies sinθ = cosθ",
+        "Forgets the negative sign in the third quadrant"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically sound. The key is accurate, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 17,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Trigonometry - I"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:06:43.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

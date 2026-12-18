@@ -328,6 +328,418 @@
       "generatedAt": "2026-10-28T20:52:45.810Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which political doctrine is described as a belief in equal rights for women and men?",
+      "choices": [
+        "Feminism",
+        "Marxism",
+        "Liberalism",
+        "Socialism"
+      ],
+      "answerIndex": 0,
+      "solution": "Feminism is a political doctrine that advocates for equal rights between women and men, making it the correct answer. Marxism focuses on class struggle and economic equality, not specifically on gender rights. Liberalism emphasizes individual freedoms and political rights, but not necessarily gender equality. Socialism promotes economic equality among all people, but it does not specifically address gender rights as its central focus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा राजनीतिक दर्शन महिलाओं और पुरुषों के समान अधिकारों में विश्वास के रूप में वर्णित किया जाता है?",
+          "choices": [
+            "फ़ीमिनिज्म",
+            "मार्क्सवाद",
+            "उदारवाद",
+            "साम्यवाद"
+          ],
+          "solution": "फ़ीमिनिज्म एक राजनीतिक दर्शन है जो महिलाओं और पुरुषों के समान अधिकारों के पक्ष में है, इसलिए यह सही उत्तर है। मार्क्सवाद वर्ग संघर्ष और आर्थिक समानता पर ध्यान केंद्रित करता है, लेकिन विशेष रूप से लिंग अधिकारों पर नहीं। उदारवाद व्यक्तिगत स्वतंत्रता और राजनीतिक अधिकारों के पक्ष में है, लेकिन आवश्यक रूप से लिंग समानता नहीं। साम्यवाद सभी लोगों के बीच आर्थिक समानता के पक्ष में है, लेकिन इसके केंद्रीय ध्यान में लिंग अधिकार नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, maintains the correct answer in the same position, keeps all distractors incorrect, and uses standard Hindi political terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मुली आणि पुरुषांच्या समान हक्कांच्या विचारसरणीला कोणत्या राजकीय विचारसरणी म्हणतात?",
+          "choices": [
+            "फेमिनिझम",
+            "मार्क्सवाद",
+            "लिबरलिझम",
+            "सोशलिझम"
+          ],
+          "solution": "फेमिनिझम ही राजकीय विचारसरणी आहे जी मुली आणि पुरुषांच्या समान हक्कांच्या विषयी वकील आहे, ज्यामुळे ती योग्य उत्तर बनते. मार्क्सवाद क्लास संघर्ष आणि आर्थिक समानतेवर केंद्रित आहे, जे विशेषतः लिंग हक्कांवर नाही. लिबरलिझम व्यक्तिगत स्वातंत्र्य आणि राजकीय हक्कांवर भर देते, परंतु निश्चितपणे लिंग समानतेवर नाही. सोशलिझम सर्व लोकांमध्ये आर्थिक समानता प्रोत्साहित करते, परंतु ते लिंग हक्कांवर त्याच्या मुख्य केंद्रावर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi equivalents for political terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believing that Marxism focuses on gender equality rather than class struggle",
+        "Believing that liberalism focuses on individual rights rather than gender equality",
+        "Believing that socialism focuses on gender equality rather than economic class struggle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies 'Feminism' as the correct answer. The distractors reflect common misconceptions about the focus of other political doctrines.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.4"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:20:02.795Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of political equality?",
+      "choices": [
+        "Equal right to vote",
+        "Equal income for all citizens",
+        "Equal access to education",
+        "Equal opportunities for employment"
+      ],
+      "answerIndex": 0,
+      "solution": "Political equality involves equal treatment in the political process. The equal right to vote is a fundamental aspect of political equality because it allows all individuals to participate in decision-making. Equal income, access to education, and employment opportunities are more related to economic or social equality.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन राजनीतिक समानता का उदाहरण है?",
+          "choices": [
+            "मताधिकार का समान अधिकार",
+            "सभी नागरिकों के लिए समान आय",
+            "शिक्षा के लिए समान पहुंच",
+            "रोजगार के लिए समान अवसर"
+          ],
+          "solution": "राजनीतिक समानता राजनीतिक प्रक्रिया में समान व्यवहार को सम्मिलित करती है। मताधिकार का समान अधिकार राजनीतिक समानता के आधारभूत पहलू है क्योंकि यह सभी व्यक्तियों के निर्णय लेने में भाग लेने की अनुमति देता है। समान आय, शिक्षा के लिए समान पहुंच और रोजगार के अवसर अर्थव्यवस्था या सामाजिक समानता से अधिक संबंधित हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for political concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते राजकीय समानतेचे उदाहरण आहे?",
+          "choices": [
+            "मतदानाचा समान अधिकार",
+            "सर्व नागरिकांसाठी समान उत्पन्न",
+            "शिक्षणाचा समान प्रवेश",
+            "रोजगाराच्या संधीचा समान अधिकार"
+          ],
+          "solution": "राजकीय समानतेचा अर्थ राजकीय प्रक्रियेत समान वागणूक असते. मतदानाचा समान अधिकार हा राजकीय समानतेचा मूलभूत भाग आहे कारण तो सर्व व्यक्तींना निर्णय घेण्यात सहभागी करतो. समान उत्पन्न, शिक्षणाचा समान प्रवेश आणि रोजगाराच्या संधी अर्थव्यवस्थात्मक किंवा सामाजिक समानतेशी संबंधित आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for political concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses political with economic equality",
+        "Relates to economic equality",
+        "Relates to social equality"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Equal right to vote), as political equality specifically refers to equal political rights such as the right to vote. The other options relate to economic or social equality, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:20:02.795Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What do feminists argue about the division of labor between men and women?",
+      "choices": [
+        "That it is based on cultural traditions.",
+        "That it is based on biological differences.",
+        "That it is created by society and not by nature.",
+        "That it is the result of economic inequality."
+      ],
+      "answerIndex": 2,
+      "solution": "Feminists argue that the division of labor between men and women is shaped by societal structures rather than by natural or biological factors. This perspective emphasizes that roles are constructed through social norms and expectations. The idea that it is based on cultural traditions or biological differences ignores the role of social influence. Economic inequality is a separate issue, even if it is related to gender roles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फेमिनिस्ट क्या कहते हैं कि पुरुषों और महिलाओं के बीच कार्य विभाजन के बारे में?",
+          "choices": [
+            "कि यह सांस्कृतिक परंपराओं पर आधारित है।",
+            "कि यह जैविक अंतरों पर आधारित है।",
+            "कि यह समाज द्वारा बनाया गया है और प्रकृति द्वारा नहीं।",
+            "कि यह आर्थिक असमानता का परिणाम है।"
+          ],
+          "solution": "फेमिनिस्ट कहते हैं कि पुरुषों और महिलाओं के बीच कार्य विभाजन सामाजिक संरचनाओं द्वारा आकार दिया गया है और प्राकृतिक या जैविक कारकों द्वारा नहीं। इस परिप्रेक्ष्य में भूमिकाएं सामाजिक मानकों और अपेक्षाओं द्वारा निर्मित होती हैं। यह विचार कि यह सांस्कृतिक परंपराओं या जैविक अंतरों पर आधारित है, सामाजिक प्रभाव की भूमिका को अनदेखा करता है। आर्थिक असमानता एक अलग मुद्दा है, भले ही यह लिंग के कार्यों से संबंधित हो।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for social science concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "महिलावादी काय विधान करतात की पुरुष आणि महिलांमध्ये विभाजन काम कसे आहे?",
+          "choices": [
+            "ते सांस्कृतिक परंपरांवर आधारित आहे.",
+            "ते जैविक फरकांवर आधारित आहे.",
+            "ते समाजाद्वारे तयार केले गेले आहे आणि प्रकृतीने नाही.",
+            "ते आर्थिक असमानतेचा परिणाम आहे."
+          ],
+          "solution": "महिलावादी विचार करतात की पुरुष आणि महिलांमध्ये कामाचे विभाजन सामाजिक संरचनांमुळे तयार झालेले आहे आणि प्राकृतिक किंवा जैविक कारणांमुळे नाही. हा दृष्टिकोन त्यांच्या भूमिका सामाजिक मानकां आणि अपेक्षांमुळे तयार होत असल्याचे गांभीर्याने व्यक्त करतो. सांस्कृतिक परंपरांवर आधारित असल्याचे विधान किंवा जैविक फरकांवर आधारित असल्याचे विधान सामाजिक प्रभावाच्या भूमिकेला नकार देते. आर्थिक असमानता हा एक वेगळा प्रश्न आहे, जरी ती लिंग भूमिकांशी संबंधित असली तरी.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for social science concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students often confuse social constructs with cultural traditions, thinking they are the same as biological or natural differences.",
+        "Believing that biological differences determine social roles, ignoring the feminist distinction between sex and gender.",
+        null,
+        "Believing that economic factors alone explain gender roles, ignoring the social and cultural construction of gender."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as it aligns with the feminist argument that gender roles are socially constructed. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.4"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:20:02.795Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is political equality considered an important component of a just society?",
+      "choices": [
+        "It ensures legal rights that allow citizens to participate in the state",
+        "It guarantees equal income for all citizens",
+        "It ensures that everyone has the same opportunities",
+        "It eliminates all forms of social discrimination"
+      ],
+      "answerIndex": 0,
+      "solution": "Political equality ensures legal rights that allow citizens to participate in the state, which is essential for a just society. Equal income and opportunities, while important, are not directly tied to political equality. Eliminating all forms of social discrimination is a broader goal that extends beyond political equality.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "राजनीतिक समानता को एक न्यायसंगत समाज के एक महत्वपूर्ण घटक के रूप में क्यों माना जाता है?",
+          "choices": [
+            "यह नागरिकों के राज्य में भाग लेने के कानूनी अधिकारों की गारंटी देता है",
+            "यह सभी नागरिकों के लिए समान आय की गारंटी देता है",
+            "यह सभी के लिए एक ही अवसरों की गारंटी देता है",
+            "यह सभी प्रकार के सामाजिक भेदभाव को दूर करता है"
+          ],
+          "solution": "राजनीतिक समानता नागरिकों के राज्य में भाग लेने के कानूनी अधिकारों की गारंटी देता है, जो एक न्यायसंगत समाज के लिए आवश्यक है। समान आय और अवसर, हालांकि महत्वपूर्ण हैं, राजनीतिक समानता से सीधे जुड़े नहीं हैं। सभी प्रकार के सामाजिक भेदभाव को दूर करना एक व्यापक लक्ष्य है जो राजनीतिक समानता से आगे बढ़ता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and terminology of the original English question. All options are correctly translated and maintain their original intent. The correct answer (option 1) is in the same position. The distractors remain incorrect in the Hindi version, and the technical terms used are consistent with standard Hindi-medium educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "राजकीय समानता न्यायसंगत समाजाचा महत्वाचा घटक मानली जाते कारण?",
+          "choices": [
+            "ती नागरिकांना राष्ट्रात सहभागी होण्याचे कायदेशीर अधिकार खात्री देते",
+            "ती सर्व नागरिकांना समान उत्पन्न खात्री देते",
+            "ती सर्वांना एकसारख्या संधी खात्री देते",
+            "ती सर्व प्रकारच्या सामाजिक भेदभावाला नाहीसा करते"
+          ],
+          "solution": "राजकीय समानता नागरिकांना राष्ट्रात सहभागी होण्याचे कायदेशीर अधिकार खात्री देते, जे न्यायसंगत समाजासाठी आवश्यक आहे. समान उत्पन्न आणि संधी, जरी महत्वाच्या असल्या तरी राजकीय समानतेशी सीधा संबंध नाही. सर्व प्रकारच्या सामाजिक भेदभावाला नाहीसा करणे हे राजकीय समानतेपेक्षा व्यापक लक्ष्य आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for political concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses political equality with social or economic equality",
+        "Incorrectly assumes the outcome of political equality",
+        "Confuses political equality with social equality"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as political equality is about legal rights enabling participation, not about income, opportunities, or eliminating all discrimination. The author's reasoning aligns with standard political theory.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps103.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Equality",
+            "3.3"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:20:02.795Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

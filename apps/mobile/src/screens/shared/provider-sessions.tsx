@@ -25,7 +25,7 @@ import { BOOKING_STATUS, ReasonThen, SESSION_KIND, type SessionKind } from "./gi
  * phone knows; the server is sent the instant.
  *
  * An expert also sees the paid side (decision 0004 as amended): a seat's
- * price, allowed only past the four conditions shown as a checklist; where
+ * price, allowed only past the conditions shown as a checklist; where
  * they are paid; and their earnings. Since 17 October 2026 (seats, decision
  * 0006) the price is asked on a one-to-one as on a workshop, and a teacher
  * prices guidance once paid sessions are on and their UPI id is saved.
@@ -108,7 +108,7 @@ export function ProviderSessions() {
   };
   const d = query.data;
   const gate = d?.gate ?? null;
-  /** The price box asks either provider's gate: an expert's four conditions or a teacher's two (seats, 17 Oct 2026). */
+  /** The price box asks either provider's gate: an expert's conditions or a teacher's two (seats, 17 Oct 2026). */
   const priceGate = gate ?? d?.teacherGate ?? null;
   const when = (iso: string) => formatInstant(iso, locale, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }, d?.timeZone);
 

@@ -405,6 +405,260 @@
       "generatedAt": "2026-10-22T21:48:14.633Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If Rani faces towards the hut in Scene 1, will she be able to see who all are hiding near the hut?",
+      "choices": [
+        "Yes, she will see everyone",
+        "No, she will not see everyone",
+        "Only the children behind her",
+        "Only the children in front of her"
+      ],
+      "answerIndex": 1,
+      "solution": "If Rani faces towards the hut, she will not see everyone hiding near it because those behind her are out of her line of sight. The other options incorrectly assume she can see all or only certain children based on their position relative to her. The correct answer is that she will not see everyone.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि रानी सीन 1 में झोपड़ी की ओर मुख करती है, तो क्या वह झोपड़ी के पास छिपे हुए सभी लोगों को देख पाएगी?",
+          "choices": [
+            "हाँ, वह सभी को देख लेगी",
+            "नहीं, वह सभी को देख नहीं पाएगी",
+            "केवल उन बच्चों को जो उसके पीछे हैं",
+            "केवल उन बच्चों को जो उसके सामने हैं"
+          ],
+          "solution": "यदि रानी झोपड़ी की ओर मुख करती है, तो वह झोपड़ी के पास छिपे हुए सभी लोगों को नहीं देख पाएगी क्योंकि उसके पीछे वाले लोग उसकी दृष्टि से बाहर होंगे। अन्य विकल्प गलत ढंग से मान लेते हैं कि वह सभी या केवल कुछ बच्चों को देख सकती है। सही उत्तर यह है कि वह सभी को देख नहीं पाएगी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "राणीला सीन 1 मध्ये घराकडे दृष्टी ठेवल्यास घराजवळ लपलेल्या सर्वांना तिला दिसेल का?",
+          "choices": [
+            "होय, तिला सर्वांना दिसेल",
+            "नाही, तिला सर्वांना दिसणार नाही",
+            "मागे लपलेल्या मुलांना फक्त",
+            "समोर लपलेल्या मुलांना फक्त"
+          ],
+          "solution": "राणीला घराकडे दृष्टी ठेवल्यास तिला घराजवळ लपलेल्या सर्वांना दिसणार नाही कारण तिच्या मागे लपलेले लोक तिच्या दृष्टीच्या रेषेबाहेर असतील. इतर विकल्प चुकीचे असतात जे तिला सर्वांना दिसत असल्याचे किंवा फक्त काही मुलांना दिसत असल्याचे असे असतात. योग्य उत्तर असे आहे की तिला सर्वांना दिसणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology and logical structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks that facing the hut allows full visibility",
+        null,
+        "Believes only the children behind her are visible",
+        "Assumes visibility is limited to those in front of her"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as Rani facing the hut would not allow her to see those hiding behind her. The author's reasoning aligns with the correct understanding of perspective.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Hide and Seek"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Boxy Buldings"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Cat Finds Jagat"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Grid Game"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Times-10Grid Game — Treasure Hunt"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Drone Around the School"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:53:10.195Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which view of the brick is shown in Bholu's drawing?",
+      "choices": [
+        "Top view",
+        "Front view",
+        "Side view",
+        "Back view"
+      ],
+      "answerIndex": 2,
+      "solution": "The side view of the brick shows one of its shorter sides, which is consistent with Bholu's drawing. The top view would show the brick's surface, the front view would display its largest face, and the back view is essentially the same as the front. Therefore, the side view is the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ब्लू के चित्र में कौन-सा दृश्य दिखाया गया है?",
+          "choices": [
+            "ऊपरी दृश्य",
+            "सामने का दृश्य",
+            "पार्श्व दृश्य",
+            "पिछला दृश्य"
+          ],
+          "solution": "ब्लॉक के पार्श्व दृश्य में इसके छोटे किनारों में से एक दिखाई देता है, जो बहलू के चित्र के अनुरूप है। ऊपरी दृश्य ब्लॉक के सतह को दिखाता है, सामने का दृश्य इसके सबसे बड़े पृष्ठ को दिखाता है और पिछला दृश्य लगभग सामने के दृश्य के समान होता है। इसलिए, पार्श्व दृश्य सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ब्रिकचा कोणता दृश्य भोलूच्या चित्रात दाखवला आहे?",
+          "choices": [
+            "वरचा दृश्य",
+            "मुख्य दृश्य",
+            "बाजूचा दृश्य",
+            "मागचा दृश्य"
+          ],
+          "solution": "ब्रिकचा बाजूचा दृश्य त्याच्या लहान बाजूला दाखवतो, जे भोलूच्या चित्राशी जुळते. वरचा दृश्य ब्रिकच्या पृष्ठभागाला दाखवतो, मुख्य दृश्य त्याच्या सर्वात मोठ्या पृष्ठभागाला दाखवतो आणि मागचा दृश्य मुख्य दृश्याशी एकसारखा असतो. म्हणून, बाजूचा दृश्य हा योग्य उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately preserves the meaning, structure, and technical terms of the original English question. The correct answer remains in the same position, and the distractors remain incorrect. The terms used are consistent with standard Marathi educational terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the drawing with the top view",
+        "Thinks the drawing shows the front view",
+        null,
+        "Assumes the drawing shows the back view"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer (side view) and plausible distractors based on common misconceptions about different views of a 3D object. The solution is sound and matches the reasoning provided.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Hide and Seek"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Boxy Buldings"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Cat Finds Jagat"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Grid Game"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Times-10Grid Game — Treasure Hunt"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm102.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: Hide and Seek",
+            "Drone Around the School"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:53:10.195Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

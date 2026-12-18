@@ -2667,6 +2667,847 @@
       "generatedAt": "2026-10-19T12:01:44.010Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a factor that causes lightning?",
+      "choices": [
+        "High temperature",
+        "Rapid movement of air",
+        "Formation of clouds",
+        "Electric charges in the atmosphere"
+      ],
+      "answerIndex": 3,
+      "solution": "Lightning is caused by the accumulation and discharge of electric charges in the atmosphere. The other options, while related to weather phenomena, do not directly cause lightning. High temperature is not a direct cause, rapid movement of air is more related to wind, and formation of clouds is part of the process but not the direct cause.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक कारक है जो बिजली के झंडे के कारण होता है?",
+          "choices": [
+            "उच्च तापमान",
+            "हवा के तेज गति",
+            "बादलों का निर्माण",
+            "वायुमंडल में विद्युत आवेश"
+          ],
+          "solution": "बिजली के झंडे का कारण वायुमंडल में विद्युत आवेशों के संचय और उत्सर्जन होता है। अन्य विकल्प, जलवायु घटनाओं से संबंधित हैं, लेकिन बिजली के झंडे के सीधे कारण नहीं हैं। उच्च तापमान सीधा कारण नहीं है, हवा की तेज गति अधिकतर हवा से संबंधित है, और बादलों का निर्माण प्रक्रिया का एक हिस्सा है लेकिन सीधा कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option 3.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक विद्युत उद्गार निर्माण करणारा घटक आहे?",
+          "choices": [
+            "उच्च तापमान",
+            "हवेचा वेगवान गती",
+            "मेघांचे निर्माण",
+            "वातावरणातील विद्युत आवेश"
+          ],
+          "solution": "विद्युत उद्गार वातावरणातील विद्युत आवेशांच्या जमा होण्याच्या आणि विसर्जनामुळे होतो. इतर विकल्प, जे हवामान घटनांशी संबंधित आहेत, प्रत्यक्ष विद्युत उद्गार निर्माण करत नाहीत. उच्च तापमान हा प्रत्यक्ष कारण नाही, हवेचा वेगवान गती वाऱ्याशी संबंधित आहे, आणि मेघांचे निर्माण हे प्रक्रियेचा भाग आहे पण प्रत्यक्ष कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses temperature with cause",
+        "Associates wind with lightning without understanding the actual cause",
+        "Mistakenly thinks cloud formation is the direct cause of lightning",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as lightning is indeed caused by electric charges in the atmosphere. The other options are related to weather but not direct causes of lightning, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 16,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.6 Cyclone",
+            "Discover, design, and debate"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of a liquid exerting pressure on the walls of a container?",
+      "choices": [
+        "A balloon getting inflated when filled with air",
+        "A paper plate being lifted with a folded chart paper",
+        "Water spurting out from a hole in a water pipe",
+        "A dam with a broad base"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Water spurting out from a hole in a water pipe' because liquids exert pressure in all directions, and when a container has a hole, the pressure pushes the liquid out. A balloon inflating shows air pressure, a paper plate being lifted involves air movement, and a dam's design is about withstanding pressure, not demonstrating it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक द्रव द्वारा बर्तन की दीवारों पर दाब डालने का उदाहरण है?",
+          "choices": [
+            "हवा से भरे एक बैलून के फूल जाना",
+            "एक मोड़े गए चार्ट कागज के साथ एक कागज के प्लेट को उठाना",
+            "जल पाइप में छेद से जल के बाहर निकलना",
+            "एक चौड़े आधार वाला बांध"
+          ],
+          "solution": "सही उत्तर 'जल पाइप में छेद से जल के बाहर निकलना' है क्योंकि द्रव सभी दिशाओं में दाब डालते हैं, और जब एक बर्तन में छेद होता है, तो दाब द्रव को बाहर धकेलता है। एक बैलून फूलना हवा के दाब को दर्शाता है, एक कागज के प्लेट को उठाना हवा के गति के साथ होता है, और एक बांध के डिज़ाइन का उद्देश्य दाब का सामना करना होता है, न कि इसका प्रदर्शन करना।",
+          "imageAlt": "एक द्रव से भरा बीकर",
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते द्रव पात्राच्या बाजूंवर दाब बरोबर दाखविणारे उदाहरण आहे?",
+          "choices": [
+            "वायूने भरलेल्या बॅलूनचा फुगवणे",
+            "मोडलेल्या चार्ट कागदाने कागदाच्या प्लेटला उचलणे",
+            "पाण्याच्या पाइपमधील छिद्रातून पाणी बाहेर फुटणे",
+            "मोठ्या तळाच्या बांधाचे दर्शन"
+          ],
+          "solution": "सही उत्तर 'पाण्याच्या पाइपमधील छिद्रातून पाणी बाहेर फुटणे' आहे कारण द्रव दाब सर्व दिशांना लागू होतो, आणि जेव्हा पात्रात छिद्र असतो तेव्हा दाब द्रव बाहेर फेकतो. बॅलून फुगवणे वायूच्या दाबाचे दर्शन करते, कागदाच्या प्लेटला उचलणे वायूच्या हलत जाण्याशी संबंधित आहे आणि बांधाचा डिझाइन दाब टिकवून ठेवण्याबद्दल आहे, नाही की दाबाचे दर्शन करण्याबद्दल.",
+          "imageAlt": "एक भरलेला बेकर",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A beaker filled with liquid",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "beaker",
+              "x": 50,
+              "y": 30,
+              "size": 30,
+              "labels": [
+                "liquid"
+              ]
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses air pressure with liquid pressure",
+        "describes a setup involving air and paper, not liquid pressure",
+        null,
+        "refers to the design of a dam, not the pressure on container walls"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as water spurting from a hole in a pipe directly demonstrates liquid pressure on container walls. The other options involve air pressure, mechanical lift, or structural design, which are not examples of liquid pressure on container walls.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "Probe and ponder",
+            "Activity 6.2: Let us find out"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.2 Pressure Exerted by Air"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.2 Pressure Exerted by Air",
+            "Activity 6.3: Let us explore"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.2 Pressure Exerted by Air",
+            "Activity 6.4: Let us perform"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why are water tanks usually placed at a height?",
+      "choices": [
+        "To make the water appear clearer",
+        "To increase the pressure of the water",
+        "To reduce the weight of the water",
+        "To prevent water from freezing"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'To increase the pressure of the water.' Water pressure increases with the height of the water column. Placing the tank at a height ensures that the water flows with more pressure, giving a better stream from the taps. The other options are incorrect because clarity, weight, and freezing are not related to the placement of the tank.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जल टैंक आमतौर पर किस ऊंचाई पर रखे जाते हैं?",
+          "choices": [
+            "जल को स्पष्ट दिखाने के लिए",
+            "जल के दबाव को बढ़ाने के लिए",
+            "जल के भार को कम करने के लिए",
+            "जल के जम जाने से रोकने के लिए"
+          ],
+          "solution": "सही उत्तर 'जल के दबाव को बढ़ाने के लिए' है। जल के स्तंभ की ऊंचाई के साथ जल का दबाव बढ़ता है। टैंक को ऊंचाई पर रखने से जल के नलों से अधिक दबाव के साथ बहना सुनिश्चित होता है। अन्य विकल्प गलत हैं क्योंकि स्पष्टता, भार और जमना टैंक के स्थान पर निर्भर नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms commonly found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाण्याचे टॅंक सामान्यतः उंचीवर का ठेवले जातात?",
+          "choices": [
+            "पाण्याला अधिक स्पष्ट दिसायला",
+            "पाण्याचा दाब वाढवण्यासाठी",
+            "पाण्याचा वजन कमी करण्यासाठी",
+            "पाण्याला जमत नको व्हावा म्हणून"
+          ],
+          "solution": "बरोबर उत्तर 'पाण्याचा दाब वाढवण्यासाठी' आहे. पाण्याच्या स्तंभाच्या उंचीसह पाण्याचा दाब वाढतो. टॅंक उंचीवर ठेवल्यामुळे पाणी अधिक दाबाने वाहते, जेणेकरून नळांमधून चांगला प्रवाह मिळतो. इतर विकल्प अयोग्य आहेत कारण स्पष्टता, वजन आणि जमणे हे टॅंकच्या ठेवण्याच्या विषयाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of placing the tank for clarity",
+        null,
+        "Misunderstands pressure as a function of weight",
+        "Misconceives the effect of height on freezing"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that placing water tanks at a height increases water pressure due to the height of the water column. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "Probe and ponder",
+            "Activity 6.1: Let us try and find out"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why are holes made in banners and hoardings?",
+      "choices": [
+        "To make them lighter",
+        "To reduce the pressure of air on them",
+        "To make them more visible",
+        "To make them more attractive"
+      ],
+      "answerIndex": 1,
+      "solution": "Holes in banners and hoardings are made to reduce the pressure of air on them, preventing them from being blown away by strong winds. The other options are not the primary reasons for making holes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बैनर और होर्डिंग में छेद क्यों किए जाते हैं?",
+          "choices": [
+            "उन्हें हल्का बनाने के लिए",
+            "उन पर हवा के दबाव को कम करने के लिए",
+            "उन्हें अधिक दृश्यमान बनाने के लिए",
+            "उन्हें अधिक आकर्षक बनाने के लिए"
+          ],
+          "solution": "बैनर और होर्डिंग में छेद हवा के दबाव को कम करने के लिए किए जाते हैं, जिससे तेज हवाओं से उन्हें उड़ा न जा सके। अन्य विकल्प छेद करने के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बॅनर आणि होर्डिंगवर छिद्र का केले जातात?",
+          "choices": [
+            "त्यांना हलके बनवण्यासाठी",
+            "त्यांवर वायूचा दाब घटवण्यासाठी",
+            "त्यांना अधिक दृश्यमान बनवण्यासाठी",
+            "त्यांना अधिक आकर्षक बनवण्यासाठी"
+          ],
+          "solution": "बॅनर आणि होर्डिंगवर छिद्र वायूचा दाब घटवण्यासाठी ठेवले जातात, जेणेकरून ते जोरदार वाऱ्यामुळे उडून जाऊ नयेत. इतर विकल्प छिद्र ठेवण्याचे प्राथमिक कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks holes are for weight reduction",
+        null,
+        "Mistakenly believes holes help visibility",
+        "Assumes holes are for aesthetics"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as holes in banners and hoardings reduce air pressure, preventing damage from wind. The other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 16,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.6 Cyclone",
+            "Discover, design, and debate"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Air moves from a region of high pressure to a region of low pressure. Which of the following situations best illustrates this principle?",
+      "choices": [
+        "A balloon deflating when its mouth is opened",
+        "A car tire getting punctured and losing air",
+        "A person breathing in air through their nose",
+        "A fan blowing air from one corner of a room to another"
+      ],
+      "answerIndex": 0,
+      "solution": "The principle that air moves from high pressure to low pressure is best illustrated by a balloon deflating when its mouth is opened. When the mouth is opened, the air inside the balloon, which is at higher pressure, escapes to the lower pressure outside. Other options, like a car tire losing air or a person breathing, do not directly show air moving from high to low pressure in the same way. A fan blowing air is a mechanical action, not a pressure difference. The correct answer is the first option.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हवा एक उच्च दबाव वाले क्षेत्र से निम्न दबाव वाले क्षेत्र में गति करती है। निम्नलिखित में से कौन-सी स्थिति इस सिद्धांत को सबसे अच्छा दर्शाती है?",
+          "choices": [
+            "जब बैलून के मुँह को खोला जाता है तो वह फूट जाता है",
+            "एक कार के टायर में छेद हो जाता है और वह हवा खो देता है",
+            "एक व्यक्ति अपनी नाक से हवा लेता है",
+            "एक पंखा कमरे के एक कोने से दूसरे कोने में हवा बहाता है"
+          ],
+          "solution": "हवा उच्च दबाव से निम्न दबाव तक गति करती है, यह सिद्धांत बैलून के मुँह को खोलने पर फूटने से सबसे अच्छा दर्शाया जाता है। जब मुँह खोला जाता है, तो बैलून के अंदर की हवा, जो उच्च दबाव पर होती है, बाहर के निम्न दबाव वाले क्षेत्र में निकल जाती है। अन्य विकल्प, जैसे कि कार के टायर में हवा खोना या व्यक्ति के नाक से हवा लेना, इसके समान तरीके से हवा के उच्च से निम्न दबाव तक गति को नहीं दर्शाते। पंखा हवा बहाना एक यांत्रिक क्रिया है, दबाव अंतर के कारण नहीं। सही उत्तर पहला विकल्प है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with standard science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हवा उच्च दाबाच्या भागातून निम्न दाबाच्या भागात जाते. खालीलपैकी कोणती स्थिती ह्या नियमाचे उत्तम उदाहरण दर्शवते?",
+          "choices": [
+            "हवाई बॅलन खुल्या मुखाने खाली जाते",
+            "कार टायर फुगलेला आहे आणि हवा गमावत आहे",
+            "एखादा माणूस नाकाने हवा घेत आहे",
+            "एखादा फॅन एका खोलीच्या एका खुर्चीतून दुसरीकडे हवा वाहत आहे"
+          ],
+          "solution": "हवा उच्च दाबातून निम्न दाबात जाण्याचा नियम हा हवाई बॅलन खुल्या मुखाने खाली जाण्याद्वारे उत्तम उदाहरण दर्शवतो. जेव्हा मुख खुले केले जाते तेव्हा बॅलनच्या आतली हवा, जी उच्च दाबात आहे, बाहेरच्या निम्न दाबात जाते. इतर उदाहरणांमध्ये, कार टायर फुगलेला आहे आणि हवा गमावत आहे किंवा एखादा माणूस हवा घेत आहे, हे उदाहरण उच्च दाबातून निम्न दाबात हवा जाण्याच्या नियमाचे उत्तम उदाहरण नाहीत. फॅन द्वारे हवा वाहत असणे हे यांत्रिक क्रिया आहे, दाबाच्या फरकाचे नाही. योग्य उत्तर पहिले विकल्प आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the concept of pressure with a simple release of air",
+        "Mistakes a physical damage for pressure difference",
+        "Thinks breathing is about pressure movement rather than volume change"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as a deflating balloon clearly shows air moving from high to low pressure. The other options involve different physical processes (mechanical force, volume change, or damage) that do not directly illustrate pressure-driven air movement.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.3 Formation of Wind"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.3 Formation of Wind",
+            "Activity 6.5: Let us observe"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.4 High-Speed Winds Result in Lowering",
+            "Activity 6.6: Let us observe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is the correct unit of pressure in the SI system?",
+      "choices": [
+        "Pascal",
+        "Millibar",
+        "Hectopascal",
+        "Bar"
+      ],
+      "answerIndex": 0,
+      "solution": "The SI unit of pressure is Pascal (Pa). Millibar and hectopascal are practical units, and bar is another unit of pressure, but not the SI unit. The correct answer is Pascal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा दाब का एसआई प्रणाली में सही मात्रक है?",
+          "choices": [
+            "पास्कल",
+            "मिलीबार",
+            "हेक्टोपास्कल",
+            "बार"
+          ],
+          "solution": "दाब का एसआई मात्रक पास्कल (पा) है। मिलीबार और हेक्टोपास्कल व्यावहारिक मात्रक हैं, और बार दाब का एक अन्य मात्रक है, लेकिन एसआई मात्रक नहीं है। सही उत्तर पास्कल है।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi science textbooks; 'पास्कल' and 'बार' are commonly used without transliteration.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी दाबाची SI प्रणालीत योग्य एकक कोणती आहे?",
+          "choices": [
+            "पॅस्कल",
+            "मिलीबार",
+            "हेक्टोपॅस्कल",
+            "बार"
+          ],
+          "solution": "दाबाची SI एकक पॅस्कल (Pa) आहे. मिलीबार आणि हेक्टोपॅस्कल ही व्यावहारिक एकके आहेत, आणि बार हे दाबाचे दुसरे एकक आहे, परंतु SI एकक नाही. योग्य उत्तर पॅस्कल आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi technical terms used for scientific units. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses practical units with SI units",
+        "Mistakes hectopascal for SI unit",
+        "Thinks bar is the SI unit"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Pascal is the SI unit of pressure. The other options are commonly used but not SI units, and the author's reasons for the wrong options align with typical student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.3 Formation of Wind"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.3 Formation of Wind",
+            "Activity 6.5: Let us observe"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.4 High-Speed Winds Result in Lowering",
+            "Activity 6.6: Let us observe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In which of the following situations is the pressure of a liquid the highest?",
+      "choices": [
+        "At the bottom of a wide container",
+        "At the bottom of a narrow container",
+        "At the surface of the liquid",
+        "At the same depth in different containers"
+      ],
+      "answerIndex": 0,
+      "solution": "The pressure of a liquid at the bottom of a container depends on the depth of the liquid, not the width or narrowness of the container. Therefore, the pressure at the bottom of a wide container is the same as in a narrow container if the depth is the same. The highest pressure is at the bottom of the container, regardless of its width.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित स्थितियों में किस स्थिति में द्रव का दबाव सबसे अधिक होता है?",
+          "choices": [
+            "एक चौड़े बर्तन के तल पर",
+            "एक संकीर्ण बर्तन के तल पर",
+            "द्रव के सतह पर",
+            "अलग-अलग बर्तनों में समान गहराई पर"
+          ],
+          "solution": "एक बर्तन के तल पर द्रव का दबाव द्रव की गहराई पर निर्भर करता है, बर्तन की चौड़ाई या संकीर्णता पर नहीं। इसलिए, यदि गहराई समान हो, तो चौड़े बर्तन के तल पर दबाव एक संकीर्ण बर्तन के तल पर दबाव के समान होता है। बर्तन की चौड़ाई के बिना बर्तन के तल पर सबसे अधिक दबाव होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील विधानांमध्ये कोणत्या परिस्थितीत द्रवाचा दाब सर्वात जास्त असतो?",
+          "choices": [
+            "एका विस्तीर्ण भांड्याच्या तळावर",
+            "एका अतिशय खालच्या भांड्याच्या तळावर",
+            "द्रवाच्या पृष्ठभागावर",
+            "विविध भांड्यांमध्ये एकसारख्या गहाणीत"
+          ],
+          "solution": "द्रवाचा दाब भांड्याच्या तळावर द्रवाच्या गहाणीवर अवलंबून असतो, भांड्याच्या विस्तारावर नाही. म्हणून जर गहाणी समान असेल तर विस्तीर्ण भांड्याच्या तळावर दाब खालच्या भांड्याच्या तळावर असतो. भांड्याच्या विस्तारावर अवलंबून न राहता भांड्याच्या तळावर सर्वात जास्त दाब असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for liquid pressure and container dimensions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes width affects pressure",
+        "Assumes narrow containers have higher pressure",
+        "Thinks pressure is highest at the surface"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0. The pressure of a liquid depends on depth, not the width of the container. The author's solution is accurate, and the misconceptions listed for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 16,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.6 Cyclone",
+            "Discover, design, and debate"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A balloon filled with air is placed in a sealed container. What will happen to the pressure inside the balloon if the container is compressed?",
+      "choices": [
+        "It will decrease",
+        "It will increase",
+        "It will remain the same",
+        "It will become zero"
+      ],
+      "answerIndex": 1,
+      "solution": "When the container is compressed, the volume of the container decreases, causing the pressure inside the balloon to increase. This is based on Boyle's Law, which states that pressure and volume are inversely related when temperature is constant. The other options are incorrect as they do not align with this principle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हवा से भरा एक गुब्बारा एक बंद कंटेनर में रखा जाता है। यदि कंटेनर को संपीडित किया जाए तो गुब्बारे के अंदर के दाब पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह कम हो जाएगा",
+            "यह बढ़ जाएगा",
+            "यह वही रहेगा",
+            "यह शून्य हो जाएगा"
+          ],
+          "solution": "जब कंटेनर को संपीडित किया जाता है तो कंटेनर का आयतन कम हो जाता है, जिसके कारण गुब्बारे के अंदर का दाब बढ़ जाता है। इसके पीछे बॉयल के नियम का आधार है, जो बताता है कि तापमान स्थिर रहने पर दाब और आयतन व्युत्क्रमानुपाती होते हैं। अन्य विकल्प गलत हैं क्योंकि वे इस सिद्धांत के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हवेने भरलेला एक बॅलून एका बंद बरोबरात ठेवला गेला. जर बरोबर दाबला जाईल तर बॅलूनच्या आतल्या दाबावर काय परिणाम होईल?",
+          "choices": [
+            "तो कमी होईल",
+            "तो वाढेल",
+            "तो अचल राहील",
+            "तो शून्य होईल"
+          ],
+          "solution": "जेव्हा बरोबर दाबला जातो तेव्हा बरोबराचा आकार कमी होतो, ज्यामुळे बॅलूनच्या आतल्या दाबात वाढ होते. हे बॉयलच्या नियमावर आधारित आहे, जो तापमान स्थिर असताना दाब आणि आकार व्यस्त असतात. इतर विकल्प अयोग्य आहेत कारण ते या तत्वाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks pressure decreases when volume decreases",
+        null,
+        "Assumes pressure remains unchanged",
+        "Believes pressure can become zero"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies Boyle's Law, which states that pressure and volume are inversely related at constant temperature. Compressing the container reduces volume, so pressure increases. All distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 16,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "6.6 Cyclone",
+            "Discover, design, and debate"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it easier to lift a water-filled bucket with a broad handle than with a narrow handle?",
+      "choices": [
+        "Because the broad handle reduces the force",
+        "Because the broad handle increases the area over which force is applied",
+        "Because the broad handle increases the weight of the bucket",
+        "Because the broad handle reduces the pressure on the hand"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'Because the broad handle increases the area over which force is applied.' A broader handle spreads the force over a larger area, reducing the pressure on the hand and making it more comfortable to carry. The other options are incorrect because they misinterpret the relationship between force, area, and pressure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पानी से भरे बाल्टी को उठाना चौड़े हाथाकाटे के साथ आसान क्यों होता है जबकि संकीर्ण हाथाकाटे के साथ नहीं?",
+          "choices": [
+            "क्योंकि चौड़ा हाथाकाटा बल कम कर देता है",
+            "क्योंकि चौड़ा हाथाकाटा बल लगाए जाने वाले क्षेत्र को बढ़ा देता है",
+            "क्योंकि चौड़ा हाथाकाटा बाल्टी के भार को बढ़ा देता है",
+            "क्योंकि चौड़ा हाथाकाटा हाथ पर दाब को कम कर देता है"
+          ],
+          "solution": "सही उत्तर 'क्योंकि चौड़ा हाथाकाटा बल लगाए जाने वाले क्षेत्र को बढ़ा देता है।' एक चौड़ा हाथाकाटा बल को बड़े क्षेत्र पर फैला देता है, जिससे हाथ पर दाब कम हो जाता है और इसे ले जाना अधिक सुविधाजनक हो जाता है। अन्य विकल्प गलत हैं क्योंकि वे बल, क्षेत्र और दाब के बीच संबंध को गलत तरीके से समझते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms like 'क्षेत्र' (area) and 'दाब' (pressure) as used in standard Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाणी भरलेला बाल्टी उंच करणे एका विस्तीर्ण हाताच्या बाजूने किंवा निर्जन हाताच्या बाजूने किती सोपे आहे?",
+          "choices": [
+            "कारण विस्तीर्ण हात बल कमी करतो",
+            "कारण विस्तीर्ण हात बल लागू केल्याच्या क्षेत्रावर वाढ करतो",
+            "कारण विस्तीर्ण हात बाल्टीच्या वजनात वाढ करतो",
+            "कारण विस्तीर्ण हात हातावर दाब कमी करतो"
+          ],
+          "solution": "सही उत्तर 'कारण विस्तीर्ण हात बल लागू केल्याच्या क्षेत्रावर वाढ करतो' आहे. एका विस्तीर्ण हाताने बल जास्तीत जास्त क्षेत्रावर वितरित होतो, ज्यामुळे हातावर दाब कमी होतो आणि बाल्टी उंच करणे आरामदायक होते. इतर विकल्प बल, क्षेत्र आणि दाब यांच्या संबंधाच्या चुकीच्या अटलक्षात आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific concepts. 'क्षेत्र' (area) and 'दाब' (pressure) are correctly used as per Marathi science terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes force is reduced by a broad handle",
+        null,
+        "Thinks the weight of the bucket is increased",
+        "Confuses pressure with force"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as a broader handle increases the area over which the force is applied, reducing pressure. The other options reflect common misconceptions about force, weight, and pressure.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu106.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: — Pressure, Winds, Storms, and Cyclones",
+            "Probe and ponder",
+            "Activity 6.1: Let us try and find out"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:56:19.889Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

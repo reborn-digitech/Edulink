@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T01:32:28.193Z",
+  "generatedAt": "2026-11-07T11:32:04.035Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -3310,6 +3310,704 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T03:59:05.274Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of an even number?",
+      "choices": [
+        "11",
+        "13",
+        "15",
+        "12"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 12 because it is divisible by 2 without leaving a remainder. 11, 13, and 15 are odd numbers as they leave a remainder when divided by 2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक सम संख्या का उदाहरण है?",
+          "choices": [
+            "11",
+            "13",
+            "15",
+            "12"
+          ],
+          "solution": "सही उत्तर 12 है क्योंकि यह 2 से विभाजित हो जाती है बिना कोई शेष छोड़े। 11, 13 और 15 विषम संख्याएँ हैं क्योंकि वे 2 से विभाजित होने पर शेष छोड़ देती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते सम संख्येचे उदाहरण आहे?",
+          "choices": [
+            "11",
+            "13",
+            "15",
+            "12"
+          ],
+          "solution": "बरोबर उत्तर 12 आहे कारण ते 2 ने भागल्याने शिल्लक राहत नाही. 11, 13 आणि 15 अयोग्य संख्या आहेत कारण त्यांना 2 ने भागल्याने शिल्लक राहते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests the basic definition of even numbers. The correct answer is 12, and the distractors are all odd numbers, which is a valid misconception for students who confuse even and odd numbers.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Number Play"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.2 Picking Parity"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.2 Picking Parity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:32:04.035Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the parity of the sum of 2 even numbers and 2 odd numbers?",
+      "choices": [
+        "Even",
+        "Odd",
+        "Both even and odd",
+        "Cannot be determined"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of two even numbers is even, and the sum of two odd numbers is also even. Adding these two even results together gives an even total. Therefore, the correct answer is 'Even'. The other options are incorrect because the sum of even and odd numbers follows consistent mathematical rules that always result in an even number in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2 सम संख्याओं और 2 विषम संख्याओं के योग की समता क्या है?",
+          "choices": [
+            "सम",
+            "विषम",
+            "दोनों सम और विषम",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "दो सम संख्याओं का योग सम होता है, और दो विषम संख्याओं का योग भी सम होता है। इन दो सम परिणामों को एक साथ जोड़ने से एक सम कुल प्राप्त होता है। इसलिए, सही उत्तर 'सम' है। अन्य विकल्प गलत हैं क्योंकि सम और विषम संख्याओं का योग स्थिर गणितीय नियमों के अनुसार हमेशा इस मामले में एक सम संख्या प्राप्त करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2 सम अंकांच्या आणि 2 विषम अंकांच्या बेरजेची समानता काय आहे?",
+          "choices": [
+            "सम",
+            "विषम",
+            "दोन्ही सम आणि विषम",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "दोन सम अंकांची बेरीज सम असते, आणि दोन विषम अंकांची बेरीज देखील सम असते. या दोन सम बेरजा एकत्र केल्याने सम एकूण मिळते. म्हणून, योग्य उत्तर 'सम' आहे. इतर विकल्प चुकीचे आहेत कारण सम आणि विषम अंकांची बेरीज सामान्य गणितीय नियमांचे अनुसरण करते जे या प्रकरणात नेहमी सम अंक मिळते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in a Marathi-medium context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the sum is odd",
+        "Thinks the sum can be both",
+        "Does not understand the rules"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is correct. The sum of two even numbers is even, and the sum of two odd numbers is even. Adding two even numbers results in an even number, so the correct answer is 'Even'.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 13,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.5 Digits in Disguise"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 14,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 15,
+          "pageStart": 21,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:32:04.035Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a rhythm has 7 beats, how many different ways can it be formed using 1s and 2s?",
+      "choices": [
+        "13",
+        "21",
+        "34",
+        "55"
+      ],
+      "answerIndex": 1,
+      "solution": "The number of rhythms for 7 beats is the sum of the number of rhythms for 6 beats (13) and 5 beats (8), which is 13 + 8 = 21. The option '13' is the number of rhythms for 6 beats. The option '34' is the number of rhythms for 8 beats. The option '55' is the number of rhythms for 9 beats.",
+      "checkExpr": "13+8",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक गति में 7 बीट्स हैं, तो इसे 1 और 2 के उपयोग से कितने विभिन्न तरीकों से बनाया जा सकता है?",
+          "choices": [
+            "13",
+            "21",
+            "34",
+            "55"
+          ],
+          "solution": "7 बीट्स के लिए गति की संख्या 6 बीट्स (13) और 5 बीट्स (8) के गति की संख्या के योग के बराबर होती है, जो 13 + 8 = 21 है। विकल्प '13' 6 बीट्स के गति की संख्या है। विकल्प '34' 8 बीट्स के गति की संख्या है। विकल्प '55' 9 बीट्स के गति की संख्या है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "7 तालांचा एक ताल किती वेगळ्या प्रकारे 1 आणि 2 च्या वापराने तयार केला जाऊ शकतो?",
+          "choices": [
+            "13",
+            "21",
+            "34",
+            "55"
+          ],
+          "solution": "7 तालांच्या तालांची संख्या 6 तालांच्या तालांच्या संख्या (13) आणि 5 तालांच्या तालांच्या संख्या (8) च्या बेरजेने तयार होते, जी 13 + 8 = 21 आहे. ऑप्शन '13' हा 6 तालांच्या तालांच्या संख्या आहे. ऑप्शन '34' हा 8 तालांच्या तालांच्या संख्या आहे. ऑप्शन '55' हा 9 तालांच्या तालांच्या संख्या आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately preserves the meaning, structure, and technical terms of the original English question. The solution correctly identifies option (2) as the answer, and the distractors remain incorrect as in the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "chooses the number of rhythms for 6 beats",
+        null,
+        "chooses the number of rhythms for 8 beats",
+        "chooses the number of rhythms for 9 beats"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly solved using a recursive approach similar to the Fibonacci sequence. The correct answer is 21, and the distractors are based on common misinterpretations of the problem.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.4 Nature’s Favourite Sequence: The Virahāṅka–",
+            "Fibonacci Numbers!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.4 Nature’s Favourite Sequence: The Virahāṅka–",
+            "Fibonacci Numbers!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 11,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.4 Nature’s Favourite Sequence: The Virahāṅka–",
+            "Fibonacci Numbers!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 12,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.5 Digits in Disguise"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:32:04.035Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the sum of all the row sums in a 3×3 grid filled with numbers 1–9 is 45, what is the magic sum of the grid?",
+      "choices": [
+        "15",
+        "30",
+        "45",
+        "90"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of all row sums in the grid is 45. Since there are 3 rows and the magic sum is the same for each row, the magic sum is 45 ÷ 3 = 15. The correct answer is '15'. The other options are incorrect because they do not divide 45 by 3 or misinterpret the meaning of the magic sum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 1-9 अंकों से भरे एक 3×3 ग्रिड में सभी पंक्ति योगों का योग 45 है, तो ग्रिड का जादूई योग क्या है?",
+          "choices": [
+            "15",
+            "30",
+            "45",
+            "90"
+          ],
+          "solution": "ग्रिड में सभी पंक्ति योगों का योग 45 है। 3 पंक्तियों होने के कारण और जादूई योग प्रत्येक पंक्ति के लिए एक ही होता है, अतः जादूई योग 45 ÷ 3 = 15 है। सही उत्तर '15' है। अन्य विकल्प गलत हैं क्योंकि वे 45 को 3 से विभाजित नहीं करते या जादूई योग के अर्थ को गलत समझते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 1-9 च्या संख्यांनी भरलेल्या 3×3 चौकटीतील सर्व ओळींच्या बेरजा 45 असतील, तर चौकटीचा जादूचा बेरजा किती असेल?",
+          "choices": [
+            "15",
+            "30",
+            "45",
+            "90"
+          ],
+          "solution": "चौकटीतील सर्व ओळींच्या बेरजा 45 आहेत. 3 ओळी असल्याने आणि जादूची बेरजा प्रत्येक ओळीसाठी समान असल्याने, जादूची बेरजा 45 ÷ 3 = 15 आहे. योग्य उत्तर '15' आहे. इतर विकल्प चूकीचे आहेत कारण ते 45 ला 3 ने भागले जात नाहीत किंवा जादूच्या बेरजेचा अर्थ चुकून घेतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the magic sum is the total sum of the numbers",
+        "Thinks the magic sum is double the total sum",
+        "Does not understand that the magic sum is divided among the rows"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically sound. The magic sum is indeed 45 divided by 3, which equals 15. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.2 Picking Parity"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.3 Some Explorations in Grids"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.3 Some Explorations in Grids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:32:04.035Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Lakpa has an odd number of ₹1 coins, an odd number of ₹5 coins, and an even number of ₹10 coins. He calculated the total and got ₹205. Did he make a mistake?",
+      "choices": [
+        "Yes, he made a mistake",
+        "No, he did not make a mistake",
+        "It is not possible to determine",
+        "Only sometimes true"
+      ],
+      "answerIndex": 0,
+      "solution": "The total amount must be odd because the sum of an odd number of ₹1 coins (odd) and an odd number of ₹5 coins (odd) is even, and adding an even number of ₹10 coins (even) keeps it even. However, ₹205 is odd, so there is a contradiction. The correct answer is 'Yes, he made a mistake'. The other options are incorrect because the parity of the total cannot match the given conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लक्पा के पास ₹1 के विषम संख्या में सिक्के, ₹5 के विषम संख्या में सिक्के और ₹10 के सम संख्या में सिक्के हैं। उसने कुल राशि की गणना की और ₹205 प्राप्त किया। क्या उसने गलती की?",
+          "choices": [
+            "हाँ, उसने गलती की",
+            "नहीं, उसने गलती नहीं की",
+            "निर्धारित करना संभव नहीं है",
+            "कभी-कभी सत्य है"
+          ],
+          "solution": "कुल राशि विषम होनी चाहिए क्योंकि ₹1 के विषम संख्या में सिक्के (विषम) और ₹5 के विषम संख्या में सिक्के (विषम) का योग सम होता है, और ₹10 के सम संख्या में सिक्के (सम) जोड़ने से यह सम ही रहता है। हालांकि ₹205 विषम है, इसलिए एक विरोधाभास है। सही उत्तर 'हाँ, उसने गलती की' है। अन्य विकल्प गलत हैं क्योंकि कुल राशि की समता दिए गए शर्तों के साथ मेल नहीं खाती।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the logical structure, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लक्पाला ₹1 चे विषम संख्येने नाणी, ₹5 चे विषम संख्येने नाणी आणि ₹10 चे सम संख्येने नाणी आहेत. त्याने एकूण गणले आणि ₹205 मिळाले. त्याने चूक केली का?",
+          "choices": [
+            "होय, त्याने चूक केली",
+            "नाही, त्याने चूक केली नाही",
+            "निश्चित करता येत नाही",
+            "काहीवेळा खरे असते"
+          ],
+          "solution": "एकूण रक्कम विषम असावी कारण ₹1 च्या विषम संख्येचे (विषम) आणि ₹5 च्या विषम संख्येचे (विषम) बेरीज सम असते, आणि ₹10 च्या सम संख्येचे (सम) जोडल्याने ती समच राहते. मात्र ₹205 विषम आहे, त्यामुळे विरोधाभास आहे. योग्य उत्तर 'होय, त्याने चूक केली' आहे. इतर विकल्प चुकीचे आहेत कारण एकूण रक्कम दिलेल्या अटींशी जुमानत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the logical structure, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the total is possible",
+        "Does not understand the parity of sums",
+        "Thinks the mistake cannot be determined"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound as the parity of the sum of the coins (odd + odd + even) must be even, but 205 is odd, so Lakpa must have made a mistake.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 13,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.5 Digits in Disguise"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 14,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 15,
+          "pageStart": 21,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:32:04.035Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Martin and Maria were born exactly one year apart. Their ages add up to 112. Is this possible? Why or why not?",
+      "choices": [
+        "Yes, it is possible because they can be 55 and 57",
+        "No, it is not possible because the sum of two consecutive numbers is odd",
+        "Yes, it is possible because they can be 56 and 56",
+        "No, it is not possible because they can't be born one year apart"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'No, it is not possible because the sum of two consecutive numbers is odd.' When two numbers are consecutive, one is even and one is odd, and their sum is always odd. Since 112 is even, it cannot be the sum of two consecutive numbers. The other options are incorrect because 55 and 57 are not one year apart, 56 and 56 are not one year apart, and the reasoning about being born one year apart does not address the mathematical impossibility of the sum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मार्टिन और मारिया ठीक एक साल के अंतर पर पैदा हुए। उनकी उम्र का योग 112 है। क्या यह संभव है? क्यों या क्यों नहीं?",
+          "choices": [
+            "हां, संभव है क्योंकि वे 55 और 57 हो सकते हैं",
+            "नहीं, संभव नहीं है क्योंकि दो क्रमागत संख्याओं का योग विषम होता है",
+            "हां, संभव है क्योंकि वे 56 और 56 हो सकते हैं",
+            "नहीं, संभव नहीं है क्योंकि वे एक साल के अंतर पर पैदा नहीं हो सकते"
+          ],
+          "solution": "सही उत्तर 'नहीं, संभव नहीं है क्योंकि दो क्रमागत संख्याओं का योग विषम होता है।' जब दो संख्याएं क्रमागत होती हैं, तो एक सम और एक विषम होती हैं, और उनका योग हमेशा विषम होता है। 112 एक सम संख्या है, इसलिए दो क्रमागत संख्याओं के योग के रूप में नहीं हो सकता। अन्य विकल्प गलत हैं क्योंकि 55 और 57 एक साल के अंतर पर नहीं हैं, 56 और 56 एक साल के अंतर पर नहीं हैं, और जन्म के बारे में तर्क यह गणितीय असंभवता के बारे में नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मार्टिन आणि मारिया एका वर्षाच्या अंतराने जन्माला आले. त्यांच्या वयांची बेरीज 112 आहे. हे शक्य आहे का? का कारण?",
+          "choices": [
+            "होय, शक्य आहे कारण ते 55 आणि 57 असू शकतात",
+            "नाही, शक्य नाही कारण दोन लगतच्या संख्यांची बेरीज अयोग्य आहे",
+            "होय, शक्य आहे कारण ते 56 आणि 56 असू शकतात",
+            "नाही, शक्य नाही कारण ते एक वर्षाच्या अंतराने जन्माला आले नसतील"
+          ],
+          "solution": "बरोबर उत्तर 'नाही, शक्य नाही कारण दोन लगतच्या संख्यांची बेरीज अयोग्य आहे.' जेव्हा दोन संख्या लगतच्या असतात, तेव्हा एक सम आणि एक असम असते, आणि त्यांची बेरीज हमेशा अयोग्य असते. कारण 112 सम आहे, तर ते दोन लगतच्या संख्यांची बेरीज असू शकत नाही. इतर विकल्प चुकीचे आहेत कारण 55 आणि 57 एक वर्षाच्या अंतराने नाहीत, 56 आणि 56 एक वर्षाच्या अंतराने नाहीत, आणि जन्माला आलेल्या वर्षाच्या अंतराबद्दलचे तर्क बेरीजच्या गणितीय अशक्यतेला नाही जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical reasoning and terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the property of consecutive numbers",
+        null,
+        "Believes that two people can have the same age",
+        "Does not understand the concept of parity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that two consecutive integers always sum to an odd number, and since 112 is even, it's impossible. The reasoning for the other options is valid as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Number Play"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.2 Picking Parity"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.2 Picking Parity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:32:04.035Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If each number in a 3 × 3 magic square is doubled, what happens to the magic sum?",
+      "choices": [
+        "It doubles",
+        "It stays the same",
+        "It increases by 15",
+        "It increases by 30"
+      ],
+      "answerIndex": 0,
+      "solution": "If each number in a 3 × 3 magic square is doubled, then every row, column, and diagonal will also have its total doubled, because each element in those sums is doubled. Therefore, the magic sum, which is the total for each of these lines, must also double. The other options do not align with this mathematical principle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 3 × 3 जादूई वर्ग में प्रत्येक संख्या दोगुनी कर दी जाए, तो जादूई योग क्या हो जाता है?",
+          "choices": [
+            "यह दोगुना हो जाता है",
+            "यह वही रहता है",
+            "यह 15 बढ़ जाता है",
+            "यह 30 बढ़ जाता है"
+          ],
+          "solution": "यदि 3 × 3 जादूई वर्ग में प्रत्येक संख्या दोगुनी कर दी जाए, तो प्रत्येक पंक्ति, स्तंभ और विकर्ण का कुल भी दोगुना हो जाएगा, क्योंकि इन योगों में प्रत्येक तत्व दोगुना कर दिया जाता है। इसलिए, जादूई योग, जो इन रेखाओं में से प्रत्येक के लिए कुल होता है, भी दोगुना हो जाना चाहिए। अन्य विकल्प इस गणितीय सिद्धांत के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the mathematical meaning, with appropriate Hindi terminology for 'magic square' and 'magic sum'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3 × 3 चौकटीतील प्रत्येक संख्या दुप्पट केली गेली तर जादूचा बेरीज काय होतो?",
+          "choices": [
+            "तो दुप्पट होतो",
+            "तो त्याच राहतो",
+            "तो 15 ने वाढतो",
+            "तो 30 ने वाढतो"
+          ],
+          "solution": "3 × 3 जादूच्या चौकटीतील प्रत्येक संख्या दुप्पट केल्यास, प्रत्येक ओळ, स्तंभ आणि विकर्णाचा एकूण बेरीज दुप्पट होतो, कारण या बेरीजमधील प्रत्येक घटक दुप्पट केला जातो. त्यामुळे जादूचा बेरीज, जो या रेषांच्या बेरीजाचा एकूण आहे, दुप्पट होतो. इतर विकल्प या गणितीय नियमाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology for 'magic square' and 'magic sum'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the effect of doubling all numbers",
+        "Misinterprets the relationship between doubling and the magic sum",
+        "Confuses the increase in magic sum with a fixed value"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that doubling each number in the magic square doubles the magic sum. The reasoning is sound and matches the correct answer.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.3 Some Explorations in Grids"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.3 Some Explorations in Grids"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp106.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Number Play",
+            "6.4 Nature’s Favourite Sequence: The Virahāṅka–",
+            "Fibonacci Numbers!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:32:04.035Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

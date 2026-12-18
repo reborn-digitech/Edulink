@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T14:13:48.702Z",
+  "generatedAt": "2026-12-07T13:30:18.933Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2585,6 +2585,676 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T15:53:04.420Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the side of a square is 5 cm, what is its perimeter?",
+      "choices": [
+        "10 cm",
+        "15 cm",
+        "20 cm",
+        "25 cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The perimeter of a square is calculated by multiplying the length of one side by 4. For a square with a side of 5 cm, the perimeter is 4 × 5 = 20 cm. The other options are incorrect because they do not use the correct multiplication factor.",
+      "checkExpr": "4*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वर्ग की भुजा 5 सेमी है, तो इसका परिमाप क्या है?",
+          "choices": [
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी",
+            "25 सेमी"
+          ],
+          "solution": "एक वर्ग का परिमाप एक भुजा की लंबाई को 4 से गुणा करके निकाला जाता है। 5 सेमी भुजा वाले वर्ग का परिमाप 4 × 5 = 20 सेमी होता है। अन्य विकल्प गलत हैं क्योंकि वे सही गुणा कारक का उपयोग नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चौरसाच्या बाजूची लांबी 5 सेमी असेल, तर त्याचा परिमाण किती असेल?",
+          "choices": [
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी",
+            "25 सेमी"
+          ],
+          "solution": "चौरसाचा परिमाण एका बाजूच्या लांबीला 4 ने गुणून काढला जातो. 5 सेमी बाजू असलेल्या चौरसाचा परिमाण 4 × 5 = 20 सेमी असतो. इतर विकल्प चूक असतात कारण ते योग्य गुणक वापरत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds the side twice",
+        "adds the side three times",
+        null,
+        "multiplies the side by itself"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 84,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:28:14.920Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the area of a right-angled triangle with base 6 cm and height 8 cm?",
+      "choices": [
+        "24 sq. cm",
+        "48 sq. cm",
+        "14 sq. cm",
+        "12 sq. cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The area of a right-angled triangle is (base × height) / 2. Here, (6 × 8) / 2 = 24 sq. cm. The correct option is '24 sq. cm'. The other options are incorrect because they either provide incorrect calculations or do not divide by 2.",
+      "checkExpr": "(6*8)/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज का क्षेत्रफल क्या है जिसका आधार 6 सेमी और ऊंचाई 8 सेमी है?",
+          "choices": [
+            "24 वर्ग सेमी",
+            "48 वर्ग सेमी",
+            "14 वर्ग सेमी",
+            "12 वर्ग सेमी"
+          ],
+          "solution": "एक समकोण त्रिभुज का क्षेत्रफल (आधार × ऊंचाई) / 2 होता है। यहां, (6 × 8) / 2 = 24 वर्ग सेमी। सही विकल्प '24 वर्ग सेमी' है। अन्य विकल्प गलत हैं क्योंकि वे गलत गणना प्रदान करते हैं या 2 से विभाजित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका समकोन त्रिकोणाचे क्षेत्रफळ किती असेल ज्याचे आधार 6 सेमी आणि उंची 8 सेमी आहे?",
+          "choices": [
+            "24 चौ. सेमी",
+            "48 चौ. सेमी",
+            "14 चौ. सेमी",
+            "12 चौ. सेमी"
+          ],
+          "solution": "समकोन त्रिकोणाचे क्षेत्रफळ (आधार × उंची) / 2 असते. इथे, (6 × 8) / 2 = 24 चौ. सेमी. योग्य पर्याय '24 चौ. सेमी' आहे. इतर पर्याय अयोग्य आहेत कारण ते चुकीच्या गणना देतात किंवा 2 ने भागले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrect multiplication (6 × 8 = 48)",
+        "Confuses area with perimeter (6 + 8 = 14)",
+        "Confuses area with perimeter (6 + 8 = 14)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 24 sq. cm, as the area of a triangle is (base × height) / 2. The distractors reflect common misconceptions: multiplying without dividing by 2, and confusing area with perimeter.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 81,
+          "pageStart": 128,
+          "pageEnd": 131,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 82,
+          "pageStart": 131,
+          "pageEnd": 133,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 83,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:28:14.920Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A rectangle has a length of 12 cm and a width of 8 cm. What is its perimeter?",
+      "choices": [
+        "40 cm",
+        "20 cm",
+        "30 cm",
+        "96 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of a rectangle is calculated as 2 × (length + width). Here, length is 12 cm and width is 8 cm. So, 2 × (12 + 8) = 2 × 20 = 40 cm. The option '20 cm' is the sum of length and width, not the perimeter. '30 cm' and '50 cm' are incorrect calculations.",
+      "checkExpr": "2*(12+8)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयत की लंबाई 12 सेमी और चौड़ाई 8 सेमी है। इसका परिमाप क्या है?",
+          "choices": [
+            "40 सेमी",
+            "20 सेमी",
+            "30 सेमी",
+            "96 सेमी"
+          ],
+          "solution": "एक आयत का परिमाप 2 × (लंबाई + चौड़ाई) के रूप में गणना की जाती है। यहां, लंबाई 12 सेमी और चौड़ाई 8 सेमी है। इसलिए, 2 × (12 + 8) = 2 × 20 = 40 सेमी। विकल्प '20 सेमी' लंबाई और चौड़ाई का योग है, परिमाप नहीं। '30 सेमी' और '50 सेमी' गलत गणनाएं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका आयताची लांबी 12 सेमी आणि रुंदी 8 सेमी आहे. त्याचा परिमाण किती आहे?",
+          "choices": [
+            "40 सेमी",
+            "20 सेमी",
+            "30 सेमी",
+            "96 सेमी"
+          ],
+          "solution": "एका आयताचा परिमाण 2 × (लांबी + रुंदी) या सूत्राने काढला जातो. येथे लांबी 12 सेमी आणि रुंदी 8 सेमी आहे. म्हणून, 2 × (12 + 8) = 2 × 20 = 40 सेमी. '20 सेमी' हा लांबी आणि रुंदीचा बेरजा आहे, परिमाण नाही. '30 सेमी' आणि '50 सेमी' अयोग्य गणना आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses perimeter with length + width",
+        "adds length and width",
+        "Calculates area instead of perimeter by multiplying length and width"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The perimeter formula is applied properly, and the reasoning for the distractors is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 84,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:28:14.920Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A rectangular field has a length of 20 meters and a width of 15 meters. What is the area of the field?",
+      "choices": [
+        "35 sq.m",
+        "150 sq.m",
+        "300 sq.m",
+        "400 sq.m"
+      ],
+      "answerIndex": 2,
+      "solution": "The area of a rectangle is calculated by multiplying its length by its width. For a rectangle with length 20 meters and width 15 meters, the area is 20 × 15 = 300 sq.m. The other options are incorrect because they use incorrect calculations.",
+      "checkExpr": "20*15",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयताकार मैदान की लंबाई 20 मीटर और चौड़ाई 15 मीटर है। मैदान का क्षेत्रफल क्या है?",
+          "choices": [
+            "35 वर्ग मी",
+            "150 वर्ग मी",
+            "300 वर्ग मी",
+            "400 वर्ग मी"
+          ],
+          "solution": "एक आयत का क्षेत्रफल इसकी लंबाई और चौड़ाई को गुणा करके निकाला जाता है। 20 मीटर लंबाई और 15 मीटर चौड़ाई वाले आयत का क्षेत्रफल 20 × 15 = 300 वर्ग मी होता है। अन्य विकल्प गलत गणना के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium schools.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आयताकृती मैदानाची लांबी 20 मीटर आणि रुंदी 15 मीटर आहे. मैदानाचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "35 चौ.मी.",
+            "150 चौ.मी.",
+            "300 चौ.मी.",
+            "400 चौ.मी."
+          ],
+          "solution": "आयताचे क्षेत्रफळ त्याच्या लांबीला रुंदीने गुणून काढले जाते. 20 मीटर लांबी आणि 15 मीटर रुंदी असलेल्या आयताचे क्षेत्रफळ 20 × 15 = 300 चौ.मी. असते. इतर विकल्प चुकीच्या गणना वापरतात म्हणून चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds the length and width",
+        "Adding length and width instead of multiplying them",
+        null,
+        "multiplies length by itself"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 300 sq.m, as area of a rectangle is length × width. The distractors represent common misconceptions: adding instead of multiplying, and squaring the length.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 84,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:28:14.920Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A rectangular field has a length of 60 meters and a width of 40 meters. Two runners run around it. One runs on the inside track, and the other on the outside track. If the inside track is 10 meters shorter on each side, what is the difference in the distances covered by the two runners?",
+      "choices": [
+        "80 meters",
+        "40 meters",
+        "20 meters",
+        "60 meters"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of the inside track is 2 × (60 + 40) = 200 meters. The outside track has a length of 60 + 20 = 80 meters and a width of 40 + 20 = 60 meters, so its perimeter is 2 × (80 + 60) = 280 meters. The difference is 280 - 200 = 80 meters. The option '40 meters' is half the difference. '20 meters' and '60 meters' are incorrect calculations.",
+      "checkExpr": "2*(60+40+20+20)-2*(60+40)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयताकार मैदान की लंबाई 60 मीटर और चौड़ाई 40 मीटर है। दो धावक इसके चारों ओर दौड़ते हैं। एक धावक अंदर के ट्रैक पर दौड़ता है, और दूसरा बाहर के ट्रैक पर। यदि अंदर के ट्रैक की प्रत्येक भुजा 10 मीटर छोटी है, तो दोनों धावकों द्वारा तय की गई दूरी में क्या अंतर है?",
+          "choices": [
+            "80 मीटर",
+            "40 मीटर",
+            "20 मीटर",
+            "60 मीटर"
+          ],
+          "solution": "अंदर के ट्रैक का परिमाप 2 × (60 + 40) = 200 मीटर है। बाहर के ट्रैक की लंबाई 60 + 20 = 80 मीटर और चौड़ाई 40 + 20 = 60 मीटर है, इसलिए इसका परिमाप 2 × (80 + 60) = 280 मीटर है। अंतर 280 - 200 = 80 मीटर है। विकल्प '40 मीटर' अंतर का आधा है। '20 मीटर' और '60 मीटर' गलत गणनाएं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आयताकृती खेळाची जागा आहे जिची लांबी 60 मीटर आणि रुंदी 40 मीटर आहे. दोन धावक तिच्या आजूबाजूने धावतात. एक आंतरिक मार्गावर धावतो आणि दुसरा बाहेरील मार्गावर धावतो. जर आंतरिक मार्गाच्या प्रत्येक बाजूला 10 मीटर लहान असेल, तर दोन धावकांनी कापलेल्या अंतरात किती फरक असेल?",
+          "choices": [
+            "80 मीटर",
+            "40 मीटर",
+            "20 मीटर",
+            "60 मीटर"
+          ],
+          "solution": "आंतरिक मार्गाचा परिमाण 2 × (60 + 40) = 200 मीटर आहे. बाहेरील मार्गाची लांबी 60 + 20 = 80 मीटर आणि रुंदी 40 + 20 = 60 मीटर असेल, तर त्याचे परिमाण 2 × (80 + 60) = 280 मीटर असेल. फरक 280 - 200 = 80 मीटर असेल. '40 मीटर' हा फरकाच्या अर्ध्या असतो. '20 मीटर' आणि '60 मीटर' चुकीचे गणना आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terms for geometry and measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "takes half the difference",
+        "uses wrong side lengths",
+        "guesses based on numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The inside track has a perimeter of 200 meters, and the outside track has a perimeter of 280 meters, resulting in an 80-meter difference. The author's reasoning for the wrong options is valid.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 84,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:28:14.920Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the base and height of a triangle are 5 cm and 6 cm respectively, what is its area?",
+      "choices": [
+        "15 sq. cm",
+        "30 sq. cm",
+        "10 sq. cm",
+        "25 sq. cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The formula for the area of a triangle is (base × height) divided by 2. Plugging in 5 cm and 6 cm, we get (5 × 6) / 2 = 15 sq. cm. The other options are incorrect because they do not divide by 2, or they use incorrect values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक त्रिभुज के आधार और ऊंचाई क्रमशः 5 सेमी और 6 सेमी हैं, तो इसका क्षेत्रफल क्या है?",
+          "choices": [
+            "15 वर्ग सेमी",
+            "30 वर्ग सेमी",
+            "10 वर्ग सेमी",
+            "25 वर्ग सेमी"
+          ],
+          "solution": "त्रिभुज के क्षेत्रफल का सूत्र (आधार × ऊंचाई) को 2 से विभाजित करना होता है। 5 सेमी और 6 सेमी को रखने पर, हमें (5 × 6) / 2 = 15 वर्ग सेमी मिलता है। अन्य विकल्प गलत हैं क्योंकि वे 2 से विभाजित नहीं करते, या गलत मान का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium schools.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर त्रिकोणाच्या आधाराची लांबी आणि उंची क्रमशः 5 सेमी आणि 6 सेमी असेल, तर त्याचे क्षेत्रफळ किती असेल?",
+          "choices": [
+            "15 चौ. सेमी",
+            "30 चौ. सेमी",
+            "10 चौ. सेमी",
+            "25 चौ. सेमी"
+          ],
+          "solution": "त्रिकोणाच्या क्षेत्रफळाचा सूत्र (आधार × उंची) भागिले 2 आहे. 5 सेमी आणि 6 सेमी ठेवल्यास, आपल्याला (5 × 6) / 2 = 15 चौ. सेमी मिळते. इतर विकल्प चूक आहेत कारण ते 2 ने भागले नाहीत, किंवा ते चूक विधान वापरतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to divide by 2",
+        "Multiplies the base and height directly",
+        "Uses incorrect values for base and height for calculation in a different way than required by the formula."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 15 sq. cm, as the area of a triangle is (base × height) / 2. The author's solution is correct, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 81,
+          "pageStart": 128,
+          "pageEnd": 131,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 82,
+          "pageStart": 131,
+          "pageEnd": 133,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 83,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:30:18.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A square has a perimeter of 36 cm. What is the area of the square?",
+      "choices": [
+        "81 cm²",
+        "36 cm²",
+        "18 cm²",
+        "72 cm²"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of a square is 4 times the length of one side. So, the side length is 36 ÷ 4 = 9 cm. The area of a square is side × side, so 9 × 9 = 81 cm². The option '36 cm²' is incorrect because it assumes the side length is 6 cm. '18 cm²' is incorrect because it assumes the side length is 4.24 cm. '72 cm²' is incorrect because it assumes the side length is 8.49 cm.",
+      "checkExpr": "9*9",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग का परिमाप 36 सेमी है। वर्ग का क्षेत्रफल क्या है?",
+          "choices": [
+            "81 सेमी²",
+            "36 सेमी²",
+            "18 सेमी²",
+            "72 सेमी²"
+          ],
+          "solution": "एक वर्ग का परिमाप एक भुजा की लंबाई के 4 गुना होता है। अतः भुजा की लंबाई 36 ÷ 4 = 9 सेमी है। एक वर्ग का क्षेत्रफल भुजा × भुजा होता है, अतः 9 × 9 = 81 सेमी²। विकल्प '36 सेमी²' गलत है क्योंकि यह भुजा की लंबाई 6 सेमी मानता है। '18 सेमी²' गलत है क्योंकि यह भुजा की लंबाई 4.24 सेमी मानता है। '72 सेमी²' गलत है क्योंकि यह भुजा की लंबाई 8.49 सेमी मानता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक चौरसाचा परिमाण 36 सेमी आहे. चौरसाचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "81 सेमी²",
+            "36 सेमी²",
+            "18 सेमी²",
+            "72 सेमी²"
+          ],
+          "solution": "चौरसाचे परिमाण एका बाजूच्या लांबीच्या 4 पट असते. म्हणून, बाजूची लांबी 36 ÷ 4 = 9 सेमी आहे. चौरसाचे क्षेत्रफळ बाजू × बाजू असते, म्हणून 9 × 9 = 81 सेमी². '36 सेमी²' चूक आहे कारण ते बाजूची लांबी 6 सेमी असल्याचा अंदाज घेते. '18 सेमी²' चूक आहे कारण ते बाजूची लांबी 4.24 सेमी असल्याचा अंदाज घेते. '72 सेमी²' चूक आहे कारण ते बाजूची लांबी 8.49 सेमी असल्याचा अंदाज घेते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes the perimeter is the same as the area",
+        "Confuses the perimeter with the area of a square",
+        "Incorrectly calculates the side length"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically leads to the correct answer. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 84,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:30:18.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A rectangular garden has a length of 25 m and a breadth of 15 m. What is the total length of the fence required to enclose it?",
+      "choices": [
+        "80 m",
+        "60 m",
+        "40 m",
+        "100 m"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of the rectangular garden is calculated using the formula 2 × (length + breadth). Substituting the values, 2 × (25 + 15) = 2 × 40 = 80 m. The other options result from incorrect calculations, such as adding only once instead of twice, or using wrong values for length and breadth.",
+      "checkExpr": "2*(25+15)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयताकार बगीचे की लंबाई 25 मीटर और चौड़ाई 15 मीटर है। इसे घेरने के लिए बाड़ की कुल लंबाई क्या होगी?",
+          "choices": [
+            "80 मी",
+            "60 मी",
+            "40 मी",
+            "100 मी"
+          ],
+          "solution": "आयताकार बगीचे का परिमाप सूत्र 2 × (लंबाई + चौड़ाई) के उपयोग से गणना की जाती है। मान रखने पर, 2 × (25 + 15) = 2 × 40 = 80 मी। अन्य विकल्प गलत गणना के कारण होते हैं, जैसे कि बार-बार जोड़ने के बजाय केवल एक बार जोड़ दिया जाता है या लंबाई और चौड़ाई के गलत मान का उपयोग किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as per standard Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आयताकृती बागेची लांबी 25 मी आणि रुंदी 15 मी आहे. त्याला घेरण्यासाठी आवश्यक असलेल्या वाडीच्या एकूण लांबी किती आहे?",
+          "choices": [
+            "80 मी",
+            "60 मी",
+            "40 मी",
+            "100 मी"
+          ],
+          "solution": "आयताकृती बागेचा परिमाण 2 × (लांबी + रुंदी) या सूत्राने गणले जाते. मूल्यांचा वापर करून, 2 × (25 + 15) = 2 × 40 = 80 मी. इतर विकल्प अयोग्य गणनांमुळे येतात, जसे की एकदा जोडणे बरोबर दुप्पट करणे, किंवा लांबी आणि रुंदीसाठी चुकीची मूल्ये वापरणे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'परिमाण' (perimeter) which is standard in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds only once instead of multiplying by 2",
+        "Calculates area instead of perimeter by multiplying length and breadth",
+        "Uses incorrect formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the perimeter using the formula 2 × (length + breadth), and the correct answer is 80 m. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 78,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 79,
+          "pageStart": 123,
+          "pageEnd": 126,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 80,
+          "pageStart": 126,
+          "pageEnd": 128,
+          "headingPath": [
+            "15. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:30:18.933Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

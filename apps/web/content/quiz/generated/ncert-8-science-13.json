@@ -4099,6 +4099,906 @@
       "generatedAt": "2026-10-19T13:40:13.749Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason the Earth's gravity is important for sustaining life?",
+      "choices": [
+        "It prevents the atmosphere from escaping into space",
+        "It makes the planet very heavy",
+        "It causes strong winds",
+        "It keeps the planet from rotating too fast"
+      ],
+      "answerIndex": 0,
+      "solution": "The Earth's gravity is important because it holds the atmosphere close to the planet, which is essential for life. Without gravity, the atmosphere would drift into space, making life impossible. The other options are incorrect because gravity does not make the planet heavy, cause wind, or affect the planet's rotation speed.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पृथ्वी के गुरुत्वाकर्षण के जीवन के अस्तित्व के लिए मुख्य कारण क्या है?",
+          "choices": [
+            "यह वायुमंडल को अंतरिक्ष में भापित होने से रोकता है",
+            "यह ग्रह को बहुत भारी बनाता है",
+            "यह मजबूत हवाओं का कारण बनता है",
+            "यह ग्रह के घूर्णन की गति को बहुत तेज होने से रोकता है"
+          ],
+          "solution": "पृथ्वी के गुरुत्वाकर्षण के महत्व का कारण यह है कि यह वायुमंडल को ग्रह के पास रखता है, जो जीवन के लिए आवश्यक है। गुरुत्वाकर्षण के बिना, वायुमंडल अंतरिक्ष में भापित हो जाएगा, जिससे जीवन संभव नहीं होगा। अन्य विकल्प गलत हैं क्योंकि गुरुत्वाकर्षण ग्रह को भारी नहीं बनाता, हवाओं का कारण नहीं बनता और ग्रह के घूर्णन की गति को प्रभावित नहीं करता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमीच्या गुरुत्वाकर्षणाची जीवन स्थायित्वासाठी मुख्य कारण काय आहे?",
+          "choices": [
+            "ते वातावरणाला अंतरिक्षातून फुटण्यापासून रोखते",
+            "ते ग्रहाला खूप भारी बनवते",
+            "ते तीव्र हवाहवास उत्पन्न करते",
+            "ते ग्रहाला खूप वेगाने फिरण्यापासून रोखते"
+          ],
+          "solution": "भूमीच्या गुरुत्वाकर्षणाची महत्त्वपूर्णता अशी आहे की ते वातावरणाला ग्रहाजवळ ठेवते, जे जीवनासाठी आवश्यक आहे. गुरुत्वाकर्षण नसल्यास वातावरण अंतरिक्षात फुटेल, जीवन अशक्य होईल. इतर विकल्प अयोग्य आहेत कारण गुरुत्वाकर्षण ग्रहाला भारी बनवत नाही, हवाहवा उत्पन्न करत नाही किंवा ग्रहाच्या फिरत जाण्याच्या वेगावर प्रभाव टाकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student believes gravity's importance is related to the planet's mass rather than its effect on atmosphere and life",
+        "Believing that gravity directly causes wind rather than understanding it as a force that holds the atmosphere in place",
+        "students may confuse gravity with rotational effects"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as Earth's gravity is essential for retaining the atmosphere, which is necessary for life. The other options reflect common misconceptions about gravity.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 15,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.6 What Are the Threats to Life on Earth?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 16,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.6 What Are the Threats to Life on Earth?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 17,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.6 What Are the Threats to Life on Earth?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 18,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.6 What Are the Threats to Life on Earth?",
+            "It's never the end, my friend!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best explains why the Earth is called the 'Blue Planet' when viewed from space?",
+      "choices": [
+        "It has a blue-coloured atmosphere",
+        "It reflects blue light from the Sun",
+        "Most of its surface is covered with water",
+        "It is the only planet with blue oceans"
+      ],
+      "answerIndex": 2,
+      "solution": "The Earth is called the 'Blue Planet' because most of its surface is covered with water, which appears blue from space. The other options are incorrect because the atmosphere is not blue, the reflection of blue light is not the primary reason, and the presence of blue oceans is not unique to Earth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विकल्प अंतरिक्ष से देखे जाने पर पृथ्वी के 'नीले ग्रह' कहे जाने की बेस्ट व्याख्या करता है?",
+          "choices": [
+            "इसका नीला रंग वाला वातावरण है",
+            "यह सूर्य से नीला प्रकाश परावर्तित करता है",
+            "इसकी सतह का अधिकांश हिस्सा पानी से ढका हुआ है",
+            "यह केवल एक ऐसा ग्रह है जिसके नीले महासागर हैं"
+          ],
+          "solution": "पृथ्वी को 'नीला ग्रह' कहा जाता है क्योंकि इसकी सतह का अधिकांश हिस्सा पानी से ढका हुआ है, जो अंतरिक्ष से नीला दिखाई देता है। अन्य विकल्प गलत हैं क्योंकि वातावरण नीला नहीं है, नीले प्रकाश के परावर्तन के कारण नहीं है, और नीले महासागर की उपस्थिति पृथ्वी के लिए विशिष्ट नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते सर्वात चांगले स्पष्टीकरण देते की अंतरिक्षातून धरतीला 'नीला ग्रह' म्हणून का ओळखले जाते?",
+          "choices": [
+            "तिचा नील रंगाचा वातावरण आहे",
+            "ती सूर्याच्या नील प्रकाशाचे प्रतिबिंब करते",
+            "तिच्या सतहीच्या अधिकांश भागावर पाणी आहे",
+            "तिच्यावर नील समुद्र आहेत अशा इतर ग्रहांची नाही"
+          ],
+          "solution": "धरतीला 'नीला ग्रह' म्हणून ओळखले जाते कारण तिच्या सतहीच्या अधिकांश भागावर पाणी असते, जे अंतरिक्षातून नील दिसते. इतर विकल्प चुकीचे आहेत कारण वातावरण नील नाही, नील प्रकाशाचे प्रतिबिंब प्राथमिक कारण नाही आणि नील समुद्रांचा अस्तित्व धरतीसाठी विशिष्ट नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the colour of the atmosphere with the reason for the name",
+        "Thinks the planet's colour is due to reflected light from the Sun",
+        null,
+        "Incorrectly assumes the name is based on the presence of blue oceans only"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the Earth's blue appearance from space is due to its large amount of water. The other options reflect common misconceptions about the planet's color.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main difference between the greenhouse effect on Earth and a plant greenhouse?",
+      "choices": [
+        "A plant greenhouse uses carbon dioxide to trap heat",
+        "A plant greenhouse keeps heat by trapping air",
+        "The greenhouse effect on Earth is caused by water vapour",
+        "The greenhouse effect on Earth uses glass walls"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that a plant greenhouse keeps heat by trapping air, as it prevents warm air from escaping, while the Earth's greenhouse effect involves gases that trap heat in the atmosphere. The other options are incorrect because carbon dioxide is not the main factor in a plant greenhouse, water vapor is not the sole cause of Earth's greenhouse effect, and glass walls are not the primary mechanism of heat retention on Earth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पृथ्वी पर ग्रीनहाउस प्रभाव और एक पौधा ग्रीनहाउस में मुख्य अंतर क्या है?",
+          "choices": [
+            "एक पौधा ग्रीनहाउस कार्बन डाइऑक्साइड का उपयोग गर्मी को बंद करने के लिए करता है",
+            "एक पौधा ग्रीनहाउस हवा को बंद करके गर्मी बनाए रखता है",
+            "पृथ्वी पर ग्रीनहाउस प्रभाव जल वाष्प के कारण होता है",
+            "पृथ्वी पर ग्रीनहाउस प्रभाव कांच की दीवारों का उपयोग करता है"
+          ],
+          "solution": "सही उत्तर यह है कि एक पौधा ग्रीनहाउस हवा को बंद करके गर्मी बनाए रखता है, क्योंकि यह गर्म हवा के बाहर जाने से रोकता है, जबकि पृथ्वी के ग्रीनहाउस प्रभाव में वातावरण में गर्मी को बंद करने वाले गैसें शामिल होती हैं। अन्य विकल्प गलत हैं क्योंकि कार्बन डाइऑक्साइड एक पौधा ग्रीनहाउस के लिए मुख्य कारक नहीं है, जल वाष्प पृथ्वी के ग्रीनहाउस प्रभाव के एकमात्र कारण नहीं है, और कांच की दीवारें पृथ्वी पर गर्मी के आकर्षण के प्रमुख तंत्र नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for scientific concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमीवरील ग्रीनहाउस प्रभाव आणि एका वनस्पती ग्रीनहाउसमध्ये काय मुख्य फरक आहे?",
+          "choices": [
+            "एका वनस्पती ग्रीनहाउसमध्ये कार्बन डायऑक्साइड उष्णता अडवतो",
+            "एका वनस्पती ग्रीनहाउसमध्ये हवा अडवून उष्णता ठेवतो",
+            "भूमीवरील ग्रीनहाउस प्रभाव हिमपातामुळे होतो",
+            "भूमीवरील ग्रीनहाउस प्रभाव काचेच्या भिंती वापरून होतो"
+          ],
+          "solution": "योग्य उत्तर एका वनस्पती ग्रीनहाउसमध्ये हवा अडवून उष्णता ठेवतो, कारण ते उष्ण हवा बाहेर जाऊ देत नाहीत, तर भूमीवरील ग्रीनहाउस प्रभावात हवेतील वायू उष्णता अडवतात. इतर विकल्प चुकीचे आहेत कारण कार्बन डायऑक्साइड वनस्पती ग्रीनहाउसमध्ये मुख्य कारण नाही, हिमपात भूमीवरील ग्रीनहाउस प्रभावाचे एकमेव कारण नाही, आणि काचेच्या भिंती भूमीवरील उष्णता अडवण्याचा मुख्य विधी नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of carbon dioxide in the greenhouse effect",
+        null,
+        "Incorrectly assumes the greenhouse effect uses glass walls",
+        "Focuses on water vapour instead of the correct mechanism"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a plant greenhouse traps heat by keeping warm air inside, while the greenhouse effect on Earth involves gases like CO2. The other options reflect common misconceptions about the greenhouse effect and plant greenhouses.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the Earth were closer to the Sun, what would most likely happen to the water on its surface?",
+      "choices": [
+        "It would evaporate",
+        "It would freeze",
+        "It would remain in liquid form",
+        "It would turn into ice crystals"
+      ],
+      "answerIndex": 0,
+      "solution": "If the Earth were closer to the Sun, the increased heat would cause water to gain enough energy to change from a liquid to a gas, leading to evaporation. Freezing and remaining in liquid form would require lower temperatures, which would not occur if the Earth were closer to the Sun. Turning into ice crystals is also unlikely because ice crystals form at much lower temperatures than those expected near the Sun.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि पृथ्वी सूर्य के निकट होती, तो इसकी सतह पर जल के साथ सबसे अधिक संभावना क्या होती?",
+          "choices": [
+            "इसका वाष्पीकरण हो जाता",
+            "इसका हिमीकरण हो जाता",
+            "इसका द्रव रूप में रहना बना रहता",
+            "इसका बर्फ के क्रिस्टल में बदल जाना"
+          ],
+          "solution": "यदि पृथ्वी सूर्य के निकट होती, तो बढ़ी हुई गर्मी के कारण जल को गैस में बदलने के लिए पर्याप्त ऊर्जा प्राप्त हो जाती, जिसके कारण वाष्पीकरण हो जाता। हिमीकरण और द्रव रूप में रहना निम्न तापमान की आवश्यकता होती है, जो कि पृथ्वी के सूर्य के निकट होने पर नहीं होती। बर्फ के क्रिस्टल में बदलना भी असंभावित होता क्योंकि बर्फ के क्रिस्टल बहुत कम तापमान पर बनते हैं जो सूर्य के पास अपेक्षित तापमान से बहुत कम होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर पृथ्वी सूर्यापासून जास्त जवळ असत तर तिच्या पृष्ठभागावरील पाण्याला काय होईल?",
+          "choices": [
+            "ते वाफ होईल",
+            "ते थांबेल",
+            "ते द्रव रूपात राहील",
+            "ते बर्फाच्या घटकांमध्ये बदलेल"
+          ],
+          "solution": "जर पृथ्वी सूर्यापासून जास्त जवळ असत तर वाढलेला उष्णता पाण्याला पाण्याच्या द्रव रूपापासून वाफ बनवण्यासाठी पुरेसे ऊर्जा देईल, ज्यामुळे वाफ होईल. थांबणे आणि द्रव रूपात राहणे यासाठी कमी तापमान आवश्यक असते, जे सूर्यापासून जास्त जवळ असल्यास घडणार नाही. बर्फाच्या घटकांमध्ये बदलणे देखील असंभाव्य आहे कारण बर्फाचे घटक सूर्याजवळ असलेल्या तापमानापेक्षा खूप कमी तापमानावर तयार होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks being closer to the Sun would make it colder, confusing the effect of distance on temperature.",
+        "Misunderstands the effect of distance on temperature",
+        "Incorrectly assumes water would remain in liquid form under all conditions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as being closer to the Sun would increase temperature, leading to evaporation. The author's reasoning aligns with the scientific understanding and the misconceptions described are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Based on the information provided, which of the following best explains the role of soil in the biosphere?",
+      "choices": [
+        "It provides a habitat for microorganisms",
+        "It is a source of energy for plants",
+        "It is the main source of oxygen",
+        "It stores all the water on Earth"
+      ],
+      "answerIndex": 0,
+      "solution": "Soil provides nutrients and a habitat for plants and microorganisms, which are essential for the biosphere. A student who misunderstands the role of soil might think it is the main source of oxygen or stores all the water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रदत्त जानकारी के आधार पर, निम्नलिखित में से कौन-सा जैवमंडल में मृदा के कार्य की सबसे अच्छी व्याख्या करता है?",
+          "choices": [
+            "यह सूक्ष्मजीवों के लिए आवास प्रदान करता है",
+            "यह पौधों के लिए ऊर्जा का स्रोत है",
+            "यह ऑक्सीजन का मुख्य स्रोत है",
+            "यह पृथ्वी पर सभी पानी को संगृहीत करता है"
+          ],
+          "solution": "मृदा पौधों और सूक्ष्मजीवों के लिए पोषक तत्व और आवास प्रदान करती है, जो जैवमंडल के लिए आवश्यक हैं। एक छात्र जो मृदा के कार्य को गलत समझता है, वह सोच सकता है कि यह ऑक्सीजन का मुख्य स्रोत है या पृथ्वी पर सभी पानी को संगृहीत करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पुरेसा माहिती दिल्यानुसार, खालीलपैकी कोणते जैवमंडलात जमीनच्या भूमिकेचे सर्वात चांगले स्पष्टीकरण आहे?",
+          "choices": [
+            "ते मायक्रोओर्गनिझम्सचे आवास पुरवते",
+            "ते वनस्पतींसाठी ऊर्जेचे स्रोत आहे",
+            "ते ऑक्सिजनचे मुख्य स्रोत आहे",
+            "ते पृथ्वीवरील सर्व पाणी जमा करते"
+          ],
+          "solution": "जमीन वनस्पती आणि मायक्रोओर्गनिझम्ससाठी पोषक द्रव्ये आणि आवास पुरवते, जे जैवमंडलासाठी आवश्यक आहे. जमीनच्या भूमिकेचे चुकीचे समज असलेला विद्यार्थी असे समजू शकतो की ते ऑक्सिजनचे मुख्य स्रोत आहे किंवा पृथ्वीवरील सर्व पाणी जमा करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes soil provides energy directly instead of nutrients or water",
+        "Confuses with photosynthesis",
+        "Confuses with atmosphere"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as soil provides a habitat for microorganisms. The other options reflect common misconceptions about the roles of soil, plants, and the atmosphere.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.4 What Allows Life to Be Sustained on Earth?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.4 What Allows Life to Be Sustained on Earth?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main purpose of the genetic material passed from parents to offspring?",
+      "choices": [
+        "To make the offspring look exactly like the parents",
+        "To provide instructions for the development of the organism",
+        "To ensure the offspring has no variations from the parents",
+        "To control the amount of oxygen in the atmosphere"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'To provide instructions for the development of the organism' because genetic material contains the information needed to build and maintain an organism, directing processes like growth and function. The other options are incorrect because genetic material does not ensure identical appearance, as variations occur through genetic recombination, and it does not directly control atmospheric oxygen levels.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "माता-पिता से बच्चे में पारित आनुवंशिक सामग्री का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "बच्चे को माता-पिता के बिल्कुल समान दिखाना",
+            "जीव के विकास के लिए निर्देश प्रदान करना",
+            "बच्चे में माता-पिता से कोई अंतर न होने का आश्वासन देना",
+            "वातावरण में ऑक्सीजन की मात्रा को नियंत्रित करना"
+          ],
+          "solution": "सही उत्तर 'जीव के विकास के लिए निर्देश प्रदान करना' है क्योंकि आनुवंशिक सामग्री में जीव के निर्माण और बनाए रखने की आवश्यकता वाली जानकारी होती है, जो वृद्धि और कार्यक्रम जैसी प्रक्रियाओं को निर्देशित करती है। अन्य विकल्प गलत हैं क्योंकि आनुवंशिक सामग्री सभी दृश्य लक्षणों को समान नहीं बनाती है, क्योंकि आनुवंशिक पुनर्योजना के माध्यम से विविधता होती है, और यह सीधे वातावरण में ऑक्सीजन के स्तर को नियंत्रित नहीं करती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium biology context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मुख्य उद्देश जनकांपासून पुत्रपौत्रांना पाठवलेल्या आनुवंशिक विषयाचा काय आहे?",
+          "choices": [
+            "पुत्रपौत्रांना जनकांसारखा दिसायला",
+            "संस्थेच्या विकासासाठी सूचना पुरविणे",
+            "पुत्रपौत्रांना जनकांपासून कोणतीही विविधता नसायला",
+            "वातावरणातील ऑक्सीजनच्या प्रमाणाचे नियंत्रण करणे"
+          ],
+          "solution": "सही उत्तर 'संस्थेच्या विकासासाठी सूचना पुरविणे' आहे कारण आनुवंशिक विषयात एका संस्थेच्या निर्माण आणि जागरूकतेसाठी आवश्यक माहिती असते, जी वृद्धी आणि क्रियाकलापांच्या प्रक्रिया दिशाभूल करते. इतर विकल्प चुकीचे आहेत कारण आनुवंशिक विषय ओळख निर्धारित नाही, जेणेकरून आनुवंशिक पुनर्संयोजनामुळे विविधता असते आणि ते वातावरणातील ऑक्सीजनच्या प्रमाणाचे सीधा नियंत्रण करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the role of genetic material as only for similarity",
+        null,
+        "Believes the main purpose is to prevent variation",
+        "Confuses genetic material with a biological function like oxygen regulation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the correct answer is clearly supported by the explanation. The distractors reflect common misconceptions about genetic material.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.5 What Keeps Life from Disappearing?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.5 What Keeps Life from Disappearing?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.5 What Keeps Life from Disappearing?",
+            "Ever heard of ..."
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a new planet were found at a distance from its star where water could exist in liquid form, what could we infer about the planet?",
+      "choices": [
+        "It would have a magnetic field",
+        "It would support complex life forms",
+        "It would have a thick atmosphere",
+        "It would be in the habitable zone"
+      ],
+      "answerIndex": 3,
+      "solution": "The habitable zone is defined as the region around a star where conditions allow for liquid water, which is essential for life as we know it. A planet in this zone would be in the habitable zone by definition. Other options, like having a magnetic field or complex life, are not guaranteed just by the presence of liquid water. A thick atmosphere is not necessarily required for liquid water to exist.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी नए ग्रह को एक तारे से ऐसी दूरी पर पाया गया, जहां पानी तरल रूप में रह सकता है, तो हम उस ग्रह के बारे में क्या निष्कर्ष निकाल सकते हैं?",
+          "choices": [
+            "इसके पास चुंबकीय क्षेत्र होगा",
+            "इसके द्वारा जटिल जीवन रूपों का समर्थन किया जा सकता है",
+            "इसके पास एक मोटी वायुमंडल होगा",
+            "इसके द्वारा आवासीय क्षेत्र में होना चाहिए"
+          ],
+          "solution": "आवासीय क्षेत्र की परिभाषा तारे के चारों ओर क्षेत्र है जहां तरल पानी के लिए स्थितियां अनुकूल होती हैं, जो हमारे ज्ञान के अनुसार जीवन के लिए आवश्यक है। इस क्षेत्र में एक ग्रह आवासीय क्षेत्र में होने के नियम के अनुसार होगा। अन्य विकल्प, जैसे चुंबकीय क्षेत्र या जटिल जीवन के रूपों का समर्थन, केवल तरल पानी की उपस्थिति से निश्चित नहीं होता है। एक मोटी वायुमंडल तरल पानी के अस्तित्व के लिए आवश्यक नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या नवीन ग्रहाला त्याच्या तारापासून अशा अंतरावर शोधले गेले जेथे पाणी द्रवरूपात असू शकते, तर आम्ही ग्रहाबद्दल काय निष्कर्ष काढू शकतो?",
+          "choices": [
+            "त्याला चुंबकीय क्षेत्र असेल",
+            "त्याला जटिल जीवन रूपे समर्थित करेल",
+            "त्याला जास्तीत जास्त वातावरण असेल",
+            "तो आश्रयाच्या क्षेत्रात असेल"
+          ],
+          "solution": "आश्रयाच्या क्षेत्राची व्याख्या तारेच्या आजूबाजूच्या क्षेत्रात केली जाते जेथे द्रव पाणी असण्याची परिस्थिती असते, जे आमच्या ज्ञानानुसार जीवनासाठी आवश्यक आहे. अशा क्षेत्रात असलेला ग्रह निश्चितपणे आश्रयाच्या क्षेत्रात असतो. इतर पर्याय, जसे की चुंबकीय क्षेत्र किंवा जटिल जीवन रूपे, द्रव पाणी असल्यामुळे खात्री नसते. जास्तीत जास्त वातावरण द्रव पाणी असण्यासाठी आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the presence of a magnetic field without evidence",
+        "Predicts complex life without supporting evidence",
+        "Focuses on atmosphere rather than distance from the star",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the habitable zone is defined by the presence of liquid water, and the correct answer is directly supported by the passage. The other options involve assumptions not stated in the text.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the Earth’s magnetic field important for sustaining life?",
+      "choices": [
+        "It helps in the formation of the ozone layer",
+        "It protects the planet from harmful particles",
+        "It helps in the development of the atmosphere",
+        "It regulates the amount of sunlight reaching the surface"
+      ],
+      "answerIndex": 1,
+      "solution": "The Earth’s magnetic field is important because it deflects harmful particles from the sun and space, preventing them from reaching the surface and causing damage. The other options are incorrect because the magnetic field does not directly form the ozone layer, develop the atmosphere, or regulate sunlight.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पृथ्वी के चुंबकीय क्षेत्र का जीवन के अस्तित्व के लिए क्यों महत्व है?",
+          "choices": [
+            "यह ओज़ोन परत के निर्माण में सहायता करता है",
+            "यह ग्रह को हानिकारक कणों से बचाता है",
+            "यह वातावरण के विकास में सहायता करता है",
+            "यह सतह तक पहुंचने वाले सूर्य के प्रकाश की मात्रा को नियंत्रित करता है"
+          ],
+          "solution": "पृथ्वी के चुंबकीय क्षेत्र का महत्व इसलिए है कि यह सूर्य और अंतरिक्ष से आने वाले हानिकारक कणों को विक्षेपित करता है, जिससे वे सतह तक नहीं पहुंच पाते और नुकसान नहीं पहुंचा सकते। अन्य विकल्प गलत हैं क्योंकि चुंबकीय क्षेत्र ओज़ोन परत के निर्माण, वातावरण के विकास या सूर्य के प्रकाश की मात्रा के नियंत्रण में सीधे भूमिका नहीं निभाता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect, and technical terms like 'ओज़ोन परत' (ozone layer), 'वातावरण' (atmosphere), and 'चुंबकीय क्षेत्र' (magnetic field) are appropriately used as per standard Hindi science terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमीचे चुंबकीय क्षेत्र जीवन टिकवून ठेवण्यासाठी महत्वपूर्ण का आहे?",
+          "choices": [
+            "ते ओझोन परत तयार करते",
+            "ते ग्रहाला हानिकारक कणांपासून बचाव करते",
+            "ते वातावरणाच्या विकासास मदत करते",
+            "ते सतहला पोहोचणाऱ्या सूर्यप्रकाशाच्या प्रमाणाचे नियमन करते"
+          ],
+          "solution": "भूमीचे चुंबकीय क्षेत्र महत्वपूर्ण आहे कारण ते सूर्य आणि अंतरिक्षातून हानिकारक कणांना विक्षेपित करते, जेणेकरून ते सतहला पोहोचू शकत नाहीत आणि नुकसान करू शकत नाहीत. इतर विकल्प चुकीचे आहेत कारण चुंबकीय क्षेत्र ओझोन परत तयार करत नाही, वातावरणाचा विकास करत नाही किंवा सूर्यप्रकाशाच्या प्रमाणाचे नियमन करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of the magnetic field with the ozone layer",
+        null,
+        "Focuses on atmospheric development instead of protection",
+        "Misunderstands the function of the magnetic field in relation to sunlight"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the Earth's magnetic field protects the planet from harmful solar and cosmic particles. The other options reflect common misconceptions about the magnetic field's role.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.3 What Makes the Earth Suitable for Life to",
+            "Exist ?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it possible for a single cell to develop into a complex organism like a cow?",
+      "choices": [
+        "Because the cell has all the genetic material needed for development",
+        "Because the cell can divide into many identical cells",
+        "Because the cell receives instructions from the environment",
+        "Because the cell is made of only one type of tissue"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Because the cell has all the genetic material needed for development' because every cell contains the complete set of instructions required for the organism's growth and function. The other options are incorrect because cells do not develop into complex organisms solely through division, nor do they rely on environmental instructions or being made of a single tissue type.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक एकल कोशिका के एक जटिल जीव जैसे गाय में विकसित होने की संभावना क्यों होती है?",
+          "choices": [
+            "क्योंकि कोशिका विकास के लिए आवश्यक सभी आनुवंशिक सामग्री के साथ होती है",
+            "क्योंकि कोशिका कई समान कोशिकाओं में विभाजित हो सकती है",
+            "क्योंकि कोशिका पर्यावरण से निर्देश प्राप्त करती है",
+            "क्योंकि कोशिका केवल एक प्रकार के ऊतक से बनी होती है"
+          ],
+          "solution": "सही उत्तर 'क्योंकि कोशिका विकास के लिए आवश्यक सभी आनुवंशिक सामग्री के साथ होती है' है क्योंकि प्रत्येक कोशिका जीव के विकास और कार्य के लिए आवश्यक पूर्ण सेट निर्देशों के साथ होती है। अन्य विकल्प गलत हैं क्योंकि कोशिकाएं केवल विभाजन के माध्यम से जटिल जीवों में विकसित नहीं होती हैं, न ही वे पर्यावरणीय निर्देशों पर निर्भर करती हैं या एक ही प्रकार के ऊतक से बनी होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका सेलमुळे जटिल जीव जसे की गाई बनणे कसे शक्य आहे?",
+          "choices": [
+            "कारण त्या सेलमध्ये विकासासाठी आवश्यक सर्व आनुवंशिक द्रव्य असते",
+            "कारण सेल अनेक एकसारख्या सेलमध्ये विभाजित होऊ शकतो",
+            "कारण सेलला वातावरणाकडून सूचना मिळतात",
+            "कारण सेल फक्त एक प्रकारच्या ऊतीने बनलेला असतो"
+          ],
+          "solution": "हे योग्य उत्तर आहे 'कारण त्या सेलमध्ये विकासासाठी आवश्यक सर्व आनुवंशिक द्रव्य असते' कारण प्रत्येक सेलमध्ये जीवाच्या विकास आणि कार्यासाठी आवश्यक पूर्ण विधाने असतात. इतर विकल्प अयोग्य आहेत कारण सेल फक्त विभाजनाद्वारे जटिल जीव बनत नाहीत, आणि ते वातावरणाकडून सूचना घेऊन विकसित होत नाहीत किंवा फक्त एक प्रकारच्या ऊतीने बनलेले असत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes only cell division is needed for development",
+        "Ignores the role of genetic material and focuses on environmental factors",
+        "Misunderstands the function of a single cell in development"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as a single cell contains all the genetic material necessary for development. The other options reflect common misconceptions about cell division, environmental influence, and cellular composition.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.5 What Keeps Life from Disappearing?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.5 What Keeps Life from Disappearing?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu113.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 13: — Our Home: Earth, a Unique Life Sustaining Planet",
+            "13.5 What Keeps Life from Disappearing?",
+            "Ever heard of ..."
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:21:08.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

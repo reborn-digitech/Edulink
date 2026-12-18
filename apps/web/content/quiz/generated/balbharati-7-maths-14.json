@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T23:31:39.897Z",
+  "generatedAt": "2026-11-07T10:27:33.433Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -882,6 +882,101 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T12:27:07.542Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If (a + b)^2 = 169 and ab = 36, what is the value of (a - b)^2?",
+      "choices": [
+        "25",
+        "36",
+        "49",
+        "64"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 25. Using the identity (a + b)^2 = a^2 + 2ab + b^2 and (a - b)^2 = a^2 - 2ab + b^2, we know that (a + b)^2 - (a - b)^2 = 4ab. Substituting the given values: 169 - (a - b)^2 = 4(36). Solving, we get (a - b)^2 = 169 - 144 = 25. The other options are incorrect because they do not apply the identity correctly. The second option is the value of ab, not (a - b)^2. The third and fourth options are incorrect due to miscalculations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (a + b)^2 = 169 और ab = 36 है, तो (a - b)^2 का मान क्या है?",
+          "choices": [
+            "25",
+            "36",
+            "49",
+            "64"
+          ],
+          "solution": "सही उत्तर 25 है। पहचान (a + b)^2 = a^2 + 2ab + b^2 और (a - b)^2 = a^2 - 2ab + b^2 का उपयोग करके, हम जानते हैं कि (a + b)^2 - (a - b)^2 = 4ab। दिए गए मानों के स्थानापन्न करने पर: 169 - (a - b)^2 = 4(36)। हल करने पर, हमें (a - b)^2 = 169 - 144 = 25 मिलता है। अन्य विकल्प गलत हैं क्योंकि वे पहचान का सही उपयोग नहीं करते हैं। दूसरा विकल्प ab का मान है, न कि (a - b)^2 का। तीसरा और चौथा विकल्प गणना त्रुटि के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (a + b)^2 = 169 आणि ab = 36 असेल, तर (a - b)^2 ची किंमत काय असेल?",
+          "choices": [
+            "25",
+            "36",
+            "49",
+            "64"
+          ],
+          "solution": "बरोबर उत्तर 25 आहे. ओळख (a + b)^2 = a^2 + 2ab + b^2 आणि (a - b)^2 = a^2 - 2ab + b^2 वापरून, आम्ही जाणतो की (a + b)^2 - (a - b)^2 = 4ab. दिलेल्या किंमती ठेवून: 169 - (a - b)^2 = 4(36). सोडवल्यास, आम्ही (a - b)^2 = 169 - 144 = 25 मिळतो. इतर विकल्प चुकीचे आहेत कारण ते ओळख चुकीच्या पद्धतीने वापरतात. दुसरा विकल्प ab ची किंमत आहे, (a - b)^2 ची नाही. तिसरा आणि चौथा विकल्प गणनाच्या चूकमुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the value of ab instead of calculating (a - b)^2",
+        "Fails to subtract 4ab from (a + b)^2",
+        "Incorrectly calculates the value of 4ab"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the identities provided. The correct answer is 25, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 66,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Algebraic Formulae - Expansion of Squares"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 67,
+          "pageStart": 102,
+          "pageEnd": 104,
+          "headingPath": [
+            "14. Algebraic Formulae - Expansion of Squares"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 68,
+          "pageStart": 104,
+          "pageEnd": 104,
+          "headingPath": [
+            "14. Algebraic Formulae - Expansion of Squares"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:27:33.433Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

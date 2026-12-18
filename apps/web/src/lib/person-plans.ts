@@ -47,9 +47,12 @@ export { PERSON_PLANS, PLAN_FEATURES, type PlanCode };
  * THE TABLE — which features need a plan, by the role on the session. Everything not in it needs no plan: an
  * office's or a head's doors, a school posting a vacancy, a guardian (who reads a child's practice only while the
  * CHILD is entitled: platform-features.ts `assertChildMayUse`), the family booking a seat (sold per seat, never in
- * a plan), a college's staff roles, the operator and the content team.
+ * a plan; a seat in an EXPERT's time is booked only while the child holds the STUDENT plan, 16 Dec 2026, which
+ * gig-sessions.ts asks of the child for a guardian as for the pupil), a college's staff roles, the operator and the
+ * content team.
  *
- *   STUDENT  → QUESTION_BANK, ASSISTANT, COMPETITIONS                       (the STUDENT plan)
+ *   STUDENT  → QUESTION_BANK, ASSISTANT, COMPETITIONS, EXPERT_SESSIONS      (the STUDENT plan; an expert's sign-up
+ *              since 16 Dec 2026: a seat in an expert's time, gig-sessions.ts bookSeat, and the ask for a mentor)
  *   TEACHER  → QUESTION_BANK (setting work, worksheets), QUESTION_GIG, TEACHER_SESSIONS (offering), JOB_BOARD
  *              (reading), ASSISTANT                                         (the TEACHER plan; the bank since 0008)
  *   EXPERT   → EXPERT_SESSIONS (offering)                                   (the EXPERT plan)

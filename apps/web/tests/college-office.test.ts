@@ -46,6 +46,7 @@ import { GET as receiptGet } from "@/app/api/v1/fees/receipts/[receiptId]/route"
 import { GET as familyCertRequestsGet, POST as familyCertRequestsPost } from "@/app/api/v1/family/certificate-requests/route";
 // A grant is one guardian's since TA-555 (14 November 2026): "the student grants X" is to each family guardian linked to them.
 import { grantToGuardians } from "./consent-grants";
+import { DEMAND_ORDER } from "@/lib/fees";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -170,8 +171,8 @@ describe("fee structures by category, and the ledger", () => {
     expect(first.assigned).toBe(2);
     const again = await body<{ assigned: number; unchanged: number }>(await raisePost(json("/api/v1/accounts/demands/raise", {})));
     expect(again).toMatchObject({ assigned: 0, unchanged: 2 });
-    const s1 = await db.feeDemand.findMany({ where: { studentMembershipId: ids.s1 }, orderBy: { dueDate: "asc" }, select: { netPaise: true } });
-    const s2 = await db.feeDemand.findMany({ where: { studentMembershipId: ids.s2 }, orderBy: { dueDate: "asc" }, select: { netPaise: true } });
+    const s1 = await db.feeDemand.findMany({ where: { studentMembershipId: ids.s1 }, orderBy: DEMAND_ORDER, select: { netPaise: true } });
+    const s2 = await db.feeDemand.findMany({ where: { studentMembershipId: ids.s2 }, orderBy: DEMAND_ORDER, select: { netPaise: true } });
     expect(s1.map((d) => d.netPaise)).toEqual([825_000, 625_000]);
     expect(s2.map((d) => d.netPaise)).toEqual([1_450_000, 1_250_000]);
   });
@@ -180,12 +181,12 @@ describe("fee structures by category, and the ledger", () => {
     await as(ids.accounts, ids.college, "ACCOUNTS");
     const res = await body<{ id: string; approvalStatus: string }>(await concessionPost(json("/api/v1/accounts/concessions", { studentMembershipId: ids.s2, headId: ids.tui, kind: "PERCENT", value: 5000, reason: "ZZ merit", authority: "ZZ Governing body" })));
     expect(res.approvalStatus).toBe("PENDING");
-    expect((await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: ids.s2 }, orderBy: { dueDate: "asc" } })).netPaise).toBe(1_450_000);
+    expect((await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: ids.s2 }, orderBy: DEMAND_ORDER })).netPaise).toBe(1_450_000);
     // The accounts desk cannot decide it; the principal can.
     expect((await decidePost(json("/x", { approve: true }), params("concessionId", res.id))).status).toBe(403);
     await as(ids.principal, ids.college, "PRINCIPAL");
     expect((await body(await decidePost(json("/x", { approve: true }), params("concessionId", res.id)))).approvalStatus).toBe("APPROVED");
-    expect((await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: ids.s2 }, orderBy: { dueDate: "asc" } })).netPaise).toBe(1_450_000 - 625_000);
+    expect((await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: ids.s2 }, orderBy: DEMAND_ORDER })).netPaise).toBe(1_450_000 - 625_000);
   });
 
   it("never lets the person who granted a held concession approve it too (four eyes, A3-S-4)", async () => {
@@ -206,7 +207,7 @@ describe("fee structures by category, and the ledger", () => {
       expect((await body(res)).error).toContain("Accounts");
     }
     expect(await db.feeConcession.count({ where: { schoolId: ids.college } })).toBe(before);
-    expect((await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: ids.s2 }, orderBy: { dueDate: "asc" } })).netPaise).toBe(1_450_000 - 625_000);
+    expect((await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: ids.s2 }, orderBy: DEMAND_ORDER })).netPaise).toBe(1_450_000 - 625_000);
   });
 
   it("shows the family what it owes net of the state's share, and a lapse puts it back with a notification", async () => {
@@ -399,7 +400,7 @@ describe("admissions", () => {
     const m = await db.membership.findUniqueOrThrow({ where: { id: done.studentMembershipId }, select: { role: true, status: true, pupilRecord: { select: { prn: true, apaarId: true, admissionCategory: true, yearOfEntry: true } }, programmeEnrolments: { select: { programmeId: true, category: true, quota: true, roundId: true } }, academicSeat: { select: { schemeId: true, yearOfStudy: true } } } });
     expect(m).toMatchObject({ role: "STUDENT", status: "ACTIVE", pupilRecord: { prn: "ZZPRN0002", apaarId: "210987654321", admissionCategory: "OBC", yearOfEntry: 2026 }, programmeEnrolments: [{ programmeId: ids.programme, category: "OBC", quota: "CAP", roundId }], academicSeat: { schemeId: ids.scheme, yearOfStudy: 1 } });
     // The admission fee is on the ledger against the first term.
-    const firstTerm = await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: done.studentMembershipId }, orderBy: { dueDate: "asc" } });
+    const firstTerm = await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: done.studentMembershipId }, orderBy: DEMAND_ORDER });
     expect(firstTerm).toMatchObject({ paidPaise: 825_000, status: "PAID" });
     // The vacancy report counts the seat.
     const vac = await body<{ rows: { category: string; admitted: number; vacant: number }[] }>(await vacancyGet(get("/x"), params("roundId", roundId)));

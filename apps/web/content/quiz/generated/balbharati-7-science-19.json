@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T04:55:27.058Z",
+  "generatedAt": "2026-11-07T16:07:41.576Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1310,6 +1310,354 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T19:41:14.257Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What does the arrangement of iron filings around a bar magnet show about the magnetic field?",
+      "choices": [
+        "The magnetic field is strongest at the center of the magnet",
+        "The magnetic field is uniform throughout the space",
+        "The magnetic field is strongest near the poles",
+        "The magnetic field is strongest in the middle of the magnet"
+      ],
+      "answerIndex": 2,
+      "solution": "The iron filings align along the magnetic field lines, which are dense near the poles, showing that the magnetic field is strongest there. The density of the field lines represents the strength of the magnetic field. The other options incorrectly describe the distribution of the field strength.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बार चुंबक के चारों ओर लोहे के चूर्ण की व्यवस्था चुंबकीय क्षेत्र के बारे में क्या दर्शाती है?",
+          "choices": [
+            "चुंबकीय क्षेत्र चुंबक के केंद्र पर सबसे शक्तिशाली होता है",
+            "चुंबकीय क्षेत्र अंतरिक्ष के सभी हिस्सों में समान होता है",
+            "चुंबकीय क्षेत्र ध्रुवों के पास सबसे शक्तिशाली होता है",
+            "चुंबकीय क्षेत्र चुंबक के मध्य में सबसे शक्तिशाली होता है"
+          ],
+          "solution": "लोहे के चूर्ण चुंबकीय क्षेत्र रेखाओं के साथ संरेखित होते हैं, जो ध्रुवों के पास घने होते हैं, जो दर्शाता है कि चुंबकीय क्षेत्र वहां सबसे शक्तिशाली होता है। क्षेत्र रेखाओं का घनत्व चुंबकीय क्षेत्र की शक्ति का प्रतिनिधित्व करता है। अन्य विकल्प चुंबकीय क्षेत्र के वितरण का गलत वर्णन करते हैं।",
+          "imageAlt": "एक बार चुंबक जिसके उत्तर और दक्षिण ध्रुव अंकित हैं",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बार चुंबक च्या भोवती लोहाच्या चूर्णाच्या व्यवस्थेमुळे चुंबकीय क्षेत्राबद्दल काय समजले जाते?",
+          "choices": [
+            "चुंबकीय क्षेत्र चुंबकाच्या केंद्रावर सर्वात जास्त असते",
+            "चुंबकीय क्षेत्र अंतरावर समान असते",
+            "चुंबकीय क्षेत्र ध्रुवांजवळ सर्वात जास्त असते",
+            "चुंबकीय क्षेत्र चुंबकाच्या मध्यात सर्वात जास्त असते"
+          ],
+          "solution": "लोहाच्या चूर्णाचे चुंबकीय क्षेत्र रेषांच्या आसपास असलेल्या घनतेमुळे ते एका रेषेवर असतात, जे दर्शवते की चुंबकीय क्षेत्र त्यांच्या ध्रुवांजवळ सर्वात जास्त असते. क्षेत्र रेषांची घनता चुंबकीय क्षेत्राच्या शक्तीचे प्रतिनिधित्व करते. इतर विकल्प चुंबकीय क्षेत्राच्या वितरणाचे चुकीचे वर्णन करतात.",
+          "imageAlt": "एक बार चुंबक ज्याच्या उत्तर आणि दक्षिण ध्रुवांवर नावे आहेत",
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A bar magnet with north and south poles labeled",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "north",
+                "south"
+              ],
+              "text": {}
+            }
+          ],
+          "arrows": [],
+          "texts": []
+        },
+        "labels": {
+          "north": {
+            "en": "North pole",
+            "hi": "उत्तर ध्रुव",
+            "mr": "उत्तर ध्रुव"
+          },
+          "south": {
+            "en": "South pole",
+            "hi": "दक्षिण ध्रुव",
+            "mr": "दक्षिण ध्रुव"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Assumes the field is strongest at the center",
+        "Incorrectly believes the field is uniform",
+        null,
+        "Misunderstands the field strength distribution"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer (2) aligns with the physical behavior of magnetic fields, and the distractors represent common misconceptions about field strength distribution.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 138,
+          "pageStart": 136,
+          "pageEnd": 137,
+          "headingPath": [
+            "19. Properties of a Magnetic Field"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 139,
+          "pageStart": 137,
+          "pageEnd": 138,
+          "headingPath": [
+            "19. Properties of a Magnetic Field"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 140,
+          "pageStart": 138,
+          "pageEnd": 139,
+          "headingPath": [
+            "19. Properties of a Magnetic Field"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T16:07:41.576Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student sprinkles iron filings around a bar magnet and observes that the pattern is denser near the poles. What can be concluded about the magnetic field strength?",
+      "choices": [
+        "The magnetic field is weakest near the poles",
+        "The magnetic field is strongest near the poles",
+        "The magnetic field is uniform across the magnet",
+        "The magnetic field is strongest in the middle of the magnet"
+      ],
+      "answerIndex": 1,
+      "solution": "The denser arrangement of iron filings near the poles indicates a stronger magnetic field in that region because magnetic field strength is proportional to the density of the field lines. The other options are incorrect because a uniform field would show even spacing, and the field is not strongest in the middle of the magnet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक बार चुंबक के चारों ओर लोहे के चूर्ण छिड़कता है और अवलोकन करता है कि पैटर्न ध्रुवों के पास अधिक घना होता है। चुंबकीय क्षेत्र की तीव्रता के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "चुंबकीय क्षेत्र ध्रुवों के पास सबसे कम मजबूत होता है",
+            "चुंबकीय क्षेत्र ध्रुवों के पास सबसे मजबूत होता है",
+            "चुंबक पर चुंबकीय क्षेत्र समान होता है",
+            "चुंबकीय क्षेत्र चुंबक के मध्य में सबसे मजबूत होता है"
+          ],
+          "solution": "ध्रुवों के पास लोहे के चूर्ण के घने व्यवस्था चुंबकीय क्षेत्र की तीव्रता के अधिक होने के संकेत देता है क्योंकि चुंबकीय क्षेत्र की तीव्रता क्षेत्र रेखाओं के घनत्व के समानुपाती होती है। अन्य विकल्प गलत हैं क्योंकि समान क्षेत्र में समान दूरी पर रेखाएं होती हैं, और चुंबक के मध्य में क्षेत्र सबसे मजबूत नहीं होता है।",
+          "imageAlt": "एक बार चुंबक जिसके उत्तर और दक्षिण ध्रुव चिह्नित हैं",
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the correct answer and distractors. Technical terms like 'चुंबकीय क्षेत्र' (magnetic field) and 'घनत्व' (density) are appropriately used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने बार मॅग्नेटच्या आजूबाजूस लोहाचे चूर्ण छिडकवले आणि त्याच्या अवलोकनात ध्रुवांजवे आकृती जास्त घन असल्याचे दिसते. चुंबकीय क्षेत्राच्या तीव्रतेबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "चुंबकीय क्षेत्र ध्रुवांजवे सर्वात कमी असते",
+            "चुंबकीय क्षेत्र ध्रुवांजवे सर्वात जास्त असते",
+            "चुंबकीय क्षेत्र मॅग्नेटवर समान असते",
+            "चुंबकीय क्षेत्र मॅग्नेटच्या मध्यात सर्वात जास्त असते"
+          ],
+          "solution": "ध्रुवांजवे लोहाचे चूर्ण जास्त घन असल्यामुळे त्या भागात चुंबकीय क्षेत्र जास्त असल्याचे दिसते कारण चुंबकीय क्षेत्राची तीव्रता तरंगरेषांच्या घनतेशी अनुलोम असते. इतर विकल्प चुकीचे आहेत कारण समान क्षेत्रात तरंगरेषा समान अंतरावर असतात आणि मॅग्नेटच्या मध्यात चुंबकीय क्षेत्र सर्वात जास्त नसते.",
+          "imageAlt": "एका बार मॅग्नेट आहे ज्याच्या उत्तर आणि दक्षिण ध्रुवांची नोंद केली आहे",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for magnetic fields.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A bar magnet with north and south poles labeled",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "north",
+                "south"
+              ],
+              "text": {}
+            }
+          ],
+          "arrows": [],
+          "texts": []
+        },
+        "labels": {
+          "north": {
+            "en": "North pole",
+            "hi": "उत्तर ध्रुव",
+            "mr": "उत्तर ध्रुव"
+          },
+          "south": {
+            "en": "South pole",
+            "hi": "दक्षिण ध्रुव",
+            "mr": "दक्षिण ध्रुव"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Misinterprets the density of filings as indicating weaker field strength",
+        null,
+        "Incorrectly assumes uniform field strength",
+        "Believes the field is strongest in the middle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly interprets the density of iron filings as an indicator of magnetic field strength. The denser pattern near the poles indicates a stronger field, supporting option 1.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 138,
+          "pageStart": 136,
+          "pageEnd": 137,
+          "headingPath": [
+            "19. Properties of a Magnetic Field"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 139,
+          "pageStart": 137,
+          "pageEnd": 138,
+          "headingPath": [
+            "19. Properties of a Magnetic Field"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 140,
+          "pageStart": 138,
+          "pageEnd": 139,
+          "headingPath": [
+            "19. Properties of a Magnetic Field"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T16:07:41.576Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes that the magnetic field lines are more concentrated near the poles of a bar magnet. What does this indicate about the magnetic field strength?",
+      "choices": [
+        "The magnetic field strength is weaker near the poles.",
+        "The magnetic field strength is stronger near the poles.",
+        "The magnetic field strength is the same everywhere.",
+        "The magnetic field strength is strongest at the center of the magnet."
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'The magnetic field strength is stronger near the poles.' Magnetic field lines are denser where the field is stronger, so their concentration near the poles indicates greater strength. The first option is incorrect because denser lines mean a stronger field, not weaker. The third and fourth options are incorrect because the field strength is not uniform and is not strongest at the center.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र देखता है कि एक बार चुंबक के ध्रुवों के पास चुंबकीय क्षेत्र रेखाएं अधिक सघन होती हैं। इसका अर्थ चुंबकीय क्षेत्र की तीव्रता के बारे में क्या होता है?",
+          "choices": [
+            "चुंबकीय क्षेत्र की तीव्रता ध्रुवों के पास कम होती है।",
+            "चुंबकीय क्षेत्र की तीव्रता ध्रुवों के पास अधिक होती है।",
+            "चुंबकीय क्षेत्र की तीव्रता सभी जगह समान होती है।",
+            "चुंबकीय क्षेत्र की तीव्रता चुंबक के केंद्र पर सबसे अधिक होती है।"
+          ],
+          "solution": "सही उत्तर 'चुंबकीय क्षेत्र की तीव्रता ध्रुवों के पास अधिक होती है।' चुंबकीय क्षेत्र रेखाएं जहां अधिक सघन होती हैं वहां क्षेत्र मजबूत होता है, इसलिए ध्रुवों के पास रेखाओं के सघन होने का अर्थ है कि तीव्रता अधिक है। पहला विकल्प गलत है क्योंकि सघन रेखाएं एक मजबूत क्षेत्र के लिए होती हैं, न कि कम। तीसरा और चौथा विकल्प गलत हैं क्योंकि क्षेत्र की तीव्रता समान नहीं होती और केंद्र पर सबसे अधिक नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने बार मॅग्नेटच्या ध्रुवांजवळ चुंबकीय क्षेत्र रेषा अधिक संकेंद्रित असल्याचे निरीक्षण केले. चुंबकीय क्षेत्राच्या तीव्रतेबद्दल हे काय सूचित करते?",
+          "choices": [
+            "चुंबकीय क्षेत्राची तीव्रता ध्रुवांजवळ कमी असते.",
+            "चुंबकीय क्षेत्राची तीव्रता ध्रुवांजवळ जास्त असते.",
+            "चुंबकीय क्षेत्राची तीव्रता सर्वत्र समान असते.",
+            "चुंबकीय क्षेत्राची तीव्रता चुंबकाच्या केंद्रावर सर्वात जास्त असते."
+          ],
+          "solution": "योग्य उत्तर 'चुंबकीय क्षेत्राची तीव्रता ध्रुवांजवळ जास्त असते.' चुंबकीय क्षेत्र रेषा जिथे जास्त घन असतात तिथे क्षेत्र जास्त तीव्र असतो, त्यामुळे ध्रुवांजवळ रेषांचा एकत्रितपणा जास्त तीव्रतेचा संकेत देतो. पहिला विकल्प चुकीचा आहे कारण घन रेषा जास्त क्षेत्र दर्शवतात, नक्कीच कमी. तिसरा आणि चौथा विकल्प चुकीचे आहेत कारण क्षेत्राची तीव्रता समान नसते आणि केंद्रावर सर्वात जास्त नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for magnetic fields.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the relationship between field line concentration and strength",
+        null,
+        "Assumes uniform field strength everywhere",
+        "Misunderstands the distribution of magnetic field strength"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the concentration of magnetic field lines indicates stronger field strength, and the reasoning aligns with the correct answer. The distractors reflect common misconceptions about magnetic field distribution.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 141,
+          "pageStart": 139,
+          "pageEnd": 139,
+          "headingPath": [
+            "19. Properties of a Magnetic Field"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 142,
+          "pageStart": 139,
+          "pageEnd": 140,
+          "headingPath": [
+            "19. Properties of a Magnetic Field"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 143,
+          "pageStart": 140,
+          "pageEnd": 140,
+          "headingPath": [
+            "19. Properties of a Magnetic Field",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T16:07:41.576Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T06:41:04.692Z",
+  "generatedAt": "2026-11-07T18:12:09.601Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4169,6 +4169,310 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T06:06:19.263Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A person wearing a shirt with the word 'AMBULANCE' written on it is driving a vehicle. When viewed from the rear-view mirror of the car ahead, the word appears reversed. What is the reason for this?",
+      "choices": [
+        "The mirror inverts the image",
+        "The mirror reflects the light in reverse",
+        "The mirror causes lateral inversion",
+        "The mirror creates a virtual image"
+      ],
+      "answerIndex": 2,
+      "solution": "The mirror causes lateral inversion, which results in the left and right sides of the image being swapped. This is why the word 'AMBULANCE' appears reversed in the rear-view mirror. The incorrect options arise from confusion between different types of image transformations and misunderstanding the concept of lateral inversion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यक्ति जो 'एम्बुलेंस' लिखे शर्ट पहने हुए एक वाहन चला रहा है। अगले कार के रियर-व्यू मिरर में देखे जाने पर शब्द उल्टा दिखाई देता है। इसका क्या कारण है?",
+          "choices": [
+            "मिरर छवि को उल्टा कर देता है",
+            "मिरर प्रकाश को उल्टा परावर्तित कर देता है",
+            "मिरर बाजू विपरीतता का कारण बनता है",
+            "मिरर आभासी छवि बनाता है"
+          ],
+          "solution": "मिरर बाजू विपरीतता के कारण छवि के बाएं और दाएं पक्ष बदल जाते हैं। इसी कारण रियर-व्यू मिरर में 'एम्बुलेंस' शब्द उल्टा दिखाई देता है। गलत विकल्प छवि रूपांतरण के विभिन्न प्रकारों और बाजू विपरीतता की अवधारणा के बारे में गलत धारणाओं के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शिरस्ता लिहिलेल्या 'एम्ब्युलन्स' शब्दासह एखाद्या व्यक्तीने वाहन चालवले आहे. आगल्या गाडीच्या बॅक-व्ह्यू मिररमधून पाहिले असता, शब्द उलटा दिसतो. ह्याचे कारण काय आहे?",
+          "choices": [
+            "मिरर चित्र उलटे पाहते",
+            "मिरर प्रकाश उलटा परावर्तित करते",
+            "मिरर बाजू उलटे पाहते",
+            "मिरर आभासी चित्र तयार करते"
+          ],
+          "solution": "मिरर बाजू उलटे पाहते, ज्यामुळे चित्राच्या बाजू बदलतात. ह्यामुळे शब्द 'एम्ब्युलन्स' बॅक-व्ह्यू मिररमध्ये उलटा दिसतो. चुकीचे विकल्प विविध चित्र रूपांतरांमध्ये गोंधळ आणि बाजू उलटे पाहण्याच्या अवधारणेच्या असमजुतीमुळे येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'बाजू उलटे पाहते' for 'lateral inversion'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses inversion with lateral inversion",
+        "Fails to understand the concept of image reversal in mirrors",
+        null,
+        "Misunderstands the effect of a mirror on the orientation of text"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2: The mirror causes lateral inversion. The solution is sound and aligns with the correct explanation of why text appears reversed in a mirror. The author's reasoning for the wrong options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.6 Images Formed in a Plane Mirror"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.7 Pinhole Camera"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.8 Making Some Useful Items"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T18:12:09.601Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the Moon not considered a source of light?",
+      "choices": [
+        "It absorbs light",
+        "It reflects light",
+        "It emits light",
+        "It is dark"
+      ],
+      "answerIndex": 1,
+      "solution": "The Moon is not a source of light because it reflects the light of the Sun, rather than emitting its own. It does not absorb or emit light on its own, and it is not dark; it just reflects sunlight.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चंद्रमा प्रकाश के स्रोत के रूप में क्यों माना नहीं जाता है?",
+          "choices": [
+            "यह प्रकाश अवशोषित कर लेता है",
+            "यह प्रकाश परावर्तित कर देता है",
+            "यह प्रकाश उत्सर्जित करता है",
+            "यह अंधेरा है"
+          ],
+          "solution": "चंद्रमा प्रकाश के स्रोत नहीं माना जाता क्योंकि यह सूर्य के प्रकाश को परावर्तित करता है, अपने स्वयं के प्रकाश को उत्सर्जित नहीं करता। यह अपने आप प्रकाश का अवशोषण या उत्सर्जन नहीं करता है और यह अंधेरा नहीं है, बल्कि बस सूर्य के प्रकाश को परावर्तित करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चंद्र ज्योतीचा स्रोत मानला जात नाही का?",
+          "choices": [
+            "तो प्रकाश शोषतो",
+            "तो प्रकाश परावर्तित करतो",
+            "तो प्रकाश उत्सर्जित करतो",
+            "तो गडद आहे"
+          ],
+          "solution": "चंद्र ज्योतीचा स्रोत मानला जात नाही कारण तो सूर्याचा प्रकाश परावर्तित करतो, त्याचा स्वतःचा प्रकाश उत्सर्जित करत नाही. त्याने स्वतः प्रकाश शोषला किंवा उत्सर्जित केला नाही, आणि तो गडद नाही; तो सूर्याचा प्रकाश परावर्तित करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses reflection with absorption",
+        null,
+        "Confuses the Moon with a luminous object",
+        "Confuses the Moon with a dark object, but it actually reflects light, so this is not the correct reason."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the Moon reflects sunlight and does not emit its own light. The reasoning in the author's solution is sound and aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.1 Sources of Light"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.2 Does Light Travel in a Straight Line?"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.3 Light through Transparent,",
+            "Translucent, and Opaque Materials"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T18:12:09.601Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student places a small object in front of a plane mirror. The student then places a screen behind the mirror. What will the student observe on the screen?",
+      "choices": [
+        "The image of the object",
+        "A bright spot of light",
+        "A dark spot",
+        "No image"
+      ],
+      "answerIndex": 3,
+      "solution": "The image formed by a plane mirror is virtual and cannot be obtained on a screen. Therefore, the student will not see any image on the screen. The incorrect options arise from misunderstanding the nature of virtual images and the limitations of plane mirrors in projecting images onto a screen.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक समतल दर्पण के सामने एक छोटी वस्तु रखता है। फिर छात्र दर्पण के पीछे एक स्क्रीन रखता है। स्क्रीन पर छात्र क्या देखेगा?",
+          "choices": [
+            "वस्तु की प्रतिबिंब",
+            "प्रकाश का चमकदार धब्बा",
+            "अंधेरा धब्बा",
+            "कोई प्रतिबिंब नहीं"
+          ],
+          "solution": "समतल दर्पण द्वारा बना प्रतिबिंब आभासी होता है और एक स्क्रीन पर प्राप्त नहीं किया जा सकता। इसलिए, छात्र स्क्रीन पर कोई प्रतिबिंब नहीं देखेगा। गलत विकल्प आभासी प्रतिबिंब की प्रकृति और समतल दर्पण के प्रतिबिंब के प्रदर्शन में सीमाओं के बारे में गलत समझ के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for physics concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक विद्यार्थी एका समतल दर्पणाच्या आधी लहान वस्तू ठेवतो. नंतर विद्यार्थी दर्पणाच्या मागे एका स्क्रीन ठेवतो. स्क्रीनवर विद्यार्थी काय नोंदवेल?",
+          "choices": [
+            "वस्तूचे छायाचित्र",
+            "प्रकाशाचा जास्तीत जास्त बिंदू",
+            "गडद बिंदू",
+            "कोणतेही छायाचित्र नाही"
+          ],
+          "solution": "समतल दर्पणाद्वारे तयार होणारे छायाचित्र आभासी असते आणि स्क्रीनवर घेता येत नाही. त्यामुळे, विद्यार्थी स्क्रीनवर कोणतेही छायाचित्र पाहणार नाही. चुकीच्या विकल्पांमध्ये आभासी छायाचित्राच्या प्रकृतीबद्दल चूक धारणा आणि समतल दर्पणाच्या स्क्रीनवर छायाचित्र प्रक्षेपित करण्याच्या सीमांमधील असमज असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses virtual and real images",
+        "Fails to understand the properties of plane mirrors",
+        "Misunderstands the concept of image projection",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a plane mirror forms a virtual image, which cannot be projected onto a screen. The reasoning aligns with the scientific understanding of image formation in plane mirrors.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.6 Images Formed in a Plane Mirror"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.7 Pinhole Camera"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu111.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11: Light: Shadows and Reflections",
+            "11.8 Making Some Useful Items"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T18:12:09.601Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

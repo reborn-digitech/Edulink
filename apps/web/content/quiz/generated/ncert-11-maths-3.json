@@ -655,6 +655,680 @@
       "generatedAt": "2026-10-23T02:41:02.078Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of sin(π - x)?",
+      "choices": [
+        "sin x",
+        "-sin x",
+        "cos x",
+        "-cos x"
+      ],
+      "answerIndex": 0,
+      "solution": "The value of sin(π - x) is sin x. This follows from the identity that sin(π - x) = sin x. The other options are incorrect because they do not match the identity for this transformation of the sine function.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "sin(π - x) का मान क्या है?",
+          "choices": [
+            "sin x",
+            "-sin x",
+            "cos x",
+            "-cos x"
+          ],
+          "solution": "sin(π - x) का मान sin x होता है। यह विधि से निकलता है कि sin(π - x) = sin x। अन्य विकल्प गलत हैं क्योंकि ये इस साइन फलन के रूपांतरण के लिए विधि के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains mathematical meaning, and uses standard Hindi terminology for trigonometric functions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "sin(π - x) ची किंमत किती आहे?",
+          "choices": [
+            "sin x",
+            "-sin x",
+            "cos x",
+            "-cos x"
+          ],
+          "solution": "sin(π - x) ची किंमत sin x आहे. हे नियमाच्या अनुसार आहे की sin(π - x) = sin x. उरलेल्या विकल्पांमध्ये या विशिष्ट त्रिकोणमितीय फलनाच्या रूपांतरासाठी नियम अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the identity with a negative value",
+        "mistakenly assumes the value is cos x",
+        "does not know the correct identity for this case"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the identity sin(π - x) = sin x. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 12,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 13,
+          "pageStart": 28,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 14,
+          "pageStart": 31,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 15,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:55:21.244Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the measure of an angle that is formed by one complete revolution of a ray about its initial point?",
+      "choices": [
+        "360 degrees",
+        "180 degrees",
+        "90 degrees",
+        "30 degrees"
+      ],
+      "answerIndex": 0,
+      "solution": "A full revolution of a ray about its initial point forms a complete circle, which is measured as 360 degrees. The other options represent smaller angles that do not complete a full circle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक किरण के अपने प्रारंभिक बिंदु के चारों ओर एक पूर्ण घूर्णन द्वारा बने कोण का माप क्या है?",
+          "choices": [
+            "360 डिग्री",
+            "180 डिग्री",
+            "90 डिग्री",
+            "30 डिग्री"
+          ],
+          "solution": "एक किरण के अपने प्रारंभिक बिंदु के चारों ओर एक पूर्ण घूर्णन एक पूर्ण वृत्त बनाता है, जिसका माप 360 डिग्री होता है। अन्य विकल्प पूर्ण वृत्त नहीं बनाने वाले छोटे कोणों का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका किरणाच्या प्रारंभिक बिंदूवर एक पूर्ण फिरत असताना कोनाचे माप किती असते?",
+          "choices": [
+            "360 अंश",
+            "180 अंश",
+            "90 अंश",
+            "30 अंश"
+          ],
+          "solution": "एका किरणाच्या प्रारंभिक बिंदूवर पूर्ण फिरत असताना एक पूर्ण वर्तुळ तयार होते, ज्याचे माप 360 अंश असते. इतर विकल्पांमध्ये एक पूर्ण वर्तुळ न बनता लहान कोनांचे माप असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for angles and circles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the measure of a full circle with a smaller angle",
+        "Confuses the measure of a straight line with a full circle",
+        "Confuses the measure of a right angle with a full circle, and is incorrect as it is much smaller than a full circle, and is incorrect as it is much smaller than a full circle."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 360 degrees. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:55:21.244Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the correct identity for 1 + tan^2 x?",
+      "choices": [
+        "cot^2 x",
+        "sec^2 x",
+        "cosec^2 x",
+        "3: tan^2 x"
+      ],
+      "answerIndex": 1,
+      "solution": "The identity 1 + tan^2 x equals sec^2 x, which is a fundamental trigonometric identity. Cot^2 x is the reciprocal of tan^2 x and does not satisfy the equation. Cosec^2 x is associated with the identity 1 + cot^2 x, not 1 + tan^2 x. Tan^2 x alone does not account for the full expression.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा 1 + tan^2 x के सही सर्वसमिका है?",
+          "choices": [
+            "cot^2 x",
+            "sec^2 x",
+            "cosec^2 x",
+            "tan^2 x"
+          ],
+          "solution": "सर्वसमिका 1 + tan^2 x, sec^2 x के बराबर होती है, जो एक मूलभूत त्रिकोणमितीय सर्वसमिका है। cot^2 x, tan^2 x का व्युत्क्रम होता है और समीकरण को संतुष्ट नहीं करता है। cosec^2 x, 1 + cot^2 x के साथ जुड़ा हुआ है, 1 + tan^2 x के साथ नहीं। tan^2 x अकेला पूर्ण व्यंजक की गणना नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard trigonometric terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी 1 + tan^2 x ची योग्य ओळख कोणती आहे?",
+          "choices": [
+            "cot^2 x",
+            "sec^2 x",
+            "cosec^2 x",
+            "tan^2 x"
+          ],
+          "solution": "1 + tan^2 x ची ओळख sec^2 x आहे, ही एक मूलभूत त्रिकोणमितीय ओळख आहे. cot^2 x ही tan^2 x ची व्युत्क्रम आहे आणि समीकरणाला पूर्ण करत नाही. cosec^2 x ही 1 + cot^2 x शी संबंधित आहे, 1 + tan^2 x शी नाही. tan^2 x एकटेच संपूर्ण व्यंजक नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the identity with cot^2 x",
+        null,
+        "Confuses the identity 1 + tan^2 x = sec^2 x with 1 + cot^2 x = cosec^2 x",
+        "Confuses the identity 1 + tan^2 x = sec^2 x with tan^2 x = sec^2 x"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct identity is 1 + tan^2 x = sec^2 x, which matches the author's key. The distractors reflect common misconceptions about trigonometric identities.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:55:21.244Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If tan x = 3/4, what is the value of tan 2x?",
+      "choices": [
+        "12/7",
+        "7/12",
+        "24/7",
+        "7/24"
+      ],
+      "answerIndex": 2,
+      "solution": "Using the identity tan 2x = 2 tan x / (1 - tan²x), we substitute tan x = 3/4. This gives tan 2x = 2*(3/4) / (1 - (3/4)²) = (3/2) / (1 - 9/16) = (3/2) / (7/16) = (3/2) * (16/7) = 24/7. The option 12/7 is from adding the numerator and denominator, 7/12 is the reciprocal of 12/7, and 7/24 is from an incorrect calculation of the denominator.",
+      "checkExpr": "(2*(3/4))/(1-(3/4)^2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि tan x = 3/4 है, तो tan 2x का मान क्या है?",
+          "choices": [
+            "12/7",
+            "7/12",
+            "24/7",
+            "7/24"
+          ],
+          "solution": "पहचान tan 2x = 2 tan x / (1 - tan²x) का प्रयोग करके, हम tan x = 3/4 का प्रतिस्थापन करते हैं। इससे tan 2x = 2*(3/4) / (1 - (3/4)²) = (3/2) / (1 - 9/16) = (3/2) / (7/16) = (3/2) * (16/7) = 24/7 प्राप्त होता है। विकल्प 12/7 अंश और हर के जोड़ने से प्राप्त होता है, 7/12, 12/7 का व्युत्क्रम है, और 7/24 अंश की गलत गणना से प्राप्त होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the mathematical meaning, options, and solution. Technical terms like 'tan' and 'identity' are appropriately translated. The correct answer remains option 3 (24/7) in the same position. All distractors remain incorrect as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "tan x = 3/4 असल्यास tan 2x ची किंमत काय असेल?",
+          "choices": [
+            "12/7",
+            "7/12",
+            "24/7",
+            "7/24"
+          ],
+          "solution": "tan 2x = 2 tan x / (1 - tan²x) च्या ओळखीचा वापर करून tan x = 3/4 ची बदली करतो. हे tan 2x = 2*(3/4) / (1 - (3/4)²) = (3/2) / (1 - 9/16) = (3/2) / (7/16) = (3/2) * (16/7) = 24/7 देते. 12/7 ही अंश आणि छेद जोडून मिळते, 7/12 हे 12/7 चे व्यस्त आहे आणि 7/24 हे छेदाच्या चुकीच्या गणनेने मिळते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds the numerator and denominator",
+        "confuses reciprocal of 12/7",
+        null,
+        "Confuses the double-angle formula for tangent with the reciprocal of the correct answer"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the double-angle identity for tangent and arrives at the correct answer. The explanations for the distractors are reasonable and reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 10,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 11,
+          "pageStart": 22,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:55:21.244Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If sin x = 3/5 and cos x = 4/5, what is the value of sin 2x?",
+      "choices": [
+        "24/25",
+        "12/25",
+        "7/25",
+        "1/2"
+      ],
+      "answerIndex": 0,
+      "solution": "The value of sin 2x can be found using the identity sin 2x = 2 sin x cos x. Substituting the given values, we get 2 × (3/5) × (4/5) = 24/25. The other options are incorrect because they do not correctly apply the formula or use incorrect values.",
+      "checkExpr": "2 * 3/5 * 4/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sin x = 3/5 और cos x = 4/5 है, तो sin 2x का मान क्या है?",
+          "choices": [
+            "24/25",
+            "12/25",
+            "7/25",
+            "1/2"
+          ],
+          "solution": "sin 2x का मान सर्वसमिका sin 2x = 2 sin x cos x के उपयोग से ज्ञात किया जा सकता है। दिए गए मानों के स्थानापन्न करने पर, हमें 2 × (3/5) × (4/5) = 24/25 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे सूत्र के सही उपयोग के बजाय गलत मानों का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sin x = 3/5 आणि cos x = 4/5 असेल, तर sin 2x ची किंमत काय असेल?",
+          "choices": [
+            "24/25",
+            "12/25",
+            "7/25",
+            "1/2"
+          ],
+          "solution": "sin 2x ची किंमत ओळखण्यासाठी ओळख वापरली जाते sin 2x = 2 sin x cos x. दिलेल्या किंमती ठेवल्यास, आपणास 2 × (3/5) × (4/5) = 24/25 मिळते. इतर विकल्प अचूक ओळख वापरली नाही किंवा अचूक मूल्य वापरले नाहीत म्हणून अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for trigonometric functions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses sin(2x) with sin(x) * cos(x) instead of 2*sin(x)*cos(x)",
+        "Confuses the Pythagorean identity with the double-angle formula for sine",
+        "Confuses sin(2x) with sin(x) or cos(x) values"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the double-angle identity for sine and arrives at the correct answer. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 10,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 11,
+          "pageStart": 22,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:55:21.244Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If sin x + cos x = √2, what is the value of sin x cos x?",
+      "choices": [
+        "1/2",
+        "1/√2",
+        "1/4",
+        "-1/2"
+      ],
+      "answerIndex": 0,
+      "solution": "Given sin x + cos x = √2, squaring both sides gives (sin x + cos x)^2 = 2. Expanding this, we get sin^2 x + 2 sin x cos x + cos^2 x = 2. Using the identity sin^2 x + cos^2 x = 1, we get 1 + 2 sin x cos x = 2. Solving this, we find 2 sin x cos x = 1, so sin x cos x = 1/2. The other options are incorrect because they do not satisfy the equation derived from the given condition.",
+      "checkExpr": "1/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sin x + cos x = √2 है, तो sin x cos x का मान क्या है?",
+          "choices": [
+            "1/2",
+            "1/√2",
+            "1/4",
+            "-1/2"
+          ],
+          "solution": "दिया गया है sin x + cos x = √2, दोनों पक्षों का वर्ग करने पर (sin x + cos x)^2 = 2 प्राप्त होता है। इसका विस्तार करने पर हमें sin^2 x + 2 sin x cos x + cos^2 x = 2 प्राप्त होता है। पहचान sin^2 x + cos^2 x = 1 का उपयोग करके, हमें 1 + 2 sin x cos x = 2 प्राप्त होता है। इस समीकरण को हल करने पर, हम पाते हैं 2 sin x cos x = 1, अतः sin x cos x = 1/2। अन्य विकल्प गलत हैं क्योंकि वे दिए गए शर्त से प्राप्त समीकरण को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sin x + cos x = √2, तर sin x cos x ची किंमत काय असेल?",
+          "choices": [
+            "1/2",
+            "1/√2",
+            "1/4",
+            "-1/2"
+          ],
+          "solution": "दिलेले आहे की sin x + cos x = √2, दोन्ही बाजूंचा वर्ग घेऊन (sin x + cos x)^2 = 2 मिळते. याचा विस्तार करून, आपल्याला sin^2 x + 2 sin x cos x + cos^2 x = 2 मिळते. ओळख sin^2 x + cos^2 x = 1 वापरून, आपल्याला 1 + 2 sin x cos x = 2 मिळते. हे सोडवून, आपल्याला 2 sin x cos x = 1 मिळते, म्हणून sin x cos x = 1/2 मिळते. इतर विकल्प अयोग्य असतात कारण ते दिलेल्या अटीतून मिळालेल्या समीकरणाचे उत्तर देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for trigonometric functions and identities.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student confuses the value of sin x cos x with the value of sin x or cos x when given sin x + cos x = √2",
+        "Student squares the equation but incorrectly divides by 2 instead of correctly using the identity (sin x + cos x)^2 = 1 + 2 sin x cos x.",
+        "Believes squaring both sides leads to sin^2x + cos^2x = -1 instead of 1"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the given equation. The correct answer is 1/2, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 10,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 11,
+          "pageStart": 22,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:55:21.244Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the angle x satisfies sin x = 0, what can be said about x?",
+      "choices": [
+        "x is an odd multiple of π",
+        "x is an even multiple of π",
+        "x is an integer multiple of π",
+        "x is a non-integer multiple of π"
+      ],
+      "answerIndex": 2,
+      "solution": "The equation sin x = 0 is satisfied when x is any integer multiple of π, because the sine of any multiple of π is zero. The correct option is x is an integer multiple of π. The other options are incorrect because odd multiples of π and even multiples of π are specific cases, and non-integer multiples of π do not result in a sine value of zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोण x समीकरण sin x = 0 को संतुष्ट करता है, तो x के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "x, π का विषम गुणज है",
+            "x, π का सम गुणज है",
+            "x, π का पूर्णांक गुणज है",
+            "x, π का अपूर्णांक गुणज है"
+          ],
+          "solution": "समीकरण sin x = 0 के लिए x किसी भी पूर्णांक गुणज π होता है, क्योंकि किसी भी π के गुणज की ज्या शून्य होती है। सही विकल्प x, π का पूर्णांक गुणज है। अन्य विकल्प गलत हैं क्योंकि π के विषम गुणज और सम गुणज विशिष्ट मामले हैं, और π के अपूर्णांक गुणज शून्य के ज्या मान के परिणाम नहीं देते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोन x असा असेल की sin x = 0, तर x बद्दल काय म्हणता येईल?",
+          "choices": [
+            "x हा π चा विषम गुणक आहे",
+            "x हा π चा सम गुणक आहे",
+            "x हा π चा पूर्णांक गुणक आहे",
+            "x हा π चा अपूर्णांक गुणक आहे"
+          ],
+          "solution": "समीकरण sin x = 0 ला x चा कोणताही पूर्णांक गुणक असताना पूर्ण होते, कारण π च्या कोणत्याही गुणकाचा जिन शून्य असतो. योग्य विकल्प हा x हा π चा पूर्णांक गुणक आहे. इतर विकल्प अयोग्य आहेत कारण विषम गुणक आणि सम गुणक हे विशिष्ट उदाहरणे आहेत आणि अपूर्णांक गुणकांमुळे जिन मूल्य शून्य नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for trigonometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the solution with odd multiples of π",
+        "confuses the solution with even multiples of π",
+        null,
+        "incorrectly assumes x is a non-integer multiple of π"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the mathematical definition of when sin x = 0. The correct answer is option 2, which states that x is an integer multiple of π.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh103.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: Trigonometric Functions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:55:21.244Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

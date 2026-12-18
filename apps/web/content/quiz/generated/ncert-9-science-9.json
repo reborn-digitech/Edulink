@@ -3972,6 +3972,1749 @@
       "generatedAt": "2026-10-19T17:26:12.011Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the arrangement of ions in a crystal structure?",
+      "choices": [
+        "Crystal lattice",
+        "Crystal formation",
+        "Ion cluster",
+        "Ion pattern"
+      ],
+      "answerIndex": 0,
+      "solution": "A crystal lattice is the scientific term for the regular, repeating arrangement of ions in a crystal structure. The other options do not accurately describe this specific geometric arrangement. Crystal formation and ion pattern are not technical terms for this structure, and ion cluster refers to a different type of grouping.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the term with a general term for crystal structures",
+        "Does not understand the specific term used in the chapter",
+        "Does not know the terminology related to crystal structures"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Crystal lattice,' which is a standard term for the arrangement of ions in a crystal structure. The other options are not standard terminology and are likely to be confused by students who have not fully grasped the chapter's vocabulary.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 15,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.2 Bonding by electron transfer — Ionic bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae",
+            "9.5.1 Writing chemical formulae of covalent compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae",
+            "9.5.2 Writing chemical formulae of ionic compounds"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which law states that mass can neither be created nor destroyed in a chemical reaction?",
+      "choices": [
+        "Law of Conservation of Energy",
+        "Law of Definite Proportions",
+        "Law of Conservation of Mass",
+        "Law of Multiple Proportions"
+      ],
+      "answerIndex": 2,
+      "solution": "The Law of Conservation of Mass states that mass remains constant during a chemical reaction, meaning it cannot be created or destroyed. The Law of Conservation of Energy deals with energy transformations, not mass. The Law of Definite Proportions refers to the fixed ratio of elements in a compound, and the Law of Multiple Proportions describes how elements combine in different ratios to form different compounds.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mass with energy",
+        "Confuses the law with the fixed ratio of elements",
+        null,
+        "Confuses the law about ratios of elements in different compounds with the law about conservation of mass"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly supported by the passage. The reasoning for the distractors aligns with common misconceptions students might have about the different laws of chemical combinations.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "At a Glance"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 26,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for an electrically neutral entity consisting of more than one atom that can exist independently?",
+      "choices": [
+        "Element",
+        "Compound",
+        "Molecule",
+        "Ion"
+      ],
+      "answerIndex": 2,
+      "solution": "A molecule is an electrically neutral group of two or more atoms bonded together that can exist independently. An element is a pure substance made of only one type of atom, not multiple atoms. A compound is a substance formed when two or more elements chemically combine, but it is not necessarily a single entity. An ion has a net electric charge, which makes it not neutral.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of a molecule with an element",
+        "Confuses the definition of a molecule with a compound",
+        null,
+        "Confuses the definition of a molecule with an ion"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear and unambiguous correct answer. The distractors represent common misconceptions, and the author's reasoning aligns with standard chemistry definitions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "At a Glance"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 26,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about ionic compounds?",
+      "choices": [
+        "They are made up of single units",
+        "They have a repeating 3-D pattern of ions",
+        "They are formed by sharing electrons",
+        "They do not have a crystal structure"
+      ],
+      "answerIndex": 1,
+      "solution": "Ionic compounds have a repeating three-dimensional pattern of ions, which is a fundamental property of their structure. They are not made up of single units, as they form extended lattices instead. Sharing electrons is characteristic of covalent bonds, not ionic ones. Ionic compounds do have a crystal structure, which is why the fourth option is incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "खालीलपैकी कोणते आयनिक द्रव्यांबद्दल खरे आहे?",
+          "choices": [
+            "ते एकक एककांनी बनलेले असतात",
+            "त्यांचे आयनांचे तीन-आयामी पुनरावृत्ती पॅटर्न असते",
+            "ते इलेक्ट्रॉन शेअर करून तयार होतात",
+            "त्यांना क्रिस्टल संरचना नसते"
+          ],
+          "solution": "आयनिक द्रव्यांमध्ये आयनांचे तीन-आयामी पुनरावृत्ती पॅटर्न असते, जे त्यांच्या संरचनेचे मूलभूत गुणधर्म आहे. ते एकक एककांनी बनलेले नसतात, कारण ते विस्तृत लॅटिसेस तयार करतात. इलेक्ट्रॉन शेअर करणे सहसंयोजक बंधाचे वैशिष्ट्य आहे, आयनिक बंधाचे नाही. आयनिक द्रव्यांमध्ये क्रिस्टल संरचना असते, ज्यामुळे चौथा विकल्प चुकीचा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ionic compounds with covalent compounds",
+        null,
+        "Confuses ionic bonding with covalent bonding",
+        "Misunderstands the formation of ionic compounds as involving electron sharing instead of transfer of electrons (as in covalent compounds)"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as ionic compounds form a repeating 3-D pattern of ions. The author's reasoning for the distractors aligns with common misconceptions about ionic vs. covalent bonding.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 15,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.2 Bonding by electron transfer — Ionic bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae",
+            "9.5.1 Writing chemical formulae of covalent compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae",
+            "9.5.2 Writing chemical formulae of ionic compounds"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the chemical formula of a covalent compound represent?",
+      "choices": [
+        "The simplest whole number ratio of atoms of different elements",
+        "The elements and number of atoms of each element present in it",
+        "The total mass of the molecule",
+        "The charge on the compound"
+      ],
+      "answerIndex": 1,
+      "solution": "The chemical formula of a covalent compound shows the specific elements and the exact number of atoms of each element in a molecule. The simplest whole number ratio applies to ionic compounds, not covalent ones. The total mass of the molecule is its molecular mass, not the formula itself. Charges are not indicated in the formula of a neutral covalent compound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition for covalent compounds with that for ionic compounds",
+        null,
+        "Confuses the definition of a covalent compound's formula with the molecular mass",
+        "Confuses the definition of a covalent compound's formula with the charge on the compound"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the chemical formula of a covalent compound shows the elements and the number of atoms of each element present. The other options reflect common misconceptions about the meaning of chemical formulas.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "At a Glance"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 26,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of a postulate in scientific theory?",
+      "choices": [
+        "To be proven through experiments",
+        "To be accepted as a basic truth without proof",
+        "To describe the results of an experiment",
+        "To explain the nature of chemical bonds"
+      ],
+      "answerIndex": 1,
+      "solution": "A postulate is a fundamental assumption that is accepted as true without requiring proof. This makes it different from a hypothesis, which is tested through experiments. The other options are incorrect because postulates are not meant to be proven, nor do they describe experimental results or explain chemical bonds directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वैज्ञानिक सिद्धांत में एक अभिधारणा का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "प्रयोगों द्वारा साबित किया जाना",
+            "साबित किए बिना एक मूलभूत सत्य के रूप में स्वीकार किया जाना",
+            "एक प्रयोग के परिणामों का वर्णन करना",
+            "रासायनिक बंधन की प्रकृति की व्याख्या करना"
+          ],
+          "solution": "एक अभिधारणा एक मूलभूत अनुमान होता है जिसे साबित किए बिना सत्य के रूप में स्वीकार किया जाता है। इसके कारण यह एक परीक्षण के माध्यम से जांचे जाने वाले परिकल्पना से अलग होता है। अन्य विकल्प गलत हैं क्योंकि अभिधारणाएं साबित करने के लिए नहीं होतीं, न ही वे प्रयोग के परिणामों का वर्णन करती हैं या रासायनिक बंधन की प्रकृति की सीधे व्याख्या करती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वैज्ञानिक सिद्धांतात एका पोस्टुलेटचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "प्रयोगाद्वारे सिद्ध करणे",
+            "पुरावा न घेता एक आधारभूत सत्य मानणे",
+            "एका प्रयोगाच्या निकालांचे वर्णन करणे",
+            "रासायनिक बंधांच्या प्रकृतीचे स्पष्टीकरण करणे"
+          ],
+          "solution": "एक पोस्टुलेट हा मूलभूत असमाधान आहे जो सिद्ध करण्याच्या आवश्यकतेशिवाय खरे मानले जाते. हे एका परीक्षणाद्वारे तपासल्या जाणार्या अभ्यासापेक्षा वेगळे आहे. इतर विकल्प अयोग्य आहेत कारण पोस्टुलेट खालील प्रमाणे सिद्ध करायचे नाहीत, किंवा प्रयोगाच्या निकालांचे वर्णन करत नाहीत किंवा रासायनिक बंधांच्या प्रकृतीचे सीधा स्पष्टीकरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses postulates with experimental results.",
+        null,
+        "Misunderstands the definition of a postulate.",
+        "Confuses the role of postulates with that of chemical bonding theories."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and reasonable distractors that reflect common misconceptions about the role of postulates in scientific theory.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.2 Law of Constant Proportions"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.3 Dalton’s Atomic Theory"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How many electrons does a chlorine atom need to gain to complete its octet?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "7"
+      ],
+      "answerIndex": 0,
+      "solution": "Chlorine has seven electrons in its outermost shell, so it needs one more electron to achieve a full octet. Adding one electron gives it a stable electron configuration. Choosing 2 or 3 would be incorrect because they suggest more electrons are needed than necessary. Selecting 7 would be a mistake because that is the number of valence electrons, not the number required to complete the octet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्लोरीन परमाणु के अपने ऑक्टेट पूरा करने के लिए कितने इलेक्ट्रॉन लेने की आवश्यकता होती है?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "7"
+          ],
+          "solution": "क्लोरीन के बाह्यतम कोश में सात इलेक्ट्रॉन होते हैं, इसलिए इसे ऑक्टेट पूरा करने के लिए एक अतिरिक्त इलेक्ट्रॉन की आवश्यकता होती है। एक इलेक्ट्रॉन जोड़ने से इसे एक स्थिर इलेक्ट्रॉन व्यवस्था मिल जाती है। 2 या 3 चुनना गलत है क्योंकि यह आवश्यकता से अधिक इलेक्ट्रॉनों के बारे में सोचता है। 7 चुनना एक गलती है क्योंकि यह वैलेंस इलेक्ट्रॉनों की संख्या है, न कि ऑक्टेट पूरा करने के लिए आवश्यक इलेक्ट्रॉनों की संख्या।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "क्लोरिन अणूला आपला ऑक्टेट पूर्ण करण्यासाठी किती इलेक्ट्रॉन जोडावे लागतील?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "7"
+          ],
+          "solution": "क्लोरिनला बाह्यतम कक्षात सात इलेक्ट्रॉन असतात, म्हणून त्याला ऑक्टेट पूर्ण करण्यासाठी एक इलेक्ट्रॉन जोडावा लागतो. एक इलेक्ट्रॉन जोडल्याने त्याला स्थिर इलेक्ट्रॉन विन्यास मिळतो. 2 किंवा 3 निवडल्यास असे चूक असेल की आवश्यकतेपेक्षा जास्त इलेक्ट्रॉन जोडावे लागतील. 7 निवडल्यास असे चूक असेल कारण ते वैलेन्स इलेक्ट्रॉनची संख्या आहे, नाही की ऑक्टेट पूर्ण करण्यासाठी आवश्यक इलेक्ट्रॉनची संख्या.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemistry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the number of valence electrons with the number needed to complete the octet",
+        "miscounts the number of electrons needed",
+        "Believes the atom needs to fill the remaining space in the outer shell, not realizing that only one electron is needed to complete the octet"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a chlorine atom has 7 valence electrons and needs 1 more to complete its octet. The author's reasoning is sound and the misconceptions described are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.2 Bonding by electron transfer — Ionic bond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which type of bond is formed between sodium and chlorine in sodium chloride (NaCl)?",
+      "choices": [
+        "Covalent bond",
+        "Ionic bond",
+        "Hydrogen bond",
+        "Metallic bond"
+      ],
+      "answerIndex": 1,
+      "solution": "Sodium and chlorine form an ionic bond because sodium donates an electron to chlorine, creating oppositely charged ions that attract each other. A covalent bond involves sharing electrons, which does not occur here. A hydrogen bond is a weak interaction between molecules, not a bond between atoms. A metallic bond occurs between metal atoms, not between a metal and a nonmetal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सोडियम क्लोराइड (NaCl) में सोडियम और क्लोरीन के बीच कौन-सा बंध बनता है?",
+          "choices": [
+            "सहसंयोजक बंध",
+            "आयनिक बंध",
+            "हाइड्रोजन बंध",
+            "धात्विक बंध"
+          ],
+          "solution": "सोडियम और क्लोरीन आयनिक बंध बनाते हैं क्योंकि सोडियम क्लोरीन के पास एक इलेक्ट्रॉन देता है, जिससे विपरीत आवेशित आयन बनते हैं जो एक दूसरे को आकर्षित करते हैं। एक सहसंयोजक बंध में इलेक्ट्रॉनों का साझा होता है, जो यहां नहीं होता है। एक हाइड्रोजन बंध अणुओं के बीच कमजोर अंतःक्रिया होती है, अणुओं के बीच नहीं। एक धात्विक बंध धातु परमाणुओं के बीच होता है, धातु और अधातु के बीच नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोडियम क्लोराइड (NaCl) मध्ये सोडियम आणि क्लोरीनमध्ये कोणता बंध तयार होतो?",
+          "choices": [
+            "सहसंयोजक बंध",
+            "आयनिक बंध",
+            "हायड्रोजन बंध",
+            "धात्विक बंध"
+          ],
+          "solution": "सोडियम आणि क्लोरीन आयनिक बंध तयार करतात कारण सोडियम क्लोरीनला एक इलेक्ट्रॉन देतो, ज्यामुळे विरुद्ध आवेश असलेले आयन तयार होतात जे एकमेकांना आकर्षित करतात. सहसंयोजक बंधात इलेक्ट्रॉन सामायिक करणे होते, जे येथे घडत नाही. हायड्रोजन बंध म्हणजे अणुंमध्ये कमकुवत अंतर्क्रिया आहे, जे परमाणूंमध्ये बंध नाही. धात्विक बंध मेटल अणूंमध्ये घडतो, जे मेटल आणि अमेटलमध्ये घडत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks atoms share electrons",
+        null,
+        "confuses the bond type with hydrogen bonding",
+        "mistakenly thinks it is a metallic bond"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Ionic bond), as sodium donates an electron to chlorine, forming ions that are attracted by electrostatic forces. The reasoning for the other options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.2 Bonding by electron transfer — Ionic bond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an element has 11 protons, 12 neutrons, and 10 electrons, what is its mass number?",
+      "choices": [
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "answerIndex": 1,
+      "solution": "The mass number of an atom is the sum of its protons and neutrons. In this case, the element has 11 protons and 12 neutrons, so the mass number is 11 + 12 = 23. The number of electrons does not affect the mass number. The other options are incorrect calculations.",
+      "checkExpr": "11+12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds protons and electrons instead of protons and neutrons",
+        null,
+        "Adds protons, neutrons, and electrons",
+        "Subtracts protons from neutrons"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the mass number as the sum of protons and neutrons. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "At a Glance"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 26,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 2 g of hydrogen combines with 16 g of oxygen to form 18 g of water, which law of chemical combination is being demonstrated?",
+      "choices": [
+        "Law of Conservation of Mass",
+        "Law of Definite Proportions",
+        "Law of Multiple Proportions",
+        "Law of Reciprocal Proportions"
+      ],
+      "answerIndex": 0,
+      "solution": "The total mass of the reactants (2 g of hydrogen + 16 g of oxygen = 18 g) equals the mass of the product (water), which demonstrates the Law of Conservation of Mass. This law states that mass remains constant in a chemical reaction. The other options are incorrect because they involve fixed ratios of elements in a compound, different combinations of elements, or relationships between multiple elements, which are not shown in this example.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 2 ग्राम हाइड्रोजन 16 ग्राम ऑक्सीजन के साथ मिलकर 18 ग्राम जल बनाता है, तो रासायनिक संयोजन का कौन-सा नियम दर्शाया जा रहा है?",
+          "choices": [
+            "द्रव्यमान संरक्षण का नियम",
+            "निश्चित अनुपात का नियम",
+            "बहुगुण अनुपात का नियम",
+            "परस्पर अनुपात का नियम"
+          ],
+          "solution": "अभिकारकों का कुल द्रव्यमान (2 ग्राम हाइड्रोजन + 16 ग्राम ऑक्सीजन = 18 ग्राम) उत्पाद (जल) के द्रव्यमान के बराबर होता है, जो द्रव्यमान संरक्षण के नियम को दर्शाता है। यह नियम कहता है कि रासायनिक अभिक्रिया में द्रव्यमान स्थिर रहता है। अन्य विकल्प गलत हैं क्योंकि वे एक यौगिक में तत्वों के निश्चित अनुपात, तत्वों के विभिन्न संयोजन या बहुत सारे तत्वों के बीच संबंध पर आधारित हैं, जो इस उदाहरण में दिखाई नहीं देते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard scientific terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2 ग्रॅम हायड्रोजन 16 ग्रॅम ऑक्सीजनसह जोडून 18 ग्रॅम पाणी बनवतो, तर रासायनिक संयोजनाचा कोणता कायदा दाखवला जात आहे?",
+          "choices": [
+            "द्रव्यमानाचा नियम",
+            "निश्चित प्रमाणाचा कायदा",
+            "बहुगुणी प्रमाणाचा कायदा",
+            "प्रतिस्पर्धी प्रमाणाचा कायदा"
+          ],
+          "solution": "प्रतिक्रियेचा कुल द्रव्यमान (2 ग्रॅम हायड्रोजन + 16 ग्रॅम ऑक्सीजन = 18 ग्रॅम) उत्पादन (पाणी) च्या द्रव्यमानास समान आहे, जे द्रव्यमानाच्या नियमाचे दर्शन करते. हा कायदा असा आहे की रासायनिक प्रतिक्रियेत द्रव्यमान स्थिर राहतो. इतर विकल्प चुकीचे आहेत कारण ते एका यौगिकात घटकांच्या निश्चित गुणोत्तरांवर आधारित आहेत, विविध घटकांच्या जोड्यांवर आधारित आहेत किंवा अनेक घटकांमधील संबंधांवर आधारित आहेत, जे या उदाहरणात दर्शवले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student believes the law refers to the specific mass amounts of elements combining, not the fixed ratio of elements in a compound",
+        "Student confuses the law that describes fixed ratios with the one that describes different ratios of elements in different compounds",
+        "Student confuses reciprocal proportions with mass conservation due to similar-sounding names"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the Law of Conservation of Mass, as the total mass of reactants equals the total mass of the product. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.2 Law of Constant Proportions"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.3 Dalton’s Atomic Theory"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following compounds would most likely not conduct electricity in the solid state but would conduct when dissolved in water?",
+      "choices": [
+        "Sodium chloride",
+        "Camphor",
+        "Sugar",
+        "Naphthalene"
+      ],
+      "answerIndex": 0,
+      "solution": "Ionic compounds like sodium chloride do not conduct electricity in the solid state because their ions are held in fixed positions. However, when dissolved in water, the ions become free to move and can conduct electricity. Camphor, sugar, and naphthalene are covalent compounds and do not form ions, so they do not conduct electricity in any state.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses ionic and covalent compounds",
+        "Thinks all organic compounds conduct electricity",
+        "Believes all solids conduct electricity in water only when dissolved in water, but not in solid form, which is incorrect for covalent compounds like sugar and naphthalene."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is sodium chloride (0), as it is an ionic compound that does not conduct electricity in solid form but does when dissolved. The author's reasoning is sound and the misconceptions described for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 19,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.6 Properties of the Ionic and the Covalent",
+            "Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 20,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.6 Properties of the Ionic and the Covalent",
+            "Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 21,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.7 Molecular Mass of Covalent Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If an element has an atomic number of 17, which of the following statements is true?",
+      "choices": [
+        "It has 8 valence electrons.",
+        "It can form a cation by losing one electron.",
+        "It has 17 protons and 17 electrons.",
+        "It forms a covalent bond by sharing two electrons."
+      ],
+      "answerIndex": 2,
+      "solution": "The correct statement is that the element has 17 protons and 17 electrons because the atomic number equals the number of protons, and in a neutral atom, the number of electrons equals the number of protons. The statement about 8 valence electrons is incorrect because elements with atomic number 17, like chlorine, have 7 valence electrons. The claim about forming a cation by losing one electron is misleading because chlorine typically gains an electron to form an anion. The idea of forming a covalent bond by sharing two electrons is also incorrect, as chlorine usually shares one electron in covalent bonds.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "miscounts the number of valence electrons",
+        "confuses chlorine with sodium",
+        null,
+        "misunderstands the bonding mechanism"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as an element with atomic number 17 (chlorine) has 17 protons and, in a neutral state, 17 electrons. The other options reflect common misconceptions about valence electrons, cation formation, and bonding.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.2 Bonding by electron transfer — Ionic bond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a magnesium atom gives two electrons and a chlorine atom takes one electron, how many chlorine ions are needed to form magnesium chloride?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "solution": "Magnesium has a +2 charge when it loses two electrons, and each chlorine ion has a -1 charge when it gains one electron. To balance the +2 charge from magnesium, two chlorine ions are needed. One chlorine ion would only provide a -1 charge, and three or four would create an imbalance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to account for the number of electrons transferred",
+        null,
+        "Confuses the charge on the ions",
+        "Does not understand the need for charge balance in ionic compounds"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as magnesium (Mg²⁺) requires two Cl⁻ ions to balance the charge and form MgCl₂. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 15,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.2 Bonding by electron transfer — Ionic bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae",
+            "9.5.1 Writing chemical formulae of covalent compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae",
+            "9.5.2 Writing chemical formulae of ionic compounds"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A compound X, when dissolved in water, does not conduct electricity. What can be inferred about the nature of compound X?",
+      "choices": [
+        "It is ionic",
+        "It is covalent",
+        "It is a metal",
+        "It is a non-metal"
+      ],
+      "answerIndex": 1,
+      "solution": "Covalent compounds do not form ions when dissolved in water, so they do not conduct electricity. Ionic compounds, on the other hand, dissociate into ions and conduct electricity. Metals and non-metals are elements, not compounds, so they are not relevant here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks all compounds that dissolve in water are ionic",
+        null,
+        "Confuses elements with compounds",
+        "Believes metals conduct electricity in all forms, which is not relevant to the question."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that covalent compounds do not conduct electricity when dissolved in water, and the reasoning aligns with the misconception-based explanations for the wrong options.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 19,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.6 Properties of the Ionic and the Covalent",
+            "Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 20,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.6 Properties of the Ionic and the Covalent",
+            "Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 21,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.7 Molecular Mass of Covalent Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student dissolves a solid compound in water and observes that the bulb does not glow. What can be concluded about the compound?",
+      "choices": [
+        "It is ionic",
+        "It is a metal",
+        "It is covalent",
+        "It is a solution"
+      ],
+      "answerIndex": 2,
+      "solution": "If the bulb does not glow, the compound does not produce ions in solution. Covalent compounds generally do not form ions in water and hence do not conduct electricity. Ionic compounds, on the other hand, dissociate into ions and conduct electricity. Metals are elements, not compounds, and solutions are mixtures, not compounds.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks all solids that dissolve in water are ionic",
+        "Confuses elements with compounds",
+        null,
+        "Believes solutions conduct electricity, which is not the case for covalent compounds."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the compound is covalent because it does not conduct electricity, and the reasoning aligns with the misconception that ionic compounds conduct electricity while covalent ones do not. The distractors reflect common misconceptions about ionic compounds, metals, and solutions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 19,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.6 Properties of the Ionic and the Covalent",
+            "Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 20,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.6 Properties of the Ionic and the Covalent",
+            "Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 21,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.7 Molecular Mass of Covalent Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does the mass of the system remain the same in a closed system during a chemical reaction?",
+      "choices": [
+        "Because the number of atoms decreases",
+        "Because the number of atoms increases",
+        "Because the number of atoms remains constant",
+        "Because the number of atoms depends on the reaction"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct option is because the number of atoms remains constant. This is because in a chemical reaction, atoms are rearranged but not created or destroyed, which keeps the total mass the same. The other options are incorrect because they suggest the number of atoms changes, which would violate the basic principles of matter conservation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बंद प्रणाली में रासायनिक अभिक्रिया के दौरान प्रणाली का द्रव्यमान क्यों समान रहता है?",
+          "choices": [
+            "क्योंकि परमाणुओं की संख्या कम हो जाती है",
+            "क्योंकि परमाणुओं की संख्या बढ़ जाती है",
+            "क्योंकि परमाणुओं की संख्या अचर रहती है",
+            "क्योंकि परमाणुओं की संख्या अभिक्रिया पर निर्भर करती है"
+          ],
+          "solution": "सही विकल्प यह है कि परमाणुओं की संख्या अचर रहती है। यह इसलिए है क्योंकि रासायनिक अभिक्रिया में परमाणुओं को पुनर्व्यवस्थित किया जाता है लेकिन न तो बनाया जाता है और न ही नष्ट किया जाता है, जो कुल द्रव्यमान को समान रखता है। अन्य विकल्प गलत हैं क्योंकि वे संकेत देते हैं कि परमाणुओं की संख्या बदल जाती है, जो पदार्थ संरक्षण के मूल सिद्धांतों के विरुद्ध होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रासायनिक अभिक्रियेदरम्यान बंद प्रणालीमध्ये प्रणालीचा द्रव्यमान का एकसारखा रहातो?",
+          "choices": [
+            "कारण परमाणूंची संख्या घटते",
+            "कारण परमाणूंची संख्या वाढते",
+            "कारण परमाणूंची संख्या अचल रहाते",
+            "कारण परमाणूंची संख्या अभिक्रियावर अवलंबून असते"
+          ],
+          "solution": "योग्य विकल्प असा आहे की परमाणूंची संख्या अचल रहाते. हे कारण असे आहे की रासायनिक अभिक्रियेमध्ये परमाणूंची पुनर्व्यवस्थापना होते परंतु त्यांचे निर्माण किंवा नाश होत नाही, ज्यामुळे एकूण द्रव्यमान एकसारखा रहातो. इतर विकल्प अयोग्य आहेत कारण ते सूचित करतात की परमाणूंची संख्या बदलते, जे पदार्थ निर्माणाच्या मूलभूत नियमांचा उल्लंघन करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that atoms are destroyed in a reaction",
+        "Believes that atoms are created in a reaction",
+        null,
+        "students may confuse conservation of mass with variable atom counts in different reactions"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question correctly identifies the conservation of mass in a closed system, with the correct answer being that the number of atoms remains constant. The distractors reflect common misconceptions about atomic behavior in chemical reactions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the main reason that carbon forms millions of compounds?",
+      "choices": [
+        "It has a small atomic size and forms strong C–C bonds.",
+        "It can gain or lose electrons easily.",
+        "It has a high atomic mass.",
+        "It is the most abundant element in the universe."
+      ],
+      "answerIndex": 0,
+      "solution": "The main reason carbon forms millions of compounds is that it has a small atomic size and forms strong C–C bonds, allowing it to create long and stable chains. Carbon does not easily gain or lose electrons because it has a balanced number of valence electrons, making it more likely to share electrons through covalent bonding. Its atomic mass is not particularly high compared to other elements, and while it is abundant, it is not the most abundant element in the universe.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्बन लाखों यौगिक बनाने का मुख्य कारण क्या है?",
+          "choices": [
+            "इसका छोटा परमाणु आकार है और यह मजबूत C–C बंधन बनाता है।",
+            "इसे आसानी से इलेक्ट्रॉन ग्रहण या हानि करना होता है।",
+            "इसका उच्च परमाणु द्रव्यमान है।",
+            "यह ब्रह्मांड में सबसे प्रचुर तत्व है।"
+          ],
+          "solution": "कार्बन लाखों यौगिक बनाने का मुख्य कारण यह है कि इसका छोटा परमाणु आकार है और यह मजबूत C–C बंधन बनाता है, जिससे यह लंबे और स्थिर श्रृंखलाएं बनाने में सक्षम होता है। कार्बन आसानी से इलेक्ट्रॉन ग्रहण या हानि नहीं करता क्योंकि इसके संयोजी इलेक्ट्रॉनों की संख्या संतुलित होती है, जिसके कारण यह सहसंयोजक बंधन के माध्यम से इलेक्ट्रॉन साझा करने की संभावना अधिक होती है। इसका परमाणु द्रव्यमान अन्य तत्वों की तुलना में विशेष रूप से उच्च नहीं है, और यह तो प्रचुर है, लेकिन ब्रह्मांड में सबसे प्रचुर तत्व नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses carbon with metals",
+        "misremembers the atomic mass of carbon",
+        "confuses carbon with hydrogen in terms of abundance"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as carbon's ability to form strong C–C bonds and extensive catenation explains its vast compound diversity. The other options reflect common misconceptions about carbon's properties.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.1 Bonding by sharing of electrons — Covalent Bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.2 Bonding by electron transfer — Ionic bond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is the correct way to write the formula of magnesium hydroxide?",
+      "choices": [
+        "MgOH",
+        "Mg(OH)₂",
+        "Mg₂(OH)",
+        "MgO₂H"
+      ],
+      "answerIndex": 1,
+      "solution": "Magnesium hydroxide contains one magnesium ion and two hydroxide ions. The correct formula uses parentheses around the hydroxide ion because there are two of them, resulting in Mg(OH)₂. MgOH only has one hydroxide, Mg₂(OH) has an incorrect ratio of magnesium, and MgO₂H incorrectly groups the oxygen and hydrogen.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to use brackets for multiple polyatomic ions",
+        null,
+        "Confuses the subscript for the hydroxide ion",
+        "Does not understand the need for brackets in the formula"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct formula for magnesium hydroxide is Mg(OH)₂, as hydroxide is a polyatomic ion and requires brackets when there is more than one. The other options fail to correctly represent the stoichiometry or notation of polyatomic ions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 15,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.4 How Atoms Combine?",
+            "9.4.2 Bonding by electron transfer — Ionic bond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae",
+            "9.5.1 Writing chemical formulae of covalent compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.5 Writing Chemical Formulae",
+            "9.5.2 Writing chemical formulae of ionic compounds"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following statements about ionic and covalent compounds is correct?",
+      "choices": [
+        "Ionic compounds have low melting points",
+        "Covalent compounds form crystals",
+        "Ionic compounds do not conduct electricity in the solid state",
+        "Covalent compounds have high boiling points"
+      ],
+      "answerIndex": 2,
+      "solution": "Ionic compounds do not conduct electricity in the solid state because their ions are held in fixed positions. Covalent compounds do not form crystals in the same way as ionic compounds. Ionic compounds generally have high melting and boiling points due to strong inter-ionic attractions, whereas covalent compounds usually have low melting and boiling points.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses properties of ionic and covalent compounds",
+        "Thinks all compounds form crystals, which is not true for covalent compounds",
+        null,
+        "Believes covalent compounds have high boiling points, which is incorrect as they usually have low boiling points due to weaker intermolecular forces."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as ionic compounds do not conduct electricity in the solid state due to fixed ions. The author's reasoning is sound and matches the misconceptions described.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 19,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.6 Properties of the Ionic and the Covalent",
+            "Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 20,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.6 Properties of the Ionic and the Covalent",
+            "Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 21,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.7 Molecular Mass of Covalent Compounds"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc109.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 9: Atomic Foundations of Matter",
+            "9.8 Formula Unit Mass of Ionic Compounds"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:17:03.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

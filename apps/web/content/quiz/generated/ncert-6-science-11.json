@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T20:47:58.640Z",
+  "generatedAt": "2026-11-07T08:47:24.530Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4898,6 +4898,819 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T02:50:35.149Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which activity did Bhoomi and Surya do with Ajji?",
+      "choices": [
+        "They built a house",
+        "They planted vegetables",
+        "They made a tool",
+        "They played a game"
+      ],
+      "answerIndex": 1,
+      "solution": "Bhoomi and Surya helped Ajji prepare the soil, which is a direct step in planting vegetables. The other activities, such as building a house, making a tool, or playing a game, are not related to the specific actions described in the scenario.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भूमि और सूर्य ने अज्जी के साथ कौन सी गतिविधि की?",
+          "choices": [
+            "उन्होंने एक घर बनाया",
+            "उन्होंने सब्जियां लगाईं",
+            "उन्होंने एक उपकरण बनाया",
+            "उन्होंने एक खेल खेला"
+          ],
+          "solution": "भूमि और सूर्य ने अज्जी की मदद की जमीन तैयार करने में, जो सब्जियां लगाने के एक सीधा कदम है। अन्य गतिविधियां, जैसे घर बनाना, उपकरण बनाना या खेल खेलना, स्थिति में वर्णित विशिष्ट क्रियाकलापों से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमी आणि सूर्याने आज्जीशी कोणती क्रिया केली?",
+          "choices": [
+            "त्यांनी एक घर बांधले",
+            "त्यांनी भाजीपाला लावला",
+            "त्यांनी एक उपकरण बनवले",
+            "त्यांनी एक खेळ खेळला"
+          ],
+          "solution": "भूमी आणि सूर्याने आज्जीला जमीन तयार करण्यास मदत केली, जी भाजीपाला लावण्याच्या प्रक्रियेचा सीधा टप्पा आहे. इतर क्रियांमध्ये, घर बांधणे, उपकरण बनवणे किंवा खेळ खेळणे अशा क्रिया विशिष्ट कृतींशी संबंधित नाहीत जी परिस्थितीत वर्णन केलेल्या आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses planting with building",
+        null,
+        "Does not understand the context of soil preparation",
+        "Thinks tools were made in the garden"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage states Bhoomi and Surya helped prepare the soil for planting vegetables. The other options are not supported by the text and reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.4 Forests"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.5 Soil, Rocks and Minerals"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.5 Soil, Rocks and Minerals"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.6 Fossil Fuels"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:47:24.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a way to reduce water wastage while brushing teeth?",
+      "choices": [
+        "Use a running tap",
+        "Use a basin to hold water",
+        "Wash the brush under a running tap",
+        "Leave the tap running"
+      ],
+      "answerIndex": 1,
+      "solution": "Using a basin to hold water prevents continuous water flow, reducing wastage. A running tap or leaving it running allows water to flow unnecessarily, while washing the brush under a running tap also uses more water than needed.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा दाँत ब्रश करते समय पानी के बर्बाद होने को कम करने का एक तरीका है?",
+          "choices": [
+            "चलता हुआ नल उपयोग करें",
+            "पानी को धारा में रखने के लिए बासिन उपयोग करें",
+            "चलता हुआ नल के नीचे ब्रश धोएं",
+            "नल को चलता रहने दें"
+          ],
+          "solution": "पानी को धारा में रखने के लिए बासिन उपयोग करने से लगातार पानी के प्रवाह को रोका जा सकता है, जिससे बर्बादी कम हो जाती है। चलता हुआ नल या नल को चलता रहने देने से पानी के अनावश्यक प्रवाह होता है, जबकि चलता हुआ नल के नीचे ब्रश धोना आवश्यकता से अधिक पानी के उपयोग के कारण होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पद्धतीने दात घासताना पाणी वाया जाण्याची वाढ टाळता येईल?",
+          "choices": [
+            "चालू नाला वापरा",
+            "पाणी ठेवण्यासाठी एका बासिनमध्ये वापरा",
+            "चालू नाला ब्रश धुवा",
+            "नाला चालू ठेवा"
+          ],
+          "solution": "पाणी ठेवण्यासाठी बासिन वापरणे पाणी वाया जाण्याची वाढ टाळते. चालू नाला किंवा नाला चालू ठेवणे पाणी अवांछित वापरते, तर चालू नाला ब्रश धुणे आवश्यकतेपेक्षा जास्त पाणी वापरते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for water tap (नाला) and basin (बासिन).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks running water is necessary",
+        null,
+        "thinks brushing requires a running tap",
+        "thinks leaving the tap running is efficient"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as using a basin to hold water prevents unnecessary water wastage. The other options all involve leaving the tap running, which increases water usage.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.2 Water",
+            "Activity 11.3: Let us find out"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.2 Water",
+            "Activity 11.3: Let us find out"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.3 Energy from the Sun"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.4 Forests"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:47:24.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a windmill farm is built in an area, what is the most likely benefit for the local community?",
+      "choices": [
+        "Increased rainfall",
+        "More electricity",
+        "Better soil fertility",
+        "More trees"
+      ],
+      "answerIndex": 1,
+      "solution": "Windmills convert wind energy into electrical energy, so a windmill farm would generate electricity for the local area. Increased rainfall, better soil fertility, and more trees are not direct results of windmills. Therefore, the correct answer is 'More electricity'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी क्षेत्र में एक हवाई चक्की के कारखाने की स्थापना की जाती है, तो स्थानीय समुदाय के लिए सबसे संभावित लाभ क्या होगा?",
+          "choices": [
+            "बरसात में वृद्धि",
+            "अधिक बिजली",
+            "अच्छी मिट्टी की उर्वरता",
+            "अधिक पेड़"
+          ],
+          "solution": "हवाई चक्की वातावरण की ऊर्जा को बिजली में बदल देती है, इसलिए एक हवाई चक्की के कारखाने के कारण स्थानीय क्षेत्र के लिए बिजली उत्पन्न होगी। बरसात में वृद्धि, मिट्टी की उर्वरता में सुधार और अधिक पेड़ हवाई चक्की के सीधे परिणाम नहीं हैं। इसलिए सही उत्तर 'अधिक बिजली' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate technical terms and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या भागात विंडमिल फार्म बांधला जाईल, तर त्या स्थानिक समुदायासाठी सर्वात जास्त फायदा काय असेल?",
+          "choices": [
+            "वाढलेल्या पाऊसाची",
+            "अधिक विद्युत ऊर्जेची",
+            "चांगल्या जमीन उपजींवाची",
+            "अधिक झाडांची"
+          ],
+          "solution": "विंडमिल वातावरणातून ऊर्जा विद्युत ऊर्जेमध्ये रूपांतरित करतात, म्हणून विंडमिल फार्म त्या स्थानिक क्षेत्रासाठी विद्युत ऊर्जा उत्पादन करेल. वाढलेल्या पाऊसाची, चांगल्या जमीन उपजींवाची आणि अधिक झाडांची असे लक्षण विंडमिलमुळे दिसत नाहीत. म्हणूनच योग्य उत्तर 'अधिक विद्युत ऊर्जेची' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks windmills affect weather",
+        null,
+        "Confuses windmills with trees",
+        "Does not understand the role of windmills"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'More electricity' as windmills generate electricity. The other options reflect common misconceptions about windmills' effects on weather, soil, and vegetation.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.1 Air"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.1 Air"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.2 Water"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:47:24.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a family uses a windmill for pumping water and there is no wind for a week, what will happen?",
+      "choices": [
+        "The water will be pumped faster",
+        "The windmill will stop working",
+        "The windmill will use solar energy",
+        "The windmill will start producing electricity"
+      ],
+      "answerIndex": 1,
+      "solution": "The windmill requires wind to operate, so without wind, it will stop working. Solar energy and electricity production are not mentioned as alternatives in the scenario. The windmill cannot pump water faster without wind.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई परिवार पानी पंप करने के लिए एक हवाई चक्की का उपयोग करता है और एक सप्ताह तक कोई हवा नहीं होती है, तो क्या होगा?",
+          "choices": [
+            "पानी तेजी से पंप किया जाएगा",
+            "हवाई चक्की काम बंद कर देगी",
+            "हवाई चक्की सौर ऊर्जा का उपयोग करेगी",
+            "हवाई चक्की बिजली उत्पन्न करना शुरू कर देगी"
+          ],
+          "solution": "हवाई चक्की काम करने के लिए हवा की आवश्यकता होती है, इसलिए हवा न होने पर यह बंद हो जाएगी। सौर ऊर्जा और बिजली उत्पादन के विकल्प के रूप में स्थिति में उल्लेख नहीं किया गया है। हवा के बिना हवाई चक्की पानी को तेजी से पंप नहीं कर सकती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms like 'हवाई चक्की' (windmill) and 'सौर ऊर्जा' (solar energy) as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कुटुंबाने वायूचक्की वापरून पाणी वाहून नेण्यासाठी वापरली आहे आणि एका आठवड्यासाठी वायू नसल्यास, काय होईल?",
+          "choices": [
+            "पाणी जलद वाहून नेले जाईल",
+            "वायूचक्की काम करणे बंद करेल",
+            "वायूचक्की सौर ऊर्जा वापरेल",
+            "वायूचक्की विद्युत उत्पादन करू लागेल"
+          ],
+          "solution": "वायूचक्की काम करण्यासाठी वायूची आवश्यकता असते, म्हणून वायू नसल्यास ती काम करणे बंद करेल. सौर ऊर्जा आणि विद्युत उत्पादनाचा विचार या परिस्थितीत विचारात घेतला गेलेला नाही. वायू नसल्यास वायूचक्की पाणी जलद वाहून नेऊ शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for 'windmill' and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes windmill can function without wind",
+        null,
+        "Confuses windmill with solar-powered device",
+        "Incorrectly assumes windmill can produce electricity without wind"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the windmill requires wind to operate. The other options reflect common misconceptions about alternative energy sources and the function of windmills.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 16,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.8 Resources We use",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:47:24.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What should you do if you notice a leaking tap at home?",
+      "choices": [
+        "Ignore it as it is a small amount of water",
+        "Fix the tap as it leads to water wastage",
+        "Use the leaking water for washing cars",
+        "Wait for the tap to stop leaking on its own"
+      ],
+      "answerIndex": 1,
+      "solution": "Fixing a leaking tap prevents water wastage, which is essential for conserving resources. Ignoring the leak or waiting for it to stop on its own allows more water to be wasted over time. Using the leaking water for other purposes does not stop the waste and may lead to further issues. The correct option directly addresses the problem of water loss.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर आप घर में एक टपकते हुए नल को देखते हैं तो आप क्या करना चाहिए?",
+          "choices": [
+            "छोटी मात्रा में पानी है इसलिए इसे अनदेखा कर दें",
+            "टपकते हुए नल की मरम्मत करें क्योंकि यह पानी के बर्बादी का कारण बनता है",
+            "कार धोने के लिए टपकते हुए पानी का उपयोग करें",
+            "अपने आप टपकना बंद हो जाएगा इसलिए इंतजार करें"
+          ],
+          "solution": "टपकते हुए नल की मरम्मत पानी के बर्बादी को रोकती है जो संसाधनों के संरक्षण के लिए आवश्यक है। नल के टपकने को अनदेखा करने या इसे अपने आप बंद होने के लिए इंतजार करने से समय के साथ अधिक पानी बर्बाद हो सकता है। टपकते हुए पानी का अन्य उद्देश्यों के लिए उपयोग करना बर्बादी को रोकता नहीं है और आगे की समस्याओं का कारण बन सकता है। सही विकल्प पानी के नुकसान की समस्या को सीधे रूप से संबोधित करता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option 2 as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "घरी पाणी चुकत असलेल्या नळाचे लक्ष ठेवल्यास तुम्हाला काय करावे लागेल?",
+          "choices": [
+            "ते अल्प पाणी असल्यामुळे नजर न ठेवणे",
+            "नळ दुरुस्त करावा कारण तो पाणी वाया जाण्याला कारणीभूत होतो",
+            "चारचाकी वाहनांचे धुण्यासाठी चुकत असलेले पाणी वापरावे",
+            "नळ आपोआप बंद होईपर्यंत वाट पाहावी"
+          ],
+          "solution": "चुकत असलेल्या नळाची दुरुस्ती पाणी वाया जाण्याला रोखते, जे संसाधनांच्या बचतेसाठी आवश्यक आहे. नळाच्या चुकतेकडे दुर्लक्ष करणे किंवा त्याला आपोआप बंद होण्याची वाट पाहणे वेळेसह पाणी वाया जाण्याला प्रोत्साहन देते. चुकत असलेल्या पाण्याचा वापर इतर उद्देशांसाठी करणे पाणी वाया जाण्याला थांबवत नाही आणि अधिक अडचणींचा धोका निर्माण करू शकते. योग्य विकल्प पाणी नष्ट होण्याच्या समस्येला सीधा सामोरे जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The correct answer remains option (1), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks small leaks do not matter",
+        null,
+        "thinks using leaking water is a solution",
+        "thinks the problem will solve itself"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as fixing a leak prevents water wastage. The reasoning in the author's solution is sound and matches the misconceptions described.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.2 Water",
+            "Activity 11.3: Let us find out"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.2 Water",
+            "Activity 11.3: Let us find out"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.3 Energy from the Sun"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.4 Forests"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:47:24.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a city increases the number of electric vehicles, what is the most likely effect on air quality?",
+      "choices": [
+        "It will get worse due to more vehicles",
+        "It will improve as electric vehicles do not emit smoke",
+        "It will remain the same",
+        "It will depend on the number of electric vehicles"
+      ],
+      "answerIndex": 1,
+      "solution": "Electric vehicles do not emit smoke or harmful pollutants while operating, so increasing their number is likely to improve air quality. Other options are incorrect because more vehicles do not necessarily worsen air quality if they are electric, air quality would not stay the same if pollution sources are reduced, and while the number of vehicles matters, the primary factor is the type of vehicles used.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक शहर में बिजली वाले वाहनों की संख्या बढ़ा दी जाए, तो वायु की गुणवत्ता पर सबसे अधिक संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "इसके बर्बाद हो जाएगा क्योंकि अधिक वाहन होंगे",
+            "इसके सुधर जाएगा क्योंकि बिजली वाले वाहन धुआं नहीं छोड़ते",
+            "इसके अपरिवर्तित रहेगा",
+            "इसके बिजली वाले वाहनों की संख्या पर निर्भर करेगा"
+          ],
+          "solution": "बिजली वाले वाहन चलते समय धुआं या हानिकारक प्रदूषक नहीं छोड़ते, इसलिए उनकी संख्या बढ़ाना वायु की गुणवत्ता में सुधार की संभावना होती है। अन्य विकल्प गलत हैं क्योंकि अधिक वाहन आवश्यक रूप से वायु की गुणवत्ता को बर्बाद नहीं करते अगर वे बिजली वाले हों, वायु की गुणवत्ता तब नहीं रहेगी अगर प्रदूषण के स्रोत कम हो जाएं, और यद्यपि वाहनों की संख्या महत्वपूर्ण है, लेकिन मुख्य कारक वाहनों के प्रकार पर निर्भर करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर शहराने इलेक्ट्रिक वाहनांची संख्या वाढवली, तर वायू गुणवत्तेवर सर्वात जास्त परिणाम काय असेल?",
+          "choices": [
+            "त्याची खालाबाजू जाईल कारण जास्त वाहने आहेत",
+            "ती सुधारेल कारण इलेक्ट्रिक वाहने धूम्र उत्सर्जित करत नाहीत",
+            "ती तशीच राहील",
+            "ती इलेक्ट्रिक वाहनांच्या संख्येवर अवलंबून राहील"
+          ],
+          "solution": "इलेक्ट्रिक वाहने कार्यरत असताना धूम्र किंवा हानिकारक वायू उत्सर्जित करत नाहीत, म्हणून त्यांची संख्या वाढवल्याने वायू गुणवत्ता सुधारण्याची शक्यता असते. इतर विकल्प चुकीचे आहेत कारण जर वाहने इलेक्ट्रिक असतील तर जास्त वाहने वायू गुणवत्ता खालाबाजू करत नाहीत, जर प्रदूषणाचे स्रोत कमी झाले असतील तर वायू गुणवत्ता तशीच राहू शकत नाही, आणि जरी वाहनांची संख्या महत्वाची असेल तरी अत्यंत महत्वाचा घटक वाहनांच्या प्रकारावर अवलंबून राहतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks all vehicles increase pollution",
+        null,
+        "Does not understand the role of electric vehicles",
+        "Confuses the effect of vehicle type on pollution"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as electric vehicles do not emit smoke and thus improve air quality. The reasoning in the solution is sound and matches the scientific understanding. The distractors reflect common misconceptions about electric vehicles and pollution.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.7 Natural Resources: Renewable and Non-renewable"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 13,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.8 Resources We use"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 14,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.8 Resources We use",
+            "Summary"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 15,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.8 Resources We use",
+            "Let us enhance our learning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:47:24.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A school plans to reduce water usage by harvesting rainwater. Which of the following is a traditional method of rainwater harvesting in India?",
+      "choices": [
+        "Using water from rivers",
+        "Digging wells",
+        "Constructing tanks",
+        "Using solar energy"
+      ],
+      "answerIndex": 2,
+      "solution": "Constructing tanks is a traditional method of rainwater harvesting in India, as it involves collecting and storing rainwater in designated structures. Using water from rivers and digging wells are not specifically related to harvesting rainwater, while using solar energy is a modern technique unrelated to traditional practices.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक स्कूल पानी के उपयोग को कम करने के लिए वर्षा जल संग्रह की योजना बनाता है। निम्न में से कौन-सी भारत में वर्षा जल संग्रह की पारंपरिक विधि है?",
+          "choices": [
+            "नदियों से पानी का उपयोग करना",
+            "कुओं की खुदाई करना",
+            "टैंक बनाना",
+            "सौर ऊर्जा का उपयोग करना"
+          ],
+          "solution": "टैंक बनाना भारत में वर्षा जल संग्रह की एक पारंपरिक विधि है, क्योंकि इसमें वर्षा के पानी को निर्धारित संरचनाओं में एकत्र करके संग्रहित किया जाता है। नदियों से पानी का उपयोग और कुओं की खुदाई वर्षा जल संग्रह से विशेष रूप से संबंधित नहीं हैं, जबकि सौर ऊर्जा का उपयोग आधुनिक तकनीक है जो पारंपरिक अभ्यास से असंबद्ध है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शाळेने पाणी वापर कमी करण्यासाठी पाऊस पाणी एकत्र करण्याचा विचार केला आहे. खालीलपैकी कोणता भारतात पाऊस पाणी एकत्र करण्याचा पारंपरिक पद्धत आहे?",
+          "choices": [
+            "नद्यांमधून पाणी वापरणे",
+            "कुप्पा खोदणे",
+            "टॅंक बांधणे",
+            "सौर ऊर्जेचा वापर करणे"
+          ],
+          "solution": "टॅंक बांधणे ही भारतात पाऊस पाणी एकत्र करण्याची पारंपरिक पद्धत आहे, ज्यामध्ये विशिष्ट संरचनांमध्ये पाऊस पाणी एकत्र करून ठेवले जाते. नद्यांमधून पाणी वापरणे आणि कुप्पा खोदणे ही पाऊस पाणी एकत्र करण्याशी विशेषतः संबंधित नाहीत, तर सौर ऊर्जेचा वापर ही आधुनिक तंत्र आहे जे पारंपरिक पद्धतींशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for traditional rainwater harvesting methods.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to modern or non-traditional methods",
+        "Incorrectly refers to water sources",
+        null,
+        "Confusing renewable energy sources with traditional rainwater harvesting methods"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2 (Constructing tanks), which is a traditional rainwater harvesting method in India. The other options are either modern methods, unrelated to harvesting, or confuse energy sources with harvesting techniques.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 16,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.8 Resources We use",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:47:24.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important to conserve water and prevent pollution?",
+      "choices": [
+        "To make more water available for industries only",
+        "To ensure water remains fit for consumption by all living beings",
+        "To reduce the number of trees",
+        "To increase the number of stepwells"
+      ],
+      "answerIndex": 1,
+      "solution": "Water needs to remain clean so that all living beings can safely drink it. Polluted water can harm health and ecosystems, making it unfit for use. The other options do not address the core scientific reason for conserving water and preventing pollution.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जल के संरक्षण और प्रदूषण के रोकथाम के महत्व के बारे में क्यों महत्वपूर्ण है?",
+          "choices": [
+            "केवल उद्योगों के लिए अधिक जल उपलब्ध कराने के लिए",
+            "सभी जीवित प्राणियों द्वारा उपभोग के लिए जल के उपयोगी रहने की गारंटी देने के लिए",
+            "वृक्षों की संख्या कम करने के लिए",
+            "स्टेपवेल्स की संख्या बढ़ाने के लिए"
+          ],
+          "solution": "जल को साफ रखना आवश्यक है ताकि सभी जीवित प्राणी इसे सुरक्षित रूप से पी सकें। प्रदूषित जल स्वास्थ्य और पारिस्थितिक तंत्र को नुकसान पहुंचा सकता है, इसलिए इसका उपयोग अयोग्य बन जाता है। अन्य विकल्प जल के संरक्षण और प्रदूषण के रोकथाम के मूल वैज्ञानिक कारण को संबोधित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाणी व अपशिष्ट नियंत्रित करणे का महत्वाचे आहे?",
+          "choices": [
+            "मात्र उद्योगांसाठी अधिक पाणी उपलब्ध करून देण्यासाठी",
+            "सर्व जीव जीवनासाठी पाणी उपयुक्त राहील याची खात्री करण्यासाठी",
+            "वृक्षांची संख्या कमी करण्यासाठी",
+            "स्टेपवेल्सची संख्या वाढवण्यासाठी"
+          ],
+          "solution": "पाणी स्वच्छ राहिले पाहिजे कारण सर्व जीव त्याचा सुरक्षितपणे उपयोग करू शकतात. पाणी दूषित झाल्यास आरोग्य आणि पर्यावरणाला नुकसान होऊ शकते, ज्यामुळे त्याचा उपयोग अयोग्य ठरतो. इतर विकल्प पाणी व अपशिष्ट नियंत्रित करण्याच्या मूलभूत वैज्ञानिक कारणाला नकारतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks water conservation is only for industries",
+        null,
+        "thinks pollution is related to trees",
+        "thinks stepwells are the main reason for water conservation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is clearly supported by the reasoning provided. The distractors reflect common misconceptions about water conservation and pollution.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.2 Water",
+            "Activity 11.3: Let us find out"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.2 Water",
+            "Activity 11.3: Let us find out"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.3 Energy from the Sun"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu111.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: Nature’s Treasures",
+            "11.4 Forests"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:47:24.530Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

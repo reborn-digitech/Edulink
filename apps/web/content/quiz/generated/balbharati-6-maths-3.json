@@ -15,13 +15,13 @@
     },
     "mr": {
       "name": "संख्यांच्या जगात",
-      "summary": "हा अध्याय संख्यांच्या आणि त्यांच्या दैनिक जीवनातील वापराच्या परिचयाचा आहे."
+      "summary": "हा अध्याय संख्यांचे आणि त्यांच्या दैनिक जीवनातील वापराचे परिचय देतो."
     }
   },
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T12:51:07.547Z",
+  "generatedAt": "2026-11-06T23:47:20.730Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1550,6 +1550,101 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T12:30:45.614Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the result of (+4) - (-2)?",
+      "choices": [
+        "2",
+        "6",
+        "-2",
+        "-6"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 6. Subtracting a negative number is equivalent to adding its positive counterpart, so (+4) - (-2) becomes (+4) + (+2), which equals 6. The other options are incorrect because they do not properly account for the change in sign when subtracting a negative number.",
+      "checkExpr": "4-(-2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "(+4) - (-2) का परिणाम क्या है?",
+          "choices": [
+            "2",
+            "6",
+            "-2",
+            "-6"
+          ],
+          "solution": "सही उत्तर 6 है। एक ऋणात्मक संख्या को घटाना उसके धनात्मक समकक्ष के जोड़ने के समान होता है, अतः (+4) - (-2) के स्थान पर (+4) + (+2) हो जाता है, जो 6 के बराबर होता है। अन्य विकल्प गलत हैं क्योंकि वे ऋणात्मक संख्या को घटाते समय चिह्न में परिवर्तन को सही तरह से ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणते निकाल येतात (+4) - (-2) मध्ये?",
+          "choices": [
+            "2",
+            "6",
+            "-2",
+            "-6"
+          ],
+          "solution": "सही उत्तर 6 आहे. ऋणात्मक संख्या वजा करणे हे त्याच्या धनात्मक बाजूच्या जोडण्यासारखे आहे, म्हणून (+4) - (-2) हे (+4) + (+2) असे बदलते, जे 6 च्या बरोबर असते. इतर उत्तरे चूक आहेत कारण ते ऋणात्मक संख्या वजा करताना चिन्हाच्या बदलाचा योग्य प्रकारे विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for negative and positive numbers.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Subtracts the numbers directly without considering the sign change.",
+        null,
+        "Confuses the subtraction of a negative with simply removing a positive",
+        "Fails to change the sign of the second number during subtraction."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Subtracting a negative number is equivalent to adding its positive counterpart, so (+4) - (-2) = 4 + 2 = 6.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 27,
+          "pageStart": 36,
+          "pageEnd": 38,
+          "headingPath": [
+            "3. In the World of Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 28,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "3. In the World of Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 29,
+          "pageStart": 40,
+          "pageEnd": 40,
+          "headingPath": [
+            "3. In the World of Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T23:47:20.730Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -1566,6 +1566,104 @@
       "generatedAt": "2026-10-22T20:58:44.791Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a box contains 100 vegetables and 65 of them are tomatoes, how many are carrots?",
+      "choices": [
+        "35",
+        "45",
+        "55",
+        "65"
+      ],
+      "answerIndex": 0,
+      "solution": "If there are 100 vegetables in total and 65 are tomatoes, then the remaining vegetables must be 100 - 65 = 35. This means 35 are not tomatoes, which could be carrots. The other options do not result from subtracting 65 from 100 and are therefore incorrect.",
+      "checkExpr": "100-65",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बॉक्स में 100 सब्जियां हैं और उनमें से 65 टमाटर हैं, तो कितनी गाजर हैं?",
+          "choices": [
+            "35",
+            "45",
+            "55",
+            "65"
+          ],
+          "solution": "यदि कुल 100 सब्जियां हैं और 65 टमाटर हैं, तो शेष सब्जियां 100 - 65 = 35 होंगी। इसका अर्थ है कि 35 टमाटर नहीं हैं, जो कि गाजर हो सकती है। अन्य विकल्प 65 को 100 में से घटाने पर प्राप्त नहीं होते हैं और इसलिए गलत हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terms for vegetables and mathematical operations.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बॉक्समध्ये 100 भाज्या असून 65 त्यापैकी टोमॅटो असतील, तर त्यापैकी किती गाजर असतील?",
+          "choices": [
+            "35",
+            "45",
+            "55",
+            "65"
+          ],
+          "solution": "एकूण 100 भाज्या असून 65 टोमॅटो असतील, तर उरलेल्या भाज्या 100 - 65 = 35 असतील. हे अर्थात 35 टोमॅटो नसलेल्या असतील, जे गाजर असू शकतात. इतर विकल्प 65 मधून 100 वजा करून मिळत नाहीत आणि म्हणून चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for vegetables and mathematical operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the subtraction of 65 from 100 as 100 - 55 instead of 100 - 65",
+        "Student subtracts 65 from 100 but adds 10 by mistake",
+        "Confuses the number of tomatoes with the number of carrots"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward arithmetic, and the solution is correct. The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm104.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Vacation w ith My Nani Maa",
+            "Let us Play"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm104.pdf",
+          "ordinal": 5,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Vacation w ith My Nani Maa",
+            "Let us Play"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm104.pdf",
+          "ordinal": 6,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4: Vacation w ith My Nani Maa",
+            "Let us Play"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:42:46.238Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

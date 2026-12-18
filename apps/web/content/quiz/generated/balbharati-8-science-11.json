@@ -4192,6 +4192,682 @@
       "generatedAt": "2026-10-19T09:39:25.080Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a function of the respiratory system?",
+      "choices": [
+        "Transporting oxygen to all parts of the body",
+        "Breaking down food into nutrients",
+        "Producing energy for the body",
+        "Removing waste products from the body"
+      ],
+      "answerIndex": 0,
+      "solution": "Transporting oxygen to all parts of the body is a function of the respiratory system. The respiratory system allows oxygen to enter the body and carbon dioxide to be removed. The circulatory system transports oxygen, the digestive system breaks down food, and the excretory system removes waste products.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा श्वसन तंत्र का कार्य है?",
+          "choices": [
+            "शरीर के सभी भागों में ऑक्सीजन परिवहन करना",
+            "भोजन के पोषक तत्वों में अपघटन करना",
+            "शरीर के लिए ऊर्जा उत्पादन करना",
+            "शरीर से अपशिष्ट पदार्थ निकालना"
+          ],
+          "solution": "शरीर के सभी भागों में ऑक्सीजन परिवहन करना श्वसन तंत्र का कार्य है। श्वसन तंत्र ऑक्सीजन के शरीर में प्रवेश और कार्बन डाइऑक्साइड के निष्कासन की अनुमति देता है। ऑक्सीजन का परिवहन परिसंचरण तंत्र द्वारा किया जाता है, भोजन के पोषक तत्वों में अपघटन पाचन तंत्र द्वारा किया जाता है और अपशिष्ट पदार्थों के निष्कासन के लिए उत्सर्जन तंत्र उत्तरदायी होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original meaning. The correct answer remains option (1), and the distractors are still incorrect. Technical terms like 'श्वसन तंत्र' (respiratory system), 'परिसंचरण तंत्र' (circulatory system), 'पाचन तंत्र' (digestive system), and 'उत्सर्जन तंत्र' (excretory system) are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते श्वसन प्रणालीचे कार्य आहे?",
+          "choices": [
+            "शरीराच्या सर्व भागांमध्ये ऑक्सीजन परिवहन करणे",
+            "खाद्य पदार्थांचे पोषक घटकांमध्ये विघटन करणे",
+            "शरीरासाठी ऊर्जा तयार करणे",
+            "शरीरातून अपशिष्ट पदार्थ दूर करणे"
+          ],
+          "solution": "शरीराच्या सर्व भागांमध्ये ऑक्सीजन परिवहन करणे हे श्वसन प्रणालीचे कार्य आहे. श्वसन प्रणाली ऑक्सीजन शरीरात घेण्यास आणि कार्बन डायऑक्साइड बाहेर काढण्यास मदत करते. ऑक्सीजन परिवहन करणे हे परिसंचरण प्रणालीचे कार्य आहे, खाद्य पदार्थांचे विघटन करणे हे पाचन प्रणालीचे कार्य आहे आणि अपशिष्ट पदार्थ दूर करणे हे उत्सर्जन प्रणालीचे कार्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of the circulatory system with the respiratory system.",
+        "Confuses the function of the digestive system with the respiratory system.",
+        "Confuses the function of the excretory system with the respiratory system."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as transporting oxygen to all parts of the body is a function of the respiratory system. The author's solution and reasoning are accurate and align with the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 97,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 98,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 99,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:37:29.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is true about arteries?",
+      "choices": [
+        "They carry deoxygenated blood only",
+        "They have thin walls and no valves",
+        "They carry blood towards the heart",
+        "They have thick walls and no valves"
+      ],
+      "answerIndex": 3,
+      "solution": "Arteries carry blood away from the heart, and except for the pulmonary artery, they carry oxygenated blood. They have thick walls to withstand the high pressure of blood flow and do not have valves. The other options are incorrect because arteries do not carry deoxygenated blood, they do not have thin walls, and they do not carry blood towards the heart.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा धमनियों के बारे में सही है?",
+          "choices": [
+            "वे केवल अक्सीजनहीन रक्त ले जाती हैं",
+            "वे पतली दीवार वाली होती हैं और कोई वाल्व नहीं होती हैं",
+            "वे रक्त को हृदय की ओर ले जाती हैं",
+            "वे मोटी दीवार वाली होती हैं और कोई वाल्व नहीं होती हैं"
+          ],
+          "solution": "धमनियाँ हृदय से रक्त ले जाती हैं, और परिसंचरण धमनी के अलावा वे ऑक्सीजनयुक्त रक्त ले जाती हैं। उनकी मोटी दीवारें रक्त प्रवाह के उच्च दबाव का सामना करने के लिए होती हैं और उनमें कोई वाल्व नहीं होती है। अन्य विकल्प गलत हैं क्योंकि धमनियाँ अक्सीजनहीन रक्त नहीं ले जाती हैं, उनकी दीवारें पतली नहीं होती हैं और वे रक्त को हृदय की ओर नहीं ले जाती हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रक्तनालांबद्दल खरे आहे?",
+          "choices": [
+            "ते केवळ ऑक्सीजनरहित रक्त वहातात",
+            "त्यांच्या भिंती थरकाई असतात आणि कोणतेही बॅल्व्ह नसतात",
+            "ते रक्त दिलाच्या दिशेने वहातात",
+            "त्यांच्या भिंती मोठ्या असतात आणि कोणतेही बॅल्व्ह नसतात"
+          ],
+          "solution": "रक्तनाल दिलापासून रक्त वहातात, आणि पर्यायी फुफ्फुसीय रक्तनालाव्यतिरिक्त ते ऑक्सीजनयुक्त रक्त वहातात. त्यांच्या मोठ्या भिंती रक्त प्रवाहाच्या उच्च दाबाला सहन करण्यासाठी असतात आणि त्यांना बॅल्व्ह नसतात. इतर विकल्प अयोग्य आहेत कारण रक्तनाल ऑक्सीजनरहित रक्त वहात नाहीत, त्यांच्या भिंती थरकाई नसतात आणि ते रक्त दिलाच्या दिशेने वहात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrect about the type of blood",
+        "Incorrect about the structure",
+        "Incorrect about the direction of blood flow",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3. Arteries have thick walls and no valves, as they carry blood away from the heart under high pressure. The other options are incorrect: arteries do not carry deoxygenated blood (except the pulmonary artery), they do not have thin walls, and they do not carry blood toward the heart.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 100,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 101,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 102,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:37:29.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a person with 'A' blood group donates blood to a person with 'AB' blood group, what will happen?",
+      "choices": [
+        "It will be safe",
+        "It will be fatal",
+        "It will cause infection",
+        "It will not work"
+      ],
+      "answerIndex": 0,
+      "solution": "Blood group 'AB' can receive blood from any other group, including 'A', making the donation safe. The other options are incorrect because there is no evidence of danger, infection, or failure in this type of blood transfer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 'A' रक्त समूह वाला व्यक्ति 'AB' रक्त समूह वाले व्यक्ति को रक्त देता है, तो क्या होगा?",
+          "choices": [
+            "यह सुरक्षित रहेगा",
+            "यह घातक होगा",
+            "यह संक्रमण पैदा करेगा",
+            "यह काम नहीं करेगा"
+          ],
+          "solution": "रक्त समूह 'AB' किसी भी अन्य समूह से रक्त प्राप्त कर सकता है, जिसमें 'A' भी शामिल है, जिसके कारण दान सुरक्षित रहता है। अन्य विकल्प गलत हैं क्योंकि इस प्रकार के रक्त स्थानांतरण में खतरे, संक्रमण या विफलता के कोई प्रमाण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीला 'A' रक्तगट देऊन दुसऱ्या व्यक्तीला 'AB' रक्तगट असलेल्या व्यक्तीला रक्तदान केल्यास काय होईल?",
+          "choices": [
+            "हे सुरक्षित राहील",
+            "हे जीवघेणे असेल",
+            "हे संसर्ग निर्माण करेल",
+            "हे काम करणार नाही"
+          ],
+          "solution": "रक्तगट 'AB' कोणत्याही इतर गटापासून रक्त घेऊ शकतो, जसे की 'A', जे रक्तदान सुरक्षित करते. इतर विकल्प अयोग्य आहेत कारण ह्या प्रकारच्या रक्त हस्तांतरणामध्ये धोका, संसर्ग किंवा अयशस्वीतेचे कोणतेही पुरावे नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "does not understand blood group compatibility",
+        "does not understand blood group compatibility",
+        "does not understand blood group compatibility"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with standard blood group compatibility rules. The author's reasoning for the wrong options is accurate, as all incorrect choices stem from a misunderstanding of blood group compatibility.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 103,
+          "pageStart": 90,
+          "pageEnd": 90,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 104,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 105,
+          "pageStart": 91,
+          "pageEnd": 92,
+          "headingPath": [
+            "11. Human Body and Organ System",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 106,
+          "pageStart": 92,
+          "pageEnd": 92,
+          "headingPath": [
+            "11. Human Body and Organ System",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:37:29.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a person's heart rate increases, which of the following is most likely to happen?",
+      "choices": [
+        "Blood circulation slows down",
+        "Oxygen delivery to tissues decreases",
+        "Waste removal from tissues decreases",
+        "More oxygen is delivered to tissues"
+      ],
+      "answerIndex": 3,
+      "solution": "An increase in heart rate means the heart is pumping more blood per minute, which leads to more oxygen being delivered to tissues. The other options are incorrect because an increased heart rate usually speeds up blood circulation, and waste removal is not necessarily affected in a direct way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति की हृदय गति बढ़ जाती है, तो निम्नलिखित में से कौन-सा सबसे अधिक संभावित घटित होता है?",
+          "choices": [
+            "रक्त परिसंचरण धीमा हो जाता है",
+            "ऊतकों तक ऑक्सीजन के वितरण में कमी आती है",
+            "ऊतकों से अपशिष्ट के निष्कासन में कमी आती है",
+            "अधिक ऑक्सीजन ऊतकों तक वितरित की जाती है"
+          ],
+          "solution": "हृदय गति में वृद्धि का अर्थ है कि हृदय प्रति मिनट अधिक रक्त पंप रहा है, जिसके परिणामस्वरूप ऊतकों तक अधिक ऑक्सीजन वितरित की जाती है। अन्य विकल्प गलत हैं क्योंकि बढ़ी हुई हृदय गति आमतौर पर रक्त परिसंचरण को तेज कर देती है, और अपशिष्ट निष्कासन को सीधे तौर पर प्रभावित नहीं करती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीच्या हृदयाच्या वेगात वाढ झाल्यास, खालीलपैकी कोणते घडू शकते?",
+          "choices": [
+            "रक्त प्रवाह धीमा होतो",
+            "त्वचेला ऑक्सिजन पुरवठा कमी होतो",
+            "त्वचेपासून अपशिष्ट दूर करणे कमी होते",
+            "अधिक ऑक्सिजन त्वचेला पुरवला जातो"
+          ],
+          "solution": "हृदयाच्या वेगात वाढ म्हणजे हृदय एका मिनिटात अधिक रक्त वाहून नेत आहे, जे त्वचेला अधिक ऑक्सिजन पुरवते. इतर विकल्प अयोग्य आहेत कारण वाढलेल्या हृदयाच्या वेगामुळे रक्त प्रवाह वेगवान होतो आणि अपशिष्ट दूर करणे थेट प्रभावित होत नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes increased heart rate leads to slower circulation instead of faster",
+        "Believes increased heart rate reduces oxygen delivery instead of increasing it",
+        "Believes increased heart rate reduces overall blood flow efficiency, thus impairing waste removal",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. The reasoning about increased heart rate leading to more oxygen delivery is accurate. The distractors reflect common misconceptions about heart rate and circulation.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 100,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 101,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 102,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:37:29.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do veins have valves while arteries do not?",
+      "choices": [
+        "To prevent backflow of blood",
+        "To increase blood pressure",
+        "To regulate heart rate",
+        "To allow blood to flow in one direction"
+      ],
+      "answerIndex": 0,
+      "solution": "Veins have valves to prevent the backflow of blood, especially when blood is flowing against gravity. Arteries do not need valves because the pressure from the heart is sufficient to push blood forward. The other options are incorrect because they do not explain the purpose of valves in veins.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रक्त वाहिनियां एंजियों के विपरीत एक वाल्व रखती हैं क्यों?",
+          "choices": [
+            "रक्त के पीछे के बहाव को रोकने के लिए",
+            "रक्त के दबाव को बढ़ाने के लिए",
+            "हृदय की धड़कन को नियंत्रित करने के लिए",
+            "रक्त के एक ही दिशा में बहाव की अनुमति देने के लिए"
+          ],
+          "solution": "रक्त वाहिनियां वाल्व रखती हैं ताकि रक्त के पीछे के बहाव को रोका जा सके, विशेष रूप से जब रक्त गुरुत्वाकर्षण के विपरीत बहता है। एंजियों को वाल्व की आवश्यकता नहीं होती क्योंकि हृदय से दबाव रक्त को आगे धकेलने के लिए पर्याप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे रक्त वाहिनियों में वाल्व के उद्देश्य की व्याख्या नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रक्तवाहिन्यांमध्ये बाल्व्ह असतात तर रक्तनलींमध्ये नसतात का कारण?",
+          "choices": [
+            "रक्ताच्या परत वाहनाचा अटकाव करण्यासाठी",
+            "रक्तदाब वाढवण्यासाठी",
+            "हृदयाच्या धडकीचे नियमन करण्यासाठी",
+            "रक्ताला एका दिशेने वाहत राहण्यासाठी"
+          ],
+          "solution": "रक्तवाहिन्यांमध्ये बाल्व्ह असतात जेणेकरून रक्ताच्या परत वाहनाचा अटकाव होतो, विशेषतः जेव्हा रक्त गुरुत्वाकर्षणाच्या विरुद्ध वाहत असतो. रक्तनलींमध्ये बाल्व्ह नसतात कारण हृदयाच्या दाबामुळे रक्त आगेकूच करत असते. इतर विकल्प चुकीचे आहेत कारण ते रक्तवाहिन्यांमधील बाल्व्हच्या उद्देशाचे विवरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes valves are used to boost blood pressure rather than prevent backflow",
+        "Confusing the function of valves with the function of the heart's natural pacemaker",
+        "Confuses the function of valves with the general directionality of blood flow"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as valves in veins prevent backflow of blood. The author's reasoning for the other options aligns with common misconceptions among students.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 100,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 101,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 102,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:37:29.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is an example of internal respiration?",
+      "choices": [
+        "Oxygen moving from the air into the blood",
+        "Oxygen moving from the blood into the tissues",
+        "Carbon dioxide moving from the tissues into the blood",
+        "Carbon dioxide moving from the blood into the air"
+      ],
+      "answerIndex": 1,
+      "solution": "Oxygen moving from the blood into the tissues is an example of internal respiration. Internal respiration refers to the exchange of gases between the blood and the body's tissues. The other options describe external respiration, which is the exchange of gases between the air and the blood in the lungs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन आंतरिक श्वसन का उदाहरण है?",
+          "choices": [
+            "ऑक्सीजन वायु से रक्त में गमन करना",
+            "ऑक्सीजन रक्त से ऊतकों में गमन करना",
+            "कार्बन डाइऑक्साइड ऊतकों से रक्त में गमन करना",
+            "कार्बन डाइऑक्साइड रक्त से वायु में गमन करना"
+          ],
+          "solution": "रक्त से ऊतकों में ऑक्सीजन का गमन आंतरिक श्वसन का उदाहरण है। आंतरिक श्वसन रक्त एवं शरीर के ऊतकों के बीच गैसों के आदान-प्रदान को कहते हैं। अन्य विकल्प बाह्य श्वसन को बताते हैं जो फेफड़ों में वायु एवं रक्त के बीच गैसों के आदान-प्रदान को कहते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately conveys the scientific concepts with appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते आंतरिक श्वसनाचे उदाहरण आहे?",
+          "choices": [
+            "वायू वातावरणातून रक्तात जाणे",
+            "वायू रक्तातून ऊतींमध्ये जाणे",
+            "कार्बन डायऑक्साइड ऊतींमधून रक्तात जाणे",
+            "कार्बन डायऑक्साइड रक्तातून वातावरणात जाणे"
+          ],
+          "solution": "रक्तातून ऊतींमध्ये वायू जाणे हे आंतरिक श्वसनाचे उदाहरण आहे. आंतरिक श्वसन म्हणजे रक्त आणि शरीराच्या ऊतींमधील वायूंचा विनिमय आहे. इतर विकल्पांमध्ये बाह्य श्वसनाचा विचार केला जातो, जो फुफ्फुसांमध्ये वायू आणि रक्तामध्ये विनिमय आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses external respiration with internal respiration.",
+        null,
+        "Confuses external respiration with internal respiration.",
+        "Confuses external respiration with internal respiration."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies internal respiration as gas exchange between blood and tissues. The author's reasoning for the distractors is valid, as all incorrect options describe external respiration.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 97,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 98,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 99,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:37:29.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important for the walls of alveoli and capillaries to be thin?",
+      "choices": [
+        "To allow rapid diffusion of gases",
+        "To increase the surface area",
+        "To prevent the entry of harmful substances",
+        "To reduce the weight of the lungs"
+      ],
+      "answerIndex": 0,
+      "solution": "The thin walls of alveoli and capillaries allow for the rapid diffusion of gases like oxygen and carbon dioxide between the air in the lungs and the blood. This is essential for efficient gas exchange. Increasing surface area is a result of having many alveoli, not the thin walls. The walls do not prevent the entry of harmful substances. The weight of the lungs is not related to the thinness of the walls.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एल्वियोली और केपिलरी की दीवारों के पतले होने के लिए महत्वपूर्ण क्यों है?",
+          "choices": [
+            "गैसों के तेज़ विसरण की अनुमति देने के लिए",
+            "सतह क्षेत्र को बढ़ाने के लिए",
+            "हानिकारक पदार्थों के प्रवेश को रोकने के लिए",
+            "फेफड़ों के वजन को कम करने के लिए"
+          ],
+          "solution": "एल्वियोली और केपिलरी की पतली दीवारें फेफड़ों में हवा और रक्त के बीच ऑक्सीजन और कार्बन डाइऑक्साइड जैसी गैसों के तेज़ विसरण की अनुमति देती हैं। यह द्वारा दक्ष गैस विनिमय के लिए आवश्यक है। सतह क्षेत्र को बढ़ाना बहुत सारे एल्वियोली होने के कारण होता है, न कि पतली दीवारों के कारण। दीवारें हानिकारक पदार्थों के प्रवेश को रोकती नहीं हैं। फेफड़ों के वजन का पतली दीवारों से कोई संबंध नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अल्विओली आणि कॅपिलरीच्या भिंती थरलेल्या असणे का महत्वपूर्ण आहे?",
+          "choices": [
+            "गॅसच्या तीव्र विसर्जनासाठी",
+            "पृष्ठभागाच्या क्षेत्राचा वाढीसाठी",
+            "हानिकारक पदार्थांच्या प्रवेशाला रोखण्यासाठी",
+            "फुफ्फुसांच्या वजनाची घट करण्यासाठी"
+          ],
+          "solution": "अल्विओली आणि कॅपिलरीच्या थरलेल्या भिंती फुफ्फुसातील हवेतून रक्तात ऑक्सिजन आणि कार्बन डायऑक्साइड यांच्या तीव्र विसर्जनासाठी परवानगी देतात. हे सामायिक गॅस विनिमयासाठी आवश्यक आहे. पृष्ठभागाच्या क्षेत्राची वाढ अल्विओलीच्या संख्येमुळे होते, नाहीतर भिंतीच्या थरलेलेपणामुळे. भिंती हानिकारक पदार्थांच्या प्रवेशाला रोखत नाहीत. फुफ्फुसांचे वजन भिंतीच्या थरलेलेपणाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of surface area with the thinness of walls",
+        "Confuses the role of alveoli in increasing surface area with the thinness of walls",
+        "Student thinks thin walls make the lungs lighter, not realizing it's about gas exchange efficiency"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as thin walls of alveoli and capillaries facilitate rapid gas diffusion. The other options represent common misconceptions about surface area, protection, and weight, which are addressed in the author's solution.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 97,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 98,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 99,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "11. Human Body and Organ System"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:37:29.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

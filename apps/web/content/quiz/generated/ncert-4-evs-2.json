@@ -496,6 +496,124 @@
       "generatedAt": "2026-10-22T22:55:04.859Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which animal has ears that you can see?",
+      "choices": [
+        "Fish",
+        "Frog",
+        "Crow",
+        "Deer"
+      ],
+      "answerIndex": 3,
+      "solution": "Deer have visible ears, which can be seen externally. Fish do not have ears, frogs have eardrums but no external ear structures, and crows have small ear openings that are not easily visible. The correct answer is deer because they have distinct, visible ears.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा जानवर ऐसा है जिसके कान दिखाई देते हैं?",
+          "choices": [
+            "मछली",
+            "मेंढक",
+            "कौआ",
+            "हिरण"
+          ],
+          "solution": "हिरण के कान बाहर से दिखाई देते हैं। मछलियों के कान नहीं होते, मेंढकों के कान के बजाय कान के डिस्क होते हैं लेकिन बाहरी कान की संरचना नहीं होती और कौओं के कान के छिद्र छोटे होते हैं जो आसानी से दिखाई नहीं देते। सही उत्तर हिरण है क्योंकि उनके अलग-अलग दिखाई देने वाले कान होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्राण्याचे कान तुम्हाला दिसतात?",
+          "choices": [
+            "माछा",
+            "मेंढक",
+            "कॉर्व",
+            "माकड"
+          ],
+          "solution": "माकडांचे कान बाह्यरूपाने दिसतात. माछ्यांना कान नसतात, मेंढकांना कानाच्या ताणाची नसते पण बाह्य कानाची रचना नसते आणि कॉर्वला लहान कानाच्या उघडण्या असतात ज्या सहज दिसत नाहीत. बरोबर उत्तर माकड आहे कारण त्यांचे विशिष्ट, दृश्य कान असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological features.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fish with an animal that has visible ears",
+        "Thinks frogs have visible ears",
+        "Believes crows have visible ears",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly supported by the passage. The distractors reflect common misconceptions about animal anatomy.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2",
+            "Who has got my ears?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2",
+            "Read and Write"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2",
+            "Whose Skin"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap102.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2",
+            "Whose Skin"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap102.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2",
+            "Make Your Own Bird"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:20:09.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

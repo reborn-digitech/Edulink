@@ -1,0 +1,1644 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 6 — Statistics",
+  "name": "Statistics",
+  "slug": "balbharati-maths-10-statistics",
+  "summary": "Chapter 6 of Class 10 Mathematics covers the concepts of statistics like mean, median, and mode of grouped data.",
+  "position": 6,
+  "source": "generated against Balbharati Mathematics, Class 10, chapter 6 (\"१० वी गणित भाग - १ इंग्रजी\", chapter 6) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 6 - सांख्यिकी।",
+      "summary": "दसवीं कक्षा के गणित के अध्याय 6 में समूहित आंकड़ों के माध्य, माध्यिका और बहुलक के अवधारणाओं का अध्ययन किया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 6 - सांख्यिकी.",
+      "summary": "दहावी गणिताच्या अध्याय 6 मध्ये समूहित आकडेमोजत च्या माध्य, मध्यमक आणि बहुलक च्या अवधारणांचा अभ्यास केला गेला आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "१० वी गणित भाग - १ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-10T17:42:51.846Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the value chosen as a reference point in the assumed mean method?",
+      "choices": [
+        "Class mark",
+        "Frequency",
+        "Assumed mean",
+        "Deviation"
+      ],
+      "answerIndex": 2,
+      "solution": "The term for the value chosen as a reference point in the assumed mean method is 'assumed mean'. This value serves as a starting point for calculating deviations. 'Class mark' is the midpoint of a class interval, 'frequency' is the number of times a value occurs, and 'deviation' is the difference between a value and the assumed mean.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिकल्पित माध्य विधि में संदर्भ बिंदु के रूप में चुने गए मान के लिए क्या शब्द होता है?",
+          "choices": [
+            "वर्ग चिह्न",
+            "बारंबारता",
+            "अभिकल्पित माध्य",
+            "विचलन"
+          ],
+          "solution": "अभिकल्पित माध्य विधि में संदर्भ बिंदु के रूप में चुने गए मान के लिए शब्द 'अभिकल्पित माध्य' होता है। इस मान का उपयोग विचलन की गणना के लिए आरंभिक बिंदु के रूप में किया जाता है। 'वर्ग चिह्न' एक वर्ग अंतराल का मध्य बिंदु होता है, 'बारंबारता' किसी मान के बार-बार आने की संख्या होती है और 'विचलन' किसी मान और अभिकल्पित माध्य के बीच का अंतर होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi curriculum usage, and the question structure is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अनुमानित माध्य पद्धतीत संदर्भ बिंदू म्हणून निवडलेल्या मूल्याचे नाव काय आहे?",
+          "choices": [
+            "वर्ग मध्य",
+            "बारंबारता",
+            "अनुमानित माध्य",
+            "विचलन"
+          ],
+          "solution": "अनुमानित माध्य पद्धतीत संदर्भ बिंदू म्हणून निवडलेल्या मूल्याचे नाव 'अनुमानित माध्य' आहे. हे मूल्य विचलनांची गणना सुरू करण्यासाठी प्रारंभिक बिंदू म्हणून कार्य करते. 'वर्ग मध्य' हा वर्ग अंतराचा मध्य आहे, 'बारंबारता' हा कोणत्याही मूल्याच्या घटनांची संख्या आहे आणि 'विचलन' हा अनुमानित माध्य आणि मूल्य यांमधील फरक आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Marathi statistical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses class mark with assumed mean",
+        "confuses frequency with assumed mean",
+        null,
+        "confuses deviation with assumed mean"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Assumed mean' as it is explicitly stated in the solution. The other options are common misconceptions that students might have about the components of the assumed mean method.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 79,
+          "pageStart": 143,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 80,
+          "pageStart": 146,
+          "pageEnd": 148,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 81,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a method to present data in a graphical form?",
+      "choices": [
+        "Bar diagram",
+        "Word document",
+        "Handwritten notes",
+        "Audio recording"
+      ],
+      "answerIndex": 0,
+      "solution": "A bar diagram is a graphical method used to represent data, making it easy to compare different categories. A word document, handwritten notes, and audio recording are not graphical representations of data. These options do not visually display data in a structured format.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी डेटा को आलेखीय रूप में प्रस्तुत करने की विधि है?",
+          "choices": [
+            "बार आरेख",
+            "शब्द दस्तावेज",
+            "हाथ से लिखे नोट्स",
+            "ऑडियो रिकॉर्डिंग"
+          ],
+          "solution": "एक बार आरेख डेटा को दर्शाने के लिए एक आलेखीय विधि है, जो अलग-अलग श्रेणियों की तुलना करने में सुविधा प्रदान करता है। शब्द दस्तावेज, हाथ से लिखे नोट्स और ऑडियो रिकॉर्डिंग डेटा के आलेखीय प्रतिनिधित्व नहीं हैं। इन विकल्पों में डेटा को संरचित रूप में दृश्य रूप से प्रदर्शित नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option (1). The distractors remain incorrect in the Hindi version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता डेटा ग्राफिकल रूपात प्रस्तुत करण्याचा एक पद्धत आहे?",
+          "choices": [
+            "बार आलेख",
+            "वर्ड दस्तऐवज",
+            "हाताने लिहिलेले नोट्स",
+            "ऑडिओ रेकॉर्डिंग"
+          ],
+          "solution": "बार आलेख डेटा दर्शविण्यासाठी वापरल्या जाणारा ग्राफिकल पद्धत आहे, ज्यामुळे विविध वर्गांची तुलना करणे सोपे होते. वर्ड दस्तऐवज, हाताने लिहिलेले नोट्स आणि ऑडिओ रेकॉर्डिंग डेटाचे ग्राफिकल प्रतिनिधित्व नाहीत. या विकल्पांमध्ये डेटा संरचित पद्धतीने दृश्यरूपात दर्शवला जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for data presentation methods.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a method of data presentation with a general document format",
+        "Refers to a non-graphical method of data storage",
+        "Refers to a non-graphical method of data storage"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies 'Bar diagram' as a graphical method of data presentation. The other options are not graphical and are correctly dismissed. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 88,
+          "pageStart": 161,
+          "pageEnd": 163,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 89,
+          "pageStart": 163,
+          "pageEnd": 166,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 90,
+          "pageStart": 166,
+          "pageEnd": 169,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the purpose of using the step deviation method?",
+      "choices": [
+        "To increase the number of calculations",
+        "To reduce the calculations",
+        "To make the data more complex",
+        "To make the data less accurate"
+      ],
+      "answerIndex": 1,
+      "solution": "The step deviation method is used to reduce the calculations. This method simplifies the process by minimizing the number of arithmetic operations needed. Choosing to increase calculations or make the data more complex or less accurate would be incorrect because the method's goal is to streamline the process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्टेप विचलन विधि का उपयोग करने का उद्देश्य क्या है?",
+          "choices": [
+            "गणनाओं की संख्या बढ़ाना",
+            "गणनाओं को कम करना",
+            "डेटा को अधिक जटिल बनाना",
+            "डेटा को कम सटीक बनाना"
+          ],
+          "solution": "स्टेप विचलन विधि का उपयोग गणनाओं को कम करने के लिए किया जाता है। इस विधि द्वारा प्रक्रिया को सरल बनाया जाता है जिससे आवश्यक अंकगणितीय संक्रियाओं की संख्या कम हो जाती है। गणनाओं को बढ़ाना या डेटा को अधिक जटिल या कम सटीक बनाना गलत होगा क्योंकि विधि का उद्देश्य प्रक्रिया को सुविधाजनक बनाना है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्यपत्रिका विचलन पद्धतीचा उपयोग करण्याचा उद्देश काय आहे?",
+          "choices": [
+            "गणना संख्या वाढवणे",
+            "गणना कमी करणे",
+            "माहिती अधिक जटिल करणे",
+            "माहिती अधिक अचूक करणे"
+          ],
+          "solution": "कार्यपत्रिका विचलन पद्धतीचा उपयोग गणना कमी करण्यासाठी केला जातो. ही पद्धत आवश्यक असलेल्या अंकगणितीय क्रियांच्या संख्येला कमी करून प्रक्रियेचे सरलीकरण करते. गणना वाढवणे किंवा माहिती अधिक जटिल किंवा अचूक करणे हे चुकीचे निर्णय असतील कारण या पद्धतीचा उद्देश प्रक्रियेचे सरलीकरण करणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for statistical methods.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks the method increases calculations",
+        null,
+        "misunderstands the purpose",
+        "thinks it makes data less accurate"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions for the distractors. The solution correctly identifies option 1 as the correct choice.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 79,
+          "pageStart": 143,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 80,
+          "pageStart": 146,
+          "pageEnd": 148,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 81,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "When the number of observations in a data set is even, how is the median calculated?",
+      "choices": [
+        "Take the average of the two middle numbers",
+        "Take the higher of the two middle numbers",
+        "Take the lower of the two middle numbers",
+        "Take the sum of the two middle numbers"
+      ],
+      "answerIndex": 0,
+      "solution": "When the number of observations in a data set is even, the median is calculated by taking the average of the two middle numbers. This is because the median represents the middle value of the data, and when there is an even number of values, no single number is exactly in the center. The other options are incorrect because they suggest taking only one of the middle numbers or their sum, which does not accurately reflect the central tendency of the data set.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब डेटा सेट में अवलोकनों की संख्या सम होती है, तो माध्यक की गणना कैसे की जाती है?",
+          "choices": [
+            "दो मध्य संख्याओं के औसत को लें",
+            "दो मध्य संख्याओं में से उच्च को लें",
+            "दो मध्य संख्याओं में से निम्न को लें",
+            "दो मध्य संख्याओं के योग को लें"
+          ],
+          "solution": "जब डेटा सेट में अवलोकनों की संख्या सम होती है, तो माध्यक की गणना दो मध्य संख्याओं के औसत के रूप में की जाती है। ऐसा इसलिए है क्योंकि माध्यक डेटा के मध्य मान का प्रतिनिधित्व करता है, और जब डेटा में सम संख्या में मान होते हैं, तो कोई भी एक संख्या बिल्कुल केंद्र में नहीं होती। अन्य विकल्प गलत हैं क्योंकि वे दो मध्य संख्याओं में से केवल एक के लेने या उनके योग के लेने की बात करते हैं, जो डेटा सेट के केंद्रीय प्रवृत्ति का सही ढंग से प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डेटा सेटमधील अवलोकनांची संख्या सम असताना मध्यमान कशाप्रमाणे काढला जातो?",
+          "choices": [
+            "दोन मध्यमान संख्यांचा औसत घ्या",
+            "दोन मध्यमान संख्यांपैकी जास्तीत जास्त संख्या घ्या",
+            "दोन मध्यमान संख्यांपैकी कमीत कमी संख्या घ्या",
+            "दोन मध्यमान संख्यांची बेरीज घ्या"
+          ],
+          "solution": "डेटा सेटमधील अवलोकनांची संख्या सम असताना मध्यमान दोन मध्यमान संख्यांचा औसत घेऊन काढला जातो. हे असे असते कारण मध्यमान डेटाच्या मध्य बिंदूला संकेत करतो, आणि जेव्हा संख्या सम असतात तेव्हा कोणतीही एक संख्या तर्कसंगत रीतीने मध्यात नसते. इतर विकल्प चुकीचे आहेत कारण ते फक्त मध्यमान संख्यांपैकी एक घेण्याचा आणि त्यांच्या बेरजेचा उल्लेख करतात, जे डेटा सेटच्या केंद्रीय प्रवृत्तीला योग्यरीतीने प्रतिबिंबित करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Takes the higher of the two middle numbers",
+        "Takes the lower of the two middle numbers",
+        "Takes the sum of the two middle numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct method for calculating the median when the number of observations is even is to take the average of the two middle numbers. The other options represent common misconceptions, such as selecting only one of the middle values or summing them instead of averaging.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 82,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 83,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 84,
+          "pageStart": 153,
+          "pageEnd": 156,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In the step deviation method, what is the value of u calculated as?",
+      "choices": [
+        "x + A",
+        "x - A",
+        "x / A",
+        "(x - A)/h"
+      ],
+      "answerIndex": 3,
+      "solution": "In the step deviation method, the value of u is calculated as (x - A)/h. This formula accounts for the deviation of the variable x from an assumed mean A, and then scales it by the class interval h. Choosing x + A would incorrectly add the assumed mean, x - A would omit the scaling factor, and x / A would misrepresent the relationship between the variable and the assumed mean.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंतर विचलन विधि में, u का मान किसके रूप में गणना किया जाता है?",
+          "choices": [
+            "x + A",
+            "x - A",
+            "x / A",
+            "(x - A)/h"
+          ],
+          "solution": "अंतर विचलन विधि में, u का मान (x - A)/h के रूप में गणना किया जाता है। इस सूत्र में चर x के अंतर को एक अनुमानित माध्य A से लिया जाता है और फिर इसे वर्ग अंतराल h द्वारा पैमाना बदल दिया जाता है। x + A का चयन गलत रूप से अनुमानित माध्य को जोड़ देगा, x - A मापांक के कारक को छोड़ देगा, और x / A चर और अनुमानित माध्य के बीच संबंध को गलत तरीके से प्रस्तुत करेगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate statistical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "स्टेप विचलन पद्धतीमध्ये, u ची किंमत काय असते?",
+          "choices": [
+            "x + A",
+            "x - A",
+            "x / A",
+            "(x - A)/h"
+          ],
+          "solution": "स्टेप विचलन पद्धतीमध्ये, u ची किंमत (x - A)/h असते. हे सूत्र चल x च्या अनुमानित माध्य A पासून विचलन लक्षात घेते आणि त्याला वर्ग अंतर h ने विभागते. x + A निवडल्यास अनुमानित माध्य चुकून जोडला जाईल, x - A निवडल्यास विभाजन घटक नकारला जाईल आणि x / A निवडल्यास चल आणि अनुमानित माध्य यांच्या संबंधाचे अपूर्णपणे वर्णन होईल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi statistical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds instead of subtracts",
+        "subtracts but forgets to divide",
+        "divides incorrectly",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct formula for u in the step deviation method is (x - A)/h, which matches the key. The author's explanations for the distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 79,
+          "pageStart": 143,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 80,
+          "pageStart": 146,
+          "pageEnd": 148,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 81,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a grouped frequency distribution, what is the term used for the class that contains the median?",
+      "choices": [
+        "Median class",
+        "Mode class",
+        "Mean class",
+        "Range class"
+      ],
+      "answerIndex": 0,
+      "solution": "In a grouped frequency distribution, the class that contains the median is called the median class. This term is specifically used to identify the interval where the median value lies, as it is necessary for calculating the median from grouped data. The other options refer to different statistical measures: mode class refers to the most frequent value, mean class is not a standard term, and range class is not related to the median.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समूहित बारंबारता वितरण में, माध्यिका को समाहित करने वाले वर्ग के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "माध्यिका वर्ग",
+            "बहुलक वर्ग",
+            "माध्य वर्ग",
+            "परास वर्ग"
+          ],
+          "solution": "एक समूहित बारंबारता वितरण में, माध्यिका को समाहित करने वाला वर्ग माध्यिका वर्ग कहलाता है। यह शब्द समूहित आंकड़ों से माध्यिका की गणना करने के लिए आवश्यक माध्यिका मान के स्थान को पहचानने के लिए विशिष्ट रूप से उपयोग किया जाता है। अन्य विकल्पों में अलग-अलग सांख्यिकीय मापदंडों के संदर्भ में बहुलक वर्ग अधिकतम बारंबारता वाले मान को संदर्भित करता है, माध्य वर्ग एक मानक शब्द नहीं है और परास वर्ग माध्यिका से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi statistical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गटबद्ध बारंबारता वितरणात, मध्यमान अंतर्गत असलेल्या वर्गासाठी वापरलेला शब्द काय आहे?",
+          "choices": [
+            "मध्यमान वर्ग",
+            "बहुलक वर्ग",
+            "माध्य वर्ग",
+            "परिसर वर्ग"
+          ],
+          "solution": "गटबद्ध बारंबारता वितरणात, मध्यमान अंतर्गत असलेल्या वर्गास मध्यमान वर्ग म्हणतात. हा शब्द मध्यमान मूल्य असलेल्या अंतराची ओळख करून देण्यासाठी विशिष्टपणे वापरला जातो, कारण गटबद्ध डेटापासून मध्यमानाची गणना करण्यासाठी आवश्यक आहे. इतर विकल्पांमध्ये विविध सांख्यिकी मापदंडांचा संदर्भ आहे: बहुलक वर्ग म्हणजे सर्वात जास्त वारंवारता असलेल्या मूल्याचा संदर्भ आहे, माध्य वर्ग हा मानक शब्द नाही आणि परिसर वर्ग मध्यमानाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate statistical terminology as taught in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses median class with mode class",
+        "Confuses median class with mean class",
+        "Confuses median class with range class"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The distractors are plausible misconceptions related to other measures of central tendency or spread.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 82,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 83,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 84,
+          "pageStart": 153,
+          "pageEnd": 156,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is used to find the mode of grouped data?",
+      "choices": [
+        "Mean",
+        "Median",
+        "Standard deviation",
+        "Formula"
+      ],
+      "answerIndex": 3,
+      "solution": "The mode of grouped data is determined using a specific formula, which provides an estimate based on the frequency distribution. The mean and median are measures of central tendency, while standard deviation is a measure of variability. None of these directly calculate the mode.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किसका उपयोग समूहित डेटा के मोड को ज्ञात करने के लिए किया जाता है?",
+          "choices": [
+            "माध्य",
+            "माध्यिका",
+            "मानक विचलन",
+            "सूत्र"
+          ],
+          "solution": "समूहित डेटा के मोड की गणना एक विशिष्ट सूत्र का उपयोग करके की जाती है, जो आवृत्ति वितरण पर आधारित एक अनुमान प्रदान करता है। माध्य और माध्यिका केंद्रीय प्रवृत्ति के माप हैं, जबकि मानक विचलन परिवर्तनशीलता का एक माप है। इनमें से कोई भी मोड की गणना सीधे नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate statistical terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते गटबद्ध डेटाच्या मोडच्या शोधण्यासाठी वापरले जाते?",
+          "choices": [
+            "माध्य",
+            "मध्यमान",
+            "मापक विचलन",
+            "सूत्र"
+          ],
+          "solution": "गटबद्ध डेटाचा मोड एका विशिष्ट सूत्राच्या वापराने ठरवला जातो, जो बारंबारता वितरणावर आधारित एका अंदाजाचे दर्शन करतो. माध्य आणि मध्यमान केंद्रीय प्रवृत्तीचे माप असतात, तर मापक विचलन विचलनाचे माप असते. यापैकी कोणतेही लक्षात घेतले जाऊ शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi statistical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mode with mean",
+        "Confuses mode with median",
+        "Confuses mode with standard deviation",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Formula), as the mode of grouped data is indeed estimated using a specific formula. The other options are measures of central tendency or variability, not methods for finding the mode. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 85,
+          "pageStart": 156,
+          "pageEnd": 158,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 86,
+          "pageStart": 158,
+          "pageEnd": 160,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 87,
+          "pageStart": 160,
+          "pageEnd": 161,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 40% of people have a certain blood group, what is the central angle for that group in a pie diagram?",
+      "choices": [
+        "114°",
+        "140°",
+        "104°",
+        "144°"
+      ],
+      "answerIndex": 3,
+      "solution": "To find the central angle for a pie diagram, we multiply the percentage by 360°. 40% of 360° is (40/100) * 360 = 144°. The other options are incorrect calculations or misinterpretations of the percentage.",
+      "checkExpr": "40*3.6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 40% लोगों के पास एक निश्चित रक्त समूह है, तो एक पाई आरेख में उस समूह के लिए केंद्रीय कोण क्या है?",
+          "choices": [
+            "114°",
+            "140°",
+            "104°",
+            "144°"
+          ],
+          "solution": "एक पाई आरेख के लिए केंद्रीय कोण ज्ञात करने के लिए, हम प्रतिशत को 360° से गुणा करते हैं। 360° का 40% (40/100) * 360 = 144° है। अन्य विकल्प गलत गणना या प्रतिशत के गलत अर्थात्करण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'पाई आरेख' (pie chart) and 'केंद्रीय कोण' (central angle) as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "40% लोगांचा एक निश्चित रक्त जमाना असल्यास, त्या जमानासाठी एका पाय आलेखात अंशकेंद्रीय कोन किती असेल?",
+          "choices": [
+            "114°",
+            "140°",
+            "104°",
+            "144°"
+          ],
+          "solution": "पाय आलेखात अंशकेंद्रीय कोन शोधण्यासाठी, आम्ही शेकडा 360° ने गुणिले पाहिजे. 40% चा 360° हा (40/100) * 360 = 144° आहे. इतर विकल्प शेकडा च्या चुकीच्या गणना किंवा अपातळ व्याख्या आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "multiplies 40 by 3 instead of 3.6",
+        "adds 100 to 40",
+        "multiplies 40 by 2.6",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct calculation is (40/100) * 360 = 144°, which matches the author's key. The distractors represent common calculation errors, such as incorrect multiplication factors or addition.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 94,
+          "pageStart": 174,
+          "pageEnd": 176,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 95,
+          "pageStart": 176,
+          "pageEnd": 178,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 96,
+          "pageStart": 178,
+          "pageEnd": 178,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the assumed mean is 2250 and the sum of fd is -10000, what is the mean?",
+      "choices": [
+        "2150",
+        "2250",
+        "2350",
+        "3250"
+      ],
+      "answerIndex": 0,
+      "solution": "The mean is calculated as A + (Σfd)/N. Here, A is 2250 and Σfd is -10000. If N is 100, then the mean is 2250 + (-10000)/100 = 2250 - 100 = 2150. Choosing 2250 ignores the adjustment from Σfd. Choosing 2350 incorrectly adds instead of subtracts. Choosing 3250 suggests a significant calculation error.",
+      "checkExpr": "2250 + (-10000)/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि अपेक्षित माध्य 2250 है और fd का योग -10000 है, तो माध्य क्या है?",
+          "choices": [
+            "2150",
+            "2250",
+            "2350",
+            "3250"
+          ],
+          "solution": "माध्य की गणना A + (Σfd)/N के रूप में की जाती है। यहां, A 2250 है और Σfd -10000 है। यदि N 100 है, तो माध्य 2250 + (-10000)/100 = 2250 - 100 = 2150 होता है। 2250 का चयन Σfd से संशोधन को अनदेखा करता है। 2350 का चयन घटाने के बजाय जोड़ने की गलती करता है। 3250 का चयन एक महत्वपूर्ण गणना त्रुटि को दर्शाता है।",
+          "imageAlt": null,
+          "critique": "Hindi translation is accurate, maintains original meaning, and uses appropriate statistical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर अपेक्षित माध्य 2250 असेल आणि fd ची बेरीज -10000 असेल, तर माध्य किती असेल?",
+          "choices": [
+            "2150",
+            "2250",
+            "2350",
+            "3250"
+          ],
+          "solution": "माध्य A + (Σfd)/N असे गणला जातो. येथे A 2250 आहे आणि Σfd -10000 आहे. जर N 100 असेल, तर माध्य 2250 + (-10000)/100 = 2250 - 100 = 2150. 2250 निवडणे Σfd मुळे झालेल्या सुधारणेचा निर्णय घेत नाही. 2350 निवडणे बेरीज करण्याऐवजी बेरीज कमी करण्याचा चुकीचा निर्णय घेत नाही. 3250 निवडणे एक मोठा गणना चूक दर्शवते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "forgets to subtract",
+        "adds instead of subtracts",
+        "miscalculates"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, and the key is justified. The mean is calculated as A + (Σfd)/N, and the correct answer is 2150. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 79,
+          "pageStart": 143,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 80,
+          "pageStart": 146,
+          "pageEnd": 148,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 81,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is used to find the median of grouped data?",
+      "choices": [
+        "Class interval",
+        "Class frequency",
+        "Cumulative frequency",
+        "Class limit"
+      ],
+      "answerIndex": 2,
+      "solution": "Cumulative frequency is used to find the median of grouped data because it shows the total number of observations up to a certain class, allowing the median to be located. Class interval refers to the range of values in a class, class frequency is the number of observations in a class, and class limit defines the boundaries of a class, none of which directly help in determining the median.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किसका उपयोग समूहीकृत डेटा के माध्यिका को ज्ञात करने के लिए किया जाता है?",
+          "choices": [
+            "वर्ग अंतराल",
+            "वर्ग आवृत्ति",
+            "संचयी आवृत्ति",
+            "वर्ग सीमा"
+          ],
+          "solution": "संचयी आवृत्ति का उपयोग समूहीकृत डेटा के माध्यिका को ज्ञात करने के लिए किया जाता है क्योंकि यह एक निश्चित वर्ग तक अवलोकनों की कुल संख्या दिखाती है, जिससे माध्यिका की स्थिति ज्ञात की जा सकती है। वर्ग अंतराल किसी वर्ग में मानों की सीमा को संदर्भित करता है, वर्ग आवृत्ति किसी वर्ग में अवलोकनों की संख्या होती है, और वर्ग सीमा किसी वर्ग की सीमाओं को परिभाषित करती है, जो कि माध्यिका निर्धारित करने में सीधे मदद नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard statistical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते गटबद्ध डेटाचा मध्यमान शोधण्यासाठी वापरले जाते?",
+          "choices": [
+            "वर्ग अंतर",
+            "वर्ग बारमासी",
+            "संचयी बारमासी",
+            "वर्ग सीमा"
+          ],
+          "solution": "गटबद्ध डेटाचा मध्यमान शोधण्यासाठी संचयी बारमासी वापरली जाते कारण ती एका वर्गापर्यंत अवलोकनांची एकूण संख्या दर्शवते, ज्यामुळे मध्यमान शोधण्यास मदत होते. वर्ग अंतर म्हणजे वर्गातील मूल्यांचा परिसर आहे, वर्ग बारमासी हा वर्गातील अवलोकनांची संख्या आहे आणि वर्ग सीमा हा वर्गाच्या सीमा दर्शवते, ज्यापैकी कोणतेही लक्ष्यात घेण्यासाठी सीधा मदत करत नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match Marathi curriculum, and the logic of the solution is preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses cumulative frequency with class interval",
+        "Confuses cumulative frequency with class frequency",
+        null,
+        "Confuses cumulative frequency with class limit"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (Cumulative frequency), as cumulative frequency is indeed used to find the median of grouped data. The author's reasoning is accurate and aligns with standard statistical methods.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 82,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 83,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 84,
+          "pageStart": 153,
+          "pageEnd": 156,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the formula for mode, what does 'L' represent?",
+      "choices": [
+        "Upper class limit of the modal class",
+        "Lower class limit of the modal class",
+        "Frequency of the modal class",
+        "Class interval of the modal class"
+      ],
+      "answerIndex": 1,
+      "solution": "In the formula for mode, 'L' represents the lower class limit of the modal class. This is because the mode is calculated based on the lower boundary of the class with the highest frequency. The upper class limit, frequency, and class interval serve different roles in the calculation and are not represented by 'L'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मोड के सूत्र में 'L' क्या प्रस्तुत करता है?",
+          "choices": [
+            "मोड क्लास की ऊपरी कक्ष सीमा",
+            "मोड क्लास की निचली कक्ष सीमा",
+            "मोड क्लास की बारंबारता",
+            "मोड क्लास का कक्ष अंतराल"
+          ],
+          "solution": "मोड के सूत्र में 'L' मोड क्लास की निचली कक्ष सीमा को प्रस्तुत करता है। ऐसा इसलिए है क्योंकि मोड की गणना सबसे अधिक बारंबारता वाली कक्ष की निचली सीमा पर आधारित होती है। ऊपरी कक्ष सीमा, बारंबारता और कक्ष अंतराल की गणना में अलग भूमिका होती है और इन्हें 'L' द्वारा प्रस्तुत नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are consistent with standard Hindi-medium educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मोडच्या सूत्रात 'L' काय प्रतिनिधित्व करतो?",
+          "choices": [
+            "मोड वर्गाचा वरचा वर्ग सीमा",
+            "मोड वर्गाचा खालचा वर्ग सीमा",
+            "मोड वर्गाची वारंवारता",
+            "मोड वर्गाचा वर्ग अंतर"
+          ],
+          "solution": "मोडच्या सूत्रात 'L' मोड वर्गाचा खालचा वर्ग सीमा प्रतिनिधित्व करतो. कारण मोड उच्चतम वारंवारता असलेल्या वर्गाच्या खालच्या सीमेवर आधारित गणना केली जाते. वरचा वर्ग सीमा, वारंवारता आणि वर्ग अंतर गणनेमध्ये वेगळ्या भूमिका बजावतात आणि 'L' द्वारे प्रतिनिधित्व केले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses lower limit with upper limit",
+        null,
+        "Confuses frequency with 'L'",
+        "Confuses class interval with 'L'"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as 'L' in the mode formula refers to the lower class limit of the modal class. The other options are common misconceptions about the components of the formula.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 85,
+          "pageStart": 156,
+          "pageEnd": 158,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 86,
+          "pageStart": 158,
+          "pageEnd": 160,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 87,
+          "pageStart": 160,
+          "pageEnd": 161,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In the formula for the median of grouped data, what does 'cf' represent?",
+      "choices": [
+        "Class frequency",
+        "Cumulative frequency",
+        "Class interval",
+        "Class limit"
+      ],
+      "answerIndex": 1,
+      "solution": "In the formula for the median of grouped data, 'cf' represents cumulative frequency. It is the sum of all frequencies up to the class preceding the median class, which is necessary for calculating the median. Class frequency refers to the number of observations in a single class, class interval is the range of values in a class, and class limit refers to the boundaries of a class.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समूहीकृत डेटा के माध्यक के सूत्र में 'cf' क्या प्रस्तुत करता है?",
+          "choices": [
+            "वर्ग आवृत्ति",
+            "संचयी आवृत्ति",
+            "वर्ग अंतराल",
+            "वर्ग सीमा"
+          ],
+          "solution": "समूहीकृत डेटा के माध्यक के सूत्र में 'cf' संचयी आवृत्ति को प्रस्तुत करता है। यह माध्यक वर्ग के पूर्व वर्ग में सभी आवृत्तियों के योग होती है, जो माध्यक की गणना के लिए आवश्यक होती है। वर्ग आवृत्ति किसी एक वर्ग में अवलोकनों की संख्या को संदर्भित करती है, वर्ग अंतराल किसी वर्ग में मानों के श्रेणी को संदर्भित करता है, और वर्ग सीमा किसी वर्ग की सीमाओं को संदर्भित करती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology from textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गुंफलेल्या डेटाच्या मध्यमानाच्या सूत्रात 'cf' काय प्रतिनिधित्व करतो?",
+          "choices": [
+            "वर्ग ऑफक्युरन्सी",
+            "संचयी ऑफक्युरन्सी",
+            "वर्ग अंतर",
+            "वर्ग सीमा"
+          ],
+          "solution": "गुंफलेल्या डेटाच्या मध्यमानाच्या सूत्रात 'cf' संचयी ऑफक्युरन्सी प्रतिनिधित्व करतो. हे मध्यमान वर्गाच्या आधीच्या वर्गाच्या सर्व ऑफक्युरन्सींचे बेरजा आहे, जे मध्यमान गणनेसाठी आवश्यक आहे. वर्ग ऑफक्युरन्सी हा एका वर्गातील ऑब्झर्वेशनची संख्या दर्शवतो, वर्ग अंतर हा वर्गातील मूल्यांचा श्रेणी आहे आणि वर्ग सीमा हा वर्गाच्या सीमा दर्शवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms used for statistical concepts. 'cf' is correctly translated as 'संचयी ऑफक्युरन्सी' (cumulative frequency), and other terms like 'वर्ग ऑफक्युरन्सी' (class frequency) and 'वर्ग अंतर' (class interval) are standard in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses cumulative frequency with class frequency",
+        null,
+        "Confuses cumulative frequency with class interval",
+        "Confuses cumulative frequency with class limit"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 'Cumulative frequency' (option 1). The author's solution and reasoning are accurate, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 82,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 83,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 84,
+          "pageStart": 153,
+          "pageEnd": 156,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a statistic?",
+      "choices": [
+        "μ",
+        "x̄",
+        "σ²",
+        "None"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is x̄ because it represents the sample mean, which is a statistic. μ is a population mean, which is a parameter. σ² is the population variance, also a parameter. None is incorrect because x̄ is a statistic.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक सांख्यिकी है?",
+          "choices": [
+            "μ",
+            "x̄",
+            "σ²",
+            "कोई नहीं"
+          ],
+          "solution": "सही उत्तर x̄ है क्योंकि यह नमूना माध्य को दर्शाता है, जो एक सांख्यिकी है। μ एक जनसंख्या माध्य है, जो एक पैरामीटर है। σ² जनसंख्या परिकल्पना है, जो भी एक पैरामीटर है। कोई नहीं गलत है क्योंकि x̄ एक सांख्यिकी है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate statistical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक सांख्यिकी आहे?",
+          "choices": [
+            "μ",
+            "x̄",
+            "σ²",
+            "कोणतेही नाही"
+          ],
+          "solution": "सही उत्तर x̄ आहे कारण ते नमुना माध्य दर्शवते, जो सांख्यिकी आहे. μ हा लोकसंख्या माध्य आहे, जो एक पैरामीटर आहे. σ² ही लोकसंख्या विचलन आहे, जो देखील पैरामीटर आहे. कोणतेही नाही चूक आहे कारण x̄ एक सांख्यिकी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses population mean with sample mean",
+        null,
+        "Confuses population variance with sample variance",
+        "Thinks all are parameters"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies x̄ as a statistic (sample mean), and correctly explains that μ and σ² are parameters. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 85,
+          "pageStart": 156,
+          "pageEnd": 158,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 86,
+          "pageStart": 158,
+          "pageEnd": 160,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 87,
+          "pageStart": 160,
+          "pageEnd": 161,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a pie diagram, the central angle for the 'production' sector is 90°, and the total number of skilled workers is 18000. How many workers are in the production sector?",
+      "choices": [
+        "4500",
+        "5000",
+        "6000",
+        "7200"
+      ],
+      "answerIndex": 0,
+      "solution": "The number of workers in the production sector is calculated by multiplying the total number of workers (18000) by the proportion of the central angle (90/360), which equals 4500. The other options do not match this calculation.",
+      "checkExpr": "18000*90/360",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पाई चार्ट में, 'उत्पादन' क्षेत्र के लिए केंद्रीय कोण 90° है, और कुल कुशल श्रमिकों की संख्या 18000 है। उत्पादन क्षेत्र में कितने श्रमिक हैं?",
+          "choices": [
+            "4500",
+            "5000",
+            "6000",
+            "7200"
+          ],
+          "solution": "उत्पादन क्षेत्र में श्रमिकों की संख्या कुल श्रमिकों की संख्या (18000) को केंद्रीय कोण के अनुपात (90/360) से गुणा करके निकाली जाती है, जो 4500 के बराबर है। अन्य विकल्प इस गणना से मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पाय आलेखात, 'उत्पादन' क्षेत्राचा केंद्रीय कोन 90° आहे, आणि एकूण तांत्रिक कामगारांची संख्या 18000 आहे. उत्पादन क्षेत्रात किती कामगार आहेत?",
+          "choices": [
+            "4500",
+            "5000",
+            "6000",
+            "7200"
+          ],
+          "solution": "उत्पादन क्षेत्रातील कामगारांची संख्या एकूण कामगारांच्या संख्येच्या (18000) केंद्रीय कोनाच्या भागाने (90/360) गुणाकार करून काढली जाते, जे 4500 च्या बरोबर येते. इतर विकल्प या गणनेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 90° with 1/4 of 18000 instead of 1/4 of 360°",
+        "Confuses the central angle with a direct percentage of the total instead of using the proportionality of 360°",
+        "Confuses the central angle with the percentage directly without converting to a fraction of 360"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and straightforward. The central angle of 90° represents 1/4 of the full circle (360°), so 1/4 of 18000 is indeed 4500. The distractors reflect common misconceptions about how to interpret pie chart angles.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 91,
+          "pageStart": 169,
+          "pageEnd": 171,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 92,
+          "pageStart": 171,
+          "pageEnd": 172,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 93,
+          "pageStart": 172,
+          "pageEnd": 174,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the mean of a data set is 2140 and the step deviation is -0.15, what is the value of h?",
+      "choices": [
+        "400",
+        "2200",
+        "2140",
+        "-60"
+      ],
+      "answerIndex": 0,
+      "solution": "The mean is calculated as A + h * u. Here, A = 2200, u = -0.15, and the mean is 2140. The difference is -60, which equals h * (-0.15). Solving, h = 400. A pupil who takes the mean as h might choose 2140. A pupil who takes A as h might choose 2200. A pupil who miscalculates might choose -60.",
+      "checkExpr": "(-60)/(-0.15)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक डेटा सेट का माध्य 2140 है और चरण विचलन -0.15 है, तो h का मान क्या है?",
+          "choices": [
+            "400",
+            "2200",
+            "2140",
+            "-60"
+          ],
+          "solution": "माध्य की गणना A + h * u के रूप में की जाती है। यहां, A = 2200, u = -0.15, और माध्य 2140 है। अंतर -60 है, जो h * (-0.15) के बराबर है। हल करने पर, h = 400। एक छात्र जो माध्य को h मान ले, 2140 चुन सकता है। एक छात्र जो A को h मान ले, 2200 चुन सकता है। एक छात्र जो गणना गलत कर ले, -60 चुन सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate statistical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका डेटा सेटचे माध्य 2140 आहे आणि चरण विचलन -0.15 आहे, तर h चे मूल्य किती आहे?",
+          "choices": [
+            "400",
+            "2200",
+            "2140",
+            "-60"
+          ],
+          "solution": "माध्य A + h * u असे गणले जाते. इथे A = 2200, u = -0.15 आणि माध्य 2140 आहे. फरक -60 आहे, जो h * (-0.15) बरोबर आहे. उकलून, h = 400. एका विद्यार्थीने माध्य जर h मानला तर 2140 निवडले जाऊ शकते. एका विद्यार्थीने A जर h मानला तर 2200 निवडले जाऊ शकते. एका विद्यार्थीने चूक केल्यास -60 निवडले जाऊ शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "takes mean as h",
+        "takes assumed mean as h",
+        "miscalculates"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The mean formula is applied properly, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 79,
+          "pageStart": 143,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 80,
+          "pageStart": 146,
+          "pageEnd": 148,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 81,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the classes in a frequency distribution are not continuous, what must be done before calculating the median?",
+      "choices": [
+        "Increase the class interval",
+        "Make the classes continuous",
+        "Decrease the number of classes",
+        "Ignore the classes"
+      ],
+      "answerIndex": 1,
+      "solution": "If the classes in a frequency distribution are not continuous, they must be made continuous before calculating the median. This ensures that the data is properly structured to find the exact median value. Increasing the class interval or decreasing the number of classes would distort the data, while ignoring the classes would prevent any meaningful calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बारंबारता वितरण में वर्ग असतत हों, माध्यक की गणना करने से पहले क्या करना आवश्यक है?",
+          "choices": [
+            "वर्ग अंतराल बढ़ाएं",
+            "वर्ग असतत करें",
+            "वर्गों की संख्या कम करें",
+            "वर्गों की उपेक्षा करें"
+          ],
+          "solution": "यदि एक बारंबारता वितरण में वर्ग असतत हों, माध्यक की गणना करने से पहले उन्हें अविच्छिन्न बनाना आवश्यक होता है। इससे यह सुनिश्चित होता है कि डेटा ठीक से संरचित हो जाए ताकि ठीक माध्यक मान प्राप्त किया जा सके। वर्ग अंतराल बढ़ाना या वर्गों की संख्या कम करना डेटा को विकृत कर सकता है, जबकि वर्गों की उपेक्षा करना कोई अर्थपूर्ण गणना करने से रोक देता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and terminology of the original English question. All options and the solution are correctly translated, and the correct answer remains in the same position. The technical terms like 'असतत' (discontinuous) and 'अविच्छिन्न' (continuous) are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संचयी वितरणातील वर्ग असतत असल्यास मध्यम मोजण्यापूर्वी काय करावे लागेल?",
+          "choices": [
+            "वर्ग अंतर वाढवा",
+            "वर्ग असतत करा",
+            "वर्गांची संख्या कमी करा",
+            "वर्गांना अनदेखीत ठेवा"
+          ],
+          "solution": "संचयी वितरणातील वर्ग असतत असल्यास मध्यम मोजण्यापूर्वी त्यांना असतत करावे लागते. हे डेटा योग्यरित्या संरचित करण्यासाठी आवश्यक असते जेणेकरून तपशीलवार मध्यम मूल्य मिळू शकेल. वर्ग अंतर वाढवणे किंवा वर्गांची संख्या कमी करणे डेटाच्या विकृतीला कारणीभूत ठरेल, तर वर्गांना अनदेखीत ठेवणे कोणत्याही अर्थपूर्ण गणनेला अडथळा आणेल.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students might think increasing the interval will fix non-continuous classes, not realizing it's the continuity of classes that matters.",
+        null,
+        "Student thinks reducing classes will fix continuity issues",
+        "Ignores the need to make the classes continuous"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the classes must be made continuous before calculating the median. The author's reasoning is sound and aligns with the correct approach. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 82,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 83,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 84,
+          "pageStart": 153,
+          "pageEnd": 156,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A company wants to determine which colour of bicycles is most in demand. Which measure of central tendency should it use?",
+      "choices": [
+        "Mean",
+        "Median",
+        "Mode",
+        "Range"
+      ],
+      "answerIndex": 2,
+      "solution": "The mode is the measure of central tendency that identifies the most frequently occurring value, which is ideal for determining the most in-demand bicycle colour. The mean and median provide average values that do not reflect popularity, while the range only shows the spread of data, not the most common value.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कंपनी यह निर्धारित करना चाहती है कि कौन सा साइकिल का रंग सबसे अधिक मांग में है। इसके लिए इसे कौन सा केंद्रीय प्रवृत्ति का माप उपयोग करना चाहिए?",
+          "choices": [
+            "माध्य",
+            "माध्यिका",
+            "बहुलक",
+            "परास"
+          ],
+          "solution": "बहुलक केंद्रीय प्रवृत्ति का वह माप है जो सबसे अधिक बार आने वाले मान को बताता है, जो सबसे अधिक मांग में आने वाले साइकिल के रंग का निर्धारण करने के लिए उपयुक्त है। माध्य और माध्यिका औसत मान प्रदान करते हैं जो लोकप्रियता को नहीं दर्शाते हैं, जबकि परास केवल डेटा के फैलाव को दर्शाता है, न कि सबसे सामान्य मान को।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard statistical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कंपनीला जास्तीत जास्त मागणी असलेल्या बाइकच्या रंगाचा निर्णय घेण्याची आवश्यकता आहे. तिने कोणता मध्यमान माप वापरावा?",
+          "choices": [
+            "माध्य",
+            "मध्यमान",
+            "बहुलक",
+            "श्रेणी"
+          ],
+          "solution": "बहुलक हा मध्यमान माप आहे जो सर्वात वारंवार घडणारी किंमत ओळखतो, जो जास्तीत जास्त मागणी असलेल्या बाइकच्या रंगाचा निर्णय घेण्यासाठी उपयुक्त आहे. माध्य आणि मध्यमान सरासरी मूल्य प्रदान करतात जे लोकप्रियतेचे प्रतिबिंबित करत नाहीत, तर श्रेणी माहितीचा प्रसार दर्शवते, जो सर्वात सामान्य मूल्य नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mode with mean",
+        "Confuses mode with median",
+        null,
+        "Confuses mode with range"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is mode, as it represents the most frequently occurring value, which aligns with the company's goal of identifying the most in-demand bicycle color. The author's reasoning is accurate and the misconceptions listed for the distractors are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 85,
+          "pageStart": 156,
+          "pageEnd": 158,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 86,
+          "pageStart": 158,
+          "pageEnd": 160,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 87,
+          "pageStart": 160,
+          "pageEnd": 161,
+          "headingPath": [
+            "6. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:42:51.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

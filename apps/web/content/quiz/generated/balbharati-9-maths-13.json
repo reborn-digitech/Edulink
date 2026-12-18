@@ -1,0 +1,566 @@
+{
+  "subject": "MATHS",
+  "classLevel": 9,
+  "chapter": "Chapter 13 — Circle",
+  "name": "Circle",
+  "slug": "balbharati-maths-9-circle",
+  "summary": "A circle is a closed curve with all points equidistant from the center.",
+  "position": 13,
+  "source": "generated against Balbharati Mathematics, Class 9, chapter 13 (\"९ वी गणित भाग-२ इंग्रजी\", chapter 6) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 13 - वृत्त",
+      "summary": "एक वृत्त एक बंद वक्र होता है जिसके सभी बिंदु केंद्र से समान दूरी पर होते हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 13 - वर्तुळ",
+      "summary": "एक वर्तुळ हे बंद वक्र असते ज्याच्या सर्व बिंदूंचे केंद्रापासून अंतर समान असते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी गणित भाग-२ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-08T05:20:15.834Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 3,
+      "stem": "A circle has a radius of 10 cm. What is the length of its longest chord?",
+      "choices": [
+        "20 cm",
+        "10 cm",
+        "5 cm",
+        "15 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The longest chord of a circle is its diameter. Since the radius is 10 cm, the diameter is 2 × 10 cm = 20 cm. The other options are incorrect because they do not represent the diameter. 10 cm is the radius, 5 cm is half the radius, and 15 cm is not a valid calculation from the given data.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त की त्रिज्या 10 सेमी है। इसकी सबसे लंबी जीवा की लंबाई क्या है?",
+          "choices": [
+            "20 सेमी",
+            "10 सेमी",
+            "5 सेमी",
+            "15 सेमी"
+          ],
+          "solution": "एक वृत्त की सबसे लंबी जीवा इसका व्यास होता है। चूंकि त्रिज्या 10 सेमी है, इसलिए व्यास 2 × 10 सेमी = 20 सेमी है। अन्य विकल्प गलत हैं क्योंकि वे व्यास का प्रतिनिधित्व नहीं करते। 10 सेमी त्रिज्या है, 5 सेमी त्रिज्या का आधा है और 15 सेमी दिए गए आंकड़ों से कोई मान्य गणना नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाचा त्रिज्या 10 सेमी आहे. त्याच्या सर्वात मोठ्या जीवेची लांबी किती असेल?",
+          "choices": [
+            "20 सेमी",
+            "10 सेमी",
+            "5 सेमी",
+            "15 सेमी"
+          ],
+          "solution": "एका वर्तुळाची सर्वात मोठी जीवा त्याचा व्यास असतो. जर त्रिज्या 10 सेमी असेल तर व्यास 2 × 10 सेमी = 20 सेमी असेल. इतर विकल्प अयोग्य आहेत कारण ते व्यास दर्शवत नाहीत. 10 सेमी ही त्रिज्या आहे, 5 सेमी ही त्रिज्येच्या अर्ध्या आहे आणि 15 सेमी हा दिलेल्या माहितीपासून वैध गणना नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses radius with diameter",
+        "Does not double the radius",
+        "Assumes half the radius is the diameter"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the mathematical definition of a circle's longest chord being the diameter. The reasoning for the distractors is also valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 57,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 58,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:20:15.834Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "The radius of a circle is 10 cm, and the distance of a chord from the centre is 6 cm. What is the length of the chord?",
+      "choices": [
+        "16 cm",
+        "8 cm",
+        "12 cm",
+        "32 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The length of the chord can be calculated using the Pythagorean theorem: √(10² - 6²) = √(64) = 8 cm. Since the chord is twice this length, it is 16 cm. The other options are incorrect because they do not double the calculated half-length or use wrong values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त की त्रिज्या 10 सेमी है, तथा एक जीवा के केंद्र से दूरी 6 सेमी है। जीवा की लंबाई क्या है?",
+          "choices": [
+            "16 सेमी",
+            "8 सेमी",
+            "12 सेमी",
+            "32 सेमी"
+          ],
+          "solution": "जीवा की लंबाई पाइथागोरस प्रमेय का उपयोग करके गणना की जा सकती है: √(10² - 6²) = √(64) = 8 सेमी। चूंकि जीवा इस गणना की दोगुनी लंबाई है, इसलिए यह 16 सेमी है। अन्य विकल्प गलत हैं क्योंकि वे गणना की आधी लंबाई को दोगुना नहीं करते या गलत मानों का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाच्या त्रिज्येचे मूल्य 10 सेमी आहे, आणि एका जीवेच्या केंद्रापासून अंतर 6 सेमी आहे. जीवेची लांबी किती असेल?",
+          "choices": [
+            "16 सेमी",
+            "8 सेमी",
+            "12 सेमी",
+            "32 सेमी"
+          ],
+          "solution": "जीवेची लांबी पायथागोरसच्या प्रमेयाच्या माध्यमातून गणित केली जाऊ शकते: √(10² - 6²) = √(64) = 8 सेमी. जीवा ही या गणिताच्या दुप्पट असते, त्यामुळे ती 16 सेमी असते. इतर विकल्प अयोग्य असतात कारण ते गणिताच्या अर्ध्या लांबीची दुप्पट करत नाहीत किंवा चुकीची मूल्ये वापरतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution and options align correctly with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Finds the half-length of the chord",
+        "Confuses radius with chord length",
+        "Assumes the full length is 32 cm"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The author correctly applies the Pythagorean theorem to find the half-length of the chord (8 cm) and then doubles it to get the full length (16 cm). The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 57,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 58,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:20:15.834Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which circle passes through all the vertices of a triangle?",
+      "choices": [
+        "Circumcircle",
+        "Incircle",
+        "Congruent circle",
+        "Concentric circle"
+      ],
+      "answerIndex": 0,
+      "solution": "The circumcircle of a triangle passes through all its vertices. The other options are incorrect because the incircle touches the sides, congruent circles have the same radius, and concentric circles have the same centre but different radii.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा वृत्त त्रिभुज के सभी शीर्षों से गुजरता है?",
+          "choices": [
+            "परिवृत्त",
+            "अंतःवृत्त",
+            "सर्वांगसम वृत्त",
+            "संकेंद्री वृत्त"
+          ],
+          "solution": "त्रिभुज का परिवृत्त इसके सभी शीर्षों से गुजरता है। अन्य विकल्प गलत हैं क्योंकि अंतःवृत्त भुजाओं को स्पर्श करता है, सर्वांगसम वृत्त की समान त्रिज्या होती है और संकेंद्री वृत्त का केंद्र समान होता है लेकिन त्रिज्या अलग-अलग होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणाच्या सर्व शिरोबिंदूंमार्गे जाणारा वर्तुळ कोणता असतो?",
+          "choices": [
+            "परिवृत्त",
+            "अंतर्वृत्त",
+            "सर्वसम वृत्त",
+            "संकेंद्रित वृत्त"
+          ],
+          "solution": "त्रिकोणाचे परिवृत्त त्याच्या सर्व शिरोबिंदूंमार्गे जाते. इतर विकल्प अयोग्य आहेत कारण अंतर्वृत्त बाजूंना स्पर्श करते, सर्वसम वृत्तांचे त्रिज्या समान असतात आणि संकेंद्रित वृत्तांचे केंद्र समान असते पण त्रिज्या वेगळ्या असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses with incircle",
+        "Confuses with congruent circles",
+        "Confuses with concentric circles"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The distractors are plausible misconceptions, and the solution is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 57,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 58,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:20:15.834Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which point is the point of concurrence of all angle bisectors of a triangle?",
+      "choices": [
+        "Centroid",
+        "Circumcentre",
+        "Incentre",
+        "Orthocentre"
+      ],
+      "answerIndex": 2,
+      "solution": "The point of concurrence of all angle bisectors of a triangle is called the incentre. The other options are incorrect because the centroid is the point of concurrence of medians, the circumcentre is the point of concurrence of perpendicular bisectors, and the orthocentre is the point of concurrence of altitudes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा बिंदु एक त्रिभुज के सभी कोण समद्विभाजकों के संगामी बिंदु है?",
+          "choices": [
+            "केन्द्रक",
+            "परिकेन्द्र",
+            "अंतःकेन्द्र",
+            "लम्बकेन्द्र"
+          ],
+          "solution": "एक त्रिभुज के सभी कोण समद्विभाजकों के संगामी बिंदु को अंतःकेन्द्र कहा जाता है। अन्य विकल्प गलत हैं क्योंकि केन्द्रक माध्यिकाओं के संगामी बिंदु होता है, परिकेन्द्र लम्ब समद्विभाजकों के संगामी बिंदु होता है और लम्बकेन्द्र ऊंचाइयों के संगामी बिंदु होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, uses standard terminology, and maintains the original meaning and structure of the question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणाच्या सर्व कोन दुभाजकांच्या एकाग्रतेचा बिंदू कोणता असतो?",
+          "choices": [
+            "केंद्रक",
+            "परिकेंद्र",
+            "अंतर्केंद्र",
+            "लंबकेंद्र"
+          ],
+          "solution": "त्रिकोणाच्या सर्व कोन दुभाजकांच्या एकाग्रतेचा बिंदू अंतर्केंद्र म्हणतात. इतर विकल्प चुकीचे आहेत कारण केंद्रक माध्यिकांच्या एकाग्रतेचा बिंदू आहे, परिकेंद्र लंबदुभाजकांच्या एकाग्रतेचा बिंदू आहे आणि लंबकेंद्र लंबांच्या एकाग्रतेचा बिंदू आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi geometry terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses with centroid",
+        "Confuses with circumcentre",
+        null,
+        "Confuses with orthocentre"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is the Incentre, and the distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 57,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 58,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:20:15.834Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A circle has a radius of 4 cm. A point P is located 4.2 cm from the centre. Where is point P located?",
+      "choices": [
+        "On the circle",
+        "Inside the circle",
+        "Outside the circle",
+        "At the centre"
+      ],
+      "answerIndex": 2,
+      "solution": "If the distance from the centre to a point is greater than the radius, the point lies outside the circle. Here, 4.2 cm is greater than 4 cm, so point P is outside the circle. The other options are incorrect because 4 cm is the radius, so the point is not on the circle, inside the circle, or at the centre.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त की त्रिज्या 4 सेमी है। एक बिंदु P केंद्र से 4.2 सेमी की दूरी पर स्थित है। बिंदु P कहाँ स्थित है?",
+          "choices": [
+            "वृत्त पर",
+            "वृत्त के अंदर",
+            "वृत्त के बाहर",
+            "केंद्र पर"
+          ],
+          "solution": "यदि केंद्र से किसी बिंदु तक की दूरी त्रिज्या से अधिक होती है, तो बिंदु वृत्त के बाहर स्थित होता है। यहां 4.2 सेमी, 4 सेमी से अधिक है, इसलिए बिंदु P वृत्त के बाहर स्थित है। अन्य विकल्प गलत हैं क्योंकि 4 सेमी त्रिज्या है, इसलिए बिंदु वृत्त पर, वृत्त के अंदर या केंद्र पर नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाचा त्रिज्या 4 सें.मी. आहे. बिंदू P केंद्रापासून 4.2 सें.मी. अंतरावर आहे. बिंदू P कुठे आहे?",
+          "choices": [
+            "वर्तुळावर",
+            "वर्तुळात अंतर्गत",
+            "वर्तुळाबाहेर",
+            "केंद्रावर"
+          ],
+          "solution": "केंद्रापासून बिंदूचे अंतर त्रिज्येपेक्षा जास्त असल्यास, बिंदू वर्तुळाबाहेर असतो. येथे 4.2 सें.मी. हे 4 सें.मी. पेक्षा जास्त आहे, म्हणून बिंदू P वर्तुळाबाहेर आहे. इतर विकल्प चुकीचे आहेत कारण 4 सें.मी. ही त्रिज्या आहे, म्हणून बिंदू वर्तुळावर, वर्तुळात अंतर्गत किंवा केंद्रावर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses radius with diameter or incorrectly assumes any point at a distance close to the radius is on the circle",
+        "Student confuses radius with diameter, thinking 4.2 cm is less than the diameter",
+        null,
+        "Student thinks that any point with a distance equal to the radius is at the centre"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically sound. The reasoning matches the mathematical principle that a point is outside a circle if its distance from the center is greater than the radius.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 57,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 58,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:20:15.834Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Two chords of a circle are equidistant from the center. What can be said about the chords?",
+      "choices": [
+        "They are congruent",
+        "They are not congruent",
+        "They are perpendicular",
+        "They intersect at the center"
+      ],
+      "answerIndex": 0,
+      "solution": "If two chords are equidistant from the center of a circle, they are congruent. This is a known property of circles. They are not necessarily parallel, perpendicular, or intersecting at the center.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त की दो जीवाएं केंद्र से समान दूरी पर हैं। जीवाओं के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "वे सर्वांगसम हैं",
+            "वे सर्वांगसम नहीं हैं",
+            "वे लंबवत हैं",
+            "वे केंद्र पर प्रतिच्छेद करती हैं"
+          ],
+          "solution": "यदि दो जीवाएं वृत्त के केंद्र से समान दूरी पर हैं, तो वे सर्वांगसम होती हैं। यह वृत्त के गुणधर्म में से एक है। वे आवश्यक रूप से समांतर, लंबवत या केंद्र पर प्रतिच्छेद नहीं करती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the correct answer and distractors. Technical terms like 'सर्वांगसम' (congruent) and 'जीवा' (chord) are appropriate for a Hindi-medium math curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाचे दोन ज्या केंद्रापासून समान अंतरावर आहेत. त्या ज्यांचे काय म्हणाल जाऊ शकते?",
+          "choices": [
+            "ते एकरूप आहेत",
+            "ते एकरूप नाहीत",
+            "ते लंब आहेत",
+            "ते केंद्रावर छेदतात"
+          ],
+          "solution": "जर एका वर्तुळाच्या दोन ज्या केंद्रापासून समान अंतरावर असतील, तर त्या ज्या एकरूप असतात. हे वर्तुळांचे ज्ञात गुणधर्म आहे. त्या आवश्यकता नसलेल्या समांतर, लंब किंवा केंद्रावर छेदणार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student believes that being equidistant from the center does not guarantee congruence of chords",
+        "Misunderstands the relationship between equidistant chords and their orientation, ",
+        "Confuses the properties of perpendicular and intersecting chords, "
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the known geometric property that equidistant chords from the center of a circle are congruent.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 51,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 52,
+          "pageStart": 87,
+          "pageEnd": 89,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 53,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "6. Circle",
+            "(AP) (PB)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:20:15.834Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

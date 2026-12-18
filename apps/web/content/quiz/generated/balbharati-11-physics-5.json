@@ -1,0 +1,884 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 5 — Gravitation",
+  "name": "Gravitation",
+  "slug": "balbharati-physics-11-gravitation",
+  "summary": "The chapter explains the concept of gravitation, including Newton's law of gravitation and the motion of planets.",
+  "position": 5,
+  "source": "generated against Balbharati Physics, Class 11, chapter 5 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 5 - गुरुत्वाकर्षण",
+      "summary": "अध्याय में गुरुत्वाकर्षण की अवधारणा, न्यूटन के गुरुत्वाकर्षण के नियम और ग्रहों की गति के बारे में समझाया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 5 - गुरुत्वाकर्षण",
+      "summary": "अध्यायात गुरुत्वाकर्षणाची अवधारणा, न्यूटनच्या गुरुत्वाकर्षणाच्या नियमांची आणि ग्रहांच्या गतीची समज दिली आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T06:24:40.550Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the force of mutual attraction between any two objects due to their masses called?",
+      "choices": [
+        "Friction",
+        "Magnetic force",
+        "Gravitational force",
+        "Electrostatic force"
+      ],
+      "answerIndex": 2,
+      "solution": "Gravitational force is the correct answer because it is the fundamental force that attracts any two objects with mass toward each other. Friction is a force that opposes motion between surfaces, magnetic force acts between magnetic objects, and electrostatic force acts between charged objects, none of which are related to mass-based attraction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किन्हीं दो वस्तुओं के द्रव्यमान के कारण उनके मध्य अन्योन्य आकर्षण बल क्या कहलाता है?",
+          "choices": [
+            "घर्षण",
+            "चुंबकीय बल",
+            "गुरुत्वीय बल",
+            "विद्युत स्थैतिक बल"
+          ],
+          "solution": "गुरुत्वीय बल सही उत्तर है क्योंकि यह मूल बल है जो किसी भी दो वस्तुओं के द्रव्यमान के कारण उन्हें एक दूसरे की ओर आकर्षित करता है। घर्षण एक ऐसा बल है जो सतहों के बीच गति का विरोध करता है, चुंबकीय बल चुंबकीय वस्तुओं के बीच कार्य करता है और विद्युत स्थैतिक बल आवेशित वस्तुओं के बीच कार्य करता है, जिनमें से कोई भी द्रव्यमान-आधारित आकर्षण से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्याही दोन वस्तूंमधील द्रव्यमानामुळे होणारा अंतर्गत आकर्षण बल काय म्हणतात?",
+          "choices": [
+            "घर्षण",
+            "चुंबकीय बल",
+            "गुरुत्वीय बल",
+            "विद्युत स्थैतिक बल"
+          ],
+          "solution": "गुरुत्वीय बल हा योग्य उत्तर आहे कारण हे मूलभूत बल असते जे कोणत्याही दोन वस्तूंमध्ये द्रव्यमानामुळे एकमेकांकडे आकर्षित करते. घर्षण हा बल असतो जो सतहींमध्ये गतीला विरोध करतो, चुंबकीय बल हा चुंबकीय वस्तूंमध्ये कार्य करतो आणि विद्युत स्थैतिक बल हा आवेशित वस्तूंमध्ये कार्य करतो, जे कोणत्याही द्रव्यमानावर आधारित आकर्षणाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses gravity with friction",
+        "Confuses gravity with magnetic force",
+        null,
+        "Confuses gravitational force with electric force due to similar terminology"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly formulated and the solution is sound. The correct answer is 'Gravitational force' as it is the force of mutual attraction between objects due to their masses.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 113,
+          "pageStart": 88,
+          "pageEnd": 88,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 114,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 115,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of the acceleration due to gravity at the centre of the Earth?",
+      "choices": [
+        "Infinite",
+        "Zero",
+        "Same as at the surface",
+        "Greater than at the poles"
+      ],
+      "answerIndex": 1,
+      "solution": "At the centre of the Earth, the gravitational forces from all directions cancel out, resulting in zero net gravitational acceleration. Hence, the acceleration due to gravity is zero at the centre of the Earth. The other options are incorrect because: (1) infinite is not possible, (3) the value is not the same as at the surface, and (4) it is not greater than at the poles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पृथ्वी के केंद्र पर गुरुत्वीय त्वरण का मान क्या होता है?",
+          "choices": [
+            "अनंत",
+            "शून्य",
+            "सतह के समान",
+            "ध्रुवों के बराबर अधिक"
+          ],
+          "solution": "पृथ्वी के केंद्र पर सभी दिशाओं से गुरुत्वीय बल एक दूसरे को निरस्त कर देते हैं, जिसके परिणामस्वरूप शून्य शुद्ध गुरुत्वीय त्वरण प्राप्त होता है। अतः पृथ्वी के केंद्र पर गुरुत्वीय त्वरण शून्य होता है। अन्य विकल्प गलत हैं क्योंकि: (1) अनंत संभव नहीं है, (3) मान सतह के समान नहीं होता है, और (4) यह ध्रुवों के बराबर अधिक नहीं होता है।",
+          "imageAlt": null,
+          "critique": "All elements match the original English version in meaning, structure, and terminology. The solution correctly identifies option (2) as the correct answer, and the Hindi terms used are standard in Indian physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमिगताच्या मध्यात गुरुत्वाकर्षणाच्या त्वरणाची किंमत किती आहे?",
+          "choices": [
+            "अनंत",
+            "शून्य",
+            "तटावरील जितकी",
+            "ध्रुवांपेक्षा जास्त"
+          ],
+          "solution": "भूमिगताच्या मध्यात, सर्व दिशांमधून गुरुत्वाकर्षण बल रद्द होतात, ज्यामुळे शून्य नेट गुरुत्वाकर्षण त्वरण मिळतो. त्यामुळे भूमिगताच्या मध्यात गुरुत्वाकर्षणाच्या त्वरणाची किंमत शून्य आहे. इतर विकल्प अयोग्य आहेत कारण: (1) अनंत शक्य नाही, (3) किंमत तटावरील जितकी नाही, आणि (4) ध्रुवांपेक्षा जास्त नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes gravity is infinite at the Earth's centre",
+        null,
+        "Assumes gravity remains constant inside the Earth",
+        "Fails to recognize that gravity varies inside the Earth"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that gravitational forces cancel at the center of the Earth, leading to zero acceleration. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 134,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 135,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 136,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What happens to the apparent weight of a person in a lift when the lift accelerates upward?",
+      "choices": [
+        "The person feels lighter",
+        "The person feels heavier",
+        "The person's weight remains the same",
+        "The person's weight becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "When the lift accelerates upward, the normal force (N) exerted by the floor of the lift on the person is greater than the person's actual weight (mg). This makes the person feel heavier. The other options are incorrect because: (1) feeling lighter occurs during downward acceleration, (2) weight remaining the same is false when acceleration is present, and (3) weight becoming zero happens only in free fall, not when accelerating upward.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक लिफ्ट में व्यक्ति के आभासी भार पर क्या प्रभाव पड़ता है जब लिफ्ट ऊपर की ओर त्वरित होती है?",
+          "choices": [
+            "व्यक्ति हल्का महसूस करता है",
+            "व्यक्ति भारी महसूस करता है",
+            "व्यक्ति का भार समान रहता है",
+            "व्यक्ति का भार शून्य हो जाता है"
+          ],
+          "solution": "जब लिफ्ट ऊपर की ओर त्वरित होती है, तो लिफ्ट के फर्श द्वारा व्यक्ति पर लगने वाला सामान्य बल (N) व्यक्ति के वास्तविक भार (mg) से अधिक होता है। इससे व्यक्ति भारी महसूस करता है। अन्य विकल्प गलत हैं क्योंकि: (1) हल्का महसूस करना नीचे की ओर त्वरण के समय होता है, (2) भार समान रहता है तब गलत है जब त्वरण उपस्थित होता है, और (3) भार शून्य हो जाता है केवल मुक्त पतन में होता है, ऊपर की ओर त्वरण के समय नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लिफ्ट वर उंच जात असताना व्यक्तीच्या दिसणार्‍या वजनावर काय परिणाम होतो?",
+          "choices": [
+            "व्यक्ती हलकी वाटते",
+            "व्यक्ती भारी वाटते",
+            "व्यक्तीचे वजन अचल राहते",
+            "व्यक्तीचे वजन शून्य होते"
+          ],
+          "solution": "जेव्हा लिफ्ट वर उंच जात असते तेव्हा लिफ्टच्या फरशीने व्यक्तीवर लागणारा सामान्य बल (N) व्यक्तीच्या खर्च वजनापेक्षा (mg) जास्त असतो. हे व्यक्तीला भारी वाटते. इतर विकल्प चुकीचे आहेत कारण: (1) हलके वाटणे खाली जात असताना होते, (2) वजन अचल राहते हे खोटे आहे जेव्हा त्वरण असते, आणि (3) वजन शून्य होते हे फक्त मुक्त पाडल्याच्या वेळी होते, वर जाणार्‍या त्वरणाच्या वेळी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses upward acceleration with downward",
+        null,
+        "Does not account for increased normal force",
+        "Fails to recognize the effect of acceleration on apparent weight"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that when a lift accelerates upward, the normal force exceeds the person's weight, making them feel heavier. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 134,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 135,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 136,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the distance between the Sun and Earth is doubled, what happens to the gravitational force between them?",
+      "choices": [
+        "It doubles",
+        "It halves",
+        "It becomes one-fourth",
+        "It becomes four times"
+      ],
+      "answerIndex": 2,
+      "solution": "Gravitational force is inversely proportional to the square of the distance between two objects. If the distance is doubled, the force decreases by a factor of four. Therefore, the correct answer is 'It becomes one-fourth.' The other options incorrectly suggest a direct relationship or a different proportionality than what is dictated by the inverse square law.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि सूर्य और पृथ्वी के बीच की दूरी दुगुनी कर दी जाए तो उनके बीच गुरुत्वाकर्षण बल पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह दुगुना हो जाता है",
+            "यह आधा हो जाता है",
+            "यह चौथाई हो जाता है",
+            "यह चार गुना हो जाता है"
+          ],
+          "solution": "गुरुत्वाकर्षण बल दो वस्तुओं के बीच की दूरी के वर्ग के व्युत्क्रमानुपाती होता है। यदि दूरी दुगुनी कर दी जाए तो बल चार गुना कम हो जाता है। अतः सही उत्तर 'यह चौथाई हो जाता है' है। अन्य विकल्प गलत रूप से सीधा संबंध या वर्ग के व्युत्क्रमानुपाती के अलावा अन्य अनुपात का सुझाव देते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the scientific meaning, and uses standard Hindi terminology for physics concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सूर्य आणि पृथ्वीमधील अंतर दुप्पट झाल्यास, त्यांच्यातील गुरुत्वीय बलावर काय परिणाम होतो?",
+          "choices": [
+            "ते दुप्पट होते",
+            "ते अर्धे होते",
+            "ते चौथाई होते",
+            "ते चार पट होते"
+          ],
+          "solution": "गुरुत्वीय बल दोन वस्तूंमधील अंतराच्या वर्गाच्या व्यस्त प्रमाणात असते. जर अंतर दुप्पट झाले, तर बल चार पट कमी होते. त्यामुळे, योग्य उत्तर 'ते चौथाई होते' आहे. इतर विकल्प चुकीच्या प्रत्यक्ष संबंधाचा अंदाज देतात किंवा वर्गाच्या व्यस्त प्रमाणाच्या नियमापेक्षा वेगळ्या प्रमाणात असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes force is directly proportional to distance",
+        "Incorrectly assumes force is inversely proportional to distance",
+        null,
+        "Incorrectly assumes force is proportional to the square of distance"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies Newton's law of universal gravitation, which states that gravitational force is inversely proportional to the square of the distance between two objects. Doubling the distance reduces the force to one-fourth, making option 2 the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 113,
+          "pageStart": 88,
+          "pageEnd": 88,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 114,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 115,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a point mass is inside a hollow, thin spherical shell of uniform density, what happens to the gravitational force on the point mass if the mass of the shell is doubled?",
+      "choices": [
+        "It remains zero",
+        "It doubles",
+        "It becomes half",
+        "It depends on the position of the point mass"
+      ],
+      "answerIndex": 0,
+      "solution": "The gravitational force on a point mass inside a hollow, thin spherical shell of uniform density is always zero due to the symmetry of the shell, which causes all gravitational forces to cancel out. Doubling the mass of the shell does not change this result because the cancellation remains complete regardless of the shell's mass. The other options are incorrect because they imply the force depends on the shell's mass or the position of the point mass, which is not the case in this scenario.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बिंदु द्रव्यमान एक एकसमान घनत्व वाले पतले खोखले गोलीय कोश के भीतर होता है, तो कोश के द्रव्यमान को दोगुना करने पर बिंदु द्रव्यमान पर गुरुत्वीय बल क्या होता है?",
+          "choices": [
+            "यह शून्य रहता है",
+            "यह दोगुना हो जाता है",
+            "यह आधा हो जाता है",
+            "यह बिंदु द्रव्यमान की स्थिति पर निर्भर करता है"
+          ],
+          "solution": "एक एकसमान घनत्व वाले पतले खोखले गोलीय कोश के भीतर एक बिंदु द्रव्यमान पर गुरुत्वीय बल हमेशा शून्य होता है क्योंकि कोश के सममिति के कारण सभी गुरुत्वीय बल एक दूसरे को निरस्त कर देते हैं। कोश के द्रव्यमान को दोगुना करने से इस परिणाम में कोई परिवर्तन नहीं होता है क्योंकि कोश के द्रव्यमान के बदलने पर भी पूर्ण निरसन बना रहता है। अन्य विकल्प गलत हैं क्योंकि वे बल के कोश के द्रव्यमान या बिंदु द्रव्यमान की स्थिति पर निर्भर करने का अनुमान देते हैं, जो इस परिस्थिति में सही नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are consistent with standard Hindi physics vocabulary.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बिंदू द्रव्यमानाचा एका एकरूप घनता असलेल्या पातळ खोल गोलाकार खोलीत असल्यास, खोलीच्या द्रव्यमानाचा दुप्पट केल्यास बिंदू द्रव्यमानावर गुरुत्वीय बलावर काय परिणाम होतो?",
+          "choices": [
+            "तो शून्य राहतो",
+            "तो दुप्पट होतो",
+            "तो अर्धा होतो",
+            "तो बिंदू द्रव्यमानाच्या स्थितीवर अवलंबून असतो"
+          ],
+          "solution": "एका एकरूप घनता असलेल्या पातळ खोल गोलाकार खोलीत बिंदू द्रव्यमानावर गुरुत्वीय बल हमखास शून्य असतो कारण खोलीच्या सममितीमुळे सर्व गुरुत्वीय बलांचे रद्द होते. खोलीच्या द्रव्यमानाचा दुप्पट केल्याने या निकालात कोणताही बदल होत नाही कारण खोलीच्या द्रव्यमानावर अवलंबून न राहता रद्द होणे चालू राहते. इतर विकल्प अयोग्य आहेत कारण ते बलाच्या खोलीच्या द्रव्यमानावर किंवा बिंदू द्रव्यमानाच्या स्थितीवर अवलंबून असल्याचा अर्थ देतात, जे या परिस्थितीत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil might think the force is affected by the shell's mass, not recognizing that the symmetry keeps it zero.",
+        "The pupil might think the force is directly proportional to the shell's mass, not understanding the cancellation effect.",
+        "The pupil might think the force depends on the point mass's position, not realizing the symmetry ensures zero force."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the principle of gravitational force inside a spherical shell, noting that the force remains zero due to symmetry, even when the shell's mass changes. The reasoning is sound and matches the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 119,
+          "pageStart": 93,
+          "pageEnd": 93,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 120,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 121,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A satellite is orbiting the Earth in a circular path. What is the direction of the centripetal acceleration of the satellite?",
+      "choices": [
+        "Toward the centre of the Earth",
+        "Away from the centre of the Earth",
+        "In the direction of the satellite's velocity",
+        "Perpendicular to the direction of the satellite's velocity"
+      ],
+      "answerIndex": 0,
+      "solution": "The centripetal acceleration of a satellite orbiting the Earth in a circular path is always directed toward the centre of the Earth. This is because the gravitational force, which provides the necessary centripetal force, acts toward the Earth's centre. The other options are incorrect because: (1) acceleration away from the Earth is not possible in circular motion, (2) direction of velocity is tangential, and (3) centripetal acceleration is not perpendicular to velocity but directed toward the centre.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक उपग्रह पृथ्वी के चारों ओर वृत्ताकार पथ पर घूम रहा है। उपग्रह के अभिकेंद्रीय त्वरण की दिशा क्या है?",
+          "choices": [
+            "पृथ्वी के केंद्र की ओर",
+            "पृथ्वी के केंद्र से दूर",
+            "उपग्रह के वेग की दिशा में",
+            "उपग्रह के वेग की दिशा के लंबवत"
+          ],
+          "solution": "पृथ्वी के चारों ओर वृत्ताकार पथ पर घूम रहे उपग्रह के अभिकेंद्रीय त्वरण हमेशा पृथ्वी के केंद्र की ओर दिष्ट होता है। इसका कारण यह है कि गुरुत्वाकर्षण बल, जो आवश्यक अभिकेंद्रीय बल प्रदान करता है, पृथ्वी के केंद्र की ओर कार्य करता है। अन्य विकल्प गलत हैं क्योंकि: (1) वृत्ताकार गति में पृथ्वी से दूर त्वरण संभव नहीं है, (2) वेग की दिशा स्पर्शरेखीय होती है, और (3) अभिकेंद्रीय त्वरण वेग के लंबवत नहीं होता बल्कि केंद्र की ओर दिष्ट होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक उपग्रह एका वृत्ताकार मार्गाने पृथ्वीच्या फेरी घालत आहे. उपग्रहाच्या अभिकेंद्रीय त्वरणाची दिशा कशी असेल?",
+          "choices": [
+            "पृथ्वीच्या केंद्राकडे",
+            "पृथ्वीच्या केंद्रापासून",
+            "उपग्रहाच्या वेगाच्या दिशेत",
+            "उपग्रहाच्या वेगाच्या दिशेला लंबरूप"
+          ],
+          "solution": "पृथ्वीच्या फेरी घालणाऱ्या उपग्रहाच्या अभिकेंद्रीय त्वरणाची दिशा नेहमी पृथ्वीच्या केंद्राकडे असते. हे त्यामुळे असते कारण गुरुत्वाकर्षण बल, जे आवश्यक अभिकेंद्रीय बल पुरवते, पृथ्वीच्या केंद्राकडे कार्य करते. इतर विकल्प चुकीचे आहेत कारण: (1) वृत्ताकार गतीत बल पृथ्वीपासून दूर असणे शक्य नाही, (2) वेगाची दिशा स्पर्शमार्गीय असते, आणि (3) अभिकेंद्रीय त्वरण वेगाला लंबरूप नसते तर केंद्राकडे असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes acceleration is outward in circular motion",
+        "Thinks velocity direction determines acceleration direction",
+        "Misunderstands the relationship between velocity and acceleration in circular motion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that centripetal acceleration is directed toward the center of the circular path, which in this case is the Earth's center. The reasoning for the distractors aligns with common misconceptions about circular motion.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 134,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 135,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 136,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the gravitational force between two objects is 1 N when they are separated by a distance r, what will be the gravitational force when the distance is increased to 3r?",
+      "choices": [
+        "1/3 N",
+        "1/6 N",
+        "1/9 N",
+        "1/12 N"
+      ],
+      "answerIndex": 2,
+      "solution": "The gravitational force is inversely proportional to the square of the distance. If the distance is tripled, the force becomes 1/9th of the original force. Therefore, the new force is 1 N / 9 = 1/9 N. The other options incorrectly suggest different proportionalities, such as 1/3 (which would be the case if the force were inversely proportional to the distance itself, not the square).",
+      "checkExpr": "1/(3^2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो वस्तुओं के बीच गुरुत्वाकर्षण बल r दूरी पर 1 न्यूटन है, तो जब दूरी बढ़ाकर 3r कर दी जाती है तो गुरुत्वाकर्षण बल क्या होगा?",
+          "choices": [
+            "1/3 न्यूटन",
+            "1/6 न्यूटन",
+            "1/9 न्यूटन",
+            "1/12 न्यूटन"
+          ],
+          "solution": "गुरुत्वाकर्षण बल दूरी के वर्ग के व्युत्क्रमानुपाती होता है। यदि दूरी तीन गुना कर दी जाती है तो बल मूल बल का 1/9 वां भाग रह जाता है। अतः नया बल 1 न्यूटन / 9 = 1/9 न्यूटन होगा। अन्य विकल्प गलत अनुपात के संकेत देते हैं, जैसे 1/3 (जो बल के दूरी के व्युत्क्रमानुपाती होने के मामले में होता है, न कि वर्ग के व्युत्क्रमानुपाती होने के मामले में)।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as per Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन वस्तूंमधील गुरुत्वीय बल r अंतरावर 1 N असेल, तर अंतर 3r असताना गुरुत्वीय बल किती असेल?",
+          "choices": [
+            "1/3 N",
+            "1/6 N",
+            "1/9 N",
+            "1/12 N"
+          ],
+          "solution": "गुरुत्वीय बल अंतराच्या वर्गाच्या व्यस्त प्रमाणात असते. जर अंतर तिप्पट होत असेल तर बल मूळ बलाच्या 1/9 व्या भागात रहाते. म्हणून नवीन बल 1 N / 9 = 1/9 N असेल. इतर विकल्पांमध्ये अशा चूका आहेत ज्या अंतराच्या वर्गाऐवजी अंतराच्या व्यस्त प्रमाणात बल असल्याचा अंदाज देतात, जसे की 1/3.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the force decreases by a factor of 3 instead of 9 when the distance is tripled.",
+        "Confuses the inverse square law with a simple inverse relationship.",
+        null,
+        "Mistakenly divides the force by 4 instead of 9 when the distance is tripled."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the inverse square law of gravitation. The force decreases by the square of the distance, so tripling the distance reduces the force by a factor of 9. All distractors reflect common misconceptions about the inverse square law.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 116,
+          "pageStart": 90,
+          "pageEnd": 91,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 117,
+          "pageStart": 91,
+          "pageEnd": 92,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 118,
+          "pageStart": 92,
+          "pageEnd": 93,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A satellite is launched with a horizontal velocity that is greater than the escape velocity. What path will the satellite follow?",
+      "choices": [
+        "Circular path",
+        "Elliptical path",
+        "Parabolic path",
+        "Hyperbolic path"
+      ],
+      "answerIndex": 3,
+      "solution": "If a satellite is launched with a horizontal velocity greater than the escape velocity, it will have enough energy to overcome Earth's gravitational pull, resulting in a hyperbolic path. A circular path requires a velocity equal to the critical orbital velocity, not greater than escape velocity. An elliptical path occurs when the velocity is between the critical and escape velocities. A parabolic path is achieved exactly at escape velocity, not beyond it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक उपग्रह को क्षैतिज वेग से लॉन्च किया जाता है जो पलायन वेग से अधिक है। उपग्रह कौन-सा पथ अपनाएगा?",
+          "choices": [
+            "वृत्ताकार पथ",
+            "अण्डाकार पथ",
+            "परवलयाकार पथ",
+            "अतिपरवलयाकार पथ"
+          ],
+          "solution": "यदि एक उपग्रह को क्षैतिज वेग से लॉन्च किया जाता है जो पलायन वेग से अधिक है तो यह पृथ्वी के गुरुत्वाकर्षण को जीतने के लिए पर्याप्त ऊर्जा रखेगा, जिसके परिणामस्वरूप अतिपरवलयाकार पथ होगा। एक वृत्ताकार पथ के लिए आवश्यक वेग आलोचनात्मक कक्षीय वेग के बराबर होता है, पलायन वेग से अधिक नहीं। एक अण्डाकार पथ के लिए वेग आलोचनात्मक और पलायन वेग के बीच होता है। एक परवलयाकार पथ पलायन वेग पर ठीक-ठीक हासिल किया जाता है, इससे अधिक नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक उपग्रह अधिक वेगाने उडवला गेला आहे जो अंतरिक्ष निर्गमन वेगापेक्षा जास्त आहे. उपग्रह कोणत्या मार्गावर जाईल?",
+          "choices": [
+            "वर्तुळाकार मार्ग",
+            "अण्डाकृती मार्ग",
+            "पराबोलिक मार्ग",
+            "अतिपराबोलिक मार्ग"
+          ],
+          "solution": "जर एक उपग्रह अंतरिक्ष निर्गमन वेगापेक्षा जास्त अशा क्षैतिज वेगाने उडवला गेला तर त्याला पृथ्वीच्या गुरुत्वाकर्षण बलाचा विरोध करण्याची पुरेशी ऊर्जा असेल, ज्यामुळे अतिपराबोलिक मार्ग बनतो. वर्तुळाकार मार्ग म्हणजे निर्दिष्ट ओर्बिटल वेगाची आवश्यकता असते, जो अंतरिक्ष निर्गमन वेगापेक्षा जास्त नसतो. अण्डाकृती मार्ग हा निर्दिष्ट आणि अंतरिक्ष निर्गमन वेगांमधील वेगासाठी असतो. पराबोलिक मार्ग हा अंतरिक्ष निर्गमन वेगावर ठीक असतो, जास्त नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The solution correctly explains the physics and matches the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes the path when the velocity is exactly equal to the critical velocity",
+        "Describes the path when the velocity is greater than the critical velocity but less than the escape velocity",
+        "Incorrectly assumes the path is parabolic, which is described for when the velocity is equal to the escape velocity.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. When a satellite is launched with a velocity greater than the escape velocity, it follows a hyperbolic path as it escapes Earth's gravitational field. The other options correspond to different velocity ranges, which are correctly explained by the author.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 131,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 132,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 133,
+          "pageStart": 104,
+          "pageEnd": 104,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A satellite of mass m is orbiting the Earth at a height h above the surface. If the satellite is brought closer to the Earth, what will happen to its time period of revolution?",
+      "choices": [
+        "It will increase",
+        "It will decrease",
+        "It will remain the same",
+        "It will become zero"
+      ],
+      "answerIndex": 1,
+      "solution": "As the satellite is brought closer to the Earth, the radius of its orbit decreases. According to Kepler's third law, the time period of a satellite is directly proportional to the cube of the radius of the orbit. So, if the radius decreases, the time period will also decrease. The other options are incorrect because: (1) increasing time period is opposite to the expected effect, (3) the time period will not remain the same, and (4) the time period cannot become zero unless the satellite is on the Earth's surface, which is not the case here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "m द्रव्यमान का एक उपग्रह पृथ्वी के सतह से h ऊंचाई पर घूम रहा है। यदि उपग्रह को पृथ्वी के पास लाया जाता है, तो इसके घूर्णन काल पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह बढ़ जाएगा",
+            "यह घट जाएगा",
+            "यह समान रहेगा",
+            "यह शून्य हो जाएगा"
+          ],
+          "solution": "जब उपग्रह को पृथ्वी के पास लाया जाता है, तो इसके कक्षा की त्रिज्या घट जाती है। केप्लर के तीसरे नियम के अनुसार, उपग्रह का घूर्णन काल कक्षा की त्रिज्या के घन के सीधे आनुपातिक होता है। इसलिए, यदि त्रिज्या घटती है, तो घूर्णन काल भी घट जाएगा। अन्य विकल्प गलत हैं क्योंकि: (1) घूर्णन काल में वृद्धि अपेक्षित प्रभाव के विपरीत है, (3) घूर्णन काल समान नहीं रहेगा, और (4) घूर्णन काल शून्य हो जाएगा केवल यदि उपग्रह पृथ्वी के सतह पर हो, जो यहां नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक उपग्रह ज्याचा द्रव्यमान m असतो, तो पृथ्वीच्या सतहीवर h उंचीवर फिरत आहे. जर उपग्रह पृथ्वीच्या जवळ आणला जातो, तर त्याच्या फिरोटनाचा कालावधी काय होईल?",
+          "choices": [
+            "तो वाढेल",
+            "तो कमी होईल",
+            "तो तितकाच राहील",
+            "तो शून्य होईल"
+          ],
+          "solution": "जेव्हा उपग्रह पृथ्वीच्या जवळ आणला जातो, तेव्हा त्याच्या ओरबिटचा त्रिज्या कमी होतो. केप्लरच्या तिसऱ्या नियमानुसार, उपग्रहाचा फिरोटनाचा कालावधी ओरबिटच्या त्रिज्येच्या घनाच्या लक्ष्याने असतो. म्हणून, जर त्रिज्या कमी होत असेल तर फिरोटनाचा कालावधी देखील कमी होईल. इतर विकल्प अयोग्य आहेत कारण: (1) फिरोटनाचा कालावधी वाढणे अपेक्षित परिणामाच्या विरुद्ध आहे, (3) फिरोटनाचा कालावधी तितकाच राहणार नाही आणि (4) फिरोटनाचा कालावधी शून्य होऊ शकत नाही जेव्हा उपग्रह पृथ्वीच्या सतहीवर नसेल, जे येथे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks time period increases with decreasing radius",
+        null,
+        "Believes time period is independent of radius",
+        "Fails to recognize that time period depends on orbit radius"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies Kepler's third law, which states that the square of the orbital period is proportional to the cube of the semi-major axis. As the satellite moves closer, the radius decreases, and so does the period. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 134,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 135,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 136,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "5. Gravitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:24:40.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

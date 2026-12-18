@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:10:12.647Z",
+  "generatedAt": "2026-11-07T18:49:32.915Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -877,6 +877,386 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:15:24.253Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following represents the square of a number 'a'?",
+      "choices": [
+        "a^2",
+        "a^1/2",
+        "a^2/2",
+        "a^1/3"
+      ],
+      "answerIndex": 0,
+      "solution": "The square of a number 'a' is represented as a raised to the power of 2, which is written as a^2. The other options represent different operations: a^1/2 is the square root, a^3 is the cube, and a^1/3 is the cube root.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन संख्या 'a' के वर्ग का प्रतिनिधित्व करता है?",
+          "choices": [
+            "a^2",
+            "a^1/2",
+            "a^2/2",
+            "a^1/3"
+          ],
+          "solution": "संख्या 'a' का वर्ग a के घात 2 के रूप में निरूपित किया जाता है, जिसे a^2 लिखा जाता है। अन्य विकल्प अलग-अलग संक्रियाओं का प्रतिनिधित्व करते हैं: a^1/2 वर्गमूल है, a^3 घन है, और a^1/3 घनमूल है।",
+          "imageAlt": null,
+          "critique": "All mathematical notation and terminology is accurately translated and matches standard Hindi textbook usage.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एका संख्येच्या 'a' च्या वर्गाचे प्रतिनिधित्व करते?",
+          "choices": [
+            "a^2",
+            "a^1/2",
+            "a^2/2",
+            "a^1/3"
+          ],
+          "solution": "एका संख्येच्या 'a' च्या वर्गाचे प्रतिनिधित्व a च्या 2 च्या घाताने केले जाते, जे a^2 असे लिहिले जाते. इतर विकल्पांमध्ये वेगवेगळ्या क्रियांचे प्रतिनिधित्व होते: a^1/2 हा वर्गमूळ आहे, a^3 हा घन आहे आणि a^1/3 हा घनमूळ आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, retains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses square with square root",
+        "Confuses squaring with taking a square root and incorrectly applies division",
+        "Confuses cube root with square root, thinking that 1/3 is the exponent for square root"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly a^2. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 17,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:49:32.915Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the meaning of the expression '5^3'?",
+      "choices": [
+        "Cube of 5",
+        "Square of 5",
+        "Fifth power of 5",
+        "Square root of 5"
+      ],
+      "answerIndex": 0,
+      "solution": "The expression '5^3' means the cube of 5, which is 5 multiplied by itself three times. The other options incorrectly describe different operations: square of 5 is 5^2, fifth power of 5 is 5^5, and square root of 5 is 5^1/2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिव्यक्ति '5^3' का अर्थ क्या है?",
+          "choices": [
+            "5 का घन",
+            "5 का वर्ग",
+            "5 की पांचवी घात",
+            "5 का वर्गमूल"
+          ],
+          "solution": "अभिव्यक्ति '5^3' का अर्थ 5 का घन है, जो 5 को खुद के साथ तीन बार गुणा करने से प्राप्त होता है। अन्य विकल्प गलत ढंग से अलग-अलग संक्रियाओं का वर्णन करते हैं: 5 का वर्ग 5^2 है, 5 की पांचवी घात 5^5 है और 5 का वर्गमूल 5^1/2 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms (like 'घन', 'वर्ग', 'घात', 'वर्गमूल') are standard Hindi mathematical terms used in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5^3 चा अर्थ काय आहे?",
+          "choices": [
+            "5 चा घन",
+            "5 चा वर्ग",
+            "5 चा पाचवा घात",
+            "5 चा वर्गमूळ"
+          ],
+          "solution": "5^3 चा अर्थ 5 चा घन आहे, जो 5 ला तीन वेळा एकत्र गुणाकार करणे आहे. इतर विकल्प चुकीच्या ऑपरेशन वर्णन करतात: 5 चा वर्ग 5^2 आहे, 5 चा पाचवा घात 5^5 आहे आणि 5 चा वर्गमूळ 5^1/2 आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately preserves the mathematical terminology and meaning of the original question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses cube with square",
+        "confuses cube with fifth power",
+        "confuses cube with square root"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 'Cube of 5'. The author's solution and reasoning are accurate, and the misconceptions listed for the distractors are plausible for students learning about exponents.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 17,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:49:32.915Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a^3 = -27, what is the value of a?",
+      "choices": [
+        "-3",
+        "3",
+        "9",
+        "-9"
+      ],
+      "answerIndex": 0,
+      "solution": "The cube of -3 is -27, so the value of a is -3. The other options are incorrect because 3^3 = 27, 9^3 = 729, and (-9)^3 = -729.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि a^3 = -27 है, तो a का मान क्या है?",
+          "choices": [
+            "-3",
+            "3",
+            "9",
+            "-9"
+          ],
+          "solution": "क्योंकि -3 का घन -27 है, अतः a का मान -3 है। अन्य विकल्प गलत हैं क्योंकि 3^3 = 27, 9^3 = 729 और (-9)^3 = -729।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर a^3 = -27 असेल, तर a ची किंमत काय असेल?",
+          "choices": [
+            "-3",
+            "3",
+            "9",
+            "-9"
+          ],
+          "solution": "मूळ -3 चा घन -27 असतो, म्हणून a ची किंमत -3 असेल. इतर विकल्प चुकीचे आहेत कारण 3^3 = 27, 9^3 = 729 आणि (-9)^3 = -729.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for exponents and cubes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "chooses the positive root",
+        "confuses cube with square",
+        "confuses cube with another operation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is -3, as (-3)^3 = -27. The distractors represent common misconceptions: choosing the positive root, confusing cube with square, and misunderstanding the operation.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 17,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:49:32.915Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If (a^m)^n = a^(m*n), what is (2^3)^2?",
+      "choices": [
+        "64",
+        "8",
+        "16",
+        "32"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the rule (a^m)^n = a^(m*n), (2^3)^2 = 2^(3*2) = 2^6 = 64. The other options do not correctly apply the rule or calculate the exponentiation.",
+      "checkExpr": "2^6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (a^m)^n = a^(m*n) हो, तो (2^3)^2 क्या है?",
+          "choices": [
+            "64",
+            "8",
+            "16",
+            "32"
+          ],
+          "solution": "नियम (a^m)^n = a^(m*n) का उपयोग करके, (2^3)^2 = 2^(3*2) = 2^6 = 64। अन्य विकल्प नियम का सही उपयोग नहीं करते हैं या घातांक की गणना गलत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (a^m)^n = a^(m*n) असेल, तर (2^3)^2 किती आहे?",
+          "choices": [
+            "64",
+            "8",
+            "16",
+            "32"
+          ],
+          "solution": "नियम (a^m)^n = a^(m*n) वापरून, (2^3)^2 = 2^(3*2) = 2^6 = 64. इतर विकल्प योग्यरित्या नियम लागू करत नाहीत किंवा घातांक गणना करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly calculates 2^3 + 2",
+        "uses 2^3 instead of 2^6",
+        "uses 2^5 instead of 2^6"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is mathematically sound and the solution correctly applies the exponent rule. The distractors reflect plausible misconceptions about exponentiation.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 17,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Indices and Cube root"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:49:32.915Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T18:02:22.363Z",
+  "generatedAt": "2026-11-07T06:27:40.284Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1244,6 +1244,863 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T20:21:48.409Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What happens when a magnet is brought near iron fillings?",
+      "choices": [
+        "The iron fillings get heated up",
+        "The iron fillings get repelled",
+        "The iron fillings get attracted",
+        "The iron fillings remain unchanged"
+      ],
+      "answerIndex": 2,
+      "solution": "Magnets have a force that attracts ferromagnetic materials like iron fillings. This attraction occurs because the magnetic field aligns the domains in the iron, causing them to be pulled toward the magnet. The other options are incorrect because magnets do not generate heat, do not repel iron, and do not leave iron fillings unaffected.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब एक चुंबक लोहे के चूर्ण के पास ले जाया जाता है तो क्या होता है?",
+          "choices": [
+            "लोहे के चूर्ण गर्म हो जाते हैं",
+            "लोहे के चूर्ण प्रतिकर्षित हो जाते हैं",
+            "लोहे के चूर्ण आकर्षित हो जाते हैं",
+            "लोहे के चूर्ण अपरिवर्तित रहते हैं"
+          ],
+          "solution": "चुंबकों में लोहे के चूर्ण जैसे लौह-चुंबकीय पदार्थों को आकर्षित करने का बल होता है। चुंबकीय क्षेत्र के कारण लोहे में डोमेन समायोजित हो जाते हैं, जिसके कारण वे चुंबक की ओर खींचे जाते हैं। अन्य विकल्प गलत हैं क्योंकि चुंबक ऊष्मा उत्पन्न नहीं करते, लोहे को प्रतिकर्षित नहीं करते और लोहे के चूर्ण को अप्रभावित छोड़ देते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi textbook usage, and the question structure is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चुंबकाला लोखंडाच्या चूर्णाजवळ आणल्यास काय होते?",
+          "choices": [
+            "लोखंडाच्या चूर्णाचे तापमान वाढते",
+            "लोखंडाच्या चूर्णाचे विस्थापन होते",
+            "लोखंडाच्या चूर्णाचे आकर्षण होते",
+            "लोखंडाच्या चूर्णाचे बदल होत नाही"
+          ],
+          "solution": "चुंबकाला लोखंडाच्या चूर्णाजवळ आणल्यास चुंबकीय क्षेत्रामुळे लोखंडाच्या चूर्णाचे आकर्षण होते. याचे कारण चुंबकीय क्षेत्र लोखंडाच्या डोमेनच्या दिशेने असते, ज्यामुळे लोखंडाच्या चूर्णाचे चुंबकाकडे आकर्षण होते. इतर विकल्प चुकीचे आहेत कारण चुंबक उष्णता निर्माण करत नाहीत, लोखंडाला विस्थापित करत नाहीत आणि लोखंडाच्या चूर्णाला अस्पर्श करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses magnetism with thermal effects",
+        "fails to understand the attraction between magnets and iron",
+        null,
+        "does not understand the basic property of magnets"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the correct answer. All distractors are based on common misconceptions about magnetism.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 90,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 91,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 92,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the end of a magnet that points towards the north?",
+      "choices": [
+        "South pole",
+        "North pole",
+        "Magnetic pole",
+        "Magnet pole"
+      ],
+      "answerIndex": 1,
+      "solution": "The end of a magnet that points towards the north is called the north pole because magnets have two distinct poles, one of which aligns with Earth's magnetic field. The south pole would point in the opposite direction, while magnetic pole and magnet pole are not specific terms used to describe the directional ends of a magnet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चुंबक के अंत का नाम क्या है जो उत्तर की ओर इंगित करता है?",
+          "choices": [
+            "दक्षिण ध्रुव",
+            "उत्तर ध्रुव",
+            "चुंबकीय ध्रुव",
+            "चुंबक ध्रुव"
+          ],
+          "solution": "एक चुंबक के अंत जो उत्तर की ओर इंगित करता है, उत्तर ध्रुव कहलाता है क्योंकि चुंबकों में दो अलग-अलग ध्रुव होते हैं, जिनमें से एक पृथ्वी के चुंबकीय क्षेत्र के साथ संरेखित होता है। दक्षिण ध्रुव विपरीत दिशा की ओर इंगित करता है, जबकि चुंबकीय ध्रुव और चुंबक ध्रुव चुंबक के दिशात्मक अंत के वर्णन के लिए उपयोग किए जाने वाले विशिष्ट शब्द नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चुंबकाच्या शेवटाचे नाव काय आहे जो उत्तर दिशेकडे दाखवतो?",
+          "choices": [
+            "दक्षिण ध्रुव",
+            "उत्तर ध्रुव",
+            "चुंबकीय ध्रुव",
+            "चुंबक ध्रुव"
+          ],
+          "solution": "उत्तर दिशेकडे दाखवणारा चुंबकाचा शेवट उत्तर ध्रुव म्हणतात कारण चुंबकाला दोन विशिष्ट ध्रुव असतात, ज्यापैकी एक धरतीच्या चुंबकीय क्षेत्राशी संरेखित होतो. दक्षिण ध्रुव विरुद्ध दिशेकडे दाखवतो, तर चुंबकीय ध्रुव आणि चुंबक ध्रुव हे चुंबकाच्या दिशात्मक शेवटांना वर्णन करण्यासाठी वापरलेले विशिष्ट शब्द नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "refers to the opposite pole",
+        null,
+        "refers to a general term",
+        "refers to a general term"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 1 (North pole). The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 90,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 91,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 92,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about magnets?",
+      "choices": [
+        "Magnets can have only one pole",
+        "The poles of a magnet can be separated",
+        "Magnets have two poles",
+        "Magnets can be made from non-magnetic substances"
+      ],
+      "answerIndex": 2,
+      "solution": "Magnets have two poles because every magnet, regardless of its shape, always has a north and a south pole. The other options are incorrect because magnets cannot have only one pole, and the poles of a magnet cannot be separated. Additionally, magnets are made from magnetic materials, not non-magnetic ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा चुंबक के बारे में सही कथन है?",
+          "choices": [
+            "चुंबक केवल एक ध्रुव हो सकता है",
+            "चुंबक के ध्रुव अलग किए जा सकते हैं",
+            "चुंबक में दो ध्रुव होते हैं",
+            "चुंबक गैर-चुंबकीय पदार्थों से बनाए जा सकते हैं"
+          ],
+          "solution": "चुंबक में दो ध्रुव होते हैं क्योंकि किसी भी आकृति के चुंबक में हमेशा उत्तर और दक्षिण ध्रुव होता है। अन्य विकल्प गलत हैं क्योंकि चुंबक केवल एक ध्रुव नहीं हो सकता है, और चुंबक के ध्रुव अलग नहीं किए जा सकते हैं। इसके अलावा, चुंबक गैर-चुंबकीय पदार्थों के बजाय चुंबकीय पदार्थों से बनाए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक चुंबकाबद्दल योग्य विधान आहे?",
+          "choices": [
+            "चुंबकाला फक्त एक ध्रुव असू शकतो",
+            "चुंबकाचे ध्रुव विभक्त केले जाऊ शकतात",
+            "चुंबकाला दोन ध्रुव असतात",
+            "चुंबक अचुंबकीय पदार्थांपासून बनविले जाऊ शकतात"
+          ],
+          "solution": "चुंबकाला दोन ध्रुव असतात कारण कोणताही चुंबक, त्याच्या आकारापासून विमुक्त होऊन, नेहमी उत्तर आणि दक्षिण ध्रुव असतो. इतर विधाने चुकीची आहेत कारण चुंबकाला फक्त एक ध्रुव असू शकत नाही आणि चुंबकाचे ध्रुव विभक्त करता येत नाहीत. तसेच, चुंबक अचुंबकीय पदार्थांऐवजी चुंबकीय पदार्थांपासून बनविले जातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the nature of magnet poles",
+        "Misunderstands the nature of magnet poles",
+        null,
+        "Confuses magnet material with non-magnetic substances"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as magnets always have two poles. The solution is sound and matches the key. All distractors reflect common misconceptions about magnets.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 93,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 94,
+          "pageStart": 106,
+          "pageEnd": 108,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 95,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "10. Into the Magical World of Magnets",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student places a bar magnet on a table and sprinkles iron filings around it. What will happen?",
+      "choices": [
+        "The iron filings will form a straight line",
+        "The iron filings will form a pattern around the magnet",
+        "The iron filings will not be attracted to the magnet",
+        "The iron filings will be attracted only to the middle of the magnet"
+      ],
+      "answerIndex": 1,
+      "solution": "Iron filings align with the magnetic field of a magnet, creating a visible pattern around it. This occurs because the magnetic field exerts a force on the filings, causing them to arrange along the field lines. The other options are incorrect because iron filings are attracted to the magnet and do not form a straight line or only gather in the middle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र टेबल पर एक बार चुंबक रखता है और उसके चारों ओर लोहे के चूरे छिड़कता है। क्या होगा?",
+          "choices": [
+            "लोहे के चूरे एक सीधी रेखा बनाएंगे",
+            "लोहे के चूरे चुंबक के चारों ओर एक पैटर्न बनाएंगे",
+            "लोहे के चूरे चुंबक से आकर्षित नहीं होंगे",
+            "लोहे के चूरे केवल चुंबक के मध्य में आकर्षित होंगे"
+          ],
+          "solution": "लोहे के चूरे चुंबक के चुंबकीय क्षेत्र के साथ संरेखित होते हैं, जो इसके चारों ओर दृश्य पैटर्न बनाते हैं। यह तब होता है जब चुंबकीय क्षेत्र चूरों पर बल डालता है, जिससे वे क्षेत्र रेखाओं के साथ व्यवस्थित हो जाते हैं। अन्य विकल्प गलत हैं क्योंकि लोहे के चूरे चुंबक से आकर्षित होते हैं और एक सीधी रेखा नहीं बनाते या केवल मध्य में जमा नहीं होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने मेजावर एका छडी चुंबकाला ठेवले आणि त्याच्या आजूबाजूस लोहाचे चूर्ण छिडकले. काय होईल?",
+          "choices": [
+            "लोहाचे चूर्ण सीधा रेषा बनवितील",
+            "लोहाचे चूर्ण चुंबकाच्या आजूबाजूस पैटर्न बनवितील",
+            "लोहाचे चूर्ण चुंबकाला आकर्षित होणार नाहीत",
+            "लोहाचे चूर्ण चुंबकाच्या मध्याला फक्त आकर्षित होणार नाहीत"
+          ],
+          "solution": "लोहाचे चूर्ण चुंबकाच्या चुंबकीय क्षेत्राशी जुळतात, ज्यामुळे ते चुंबकाच्या आजूबाजूस दृश्य पैटर्न बनवतात. हे घडते कारण चुंबकीय क्षेत्र चूर्णावर बल लावते आणि त्यामुळे ते क्षेत्र रेषांच्या आजूबाजूस व्यवस्थित करतात. इतर विकल्प चूक आहेत कारण लोहाचे चूर्ण चुंबकाला आकर्षित होतात आणि सीधा रेषा बनवत नाहीत किंवा मध्यात फक्त जमत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the behavior of iron filings",
+        null,
+        "Misunderstands the behavior of iron filings",
+        "Misunderstands the attraction of iron filings to the middle of the magnet"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as iron filings align along magnetic field lines, forming a pattern around the magnet. The other options reflect common misconceptions about how iron filings interact with magnets.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 93,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 94,
+          "pageStart": 106,
+          "pageEnd": 108,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 95,
+          "pageStart": 108,
+          "pageEnd": 109,
+          "headingPath": [
+            "10. Into the Magical World of Magnets",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a magnet is broken into two pieces, what happens to the poles of each piece?",
+      "choices": [
+        "Each piece loses its poles",
+        "Each piece has both north and south poles",
+        "Only one piece has a north pole",
+        "Only one piece has a south pole"
+      ],
+      "answerIndex": 1,
+      "solution": "When a magnet is broken into two pieces, each piece retains both a north and a south pole. This is because the magnetic properties are inherent to the material and cannot be separated into just one pole. The other options are incorrect because they suggest that poles can be lost or that only one piece would have a pole, which contradicts the fundamental behavior of magnets.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक चुंबक को दो टुकड़ों में तोड़ दिया जाए, तो प्रत्येक टुकड़े के ध्रुव क्या हो जाते हैं?",
+          "choices": [
+            "प्रत्येक टुकड़ा अपने ध्रुव खो देता है",
+            "प्रत्येक टुकड़ा में उत्तर और दक्षिण ध्रुव दोनों होते हैं",
+            "केवल एक टुकड़ा में उत्तर ध्रुव होता है",
+            "केवल एक टुकड़ा में दक्षिण ध्रुव होता है"
+          ],
+          "solution": "जब एक चुंबक को दो टुकड़ों में तोड़ दिया जाता है, तो प्रत्येक टुकड़ा उत्तर और दक्षिण ध्रुव दोनों को बरकरार रखता है। यह इसलिए है क्योंकि चुंबकीय गुण सामग्री में निहित होते हैं और इन्हें केवल एक ध्रुव में अलग नहीं किया जा सकता। अन्य विकल्प गलत हैं क्योंकि वे ध्रुवों के खो जाने का सुझाव देते हैं या यह कहते हैं कि केवल एक टुकड़ा ही ध्रुव रखता है, जो चुंबकों के मूल व्यवहार के विरोधी है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for magnets and poles.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका चुंबकाला दोन तुकडे केले गेले, तर प्रत्येक तुकड्याच्या ध्रुवांवर काय परिणाम होतो?",
+          "choices": [
+            "प्रत्येक तुकडा आपले ध्रुव गमावतो",
+            "प्रत्येक तुकड्याला उत्तर आणि दक्षिण ध्रुव दोन्ही असतात",
+            "केवळ एका तुकड्यला उत्तर ध्रुव असतो",
+            "केवळ एका तुकड्यला दक्षिण ध्रुव असतो"
+          ],
+          "solution": "जेव्हा एका चुंबकाला दोन तुकडे केले जाते, तेव्हा प्रत्येक तुकडा उत्तर आणि दक्षिण ध्रुव दोन्ही ठेवतो. हे त्याच्या सामग्रीच्या चुंबकीय गुणधर्मांमुळे होते आणि ते एका ध्रुवात विभक्त करता येत नाहीत. इतर विकल्प अयोग्य आहेत कारण ते सूचित करतात की ध्रुव गमावले जाऊ शकतात किंवा केवळ एका तुकड्यला ध्रुव असू शकतो, जे चुंबकांच्या मूलभूत वर्तनाशी विरोधात आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option (2) in both languages.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "does not understand the nature of magnet poles",
+        null,
+        "believes only one piece has a pole",
+        "believes only one piece has a pole"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 1, as each piece of a broken magnet will still have both north and south poles. The distractors reflect common misconceptions about magnetism.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 90,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 91,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 92,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes that when a bar magnet is brought close to a piece of iron, it attracts the iron. What can be concluded about the iron?",
+      "choices": [
+        "It is a permanent magnet",
+        "It is a non-magnetic material",
+        "It is a magnetic material",
+        "It is a conductor of electricity"
+      ],
+      "answerIndex": 2,
+      "solution": "Iron is attracted by a bar magnet, which shows that it is a magnetic material. Permanent magnets are objects that produce their own magnetic field, which is not the case for iron. Non-magnetic materials are not attracted by magnets, and while iron can conduct electricity, this is not the reason for its attraction to magnets.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र देखता है कि जब एक बार चुंबक लोहे के टुकड़े के पास लाया जाता है, तो यह लोहे को आकर्षित करता है। लोहे के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक स्थायी चुंबक है",
+            "यह एक अचुंबकीय सामग्री है",
+            "यह एक चुंबकीय सामग्री है",
+            "यह विद्युत का चालक है"
+          ],
+          "solution": "लोहा बार चुंबक द्वारा आकर्षित किया जाता है, जो दर्शाता है कि यह एक चुंबकीय सामग्री है। स्थायी चुंबक वे वस्तुएं होती हैं जो अपना स्वयं का चुंबकीय क्षेत्र उत्पन्न करती हैं, जो लोहे के लिए सही नहीं है। अचुंबकीय सामग्री चुंबकों द्वारा आकर्षित नहीं की जाती है, और लोहा विद्युत का चालक हो सकता है, लेकिन यह चुंबकों द्वारा आकर्षित होने का कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने लक्षात घेतले की एका बार चुंबकाला लोखंडाच्या टुकड्याजवळ आणल्यास तो लोखंडाला आकर्षित करतो. लोखंडाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते एक अस्थायी चुंबक आहे",
+            "ते एक अचुंबकीय पदार्थ आहे",
+            "ते एक चुंबकीय पदार्थ आहे",
+            "ते विद्युत चालक आहे"
+          ],
+          "solution": "लोखंड बार चुंबकाने आकर्षित केले जाते, जे दर्शवते की ते चुंबकीय पदार्थ आहे. अस्थायी चुंबक हे वस्तू आहेत जी आपले स्वतःचे चुंबकीय क्षेत्र उत्पन्न करतात, जे लोखंडासाठी नाही. अचुंबकीय पदार्थ चुंबकांनी आकर्षित केले जात नाहीत, आणि लोखंड विद्युत चालक असू शकतो, परंतु ते चुंबकांनी आकर्षित केले जाण्याचे कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses magnetic materials with permanent magnets",
+        "misunderstands the definition of non-magnetic materials",
+        null,
+        "confuses magnetic properties with electrical conductivity"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Iron is a magnetic material, as it is attracted to magnets. The other options are incorrect: iron is not a permanent magnet, it is not non-magnetic, and its magnetic properties are not directly related to electrical conductivity.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 90,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 91,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 92,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes that when a bar magnet is brought close to a small iron nail, the nail is attracted to the magnet. What can be concluded from this observation?",
+      "choices": [
+        "The nail is a magnet",
+        "The nail is not attracted to any other material",
+        "The magnet and the nail have the same poles",
+        "The magnet attracts the nail because it is magnetic"
+      ],
+      "answerIndex": 3,
+      "solution": "The magnet attracts the nail because it is magnetic, as magnets can pull in materials like iron. The nail is not a magnet on its own, so it cannot attract other objects. The nail does not need to have the same pole as the magnet to be attracted, as opposite poles attract and even like poles can sometimes cause attraction depending on the situation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र देखता है कि जब एक बार चुंबक को छोटे लोहे के कील के पास लाया जाता है, तो कील चुंबक की ओर आकर्षित हो जाता है। इस अवलोकन से क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "कील एक चुंबक है",
+            "कील किसी अन्य सामग्री को आकर्षित नहीं करता है",
+            "चुंबक और कील के ध्रुव समान हैं",
+            "चुंबक कील को आकर्षित करता है क्योंकि यह चुंबकीय है"
+          ],
+          "solution": "चुंबक कील को आकर्षित करता है क्योंकि यह चुंबकीय है, क्योंकि चुंबक लोहे जैसी सामग्री को खींच सकते हैं। कील अकेला चुंबक नहीं होता है, इसलिए यह अन्य वस्तुओं को आकर्षित नहीं कर सकता है। कील के चुंबक के समान ध्रुव होने की आवश्यकता नहीं होती है, क्योंकि विपरीत ध्रुव आकर्षित करते हैं और यहां तक कि समान ध्रुव भी स्थिति के आधार पर कभी-कभी आकर्षण कर सकते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने लक्षात घेतले की एका बार चुंबकाला लहान लोखंडी नालाच्या जवळ आणल्यास नाला चुंबकाकडे आकर्षित केले जाते. या निरीक्षणावरून काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "नाला चुंबक आहे",
+            "नाला इतर कोणत्याही सामग्रीला आकर्षित करत नाही",
+            "चुंबक आणि नालाचे एकसारखे ध्रुव आहेत",
+            "चुंबक नालाला आकर्षित करतो कारण तो चुंबकीय आहे"
+          ],
+          "solution": "चुंबक नालाला आकर्षित करतो कारण तो चुंबकीय आहे, कारण चुंबक लोखंड असलेल्या सामग्रीला आकर्षित करू शकतात. नाला स्वत: चुंबक नसल्यामुळे तो इतर वस्तूंना आकर्षित करू शकत नाही. नाला चुंबकाच्या एकसारख्या ध्रुवाशी असणे आवश्यक नाही, कारण विरुद्ध ध्रुव आकर्षित करतात आणि एकसारखे ध्रुव असल्यासही काही वेळा आकर्षण होऊ शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the nature of magnetic attraction between a magnet and a magnetic substance",
+        "Overgeneralizes the observation to other materials",
+        "Misunderstands the concept of magnetic poles and their interactions",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the nail being attracted to the magnet indicates it is magnetic. The other options reflect common misconceptions about magnetism.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 90,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 91,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 92,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a magnet is placed near a compass, the compass needle moves. What does this indicate about the magnet?",
+      "choices": [
+        "It is a non-magnetic material",
+        "It is a magnetic material",
+        "It is a conductor of electricity",
+        "It is a semiconductor"
+      ],
+      "answerIndex": 1,
+      "solution": "The movement of the compass needle indicates that the magnet has a magnetic field that interacts with the compass. This shows that the object is a magnetic material. The other options are incorrect because a magnet is not non-magnetic, it is not necessarily a conductor of electricity, and it is not a semiconductor.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक चुंबक एक सुई चुंबक के पास रखा जाता है, तो सुई चुंबक की सुई गति करती है। इसका क्या अर्थ है कि चुंबक के बारे में?",
+          "choices": [
+            "यह अचुंबकीय सामग्री है",
+            "यह चुंबकीय सामग्री है",
+            "यह विद्युत का चालक है",
+            "यह अर्धचालक है"
+          ],
+          "solution": "सुई चुंबक की सुई की गति इंगित करती है कि चुंबक के पास एक चुंबकीय क्षेत्र होता है जो सुई चुंबक के साथ अंतःक्रिया करता है। इससे यह दर्शाता है कि वस्तु एक चुंबकीय सामग्री है। अन्य विकल्प गलत हैं क्योंकि एक चुंबक अचुंबकीय नहीं होता है, यह आवश्यक रूप से विद्युत का चालक नहीं होता है, और यह एक अर्धचालक नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology from textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक चुंबक एका कम्पासच्या जवळ ठेवला जातो, तर कम्पासची सुई चालते. हे चुंबकाबद्दल काय सूचित करते?",
+          "choices": [
+            "तो अचुंबकीय पदार्थ आहे",
+            "तो चुंबकीय पदार्थ आहे",
+            "तो विद्युत चालक आहे",
+            "तो अर्धचालक आहे"
+          ],
+          "solution": "कम्पासची सुईचा चाल चुंबकाच्या चुंबकीय क्षेत्रामुळे होतो जो कम्पासशी अंतर्क्रिया करतो. हे दर्शवते की वस्तू चुंबकीय पदार्थ आहे. इतर विकल्प चुकीचे आहेत कारण चुंबक अचुंबकीय नाही, तो विद्युत चालक नसतो आणि अर्धचालक नसतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses magnetic materials with non-magnetic materials",
+        null,
+        "confuses magnetic properties with electrical conductivity",
+        "confuses magnetic properties with semiconductor properties"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the compass needle movement is due to the magnetic field of the magnet, indicating it is a magnetic material. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 90,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 91,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 92,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student uses a bar magnet to attract iron fillings. After lifting the magnet, the iron fillings are found to be concentrated more on one end of the magnet. What does this indicate about the magnet?",
+      "choices": [
+        "The magnet is not strong enough",
+        "The magnet is broken",
+        "The magnet has two poles",
+        "The magnet has a stronger force at one end"
+      ],
+      "answerIndex": 3,
+      "solution": "The concentration of iron fillings on one end of the magnet shows that the magnetic force is stronger at that location. This does not mean the magnet is weak, broken, or that it has two poles, as the main observation is about the uneven distribution of magnetic strength. The correct answer reflects the localized intensity of the magnetic field.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक बार चुंबक का उपयोग करके लोहे के चूर्ण को आकर्षित करता है। चुंबक को उठाने के बाद, लोहे के चूर्ण के अधिकतर चूर्ण चुंबक के एक सिरे पर पाए जाते हैं। इससे चुंबक के बारे में क्या संकेत मिलता है?",
+          "choices": [
+            "चुंबक पर्याप्त शक्तिशाली नहीं है",
+            "चुंबक टूट गया है",
+            "चुंबक में दो ध्रुव हैं",
+            "चुंबक के एक सिरे पर अधिक बल होता है"
+          ],
+          "solution": "चुंबक के एक सिरे पर लोहे के चूर्ण के केंद्रित होने से यह दर्शाता है कि चुंबकीय बल उस स्थान पर अधिक मजबूत होता है। इसका अर्थ यह नहीं है कि चुंबक कमजोर है, टूटा हुआ है या इसमें दो ध्रुव हैं, क्योंकि मुख्य अवलोकन चुंबकीय शक्ति के असमान वितरण के बारे में है। सही उत्तर चुंबकीय क्षेत्र के स्थानीय तीव्रता को प्रतिबिंबित करता है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका बार चुंबकाचा वापर करून लोहाचे चूर्ण आकर्षित केले. चुंबक उचलल्यानंतर, लोहाचे चूर्ण चुंबकाच्या एका टोकावर जास्त जमा झालेले आढळले. हे चुंबकाबद्दल काय सूचित करते?",
+          "choices": [
+            "चुंबक पुरेसा शक्तिशाली नाही",
+            "चुंबक तुटलेला आहे",
+            "चुंबकाला दोन ध्रुव आहेत",
+            "चुंबकाचा एका टोकावर अधिक शक्ती आहे"
+          ],
+          "solution": "चुंबकाच्या एका टोकावर लोहाचे चूर्ण जमा झाल्यामुळे त्या जागी चुंबकीय शक्ती अधिक असल्याचे दिसते. हे चुंबक कमजोर आहे, तुटलेला आहे किंवा दोन ध्रुव आहेत असे सूचित करत नाही, कारण मुख्य अवलोकन चुंबकीय शक्तीच्या असमान वितरणाबद्दल आहे. योग्य उत्तर चुंबकीय क्षेत्राच्या स्थानिक तीव्रतेचे प्रतिनिधित्व करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for magnetic concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the relationship between magnet strength and the distribution of magnetic force",
+        "Assumes the magnet is defective without evidence",
+        "Confuses the concept of magnetic poles with the distribution of magnetic force",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the concentration of iron fillings indicates stronger magnetic force at one end. The solution is sound and matches the reasoning provided by the author.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 90,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 91,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 92,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "10. Into the Magical World of Magnets"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:27:40.284Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

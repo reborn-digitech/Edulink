@@ -1,0 +1,595 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 8 — Pythagoras Theorem",
+  "name": "Pythagoras Theorem",
+  "slug": "balbharati-maths-10-pythagoras-theorem",
+  "summary": "The chapter explains the Pythagoras theorem and its applications in solving right-angled triangles.",
+  "position": 8,
+  "source": "generated against Balbharati Mathematics, Class 10, chapter 8 (\"१० वी गणित भाग - २ इंग्रजी\", chapter 2) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 8 - पाइथागोरस प्रमेय",
+      "summary": "अध्याय में पाइथागोरस प्रमेय और इसके लंबे त्रिभुजों के हल करने में उपयोग का वर्णन किया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 8 - पायथागोरसचा सिद्धांत",
+      "summary": "हा अध्याय समकोन त्रिकोणांच्या उपायांमध्ये पायथागोरसचा सिद्धांत आणि त्याचा उपयोग स्पष्ट करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "१० वी गणित भाग - २ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-10T18:05:58.991Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What is the term used to describe a set of three natural numbers where the square of the largest is equal to the sum of the squares of the other two?",
+      "choices": [
+        "Pythagorean triplet",
+        "Right-angled triangle",
+        "Hypotenuse",
+        "Geometric mean"
+      ],
+      "answerIndex": 0,
+      "solution": "The term used to describe such a set of numbers is a Pythagorean triplet. A right-angled triangle is a geometric figure, not a set of numbers. The hypotenuse is a side of the triangle, not a set of numbers. The geometric mean is a mathematical concept, not a set of numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तीन प्राकृत संख्याओं के समुच्चय के लिए कौन-सा शब्द प्रयोग किया जाता है जहां सबसे बड़ी संख्या का वर्ग अन्य दो संख्याओं के वर्गों के योग के बराबर होता है?",
+          "choices": [
+            "पाइथागोरस त्रिक",
+            "समकोण त्रिभुज",
+            "कर्ण",
+            "ज्यामितीय माध्य"
+          ],
+          "solution": "इस तरह के संख्या के समुच्चय के लिए प्रयोग किया जाने वाला शब्द पाइथागोरस त्रिक है। समकोण त्रिभुज एक ज्यामितीय आकृति है, संख्याओं के समुच्चय नहीं। कर्ण त्रिभुज की एक भुजा है, संख्याओं के समुच्चय नहीं। ज्यामितीय माध्य एक गणितीय अवधारणा है, संख्याओं के समुच्चय नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन प्राकृतिक संख्यांचा एक समूह ज्यातील सर्वात मोठ्या संख्येचा वर्ग बाकी दोन संख्यांच्या वर्गांच्या बेरजेइतका असतो, अशा समूहाला काय म्हणतात?",
+          "choices": [
+            "पायथागोरियन त्रिक",
+            "समकोन त्रिकोण",
+            "कर्ण",
+            "भूमितीय समाधान"
+          ],
+          "solution": "अशा संख्यांच्या समूहाला पायथागोरियन त्रिक म्हणतात. समकोन त्रिकोण हा एक भूमितीय आकृती आहे, संख्यांचा समूह नाही. कर्ण हा त्रिकोणाचा बाजू आहे, संख्यांचा समूह नाही. भूमितीय समाधान हा गणितीय संकल्पना आहे, संख्यांचा समूह नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the concept of a triangle with a triplet",
+        "Confuses the side of a triangle with a triplet",
+        "Confuses a mathematical concept with a triplet"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly 0. The author's reasoning for the incorrect options aligns with common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 15,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 16,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 17,
+          "pageStart": 43,
+          "pageEnd": 46,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:05:58.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In a 30°-60°-90° triangle, what is the relationship between the side opposite the 30° angle and the hypotenuse?",
+      "choices": [
+        "It is half the hypotenuse",
+        "It is the hypotenuse itself",
+        "It is twice the hypotenuse",
+        "It is three times the hypotenuse"
+      ],
+      "answerIndex": 0,
+      "solution": "In a 30°-60°-90° triangle, the side opposite the 30° angle is half the hypotenuse. The side opposite the 60° angle is the square root of 3 times the hypotenuse. The option 'It is the hypotenuse itself' is incorrect because the hypotenuse is the longest side, not the side opposite the 30° angle. The option 'It is twice the hypotenuse' is incorrect because it contradicts the known properties of the triangle. The option 'It is three times the hypotenuse' is also incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "30°-60°-90° त्रिभुज में, 30° के कोण के सम्मुख भुजा और कर्ण के बीच क्या संबंध है?",
+          "choices": [
+            "यह कर्ण के आधा होता है",
+            "यह कर्ण ही होता है",
+            "यह कर्ण के दोगुना होता है",
+            "यह कर्ण के तीन गुना होता है"
+          ],
+          "solution": "30°-60°-90° त्रिभुज में, 30° के कोण के सम्मुख भुजा कर्ण के आधा होता है। 60° के कोण के सम्मुख भुजा कर्ण के वर्गमूल 3 गुना होता है। 'यह कर्ण ही होता है' विकल्प गलत है क्योंकि कर्ण सबसे लंबी भुजा होता है, 30° के कोण के सम्मुख भुजा नहीं होता है। 'यह कर्ण के दोगुना होता है' विकल्प गलत है क्योंकि यह त्रिभुज के ज्ञात गुणों के विरोधाभास है। 'यह कर्ण के तीन गुना होता है' विकल्प भी गलत है।",
+          "imageAlt": "30°-60°-90° त्रिभुज जिसमें 30° के कोण के सम्मुख भुजा अंकित है और कर्ण अंकित है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "30°-60°-90° त्रिकोणात, 30° कोनाच्या विरुद्ध बाजू आणि कर्णाच्या दरम्यान काय संबंध आहे?",
+          "choices": [
+            "ती कर्णाच्या अर्ध्या आहे",
+            "ती कर्ण आहे",
+            "ती कर्णाच्या दुप्पट आहे",
+            "ती कर्णाच्या तीन पट आहे"
+          ],
+          "solution": "30°-60°-90° त्रिकोणात, 30° कोनाच्या विरुद्ध बाजू कर्णाच्या अर्ध्या आहे. 60° कोनाच्या विरुद्ध बाजू कर्णाच्या वर्गमूळ 3 पट आहे. 'ती कर्ण आहे' विकल्प अयोग्य आहे कारण कर्ण ही सर्वात मोठी बाजू आहे, 30° कोनाच्या विरुद्ध बाजू नाही. 'ती कर्णाच्या दुप्पट आहे' विकल्प अयोग्य आहे कारण तो त्रिकोणाच्या ज्ञात गुणधर्मांशी विरोधाभास आहे. 'ती कर्णाच्या तीन पट आहे' विकल्प देखील अयोग्य आहे.",
+          "imageAlt": "30°-60°-90° त्रिकोण ज्यात 30° कोनाच्या विरुद्ध बाजू आणि कर्ण निर्दिष्ट केलेला आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A 30°-60°-90° triangle with the side opposite the 30° angle labeled and the hypotenuse labeled.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 10,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 0,
+              "y": 0,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 8.66,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 10,
+              "y": 0,
+              "label": "C"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "label": "hyp"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "label": "side30"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "label": "side60"
+            }
+          ],
+          "texts": [
+            {
+              "x": 2.5,
+              "y": 4.33,
+              "label": "hyp"
+            },
+            {
+              "x": 2.5,
+              "y": 0,
+              "label": "side30"
+            },
+            {
+              "x": 7.5,
+              "y": 4.33,
+              "label": "side60"
+            }
+          ]
+        },
+        "labels": {
+          "A": {
+            "en": "A"
+          },
+          "B": {
+            "en": "B"
+          },
+          "C": {
+            "en": "C"
+          },
+          "hyp": {
+            "en": "hypotenuse",
+            "hi": "कर्ण",
+            "mr": "कर्ण"
+          },
+          "side30": {
+            "en": "side opposite 30°",
+            "hi": "30° के सम्मुख भुजा",
+            "mr": "30° च्या विरुद्ध बाजू"
+          },
+          "side60": {
+            "en": "side opposite 60°",
+            "hi": "60° के सम्मुख भुजा",
+            "mr": "60° च्या विरुद्ध बाजू"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses the 30° angle with the hypotenuse",
+        "Misunderstands the relationship between the side and the hypotenuse",
+        "Overestimates the relationship between the side and the hypotenuse"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as the side opposite the 30° angle in a 30°-60°-90° triangle is indeed half the hypotenuse. The other options represent common misconceptions about the relationships in such triangles.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 15,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 16,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 17,
+          "pageStart": 43,
+          "pageEnd": 46,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:05:58.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a right-angled triangle, the hypotenuse is 25 cm, and one of the sides is 24 cm. What is the length of the other side?",
+      "choices": [
+        "7 cm",
+        "12 cm",
+        "15 cm",
+        "20 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the Pythagoras theorem, the other side is the square root of (hypotenuse² - known side²). So, the other side is √(25² - 24²) = √(625 - 576) = √49 = 7 cm. The option '12 cm' is incorrect, '15 cm' is incorrect, and '20 cm' is also incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, कर्ण 25 सेमी है, और एक किनारा 24 सेमी है। दूसरे किनारे की लंबाई क्या है?",
+          "choices": [
+            "7 सेमी",
+            "12 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "पाइथागोरस प्रमेय का उपयोग करके, दूसरा किनारा कर्ण² - ज्ञात किनारा² के वर्गमूल होता है। इसलिए, दूसरा किनारा √(25² - 24²) = √(625 - 576) = √49 = 7 सेमी है। विकल्प '12 सेमी' गलत है, '15 सेमी' गलत है, और '20 सेमी' भी गलत है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोण त्रिकोणात, कर्ण 25 सेमी आहे आणि एका बाजूची लांबी 24 सेमी आहे. दुसरी बाजूची लांबी किती आहे?",
+          "choices": [
+            "7 सेमी",
+            "12 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "पायथागोरसच्या प्रमेयाचा वापर करून, दुसरी बाजू कर्ण² - ज्ञात बाजू² च्या वर्गमूळ आहे. म्हणून, दुसरी बाजू √(25² - 24²) = √(625 - 576) = √49 = 7 सेमी आहे. '12 सेमी' चूकीचा आहे, '15 सेमी' चूकीचा आहे आणि '20 सेमी' देखील चूकीचा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the side lengths with a 5-12-13 Pythagorean triple",
+        "Confuses the 7-24-25 Pythagorean triple with the 15-20-25 triple, thinking 15 is the missing side instead of 7.",
+        "Confuses the hypotenuse with one of the legs and incorrectly applies the Pythagorean theorem by subtracting instead of using the correct formula."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the Pythagorean theorem and arrives at the correct answer of 7 cm. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 18,
+          "pageStart": 46,
+          "pageEnd": 49,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 19,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 20,
+          "pageStart": 51,
+          "pageEnd": 54,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:05:58.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a right-angled triangle, the sides making the right angle are 10 cm and 24 cm. What is the length of the hypotenuse?",
+      "choices": [
+        "25 cm",
+        "26 cm",
+        "28 cm",
+        "30 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "Using the Pythagoras theorem, the hypotenuse is the square root of the sum of the squares of the other two sides. So, the hypotenuse is √(10² + 24²) = √(100 + 576) = √676 = 26 cm. The option '25 cm' is incorrect, '28 cm' is incorrect, and '30 cm' is too large.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, समकोण बनाने वाली भुजाएं 10 सेमी और 24 सेमी हैं। कर्ण की लंबाई क्या है?",
+          "choices": [
+            "25 सेमी",
+            "26 सेमी",
+            "28 सेमी",
+            "30 सेमी"
+          ],
+          "solution": "पाइथागोरस प्रमेय का उपयोग करके, कर्ण अन्य दो भुजाओं के वर्गों के योग के वर्गमूल होता है। इसलिए, कर्ण √(10² + 24²) = √(100 + 576) = √676 = 26 सेमी है। विकल्प '25 सेमी' गलत है, '28 सेमी' गलत है, और '30 सेमी' बहुत बड़ा है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, समकोन बनविणारे बाजू 10 सेमी आणि 24 सेमी आहेत. अनुक्रमे कर्णाची लांबी किती आहे?",
+          "choices": [
+            "25 सेमी",
+            "26 सेमी",
+            "28 सेमी",
+            "30 सेमी"
+          ],
+          "solution": "पायथागोरसच्या प्रमेयानुसार, कर्ण हा इतर दोन बाजूंच्या वर्गांच्या बेरजेच्या वर्गमूळाइतका असतो. म्हणून, कर्ण हा √(10² + 24²) = √(100 + 576) = √676 = 26 सेमी आहे. विकल्प '25 सेमी' चूक आहे, '28 सेमी' चूक आहे आणि '30 सेमी' खूप मोठा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly calculates the square root",
+        null,
+        "incorrectly assumes the hypotenuse is the sum of the two sides",
+        "incorrectly assumes the hypotenuse is the difference of the two sides"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the Pythagorean theorem. The correct answer is 26 cm, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 18,
+          "pageStart": 46,
+          "pageEnd": 49,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 19,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 20,
+          "pageStart": 51,
+          "pageEnd": 54,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:05:58.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a 30°-60°-90° triangle, if the hypotenuse is 12 cm, what is the length of the side opposite to the 30° angle?",
+      "choices": [
+        "3 cm",
+        "4 cm",
+        "6 cm",
+        "8 cm"
+      ],
+      "answerIndex": 2,
+      "solution": "In a 30°-60°-90° triangle, the side opposite to the 30° angle is half the hypotenuse. Therefore, if the hypotenuse is 12 cm, the side opposite to the 30° angle is 12 / 2 = 6 cm. The other options do not align with this property of the triangle.",
+      "checkExpr": "12/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "30°-60°-90° त्रिभुज में, यदि कर्ण 12 सेमी है, तो 30° कोण के विपरीत भुजा की लंबाई क्या है?",
+          "choices": [
+            "3 सेमी",
+            "4 सेमी",
+            "6 सेमी",
+            "8 सेमी"
+          ],
+          "solution": "30°-60°-90° त्रिभुज में, 30° कोण के विपरीत भुजा कर्ण के आधे के बराबर होती है। अतः यदि कर्ण 12 सेमी है, तो 30° कोण के विपरीत भुजा 12 / 2 = 6 सेमी होगी। अन्य विकल्प इस त्रिभुज के इस गुण के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "30°-60°-90° त्रिकोणात, जर कर्ण 12 सेमी असेल, तर 30° कोनाच्या समोरील बाजूची लांबी किती असेल?",
+          "choices": [
+            "3 सेमी",
+            "4 सेमी",
+            "6 सेमी",
+            "8 सेमी"
+          ],
+          "solution": "30°-60°-90° त्रिकोणात, 30° कोनाच्या समोरील बाजू कर्णाच्या अर्ध्या असते. त्यामुळे, जर कर्ण 12 सेमी असेल, तर 30° कोनाच्या समोरील बाजू 12 / 2 = 6 सेमी असेल. इतर विकल्प ह्या त्रिकोणाच्या गुणधर्माशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses standard Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the side opposite 30° is 1/4 of the hypotenuse instead of 1/2",
+        "Confuses the 30-60-90 triangle ratios with a 45-45-90 triangle, thinking the shorter leg is hypotenuse divided by 3 instead of 2.",
+        null,
+        "Confuses the 30-60-90 triangle ratios with the 45-45-90 triangle ratios"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the 30-60-90 triangle property that the side opposite the 30° angle is half the hypotenuse. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 15,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 16,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 17,
+          "pageStart": 43,
+          "pageEnd": 46,
+          "headingPath": [
+            "2. Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:05:58.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

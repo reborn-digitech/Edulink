@@ -1974,6 +1974,1071 @@
       "generatedAt": "2026-10-23T06:39:23.393Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is true about a chemical equilibrium?",
+      "choices": [
+        "The reaction stops completely",
+        "The concentrations of reactants and products change continuously",
+        "The rates of forward and reverse reactions are equal",
+        "The reaction proceeds only in the forward direction"
+      ],
+      "answerIndex": 2,
+      "solution": "At chemical equilibrium, the rates of the forward and reverse reactions are equal, leading to no net change in the concentrations of reactants and products. The reaction does not stop completely, nor does it proceed only in one direction. The concentrations remain constant, not changing continuously.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा रासायनिक साम्य के बारे में सही है?",
+          "choices": [
+            "अभिक्रिया पूरी तरह रुक जाती है",
+            "अभिकारकों और उत्पादों की सांद्रता लगातार बदलती रहती है",
+            "अग्र और प्रतिलोम अभिक्रियाओं की दरें समान होती हैं",
+            "अभिक्रिया केवल अग्र दिशा में चलती है"
+          ],
+          "solution": "रासायनिक साम्य पर, अग्र और प्रतिलोम अभिक्रियाओं की दरें समान होती हैं, जिसके कारण अभिकारकों और उत्पादों की सांद्रता में कोई शुद्ध परिवर्तन नहीं होता। अभिक्रिया पूरी तरह रुक नहीं जाती है, न ही यह केवल एक दिशा में चलती है। सांद्रता स्थिर रहती है, लगातार बदलती नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect, and the technical terms used are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रासायनिक संकुलाच्या बाबतीत खरे आहे?",
+          "choices": [
+            "प्रतिक्रिया पूर्णपणे थांबते",
+            "प्रतिक्रियाकर्ते आणि उत्पादकांच्या एकाग्रता सतत बदलत रहतात",
+            "उघड आणि विलोम प्रतिक्रियांच्या दर समान असतात",
+            "प्रतिक्रिया केवळ उघड दिशेने चालते"
+          ],
+          "solution": "रासायनिक संकुलामध्ये, उघड आणि विलोम प्रतिक्रियांच्या दर समान असतात, ज्यामुळे प्रतिक्रियाकर्ते आणि उत्पादकांच्या एकाग्रतेत कोणताही नेट बदल होत नाही. प्रतिक्रिया पूर्णपणे थांबत नाही, आणि केवळ एका दिशेने चालत नाही. एकाग्रता स्थिर राहतात, सतत बदलत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemical equilibrium concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupil thinks the reaction stops completely at equilibrium",
+        "Pupil thinks concentrations keep changing continuously",
+        null,
+        "Pupil thinks the reaction proceeds only in the forward direction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as chemical equilibrium is defined by equal forward and reverse reaction rates. The other options reflect common misconceptions about equilibrium.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 11,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 12,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 13,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What does the equilibrium constant represent?",
+      "choices": [
+        "The rate of the reaction",
+        "The ratio of the concentrations of products to reactants",
+        "The total number of moles of reactants and products",
+        "The mass of the reaction mixture"
+      ],
+      "answerIndex": 1,
+      "solution": "The equilibrium constant represents the ratio of the concentrations of products to reactants, each raised to the power of their stoichiometric coefficients. It does not represent the rate of the reaction, the total number of moles, or the mass of the mixture.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "साम्य स्थिरांक क्या प्रतिनिधित्व करता है?",
+          "choices": [
+            "अभिक्रिया की दर",
+            "उत्पादों तथा अभिकर्मकों की सांद्रता का अनुपात",
+            "अभिकर्मकों तथा उत्पादों के मोलों की कुल संख्या",
+            "अभिक्रिया मिश्रण का द्रव्यमान"
+          ],
+          "solution": "साम्य स्थिरांक उत्पादों तथा अभिकर्मकों की सांद्रता के अनुपात का प्रतिनिधित्व करता है, जिसके प्रत्येक के गुणांक अपने स्टॉइकियोमीट्रिक गुणांक के घात पर होते हैं। यह अभिक्रिया की दर, मोलों की कुल संख्या या मिश्रण के द्रव्यमान का प्रतिनिधित्व नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect, and the technical terms used are standard in Hindi-medium science education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "साम्यावस्था स्थिरांक काय प्रतिनिधित्व करतो?",
+          "choices": [
+            "प्रतिक्रियेचा दर",
+            "उत्पादकांच्या एकाग्रतेचा आणि प्रतिक्रियाकारकांच्या एकाग्रतेचा गुणोत्तर",
+            "प्रतिक्रियाकारक आणि उत्पादकांच्या मोलांची एकूण संख्या",
+            "प्रतिक्रिया मिश्रणाचा द्रव्यमान"
+          ],
+          "solution": "साम्यावस्था स्थिरांक उत्पादकांच्या एकाग्रतेचा आणि प्रतिक्रियाकारकांच्या एकाग्रतेचा गुणोत्तर प्रतिनिधित्व करतो, ज्यात प्रत्येकाची त्यांच्या स्टॉइकियोमेट्रिक गुणांकाच्या घातावर उंची असते. तो प्रतिक्रियेचा दर, मोलांची एकूण संख्या किंवा मिश्रणाचा द्रव्यमान प्रतिनिधित्व करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupil confuses equilibrium constant with reaction rate",
+        null,
+        "Pupil thinks it represents total moles of substances",
+        "Pupil thinks it represents the mass of the mixture"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the equilibrium constant is defined as the ratio of product concentrations to reactant concentrations, each raised to their stoichiometric coefficients. The other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 11,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 12,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 13,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is true about the equilibrium constant for a reaction involving pure solids or liquids?",
+      "choices": [
+        "The equilibrium constant includes the concentrations of pure solids and liquids",
+        "The concentrations of pure solids and liquids vary with the amount present",
+        "The equilibrium constant does not include the concentrations of pure solids and liquids",
+        "The equilibrium constant is always dimensionless"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the equilibrium constant does not include the concentrations of pure solids and liquids. This is because the molar concentration of a pure solid or liquid is constant, regardless of the amount present. The other options are incorrect because they contradict the principle that the concentrations of pure solids and liquids are constant and not included in the equilibrium expression.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा शुद्ध ठोस या द्रव के साथ अभिक्रिया के लिए साम्य स्थिरांक के बारे में सही है?",
+          "choices": [
+            "साम्य स्थिरांक में शुद्ध ठोस और द्रव की सांद्रता शामिल होती है",
+            "शुद्ध ठोस और द्रव की सांद्रता उपस्थित मात्रा के साथ बदलती रहती है",
+            "साम्य स्थिरांक में शुद्ध ठोस और द्रव की सांद्रता शामिल नहीं होती है",
+            "साम्य स्थिरांक हमेशा आयामहीन होता है"
+          ],
+          "solution": "सही उत्तर यह है कि साम्य स्थिरांक में शुद्ध ठोस और द्रव की सांद्रता शामिल नहीं होती है। इसका कारण यह है कि शुद्ध ठोस या द्रव की मोलर सांद्रता उपस्थित मात्रा के बिना नियत रहती है। अन्य विकल्प गलत हैं क्योंकि वे शुद्ध ठोस या द्रव की सांद्रता नियत रहती है और साम्य व्यंजक में शामिल नहीं होती है, इस सिद्धांत के विरोध में हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते शुद्ध घन आणि द्रवांच्या अभिक्रियेसाठी साम्य स्थिरांकाबद्दल खरे आहे?",
+          "choices": [
+            "साम्य स्थिरांकामध्ये शुद्ध घन आणि द्रवांच्या गाढता समाविष्ट आहेत",
+            "शुद्ध घन आणि द्रवांच्या गाढता उपलब्ध असलेल्या परिमाणावर बदलतात",
+            "साम्य स्थिरांकामध्ये शुद्ध घन आणि द्रवांच्या गाढता समाविष्ट नाहीत",
+            "साम्य स्थिरांक नेहमी विमानरहित असतो"
+          ],
+          "solution": "साम्य स्थिरांकामध्ये शुद्ध घन आणि द्रवांच्या गाढता समाविष्ट नाहीत. हे शुद्ध घन आणि द्रवांची मोलर गाढता उपलब्ध असलेल्या परिमाणावर बदलत नाही. इतर विकल्प खोटे आहेत कारण ते शुद्ध घन आणि द्रवांच्या गाढता स्थिर असतात आणि साम्य व्यंजकामध्ये समाविष्ट केल्या जात नाहीत या नियमाशी विरोधाभास आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemistry concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of pure solids and liquids in equilibrium expressions",
+        "Misunderstands that concentration varies with amount",
+        null,
+        "Believes the equilibrium constant includes all substances involved in the reaction, including solids and liquids"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies that pure solids and liquids are not included in the equilibrium expression because their concentrations are constant. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 17,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 18,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 19,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the condition when the rate of evaporation equals the rate of condensation?",
+      "choices": [
+        "Dynamic equilibrium",
+        "Static equilibrium",
+        "Chemical equilibrium",
+        "Physical equilibrium"
+      ],
+      "answerIndex": 0,
+      "solution": "Dynamic equilibrium is the term used to describe the condition when the rate of evaporation equals the rate of condensation. It is a state where the forward and reverse reactions occur at the same rate, leading to no net change in the concentrations of reactants and products. The other options are incorrect because static equilibrium and physical equilibrium do not describe the specific condition where rates are equal, and chemical equilibrium refers to reactions involving chemical changes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब वाष्पीकरण की दर एवं संघनन की दर समान हो जाती है, तो उस स्थिति के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "गतिशील साम्य",
+            "स्थैतिक साम्य",
+            "रासायनिक साम्य",
+            "भौतिक साम्य"
+          ],
+          "solution": "गतिशील साम्य, वाष्पीकरण की दर एवं संघनन की दर समान हो जाने की स्थिति के लिए प्रयुक्त शब्द है। यह एक ऐसी स्थिति है जहां अग्र एवं प्रतिलोम अभिक्रियाएं समान दर से होती हैं, जिसके कारण अभिकारकों एवं उत्पादों की सांद्रता में कोई शुद्ध परिवर्तन नहीं होता है। अन्य विकल्प असत्य हैं क्योंकि स्थैतिक साम्य एवं भौतिक साम्य विशिष्ट स्थिति का वर्णन नहीं करते जहां दरें समान होती हैं एवं रासायनिक साम्य रासायनिक परिवर्तनों वाली अभिक्रियाओं के लिए होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi science context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वास्तविक उत्सर्जनाच्या दराने संघटनाच्या दरास समान होण्याच्या स्थितीला कोणत्या शब्दाने ओळखले जाते?",
+          "choices": [
+            "डायनॅमिक संतुलन",
+            "स्टॅटिक संतुलन",
+            "रासायनिक संतुलन",
+            "भौतिक संतुलन"
+          ],
+          "solution": "डायनॅमिक संतुलन हा शब्द वास्तविक उत्सर्जनाच्या दराने संघटनाच्या दरास समान होण्याच्या स्थितीला ओळखतो. हे एक अवस्था आहे जेथे पुढील आणि मागील प्रतिक्रिया समान दराने होतात, ज्यामुळे प्रतिक्रियक आणि उत्पादकांच्या गाठीत कोणताही नेट बदल होत नाही. इतर विकल्प अयोग्य आहेत कारण स्टॅटिक संतुलन आणि भौतिक संतुलन हे विशिष्ट स्थितीचे वर्णन करत नाहीत जेथे दर समान असतात आणि रासायनिक संतुलन हे रासायनिक बदलांच्या प्रतिक्रियांसाठी वापरले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses dynamic equilibrium with static equilibrium",
+        "Misunderstands the definition of physical equilibrium",
+        "Incorrectly associates the term with chemical equilibrium"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly 0. The author's solution and reasoning for the distractors are accurate and reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 57,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 58,
+          "pageStart": 40,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 59,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the solubility product constant of a sparingly soluble salt?",
+      "choices": [
+        "The product of the molar concentrations of the ions in solution",
+        "The sum of the molar concentrations of the ions in solution",
+        "The molar concentration of the solid salt in solution",
+        "The molar concentration of the solvent"
+      ],
+      "answerIndex": 0,
+      "solution": "The solubility product constant is the product of the molar concentrations of the ions in solution. It is a measure of the solubility of a salt. The other options are incorrect because the sum of concentrations, concentration of the solid, and concentration of the solvent are not relevant to the solubility product constant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कम विलेय लवण के विलेयता गुणनफल स्थिरांक क्या है?",
+          "choices": [
+            "विलयन में आयनों की मोलर सांद्रता का गुणनफल",
+            "विलयन में आयनों की मोलर सांद्रता का योग",
+            "विलयन में ठोस लवण की मोलर सांद्रता",
+            "विलायक की मोलर सांद्रता"
+          ],
+          "solution": "विलेयता गुणनफल स्थिरांक विलयन में आयनों की मोलर सांद्रता का गुणनफल है। यह लवण की विलेयता का माप है। अन्य विकल्प गलत हैं क्योंकि योग, ठोस की सांद्रता और विलायक की सांद्रता विलेयता गुणनफल स्थिरांक के लिए संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original logical relationships. The solution is also properly aligned with the Hindi version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अल्प विलेय लवणाचा विलेयता उत्पादक स्थिरांक काय आहे?",
+          "choices": [
+            "उत्तरातील आयनांच्या मोलार केंद्रिततेचा गुणाकार",
+            "उत्तरातील आयनांच्या मोलार केंद्रिततेची बेरीज",
+            "उत्तरातील घन लवणाची मोलार केंद्रितता",
+            "विलायकाची मोलार केंद्रितता"
+          ],
+          "solution": "विलेयता उत्पादक स्थिरांक हा उत्तरातील आयनांच्या मोलार केंद्रिततेचा गुणाकार आहे. तो लवणाच्या विलेयतेच्या मापनाचे एक मापदंड आहे. इतर पर्याय अयोग्य आहेत कारण बेरीज, घन लवणाची केंद्रितता आणि विलायकाची केंद्रितता हे विलेयता उत्पादक स्थिरांकास अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terminology as used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the definition of solubility product with the sum of concentrations",
+        "Thinks the solubility product is related to the concentration of the solid",
+        "Misunderstands that the solubility product involves the solvent concentration instead of the ions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as the solubility product constant is indeed the product of the molar concentrations of the ions in solution. The other options represent common misconceptions, such as confusing sum with product, thinking the solid's concentration matters, or misunderstanding the role of the solvent.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 54,
+          "pageStart": 37,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 55,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 56,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a reaction that reaches dynamic equilibrium?",
+      "choices": [
+        "Combustion of wood",
+        "Dissolution of sugar in water",
+        "Reaction of sodium with water",
+        "Formation of water from hydrogen and oxygen"
+      ],
+      "answerIndex": 1,
+      "solution": "Dissolution of sugar in water is an example of a reaction that reaches dynamic equilibrium. In this process, sugar molecules dissolve into the solution while some of them may re-crystallize, leading to a constant concentration of dissolved sugar. The other options do not represent reversible processes that reach equilibrium.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक ऐसी अभिक्रिया का उदाहरण है जो गतिशील साम्य तक पहुंचती है?",
+          "choices": [
+            "लकड़ी का दहन",
+            "पानी में चीनी का विलयन",
+            "सोडियम की पानी के साथ अभिक्रिया",
+            "हाइड्रोजन एवं ऑक्सीजन से जल का निर्माण"
+          ],
+          "solution": "चीनी का पानी में विलयन गतिशील साम्य तक पहुंचने वाली अभिक्रिया का उदाहरण है। इस प्रक्रिया में चीनी के अणु विलयन में घुल जाते हैं जबकि कुछ अणु पुनः क्रिस्टलीकृत हो सकते हैं, जिससे घुली हुई चीनी की सांद्रता स्थिर रहती है। अन्य विकल्प साम्य तक पहुंचने वाली उत्क्रमणीय प्रक्रियाओं का प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अभिक्रियेचा उदाहरण आहे ज्यामध्ये डायनॅमिक संकुलन प्राप्त होते?",
+          "choices": [
+            "लाकडाचे जाळणे",
+            "पाण्यामध्ये चावलाचे विरघळणे",
+            "सोडियमचे पाण्यासह अभिक्रिया करणे",
+            "हायड्रोजन आणि ऑक्सीजनापासून पाण्याचे निर्माण होणे"
+          ],
+          "solution": "पाण्यामध्ये चावलाचे विरघळणे ही डायनॅमिक संकुलन प्राप्त होणाऱ्या अभिक्रियेचे उदाहरण आहे. या प्रक्रियेमध्ये चावलाच्या अणू पाण्यामध्ये विरघळतात आणि थोड्या अणूंचे पुन्हा विरघळणे होऊ शकते, ज्यामुळे विरघळलेल्या चावलाची एकसारखी गाढता राहते. इतर विकल्प असंकुलन प्राप्त करणाऱ्या व्युत्क्रम प्रक्रिया दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a non-reversible process",
+        null,
+        "Misunderstands the nature of a chemical reaction",
+        "Confuses a chemical reaction with a physical process"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Dissolution of sugar in water), as it is a reversible process that can reach dynamic equilibrium. The other options are not reversible or do not involve equilibrium.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 57,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 58,
+          "pageStart": 40,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 59,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the significance of the equilibrium between a saturated solution and the solid solute?",
+      "choices": [
+        "It means no more solute can be dissolved",
+        "It means the solution is not stable",
+        "It means the rate of dissolution is greater than the rate of crystallisation",
+        "It means the rate of dissolution is equal to the rate of crystallisation"
+      ],
+      "answerIndex": 3,
+      "solution": "At equilibrium, the rate of dissolution is equal to the rate of crystallisation. This means the concentration of the solute in the solution remains constant. The first option is correct in a way but does not explain the dynamic nature of equilibrium. The second option is incorrect because the solution is stable. The third option is incorrect because it suggests an imbalance, which is not the case at equilibrium.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक संतृप्त विलयन और ठोस विलेय के बीच साम्य का क्या महत्व है?",
+          "choices": [
+            "इसका अर्थ है कि अब अधिक विलेय घुल नहीं सकता",
+            "इसका अर्थ है कि विलयन स्थिर नहीं है",
+            "इसका अर्थ है कि विलयन की दर जमाव की दर से अधिक है",
+            "इसका अर्थ है कि विलयन की दर जमाव की दर के बराबर है"
+          ],
+          "solution": "साम्य पर, विलयन की दर जमाव की दर के बराबर होती है। इसका अर्थ है कि विलयन में विलेय की सांद्रता स्थिर रहती है। पहला विकल्प एक तरह से सही है लेकिन साम्य की गतिशील प्रकृति की व्याख्या नहीं करता। दूसरा विकल्प गलत है क्योंकि विलयन स्थिर है। तीसरा विकल्प गलत है क्योंकि यह एक असंतुलन के संकेत देता है, जो साम्य पर संभव नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका संतृप्त द्रावण आणि घन द्रावकामधील संतुलनाचा अर्थ काय आहे?",
+          "choices": [
+            "हे अर्थ आहे की आणखी द्रावक घालता येणार नाही",
+            "हे अर्थ आहे की द्रावण अस्थिर आहे",
+            "हे अर्थ आहे की द्रावणाचा दर क्रिस्टलीकरणाच्या दरापेक्षा जास्त आहे",
+            "हे अर्थ आहे की द्रावणाचा दर क्रिस्टलीकरणाच्या दरासारखा आहे"
+          ],
+          "solution": "संतुलनात, द्रावणाचा दर क्रिस्टलीकरणाच्या दरासारखा असतो. हे अर्थ आहे की द्रावकाच्या द्रावणातील घनाची गाढता अचल राहते. पहिला विकल्प एक दृष्टीकोनातून बरोबर आहे पण संतुलनाच्या गतिशील प्रकृतीचे वर्णन करत नाही. दुसरा विकल्प चुकीचा आहे कारण द्रावण स्थिर आहे. तिसरा विकल्प चुकीचा आहे कारण तो अस्थिरतेचा अंदाज देतो, जो संतुलनात नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "fails to recognize the dynamic nature of equilibrium",
+        "confuses the conditions of equilibrium with a non-equilibrium state",
+        "confuses the conditions of equilibrium with a non-equilibrium state",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as equilibrium implies equal rates of dissolution and crystallization. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 7,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the same 0.05M propanoic acid solution is 0.01M in HCl, how does this affect its degree of ionization?",
+      "choices": [
+        "Increases",
+        "Decreases",
+        "Remains the same",
+        "Becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "The presence of HCl, a strong acid, increases the concentration of H+ ions in the solution. This suppresses the ionization of propanoic acid due to the common ion effect. The option 'Increases' is incorrect because the common ion effect reduces ionization. The option 'Remains the same' is incorrect because the H+ from HCl affects the equilibrium. The option 'Becomes zero' is too extreme.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि समान 0.05M प्रोपेनॉइक अम्ल विलयन HCl में 0.01M है, तो इसके आयनन की डिग्री पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "बढ़ जाती है",
+            "घट जाती है",
+            "समान रहती है",
+            "शून्य हो जाती है"
+          ],
+          "solution": "HCl की उपस्थिति, एक मजबूत अम्ल, विलयन में H+ आयनों की सांद्रता बढ़ा देती है। आम आयन प्रभाव के कारण प्रोपेनॉइक अम्ल के आयनन को दबा दिया जाता है। 'बढ़ जाती है' विकल्प गलत है क्योंकि आम आयन प्रभाव आयनन को कम करता है। 'समान रहती है' विकल्प गलत है क्योंकि HCl से H+ अवस्था साम्य को प्रभावित करता है। 'शून्य हो जाती है' विकल्प अत्यधिक आक्रामक है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "0.05M प्रोपेनोइक अम्लाच्या समान द्रावणामध्ये HCl ची एकाच 0.01M असेल तर त्याच्या आयनीकरणाच्या मापावर काय परिणाम होतो?",
+          "choices": [
+            "वाढते",
+            "कमी होते",
+            "त्याच राहते",
+            "शून्य होते"
+          ],
+          "solution": "HCl च्या उपस्थितीमुळे, जो एक तीव्र अम्ल आहे, त्यामुळे द्रावणात H+ आयनांची एकाग्रता वाढते. हे प्रोपेनोइक अम्लाच्या आयनीकरणाला सामान्य आयन प्रभावामुळे अवरोधित करते. 'वाढते' हा विकल्प चुकीचा आहे कारण सामान्य आयन प्रभावामुळे आयनीकरण कमी होते. 'त्याच राहते' हा विकल्प चुकीचा आहे कारण HCl पासून H+ अभिसरणावर परिणाम करते. 'शून्य होते' हा विकल्प अतिशय घातक आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "does not consider the common ion effect",
+        null,
+        "assumes no effect from HCl",
+        "overestimates the suppression of ionization"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the common ion effect, recognizing that H+ from HCl suppresses the ionization of propanoic acid. The reasoning aligns with standard chemistry principles.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 66,
+          "pageStart": 47,
+          "pageEnd": 47,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 67,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm",
+            "Logarithms"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 68,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm",
+            "Notes"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a soda water bottle is opened, why does some carbon dioxide gas escape?",
+      "choices": [
+        "Because the temperature increases",
+        "Because the pressure decreases",
+        "Because the solubility of CO₂ decreases",
+        "Because the volume of the bottle increases"
+      ],
+      "answerIndex": 1,
+      "solution": "When the soda water bottle is opened, the pressure inside decreases. According to Henry’s law, the solubility of a gas in a liquid is proportional to the pressure of the gas above the liquid. So, when the pressure decreases, the solubility of CO₂ decreases, causing it to escape. The first option is incorrect because the temperature is not the reason for the gas escaping. The third option is incorrect because solubility decreases with lower pressure. The fourth option is incorrect because the volume of the bottle does not significantly change when opened.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि सोडा वॉटर की बोतल खोल दी जाती है, तो कार्बन डाइऑक्साइड गैस क्यों बाहर निकल जाती है?",
+          "choices": [
+            "क्योंकि तापमान बढ़ जाता है",
+            "क्योंकि दाब घट जाता है",
+            "क्योंकि CO₂ की विलेयता घट जाती है",
+            "क्योंकि बोतल का आयतन बढ़ जाता है"
+          ],
+          "solution": "जब सोडा वॉटर की बोतल खोल दी जाती है, तो बोतल के अंदर का दाब घट जाता है। हेनरी के नियम के अनुसार, एक गैस की द्रव में विलेयता द्रव के ऊपर गैस के दाब के समानुपाती होती है। इसलिए, जब दाब घट जाता है, तो CO₂ की विलेयता घट जाती है, जिसके कारण यह बाहर निकल जाती है। पहला विकल्प गलत है क्योंकि तापमान गैस के बाहर निकलने का कारण नहीं है। तीसरा विकल्प गलत है क्योंकि निम्न दाब पर विलेयता घटती है। चौथा विकल्प गलत है क्योंकि बोतल खोले जाने पर इसका आयतन बहुत कम बदलता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi technical terms like 'विलेयता' for 'solubility' and 'हेनरी के नियम' for 'Henry’s law'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोडा वॉटरच्या बाटलीला उघडल्यास कार्बन डायऑक्साइड वायू का बाहेर पडतो?",
+          "choices": [
+            "कारण तापमान वाढते",
+            "कारण दाब कमी होतो",
+            "कारण CO₂ ची द्राव्यता कमी होते",
+            "कारण बाटलीचा आयतन वाढतो"
+          ],
+          "solution": "जेव्हा सोडा वॉटरच्या बाटलीला उघडले जाते तेव्हा बाटलीतील दाब कमी होतो. हेनरीच्या कायद्यानुसार, द्रवात वायूची द्राव्यता द्रवावरील वायूच्या दाबाशी समानुपाती असते. म्हणूनच, जेव्हा दाब कमी होतो तेव्हा CO₂ ची द्राव्यता कमी होते, ज्यामुळे तो बाहेर पडतो. पहिला विकल्प चुकीचा आहे कारण तापमान वायू बाहेर पडण्याचे कारण नाही. तिसरा विकल्प चुकीचा आहे कारण कमी दाबामुळे द्राव्यता कमी होते. चौथा विकल्प चुकीचा आहे कारण बाटलीचा आयतन उघडल्यानंतर जास्त बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the effect of temperature on gas solubility",
+        null,
+        "Students often confuse the effect of pressure on gas solubility with temperature or volume changes.",
+        "misunderstands Henry’s law"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1 (pressure decreases). The author's solution is sound and aligns with Henry's law. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 7,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a reaction involving isotopes, the equilibrium mixture contains both original and isotopically modified molecules. What does this indicate about the reaction?",
+      "choices": [
+        "The reaction has reached a static state",
+        "The reaction is not reversible",
+        "The reaction is in dynamic equilibrium",
+        "The reaction has stopped"
+      ],
+      "answerIndex": 2,
+      "solution": "The presence of both original and isotopically modified molecules in the equilibrium mixture indicates that the reaction is in dynamic equilibrium, where the forward and reverse reactions continue to occur. The reaction is not static, nor has it stopped, and it is reversible.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आइसोटोप शामिल प्रतिक्रिया में, साम्य मिश्रण में मूल और आइसोटॉपिक रूप से संशोधित अणु दोनों होते हैं। इसका क्या अर्थ है कि प्रतिक्रिया के बारे में?",
+          "choices": [
+            "प्रतिक्रिया स्थैतिक अवस्था में पहुंच गई है",
+            "प्रतिक्रिया अपरिवर्तनीय है",
+            "प्रतिक्रिया गतिशील साम्य में है",
+            "प्रतिक्रिया रुक गई है"
+          ],
+          "solution": "साम्य मिश्रण में मूल और आइसोटॉपिक रूप से संशोधित अणु की उपस्थिति यह दर्शाती है कि प्रतिक्रिया गतिशील साम्य में है, जहां आगे और पीछे की प्रतिक्रियाएं जारी रहती हैं। प्रतिक्रिया स्थैतिक नहीं है, न ही यह रुक गई है, और यह उत्क्रमणीय है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms like 'गतिशील साम्य' (dynamic equilibrium) and 'अपरिवर्तनीय' (irreversible) are appropriate for a Hindi-medium science curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आइसोटोप परिस्थितीत घडणार्‍या अभिक्रियेमध्ये, संतुलन मिश्रणामध्ये मूळ आणि आइसोटोपिकरित्या बदललेले अणू दोन्ही असतात. हे अभिक्रियेबद्दल काय सूचित करते?",
+          "choices": [
+            "अभिक्रिया स्थैतिक अवस्थेमध्ये पोहोचली आहे",
+            "अभिक्रिया अनुवर्तनीय नाही",
+            "अभिक्रिया डायनॅमिक संतुलनामध्ये आहे",
+            "अभिक्रिया थांबली आहे"
+          ],
+          "solution": "संतुलन मिश्रणामध्ये मूळ आणि आइसोटोपिकरित्या बदललेले अणू दोन्ही असल्यामुळे अभिक्रिया डायनॅमिक संतुलनामध्ये आहे, जेथे अग्र आणि प्रतिलोम अभिक्रिया सतत घडत असतात. अभिक्रिया स्थैतिक नाही, नाही तर थांबलेली नाही, आणि ती अनुवर्तनीय आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupil thinks the reaction has stopped",
+        "Pupil incorrectly assumes the reaction is not reversible",
+        null,
+        "Pupil misunderstands the concept of dynamic equilibrium"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the presence of both original and isotopically modified molecules indicates dynamic equilibrium, where forward and reverse reactions continue to occur. The reasoning aligns with the key and the misconceptions described.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 11,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 12,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 13,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student finds that the solubility of Ni(OH)₂ increases with a decrease in pH. Which of the following best explains this observation?",
+      "choices": [
+        "The ionic product of Ni(OH)₂ increases with a decrease in pH",
+        "The concentration of OH⁻ ions increases with a decrease in pH",
+        "The solubility of Ni(OH)₂ is inversely proportional to the concentration of H⁺ ions",
+        "The equilibrium shifts towards the formation of Ni(OH)₂ with a decrease in pH"
+      ],
+      "answerIndex": 2,
+      "solution": "The solubility of Ni(OH)₂ increases with a decrease in pH because the concentration of H⁺ ions increases. This causes the equilibrium to shift towards the dissolution of Ni(OH)₂ to counteract the change, as per Le Chatelier's principle. The incorrect options suggest misunderstandings about the relationship between pH and ion concentration, or the direction of the equilibrium shift.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को पाता है कि Ni(OH)₂ की विलेयता pH में कमी के साथ बढ़ जाती है। निम्नलिखित में से कौन-सा इस अवलोकन की बेस्ट व्याख्या करता है?",
+          "choices": [
+            "Ni(OH)₂ का आयनिक उत्पाद pH में कमी के साथ बढ़ जाता है",
+            "pH में कमी के साथ OH⁻ आयनों की सांद्रता बढ़ जाती है",
+            "Ni(OH)₂ की विलेयता H⁺ आयनों की सांद्रता के व्युत्क्रमानुपाती होती है",
+            "pH में कमी के साथ साम्य निर्माण की ओर विस्थापित हो जाता है"
+          ],
+          "solution": "Ni(OH)₂ की विलेयता pH में कमी के साथ बढ़ जाती है क्योंकि H⁺ आयनों की सांद्रता बढ़ जाती है। इससे साम्य Ni(OH)₂ के विलयन की ओर विस्थापित हो जाता है, जो ली शैटेलियर के स principio के अनुसार परिवर्तन के विरोध में होता है। गलत विकल्प pH और आयन सांद्रता के बीच संबंध या साम्य विस्थापन की दिशा के बारे में गलत समझ को दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate scientific terminology used in a way that aligns with standard Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला Ni(OH)₂ ची द्राव्यता pH मध्ये कमी झाल्याने वाढत असल्याचे आढळते. खालीलपैकी कोणते सर्वात चांगले या अवलोकनाचे स्पष्टीकरण देते?",
+          "choices": [
+            "Ni(OH)₂ चा आयनिक उत्पादक pH मध्ये कमी झाल्याने वाढतो",
+            "pH मध्ये कमी झाल्याने OH⁻ आयनांची एकाग्रता वाढते",
+            "Ni(OH)₂ ची द्राव्यता H⁺ आयनांच्या एकाग्रतेच्या व्यस्त प्रमाणात असते",
+            "pH मध्ये कमी झाल्याने Ni(OH)₂ च्या निर्माणाकडे संतुलन खेचले जाते"
+          ],
+          "solution": "Ni(OH)₂ ची द्राव्यता pH मध्ये कमी झाल्याने वाढते कारण H⁺ आयनांची एकाग्रता वाढते. ही स्थिती संतुलनाला Ni(OH)₂ च्या द्रावणाकडे खेचते, जेणेकरून बदलाचा प्रतिकार होईल, ले चॅटेलियरच्या तत्वानुसार. चुकीचे विकल्प pH आणि आयनांच्या एकाग्रतेच्या संबंधावर असलेल्या चुकीच्या समजी दर्शवतात, किंवा संतुलनाच्या दिशेच्या अस्पष्टतेमुळे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology used in Marathi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of pH on ionic product with the effect on solubility",
+        "Incorrectly assumes that OH⁻ concentration increases with lower pH",
+        null,
+        "Misunderstands the inverse relationship between H⁺ concentration and solubility of Ni(OH)₂ due to the common ion effect"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the increase in H⁺ concentration with decreasing pH shifts the equilibrium of Ni(OH)₂ dissolution to the right, increasing solubility. The other options reflect common misconceptions about pH, ion concentration, and equilibrium shifts.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 57,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 58,
+          "pageStart": 40,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech106.pdf",
+          "ordinal": 59,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "Chapter 6: EqUilibriUm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T19:40:41.196Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

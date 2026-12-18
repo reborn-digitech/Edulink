@@ -2741,6 +2741,459 @@
       "generatedAt": "2026-10-19T15:07:05.031Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the total number of possible outcomes when a single 6-sided die is rolled?",
+      "choices": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "answerIndex": 0,
+      "solution": "The sample space for rolling a 6-sided die is {1, 2, 3, 4, 5, 6}, which has 6 outcomes. The correct answer is 6. The other options incorrectly count fewer outcomes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Counts only the numbers 1-5",
+        "Counts only the numbers 1-4",
+        "Counts only the numbers 1-3"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is about the number of outcomes when rolling a 6-sided die, which is a basic probability concept. The correct answer is 6, and the distractors reflect common misconceptions of counting only up to 5, 4, or 3.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7",
+            "Want to learn more about sampling? What we have learned so far is"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7",
+            "When we speak of a coin, we assume it to be"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7",
+            "When we speak of a coin, we assume it to be"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7",
+            "7.3 Elements of Probability: Sample Spaces and",
+            "Events"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T07:07:10.939Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the probability of picking a letter B from the word 'PROBABILITY'?",
+      "choices": [
+        "1/11",
+        "2/11",
+        "2/10",
+        "4/11"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is '2/11' because there are 2 B's in the word PROBABILITY, which has 11 letters in total. The other options are incorrect because they do not reflect the actual count of the letter B in the word.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrect count of total letters in the word",
+        null,
+        "Confuses the total number of letters with the number of B's",
+        "Incorrect count of the letter B in the word"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is about probability, not triangles, which is a mismatch with the chapter. The correct answer is 2/11, and the author's reasoning is sound. However, the question is not aligned with the chapter content.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7",
+            "7.1 What is Probability?"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2 Measuring Probability Objectively"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7",
+            "Did you know? The game of Snakes"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7",
+            "Did you know? The game of Snakes"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T07:07:10.939Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the probability of getting at least one head when two coins are tossed at the same time?",
+      "choices": [
+        "1/4",
+        "1/2",
+        "3/4",
+        "2/3"
+      ],
+      "answerIndex": 2,
+      "solution": "When two coins are tossed, the sample space is {HH, HT, TH, TT}. The outcomes with at least one head are {HH, HT, TH}, so there are 3 favourable outcomes. The total number of outcomes is 4, so the probability is 3/4. The other options are incorrect because 1/4 is the probability of getting two heads, 1/2 is the probability of getting exactly one head, and 2/3 is not a valid probability for this scenario.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly calculates the probability of getting two heads",
+        "Confuses the probability of getting exactly one head with the probability of getting at least one head",
+        null,
+        "Incorrectly calculates the probability as 2/3 for an event that has 3 favourable outcomes out of 4 total outcomes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the sample space and counts the favorable outcomes for 'at least one head.' The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7",
+            "7.3 Elements of Probability: Sample Spaces and",
+            "Events"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7",
+            "7.4 Tree diagrams"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 7",
+            "7.4 Tree diagrams",
+            "End-of-c"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T07:07:10.939Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a triangle, if two sides are equal, what can be said about the angles opposite those sides?",
+      "choices": [
+        "They are unequal",
+        "They are right angles",
+        "They are supplementary",
+        "They are equal"
+      ],
+      "answerIndex": 3,
+      "solution": "In a triangle, if two sides are equal, the angles opposite those sides are also equal. This is a fundamental property of isosceles triangles. The other options are incorrect because unequal angles would not satisfy the isosceles condition, right angles would only occur in specific cases, and supplementary angles add up to 180°, which is not necessarily the case here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the property of isosceles triangles",
+        "Misunderstands the definition of right angles",
+        "Misinterprets the concept of supplementary angles",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is sound. The correct answer is 3, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 14,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7",
+            "7.4 Tree diagrams",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 15,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 7",
+            "7.4 Tree diagrams",
+            "End-of-c"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T07:07:10.939Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a class of 50 students, 20 like mango, 15 like apples, 10 like bananas, and 5 like grapes. What is the probability that a randomly selected student likes mango?",
+      "choices": [
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.5"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is '0.4' because the probability is calculated by dividing the number of students who like mango (20) by the total number of students (50). The other options are incorrect as they do not reflect the actual proportion of students who like mango.",
+      "checkExpr": "20/50",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student divides total number of students by the number who like mango instead of dividing the number who like mango by total students",
+        "Student divides total number of students by the number of mango lovers instead of dividing mango lovers by total students",
+        null,
+        "Student assumes the probability is half because there are two main categories: liked and not liked."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0.4 (20/50), and the author's reasoning is sound. The distractors reflect common misconceptions, such as reversing the division or assuming a 50-50 probability.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7",
+            "7.1 What is Probability?"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2 Measuring Probability Objectively"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7",
+            "Did you know? The game of Snakes"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7",
+            "Did you know? The game of Snakes"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T07:07:10.939Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A bag contains 3 red balls, 2 blue balls, and 1 green ball. What is the probability of picking a ball that is not red?",
+      "choices": [
+        "1/2",
+        "1/3",
+        "2/3",
+        "3/6"
+      ],
+      "answerIndex": 0,
+      "solution": "The total number of balls is 3 + 2 + 1 = 6. The number of balls that are not red is 2 + 1 = 3. Therefore, the probability of picking a ball that is not red is 3/6, which simplifies to 1/2. The other options are incorrect because 1/3 is the probability of picking a blue ball, 2/3 is the probability of picking a red ball, and 3/6 is equivalent to 1/2 but is not simplified.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the probability of picking a blue ball with that of picking a non-red ball",
+        "Confuses the probability of picking a red ball with that of picking a non-red ball",
+        "Incorrectly calculates the probability as 3/6 for an event that has 3 non-red balls out of 6 total balls"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The probability of picking a non-red ball is 3/6 = 1/2, which is option 0. The other options represent common misconceptions or errors.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7",
+            "7.3 Elements of Probability: Sample Spaces and",
+            "Events"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7",
+            "7.4 Tree diagrams"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh107.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 7",
+            "7.4 Tree diagrams",
+            "End-of-c"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T07:07:10.939Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

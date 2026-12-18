@@ -1167,6 +1167,255 @@
       "generatedAt": "2026-10-23T00:01:53.887Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If you divide a whole into 4 equal parts, what fraction does one part represent?",
+      "choices": [
+        "1/2",
+        "1/3",
+        "1/4",
+        "1/5"
+      ],
+      "answerIndex": 2,
+      "solution": "When a whole is divided into 4 equal parts, each part represents 1/4 of the whole because the denominator in a fraction shows how many equal parts the whole is divided into. The other options are incorrect because 1/2 means the whole is divided into 2 parts, 1/3 into 3 parts, and 1/5 into 5 parts, none of which match the question's division into 4 parts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पूर्ण को 4 बराबर भागों में विभाजित किया जाए, तो एक भाग कौन सा भिन्न प्रतिनिधित्व करता है?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "1/4",
+            "1/5"
+          ],
+          "solution": "जब एक पूर्ण को 4 बराबर भागों में विभाजित किया जाता है, तो प्रत्येक भाग पूर्ण के 1/4 का प्रतिनिधित्व करता है क्योंकि भिन्न में हर बताता है कि पूर्ण को कितने बराबर भागों में विभाजित किया गया है। अन्य विकल्प गलत हैं क्योंकि 1/2 का अर्थ है कि पूर्ण को 2 भागों में विभाजित किया गया है, 1/3 का अर्थ है 3 भागों में और 1/5 का अर्थ है 5 भागों में, जो कि प्रश्न में 4 भागों में विभाजित करने के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक पूर्ण भाग 4 समान भागांमध्ये विभागले जात असेल, तर एक भाग कोणत्या अपूर्णांकाने दर्शविला जातो?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "1/4",
+            "1/5"
+          ],
+          "solution": "जेव्हा एक पूर्ण 4 समान भागांमध्ये विभागले जाते, तेव्हा प्रत्येक भाग पूर्णांकाच्या 1/4 ने दर्शविला जातो कारण अपूर्णांकात छेद दर्शवितो की पूर्ण किती समान भागांमध्ये विभागले गेले आहे. इतर विकल्प चूक आहेत कारण 1/2 म्हणजे पूर्ण 2 भागांमध्ये विभागले गेले आहे, 1/3 म्हणजे 3 भागांमध्ये आणि 1/5 म्हणजे 5 भागांमध्ये, जे प्रश्नातील 4 भागांमध्ये विभागलेल्या पूर्णांकाशी जुळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses division into 2 parts",
+        "Confuses division into 3 parts",
+        null,
+        "Confuses the number of parts with the denominator, thinking the fraction is based on the total number of chocolates instead of the parts of one whole"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 1/4. The author's reasoning for the distractors aligns with common misconceptions, such as confusing the number of parts with the denominator.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Fractions"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm102.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Fractions"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm102.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:46:40.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a pizza is divided into 8 equal slices and Raman eats 3 slices, what fraction of the pizza does he eat?",
+      "choices": [
+        "3/8",
+        "3/5",
+        "1/2",
+        "1/3"
+      ],
+      "answerIndex": 0,
+      "solution": "Raman eats 3 out of 8 slices, so the fraction of the pizza he eats is 3/8. The other options do not match the given information.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पिज्जा 8 समान टुकड़ों में बांटा जाता है और रमन 3 टुकड़े खाता है, तो उसे पिज्जा का कौन-सा भाग मिलता है?",
+          "choices": [
+            "3/8",
+            "3/5",
+            "1/2",
+            "1/3"
+          ],
+          "solution": "रमन 8 टुकड़ों में से 3 टुकड़े खाता है, अतः उसे पिज्जा का 3/8 भाग मिलता है। अन्य विकल्प दिए गए जानकारी के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक पिझ्झा 8 समान तुकड्यांमध्ये विभागला गेला आहे आणि रमन 3 तुकडे खातो, तर तो पिझ्झाच्या किती भागाचा खातो?",
+          "choices": [
+            "3/8",
+            "3/5",
+            "1/2",
+            "1/3"
+          ],
+          "solution": "रमन 8 तुकड्यांपैकी 3 खातो, म्हणून तो पिझ्झाच्या 3/8 भागाचा खातो. इतर विकल्प दिलेल्या माहितीशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the number of slices eaten with the number of slices left",
+        "does not know how to represent the fraction",
+        "does not know how to represent the fraction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward. The correct answer is 3/8, as Raman eats 3 out of 8 slices. The author's solution is correct, and the reasons for the distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm102.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:46:40.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a fraction is greater than 1/2 and less than 3/4, which of the following could be the fraction?",
+      "choices": [
+        "5/8",
+        "2/3",
+        "3/5",
+        "1/2"
+      ],
+      "answerIndex": 1,
+      "solution": "The fraction 2/3 is greater than 1/2 and less than 3/4. The other options are either not in that range or equal to 1/2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक भिन्न 1/2 से बड़ी और 3/4 से छोटी है, तो निम्नलिखित में से कौन-सी भिन्न हो सकती है?",
+          "choices": [
+            "5/8",
+            "2/3",
+            "3/5",
+            "1/2"
+          ],
+          "solution": "भिन्न 2/3, 1/2 से बड़ी और 3/4 से छोटी है। अन्य विकल्प या तो उस श्रेणी में नहीं हैं या 1/2 के बराबर हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अपूर्णांक 1/2 पेक्षा मोठा आणि 3/4 पेक्षा लहान असल्यास, खालीलपैकी कोणता अपूर्णांक असू शकतो?",
+          "choices": [
+            "5/8",
+            "2/3",
+            "3/5",
+            "1/2"
+          ],
+          "solution": "अपूर्णांक 2/3 हा 1/2 पेक्षा मोठा आणि 3/4 पेक्षा लहान आहे. इतर विकल्प किंवा त्यांच्या अंतरात नाहीत किंवा 1/2 इतके आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "does not know how to compare fractions",
+        null,
+        "does not know how to compare fractions",
+        "does not know how to compare fractions"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2/3, which is indeed between 1/2 and 3/4. The other options are either equal to 1/2 or not in the correct range. The author's reasoning for the wrong options is valid, as not knowing how to compare fractions is a common misconception.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm102.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:46:40.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

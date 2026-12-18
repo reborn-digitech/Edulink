@@ -868,6 +868,968 @@
       "generatedAt": "2026-10-22T12:51:57.603Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the formula for the total surface area of a cuboid?",
+      "choices": [
+        "TSA = lwh",
+        "TSA = 2(lw + lh + wh)",
+        "TSA = 6a²",
+        "TSA = a³"
+      ],
+      "answerIndex": 1,
+      "solution": "The total surface area of a cuboid is calculated by summing the areas of all six faces, which are pairs of rectangles. The formula 2(lw + lh + wh) accounts for each pair of opposite faces, making it the correct choice. The other options represent volume or surface area of different shapes, not the total surface area of a cuboid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घनाभ के कुल पृष्ठीय क्षेत्रफल का सूत्र क्या है?",
+          "choices": [
+            "कुल पृष्ठीय क्षेत्रफल = lwh",
+            "कुल पृष्ठीय क्षेत्रफल = 2(lw + lh + wh)",
+            "कुल पृष्ठीय क्षेत्रफल = 6a²",
+            "कुल पृष्ठीय क्षेत्रफल = a³"
+          ],
+          "solution": "एक घनाभ के कुल पृष्ठीय क्षेत्रफल की गणना सभी छह फलकों के क्षेत्रफलों के योग के द्वारा की जाती है, जो आयतों के जोड़े होते हैं। सूत्र 2(lw + lh + wh) विपरीत फलकों के प्रत्येक जोड़े को ध्यान में रखता है, जिससे यह सही विकल्प बन जाता है। अन्य विकल्प अलग-अलग आकृतियों के आयतन या पृष्ठीय क्षेत्रफल का प्रतिनिधित्व करते हैं, घनाभ के कुल पृष्ठीय क्षेत्रफल का नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घनाच्या एकूण पृष्ठभागाच्या क्षेत्रफळाचा सूत्र काय आहे?",
+          "choices": [
+            "TSA = lwh",
+            "TSA = 2(lw + lh + wh)",
+            "TSA = 6a²",
+            "TSA = a³"
+          ],
+          "solution": "एका घनाच्या एकूण पृष्ठभागाच्या क्षेत्रफळाची गणना सहा बाजूंच्या क्षेत्रफळांच्या बेरजेने केली जाते, जे विरुद्ध बाजूंचे आयत आहेत. 2(lw + lh + wh) या सूत्रामुळे प्रत्येक विरुद्ध बाजूंच्या जोड्यांचा विचार केला जातो, ज्यामुळे तो योग्य निवड बनतो. इतर निवडा घनाच्या एकूण पृष्ठभागाच्या क्षेत्रफळाऐवजी घनाच्या आयतनाच्या किंवा इतर आकृतीच्या क्षेत्रफळाच्या निर्देश करतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the technical terms used in Marathi textbooks, and preserves the meaning and structure of the original question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses surface area with volume",
+        null,
+        "incorrectly simplifies the formula",
+        "confuses cube surface area with cuboid surface area"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct formula for the total surface area of a cuboid is 2(lw + lh + wh). The other options represent volume, surface area of a cube, and volume of a cube, respectively. The author's reasoning aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes",
+            "Think and Reflect"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the shape obtained when a cylinder is sliced parallel to its base?",
+      "choices": [
+        "Circular cross-section",
+        "Rectangular cross-section",
+        "Triangular cross-section",
+        "Elliptical cross-section"
+      ],
+      "answerIndex": 0,
+      "solution": "When a cylinder is sliced parallel to its base, the resulting shape is a circle because the base of a cylinder is circular. A rectangular cross-section would occur if the slice were parallel to the side of the cylinder, not the base. Triangular and elliptical cross-sections do not result from slicing a cylinder parallel to its base.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बेलन के आधार के समांतर काटे जाने पर प्राप्त आकृति के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "वृत्ताकार परिच्छेद",
+            "आयताकार परिच्छेद",
+            "त्रिभुजाकार परिच्छेद",
+            "अंडाकार परिच्छेद"
+          ],
+          "solution": "जब एक बेलन को इसके आधार के समांतर काटा जाता है, तो परिणामी आकृति एक वृत्त होती है क्योंकि बेलन के आधार का आकार वृत्त होता है। आयताकार परिच्छेद तब होता है जब काटा जाने वाला भाग बेलन के पार्श्व के समांतर होता है, न कि आधार के समांतर। त्रिभुजाकार और अंडाकार परिच्छेद बेलन के आधार के समांतर काटे जाने पर नहीं बनते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses standard Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वृत्ताकार बेसला समांतर असलेल्या एका सिलिंडरला कापल्यानंतर मिळणारी आकृती वर्णन करणारे शब्द कोणते आहेत?",
+          "choices": [
+            "वृत्ताकार छेद",
+            "आयताकार छेद",
+            "त्रिकोणाकार छेद",
+            "अंडाकृती छेद"
+          ],
+          "solution": "जेव्हा एका सिलिंडरला त्याच्या बेसला समांतर असलेल्या रेषेने कापले जाते, तेव्हा मिळणारी आकृती वृत्त असते कारण सिलिंडरचा बेस वृत्ताकार असतो. जर काप बेसला बरोबर नसतो आणि बाजूला समांतर असतो तर आयताकार छेद मिळतो. त्रिकोणाकार आणि अंडाकृती छेद सिलिंडरला बेसला समांतर असलेल्या रेषेने कापल्यानंतर मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the direction of the slice",
+        "Misunderstands the orientation of the slice",
+        "Incorrectly assumes a different shape for the slice"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 0. The reasoning provided by the author is accurate and aligns with standard geometric principles.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6",
+            "14.2 Right Circular Cylinder"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "14.2 Right Circular Cylinder"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6",
+            "14.3 Cones"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the formula for the total surface area of a hemisphere?",
+      "choices": [
+        "Total surface area = 3πr²",
+        "Total surface area = 2πr²",
+        "Total surface area = πr²",
+        "Total surface area = 4πr²"
+      ],
+      "answerIndex": 0,
+      "solution": "The formula for the total surface area of a hemisphere is 3πr², which includes the curved surface area and the base area. The other options are formulas for the curved surface area of a hemisphere, the base area of a hemisphere, and the surface area of a sphere, which are not correct for the total surface area of a hemisphere.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अर्धगोले के कुल पृष्ठीय क्षेत्रफल का सूत्र क्या है?",
+          "choices": [
+            "कुल पृष्ठीय क्षेत्रफल = 3πr²",
+            "कुल पृष्ठीय क्षेत्रफल = 2πr²",
+            "कुल पृष्ठीय क्षेत्रफल = πr²",
+            "कुल पृष्ठीय क्षेत्रफल = 4πr²"
+          ],
+          "solution": "एक अर्धगोले के कुल पृष्ठीय क्षेत्रफल का सूत्र 3πr² होता है, जिसमें वक्र पृष्ठीय क्षेत्रफल और आधार क्षेत्रफल शामिल होते हैं। अन्य विकल्प अर्धगोले के वक्र पृष्ठीय क्षेत्रफल, अर्धगोले के आधार क्षेत्रफल और गोले के पृष्ठीय क्षेत्रफल के सूत्र हैं, जो अर्धगोले के कुल पृष्ठीय क्षेत्रफल के लिए सही नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अर्धगोलाच्या एकूण पृष्ठभागाचे सूत्र काय आहे?",
+          "choices": [
+            "एकूण पृष्ठभाग = 3πr²",
+            "एकूण पृष्ठभाग = 2πr²",
+            "एकूण पृष्ठभाग = πr²",
+            "एकूण पृष्ठभाग = 4πr²"
+          ],
+          "solution": "अर्धगोलाच्या एकूण पृष्ठभागाचे सूत्र 3πr² आहे, जे वक्र पृष्ठभाग आणि तळाचा पृष्ठभाग समाविष्ट करते. इतर विकल्पांमध्ये अर्धगोलाच्या वक्र पृष्ठभागाचे, अर्धगोलाच्या तळाचे पृष्ठभागाचे आणि गोलाच्या पृष्ठभागाचे सूत्र आहेत, जे अर्धगोलाच्या एकूण पृष्ठभागासाठी बरोबर नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the formula for the curved surface area of a hemisphere with the total surface area",
+        "Confuses the formula for the base area of a hemisphere with the total surface area",
+        "Confuses the formula for the surface area of a sphere with the total surface area of a hemisphere"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3πr², which includes both the curved surface area (2πr²) and the base area (πr²). The other options represent different surface areas, and the author's reasoning aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 12,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 6",
+            "14.6 Areas and Volumes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 6",
+            "14.6 Areas and Volumes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 6",
+            "End-of-c"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A cube has a side of 5 cm. What is its total surface area?",
+      "choices": [
+        "100 cm²",
+        "125 cm²",
+        "150 cm²",
+        "175 cm²"
+      ],
+      "answerIndex": 2,
+      "solution": "The total surface area of a cube is 6a², where a is the side length. Substituting a = 5 cm, we get 6×5² = 6×25 = 150 cm². Option A is incorrect as it multiplies the side by 2 instead of squaring it. Option B is incorrect as it calculates the volume instead of the surface area. Option D is incorrect as it adds extra values to the calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घन की भुजा 5 सेमी है। इसका कुल पृष्ठीय क्षेत्रफल क्या है?",
+          "choices": [
+            "100 वर्ग सेमी",
+            "125 वर्ग सेमी",
+            "150 वर्ग सेमी",
+            "175 वर्ग सेमी"
+          ],
+          "solution": "एक घन का कुल पृष्ठीय क्षेत्रफल 6a² होता है, जहां a भुजा की लंबाई है। a = 5 सेमी रखने पर हमें 6×5² = 6×25 = 150 वर्ग सेमी मिलता है। विकल्प A गलत है क्योंकि यह भुजा को 2 से गुणा करता है बजाय इसके वर्ग करने के। विकल्प B गलत है क्योंकि यह पृष्ठीय क्षेत्रफल के बजाय आयतन की गणना करता है। विकल्प D गलत है क्योंकि इसमें गणना में अतिरिक्त मान जोड़े गए हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घनाच्या बाजूचे लांबी 5 सें.मी. आहे. त्याचे एकूण पृष्ठभाग क्षेत्रफळ किती आहे?",
+          "choices": [
+            "100 सें.मी.²",
+            "125 सें.मी.²",
+            "150 सें.मी.²",
+            "175 सें.मी.²"
+          ],
+          "solution": "एका घनाचे एकूण पृष्ठभाग क्षेत्रफळ 6a² असते, जेथे a बाजूचे लांबी आहे. a = 5 सें.मी. ठेवल्यास, आपल्याला 6×5² = 6×25 = 150 सें.मी.² मिळते. विकल्प A चुकीचा आहे कारण तो बाजूला 2 ने गुणतो आणि वर्ग करत नाही. विकल्प B चुकीचा आहे कारण तो पृष्ठभाग क्षेत्रफळ नाही तर आयतन काढतो. विकल्प D चुकीचा आहे कारण त्यात गणनेत अतिरिक्त मूल्य जोडले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies the side by 2 instead of squaring it",
+        "Calculates the volume instead of the surface area",
+        null,
+        "Adds extra values to the calculation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 150 cm², calculated as 6 × 5². The author's reasoning for the incorrect options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes",
+            "Think and Reflect"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A cube has a total surface area of 150 cm². What is the length of each edge of the cube?",
+      "choices": [
+        "5 cm",
+        "10 cm",
+        "15 cm",
+        "20 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The total surface area of a cube is 6 times the area of one face, so 6a² = 150. Solving for a, we get a² = 25, so a = 5. The correct answer is 5 cm. The option 10 cm is obtained by taking the square root of 100 instead of 25. The option 15 cm is obtained by incorrectly dividing 150 by 10 instead of 6. The option 20 cm is obtained by incorrectly dividing 150 by 7.5 instead of 6.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घन का कुल पृष्ठीय क्षेत्रफल 150 वर्ग सेमी है। घन के प्रत्येक किनारे की लंबाई क्या है?",
+          "choices": [
+            "5 सेमी",
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "एक घन का कुल पृष्ठीय क्षेत्रफल एक फलक के क्षेत्रफल के 6 गुना होता है, अतः 6a² = 150। a के लिए हल करने पर, हमें a² = 25 मिलता है, अतः a = 5। सही उत्तर 5 सेमी है। 10 सेमी विकल्प 25 के बजाय 100 के वर्गमूल लेकर प्राप्त किया गया है। 15 सेमी विकल्प 150 को 10 से बजाय 6 से गुणा करके प्राप्त किया गया है। 20 सेमी विकल्प 150 को 7.5 से बजाय 6 से गुणा करके प्राप्त किया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घनाच्या एकूण पृष्ठभागाचे क्षेत्रफळ 150 चौरस सेंमी आहे. घनाच्या प्रत्येक कड्याची लांबी किती असेल?",
+          "choices": [
+            "5 सेंमी",
+            "10 सेंमी",
+            "15 सेंमी",
+            "20 सेंमी"
+          ],
+          "solution": "एका घनाच्या एकूण पृष्ठभागाचे क्षेत्रफळ 6 वर्गाच्या एका बाजूच्या क्षेत्रफळाच्या 6 पट आहे, म्हणून 6a² = 150. a चे मूल्य शोधताना, आपल्याला a² = 25 मिळते, म्हणून a = 5. योग्य उत्तर 5 सेंमी आहे. 10 सेंमी उत्तर 100 च्या वर्गमूळाऐवजी 25 च्या वर्गमूळाने मिळते. 15 सेंमी उत्तर 150 ला 10 ने भागल्याने मिळते, परंतु 6 ने भागले पाहिजे. 20 सेंमी उत्तर 150 ला 7.5 ने भागल्याने मिळते, परंतु 6 ने भागले पाहिजे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "takes square root of 100 instead of 25",
+        "incorrectly divides 150 by 10 instead of 6",
+        "incorrectly divides 150 by 7.5 instead of 6"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the edge length of the cube by dividing the total surface area by 6 and taking the square root. The author's explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 6",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 6",
+            "End-of-c"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A cube has a total surface area of 384 cm². What is the volume of the cube?",
+      "choices": [
+        "512 cm³",
+        "729 cm³",
+        "1000 cm³",
+        "1331 cm³"
+      ],
+      "answerIndex": 0,
+      "solution": "The total surface area of a cube is 6a². Substituting the values, we get 6a² = 384. Solving for a, we get a² = 64, so a = 8. The volume is a³ = 8³ = 512. The correct answer is 512 cm³. The option 729 cm³ is obtained by taking a = 9 instead of 8. The option 1000 cm³ is obtained by taking a = 10 instead of 8. The option 1331 cm³ is obtained by taking a = 11 instead of 8.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घन का कुल पृष्ठीय क्षेत्रफल 384 सेमी² है। घन का आयतन क्या है?",
+          "choices": [
+            "512 सेमी³",
+            "729 सेमी³",
+            "1000 सेमी³",
+            "1331 सेमी³"
+          ],
+          "solution": "एक घन का कुल पृष्ठीय क्षेत्रफल 6a² होता है। मान रखने पर, हमें 6a² = 384 मिलता है। a के लिए हल करने पर, हमें a² = 64 मिलता है, अतः a = 8। आयतन a³ = 8³ = 512 है। सही उत्तर 512 सेमी³ है। 729 सेमी³ उत्तर 9 के बजाय 8 लेकर प्राप्त किया जाता है। 1000 सेमी³ उत्तर 10 के बजाय 8 लेकर प्राप्त किया जाता है। 1331 सेमी³ उत्तर 11 के बजाय 8 लेकर प्राप्त किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घनाच्या एकूण पृष्ठभागाचे क्षेत्रफळ 384 सेंमी² आहे. घनाचे घनफळ किती आहे?",
+          "choices": [
+            "512 सेंमी³",
+            "729 सेंमी³",
+            "1000 सेंमी³",
+            "1331 सेंमी³"
+          ],
+          "solution": "एका घनाच्या एकूण पृष्ठभागाचे क्षेत्रफळ 6a² असते. मूल्यांची ठिकाणी ठेवून, आपण 6a² = 384 मिळतो. a चे मूल्य शोधून, आपण a² = 64 मिळतो, म्हणून a = 8. घनफळ a³ = 8³ = 512 असते. योग्य उत्तर 512 सेंमी³ आहे. 729 सेंमी³ हे उत्तर a = 9 घेऊन मिळते. 1000 सेंमी³ हे उत्तर a = 10 घेऊन मिळते. 1331 सेंमी³ हे उत्तर a = 11 घेऊन मिळते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometric terms like 'घन' (cube), 'पृष्ठभाग' (surface), 'क्षेत्रफळ' (area), and 'घनफळ' (volume).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "takes a = 9 instead of 8",
+        "takes a = 10 instead of 8",
+        "takes a = 11 instead of 8"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the side length of the cube from the surface area and then computes the volume. The distractors are based on common errors in solving for the side length.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 6",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 6",
+            "End-of-c"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A cylinder has a radius of 3.5 cm and a height of 25 cm. What is the area of the curved surface of the cylinder?",
+      "choices": [
+        "550 cm²",
+        "616 cm²",
+        "490 cm²",
+        "700 cm²"
+      ],
+      "answerIndex": 0,
+      "solution": "The curved surface area (CSA) of a cylinder is calculated as 2πrh. Using r = 3.5 cm and h = 25 cm, and π = 22/7, the calculation is 2 × 22/7 × 3.5 × 25 = 550 cm². The other options do not match the correct calculation. 600 cm² is too high, 450 cm² is too low, and 700 cm² is an incorrect multiplication.",
+      "checkExpr": "2*22/7*3.5*25",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक सिलेंडर की त्रिज्या 3.5 सेमी और ऊंचाई 25 सेमी है। सिलेंडर के वक्र पृष्ठ का क्षेत्रफल क्या है?",
+          "choices": [
+            "550 सेमी²",
+            "616 सेमी²",
+            "490 सेमी²",
+            "700 सेमी²"
+          ],
+          "solution": "सिलेंडर के वक्र पृष्ठ क्षेत्रफल (CSA) की गणना 2πrh के रूप में की जाती है। r = 3.5 सेमी और h = 25 सेमी का उपयोग करके और π = 22/7 का उपयोग करके, गणना 2 × 22/7 × 3.5 × 25 = 550 सेमी² है। अन्य विकल्प सही गणना से मेल नहीं खाते। 600 सेमी² अत्यधिक है, 450 सेमी² कम है और 700 सेमी² गलत गुणन है।",
+          "imageAlt": "एक सिलेंडर जिसकी त्रिज्या 3.5 सेमी और ऊंचाई 25 सेमी है",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाकार वाल्वाच्या त्रिज्या 3.5 सेमी आणि उंची 25 सेमी आहे. वर्तुळाकार वाल्वाच्या वक्र सतहीचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "550 सेमी²",
+            "616 सेमी²",
+            "490 सेमी²",
+            "700 सेमी²"
+          ],
+          "solution": "वर्तुळाकार वाल्वाच्या वक्र सतहीचे क्षेत्रफळ 2πrh असे गणित केले जाते. r = 3.5 सेमी आणि h = 25 सेमी वापरून, आणि π = 22/7, गणित 2 × 22/7 × 3.5 × 25 = 550 सेमी² असे येते. इतर विकल्प योग्य गणिताशी मेळ नाहीत. 600 सेमी² जास्त आहे, 450 सेमी² कमी आहे आणि 700 सेमी² अयोग्य गुणाकार आहे.",
+          "imageAlt": "त्रिज्या 3.5 सेमी आणि उंची 25 सेमी असलेला वर्तुळाकार वाल्व",
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A cylinder with radius 3.5 cm and height 25 cm",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 10,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 2,
+              "y": 2,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 8,
+              "y": 2,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 8,
+              "y": 8,
+              "label": "C"
+            },
+            {
+              "id": "D",
+              "x": 2,
+              "y": 8,
+              "label": "D"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "label": "r",
+              "length": {
+                "value": 3.5,
+                "unit": "cm"
+              }
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "label": "h",
+              "length": {
+                "value": 25,
+                "unit": "cm"
+              }
+            },
+            {
+              "from": "C",
+              "to": "D",
+              "label": "r",
+              "length": {
+                "value": 3.5,
+                "unit": "cm"
+              }
+            },
+            {
+              "from": "D",
+              "to": "A",
+              "label": "h",
+              "length": {
+                "value": 25,
+                "unit": "cm"
+              }
+            }
+          ],
+          "polygons": [
+            {
+              "vertices": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "shade": false
+            }
+          ]
+        },
+        "labels": {
+          "r": {
+            "en": "radius"
+          },
+          "h": {
+            "en": "height"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Calculates circumference as 2πr but uses 22/7 for π and multiplies by height without simplifying correctly",
+        "Confuses the formula for curved surface area with circumference times diameter instead of height",
+        "Confuses the formula for the curved surface area with 2πr² instead of 2πrh"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 550 cm², calculated as 2πrh with π = 22/7. The author's solution is accurate, and the reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6",
+            "14.2 Right Circular Cylinder"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "14.2 Right Circular Cylinder"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6",
+            "14.3 Cones"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A cuboid has a surface area of 280 cm² and a volume of 240 cm³. If its length is twice its width, what is the length of the cuboid?",
+      "choices": [
+        "8 cm",
+        "10 cm",
+        "12 cm",
+        "14 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "Let the width be x cm, so length is 2x cm. Let height be h cm. Surface area = 2(2x×x + 2x×h + x×h) = 2(2x² + 3xh) = 280. Volume = 2x×x×h = 2x²h = 240. Solving these equations, we find x = 5 cm, so length = 10 cm. Option A is incorrect as it assumes the width is 8 cm. Option C is incorrect as it assumes the length equals the width. Option D is incorrect as it miscalculates the equations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घनाभ के 280 वर्ग सेमी क्षेत्रफल और 240 घन सेमी का आयतन है। यदि इसकी लंबाई चौड़ाई की दोगुनी है, तो घनाभ की लंबाई क्या है?",
+          "choices": [
+            "8 सेमी",
+            "10 सेमी",
+            "12 सेमी",
+            "14 सेमी"
+          ],
+          "solution": "मान लीजिए चौड़ाई x सेमी है, तो लंबाई 2x सेमी है। मान लीजिए ऊंचाई h सेमी है। क्षेत्रफल = 2(2x×x + 2x×h + x×h) = 2(2x² + 3xh) = 280। आयतन = 2x×x×h = 2x²h = 240। इन समीकरणों को हल करने पर, हम पाते हैं कि x = 5 सेमी, तो लंबाई = 10 सेमी। विकल्प A गलत है क्योंकि यह चौड़ाई 8 सेमी मानता है। विकल्प C गलत है क्योंकि यह लंबाई चौड़ाई के बराबर मानता है। विकल्प D गलत है क्योंकि यह समीकरणों की गलत गणना करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घनाच्या सतही क्षेत्रफळाचे मूल्य 280 सेमी² आहे आणि त्याच्या आयतक्षेत्रफळाचे मूल्य 240 सेमी³ आहे. जर त्याची लांबी त्याच्या रुंदीच्या दुप्पट असेल, तर घनाची लांबी किती असेल?",
+          "choices": [
+            "8 सेमी",
+            "10 सेमी",
+            "12 सेमी",
+            "14 सेमी"
+          ],
+          "solution": "मानू रुंदी x सेमी आहे, म्हणून लांबी 2x सेमी आहे. उंची h सेमी असेल. सतही क्षेत्रफळ = 2(2x×x + 2x×h + x×h) = 2(2x² + 3xh) = 280. आयतक्षेत्रफळ = 2x×x×h = 2x²h = 240. या समीकरणांचे उपाय केल्यास, आपल्याला x = 5 सेमी मिळते, म्हणून लांबी = 10 सेमी. पर्याय A चूक आहे कारण ते रुंदी 8 सेमी मानते. पर्याय C चूक आहे कारण ते लांबी रुंदीच्या समान असेल असे मानते. पर्याय D चूक आहे कारण ते समीकरणांचे गणन करताना चूक करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the width is 8 cm",
+        null,
+        "Assumes the length equals the width",
+        "Miscalculates the equations"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically leads to the answer of 10 cm. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6",
+            "14.1 Cuboids and Cubes",
+            "Think and Reflect"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A hemispherical bowl has a radius of 3.5 cm. What is the volume of water it can contain?",
+      "choices": [
+        "89.8 cm³",
+        "120.5 cm³",
+        "146.2 cm³",
+        "200.2 cm³"
+      ],
+      "answerIndex": 0,
+      "solution": "The volume of a hemisphere is calculated using the formula (2/3)πr³. Plugging in a radius of 3.5 cm gives (2/3) × π × (3.5)³ = 89.8 cm³. This is the correct volume of water the bowl can contain. The other options result from incorrect calculations or formulas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अर्धगोलाकार कटोरा 3.5 सेमी त्रिज्या वाला है। इसके द्वारा धारण किए जा सकने वाले पानी का आयतन क्या है?",
+          "choices": [
+            "89.8 सेमी³",
+            "120.5 सेमी³",
+            "146.2 सेमी³",
+            "200.2 सेमी³"
+          ],
+          "solution": "अर्धगोले का आयतन सूत्र (2/3)πr³ का उपयोग करके गणना की जाती है। 3.5 सेमी त्रिज्या के मान को रखने पर (2/3) × π × (3.5)³ = 89.8 सेमी³ प्राप्त होता है। यह कटोरा पानी के आयतन के लिए सही मान है। अन्य विकल्प गलत गणना या सूत्रों के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अर्धगोल बरखाचा त्रिज्या 3.5 सेमी आहे. त्यामध्ये किती वॉल्यूमचे पाणी बसू शकते?",
+          "choices": [
+            "89.8 सेमी³",
+            "120.5 सेमी³",
+            "146.2 सेमी³",
+            "200.2 सेमी³"
+          ],
+          "solution": "अर्धगोलाचा आयतन (2/3)πr³ च्या सूत्राने गणला जातो. 3.5 सेमी त्रिज्या ठेवून (2/3) × π × (3.5)³ = 89.8 सेमी³ हा बरखाचा बसविण्यायोग्य पाण्याचा आयतन असतो. इतर विकल्प चुकीच्या गणना किंवा सूत्रांमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and natural for a Marathi-medium student. Technical terms like 'आयतन' (volume) and 'त्रिज्या' (radius) are correctly used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the volume of a sphere with the volume of a hemisphere by using the sphere formula instead of dividing by 2.",
+        "This is a possible miscalculation if the formula for a sphere is used instead of a hemisphere.",
+        "This is a possible miscalculation if the radius is not cubed properly."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (89.8 cm³), calculated using the hemisphere volume formula (2/3)πr³. The author's solution is correct, and the reasons for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6",
+            "14.5 Spheres and Hemispheres"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6",
+            "14.5 Spheres and Hemispheres"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh206.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6",
+            "14.5 Spheres and Hemispheres"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T16:59:16.525Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

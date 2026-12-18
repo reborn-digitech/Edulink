@@ -31,6 +31,7 @@ import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { grantCollegeConcession, pendingConcessions, raiseDemands } from "@/lib/college-fees";
 import { POST as structuresPost } from "@/app/api/v1/accounts/fee-structures/route";
+import { DEMAND_ORDER } from "@/lib/fees";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -61,7 +62,7 @@ async function settle<T>(run: () => Promise<T>): Promise<{ value: T } | { error:
   }
 }
 
-const demandsOf = (who: string) => db.feeDemand.findMany({ where: { studentMembershipId: ids[`${who}M`] }, orderBy: { dueDate: "asc" }, select: { grossPaise: true, concessionPaise: true, netPaise: true, status: true } });
+const demandsOf = (who: string) => db.feeDemand.findMany({ where: { studentMembershipId: ids[`${who}M`] }, orderBy: DEMAND_ORDER, select: { grossPaise: true, concessionPaise: true, netPaise: true, status: true } });
 type Grant = { value: Awaited<ReturnType<typeof grantCollegeConcession>> } | { error: unknown };
 const statusOf = (g: Grant) => ("value" in g ? g.value.approvalStatus : `refused: ${(g.error as { key?: string }).key ?? String(g.error)}`);
 

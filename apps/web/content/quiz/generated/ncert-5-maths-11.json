@@ -730,6 +730,427 @@
       "generatedAt": "2026-10-23T00:48:24.706Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the area of a rectangle with length 12 cm and breadth 6 cm?",
+      "choices": [
+        "60 cm²",
+        "72 cm²",
+        "78 cm²",
+        "96 cm²"
+      ],
+      "answerIndex": 1,
+      "solution": "The area of a rectangle is calculated as length multiplied by breadth. So, 12 × 6 = 72 cm². The other options result from incorrect multiplication or addition.",
+      "checkExpr": "12*6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "12 सेमी लंबाई और 6 सेमी चौड़ाई वाले आयत का क्षेत्रफल क्या है?",
+          "choices": [
+            "60 वर्ग सेमी",
+            "72 वर्ग सेमी",
+            "78 वर्ग सेमी",
+            "96 वर्ग सेमी"
+          ],
+          "solution": "एक आयत का क्षेत्रफल लंबाई के गुणा चौड़ाई होता है। इसलिए, 12 × 6 = 72 वर्ग सेमी। अन्य विकल्प गलत गुणा या जोड़ के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "12 सेमी लांबी आणि 6 सेमी रुंदी असलेल्या चौरसाचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "60 सेमी²",
+            "72 सेमी²",
+            "78 सेमी²",
+            "96 सेमी²"
+          ],
+          "solution": "चौरसाचे क्षेत्रफळ लांबीला रुंदीने गुणून काढले जाते. म्हणून, 12 × 6 = 72 सेमी². इतर विकल्प चुकीच्या गुणाकार किंवा बेरजेमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds 12 and 6 instead of multiplying",
+        null,
+        "Adds length and breadth instead of multiplying them",
+        "adds 12 and 6 and multiplies by 2"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 72 cm², calculated as 12 × 6. The distractors reflect common misconceptions such as addition instead of multiplication and incorrect formulas.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:56:03.475Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A rectangular quilt has a length of 6 cm and a breadth of 4 cm. What is the area of the quilt?",
+      "choices": [
+        "10 cm²",
+        "24 cm²",
+        "20 cm²",
+        "14 cm²"
+      ],
+      "answerIndex": 1,
+      "solution": "The area of a rectangle is calculated as length × breadth. For a rectangle with a length of 6 cm and a breadth of 4 cm, the area is 6 × 4 = 24 cm². '10 cm²' is the sum of 6 + 4, '20 cm²' is 5 × 4, and '14 cm²' is 6 + 4 + 4.",
+      "checkExpr": "6*4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयताकार कंबल की लंबाई 6 सेमी और चौड़ाई 4 सेमी है। कंबल का क्षेत्रफल क्या है?",
+          "choices": [
+            "10 सेमी²",
+            "24 सेमी²",
+            "20 सेमी²",
+            "14 सेमी²"
+          ],
+          "solution": "एक आयत का क्षेत्रफल लंबाई × चौड़ाई के रूप में गणना किया जाता है। 6 सेमी लंबाई और 4 सेमी चौड़ाई वाले आयत के लिए, क्षेत्रफल 6 × 4 = 24 सेमी² है। '10 सेमी²' 6 + 4 का योग है, '20 सेमी²' 5 × 4 है, और '14 सेमी²' 6 + 4 + 4 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आयताकृती वस्त्र लांबी 6 सेमी आणि रुंदी 4 सेमी असल्यास वस्त्राचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "10 सेमी²",
+            "24 सेमी²",
+            "20 सेमी²",
+            "14 सेमी²"
+          ],
+          "solution": "आयताचे क्षेत्रफळ लांबी × रुंदी या सूत्राने काढले जाते. 6 सेमी लांबी आणि 4 सेमी रुंदी असलेल्या आयताचे क्षेत्रफळ 6 × 4 = 24 सेमी² आहे. '10 सेमी²' हे 6 + 4 चे बेरीज आहे, '20 सेमी²' हे 5 × 4 आहे आणि '14 सेमी²' हे 6 + 4 + 4 चे बेरीज आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds length and breadth",
+        null,
+        "Multiplies length by 5",
+        "Adds length and two breadths"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The area of a rectangle is correctly calculated as 6 × 4 = 24 cm². The distractors reflect common misconceptions such as adding length and breadth, multiplying by 5, and adding length and two breadths.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:56:03.475Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the perimeter of a figure made by joining 12 square tiles, each of side 1 cm, such that the perimeter becomes 24 cm?",
+      "choices": [
+        "12 cm",
+        "24 cm",
+        "36 cm",
+        "48 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "Each tile has a side of 1 cm, and the perimeter of the figure is given as 24 cm. The other options are incorrect because they do not match the given perimeter or result from miscalculations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "12 वर्गाकार टाइलों के एक आकृति में जोड़े जाने पर, प्रत्येक के भुजा 1 सेमी है, जिसका परिमाप 24 सेमी होता है?",
+          "choices": [
+            "12 सेमी",
+            "24 सेमी",
+            "36 सेमी",
+            "48 सेमी"
+          ],
+          "solution": "प्रत्येक टाइल की भुजा 1 सेमी है, और आकृति का परिमाप 24 सेमी दिया गया है। अन्य विकल्प गलत हैं क्योंकि वे दिए गए परिमाप के अनुरूप नहीं हैं या गणना की गलती से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "12 चौरस टाइल्स प्रत्येकाच्या बाजू 1 सेमी असल्यास, ज्यामुळे आकृतीचा परिमाण 24 सेमी होतो, त्या आकृतीचा परिमाण किती असेल?",
+          "choices": [
+            "12 सेमी",
+            "24 सेमी",
+            "36 सेमी",
+            "48 सेमी"
+          ],
+          "solution": "प्रत्येक टाइलची बाजू 1 सेमी आहे आणि आकृतीचा परिमाण 24 सेमी दिला आहे. इतर विकल्प अयोग्य आहेत कारण ते दिलेल्या परिमाणाशी मेळ नाहीत किंवा गणनाच्या चूकीमुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the number of tiles with the perimeter",
+        null,
+        "adds 12 tiles twice",
+        "multiplies 12 by 4"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is flawed because it asks for the perimeter of a figure made by joining 12 square tiles, but the answer is given as 24 cm, which is the same as the perimeter stated in the question. This creates confusion. The correct answer is 1, but the question is ambiguously worded.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:56:03.475Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A square has a perimeter of 20 units. What is the area of the square?",
+      "choices": [
+        "10 units²",
+        "16 units²",
+        "20 units²",
+        "25 units²"
+      ],
+      "answerIndex": 3,
+      "solution": "The perimeter of a square is 4 × side length. If the perimeter is 20 units, the side length is 20 ÷ 4 = 5 units. The area is then 5 × 5 = 25 units². '10 units²' is 5 + 5, '16 units²' is 4 × 4, and '20 units²' is 4 × 5, which is the perimeter.",
+      "checkExpr": "(20/4)*(20/4)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग का परिमाप 20 इकाई है। वर्ग का क्षेत्रफल क्या है?",
+          "choices": [
+            "10 इकाई²",
+            "16 इकाई²",
+            "20 इकाई²",
+            "25 इकाई²"
+          ],
+          "solution": "एक वर्ग का परिमाप 4 × भुजा की लंबाई होता है। यदि परिमाप 20 इकाई है तो भुजा की लंबाई 20 ÷ 4 = 5 इकाई होती है। तब क्षेत्रफल 5 × 5 = 25 इकाई² होता है। '10 इकाई²' 5 + 5 है, '16 इकाई²' 4 × 4 है, और '20 इकाई²' 4 × 5 है, जो परिमाप है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरसाचा परिमाण 20 एकके आहे. चौरसाचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "10 एकक²",
+            "16 एकक²",
+            "20 एकक²",
+            "25 एकक²"
+          ],
+          "solution": "चौरसाचे परिमाण 4 × बाजूची लांबी असते. जर परिमाण 20 एकके असेल, तर बाजूची लांबी 20 ÷ 4 = 5 एकके असेल. तर त्याचे क्षेत्रफळ 5 × 5 = 25 एकक² असेल. '10 एकक²' हे 5 + 5 असून, '16 एकक²' हे 4 × 4 असून, '20 एकक²' हे 4 × 5 असते, जे परिमाण असते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds side length twice",
+        "Confuses the perimeter with the side length and squares it incorrectly",
+        "Confuses perimeter with area, thinking that the area is the same as the perimeter",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically leads to the correct answer. The reasoning for the distractors is also valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:56:03.475Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a rectangular field has an area of 1350 m² and a length of 45 m, what is its breadth?",
+      "choices": [
+        "20 m",
+        "25 m",
+        "30 m",
+        "35 m"
+      ],
+      "answerIndex": 2,
+      "solution": "The breadth is calculated as area divided by length, so 1350 ÷ 45 = 30 m. The other options result from incorrect division or miscalculations.",
+      "checkExpr": "1350/45",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक आयताकार क्षेत्र का क्षेत्रफल 1350 वर्ग मीटर है और लंबाई 45 मीटर है, तो इसकी चौड़ाई क्या है?",
+          "choices": [
+            "20 मी",
+            "25 मी",
+            "30 मी",
+            "35 मी"
+          ],
+          "solution": "चौड़ाई की गणना क्षेत्रफल को लंबाई से विभाजित करके की जाती है, अतः 1350 ÷ 45 = 30 मी। अन्य विकल्प गलत विभाजन या गणना के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintaining the original meaning, correct answer position, and appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका आयताकृती शेताचे क्षेत्रफळ 1350 चौरस मीटर आहे आणि त्याची लांबी 45 मीटर आहे, तर त्याची रुंदी किती?",
+          "choices": [
+            "20 मी",
+            "25 मी",
+            "30 मी",
+            "35 मी"
+          ],
+          "solution": "रुंदी वर्गक्षेत्र भागिले लांबी असे गणली जाते, म्हणून 1350 ÷ 45 = 30 मी. इतर विकल्प चुकीच्या भागाकारामुळे किंवा गणनाच्या चूकीमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "divides 1350 by 54 instead of 45",
+        "divides 1350 by 50 instead of 45",
+        null,
+        "adds 45 and 1305 instead of dividing"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, and the reasoning aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm111.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 11: Grandmother’s Quilt"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:56:03.475Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

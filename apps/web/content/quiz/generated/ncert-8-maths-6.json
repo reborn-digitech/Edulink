@@ -2491,6 +2491,401 @@
       "generatedAt": "2026-10-19T07:18:05.322Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the expanded form of (a + b)(a + b)?",
+      "choices": [
+        "a² + 2ab + b²",
+        "a² + ab + b²",
+        "a² + ab + 2b²",
+        "2a + 2b"
+      ],
+      "answerIndex": 0,
+      "solution": "The expression (a + b)(a + b) is equivalent to (a + b)², which expands to a² + 2ab + b² by multiplying each term in the first binomial by each term in the second. The other options fail to account for the correct combination of the middle term, either omitting the 2ab or incorrectly altering the coefficients of the terms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "(a + b)(a + b) का विस्तारित रूप क्या है?",
+          "choices": [
+            "a² + 2ab + b²",
+            "a² + ab + b²",
+            "a² + ab + 2b²",
+            "2a + 2b"
+          ],
+          "solution": "अभिव्यक्ति (a + b)(a + b), (a + b)² के बराबर है, जो प्रत्येक पद को दूसरे द्विपद में प्रत्येक पद से गुणा करके a² + 2ab + b² में विस्तारित होती है। अन्य विकल्प बीच के पद के सही संयोजन को ध्यान में नहीं रखते, या 2ab को छोड़ देते हैं या पदों के गुणांकों को गलत तरीके से बदल देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "(a + b)(a + b) चे विस्तारित रूप काय आहे?",
+          "choices": [
+            "a² + 2ab + b²",
+            "a² + ab + b²",
+            "a² + ab + 2b²",
+            "2a + 2b"
+          ],
+          "solution": "अभिव्यक्ती (a + b)(a + b) ही (a + b)² च्या बरोबरीची आहे, जी पहिल्या द्विपदाच्या प्रत्येक पदाला दुसऱ्या द्विपदाच्या प्रत्येक पदाने गुणून a² + 2ab + b² असे विस्तारित केली जाते. इतर विकल्प बीजगणितीय व्यंजकातील मध्य पदाच्या योग्य संयोजनाचा अभाव दर्शवतात, ज्यामुळे 2ab चा अभाव असतो किंवा पदांच्या गुणकांची चुकीची बदल केली जाते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Omits the 2ab term",
+        "Fails to recognize the squared terms",
+        "Simplifies the expression incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct expansion of (a + b)(a + b) is a² + 2ab + b². The solution is sound and matches the key. The reasons for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.1 Some Properties of Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.1 Some Properties of Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.1 Some Properties of Multiplication"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:55:23.341Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the area of a square with side length 55 units, using the identity (a - b)²?",
+      "choices": [
+        "2500",
+        "3025",
+        "3600",
+        "3000"
+      ],
+      "answerIndex": 1,
+      "solution": "The expression (60 - 5)² expands to 60² - 2×60×5 + 5², which equals 3600 - 600 + 25 = 3025. This matches the correct option. The first option is 50², the third is 60², and the fourth incorrectly subtracts 600 from 3600 without adding 25.",
+      "checkExpr": "3600-600+25",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "55 इकाई भुजा वाले वर्ग का क्षेत्रफल क्या है, (a - b)² के सर्वसमिका का उपयोग करके?",
+          "choices": [
+            "2500",
+            "3025",
+            "3600",
+            "3000"
+          ],
+          "solution": "अभिव्यक्ति (60 - 5)² का विस्तार 60² - 2×60×5 + 5² होता है, जो 3600 - 600 + 25 = 3025 के बराबर होता है। यह सही विकल्प के साथ मेल खाता है। पहला विकल्प 50² है, तीसरा 60² है और चौथा 3600 से 600 को घटाने के बिना 25 को जोड़ने के बजाय गलत तरीके से 3600 से 600 को घटा देता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'सर्वसमिका' (identity) and 'क्षेत्रफल' (area) are appropriately used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "55 एकक बाजू असलेल्या चौरसाचे क्षेत्रफळ काढा, (a - b)² ओळख वापरून?",
+          "choices": [
+            "2500",
+            "3025",
+            "3600",
+            "3000"
+          ],
+          "solution": "60 - 5)² चा विस्तार 60² - 2×60×5 + 5² करतो, जो 3600 - 600 + 25 = 3025 च्या बरोबरीत येतो. हे बरोबर पर्याय जुळते. पहिला पर्याय 50² आहे, तिसरा 60² आहे आणि चौथा 3600 मधून 600 वजा करतो पण 25 जोडत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used in a Marathi-medium educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes 50²",
+        null,
+        "incorrectly assumes 60²",
+        "incorrectly subtracts 600 from 3600 without adding 25"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the identity (a - b)² = a² - 2ab + b² with a = 60 and b = 5, resulting in 3025. The author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.2 Special Cases of the Distributive Property"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.2 Special Cases of the Distributive Property"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.2 Special Cases of the Distributive Property"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:55:23.341Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If (a + b)(a - b) is used to calculate 397 × 403, what is the result?",
+      "choices": [
+        "159991",
+        "159999",
+        "159981",
+        "159900"
+      ],
+      "answerIndex": 0,
+      "solution": "The expression (a + b)(a - b) = a² - b². For 397 × 403, a = 400 and b = 3. So, 400² - 3² = 160000 - 9 = 159991. The correct answer is 159991. The other options are incorrect due to miscalculations or incorrect application of the identity.",
+      "checkExpr": "400*400-3*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (a + b)(a - b) का उपयोग 397 × 403 की गणना करने के लिए किया जाता है, तो परिणाम क्या है?",
+          "choices": [
+            "159991",
+            "159999",
+            "159981",
+            "159900"
+          ],
+          "solution": "व्यंजक (a + b)(a - b) = a² - b²। 397 × 403 के लिए a = 400 और b = 3। इसलिए, 400² - 3² = 160000 - 9 = 159991। सही उत्तर 159991 है। अन्य विकल्प गणना त्रुटि या सर्वसमिका के गलत उपयोग के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (a + b)(a - b) 397 × 403 च्या गणनेसाठी वापरला जातो, तर निकाल काय असेल?",
+          "choices": [
+            "159991",
+            "159999",
+            "159981",
+            "159900"
+          ],
+          "solution": "अभिव्यक्ती (a + b)(a - b) = a² - b². 397 × 403 साठी, a = 400 आणि b = 3. म्हणून, 400² - 3² = 160000 - 9 = 159991. योग्य उत्तर 159991 आहे. इतर उत्तरे चूकीच्या गणना किंवा अभिव्यक्तीच्या चुकीच्या अनुप्रयोगामुळे चूक आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinking that (a + b)(a - b) = a² - b² but miscalculating the subtraction as a² - b² + 1",
+        "Confuses the middle term in the expansion of (a + b)(a - b) as 2ab instead of 0",
+        "Confuses the result of (a + b)(a - b) with a rounded or simplified version of the actual calculation."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the difference of squares identity, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 16,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.4 This Way or That Way, All Ways Lead to the Bay",
+            "WE DISTRIUTE, YET THINGS MULTIPLY"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 17,
+          "pageStart": 31,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.4 This Way or That Way, All Ways Lead to the Bay",
+            "WE DISTRIUTE, YET THINGS MULTIPLY"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 18,
+          "pageStart": 33,
+          "pageEnd": 35,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.4 This Way or That Way, All Ways Lead to the Bay",
+            "WE DISTRIUTE, YET THINGS MULTIPLY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:55:23.341Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following expressions correctly represents the expansion of (a – b)² using the distributive property?",
+      "choices": [
+        "a² – 2ab + b²",
+        "a² + 2ab + b²",
+        "a² – ab + b²",
+        "a² + ab + b²"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'a² – 2ab + b²' because when we apply the distributive property to (a – b)(a – b), we get a² – ab – ab + b², which simplifies to a² – 2ab + b². The other options are incorrect: 'a² + 2ab + b²' is the expansion of (a + b)², 'a² – ab + b²' is missing the second term of the middle term, and 'a² + ab + b²' is incorrect in both the sign and the middle term.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा व्यंजक वितरण गुण के उपयोग से (a – b)² के विस्तार को सही रूप से दर्शाता है?",
+          "choices": [
+            "a² – 2ab + b²",
+            "a² + 2ab + b²",
+            "a² – ab + b²",
+            "a² + ab + b²"
+          ],
+          "solution": "सही उत्तर 'a² – 2ab + b²' है क्योंकि जब हम (a – b)(a – b) में वितरण गुण का उपयोग करते हैं, तो हमें a² – ab – ab + b² मिलता है, जो a² – 2ab + b² में सरलीकृत हो जाता है। अन्य विकल्प गलत हैं: 'a² + 2ab + b²' (a + b)² के विस्तार के बराबर है, 'a² – ab + b²' मध्य पद के दूसरे पद को छोड़ देता है, और 'a² + ab + b²' मध्य पद में चिह्न और मान दोनों में गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता व्यंजक (a – b)² च्या विस्ताराचे वितरक गुणधर्माच्या वापराने बरोबर दर्शवतो?",
+          "choices": [
+            "a² – 2ab + b²",
+            "a² + 2ab + b²",
+            "a² – ab + b²",
+            "a² + ab + b²"
+          ],
+          "solution": "बरोबर उत्तर 'a² – 2ab + b²' आहे कारण आपण (a – b)(a – b) ला वितरक गुणधर्म लागू केल्यास आपल्याला a² – ab – ab + b² मिळतो, जो a² – 2ab + b² च्या समायोजनाने सोपा होतो. इतर उत्तरे चुकीची आहेत: 'a² + 2ab + b²' हे (a + b)² चे विस्तार आहे, 'a² – ab + b²' हे मध्यम पदाच्या दुसऱ्या घटकाचा अभाव आहे आणि 'a² + ab + b²' हे मध्यम पदाच्या चिन्हात आणि घटकात चुकीचे आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Expansion of (a + b)²",
+        "Missing the second middle term",
+        "Incorrect sign and missing middle term"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the expected result. The author's reasoning for the distractors is accurate and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.2 Special Cases of the Distributive Property"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.2 Special Cases of the Distributive Property"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp106.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: We Distribute, Yet Things Multiply",
+            "6.2 Special Cases of the Distributive Property"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:55:23.341Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

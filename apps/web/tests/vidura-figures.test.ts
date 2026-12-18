@@ -32,6 +32,7 @@ import { mr } from "@/lib/i18n/mr";
 import type { HelpHit } from "@/lib/assistant-retrieval";
 import type { ChatMessage, ChatOptions, ChatResult } from "@/lib/assistant-model";
 import type { TimeWindow } from "@/lib/assistant/when";
+import { DEMAND_ORDER } from "@/lib/fees";
 
 const db = new PrismaClient();
 const started = new Date();
@@ -122,7 +123,7 @@ describe("1. the ₹16,000 answer, on zz.parent01's own fee door", () => {
 
   it("passes the figure and the date the door holds, in Latin or Devanagari digits", async () => {
     const parent = await asParent();
-    const fee = await db.feeDemand.findFirstOrThrow({ where: { schoolId: ids.school, status: "OPEN", student: { guardianships: { some: { parentUserId: ids.parent } } } }, orderBy: { dueDate: "asc" }, select: { netPaise: true, paidPaise: true, dueDate: true } });
+    const fee = await db.feeDemand.findFirstOrThrow({ where: { schoolId: ids.school, status: "OPEN", student: { guardianships: { some: { parentUserId: ids.parent } } } }, orderBy: DEMAND_ORDER, select: { netPaise: true, paidPaise: true, dueDate: true } });
     const rupees = ((fee.netPaise - fee.paidPaise) / 100).toLocaleString("en-IN");
     const [y, m, d] = fee.dueDate.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).split("-").map(Number) as [number, number, number];
     const month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1];

@@ -1,0 +1,486 @@
+{
+  "subject": "GEOGRAPHY",
+  "classLevel": 7,
+  "chapter": "Chapter 4 — Air Pressure",
+  "name": "Air Pressure",
+  "slug": "balbharati-geography-7-air-pressure",
+  "summary": "Air pressure is the weight of the air on the Earth's surface and changes with altitude and temperature.",
+  "position": 4,
+  "source": "generated against Balbharati Geography, Class 7, chapter 4 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "वायु दबाव",
+      "summary": "वायु दबाव पृथ्वी की सतह पर हवा के भार के कारण होता है और ऊंचाई और तापमान के साथ बदलता है।"
+    },
+    "mr": {
+      "name": "हवेचा दाब",
+      "summary": "हवेचा दाब पृथ्वीच्या पृष्ठभागावरील हवेच्या वजनामुळे होतो आणि उंची आणि तापमानासह बदलतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "७ वी भूगोल इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-13T09:52:02.948Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct effect of air pressure?",
+      "choices": [
+        "Formation of rain",
+        "Formation of mountains",
+        "Formation of oceans",
+        "Formation of glaciers"
+      ],
+      "answerIndex": 0,
+      "solution": "Air pressure influences weather patterns, including the formation of rain through processes like convection. Mountains, oceans, and glaciers are formed by geological and climatic processes unrelated to air pressure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा वायु के दबाव का सही प्रभाव है?",
+          "choices": [
+            "बारिश का निर्माण",
+            "पर्वत का निर्माण",
+            "महासागर का निर्माण",
+            "हिमनद का निर्माण"
+          ],
+          "solution": "वायु के दबाव मौसम के पैटर्न को प्रभावित करता है, जिसमें ऊष्मा के प्रक्रमों जैसे संवहन के माध्यम से बारिश का निर्माण शामिल है। पर्वत, महासागर और हिमनद वायु के दबाव से असंबंधित भूवैज्ञानिक और जलवायु प्रक्रमों द्वारा बनते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for scientific concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वायु दाबाचे योग्य परिणाम आहे?",
+          "choices": [
+            "मान्सून बनणे",
+            "पर्वत बनणे",
+            "समुद्र बनणे",
+            "हिमखंड बनणे"
+          ],
+          "solution": "वायु दाब हवामानाच्या पैटर्नवर प्रभाव टाकतो, ज्यामुळे उष्णता प्रक्रियांमुळे मान्सून बनतो. पर्वत, समुद्र आणि हिमखंड हे भूवैज्ञानिक आणि जलवायू प्रक्रियांमुळे बनतात जे वायु दाबाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for weather and geological processes. 'मान्सून' is a commonly used term in Marathi for 'monsoon', and the other terms ('पर्वत', 'समुद्र', 'हिमखंड') are standard geological terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believing that air pressure directly causes geological formations like mountains",
+        "Formation of mountains is due to tectonic forces",
+        "Formation of oceans is due to geological processes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as air pressure can influence the formation of rain through convection. The other options are not effects of air pressure, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 26,
+          "pageStart": 28,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 27,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T09:52:02.948Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the temperature in a region decreases, what will happen to the air pressure in that region?",
+      "choices": [
+        "It will increase",
+        "It will decrease",
+        "It will remain the same",
+        "It will fluctuate randomly"
+      ],
+      "answerIndex": 0,
+      "solution": "When the temperature decreases, the air becomes cooler and heavier, causing the air pressure to increase. A pupil might incorrectly think that temperature and pressure are inversely related in all cases, leading them to choose 'It will decrease'. Another might think the pressure remains constant, choosing 'It will remain the same'. A third might not understand the relationship at all and pick 'It will fluctuate randomly'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी क्षेत्र में तापमान घटता है, तो उस क्षेत्र में वायु के दबाव पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह बढ़ जाएगा",
+            "यह घट जाएगा",
+            "यह समान रहेगा",
+            "यह यादृच्छिक रूप से उतार-चढ़ाव करेगा"
+          ],
+          "solution": "जब तापमान घटता है, तो वायु ठंडी और भारी हो जाती है, जिसके कारण वायु के दबाव में वृद्धि होती है। एक छात्र गलत तरीके से सोच सकता है कि तापमान और दबाव सभी मामलों में व्युत्क्रमानुपाती होते हैं, जिसके कारण वह 'यह घट जाएगा' चुन सकता है। दूसरा छात्र दबाव स्थिर रहता है, इसलिए 'यह समान रहेगा' चुन सकता है। तीसरा छात्र इस संबंध को समझ नहीं पाता है और 'यह यादृच्छिक रूप से उतार-चढ़ाव करेगा' चुन सकता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका भागातील तापमान कमी होत असल्यास, त्या भागातील हवेचा दाब काय होईल?",
+          "choices": [
+            "तो वाढेल",
+            "तो कमी होईल",
+            "तो एकसारखा राहील",
+            "तो अनियमितपणे फरफरेल"
+          ],
+          "solution": "जेव्हा तापमान कमी होते, तेव्हा हवा थंड होते आणि भारी होते, ज्यामुळे हवेचा दाब वाढतो. एखादा विद्यार्थी तापमान आणि दाब यांच्यात व्यत्यास असल्याचा चुकीचा अंदाज घेऊ शकतो, ज्यामुळे तो 'तो कमी होईल' निवडू शकतो. दुसरा विद्यार्थी दाब स्थिर राहतो असे समजू शकतो आणि 'तो एकसारखा राहील' निवडू शकतो. तिसरा विद्यार्थी याचा संबंध बरोबर समजू शकत नाही आणि 'तो अनियमितपणे फरफरेल' निवडू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the effect of temperature on pressure",
+        "does not understand the relationship between temperature and pressure",
+        "does not know how temperature affects pressure"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0. The reasoning provided by the author is accurate: cooler air is denser and heavier, leading to higher pressure. The misconceptions listed for the other options are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 23,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 24,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 25,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T09:52:02.948Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to air pressure when the temperature increases?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It remains the same",
+        "It fluctuates"
+      ],
+      "answerIndex": 1,
+      "solution": "When the temperature increases, the air becomes warmer and lighter, causing the air pressure to decrease. A pupil might think that temperature and pressure are directly related, leading them to choose 'It increases'. Another might think the pressure remains constant, selecting 'It remains the same'. A third might not understand the relationship at all and pick 'It fluctuates'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब तापमान बढ़ता है तो वायु के दबाव पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह बढ़ जाता है",
+            "यह घट जाता है",
+            "यह समान रहता है",
+            "यह उतार-चढ़ाव करता है"
+          ],
+          "solution": "जब तापमान बढ़ता है तो वायु गर्म और हल्की हो जाती है, जिसके कारण वायु के दबाव में कमी आ जाती है। एक छात्र यह सोच सकता है कि तापमान और दबाव सीधे संबंधित हैं, जिसके कारण वह 'यह बढ़ जाता है' चुन सकता है। दूसरा छात्र दबाव स्थिर रहता है, इसलिए 'यह समान रहता है' चुन सकता है। तीसरा छात्र संबंध को समझ नहीं पाता और 'यह उतार-चढ़ाव करता है' चुन सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तापमान वाढत असताना वायु दाब काय होतो?",
+          "choices": [
+            "तो वाढतो",
+            "तो घटतो",
+            "तो एकसारखा रहातो",
+            "तो खाली-वर होतो"
+          ],
+          "solution": "तापमान वाढत असताना वायू उबदार आणि हलका होतो, ज्यामुळे वायु दाब कमी होतो. एका विद्यार्थ्याला असे वाटू शकते की तापमान आणि दाब थेट संबंधित आहेत, ज्यामुळे तो 'तो वाढतो' निवडतो. दुसरा विद्यार्थी दाब स्थिर राहतो असे समजून 'तो एकसारखा रहातो' निवडू शकतो. तिसरा विद्यार्थी संबंध समजू शकत नसल्यामुळे 'तो खाली-वर होतो' निवडू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the effect of temperature on pressure",
+        null,
+        "does not understand the relationship between temperature and pressure",
+        "does not know how temperature affects pressure"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (It decreases), as warmer air expands and becomes less dense, reducing air pressure. The author's reasoning aligns with common misconceptions, and the solution is sound.",
+      "sources": [
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 23,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 24,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 25,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T09:52:02.948Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the air pressure at the equator is low, what would be the air pressure in the Arctic Zone?",
+      "choices": [
+        "High",
+        "Low",
+        "Unchanged",
+        "Zero"
+      ],
+      "answerIndex": 0,
+      "solution": "Air pressure in the Arctic Zone would be high because cold air sinks, creating high-pressure areas. Low pressure at the equator is due to warm, rising air, which contrasts with the cold, dense air in the Arctic. The other options do not match the typical patterns of atmospheric pressure distribution.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि भूमध्य रेखा पर वायु का दबाव कम है, तो आर्कटिक क्षेत्र में वायु का दबाव क्या होगा?",
+          "choices": [
+            "उच्च",
+            "कम",
+            "अपरिवर्तित",
+            "शून्य"
+          ],
+          "solution": "आर्कटिक क्षेत्र में वायु का दबाव उच्च होगा क्योंकि ठंडी हवा नीचे गिरती है, जिससे उच्च दबाव के क्षेत्र बनते हैं। भूमध्य रेखा पर कम दबाव गर्म और ऊपर उठती हवा के कारण होता है, जो आर्कटिक में ठंडी और घनी हवा के साथ विपरीत होता है। अन्य विकल्प वायुमंडलीय दबाव वितरण के सामान्य पैटर्न के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer is in the same position (option 1) and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समोद्दीपक वर वायू दाब कमी असल्यास, आर्क्टिक क्षेत्रातील वायू दाब काय असेल?",
+          "choices": [
+            "उच्च",
+            "कमी",
+            "बदललेला नाही",
+            "शून्य"
+          ],
+          "solution": "आर्क्टिक क्षेत्रात वायू दाब उच्च असेल कारण थंड हवा खाली खेचली जाते, ज्यामुळे उच्च-दाब क्षेत्र तयार होतात. समोद्दीपक वर कमी दाब उष्ण, उठत्या हवेमुळे असतो, जे आर्क्टिकमधील थंड, घन हवेशी विरुद्ध असतो. इतर विकल्प वायुमानाच्या वितरणाच्या सामान्य पॅटर्नशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for atmospheric pressure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes pressure is uniform",
+        "Believes pressure is always low at the poles",
+        "Ignores the concept of pressure belts"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer aligns with the concept of pressure belts. The reasoning provided by the author is accurate and matches the expected understanding of air pressure distribution.",
+      "sources": [
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 26,
+          "pageStart": 28,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 27,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T09:52:02.948Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does the equatorial low pressure belt form between 5° N and 5° S?",
+      "choices": [
+        "Because the temperature is very high in this region",
+        "Because there is no wind in this region",
+        "Because the air is very dry in this region",
+        "Because the air is heavy and sinks down"
+      ],
+      "answerIndex": 0,
+      "solution": "The equatorial low pressure belt forms between 5° N and 5° S because the temperature is very high in this region, causing the air to warm, expand, and rise, creating low pressure. A pupil might think there is no wind, choosing the second option. Another might think the air is dry, selecting the third option. A third might think the air is heavy and sinks, choosing the fourth option.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भूमध्य निम्न दाब पट्टी 5° उ. एवं 5° द. में क्यों बनती है?",
+          "choices": [
+            "क्योंकि इस क्षेत्र में तापमान बहुत अधिक होता है",
+            "क्योंकि इस क्षेत्र में कोई हवा नहीं होती है",
+            "क्योंकि इस क्षेत्र में हवा बहुत शुष्क होती है",
+            "क्योंकि हवा भारी होती है और नीचे गिरती है"
+          ],
+          "solution": "भूमध्य निम्न दाब पट्टी 5° उ. एवं 5° द. में इसलिए बनती है क्योंकि इस क्षेत्र में तापमान बहुत अधिक होता है, जिसके कारण हवा गर्म होकर फैलती है और ऊपर उठ जाती है, जिसके कारण निम्न दाब बन जाता है। एक छात्र यह सोच सकता है कि इस क्षेत्र में कोई हवा नहीं होती है, जिसके कारण दूसरा विकल्प चुनता है। एक अन्य छात्र हवा शुष्क होने के कारण तीसरा विकल्प चुन सकता है। एक तीसरा छात्र हवा भारी होने के कारण नीचे गिरती है, जिसके कारण चौथा विकल्प चुन सकता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समोद्यानी खांब दाब पट्टी 5° उत्तर आणि 5° दक्षिण दरम्यान का तयार होते?",
+          "choices": [
+            "कारण ह्या प्रदेशात तापमान खूप उंच असते",
+            "कारण ह्या प्रदेशात हवा नसते",
+            "कारण ह्या प्रदेशात हवा खूप शुष्क असते",
+            "कारण हवा भारी असते आणि खाली खेचली जाते"
+          ],
+          "solution": "समोद्यानी खांब दाब पट्टी 5° उत्तर आणि 5° दक्षिण दरम्यान तापमान खूप उंच असल्यामुळे तयार होते, ज्यामुळे हवा गरम होते, विस्तारते आणि उपर जाते, ज्यामुळे कमी दाब तयार होतो. एका विद्यार्थ्याला असे वाटू शकते की ह्या प्रदेशात हवा नाही, ज्यामुळे दुसरा विकल्प निवडतो. दुसरा विद्यार्थी हवा शुष्क असल्याचा विचार करू शकतो, ज्यामुळे तिसरा विकल्प निवडतो. तिसरा विद्यार्थी हवा भारी असल्याचा विचार करू शकतो आणि चौथा विकल्प निवडतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "does not understand the relationship between temperature and pressure",
+        "does not know the conditions that form a low pressure belt",
+        "does not know the effect of air movement on pressure"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as high temperatures cause air to rise, creating low pressure. The other options reflect common misconceptions about pressure belts.",
+      "sources": [
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 23,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 24,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 25,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Air Pressure"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T09:52:02.948Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

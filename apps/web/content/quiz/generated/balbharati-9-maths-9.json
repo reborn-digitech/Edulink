@@ -214,6 +214,1361 @@
       "generatedAt": "2026-11-02T16:54:35.089Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a property of parallel lines?",
+      "choices": [
+        "They intersect at two points",
+        "They are not coplanar",
+        "They form a linear pair of angles",
+        "They do not intersect each other"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is that they do not intersect each other. This is a basic property of parallel lines. The other options are incorrect because parallel lines do not intersect, they are coplanar, and they do not necessarily form a linear pair of angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा समांतर रेखाओं का गुण है?",
+          "choices": [
+            "वे दो बिंदुओं पर प्रतिच्छेद करती हैं",
+            "वे समतलीय नहीं होती हैं",
+            "वे कोणों के एक रैखिक युग्म बनाती हैं",
+            "वे एक-दूसरे को प्रतिच्छेद नहीं करती हैं"
+          ],
+          "solution": "सही उत्तर यह है कि वे एक-दूसरे को प्रतिच्छेद नहीं करती हैं। यह समांतर रेखाओं का आधारभूत गुण है। अन्य विकल्प गलत हैं क्योंकि समांतर रेखाएं एक-दूसरे को प्रतिच्छेद नहीं करती हैं, वे समतलीय होती हैं और वे आवश्यक रूप से कोणों के एक रैखिक युग्म नहीं बनाती हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are standard in Hindi textbooks, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते समांतर रेषांचे गुणधर्म आहे?",
+          "choices": [
+            "त्या दोन बिंदूंत छेदतात",
+            "त्या समतलीय नाहीत",
+            "त्या रेषांचे एक रेषीय खंड कोन तयार करतात",
+            "त्या एकमेकांना छेदत नाहीत"
+          ],
+          "solution": "सही उत्तर त्या एकमेकांना छेदत नाहीत. हे समांतर रेषांचे एक मूलभूत गुणधर्म आहे. इतर विकल्प चूक आहेत कारण समांतर रेषा छेदत नाहीत, त्या समतलीय असतात आणि त्या एक रेषीय खंड कोन तयार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses parallel lines with intersecting lines",
+        "Incorrectly states that parallel lines are not coplanar",
+        "Believes that parallel lines always form a linear pair of angles",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as parallel lines do not intersect. The other options represent common misconceptions about parallel lines.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If a line is drawn parallel to one side of a triangle, what does it do to the other two sides?",
+      "choices": [
+        "It makes them congruent",
+        "It divides them in the same ratio",
+        "It makes them longer",
+        "It makes them shorter"
+      ],
+      "answerIndex": 1,
+      "solution": "When a line is drawn parallel to one side of a triangle, it intersects the other two sides and divides them proportionally. This is a fundamental geometric principle known as the Basic Proportionality Theorem. The other options are incorrect because there is no guarantee the sides will be congruent, longer, or shorter solely based on the parallel line.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक त्रिभुज के एक भुजा के समांतर एक रेखा खींची जाती है, तो यह अन्य दो भुजाओं के साथ क्या करती है?",
+          "choices": [
+            "यह उन्हें सर्वांगसम बनाती है",
+            "यह उन्हें एक ही अनुपात में विभाजित करती है",
+            "यह उन्हें लंबा बनाती है",
+            "यह उन्हें छोटा बनाती है"
+          ],
+          "solution": "जब एक त्रिभुज के एक भुजा के समांतर एक रेखा खींची जाती है, तो यह अन्य दो भुजाओं को प्रतिच्छेद करती है और उन्हें आनुपातिक रूप से विभाजित करती है। यह एक मूलभूत ज्यामितीय सिद्धांत है जिसे मूल आनुपातिकता प्रमेय कहा जाता है। अन्य विकल्प गलत हैं क्योंकि समांतर रेखा के कारण भुजाओं के सर्वांगसम, लंबा या छोटा होने का कोई गारंटी नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate geometric terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर त्रिकोणाच्या एका बाजूला समांतर रेषा काढली जाते, तर ती इतर दोन बाजूंना काय करते?",
+          "choices": [
+            "ती त्यांना एकरूप करते",
+            "ती त्यांना एकाच गुणोत्तरात विभागते",
+            "ती त्यांना लांब करते",
+            "ती त्यांना छोटे करते"
+          ],
+          "solution": "जर त्रिकोणाच्या एका बाजूला समांतर रेषा काढली जाते, तर ती इतर दोन बाजूंना छेदते आणि त्यांना अनुपातात विभागते. हे एक मूलभूत भूमितीय सिद्धांत आहे ज्याला बेसिक प्रोपोर्शनॅलिटी थ्योरम म्हणतात. इतर विकल्प चुकीचे आहेत कारण एकरूप, लांब किंवा छोटे बाजूंची खात्री एका समांतर रेषेमुळे नाही असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students may confuse the theorem with making sides congruent instead of proportional",
+        null,
+        "Confuses the effect of a parallel line with other geometric transformations",
+        "Confuses the effect of a parallel line with other geometric transformations"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the theorem states that a line drawn parallel to one side of a triangle divides the other two sides proportionally. The other options reflect common misconceptions about the effect of parallel lines in triangles.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 20,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a condition for two lines to be parallel?",
+      "choices": [
+        "If the sum of corresponding angles is 90°",
+        "If the sum of alternate angles is 180°",
+        "If the sum of interior angles on the same side of the transversal is 180°",
+        "If the sum of interior angles on the opposite side of the transversal is 90°"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct condition for two lines to be parallel is that the sum of interior angles on the same side of the transversal is 180°, which ensures the lines never meet. If the sum of corresponding angles is 90°, the lines would not necessarily be parallel, as corresponding angles are equal when lines are parallel, not necessarily 90°. If the sum of alternate angles is 180°, this does not guarantee parallelism, as alternate angles are equal when lines are parallel. If the sum of interior angles on the opposite side of the transversal is 90°, this is not a standard condition for parallel lines.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी दो रेखाओं के समांतर होने की शर्त है?",
+          "choices": [
+            "यदि संगत कोणों का योग 90° हो",
+            "यदि विषम कोणों का योग 180° हो",
+            "यदि तिर्यक रेखा के एक ही ओर आंतरिक कोणों का योग 180° हो",
+            "यदि तिर्यक रेखा के विपरीत ओर आंतरिक कोणों का योग 90° हो"
+          ],
+          "solution": "दो रेखाओं के समांतर होने की सही शर्त यह है कि तिर्यक रेखा के एक ही ओर आंतरिक कोणों का योग 180° हो, जो यह सुनिश्चित करता है कि रेखाएं कभी मिलती नहीं हैं। यदि संगत कोणों का योग 90° हो, तो रेखाएं आवश्यक रूप से समांतर नहीं होंगी, क्योंकि समांतर रेखाओं पर संगत कोण बराबर होते हैं, लेकिन आवश्यक रूप से 90° नहीं होते। यदि विषम कोणों का योग 180° हो, तो यह समांतरता की गारंटी नहीं देता है, क्योंकि समांतर रेखाओं पर विषम कोण बराबर होते हैं। यदि तिर्यक रेखा के विपरीत ओर आंतरिक कोणों का योग 90° हो, तो यह समांतर रेखाओं के लिए एक मानक शर्त नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते दोन रेषांना समांतर असण्याचे एक अट आहे?",
+          "choices": [
+            "जर संगत कोनांची बेरीज 90° असेल",
+            "जर विरुद्ध कोनांची बेरीज 180° असेल",
+            "जर छेदिकेच्या एकाच बाजूला अंतर्गत कोनांची बेरीज 180° असेल",
+            "जर छेदिकेच्या विरुद्ध बाजूला अंतर्गत कोनांची बेरीज 90° असेल"
+          ],
+          "solution": "दोन रेषांना समांतर असण्याची योग्य अट म्हणजे छेदिकेच्या एकाच बाजूला अंतर्गत कोनांची बेरीज 180° असणे, जे रेषांना कधीही भेटत नाहीत अशी खात्री देते. जर संगत कोनांची बेरीज 90° असेल, तर रेषा नक्की समांतर असतील असे नाही, कारण समांतर रेषांमध्ये संगत कोन समान असतात, जे नेहमी 90° असतील असे नाही. जर विरुद्ध कोनांची बेरीज 180° असेल, तर ते समांतरत्वाची खात्री देत नाही, कारण समांतर रेषांमध्ये विरुद्ध कोन समान असतात. जर छेदिकेच्या विरुद्ध बाजूला अंतर्गत कोनांची बेरीज 90° असेल, तर ही समांतर रेषांची मानक अट नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses interior angles with corresponding angles",
+        "Confuses alternate angles with interior angles",
+        null,
+        "Confuses 'same side' with 'opposite side' and incorrectly assumes a specific angle measure"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct condition for parallel lines is that the sum of interior angles on the same side of the transversal is 180°. The other options describe incorrect angle relationships or misinterpretations of angle positions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 20,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two parallel lines are cut by a transversal, what is the sum of the measures of the interior angles on the same side of the transversal?",
+      "choices": [
+        "90°",
+        "180°",
+        "270°",
+        "360°"
+      ],
+      "answerIndex": 1,
+      "solution": "The sum of the measures of the interior angles on the same side of the transversal is 180°, as this is a fundamental property of parallel lines cut by a transversal. A student might mistakenly think the sum is 90°, confusing it with perpendicular lines. Another could think it is 270°, not understanding the supplementary relationship. The option 360° is incorrect because it would imply a full circle, which is not the case. The correct answer is 180°.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो समांतर रेखाएं एक तिर्यक रेखा द्वारा काटी जाती हैं, तो तिर्यक रेखा के एक ही ओर के आंतरिक कोणों के मापों का योग क्या होता है?",
+          "choices": [
+            "90°",
+            "180°",
+            "270°",
+            "360°"
+          ],
+          "solution": "तिर्यक रेखा के एक ही ओर के आंतरिक कोणों के मापों का योग 180° होता है, क्योंकि यह समांतर रेखाओं के काटे जाने के एक मूलभूत गुण है। एक छात्र 90° के बजाय इसे लंब रेखाओं के साथ भ्रमित कर सकता है। दूसरा छात्र 270° सोच सकता है, क्योंकि वह अतिरिक्त संबंध को समझ नहीं पाता है। 360° विकल्प गलत है क्योंकि इसका अर्थ एक पूर्ण वृत्त होता है, जो इस स्थिति में नहीं होता है। सही उत्तर 180° है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन समांतर रेषा एका छेदिकेने कापल्या गेल्या असतील, तर छेदिकेच्या एकाच बाजूला असलेल्या आंतरिक कोनांच्या मापांची बेरीज किती असते?",
+          "choices": [
+            "90°",
+            "180°",
+            "270°",
+            "360°"
+          ],
+          "solution": "छेदिकेच्या एकाच बाजूला असलेल्या आंतरिक कोनांच्या मापांची बेरीज 180° असते, हे समांतर रेषांना छेदिकेने कापल्यास असलेल्या मूलभूत गुणधर्माचे आहे. एका विद्यार्थी ने 90° चे माप विचारले असेल, जे लंब रेषांच्या बाबतीत असते. दुसरा विद्यार्थी 270° चे माप विचारले असेल, जे अपूर्ण असलेल्या संपूर्ण कोनांच्या संबंधाचे असते. 360° चे उत्तर चूक असते कारण ते पूर्ण वर्तुळाचे माप असते, जे असे नाही. योग्य उत्तर 180° आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses supplementary angles with right angles",
+        null,
+        "does not understand the concept of supplementary angles",
+        "incorrectly assumes the sum is a full circle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 180°, as the interior angles on the same side of a transversal cutting parallel lines are supplementary. The author's reasoning is accurate and matches common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two parallel lines are cut by a transversal, which of the following is true about corresponding angles?",
+      "choices": [
+        "They are congruent",
+        "They are supplementary",
+        "They are complementary",
+        "They are perpendicular"
+      ],
+      "answerIndex": 0,
+      "solution": "Corresponding angles formed by a transversal cutting two parallel lines are congruent, as stated in the properties of parallel lines. A student might think they are supplementary, confusing them with interior angles on the same side of the transversal. Another could think they are complementary, which is incorrect. The option of being perpendicular is also wrong. The correct answer is that they are congruent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो समांतर रेखाएं एक तिर्यक रेखा द्वारा काटी जाती हैं, तो निम्नलिखित में से कौन-सा सही है संगत कोणों के बारे में?",
+          "choices": [
+            "वे सर्वांगसम होते हैं",
+            "वे संपूरक होते हैं",
+            "वे पूरक होते हैं",
+            "वे लंबवत होते हैं"
+          ],
+          "solution": "एक तिर्यक रेखा द्वारा काटी गई दो समांतर रेखाओं से बने संगत कोण सर्वांगसम होते हैं, जैसा कि समांतर रेखाओं के गुणों में कहा गया है। एक छात्र संभवतः उन्हें संपूरक समझ सकता है, जो कि तिर्यक रेखा के एक ही ओर के आंतरिक कोणों के साथ भ्रमित करता है। दूसरा छात्र उन्हें पूरक समझ सकता है, जो गलत है। लंबवत होने का विकल्प भी गलत है। सही उत्तर यह है कि वे सर्वांगसम होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन समांतर रेषा एका छेदिकेने कापल्या गेल्या तर खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "ते एकरूप आहेत",
+            "ते पूरक आहेत",
+            "ते पूरक आहेत",
+            "ते लंब आहेत"
+          ],
+          "solution": "समांतर रेषांना छेदिकेने कापल्यास तयार होणारे संगत कोन एकरूप असतात, जे समांतर रेषांच्या गुणधर्मांमध्ये दिलेले आहे. एका विद्यार्थी त्यांना पूरक म्हणू शकतो, जे छेदिकेच्या एकाच बाजूला असलेल्या आंतरिक कोनांबरोबर गैरसमज करू शकतो. दुसरा विद्यार्थी त्यांना पूरक म्हणू शकतो, जे चूक आहे. लंब असण्याचा विकल्प देखील चूक आहे. योग्य उत्तर असे की ते एकरूप आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The solution correctly identifies the correct answer and explains why the others are wrong.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses corresponding angles with interior angles on the same side of the transversal",
+        "does not understand the relationship between corresponding angles",
+        "A student might confuse corresponding angles with perpendicular lines due to visual similarity in some diagrams."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that corresponding angles are congruent when two parallel lines are cut by a transversal. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a transversal intersects two parallel lines, what is the relationship between alternate interior angles?",
+      "choices": [
+        "They are congruent",
+        "They are supplementary",
+        "They are complementary",
+        "They are perpendicular"
+      ],
+      "answerIndex": 0,
+      "solution": "Alternate interior angles formed by a transversal cutting two parallel lines are congruent, based on the properties of parallel lines. A student might think they are supplementary, confusing them with interior angles on the same side of the transversal. Another could think they are complementary, which is incorrect. The option of being perpendicular is also wrong. The correct answer is that they are congruent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक तिर्यक रेखा दो समांतर रेखाओं को काटती है, तो अंतः कोणों के बीच क्या संबंध होता है?",
+          "choices": [
+            "वे सर्वांगसम होते हैं",
+            "वे संपूरक होते हैं",
+            "वे पूरक होते हैं",
+            "वे लंबवत होते हैं"
+          ],
+          "solution": "एक समांतर रेखा काटने वाली तिर्यक रेखा द्वारा बने अंतः कोण सर्वांगसम होते हैं, समांतर रेखाओं के गुणों पर आधारित होते हैं। एक छात्र इन्हें संपूरक समझ सकता है, जो तिर्यक रेखा के एक ही ओर के अंतः कोणों के साथ भ्रमित करता है। दूसरा छात्र इन्हें पूरक समझ सकता है, जो गलत है। लंबवत होने का विकल्प भी गलत है। सही उत्तर यह है कि वे सर्वांगसम होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard geometry terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक छेदक दोन समांतर रेषांना छेदत असेल, तर अंतर्गत विरुद्ध कोनांचा संबंध काय असतो?",
+          "choices": [
+            "ते एकरूप असतात",
+            "ते पूरक असतात",
+            "ते पूरक असतात",
+            "ते लंब असतात"
+          ],
+          "solution": "समांतर रेषांना छेदणाऱ्या छेदकामुळे अंतर्गत विरुद्ध कोन एकरूप असतात, समांतर रेषांच्या गुणधर्मावर आधारित. एक विद्यार्थी त्यांना पूरक मानू शकतो, जे समांतर रेषांच्या एकाच बाजूच्या अंतर्गत कोनांबरोबर गोंधळून जाण्याचा चुकीचा अंदाज असू शकतो. दुसरा विद्यार्थी त्यांना पूरक मानू शकतो, जे चुकीचे असते. लंब असण्याचा विकल्प देखील चुकीचा असतो. योग्य उत्तर हे आहे की ते एकरूप असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for geometry. The options are correctly translated, and the solution aligns with the original. The only issue is a repetition of option (2) and (3) as 'ते पूरक असतात' which may be a typo, but the meaning remains clear.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses alternate interior angles with interior angles on the same side of the transversal",
+        "does not understand the relationship between alternate interior angles",
+        "incorrectly assumes the angles are complementary"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the geometric properties of parallel lines and transversals. The correct answer is that alternate interior angles are congruent.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the figure, line RP is parallel to line MS, and line DK is a transversal. If angle DHP is 85°, what is the measure of angle MGK?",
+      "choices": [
+        "85°",
+        "95°",
+        "105°",
+        "115°"
+      ],
+      "answerIndex": 0,
+      "solution": "Since line RP is parallel to line MS, and line DK is a transversal, angle DHP and angle MGK are corresponding angles. Therefore, they are congruent. If angle DHP is 85°, then angle MGK is also 85°. A student might think it is 95°, confusing it with supplementary angles. Another could think it is 105°, not recognizing the corresponding angle relationship. The option 115° is also incorrect. The correct answer is 85°.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चित्र में, रेखा RP रेखा MS के समांतर है, और रेखा DK एक तिर्यक रेखा है। यदि कोण DHP 85° है, तो कोण MGK का माप क्या है?",
+          "choices": [
+            "85°",
+            "95°",
+            "105°",
+            "115°"
+          ],
+          "solution": "चूंकि रेखा RP रेखा MS के समांतर है, और रेखा DK एक तिर्यक रेखा है, कोण DHP और कोण MGK संगत कोण हैं। इसलिए, वे सर्वांगसम हैं। यदि कोण DHP 85° है, तो कोण MGK भी 85° है। एक छात्र को 95° सोच सकता है, जो इसे संपूरक कोण के साथ भ्रमित कर सकता है। एक अन्य छात्र 105° सोच सकता है, जो संगत कोण के संबंध को नहीं देख सकता। 115° विकल्प भी गलत है। सही उत्तर 85° है।",
+          "imageAlt": "दो समांतर रेखाएं RP और MS एक तिर्यक रेखा DK द्वारा काटी गई हैं। कोण DHP 85° है, और कोण MGK चिह्नित है।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate geometry terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत, रेख RP रेख MS ला समांतर आहे आणि रेख DK एक छेदिका आहे. जर कोन DHP 85° असेल, तर कोन MGK चे माप किती असेल?",
+          "choices": [
+            "85°",
+            "95°",
+            "105°",
+            "115°"
+          ],
+          "solution": "रेख RP रेख MS ला समांतर असल्याने, आणि रेख DK छेदिका असल्याने, कोन DHP आणि कोन MGK हे संगत कोन आहेत. म्हणून, ते सर्वसम आहेत. जर कोन DHP 85° असेल तर कोन MGK देखील 85° असेल. एका विद्यार्थी त्याचा 95° असेल असे वाटू शकतो, जो संपूरक कोनाशी गुंतून जातो. दुसरा विद्यार्थी 105° असेल असे वाटू शकतो, संगत कोनाच्या संबंधाचा ओळख न ठेवता. 115° हा उत्तर देखील चूक आहे. योग्य उत्तर 85° आहे.",
+          "imageAlt": "दोन समांतर रेखा RP आणि MS छेदिका DK ने कापल्या आहेत. कोन DHP 85° आहे आणि कोन MGK चिन्हांकित केला आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Two parallel lines RP and MS are cut by a transversal DK. Angle DHP is 85°, and angle MGK is marked.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 100,
+            "yMin": 0,
+            "yMax": 50,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "D",
+              "x": 10,
+              "y": 40,
+              "label": "D"
+            },
+            {
+              "id": "H",
+              "x": 30,
+              "y": 30,
+              "label": "H"
+            },
+            {
+              "id": "P",
+              "x": 50,
+              "y": 20,
+              "label": "P"
+            },
+            {
+              "id": "M",
+              "x": 70,
+              "y": 30,
+              "label": "M"
+            },
+            {
+              "id": "G",
+              "x": 90,
+              "y": 30,
+              "label": "G"
+            },
+            {
+              "id": "K",
+              "x": 90,
+              "y": 40,
+              "label": "K"
+            }
+          ],
+          "segments": [
+            {
+              "from": "D",
+              "to": "H",
+              "label": "DK"
+            },
+            {
+              "from": "D",
+              "to": "P",
+              "kind": "ray"
+            },
+            {
+              "from": "M",
+              "to": "G",
+              "kind": "ray"
+            },
+            {
+              "from": "H",
+              "to": "P",
+              "kind": "segment"
+            },
+            {
+              "from": "G",
+              "to": "K",
+              "kind": "segment"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "H",
+              "from": "D",
+              "to": "P",
+              "measure": 85,
+              "label": "DHP"
+            },
+            {
+              "vertex": "G",
+              "from": "M",
+              "to": "K",
+              "label": "MGK"
+            }
+          ]
+        },
+        "labels": {
+          "D": {
+            "en": "D"
+          },
+          "H": {
+            "en": "H"
+          },
+          "P": {
+            "en": "P"
+          },
+          "M": {
+            "en": "M"
+          },
+          "G": {
+            "en": "G"
+          },
+          "K": {
+            "en": "K"
+          },
+          "DK": {
+            "en": "DK",
+            "hi": "DK",
+            "mr": "DK"
+          },
+          "DHP": {
+            "en": "DHP",
+            "hi": "DHP",
+            "mr": "DHP"
+          },
+          "MGK": {
+            "en": "MGK",
+            "hi": "MGK",
+            "mr": "MGK"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "confuses corresponding angles with supplementary angles",
+        "does not recognize the relationship between corresponding angles",
+        "incorrectly assumes the angles are supplementary"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The author correctly identifies that angle DHP and angle MGK are corresponding angles, and since RP is parallel to MS, they are congruent. The reasoning for the distractors is also valid, as they reflect common misconceptions about angle relationships in parallel lines.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If two lines are parallel and a transversal intersects them, and one of the corresponding angles is 70 degrees, what is the measure of the other corresponding angle?",
+      "choices": [
+        "70 degrees",
+        "110 degrees",
+        "180 degrees",
+        "20 degrees"
+      ],
+      "answerIndex": 0,
+      "solution": "Corresponding angles formed by a transversal intersecting two parallel lines are always equal in measure. Since one corresponding angle is 70 degrees, the other must also be 70 degrees. The other options are incorrect because they do not reflect the property that corresponding angles are congruent when lines are parallel.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो रेखाएं समांतर हैं और एक तिर्यक रेखा इनको काटती है, और एक संगत कोण 70 डिग्री है, तो अन्य संगत कोण का माप क्या होगा?",
+          "choices": [
+            "70 डिग्री",
+            "110 डिग्री",
+            "180 डिग्री",
+            "20 डिग्री"
+          ],
+          "solution": "समांतर रेखाओं को एक तिर्यक रेखा काटने से बने संगत कोणों के माप समान होते हैं। चूंकि एक संगत कोण 70 डिग्री है, अन्य कोण भी 70 डिग्री होगा। अन्य विकल्प गलत हैं क्योंकि वे समांतर रेखाओं के लिए संगत कोण सर्वांगसम होते हैं इस गुण को प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन रेषा समांतर असतील आणि एक छेदिका त्यांना छेदत असेल, आणि त्यापैकी एक संगत कोन 70 अंश असेल, तर इतर संगत कोनाचे माप किती असेल?",
+          "choices": [
+            "70 अंश",
+            "110 अंश",
+            "180 अंश",
+            "20 अंश"
+          ],
+          "solution": "समांतर रेषांना छेदिका छेदत असताना तयार होणारे संगत कोनांचे माप सदैव समान असते. जर एक संगत कोन 70 अंश असेल, तर इतर कोनही 70 अंश असेल. इतर विकल्प अयोग्य आहेत कारण ते समांतर रेषांमध्ये संगत कोन समान असतात या गुणधर्माचे प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the measure of corresponding angles with other angle types",
+        "Confuses the measure of corresponding angles with supplementary angles",
+        "Confuses the measure of corresponding angles with other angle types"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 70 degrees, as corresponding angles are congruent when two parallel lines are cut by a transversal. The distractors reflect common misconceptions about angle relationships.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 20,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In the figure, line p is parallel to line q, and line l and line m are transversals. If the measure of one angle is 110°, what is the measure of the angle that is vertically opposite to it?",
+      "choices": [
+        "70°",
+        "110°",
+        "180°",
+        "90°"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 110° because vertically opposite angles are equal. The other options are incorrect because they represent different angle relationships, such as supplementary or right angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आकृति में, रेखा p रेखा q के समांतर है, और रेखा l और रेखा m अनुप्रस्थ रेखाएं हैं। यदि एक कोण का माप 110° है, तो इसके लंबवत विपरीत कोण का माप क्या है?",
+          "choices": [
+            "70°",
+            "110°",
+            "180°",
+            "90°"
+          ],
+          "solution": "सही उत्तर 110° है क्योंकि लंबवत विपरीत कोण बराबर होते हैं। अन्य विकल्प गलत हैं क्योंकि वे अलग-अलग कोण संबंधों, जैसे कि संपूरक या समकोण के रूप में प्रस्तुत किए जाते हैं।",
+          "imageAlt": "दो समांतर रेखाएं p और q, दो अनुप्रस्थ रेखाओं l और m द्वारा काटी गई हैं। l और p के प्रतिच्छेदन पर बना एक कोण 110° के रूप में चिह्नित किया गया है।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत, रेषा p रेषा q ला समांतर आहे, आणि रेषा l आणि रेषा m ह्या छेदिका आहेत. जर एका कोनाचा माप 110° असेल, तर त्याच्या व्हर्टिकलपरी विरुद्ध कोनाचा माप किती असेल?",
+          "choices": [
+            "70°",
+            "110°",
+            "180°",
+            "90°"
+          ],
+          "solution": "उत्तर 110° आहे कारण व्हर्टिकलपरी विरुद्ध कोन समान असतात. इतर उत्तरे चुकीची आहेत कारण ते विरुद्ध कोनांच्या विरुद्ध असलेल्या कोनांच्या संबंधांना दर्शवतात, जसे की संपूरक कोन किंवा समकोन.",
+          "imageAlt": "दोन समांतर रेषा p आणि q ला दोन छेदिका l आणि m ने छेदले गेले आहे. l आणि p च्या छेदनबिंदूवर बनलेला कोन 110° असे चिन्हांकित केला गेला आहे.",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Two parallel lines p and q are intersected by two transversals l and m. An angle formed at the intersection of l and p is marked as 110°.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 1
+            },
+            {
+              "id": "C",
+              "x": 2,
+              "y": 3
+            },
+            {
+              "id": "D",
+              "x": 6,
+              "y": 3
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "label": "p"
+            },
+            {
+              "from": "C",
+              "to": "D",
+              "label": "q"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "label": "l"
+            },
+            {
+              "from": "B",
+              "to": "D",
+              "label": "m"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "A",
+              "from": "C",
+              "to": "B",
+              "measure": 110,
+              "label": "angle1"
+            }
+          ],
+          "texts": [
+            {
+              "x": 1.5,
+              "y": 0.5,
+              "label": "angle1"
+            }
+          ]
+        },
+        "labels": {
+          "p": {
+            "en": "p"
+          },
+          "q": {
+            "en": "q"
+          },
+          "l": {
+            "en": "l"
+          },
+          "m": {
+            "en": "m"
+          },
+          "angle1": {
+            "en": "110°",
+            "hi": "110°",
+            "mr": "110°"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Believes that vertically opposite angles are supplementary",
+        null,
+        "Thinks that vertically opposite angles are supplementary to 110°",
+        "Confuses vertically opposite angles with right angles"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed. The correct answer is 110°, as vertically opposite angles are equal. The distractors reflect common misconceptions about angle relationships.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the figure, lines l and m are cut by a transversal. If the sum of the measures of two interior angles on the same side of the transversal is 180°, what can be concluded about lines l and m?",
+      "choices": [
+        "They are perpendicular",
+        "They are parallel",
+        "They intersect",
+        "They are skew"
+      ],
+      "answerIndex": 1,
+      "solution": "If the sum of the measures of two interior angles on the same side of a transversal is 180°, it is a property of parallel lines. Therefore, lines l and m must be parallel. A student might think they are perpendicular, which is not supported by the given information. Another could think they intersect, which is incorrect. The option of being skew is also wrong. The correct answer is that they are parallel.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आकृति में, रेखाएँ l और m एक तिर्यक रेखा द्वारा काटी गई हैं। यदि तिर्यक रेखा के एक ही ओर दो आंतरिक कोणों के मापों का योग 180° है, तो रेखाओं l और m के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "वे लंबवत हैं",
+            "वे समांतर हैं",
+            "वे प्रतिच्छेद करती हैं",
+            "वे विषम रेखाएँ हैं"
+          ],
+          "solution": "यदि तिर्यक रेखा के एक ही ओर दो आंतरिक कोणों के मापों का योग 180° है, तो यह समांतर रेखाओं का गुण है। अतः रेखाओं l और m के समांतर होने का निष्कर्ष निकाला जा सकता है। एक छात्र यह सोच सकता है कि वे लंबवत हैं, जो दिए गए जानकारी के अनुरूप नहीं है। दूसरा विचार यह हो सकता है कि वे प्रतिच्छेद करती हैं, जो गलत है। विषम रेखाओं होने का विकल्प भी गलत है। सही उत्तर यह है कि वे समांतर हैं।",
+          "imageAlt": "दो समांतर रेखाएँ l और m एक तिर्यक रेखा द्वारा काटी गई हैं। तिर्यक रेखा के एक ही ओर दो आंतरिक कोण चिह्नित किए गए हैं और उनका योग 180° है।",
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium math context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत, रेषा l आणि m एका छेदिकेने कापल्या गेल्या आहेत. जर छेदिकेच्या एका बाजूला असलेल्या दोन आंतरिक कोनांच्या मापांची बेरीज 180° असेल, तर रेषा l आणि m बद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "त्या लंब आहेत",
+            "त्या समांतर आहेत",
+            "त्या छेदतात",
+            "त्या विषम आहेत"
+          ],
+          "solution": "जर छेदिकेच्या एका बाजूला असलेल्या दोन आंतरिक कोनांच्या मापांची बेरीज 180° असेल, तर हे समांतर रेषांचे गुणधर्म आहे. म्हणून रेषा l आणि m समांतर असल्याचे निष्कर्ष काढता येईल. एखाद्या विद्यार्थ्याला त्या लंब असल्याचे वाटू शकते, जे दिलेल्या माहितीशी जुळत नाही. एखाद्याला त्या छेदत असल्याचे वाटू शकते, जे चूक आहे. विषम असल्याचा विचार देखील चूक आहे. योग्य उत्तर म्हणजे त्या समांतर आहेत.",
+          "imageAlt": "दोन समांतर रेषा l आणि m एका छेदिकेने कापल्या गेल्या आहेत. छेदिकेच्या एका बाजूला असलेले दोन आंतरिक कोन चिन्हांकित केले गेले आहेत आणि त्यांची बेरीज 180° आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Two parallel lines l and m are cut by a transversal. Two interior angles on the same side of the transversal are marked and their sum is 180°.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "l"
+            },
+            {
+              "id": "B",
+              "x": 3,
+              "y": 1,
+              "label": "m"
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 1
+            },
+            {
+              "id": "D",
+              "x": 7,
+              "y": 1
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "kind": "line",
+              "label": "l"
+            },
+            {
+              "from": "C",
+              "to": "D",
+              "kind": "line",
+              "label": "m"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "kind": "line",
+              "label": "transversal"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "B",
+              "from": "A",
+              "to": "C",
+              "measure": 180,
+              "label": "angle1"
+            },
+            {
+              "vertex": "C",
+              "from": "B",
+              "to": "D",
+              "measure": 180,
+              "label": "angle2"
+            }
+          ]
+        },
+        "labels": {
+          "l": {
+            "en": "l"
+          },
+          "m": {
+            "en": "m"
+          },
+          "transversal": {
+            "en": "transversal",
+            "hi": "तिर्यक रेखा",
+            "mr": "छेदिका"
+          },
+          "angle1": {
+            "en": "angle1",
+            "hi": "कोण1",
+            "mr": "कोन1"
+          },
+          "angle2": {
+            "en": "angle2",
+            "hi": "कोण2",
+            "mr": "कोन2"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "incorrectly assumes the lines are perpendicular",
+        null,
+        "does not recognize the implication of supplementary interior angles",
+        "confuses intersecting lines with parallel lines"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that supplementary interior angles on the same side of a transversal imply the lines are parallel. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If two lines are parallel and a transversal intersects them, and one of the alternate interior angles is 75 degrees, what is the measure of the other alternate interior angle?",
+      "choices": [
+        "75 degrees",
+        "105 degrees",
+        "180 degrees",
+        "25 degrees"
+      ],
+      "answerIndex": 0,
+      "solution": "Alternate interior angles formed by a transversal intersecting two parallel lines are always equal in measure. Since one of the alternate interior angles is 75 degrees, the other must also be 75 degrees. The other options are incorrect because they do not reflect the property that alternate interior angles are congruent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो रेखाएं समांतर हैं और एक तिर्यक रेखा इनको काटती है, और एक आंतरिक विषम कोण 75 डिग्री है, तो अन्य आंतरिक विषम कोण का माप क्या है?",
+          "choices": [
+            "75 डिग्री",
+            "105 डिग्री",
+            "180 डिग्री",
+            "25 डिग्री"
+          ],
+          "solution": "समांतर रेखाओं को एक तिर्यक रेखा काटने पर बने आंतरिक विषम कोणों के माप सदैव बराबर होते हैं। चूंकि एक आंतरिक विषम कोण 75 डिग्री है, अन्य कोण भी 75 डिग्री होगा। अन्य विकल्प गलत हैं क्योंकि वे आंतरिक विषम कोणों के सर्वांगसम होने के गुण को नहीं दर्शाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन रेषा समांतर असतील आणि एक छेदिका त्यांना छेदत असेल, आणि एका अलटर्नेट आंतरिक कोनाचे माप 75 अंश असेल, तर दुसऱ्या अलटर्नेट आंतरिक कोनाचे माप किती असेल?",
+          "choices": [
+            "75 अंश",
+            "105 अंश",
+            "180 अंश",
+            "25 अंश"
+          ],
+          "solution": "समांतर रेषांना छेदिका छेदल्यामुळे अलटर्नेट आंतरिक कोनांचे माप सदैव समान असतात. जर अलटर्नेट आंतरिक कोनांपैकी एकाचे माप 75 अंश असेल, तर दुसऱ्याचे मापही 75 अंश असेल. इतर विकल्प चुकीचे आहेत कारण ते अलटर्नेट आंतरिक कोनांच्या सर्वसमतेच्या गुणधर्माचे प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The correct answer is in the same position (option 1) and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses alternate interior angles with same-side interior angles, thinking they are supplementary instead of congruent",
+        "Confuses the measure of alternate interior angles with supplementary angles",
+        "Confuses the measure of alternate interior angles with other angle types"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Alternate interior angles formed by a transversal of parallel lines are congruent, so the other angle is also 75 degrees. The distractors reflect common misconceptions about angle relationships.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 20,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Parallel Lines"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:44:28.388Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

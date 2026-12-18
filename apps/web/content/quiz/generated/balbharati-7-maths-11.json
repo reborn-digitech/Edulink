@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T22:57:04.978Z",
+  "generatedAt": "2026-11-07T10:14:21.521Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -454,6 +454,291 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T12:13:56.869Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the relationship between the circumference of a circle and its diameter?",
+      "choices": [
+        "Circumference is equal to diameter",
+        "Circumference is half the diameter",
+        "Circumference is three times the diameter",
+        "Circumference is π times the diameter"
+      ],
+      "answerIndex": 3,
+      "solution": "The relationship between the circumference of a circle and its diameter is defined by the constant π, which means the circumference is π times the diameter. This is a fundamental mathematical fact that holds true for all circles. The other options do not match this established relationship and are therefore incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त की परिधि और इसके व्यास के बीच संबंध क्या है?",
+          "choices": [
+            "परिधि व्यास के बराबर होती है",
+            "परिधि व्यास के आधे होती है",
+            "परिधि व्यास के तीन गुना होती है",
+            "परिधि व्यास के π गुना होती है"
+          ],
+          "solution": "एक वृत्त की परिधि और इसके व्यास के बीच संबंध नियतांक π द्वारा परिभाषित किया जाता है, जिसका अर्थ है कि परिधि व्यास के π गुना होती है। यह सभी वृत्तों के लिए सत्य होने वाला एक मूलभूत गणितीय तथ्य है। अन्य विकल्प इस स्थापित संबंध के अनुरूप नहीं हैं और इसलिए गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळाच्या परिघ आणि त्याच्या व्यासाच्या दरम्यान काय संबंध आहे?",
+          "choices": [
+            "परिघ व्यासाबरोबर असतो",
+            "परिघ व्यासाच्या अर्ध्यापेक्षा असतो",
+            "परिघ व्यासाच्या तिप्पट असतो",
+            "परिघ व्यासाच्या π पट असतो"
+          ],
+          "solution": "वर्तुळाच्या परिघ आणि त्याच्या व्यासाच्या दरम्यानचा संबंध अचूक असलेल्या अचल π द्वारे निश्चित केला जातो, ज्याचा अर्थ असा आहे की परिघ व्यासाच्या π पट असतो. हे एक मूलभूत गणितीय तथ्य आहे जे सर्व वर्तुळांसाठी लागू होते. इतर विकल्प या स्थापित संबंधाशी मेळ नाहीत आणि त्यामुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the relationship between circumference and diameter",
+        "incorrectly assumes the relationship is linear without π",
+        "misunderstands the constant ratio as a simple multiple of 3 instead of π",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the circumference is π times the diameter. The author's solution and reasoning are accurate, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 55,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 56,
+          "pageStart": 86,
+          "pageEnd": 88,
+          "headingPath": [
+            "11. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 57,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "11. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:14:21.521Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the diameter of a circle is 14 cm, what is its circumference?",
+      "choices": [
+        "77 cm",
+        "44 cm",
+        "66 cm",
+        "88 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "The circumference of a circle is calculated using the formula c = πd. Using π as 22/7 and a diameter of 14 cm, the calculation is (22/7) × 14 = 44 cm. The other options result from incorrect values of π or errors in multiplication.",
+      "checkExpr": "22/7*14",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वृत्त का व्यास 14 सेमी है, तो इसकी परिधि क्या है?",
+          "choices": [
+            "77 सेमी",
+            "44 सेमी",
+            "66 सेमी",
+            "88 सेमी"
+          ],
+          "solution": "एक वृत्त की परिधि की गणना सूत्र c = πd के द्वारा की जाती है। π के रूप में 22/7 और 14 सेमी के व्यास का उपयोग करते हुए, गणना (22/7) × 14 = 44 सेमी है। अन्य विकल्प π के गलत मान या गुणा में त्रुटि के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as taught in Hindi-medium curricula.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाचा व्यास 14 सेंमी असल्यास त्याची परिमिती काय असेल?",
+          "choices": [
+            "77 सेंमी",
+            "44 सेंमी",
+            "66 सेंमी",
+            "88 सेंमी"
+          ],
+          "solution": "एका वर्तुळाची परिमिती वर्तुळाच्या व्यासाच्या गुणाकाराने π ने गुणून काढली जाते. π च्या मूल्यास 22/7 आणि व्यासाच्या मूल्यास 14 सेंमी घेतल्यास गणना (22/7) × 14 = 44 सेंमी होते. इतर उत्तरे π च्या चुकीच्या मूल्यामुळे किंवा गुणाकारात चूक झाल्यामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student uses diameter multiplied by 7 instead of π",
+        null,
+        "multiplies diameter by 3 instead of π",
+        "multiplies diameter by 2 instead of π"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 44 cm, calculated using c = πd with π = 22/7 and d = 14 cm. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 55,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 56,
+          "pageStart": 86,
+          "pageEnd": 88,
+          "headingPath": [
+            "11. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 57,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "11. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:14:21.521Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The circumference of a circular plot is 48.4 m. How much will it cost to fence the plot with 3 rounds of wire at a rate of 50 rupees per metre?",
+      "choices": [
+        "7260 rupees",
+        "2420 rupees",
+        "1210 rupees",
+        "4840 rupees"
+      ],
+      "answerIndex": 0,
+      "solution": "The circumference of the plot is 48.4 m. For 3 rounds, the total length of wire is 3 × 48.4 = 145.2 m. The cost is 145.2 × 50 = 7260 rupees. The option '2420 rupees' is incorrect because it calculates the cost for one round only. The option '1210 rupees' is incorrect because it divides the total length by 2. The option '4840 rupees' is incorrect because it multiplies the circumference by 50 but forgets to multiply by 3.",
+      "checkExpr": "3*48.4*50",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्ताकार प्लॉट की परिधि 48.4 मीटर है। 50 रुपए प्रति मीटर की दर से प्लॉट को 3 बार तार से बाड़ लगाने का खर्च कितना होगा?",
+          "choices": [
+            "7260 रुपए",
+            "2420 रुपए",
+            "1210 रुपए",
+            "4840 रुपए"
+          ],
+          "solution": "प्लॉट की परिधि 48.4 मीटर है। 3 बार के लिए तार की कुल लंबाई 3 × 48.4 = 145.2 मीटर है। खर्च 145.2 × 50 = 7260 रुपए है। '2420 रुपए' विकल्प गलत है क्योंकि यह केवल एक बार के लिए खर्च की गणना करता है। '1210 रुपए' विकल्प गलत है क्योंकि यह कुल लंबाई को 2 से विभाजित कर देता है। '4840 रुपए' विकल्प गलत है क्योंकि यह परिधि को 50 से गुणा कर देता है लेकिन 3 से गुणा करना भूल जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वृत्ताकार प्लॉटची परिमिती 48.4 मी आहे. 50 रुपये प्रति मीटर दराने प्लॉटला 3 वेळा तारेने घेरण्याचा खर्च किती होईल?",
+          "choices": [
+            "7260 रुपये",
+            "2420 रुपये",
+            "1210 रुपये",
+            "4840 रुपये"
+          ],
+          "solution": "प्लॉटची परिमिती 48.4 मी आहे. 3 वेळा तारा घालण्यासाठी आवश्यक तारेची एकूण लांबी 3 × 48.4 = 145.2 मी आहे. खर्च 145.2 × 50 = 7260 रुपये आहे. '2420 रुपये' हा विकल्प चुकीचा आहे कारण तो एका वेळेसाठी खर्च काढतो. '1210 रुपये' हा विकल्प चुकीचा आहे कारण तो एकूण लांबीला 2 ने भागतो. '4840 रुपये' हा विकल्प चुकीचा आहे कारण तो परिमितीला 50 ने गुणतो परंतु 3 ने गुणत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "calculates cost for one round only",
+        "divides the total length by 2",
+        "multiplies circumference by 50 but forgets to multiply by 3"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The circumference is 48.4 m, and for 3 rounds, the total length is 145.2 m. At 50 rupees per metre, the cost is 7260 rupees. The author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 55,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 56,
+          "pageStart": 86,
+          "pageEnd": 88,
+          "headingPath": [
+            "11. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 57,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "11. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:14:21.521Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -1,0 +1,884 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 6 — Circle",
+  "name": "Circle",
+  "slug": "balbharati-maths-11-circle",
+  "summary": "A circle is the set of all points in a plane at a fixed distance from a fixed point called the center.",
+  "position": 6,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 6 (\"११ वी गणित कला-विज्ञान भा-१ इंग्रजी\", chapter 6) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 6 - वृत्त",
+      "summary": "एक वृत्त एक समतल में एक निश्चित बिंदु से निश्चित दूरी पर सभी बिंदुओं का समूह होता है जिसे केंद्र कहा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 6 - वर्तुळ",
+      "summary": "वर्तुळ हे एक समतलातील निश्चित बिंदूपासून निश्चित अंतरावर असणाऱ्या सर्व बिंदूंचा समूह असतो ज्याला केंद्र म्हणतात."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-१ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-13T23:59:37.479Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the condition for a line y = mx + c to be a tangent to the circle x² + y² = a²?",
+      "choices": [
+        "c = a m + a",
+        "c = a m - a",
+        "c = a m + a²",
+        "c = ±a√(1 + m²)"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct condition is c = ±a√(1 + m²). This comes from the geometric requirement that the perpendicular distance from the center of the circle to the line must equal the radius. The other options do not satisfy this distance condition and therefore do not represent tangency.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "x² + y² = a² वृत्त के लिए रेखा y = mx + c के स्पर्श रेखा होने की शर्त क्या है?",
+          "choices": [
+            "c = a m + a",
+            "c = a m - a",
+            "c = a m + a²",
+            "c = ±a√(1 + m²)"
+          ],
+          "solution": "सही शर्त c = ±a√(1 + m²) है। यह वृत्त के केंद्र से रेखा तक की लंब दूरी के ज्यामितीय आवश्यकता से आती है जो त्रिज्या के बराबर होनी चाहिए। अन्य विकल्प इस दूरी की शर्त को संतुष्ट नहीं करते हैं और इसलिए स्पर्श रेखा का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "x² + y² = a² वर्तुळासाठी रेखा y = mx + c च्या स्पर्श रेखा असण्याची शर्त काय आहे?",
+          "choices": [
+            "c = a m + a",
+            "c = a m - a",
+            "c = a m + a²",
+            "c = ±a√(1 + m²)"
+          ],
+          "solution": "योग्य शर्त c = ±a√(1 + m²) आहे. ही ज्योमीतीय आवश्यकतेपासून येते की वर्तुळाच्या केंद्रापासून रेखेपर्यंत लंब अंतर त्रिज्येबरोबर असावे. इतर विकल्प या अंतराच्या शर्तीला पूर्ण करत नाहीत म्हणून ते स्पर्श रेखेचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the formula with simple addition",
+        "confuses the formula with subtraction",
+        "mistakenly includes a squared term in the condition for tangency",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct condition for a line y = mx + c to be tangent to the circle x² + y² = a² is c = ±a√(1 + m²). The solution is correct and matches the key. The distractors reflect common misconceptions such as incorrect arithmetic operations and inclusion of squared terms.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 101,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 102,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 103,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the fixed point called in a circle?",
+      "choices": [
+        "Radius",
+        "Diameter",
+        "Chord",
+        "Centre"
+      ],
+      "answerIndex": 3,
+      "solution": "A circle is defined as a set of points equidistant from a single fixed point, which is known as the centre. The radius is the distance from this centre to the edge of the circle, while the diameter is a line passing through the centre, and a chord is any line connecting two points on the circle. Therefore, the correct answer is Centre.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त में निश्चित बिंदु क्या कहलाता है?",
+          "choices": [
+            "त्रिज्या",
+            "व्यास",
+            "जीवा",
+            "केंद्र"
+          ],
+          "solution": "एक वृत्त को एक निश्चित बिंदु से समान दूरी पर स्थित बिंदुओं के समूह के रूप में परिभाषित किया जाता है, जिसे केंद्र कहा जाता है। त्रिज्या इस केंद्र से वृत्त के किनारे तक की दूरी होती है, जबकि व्यास केंद्र से गुजरने वाली एक रेखा होती है, और जीवा वृत्त पर दो बिंदुओं को जोड़ने वाली कोई भी रेखा होती है। इसलिए, सही उत्तर केंद्र है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळातील फक्त बिंदू किती ओळखला जातो?",
+          "choices": [
+            "त्रिज्या",
+            "व्यास",
+            "जीवा",
+            "केंद्र"
+          ],
+          "solution": "एका वर्तुळाची व्याख्या एका फक्त बिंदूपासून समान अंतरावर असलेल्या बिंदूंच्या संचाच्या रूपात केली जाते, ज्याला केंद्र म्हणतात. त्रिज्या ही केंद्रापासून वर्तुळाच्या किनार्यापर्यंतच्या अंतराचे माप आहे, तर व्यास ही केंद्रमार्गे जाणारी रेषा आहे, आणि जीवा ही वर्तुळाच्या दोन बिंदूंना जोडणारी कोणतीही रेषा आहे. त्यामुळे, योग्य उत्तर केंद्र आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses radius with the fixed point",
+        "Confuses diameter with the fixed point",
+        "Confuses chord with the fixed point",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution correctly identifies the fixed point as the center. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 95,
+          "pageStart": 137,
+          "pageEnd": 138,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 96,
+          "pageStart": 138,
+          "pageEnd": 139,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 97,
+          "pageStart": 139,
+          "pageEnd": 140,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the distance from the centre to any point on the circle called?",
+      "choices": [
+        "Centre",
+        "Diameter",
+        "Chord",
+        "Radius"
+      ],
+      "answerIndex": 3,
+      "solution": "The distance from the centre to any point on the circle is defined as the radius. The diameter is a line passing through the centre and extending between two points on the circle, while a chord is any line connecting two points on the circle. Therefore, the correct answer is Radius.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वृत्त के केंद्र से किसी बिंदु तक की दूरी क्या कहलाती है?",
+          "choices": [
+            "केंद्र",
+            "व्यास",
+            "जीवा",
+            "त्रिज्या"
+          ],
+          "solution": "वृत्त के केंद्र से किसी बिंदु तक की दूरी को त्रिज्या कहा जाता है। व्यास केंद्र से गुजरने वाली रेखा होती है जो वृत्त के दो बिंदुओं तक फैली रहती है, जबकि जीवा वृत्त के दो बिंदुओं को जोड़ने वाली कोई भी रेखा होती है। इसलिए, सही उत्तर त्रिज्या है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळाच्या केंद्रापासून कोणत्याही बिंदूपर्यंतचा अंतर काय म्हणतात?",
+          "choices": [
+            "केंद्र",
+            "व्यास",
+            "जीवा",
+            "त्रिज्या"
+          ],
+          "solution": "वर्तुळाच्या केंद्रापासून कोणत्याही बिंदूपर्यंतचा अंतर त्रिज्या म्हणतात. व्यास हा केंद्रामार्गे जाणारा आणि वर्तुळाच्या दोन बिंदूंमध्ये जाणारा रेषा असतो, तर जीवा ही वर्तुळाच्या दोन बिंदूंना जोडणारी कोणतीही रेषा असते. म्हणून, योग्य उत्तर त्रिज्या आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses centre with the distance",
+        "Confuses diameter with the distance",
+        "Confuses chord with the distance",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic circle terminology. The correct answer is 'Radius' and the author's reasoning is accurate. The distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 95,
+          "pageStart": 137,
+          "pageEnd": 138,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 96,
+          "pageStart": 138,
+          "pageEnd": 139,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 97,
+          "pageStart": 139,
+          "pageEnd": 140,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the centre of a circle represented by the equation x² + y² + 2gx + 2fy + c = 0?",
+      "choices": [
+        "(g, f)",
+        "(–g, –f)",
+        "(–f, –g)",
+        "(g, –f)"
+      ],
+      "answerIndex": 1,
+      "solution": "The equation of a circle in general form is x² + y² + 2gx + 2fy + c = 0, and its center is located at (–g, –f) because completing the square leads to this result. The other options have incorrect sign combinations for g and f, which would not satisfy the standard form of the circle's equation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण x² + y² + 2gx + 2fy + c = 0 द्वारा निरूपित एक वृत्त का केंद्र क्या है?",
+          "choices": [
+            "(g, f)",
+            "(–g, –f)",
+            "(–f, –g)",
+            "(g, –f)"
+          ],
+          "solution": "सामान्य रूप में एक वृत्त का समीकरण x² + y² + 2gx + 2fy + c = 0 होता है और इसका केंद्र (–g, –f) पर स्थित होता है क्योंकि वर्ग पूर्ण करने पर इस परिणाम प्राप्त होता है। अन्य विकल्पों में g और f के गलत चिह्न संयोजन होते हैं जो वृत्त के मानक समीकरण के अनुरूप नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण x² + y² + 2gx + 2fy + c = 0 च्या रूपात दर्शविलेल्या वर्तुळाचे केंद्र काय आहे?",
+          "choices": [
+            "(g, f)",
+            "(–g, –f)",
+            "(–f, –g)",
+            "(g, –f)"
+          ],
+          "solution": "सामान्य रूपात वर्तुळाचे समीकरण x² + y² + 2gx + 2fy + c = 0 असते आणि त्याचे केंद्र (–g, –f) वर असते कारण वर्ग पूर्ण करण्याच्या प्रक्रियेमुळे हे निष्कर्ष निघतो. इतर विकल्पांमध्ये g आणि f च्या चिन्हांची चुकीची जोडणी असते, जी वर्तुळाच्या मानक समीकरणाला अनुरूप नसते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 2), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the sign of g",
+        null,
+        "Confuses the roles of g and f in the center coordinates",
+        "Confuses the signs of g and f, thinking only one of them should be negated"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is (–g, –f), which matches the standard form of a circle's equation. The author's reasoning about the misconceptions is valid and aligns with common student errors.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 98,
+          "pageStart": 140,
+          "pageEnd": 141,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 99,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 100,
+          "pageStart": 142,
+          "pageEnd": 143,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the equation of the director circle of the circle x² + y² = a²?",
+      "choices": [
+        "x² + y² = a",
+        "x² + y² = 2a",
+        "x² + y² = 2a²",
+        "x² + y² = a²"
+      ],
+      "answerIndex": 2,
+      "solution": "The equation of the director circle of the circle x² + y² = a² is x² + y² = 2a². This is derived from the geometric property that the director circle consists of points from which perpendicular tangents can be drawn to the original circle. The other options do not satisfy this geometric condition, as they use incorrect coefficients or fail to account for the relationship between the radii.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "x² + y² = a² वृत्त के निर्देशक वृत्त का समीकरण क्या है?",
+          "choices": [
+            "x² + y² = a",
+            "x² + y² = 2a",
+            "x² + y² = 2a²",
+            "x² + y² = a²"
+          ],
+          "solution": "x² + y² = a² वृत्त के निर्देशक वृत्त का समीकरण x² + y² = 2a² है। इसकी भौमितिक गुणधर्म से निकाला गया है कि निर्देशक वृत्त बिंदुओं का समुच्चय है जिनसे मूल वृत्त पर लंब स्पर्श रेखाएं खींची जा सकती हैं। अन्य विकल्प इस भौमितिक शर्त को पूरा नहीं करते हैं, क्योंकि वे गलत गुणकों का उपयोग करते हैं या त्रिज्याओं के संबंध को ध्यान में नहीं रखते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms and meaning of the original question. The correct answer remains option (3) in both languages.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "x² + y² = a² वर्तुळाच्या दिशानिर्देशक वर्तुळाची समीकरण काय आहे?",
+          "choices": [
+            "x² + y² = a",
+            "x² + y² = 2a",
+            "x² + y² = 2a²",
+            "x² + y² = a²"
+          ],
+          "solution": "x² + y² = a² वर्तुळाच्या दिशानिर्देशक वर्तुळाची समीकरण x² + y² = 2a² आहे. हे भौमितिक गुणधर्मावरून विकसित केले गेले आहे ज्यामुळे दिशानिर्देशक वर्तुळ असे बिंदूंचे संच आहे जेथून मूळ वर्तुळावर लंब स्पर्श रेषा काढता येतात. इतर विकल्प या भौमितिक शर्तीला अनुरूप नाहीत, कारण ते चुकीच्या गुणकांचा वापर करतात किंवा त्रिज्यांमधील संबंधाचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "uses the original circle's equation instead of the director circle",
+        "uses a simpler multiple of a",
+        null,
+        "uses the original circle's equation instead of the director circle"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is x² + y² = 2a², which is the standard equation of the director circle of a circle centered at the origin with radius a. The author's solution is accurate, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 101,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 102,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 103,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a line is tangent to the circle x² + y² = 16, and the point of contact is (4 cos θ, 4 sin θ), what is the equation of the tangent at that point?",
+      "choices": [
+        "x cos θ + y sin θ = 4",
+        "x cos θ + y sin θ = 16",
+        "x cos θ + y sin θ = 8",
+        "x cos θ + y sin θ = 2"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation of a tangent to a circle at a given point can be derived using the fact that the tangent is perpendicular to the radius at the point of contact. For the circle x² + y² = 16, the radius is 4, and the tangent at (4 cos θ, 4 sin θ) is x cos θ + y sin θ = 4. The other options use incorrect constants, such as 16, 8, or 2, which do not match the radius of the circle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक रेखा वृत्त x² + y² = 16 के स्पर्श बिंदु पर है जो (4 cos θ, 4 sin θ) है, तो इस बिंदु पर स्पर्श रेखा का समीकरण क्या है?",
+          "choices": [
+            "x cos θ + y sin θ = 4",
+            "x cos θ + y sin θ = 16",
+            "x cos θ + y sin θ = 8",
+            "x cos θ + y sin θ = 2"
+          ],
+          "solution": "वृत्त x² + y² = 16 के दिए गए बिंदु पर स्पर्श रेखा का समीकरण इस तथ्य का उपयोग करके व्युत्पन्न किया जा सकता है कि स्पर्श रेखा स्पर्श बिंदु पर त्रिज्या के लंबवत होती है। वृत्त x² + y² = 16 के लिए त्रिज्या 4 है, और (4 cos θ, 4 sin θ) पर स्पर्श रेखा x cos θ + y sin θ = 4 है। अन्य विकल्पों में गलत नियतांक जैसे 16, 8 या 2 का उपयोग किया गया है, जो वृत्त की त्रिज्या के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक रेखा x² + y² = 16 वर्तुळाला स्पर्श करते आणि स्पर्श बिंदू (4 cos θ, 4 sin θ) आहे, तर त्या बिंदूवरील स्पर्श रेखेचे समीकरण काय आहे?",
+          "choices": [
+            "x cos θ + y sin θ = 4",
+            "x cos θ + y sin θ = 16",
+            "x cos θ + y sin θ = 8",
+            "x cos θ + y sin θ = 2"
+          ],
+          "solution": "x² + y² = 16 वर्तुळाच्या दिलेल्या बिंदूवर स्पर्श रेखेचे समीकरण शोधताना ते लक्षात घेतले जाते की स्पर्श रेखा त्या बिंदूवर त्रिज्येला लंब असते. x² + y² = 16 वर्तुळाची त्रिज्या 4 आहे आणि (4 cos θ, 4 sin θ) बिंदूवरील स्पर्श रेखा x cos θ + y sin θ = 4 आहे. इतर विकल्पांमध्ये 16, 8 किंवा 2 अशा चुकीच्या अचूक संख्या वापरल्या गेल्या आहेत जे वर्तुळाच्या त्रिज्येशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for circles and tangents.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses r² instead of r",
+        "uses 2r instead of r",
+        "uses r/2 instead of r"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the standard formula for the tangent to a circle at a given point on the circle. The formula x cos θ + y sin θ = r is correctly applied with r = 4, leading to the correct answer. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 101,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 102,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 103,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the area of a circle with centre at (1, 2) and passing through (4, 6)?",
+      "choices": [
+        "5",
+        "10",
+        "25",
+        "100"
+      ],
+      "answerIndex": 2,
+      "solution": "The area of a circle is πr². The radius is the distance between the centre (1, 2) and the point (4, 6), which is √[(4−1)² + (6−2)²] = √(9 + 16) = √25 = 5. So the area is π×5² = 25π. The correct option is 25. Option 5 is the radius, not the area. Option 10 is the diameter, not the area. Option 100 is a wrong calculation of the radius squared.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "केंद्र (1, 2) वाले वृत्त का क्षेत्रफल क्या है जो (4, 6) से गुजरता है?",
+          "choices": [
+            "5",
+            "10",
+            "25",
+            "100"
+          ],
+          "solution": "एक वृत्त का क्षेत्रफल πr² होता है। त्रिज्या केंद्र (1, 2) और बिंदु (4, 6) के बीच की दूरी है, जो √[(4−1)² + (6−2)²] = √(9 + 16) = √25 = 5 है। इसलिए क्षेत्रफल π×5² = 25π है। सही विकल्प 25 है। विकल्प 5 त्रिज्या है, क्षेत्रफल नहीं। विकल्प 10 व्यास है, क्षेत्रफल नहीं। विकल्प 100 त्रिज्या के वर्ग की गलत गणना है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाचे क्षेत्रफळ किती असेल ज्याचे केंद्र (1, 2) आहे आणि जो (4, 6) मधून जातो?",
+          "choices": [
+            "5",
+            "10",
+            "25",
+            "100"
+          ],
+          "solution": "एका वर्तुळाचे क्षेत्रफळ πr² आहे. त्रिज्या केंद्र (1, 2) आणि बिंदू (4, 6) दरम्यानचा अंतर आहे, जो √[(4−1)² + (6−2)²] = √(9 + 16) = √25 = 5 आहे. त्यामुळे क्षेत्रफळ π×5² = 25π आहे. योग्य विकल्प 25 आहे. विकल्प 5 त्रिज्या आहे, क्षेत्रफळ नाही. विकल्प 10 व्यास आहे, क्षेत्रफळ नाही. विकल्प 100 त्रिज्येच्या वर्गाचे चुकीचे गणन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses radius with area",
+        "confuses diameter with area",
+        null,
+        "incorrectly calculates radius as 10 instead of 5"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The radius is calculated as 5, so the area is 25π. Option 2 (25) is the correct answer. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 104,
+          "pageStart": 146,
+          "pageEnd": 147,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 105,
+          "pageStart": 147,
+          "pageEnd": 148,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 106,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the equation of a circle is x + y − 6x − 8y − 24 = 0, what is the centre of the circle?",
+      "choices": [
+        "(3, 4)",
+        "(−3, −4)",
+        "(−3, 4)",
+        "(3, −4)"
+      ],
+      "answerIndex": 0,
+      "solution": "The general form of a circle is x + y + 2gx + 2fy + c = 0. Comparing with the given equation, we have 2g = -6 → g = -3 and 2f = -8 → f = -4. The centre of the circle is (-g, -f) = (3, 4). The other options reverse the signs or mix them up incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वृत्त का समीकरण x + y − 6x − 8y − 24 = 0 है, तो वृत्त का केंद्र क्या है?",
+          "choices": [
+            "(3, 4)",
+            "(−3, −4)",
+            "(−3, 4)",
+            "(3, −4)"
+          ],
+          "solution": "एक वृत्त का सामान्य रूप x + y + 2gx + 2fy + c = 0 होता है। दिए गए समीकरण की तुलना करने पर, हमें 2g = -6 → g = -3 और 2f = -8 → f = -4 प्राप्त होता है। वृत्त का केंद्र (-g, -f) = (3, 4) होता है। अन्य विकल्प चिह्नों को उलट देते हैं या गलत तरीके से मिश्रित कर देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर वर्तुळाची समीकरण x + y − 6x − 8y − 24 = 0 असेल, तर वर्तुळाचे केंद्र किती आहे?",
+          "choices": [
+            "(3, 4)",
+            "(−3, −4)",
+            "(−3, 4)",
+            "(3, −4)"
+          ],
+          "solution": "वर्तुळाचे सामान्य स्वरूप x + y + 2gx + 2fy + c = 0 आहे. दिलेल्या समीकरणाशी तुलना करून, आम्हाला 2g = -6 → g = -3 आणि 2f = -8 → f = -4 मिळते. वर्तुळाचे केंद्र (-g, -f) = (3, 4) आहे. इतर विकल्प चुकीच्या प्रकारे चिन्ह उलट करतात किंवा मिसळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses the signs of g and f directly without negating them",
+        "mixes up the signs of g and f",
+        "confuses the signs of g and f with the correct form"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the center by comparing the given equation to the general form of a circle and applying the formula (-g, -f). The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 98,
+          "pageStart": 140,
+          "pageEnd": 141,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 99,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 100,
+          "pageStart": 142,
+          "pageEnd": 143,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the director circle of a circle x² + y² = r² has the equation x² + y² = 2r², what is the condition for the tangents drawn from a point to be perpendicular to each other?",
+      "choices": [
+        "m1 * m2 = -1",
+        "m1 + m2 = 0",
+        "m1 = m2",
+        "m1 * m2 = 1"
+      ],
+      "answerIndex": 0,
+      "solution": "The condition for two tangents drawn from a point to be perpendicular is that the product of their slopes equals -1. This is a fundamental property of perpendicular lines in coordinate geometry. The other options do not represent this relationship, as m1 + m2 = 0 would imply symmetry about the origin, m1 = m2 would mean the lines are parallel, and m1 * m2 = 1 would indicate a different angular relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वृत्त x² + y² = r² के नियत वृत्त का समीकरण x² + y² = 2r² है, तो एक बिंदु से खींची गई स्पर्श रेखाओं के लंबवत होने की शर्त क्या है?",
+          "choices": [
+            "m1 * m2 = -1",
+            "m1 + m2 = 0",
+            "m1 = m2",
+            "m1 * m2 = 1"
+          ],
+          "solution": "एक बिंदु से खींची गई स्पर्श रेखाओं के लंबवत होने की शर्त यह है कि उनके ढालों का गुणनफल -1 होता है। यह निर्देशांक ज्यामिति में लंबवत रेखाओं के गुणधर्म है। अन्य विकल्प इस संबंध का प्रतिनिधित्व नहीं करते हैं, क्योंकि m1 + m2 = 0 मूल बिंदु के सापेक्ष सममिति को दर्शाता है, m1 = m2 रेखाओं के समांतर होने को दर्शाता है, और m1 * m2 = 1 एक अलग कोणीय संबंध को दर्शाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर वर्तुळ x² + y² = r² चा निर्देशक वर्तुळाचे समीकरण x² + y² = 2r² असेल, तर एका बिंदूपासून काढलेल्या स्पर्शरेषांना एकमेकांना लंब असण्याची शर्त काय असेल?",
+          "choices": [
+            "m1 * m2 = -1",
+            "m1 + m2 = 0",
+            "m1 = m2",
+            "m1 * m2 = 1"
+          ],
+          "solution": "एका बिंदूपासून काढलेल्या दोन स्पर्शरेषांना एकमेकांना लंब असण्याची शर्त ही त्यांच्या ढालांचा गुणाकार -1 असणे आहे. हे निर्देशक ज्यामितीतील लंब रेषांचे मूलभूत गुणधर्म आहे. इतर विकल्प या संबंधाचे प्रतिनिधित्व करत नाहीत, कारण m1 + m2 = 0 हा शून्याच्या सममितीचा अर्थ देतो, m1 = m2 हा रेषा समांतर असल्याचा अर्थ देतो आणि m1 * m2 = 1 हा वेगळ्या कोनीय संबंधाचा अर्थ देतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes the sum of the slopes is zero",
+        "assumes the slopes are equal",
+        "assumes the product of the slopes is 1"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The condition for two lines to be perpendicular is that the product of their slopes is -1, which matches the correct option (0). The other options represent common misconceptions about slope relationships.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 101,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 102,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 103,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Circle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:59:37.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

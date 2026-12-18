@@ -1,0 +1,572 @@
+{
+  "subject": "EVS",
+  "classLevel": 4,
+  "chapter": "Chapter 11 — My Maharashtra",
+  "name": "My Maharashtra",
+  "slug": "balbharati-evs-4-my-maharashtra",
+  "summary": "This chapter introduces the geography, culture, and traditions of Maharashtra.",
+  "position": 11,
+  "source": "generated against Balbharati Environmental Studies, Class 4, chapter 11 (\"४ थी आपल्या सभोवतालचे जग भा १ इंग्रजी\", chapter 11) (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "माझा महाराष्ट्र",
+      "summary": "इस अध्याय में महाराष्ट्र के भूगोल, संस्कृति और परंपराओं की जानकारी दी गई है।"
+    },
+    "mr": {
+      "name": "माझा महाराष्ट्र",
+      "summary": "हा अध्याय महाराष्ट्राच्या भूगोल, संस्कृती आणि परंपरांबद्दल माहिती देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी आपल्या सभोवतालचे जग भा १ इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T18:50:56.653Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which river is the longest in Maharashtra?",
+      "choices": [
+        "Manjra",
+        "Krishna",
+        "Godavari",
+        "Koyna"
+      ],
+      "answerIndex": 2,
+      "solution": "The Godavari is the longest river in Maharashtra based on geographical data. Other rivers like Manjra, Krishna, and Koyna are shorter in length compared to the Godavari. The Krishna and Koyna are significant but not the longest, and Manjra is considerably shorter.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "महाराष्ट्र में सबसे लंबी नदी कौन सी है?",
+          "choices": [
+            "मनजरा",
+            "कृष्णा",
+            "गोदावरी",
+            "कोयना"
+          ],
+          "solution": "भूगोलीय आंकड़ों के आधार पर महाराष्ट्र में सबसे लंबी नदी गोदावरी है। मनजरा, कृष्णा और कोयना जैसी अन्य नदियां गोदावरी की तुलना में छोटी हैं। कृष्णा और कोयना महत्वपूर्ण हैं लेकिन सबसे लंबी नहीं हैं और मनजरा काफी छोटी है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for river names.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "महाराष्ट्रातील सर्वात लांब नदी कोणती आहे?",
+          "choices": [
+            "मनजरा",
+            "कृष्णा",
+            "गोदावरी",
+            "कोयना"
+          ],
+          "solution": "भूगोलीय डेटानुसार महाराष्ट्रातील सर्वात लांब नदी गोदावरी आहे. मनजरा, कृष्णा आणि कोयना या नद्या गोदावरीपेक्षा लहान आहेत. कृष्णा आणि कोयना महत्त्वपूर्ण आहेत परंतु सर्वात लांब नाहीत आणि मनजरा खूपच लहान आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for geographical features.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the longest river with another river in the state",
+        "Confuses the longest river in Maharashtra with the major river in the Deccan plateau",
+        null,
+        "Chooses a smaller river in the state"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Godavari), as it is the longest river in Maharashtra. The author's reasoning for the distractors aligns with common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 65,
+          "pageStart": 142,
+          "pageEnd": 143,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 66,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:50:56.653Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which festival is celebrated on 1 May in Maharashtra?",
+      "choices": [
+        "Maharashtra Day",
+        "Ganesh Chaturthi",
+        "Holi",
+        "Diwali"
+      ],
+      "answerIndex": 0,
+      "solution": "Maharashtra Day is celebrated on 1 May, making it the correct answer. Ganesh Chaturthi is a festival dedicated to the deity Ganesha and is celebrated on different dates each year. Holi is a festival of colors celebrated in spring, and Diwali is a festival of lights celebrated in autumn.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "महाराष्ट्र में 1 मई को कौन-सा त्यौहार मनाया जाता है?",
+          "choices": [
+            "महाराष्ट्र दिवस",
+            "गणेश चतुर्थी",
+            "होली",
+            "दीवाली"
+          ],
+          "solution": "महाराष्ट्र दिवस 1 मई को मनाया जाता है, जिसके कारण यह सही उत्तर है। गणेश चतुर्थी देवता गणेश के समर्पित एक त्यौहार है और इसे हर साल अलग-अलग तारीखों पर मनाया जाता है। होली वसंत काल में मनाए जाने वाला रंगों का त्यौहार है और दीवाली ग्रीष्म काल में मनाए जाने वाला प्रकाशों का त्यौहार है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate regional terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "महाराष्ट्रात १ मे रोजी कोणता सण साजरा केला जातो?",
+          "choices": [
+            "महाराष्ट्र दिवस",
+            "गणेश चतुर्थी",
+            "होळी",
+            "दिवाळी"
+          ],
+          "solution": "महाराष्ट्र दिवस १ मे रोजी साजरा केला जातो, जेणेकरून तो बरोबर उत्तर ठरतो. गणेश चतुर्थी हा देव गणेशाला अर्पित असलेला सण आहे आणि वर्षातून वेगवेगळ्या तारखांवर साजरा केला जातो. होळी हा रंगांचा सण आहे आणि वसंत ऋतूत आणि दिवाळी हा प्रकाशांचा सण आहे जो वसंत ऋतूत साजरा केला जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses Maharashtra Day with another festival",
+        "Chooses a festival that is not celebrated on 1 May",
+        "Chooses a festival that is not related to Maharashtra"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Maharashtra Day) as it is explicitly stated in the passage. The other options are incorrect because they are not celebrated on 1 May, and the reasons provided by the author align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 65,
+          "pageStart": 142,
+          "pageEnd": 143,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 66,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:50:56.653Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the capital of Maharashtra?",
+      "choices": [
+        "Mumbai",
+        "Nagpur",
+        "Pune",
+        "Aurangabad"
+      ],
+      "answerIndex": 0,
+      "solution": "Mumbai is the capital of Maharashtra, as it is the administrative and financial center of the state. Nagpur is the second capital, not the primary one, and Pune and Aurangabad are not capitals at all.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन महाराष्ट्र की राजधानी है?",
+          "choices": [
+            "मुंबई",
+            "नागपुर",
+            "पुणे",
+            "औरंगाबाद"
+          ],
+          "solution": "मुंबई महाराष्ट्र की राजधानी है, क्योंकि यह राज्य की प्रशासनिक और वित्तीय केंद्र है। नागपुर द्वितीय राजधानी है, निर्वाचित नहीं। पुणे और औरंगाबाद कोई राजधानी नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used for 'capital' and 'administrative center'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी महाराष्ट्राची राजधानी कोणती आहे?",
+          "choices": [
+            "मुंबई",
+            "नागपूर",
+            "पुणे",
+            "आर्यांगाबाद"
+          ],
+          "solution": "मुंबई महाराष्ट्राची राजधानी आहे, कारण ती राज्याची प्रशासकीय आणि आर्थिक केंद्र आहे. नागपूर ही द्वितीय राजधानी आहे, परंतु प्राथमिक नाही आणि पुणे आणि आर्यांगाबाद ही राजधानी नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate regional terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the second capital with the main capital",
+        "Incorrect city name",
+        "Incorrect city name"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Mumbai is the capital of Maharashtra, and the reasoning for the other options is valid. Nagpur was the second capital before the shift to Mumbai.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 59,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 60,
+          "pageStart": 129,
+          "pageEnd": 132,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 61,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:50:56.653Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why is there diversity in the forests of Maharashtra?",
+      "choices": [
+        "Due to different climates",
+        "Due to different types of trees",
+        "Due to different types of animals",
+        "Due to different types of soil"
+      ],
+      "answerIndex": 0,
+      "solution": "The diversity in the forests of Maharashtra is due to different climates because varying climate conditions support a wide range of plant and animal life. Different types of trees, animals, and soil may contribute to biodiversity, but they are not the primary cause of the diversity in the region's forests.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "महाराष्ट्र के वनों में विविधता क्यों है?",
+          "choices": [
+            "अलग-अलग जलवायु के कारण",
+            "अलग-अलग प्रकार के पेड़ों के कारण",
+            "अलग-अलग प्रकार के जानवरों के कारण",
+            "अलग-अलग प्रकार की मिट्टी के कारण"
+          ],
+          "solution": "महाराष्ट्र के वनों में विविधता अलग-अलग जलवायु के कारण होती है क्योंकि भिन्न-भिन्न जलवायु की स्थिति पौधों और जानवरों के विस्तृत समूह के लिए समर्थन प्रदान करती है। अलग-अलग प्रकार के पेड़, जानवर और मिट्टी जैव विविधता में योगदान कर सकते हैं, लेकिन इस क्षेत्र के वनों में विविधता के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "महाराष्ट्रातील जंगलांमध्ये विविधता का आहे?",
+          "choices": [
+            "विविध जलवायूमुळे",
+            "विविध प्रकारच्या वृक्षांमुळे",
+            "विविध प्रकारच्या प्राण्यांमुळे",
+            "विविध प्रकारच्या मातीमुळे"
+          ],
+          "solution": "महाराष्ट्रातील जंगलांमध्ये विविधता विविध जलवायूमुळे आहे कारण विविध जलवायूच्या परिस्थिती वन्यजीव आणि प्राण्यांच्या विविध जीवनाला समर्थन करतात. विविध प्रकारच्या वृक्षां, प्राण्यां आणि मातीमुळे जैवविविधता योगदान देऊ शकते, परंतु ते प्राथमिक कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students may confuse the cause and effect of biodiversity, thinking that diversity in forests is caused by the presence of different tree types rather than environmental factors.",
+        "Confuses biodiversity with animal diversity rather than environmental factors",
+        "Students often confuse soil type with climate as a factor in biodiversity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the question states the diversity is due to different climates. The other options, while related to biodiversity, are not the primary reason stated in the passage. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 65,
+          "pageStart": 142,
+          "pageEnd": 143,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 66,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:50:56.653Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a use of limestone in Maharashtra?",
+      "choices": [
+        "Production of aluminum",
+        "Manufacture of batteries",
+        "Production of pure iron",
+        "Construction industry"
+      ],
+      "answerIndex": 3,
+      "solution": "Limestone is commonly used in the construction industry for making lime, which is essential for building materials. Aluminum is produced from bauxite, not limestone. Batteries are typically made from materials like lead or lithium, not limestone. Pure iron is produced from iron ore, not limestone.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा महाराष्ट्र में चूना पत्थर के उपयोग का उदाहरण है?",
+          "choices": [
+            "एल्यूमीनियम का उत्पादन",
+            "बैटरी के निर्माण",
+            "शुद्ध लोहे का उत्पादन",
+            "निर्माण उद्योग"
+          ],
+          "solution": "चूना पत्थर का आम उपयोग निर्माण उद्योग में चूना बनाने में किया जाता है, जो निर्माण सामग्री के लिए आवश्यक है। एल्यूमीनियम बॉक्साइट से बनाया जाता है, चूना पत्थर से नहीं। बैटरी आमतौर पर लीड या लिथियम जैसे सामग्री से बनाई जाती है, चूना पत्थर से नहीं। शुद्ध लोहा लौह अयस्क से बनाया जाता है, चूना पत्थर से नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. All options are correctly translated and maintain their original status as correct or incorrect. The solution is also properly translated and maintains the same reasoning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी महाराष्ट्रात खनिज चूना चा वापर कोणत्या खालील वापरात होतो?",
+          "choices": [
+            "अल्युमिनियम उत्पादन",
+            "बॅटरी तयारी",
+            "शुद्ध लोह उत्पादन",
+            "बांधकाम उद्योग"
+          ],
+          "solution": "खनिज चूना बांधकाम उद्योगात चूना तयार करण्यासाठी वापरला जातो, जो बांधकाम सामग्रीसाठी आवश्यक आहे. अल्युमिनियम बॉक्साइटमधून तयार केला जातो, खनिज चूनापासून नव्हे. बॅटरी लोह अथवा लिथियम यांपासून तयार केल्या जातात, खनिज चूनापासून नव्हे. शुद्ध लोह लोहाच्या खनिजापासून तयार केला जातो, खनिज चूनापासून नव्हे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option 3, and all distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the use of bauxite with that of limestone",
+        "Confuses the use of bauxite with that of limestone",
+        "Confuses the use of iron ore with that of limestone",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that limestone is used in the construction industry, as stated in the passage. The other options are correctly dismissed as misconceptions about the uses of other minerals.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 62,
+          "pageStart": 133,
+          "pageEnd": 135,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 63,
+          "pageStart": 135,
+          "pageEnd": 138,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 64,
+          "pageStart": 138,
+          "pageEnd": 142,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:50:56.653Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is the highest peak in the Sahyadri mountain range?",
+      "choices": [
+        "Astambha",
+        "Kalsubai",
+        "Harishchandragad",
+        "Balaghat"
+      ],
+      "answerIndex": 1,
+      "solution": "Kalsubai is the highest peak in the Sahyadri mountain range, as it reaches the greatest elevation among the listed options. The other options, such as Astambha, Harishchandragad, and Balaghat, are lower in height compared to Kalsubai.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से सह्याद्रि पर्वत श्रृंखला का सबसे ऊंचा शिखर कौन-सा है?",
+          "choices": [
+            "अस्तंभ",
+            "कालसुबई",
+            "हरिश्चंद्रगढ़",
+            "बालागढ़"
+          ],
+          "solution": "कालसुबई सह्याद्रि पर्वत श्रृंखला का सबसे ऊंचा शिखर है, क्योंकि इसकी ऊंचाई दिए गए विकल्पों में सबसे अधिक है। अन्य विकल्प, जैसे अस्तंभ, हरिश्चंद्रगढ़ और बालागढ़, कालसुबई की ऊंचाई के मुकाबले कम हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी सह्याद्री खनिज पर्वतमालेतील सर्वोच्च शिखर कोणते आहे?",
+          "choices": [
+            "अष्टम्भा",
+            "कल्सुबाई",
+            "हरिश्चंद्रगड",
+            "बालागड"
+          ],
+          "solution": "सह्याद्री खनिज पर्वतमालेत कल्सुबाई सर्वोच्च शिखर आहे, कारण ती नोंदवलेल्या विकल्पांमध्ये सर्वात जास्त उंची पाहते. अष्टम्भा, हरिश्चंद्रगड आणि बालागड या विकल्पांपेक्षा कल्सुबाई उंचीत जास्त आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate regional terminology. The correct answer remains option 2 (कल्सुबाई) as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Astambha is the highest peak in the Satpura mountain range, not the Sahyadri mountain range",
+        null,
+        "Confuses a well-known hill fort with the highest peak in the Sahyadri range",
+        "Harishchandragad is a hill range in Maharashtra but not the highest peak in the Sahyadri mountain range"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is Kalsubai, which is the highest peak in the Sahyadri range. The author's solution is accurate and aligns with the correct answer. The distractors are all plausible misconceptions, as they represent other notable peaks or ranges in Maharashtra.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 59,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 60,
+          "pageStart": 129,
+          "pageEnd": 132,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 61,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "11. My Maharashtra"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:50:56.653Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

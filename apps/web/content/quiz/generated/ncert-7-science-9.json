@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T06:24:01.689Z",
+  "generatedAt": "2026-11-07T17:47:23.038Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -5608,6 +5608,634 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T05:42:35.700Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main purpose of breathing?",
+      "choices": [
+        "To produce energy",
+        "To remove waste products",
+        "To bring in oxygen and remove carbon dioxide",
+        "To break down food"
+      ],
+      "answerIndex": 2,
+      "solution": "Breathing brings in oxygen and removes carbon dioxide, which is essential for cellular respiration. The other options are incorrect because producing energy is a result of metabolic processes, not breathing itself, and breaking down food is a function of the digestive system, not the respiratory system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "श्वास लेने का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "ऊर्जा उत्पादित करना",
+            "अपशिष्ट उत्पाद दूर करना",
+            "ऑक्सीजन लाना और कार्बन डाइऑक्साइड दूर करना",
+            "भोजन का अपघटन करना"
+          ],
+          "solution": "श्वास लेना ऑक्सीजन लाता है और कार्बन डाइऑक्साइड को दूर करता है, जो कोशिकीय श्वसन के लिए आवश्यक है। अन्य विकल्प गलत हैं क्योंकि ऊर्जा उत्पादन श्वास लेने के स्वयं के बजाय जैव रासायनिक प्रक्रियाओं के परिणाम हैं, और भोजन का अपघटन पाचन तंत्र का कार्य है, न कि श्वसन तंत्र का।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "श्वास घेण्याचा मुख्य हेतू काय आहे?",
+          "choices": [
+            "ऊर्जा तयार करणे",
+            "अपशिष्ट उत्पादने दूर करणे",
+            "ऑक्सीजन आणणे आणि कार्बन डायऑक्साइड दूर करणे",
+            "खाद्य पाचन करणे"
+          ],
+          "solution": "श्वास घेणे ऑक्सीजन आणते आणि कार्बन डायऑक्साइड दूर करते, जे सेल्युलर श्वसनासाठी आवश्यक आहे. इतर विकल्प चुकीचे आहेत कारण ऊर्जा तयार करणे हे उपायोजन प्रक्रियांचा परिणाम आहे, श्वास घेण्याचा आपला हेतू नाही, आणि खाद्य पाचन हे पाचन प्रणालीचे कार्य आहे, न की श्वसन प्रणालीचे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses breathing with respiration",
+        "Thinks breathing is only about waste removal",
+        null,
+        "Thinks breathing is for food breakdown"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as breathing's main purpose is to exchange oxygen and carbon dioxide. The author's reasoning aligns with standard biology, and the misconceptions listed are common among students.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.1 Respiration in humans"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.1 Respiration in humans"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "humans do?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:47:23.038Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which process involves the exchange of oxygen and carbon dioxide in the lungs?",
+      "choices": [
+        "Respiration",
+        "Circulation",
+        "Digestion",
+        "Excretion"
+      ],
+      "answerIndex": 0,
+      "solution": "Respiration is the process that involves the exchange of oxygen and carbon dioxide in the lungs. Circulation refers to the transport of nutrients and oxygen by the blood. Digestion is the breakdown of food, and excretion is the removal of waste products from the body.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फेफड़ों में ऑक्सीजन और कार्बन डाइऑक्साइड के आदान-प्रदान में कौन सी प्रक्रिया शामिल होती है?",
+          "choices": [
+            "श्वसन",
+            "संचलन",
+            "पाचन",
+            "उत्सर्जन"
+          ],
+          "solution": "श्वसन वह प्रक्रिया है जिसमें फेफड़ों में ऑक्सीजन और कार्बन डाइऑक्साइड का आदान-प्रदान होता है। संचलन रक्त द्वारा पोषक तत्वों और ऑक्सीजन के परिवहन को कहते हैं। पाचन भोजन के विघटन की प्रक्रिया है और उत्सर्जन शरीर से अपशिष्ट पदार्थों के निष्कासन की प्रक्रिया है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फुफ्फुसात ऑक्सीजन आणि कार्बन डायऑक्साइडच्या विनिमयाशी संबंधित असलेला प्रक्रिया कोणती आहे?",
+          "choices": [
+            "श्वसन",
+            "परिसंचरण",
+            "पाचन",
+            "उत्सर्जन"
+          ],
+          "solution": "श्वसन ही फुफ्फुसात ऑक्सीजन आणि कार्बन डायऑक्साइडच्या विनिमयाशी संबंधित असलेली प्रक्रिया आहे. परिसंचरण हा रक्ताद्वारे पोषक द्रव्ये आणि ऑक्सीजनच्या परिवहनाचा शब्द आहे. पाचन हा खाद्य पदार्थांच्या विघटनाची प्रक्रिया आहे आणि उत्सर्जन हा शरीरातून अपशिष्ट पदार्थांच्या निर्मोक्षणाची प्रक्रिया आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses respiration with circulation",
+        "confuses digestion with respiration",
+        "confuses excretion with respiration"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Respiration' as it directly involves the exchange of oxygen and carbon dioxide in the lungs. The other options are correctly identified as misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 15,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:47:23.038Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the function of the diaphragm in breathing?",
+      "choices": [
+        "To filter the air",
+        "To produce sound",
+        "To help in inhalation and exhalation",
+        "To absorb oxygen"
+      ],
+      "answerIndex": 2,
+      "solution": "The diaphragm helps in inhalation and exhalation by contracting and relaxing, which changes the volume of the chest cavity. It does not filter air, produce sound, or absorb oxygen directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "श्वास लेने में डायफ्राम का कार्य क्या है?",
+          "choices": [
+            "हवा को छानना",
+            "ध्वनि उत्पन्न करना",
+            "श्वास लेने और छोड़ने में सहायता करना",
+            "ऑक्सीजन को अवशोषित करना"
+          ],
+          "solution": "डायफ्राम संकुचित और आराम करके छाती के आयतन में परिवर्तन के कारण श्वास लेने और छोड़ने में सहायता करता है। यह हवा को छानता नहीं है, ध्वनि उत्पन्न नहीं करता है और सीधे ऑक्सीजन को अवशोषित नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "श्वासाच्या क्रियेमध्ये डायफ्रामचे कार्य काय आहे?",
+          "choices": [
+            "वायू निर्माण करणे",
+            "ध्वनी तयार करणे",
+            "श्वासोत्सर्ग आणि श्वासात घेण्यामध्ये मदत करणे",
+            "ऑक्सीजन शोषून घेणे"
+          ],
+          "solution": "डायफ्राम आपल्या छातीच्या खोलीच्या आकारात बदल करून श्वासोत्सर्ग आणि श्वासात घेण्यामध्ये मदत करते. ते वायू निर्माण करत नाही, ध्वनी तयार करत नाही आणि ऑक्सीजन थेट शोषून घेत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological functions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses diaphragm with the function of the nose",
+        "confuses diaphragm with vocal cords",
+        null,
+        "confuses diaphragm with the alveoli"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the diaphragm's role in breathing and explains why the other options are incorrect. The misconceptions listed are accurate and reflect common student errors.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 15,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:47:23.038Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In which part of the digestive system do ruminant animals regurgitate their food for further chewing?",
+      "choices": [
+        "Stomach",
+        "Rumen",
+        "Gizzard",
+        "Intestine"
+      ],
+      "answerIndex": 1,
+      "solution": "Ruminant animals regurgitate their food for further chewing in the rumen, which is a specialized part of their digestive system. The rumen allows for the fermentation of plant material and the re-chewing of food to aid in digestion. The stomach is a general term and not specific to this process, the gizzard is found in birds, and the intestine is involved in absorption, not regurgitation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पाचन तंत्र के किस भाग में रूमिनेंट जानवर अपना भोजन फिर से काटने के लिए उल्टा करते हैं?",
+          "choices": [
+            "आमाशय",
+            "रूमेन",
+            "जीज़र",
+            "आंत"
+          ],
+          "solution": "रूमिनेंट जानवर अपना भोजन फिर से काटने के लिए रूमेन में उल्टा करते हैं, जो उनके पाचन तंत्र का एक विशेष भाग है। रूमेन पौधों के सामग्री के अपघटन और भोजन के पुनः काटने में मदद करता है। आमाशय एक सामान्य शब्द है और इस प्रक्रिया के लिए विशिष्ट नहीं है, जीज़र पक्षियों में पाया जाता है, और आंत अवशोषण में शामिल होती है, न कि उल्टा करने में।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological structures.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाचक प्रणालीच्या कोणत्या भागात रूमिनंट प्राणी आपले खाद्य पुन्हा चावण्यासाठी पुन्हा उलटतात?",
+          "choices": [
+            "जठर",
+            "रूमेन",
+            "जिझर",
+            "आंत"
+          ],
+          "solution": "रूमिनंट प्राणी आपले खाद्य पुन्हा चावण्यासाठी रूमेनमध्ये उलटतात, जे त्यांच्या पाचक प्रणालीच्या विशेष भागाचे नाव आहे. रूमेनमध्ये वनस्पती पदार्थांचे अपघटन होते आणि खाद्याचे पुन्हा चावणे पाचनास मदत करते. जठर हा सामान्य शब्द आहे आणि या प्रक्रियेसाठी विशिष्ट नाही, जिझर हा पक्ष्यांमध्ये आढळतो आणि आंत अवशोषणास जबाबदार असते, उलटीसाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium textbook.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the stomach with the rumen",
+        null,
+        "Confuses the gizzard with the rumen",
+        "Confuses the intestine with the rumen"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Rumen). The solution correctly identifies the rumen as the part of the digestive system where ruminants regurgitate food for further chewing. The reasoning for the distractors is valid, as they reflect common misconceptions about the digestive systems of ruminants and other animals.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.1 Nutrition in Animals",
+            "9.1.2 Do all animals digest food the same way as",
+            "humans do?"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.1 Respiration in humans"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.1 Respiration in humans"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:47:23.038Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a person inhales air with 21% oxygen and exhales air with 16% oxygen, what does this suggest about their respiration?",
+      "choices": [
+        "They are not using any oxygen",
+        "They are using a significant amount of oxygen",
+        "They are using only a small amount of oxygen",
+        "They are not breathing properly"
+      ],
+      "answerIndex": 1,
+      "solution": "The decrease in oxygen concentration from 21% to 16% indicates that a significant portion of the inhaled oxygen is being utilized by the body during respiration. The other options are incorrect because they either suggest no oxygen is used or that breathing is improper, which is not supported by the observed change in oxygen levels.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति 21% ऑक्सीजन वाले हवा को अंदर लेता है और 16% ऑक्सीजन वाले हवा को बाहर निकालता है, तो यह उनकी श्वसन के बारे में क्या सुझाव देता है?",
+          "choices": [
+            "वे कोई ऑक्सीजन नहीं उपयोग कर रहे हैं",
+            "वे महत्वपूर्ण मात्रा में ऑक्सीजन उपयोग कर रहे हैं",
+            "वे केवल छोटी मात्रा में ऑक्सीजन उपयोग कर रहे हैं",
+            "वे अच्छी तरह से सांस नहीं ले रहे हैं"
+          ],
+          "solution": "ऑक्सीजन के सांद्रण में 21% से 16% तक कमी दर्शाती है कि श्वसन के दौरान शरीर द्वारा अंदर ली गई ऑक्सीजन का एक महत्वपूर्ण हिस्सा उपयोग कर लिया जाता है। अन्य विकल्प गलत हैं क्योंकि वे यह सुझाव देते हैं कि कोई ऑक्सीजन उपयोग नहीं की जा रही है या यह कि सांस लेना असामान्य है, जो ऑक्सीजन स्तर में निरीक्षित परिवर्तन द्वारा समर्थित नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for respiration.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा माणूस 21% ऑक्सीजन असलेल्या हवेचा श्वास घेतो आणि 16% ऑक्सीजन असलेल्या हवेचा श्वास बाहेर काढतो, तर हे त्याच्या श्वसनाबद्दल काय सूचित करते?",
+          "choices": [
+            "ते कोणताही ऑक्सीजन वापरत नाहीत",
+            "ते ऑक्सीजनचा मोठ्या प्रमाणात वापर करतात",
+            "ते ऑक्सीजनचा फक्त लहान प्रमाणात वापर करतात",
+            "ते चांगला श्वास घेत नाहीत"
+          ],
+          "solution": "21% ऑक्सीजन असलेल्या हवेपासून 16% ऑक्सीजन असलेल्या हवेपर्यंत ऑक्सीजनच्या सांद्रतेत घट होत असल्याने श्वसनादरम्यान शरीराद्वारे मोठ्या प्रमाणात ऑक्सीजन वापरल्याचे दिसून येते. इतर विकल्प अयोग्य आहेत कारण ते कोणताही ऑक्सीजन वापरला जात नाही किंवा श्वास घेण्याची अनियमितता असल्याचे सूचित करतात, जे ऑक्सीजनच्या पातळीत झालेल्या बदलामुळे समर्थित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks no oxygen is used",
+        null,
+        "Thinks very little oxygen is used",
+        "Thinks breathing is faulty"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as a 5% decrease in oxygen concentration indicates significant usage. The other options represent common misconceptions about respiration.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.1 Respiration in humans"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.1 Respiration in humans"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "humans do?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:47:23.038Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is a correct statement about respiration and breathing?",
+      "choices": [
+        "Respiration and breathing are the same process",
+        "Breathing is a chemical process",
+        "Respiration is a physical process",
+        "Breathing is a physical process and respiration is a chemical process"
+      ],
+      "answerIndex": 3,
+      "solution": "Breathing is a physical process that involves the movement of air in and out of the lungs, while respiration is a chemical process that uses oxygen to break down glucose. The other options misrepresent the nature of these processes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा श्वास लेना और श्वसन के बारे में सही कथन है?",
+          "choices": [
+            "श्वास लेना और श्वसन एक ही प्रक्रिया है",
+            "श्वास लेना एक रासायनिक प्रक्रिया है",
+            "श्वसन एक भौतिक प्रक्रिया है",
+            "श्वास लेना एक भौतिक प्रक्रिया है और श्वसन एक रासायनिक प्रक्रिया है"
+          ],
+          "solution": "श्वास लेना एक भौतिक प्रक्रिया है जो फेफड़ों में हवा के आने-जाने के साथ होती है, जबकि श्वसन एक रासायनिक प्रक्रिया है जो ऑक्सीजन का उपयोग ग्लूकोज के विघटन में करती है। अन्य विकल्प इन प्रक्रियाओं की प्रकृति को गलत तरीके से प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता श्वासोच्छ्वास आणि पचन बद्दल योग्य विधान आहे?",
+          "choices": [
+            "श्वासोच्छ्वास आणि पचन हे एकाच प्रक्रिया आहेत",
+            "श्वासोच्छ्वास ही रासायनिक प्रक्रिया आहे",
+            "पचन ही भौतिक प्रक्रिया आहे",
+            "श्वासोच्छ्वास ही भौतिक प्रक्रिया आहे आणि पचन ही रासायनिक प्रक्रिया आहे"
+          ],
+          "solution": "श्वासोच्छ्वास ही भौतिक प्रक्रिया आहे जी फुफ्फुसातून हवा जाण्याच्या आणि येण्याच्या गतीशी संबंधित आहे, तर पचन ही रासायनिक प्रक्रिया आहे जी ऑक्सीजनच्या वापराने ग्लूकोजचे विघटन करते. इतर विधानांमध्ये या प्रक्रियांच्या प्रकृतीचे चुकीचे प्रतिनिधित्व केले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses breathing with respiration",
+        "misclassifies breathing as a chemical process",
+        "misclassifies respiration as a physical process",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as breathing is a physical process involving air movement, while respiration is a chemical process involving glucose breakdown. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu109.pdf",
+          "ordinal": 15,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Life Processes in Animals",
+            "9.2 Respiration in Animals",
+            "9.2.2 Do other animals breathe the same way as",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:47:23.038Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

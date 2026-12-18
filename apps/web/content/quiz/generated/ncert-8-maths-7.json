@@ -2557,6 +2557,630 @@
       "generatedAt": "2026-10-19T07:28:02.672Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "If 12 counters are divided in the ratio 3:1, how many counters does the person with the larger share get?",
+      "choices": [
+        "9",
+        "6",
+        "4",
+        "3"
+      ],
+      "answerIndex": 0,
+      "solution": "The total parts are 3 + 1 = 4. Each part is 12 ÷ 4 = 3. The person with the larger share gets 3 parts, which is 3 × 3 = 9. The other options incorrectly calculate the shares based on different ratios or total parts.",
+      "checkExpr": "3*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 12 गणना द्वारा 3:1 के अनुपात में विभाजित किए जाएं, तो बड़ा हिस्सा वाले व्यक्ति को कितने गणना मिलेंगे?",
+          "choices": [
+            "9",
+            "6",
+            "4",
+            "3"
+          ],
+          "solution": "कुल भाग 3 + 1 = 4 हैं। प्रत्येक भाग 12 ÷ 4 = 3 है। बड़ा हिस्सा वाले व्यक्ति को 3 भाग मिलते हैं, जो 3 × 3 = 9 है। अन्य विकल्प गलत अनुपात या कुल भागों की गणना करके गलत रूप से हिस्से की गणना करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "12 गणनाकर गुणोत्तर 3:1 मध्ये विभागले गेले असतील तर ज्याला मोठा भाग मिळेल त्याला किती गणनाकर मिळतील?",
+          "choices": [
+            "9",
+            "6",
+            "4",
+            "3"
+          ],
+          "solution": "एकूण भाग 3 + 1 = 4 आहेत. प्रत्येक भाग 12 ÷ 4 = 3 आहे. मोठा भाग घेणार्याला 3 भाग मिळतात, जो 3 × 3 = 9 आहे. इतर विकल्प वेगवेगळ्या गुणोत्तर किंवा एकूण भागांवर आधारित असलेल्या भागांच्या गणनेमध्ये चूक करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the ratio 3:1 means dividing the total into two equal parts, so takes half of 12",
+        "divides the total by 2 instead of 4",
+        "only takes the value of one part"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the total parts as 4, divides 12 by 4 to get 3 per part, and multiplies by 3 for the larger share. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.5 Sharing, but Not Equally!"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.5 Sharing, but Not Equally!"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.5 Sharing, but Not Equally!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T21:07:42.113Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the simplest form of the ratio 9 : 6?",
+      "choices": [
+        "3 : 2",
+        "6 : 9",
+        "9 : 6",
+        "2 : 3"
+      ],
+      "answerIndex": 0,
+      "solution": "The simplest form of the ratio 9 : 6 is obtained by dividing both numbers by their highest common factor, which is 3. This gives 3 : 2. The other options either reverse the ratio or do not simplify it correctly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनुपात 9 : 6 का सरलतम रूप क्या है?",
+          "choices": [
+            "3 : 2",
+            "6 : 9",
+            "9 : 6",
+            "2 : 3"
+          ],
+          "solution": "अनुपात 9 : 6 का सरलतम रूप उन दोनों संख्याओं को उनके महत्तम समापवर्तक अर्थात 3 से विभाजित करके प्राप्त किया जाता है। इससे 3 : 2 प्राप्त होता है। अन्य विकल्प या अनुपात को उल्टा करते हैं या सही तरीके से सरल नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अनुपात 9 : 6 चे सरलीकृत रूप काय आहे?",
+          "choices": [
+            "3 : 2",
+            "6 : 9",
+            "9 : 6",
+            "2 : 3"
+          ],
+          "solution": "अनुपात 9 : 6 चे सरलीकृत रूप 3 ने दोन्ही संख्या भागल्याने मिळते, जे उच्चतम सामाईक अपवर्तक आहे. यामुळे 3 : 2 मिळते. इतर विकल्प अनुपात उलट करतात किंवा त्यांचे योग्यरित्या सरलीकरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the order of the ratio",
+        "Confuses simplest form with the original ratio",
+        "does not simplify the ratio"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and the key is accurate. The simplest form of 9:6 is 3:2, and the reasons for the other options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.6 Unit Conversions",
+            "PROPORTIONAL REASONING-1"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.6 Unit Conversions",
+            "PROPORTIONAL REASONING-1"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 18,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.6 Unit Conversions",
+            "PROPORTIONAL REASONING-1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T21:07:42.113Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the simplest form of the ratio 60 : 40?",
+      "choices": [
+        "3 : 2",
+        "2 : 3",
+        "1 : 2",
+        "2 : 1"
+      ],
+      "answerIndex": 0,
+      "solution": "The simplest form of the ratio 60 : 40 is found by dividing both numbers by their greatest common factor, which is 20, resulting in 3 : 2. The option 2 : 3 is the reverse of the correct ratio. The options 1 : 2 and 2 : 1 do not result from dividing both numbers by the same factor.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनुपात 60 : 40 का सरलतम रूप क्या है?",
+          "choices": [
+            "3 : 2",
+            "2 : 3",
+            "1 : 2",
+            "2 : 1"
+          ],
+          "solution": "अनुपात 60 : 40 का सरलतम रूप 20 द्वारा दोनों संख्याओं को विभाजित करके प्राप्त किया जाता है, जो महत्तम सामान्य गुणनखंड है, जिससे 3 : 2 प्राप्त होता है। विकल्प 2 : 3 सही अनुपात के विपरीत है। विकल्प 1 : 2 और 2 : 1 दोनों संख्याओं को एक ही गुणनखंड से विभाजित करने पर प्राप्त नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "60 : 40 चे सरळीकृत रूप काय आहे?",
+          "choices": [
+            "3 : 2",
+            "2 : 3",
+            "1 : 2",
+            "2 : 1"
+          ],
+          "solution": "60 : 40 चे सरळीकृत रूप 20 ने भागल्याने मिळते, जे 3 : 2 आहे. 2 : 3 हा बरोबर अनुपाताचा उलटा आहे. 1 : 2 आणि 2 : 1 हे अनुपात एकसारख्या घटकांनी भागल्याने मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Marathi medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the inverse of the correct simplified ratio",
+        "Fails to divide by the correct HCF, leading to an incorrect simplification",
+        "Confuses the simplified form with another ratio"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Dividing both terms of the ratio 60:40 by their HCF (20) gives 3:2, which is the simplest form. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.1 Observing Similarity in Change"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.2 Ratios"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.3 Ratios in their Simplest Form"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.4 Problem Solving with Proportional Reasoning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T21:07:42.113Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the ratio of acid to water in a solution made by mixing acid and water in the ratio 1 : 5?",
+      "choices": [
+        "1 : 5",
+        "5 : 1",
+        "1 : 6",
+        "5 : 6"
+      ],
+      "answerIndex": 0,
+      "solution": "The ratio of acid to water is 1 : 5. The total parts of the solution are 1 + 5 = 6, but the question specifically asks for the ratio of acid to water, not the total. The other options either reverse the ratio or include the total parts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विलयन में अम्ल और पानी के अनुपात 1 : 5 में मिलाया जाता है, तो अम्ल का पानी से अनुपात क्या होगा?",
+          "choices": [
+            "1 : 5",
+            "5 : 1",
+            "1 : 6",
+            "5 : 6"
+          ],
+          "solution": "अम्ल का पानी से अनुपात 1 : 5 है। विलयन के कुल भाग 1 + 5 = 6 हैं, लेकिन प्रश्न विशेष रूप से अम्ल का पानी से अनुपात पूछता है, न कि कुल अनुपात। अन्य विकल्प अनुपात को उल्टा कर देते हैं या कुल भागों को शामिल कर लेते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्रावणात अम्ल आणि पाणी 1 : 5 च्या गुणोत्तरात मिसळले असताना अम्लाचे पाण्याशी गुणोत्तर किती असेल?",
+          "choices": [
+            "1 : 5",
+            "5 : 1",
+            "1 : 6",
+            "5 : 6"
+          ],
+          "solution": "अम्लाचे पाण्याशी गुणोत्तर 1 : 5 आहे. द्रावणाच्या एकूण भागांचे गुणोत्तर 1 + 5 = 6 असते, परंतु प्रश्न विशेषतः अम्लाचे पाण्याशी गुणोत्तर विचारत आहे, नाहीतर एकूण गुणोत्तर. इतर विकल्प गुणोत्तर उलट करतात किंवा एकूण भागांचा समावेश करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "reverses the ratio",
+        "includes the total parts",
+        "includes the total parts"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies the ratio of acid to water as 1:5. The other options are correctly identified as errors.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.6 Unit Conversions",
+            "PROPORTIONAL REASONING-1"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 17,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.6 Unit Conversions",
+            "PROPORTIONAL REASONING-1"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 18,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.6 Unit Conversions",
+            "PROPORTIONAL REASONING-1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T21:07:42.113Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a line is drawn parallel to one side of a triangle, intersecting the other two sides, what can be said about the division of these sides?",
+      "choices": [
+        "They are divided in the same ratio",
+        "They are divided in the same difference",
+        "They are not divided proportionally",
+        "They are divided in the same factor"
+      ],
+      "answerIndex": 0,
+      "solution": "When a line is drawn parallel to one side of a triangle, it divides the other two sides proportionally, meaning they are divided in the same ratio. This is a fundamental geometric principle known as the basic proportionality theorem. The other options are incorrect because they do not align with the proportional relationship established by the parallel line.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक त्रिभुज के एक भुजा के समांतर एक रेखा खींची जाती है, जो अन्य दो भुजाओं को काटती है, तो इन भुजाओं के विभाजन के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "वे एक ही अनुपात में विभाजित होते हैं",
+            "वे एक ही अंतर में विभाजित होते हैं",
+            "वे समान रूप से विभाजित नहीं होते",
+            "वे एक ही गुणक में विभाजित होते हैं"
+          ],
+          "solution": "जब एक त्रिभुज के एक भुजा के समांतर एक रेखा खींची जाती है, तो यह अन्य दो भुजाओं को समान अनुपात में विभाजित करती है, जिसका अर्थ है कि वे एक ही अनुपात में विभाजित होते हैं। यह एक मूलभूत ज्यामितीय सिद्धांत है जिसे आधारभूत अनुपात प्रमेय कहा जाता है। अन्य विकल्प गलत हैं क्योंकि वे समांतर रेखा द्वारा स्थापित समानुपातिक संबंध के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the correct answer and distractors. Technical terms like 'अनुपात' (ratio) and 'आधारभूत अनुपात प्रमेय' (basic proportionality theorem) are appropriately used in a Hindi-medium math context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका त्रिकोणाच्या एका बाजूला समांतर रेषा काढली जाते आणि इतर दोन बाजूंना छेदते, तर या बाजूंच्या विभाजनाबद्दल काय म्हणता येईल?",
+          "choices": [
+            "त्या बाजू एकाच गुणोत्तरात विभाजल्या जातात",
+            "त्या बाजू एकाच फरकात विभाजल्या जातात",
+            "त्या बाजू प्रमाणात विभाजल्या जात नाहीत",
+            "त्या बाजू एकाच घटकात विभाजल्या जातात"
+          ],
+          "solution": "जर एका त्रिकोणाच्या एका बाजूला समांतर रेषा काढली जाते, तर इतर दोन बाजू एकाच गुणोत्तरात विभाजल्या जातात, अर्थात त्या बाजू एकाच गुणोत्तरात विभाजल्या जातात. हे एक मूलभूत भूमितीय नियम आहे ज्याला बेसिक प्रोपोर्शनलिटी थ्योरम म्हणतात. इतर विकल्प चुकीचे आहेत कारण ते समांतर रेषेने स्थापित केलेल्या प्रमाणात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a different concept, such as the same difference, instead of the same ratio",
+        "Fails to understand the concept of proportionality and instead focuses on the difference between the sides",
+        "Confuses the idea of proportional division with a different concept"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the correct answer is clearly supported by the basic proportionality theorem. The distractors reflect common misconceptions about proportionality, such as confusing ratio with difference or factor.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.1 Observing Similarity in Change"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.2 Ratios"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.3 Ratios in their Simplest Form"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.4 Problem Solving with Proportional Reasoning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T21:07:42.113Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the ratio of width to height of image A is 60 : 40, and the ratio of width to height of image C is 30 : 20, what can be said about the relationship between these two ratios?",
+      "choices": [
+        "They are not proportional",
+        "They are in the same proportion",
+        "They are in different proportions",
+        "They are in a different ratio"
+      ],
+      "answerIndex": 1,
+      "solution": "The ratios 60:40 and 30:20 both simplify to 3:2, meaning they represent the same proportion. This shows that the relationship between width and height is consistent in both images. The other options are incorrect because they suggest the ratios are different, which is not the case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि चित्र A की चौड़ाई और ऊंचाई का अनुपात 60 : 40 है, और चित्र C की चौड़ाई और ऊंचाई का अनुपात 30 : 20 है, तो इन दोनों अनुपातों के बीच क्या संबंध कहा जा सकता है?",
+          "choices": [
+            "वे अनुपातिक नहीं हैं",
+            "वे एक ही अनुपात में हैं",
+            "वे अलग-अलग अनुपात में हैं",
+            "वे अलग अनुपात में हैं"
+          ],
+          "solution": "अनुपात 60:40 और 30:20 दोनों 3:2 में सरल हो जाते हैं, जिसका अर्थ है कि वे एक ही अनुपात का प्रतिनिधित्व करते हैं। इससे यह दर्शाता है कि दोनों चित्रों में चौड़ाई और ऊंचाई के बीच संबंध समान है। अन्य विकल्प गलत हैं क्योंकि वे अनुपात अलग होने का सुझाव देते हैं, जो सही नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and terminology of the original English question. All options and the solution are correctly translated, with no ambiguity or distortion.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चित्र A च्या रुंदी आणि उंचीचे गुणोत्तर 60 : 40 असेल आणि चित्र C च्या रुंदी आणि उंचीचे गुणोत्तर 30 : 20 असेल, तर या दोन गुणोत्तरांमधील संबंध काय म्हणता येईल?",
+          "choices": [
+            "ते अनुप्रस्थ नाहीत",
+            "ते एकसारखे अनुपातात आहेत",
+            "ते वेगळ्या अनुपातात आहेत",
+            "ते वेगळ्या गुणोत्तरात आहेत"
+          ],
+          "solution": "60:40 आणि 30:20 या गुणोत्तरांना 3:2 असे सोपे केले जाऊ शकते, जे दर्शवते की ते एकसारखे अनुपात दर्शवतात. हे दर्शवते की रुंदी आणि उंचीमधील संबंध दोन्ही चित्रांमध्ये सारखा आहे. इतर विकल्प अचूक नाहीत कारण ते गुणोत्तरांच्या वेगळेपणाचा दावा करतात, जे खरे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to recognize that the ratios simplify to the same form",
+        null,
+        "Chooses the correct option but misunderstands the reasoning behind it",
+        "Confuses the idea of proportionality with a different relationship between the ratios"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The ratios 60:40 and 30:20 both simplify to 3:2, so they are proportional. The correct answer is 1, and the reasoning in the author's solution is sound.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.1 Observing Similarity in Change"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.2 Ratios"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.3 Ratios in their Simplest Form"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp107.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Proportional Reasoning-1",
+            "7.4 Problem Solving with Proportional Reasoning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T21:07:42.113Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

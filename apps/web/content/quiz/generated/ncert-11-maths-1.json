@@ -1879,6 +1879,947 @@
       "generatedAt": "2026-10-23T02:31:41.592Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the identity element for the union operation on sets?",
+      "choices": [
+        "Empty set",
+        "Universal set",
+        "A set containing one element",
+        "A set containing all elements"
+      ],
+      "answerIndex": 0,
+      "solution": "The identity element for the union operation on sets is the empty set because when the empty set is united with any set, the result is the original set. The universal set, a set with one element, and a set with all elements do not satisfy this property, as they change the original set when united with it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन सा सेटों पर संयोजन संक्रिया के लिए तादात्म्य अवयव है?",
+          "choices": [
+            "रिक्त सेट",
+            "सार्विक सेट",
+            "एक अवयव वाला सेट",
+            "सभी अवयवों वाला सेट"
+          ],
+          "solution": "सेटों पर संयोजन संक्रिया के लिए तादात्म्य अवयव रिक्त सेट है क्योंकि जब रिक्त सेट को किसी भी सेट के साथ संयोजित किया जाता है तो परिणाम मूल सेट होता है। सार्विक सेट, एक अवयव वाला सेट और सभी अवयवों वाला सेट इस गुण को संतुष्ट नहीं करते हैं, क्योंकि जब इन्हें मूल सेट के साथ संयोजित किया जाता है तो ये मूल सेट को बदल देते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Hindi terminology used for set theory concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी संचांवरील योग कार्यासाठी अभिजात घटक कोणता आहे?",
+          "choices": [
+            "खालील संच",
+            "सार्वत्रिक संच",
+            "एक घटक असलेला संच",
+            "सर्व घटक असलेला संच"
+          ],
+          "solution": "संचांवरील योग कार्यासाठी अभिजात घटक खालील संच आहे कारण जेव्हा खालील संच कोणत्याही संचासह योग केला जातो तेव्हा निर्णय मूळ संच असतो. सार्वत्रिक संच, एक घटक असलेला संच आणि सर्व घटक असलेला संच हे मूळ संच बदलतात जेव्हा ते त्यासह योग केले जातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for set theory.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses identity element with universal set",
+        "Students may confuse the identity element with a set that has a single element, thinking it acts as a neutral element in operations.",
+        "Confuses the universal set with the identity element for union"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The empty set is indeed the identity element for the union operation, as A ∪ ∅ = A for any set A. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 14,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of an infinite set?",
+      "choices": [
+        "{1, 2, 3, 4, 5}",
+        "{1, 3, 5, 7, ...}",
+        "{x : x ∈ N and x = 4}",
+        "{x : x ∈ N and (x – 1)(x – 2) = 0}"
+      ],
+      "answerIndex": 1,
+      "solution": "The set {1, 3, 5, 7, ...} represents the set of odd natural numbers, which is infinite because it continues indefinitely. The other options are finite sets as they have a limited number of elements. The option {x : x ∈ N and x = 4} contains only the number 4, and {x : x ∈ N and (x – 1)(x – 2) = 0} contains only 1 and 2. The option {1, 2, 3, 4, 5} is clearly finite.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक अनंत सेट का उदाहरण है?",
+          "choices": [
+            "{1, 2, 3, 4, 5}",
+            "{1, 3, 5, 7, ...}",
+            "{x : x ∈ N और x = 4}",
+            "{x : x ∈ N और (x – 1)(x – 2) = 0}"
+          ],
+          "solution": "सेट {1, 3, 5, 7, ...} विषम प्राकृत संख्याओं के सेट का प्रतिनिधित्व करता है, जो अनंत है क्योंकि यह अनंत रूप से जारी रहता है। अन्य विकल्प परिमित सेट हैं क्योंकि उनमें सीमित संख्या में अवयव होते हैं। विकल्प {x : x ∈ N और x = 4} केवल संख्या 4 को समाविष्ट करता है, और {x : x ∈ N और (x – 1)(x – 2) = 0} केवल 1 और 2 को समाविष्ट करता है। विकल्प {1, 2, 3, 4, 5} स्पष्ट रूप से परिमित है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are standard in Hindi math textbooks, and the correct answer remains option 2 in both languages.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अनंत सेटचे उदाहरण आहे?",
+          "choices": [
+            "{1, 2, 3, 4, 5}",
+            "{1, 3, 5, 7, ...}",
+            "{x : x ∈ N आणि x = 4}",
+            "{x : x ∈ N आणि (x – 1)(x – 2) = 0}"
+          ],
+          "solution": "सेट {1, 3, 5, 7, ...} हा विषम प्राकृतिक संख्यांचा सेट दर्शवतो, जो अनंत आहे कारण तो अनंतकाळ चालू राहतो. इतर विकल्प अंतस्थ सेट आहेत कारण त्यांचे घटक सीमित आहेत. विकल्प {x : x ∈ N आणि x = 4} मध्ये केवळ संख्या 4 आहे, आणि {x : x ∈ N आणि (x – 1)(x – 2) = 0} मध्ये केवळ 1 आणि 2 आहेत. विकल्प {1, 2, 3, 4, 5} स्पष्टपणे अंतस्थ आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the concept of infinite sets with a set that has a clear end",
+        null,
+        "Believes a set with a single element is infinite because it uses the symbol 'x' and the equals sign.",
+        "Believes the equation (x – 1)(x – 2) = 0 has infinitely many solutions"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as it represents the infinite set of odd natural numbers. The other options are finite, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about finite sets?",
+      "choices": [
+        "A finite set has an infinite number of elements",
+        "A finite set has a definite number of elements",
+        "A finite set is always empty",
+        "A finite set is never a subset of another set"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'A finite set has a definite number of elements.' This is true because a finite set is defined as a set that contains a countable number of elements. The other options are incorrect because a finite set cannot have an infinite number of elements, it is not necessarily empty, and it can be a subset of another set.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक परिमित समुच्चय के बारे में सही कथन है?",
+          "choices": [
+            "एक परिमित समुच्चय में अनंत तत्व होते हैं",
+            "एक परिमित समुच्चय में निश्चित संख्या में तत्व होते हैं",
+            "एक परिमित समुच्चय हमेशा खाली होता है",
+            "एक परिमित समुच्चय कभी-भी एक अन्य समुच्चय का उपसमुच्चय नहीं होता"
+          ],
+          "solution": "सही उत्तर 'एक परिमित समुच्चय में निश्चित संख्या में तत्व होते हैं' है। यह सत्य है क्योंकि एक परिमित समुच्चय की परिभाषा एक गणनीय संख्या में तत्वों वाला समुच्चय होता है। अन्य विकल्प गलत हैं क्योंकि एक परिमित समुच्चय में अनंत संख्या में तत्व नहीं हो सकते, यह आवश्यक रूप से खाली नहीं होता है और यह एक अन्य समुच्चय का उपसमुच्चय हो सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अटल विशिष्ट विधान अंतिम सेटबद्दल आहे?",
+          "choices": [
+            "एक अंतिम सेटला अनंत घटक असतात",
+            "एक अंतिम सेटला निश्चित घटक असतात",
+            "एक अंतिम सेट नेहमी खाली असतो",
+            "एक अंतिम सेट कधीही दुसऱ्या सेटचा उपसमूह नसतो"
+          ],
+          "solution": "योग्य उत्तर 'एक अंतिम सेटला निश्चित घटक असतात.' हे खरे आहे कारण एक अंतिम सेट म्हणजे गणनीय घटक असलेला सेट आहे. इतर विकल्प चुकीचे आहेत कारण एक अंतिम सेटला अनंत घटक असू शकत नाहीत, ते नेहमी खाली असत नाहीत आणि ते दुसऱ्या सेटचा उपसमूह असू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the definition of a finite set",
+        null,
+        "incorrectly states that a finite set is always empty",
+        "incorrectly states that a finite set cannot be a subset"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a finite set is defined as having a definite (and finite) number of elements. The other options are clearly incorrect: option 0 contradicts the definition, option 2 is false because not all finite sets are empty, and option 3 is false because a finite set can be a subset of another set.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 18,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 19,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following sets is equal to {2, 3}",
+      "choices": [
+        "{x : x is a solution of x^2 - 5x + 6 = 0}",
+        "{x : x ∈ N and x < 4}",
+        "{x : x is a prime factor of 30}",
+        "{x : x ∈ N and x is a factor of 4}"
+      ],
+      "answerIndex": 0,
+      "solution": "The set {x : x is a solution of x^2 - 5x + 6 = 0} solves to {2, 3}, making it equal to the given set. The other options do not match. {x : x ∈ N and x < 5} includes 1, 2, 3, and 4. {x : x is a prime factor of 30} includes 2, 3, and 5. {x : x ∈ N and x is even} includes all even natural numbers, which is infinite.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा समुच्चय {2, 3} के बराबर है?",
+          "choices": [
+            "{x : x समीकरण x^2 - 5x + 6 = 0 का हल है}",
+            "{x : x ∈ N और x < 4}",
+            "{x : x, 30 का अभाज्य गुणनखंड है}",
+            "{x : x ∈ N और x, 4 का गुणनखंड है}"
+          ],
+          "solution": "समुच्चय {x : x समीकरण x^2 - 5x + 6 = 0 का हल है} के हल {2, 3} होते हैं, जो दिए गए समुच्चय के बराबर होते हैं। अन्य विकल्प संगत नहीं होते हैं। {x : x ∈ N और x < 5} में 1, 2, 3, और 4 शामिल होते हैं। {x : x, 30 का अभाज्य गुणनखंड है} में 2, 3, और 5 शामिल होते हैं। {x : x ∈ N और x सम है} में सभी सम प्राकृत संख्याएं शामिल होती हैं, जो अनंत होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता समुच्चय {2, 3} च्या समान आहे?",
+          "choices": [
+            "{x : x हा x^2 - 5x + 6 = 0 चा उकल आहे}",
+            "{x : x ∈ N आणि x < 4}",
+            "{x : x हा 30 चा अभाज्य अपवर्तक आहे}",
+            "{x : x ∈ N आणि x हा 4 चा अपवर्तक आहे}"
+          ],
+          "solution": "समुच्चय {x : x हा x^2 - 5x + 6 = 0 चा उकल आहे} चा उकल {2, 3} असतो, जो दिलेल्या समुच्चयाशी समान असतो. इतर पर्याय अनुरूप नाहीत. {x : x ∈ N आणि x < 5} मध्ये 1, 2, 3 आणि 4 समाविष्ट आहेत. {x : x हा 30 चा अभाज्य अपवर्तक आहे} मध्ये 2, 3 आणि 5 समाविष्ट आहेत. {x : x ∈ N आणि x हा सम आहे} मध्ये सर्व सम प्राकृतिक संख्या समाविष्ट असतात, जे अनंत आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the mathematical meaning, and uses appropriate terminology as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students might incorrectly assume that the set of numbers less than 4 includes 2 and 3 only, ignoring that 1 is also included",
+        "Includes more numbers than just 2 and 3",
+        "students might think that factors of 4 include 2 and 3, not realizing 3 is not a factor of 4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as the equation x^2 - 5x + 6 = 0 has solutions 2 and 3. The other options contain additional elements or are based on misconceptions about number sets.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a singleton set?",
+      "choices": [
+        "{1, 2}",
+        "{a, b, c}",
+        "{x : x is an odd number}",
+        "{5}"
+      ],
+      "answerIndex": 3,
+      "solution": "A singleton set is a set that contains exactly one element. The option {5} is the only set with a single element, making it a singleton set. The other options contain multiple elements, so they are not singleton sets.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक सिंगलटन सेट का उदाहरण है?",
+          "choices": [
+            "{1, 2}",
+            "{a, b, c}",
+            "{x : x एक विषम संख्या है}",
+            "{5}"
+          ],
+          "solution": "एक सिंगलटन सेट वह सेट होता है जिसमें ठीक एक अवयव होता है। विकल्प {5} के एक ही अवयव होने के कारण यह एक सिंगलटन सेट है। अन्य विकल्पों में एक से अधिक अवयव हैं, इसलिए वे सिंगलटन सेट नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एकक सेटचे उदाहरण आहे?",
+          "choices": [
+            "{1, 2}",
+            "{a, b, c}",
+            "{x : x हा विषम संख्या आहे}",
+            "{5}"
+          ],
+          "solution": "एकक सेट म्हणजे त्यात ठीक एक घटक असलेला सेट आहे. विकल्प {5} हा एक घटक असलेला एकमात्र सेट आहे, ज्यामुळे तो एकक सेट बनतो. इतर विकल्पांमध्ये बरेच घटक असल्यामुळे ते एकक सेट नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a set with more than one element",
+        "Chooses a set with more than one element",
+        "Chooses a set with infinite elements",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies {5} as the only set with a single element, making it a singleton set. The reasoning for the other options is valid, as they either contain multiple elements or are infinite.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If A = {3, 6, 9, 12, 15, 18, 21}, B = {4, 8, 12, 16, 20}, and D = {5, 10, 15, 20}, what is D – A?",
+      "choices": [
+        "{5, 10}",
+        "{5, 10, 15}",
+        "{15, 20}",
+        "{5, 10, 20}"
+      ],
+      "answerIndex": 3,
+      "solution": "The set difference D – A includes elements in D that are not in A. From D = {5, 10, 15, 20} and A = {3, 6, 9, 12, 15, 18, 21}, the elements 5, 10, and 20 are not in A. Therefore, the correct answer is {5, 10, 20}. The other options either include elements from A or miss some elements from D.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि A = {3, 6, 9, 12, 15, 18, 21}, B = {4, 8, 12, 16, 20}, और D = {5, 10, 15, 20}, तो D – A क्या है?",
+          "choices": [
+            "{5, 10}",
+            "{5, 10, 15}",
+            "{15, 20}",
+            "{5, 10, 20}"
+          ],
+          "solution": "सेट अंतर D – A में D के वे तत्व होते हैं जो A में नहीं हैं। D = {5, 10, 15, 20} और A = {3, 6, 9, 12, 15, 18, 21} से, 5, 10 और 20 A में नहीं हैं। अतः सही उत्तर {5, 10, 20} है। अन्य विकल्प A से तत्व शामिल करते हैं या D से कुछ तत्व छोड़ देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "A = {3, 6, 9, 12, 15, 18, 21}, B = {4, 8, 12, 16, 20} आणि D = {5, 10, 15, 20} असल्यास D – A किती आहे?",
+          "choices": [
+            "{5, 10}",
+            "{5, 10, 15}",
+            "{15, 20}",
+            "{5, 10, 20}"
+          ],
+          "solution": "सेट फरक D – A मध्ये D मधील घटक असतात जे A मध्ये नसतात. D = {5, 10, 15, 20} आणि A = {3, 6, 9, 12, 15, 18, 21} यावरून, 5, 10 आणि 20 हे घटक A मध्ये नाहीत. म्हणूनच योग्य उत्तर {5, 10, 20} आहे. इतर विकल्पांमध्ये A मधील घटक समाविष्ट किंवा D मधील काही घटक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for set operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Includes only some elements of D",
+        "Includes an element (15) that is in A",
+        "Excludes an element (20) that is not in A",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the set difference D – A as {5, 10, 20}, and the reasoning is sound. The author's explanations for the distractors are valid and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 16,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 17,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a subset of the set of all divisors of 56?",
+      "choices": [
+        "The set of all prime numbers",
+        "The set of all even numbers",
+        "The set of all prime divisors of 56",
+        "The set of all rational numbers"
+      ],
+      "answerIndex": 2,
+      "solution": "The set of all prime divisors of 56 is a subset of the set of all divisors of 56 because prime divisors are specific divisors of the number. The set of all prime numbers is not a subset because not all prime numbers divide 56. The set of all even numbers is not a subset because not all even numbers are divisors of 56. The set of all rational numbers is not a subset because rational numbers include non-integer values, which are not divisors of 56.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 56 के सभी भाजकों के समुच्चय का उपसमुच्चय है?",
+          "choices": [
+            "सभी अभाज्य संख्याओं का समुच्चय",
+            "सभी सम संख्याओं का समुच्चय",
+            "56 के सभी अभाज्य भाजकों का समुच्चय",
+            "सभी परिमेय संख्याओं का समुच्चय"
+          ],
+          "solution": "56 के सभी अभाज्य भाजकों का समुच्चय 56 के सभी भाजकों के समुच्चय का उपसमुच्चय है क्योंकि अभाज्य भाजक संख्या के विशिष्ट भाजक होते हैं। सभी अभाज्य संख्याओं का समुच्चय उपसमुच्चय नहीं है क्योंकि सभी अभाज्य संख्याएँ 56 को विभाजित नहीं करती हैं। सभी सम संख्याओं का समुच्चय उपसमुच्चय नहीं है क्योंकि सभी सम संख्याएँ 56 के भाजक नहीं होती हैं। सभी परिमेय संख्याओं का समुच्चय उपसमुच्चय नहीं है क्योंकि परिमेय संख्याएँ अपरिमेय मान भी शामिल करती हैं जो 56 के भाजक नहीं होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता 56 च्या बरोबरीच्या सर्व भाजकांचा उपसमुच्चय आहे?",
+          "choices": [
+            "सर्व अभाज्य संख्यांचा एक समुच्चय",
+            "सर्व सम संख्यांचा एक समुच्चय",
+            "56 च्या सर्व अभाज्य भाजकांचा एक समुच्चय",
+            "सर्व तर्कसंगत संख्यांचा एक समुच्चय"
+          ],
+          "solution": "56 च्या सर्व अभाज्य भाजकांचा समुच्चय 56 च्या सर्व भाजकांचा उपसमुच्चय आहे कारण अभाज्य भाजक हे संख्येचे विशिष्ट भाजक आहेत. सर्व अभाज्य संख्यांचा समुच्चय उपसमुच्चय नाही कारण सर्व अभाज्य संख्या 56 ला भाग जात नाहीत. सर्व सम संख्यांचा समुच्चय उपसमुच्चय नाही कारण सर्व सम संख्या 56 चे भाजक नाहीत. सर्व तर्कसंगत संख्यांचा समुच्चय उपसमुच्चय नाही कारण तर्कसंगत संख्या अपूर्णांक मूल्यांना समावेश करतात, जे 56 चे भाजक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the logical structure, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the set of prime numbers with a subset of divisors of 56",
+        "Incorrectly assumes even numbers are a subset of divisors of 56",
+        null,
+        "Confuses the concept of subsets with the relationship between number sets like Q and R"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as the set of all prime divisors of 56 is indeed a subset of the set of all divisors of 56. The other options are not subsets, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is an example of a finite set?",
+      "choices": [
+        "{x : x ∈ N and x is a multiple of 5}",
+        "{x : x ∈ N and x > 100}",
+        "{x : x ∈ N and x < 5}",
+        "{x : x ∈ N and x is prime}"
+      ],
+      "answerIndex": 2,
+      "solution": "The set {x : x ∈ N and x < 5} is finite because it contains only the numbers 1, 2, 3, and 4. The other options are infinite sets. {x : x ∈ N and x is a multiple of 5} includes 5, 10, 15, and so on. {x : x ∈ N and x > 100} includes 101, 102, 103, and so on. {x : x ∈ N and x is prime} includes all prime numbers, which are infinite.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक परिमित समुच्चय का उदाहरण है?",
+          "choices": [
+            "{x : x ∈ N और x 5 का गुणज है}",
+            "{x : x ∈ N और x > 100}",
+            "{x : x ∈ N और x < 5}",
+            "{x : x ∈ N और x अभाज्य है}"
+          ],
+          "solution": "समुच्चय {x : x ∈ N और x < 5} परिमित है क्योंकि इसमें केवल संख्याएँ 1, 2, 3 और 4 होती हैं। अन्य विकल्प अपरिमित समुच्चय हैं। {x : x ∈ N और x 5 का गुणज है} में 5, 10, 15 आदि शामिल हैं। {x : x ∈ N और x > 100} में 101, 102, 103 आदि शामिल हैं। {x : x ∈ N और x अभाज्य है} में सभी अभाज्य संख्याएँ शामिल हैं, जो अनंत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक अंत्य वर्गाचे उदाहरण आहे?",
+          "choices": [
+            "{x : x ∈ N आणि x 5 चा गुणक आहे}",
+            "{x : x ∈ N आणि x > 100}",
+            "{x : x ∈ N आणि x < 5}",
+            "{x : x ∈ N आणि x अभाज्य आहे}"
+          ],
+          "solution": "वर्ग {x : x ∈ N आणि x < 5} हा अंत्य वर्ग आहे कारण त्यात केवळ 1, 2, 3 आणि 4 हे संख्या आहेत. इतर विकल्प अनंत वर्ग आहेत. {x : x ∈ N आणि x 5 चा गुणक आहे} मध्ये 5, 10, 15 आणि अशा प्रकारे आहेत. {x : x ∈ N आणि x > 100} मध्ये 101, 102, 103 आणि अशा प्रकारे आहेत. {x : x ∈ N आणि x अभाज्य आहे} मध्ये सर्व अभाज्य संख्या आहेत, जे अनंत आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for sets and number properties.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Includes numbers that continue indefinitely",
+        "Includes numbers that continue indefinitely",
+        null,
+        "Includes all prime numbers which are infinite"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Option 2 is the only finite set, as it contains a limited number of elements (1, 2, 3, 4). The other options describe infinite sets.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is an example of a well-defined set?",
+      "choices": [
+        "The set of all beautiful paintings",
+        "The set of all famous mathematicians",
+        "The set of all even natural numbers less than 10",
+        "The set of all difficult problems in mathematics"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'The set of all even natural numbers less than 10' because it is a well-defined collection where we can clearly determine whether a number belongs to the set or not. The other options are not well-defined because 'beautiful', 'famous', and 'difficult' are subjective terms that vary from person to person.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक अच्छी तरह से परिभाषित समुच्चय का उदाहरण है?",
+          "choices": [
+            "सभी सुंदर चित्रों का समुच्चय",
+            "सभी प्रसिद्ध गणितज्ञों का समुच्चय",
+            "10 से कम सभी सम प्राकृत संख्याओं का समुच्चय",
+            "गणित में सभी कठिन समस्याओं का समुच्चय"
+          ],
+          "solution": "सही उत्तर '10 से कम सभी सम प्राकृत संख्याओं का समुच्चय' है क्योंकि यह एक अच्छी तरह से परिभाषित संग्रह है जहां हम स्पष्ट रूप से निर्धारित कर सकते हैं कि कोई संख्या समुच्चय में समाविष्ट है या नहीं। अन्य विकल्प अच्छी तरह से परिभाषित नहीं हैं क्योंकि 'सुंदर', 'प्रसिद्ध' और 'कठिन' ऐसे विषयवस्तु शब्द हैं जो व्यक्ति-विशेष पर निर्भर करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक चांगले परिभाषित सेटचे उदाहरण आहे?",
+          "choices": [
+            "सर्व शिल्पकला चित्रांचा सेट",
+            "सर्व प्रसिद्ध गणितज्ञांचा सेट",
+            "१० पेक्षा कमी सर्व सम प्राकृतिक संख्यांचा सेट",
+            "गणितातील सर्व कठीण प्रश्नांचा सेट"
+          ],
+          "solution": "सही उत्तर '१० पेक्षा कमी सर्व सम प्राकृतिक संख्यांचा सेट' आहे कारण तो चांगले परिभाषित संग्रह आहे जेथे आपण स्पष्टपणे ठरवू शकतो की एखादी संख्या सेटमध्ये आहे की नाही. इतर विकल्प चांगले परिभाषित नाहीत कारण 'शिल्पकला', 'प्रसिद्ध' आणि 'कठीण' ही विषयांवर अवलंबून असलेली शब्द आहेत जे व्यक्तीपरी बदलतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses subjective terms with well-defined properties",
+        "Confuses subjective terms with well-defined properties",
+        null,
+        "Students often confuse 'well-defined' with 'challenging' or 'subjective' criteria."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that only option 2 is well-defined, as it has clear, objective criteria. The other options rely on subjective terms, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following sets is equal to the set of prime numbers less than 6?",
+      "choices": [
+        "{2, 3, 5}",
+        "{2, 3, 5, 7}",
+        "{3, 5, 7}",
+        "{2, 3}"
+      ],
+      "answerIndex": 0,
+      "solution": "The set of prime numbers less than 6 is {2, 3, 5}, as these are the only primes below 6. The other options either include numbers greater than 6 or exclude some primes. Option {2, 3, 5, 7} includes 7, which is not less than 6. Option {3, 5, 7} omits 2. Option {2, 3} omits 5.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा समुच्चय 6 से कम अभाज्य संख्याओं के समुच्चय के बराबर है?",
+          "choices": [
+            "{2, 3, 5}",
+            "{2, 3, 5, 7}",
+            "{3, 5, 7}",
+            "{2, 3}"
+          ],
+          "solution": "6 से कम अभाज्य संख्याओं का समुच्चय {2, 3, 5} है, क्योंकि ये 6 से कम अभाज्य संख्याएँ ही हैं। अन्य विकल्प या तो 6 से बड़ी संख्याएँ शामिल करते हैं या कुछ अभाज्य संख्याओं को छोड़ देते हैं। विकल्प {2, 3, 5, 7} में 7 शामिल है, जो 6 से कम नहीं है। विकल्प {3, 5, 7} में 2 को छोड़ दिया गया है। विकल्प {2, 3} में 5 को छोड़ दिया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता समुच्चय 6 पेक्षा लहान असलेल्या अभाज्य संख्यांच्या समुच्चयास समान आहे?",
+          "choices": [
+            "{2, 3, 5}",
+            "{2, 3, 5, 7}",
+            "{3, 5, 7}",
+            "{2, 3}"
+          ],
+          "solution": "6 पेक्षा लहान असलेल्या अभाज्य संख्यांचा समुच्चय {2, 3, 5} आहे, कारण या अंकांपैकी फक्त अभाज्य संख्या आहेत. इतर विकल्पांमध्ये 6 पेक्षा मोठ्या संख्या समाविष्ट केल्या गेल्या आहेत किंवा काही अभाज्य संख्या वगळल्या गेल्या आहेत. {2, 3, 5, 7} विकल्पामध्ये 7 समाविष्ट केला गेला आहे, जो 6 पेक्षा मोठा आहे. {3, 5, 7} विकल्पामधून 2 वगळला गेला आहे. {2, 3} विकल्पामधून 5 वगळला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "includes an extra element not in the set",
+        "omits a prime number in the set",
+        "omits two prime numbers in the set"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is {2, 3, 5}, as these are the prime numbers less than 6. The other options contain either extra elements or missing primes, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh101.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Sets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T02:40:57.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

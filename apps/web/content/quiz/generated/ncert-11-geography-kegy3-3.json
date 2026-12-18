@@ -1292,6 +1292,576 @@
       "generatedAt": "2026-10-21T06:19:26.773Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a set of imaginary lines drawn on a globe to locate places?",
+      "choices": [
+        "Equator and Prime Meridian",
+        "Latitudes and Longitudes",
+        "Meridians and Parallels",
+        "Parallels and Circles"
+      ],
+      "answerIndex": 1,
+      "solution": "Latitudes and Longitudes are a set of imaginary lines used to locate places on a globe. These lines form a grid that helps in determining positions accurately. Equator and Prime Meridian are specific lines, not a general set. Meridians and Parallels are related terms but not the standard scientific names. Parallels and Circles are not used as primary reference lines for location.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक गोले पर स्थानों की स्थिति निर्धारित करने के लिए खींची गई काल्पनिक रेखाओं के समूह हैं?",
+          "choices": [
+            "भूमध्य रेखा और मुख्य मेरिडियन",
+            "अक्षांश और देशांतर",
+            "मेरिडियन और समांतर",
+            "समांतर और वृत्त"
+          ],
+          "solution": "अक्षांश और देशांतर गोले पर स्थानों की स्थिति निर्धारित करने के लिए खींची गई काल्पनिक रेखाओं के समूह हैं। ये रेखाएं एक ग्रिड बनाती हैं जो स्थिति का सटीक निर्धारण करने में मदद करती हैं। भूमध्य रेखा और मुख्य मेरिडियन विशिष्ट रेखाएं हैं, एक सामान्य समूह नहीं। मेरिडियन और समांतर संबंधित शब्द हैं लेकिन मानक वैज्ञानिक नाम नहीं हैं। समांतर और वृत्त स्थिति के लिए प्राथमिक संदर्भ रेखाओं के रूप में उपयोग नहीं किए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for geographical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक गोलार्धावर ठिकाणे ओळखण्यासाठी ओळखलेल्या रेषांचे सेट आहे?",
+          "choices": [
+            "भूमियांश आणि प्राइम मेरिडियन",
+            "अक्षांश आणि द्राघिमा",
+            "मेरिडियन आणि समांतर",
+            "समांतर आणि वर्तुळ"
+          ],
+          "solution": "अक्षांश आणि द्राघिमा हे गोलार्धावर ठिकाणे ओळखण्यासाठी वापरलेल्या ओळखलेल्या रेषांचे सेट आहेत. या रेषांमुळे ठिकाणांची ठिकाणे योग्यरित्या ओळखता येतात. भूमियांश आणि प्राइम मेरिडियन ही विशिष्ट रेषा आहेत, जी सामान्य सेट नाहीत. मेरिडियन आणि समांतर हे संबंधित शब्द आहेत परंतु त्यांचे मानक वैज्ञानिक नाव नाहीत. समांतर आणि वर्तुळ ही ठिकाण ओळखण्यासाठी प्राथमिक रेषांच्या रूपात वापरली जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses specific lines with the general term",
+        null,
+        "Uses a synonym instead of the exact term",
+        "Misunderstands the reference to circles as a set of lines"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Latitudes and Longitudes' as it is the exact term used in the passage. The other options either refer to specific lines, use synonyms, or include incorrect terms like 'circles'.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:29:18.540Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a place is located at 45°N, what does the 'N' stand for?",
+      "choices": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "answerIndex": 0,
+      "solution": "The 'N' in 45°N stands for North, as it indicates the direction from the equator in latitude measurements. Latitude values are given with 'N' for locations north of the equator and 'S' for locations south of the equator. 'East' and 'West' are used for longitude, not latitude.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई स्थान 45° उत्तर पर स्थित है, तो 'उ' क्या दर्शाता है?",
+          "choices": [
+            "उत्तर",
+            "दक्षिण",
+            "पूर्व",
+            "पश्चिम"
+          ],
+          "solution": "45° उत्तर में 'उ' का अर्थ उत्तर है, क्योंकि यह अक्षांश माप में भूमध्य रेखा से दिशा को दर्शाता है। अक्षांश मानों में 'उ' का उपयोग भूमध्य रेखा के उत्तर में स्थित स्थानों के लिए किया जाता है और 'द' का उपयोग भूमध्य रेखा के दक्षिण में स्थित स्थानों के लिए किया जाता है। 'पूर्व' और 'पश्चिम' लंबाई के लिए उपयोग किए जाते हैं, अक्षांश के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for geographical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादी जागा 45°N वर असेल, तर 'N' साठी काय अर्थ आहे?",
+          "choices": [
+            "उत्तर",
+            "दक्षिण",
+            "पूर्व",
+            "पश्चिम"
+          ],
+          "solution": "45°N मधील 'N' चा अर्थ उत्तर असतो, कारण तो अक्षांश मोजमापात भूमध्य रेखेपासून दिशेचा संदर्भ दर्शवतो. अक्षांश मूल्ये भूमध्य रेखेच्या उत्तरेस असलेल्या जागांसाठी 'N' आणि दक्षिणेस असलेल्या जागांसाठी 'S' द्वारे दिली जातात. 'पूर्व' आणि 'पश्चिम' लोंगिट्यूडसाठी वापरले जातात, अक्षांशसाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geographical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses with the southern direction",
+        "Misunderstands the use of 'N' for longitude",
+        "Misinterprets the use of 'N' as an east-west indicator"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The explanation provided by the author is accurate and aligns with standard geographic conventions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:29:18.540Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is true about the equator?",
+      "choices": [
+        "It is the largest circle on the Earth",
+        "It is a small circle",
+        "It divides the Earth into two unequal halves",
+        "It is a meridian of longitude"
+      ],
+      "answerIndex": 0,
+      "solution": "The equator is the largest circle on the Earth because it is a great circle that divides the planet into two equal hemispheres. A small circle would be any circle that is not the largest, such as those at higher latitudes. The equator does not divide the Earth into unequal halves, as it splits it into the Northern and Southern Hemispheres, which are equal in size. The equator is a line of latitude, not a meridian of longitude, which are lines that run from pole to pole.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा भूमध्य रेखा के बारे में सही है?",
+          "choices": [
+            "यह पृथ्वी पर सबसे बड़ा वृत्त है",
+            "यह एक छोटा वृत्त है",
+            "यह पृथ्वी को दो असमान आधारों में विभाजित करता है",
+            "यह देशांतर का मेरिडियन है"
+          ],
+          "solution": "भूमध्य रेखा पृथ्वी पर सबसे बड़ा वृत्त है क्योंकि यह एक महावृत्त है जो ग्रह को दो समान गोलार्धों में विभाजित करता है। एक छोटा वृत्त कोई भी वृत्त हो सकता है जो सबसे बड़ा नहीं है, जैसे उच्च अक्षांशों पर वाले। भूमध्य रेखा पृथ्वी को असमान आधारों में नहीं विभाजित करता है, क्योंकि यह उत्तरी एवं दक्षिणी गोलार्धों में विभाजित करता है, जो आकार में समान होते हैं। भूमध्य रेखा अक्षांश की रेखा है, न कि देशांतर के मेरिडियन की, जो ध्रुव से ध्रुव तक चलती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and correct answer position. All distractors remain incorrect, and the solution aligns with the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी भूमध्यरेखेबद्दल कोणते खरे आहे?",
+          "choices": [
+            "ती खाजगी गोलाची सर्वात मोठी वर्तुळ आहे",
+            "ती लहान वर्तुळ आहे",
+            "ती खाजगी दोन असमान अर्धगोलांमध्ये विभागते",
+            "ती दिगंत रेखा आहे"
+          ],
+          "solution": "भूमध्यरेखा खाजगी गोलाची सर्वात मोठी वर्तुळ आहे कारण ती एक मोठी वर्तुळ आहे जी ग्रहाला दोन समान अर्धगोलांमध्ये विभागते. लहान वर्तुळ हे कोणतेही वर्तुळ असेल जे सर्वात मोठे नसेल, उदाहरणार्थ उंच अक्षांशांवरील वर्तुळ. भूमध्यरेखा खाजगी असमान अर्धगोलांमध्ये विभागत नाही, कारण ती उत्तर आणि दक्षिण अर्धगोलांमध्ये विभागते, जे आकाराने समान आहेत. भूमध्यरेखा अक्षांशाची रेखा आहे, जी दिगंत रेखा नाही, जी ध्रुवापासून ध्रुवापर्यंत जाते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used in Marathi geography textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the definition of a small circle",
+        "Confuses division into unequal halves with the equator",
+        "Misidentifies the equator as a meridian"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the equator is indeed the largest circle on Earth. The other options reflect common misconceptions about the equator being a small circle, dividing the Earth unequally, or being a meridian of longitude.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:29:18.540Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the time at the Prime Meridian is 1 p.m., what would be the time at a place located at 120°E longitude?",
+      "choices": [
+        "5 p.m.",
+        "7 p.m.",
+        "9 p.m.",
+        "11 p.m."
+      ],
+      "answerIndex": 2,
+      "solution": "The time increases by 4 minutes for each degree of longitude east of the Prime Meridian. At 120°E, the time difference is 120 × 4 = 480 minutes, which is 8 hours. So, the time at 120°E would be 1 p.m. + 8 hours = 9 p.m. The option '5 p.m.' is wrong because it adds only 4 hours. '7 p.m.' and '11 p.m.' are incorrect as they do not reflect the correct time difference.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि प्राइम मेरिडियन पर समय 1 बजे है, तो 120°ई देशांतर पर स्थित एक स्थान पर समय क्या होगा?",
+          "choices": [
+            "5 बजे",
+            "7 बजे",
+            "9 बजे",
+            "11 बजे"
+          ],
+          "solution": "प्राइम मेरिडियन के पूर्व में प्रत्येक अक्षांश के लिए समय 4 मिनट बढ़ जाता है। 120°ई पर समय अंतर 120 × 4 = 480 मिनट है, जो 8 घंटे है। अतः 120°ई पर समय 1 बजे + 8 घंटे = 9 बजे होगा। '5 बजे' गलत है क्योंकि इसमें केवल 4 घंटे जोड़े गए हैं। '7 बजे' और '11 बजे' गलत हैं क्योंकि इनमें सही समय अंतर नहीं दर्शाया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option 2, and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्राइम मेरीडियन वर वेळ 1 वाजत असेल, तर 120°E रेखांशावर स्थित ठिकाणाची वेळ काय असेल?",
+          "choices": [
+            "5 वाजताच",
+            "7 वाजताच",
+            "9 वाजताच",
+            "11 वाजताच"
+          ],
+          "solution": "प्राइम मेरीडियन च्या पूर्वेकडील प्रत्येक रेखांशासाठी वेळ 4 मिनिटांनी वाढते. 120°E वर, वेळेचा फरक 120 × 4 = 480 मिनिटे, जे 8 तास आहे. म्हणून, 120°E वर वेळ 1 वाजताच + 8 तास = 9 वाजताच असेल. '5 वाजताच' चूक आहे कारण त्यात केवळ 4 तास मिळवले गेले आहेत. '7 वाजताच' आणि '11 वाजताच' चूक आहेत कारण ते योग्य वेळेचा फरक दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "underestimates the time difference",
+        "incorrectly calculates the time change",
+        null,
+        "overestimates the time change"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the time difference by multiplying 120° by 4 minutes per degree, resulting in 8 hours. Adding this to 1 p.m. gives 9 p.m., which matches the correct answer. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:29:18.540Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a place is at 60°N and 30°W, which of the following is true about its location?",
+      "choices": [
+        "It is in the western hemisphere and southern hemisphere",
+        "It is in the eastern hemisphere and northern hemisphere",
+        "It is in the northern hemisphere and western hemisphere",
+        "It is in the southern hemisphere and eastern hemisphere"
+      ],
+      "answerIndex": 2,
+      "solution": "The location at 60°N is in the northern hemisphere because latitudes north of the equator are considered northern. The location at 30°W is in the western hemisphere because longitudes west of the Prime Meridian are considered western. The correct answer is 'It is in the northern hemisphere and western hemisphere' because it accurately reflects the hemispheres defined by the given coordinates. 'Western hemisphere and southern hemisphere' is incorrect because 60°N is north. 'Eastern hemisphere and northern hemisphere' is incorrect because 30°W is west. 'Southern hemisphere and eastern hemisphere' is incorrect for both reasons.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई स्थान 60° उत्तर और 30° पश्चिम पर है, तो इसके संबंध में निम्नलिखित में से कौन सा सही है?",
+          "choices": [
+            "यह पश्चिमी गोलार्ध और दक्षिणी गोलार्ध में है",
+            "यह पूर्वी गोलार्ध और उत्तरी गोलार्ध में है",
+            "यह उत्तरी गोलार्ध और पश्चिमी गोलार्ध में है",
+            "यह दक्षिणी गोलार्ध और पूर्वी गोलार्ध में है"
+          ],
+          "solution": "60° उत्तर पर स्थित स्थान उत्तरी गोलार्ध में है क्योंकि भूमध्य रेखा के उत्तर में अक्षांश उत्तरी गोलार्ध कहलाते हैं। 30° पश्चिम पर स्थित स्थान पश्चिमी गोलार्ध में है क्योंकि प्राइम मेरिडियन के पश्चिम में देशांतर पश्चिमी गोलार्ध कहलाते हैं। सही उत्तर 'यह उत्तरी गोलार्ध और पश्चिमी गोलार्ध में है' है क्योंकि यह दिए गए निर्देशांक द्वारा परिभाषित गोलार्ध को सही ढंग से प्रतिबिंबित करता है। 'पश्चिमी गोलार्ध और दक्षिणी गोलार्ध' गलत है क्योंकि 60° उत्तर उत्तर में है। 'पूर्वी गोलार्ध और उत्तरी गोलार्ध' गलत है क्योंकि 30° पश्चिम पश्चिम में है। 'दक्षिणी गोलार्ध और पूर्वी गोलार्ध' दोनों कारणों से गलत है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for hemispheres and geographic coordinates.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका ठिकाणाचे निर्देशांक 60°N आणि 30°W असतील, तर खालीलपैकी कोणते त्याच्या स्थितीबद्दल खरे आहे?",
+          "choices": [
+            "ते पश्चिम गोलार्ध आणि दक्षिण गोलार्धमध्ये आहे",
+            "ते पूर्व गोलार्ध आणि उत्तर गोलार्धमध्ये आहे",
+            "ते उत्तर गोलार्ध आणि पश्चिम गोलार्धमध्ये आहे",
+            "ते दक्षिण गोलार्ध आणि पूर्व गोलार्धमध्ये आहे"
+          ],
+          "solution": "60°N ची जागा उत्तर गोलार्धमध्ये आहे कारण भूमध्यरेखेपासून उत्तर असलेल्या अक्षांशांना उत्तर गोलार्ध म्हणतात. 30°W ची जागा पश्चिम गोलार्धमध्ये आहे कारण प्राइम मेरिडियनपासून पश्चिम असलेल्या दाबांना पश्चिम गोलार्ध म्हणतात. योग्य उत्तर 'ते उत्तर गोलार्ध आणि पश्चिम गोलार्धमध्ये आहे' आहे कारण ते दिलेल्या निर्देशांकानुसार गोलार्धांचे योग्य वर्णन करते. 'पश्चिम गोलार्ध आणि दक्षिण गोलार्ध' हे खरे नाही कारण 60°N उत्तर आहे. 'पूर्व गोलार्ध आणि उत्तर गोलार्ध' हे खरे नाही कारण 30°W पश्चिम आहे. 'दक्षिण गोलार्ध आणि पूर्व गोलार्ध' हे दोन्ही कारणांमुळे खरे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, uses appropriate Marathi terminology for hemispheres, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses southern and northern hemispheres",
+        "Misunderstands the location of the eastern hemisphere",
+        null,
+        "Misinterprets the direction of the western hemisphere"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as 60°N places the location in the northern hemisphere and 30°W places it in the western hemisphere. The author's reasoning is sound and aligns with standard geographic definitions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:29:18.540Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does the time change as we move east or west along a longitude?",
+      "choices": [
+        "Because the Earth is tilted on its axis",
+        "Because the Earth rotates from west to east",
+        "Because the Earth revolves around the Sun",
+        "Because the Earth has different time zones"
+      ],
+      "answerIndex": 1,
+      "solution": "The Earth rotates from west to east, which causes the sun to appear to move from east to west. As a result, the time changes as we move along a longitude. The option 'Because the Earth is tilted on its axis' is incorrect because the tilt affects seasons, not time. 'Because the Earth revolves around the Sun' is not the reason for time changes along a longitude. 'Because the Earth has different time zones' is a consequence, not a cause, of the rotation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हम लंबाई रेखा के साथ पूर्व या पश्चिम में जाने पर समय क्यों बदल जाता है?",
+          "choices": [
+            "क्योंकि पृथ्वी अपनी धुरी पर झुकी हुई है",
+            "क्योंकि पृथ्वी पश्चिम से पूर्व की ओर घूमती है",
+            "क्योंकि पृथ्वी सूर्य के चारों ओर घूमती है",
+            "क्योंकि पृथ्वी के विभिन्न समय क्षेत्र हैं"
+          ],
+          "solution": "पृथ्वी पश्चिम से पूर्व की ओर घूमती है, जिसके कारण सूर्य को पूर्व से पश्चिम की ओर घूमते हुए दिखाई देता है। परिणामस्वरूप, लंबाई रेखा के साथ जाने पर समय बदल जाता है। 'क्योंकि पृथ्वी अपनी धुरी पर झुकी हुई है' विकल्प गलत है क्योंकि झुकाव मौसम को प्रभावित करता है, न कि समय को। 'क्योंकि पृथ्वी सूर्य के चारों ओर घूमती है' लंबाई रेखा के साथ समय बदलने का कारण नहीं है। 'क्योंकि पृथ्वी के विभिन्न समय क्षेत्र हैं' घूर्णन का परिणाम है, न कि कारण।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for geographical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आम्ही लोंगीट्यूडवरून पूर्व किंवा पश्चिमेकडे जात असताना वेळ का बदलते?",
+          "choices": [
+            "कारण ध्रुव अक्षावर झुकलेला आहे",
+            "कारण पृथ्वी पूर्वेकडून पश्चिमेकडे फिरते",
+            "कारण पृथ्वी सूर्याभोवती फिरते",
+            "कारण पृथ्वीला वेगवेगळ्या वेळांच्या पट्ट्या आहेत"
+          ],
+          "solution": "पृथ्वी पूर्वेकडून पश्चिमेकडे फिरते, ज्यामुळे सूर्य आकाशात पूर्वेकडून पश्चिमेकडे जाताना दिसतो. यामुळे लोंगीट्यूडवर जात असताना वेळ बदलते. 'कारण ध्रुव अक्षावर झुकलेला आहे' हा विकल्प चुकीचा आहे कारण झुकाव मानसोपचारांच्या बदलांचा कारण आहे, वेळेचा नाही. 'कारण पृथ्वी सूर्याभोवती फिरते' हा लोंगीट्यूडवर वेळेच्या बदलाचा कारण नाही. 'कारण पृथ्वीला वेगवेगळ्या वेळांच्या पट्ट्या आहेत' हा फिरण्याचा परिणाम आहे, निर्मितीचा कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the cause of seasons with the cause of time change",
+        null,
+        "misunderstands the effect of Earth's revolution",
+        "mistakenly attributes time zones to a different cause"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the Earth's rotation from west to east is the cause of time changes along a longitude. The reasoning for the other options is also accurate, as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy303.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Latitude, Longitude and Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:29:18.540Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

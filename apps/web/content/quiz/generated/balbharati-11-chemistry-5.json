@@ -1,0 +1,927 @@
+{
+  "subject": "CHEMISTRY",
+  "classLevel": 11,
+  "chapter": "Chapter 5 — Chemical Bonding",
+  "name": "Chemical Bonding",
+  "slug": "balbharati-chemistry-11-chemical-bonding",
+  "summary": "This chapter explains how atoms form chemical bonds by sharing or transferring electrons.",
+  "position": 5,
+  "source": "generated against Balbharati Chemistry, Class 11, chapter 5 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "रासायनिक आबंधन अध्याय 5।",
+      "summary": "इस अध्याय में परमाणुओं द्वारा इलेक्ट्रॉन साझा करने या हस्तांतरित करने से रासायनिक आबंध बनाने की व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "रासायनिक आबंधन अध्याय 5.",
+      "summary": "हा अध्याय परमाणूंनी इलेक्ट्रॉन शेअर करणे किंवा हस्तांतरित करण्याद्वारे रासायनिक आबंध तयार करण्याची समज दर्शवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी रसायनशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T14:47:33.550Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which type of bond is formed when the overlap of bonding orbitals is along the internuclear axis?",
+      "choices": [
+        "Sigma bond",
+        "Pi bond",
+        "Double bond",
+        "Triple bond"
+      ],
+      "answerIndex": 0,
+      "solution": "A sigma bond is formed when the overlap of bonding orbitals occurs along the internuclear axis, which is a head-on overlap. Pi bonds result from lateral overlap of orbitals, not along the axis. Double and triple bonds are combinations of sigma and pi bonds, not types of bonds formed by axial overlap alone.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब बंधन ऑर्बिटलों का अतिव्यापन अंतरनाभिकीय अक्ष के साथ होता है, तो किस प्रकार का बंध बनता है?",
+          "choices": [
+            "सिग्मा बंध",
+            "पाई बंध",
+            "द्विबंध",
+            "त्रिबंध"
+          ],
+          "solution": "सिग्मा बंध तब बनता है जब बंधन ऑर्बिटलों का अतिव्यापन अंतरनाभिकीय अक्ष के साथ होता है, जो एक सीधा अतिव्यापन होता है। पाई बंध पार्श्व अतिव्यापन से बनते हैं, जो अक्ष के साथ नहीं होता। द्विबंध और त्रिबंध सिग्मा और पाई बंधों के संयोजन होते हैं, न कि अक्षीय अतिव्यापन के द्वारा बने बंधों के प्रकार।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जेव्हा बॉन्डिंग कक्षांचा ओव्हरलॅप इंटरन्यूक्लियर अक्षावर होतो तेव्हा कोणत्या प्रकारचा बॉन्ड तयार होतो?",
+          "choices": [
+            "सिग्मा बॉन्ड",
+            "पाई बॉन्ड",
+            "डबल बॉन्ड",
+            "ट्रिपल बॉन्ड"
+          ],
+          "solution": "सिग्मा बॉन्ड तयार होतो जेव्हा बॉन्डिंग कक्षांचा ओव्हरलॅप इंटरन्यूक्लियर अक्षावर होतो, जो एक टॉप-ओन ओव्हरलॅप आहे. पाई बॉन्ड ओव्हरलॅप वर्तुळाकार पद्धतीने होतो, अक्षावर नाही. डबल आणि ट्रिपल बॉन्ड हे सिग्मा आणि पाई बॉन्डच्या संयोजनातून तयार होतात, अक्षावर ओव्हरलॅप एकट्याने तयार होणारे बॉन्ड नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses sigma bond with pi bond",
+        "Confuses sigma bond with pi bond",
+        "Does not understand the difference between sigma and pi bonds and their relation to double/triple bonds"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies the sigma bond as the correct answer. The distractors are reasonable misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 91,
+          "pageStart": 75,
+          "pageEnd": 75,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 92,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 93,
+          "pageStart": 76,
+          "pageEnd": 77,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is used to predict the shape of a molecule?",
+      "choices": [
+        "Energy levels in an atom",
+        "The shapes of molecules and ions",
+        "The electronegativities of elements",
+        "The type of bonding in compounds"
+      ],
+      "answerIndex": 1,
+      "solution": "The VSEPR theory is used to predict the shapes of molecules and ions. The other options are incorrect because they describe different concepts: energy levels are related to atomic structure, electronegativities affect bond polarity, and bonding type is determined by electron sharing or transfer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किसका उपयोग अणु के आकार की भविष्यवाणी करने के लिए किया जाता है?",
+          "choices": [
+            "परमाणु में ऊर्जा स्तर",
+            "अणुओं और आयनों के आकार",
+            "तत्वों की विद्युतऋणात्मकता",
+            "यौगिकों में बंधन के प्रकार"
+          ],
+          "solution": "VSEPR सिद्धांत का उपयोग अणुओं और आयनों के आकार की भविष्यवाणी करने के लिए किया जाता है। अन्य विकल्प गलत हैं क्योंकि वे अलग अवधारणाओं का वर्णन करते हैं: ऊर्जा स्तर परमाणु संरचना से संबंधित होते हैं, विद्युतऋणात्मकता बंध की ध्रुवता को प्रभावित करती है, और बंधन के प्रकार इलेक्ट्रॉन साझा करने या स्थानांतरण द्वारा निर्धारित होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अणूच्या आकृतीचे निर्धारण करण्यासाठी वापरले जाते?",
+          "choices": [
+            "अणूमधील ऊर्जा पातळ्या",
+            "अणू आणि आयॉनच्या आकृती",
+            "तत्त्वांच्या विद्युतऋणता",
+            "यौगिकांमधील बॉन्डिंगचा प्रकार"
+          ],
+          "solution": "VSEPR सिद्धांत अणू आणि आयॉनच्या आकृतींचे निर्धारण करण्यासाठी वापरला जातो. इतर विकल्प चुकीचे आहेत कारण ते वेगवेगळ्या संकल्पना वर्णन करतात: ऊर्जा पातळ्या अणू संरचनेशी संबंधित आहेत, विद्युतऋणता बॉन्डच्या ध्रुवतेवर परिणाम करतात आणि बॉन्डिंगचा प्रकार इलेक्ट्रॉन शेअरिंग किंवा हस्तांतरणावर अवलंबून असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses VSEPR with atomic structure",
+        null,
+        "Does not understand the purpose of VSEPR",
+        "Mixes up electronegativity with shape prediction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as VSEPR theory is used to predict molecular shape. The other options relate to different chemical concepts. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 109,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 110,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 111,
+          "pageStart": 90,
+          "pageEnd": 90,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following explains the paramagnetism of O2 molecule?",
+      "choices": [
+        "Hybridisation",
+        "VBT",
+        "MOT",
+        "VSEPR"
+      ],
+      "answerIndex": 2,
+      "solution": "Molecular Orbital Theory (MOT) explains the paramagnetism of O2 because it accounts for the presence of unpaired electrons in the molecule's molecular orbitals. Hybridisation, Valence Bond Theory (VBT), and VSEPR do not address the electronic configuration that leads to magnetic properties.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन O2 अणु के अनुचुंबकत्व की व्याख्या करता है?",
+          "choices": [
+            "हाइब्रिडीकरण",
+            "VBT",
+            "MOT",
+            "VSEPR"
+          ],
+          "solution": "अणु कक्षक सिद्धांत (MOT) O2 के अनुचुंबकत्व की व्याख्या करता है क्योंकि यह अणु के अणु कक्षक में अयुग्मित इलेक्ट्रॉनों की उपस्थिति की गणना करता है। हाइब्रिडीकरण, संयोजी बंध सिद्धांत (VBT) और VSEPR चुंबकीय गुणों के कारण इलेक्ट्रॉनिक विन्यास की ओर ध्यान नहीं देते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard terminology as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते O2 अणूच्या पॅराचुंबकतेचे विवरण देते?",
+          "choices": [
+            "हायब्रिडायझेशन",
+            "VBT",
+            "MOT",
+            "VSEPR"
+          ],
+          "solution": "MOT (अणू ऑर्बिटल सिद्धांत) O2 च्या पॅराचुंबकतेचे विवरण देतो कारण तो अणूच्या अणू ऑर्बिटलमध्ये अयुग्मित इलेक्ट्रॉन असल्याचे विवरण देतो. हायब्रिडायझेशन, VBT आणि VSEPR अणूमधील चुंबकीय गुणधर्मांमागील इलेक्ट्रॉन विन्यासाचे विवरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses hybridisation with magnetic properties",
+        "Misattributes paramagnetism to VBT",
+        null,
+        "Does not understand VSEPR's role"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is MOT, as molecular orbital theory explains the paramagnetism of O2 due to unpaired electrons. The other options are incorrect, and the author's reasoning for the wrong options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 109,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 110,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 111,
+          "pageStart": 90,
+          "pageEnd": 90,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main basis of the octet rule?",
+      "choices": [
+        "Stability of noble gases",
+        "Stability of alkali metals",
+        "Stability of halogens",
+        "Stability of transition metals"
+      ],
+      "answerIndex": 0,
+      "solution": "The octet rule is based on the stability of noble gases, which have a full outer shell of eight electrons, making them chemically inert. Alkali metals, halogens, and transition metals do not consistently exhibit this stable electron configuration, so they are not the basis of the octet rule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ऑक्टेट नियम का मुख्य आधार क्या है?",
+          "choices": [
+            "नीले गैसों की स्थिरता",
+            "क्षार धातुओं की स्थिरता",
+            "हैलोजन की स्थिरता",
+            "संक्रमण धातुओं की स्थिरता"
+          ],
+          "solution": "ऑक्टेट नियम नीले गैसों की स्थिरता पर आधारित है, जिनके बाहरी कोश में आठ इलेक्ट्रॉन पूर्ण होते हैं, जिससे वे रासायनिक रूप से अक्रिय होते हैं। क्षार धातुओं, हैलोजन और संक्रमण धातुओं के पास इस प्रकार की स्थिर इलेक्ट्रॉन व्यवस्था नियमित रूप से नहीं होती है, इसलिए वे ऑक्टेट नियम के आधार नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for chemical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ओक्टेट नियमाचा मुख्य आधार काय आहे?",
+          "choices": [
+            "नायट्रॉन वायूंची स्थिरता",
+            "क्षार धातूंची स्थिरता",
+            "हॅलोजनची स्थिरता",
+            "संक्रमण धातूंची स्थिरता"
+          ],
+          "solution": "ओक्टेट नियम नायट्रॉन वायूंच्या स्थिरतेवर आधारित आहे, ज्यांच्या बाह्य शेलमध्ये आठ इलेक्ट्रॉन असतात, ज्यामुळे ते रासायनिकदृष्ट्या निष्क्रिय असतात. क्षार धातू, हॅलोजन आणि संक्रमण धातू यांची ही स्थिर इलेक्ट्रॉन व्यवस्था सामान्यतः दिसत नाही, त्यामुळे ते ओक्टेट नियमाचा आधार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses noble gas stability with alkali metal stability",
+        "Confuses halogen stability with noble gas stability",
+        "Confuses transition metal stability with noble gas stability"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 0, as the octet rule is indeed based on the stability of noble gases. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 79,
+          "pageStart": 65,
+          "pageEnd": 65,
+          "headingPath": [
+            "5. Chemical Bonding"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 80,
+          "pageStart": 65,
+          "pageEnd": 66,
+          "headingPath": [
+            "5. Chemical Bonding"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 81,
+          "pageStart": 66,
+          "pageEnd": 66,
+          "headingPath": [
+            "5. Chemical Bonding"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following molecules has a non-zero dipole moment?",
+      "choices": [
+        "BeF2",
+        "BF3",
+        "NH3",
+        "CH4"
+      ],
+      "answerIndex": 2,
+      "solution": "The dipole moment of a molecule depends on its shape and the distribution of charge. BeF2 and BF3 are symmetrical and have zero net dipole moments. CH4 is also symmetrical and has no net dipole moment. NH3, however, has a pyramidal shape with a lone pair on nitrogen, which contributes to its net dipole moment. Hence, NH3 has a non-zero dipole moment. BeF2 and BF3 are linear and trigonal planar, respectively, leading to cancellation of bond dipoles. CH4 is tetrahedral and symmetric, so dipoles cancel. NH3's asymmetry and lone pair cause the dipole moment to be non-zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अणु शून्य के अलावा एक ध्रुवीय आघूर्ण रखता है?",
+          "choices": [
+            "BeF2",
+            "BF3",
+            "NH3",
+            "CH4"
+          ],
+          "solution": "किसी अणु का ध्रुवीय आघूर्ण इसके आकृति और आवेश के वितरण पर निर्भर करता है। BeF2 और BF3 सममित हैं और इनके पास शून्य नेट ध्रुवीय आघूर्ण है। CH4 भी सममित है और कोई नेट ध्रुवीय आघूर्ण नहीं है। हालांकि, NH3 के पास नाइट्रोजन पर एक अयुग्मित इलेक्ट्रॉन युग्म के साथ पिरामिडल आकृति होती है, जो इसके नेट ध्रुवीय आघूर्ण के लिए योगदान करता है। इसलिए, NH3 के पास एक शून्य के अलावा ध्रुवीय आघूर्ण होता है। BeF2 और BF3 क्रमशः रेखीय और त्रिकोणीय तलीय होते हैं, जिसके कारण बंध ध्रुवीय आघूर्ण एक दूसरे को रद्द कर देते हैं। CH4 चतुष्फलकीय और सममित होता है, इसलिए ध्रुवीय आघूर्ण रद्द हो जाते हैं। NH3 की असममिति और अयुग्मित इलेक्ट्रॉन युग्म के कारण ध्रुवीय आघूर्ण शून्य के अलावा होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks. The correct answer (NH3) is in the same position (option 3) as in the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या अणूचा शून्येतर ध्रुवीयता असते?",
+          "choices": [
+            "BeF2",
+            "BF3",
+            "NH3",
+            "CH4"
+          ],
+          "solution": "अणूच्या ध्रुवीयतेवर त्याच्या आकृती आणि आवेशाच्या वितरणाचा प्रभाव पडतो. BeF2 आणि BF3 सममिती असून त्यांचा शून्य नेट ध्रुवीयता असतो. CH4 देखील सममिती असून त्याचा कोणताही नेट ध्रुवीयता नसतो. NH3 ला पिरामिड आकृती असते आणि नाइट्रोजनवर एक जोडी इलेक्ट्रॉन असते, जे त्याच्या नेट ध्रुवीयतेसाठी योगदान देते. म्हणून, NH3 चा शून्येतर ध्रुवीयता असतो. BeF2 आणि BF3 रेषीय आणि त्रिकोणी समतल आकृती असून बॉन्ड ध्रुवीयता रद्द होतात. CH4 चौकोनी आकृती असून सममिती असल्यामुळे ध्रुवीयता रद्द होतात. NH3 ची असममिती आणि जोडी इलेक्ट्रॉन ध्रुवीयता शून्येतर ठेवतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses molecular symmetry with dipole moment",
+        "Assumes all molecules with polar bonds have dipole moments",
+        null,
+        "Does not consider lone pair contribution to dipole moment"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies NH3 as the only molecule with a non-zero dipole moment due to its asymmetrical shape and lone pair. The reasoning for each distractor aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 106,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 107,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 108,
+          "pageStart": 88,
+          "pageEnd": 88,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following statements about the bond order and bond enthalpy of diatomic molecules is true?",
+      "choices": [
+        "Bond order and bond enthalpy are inversely related",
+        "The bond enthalpy of H₂ is greater than that of N₂",
+        "The bond order of N₂ is lower than that of O₂",
+        "Bond enthalpy increases with increasing bond order"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is that bond enthalpy increases with increasing bond order. This is because a higher bond order means a stronger bond, which requires more energy to break, resulting in higher bond enthalpy. The other options are incorrect: bond order and bond enthalpy are directly related, the bond enthalpy of N₂ is much higher than that of H₂, and the bond order of N₂ is higher than that of O₂.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन डायटॉमिक अणुओं के बंध क्रम और बंध एन्थैल्पी के बारे में सत्य है?",
+          "choices": [
+            "बंध क्रम और बंध एन्थैल्पी व्युत्क्रम रूप से संबंधित हैं",
+            "H₂ की बंध एन्थैल्पी N₂ की तुलना में अधिक होती है",
+            "N₂ का बंध क्रम O₂ के बंध क्रम से कम होता है",
+            "बंध एन्थैल्पी बंध क्रम में वृद्धि के साथ बढ़ती है"
+          ],
+          "solution": "सही उत्तर यह है कि बंध एन्थैल्पी बंध क्रम में वृद्धि के साथ बढ़ती है। इसका कारण यह है कि उच्च बंध क्रम एक मजबूत बंध का संकेत देता है, जिसे तोड़ने के लिए अधिक ऊर्जा की आवश्यकता होती है, जिसके परिणामस्वरूप बंध एन्थैल्पी अधिक होती है। अन्य विकल्प गलत हैं: बंध क्रम और बंध एन्थैल्पी सीधे संबंधित हैं, N₂ की बंध एन्थैल्पी H₂ की तुलना में बहुत अधिक होती है, और N₂ का बंध क्रम O₂ के बंध क्रम से अधिक होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान द्विपरमाणु अणूंच्या बॉन्ड ऑर्डर आणि बॉन्ड एन्थॅल्पीबद्दल खरा आहे?",
+          "choices": [
+            "बॉन्ड ऑर्डर आणि बॉन्ड एन्थॅल्पी व्यस्त संबंधित असतात",
+            "H₂ ची बॉन्ड एन्थॅल्पी N₂ पेक्षा जास्त असते",
+            "O₂ पेक्षा N₂ ची बॉन्ड ऑर्डर कमी असते",
+            "बॉन्ड एन्थॅल्पी बॉन्ड ऑर्डर वाढत जातो"
+          ],
+          "solution": "बॉन्ड एन्थॅल्पी बॉन्ड ऑर्डर वाढत जातो हे योग्य उत्तर आहे. हे कारण असे आहे की उच्च बॉन्ड ऑर्डर एक मजबूत बॉन्ड दर्शवतो, जे तोडण्यासाठी जास्त ऊर्जा लागते, ज्यामुळे बॉन्ड एन्थॅल्पी जास्त होते. इतर विकल्प चुकीचे आहेत: बॉन्ड ऑर्डर आणि बॉन्ड एन्थॅल्पी थोडे संबंधित असतात, N₂ ची बॉन्ड एन्थॅल्पी H₂ पेक्षा खूप जास्त असते, आणि O₂ पेक्षा N₂ ची बॉन्ड ऑर्डर जास्त असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the relationship between bond order and bond enthalpy",
+        "Confuses the bond enthalpy of H₂ with that of N₂",
+        "Incorrectly assumes the bond order of N₂ is lower than that of O₂",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that bond enthalpy increases with bond order, and the reasoning for the other options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 102,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 103,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 104,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 105,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a correct statement about lattice energy?",
+      "choices": [
+        "It is the energy required to break a molecule into its constituent atoms",
+        "It is the energy required to separate a gaseous ionic compound into its ions",
+        "It is the energy released when a solid ionic compound is formed from its gaseous ions",
+        "It is the energy required to form a covalent bond between two atoms"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that it is the energy released when a solid ionic compound is formed from its gaseous ions. Lattice energy is defined as the energy released when gaseous ions combine to form a solid ionic lattice. The other options are incorrect: breaking a molecule into atoms is related to bond dissociation energy, separating a gaseous ionic compound into ions is the reverse process, and forming a covalent bond is a different concept.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा लैटिस ऊर्जा के बारे में सही कथन है?",
+          "choices": [
+            "यह एक अणु के अपने घटक परमाणुओं में टूटने के लिए आवश्यक ऊर्जा है",
+            "यह एक गैसीय आयनिक यौगिक के आयनों में अलग होने के लिए आवश्यक ऊर्जा है",
+            "यह एक ठोस आयनिक यौगिक के गैसीय आयनों से बनने पर ऊर्जा के निकलने के लिए है",
+            "यह दो परमाणुओं के बीच एक सहसंयोजक बंधन बनाने के लिए आवश्यक ऊर्जा है"
+          ],
+          "solution": "सही उत्तर यह है कि यह गैसीय आयनों के संयोजन से एक ठोस आयनिक लैटिस के बनने पर ऊर्जा के निकलने के लिए है। लैटिस ऊर्जा की परिभाषा गैसीय आयनों के एक ठोस आयनिक लैटिस बनाने के लिए ऊर्जा के निकलने के रूप में है। अन्य विकल्प गलत हैं: एक अणु के अपने परमाणुओं में टूटना बंधन अपघटन ऊर्जा से संबंधित है, गैसीय आयनिक यौगिक के आयनों में अलग होना विपरीत प्रक्रिया है, और सहसंयोजक बंधन बनाना एक अलग अवधारणा है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for chemistry concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक ठीक विधान जाळी ऊर्जेबद्दल आहे?",
+          "choices": [
+            "ती अणूला त्याच्या घटक अणूंमध्ये तोडण्यासाठी आवश्यक ऊर्जा आहे",
+            "ती गॅसीय आयनिक यौगिकाला त्याच्या आयनांमध्ये विलग करण्यासाठी आवश्यक ऊर्जा आहे",
+            "ती घटक गॅसीय आयनांपासून घन आयनिक यौगिक तयार होण्यामध्ये मुक्त होणारी ऊर्जा आहे",
+            "ती दोन अणूंमध्ये सहसंयोजक बंध तयार होण्यासाठी आवश्यक ऊर्जा आहे"
+          ],
+          "solution": "योग्य उत्तर असे आहे की घटक गॅसीय आयनांपासून घन आयनिक यौगिक तयार होण्यामध्ये मुक्त होणारी ऊर्जा आहे. जाळी ऊर्जा गॅसीय आयनांच्या संयोजनामुळे घन आयनिक जाळी तयार होण्यामध्ये मुक्त होणारी ऊर्जा म्हणून व्याख्यात केली जाते. इतर विकल्प चूक आहेत: अणूला त्याच्या घटक अणूंमध्ये तोडणे बंध विघटन ऊर्जेशी संबंधित आहे, गॅसीय आयनिक यौगिकाला आयनांमध्ये विलग करणे हा उलटा प्रक्रिया आहे आणि सहसंयोजक बंध तयार होणे हा वेगळा अवधारणा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses bond dissociation energy with lattice energy",
+        "Incorrectly describes the reverse of lattice energy\",\"Correct statement\",\"Confuses lattice energy with covalent bond formation\"]},{",
+        null,
+        "difficulty"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2. Lattice energy is indeed the energy released when gaseous ions form a solid ionic compound. The other options confuse lattice energy with bond dissociation energy, the reverse process of lattice energy, and covalent bond formation, which are all valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 82,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "5. Chemical Bonding"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 83,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 84,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following best explains why N₂ is more stable than O₂?",
+      "choices": [
+        "N₂ has a higher bond order than O₂",
+        "N₂ has a lower bond enthalpy than O₂",
+        "N₂ has a higher number of unpaired electrons than O₂",
+        "N₂ has a lower bond length than O₂"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is that N₂ has a higher bond order than O₂. This is because N₂ has a bond order of 3, while O₂ has a bond order of 2. A higher bond order means a stronger bond, making N₂ more stable. The other options are incorrect: N₂ has a higher bond enthalpy, not lower, and fewer unpaired electrons, not more. Bond length is shorter for N₂, not longer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा N₂ के O₂ के मुकाबले अधिक स्थायी होने के कारण का सबसे अच्छा स्पष्टीकरण है?",
+          "choices": [
+            "N₂ का बंध क्रम O₂ के मुकाबले अधिक है",
+            "N₂ का बंध एन्थैल्पी O₂ के मुकाबले कम है",
+            "N₂ में O₂ के मुकाबले अधिक अयुग्मित इलेक्ट्रॉन हैं",
+            "N₂ का बंध लंबाई O₂ के मुकाबले कम है"
+          ],
+          "solution": "सही उत्तर यह है कि N₂ का बंध क्रम O₂ के मुकाबले अधिक है। इसका कारण यह है कि N₂ का बंध क्रम 3 है, जबकि O₂ का बंध क्रम 2 है। अधिक बंध क्रम का अर्थ है मजबूत बंध, जो N₂ को अधिक स्थायी बनाता है। अन्य विकल्प गलत हैं: N₂ का बंध एन्थैल्पी अधिक है, न कि कम, और अयुग्मित इलेक्ट्रॉन की संख्या कम है, न कि अधिक। बंध लंबाई N₂ के लिए छोटी है, न कि लंबी।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते N₂ हे O₂ पेकी अधिक स्थिर आहे याचे सर्वात चांगले स्पष्टीकरण आहे?",
+          "choices": [
+            "N₂ चा बंध क्रमांक O₂ पेकी जास्त आहे",
+            "N₂ चा बंध एन्थॅल्पी O₂ पेकी कमी आहे",
+            "N₂ च्या अयुग्मित इलेक्ट्रॉनची संख्या O₂ पेकी जास्त आहे",
+            "N₂ चा बंध लांबी O₂ पेकी कमी आहे"
+          ],
+          "solution": "सही उत्तर म्हणजे N₂ चा बंध क्रमांक O₂ पेकी जास्त आहे. हे कारण N₂ चा बंध क्रमांक 3 आहे, तर O₂ चा बंध क्रमांक 2 आहे. जास्त बंध क्रमांक असल्याने बंध जास्त शक्तिशाली असतो, ज्यामुळे N₂ अधिक स्थिर असतो. इतर पर्याय चुकीचे आहेत: N₂ चा बंध एन्थॅल्पी कमी नसून जास्त असतो, आणि अयुग्मित इलेक्ट्रॉनची संख्या जास्त नसून कमी असते. बंध लांबी N₂ ची लांबी कमी नसून जास्त असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the bond enthalpy of N₂ with that of O₂",
+        "Misunderstands the number of unpaired electrons in N₂ and O₂",
+        "Incorrectly assumes N₂ has a longer bond length than O₂"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Bond order directly correlates with bond strength and stability, and N₂ has a higher bond order (3) than O₂ (2). The other options reflect common misconceptions about bond enthalpy, unpaired electrons, and bond length.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 102,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 103,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 104,
+          "pageStart": 85,
+          "pageEnd": 85,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 105,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following factors does NOT influence the covalent character of an ionic bond?",
+      "choices": [
+        "Size of the cation",
+        "Size of the anion",
+        "Charge on the cation",
+        "Electron configuration of the anion"
+      ],
+      "answerIndex": 3,
+      "solution": "The electron configuration of the anion does not directly influence the covalent character of an ionic bond. The covalent character is influenced by the size of the cation, size of the anion, and charge on the cation. A smaller cation and larger anion increase covalent character. A higher charge on the cation also increases covalent character. The electron configuration of the anion is not a determining factor in this context. The size and charge of the cation affect its ability to polarize the anion, thereby increasing covalent character. The size of the anion also influences how easily it is polarized. The electron configuration of the anion is not directly relevant to the polarizing power of the cation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कारक आयनिक बंध के सहसंयोजी लक्षण को प्रभावित नहीं करता है?",
+          "choices": [
+            "धनायन का आकार",
+            "ऋणायन का आकार",
+            "धनायन पर आवेश",
+            "ऋणायन की इलेक्ट्रॉन व्यवस्था"
+          ],
+          "solution": "ऋणायन की इलेक्ट्रॉन व्यवस्था आयनिक बंध के सहसंयोजी लक्षण को सीधे प्रभावित नहीं करती है। सहसंयोजी लक्षण धनायन के आकार, ऋणायन के आकार और धनायन पर आवेश द्वारा प्रभावित होता है। छोटा धनायन और बड़ा ऋणायन सहसंयोजी लक्षण को बढ़ाता है। धनायन पर उच्च आवेश भी सहसंयोजी लक्षण को बढ़ाता है। ऋणायन की इलेक्ट्रॉन व्यवस्था इस संदर्भ में निर्णायक कारक नहीं है। धनायन के आकार और आवेश ऋणायन के पोलरीकरण क्षमता को प्रभावित करता है, जिससे सहसंयोजी लक्षण बढ़ जाता है। ऋणायन के आकार भी उसके पोलरीकरण में आसानी को प्रभावित करता है। ऋणायन की इलेक्ट्रॉन व्यवस्था धनायन की पोलरीकरण क्षमता से सीधे संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for chemical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता कारक आयनिक बंधाच्या सहसंयोजक लक्षाचा परिणाम करत नाही?",
+          "choices": [
+            "कॅटायनचा आकार",
+            "अनायनचा आकार",
+            "कॅटायनवरील आवेश",
+            "अनायनचे इलेक्ट्रॉन वितरण"
+          ],
+          "solution": "अनायनचे इलेक्ट्रॉन वितरण आयनिक बंधाच्या सहसंयोजक लक्षाचा थेट परिणाम करत नाही. सहसंयोजक लक्षाचा परिणाम कॅटायनच्या आकाराने, अनायनच्या आकाराने आणि कॅटायनवरील आवेशाने होतो. लहान कॅटायन आणि मोठा अनायन सहसंयोजक लक्ष वाढवतो. कॅटायनवरील उच्च आवेश सहसंयोजक लक्ष वाढवतो. अनायनचे इलेक्ट्रॉन वितरण हा या संदर्भात निर्णायक कारक नाही. कॅटायनच्या आकाराच्या आणि आवेशाच्या वर्णनाने अनायनला पोलराइझ करण्याची क्षमता प्रभावित होते, ज्यामुळे सहसंयोजक लक्ष वाढतो. अनायनच्या आकाराने त्याला पोलराइझ करण्याची सुलभता प्रभावित होते. अनायनचे इलेक्ट्रॉन वितरण आयनिक बंधाच्या सहसंयोजक लक्षाचा थेट संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemistry concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses anion's electron configuration with cation's polarizing power",
+        "Assumes all factors affect covalent character equally",
+        "Ignores the role of cation's charge in polarizing the anion",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the electron configuration of the anion does not directly influence the covalent character of an ionic bond, and the reasoning aligns with standard chemical principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 106,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 107,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 108,
+          "pageStart": 88,
+          "pageEnd": 88,
+          "headingPath": [
+            "5. Chemical Bonding",
+            "Cl + Cl Cl Cl or Cl - Cl"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T14:47:33.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

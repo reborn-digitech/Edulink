@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T01:54:33.504Z",
+  "generatedAt": "2026-11-07T11:54:42.800Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -3573,6 +3573,718 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T04:19:12.849Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of 1 copper pana in terms of gold dinar?",
+      "choices": [
+        "1/48",
+        "1/12",
+        "1/6",
+        "1/4"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 1 gold dinar equals 12 silver drammas and 1 silver dramma equals 4 copper panas, 1 gold dinar equals 12 × 4 = 48 copper panas. Therefore, 1 copper pana is 1/48 of a gold dinar. The other options do not match this calculation based on the given relationships.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1 सोने के दिनार में 1 तांबे के पाना का मूल्य क्या है?",
+          "choices": [
+            "1/48",
+            "1/12",
+            "1/6",
+            "1/4"
+          ],
+          "solution": "चूंकि 1 सोने के दिनार में 12 चांदी के ड्रम्मा होते हैं और 1 चांदी के ड्रम्मा में 4 तांबे के पाने होते हैं, इसलिए 1 सोने के दिनार में 12 × 4 = 48 तांबे के पाने होते हैं। इसलिए, 1 तांबे के पाना सोने के दिनार का 1/48 है। अन्य विकल्प दी गई संबंधों के आधार पर सही नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for coins (दिनार, ड्रम्मा, पाना).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1 तांब्य पाण्याची किंमत सोन्याच्या दिनारमध्ये किती आहे?",
+          "choices": [
+            "1/48",
+            "1/12",
+            "1/6",
+            "1/4"
+          ],
+          "solution": "कारण 1 सोन्याचा दिनार 12 रूपया द्रम्मांच्या बरोबरीचा आहे आणि 1 रूपया द्रम्मा 4 तांब्य पाण्यांच्या बरोबरीचा आहे, तर 1 सोन्याचा दिनार 12 × 4 = 48 तांब्य पाण्यांच्या बरोबरीचा आहे. त्यामुळे 1 तांब्य पाणी हे सोन्याच्या दिनारच्या 1/48 आहे. इतर विकल्प दिलेल्या संबंधांवर आधारित या गणनेशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for currency units.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the conversion of silver drammas to copper panas with the total value of a gold dinar.",
+        "Confuses the value of a silver dramma with that of a gold dinar.",
+        "Confuses the value of a silver dramma with that of a gold dinar in a different way than the second option."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically follows from the given conversion rates. The correct answer is 1/48, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 11,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 12,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 13,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:54:42.800Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the tap fills 1/5 of the tank in 1 hour, how much of the tank will it fill in 3 hours?",
+      "choices": [
+        "3/5",
+        "1/5",
+        "2/5",
+        "4/5"
+      ],
+      "answerIndex": 0,
+      "solution": "If the tap fills 1/5 of the tank in 1 hour, in 3 hours it will fill 3 times that amount, which is 3/5. The other options are incorrect because 1/5 is the amount filled in 1 hour, 2/5 is less than 3/5, and 4/5 is more than 3/5.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि नल 1 घंटे में टैंक के 1/5 भाग को भरता है, तो 3 घंटे में टैंक के कितना भाग भर जाएगा?",
+          "choices": [
+            "3/5",
+            "1/5",
+            "2/5",
+            "4/5"
+          ],
+          "solution": "यदि नल 1 घंटे में टैंक के 1/5 भाग को भरता है, तो 3 घंटे में यह 3 गुना भाग भरेगा, जो 3/5 है। अन्य विकल्प गलत हैं क्योंकि 1/5 एक घंटे में भरे गए भाग के बराबर है, 2/5, 3/5 से कम है और 4/5, 3/5 से अधिक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology. The correct answer is in the same position (option 1), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर टॅप 1 तासात टॅंकच्या 1/5 भागाला भरत असेल, तर 3 तासात टॅंक किती भरेल?",
+          "choices": [
+            "3/5",
+            "1/5",
+            "2/5",
+            "4/5"
+          ],
+          "solution": "जर टॅप 1 तासात टॅंकच्या 1/5 भागाला भरत असेल, तर 3 तासात तो 3 पट भरेल, जो 3/5 आहे. इतर विकल्प चुकीचे आहेत कारण 1/5 हा 1 तासात भरलेला भाग आहे, 2/5 हा 3/5 पेक्षा कमी आहे आणि 4/5 हा 3/5 पेक्षा जास्त आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the time is not multiplied with the fraction",
+        "Fails to account for the time factor",
+        "Adds the fractions incorrectly without considering the time"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. Multiplying 1/5 by 3 gives 3/5, which is the correct answer. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 14,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 15,
+          "pageStart": 30,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions",
+            "Learning Material Sheets"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 16,
+          "pageStart": 34,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions",
+            "Learning Material Sheets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:54:42.800Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A baker needs 1/2 kg of flour to make one loaf of bread. He has 5 kg of flour. How many loaves of bread can he make?",
+      "choices": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "answerIndex": 1,
+      "solution": "The baker needs 1/2 kg of flour for one loaf and has 5 kg in total. To find the number of loaves, divide 5 by 1/2. 5 ÷ (1/2) = 5 × 2 = 10. The other options are incorrect because they do not correctly represent the division of 5 by 1/2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बेकर को एक रोटी बनाने के लिए 1/2 किग्रा आटा की आवश्यकता होती है। उसके पास 5 किग्रा आटा है। वह कितनी रोटियां बना सकता है?",
+          "choices": [
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "solution": "बेकर को एक रोटी बनाने के लिए 1/2 किग्रा आटा की आवश्यकता होती है और उसके पास कुल 5 किग्रा आटा है। रोटियों की संख्या ज्ञात करने के लिए 5 को 1/2 से विभाजित करें। 5 ÷ (1/2) = 5 × 2 = 10। अन्य विकल्प गलत हैं क्योंकि वे 5 के 1/2 से विभाजन का सही रूप से प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Hindi terms for fractions and measurements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक बेकर एक लोफ ब्रेड बनवण्यासाठी 1/2 किलो गहू लागतो. त्याकडे 5 किलो गहू आहे. तो किती लोफ ब्रेड बनवू शकेल?",
+          "choices": [
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "solution": "बेकर एक लोफ ब्रेड बनवण्यासाठी 1/2 किलो गहू लागतो आणि त्याकडे एकूण 5 किलो गहू आहे. लोफ ब्रेडची संख्या शोधण्यासाठी 5 ला 1/2 ने भागा. 5 ÷ (1/2) = 5 × 2 = 10. इतर विकल्प अयोग्य आहेत कारण ते 5 ला 1/2 ने भागण्याचे योग्य प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terms for fractions and measurements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies 5 by 1/2 instead of dividing.",
+        null,
+        "Adds 5 and 1/2 instead of dividing.",
+        "Uses the incorrect value for the amount of flour needed per loaf."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Dividing 5 by 1/2 gives 10, which is the correct number of loaves. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 11,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 12,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 13,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:54:42.800Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a water tank is filled to 3/5 of its capacity, what part of the tank is empty?",
+      "choices": [
+        "2/5",
+        "3/5",
+        "1/5",
+        "4/5"
+      ],
+      "answerIndex": 0,
+      "solution": "If the tank is filled to 3/5, then the empty part is 1 - 3/5 = 2/5. The other options are incorrect because 3/5 represents the filled part, 1/5 is less than the correct answer, and 4/5 is more than the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पानी के टैंक को इसकी क्षमता के 3/5 भाग तक भर दिया जाता है, तो टैंक का कौन-सा भाग खाली है?",
+          "choices": [
+            "2/5",
+            "3/5",
+            "1/5",
+            "4/5"
+          ],
+          "solution": "यदि टैंक को 3/5 भाग तक भर दिया जाता है, तो खाली भाग 1 - 3/5 = 2/5 होता है। अन्य विकल्प गलत हैं क्योंकि 3/5 भरे हुए भाग को दर्शाता है, 1/5 सही उत्तर से कम है और 4/5 सही उत्तर से अधिक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक पाणी टॅंक त्याच्या क्षमतेच्या 3/5 पर्यंत भरला जातो, तर टॅंकच्या किती भागात पाणी नाही?",
+          "choices": [
+            "2/5",
+            "3/5",
+            "1/5",
+            "4/5"
+          ],
+          "solution": "जर टॅंक 3/5 पर्यंत भरला जात असेल तर खाली राहिलेला भाग 1 - 3/5 = 2/5 असेल. इतर विकल्प चुकीचे आहेत कारण 3/5 भरलेल्या भागाचे प्रतिनिधित्व करते, 1/5 हा योग्य उत्तरापेक्षा कमी आहे आणि 4/5 हा योग्य उत्तरापेक्षा जास्त आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the filled part with the empty part",
+        "Fails to subtract the fraction from 1",
+        "Adds the fractions incorrectly without considering the total"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution is mathematically sound. The correct answer is 2/5, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 14,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 15,
+          "pageStart": 30,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions",
+            "Learning Material Sheets"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 16,
+          "pageStart": 34,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions",
+            "Learning Material Sheets"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:54:42.800Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A car runs 16 km using 1 litre of petrol. How far will it go using 2 litres of petrol?",
+      "choices": [
+        "32 km",
+        "24 km",
+        "16 km",
+        "8 km"
+      ],
+      "answerIndex": 0,
+      "solution": "If 1 litre of petrol allows the car to run 16 km, then 2 litres will allow it to run 16 × 2 = 32 km. The other options are incorrect because they do not correctly represent the multiplication of 16 by 2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कार 1 लीटर पेट्रोल के उपयोग से 16 किमी चलती है। 2 लीटर पेट्रोल के उपयोग से यह कितनी दूर जाएगी?",
+          "choices": [
+            "32 किमी",
+            "24 किमी",
+            "16 किमी",
+            "8 किमी"
+          ],
+          "solution": "यदि 1 लीटर पेट्रोल के उपयोग से कार 16 किमी चलती है, तो 2 लीटर पेट्रोल के उपयोग से यह 16 × 2 = 32 किमी चलेगी। अन्य विकल्प गलत हैं क्योंकि वे 16 के 2 से गुणा को सही तरीके से नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position (option 1), and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक गाडी 1 लिटर पेट्रोल वापरून 16 किमी जाते. 2 लिटर पेट्रोल वापरून ती किती अंतर जाईल?",
+          "choices": [
+            "32 किमी",
+            "24 किमी",
+            "16 किमी",
+            "8 किमी"
+          ],
+          "solution": "जर 1 लिटर पेट्रोल गाडीला 16 किमी जाण्यास अनुमती देत असेल तर 2 लिटर पेट्रोल तिला 16 × 2 = 32 किमी जाण्यास अनुमती देईल. इतर विकल्प अयोग्य आहेत कारण ते 16 च्या 2 ने गुणाकाराचे योग्य प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 16 and 2 instead of multiplying.",
+        "Subtracts 2 from 16 instead of multiplying.",
+        "Divides 16 by 2 instead of multiplying."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 32 km, and the author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 11,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 12,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 13,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:54:42.800Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a fraction is given as 2/3, what is the value of its reciprocal?",
+      "choices": [
+        "3/2",
+        "2/3",
+        "1/2",
+        "1/3"
+      ],
+      "answerIndex": 0,
+      "solution": "The reciprocal of a fraction is found by swapping its numerator and denominator. For the fraction 2/3, swapping gives 3/2. This is correct because multiplying 2/3 by 3/2 results in 1. The other options do not reverse the numerator and denominator and therefore are not reciprocals.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक भिन्न 2/3 दी गई है, तो इसके व्युत्क्रम का मान क्या है?",
+          "choices": [
+            "3/2",
+            "2/3",
+            "1/2",
+            "1/3"
+          ],
+          "solution": "एक भिन्न का व्युत्क्रम उसके अंश और हर को बदलकर प्राप्त किया जाता है। भिन्न 2/3 के लिए, बदलने पर 3/2 प्राप्त होता है। यह सही है क्योंकि 2/3 को 3/2 से गुणा करने पर 1 प्राप्त होता है। अन्य विकल्प अंश और हर को बदलते नहीं हैं और इसलिए व्युत्क्रम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक अपूर्णांक 2/3 दिला असेल, तर त्याचा व्युत्क्रम किती असेल?",
+          "choices": [
+            "3/2",
+            "2/3",
+            "1/2",
+            "1/3"
+          ],
+          "solution": "अपूर्णांकाचा व्युत्क्रम शोधण्यासाठी अशा अपूर्णांकाच्या अंश आणि हर चे बदल करावे लागतात. 2/3 अपूर्णांकासाठी बदल केल्यास 3/2 मिळते. हे बरोबर आहे कारण 2/3 ला 3/2 ने गुणिल्यास 1 मिळतो. इतर विकल्प अंश आणि हर चे बदल करत नाहीत आणि त्यामुळे ते व्युत्क्रम नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the original fraction instead of the reciprocal",
+        "Chooses the original fraction instead of the reciprocal",
+        "Chooses the denominator of the original fraction instead of the reciprocal"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The reciprocal of 2/3 is indeed 3/2, and the reasoning provided by the author is accurate.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.2 Division of Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.2 Division of Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:54:42.800Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a square has a total area of 1 square unit and the shaded region is of the area of the red square, which is of the total area, what fraction of the total area is the shaded region?",
+      "choices": [
+        "1/8",
+        "1/16",
+        "1/32",
+        "1/64"
+      ],
+      "answerIndex": 1,
+      "solution": "The red square occupies a fraction of the total area, and the shaded region is a portion of the yellow triangle, which itself is half of the red square. By multiplying these fractions, the shaded region is found to be 1/16 of the total area. The option 1/8 is incorrect because it does not account for the final division, while 1/32 and 1/64 are too small as they involve unnecessary divisions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वर्ग का कुल क्षेत्रफल 1 वर्ग इकाई है और छायांकित क्षेत्र लाल वर्ग के क्षेत्रफल का है, जो कुल क्षेत्रफल का है, तो छायांकित क्षेत्र कुल क्षेत्रफल का कौन-सा भिन्न है?",
+          "choices": [
+            "1/8",
+            "1/16",
+            "1/32",
+            "1/64"
+          ],
+          "solution": "लाल वर्ग कुल क्षेत्रफल का एक भिन्न भाग लेता है, और छायांकित क्षेत्र पीले त्रिभुज के एक हिस्से के रूप में होता है, जो लाल वर्ग के आधे के बराबर होता है। इन भिन्नों को गुणा करके, छायांकित क्षेत्र कुल क्षेत्रफल का 1/16 होता है। विकल्प 1/8 गलत है क्योंकि यह अंतिम विभाजन को ध्यान में नहीं रखता है, जबकि 1/32 और 1/64 बहुत छोटे हैं क्योंकि ये अवांछित विभाजनों के कारण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the meaning of the original English question, with appropriate technical terms and consistent structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक चौरसाचे एकूण क्षेत्रफळ 1 वर्ग एकक आहे आणि छायांकित प्रदेश हा लाल चौरसाच्या क्षेत्रफळाचा आहे, जो एकूण क्षेत्रफळाच्या आहे. छायांकित प्रदेश एकूण क्षेत्रफळाच्या किती भाग आहे?",
+          "choices": [
+            "1/8",
+            "1/16",
+            "1/32",
+            "1/64"
+          ],
+          "solution": "लाल चौरस एकूण क्षेत्रफळाच्या भाग घेतो आणि छायांकित प्रदेश हा पांढरा त्रिकोणाच्या भागात आहे, जो लाल चौरसाच्या अर्ध्या आहे. या भागांच्या गुणाकाराने, छायांकित प्रदेश एकूण क्षेत्रफळाच्या 1/16 भाग आहे. 1/8 हा विकल्प चुकीचा आहे कारण तो अंतिम विभाजन लक्षात घेत नाही, तर 1/32 आणि 1/64 चूकीचे आहेत कारण ते अवांछित विभाजनांमध्ये जातात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the original English question, with appropriate terminology and structure. The solution and options are consistent with the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "multiplies the fractions incorrectly as 1/4 × 1/2 = 1/8",
+        null,
+        "divides by 2 twice instead of once",
+        "confuses the final fraction with a different division"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is logically sound, correctly identifying the shaded region as 1/16 of the total area. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.2 Division of Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.2 Division of Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp108.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 8: Working with Fractions",
+            "8.3 Some Problems Involving Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:54:42.800Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -3775,6 +3775,294 @@
       "generatedAt": "2026-10-19T06:47:03.250Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which number system uses only two symbols?",
+      "choices": [
+        "Base-10",
+        "Base-8",
+        "Base-5",
+        "Base-2"
+      ],
+      "answerIndex": 3,
+      "solution": "Base-2 uses only two symbols, 0 and 1, which are the only digits required in this number system. Other bases, like Base-10, Base-8, and Base-5, require more than two symbols to represent all possible values. Therefore, Base-2 is the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी संख्या प्रणाली केवल दो प्रतीकों का उपयोग करती है?",
+          "choices": [
+            "बेस-10",
+            "बेस-8",
+            "बेस-5",
+            "बेस-2"
+          ],
+          "solution": "बेस-2 केवल दो प्रतीकों, 0 और 1 का उपयोग करता है, जो इस संख्या प्रणाली में आवश्यक अंक हैं। अन्य बेस, जैसे बेस-10, बेस-8 और बेस-5, सभी संभावित मानों का प्रतिनिधित्व करने के लिए दो से अधिक प्रतीकों की आवश्यकता होती है। इसलिए, बेस-2 सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या संख्या प्रणालीमध्ये केवळ दोन प्रतीकांचा वापर होतो?",
+          "choices": [
+            "बेस-10",
+            "बेस-8",
+            "बेस-5",
+            "बेस-2"
+          ],
+          "solution": "बेस-2 मध्ये केवळ दोन प्रतीकांचा वापर होतो, 0 आणि 1, जे या संख्या प्रणालीमध्ये आवश्यक असलेले एकमात्र अंक आहेत. इतर बेस, जसे की बेस-10, बेस-8 आणि बेस-5, या सर्व मूल्यांचे प्रतिनिधित्व करण्यासाठी दोनपेक्षा जास्त प्रतीकांची आवश्यकता असते. त्यामुळे बेस-2 हे योग्य उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Marathi technical terms like 'बेस' for 'base'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses base-10 with base-2",
+        "Thinks base-8 uses only two symbols",
+        "Thinks base-5 uses only two symbols",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies base-2 as the number system that uses only two symbols. The distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp103.pdf",
+          "ordinal": 25,
+          "pageStart": 44,
+          "pageEnd": 46,
+          "headingPath": [
+            "Chapter 3: A Story of Numbers",
+            "3.4. Place Value Representation",
+            "A STORY OF NUMBERS"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp103.pdf",
+          "ordinal": 26,
+          "pageStart": 46,
+          "pageEnd": 46,
+          "headingPath": [
+            "Chapter 3: A Story of Numbers",
+            "3.4. Place Value Representation",
+            "A STORY OF NUMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:26:43.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main advantage of a base-n number system compared to the Roman number system?",
+      "choices": [
+        "It allows for easier multiplication and division",
+        "It uses fewer symbols to represent numbers",
+        "It is easier to remember the rules for writing numbers",
+        "It is easier to write large numbers"
+      ],
+      "answerIndex": 0,
+      "solution": "The main advantage of a base-n number system is that it allows for easier multiplication and division. This is because the structure of base-n systems, with consistent place values based on powers of a single number, simplifies arithmetic operations. The other options are incorrect because Roman numerals can sometimes use fewer symbols for small numbers, the rules for Roman numerals are not necessarily harder to remember, and writing large numbers in Roman numerals is not inherently easier.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बेस-एन संख्या प्रणाली का मुख्य लाभ रोमन संख्या प्रणाली की तुलना में क्या है?",
+          "choices": [
+            "इसके द्वारा गुणन और भाग करना आसान होता है",
+            "इसके द्वारा संख्याओं को निरूपित करने के लिए कम संकेतों का उपयोग किया जाता है",
+            "संख्याएं लिखने के नियमों को याद रखना आसान होता है",
+            "बड़ी संख्याएं लिखना आसान होता है"
+          ],
+          "solution": "बेस-एन संख्या प्रणाली का मुख्य लाभ यह है कि इसके द्वारा गुणन और भाग करना आसान होता है। इसकी संरचना, जो एक ही संख्या के घातों पर आधारित स्थानीय मूल्यों के साथ होती है, अंकगणितीय संक्रियाओं को सरल बनाती है। अन्य विकल्प गलत हैं क्योंकि छोटी संख्याओं के लिए रोमन अंक कभी-कभी कम संकेतों का उपयोग कर सकते हैं, रोमन अंकों के लिए नियम आवश्यक रूप से कठिन नहीं होते हैं, और रोमन अंकों में बड़ी संख्याएं लिखना आवश्यक रूप से आसान नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer remains option (1) and the explanation is consistent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आधार-एन संख्या पद्धतीचा रोमन संख्या पद्धतीच्या तुलनेत मुख्य फायदा काय आहे?",
+          "choices": [
+            "ते गुणाकार आणि भागाकारसाठी सोपे करते",
+            "ते संख्या दर्शविण्यासाठी कमी प्रतीक वापरते",
+            "ते संख्या लिहिण्याच्या नियमांचे आठवण करणे सोपे करते",
+            "ते मोठ्या संख्या लिहिण्यासाठी सोपे करते"
+          ],
+          "solution": "आधार-एन संख्या पद्धतीचा मुख्य फायदा त्याच्या गुणाकार आणि भागाकारसाठी सोपे करणे आहे. हे त्याच्या संरचनेमुळे होते, ज्यामध्ये एकाच संख्येच्या घातांवर आधारित स्थान मूल्य असतात, जे अंकगणितीय क्रियांना सोपे करतात. इतर विकल्प चुकीचे आहेत कारण रोमन संख्या लहान संख्यांसाठी काहीवेळा कमी प्रतीक वापरू शकतात, रोमन संख्यांच्या नियमांचे आठवण करणे आवश्यकतेपेक्षा जास्त सोपे नसते आणि रोमन संख्यांमध्ये मोठ्या संख्या लिहिणे अनिवार्यपणे सोपे नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students may think that fewer symbols always mean a better system, not realizing that Roman numerals can represent large numbers with relatively few symbols but are inefficient for arithmetic.",
+        "students may think that simplicity of rules is the main advantage, not the efficiency of arithmetic",
+        "students may think that Roman numerals are more complicated for large numbers, not realizing that base-n systems allow for more efficient notation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the main advantage of a base-n system is easier arithmetic operations, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp103.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: A Story of Numbers",
+            "3.2 Some Early Number Systems"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp103.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: A Story of Numbers",
+            "3.2 Some Early Number Systems"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp103.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: A Story of Numbers",
+            "3.3 The Idea of a Base"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp103.pdf",
+          "ordinal": 12,
+          "pageStart": 16,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: A Story of Numbers",
+            "3.3 The Idea of a Base"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:26:43.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a number system is based on 3 fingers, what would be the maximum digit in that system?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "solution": "In any base-n number system, the maximum digit is n-1. So, in a base-3 system, the maximum digit is 2. The other options are incorrect because they do not follow this rule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या प्रणाली 3 उंगलियों पर आधारित है, तो उस प्रणाली में अधिकतम अंक क्या होगा?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "किसी भी n-आधारी संख्या प्रणाली में, अधिकतम अंक n-1 होता है। अतः आधार-3 प्रणाली में, अधिकतम अंक 2 होगा। अन्य विकल्प गलत हैं क्योंकि वे इस नियम का अनुसरण नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका संख्या पद्धतीचा आधार 3 बोटांवर असेल, तर या पद्धतीत अधिकतम अंक काय असेल?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "कोणत्याही बेस-n संख्या पद्धतीत, अधिकतम अंक n-1 असतो. म्हणून, बेस-3 पद्धतीत, अधिकतम अंक 2 असतो. इतर विकल्प अयोग्य आहेत कारण ते या नियमाचे पालन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the base as the maximum digit",
+        null,
+        "Assumes the maximum digit is the same as base-10",
+        "Chooses the next higher number as the maximum digit"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the rule that in a base-n system, the maximum digit is n-1. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp103.pdf",
+          "ordinal": 25,
+          "pageStart": 44,
+          "pageEnd": 46,
+          "headingPath": [
+            "Chapter 3: A Story of Numbers",
+            "3.4. Place Value Representation",
+            "A STORY OF NUMBERS"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp103.pdf",
+          "ordinal": 26,
+          "pageStart": 46,
+          "pageEnd": 46,
+          "headingPath": [
+            "Chapter 3: A Story of Numbers",
+            "3.4. Place Value Representation",
+            "A STORY OF NUMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:26:43.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

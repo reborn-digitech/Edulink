@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:20:55.821Z",
+  "generatedAt": "2026-11-07T19:06:18.022Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1031,6 +1031,712 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:27:52.502Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If x varies directly as y, which of the following equations represents this relationship?",
+      "choices": [
+        "x = ky",
+        "x = k + y",
+        "x = y/k",
+        "x = y - k"
+      ],
+      "answerIndex": 0,
+      "solution": "When x varies directly as y, it means that x is proportional to y, which is mathematically expressed as x = ky, where k is the constant of proportionality. The other options do not represent direct variation because they involve addition, division, or subtraction, which do not reflect a proportional relationship between x and y.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि x, y के सीधे अनुपात में होता है, तो निम्नलिखित में से कौन-सा समीकरण इस संबंध का प्रतिनिधित्व करता है?",
+          "choices": [
+            "x = ky",
+            "x = k + y",
+            "x = y/k",
+            "x = y - k"
+          ],
+          "solution": "जब x, y के सीधे अनुपात में होता है, तो इसका अर्थ है कि x, y के समानुपाती होता है, जिसे गणितीय रूप से x = ky के रूप में व्यक्त किया जाता है, जहां k समानुपाती स्थिरांक होता है। अन्य विकल्प सीधे अनुपात का प्रतिनिधित्व नहीं करते क्योंकि वे जोड़, भाग या घटाव का उपयोग करते हैं, जो x और y के बीच एक समानुपाती संबंध को प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर x अनुक्रम रूपात y शी बदलते, तर खालीलपैकी कोणते समीकरण या संबंधाचे प्रतिनिधित्व करते?",
+          "choices": [
+            "x = ky",
+            "x = k + y",
+            "x = y/k",
+            "x = y - k"
+          ],
+          "solution": "जर x अनुक्रम रूपात y शी बदलते, तर हे अर्थ असतो की x, y शी अनुपातात असते, जे गणितीयरीत्या x = ky असे लिहिले जाते, जेथे k हा अनुपाताचा स्थिरांक असतो. इतर विकल्प अनुक्रम बदलाचे प्रतिनिधित्व करत नाहीत कारण त्यांमध्ये जोडणे, भागाकार किंवा वजाबाकी असते, जे x आणि y दरम्यान अनुपातात बदल दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds k to y instead of multiplying",
+        "Divides y by k instead of multiplying",
+        "Subtracts k from y instead of multiplying"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as direct variation is defined by x = ky. The other options represent incorrect operations (addition, division, subtraction) that do not match the definition of direct variation.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 27,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 28,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 29,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "7. Variation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:06:18.022Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following situations shows inverse variation?",
+      "choices": [
+        "Number of workers and time to complete a job",
+        "Number of pipes and time to fill a tank",
+        "Petrol filled and its cost",
+        "Area of a circle and its radius"
+      ],
+      "answerIndex": 0,
+      "solution": "Inverse variation occurs when one quantity increases and the other decreases. The number of workers and time to complete a job show inverse variation because more workers mean less time. The other options show direct variation or no variation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी स्थिति व्युत्क्रम समानुपात दर्शाती है?",
+          "choices": [
+            "कारीगरों की संख्या और कार्य पूरा करने में लगा समय",
+            "नलों की संख्या और टैंक भरने में लगा समय",
+            "भरे गए पेट्रोल की मात्रा और इसकी कीमत",
+            "वृत्त का क्षेत्रफल और इसकी त्रिज्या"
+          ],
+          "solution": "व्युत्क्रम समानुपात तब होता है जब एक राशि बढ़ती है और दूसरी घटती है। कारीगरों की संख्या और कार्य पूरा करने में लगा समय व्युत्क्रम समानुपात दर्शाती है क्योंकि अधिक कारीगरों के कारण कम समय लगता है। अन्य विकल्प सीधा समानुपात या कोई समानुपात नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणती स्थिती व्यस्त प्रमाण दर्शविते?",
+          "choices": [
+            "कामगारांची संख्या आणि काम पूर्ण करण्यासाठी लागणारा वेळ",
+            "पाइपची संख्या आणि टॅंक भरण्यासाठी लागणारा वेळ",
+            "भरलेल्या पेट्रोलची मात्रा आणि त्याची किंमत",
+            "वर्तुळाचे क्षेत्रफळ आणि त्याचा त्रिज्या"
+          ],
+          "solution": "व्यस्त प्रमाण तेव्हा होते जेव्हा एका मालमत्तेची वाढ होते आणि दुसऱ्याची कमी होते. कामगारांची संख्या आणि काम पूर्ण करण्यासाठी लागणारा वेळ व्यस्त प्रमाण दर्शविते कारण जास्त कामगार लहान वेळ लागतात. इतर विकल्प दुय्यम प्रमाण किंवा कोणताही प्रमाण दर्शवित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses inverse with direct variation",
+        "confuses inverse with direct variation",
+        "confuses inverse with direct variation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as more workers mean less time to complete a job, which is inverse variation. The other options are direct variations or unrelated. The author's reasoning is sound.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 30,
+          "pageStart": 50,
+          "pageEnd": 50,
+          "headingPath": [
+            "7. Variation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:06:18.022Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of direct variation?",
+      "choices": [
+        "Number of workers and time to complete a job",
+        "Number of pipes and time to fill a tank",
+        "Petrol filled and its cost",
+        "Area of a circle and its radius"
+      ],
+      "answerIndex": 2,
+      "solution": "Direct variation occurs when one quantity increases with the other. The amount of petrol filled and its cost show direct variation because more petrol means higher cost. The other options show inverse or no variation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अनुक्रमानुपाती परिवर्तन का उदाहरण है?",
+          "choices": [
+            "कार्य पूरा करने में कारीगरों की संख्या और समय",
+            "टैंक भरने में पाइपों की संख्या और समय",
+            "भरे गए पेट्रोल और उसकी कीमत",
+            "एक वृत्त का क्षेत्रफल और इसकी त्रिज्या"
+          ],
+          "solution": "अनुक्रमानुपाती परिवर्तन तब होता है जब एक मात्रा दूसरे के साथ बढ़ती है। भरे गए पेट्रोल और उसकी कीमत अनुक्रमानुपाती परिवर्तन दर्शाते हैं क्योंकि अधिक पेट्रोल के लिए अधिक कीमत होती है। अन्य विकल्प व्युत्क्रमानुपाती या कोई परिवर्तन नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. All options are correctly translated and maintain their original logical relationships. The correct answer remains option (2) and the explanation is consistent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अप्रत्यक्ष बदलाचे उदाहरण आहे?",
+          "choices": [
+            "कामगारांची संख्या आणि काम पूर्ण करण्यासाठी लागणारा वेळ",
+            "नळांची संख्या आणि टॅंक भरण्यासाठी लागणारा वेळ",
+            "भरलेल्या पेट्रोलची मात्रा आणि त्याची किंमत",
+            "वर्तुळाचे क्षेत्रफळ आणि त्याचा त्रिज्या"
+          ],
+          "solution": "अप्रत्यक्ष बदल होतो जेव्हा एका मात्रेची वाढ दुसऱ्याच्या कमी होते. पेट्रोल भरल्याची मात्रा आणि त्याची किंमत अप्रत्यक्ष बदल दर्शवतात कारण जास्त पेट्रोल भरल्यास खर्च जास्त होतो. इतर विकल्प व्यत्ययकारी किंवा निर्दयी बदल दर्शवतात.",
+          "imageAlt": null,
+          "critique": "Stem and solution have opposite meaning (direct vs. inverse).",
+          "flag": "translation critique: meaning changed"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses inverse with direct variation",
+        "confuses inverse with direct variation",
+        null,
+        "confuses inverse with direct variation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as petrol filled and its cost are directly proportional. The other options involve inverse or unrelated relationships, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 30,
+          "pageStart": 50,
+          "pageEnd": 50,
+          "headingPath": [
+            "7. Variation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:06:18.022Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the cost of 9 notebooks is ` 180, what is the cost of 1 notebook?",
+      "choices": [
+        "` 10",
+        "` 20",
+        "` 30",
+        "` 40"
+      ],
+      "answerIndex": 1,
+      "solution": "The cost of 9 notebooks is ` 180, so the cost of 1 notebook is ` 180 ÷ 9 = ` 20. The option ` 10 is incorrect because it divides by 18 instead of 9. The option ` 30 is incorrect because it multiplies instead of divides. The option ` 40 is incorrect because it assumes the cost per notebook is ` 40 instead of ` 20.",
+      "checkExpr": "180/9",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 9 नोटबुक का मूल्य ` 180 है, तो 1 नोटबुक का मूल्य क्या है?",
+          "choices": [
+            "` 10",
+            "` 20",
+            "` 30",
+            "` 40"
+          ],
+          "solution": "9 नोटबुक का मूल्य ` 180 है, अतः 1 नोटबुक का मूल्य ` 180 ÷ 9 = ` 20 है। ` 10 विकल्प गलत है क्योंकि इसमें 18 से भाग दिया गया है बजाय 9 के। ` 30 विकल्प गलत है क्योंकि इसमें गुणा किया गया है बजाय भाग के। ` 40 विकल्प गलत है क्योंकि इसमें माना गया है कि प्रति नोटबुक का मूल्य ` 40 है बजाय ` 20 के।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "9 नोटबुकची किंमत 180 आहे, तर 1 नोटबुकची किंमत किती?",
+          "choices": [
+            "10",
+            "20",
+            "30",
+            "40"
+          ],
+          "solution": "9 नोटबुकची किंमत 180 आहे, म्हणून 1 नोटबुकची किंमत 180 ÷ 9 = 20 आहे. 10 ची पर्याय चुकीचा आहे कारण 9 ऐवजी 18 ने भाग दिला गेला आहे. 30 ची पर्याय चुकीचा आहे कारण भागाकारऐवजी गुणाकार केला गेला आहे. 40 ची पर्याय चुकीचा आहे कारण नोटबुकची किंमत 40 ऐवजी 20 आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "divides by 18 instead of 9",
+        null,
+        "multiplies instead of divides",
+        "assumes the cost per notebook is 40 instead of 20"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. The correct answer is 20, and the reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 27,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 28,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 29,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "7. Variation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:06:18.022Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 15 workers can build a wall in 48 hours, how many workers are needed to build the same wall in 30 hours?",
+      "choices": [
+        "24",
+        "30",
+        "40",
+        "50"
+      ],
+      "answerIndex": 0,
+      "solution": "This is a case of inverse variation. The number of workers and time are inversely proportional. So, 15 × 48 = x × 30, which gives x = 24. The other options do not satisfy the inverse relationship.",
+      "checkExpr": "15*48/30",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 15 कारीगर एक दीवार को 48 घंटे में बना सकते हैं, तो उसी दीवार को 30 घंटे में बनाने के लिए कितने कारीगर चाहिए?",
+          "choices": [
+            "24",
+            "30",
+            "40",
+            "50"
+          ],
+          "solution": "यह व्युत्क्रम अनुपात का एक उदाहरण है। कारीगरों की संख्या और समय व्युत्क्रम रूप से समानुपाती हैं। इसलिए, 15 × 48 = x × 30, जिसके परिणामस्वरूप x = 24। अन्य विकल्प व्युत्क्रम संबंध को संतुष्ट नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'व्युत्क्रम अनुपात' for 'inverse variation'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "15 कामगार एक भिंत 48 तासांत बांधू शकतात, तर तीच भिंत 30 तासांत बांधण्यासाठी किती कामगारांची आवश्यकता असेल?",
+          "choices": [
+            "24",
+            "30",
+            "40",
+            "50"
+          ],
+          "solution": "हे व्यस्त प्रमाणाचे उदाहरण आहे. कामगारांची संख्या आणि वेळ व्यस्त प्रमाणात असतात. म्हणून, 15 × 48 = x × 30, ज्यामुळे x = 24 मिळते. इतर विकल्प व्यस्त प्रमाणाच्या संबंधाला पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'व्यस्त प्रमाण' for 'inverse variation'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses direct variation instead of inverse",
+        "incorrect multiplication",
+        "adds the hours instead of multiplying"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question involves inverse variation, and the solution correctly uses the inverse relationship between workers and time. The correct answer is 24, and the author's reasoning for the other options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 30,
+          "pageStart": 50,
+          "pageEnd": 50,
+          "headingPath": [
+            "7. Variation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:06:18.022Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the number of workers and the number of days to complete a work are in inverse variation, and 15 workers take 8 days to complete the work, how many workers are needed to finish the work in 6 days?",
+      "choices": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "answerIndex": 1,
+      "solution": "Since the number of workers and days are in inverse variation, the product of workers and days is constant. So, 15 × 8 = 120. To find the number of workers needed for 6 days, 120 ÷ 6 = 20. The option 10 is incorrect because it assumes the product is 60 instead of 120. The option 30 is incorrect because it assumes the product is 180 instead of 120. The option 40 is incorrect because it assumes the product is 240 instead of 120.",
+      "checkExpr": "(15*8)/6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कार्य पूरा करने में कर्मचारियों की संख्या और दिनों की संख्या व्युत्क्रम अनुपात में है, और 15 कर्मचारी कार्य को पूरा करने में 8 दिन लेते हैं, तो 6 दिन में कार्य पूरा करने के लिए कितने कर्मचारियों की आवश्यकता होगी?",
+          "choices": [
+            "10",
+            "20",
+            "30",
+            "40"
+          ],
+          "solution": "क्योंकि कर्मचारियों की संख्या और दिनों की संख्या व्युत्क्रम अनुपात में है, कर्मचारियों और दिनों का गुणनफल नियत होता है। इसलिए, 15 × 8 = 120। 6 दिन में कार्य पूरा करने के लिए कर्मचारियों की संख्या ज्ञात करने के लिए, 120 ÷ 6 = 20। विकल्प 10 गलत है क्योंकि यह गुणनफल 60 के बजाय 120 मानता है। विकल्प 30 गलत है क्योंकि यह गुणनफल 180 के बजाय 120 मानता है। विकल्प 40 गलत है क्योंकि यह गुणनफल 240 के बजाय 120 मानता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms consistent with Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर काम पूर्ण करण्यासाठी कामगारांची संख्या आणि दिवसांची संख्या व्यस्त विचलनात असेल, आणि 15 कामगारांना काम पूर्ण करण्यास 8 दिवस लागत असतील, तर 6 दिवसांत काम पूर्ण करण्यास किती कामगारांची आवश्यकता असेल?",
+          "choices": [
+            "10",
+            "20",
+            "30",
+            "40"
+          ],
+          "solution": "कामगार आणि दिवसांची संख्या व्यस्त विचलनात असल्यामुळे, कामगार आणि दिवसांचा गुणाकार स्थिर असतो. म्हणून, 15 × 8 = 120. 6 दिवसांत काम पूर्ण करण्यासाठी कामगारांची संख्या शोधण्यासाठी, 120 ÷ 6 = 20. विकल्प 10 चूक आहे कारण तो गुणाकार 60 असेल असे मानतो जेव्हा खरा गुणाकार 120 आहे. विकल्प 30 चूक आहे कारण तो गुणाकार 180 असेल असे मानतो जेव्हा खरा गुणाकार 120 आहे. विकल्प 40 चूक आहे कारण तो गुणाकार 240 असेल असे मानतो जेव्हा खरा गुणाकार 120 आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for inverse variation and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes the product is 60 instead of 120",
+        null,
+        "assumes the product is 180 instead of 120",
+        "assumes the product is 240 instead of 120"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the concept of inverse variation, where the product of workers and days remains constant. The calculation 15 × 8 = 120 and 120 ÷ 6 = 20 is accurate, and the reasoning for the incorrect options is valid.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 27,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 28,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 29,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "7. Variation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:06:18.022Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the cost of groundnuts is directly proportional to its weight, and the cost of 5 kg of groundnuts is ` 450, what is the cost of 100 kg of groundnuts?",
+      "choices": [
+        "` 9000",
+        "` 10000",
+        "` 12000",
+        "` 15000"
+      ],
+      "answerIndex": 0,
+      "solution": "Since the cost is directly proportional to weight, the constant of variation is 450 ÷ 5 = 90. Therefore, the cost of 100 kg is 90 × 100 = ` 9000. The option ` 10000 is incorrect because it assumes the constant is 100 instead of 90. The option ` 12000 is incorrect because it assumes the constant is 120 instead of 90. The option ` 15000 is incorrect because it assumes the constant is 150 instead of 90.",
+      "checkExpr": "90*100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि मूंगफली का मूल्य इसके भार के सीधे आनुपातिक है, और 5 किग्रा मूंगफली का मूल्य 450 रुपए है, तो 100 किग्रा मूंगफली का मूल्य क्या है?",
+          "choices": [
+            "9000 रुपए",
+            "10000 रुपए",
+            "12000 रुपए",
+            "15000 रुपए"
+          ],
+          "solution": "चूंकि मूल्य भार के सीधे आनुपातिक है, इसलिए अनुपात स्थिरांक 450 ÷ 5 = 90 है। इसलिए, 100 किग्रा का मूल्य 90 × 100 = 9000 रुपए है। 10000 रुपए वाला विकल्प गलत है क्योंकि यह मान लेता है कि अनुपात स्थिरांक 100 है। 12000 रुपए वाला विकल्प गलत है क्योंकि यह मान लेता है कि अनुपात स्थिरांक 120 है। 15000 रुपए वाला विकल्प गलत है क्योंकि यह मान लेता है कि अनुपात स्थिरांक 150 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर ग्राऊंडनट्सची किंमत त्याच्या वजनाशी थेट प्रमाणात असेल, आणि 5 किलो ग्राऊंडनट्सची किंमत 450 आहे, तर 100 किलो ग्राऊंडनट्सची किंमत किती असेल?",
+          "choices": [
+            "9000",
+            "10000",
+            "12000",
+            "15000"
+          ],
+          "solution": "जर किंमत वजनाशी थेट प्रमाणात असेल तर, बदलाचा खासगी अंक 450 ÷ 5 = 90 आहे. म्हणून, 100 किलोची किंमत 90 × 100 = 9000 आहे. 10000 ची निवड चुकीची आहे कारण ते बदलाचा खासगी अंक 100 मानते, 90 नाही. 12000 ची निवड चुकीची आहे कारण ते बदलाचा खासगी अंक 120 मानते, 90 नाही. 15000 ची निवड चुकीची आहे कारण ते बदलाचा खासगी अंक 150 मानते, 90 नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes the constant is 100 instead of 90",
+        "assumes the constant is 120 instead of 90",
+        "assumes the constant is 150 instead of 90"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and the reasoning aligns with the correct approach. The key is correct, and the distractors are based on plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 27,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 28,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 29,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "7. Variation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:06:18.022Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If x varies directly as the square of y, and x = 16 when y = 2, what is the value of x when y = 4?",
+      "choices": [
+        "64",
+        "32",
+        "16",
+        "8"
+      ],
+      "answerIndex": 0,
+      "solution": "If x varies directly as the square of y, then x = ky². Using x = 16 and y = 2, we find k = 4. So, when y = 4, x = 4 × 4² = 64. The other options result from incorrect calculations or misinterpretations of the direct variation with the square of y.",
+      "checkExpr": "4*4*4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि x, y के वर्ग के सीधे अनुपात में है, और x = 16 जब y = 2 है, तो y = 4 पर x का मान क्या है?",
+          "choices": [
+            "64",
+            "32",
+            "16",
+            "8"
+          ],
+          "solution": "यदि x, y के वर्ग के सीधे अनुपात में है, तो x = ky²। x = 16 और y = 2 का उपयोग करके, हम k = 4 पाते हैं। इसलिए, जब y = 4 है, तो x = 4 × 4² = 64। अन्य विकल्प गलत गणना या y के वर्ग के सीधे अनुपात के गलत व्याख्या से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर x, y च्या वर्गाशी लक्ष्य बदलत असेल आणि x = 16 असेल तर y = 2 असेल, तर y = 4 असताना x चे मूल्य किती असेल?",
+          "choices": [
+            "64",
+            "32",
+            "16",
+            "8"
+          ],
+          "solution": "जर x, y च्या वर्गाशी लक्ष्य बदलत असेल, तर x = ky². x = 16 आणि y = 2 वापरून, आम्ही k = 4 शोधतो. म्हणून, y = 4 असताना, x = 4 × 4² = 64. इतर विकल्प अपयशी गणना किंवा y च्या वर्गाशी लक्ष्य बदलाच्या चुकीच्या अटीमुळे येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for direct variation and square.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to square y",
+        "Uses the original value of x",
+        "Uses the value of y directly instead of squaring it"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the direct variation relationship x = ky², calculates k = 4, and substitutes y = 4 to find x = 64. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 27,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 28,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "7. Variation"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 29,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "7. Variation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:06:18.022Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

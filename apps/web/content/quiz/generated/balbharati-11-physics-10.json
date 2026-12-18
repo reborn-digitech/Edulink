@@ -1,0 +1,1350 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 10 — Electrostatics",
+  "name": "Electrostatics",
+  "slug": "balbharati-physics-11-electrostatics",
+  "summary": "This chapter explains the basic concepts of electrostatics, including charges, forces, and electric fields.",
+  "position": 10,
+  "source": "generated against Balbharati Physics, Class 11, chapter 10 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "इलेक्ट्रोस्टैटिक्स",
+      "summary": "इस अध्याय में आवेशों, बलों और विद्युत क्षेत्रों की बुनियादी अवधारणाओं की व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "इलेक्ट्रोस्टॅटिक्स",
+      "summary": "हा अध्याय विद्युत आवेश, बल आणि विद्युत क्षेत्रांच्या मूलभूत अवधारणांचे विवरण देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T07:42:36.705Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the ratio of absolute permittivity of a medium to the permittivity of free space?",
+      "choices": [
+        "Relative permittivity",
+        "Absolute permittivity",
+        "Dielectric constant",
+        "Specific inductive capacity"
+      ],
+      "answerIndex": 0,
+      "solution": "The term for the ratio of the absolute permittivity of a medium to the permittivity of free space is relative permittivity. Absolute permittivity refers to the actual permittivity of the medium, not the ratio. Dielectric constant and specific inductive capacity are related terms but are not the direct term for the ratio itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "माध्यम के निरपेक्ष परावैद्युतता तथा निर्वात की परावैद्युतता के अनुपात के लिए प्रयुक्त शब्द क्या है?",
+          "choices": [
+            "सापेक्ष परावैद्युतता",
+            "निरपेक्ष परावैद्युतता",
+            "विद्युतरोधी स्थिरांक",
+            "विशिष्ट परावैद्युत क्षमता"
+          ],
+          "solution": "माध्यम की निरपेक्ष परावैद्युतता तथा निर्वात की परावैद्युतता के अनुपात के लिए शब्द सापेक्ष परावैद्युतता है। निरपेक्ष परावैद्युतता माध्यम की वास्तविक परावैद्युतता को संदर्भित करती है, अनुपात नहीं। विद्युतरोधी स्थिरांक तथा विशिष्ट परावैद्युत क्षमता संबंधित शब्द हैं लेकिन अनुपात के लिए सीधा शब्द नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains technical terminology used in Hindi physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "माध्यमाच्या निरपेक्ष परावर्तकतेच्या मूल्याच्या मुक्त जागेच्या परावर्तकतेच्या गुणोत्तरास काय म्हणतात?",
+          "choices": [
+            "सापेक्ष परावर्तकता",
+            "निरपेक्ष परावर्तकता",
+            "विद्युत विभाजक स्थिरांक",
+            "विशिष्ट प्रेरक क्षमता"
+          ],
+          "solution": "माध्यमाच्या निरपेक्ष परावर्तकतेच्या मूल्याच्या मुक्त जागेच्या परावर्तकतेच्या गुणोत्तरास सापेक्ष परावर्तकता म्हणतात. निरपेक्ष परावर्तकता हा माध्यमाच्या खर्या परावर्तकतेचा शब्द आहे, गुणोत्तरास संदर्भित करत नाही. विद्युत विभाजक स्थिरांक आणि विशिष्ट प्रेरक क्षमता हे संबंधित शब्द आहेत परंतु गुणोत्तरासाठी सीधा शब्द नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi technical terms for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the term for the ratio with the actual permittivity of the medium.",
+        "Confuses the term for the ratio with another name for relative permittivity.",
+        "Confuses the term for the ratio with another name for relative permittivity."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Relative permittivity' (option 0). The author's solution is accurate, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 270,
+          "pageStart": 202,
+          "pageEnd": 202,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 271,
+          "pageStart": 202,
+          "pageEnd": 203,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 272,
+          "pageStart": 203,
+          "pageEnd": 205,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the SI unit of electric field intensity?",
+      "choices": [
+        "Newton per coulomb (NC⁻¹)",
+        "Volt per metre (Vm⁻¹)",
+        "Kilogram per newton (kgN⁻¹)",
+        "Pascal per coulomb (PaC⁻¹)"
+      ],
+      "answerIndex": 0,
+      "solution": "The SI unit of electric field intensity is newton per coulomb (NC⁻¹) because it represents the force experienced by a unit charge. Volt per metre (Vm⁻¹) is equivalent but not the standard SI unit. Kilogram per newton and pascal per coulomb are not related to electric field intensity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "विद्युत क्षेत्र की तीव्रता का एसआई मात्रक क्या है?",
+          "choices": [
+            "न्यूटन प्रति कूलॉम (NC⁻¹)",
+            "वोल्ट प्रति मीटर (Vm⁻¹)",
+            "किलोग्राम प्रति न्यूटन (kgN⁻¹)",
+            "पास्कल प्रति कूलॉम (PaC⁻¹)"
+          ],
+          "solution": "विद्युत क्षेत्र की तीव्रता का एसआई मात्रक न्यूटन प्रति कूलॉम (NC⁻¹) है क्योंकि यह एकांक आवेश द्वारा अनुभव की गई बल को दर्शाता है। वोल्ट प्रति मीटर (Vm⁻¹) तुल्य है लेकिन मानक एसआई मात्रक नहीं है। किलोग्राम प्रति न्यूटन और पास्कल प्रति कूलॉम विद्युत क्षेत्र की तीव्रता से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत क्षेत्र तीव्रतेचे एसआय एकक कोणते आहे?",
+          "choices": [
+            "न्यूटन प्रति कूलॉम (NC⁻¹)",
+            "व्होल्ट प्रति मीटर (Vm⁻¹)",
+            "किलोग्राम प्रति न्यूटन (kgN⁻¹)",
+            "पास्कल प्रति कूलॉम (PaC⁻¹)"
+          ],
+          "solution": "विद्युत क्षेत्र तीव्रतेचे एसआय एकक न्यूटन प्रति कूलॉम (NC⁻¹) आहे, कारण ते एकक आवेशाला अनुभव होणारा बल दर्शवते. व्होल्ट प्रति मीटर (Vm⁻¹) तुलनेने बरोबर आहे पण ते मानक एसआय एकक नाही. किलोग्राम प्रति न्यूटन आणि पास्कल प्रति कूलॉम विद्युत क्षेत्र तीव्रतेशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses electric field with voltage",
+        "Misunderstands the relationship between electric field and voltage",
+        "Incorrectly associates electric field with mass or density units"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Newton per coulomb (NC⁻¹), as it is the SI unit of electric field intensity. While Volt per metre (Vm⁻¹) is also a valid unit for electric field, the question specifically asks for the SI unit, which is NC⁻¹. The other options are clearly incorrect and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 273,
+          "pageStart": 205,
+          "pageEnd": 206,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 274,
+          "pageStart": 206,
+          "pageEnd": 207,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 275,
+          "pageStart": 207,
+          "pageEnd": 208,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of electric lines of force?",
+      "choices": [
+        "They originate from a negatively charged object",
+        "They intersect each other at a point",
+        "They leave or terminate on a conductor normally",
+        "They are physical entities"
+      ],
+      "answerIndex": 2,
+      "solution": "Electric lines of force originate from positively charged objects and terminate on negatively charged objects. They do not intersect each other as it would imply multiple directions of the electric field at a single point. They leave or terminate on a conductor normally, which is a key characteristic. They are not physical entities but a geometric representation. Hence, the correct answer is 'They leave or terminate on a conductor normally.'",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विद्युत क्षेत्र रेखाओं का एक गुण है?",
+          "choices": [
+            "वे ऋणात्मक आवेशित वस्तु से उत्पन्न होती हैं",
+            "वे एक बिंदु पर एक दूसरे को काटती हैं",
+            "वे एक चालक पर सामान्य रूप से छोड़ दी जाती हैं या समाप्त हो जाती हैं",
+            "वे भौतिक एकाकी होती हैं"
+          ],
+          "solution": "विद्युत क्षेत्र रेखाएं धनात्मक आवेशित वस्तुओं से उत्पन्न होती हैं और ऋणात्मक आवेशित वस्तुओं पर समाप्त हो जाती हैं। एक बिंदु पर विद्युत क्षेत्र की दिशा के बारे में दो दिशाओं का अर्थ होता है, इसलिए वे एक दूसरे को काटती नहीं हैं। वे एक चालक पर सामान्य रूप से छोड़ दी जाती हैं या समाप्त हो जाती हैं, जो एक महत्वपूर्ण गुण है। वे भौतिक एकाकी नहीं होती हैं बल्कि ज्यामितीय प्रतिनिधित्व होती हैं। अतः सही उत्तर 'वे एक चालक पर सामान्य रूप से छोड़ दी जाती हैं या समाप्त हो जाती हैं' है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विद्युत रेषा बलाचे वैशिष्ट्य आहे?",
+          "choices": [
+            "त्या ऋणात्मक आवेशित वस्तूमधून उत्पन्न होतात",
+            "त्या एका बिंदूत एकमेकांना छेदतात",
+            "त्या एखाद्या वाहकावर लंबरूपे निघतात किंवा थांबतात",
+            "त्या भौतिक एकक आहेत"
+          ],
+          "solution": "विद्युत रेषा बल धनात्मक आवेशित वस्तूमधून उत्पन्न होतात आणि ऋणात्मक आवेशित वस्तूवर थांबतात. एका बिंदूत एकमेकांना छेदत नाहीत कारण त्यामुळे एका बिंदूवर बलाच्या दिशा अनेक असतील. त्या एखाद्या वाहकावर लंबरूपे निघतात किंवा थांबतात, हे एक महत्वपूर्ण वैशिष्ट्य आहे. त्या भौतिक एकक नसतात परंतु भौमितिक प्रतिनिधित्व असते. म्हणून योग्य उत्तर 'त्या एखाद्या वाहकावर लंबरूपे निघतात किंवा थांबतात' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the direction of the lines of force",
+        "Believes that lines of force can intersect",
+        null,
+        "Believes electric field lines are tangible rather than conceptual"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that electric field lines do not intersect and leave or terminate on conductors normally. The reasoning aligns with standard physics principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 276,
+          "pageStart": 208,
+          "pageEnd": 208,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 277,
+          "pageStart": 208,
+          "pageEnd": 209,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 278,
+          "pageStart": 209,
+          "pageEnd": 210,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What does the density of electric field lines indicate?",
+      "choices": [
+        "The direction of the electric field",
+        "The strength of the electric field",
+        "The charge on the object",
+        "The potential difference between two points"
+      ],
+      "answerIndex": 1,
+      "solution": "The density of electric field lines indicates the strength of the electric field at a given point. A higher density means a stronger field. The direction of the field is given by the tangent to the field lines, not their density. The charge on the object and potential difference are not directly indicated by the density. Hence, the correct answer is 'The strength of the electric field.'",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "विद्युत क्षेत्र रेखाओं का घनत्व क्या दर्शाता है?",
+          "choices": [
+            "विद्युत क्षेत्र की दिशा",
+            "विद्युत क्षेत्र की तीव्रता",
+            "वस्तु पर आवेश",
+            "दो बिंदुओं के बीच विभवांतर"
+          ],
+          "solution": "विद्युत क्षेत्र रेखाओं का घनत्व किसी बिंदु पर विद्युत क्षेत्र की तीव्रता को दर्शाता है। उच्च घनत्व का अर्थ है अधिक मजबूत क्षेत्र। क्षेत्र की दिशा रेखाओं के स्पर्शरेखा द्वारा दी जाती है, न कि उनके घनत्व द्वारा। वस्तु पर आवेश और विभवांतर घनत्व द्वारा सीधे नहीं दर्शाए जाते हैं। अतः सही उत्तर 'विद्युत क्षेत्र की तीव्रता' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard physics terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत क्षेत्र रेषा च्या घनतेचा अर्थ काय आहे?",
+          "choices": [
+            "विद्युत क्षेत्राची दिशा",
+            "विद्युत क्षेत्राची तीव्रता",
+            "वस्तूवरील आवेश",
+            "दोन बिंदूंमधील विभवांतर"
+          ],
+          "solution": "विद्युत क्षेत्र रेषा च्या घनतेचा अर्थ दिलेल्या बिंदूवर विद्युत क्षेत्राची तीव्रता आहे. जास्त घनता असल्यास तीव्रता जास्त असते. क्षेत्राची दिशा रेषांच्या स्पर्शरेषेने दिली जाते, घनतेने नाही. वस्तूवरील आवेश आणि विभवांतर घनतेने सीधा दर्शवले जात नाहीत. त्यामुळे योग्य उत्तर 'विद्युत क्षेत्राची तीव्रता' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms as used in standard textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the direction of the field with the density of lines",
+        null,
+        "Thinks the density indicates the charge on the object",
+        "Believes the density relates to potential difference"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that electric field line density indicates field strength. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 276,
+          "pageStart": 208,
+          "pageEnd": 208,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 277,
+          "pageStart": 208,
+          "pageEnd": 209,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 278,
+          "pageStart": 209,
+          "pageEnd": 210,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following statements about electric charge is correct?",
+      "choices": [
+        "Charge can only be positive",
+        "Charge can only be negative",
+        "Charge can be positive, negative, or zero",
+        "Charge can only be zero"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct option is 'Charge can be positive, negative, or zero' because electric charge exists in three forms: positive, negative, and neutral (zero). The other options are incorrect because they limit charge to only one type, which is not consistent with the fundamental nature of electric charge.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विधुत आवेश के बारे में कथन सही है?",
+          "choices": [
+            "आवेश केवल धनात्मक हो सकता है",
+            "आवेश केवल ऋणात्मक हो सकता है",
+            "आवेश धनात्मक, ऋणात्मक या शून्य हो सकता है",
+            "आवेश केवल शून्य हो सकता है"
+          ],
+          "solution": "सही विकल्प 'आवेश धनात्मक, ऋणात्मक या शून्य हो सकता है' है क्योंकि विधुत आवेश तीन रूपों में पाया जाता है: धनात्मक, ऋणात्मक और उदासीन (शून्य)। अन्य विकल्प गलत हैं क्योंकि वे आवेश को केवल एक प्रकार तक सीमित कर देते हैं, जो विधुत आवेश की मूलभूत प्रकृति के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी विद्युत आवेशाबद्दल कोणता विधान बरोबर आहे?",
+          "choices": [
+            "आवेश फक्त धनात्मक असू शकतो",
+            "आवेश फक्त ऋणात्मक असू शकतो",
+            "आवेश धनात्मक, ऋणात्मक किंवा शून्य असू शकतो",
+            "आवेश फक्त शून्य असू शकतो"
+          ],
+          "solution": "बरोबर विकल्प 'आवेश धनात्मक, ऋणात्मक किंवा शून्य असू शकतो' आहे कारण विद्युत आवेश तीन प्रकारांमध्ये असतो: धनात्मक, ऋणात्मक आणि निरपेक्ष (शून्य). इतर विकल्प बरोबर नाहीत कारण ते आवेशला केवळ एक प्रकारामध्ये मर्यादित करतात, जे विद्युत आवेशच्या मूलभूत प्रकृतीशी संगत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses charge with only positive values",
+        "Confuses charge with only negative values",
+        null,
+        "Incorrectly assumes charge cannot be zero"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as electric charge can indeed be positive, negative, or zero. The other options represent common misconceptions about charge.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 267,
+          "pageStart": 200,
+          "pageEnd": 200,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 268,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 269,
+          "pageStart": 201,
+          "pageEnd": 202,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the unit of electric charge in the SI system?",
+      "choices": [
+        "Newton",
+        "Coulomb",
+        "Joule",
+        "Volt"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is 'Coulomb' because the coulomb is the standard unit used to measure electric charge in the SI system. Newton is a unit of force, Joule is a unit of energy, and Volt is a unit of electric potential difference, none of which measure charge directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एसआई प्रणाली में विद्युत आवेश का मात्रक क्या है?",
+          "choices": [
+            "न्यूटन",
+            "कूलॉम",
+            "जूल",
+            "वोल्ट"
+          ],
+          "solution": "सही विकल्प 'कूलॉम' है क्योंकि कूलॉम एसआई प्रणाली में विद्युत आवेश को मापने के लिए उपयोग किया जाने वाला मानक मात्रक है। न्यूटन बल का मात्रक है, जूल ऊर्जा का मात्रक है और वोल्ट विद्युत विभवांतर का मात्रक है, जो कि कोई भी आवेश को सीधे मापता नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ईलेक्ट्रिक चार्ज चे एसआय प्रणाली मधील एकक कोणते आहे?",
+          "choices": [
+            "न्यूटन",
+            "कूलॉम",
+            "ज्यूल",
+            "व्हॉल्ट"
+          ],
+          "solution": "सही विकल्प 'कूलॉम' आहे कारण कूलॉम हे ईलेक्ट्रिक चार्ज मोजण्यासाठी एसआय प्रणालीमध्ये वापरले जाणारे मानक एकक आहे. न्यूटन बलाचे एकक आहे, ज्यूल ऊर्जेचे एकक आहे आणि व्हॉल्ट ईलेक्ट्रिक पोटेन्शियल फरकाचे एकक आहे, जे चार्ज लक्षात घेऊन मोजत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi technical terms used (e.g., 'कूलॉम' for Coulomb, 'न्यूटन' for Newton). The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses charge with force",
+        null,
+        "Confuses charge with energy",
+        "Confuses charge with electric potential"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Coulomb, as it is the SI unit of electric charge. The other options are units of force, energy, and electric potential, respectively, and are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 267,
+          "pageStart": 200,
+          "pageEnd": 200,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 268,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 269,
+          "pageStart": 201,
+          "pageEnd": 202,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the unit of dipole moment?",
+      "choices": [
+        "C·m",
+        "N·m",
+        "C/N",
+        "N/C"
+      ],
+      "answerIndex": 0,
+      "solution": "The unit of dipole moment is C·m. It is derived from the product of charge (in coulombs) and distance (in meters). The other options are incorrect because N·m is a unit of torque, C/N is not a standard unit for dipole moment, and N/C is the unit of electric field.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डाइपोल आवेश की इकाई क्या है?",
+          "choices": [
+            "C·m",
+            "N·m",
+            "C/N",
+            "N/C"
+          ],
+          "solution": "डाइपोल आवेश की इकाई C·m है। यह आवेश (कूलॉम में) और दूरी (मीटर में) के गुणनफल से निकाली गई है। अन्य विकल्प गलत हैं क्योंकि N·m बलाघूर्ण की इकाई है, C/N डाइपोल आवेश के लिए मानक इकाई नहीं है और N/C विद्युत क्षेत्र की इकाई है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as per Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डायपोल मोमेंटचे एकक कोणते आहे?",
+          "choices": [
+            "C·m",
+            "N·m",
+            "C/N",
+            "N/C"
+          ],
+          "solution": "डायपोल मोमेंटचे एकक C·m आहे. हे आवेशाच्या (कूलॉममध्ये) आणि अंतराच्या (मीटरमध्ये) गुणाकारापासून विकसित केले जाते. इतर विकल्प चुकीचे आहेत कारण N·m बलाघूर्णाचे एकक आहे, C/N डायपोल मोमेंटसाठी मानक एकक नाही आणि N/C विद्युत क्षेत्राचे एकक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses dipole moment with torque",
+        "does not know the correct formula for dipole moment",
+        "confuses dipole moment with electric field"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the physical definition of dipole moment. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 285,
+          "pageStart": 215,
+          "pageEnd": 216,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 286,
+          "pageStart": 216,
+          "pageEnd": 216,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A gold leaf electroscope is charged by induction. What happens to the gold leaf after the charged rod is removed and the electroscope is earthed?",
+      "choices": [
+        "It remains raised",
+        "It falls down",
+        "It oscillates",
+        "It becomes neutral"
+      ],
+      "answerIndex": 1,
+      "solution": "When a gold leaf electroscope is charged by induction, the gold leaf rises due to repulsion between like charges. After the charged rod is removed and the electroscope is earthed, the excess charges are transferred to the earth, making the electroscope neutral. Hence, the gold leaf falls down. The option 'It remains raised' is incorrect because the electroscope is no longer charged. 'It oscillates' is incorrect because there is no external force causing oscillation. 'It becomes neutral' is a correct statement but not the direct observation, making 'It falls down' the best answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक सोने के पत्ता विद्युत संकेतक को प्रेरण द्वारा आवेशित किया जाता है। आवेशित छड़ के हटा देने और विद्युत संकेतक के भू-संपर्क करने के बाद सोने के पत्ता क्या होता है?",
+          "choices": [
+            "यह ऊपर रहता है",
+            "यह नीचे गिर जाता है",
+            "यह दोलन करता है",
+            "यह उदासीन हो जाता है"
+          ],
+          "solution": "जब एक सोने के पत्ता विद्युत संकेतक को प्रेरण द्वारा आवेशित किया जाता है, तो समान आवेशों के बीच प्रतिकर्षण के कारण सोने का पत्ता ऊपर उठ जाता है। आवेशित छड़ के हटा देने और विद्युत संकेतक के भू-संपर्क करने के बाद, अतिरिक्त आवेश पृथ्वी में स्थानांतरित हो जाते हैं, जिससे विद्युत संकेतक उदासीन हो जाता है। इसलिए, सोने का पत्ता नीचे गिर जाता है। 'यह ऊपर रहता है' विकल्प गलत है क्योंकि विद्युत संकेतक अब आवेशित नहीं है। 'यह दोलन करता है' विकल्प गलत है क्योंकि कोई बाहरी बल दोलन के कारण नहीं होता है। 'यह उदासीन हो जाता है' एक सही कथन है लेकिन यह सीधा अवलोकन नहीं है, इसलिए 'यह नीचे गिर जाता है' सबसे अच्छा उत्तर है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोन्याच्या पानाच्या विद्युत संवेदकाला प्रेरित पद्धतीने आवेशित केले जाते. आवेशित छडी दूर केल्यानंतर आणि विद्युत संवेदकाला भू-संपर्क केल्यानंतर सोन्याचे पान काय होते?",
+          "choices": [
+            "ते उंच राहते",
+            "ते खाली पडते",
+            "ते दोलन करते",
+            "ते निर्विष होते"
+          ],
+          "solution": "जेव्हा सोन्याच्या पानाच्या विद्युत संवेदकाला प्रेरित पद्धतीने आवेशित केले जाते, तेव्हा समान आवेशांमधील प्रतिकर्षणामुळे सोन्याचे पान उंच राहते. आवेशित छडी दूर केल्यानंतर आणि विद्युत संवेदकाला भू-संपर्क केल्यानंतर, अतिरिक्त आवेश भूमीला पाठवले जातात, ज्यामुळे विद्युत संवेदक निर्विष होतो. म्हणूनच, सोन्याचे पान खाली पडते. 'ते उंच राहते' हा अपूर्ण विधान आहे कारण विद्युत संवेदक आता आवेशित नाही. 'ते दोलन करते' हा अपूर्ण विधान आहे कारण दोलनाचे कोणतेही बाह्य बल नाही. 'ते निर्विष होते' हे एक खरे विधान आहे परंतु ते थेट निरीक्षण नाही, ज्यामुळे 'ते खाली पडते' हा सर्वात चांगला उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "The pupil thinks the electroscope remains charged even after earthing",
+        null,
+        "The pupil misunderstands the concept of induction and thinks the leaf will keep moving",
+        "The pupil thinks the electroscope is not affected by earthing"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that earthing removes the excess charge, causing the gold leaf to fall. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 264,
+          "pageStart": 198,
+          "pageEnd": 198,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 265,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 266,
+          "pageStart": 199,
+          "pageEnd": 199,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the purpose of the thick chain hanging from a petrol or diesel tanker?",
+      "choices": [
+        "To increase the speed of the tanker",
+        "To prevent the build-up of static electricity",
+        "To reduce the weight of the tanker",
+        "To attract lightning strikes"
+      ],
+      "answerIndex": 1,
+      "solution": "The thick chain hanging from a petrol or diesel tanker is used to prevent the build-up of static electricity. This is important because static electricity can cause sparks, which can ignite fuel vapors. The option 'To increase the speed of the tanker' is incorrect as the chain has no effect on speed. 'To reduce the weight of the tanker' is incorrect as the chain adds weight. 'To improve the fuel efficiency' is also incorrect as the chain does not affect fuel efficiency.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पेट्रोल या डीजल टैंकर से झूल रहे मोटे चेन का उद्देश्य क्या है?",
+          "choices": [
+            "टैंकर की गति बढ़ाना",
+            "स्थैतिक विद्युत के जमाव को रोकना",
+            "टैंकर के वजन कम करना",
+            "बिजली के झटके आकर्षित करना"
+          ],
+          "solution": "पेट्रोल या डीजल टैंकर से झूल रहे मोटे चेन का उपयोग स्थैतिक विद्युत के जमाव को रोकने के लिए किया जाता है। यह महत्वपूर्ण है क्योंकि स्थैतिक विद्युत चिंगारी उत्पन्न कर सकती है, जो ईंधन वाष्प को जला सकती है। 'टैंकर की गति बढ़ाना' गलत है क्योंकि चेन के गति पर कोई प्रभाव नहीं होता। 'टैंकर के वजन कम करना' गलत है क्योंकि चेन वजन बढ़ाता है। 'ईंधन की दक्षता में सुधार करना' भी गलत है क्योंकि चेन ईंधन की दक्षता को प्रभावित नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. All distractors remain incorrect, and the correct answer is in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पेट्रोल किंवा डिझेल टॅंकरमधून झालेल्या जास्त जास्त ताणाच्या चांदीच्या तारांचा उद्देश काय आहे?",
+          "choices": [
+            "टॅंकरच्या वेगात वाढ करणे",
+            "स्थैतिक विद्युत जमा होण्याचा अटकाव करणे",
+            "टॅंकरच्या वजनात कमी करणे",
+            "तडाखा वर्षा आकर्षित करणे"
+          ],
+          "solution": "पेट्रोल किंवा डिझेल टॅंकरमधून झालेल्या जास्त जास्त ताणाच्या चांदीच्या तारांचा उद्देश स्थैतिक विद्युत जमा होण्याचा अटकाव करणे आहे. हे महत्वाचे आहे कारण स्थैतिक विद्युत चिंगारी तयार करू शकते, जी इंधन वाफांचे ज्वलन करू शकते. 'टॅंकरच्या वेगात वाढ करणे' हा पर्याय अयोग्य आहे कारण तार वेगावर कोणताही परिणाम करत नाही. 'टॅंकरच्या वजनात कमी करणे' हा पर्याय अयोग्य आहे कारण तार वजन वाढवते. 'ईंधन दक्षता सुधारणे' हा पर्याय देखील अयोग्य आहे कारण तार ईंधन दक्षतेवर परिणाम करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains in the same position. All distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "The pupil thinks the chain affects speed",
+        null,
+        "Believing that adding a chain would make the tanker lighter",
+        "Confuses static electricity prevention with lightning protection"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the chain prevents static electricity buildup. All three incorrect options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 264,
+          "pageStart": 198,
+          "pageEnd": 198,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 265,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 266,
+          "pageStart": 199,
+          "pageEnd": 199,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a positively charged glass rod is brought close to a metallic rod isolated from the ground, what happens to the charge on the side of the metallic rod away from the glass rod?",
+      "choices": [
+        "It becomes positively charged",
+        "It becomes negatively charged",
+        "It remains neutral",
+        "It becomes more positive than the glass rod"
+      ],
+      "answerIndex": 1,
+      "solution": "When a positively charged glass rod is brought close to a metallic rod, the charges in the metallic rod redistribute. The side of the metallic rod away from the glass rod becomes negatively charged due to the induction of opposite charges. The other options are incorrect because the charge does not remain neutral, nor does it become more positive or the same as the glass rod.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि धनावेशित काँच की छड़ को जमीन से अलग धातु की छड़ के पास ले जाया जाता है, तो धातु की छड़ के काँच की छड़ से दूर के सिरे पर आवेश क्या होता है?",
+          "choices": [
+            "यह धनावेशित हो जाता है",
+            "यह ऋणावेशित हो जाता है",
+            "यह उदासीन रहता है",
+            "यह काँच की छड़ की तुलना में अधिक धनावेशित हो जाता है"
+          ],
+          "solution": "जब धनावेशित काँच की छड़ को धातु की छड़ के पास ले जाया जाता है, तो धातु की छड़ में आवेश पुनः वितरित हो जाता है। काँच की छड़ से दूर के सिरे पर आवेश विपरीत आवेशों के प्रेरण के कारण ऋणावेशित हो जाता है। अन्य विकल्प गलत हैं क्योंकि आवेश उदासीन नहीं रहता है, न ही यह काँच की छड़ के समान या अधिक धनावेशित हो जाता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option (1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर धनात्मक आवेशित काचेच्या छडीला जमिनीपासून विलगित केलेल्या धातूच्या छडीजवळ आणले गेले तर धातूच्या छडीच्या काचेच्या छडीपासून दुसर्या बाजूचा आवेश काय होतो?",
+          "choices": [
+            "तो धनात्मक आवेशित होतो",
+            "तो ऋणात्मक आवेशित होतो",
+            "तो न्यूट्रल राहतो",
+            "तो काचेच्या छडीपेक्षा अधिक धनात्मक होतो"
+          ],
+          "solution": "जेव्हा धनात्मक आवेशित काचेच्या छडीला धातूच्या छडीजवळ आणले जाते तेव्हा धातूच्या छडीतील आवेश पुन्हा वितरित होतात. काचेच्या छडीपासून दुसरी बाजू विरुद्ध आवेशाच्या प्रेरणेमुळे ऋणात्मक आवेशित होते. इतर विकल्प अयोग्य आहेत कारण आवेश न्यूट्रल राहत नाही, आणि काचेच्या छडीपेक्षा अधिक धनात्मक किंवा समान नसतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (1), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the charge remains the same as the glass rod",
+        null,
+        "Misunderstands the process of induction",
+        "Confuses the charge distribution on the metallic rod"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly tests the concept of electrostatic induction. The metallic rod, being a conductor, will have charges redistribute when a charged object is brought near. The side away from the positively charged glass rod becomes negatively charged due to the attraction of electrons. The solution and reasoning are sound.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 282,
+          "pageStart": 213,
+          "pageEnd": 214,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 283,
+          "pageStart": 214,
+          "pageEnd": 214,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 284,
+          "pageStart": 214,
+          "pageEnd": 215,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason for earthing a gold leaf electroscope?",
+      "choices": [
+        "To increase the sensitivity of the electroscope",
+        "To make the electroscope look better",
+        "To remove excess charges from the electroscope",
+        "To make the electroscope more durable"
+      ],
+      "answerIndex": 2,
+      "solution": "Earthing a gold leaf electroscope is done to remove excess charges from the electroscope, making it neutral. The option 'To increase the sensitivity of the electroscope' is incorrect because earthing does not affect sensitivity. 'To make the electroscope look better' is incorrect as it has no aesthetic purpose. 'To make the electroscope more durable' is also incorrect as earthing does not affect durability.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गोल्ड लीफ इलेक्ट्रोस्कोप को भू-संपर्क क्यों किया जाता है?",
+          "choices": [
+            "इलेक्ट्रोस्कोप की संवेदनशीलता बढ़ाने के लिए",
+            "इलेक्ट्रोस्कोप को आकर्षक बनाने के लिए",
+            "इलेक्ट्रोस्कोप से अतिरिक्त आवेश हटाने के लिए",
+            "इलेक्ट्रोस्कोप को अधिक टिकाऊ बनाने के लिए"
+          ],
+          "solution": "गोल्ड लीफ इलेक्ट्रोस्कोप को भू-संपर्क करना इलेक्ट्रोस्कोप से अतिरिक्त आवेश हटाने के लिए किया जाता है, जिससे यह उदासीन हो जाता है। विकल्प 'इलेक्ट्रोस्कोप की संवेदनशीलता बढ़ाने के लिए' गलत है क्योंकि भू-संपर्क संवेदनशीलता को प्रभावित नहीं करता है। 'इलेक्ट्रोस्कोप को आकर्षक बनाने के लिए' गलत है क्योंकि इसका कोई भी अंतर्निहित उद्देश्य नहीं है। 'इलेक्ट्रोस्कोप को अधिक टिकाऊ बनाने के लिए' भी गलत है क्योंकि भू-संपर्क टिकाऊपन को प्रभावित नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोने चित्रपट विद्युत संवेदनशीलता का भू-संपर्क केला जातो?",
+          "choices": [
+            "विद्युत संवेदनशीलता वाढविण्यासाठी",
+            "विद्युत संवेदनशीलता चांगला दिसायला",
+            "विद्युत संवेदनशीलता मधून अतिरिक्त आवेश दूर करण्यासाठी",
+            "विद्युत संवेदनशीलता जास्त टिकाऊ करण्यासाठी"
+          ],
+          "solution": "सोने चित्रपट विद्युत संवेदनशीलता भू-संपर्क केला जातो कारण त्यामुळे विद्युत संवेदनशीलता मधून अतिरिक्त आवेश दूर होतात आणि तो निरपेक्ष होतो. 'विद्युत संवेदनशीलता वाढविण्यासाठी' ही पर्याय चुकीची आहे कारण भू-संपर्क विद्युत संवेदनशीलता वाढवत नाही. 'विद्युत संवेदनशीलता चांगला दिसायला' ही पर्याय चुकीची आहे कारण त्याचा अस्तित्वात असलेला अस्तित्वात नाही. 'विद्युत संवेदनशीलता जास्त टिकाऊ करण्यासाठी' ही पर्याय चुकीची आहे कारण भू-संपर्क टिकाऊपणा प्रभावित करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate technical terms used in a Marathi educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "The pupil thinks earthing improves sensitivity",
+        "The pupil thinks earthing is for appearance",
+        null,
+        "The pupil thinks earthing strengthens the electroscope"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as earthing removes excess charge. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 264,
+          "pageStart": 198,
+          "pageEnd": 198,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 265,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 266,
+          "pageStart": 199,
+          "pageEnd": 199,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A charged conductor is brought near an uncharged conductor. What happens to the charges on the uncharged conductor?",
+      "choices": [
+        "They are transferred to the charged conductor",
+        "They redistribute themselves on the surface",
+        "They remain in the same place",
+        "They become neutral"
+      ],
+      "answerIndex": 1,
+      "solution": "When a charged conductor is brought near an uncharged conductor, the charges on the uncharged conductor redistribute themselves on the surface due to induction. The option 'They are transferred to the charged conductor' is incorrect because there is no physical contact. 'They remain in the same place' is incorrect because induction causes redistribution. 'They become neutral' is incorrect because the conductor is not neutralized but charged by induction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आवेशित चालक को एक अनावेशित चालक के पास ले जाया जाता है। अनावेशित चालक पर आवेश क्या होता है?",
+          "choices": [
+            "उन्हें आवेशित चालक में स्थानांतरित कर दिया जाता है",
+            "उन्हें सतह पर पुनः वितरित कर दिया जाता है",
+            "उन्हें वहीं रहने दिया जाता है",
+            "उन्हें उदासीन बना दिया जाता है"
+          ],
+          "solution": "जब एक आवेशित चालक को एक अनावेशित चालक के पास ले जाया जाता है, तो अनावेशित चालक पर आवेश सतह पर पुनः वितरित हो जाते हैं क्योंकि प्रेरण के कारण। 'उन्हें आवेशित चालक में स्थानांतरित कर दिया जाता है' विकल्प गलत है क्योंकि कोई भौतिक संपर्क नहीं होता है। 'उन्हें वहीं रहने दिया जाता है' विकल्प गलत है क्योंकि प्रेरण के कारण पुनः वितरण होता है। 'उन्हें उदासीन बना दिया जाता है' विकल्प गलत है क्योंकि चालक उदासीन नहीं किया जाता है, बल्कि प्रेरण द्वारा आवेशित किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आवेशित चालक अनावेशित चालकाजवळ आणला जातो. अनावेशित चालकावरील आवेशांवर काय परिणाम होतो?",
+          "choices": [
+            "ते आवेशित चालकाला पाठवले जातात",
+            "ते त्यांच्या पृष्ठभागावर पुनर्वितरित होतात",
+            "ते त्यांच्या जागेवर राहतात",
+            "ते निर्विष होतात"
+          ],
+          "solution": "जेव्हा एक आवेशित चालक अनावेशित चालकाजवळ आणला जातो, तेव्हा अनावेशित चालकावरील आवेश पृष्ठभागावर आकर्षणामुळे पुनर्वितरित होतात. 'ते आवेशित चालकाला पाठवले जातात' हा विकल्प अयोग्य आहे कारण भौतिक संपर्क नाही. 'ते त्यांच्या जागेवर राहतात' हा विकल्प अयोग्य आहे कारण आकर्षणामुळे पुनर्वितरण होते. 'ते निर्विष होतात' हा विकल्प अयोग्य आहे कारण चालक निर्विष केला जात नाही तर आकर्षणामुळे आवेशित केला जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The solution correctly explains why the other options are incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "The pupil thinks charges are transferred without contact",
+        null,
+        "The pupil thinks charges do not move",
+        "The pupil thinks induction neutralizes the conductor"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that induction causes redistribution of charges on the surface of the uncharged conductor. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 264,
+          "pageStart": 198,
+          "pageEnd": 198,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 265,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 266,
+          "pageStart": 199,
+          "pageEnd": 199,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following correctly describes the behavior of electric field lines near a conductor?",
+      "choices": [
+        "They are parallel to the surface of the conductor",
+        "They are perpendicular to the surface of the conductor",
+        "They converge at a single point on the conductor",
+        "They form closed loops around the conductor"
+      ],
+      "answerIndex": 1,
+      "solution": "Electric field lines are perpendicular to the surface of a conductor because the electric field inside a conductor is zero. A student who misunderstands this might think the lines are parallel or form closed loops. A student who confuses the behavior of field lines near insulators might think they converge at a single point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विद्युत क्षेत्र रेखाओं के चालक के पास व्यवहार का सही वर्णन करता है?",
+          "choices": [
+            "वे चालक की सतह के समांतर होती हैं",
+            "वे चालक की सतह के लंबवत होती हैं",
+            "वे चालक पर एक बिंदु पर अभिसरित होती हैं",
+            "वे चालक के चारों ओर बंद लूप बनाती हैं"
+          ],
+          "solution": "चालक की सतह पर विद्युत क्षेत्र रेखाएं लंबवत होती हैं क्योंकि चालक के भीतर विद्युत क्षेत्र शून्य होता है। एक छात्र जो इसे गलत समझे, वह यह सोच सकता है कि रेखाएं समांतर हैं या बंद लूप बनाती हैं। एक छात्र जो विद्युत क्षेत्र रेखाओं के व्यवहार को विद्युतरोधी के पास गलत समझे, वह यह सोच सकता है कि वे एक बिंदु पर अभिसरित होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विधान विद्युत क्षेत्र रेषांच्या वागण्याच्या वर्तनाचे योग्य वर्णन करते?",
+          "choices": [
+            "ते विद्युत वाहकाच्या पृष्ठभागाला समांतर असतात",
+            "ते विद्युत वाहकाच्या पृष्ठभागाला लंब असतात",
+            "ते विद्युत वाहकावर एका बिंदूकडे अभिसरण करतात",
+            "ते विद्युत वाहकाभोवती बंद वृत्त बनवतात"
+          ],
+          "solution": "विद्युत क्षेत्र रेषा विद्युत वाहकाच्या पृष्ठभागाला लंब असतात कारण विद्युत वाहकाच्या आंतरिक भागात विद्युत क्षेत्र शून्य असते. जर कोणी याची चुकीची समज असेल तर तो विद्युत रेषा समांतर असतील असे समजू शकतो किंवा बंद वृत्त बनवतात असे समजू शकतो. असे विद्युत रेषांच्या वागण्याच्या वर्तनाच्या विद्युत अवाहकांवरील वर्तनाशी चूक करू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the direction of field lines near conductors",
+        null,
+        "misunderstands the behavior of field lines near conductors",
+        "mistakenly applies field line behavior from insulators to conductors"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as electric field lines are perpendicular to the surface of a conductor. The solution correctly explains that the field inside a conductor is zero, leading to this behavior. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 276,
+          "pageStart": 208,
+          "pageEnd": 208,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 277,
+          "pageStart": 208,
+          "pageEnd": 209,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 278,
+          "pageStart": 209,
+          "pageEnd": 210,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A point charge is placed at the center of a spherical Gaussian surface. If the radius of the Gaussian surface is doubled, what happens to the electric flux through the surface?",
+      "choices": [
+        "It becomes four times larger",
+        "It becomes half",
+        "It remains the same",
+        "It becomes twice as large"
+      ],
+      "answerIndex": 2,
+      "solution": "The electric flux through a closed surface depends only on the charge enclosed and not on the size or shape of the surface. This is a direct consequence of Gauss's Law, which states that the electric flux Φ is equal to the enclosed charge divided by the permittivity of free space (Φ = q/ε₀). Therefore, doubling the radius of the Gaussian surface does not change the enclosed charge and hence the electric flux remains the same. The option 'It becomes four times larger' is incorrect because flux does not depend on the radius. The option 'It becomes half' is incorrect because flux is not inversely proportional to radius. The option 'It becomes twice as large' is also incorrect as there is no direct proportionality between flux and radius.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बिंदु आवेश एक गोलीय गॉसीय सतह के केंद्र में रखा जाता है। यदि गॉसीय सतह की त्रिज्या दुगुनी कर दी जाती है, तो सतह से होकर विद्युत फ्लक्स क्या होता है?",
+          "choices": [
+            "यह चार गुना बड़ा हो जाता है",
+            "यह आधा हो जाता है",
+            "यह वही रहता है",
+            "यह दोगुना हो जाता है"
+          ],
+          "solution": "एक बंद सतह से होकर विद्युत फ्लक्स केवल बंद सतह द्वारा घिरे आवेश पर निर्भर करता है और सतह के आकार या आकृति पर नहीं। यह गॉस के नियम के सीधे परिणाम है, जो कहता है कि विद्युत फ्लक्स Φ घिरे आवेश के बराबर मुक्ति स्थिरांक (Φ = q/ε₀) होता है। इसलिए, गॉसीय सतह की त्रिज्या को दुगुना करने से घिरे आवेश में कोई परिवर्तन नहीं होता है और इसलिए विद्युत फ्लक्स वही रहता है। विकल्प 'यह चार गुना बड़ा हो जाता है' गलत है क्योंकि फ्लक्स त्रिज्या पर निर्भर नहीं करता है। विकल्प 'यह आधा हो जाता है' गलत है क्योंकि फ्लक्स त्रिज्या के व्युत्क्रमानुपाती नहीं होता है। विकल्प 'यह दोगुना हो जाता है' भी गलत है क्योंकि फ्लक्स और त्रिज्या के बीच कोई सीधा समानुपाती संबंध नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक बिंदू आवेश गॉसियन पृष्ठाच्या केंद्रावर ठेवला जातो. जर गॉसियन पृष्ठाचा त्रिज्या दुप्पट केली जाते, तर पृष्ठावरील विद्युत फ्लक्स काय होतो?",
+          "choices": [
+            "तो चार पट जास्त होतो",
+            "तो अर्धा होतो",
+            "तो त्याच राहतो",
+            "तो दुप्पट होतो"
+          ],
+          "solution": "बंद पृष्ठावरील विद्युत फ्लक्स फक्त बंद पृष्ठामध्ये बंद असलेल्या आवेशावर अवलंबून असतो आणि पृष्ठाच्या आकारावर किंवा आकारावर अवलंबून नसतो. हे गॉसच्या कायद्याच्या सीध्या परिणामाचे उदाहरण आहे, जो विद्युत फ्लक्स Φ आवेशाच्या बंद आवेशाच्या विद्युत परवाहकता आणि मुक्त जागेच्या परवाहकतेच्या गुणोत्तराच्या बरोबर असतो (Φ = q/ε₀). त्यामुळे गॉसियन पृष्ठाची त्रिज्या दुप्पट करणे बंद आवेशावर कोणताही परिणाम करत नाही आणि त्यामुळे विद्युत फ्लक्स त्याच राहतो. 'तो चार पट जास्त होतो' हा विकल्प चुकीचा आहे कारण फ्लक्स त्रिज्येवर अवलंबून नसतो. 'तो अर्धा होतो' हा विकल्प चुकीचा आहे कारण फ्लक्स त्रिज्येच्या व्यस्त प्रमाणात नसतो. 'तो दुप्पट होतो' हा विकल्प देखील चुकीचा आहे कारण फ्लक्स आणि त्रिज्या दरम्यान कोणताही सीधा प्रमाण नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option (3) in the same position. All distractors are still incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Flux is not directly proportional to the square of the radius",
+        "Flux is not inversely proportional to radius",
+        null,
+        "Flux is not directly proportional to radius"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies Gauss's Law, which states that electric flux depends only on the enclosed charge, not the size of the Gaussian surface. The reasoning for the wrong options aligns with common misconceptions about flux and radius.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 279,
+          "pageStart": 210,
+          "pageEnd": 211,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 280,
+          "pageStart": 211,
+          "pageEnd": 212,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 281,
+          "pageStart": 212,
+          "pageEnd": 213,
+          "headingPath": [
+            "10. Electrostatics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:42:36.705Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

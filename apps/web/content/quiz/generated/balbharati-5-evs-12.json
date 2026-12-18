@@ -1,0 +1,409 @@
+{
+  "subject": "EVS",
+  "classLevel": 5,
+  "chapter": "Chapter 12 — Food for All",
+  "name": "Food for All",
+  "slug": "balbharati-evs-5-food-for-all",
+  "summary": "People grow and share food to ensure everyone has enough to eat.",
+  "position": 12,
+  "source": "generated against Balbharati Environmental Studies, Class 5, chapter 12 (\"५ वी परिसर अभ्यास भाग-१ इंग्रजी\", chapter 12) (First Edition 2015)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "सभी के लिए भोजन",
+      "summary": "लोग भोजन उगाते और बांटते हैं ताकि हर किसी के पास पर्याप्त भोजन हो।"
+    },
+    "mr": {
+      "name": "सर्वांसाठी अन्न",
+      "summary": "लोक अन्न उत्पादन करतात आणि वाटप करतात जेणेकरून सर्वांना पुरेसे अन्न मिळेल."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी परिसर अभ्यास भाग-१ इंग्रजी",
+  "edition": "First Edition 2015",
+  "generatedAt": "2026-11-13T01:00:05.423Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which season is known for receiving water mainly from rain?",
+      "choices": [
+        "Kharif season",
+        "Rabi season",
+        "Summer season",
+        "Winter season"
+      ],
+      "answerIndex": 0,
+      "solution": "The kharif season, which occurs from June to October, is primarily dependent on rainfall for water. The rabi season relies more on other water sources such as irrigation and dew. The summer and winter seasons are not specifically associated with receiving water mainly from rain.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी ऋतु में बरसात से मुख्य रूप से पानी प्राप्त होता है?",
+          "choices": [
+            "खरीफ ऋतु",
+            "रबी ऋतु",
+            "ग्रीष्म ऋतु",
+            "शीत ऋतु"
+          ],
+          "solution": "खरीफ ऋतु, जो जून से अक्टूबर तक होती है, मुख्य रूप से बरसात से पानी पर निर्भर रहती है। रबी ऋतु में अन्य जल स्रोतों जैसे सींचाई और ओस पर अधिक निर्भर किया जाता है। ग्रीष्म और शीत ऋतु को मुख्य रूप से बरसात से पानी प्राप्त होने के साथ जुड़ा नहीं रहता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate regional terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या ऋतूमध्ये पाणी मुख्यतः पाऊसापासून मिळते?",
+          "choices": [
+            "खरीफ ऋतू",
+            "रबी ऋतू",
+            "उन्हाळा ऋतू",
+            "सर्दी ऋतू"
+          ],
+          "solution": "खरीफ ऋतू, जो जून ते ऑक्टोबरपर्यंत असतो, त्यामध्ये पाणी मुख्यतः पाऊसावर अवलंबून असते. रबी ऋतूमध्ये इतर पाणी स्रोतांचा अधिक वापर होतो, जसे की सिंचन आणि ओला. उन्हाळा आणि सर्दी ऋतू यांचा मुख्यतः पाऊसापासून पाणी मिळण्याशी संबंध नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi agricultural terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the rabi season with the kharif season",
+        "Mistakenly assumes the summer season is the one with rain",
+        "Mistakenly assumes the winter season is the one with rain"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The kharif season is indeed defined as the rainy season in the context of Indian agriculture.",
+      "sources": [
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 60,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        },
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 61,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        },
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 62,
+          "pageStart": 70,
+          "pageEnd": 70,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        }
+      ],
+      "edition": "First Edition 2015",
+      "generatedAt": "2026-11-13T01:00:05.423Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of using improved seeds in agriculture?",
+      "choices": [
+        "To increase crop yield",
+        "To reduce the need for water",
+        "To avoid using fertilizers",
+        "To grow only one type of crop"
+      ],
+      "answerIndex": 0,
+      "solution": "Improved seeds are designed to produce more crops, which directly increases the amount of food that can be harvested. The other options, such as reducing water use or avoiding fertilizers, are not the primary goals of improved seeds. Growing only one type of crop is not a purpose of using improved seeds either.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कृषि में सुधारित बीजों के उपयोग का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "फसल के उत्पादन को बढ़ाना",
+            "जल की आवश्यकता कम करना",
+            "उर्वरक के उपयोग को बचाना",
+            "केवल एक प्रकार की फसल उगाना"
+          ],
+          "solution": "सुधारित बीज अधिक फसल उत्पादन के लिए डिज़ाइन किए जाते हैं, जो सीधे फसल के उपज की मात्रा को बढ़ाता है। अन्य विकल्प, जैसे जल के उपयोग को कम करना या उर्वरक के उपयोग को बचाना, सुधारित बीजों के मुख्य उद्देश्य नहीं हैं। केवल एक प्रकार की फसल उगाना सुधारित बीजों के उपयोग का उद्देश्य भी नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate agricultural terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शेतीत उत्तम बी वापरण्याचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "फसलींची उत्पादन वाढवणे",
+            "पाण्याच्या गरजेची कमी करणे",
+            "खतांचा वापर टाळणे",
+            "केवळ एक प्रकारची फसल लावणे"
+          ],
+          "solution": "उत्तम बी अशा फसलींच्या उत्पादनासाठी डिझाइन केलेले असतात ज्यामुळे एकूण उत्पादन वाढते. उत्तम बी वापरण्याचा मुख्य उद्देश पाण्याची गरज कमी करणे किंवा खतांचा वापर टाळणे नसतो. केवळ एक प्रकारची फसल लावणे उत्तम बी वापरण्याचा उद्देश नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for agricultural concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Focuses on the secondary benefit of pest resistance",
+        "Misunderstands the role of improved seeds in water use",
+        "Incorrectly assumes the purpose of improved seeds"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as improved seeds are primarily used to increase crop yield. The other options are either incorrect or represent secondary benefits or misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 60,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        },
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 61,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        },
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 62,
+          "pageStart": 70,
+          "pageEnd": 70,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        }
+      ],
+      "edition": "First Edition 2015",
+      "generatedAt": "2026-11-13T01:00:05.423Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a farmer wants to save water while watering crops, which method should they use?",
+      "choices": [
+        "Drip irrigation",
+        "Canal irrigation",
+        "Sprinkle irrigation",
+        "Flood irrigation"
+      ],
+      "answerIndex": 0,
+      "solution": "Drip irrigation is the best method for saving water because it delivers water directly to the roots of plants, minimizing evaporation and runoff. Canal and flood irrigation spread water over large areas, leading to significant water loss through evaporation and seepage. Sprinkle irrigation, while better than some methods, still results in more water loss compared to drip irrigation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसान फसलों को सींचते समय पानी बचाना चाहता है, तो उसे कौन-सी विधि का उपयोग करना चाहिए?",
+          "choices": [
+            "बूंद-द्वारा सींचाई",
+            "नहर सींचाई",
+            "बूंद-सींचाई",
+            "बाढ़ सींचाई"
+          ],
+          "solution": "बूंद-द्वारा सींचाई पानी बचाने के लिए सबसे अच्छी विधि है क्योंकि यह पानी पौधों की जड़ों तक सीधे पहुंचाती है, जिससे वाष्पीकरण और बहाव कम होता है। नहर और बाढ़ सींचाई बड़े क्षेत्रों में पानी फैलाती है, जिससे वाष्पीकरण और छिद्रण के कारण बहुत पानी खो जाता है। बूंद-सींचाई, जबकि कुछ विधियों की तुलना में बेहतर है, लेकिन बूंद-द्वारा सींचाई की तुलना में अधिक पानी खो जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi agricultural terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शेतकरी शेतीतील पिकांना पाणी देताना पाणी बचत करू इच्छित असल्यास, त्यांनी कोणती पद्धत वापरावी?",
+          "choices": [
+            "थुंकी शेती",
+            "कालवा शेती",
+            "छिद्र शेती",
+            "मोठा पाणी शेती"
+          ],
+          "solution": "थुंकी शेती ही पाणी बचत करण्यासाठी सर्वोत्तम पद्धत आहे कारण ती पाणी वनस्पतींच्या मूळांमध्ये थेट पाठवते, जेणेकरून वाफीकरण आणि विसर्ग कमी होतो. कालवा आणि मोठा पाणी शेती लहान विस्तारावर पाणी वितरित करतात, ज्यामुळे वाफीकरण आणि गाळामध्ये शिरकोट यामुळे पाणी नष्ट होतो. छिद्र शेती, जे काही पद्धतींपेक्षा चांगले असले तरी, थुंकी शेतीच्या तुलनेत जास्त पाणी नष्ट होतो.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning with appropriate Marathi agricultural terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Refers to a traditional method that wastes water",
+        "Chooses a method that is less efficient than drip irrigation",
+        "Chooses a method that is not mentioned as saving water"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Drip irrigation), as it is the most water-efficient method. The author's reasoning aligns with standard agricultural knowledge, and the reasons for the other options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 60,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        },
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 61,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        },
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 62,
+          "pageStart": 70,
+          "pageEnd": 70,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        }
+      ],
+      "edition": "First Edition 2015",
+      "generatedAt": "2026-11-13T01:00:05.423Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What happens if too much chemical fertilizer is used in the soil?",
+      "choices": [
+        "It reduces soil fertility",
+        "It decreases the water content of the soil",
+        "It attracts more pests",
+        "It causes plants to grow too quickly"
+      ],
+      "answerIndex": 0,
+      "solution": "Excessive chemical fertilizer can lead to the buildup of harmful chemicals in the soil, which can harm the microorganisms and nutrients necessary for soil fertility. The other options do not accurately reflect the direct effects of overusing chemical fertilizers on the soil.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर जमीन में बहुत अधिक रासायनिक उर्वरक का उपयोग किया जाता है तो क्या होता है?",
+          "choices": [
+            "यह जमीन की उर्वरता कम कर देता है",
+            "यह जमीन के जल सामग्री को कम कर देता है",
+            "यह अधिक कीटों को आकर्षित करता है",
+            "यह पौधों के बहुत तेजी से बढ़ जाने का कारण बनता है"
+          ],
+          "solution": "अत्यधिक रासायनिक उर्वरक के उपयोग से जमीन में हानिकारक रसायनों के एकत्र होने के कारण जमीन की उर्वरता के लिए आवश्यक सूक्ष्मजीव और पोषक तत्वों को नुकसान हो सकता है। अन्य विकल्प रासायनिक उर्वरकों के अत्यधिक उपयोग के सीधे प्रभावों को सही ढंग से प्रतिबिंबित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जमिनीत खूप जास्त रासायनिक खत वापरल्यास काय होते?",
+          "choices": [
+            "ते जमिनीची उपजदायकता कमी करते",
+            "ते जमिनीच्या पाणी भरता कमी करते",
+            "ते जास्त विषाणूंना आकर्षित करते",
+            "ते वनस्पतींच्या वाढीला खूप वेगाने वाढवते"
+          ],
+          "solution": "अतिरिक्त रासायनिक खतामुळे जमिनीत घातक रसायनांचा जमाव होऊ शकतो, जे जमिनीच्या उपजदायकतेसाठी आवश्यक असलेल्या सूक्ष्मजीव आणि पोषक घटकांना नुकसान पोहोचवू शकतो. इतर विकल्प रासायनिक खतांच्या अतिउपयोगामुळे जमिनीवरील थेट परिणामांचे योग्य वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes excessive fertilizer dries out the soil by removing moisture",
+        "students may think fertilizers increase pest activity by making plants more nutritious",
+        "students may think fertilizers directly speed up plant growth without considering negative effects"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as overuse of chemical fertilizers can indeed reduce soil fertility by causing chemical accumulation. The other options reflect common misconceptions about fertilizer effects.",
+      "sources": [
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 60,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        },
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 61,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        },
+        {
+          "document": "balbharati/5/environmental-studies/503000541.pdf",
+          "ordinal": 62,
+          "pageStart": 70,
+          "pageEnd": 70,
+          "headingPath": [
+            "12. Food for All"
+          ]
+        }
+      ],
+      "edition": "First Edition 2015",
+      "generatedAt": "2026-11-13T01:00:05.423Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -1,0 +1,1056 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 3 — Motion in a Plane",
+  "name": "Motion in a Plane",
+  "slug": "balbharati-physics-11-motion-in-a-plane",
+  "summary": "This chapter explains motion in two dimensions, including vectors, projectile motion, and circular motion.",
+  "position": 3,
+  "source": "generated against Balbharati Physics, Class 11, chapter 3 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 3 - समतल में गति",
+      "summary": "इस अध्याय में द्वि-आयामी गति, सदिश, प्रक्षेप्य गति और वृत्तीय गति के बारे में समझाया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 3 - समतलात गती",
+      "summary": "हा अध्याय द्विआयामी गती, सदिश, प्रक्षेप्य गती आणि वृत्तीय गती बद्दल समज देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T05:48:24.752Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the maximum horizontal distance travelled by a projectile called?",
+      "choices": [
+        "Time of flight",
+        "Maximum height",
+        "Range",
+        "Trajectory"
+      ],
+      "answerIndex": 2,
+      "solution": "The maximum horizontal distance travelled by a projectile is called the range. This is the correct term because it specifically refers to how far the projectile travels horizontally before landing. Time of flight refers to how long the projectile is in the air, maximum height is the highest point it reaches, and trajectory is the path it follows through the air.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रक्षेप्य द्वारा तय की गई अधिकतम क्षैतिज दूरी क्या कहलाती है?",
+          "choices": [
+            "उड़ान का समय",
+            "अधिकतम ऊंचाई",
+            "श्रेणी",
+            "पथ"
+          ],
+          "solution": "एक प्रक्षेप्य द्वारा तय की गई अधिकतम क्षैतिज दूरी को श्रेणी कहा जाता है। यह सही शब्द है क्योंकि यह विशेष रूप से उस दूरी को संदर्भित करता है जो प्रक्षेप्य जमीन पर गिरने से पहले क्षैतिज रूप से तय करता है। उड़ान का समय प्रक्षेप्य के हवा में रहने के समय को संदर्भित करता है, अधिकतम ऊंचाई वह ऊंचाई है जहां यह पहुंचता है, और पथ हवा में इसके द्वारा अनुसरण किए गए मार्ग को संदर्भित करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate and uses standard physics terminology. The term 'श्रेणी' (range) is the correct technical term for the maximum horizontal distance in projectile motion.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रक्षेप्याने घेतलेल्या अधिकतम क्षैतिज अंतरालाचे नाव काय आहे?",
+          "choices": [
+            "उड्डाण काळ",
+            "अधिकतम उंची",
+            "परास",
+            "मार्ग"
+          ],
+          "solution": "प्रक्षेप्याने घेतलेल्या अधिकतम क्षैतिज अंतरालाचे नाव परास आहे. हे योग्य शब्द आहे कारण ते विशिष्टपणे त्याच्या उड्डाणाच्या वेळेत जमिनीवर पडण्यापूर्वी किती अंतर जाऊन जाते याचा अर्थ आहे. उड्डाण काळ हा त्याच्या हवेत राहण्याच्या वेळेचा अर्थ आहे, अधिकतम उंची हा त्याच्या उच्चतम बिंदूचा अर्थ आहे आणि मार्ग हा त्याच्या हवेत जाण्याच्या मार्गाचा अर्थ आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses time of flight with range",
+        "refers to the highest point reached",
+        null,
+        "refers to the path of the projectile"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution correctly identifies 'Range' as the maximum horizontal distance travelled by a projectile. The distractors represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 62,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 63,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 64,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the slope of the tangent to a velocity-time graph represent?",
+      "choices": [
+        "Average speed",
+        "Average velocity",
+        "Average acceleration",
+        "Instantaneous acceleration"
+      ],
+      "answerIndex": 3,
+      "solution": "The slope of the tangent to a velocity-time graph represents the rate of change of velocity at a specific moment, which is known as instantaneous acceleration. Average speed and average velocity are unrelated to the slope of the tangent, and average acceleration refers to a change over a time interval, not at a single point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वेग-समय ग्राफ के स्पर्शरेखा का ढाल क्या प्रतिनिधित्व करता है?",
+          "choices": [
+            "औसत चाल",
+            "औसत वेग",
+            "औसत त्वरण",
+            "तात्कालिक त्वरण"
+          ],
+          "solution": "वेग-समय ग्राफ के स्पर्शरेखा का ढाल एक विशिष्ट क्षण पर वेग के परिवर्तन की दर को दर्शाता है, जिसे तात्कालिक त्वरण कहा जाता है। औसत चाल और औसत वेग स्पर्शरेखा के ढाल से संबंधित नहीं हैं, और औसत त्वरण एक समय अंतराल के लिए बदलाव का संदर्भ देता है, एक बिंदु पर नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard physics terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वेग-वेळ आलेखाच्या स्पर्शमानाचा ढाल काय प्रतिनिधित्व करतो?",
+          "choices": [
+            "सरासरी वेग",
+            "सरासरी वेगवेगता",
+            "सरासरी वेगवेगता",
+            "क्षणिक वेगवेगता"
+          ],
+          "solution": "वेग-वेळ आलेखाच्या स्पर्शमानाचा ढाल विशिष्ट क्षणावर वेगाच्या बदलाचा दर दर्शवतो, जो क्षणिक वेगवेगता म्हणून ओळखला जातो. सरासरी वेग आणि सरासरी वेगवेगता स्पर्शमानाच्या ढालशी संबंधित नाहीत, आणि सरासरी वेगवेगता एका क्षणाऐवजी वेळाच्या अंतरात बदलाच्या संदर्भात आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses average speed with instantaneous",
+        "Confuses average velocity with instantaneous",
+        "Confuses average acceleration with instantaneous",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the slope of the tangent to a velocity-time graph represents instantaneous acceleration, and the reasoning for the distractors aligns with common misconceptions about average vs. instantaneous quantities.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 50,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 51,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 52,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the primary factor that determines the acceleration of a freely falling object near Earth's surface?",
+      "choices": [
+        "The mass of the object.",
+        "The height from which it is dropped.",
+        "The acceleration due to gravity.",
+        "The air resistance acting on the object."
+      ],
+      "answerIndex": 2,
+      "solution": "The acceleration of a freely falling object is primarily due to gravity, which is constant near the Earth's surface. The other options have a secondary or negligible effect in most cases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पृथ्वी के सतह के पास एक मुक्त रूप से गिरते वस्तु के त्वरण को निर्धारित करने वाला प्राथमिक कारक क्या है?",
+          "choices": [
+            "वस्तु का द्रव्यमान।",
+            "इसे गिराए जाने वाली ऊंचाई।",
+            "गुरुत्वीय त्वरण।",
+            "वस्तु पर कार्य करने वाला वायु प्रतिरोध।"
+          ],
+          "solution": "मुक्त रूप से गिरते वस्तु का त्वरण मुख्य रूप से गुरुत्व के कारण होता है, जो पृथ्वी के सतह के पास नियत होता है। अन्य विकल्प अधिकांश मामलों में द्वितीयक या नगण्य प्रभाव रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमीच्या पृष्ठभागाजवळ मुक्तपणे पडणाऱ्या वस्तूच्या वेगाच्या वाढीला निर्धारित करणारा प्राथमिक कारक काय आहे?",
+          "choices": [
+            "वस्तूचा द्रव्यमान.",
+            "त्याच्या उंचीपासून तो टाकला गेला आहे.",
+            "गुरुत्वीय त्वरण.",
+            "वस्तूवर कार्य करणारी वायु प्रतिरोध."
+          ],
+          "solution": "मुक्तपणे पडणाऱ्या वस्तूच्या त्वरणाचे प्रमुख कारण गुरुत्वीय त्वरण आहे, जे भूमीच्या पृष्ठभागाजवळ अचल असते. इतर विकल्पांना बहुतेक वेळा द्वितीयक किंवा नगण्य प्रभाव असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mass with acceleration.",
+        "Incorrectly assumes height determines acceleration.",
+        null,
+        "Incorrectly assumes air resistance is the main factor."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The acceleration due to gravity is the primary factor, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 53,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 54,
+          "pageStart": 45,
+          "pageEnd": 45,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 55,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A projectile is thrown with an initial velocity of 20 m/s vertically and 15 m/s horizontally. What is the horizontal distance covered by the projectile after 3 seconds?",
+      "choices": [
+        "45 m",
+        "60 m",
+        "75 m",
+        "90 m"
+      ],
+      "answerIndex": 0,
+      "solution": "The horizontal distance covered by the projectile is calculated using the formula s = u_x * t, where u_x is the horizontal component of the velocity and t is the time. Here, u_x is 15 m/s and t is 3 seconds, so s = 15 * 3 = 45 m. The other options are incorrect because they use different values or formulas, such as total range or vertical distance.",
+      "checkExpr": "15*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रक्षेप्य को 20 मी/से के आरंभिक वेग से ऊर्ध्वाधर रूप से तथा 15 मी/से क्षैतिज रूप से फेंका जाता है। 3 सेकंड के बाद प्रक्षेप्य द्वारा तय क्षैतिज दूरी कितनी होगी?",
+          "choices": [
+            "45 मी",
+            "60 मी",
+            "75 मी",
+            "90 मी"
+          ],
+          "solution": "प्रक्षेप्य द्वारा तय क्षैतिज दूरी सूत्र s = u_x * t के उपयोग से गणना की जाती है, जहां u_x वेग के क्षैतिज घटक है तथा t समय है। यहां, u_x 15 मी/से है तथा t 3 सेकंड है, अतः s = 15 * 3 = 45 मी। अन्य विकल्प गलत हैं क्योंकि वे विभिन्न मानों या सूत्रों, जैसे कुल परास या ऊर्ध्वाधर दूरी, का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक गोला 20 मी/से उर्ध्वाधर आणि 15 मी/से अरुद्ध वेगाने फेकला गेला. 3 सेकंदानंतर गोलाच्या अरुद्ध अंतराचे मूल्य किती असेल?",
+          "choices": [
+            "45 मी",
+            "60 मी",
+            "75 मी",
+            "90 मी"
+          ],
+          "solution": "गोलाच्या अरुद्ध अंतराचे मूल्य सूत्र s = u_x * t वापरून गणित केले जाते, जेथे u_x हा वेगाचा अरुद्ध घटक आहे आणि t हा वेळ आहे. येथे, u_x 15 मी/से आहे आणि t 3 सेकंद आहे, म्हणून s = 15 * 3 = 45 मी. इतर विकल्प अशा मूल्यांचा वापर करतात किंवा विविध सूत्रांचा वापर करतात, जसे की एकूण अंतर किंवा उर्ध्वाधर अंतर.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi physics textbooks. The solution and options align correctly with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses the total range formula instead of the horizontal distance for 3 seconds",
+        "adds the vertical and horizontal distances incorrectly",
+        "multiplies the vertical velocity by time instead of the horizontal velocity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The horizontal distance is calculated as the product of the horizontal velocity and time, which is 15 m/s * 3 s = 45 m. The other options reflect common misconceptions such as using total range, adding vertical and horizontal distances, or using the vertical velocity instead of the horizontal.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 62,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 63,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 64,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A car is moving in a circular path with uniform speed. Which of the following is constant?",
+      "choices": [
+        "Velocity",
+        "Speed",
+        "Acceleration",
+        "Force"
+      ],
+      "answerIndex": 1,
+      "solution": "In uniform circular motion, the speed of the object remains constant, while the direction of the velocity changes. Acceleration and force are not constant because they are directed towards the center and change direction as the object moves. The option 'Velocity' is incorrect because it changes direction. The option 'Acceleration' is incorrect as it changes direction. The option 'Force' is incorrect for the same reason.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कार एक समान गति के साथ एक वृत्ताकार पथ पर गति कर रही है। निम्नलिखित में से कौन सा नियत रहता है?",
+          "choices": [
+            "वेग",
+            "चाल",
+            "त्वरण",
+            "बल"
+          ],
+          "solution": "समान वृत्तीय गति में वस्तु की चाल नियत रहती है, जबकि वेग की दिशा बदल जाती है। त्वरण एवं बल नियत नहीं रहते क्योंकि वे केंद्र की ओर दिष्ट होते हैं एवं वस्तु के गति करने पर दिशा बदल जाती है। विकल्प 'वेग' गलत है क्योंकि इसकी दिशा बदलती है। विकल्प 'त्वरण' गलत है क्योंकि इसकी दिशा बदलती है। विकल्प 'बल' गलत है क्योंकि इसके लिए भी यही कारण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक गाडी समान वेगाने एका वर्तुळाकार मार्गावर चालत आहे. खालीलपैकी कोणता अचल राहतो?",
+          "choices": [
+            "वेग",
+            "वेगाची झाल",
+            "त्वरण",
+            "बल"
+          ],
+          "solution": "समान वर्तुळीय गतीत, वस्तूचा वेग अचल राहतो, तर वेगाची दिशा बदलते. त्वरण आणि बल अचल राहत नाही कारण ते केंद्रकडे दिशेने असतात आणि वस्तू चालत असताना दिशा बदलते. 'वेग' अयोग्य आहे कारण त्याची दिशा बदलते. 'त्वरण' अयोग्य आहे कारण त्याची दिशा बदलते. 'बल' अयोग्य आहे कारण त्याची दिशा बदलते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses velocity with speed",
+        null,
+        "Fails to recognize that acceleration is not constant in circular motion",
+        "Assumes force remains constant regardless of direction changes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that speed is constant in uniform circular motion, while velocity, acceleration, and force change direction. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 65,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 66,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 67,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A projectile follows a parabolic path. Which of the following statements is true about its trajectory?",
+      "choices": [
+        "It is a straight line",
+        "It is a circle",
+        "It is a parabola",
+        "It is an ellipse"
+      ],
+      "answerIndex": 2,
+      "solution": "A projectile's trajectory is a parabola due to the influence of gravity acting vertically while the horizontal motion remains constant. This shape arises naturally from the combination of constant horizontal velocity and accelerating vertical motion. A straight line would require no acceleration, a circle would require constant speed and centripetal force, and an ellipse would require a different type of force, such as gravitational attraction in orbital motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रक्षेप्य का पथ परवलय के रूप में होता है। इसके पथ के बारे में निम्नलिखित में से कौन-सा कथन सत्य है?",
+          "choices": [
+            "यह एक सीधी रेखा है",
+            "यह एक वृत्त है",
+            "यह एक परवलय है",
+            "यह एक दीर्घवृत्त है"
+          ],
+          "solution": "एक प्रक्षेप्य का पथ परवलय होता है क्योंकि गुरुत्वाकर्षण के प्रभाव के कारण ऊर्ध्वाधर गति त्वरित होती है जबकि क्षैतिज गति स्थिर रहती है। इस आकृति का निर्माण नियत क्षैतिज वेग और त्वरित ऊर्ध्वाधर गति के संयोजन से होता है। एक सीधी रेखा के लिए कोई त्वरण आवश्यक नहीं होता, एक वृत्त के लिए नियत गति और अभिकेंद्रीय बल की आवश्यकता होती है और एक दीर्घवृत्त के लिए एक अलग प्रकार के बल की आवश्यकता होती है, जैसे कि कक्षीय गति में गुरुत्वाकर्षण आकर्षण।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक उछाल वस्तू एक परबोलिक मार्गावर जाते. खालीलपैकी कोणता विधान त्याच्या मार्गाबद्दल खरा आहे?",
+          "choices": [
+            "तो एक सरळ रेषा आहे",
+            "तो एक वृत्त आहे",
+            "तो एक परबोला आहे",
+            "तो एक दीर्घवृत्त आहे"
+          ],
+          "solution": "उछाळ वस्तूचा मार्ग परबोला असतो कारण गुरुत्वाकर्षणाचा लंब दिशेत प्रभाव असतो तर अनुदैर्घ्य गती स्थिर राहते. हा आकार स्वाभाविकपणे अचल अनुदैर्घ्य वेग आणि त्वरित लंब गतीच्या संयोजनामुळे निर्माण होतो. सरळ रेषा असण्यासाठी कोणताही त्वरण नसावा, वृत्त असण्यासाठी स्थिर वेग आणि अभिकेंद्रीय बल आवश्यक असतो आणि दीर्घवृत्त असण्यासाठी गुरुत्वाकर्षणाच्या गतीमुळे वेगळा प्रकारचा बल आवश्यक असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the trajectory with a straight line",
+        "mistakenly assumes the path is a circle",
+        null,
+        "confuses the trajectory with an ellipse"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 2, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 62,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 63,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 64,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A particle moves in the XY plane according to x = kt and y = kt(1 - pt), where k and p are positive constants. What is the direction of the particle's acceleration?",
+      "choices": [
+        "Along the positive x-axis",
+        "Along the negative x-axis",
+        "Along the positive y-axis",
+        "Along the negative y-axis"
+      ],
+      "answerIndex": 3,
+      "solution": "The particle's acceleration is determined by taking the second derivative of its position equations. For the x-component, the second derivative is zero, meaning no acceleration in the x-direction. For the y-component, the second derivative is negative, indicating acceleration in the negative y-direction. The other options are incorrect because there is no acceleration in the x-direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण XY तल में x = kt और y = kt(1 - pt) के अनुसार गति करता है, जहां k और p धनात्मक नियतांक हैं। कण के त्वरण की दिशा क्या है?",
+          "choices": [
+            "धनात्मक x-अक्ष के अनुदिश",
+            "ऋणात्मक x-अक्ष के अनुदिश",
+            "धनात्मक y-अक्ष के अनुदिश",
+            "ऋणात्मक y-अक्ष के अनुदिश"
+          ],
+          "solution": "कण के त्वरण की गणना इसके स्थिति समीकरणों के द्वितीय अवकलज लेकर की जाती है। x-घटक के लिए द्वितीय अवकलज शून्य होता है, जिसका अर्थ है x-दिशा में कोई त्वरण नहीं होता है। y-घटक के लिए द्वितीय अवकलज ऋणात्मक होता है, जो ऋणात्मक y-दिशा में त्वरण को इंगित करता है। अन्य विकल्प गलत हैं क्योंकि x-दिशा में कोई त्वरण नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण एक्स वाय प्लेन मध्ये x = kt आणि y = kt(1 - pt) नुसार गती करतो, जेथे k आणि p धनात्मक अचलांक आहेत. कणाच्या वेगाची दिशा काय आहे?",
+          "choices": [
+            "धनात्मक एक्स अक्षाच्या दिशेने",
+            "ऋणात्मक एक्स अक्षाच्या दिशेने",
+            "धनात्मक वाय अक्षाच्या दिशेने",
+            "ऋणात्मक वाय अक्षाच्या दिशेने"
+          ],
+          "solution": "कणाचा वेग त्याच्या स्थान समीकरणांच्या दुसऱ्या विकलनाद्वारे ठरवला जातो. एक्स घटकासाठी, दुसरे विकलन शून्य आहे, जे एक्स दिशेने कोणताही वेग नसल्याचा अर्थ आहे. वाय घटकासाठी, दुसरे विकलन ऋणात्मक आहे, जे ऋणात्मक वाय दिशेने वेग असल्याचा अर्थ आहे. इतर विकल्प अयोग्य आहेत कारण एक्स दिशेने कोणताही वेग नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms (e.g., 'वेग' for 'velocity', 'अक्ष' for 'axis'). The solution correctly identifies option 3 as the answer.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the direction of velocity with the direction of acceleration due to misunderstanding the relationship between position functions and acceleration.",
+        "Confuses the direction of acceleration with the direction of velocity",
+        "Confuses the direction of acceleration with the direction of velocity",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Differentiating the position functions twice gives the acceleration components, and only the y-component is non-zero and negative, confirming the direction is along the negative y-axis.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 50,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 51,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 52,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A particle moves in the XY plane with x = kt and y = kt(1 - pt), where k and p are positive constants. What is the nature of the particle's path?",
+      "choices": [
+        "Straight line",
+        "Parabola",
+        "Circle",
+        "Ellipse"
+      ],
+      "answerIndex": 1,
+      "solution": "The path of the particle is a parabola because the equation for y is quadratic in t, and by eliminating t, we get a relation between x and y that is quadratic, which is characteristic of a parabola. The other options are incorrect because they describe different types of curves that do not match the derived equation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण XY तल में गति करता है जहां x = kt और y = kt(1 - pt) है, जहां k और p धनात्मक नियतांक हैं। कण के पथ की प्रकृति क्या है?",
+          "choices": [
+            "सीधी रेखा",
+            "परवलय",
+            "वृत्त",
+            "दीर्घवृत्त"
+          ],
+          "solution": "कण के पथ का समीकरण परवलय है क्योंकि y का समीकरण t में द्विघात है, और t को निकालकर हमें x और y के बीच एक संबंध प्राप्त होता है जो द्विघात है, जो परवलय की विशेषता है। अन्य विकल्प गलत हैं क्योंकि वे अलग-अलग प्रकार के वक्रों का वर्णन करते हैं जो व्युत्पन्न समीकरण के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण XY समतलात x = kt आणि y = kt(1 - pt) असे चलत आहे, जेथे k आणि p धनात्मक अचलांक आहेत. कणाच्या मार्गाची प्रकृती काय आहे?",
+          "choices": [
+            "सरळ रेषा",
+            "परवलय",
+            "वर्तुळ",
+            "अण्डाकृती"
+          ],
+          "solution": "कणाच्या मार्गाची परवलय असते कारण y ची समीकरण t मध्ये द्विघाती आहे, आणि t चे निरसन करून x आणि y दरम्यानचे संबंध द्विघाती मिळतो, जे परवलयाची वैशिष्ट्ये आहे. इतर विकल्प असतात कारण ते वेगवेगळ्या प्रकारच्या वक्रांचे वर्णन करतात जे विकसित समीकरणाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi technical terms for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes the path is a straight line",
+        null,
+        "confuses the path with a circle",
+        "confuses the path with an ellipse"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. By eliminating t, we find y = (k/p)(x - (p/k)x^2), which is a quadratic equation in x, confirming the path is a parabola.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 62,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 63,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 64,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A particle moves in a plane with a velocity vector that changes direction but not magnitude. What type of motion is this?",
+      "choices": [
+        "Uniform rectilinear motion",
+        "Non-uniform rectilinear motion",
+        "Circular motion",
+        "Projectile motion"
+      ],
+      "answerIndex": 2,
+      "solution": "Circular motion is the motion of an object around a circular path. In this case, the velocity vector changes direction but not magnitude, which is a characteristic of circular motion. The other options are incorrect because uniform rectilinear motion involves constant velocity, and projectile motion involves a parabolic path.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण एक तल में गति करता है जिसका वेग सदिश दिशा में बदलता है लेकिन परिमाण में नहीं। यह प्रकार की गति क्या है?",
+          "choices": [
+            "समरूप सरल रेखीय गति",
+            "असमरूप सरल रेखीय गति",
+            "वृत्तीय गति",
+            "प्रक्षेप्य गति"
+          ],
+          "solution": "वृत्तीय गति एक वस्तु की वृत्ताकार पथ पर गति होती है। इस मामले में, वेग सदिश की दिशा बदलती है लेकिन परिमाण नहीं, जो वृत्तीय गति की विशेषता है। अन्य विकल्प गलत हैं क्योंकि समरूप सरल रेखीय गति में वेग स्थिर रहता है, और प्रक्षेप्य गति में परवलयाकार पथ होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कणाचा वेग वेक्टर दिशा बदलतो परंतु परिमाण बदलत नाही. हा प्रकारचा गती कोणत्या प्रकारचा असेल?",
+          "choices": [
+            "सम रेखीय गती",
+            "असम रेखीय गती",
+            "वृत्तीय गती",
+            "उड्डाण गती"
+          ],
+          "solution": "वृत्तीय गती ही वस्तूची वृत्ताकार मार्गावर गती असते. यामध्ये वेग वेक्टर दिशा बदलतो परंतु परिमाण बदलत नाही, ही वृत्तीय गतीची विशेषता आहे. इतर विकल्प अयोग्य आहेत कारण सम रेखीय गतीमध्ये वेग स्थिर असतो आणि उड्डाण गतीमध्ये पराबोलिक मार्ग असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses circular motion with rectilinear motion",
+        "confuses circular motion with rectilinear motion",
+        null,
+        "confuses circular motion with projectile motion"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is circular motion, as velocity magnitude is constant but direction changes. The author's reasoning is sound and matches the physics of circular motion.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 47,
+          "pageStart": 40,
+          "pageEnd": 40,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 48,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 49,
+          "pageStart": 41,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A particle moves in a circular path with uniform speed. The velocity vector changes direction continuously but has a constant magnitude. Which of the following best explains why the particle experiences centripetal acceleration?",
+      "choices": [
+        "Because the particle is moving in a circle",
+        "Because the direction of velocity changes",
+        "Because the particle has mass",
+        "Because the particle is under the influence of gravity"
+      ],
+      "answerIndex": 1,
+      "solution": "Centripetal acceleration arises due to the continuous change in the direction of the velocity vector, even though its magnitude remains constant. The option 'Because the particle is moving in a circle' is too vague. The option 'Because the particle has mass' is irrelevant to the cause of acceleration. The option 'Because the particle is under the influence of gravity' applies to specific cases like a conical pendulum but not generally to all circular motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण एक समान चाल के साथ वृत्तीय पथ पर गति करता है। वेग सदिश लगातार दिशा में बदलता है लेकिन इसका परिमाण नियत रहता है। निम्नलिखित में से कौन-सा कण के केंद्राभिसारी त्वरण का अनुभव करने के कारण का सबसे अच्छा स्पष्टीकरण है?",
+          "choices": [
+            "क्योंकि कण एक वृत्त में गति कर रहा है",
+            "क्योंकि वेग की दिशा बदलती है",
+            "क्योंकि कण के द्रव्यमान है",
+            "क्योंकि कण गुरुत्वाकर्षण के प्रभाव में है"
+          ],
+          "solution": "केंद्राभिसारी त्वरण वेग सदिश की लगातार दिशा में परिवर्तन के कारण उत्पन्न होता है, भले ही इसका परिमाण नियत रहे। विकल्प 'क्योंकि कण एक वृत्त में गति कर रहा है' बहुत व्यापक है। विकल्प 'क्योंकि कण के द्रव्यमान है' त्वरण के कारण के लिए असंबंधित है। विकल्प 'क्योंकि कण गुरुत्वाकर्षण के प्रभाव में है' एक विशिष्ट स्थिति जैसे कि एक शंकु लोलक के लिए लागू होता है लेकिन सामान्य रूप से सभी वृत्तीय गति के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect in the Hindi version, and technical terms like 'केंद्राभिसारी त्वरण' (centripetal acceleration) are appropriately used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण एका वर्तुळ मार्गावर समान वेगाने चालत आहे. वेगाचा दिशा अविरतपणे बदलत असला तरी त्याचे मापन अचूक राहते. खालीलपैकी कोणते सर्वोत्तम स्पष्टीकरण देते की कणला अभिकेंद्रीय त्वरण का अनुभव होत आहे?",
+          "choices": [
+            "कारण कण वर्तुळात चालत आहे",
+            "कारण वेगाची दिशा बदलत आहे",
+            "कारण कणाचा द्रव्यमान आहे",
+            "कारण कण गुरुत्वाकर्षणाच्या प्रभावाखाली आहे"
+          ],
+          "solution": "अभिकेंद्रीय त्वरण वेगाच्या दिशेतील अविरत बदलामुळे उद्भवते, तरी त्याचे मापन अचूक राहते. 'कारण कण वर्तुळात चालत आहे' हा विकल्प खूप अस्पष्ट आहे. 'कारण कणाचा द्रव्यमान आहे' हा विकल्प त्वरणाच्या कारणाशी संबंधित नाही. 'कारण कण गुरुत्वाकर्षणाच्या प्रभावाखाली आहे' हा विकल्प केवळ विशिष्ट उदाहरणांसाठी लागू होतो, जसे की एका शंकू लटकत असलेल्या गोलाच्या बाबतीत, परंतु सर्व सामान्य वर्तुळ गतीसाठी लागू होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the condition of motion with the cause of acceleration",
+        null,
+        "Fails to recognize that mass alone does not cause acceleration",
+        "Assumes gravity is the only force responsible for circular motion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as centripetal acceleration is caused by the change in direction of the velocity vector. The author's reasoning for the wrong options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 65,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 66,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 67,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A particle is projected with speed v at an angle θ to the horizontal on an inclined surface making an angle α to the horizontal. What is the physical reason for the formula of the range along the inclined surface?",
+      "choices": [
+        "The acceleration due to gravity acts perpendicular to the plane",
+        "The acceleration due to gravity acts along the plane",
+        "The acceleration due to gravity acts only in the vertical direction",
+        "The acceleration due to gravity is resolved into components along and perpendicular to the plane"
+      ],
+      "answerIndex": 3,
+      "solution": "The formula for the range of a projectile on an inclined plane is derived by resolving the acceleration due to gravity into components parallel and perpendicular to the plane. This allows for the correct calculation of the time of flight and the range along the plane. The other options do not explain the physical basis of the formula properly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण ऊर्ध्वाधर से कोण θ पर वेग v से एक आनत सतह पर प्रक्षेपित किया जाता है जो ऊर्ध्वाधर से कोण α बनाती है। आनत सतह के अनुदिश श्रेणी के सूत्र के भौतिक कारण क्या है?",
+          "choices": [
+            "गुरुत्वीय त्वरण समतल के लंबवत कार्य करता है",
+            "गुरुत्वीय त्वरण समतल के अनुदिश कार्य करता है",
+            "गुरुत्वीय त्वरण केवल ऊर्ध्वाधर दिशा में कार्य करता है",
+            "गुरुत्वीय त्वरण को समतल के अनुदिश एवं लंबवत घटकों में विभाजित किया जाता है"
+          ],
+          "solution": "आनत तल पर प्रक्षेप्य की श्रेणी के सूत्र का निर्माण समतल के समानांतर एवं लंबवत घटकों में गुरुत्वीय त्वरण के विभाजन द्वारा किया जाता है। इससे उड़ान के समय एवं समतल के अनुदिश श्रेणी की सही गणना की जा सकती है। अन्य विकल्प सूत्र के भौतिक आधार की व्याख्या ठीक से नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms common in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण उर्ध्वाधर वर्तुळाच्या तलावर वेग v ने कोन θ ने फेकला जातो. उर्ध्वाधर वर्तुळाच्या तलावर अंतराच्या सूत्राचा भौतिक कारण काय आहे?",
+          "choices": [
+            "गुरुत्वीय त्वरण पृष्ठाला लंब दिशेने कार्य करते",
+            "गुरुत्वीय त्वरण पृष्ठाच्या दिशेने कार्य करते",
+            "गुरुत्वीय त्वरण केवळ उर्ध्व दिशेने कार्य करते",
+            "गुरुत्वीय त्वरण पृष्ठाच्या दिशेने आणि त्याला लंब दिशेने घटकांमध्ये विभाजित केले जाते"
+          ],
+          "solution": "उर्ध्वाधर वर्तुळाच्या तलावर प्रक्षेपकाच्या अंतराचे सूत्र पृष्ठाच्या समांतर आणि त्याला लंब दिशेने गुरुत्वीय त्वरणाचे घटक विभाजित करून विकसित केले जाते. हे उड्डाणाच्या कालावधी आणि पृष्ठावर अंतराच्या योग्य गणनेसाठी अनुमती देते. इतर विकल्प या सूत्राच्या भौतिक आधाराचे योग्य विवरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer (option 3) is in the same position as in the English version. The distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the acceleration due to gravity is perpendicular to the plane, which is not the case in this scenario.",
+        "Incorrectly assumes the acceleration due to gravity is along the plane, which is not the case in this scenario.",
+        "The misconception that gravity only affects vertical motion, ignoring its components on an inclined plane",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as gravity must be resolved into components along and perpendicular to the inclined plane to derive the range formula. The other options reflect common misconceptions about the direction of gravity.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 68,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Motion in a Plane"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:48:24.752Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

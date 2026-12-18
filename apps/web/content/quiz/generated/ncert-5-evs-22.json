@@ -336,6 +336,318 @@
       "generatedAt": "2026-10-23T02:30:05.320Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the agent who lends money to the villagers?",
+      "choices": [
+        "Mukadam",
+        "Kaki",
+        "Mama",
+        "Dhanu"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is Mukadam because it refers to the person who provides loans to villagers. Kaki, Mama, and Dhanu are names of family members and not the moneylender.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गांववालों को धन उधार देने वाले एजेंट का नाम क्या है?",
+          "choices": [
+            "मुकदम",
+            "काकी",
+            "मामा",
+            "धनु"
+          ],
+          "solution": "सही उत्तर मुकदम है क्योंकि यह गांववालों को ऋण प्रदान करने वाले व्यक्ति को संदर्भित करता है। काकी, मामा और धनु परिवार के सदस्यों के नाम हैं और ऋणदाता नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terms used for family members and the moneylender.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गावकऱ्यांना व्याजाने पैसे देणारा एजंट च्या नावाचे नाव काय आहे?",
+          "choices": [
+            "मुकदम",
+            "काकी",
+            "मामा",
+            "धनु"
+          ],
+          "solution": "बरोबर उत्तर मुकदम आहे कारण तो गावकऱ्यांना व्याजाने पैसे देणारा व्यक्तीला संबोधित करते. काकी, मामा आणि धनु हे वारसागतिक संबंधांचे नाव आहेत आणि ते व्याजदार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms used for family relations and the concept of a moneylender.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses a family member with the agent",
+        "confuses a family member with the agent",
+        "confuses a family member with the agent"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Mukadam), as the passage explicitly identifies this as the agent who lends money. The other options are indeed family members, and the reasoning for the distractors aligns with a common misconception.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T04:10:09.110Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What happens to children like Dhanu when their families go for work?",
+      "choices": [
+        "They stay in the village with the elderly",
+        "They go to school regularly",
+        "They work in the sugarcane fields",
+        "They stay with their mami"
+      ],
+      "answerIndex": 0,
+      "solution": "Children like Dhanu stay in the village with the elderly when their families go for work, as this is a common practice in such situations. Going to school regularly or working in the sugarcane fields is unlikely because the children are left behind. Staying with their mami is not supported by the given information.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डानू जैसे बच्चों के साथ क्या होता है जब उनके परिवार काम के लिए जाते हैं?",
+          "choices": [
+            "वे बुजुर्गों के साथ गांव में रहते हैं",
+            "वे नियमित रूप से स्कूल जाते हैं",
+            "वे गन्ने के खेतों में काम करते हैं",
+            "वे अपनी मामी के साथ रहते हैं"
+          ],
+          "solution": "डानू जैसे बच्चों के साथ जब उनके परिवार काम के लिए जाते हैं तो वे बुजुर्गों के साथ गांव में रहते हैं, क्योंकि ऐसी स्थिति में यह एक सामान्य प्रथा है। नियमित रूप से स्कूल जाना या गन्ने के खेतों में काम करना असंभव है क्योंकि बच्चों को पीछे छोड़ दिया जाता है। अपनी मामी के साथ रहना दिए गए जानकारी के समर्थन में नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate regional terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दहाच्या कुटुंबातील मुलांना कामासाठी जात असताना काय होते?",
+          "choices": [
+            "ते वृद्धांसोबत गावात राहतात",
+            "ते नियमितपणे शाळेत जातात",
+            "ते गुळकाठीच्या शेतात काम करतात",
+            "ते आपल्या मामीसोबत राहतात"
+          ],
+          "solution": "दहाच्या सारख्या मुलांना त्यांच्या कुटुंबांनी कामासाठी जात असताना वृद्धांसोबत गावात राहण्याचा सामान्य प्रकार असतो. शाळेत नियमितपणे जाणे किंवा गुळकाठीच्या शेतात काम करणे असं असत नाही कारण मुलांना शेतात राहू दिले जात नाही. आपल्या मामीसोबत राहण्याची माहिती दिलेल्या तपशीलातून समर्थित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Belief that children from poor families always attend school despite difficult circumstances",
+        "Students may think children work in the fields because they see adults working there",
+        "Confuses 'mami' (mother's brother's wife) with a caregiver, thinking it refers to a relative who takes care of children when parents are away"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the passage explicitly states that children like Dhanu do not go to school when their families go for work, and that the elderly stay in the village. The other options are plausible but incorrect based on the passage.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T04:10:09.110Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason that families like Dhanu's have to leave their village for six months?",
+      "choices": [
+        "To find work in sugarcane fields",
+        "To visit relatives",
+        "To go on a vacation",
+        "To avoid the rainy season"
+      ],
+      "answerIndex": 0,
+      "solution": "The main reason families like Dhanu's leave their village for six months is to find work in sugarcane fields, which requires seasonal labor. Visiting relatives, going on vacation, and avoiding the rainy season are not supported as the primary motivation by the scientific or practical context of the situation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डानू के परिवार जैसे परिवार अपने गांव छोड़कर छह महीने क्यों जाते हैं?",
+          "choices": [
+            "गन्ने के खेतों में काम करने के लिए",
+            "रिश्तेदारों के घर जाने के लिए",
+            "छुट्टी पर जाने के लिए",
+            "बरसाती मौसम से बचने के लिए"
+          ],
+          "solution": "डानू के परिवार जैसे परिवार अपने गांव छोड़कर छह महीने काम के लिए गन्ने के खेतों जाते हैं, जिनमें मौसमी श्रम की आवश्यकता होती है। रिश्तेदारों के घर जाना, छुट्टी पर जाना और बरसाती मौसम से बचना स्थिति के वैज्ञानिक या व्यावहारिक संदर्भ द्वारा प्राथमिक प्रेरणा के रूप में समर्थित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डहानूच्या कुटुंबांना आपल्या गावातून छह महिने निघून जाण्याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "गवताच्या शेतात काम मिळवण्यासाठी",
+            "नातेवाईकांना भेटायला",
+            "सुट्टीवर जाण्यासाठी",
+            "वार्षिक पाऊस टाळण्यासाठी"
+          ],
+          "solution": "डहानूच्या कुटुंबांना आपल्या गावातून छह महिने निघून जाण्याचा मुख्य कारण गवताच्या शेतात काम मिळवण्यासाठी असतो, ज्याला वृत्तीमान श्रम आवश्यक असतो. नातेवाईकांना भेटणे, सुट्टीवर जाणे आणि वार्षिक पाऊस टाळणे हे वैज्ञानिक किंवा व्यावहारिक संदर्भात असलेल्या परिस्थितीच्या मुख्य प्रेरणाच्या बाबी नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for 'sugarcane fields' and 'seasonal labor'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the purpose of the journey",
+        "refers to a social activity",
+        "misunderstands the seasonal aspect"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the passage explicitly states that families leave for work in sugarcane fields. The other options are either unrelated or based on misunderstandings of the text.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap122.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 22: 22. On the Move Again"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T04:10:09.110Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

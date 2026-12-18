@@ -1704,6 +1704,861 @@
       "generatedAt": "2026-10-23T00:29:00.127Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which shape has opposite sides equal and all angles equal to 90 degrees?",
+      "choices": [
+        "Kite",
+        "Rhombus",
+        "Parallelogram",
+        "Rectangle"
+      ],
+      "answerIndex": 3,
+      "solution": "A rectangle is a quadrilateral with opposite sides equal and all angles measuring 90 degrees. A kite has two distinct pairs of adjacent sides that are equal, a rhombus has all sides equal but angles are not necessarily 90 degrees, and a general parallelogram does not always have right angles. Therefore, the correct answer is Rectangle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सी आकृति में विपरीत भुजाएं बराबर होती हैं और सभी कोण 90 डिग्री के होते हैं?",
+          "choices": [
+            "चतुर्भुज",
+            "समचतुर्भुज",
+            "समांतर चतुर्भुज",
+            "आयत"
+          ],
+          "solution": "आयत एक चतुर्भुज है जिसकी विपरीत भुजाएं बराबर होती हैं और सभी कोण 90 डिग्री के होते हैं। एक चतुर्भुज में दो अलग-अलग जोड़े समीपवर्ती भुजाएं बराबर होती हैं, समचतुर्भुज में सभी भुजाएं बराबर होती हैं लेकिन कोण आवश्यक रूप से 90 डिग्री नहीं होते हैं, और एक सामान्य समांतर चतुर्भुज में हमेशा समकोण नहीं होते हैं। इसलिए, सही उत्तर आयत है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate geometric terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या आकृतीच्या विरुद्ध बाजू एकसारख्या असतात आणि सर्व कोन 90 अंशांचे असतात?",
+          "choices": [
+            "चौपट",
+            "समभुज",
+            "समांतरभुज",
+            "आयत"
+          ],
+          "solution": "आयत हा चौकोन आहे ज्याच्या विरुद्ध बाजू एकसारख्या असतात आणि सर्व कोन 90 अंशांचे असतात. चौपट आकृतीमध्ये दोन वेगवेगळ्या जोड्या जवळच्या बाजू एकसारख्या असतात, समभुज आकृतीमध्ये सर्व बाजू एकसारख्या असतात परंतु कोन नेहमी 90 अंश नसतात आणि सामान्य समांतरभुज आकृतीमध्ये नेहमी लंब कोन असत नाहीत. म्हणून, योग्य उत्तर आयत आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi geometry terms used. The solution clearly explains why the other options are incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a kite with a rectangle",
+        "Confuses a rhombus with a rectangle",
+        "Does not understand the definition of a parallelogram",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and correctly identifies the rectangle as the shape with opposite sides equal and all angles equal to 90 degrees. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:28:59.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of a quadrilateral with two pairs of adjacent equal sides?",
+      "choices": [
+        "Rectangle",
+        "Parallelogram",
+        "Kite",
+        "Rhombus"
+      ],
+      "answerIndex": 2,
+      "solution": "A kite is a quadrilateral with two pairs of adjacent sides that are equal in length. A rectangle has opposite sides equal but not adjacent ones, a parallelogram also has opposite sides equal, and a rhombus has all four sides equal. Therefore, the correct answer is Kite.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चतुर्भुज का नाम क्या है जिसके दो जोड़े संलग्न समान भुजाएँ होती हैं?",
+          "choices": [
+            "आयत",
+            "समांतर चतुर्भुज",
+            "पतंग",
+            "समचतुर्भुज"
+          ],
+          "solution": "पतंग एक चतुर्भुज है जिसकी दो जोड़े संलग्न भुजाएँ समान लंबाई की होती हैं। आयत में विपरीत भुजाएँ समान होती हैं लेकिन संलग्न नहीं, समांतर चतुर्भुज में भी विपरीत भुजाएँ समान होती हैं और समचतुर्भुज में चारों भुजाएँ समान होती हैं। इसलिए सही उत्तर पतंग है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चौकोनाचे नाव काय आहे ज्याच्या दोन जोड्या लगतच्या समान बाजू आहेत?",
+          "choices": [
+            "आयत",
+            "समांतरभुज",
+            "पानखडा",
+            "समभुज"
+          ],
+          "solution": "पानखडा हा चौकोन आहे ज्याच्या दोन जोड्या लगतच्या बाजू एकसारख्या लांबीच्या असतात. आयताच्या विरुद्ध बाजू एकसारख्या असतात पण लगतच्या नाहीत, समांतरभुजाच्या देखील विरुद्ध बाजू एकसारख्या असतात आणि समभुजाच्या सर्व चार बाजू एकसारख्या असतात. म्हणून, योग्य उत्तर पानखडा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a rectangle with a kite",
+        "Confuses a parallelogram with a kite",
+        null,
+        "Confuses a rhombus with a kite"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer (Kite) and plausible misconceptions for the other options. The solution correctly identifies the properties of each shape.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:28:59.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How many squares can fit together around a point without any gaps or overlaps?",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 1,
+      "solution": "A square has four equal sides and four right angles. When placing squares around a point, each square contributes a 90-degree angle. Since 360 degrees make a full circle, four 90-degree angles fit perfectly without gaps or overlaps. Three squares would only cover 270 degrees, leaving a gap, while five or six would cause overlaps.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कितने वर्ग एक बिंदु के चारों ओर बिना किसी अंतर या ओवरलैप के फिट हो सकते हैं?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "एक वर्ग के चार समान भुजाएं और चार समकोण होते हैं। जब वर्गों को एक बिंदु के चारों ओर रखा जाता है, तो प्रत्येक वर्ग 90 डिग्री के कोण योगदान देता है। चूंकि 360 डिग्री एक पूर्ण वृत्त बनाते हैं, इसलिए चार 90 डिग्री के कोण बिना किसी अंतर या ओवरलैप के पूरी तरह से फिट हो जाते हैं। तीन वर्ग केवल 270 डिग्री को कवर करते हैं, जिससे एक अंतर बच जाता है, जबकि पांच या छह ओवरलैप का कारण बनते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बिंदूवर खाली बसू शकतात नाहीत असे चौरस किती असतील?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "एका चौरसाचे चार समान बाजू आणि चार समकोन असतात. बिंदूवर चौरस ठेवताना, प्रत्येक चौरस 90 अंशाचा कोन योगदान देतो. 360 अंश एका पूर्ण वर्तुळाचे असतात, त्यामुळे चार 90 अंशाचे कोन खाली बसू शकतात नाहीत असे एका बिंदूवर पूर्णपणे जागा घेतात. तीन चौरस केवळ 270 अंश झाल्यामुळे जागा राहते, तर पाच किंवा सहा चौरस ओव्हरलॅप होतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the original English question and solution, with appropriate terminology used in a Marathi-medium educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the number of triangles that fit around a point",
+        null,
+        "Chooses a number that is not possible for squares",
+        "Chooses a number that is not possible for squares"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 4, as four squares can fit around a point with no gaps or overlaps. The solution is sound and matches the key. The distractors are all invalid, and the reasons provided by the author align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:28:59.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a quadrilateral has opposite sides equal and parallel, what type of quadrilateral is it?",
+      "choices": [
+        "Kite",
+        "Trapezium",
+        "Parallelogram",
+        "Rhombus"
+      ],
+      "answerIndex": 2,
+      "solution": "A parallelogram is defined as a quadrilateral with opposite sides equal and parallel. A kite has two pairs of adjacent sides equal, a trapezium has only one pair of parallel sides, and a rhombus is a special case of a parallelogram with all sides equal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक चतुर्भुज में सम्मुख भुजाएं समान और समांतर हों, तो यह किस प्रकार का चतुर्भुज है?",
+          "choices": [
+            "चक्रक",
+            "समलम्ब चतुर्भुज",
+            "समांतर चतुर्भुज",
+            "समचतुर्भुज"
+          ],
+          "solution": "समांतर चतुर्भुज की परिभाषा एक चतुर्भुज है जिसकी सम्मुख भुजाएं समान और समांतर होती हैं। एक चक्रक में दो आसन्न भुजाएं समान होती हैं, एक समलम्ब चतुर्भुज में केवल एक जोड़ा समांतर भुजाएं होती हैं और एक समचतुर्भुज एक विशेष प्रकार का समांतर चतुर्भुज है जिसकी सभी भुजाएं समान होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चौकोनाच्या विरुद्ध बाजू बरोबर आणि समांतर असतील, तर तो चौकोन कोणत्या प्रकारचा असतो?",
+          "choices": [
+            "चक्रीय चौकोन",
+            "समलंब चौकोन",
+            "समांतर चौकोन",
+            "हर्षक चौकोन"
+          ],
+          "solution": "समांतर चौकोन म्हणजे विरुद्ध बाजू बरोबर आणि समांतर असलेला चौकोन आहे. चक्रीय चौकोनाच्या दोन जवळच्या बाजू बरोबर असतात, समलंब चौकोनाला केवळ एक जोडी समांतर बाजू असते आणि हर्षक चौकोन समांतर चौकोनाचा विशिष्ट प्रकार असतो जेथे सर्व बाजू बरोबर असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, with appropriate terminology used in Indian curriculum (e.g., 'समलंब चौकोन' for trapezium, 'समांतर चौकोन' for parallelogram).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses kite with parallelogram",
+        "confuses trapezium with parallelogram",
+        null,
+        "confuses rhombus with parallelogram"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Parallelogram' as it is defined by having opposite sides equal and parallel. The distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:28:59.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A shape is formed by joining the endpoints of two diameters of a circle. What shape is it most likely to be?",
+      "choices": [
+        "Square",
+        "Triangle",
+        "Rectangle",
+        "Pentagon"
+      ],
+      "answerIndex": 2,
+      "solution": "When the endpoints of two diameters are joined, the shape formed is a rectangle. A square is a special case of a rectangle, but not all such shapes are squares. A triangle or pentagon cannot be formed by joining diameters of a circle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आकृति वृत्त के दो व्यासों के अंत बिंदुओं को जोड़कर बनाई जाती है। यह आकृति सबसे अधिक संभावना क्या होगी?",
+          "choices": [
+            "वर्ग",
+            "त्रिभुज",
+            "आयत",
+            "पंचभुज"
+          ],
+          "solution": "जब दो व्यासों के अंत बिंदुओं को जोड़ा जाता है, तो बनने वाली आकृति एक आयत होती है। वर्ग एक विशेष प्रकार का आयत होता है, लेकिन ऐसी सभी आकृतियाँ वर्ग नहीं होतीं। त्रिभुज या पंचभुज वृत्त के व्यासों को जोड़कर नहीं बनाए जा सकते।",
+          "imageAlt": "एक वृत्त जिसका केंद्र O है और दो व्यास AB और CD हैं। बिंदु A, B, C और D को जोड़कर एक चतुर्भुज बनाया गया है।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आकृती वर्तुळाच्या दोन व्यासांच्या अंत बिंदूंना जोडून बनवली जाते. ती आकृती अधिक शक्यतो असू शकते?",
+          "choices": [
+            "चौरस",
+            "त्रिकोण",
+            "आयत",
+            "पंचभुज"
+          ],
+          "solution": "जेव्हा दोन व्यासांच्या अंत बिंदूंना जोडले जातात तेव्हा बनलेली आकृती आयत असते. चौरस हा आयताचा विशेष प्रकार असतो, परंतु अशा प्रकारच्या आकृती नेहमी चौरस असत नाहीत. त्रिकोण किंवा पंचभुज वर्तुळाच्या व्यासांनी बनवता येत नाहीत.",
+          "imageAlt": "एक वर्तुळ ज्याचे केंद्र O आहे आणि दोन व्यास AB आणि CD आहेत. बिंदू A, B, C आणि D जोडून एक चौकोन बनवला जातो.",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A circle with center O and two diameters AB and CD. Points A, B, C, and D are connected to form a quadrilateral.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 10,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "O",
+              "x": 5,
+              "y": 5
+            },
+            {
+              "id": "A",
+              "x": 2,
+              "y": 5
+            },
+            {
+              "id": "B",
+              "x": 8,
+              "y": 5
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 2
+            },
+            {
+              "id": "D",
+              "x": 5,
+              "y": 8
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B"
+            },
+            {
+              "from": "C",
+              "to": "D"
+            },
+            {
+              "from": "A",
+              "to": "C"
+            },
+            {
+              "from": "B",
+              "to": "D"
+            }
+          ]
+        },
+        "labels": {
+          "O": {
+            "en": "Center"
+          },
+          "A": {
+            "en": "Point A"
+          },
+          "B": {
+            "en": "Point B"
+          },
+          "C": {
+            "en": "Point C"
+          },
+          "D": {
+            "en": "Point D"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "assumes that the shape is a square",
+        "does not understand how diameters form a shape",
+        null,
+        "does not understand the properties of a circle"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Joining the endpoints of two diameters of a circle always forms a rectangle, though it may be a square if the diameters are perpendicular. The other options are not possible.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:28:59.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 4 squares are placed around a point, what is the total angle formed?",
+      "choices": [
+        "90 degrees",
+        "180 degrees",
+        "270 degrees",
+        "360 degrees"
+      ],
+      "answerIndex": 3,
+      "solution": "When 4 squares are placed around a point, each square contributes 90 degrees, and 4 × 90 = 360 degrees. This is the correct answer. The other options are incorrect because they do not match the total angle formed when 4 squares are placed around a point. 90 degrees is the angle of one square, 180 degrees is the angle of two squares, and 270 degrees is the angle of three squares. The correct answer is 360 degrees, which is the total angle formed when 4 squares are placed around a point.",
+      "checkExpr": "4*90",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4 वर्ग एक बिंदु के चारों ओर रखे जाएं, तो बनने वाले कुल कोण क्या होगा?",
+          "choices": [
+            "90 डिग्री",
+            "180 डिग्री",
+            "270 डिग्री",
+            "360 डिग्री"
+          ],
+          "solution": "जब 4 वर्ग एक बिंदु के चारों ओर रखे जाते हैं, तो प्रत्येक वर्ग 90 डिग्री का योगदान देता है, और 4 × 90 = 360 डिग्री। यह सही उत्तर है। अन्य विकल्प गलत हैं क्योंकि वे एक बिंदु के चारों ओर 4 वर्ग रखे जाने पर बनने वाले कुल कोण के बराबर नहीं हैं। 90 डिग्री एक वर्ग का कोण है, 180 डिग्री दो वर्गों का कोण है, और 270 डिग्री तीन वर्गों का कोण है। सही उत्तर 360 डिग्री है, जो एक बिंदु के चारों ओर 4 वर्ग रखे जाने पर बनने वाले कुल कोण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4 चौरस एका बिंदू भोवती ठेवले असतील तर तयार होणारा एकूण कोन किती असेल?",
+          "choices": [
+            "90 अंश",
+            "180 अंश",
+            "270 अंश",
+            "360 अंश"
+          ],
+          "solution": "जेव्हा 4 चौरस एका बिंदू भोवती ठेवले जातात, तेव्हा प्रत्येक चौरस 90 अंश योगदान देतो, आणि 4 × 90 = 360 अंश. हे योग्य उत्तर आहे. इतर विकल्प चुकीचे आहेत कारण ते 4 चौरस एका बिंदू भोवती ठेवल्यानंतर तयार होणारा एकूण कोन नाहीत. 90 अंश हा एका चौरसचा कोन आहे, 180 अंश हा दोन चौरसांचा कोन आहे, आणि 270 अंश हा तीन चौरसांचा कोन आहे. योग्य उत्तर 360 अंश आहे, जो 4 चौरस एका बिंदू भोवती ठेवल्यानंतर तयार होणारा एकूण कोन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "90 degrees is the angle of one square, not the total angle formed when four squares are placed around a point",
+        "180 degrees is the angle of two squares, not the total angle formed when four squares are placed around a point",
+        "270 degrees is the angle of three squares, not the total angle formed when four squares are placed around a point",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The total angle around a point is 360 degrees, and each square contributes 90 degrees. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:28:59.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a craftsman uses regular octagons, squares, and triangles to make a tessellation, what type of shape is the octagon?",
+      "choices": [
+        "Pentagon",
+        "Hexagon",
+        "Heptagon",
+        "Octagon"
+      ],
+      "answerIndex": 3,
+      "solution": "An octagon is a polygon with eight sides. Since the question refers to a shape with eight sides, it is an octagon. A pentagon has five sides, a hexagon has six sides, and a heptagon has seven sides, none of which match the definition of an octagon.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कलाकार एक टेसलेशन बनाने के लिए नियमित अष्टभुज, वर्ग और त्रिभुज का उपयोग करता है, तो अष्टभुज किस प्रकार के आकृति है?",
+          "choices": [
+            "पंचभुज",
+            "षट्भुज",
+            "सप्तभुज",
+            "अष्टभुज"
+          ],
+          "solution": "एक अष्टभुज आठ किनारों वाला बहुभुज होता है। चूंकि प्रश्न आठ किनारों वाले आकृति के बारे में बात करता है, इसलिए यह एक अष्टभुज है। एक पंचभुज में पांच किनारे होते हैं, एक षट्भुज में छह किनारे होते हैं और एक सप्तभुज में सात किनारे होते हैं, जिनमें से कोई भी अष्टभुज के परिभाषा के अनुरूप नहीं होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कलाकाराने नियमित अष्टभुज, चौरस आणि त्रिकोण वापरून एका टेसेलेशन तयार केला, तर अष्टभुज कोणत्या प्रकारची आकृती आहे?",
+          "choices": [
+            "पंचभुज",
+            "षट्भुज",
+            "सप्तभुज",
+            "अष्टभुज"
+          ],
+          "solution": "अष्टभुज ही आठ बाजू असलेली बहुभुज आहे. कारण प्रश्नात आठ बाजू असलेल्या आकृतीचा उल्लेख आहे, तर ती अष्टभुज असते. पंचभुजाला पाच बाजू असतात, षट्भुजाला छह बाजू असतात आणि सप्तभुजाला सात बाजू असतात, ज्यापैकी कोणालाही अष्टभुजच्या विधानाशी जुळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a pentagon with an octagon",
+        "Confuses a hexagon with an octagon",
+        "Confuses a heptagon with an octagon",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward. The stem directly states that the shape in question is an octagon, and the options include 'Octagon' as option 3. The author's reasoning is sound and matches the correct answer.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:28:59.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a tangram set, which of the following shapes has 4 sides and all sides equal?",
+      "choices": [
+        "Triangle",
+        "Square",
+        "Rectangle",
+        "Parallelogram"
+      ],
+      "answerIndex": 1,
+      "solution": "A square has 4 sides and all sides are equal. A triangle has 3 sides, a rectangle has 4 sides but not all equal, and a parallelogram has 4 sides but not all equal. This question requires understanding the properties of shapes beyond simple identification.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "टैंग्राम सेट में, निम्नलिखित में से कौन-सी आकृति 4 भुजाओं वाली है और सभी भुजाएं समान हैं?",
+          "choices": [
+            "त्रिभुज",
+            "वर्ग",
+            "आयत",
+            "समांतर चतुर्भुज"
+          ],
+          "solution": "वर्ग में 4 भुजाएं होती हैं और सभी भुजाएं समान होती हैं। त्रिभुज में 3 भुजाएं होती हैं, आयत में 4 भुजाएं होती हैं लेकिन सभी समान नहीं होतीं और समांतर चतुर्भुज में 4 भुजाएं होती हैं लेकिन सभी समान नहीं होतीं। इस प्रश्न के लिए आकृतियों के गुणों की समझ की आवश्यकता होती है, जो साधारण पहचान से आगे बढ़ती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi geometry terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "टॅंग्राम सेटमध्ये, खालीलपैकी कोणत्या आकृतीला 4 बाजू आहेत आणि सर्व बाजू समान आहेत?",
+          "choices": [
+            "त्रिकोण",
+            "चौरस",
+            "आयत",
+            "समांतर चौकोन"
+          ],
+          "solution": "चौरसला 4 बाजू आहेत आणि सर्व बाजू समान आहेत. त्रिकोणला 3 बाजू आहेत, आयतला 4 बाजू आहेत पण सर्व बाजू समान नाहीत आणि समांतर चौकोनला 4 बाजू आहेत पण सर्व बाजू समान नाहीत. हे प्रश्न आकृतींच्या गुणधर्मांच्या ओळखीपेक्षा अधिक बुद्धिमत्तेची आवश्यकता असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses triangle with square",
+        null,
+        "confuses rectangle with square",
+        "confuses parallelogram with square"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The square is the only shape with 4 equal sides. The distractors reflect common misconceptions about shape properties.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: Shapes and Patterns",
+            "Let Us Try"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:28:59.421Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

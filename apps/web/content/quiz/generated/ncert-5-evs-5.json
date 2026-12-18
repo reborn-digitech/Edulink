@@ -807,6 +807,282 @@
       "generatedAt": "2026-10-23T01:19:27.992Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Why did Gopal's mother tie the chana in a wet cloth?",
+      "choices": [
+        "To prevent the chana from getting too dry",
+        "To keep the chana warm",
+        "To make the chana grow faster",
+        "To stop the chana from sprouting"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'To prevent the chana from getting too dry.' Keeping the chana in a wet cloth helps maintain the necessary moisture for sprouting. The other options are incorrect because warmth is not the main purpose, growth speed is not directly affected by moisture alone, and the goal is to encourage sprouting, not prevent it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गोपाल की माँ ने चना को एक गीले कपड़े में क्यों बांध दिया?",
+          "choices": [
+            "चना को बहुत सूखने से रोकने के लिए",
+            "चना को गर्म रखने के लिए",
+            "चना के तेजी से बढ़ने के लिए",
+            "चना के फूटने से रोकने के लिए"
+          ],
+          "solution": "सही उत्तर 'चना को बहुत सूखने से रोकने के लिए' है। चना को गीले कपड़े में रखने से फूटने के लिए आवश्यक नमी बनी रहती है। अन्य विकल्प गलत हैं क्योंकि गर्मी मुख्य उद्देश्य नहीं है, बढ़ती गति को नमी अकेले प्रभावित नहीं करती है और लक्ष्य फूटने को बढ़ावा देना है, न कि रोकना।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गोपालच्या आईने चना ओल्या कपड्यात का बांधला?",
+          "choices": [
+            "चनाला खूप वाळू देऊ नये",
+            "चनाला गरम ठेवावे",
+            "चनाला जास्त वेगाने वाढवावे",
+            "चनाला फुटणे थांबवावे"
+          ],
+          "solution": "बरोबर उत्तर 'चनाला खूप वाळू देऊ नये' आहे. चनाला ओल्या कपड्यात ठेवल्याने फुटण्यासाठी आवश्यक नमी बरकरार राहते. इतर विकल्प चुकीचे आहेत कारण गरमी हा मुख्य उद्देश नाही, वेग नमीच्या एकट्याने प्रत्यक्षपणे प्रभावित होत नाही आणि उद्देश फुटण्याला प्रोत्साहन देणे आहे, नाहीतर थांबवणे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the purpose of the cloth with warmth",
+        "thinks the cloth helps growth directly",
+        "thinks the cloth stops sprouting"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage indicates the cloth is used to keep the chana damp. The other options reflect common misconceptions about the purpose of the wet cloth.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Seeds and Seeds"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Seeds and Seeds"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap105.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Seeds and Seeds"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:54:41.105Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a seed is kept in a dry environment, what is most likely to happen?",
+      "choices": [
+        "It will sprout quickly",
+        "It will grow into a plant",
+        "It will remain dormant",
+        "It will rot"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'It will remain dormant.' Seeds need water to start the process of sprouting, and without it, they stay in a resting state. Without water, seeds cannot grow into plants or rot, as those outcomes require specific conditions not met in a dry environment.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बीज को एक शुष्क वातावरण में रखा जाए, तो सबसे अधिक संभावना क्या होगी?",
+          "choices": [
+            "यह तेजी से अंकुरित हो जाएगा",
+            "यह एक पौधा में बदल जाएगा",
+            "यह अवस्था में रहेगा",
+            "यह खराब हो जाएगा"
+          ],
+          "solution": "सही उत्तर 'यह अवस्था में रहेगा' है। बीजों को अंकुरित होने की प्रक्रिया शुरू करने के लिए पानी की आवश्यकता होती है, और पानी के बिना वे एक आरामदायक अवस्था में रहते हैं। पानी के बिना, बीज पौधा में बदल नहीं सकते या खराब नहीं हो सकते, क्योंकि वे एक शुष्क वातावरण में विशिष्ट शर्तों के अभाव में पूरा नहीं हो सकते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer is in the same position (option 3), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बीज शुष्क वातावरणात ठेवले जाईल, तर त्याच्यावर सर्वात जास्त शक्यता काय होईल?",
+          "choices": [
+            "ते लवकर फुटेल",
+            "ते एका वनस्पतीत विकसित होईल",
+            "ते निष्क्रिय अवस्थेत राहील",
+            "ते खराब होईल"
+          ],
+          "solution": "योग्य उत्तर 'ते निष्क्रिय अवस्थेत राहील' आहे. बीजांना फुटण्याच्या प्रक्रियेला सुरुवात करण्यासाठी पाणी लागते, आणि पाणी नसल्यास ते विश्रांतीच्या अवस्थेत राहतात. पाणी नसल्यास बीज वनस्पतीत विकसित होऊ शकत नाहीत किंवा खराब होऊ शकत नाहीत, कारण या निर्णयासाठी आवश्यक असलेली विशिष्ट परिस्थिती शुष्क वातावरणात नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks dry seeds sprout quickly",
+        "thinks seeds grow without water",
+        null,
+        "thinks dry seeds will rot"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as dry seeds typically remain dormant until water is available. The reasoning in the author's solution is sound, and the misconceptions listed for the wrong options are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Seeds and Seeds"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Seeds and Seeds"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap105.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Seeds and Seeds"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:54:41.105Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a seed falls in a place with no water, what will happen?",
+      "choices": [
+        "It will grow quickly",
+        "It will sprout normally",
+        "It will not sprout",
+        "It will grow into a plant"
+      ],
+      "answerIndex": 2,
+      "solution": "Seeds require water to initiate the sprouting process, and without it, they cannot begin to grow. The correct option reflects the scientific necessity of water for seed germination. The other options are incorrect because they suggest growth or sprouting without the essential resource of water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बीज ऐसे स्थान पर गिरता है जहां पानी नहीं होता, तो क्या होगा?",
+          "choices": [
+            "यह तेजी से बढ़ेगा",
+            "यह सामान्य रूप से अंकुरित हो जाएगा",
+            "यह अंकुरित नहीं होगा",
+            "यह एक पौधे में बदल जाएगा"
+          ],
+          "solution": "बीजों को अंकुरित होने की प्रक्रिया शुरू करने के लिए पानी की आवश्यकता होती है, और इसके बिना वे बढ़ना शुरू नहीं कर सकते। सही विकल्प बीज अंकुरण के लिए पानी की वैज्ञानिक आवश्यकता को दर्शाता है। अन्य विकल्प गलत हैं क्योंकि वे पानी के आवश्यक संसाधन के बिना वृद्धि या अंकुरण के संकेत देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate scientific terminology and correct answer placement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बीज एखाद्या जागी जेथे पाणी नसेल, तर काय होईल?",
+          "choices": [
+            "ते लवकर वाढेल",
+            "ते सामान्यपणे फुटेल",
+            "ते फुटणार नाही",
+            "ते वनस्पतीत वाढेल"
+          ],
+          "solution": "बीजांना फुटण्याची प्रक्रिया सुरू करण्यासाठी पाणी आवश्यक असते, आणि त्याशिवाय ते वाढण्यास सुरुवात करू शकत नाहीत. योग्य पर्याय हा बीज उद्भवनासाठी पाण्याच्या वैज्ञानिक आवश्यकतेला प्रतिबिंबित करतो. इतर पर्याय अयोग्य आहेत कारण ते पाण्याच्या महत्वाच्या संसाधनाशिवाय वाढ आणि फुटणे सूचित करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. All terms are appropriately translated using standard Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks water is not necessary for growth",
+        "thinks sprouting is guaranteed",
+        null,
+        "Student believes seeds can grow without water"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as seeds require water to sprout. The reasoning provided by the author aligns with the scientific understanding of seed germination.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap105.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Seeds and Seeds"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap105.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Seeds and Seeds"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:54:41.105Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

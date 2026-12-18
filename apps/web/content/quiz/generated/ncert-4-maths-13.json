@@ -1822,6 +1822,908 @@
       "generatedAt": "2026-10-28T04:01:37.044Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which child will not receive any change from the cashier?",
+      "choices": [
+        "Bujji",
+        "Munna",
+        "Balu",
+        "Chinnu"
+      ],
+      "answerIndex": 2,
+      "solution": "Balu will not receive any change because he has exactly the amount needed for the ticket. The other children have coins or different notes that do not match the ticket cost precisely.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा बच्चा कैशियर से कोई बदला नहीं पाएगा?",
+          "choices": [
+            "बुज्जी",
+            "मुन्ना",
+            "बालू",
+            "चिन्नू"
+          ],
+          "solution": "बालू को कोई बदला नहीं मिलेगा क्योंकि उसके पास टिकट के लिए ठीक आवश्यक राशि है। अन्य बच्चों के पास मुद्रा या अलग-अलग नोट हैं जो टिकट की कीमत के ठीक मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता मुलगा कॅशियरकडून कोणताही बदल घेणार नाही?",
+          "choices": [
+            "बुज्जी",
+            "मुन्ना",
+            "बालू",
+            "चिन्नू"
+          ],
+          "solution": "बालू कॅशियरकडून कोणताही बदल घेणार नाही कारण त्याला टिकेटसाठी आवश्यक तितकी रक्कम अचूक आहे. इतर मुलांकडे टिकेटच्या किंमतीशी अचूक मेळ न बसलेल्या सिक्क्या किंवा वेगवेगळ्या नोटा आहेत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses Bujji's notes with the ticket cost",
+        "confuses Munna's notes with the ticket cost",
+        null,
+        "assumes Chinnu has the correct amount"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and aligns with the reasoning provided. Balu is the correct answer because he has notes of a value that exactly matches the ticket cost, so he receives no change.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10Chinnu’s Coins"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 18 × 100 = 1800, then what is 18 × 200?",
+      "choices": [
+        "3600",
+        "1800",
+        "180",
+        "360"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 18 × 100 equals 1800, multiplying 18 by 200, which is twice 100, results in doubling 1800, giving 3600. Choosing 1800 would be incorrect because it assumes 200 is the same as 100. Selecting 180 or 360 would result from misunderstanding the scale of the multiplication.",
+      "checkExpr": "18*200",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 18 × 100 = 1800, तो 18 × 200 क्या है?",
+          "choices": [
+            "3600",
+            "1800",
+            "180",
+            "360"
+          ],
+          "solution": "चूंकि 18 × 100 के बराबर 1800 है, 18 को 200 से गुणा करने पर, जो 100 का दोगुना है, 1800 को दोगुना करने पर 3600 प्राप्त होता है। 1800 चुनना गलत होगा क्योंकि यह मान लेता है कि 200, 100 के बराबर है। 180 या 360 चुनना गुणन के पैमाने के बारे में गलत समझ के कारण होगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "18 × 100 = 1800 असल्यास 18 × 200 किती होईल?",
+          "choices": [
+            "3600",
+            "1800",
+            "180",
+            "360"
+          ],
+          "solution": "18 × 100 हा 1800 असल्याने 18 × 200, जो 100 च्या दुप्पट आहे, हा 1800 च्या दुप्पट असेल जे 3600 देईल. 1800 निवडणे चुकीचे असेल कारण ते 200 ला 100 च्या समान मानते. 180 किंवा 360 निवडणे गणिताच्या परिमाणाच्या चुकीच्या समजीमुळे होईल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the same value as 18 × 100",
+        "Removes one zero from 1800",
+        "Removes two zeros from 1800"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically follows from the given information. The reasoning that 200 is double 100 and thus 18 × 200 = 1800 × 2 = 3600 is sound. The distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Multiples of 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Multiples of 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Dividing by 10 and 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Dividing by 10 and 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If 15 × 100 = 1500, then what is 15 × 200?",
+      "choices": [
+        "3000",
+        "1500",
+        "150",
+        "300"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 15 × 100 equals 1500, doubling the second number (from 100 to 200) doubles the result, so 15 × 200 equals 3000. The option 1500 incorrectly assumes the multiplier remains the same. The options 150 and 300 are too small or not consistent with the multiplication pattern.",
+      "checkExpr": "15*200",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 15 × 100 = 1500, तो 15 × 200 क्या है?",
+          "choices": [
+            "3000",
+            "1500",
+            "150",
+            "300"
+          ],
+          "solution": "चूंकि 15 × 100 के बराबर 1500 है, दूसरी संख्या को दोगुना करने पर (100 से 200 तक) परिणाम भी दोगुना हो जाता है, इसलिए 15 × 200 के बराबर 3000 है। विकल्प 1500 सही गुणक के रहने की गलत धारणा के कारण है। विकल्प 150 और 300 छोटे हैं या गुणन पैटर्न के असंगत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "15 × 100 = 1500 असल्यास 15 × 200 किती आहे?",
+          "choices": [
+            "3000",
+            "1500",
+            "150",
+            "300"
+          ],
+          "solution": "15 × 100 चे बरोबर 1500 असल्याने दुसरा संख्या (100 ते 200) दुप्पट केल्यास निकाल दुप्पट होतो, म्हणून 15 × 200 चे बरोबर 3000 असते. 1500 ची पर्याय चुकीची आहे कारण गुणक बदललेला नाही. 150 आणि 300 च्या पर्यायांमध्ये निकाल खूप लहान आहे किंवा गुणन पॅटर्नशी संगत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the same value as 15 × 100",
+        "Removes one zero from 1500",
+        "Removes two zeros from 1500"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the given information. The correct answer is 3000, as 200 is double 100, so 15 × 200 = 15 × 100 × 2 = 1500 × 2 = 3000. The distractors reflect common misconceptions about place value and multiplication.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Multiples of 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Multiples of 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Dividing by 10 and 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Dividing by 10 and 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If each aeroplane can carry 30 people, how many people can 30 aeroplanes carry?",
+      "choices": [
+        "600",
+        "900",
+        "1200",
+        "1500"
+      ],
+      "answerIndex": 1,
+      "solution": "Each aeroplane can carry 30 people, and there are 30 aeroplanes. Multiplying 30 by 30 gives 900, which is the total number of people that can be carried. The other options result from incorrect calculations, such as multiplying by 20, 40, or 50 instead of 30.",
+      "checkExpr": "30*30",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि प्रत्येक हवाई जहाज 30 लोगों को ले जा सकता है, तो 30 हवाई जहाज कितने लोगों को ले जा सकते हैं?",
+          "choices": [
+            "600",
+            "900",
+            "1200",
+            "1500"
+          ],
+          "solution": "प्रत्येक हवाई जहाज 30 लोगों को ले जा सकता है, और 30 हवाई जहाज हैं। 30 को 30 से गुणा करने पर 900 प्राप्त होता है, जो कुल लोगों की संख्या है जिसे ले जाया जा सकता है। अन्य विकल्प गलत गणनाओं से प्राप्त होते हैं, जैसे 20, 40 या 50 से गुणा करके बजाय 30 से।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर प्रत्येक हवाई जहाज 30 लोग वाहू शकतो, तर 30 हवाई जहाज किती लोग वाहू शकतात?",
+          "choices": [
+            "600",
+            "900",
+            "1200",
+            "1500"
+          ],
+          "solution": "प्रत्येक हवाई जहाज 30 लोग वाहू शकतो आणि 30 हवाई जहाज आहेत. 30 ला 30 ने गुणल्यास 900 मिळतो, जो एकूण लोगांची संख्या असते. इतर विकल्प चुकीच्या गणितांमुळे मिळतात, जसे की 20, 40 किंवा 50 ने गुणल्यास.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "multiplies 30 × 20 instead of 30 × 30",
+        null,
+        "multiplies 30 × 40 instead of 30 × 30",
+        "multiplies 30 × 50 instead of 30 × 30"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct calculation is 30 × 30 = 900. The author's solution is correct, and the reasons for the distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10Chinnu’s Coins"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 12 × 20 = 240, which of the following is equivalent to 12 × 2 Tens?",
+      "choices": [
+        "120",
+        "240",
+        "1200",
+        "2400"
+      ],
+      "answerIndex": 1,
+      "solution": "12 × 2 Tens means 12 × 20, which equals 240. The correct answer is 240. 120 is 12 × 10, 1200 is 12 × 100, and 2400 is 12 × 200, so they are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 12 × 20 = 240, तो निम्नलिखित में से कौन 12 × 2 दस के बराबर है?",
+          "choices": [
+            "120",
+            "240",
+            "1200",
+            "2400"
+          ],
+          "solution": "12 × 2 दस का अर्थ 12 × 20 है, जो 240 के बराबर है। सही उत्तर 240 है। 120 एक 12 × 10 है, 1200 एक 12 × 100 है, और 2400 एक 12 × 200 है, इसलिए वे गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "12 × 20 = 240 असल्यास, खालीलपैकी कोणते 12 × 2 दहाच्या बरोबर आहे?",
+          "choices": [
+            "120",
+            "240",
+            "1200",
+            "2400"
+          ],
+          "solution": "12 × 2 दहाचे अर्थ 12 × 20 आहे, जे 240 च्या बरोबर आहे. योग्य उत्तर 240 आहे. 120 हे 12 × 10 च्या बरोबर आहे, 1200 हे 12 × 100 च्या बरोबर आहे आणि 2400 हे 12 × 200 च्या बरोबर आहे, म्हणून ते चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for 'tens' (दहाचे) as used in standard Marathi-medium math education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 2 Tens with 10.",
+        null,
+        "Confuses 2 Tens with 200.",
+        "Confuses 2 Tens with 2000."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the solution correctly identifies 12 × 2 Tens as 12 × 20 = 240. The distractors reflect common misconceptions about place value.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Mystery Matrix"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10Constructing Tables"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Making tables by splitting into equal groups Times-10"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10Multiples of 10"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10A Day at the Transport Museum"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A farmer packs 10 kg of rice in each sack. He has 600 kg of rice. How many sacks does he need?",
+      "choices": [
+        "60",
+        "600",
+        "6",
+        "6000"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the number of sacks, divide the total weight of rice by the weight per sack: 600 ÷ 10 = 60. The correct answer is 60. Choosing 600 would mean assuming each sack holds 1 kg, 6 would mean each sack holds 100 kg, and 6000 would be an unreasonable overestimation.",
+      "checkExpr": "600/10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक किसान प्रत्येक थैले में 10 किग्रा चावल भरता है। उसके पास 600 किग्रा चावल है। उसे कितने थैले की आवश्यकता होगी?",
+          "choices": [
+            "60",
+            "600",
+            "6",
+            "6000"
+          ],
+          "solution": "थैलों की संख्या ज्ञात करने के लिए, चावल के कुल भार को एक थैले में भरे जाने वाले भार से विभाजित करें: 600 ÷ 10 = 60। सही उत्तर 60 है। 600 का चयन करना इसका अर्थ है कि प्रत्येक थैला 1 किग्रा भरता है, 6 का चयन करना इसका अर्थ है कि प्रत्येक थैला 100 किग्रा भरता है, और 6000 का चयन एक अनुचित अतिवृद्धि है।",
+          "imageAlt": null,
+          "critique": "All elements match the original. Hindi uses standard terms like 'थैला' (sack) and 'किग्रा' (kg) as in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शेतकऱ्याने प्रत्येक थैलीत 10 किग्रॅ राई भरली. त्याकडे 600 किग्रॅ राई आहे. त्याला किती थैल्या लागतील?",
+          "choices": [
+            "60",
+            "600",
+            "6",
+            "6000"
+          ],
+          "solution": "थैल्यांची संख्या शोधण्यासाठी, राईचा एकूण वजन थैलीतील वजनने भागले पाहिजे: 600 ÷ 10 = 60. योग्य उत्तर 60 आहे. 600 निवडल्यास असे मानले जाईल की प्रत्येक थैलीत 1 किग्रॅ राई आहे, 6 निवडल्यास प्रत्येक थैलीत 100 किग्रॅ राई असेल आणि 6000 निवडल्यास असे अतिशयोक्ती असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Takes the numerator as the answer",
+        "Removes one zero from 600",
+        "Adds an extra zero"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward arithmetic: 600 kg ÷ 10 kg per sack = 60 sacks. The correct answer is 0. The distractors reflect common misconceptions such as misreading the question, removing or adding zeros, which are plausible errors for students.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Multiples of 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Multiples of 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Dividing by 10 and 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Dividing by 10 and 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If 15 × 14 = 210, how many children can be seated in 15 coaches if each coach seats 14 children?",
+      "choices": [
+        "210",
+        "220",
+        "230",
+        "240"
+      ],
+      "answerIndex": 0,
+      "solution": "The problem states that 15 × 14 = 210, which means 15 coaches can seat 210 children. The correct answer is 210. 220, 230, and 240 are not consistent with the given multiplication fact.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 15 × 14 = 210, तो 15 डिब्बों में प्रत्येक डिब्बे में 14 बच्चों के बैठने के बाद कितने बच्चे बैठ सकते हैं?",
+          "choices": [
+            "210",
+            "220",
+            "230",
+            "240"
+          ],
+          "solution": "समस्या में कहा गया है कि 15 × 14 = 210, जिसका अर्थ है कि 15 डिब्बे 210 बच्चों के बैठने के लिए उपलब्ध हैं। सही उत्तर 210 है। 220, 230 और 240 दिए गए गुणन कथन के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "15 × 14 = 210 असल्यास 15 बोगतीत 14 मुलांना बसविले तर किती मुले बसू शकतील?",
+          "choices": [
+            "210",
+            "220",
+            "230",
+            "240"
+          ],
+          "solution": "समस्येने 15 × 14 = 210 असे सांगितले आहे, जे 15 बोगतीत 210 मुलांना बसविण्याचे दर्शविते. योग्य उत्तर 210 आहे. 220, 230 आणि 240 दिलेल्या गुणाकाराच्या तथ्याशी अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds an extra 10 children.",
+        "Adds an extra 20 children.",
+        "Adds an extra 30 children."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The multiplication 15 × 14 = 210 is directly applicable, making option 0 the only valid answer. The distractors are plausible errors where extra children are added, which matches common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Mystery Matrix"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10Constructing Tables"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Making tables by splitting into equal groups Times-10"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10Multiples of 10"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10A Day at the Transport Museum"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If 14 × 100 = 1400, then what is 14 × 500?",
+      "choices": [
+        "7000",
+        "1400",
+        "140",
+        "700"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 14 × 100 = 1400, multiplying 14 by 500, which is 5 times 100, results in 1400 × 5 = 7000. The correct answer is 7000. Choosing 1400 would mean not adjusting for the larger multiplier, 140 is too small, and 700 is half of 1400, which is incorrect.",
+      "checkExpr": "14*500",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 14 × 100 = 1400, तो 14 × 500 क्या है?",
+          "choices": [
+            "7000",
+            "1400",
+            "140",
+            "700"
+          ],
+          "solution": "चूंकि 14 × 100 = 1400, 14 को 500 से गुणा करने पर, जो 5 गुना 100 है, 1400 × 5 = 7000 परिणाम होता है। सही उत्तर 7000 है। 1400 चुनना बड़े गुणक के लिए समायोजन न करने के बराबर है, 140 बहुत छोटा है, और 700 1400 का आधा है, जो गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "14 × 100 = 1400 असल्यास 14 × 500 किती होईल?",
+          "choices": [
+            "7000",
+            "1400",
+            "140",
+            "700"
+          ],
+          "solution": "14 × 100 = 1400 असल्याने 14 × 500, जो 100 च्या 5 पट आहे, तो 1400 × 5 = 7000 असेल. योग्य उत्तर 7000 आहे. 1400 निवडल्यास मोठ्या गुणकाचा विचार केला जात नाही, 140 खूप लहान आहे आणि 700 हे 1400 च्या अर्ध्या आहे, जे चुकीचे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the same value as 14 × 100",
+        "Removes one zero from 1400",
+        "Removes two zeros from 1400"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the given information. The correct answer is 7000, and the distractors reflect common misconceptions about place value and multiplication.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Multiples of 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Multiples of 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Dividing by 10 and 100"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Dividing by 10 and 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a cycle can carry 1 person and a car can carry 5 people, how many more people can 10 cars carry than 10 cycles?",
+      "choices": [
+        "40",
+        "50",
+        "60",
+        "70"
+      ],
+      "answerIndex": 0,
+      "solution": "Each cycle carries 1 person, so 10 cycles carry 10 people. Each car carries 5 people, so 10 cars carry 50 people. The difference between 50 and 10 is 40. The correct answer is 40 because it represents the additional number of people 10 cars can carry compared to 10 cycles. The other options do not match the calculated difference.",
+      "checkExpr": "10*5 - 10*1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक साइकिल 1 व्यक्ति को ले जा सकती है और एक कार 5 व्यक्तियों को ले जा सकती है, तो 10 कारें 10 साइकिलों की तुलना में कितने अधिक व्यक्ति ले जा सकती हैं?",
+          "choices": [
+            "40",
+            "50",
+            "60",
+            "70"
+          ],
+          "solution": "प्रत्येक साइकिल 1 व्यक्ति को ले जाती है, इसलिए 10 साइकिल 10 व्यक्तियों को ले जाती हैं। प्रत्येक कार 5 व्यक्तियों को ले जाती है, इसलिए 10 कारें 50 व्यक्तियों को ले जाती हैं। 50 और 10 के बीच अंतर 40 है। सही उत्तर 40 है क्योंकि यह 10 कारों द्वारा 10 साइकिलों की तुलना में अतिरिक्त व्यक्तियों की संख्या का प्रतिनिधित्व करता है। अन्य विकल्प गणना के अंतर के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक बाइक 1 व्यक्ती घेऊ शकते आणि एक कार 5 व्यक्ती घेऊ शकते, तर 10 कार 10 बाइक पेक्षा किती अधिक व्यक्ती घेऊ शकतात?",
+          "choices": [
+            "40",
+            "50",
+            "60",
+            "70"
+          ],
+          "solution": "प्रत्येक बाइक 1 व्यक्ती घेते, म्हणून 10 बाइक 10 व्यक्ती घेतात. प्रत्येक कार 5 व्यक्ती घेते, म्हणून 10 कार 50 व्यक्ती घेतात. 50 आणि 10 च्या फरकाचे 40 आहे. योग्य उत्तर 40 आहे कारण ते 10 कारने 10 बाइक पेक्षा अधिक व्यक्ती घेण्याच्या संख्येचे प्रतिनिधित्व करते. इतर उत्तरे गणितातील फरकाशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student calculates 10 cars * 5 = 50 and subtracts 10 cycles * 1 = 10, but incorrectly does 50 - 0 instead of 50 - 10.",
+        "Confuses the total number of people by adding 10 cars (50) and 10 cycles (10) instead of subtracting",
+        "Student adds 10 cars and 10 cycles first, then multiplies by 5"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the author's key. The calculation is straightforward: 10 cars × 5 = 50, 10 cycles × 1 = 10, and 50 - 10 = 40.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm113.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 13: The Transport Museum",
+            "Times-10Chinnu’s Coins"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:48:21.152Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

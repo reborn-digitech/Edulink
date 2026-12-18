@@ -2222,6 +2222,550 @@
       "generatedAt": "2026-10-22T21:03:04.102Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the pattern made by connecting dots using shapes?",
+      "choices": [
+        "Rangoli",
+        "Mandal",
+        "Kalamkari",
+        "Madhubani"
+      ],
+      "answerIndex": 0,
+      "solution": "Rangoli is the correct answer because it refers to a traditional art form where patterns are created by connecting dots using shapes. Mandal is a spiritual symbol, kalamkari is a type of hand-painted textile, and madhubani is a style of Indian painting, none of which involve connecting dots to form patterns.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जिस पैटर्न का नाम है जो आकृतियों के उपयोग से बिंदुओं को जोड़कर बनाया जाता है?",
+          "choices": [
+            "रंगोली",
+            "मंडल",
+            "कलामकारी",
+            "मधुबनी"
+          ],
+          "solution": "रंगोली सही उत्तर है क्योंकि यह एक पारंपरिक कला रूप है जहां आकृतियों के उपयोग से बिंदुओं को जोड़कर पैटर्न बनाए जाते हैं। मंडल एक आध्यात्मिक प्रतीक है, कलामकारी एक प्रकार के हाथ से चित्रित कपड़े का वर्णन है, और मधुबनी भारतीय चित्रकारी के एक शैली का वर्णन है, जिसमें कोई भी बिंदुओं को जोड़कर पैटर्न नहीं बनाया जाता है।",
+          "imageAlt": null,
+          "critique": "All terms are standard Hindi terms used in Indian art education. The translation is accurate and maintains the original meaning and intent of the question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डॉट्स वापरून आकृत्या जोडून तयार होणाऱ्या पॅटर्नचे नाव काय आहे?",
+          "choices": [
+            "रंगोली",
+            "मंडल",
+            "कलमकारी",
+            "मधुबनी"
+          ],
+          "solution": "रंगोली हा योग्य उत्तर आहे कारण हे एक पारंपारिक कला रूप आहे जेथे आकृत्यांच्या माध्यमातून डॉट्स जोडले जातात. मंडल हे आध्यात्मिक प्रतीक आहे, कलमकारी हे हाताने रंगवलेल्या वस्त्रांचा प्रकार आहे आणि मधुबनी हे भारतीय चित्रकाराचा शैली आहे, ज्यामध्ये डॉट्स जोडून पॅटर्न तयार करण्याचा अंश नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for the art forms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses rangoli with mandal, a different type of art",
+        "Confuses rangoli with kalamkari, a different type of art",
+        "Confuses rangoli with madhubani, a different type of art"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Rangoli), as the passage explicitly refers to the pattern made by connecting dots as 'rangoli.' The other options are valid art forms but are not mentioned in the passage, making them incorrect. The reasoning for the distractors is valid, as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Baking biscuits"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 2,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Same to Same"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Square Corners"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:47:32.571Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a shape with no corners?",
+      "choices": [
+        "Square",
+        "Circle",
+        "Triangle",
+        "Rectangle"
+      ],
+      "answerIndex": 1,
+      "solution": "A circle has no corners because it is a closed curve with all points equidistant from the center, forming a smooth, continuous edge. Other shapes like squares, triangles, and rectangles have distinct corners where their sides meet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी आकृति में कोने नहीं होते?",
+          "choices": [
+            "वर्ग",
+            "वृत्त",
+            "त्रिभुज",
+            "आयत"
+          ],
+          "solution": "एक वृत्त में कोने नहीं होते क्योंकि यह एक बंद वक्र है जिसके सभी बिंदु केंद्र से समान दूरी पर होते हैं, जो एक चिकनी, लगातार किनारा बनाते हैं। अन्य आकृतियां जैसे वर्ग, त्रिभुज और आयत अपने किनारों के मिलने वाले स्थानों पर अलग-अलग कोने रखती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard geometric terms as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक आकृती ज्याला कोण नाहीत?",
+          "choices": [
+            "चौरस",
+            "वर्तुळ",
+            "त्रिकोण",
+            "आयत"
+          ],
+          "solution": "वर्तुळला कोण नाहीत कारण ते एक बंद वक्र आहे जेथे सर्व बिंदू केंद्रापासून समान अंतरावर असतात, जे एका चिकट आणि अस्पष्ट किनारा तयार करते. चौरस, त्रिकोण आणि आयत या आकृतींमध्ये त्यांच्या बाजूंच्या जागी विशिष्ट कोन असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses circle with square",
+        null,
+        "confuses circle with triangle",
+        "confuses circle with rectangle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. A circle has no corners, and the other options (square, triangle, rectangle) all have corners. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Triangle—Triangle…So Many Triangles"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 5,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Circus with Circles",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 6,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Circus with Circles",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 7,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Doors-dots-lines"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:47:32.571Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a shape with all sides equal and all angles equal?",
+      "choices": [
+        "Rectangle",
+        "Triangle",
+        "Square",
+        "Circle"
+      ],
+      "answerIndex": 2,
+      "solution": "A square is a shape with all sides equal and all angles equal because it is a regular quadrilateral. A rectangle has opposite sides equal but not all sides, a triangle can have sides of different lengths, and a circle does not have any straight sides or angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी आकृति है जिसकी सभी भुजाएँ बराबर और सभी कोण बराबर हैं?",
+          "choices": [
+            "आयत",
+            "त्रिभुज",
+            "वर्ग",
+            "वृत्त"
+          ],
+          "solution": "वर्ग एक आकृति है जिसकी सभी भुजाएँ बराबर और सभी कोण बराबर हैं क्योंकि यह एक नियमित चतुर्भुज है। आयत की सम्मुख भुजाएँ बराबर होती हैं लेकिन सभी भुजाएँ नहीं होती हैं, एक त्रिभुज की भुजाएँ अलग-अलग लंबाई की हो सकती हैं और वृत्त के कोई सीधी भुजाएँ या कोण नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता आकृती आहे ज्यामध्ये सर्व बाजू बरोबर आहेत आणि सर्व कोन बरोबर आहेत?",
+          "choices": [
+            "आयत",
+            "त्रिकोण",
+            "चौरस",
+            "वर्तुळ"
+          ],
+          "solution": "चौरस ही एक आकृती आहे ज्यामध्ये सर्व बाजू बरोबर आहेत आणि सर्व कोन बरोबर आहेत कारण तो नियमित चौकोन आहे. आयतमध्ये विरुद्ध बाजू बरोबर असतात परंतु सर्व बाजू बरोबर नसतात, त्रिकोणामध्ये बाजू वेगवेगळ्या लांबीच्या असू शकतात आणि वर्तुळाला कोणत्याही सीध्या बाजू किंवा कोन नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses square with rectangle, which only has opposite sides equal",
+        "Confuses square with triangle, which can have different sides",
+        null,
+        "Confuses square with circle, which has no sides"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 'Square' as it is the only shape with all sides and all angles equal. The reasoning in the solution is sound and matches the misconceptions described.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Baking biscuits"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 2,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Same to Same"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Square Corners"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:47:32.571Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How many triangles are there in the second figure if the first row has 1 triangle and the second row has 2 triangles?",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answerIndex": 1,
+      "solution": "If the first row has 1 triangle and the second row has 2 triangles, the total number of triangles is 1 + 2 = 3. This follows the pattern of adding the number of triangles in each row. The option 2 is too low, 4 and 5 are too high and do not match the sum of the given rows.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्वितीय आकृति में कितने त्रिभुज हैं यदि पहली पंक्ति में 1 त्रिभुज है और दूसरी पंक्ति में 2 त्रिभुज हैं?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "यदि पहली पंक्ति में 1 त्रिभुज है और दूसरी पंक्ति में 2 त्रिभुज हैं, तो कुल त्रिभुजों की संख्या 1 + 2 = 3 है। यह प्रत्येक पंक्ति में त्रिभुजों की संख्या जोड़ने के पैटर्न के अनुसार है। विकल्प 2 बहुत कम है, 4 और 5 बहुत अधिक हैं और दी गई पंक्तियों के योग के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दुसर्‍या आकृतीत किती त्रिकोण आहेत जर पहिल्‍या ओळीत 1 त्रिकोण आहे आणि दुसर्‍या ओळीत 2 त्रिकोण आहेत?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "जर पहिल्‍या ओळीत 1 त्रिकोण आहे आणि दुसर्‍या ओळीत 2 त्रिकोण आहेत, तर त्रिकोणांची एकूण संख्या 1 + 2 = 3 आहे. हे प्रत्येक ओळीतील त्रिकोणांच्या संख्येच्या बेरजेच्या पॅटर्न नुसार आहे. विकल्प 2 खूप कमी आहे, 4 आणि 5 खूप जास्त आहेत आणि दिलेल्या ओळींच्या बेरजेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "counts only the second row",
+        null,
+        "counts only the first row",
+        "adds the rows incorrectly"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, as 1 triangle in the first row and 2 in the second gives a total of 3. The author's reasoning for the wrong options is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Triangle—Triangle…So Many Triangles"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 5,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Circus with Circles",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 6,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Circus with Circles",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 7,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Doors-dots-lines"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:47:32.571Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a rectangle is torn and has 12 square pieces, how many square pieces would be in a similar rectangle that is twice as long?",
+      "choices": [
+        "12",
+        "24",
+        "36",
+        "48"
+      ],
+      "answerIndex": 1,
+      "solution": "If a rectangle has 12 square pieces and is twice as long, then it will have 24 square pieces. This is a one-step application of the idea of area. The correct answer is 24. The other options are incorrect because they do not match the proportional relationship described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक आयत फाड़ गया है और उसमें 12 वर्ग टुकड़े हैं, तो एक ऐसे आयत में कितने वर्ग टुकड़े होंगे जो दोगुना लंबा हो?",
+          "choices": [
+            "12",
+            "24",
+            "36",
+            "48"
+          ],
+          "solution": "यदि एक आयत में 12 वर्ग टुकड़े हैं और वह दोगुना लंबा है, तो उसमें 24 वर्ग टुकड़े होंगे। यह क्षेत्रफल के विचार का एक चरण लंबा अनुप्रयोग है। सही उत्तर 24 है। अन्य विकल्प गलत हैं क्योंकि वे वर्णित समानुपातिक संबंध के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आयत तुटला आहे आणि त्यामध्ये 12 चौरस टुकडे आहेत, तर त्यापेक्षा दुप्पट लांब असलेल्या आयतामध्ये किती चौरस टुकडे असतील?",
+          "choices": [
+            "12",
+            "24",
+            "36",
+            "48"
+          ],
+          "solution": "जर आयतामध्ये 12 चौरस टुकडे असतील आणि तो दुप्पट लांब असेल, तर त्यामध्ये 24 चौरस टुकडे असतील. हे क्षेत्रफळाच्या धोरणाच्या एकसारख्या अनुप्रयोगाचे उदाहरण आहे. योग्य उत्तर 24 आहे. इतर उत्तरे अयोग्य आहेत कारण ते वर्णन केलेल्या समानुपातिक संबंधाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "does not double the number",
+        null,
+        "multiplies by 3",
+        "multiplies by 4"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the concept of area scaling. If the rectangle is twice as long, and assuming the width remains the same, the area (and thus the number of square pieces) doubles. The reasoning is sound and matches the key.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Triangle—Triangle…So Many Triangles"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 5,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Circus with Circles",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 6,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Circus with Circles",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm105.pdf",
+          "ordinal": 7,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Fun w i th S hapes",
+            "Doors-dots-lines"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:47:32.571Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

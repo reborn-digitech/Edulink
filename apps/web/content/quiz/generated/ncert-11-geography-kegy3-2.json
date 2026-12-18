@@ -726,6 +726,92 @@
       "generatedAt": "2026-10-21T06:13:44.301Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A map is drawn with a scale of 1 cm : 5 km. If a river is shown as 6 cm on the map, what is the actual length of the river on the ground?",
+      "choices": [
+        "30 km",
+        "15 km",
+        "6 km",
+        "10 km"
+      ],
+      "answerIndex": 0,
+      "solution": "If 1 cm represents 5 km, then 6 cm would represent 6 x 5 = 30 km. This is a direct application of the scale given in the question. The other options are incorrect calculations based on the given scale.",
+      "checkExpr": "6*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक मानचित्र में 1 सेमी : 5 किमी के पैमाने के साथ बनाया गया है। यदि एक नदी को मानचित्र पर 6 सेमी द्वारा दर्शाया गया है, तो भूमि पर नदी की वास्तविक लंबाई क्या है?",
+          "choices": [
+            "30 किमी",
+            "15 किमी",
+            "6 किमी",
+            "10 किमी"
+          ],
+          "solution": "यदि 1 सेमी 5 किमी का प्रतिनिधित्व करता है, तो 6 सेमी 6 x 5 = 30 किमी का प्रतिनिधित्व करेगा। यह प्रश्न में दिए गए पैमाने के सीधे अनुप्रयोग है। अन्य विकल्प दिए गए पैमाने पर गलत गणना के आधार पर हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the same meaning, and uses standard Hindi terminology for scale and measurements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक नकाशा 1 सेंमी : 5 किमी च्या पैमान्यात आखला गेला आहे. जर एक नदी नकाश्यावर 6 सेंमी दाखवली गेली असेल, तर नदीची खरी लांबी जमिनीवर किती असेल?",
+          "choices": [
+            "30 किमी",
+            "15 किमी",
+            "6 किमी",
+            "10 किमी"
+          ],
+          "solution": "जर 1 सेंमी 5 किमी ला प्रतिनिधित्व करत असेल, तर 6 सेंमी 6 x 5 = 30 किमी ला प्रतिनिधित्व करेल. हे प्रश्नात दिलेल्या पैमान्याच्या थेट अनुप्रयोगाचे उदाहरण आहे. इतर विकल्प दिलेल्या पैमान्यावर आधारित चुकीच्या गणना आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scale and measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 6 and 5 instead of multiplying",
+        "Divides 6 by 5",
+        "Confuses the scale ratio"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 30 km, as 6 cm multiplied by 5 km/cm equals 30 km. The other options reflect common misconceptions such as addition, division, and misunderstanding the scale ratio.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy302.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Map Scale"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy302.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Map Scale"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:21:06.961Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

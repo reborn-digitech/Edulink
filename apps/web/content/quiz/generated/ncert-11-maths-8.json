@@ -1793,6 +1793,1033 @@
       "generatedAt": "2026-10-23T03:20:47.836Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for an arrangement of numbers in a definite order according to some rule?",
+      "choices": [
+        "Sequence",
+        "Series",
+        "Progression",
+        "Function"
+      ],
+      "answerIndex": 0,
+      "solution": "A sequence is an arrangement of numbers in a definite order according to some rule. A series refers to the sum of the terms in a sequence, not the arrangement itself. Progression is a type of sequence with a specific pattern, and a function is a relationship between inputs and outputs, not an ordered arrangement of numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी संख्या के निश्चित क्रम में व्यवस्थित करने के लिए प्रयुक्त शब्द क्या है?",
+          "choices": [
+            "अनुक्रम",
+            "श्रेणी",
+            "गुणोत्तर",
+            "फलन"
+          ],
+          "solution": "अनुक्रम संख्याओं के निश्चित क्रम में व्यवस्थित होने के लिए प्रयुक्त शब्द है। श्रेणी किसी अनुक्रम के पदों के योग को कहते हैं, न कि व्यवस्था के लिए। गुणोत्तर किसी अनुक्रम के विशिष्ट पैटर्न के एक प्रकार के अनुक्रम के रूप में होता है, और फलन इनपुट और आउटपुट के बीच संबंध होता है, न कि संख्याओं के क्रम में व्यवस्था।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्यांच्या व्यवस्थित क्रमाचे नाव काय असते?",
+          "choices": [
+            "क्रमागत",
+            "श्रेढी",
+            "अंतर्गत",
+            "फलन"
+          ],
+          "solution": "क्रमागत संख्यांच्या व्यवस्थित क्रमाचे नाव आहे. श्रेढी म्हणजे क्रमागतांच्या बेरजेला म्हणतात, नाही की व्यवस्थित क्रमाला. अंतर्गत हा क्रमागताचा एक प्रकार आहे ज्यामध्ये विशिष्ट पॅटर्न असतो. फलन हे इनपुट आणि आउटपुटमधील संबंध आहे, नाही की संख्यांचा व्यवस्थित क्रम.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and options, with appropriate terminology used in Marathi mathematics education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses sequence with series",
+        "Confuses sequence with progression",
+        "Confuses sequence with function"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Sequence' and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the sum of the terms of a sequence?",
+      "choices": [
+        "Series",
+        "Sequence",
+        "Progression",
+        "Function"
+      ],
+      "answerIndex": 0,
+      "solution": "A series is the sum of the terms of a sequence. This definition is fundamental in mathematics and does not rely on any specific text. A sequence is simply an ordered list of numbers, not their sum. A progression is a type of sequence with a specific pattern, and a function is a relationship between inputs and outputs, not a sum of terms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनुक्रम के पदों के योग के लिए प्रयुक्त शब्द क्या है?",
+          "choices": [
+            "श्रेणी",
+            "अनुक्रम",
+            "गतिशीलता",
+            "फलन"
+          ],
+          "solution": "एक श्रेणी अनुक्रम के पदों के योग के लिए प्रयुक्त शब्द है। यह परिभाषा गणित में मूलभूत है और किसी विशिष्ट पाठ्यपुस्तक पर निर्भर नहीं करती है। एक अनुक्रम सिर्फ अंकों की एक क्रमबद्ध सूची है, पदों के योग नहीं। एक गतिशीलता एक विशिष्ट पैटर्न वाले अनुक्रम के प्रकार होती है, और एक फलन इनपुट और आउटपुट के बीच एक संबंध होता है, पदों के योग नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning. 'गतिशीलता' is an unusual term for 'progression' in Hindi math textbooks; 'अनुक्रम' is correctly used for 'sequence', 'श्रेणी' for 'series', and 'फलन' for 'function'. The solution correctly identifies option (1) as the correct answer.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अनुक्रमाच्या वर्णांच्या बेरजेसाठी वापरल्या जाणार्‍या शब्दाचे नाव काय आहे?",
+          "choices": [
+            "श्रेढी",
+            "अनुक्रम",
+            "प्रगती",
+            "फलन"
+          ],
+          "solution": "श्रेढी हा अनुक्रमाच्या वर्णांच्या बेरजेसाठी वापरल्या जाणार्‍या शब्द आहे. ही व्याख्या गणितात आधारभूत आहे आणि कोणत्याही विशिष्ट पाठ्यपुस्तकावर अवलंबून नाही. अनुक्रम हा केवळ संख्यांचा विन्यास आहे, नाही की त्यांची बेरजा. प्रगती हा विशिष्ट पॅटर्न असलेल्या अनुक्रमाचा प्रकार आहे, आणि फलन हा इनपुट आणि आउटपुट दरम्यानचे संबंध आहे, नाही की वर्णांची बेरजा.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses series with sequence",
+        "Confuses series with progression",
+        "Confuses series with function"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic definitions. The correct answer is 'Series,' and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a finite sequence?",
+      "choices": [
+        "Sequence of even natural numbers",
+        "Sequence of odd natural numbers",
+        "Sequence of primes",
+        "Sequence of ancestors over 300 years"
+      ],
+      "answerIndex": 3,
+      "solution": "The sequence of ancestors over 300 years is finite because it has a limited number of generations within that time frame. In contrast, the sequence of even natural numbers, odd natural numbers, and primes continues indefinitely without an end. Therefore, only the sequence of ancestors over 300 years is finite.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक परिमित अनुक्रम का उदाहरण है?",
+          "choices": [
+            "स्वाभाविक संख्याओं का सम अनुक्रम",
+            "स्वाभाविक संख्याओं का विषम अनुक्रम",
+            "अभाज्य संख्याओं का अनुक्रम",
+            "300 वर्ष के लिए पूर्वजों का अनुक्रम"
+          ],
+          "solution": "300 वर्ष के लिए पूर्वजों का अनुक्रम परिमित है क्योंकि इस समय अवधि में सीमित संख्या में पीढ़ियाँ होती हैं। दूसरी ओर, सम स्वाभाविक संख्याओं, विषम स्वाभाविक संख्याओं और अभाज्य संख्याओं का अनुक्रम अंतहीन रूप से चलता रहता है। इसलिए, केवल 300 वर्ष के लिए पूर्वजों का अनुक्रम परिमित है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terminology. All options are correctly translated, and the correct answer remains in the same position. The solution also maintains the same reasoning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक परिमित अनुक्रमाचे उदाहरण आहे?",
+          "choices": [
+            "स्वाभाविक सम अंकांचा अनुक्रम",
+            "स्वाभाविक विषम अंकांचा अनुक्रम",
+            "अभाज्य अंकांचा अनुक्रम",
+            "300 वर्षांच्या कालावधीतील पूर्वजांचा अनुक्रम"
+          ],
+          "solution": "300 वर्षांच्या कालावधीतील पूर्वजांचा अनुक्रम परिमित आहे कारण त्यात त्या वेळेतील मर्यादित पिढ्या असतात. तर इतर अनुक्रम, स्वाभाविक सम अंक, स्वाभाविक विषम अंक आणि अभाज्य अंक असे अनंतपर्यंत चालू रहातात. म्हणूनच 300 वर्षांच्या कालावधीतील पूर्वजांचा अनुक्रमच परिमित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the sequence of even numbers with a finite sequence",
+        "confuses the sequence of odd numbers with a finite sequence",
+        "confuses the sequence of primes with a finite sequence",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 3, as the sequence of ancestors over 300 years is finite. The other options are infinite sequences. The reasoning is sound and matches the author's key.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the general term of the sequence of even natural numbers?",
+      "choices": [
+        "a = n",
+        "a = 2n",
+        "a = n + 1",
+        "a = n - 1"
+      ],
+      "answerIndex": 1,
+      "solution": "The general term of the sequence of even natural numbers is a = 2n. This is because each term is twice the position number. The option 'a = n' would give odd numbers, 'a = n + 1' would not start from 2, and 'a = n - 1' would start from 0, which is not part of the even natural numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंकगणितीय अनुक्रम का सामान्य पद क्या है जो सम प्राकृतिक संख्याओं के अनुक्रम का प्रतिनिधित्व करता है?",
+          "choices": [
+            "a = n",
+            "a = 2n",
+            "a = n + 1",
+            "a = n - 1"
+          ],
+          "solution": "सम प्राकृतिक संख्याओं के अनुक्रम का सामान्य पद a = 2n है। इसका कारण यह है कि प्रत्येक पद स्थिति संख्या का दोगुना होता है। विकल्प 'a = n' विषम संख्याएं देगा, 'a = n + 1' शुरू में 2 से नहीं होगा, और 'a = n - 1' 0 से शुरू होगा, जो सम प्राकृतिक संख्याओं के समूह में शामिल नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. The solution explanation is consistent and the options are correctly ordered.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सम प्राकृतिक संख्यांच्या अनुक्रमाचे सामान्य पद काय आहे?",
+          "choices": [
+            "a = n",
+            "a = 2n",
+            "a = n + 1",
+            "a = n - 1"
+          ],
+          "solution": "प्राकृतिक संख्यांच्या अनुक्रमाचे सामान्य पद a = 2n आहे. कारण प्रत्येक पद स्थान क्रमांकाच्या दुप्पट आहे. 'a = n' या पर्यायामुळे विषम संख्या मिळेल, 'a = n + 1' या पर्यायामुळे 2 पासून सुरू होणार नाही आणि 'a = n - 1' या पर्यायामुळे 0 पासून सुरू होईल, जो प्राकृतिक संख्या नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the pattern of even numbers with the pattern of natural numbers",
+        null,
+        "Does not recognize that the general term must double the position number",
+        "Thinks the sequence starts from 0 instead of 2"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (a = 2n), as the sequence of even natural numbers is 2, 4, 6, 8, ... which is generated by doubling the position number. The author's reasoning is sound and the misconceptions described are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the arithmetic mean (A) and geometric mean (G) of two numbers are 10 and 8 respectively, what are the numbers?",
+      "choices": [
+        "4 and 16",
+        "5 and 15",
+        "6 and 14",
+        "7 and 13"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 4 and 16. The arithmetic mean of 4 and 16 is (4 + 16)/2 = 10, and their geometric mean is √(4×16) = √64 = 8. The option 5 and 15 is incorrect because their product is 75, not 64. The option 6 and 14 is incorrect because their product is 84, not 64. The option 7 and 13 is incorrect because their product is 91, not 64.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो संख्याओं का अंकगणितीय माध्य (ए) और ज्यामितीय माध्य (जी) क्रमशः 10 और 8 हैं, तो संख्याएँ क्या हैं?",
+          "choices": [
+            "4 और 16",
+            "5 और 15",
+            "6 और 14",
+            "7 और 13"
+          ],
+          "solution": "सही उत्तर 4 और 16 है। 4 और 16 का अंकगणितीय माध्य (4 + 16)/2 = 10 है, और उनका ज्यामितीय माध्य √(4×16) = √64 = 8 है। विकल्प 5 और 15 गलत है क्योंकि उनका गुणनफल 75 है, न कि 64। विकल्प 6 और 14 गलत है क्योंकि उनका गुणनफल 84 है, न कि 64। विकल्प 7 और 13 गलत है क्योंकि उनका गुणनफल 91 है, न कि 64।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन संख्यांचे अंकगणितीय माध्य (A) आणि भूमितीय माध्य (G) अनुक्रमे 10 आणि 8 असतील, तर त्या संख्या कोणत्या असतील?",
+          "choices": [
+            "4 आणि 16",
+            "5 आणि 15",
+            "6 आणि 14",
+            "7 आणि 13"
+          ],
+          "solution": "बरोबर उत्तर 4 आणि 16 असे आहे. 4 आणि 16 चा अंकगणितीय माध्य (4 + 16)/2 = 10 आहे, आणि त्यांचा भूमितीय माध्य √(4×16) = √64 = 8 आहे. 5 आणि 15 हा विकल्प चुकीचा आहे कारण त्यांचा गुणाकार 75 आहे, 64 नाही. 6 आणि 14 हा विकल्प चुकीचा आहे कारण त्यांचा गुणाकार 84 आहे, 64 नाही. 7 आणि 13 हा विकल्प चुकीचा आहे कारण त्यांचा गुणाकार 91 आहे, 64 नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses numbers with the correct sum but incorrect product",
+        "Chooses numbers with the correct sum but incorrect product",
+        "Chooses numbers with the correct sum but incorrect product"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The arithmetic mean being 10 implies a + b = 20, and the geometric mean being 8 implies ab = 64. Solving these equations gives the numbers 4 and 16, which matches option 0. The other options have the correct sum but incorrect product, which is a common misconception.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a geometric progression, the 8th term is 192 and the common ratio is 2. What is the 12th term?",
+      "choices": [
+        "1536",
+        "768",
+        "384",
+        "192"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 1536. The 8th term of the G.P. is given as 192, and the common ratio is 2. The 12th term is the 8th term multiplied by 2^4, which is 192 * 16 = 1536. The option 768 is incorrect because it is the 10th term. The option 384 is incorrect because it is the 9th term. The option 192 is incorrect because it is the 8th term.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गुणोत्तर श्रेढ़ी में, 8वाँ पद 192 है और सार्व अनुपात 2 है। 12वाँ पद क्या है?",
+          "choices": [
+            "1536",
+            "768",
+            "384",
+            "192"
+          ],
+          "solution": "सही उत्तर 1536 है। गुणोत्तर श्रेढ़ी का 8वाँ पद 192 दिया गया है, और सार्व अनुपात 2 है। 12वाँ पद 8वें पद के 2^4 से गुणा करके प्राप्त किया जाता है, जो 192 × 16 = 1536 है। विकल्प 768 गलत है क्योंकि यह 10वाँ पद है। विकल्प 384 गलत है क्योंकि यह 9वाँ पद है। विकल्प 192 गलत है क्योंकि यह 8वाँ पद है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमितीय अनुक्रमात, 8 वा पद 192 आहे आणि सामान्य गुणोत्तर 2 आहे. 12 वा पद काय आहे?",
+          "choices": [
+            "1536",
+            "768",
+            "384",
+            "192"
+          ],
+          "solution": "बरोबर उत्तर 1536 आहे. ग. अ. चे 8 वे पद 192 दिले आहे आणि सामान्य गुणोत्तर 2 आहे. 12 वे पद 8 वे पद 2^4 ने गुणले जाते, जे 192 × 16 = 1536 आहे. 768 चूक आहे कारण ते 10 वे पद आहे. 384 चूक आहे कारण ते 9 वे पद आहे. 192 चूक आहे कारण ते 8 वे पद आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms (ग. अ. for G.P.) as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Calculates the 10th term instead of the 12th",
+        "Calculates the 9th term instead of the 12th",
+        "Fails to account for the common ratio"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the 12th term is the 8th term multiplied by r^4 (2^4 = 16), resulting in 192 * 16 = 1536. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the 20th term of the sequence defined by a = (n – 1)(2 – n)(3 + n)?",
+      "choices": [
+        "-7866",
+        "-7860",
+        "-7856",
+        "-7850"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the 20th term, we substitute n = 20 into the formula a = (n – 1)(2 – n)(3 + n). This gives a = (20 – 1)(2 – 20)(3 + 20) = 19 × (–18) × 23 = –7866. The other options are incorrect because they result from miscalculating the product or using the wrong values in the formula.",
+      "checkExpr": "19*(-18)*23",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनुक्रम का 20वां पद क्या है जिसे a = (n – 1)(2 – n)(3 + n) द्वारा परिभाषित किया गया है?",
+          "choices": [
+            "-7866",
+            "-7860",
+            "-7856",
+            "-7850"
+          ],
+          "solution": "20वां पद ज्ञात करने के लिए, हम सूत्र a = (n – 1)(2 – n)(3 + n) में n = 20 की स्थापना करते हैं। इससे a = (20 – 1)(2 – 20)(3 + 20) = 19 × (–18) × 23 = –7866 प्राप्त होता है। अन्य विकल्प गलत गणना या सूत्र में गलत मानों के उपयोग के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अनुक्रमाचा 20वा पद काय आहे जो a = (n – 1)(2 – n)(3 + n) द्वारे निश्चित केला जातो?",
+          "choices": [
+            "-7866",
+            "-7860",
+            "-7856",
+            "-7850"
+          ],
+          "solution": "20वा पद शोधण्यासाठी, आम्ही सूत्र a = (n – 1)(2 – n)(3 + n) मध्ये n = 20 ची बदली करतो. यामुळे a = (20 – 1)(2 – 20)(3 + 20) = 19 × (–18) × 23 = –7866. इतर विकल्प चूकीचा उत्पादक किंवा सूत्रामध्ये चूकीच्या मूल्यांचा वापर करून मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Miscalculates the sign of one of the factors in the product",
+        "Forgets to multiply all three factors correctly and only multiplies two of them",
+        "Miscalculating the product of (n-1), (2-n), and (3+n) by incorrectly evaluating (2-n) as positive instead of negative for n=20"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Substituting n = 20 into the formula gives (20 – 1)(2 – 20)(3 + 20) = 19 × (–18) × 23 = –7866, which matches option 0.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the 5th, 8th, and 11th terms of a geometric progression are p, q, and s respectively, what is the relationship between p, q, and s?",
+      "choices": [
+        "q^2 = ps",
+        "q = ps",
+        "q^2 = p + s",
+        "q = p + s"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is q^2 = ps. In a geometric progression, the terms p, q, and s are related by the property that the square of the middle term is equal to the product of the first and third terms. This is because the 8th term q is the geometric mean of the 5th term p and the 11th term s. The option q = ps is incorrect because it does not reflect the geometric mean relationship. The option q^2 = p + s is incorrect because it suggests an arithmetic relationship. The option q = p + s is incorrect because it also suggests an arithmetic relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक गुणोत्तर श्रेढ़ी के 5वां, 8वां एवं 11वां पद क्रमशः p, q एवं s हैं, तो p, q एवं s के बीच संबंध क्या है?",
+          "choices": [
+            "q^2 = ps",
+            "q = ps",
+            "q^2 = p + s",
+            "q = p + s"
+          ],
+          "solution": "सही उत्तर q^2 = ps है। एक गुणोत्तर श्रेढ़ी में, p, q एवं s पद इस गुणधर्म द्वारा संबंधित होते हैं कि मध्य पद का वर्ग पहले एवं तीसरे पद के गुणनफल के बराबर होता है। यह इसलिए है क्योंकि 8वां पद q, 5वें पद p एवं 11वें पद s का गुणोत्तर माध्य होता है। विकल्प q = ps गलत है क्योंकि यह गुणोत्तर माध्य संबंध को प्रतिबिंबित नहीं करता है। विकल्प q^2 = p + s गलत है क्योंकि यह एक अंकगणितीय संबंध को संकेतित करता है। विकल्प q = p + s गलत है क्योंकि यह भी एक अंकगणितीय संबंध को संकेतित करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका भूमितीय अग्रगतीचे 5वे, 8वे आणि 11वे पद क्रमशः p, q आणि s असतील, तर p, q आणि s दरम्यान काय संबंध असेल?",
+          "choices": [
+            "q^2 = ps",
+            "q = ps",
+            "q^2 = p + s",
+            "q = p + s"
+          ],
+          "solution": "बरोबर उत्तर q^2 = ps आहे. भूमितीय अग्रगतीमध्ये, p, q आणि s ही पदे अशा प्रकारे संबंधित असतात की मध्यम पदाचा वर्ग पहिल्या आणि तिसर्या पदाच्या गुणाकाराइतका असतो. हे असे आहे कारण 8वे पद q हे 5व्या पदाच्या p आणि 11व्या पदाच्या s चे भूमितीय माध्य असते. q = ps हे उत्तर चुकीचे आहे कारण ते भूमितीय माध्य संबंध दर्शवत नाही. q^2 = p + s हे उत्तर चुकीचे आहे कारण ते अंकगणितीय संबंध दर्शवते. q = p + s हे उत्तर चुकीचे आहे कारण ते अंकगणितीय संबंध दर्शवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses geometric mean with product",
+        "Misunderstands the relationship between terms",
+        "Assumes a linear relationship between terms"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that in a geometric progression, the square of the middle term is the product of the other two terms. The reasoning aligns with the mathematical properties of geometric sequences.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the sum of two numbers is 6 times their geometric mean, what is the ratio of the numbers?",
+      "choices": [
+        "3+2√2 : 3−2√2",
+        "3+√2 : 3−√2",
+        "2+√2 : 2−√2",
+        "√2 : 1"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 3+2√2 : 3−2√2. If the sum of two numbers is 6 times their geometric mean, setting up the equation and solving leads to this ratio. The other options do not satisfy the condition that the sum of the numbers equals 6 times their geometric mean.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो संख्याओं का योग उनके ज्यामितीय माध्य के 6 गुना है, तो संख्याओं का अनुपात क्या है?",
+          "choices": [
+            "3+2√2 : 3−2√2",
+            "3+√2 : 3−√2",
+            "2+√2 : 2−√2",
+            "√2 : 1"
+          ],
+          "solution": "सही उत्तर 3+2√2 : 3−2√2 है। यदि दो संख्याओं का योग उनके ज्यामितीय माध्य के 6 गुना है, समीकरण बनाकर हल करने पर इस अनुपात प्राप्त होता है। अन्य विकल्प इस शर्त को पूरा नहीं करते कि संख्याओं का योग उनके ज्यामितीय माध्य के 6 गुना हो।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन संख्यांच्या बेरजेचे त्यांच्या भूमितीय माध्याच्या 6 पट असेल, तर त्या संख्यांचे गुणोत्तर काय असेल?",
+          "choices": [
+            "3+2√2 : 3−2√2",
+            "3+√2 : 3−√2",
+            "2+√2 : 2−√2",
+            "√2 : 1"
+          ],
+          "solution": "सही उत्तर 3+2√2 : 3−2√2 आहे. जर दोन संख्यांच्या बेरजेचे त्यांच्या भूमितीय माध्याच्या 6 पट असेल, तर समीकरण तयार करून उकल केल्यास हे गुणोत्तर मिळते. इतर विकल्पांमध्ये बेरजेचे त्यांच्या भूमितीय माध्याच्या 6 पट असण्याची शर्त पूर्ण होत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confusing the quadratic equation solution with the ratio of the numbers after incorrectly applying the AM-GM relationship.",
+        "Student incorrectly assumes the ratio involves simpler radicals without considering the proper algebraic manipulation of the given condition.",
+        "Chooses a simple ratio that does not satisfy the condition"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and leads to the correct answer. The reasoning for the distractors aligns with plausible student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a geometric progression, the sum of the first n terms is 1023 and the common ratio is 2. What is the value of n?",
+      "choices": [
+        "10",
+        "11",
+        "9",
+        "8"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the first n terms of a geometric progression is given by S = a(rⁿ - 1)/(r - 1). Here, S = 1023 and r = 2. So, a(2ⁿ - 1)/(2 - 1) = 1023. This simplifies to a(2ⁿ - 1) = 1023. Since the sequence is 1, 2, 4, 8, ..., a = 1. So, 2ⁿ - 1 = 1023, which means 2ⁿ = 1024. Therefore, n = 10. The option 11 is one more than the correct value, 9 is one less, and 8 is two less.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गुणोत्तर श्रेढ़ी में, पहले n पदों का योग 1023 है और सार्वअनुपात 2 है। n का मान क्या है?",
+          "choices": [
+            "10",
+            "11",
+            "9",
+            "8"
+          ],
+          "solution": "एक गुणोत्तर श्रेढ़ी के पहले n पदों का योग S = a(rⁿ - 1)/(r - 1) द्वारा दिया जाता है। यहां, S = 1023 और r = 2 है। अतः a(2ⁿ - 1)/(2 - 1) = 1023। यह सरलीकृत होकर a(2ⁿ - 1) = 1023 देता है। चूंकि अनुक्रम 1, 2, 4, 8, ... है, अतः a = 1 है। अतः 2ⁿ - 1 = 1023, जिसका अर्थ है 2ⁿ = 1024। अतः n = 10। विकल्प 11 सही मान से एक अधिक है, 9 एक कम है और 8 दो कम है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect, and technical terms like 'गुणोत्तर श्रेढ़ी' (geometric progression) and 'सार्वअनुपात' (common ratio) are appropriately used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमितीय अनुक्रमात, पहिल्या n पदांची बेरीज 1023 आहे आणि सामान्य गुणोत्तर 2 आहे. n ची किंमत काय आहे?",
+          "choices": [
+            "10",
+            "11",
+            "9",
+            "8"
+          ],
+          "solution": "भूमितीय अनुक्रमाच्या पहिल्या n पदांची बेरीज S = a(rⁿ - 1)/(r - 1) ने दिली जाते. इथे, S = 1023 आणि r = 2. म्हणून, a(2ⁿ - 1)/(2 - 1) = 1023. हे सोपे करून a(2ⁿ - 1) = 1023 मिळते. जर अनुक्रम 1, 2, 4, 8, ... असेल तर a = 1. म्हणून, 2ⁿ - 1 = 1023, जे 2ⁿ = 1024 असे होते. म्हणून, n = 10. विकल्प 11 च्या खर्या किंमतीपेक्षा एक जास्त आहे, 9 एक कमी आहे आणि 8 दोन कमी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometric progression and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 1 to the correct value of n, which is 10, leading to 11",
+        "Subtracts 1 from the correct value of n, which is 10, leading to 9",
+        "Subtracts 2 from the correct value of n, which is 10, leading to 8"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The sum formula is applied properly, and the reasoning leads to n = 10. The distractors are based on simple arithmetic errors, which are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the 4th, 10th, and 16th terms of a G.P. are x, y, and z respectively, which of the following is true?",
+      "choices": [
+        "y^2 = xz",
+        "y = x + z",
+        "y^2 = x + z",
+        "y = xz"
+      ],
+      "answerIndex": 0,
+      "solution": "In a geometric progression, the square of the middle term is equal to the product of the terms on either side. Hence, y^2 = xz. The other options are incorrect because they do not satisfy the property of a geometric progression.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक गुणोत्तर श्रेढ़ी के 4 वां, 10 वां एवं 16 वां पद क्रमशः x, y एवं z हैं, तो निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "y^2 = xz",
+            "y = x + z",
+            "y^2 = x + z",
+            "y = xz"
+          ],
+          "solution": "एक गुणोत्तर श्रेढ़ी में मध्य पद का वर्ग दोनों ओर के पदों के गुणनफल के बराबर होता है। अतः y^2 = xz। अन्य विकल्प गुणोत्तर श्रेढ़ी के गुणधर्म को संतुष्ट नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका गुणोत्तर श्रेढीचे 4 वे, 10 वे आणि 16 वे पद क्रमाने x, y आणि z असतील, तर खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "y^2 = xz",
+            "y = x + z",
+            "y^2 = x + z",
+            "y = xz"
+          ],
+          "solution": "गुणोत्तर श्रेढीमध्ये मध्यम पदाचा वर्ग दोन्ही बाजूंच्या पदांच्या गुणाकाराइतका असतो. म्हणून y^2 = xz. इतर विकल्प गुणोत्तर श्रेढीच्या गुणधर्माला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometric progression.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly assumes that the middle term is the sum of the other two",
+        "incorrectly assumes that the middle term is the sum of the other two",
+        "incorrectly assumes that the middle term is the product of the other two"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The 4th, 10th, and 16th terms of a G.P. are in geometric progression, so the square of the middle term (y) equals the product of the other two (xz). The other options reflect common misconceptions about arithmetic vs. geometric progressions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh108.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Sequences and Series"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:48:04.707Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

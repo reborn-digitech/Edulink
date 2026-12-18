@@ -2360,6 +2360,1646 @@
       "generatedAt": "2026-10-22T22:26:02.236Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many passengers can travel in 125 autorickshaws if each can carry 8 passengers?",
+      "choices": [
+        "1000",
+        "800",
+        "125",
+        "100"
+      ],
+      "answerIndex": 0,
+      "solution": "The total number of passengers is calculated by multiplying the number of autorickshaws by the number of passengers per autorickshaw. 125 × 8 = 1000. So, the correct answer is 1000. The other options are incorrect because they do not represent the correct multiplication result.",
+      "checkExpr": "125*8",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "125 ऑटोरिक्शाओं में कितने यात्री यात्रा कर सकते हैं यदि प्रत्येक 8 यात्रियों को ले जा सकता है?",
+          "choices": [
+            "1000",
+            "800",
+            "125",
+            "100"
+          ],
+          "solution": "कुल यात्रियों की संख्या ऑटोरिक्शाओं की संख्या को एक ऑटोरिक्शा में यात्रियों की संख्या से गुणा करके निकाली जाती है। 125 × 8 = 1000। अतः सही उत्तर 1000 है। अन्य विकल्प गलत हैं क्योंकि वे सही गुणन परिणाम का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains in the same position (option 1), and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "125 ऑटोरिक्षांमध्ये किती प्रवासी जाऊ शकतात जर प्रत्येक ऑटोरिक्षा 8 प्रवासी वाहू शकत असेल?",
+          "choices": [
+            "1000",
+            "800",
+            "125",
+            "100"
+          ],
+          "solution": "एकूण प्रवासी संख्या ऑटोरिक्षांच्या संख्येला प्रत्येक ऑटोरिक्षाच्या प्रवासी संख्येने गुणून शोधली जाते. 125 × 8 = 1000. म्हणून, योग्य उत्तर 1000 आहे. इतर उत्तरे चुकीची आहेत कारण ते योग्य गुणाकार परिणाम दर्शवित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 125 with 100 and multiplies 100 × 8 = 800",
+        "Does not understand the multiplication and assumes the answer is 125",
+        "Assumes the number of autorickshaws is the same as the number of passengers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors reflects common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many kulhads did Kahlu and Rabia make if they packed 6 kulhads in each of 174 boxes?",
+      "choices": [
+        "1044",
+        "1000",
+        "1024",
+        "1034"
+      ],
+      "answerIndex": 0,
+      "solution": "The total number of kulhads is calculated by multiplying the number of boxes by the number of kulhads per box. 174 × 6 = 1044. So, the correct answer is 1044. The other options are incorrect because they do not represent the correct multiplication result.",
+      "checkExpr": "174*6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कहलू और रबिया ने कुल्हाड़ कितने बनाए यदि वे 174 बक्सों में प्रत्येक में 6 कुल्हाड़ रखे?",
+          "choices": [
+            "1044",
+            "1000",
+            "1024",
+            "1034"
+          ],
+          "solution": "कुल कुल्हाड़ की संख्या बक्सों की संख्या के गुणनफल द्वारा निकाली जाती है। 174 × 6 = 1044। अतः सही उत्तर 1044 है। अन्य विकल्प गलत हैं क्योंकि वे सही गुणनफल का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position, and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कहलू आणि रबियाने किती कुल्हड बनवले जर त्यांनी 174 बॉक्समध्ये प्रत्येकी 6 कुल्हड भरल्या?",
+          "choices": [
+            "1044",
+            "1000",
+            "1024",
+            "1034"
+          ],
+          "solution": "एकूण कुल्हडची संख्या बॉक्सची संख्या आणि प्रत्येक बॉक्सातील कुल्हडची संख्या गुणून काढली जाते. 174 × 6 = 1044. म्हणून, योग्य उत्तर 1044 आहे. इतर उत्तरे चुकीची आहेत कारण ते योग्य गुणाकार परिणाम सूचित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 174 and 6 to get 180 instead of multiplying",
+        "Assumes the answer is 1000 without performing the calculation",
+        "Adds 170 and 6 to get 176 instead of multiplying"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. Multiplying 174 by 6 gives 1044, which matches the correct answer. The distractors reflect common misconceptions such as addition instead of multiplication and arbitrary guesses.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which numbers do both the frog and the squirrel touch if the frog jumps 3 steps at a time and the squirrel jumps 4 steps at a time?",
+      "choices": [
+        "12, 24, 36",
+        "3, 6, 9",
+        "4, 8, 12",
+        "6, 12, 18"
+      ],
+      "answerIndex": 0,
+      "solution": "The frog jumps 3 steps at a time, so it touches multiples of 3. The squirrel jumps 4 steps at a time, so it touches multiples of 4. The numbers that are common multiples of 3 and 4 are 12, 24, 36, etc. The other options are not common multiples of both 3 and 4.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सी संख्याएँ बाघ और गिलहरी दोनों छू जाएंगी यदि बाघ प्रत्येक बार 3 कदम कूदता है और गिलहरी प्रत्येक बार 4 कदम कूदती है?",
+          "choices": [
+            "12, 24, 36",
+            "3, 6, 9",
+            "4, 8, 12",
+            "6, 12, 18"
+          ],
+          "solution": "बाघ प्रत्येक बार 3 कदम कूदता है, अतः यह 3 के गुणज छूता है। गिलहरी प्रत्येक बार 4 कदम कूदती है, अतः यह 4 के गुणज छूती है। 3 और 4 की सामान्य गुणज संख्याएँ 12, 24, 36 आदि हैं। अन्य विकल्प 3 और 4 दोनों के सामान्य गुणज नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणती संख्या गुरुबाई आणि गिनी दोन्ही छापतात जर गुरुबाई 3 टप्पे एकाच वेळी उडी मारतो आणि गिनी 4 टप्पे एकाच वेळी उडी मारतो?",
+          "choices": [
+            "12, 24, 36",
+            "3, 6, 9",
+            "4, 8, 12",
+            "6, 12, 18"
+          ],
+          "solution": "गुरुबाई 3 टप्पे एकाच वेळी उडी मारतो, म्हणून तो 3 चे गुणक छापतो. गिनी 4 टप्पे एकाच वेळी उडी मारतो, म्हणून तो 4 चे गुणक छापतो. 3 आणि 4 चे सामायिक गुणक 12, 24, 36, इत्यादी आहेत. इतर विकल्प 3 आणि 4 चे सामायिक गुणक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning. 'गुणक' is the correct Marathi term for 'multiple' used in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses multiples of 3 and 4 separately but not common multiples",
+        "Chooses only multiples of 3",
+        "Chooses only multiples of 4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies common multiples of 3 and 4. Option 0 contains 12, 24, 36, which are common multiples of both 3 and 4. The other options contain only multiples of one of the numbers, which matches the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Animal Jumps"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Gulabo’s Garden"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the number of bamboo rods needed for 23 carts if one cart needs 8 rods?",
+      "choices": [
+        "180",
+        "184",
+        "190",
+        "192"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 184. The question states that 23 carts need 8 rods each, so 23 × 8 = 184. The other options are incorrect because they do not match the multiplication of 23 carts by 8 rods each.",
+      "checkExpr": "23*8",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "23 कारों के लिए बांस के छड़ों की संख्या क्या है यदि एक कार के लिए 8 छड़ों की आवश्यकता होती है?",
+          "choices": [
+            "180",
+            "184",
+            "190",
+            "192"
+          ],
+          "solution": "सही उत्तर 184 है। प्रश्न में कहा गया है कि 23 कारों के लिए प्रत्येक कार के लिए 8 छड़ों की आवश्यकता होती है, इसलिए 23 × 8 = 184। अन्य विकल्प गलत हैं क्योंकि वे 23 कारों के 8 छड़ों से गुणा के मान के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the mathematical meaning, and uses standard Hindi terms for numbers and operations.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "23 गाड्यांसाठी बांबूच्या दांड्यांची संख्या किती असेल जर एका गाडीला 8 दांडे लागत असतील?",
+          "choices": [
+            "180",
+            "184",
+            "190",
+            "192"
+          ],
+          "solution": "बरोबर उत्तर 184 आहे. प्रश्नात असे म्हटले आहे की 23 गाड्यांना प्रत्येकी 8 दांडे लागतात, म्हणून 23 × 8 = 184. इतर उत्तरे चुकीची आहेत कारण ते 23 गाड्यांच्या 8 दांड्यांच्या गुणाकाराशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies 20 by 8 and 3 by 8 but adds incorrectly",
+        null,
+        "Confuses the number of carts with the number of rods",
+        "Adds 23 and 8 instead of multiplying"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 184 (23 × 8). The distractors reflect common misconceptions: adding instead of multiplying, confusing numbers, and incorrect addition.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of Tens"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiplying Using 10s"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the ones digit of 11 × 8?",
+      "choices": [
+        "8",
+        "6",
+        "4",
+        "2"
+      ],
+      "answerIndex": 0,
+      "solution": "The ones digit of 11 × 8 is 8 because 11 × 8 = 88, and the ones digit of 88 is 8. The other options are incorrect because they represent the ones digits of different products in row 8 of the multiplication chart.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "11 × 8 का इकाई अंक क्या है?",
+          "choices": [
+            "8",
+            "6",
+            "4",
+            "2"
+          ],
+          "solution": "11 × 8 का इकाई अंक 8 है क्योंकि 11 × 8 = 88, और 88 का इकाई अंक 8 है। अन्य विकल्प गलत हैं क्योंकि वे गुणन सारणी की पंक्ति 8 के अलग-अलग गुणनफलों के इकाई अंक प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "11 × 8 चा एकक अंक किती?",
+          "choices": [
+            "8",
+            "6",
+            "4",
+            "2"
+          ],
+          "solution": "11 × 8 चा एकक अंक 8 आहे कारण 11 × 8 = 88, आणि 88 चा एकक अंक 8 आहे. इतर विकल्प चुकीचे आहेत कारण ते 8 च्या गुणाकृतीच्या तालिकेतील वेगवेगळ्या गुणाकृतीच्या एकक अंकांना दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the ones digit of 11 × 8 with the ones digit of 12 × 8",
+        "confuses the ones digit of 11 × 8 with the ones digit of 13 × 8",
+        "confuses the ones digit of 11 × 8 with the ones digit of 14 × 8"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, as 11 × 8 = 88 and the ones digit is 8. The reasoning for the distractors is plausible as it reflects common misconceptions where students might confuse the ones digit with other products in the same row of the multiplication chart.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of Tens"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiplying Using 10s"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the result of 500 ÷ 5?",
+      "choices": [
+        "100",
+        "50",
+        "250",
+        "200"
+      ],
+      "answerIndex": 0,
+      "solution": "Dividing 500 by 5 gives 100. So, the correct answer is 100. The other options are incorrect because they do not represent the correct division result.",
+      "checkExpr": "500/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "500 ÷ 5 का परिणाम क्या है?",
+          "choices": [
+            "100",
+            "50",
+            "250",
+            "200"
+          ],
+          "solution": "500 को 5 से भाग देने पर 100 प्राप्त होता है। अतः सही उत्तर 100 है। अन्य विकल्प गलत हैं क्योंकि वे सही भागफल का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "500 ÷ 5 चा निकाल काय आहे?",
+          "choices": [
+            "100",
+            "50",
+            "250",
+            "200"
+          ],
+          "solution": "500 ला 5 ने भागल्यास 100 मिळतो. म्हणून, योग्य उत्तर 100 आहे. इतर विकल्प चुकीचे आहेत कारण ते योग्य भागाकार परिणाम दर्शवित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Divides 500 by 10 instead of 5",
+        "Divides 500 by 10 and halves the result",
+        "Divides 500 by 2 instead of 5"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 100, as 500 ÷ 5 = 100. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How many cupcakes are there in 18 boxes if each box has 4 cupcakes?",
+      "choices": [
+        "60",
+        "64",
+        "70",
+        "72"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 72. The question states that 18 boxes have 4 cupcakes each, so 18 × 4 = 72. The other options are incorrect because they do not match the multiplication of 18 boxes by 4 cupcakes each.",
+      "checkExpr": "18*4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "18 बॉक्स में कितने केक होंगे यदि प्रत्येक बॉक्स में 4 केक हैं?",
+          "choices": [
+            "60",
+            "64",
+            "70",
+            "72"
+          ],
+          "solution": "सही उत्तर 72 है। प्रश्न कहता है कि 18 बॉक्स में प्रत्येक में 4 केक हैं, अतः 18 × 4 = 72। अन्य विकल्प गलत हैं क्योंकि वे 18 बॉक्स के 4 केक के गुणन के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "18 बॉक्समध्ये किती केक आहेत जर प्रत्येक बॉक्सात 4 केक असतील?",
+          "choices": [
+            "60",
+            "64",
+            "70",
+            "72"
+          ],
+          "solution": "बरोबर उत्तर 72 आहे. प्रश्नामध्ये सांगितले आहे की 18 बॉक्सात प्रत्येकी 4 केक असतील, म्हणून 18 × 4 = 72. इतर उत्तरे चूक आहेत कारण ते 18 बॉक्सांच्या 4 केकांच्या गुणाकाराशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies 10 by 4 and 8 by 4 but adds incorrectly",
+        "Confuses the number of boxes with the number of cupcakes",
+        "Adds 18 and 4 instead of multiplying",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 72, as 18 × 4 = 72. The distractors reflect common misconceptions such as incorrect addition, confusion between numbers, and addition instead of multiplication.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of Tens"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiplying Using 10s"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 10 × 3 = 30, what is 20 × 3?",
+      "choices": [
+        "30",
+        "60",
+        "90",
+        "120"
+      ],
+      "answerIndex": 1,
+      "solution": "If 10 × 3 = 30, then 20 × 3 = 60 because 20 is double 10, and doubling 30 gives 60. The other options are incorrect because they do not represent the correct result of doubling 30.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 10 × 3 = 30, तो 20 × 3 क्या है?",
+          "choices": [
+            "30",
+            "60",
+            "90",
+            "120"
+          ],
+          "solution": "यदि 10 × 3 = 30, तो 20 × 3 = 60 क्योंकि 20, 10 का दोगुना है, और 30 का दोगुना 60 होता है। अन्य विकल्प गलत हैं क्योंकि वे 30 के दोगुने के सही परिणाम का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 × 3 = 30 असल्यास 20 × 3 किती?",
+          "choices": [
+            "30",
+            "60",
+            "90",
+            "120"
+          ],
+          "solution": "10 × 3 = 30 असल्यास 20 × 3 = 60 कारण 20 हा 10 चा दुप्पट आहे आणि 30 चा दुप्पट 60 आहे. इतर विकल्प चुकीचे आहेत कारण ते 30 च्या दुप्पट असलेल्या योग्य निकालाचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for 'double' and 'correct result'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakenly thinks 20 × 3 is the same as 10 × 3",
+        null,
+        "adds 30 and 30 to get 60, but incorrectly states it as 90",
+        "adds 30 and 30 to get 60, but incorrectly states it as 120"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically explains that doubling 10 gives 20, so doubling 30 gives 60. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of Tens"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiplying Using 10s"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If 10 × 4 = 40, what is 30 × 4?",
+      "choices": [
+        "40",
+        "80",
+        "120",
+        "160"
+      ],
+      "answerIndex": 2,
+      "solution": "If 10 × 4 = 40, then 30 × 4 = 120 because 30 is three times 10, and multiplying 40 by 3 gives 120. The other options are incorrect because they do not represent the correct result of tripling 40.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 10 × 4 = 40, तो 30 × 4 क्या है?",
+          "choices": [
+            "40",
+            "80",
+            "120",
+            "160"
+          ],
+          "solution": "यदि 10 × 4 = 40, तो 30 × 4 = 120 क्योंकि 30, 10 का तीन गुना है, और 40 को 3 से गुणा करने पर 120 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे 40 के तीन गुने के सही परिणाम का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 × 4 = 40 असल्यास 30 × 4 किती आहे?",
+          "choices": [
+            "40",
+            "80",
+            "120",
+            "160"
+          ],
+          "solution": "10 × 4 = 40 असल्यास 30 × 4 = 120 कारण 30 हा 10 चा तीन पट आहे आणि 40 ला 3 ने गुणल्यास 120 मिळतो. इतर विकल्प चुकीचे आहेत कारण ते 40 च्या तिन पटाचे योग्य निकाल दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terms for 'times' and 'tripling'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakenly thinks 30 × 4 is the same as 10 × 4",
+        "adds 40 and 40 to get 80, but incorrectly states it as 80",
+        null,
+        "adds 40 and 40 to get 80, but incorrectly states it as 160"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that 30 is three times 10, so 30 × 4 = 3 × (10 × 4) = 3 × 40 = 120. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of Tens"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiplying Using 10s"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If 300 ÷ 3 = 100, what is 900 ÷ 3?",
+      "choices": [
+        "300",
+        "100",
+        "200",
+        "400"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 300 ÷ 3 = 100, 900 ÷ 3 is 3 times that, which is 300. So, the correct answer is 300. The other options are incorrect because they do not reflect the relationship between the numbers in the division.",
+      "checkExpr": "900/3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 300 ÷ 3 = 100, तो 900 ÷ 3 क्या है?",
+          "choices": [
+            "300",
+            "100",
+            "200",
+            "400"
+          ],
+          "solution": "चूँकि 300 ÷ 3 = 100, 900 ÷ 3 उसका तीन गुना है, जो 300 है। अतः सही उत्तर 300 है। अन्य विकल्प गलत हैं क्योंकि वे संख्याओं के बीच के संबंध को नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "300 ÷ 3 = 100 असल्यास 900 ÷ 3 किती आहे?",
+          "choices": [
+            "300",
+            "100",
+            "200",
+            "400"
+          ],
+          "solution": "300 ÷ 3 = 100 असल्याने 900 ÷ 3 हे तीन पट असेल, जे 300 आहे. म्हणून, योग्य उत्तर 300 आहे. इतर उत्तरे चुकीची आहेत कारण ते संख्यांमधील भागाकाराचा संबंध दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for division and numbers.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Repeats the same result as 300 ÷ 3",
+        "Assumes the result is the same as the divisor",
+        "Adds 100 and 100 to get 200"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the given relationship. The correct answer is 300, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 60 students are interested in music, 84 in dance, and 108 in handicrafts, and they need to be grouped such that each group has the same number of students and the number of students in each group is the same, what is the maximum number of students in each group?",
+      "choices": [
+        "12",
+        "24",
+        "6",
+        "4"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the maximum number of students in each group, we need to find the highest common factor (HCF) of 60, 84, and 108. The HCF of these numbers is 12. 24 is not a factor of all three numbers, and 6 and 4 are not the highest possible.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 60 छात्र संगीत में, 84 नृत्य में और 108 हस्तशिल्प में रुचि रखते हैं, और उन्हें इस प्रकार समूह में विभाजित करना होता है कि प्रत्येक समूह में छात्रों की संख्या समान हो और प्रत्येक समूह में छात्रों की संख्या समान हो, तो प्रत्येक समूह में छात्रों की अधिकतम संख्या क्या है?",
+          "choices": [
+            "12",
+            "24",
+            "6",
+            "4"
+          ],
+          "solution": "प्रत्येक समूह में छात्रों की अधिकतम संख्या ज्ञात करने के लिए हमें 60, 84 और 108 का महत्तम समापवर्तक (HCF) ज्ञात करना होता है। इन संख्याओं का HCF 12 है। 24 सभी तीन संख्याओं का गुणनखंड नहीं है, और 6 और 4 अधिकतम संभावित नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "60 विद्यार्थी संगीतात रुची ठेवतात, 84 नृत्यात आणि 108 हस्तकलेत, आणि त्यांना असे गट करावे लागतील की प्रत्येक गटात एकसारखे विद्यार्थी असतील आणि प्रत्येक गटात विद्यार्थी संख्या एकसारखी असतील, तर प्रत्येक गटात विद्यार्थी संख्येची अधिकतम संभाव्य संख्या काय असेल?",
+          "choices": [
+            "12",
+            "24",
+            "6",
+            "4"
+          ],
+          "solution": "प्रत्येक गटात विद्यार्थी संख्येची अधिकतम संभाव्य संख्या शोधण्यासाठी, आम्हाला 60, 84 आणि 108 चा महासाधारण अपवर्तक (HCF) शोधणे आवश्यक आहे. या संख्यांचा HCF 12 आहे. 24 सर्व तीन संख्यांचा अपवर्तक नाही, आणि 6 आणि 4 ही उच्चतम संभाव्य नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses LCM with GCD, thinking the largest common multiple is the answer",
+        "Chooses a number that is not a factor of all three numbers",
+        "Chooses a number that is not the highest common factor"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the HCF of 60, 84, and 108 as 12, which is the maximum number of students per group. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Animal Jumps"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Gulabo’s Garden"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a garden, there are 60 lily flowers. Each flower has 3 petals. How many petals are there in total?",
+      "choices": [
+        "150",
+        "180",
+        "210",
+        "240"
+      ],
+      "answerIndex": 1,
+      "solution": "There are 60 lily flowers, and each has 3 petals. Total petals = 60 × 3 = 180. 150 is 50 flowers, 210 is 70 flowers, and 240 is 80 flowers. The correct answer is 180.",
+      "checkExpr": "60*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बगीचे में 60 लिली के फूल हैं। प्रत्येक फूल में 3 पंखुड़ियां हैं। कुल पंखुड़ियां कितनी हैं?",
+          "choices": [
+            "150",
+            "180",
+            "210",
+            "240"
+          ],
+          "solution": "बगीचे में 60 लिली के फूल हैं, और प्रत्येक में 3 पंखुड़ियां हैं। कुल पंखुड़ियां = 60 × 3 = 180। 150 पांच फूलों के बराबर है, 210 सत्तर फूलों के बराबर है, और 240 अस्सी फूलों के बराबर है। सही उत्तर 180 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बागेत 60 लिली फुले आहेत. प्रत्येक फुलाला 3 पाने आहेत. एकूण किती पाने आहेत?",
+          "choices": [
+            "150",
+            "180",
+            "210",
+            "240"
+          ],
+          "solution": "एका बागेत 60 लिली फुले आहेत आणि प्रत्येक फुलाला 3 पाने आहेत. एकूण पाने = 60 × 3 = 180. 150 हे 50 फुलांचे, 210 हे 70 फुलांचे आणि 240 हे 80 फुलांचे आहे. योग्य उत्तर 180 आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terms for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies 60 by 2.5 instead of 3",
+        null,
+        "Multiplies 60 by 3.5 instead of 3",
+        "Multiplies 60 by 4 instead of 3"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward, and the correct calculation is 60 × 3 = 180. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Animal Jumps"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Gulabo’s Garden"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 5 people sit in each of 9 boats, how many people can be ferried?",
+      "choices": [
+        "45",
+        "90",
+        "18",
+        "108"
+      ],
+      "answerIndex": 0,
+      "solution": "If 5 people sit in each of 9 boats, the total number of people ferried is 5 × 9 = 45. So, the correct answer is 45. The other options are incorrect because they represent different calculations or misunderstandings of the problem.",
+      "checkExpr": "5*9",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 9 नावों में प्रत्येक में 5 व्यक्ति बैठें, तो कितने व्यक्ति पार कराए जा सकते हैं?",
+          "choices": [
+            "45",
+            "90",
+            "18",
+            "108"
+          ],
+          "solution": "यदि 9 नावों में प्रत्येक में 5 व्यक्ति बैठें, तो कुल व्यक्तियों की संख्या 5 × 9 = 45 होगी। अतः सही उत्तर 45 है। अन्य विकल्प गलत हैं क्योंकि वे समस्या के अलग-अलग गणनाओं या गलत समझ का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 9 नावेत प्रत्येकी 5 लोक बसले, तर किती लोक वाहू शकतात?",
+          "choices": [
+            "45",
+            "90",
+            "18",
+            "108"
+          ],
+          "solution": "जर 9 नावेत प्रत्येकी 5 लोक बसले, तर वाहू शकणारे लोकांची एकूण संख्या 5 × 9 = 45 आहे. म्हणून, योग्य उत्तर 45 आहे. इतर उत्तरे चुकीची आहेत कारण ते समस्येच्या वेगवेगळ्या गणना किंवा असमजांमुळे असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Multiplies 9 by 10 instead of 5",
+        "Adds 5 and 9 and gets 14",
+        "Divides 108 by 9 instead of multiplying 5 by 9"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward, and the correct answer is 45. The author's solution is correct, and the reasons for the distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Multiplication"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "More Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Patterns in Division"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a number is divisible by both 6 and 8, what is the smallest such number?",
+      "choices": [
+        "24",
+        "48",
+        "12",
+        "16"
+      ],
+      "answerIndex": 0,
+      "solution": "The smallest number divisible by both 6 and 8 is their least common multiple (LCM). The LCM of 6 and 8 is 24. 48 is a multiple of 24 but not the smallest. 12 and 16 are not divisible by both 6 and 8.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या 6 और 8 दोनों से विभाज्य है, तो ऐसी सबसे छोटी संख्या क्या है?",
+          "choices": [
+            "24",
+            "48",
+            "12",
+            "16"
+          ],
+          "solution": "6 और 8 दोनों से विभाज्य सबसे छोटी संख्या उनका लघुत्तम समापवर्तक (ल.स.प.) होता है। 6 और 8 का ल.स.प. 24 है। 48, 24 का गुणज है लेकिन सबसे छोटा नहीं है। 12 और 16 दोनों 6 और 8 से विभाज्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms (ल.स.प.) are standard in Hindi math textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या 6 आणि 8 दोन्ही ने भागली जाऊ शकत असेल, तर अशा संख्येची सर्वात लहान संख्या काय असेल?",
+          "choices": [
+            "24",
+            "48",
+            "12",
+            "16"
+          ],
+          "solution": "6 आणि 8 दोन्ही ने भागली जाणारी सर्वात लहान संख्या त्यांचा लघुत्तम सामाईक अपवर्तक (LCM) असतो. 6 आणि 8 चा LCM 24 असतो. 48 हा 24 चा गुणित असला तरी तो सर्वात लहान नाही. 12 आणि 16 ही संख्या 6 आणि 8 दोन्ही ने भागली जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the least common multiple is the larger number in the pair rather than the smallest common multiple",
+        "Chooses a number that is not divisible by both 6 and 8",
+        "Chooses a number that is not divisible by both 6 and 8"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the least common multiple of 6 and 8 as 24, which is the smallest number divisible by both. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Animal Jumps"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Gulabo’s Garden"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If 100 bikes have 2 people each, how many people are there in total?",
+      "choices": [
+        "200",
+        "400",
+        "600",
+        "800"
+      ],
+      "answerIndex": 0,
+      "solution": "If 100 bikes have 2 people each, there are 200 people in total because 100 × 2 = 200. The other options are incorrect because they do not represent the correct result of multiplying 100 by 2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 100 बाइक में प्रत्येक में 2 व्यक्ति हैं, तो कुल कितने व्यक्ति हैं?",
+          "choices": [
+            "200",
+            "400",
+            "600",
+            "800"
+          ],
+          "solution": "यदि 100 बाइक में प्रत्येक में 2 व्यक्ति हैं, तो कुल 200 व्यक्ति हैं क्योंकि 100 × 2 = 200। अन्य विकल्प गलत हैं क्योंकि वे 100 के 2 से गुणा के सही परिणाम का प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "100 बाइकमध्ये प्रत्येकी 2 व्यक्ती असल्यास, एकूण किती व्यक्ती असतील?",
+          "choices": [
+            "200",
+            "400",
+            "600",
+            "800"
+          ],
+          "solution": "100 बाइकमध्ये प्रत्येकी 2 व्यक्ती असल्यास, एकूण 200 व्यक्ती असतील कारण 100 × 2 = 200. इतर विकल्प चुकीचे आहेत कारण ते 100 ला 2 ने गुणल्याने मिळणारे योग्य निकाल दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terms for numbers and operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "multiplies 100 by 4 instead of 2",
+        "multiplies 100 by 6 instead of 2",
+        "multiplies 100 by 8 instead of 2"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is mathematically correct. The correct answer is 200, and the distractors are based on plausible errors of multiplying by 4, 6, or 8 instead of 2.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "The Doubling Magic"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of Tens"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiplying Using 10s"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Division"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm109.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Equal Groups",
+            "Multiples of 100"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:27:27.743Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

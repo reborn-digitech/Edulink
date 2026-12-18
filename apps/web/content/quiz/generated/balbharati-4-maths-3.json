@@ -1,0 +1,396 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 3 — Addition and Subtraction",
+  "name": "Addition and Subtraction",
+  "slug": "balbharati-maths-4-addition-and-subtraction",
+  "summary": "This chapter teaches how to add and subtract numbers up to four digits.",
+  "position": 3,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 3 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 3 - जोडणे आणि वजाबाकी",
+      "summary": "हा अध्याय चार अंकांपर्यंत संख्या जोडणे आणि वजा करण्याबद्दल शिकवतो।"
+    },
+    "mr": {
+      "name": "अध्याय 3 - बेरीज आणि बरोबरी",
+      "summary": "हा अध्याय चार अंकांपर्यंत संख्या बेरीज करणे आणि बरोबरी करणे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T12:45:10.009Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "The population of Songaon is 7436. Out of that, 3765 are men. How many women are there in Songaon?",
+      "choices": [
+        "3671",
+        "3670",
+        "3672",
+        "3673"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 3671. To find the number of women, we subtract 3765 from 7436. 7436 - 3765 = 3671. The other options are incorrect because they result from subtracting the numbers incorrectly, such as miscalculating the difference or forgetting to borrow.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सोंगाओं की जनसंख्या 7436 है। इसमें से 3765 पुरुष हैं। सोंगाओं में कितनी महिलाएं हैं?",
+          "choices": [
+            "3671",
+            "3670",
+            "3672",
+            "3673"
+          ],
+          "solution": "सही उत्तर 3671 है। महिलाओं की संख्या ज्ञात करने के लिए हम 3765 को 7436 में से घटाते हैं। 7436 - 3765 = 3671। अन्य विकल्प गलत हैं क्योंकि उनमें संख्याओं को गलत तरीके से घटाने के कारण परिणाम आते हैं, जैसे कि अंतर की गलत गणना या उधार लेना भूल जाना।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical context, and uses standard Hindi terminology for numbers and operations.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोंगाव ची लोकसंख्या 7436 आहे. त्यापैकी 3765 पुरुष आहेत. सोंगाव मध्ये महिला किती आहेत?",
+          "choices": [
+            "3671",
+            "3670",
+            "3672",
+            "3673"
+          ],
+          "solution": "बरोबर उत्तर 3671 आहे. महिलांची संख्या शोधण्यासाठी आम्ही 3765 ची 7436 मधून बेरीज करतो. 7436 - 3765 = 3671. इतर उत्तरे चुकीची आहेत कारण ते अंकांच्या बेरीज करताना चूक करून मिळतात, जसे की फरक चुकून घेणे किंवा घेण्याची गोष्ट विसरून जाणे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Subtracting 3765 from 7436 but forgetting to borrow correctly in the tens place",
+        "mistakenly subtracts 7436 - 3766 instead of 3765",
+        "incorrectly subtracts 7436 - 3764 instead of 3765"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3671, and the author's solution is accurate. The distractors are plausible errors that a student might make during subtraction, such as incorrect borrowing or miscalculating the difference.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 22,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 23,
+          "pageStart": 41,
+          "pageEnd": 44,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 24,
+          "pageStart": 44,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T12:45:10.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A factory produced 2354 toys on the first day and 2123 toys on the second day. How many total toys were produced on both days?",
+      "choices": [
+        "4477",
+        "4478",
+        "4479",
+        "4476"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 4477. To find the total number of toys produced, we add 2354 and 2123. 2354 + 2123 = 4477. The other options are incorrect because they result from adding the numbers incorrectly, such as miscalculating the sum or forgetting to carry over.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कारखाना पहले दिन 2354 खिलौने बनाता है और दूसरे दिन 2123 खिलौने बनाता है। दोनों दिनों में कुल कितने खिलौने बने?",
+          "choices": [
+            "4477",
+            "4478",
+            "4479",
+            "4476"
+          ],
+          "solution": "सही उत्तर 4477 है। कुल खिलौनों की संख्या ज्ञात करने के लिए हम 2354 और 2123 को जोड़ते हैं। 2354 + 2123 = 4477। अन्य विकल्प गलत हैं क्योंकि उनमें संख्याओं को गलत तरीके से जोड़ा गया है, जैसे कि योग की गणना गलत हो या ले जाना भूल गए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कारखान्याने पहिल्या दिवशी 2354 खेळणी आणि दुसऱ्या दिवशी 2123 खेळणी तयार केली. दोन्ही दिवसांमध्ये एकूण किती खेळणी तयार झाल्या?",
+          "choices": [
+            "4477",
+            "4478",
+            "4479",
+            "4476"
+          ],
+          "solution": "बरोबर उत्तर 4477 आहे. एकूण खेळणींची संख्या शोधण्यासाठी, आम्ही 2354 आणि 2123 जोडतो. 2354 + 2123 = 4477. इतर उत्तरे चुकीची आहेत कारण ते अशा प्रकारे जोडल्यामुळे मिळतात जेव्हा संख्या चुकीच्या प्रकारे जोडल्या जातात किंवा नक्की करण्याची चूक केली जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for numbers and operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the digits from right to left without carrying over correctly",
+        "adds the digits incorrectly in the hundreds place",
+        "adds the digits incorrectly in the tens place"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Adding 2354 and 2123 gives 4477, which matches the key. The distractors are plausible errors that a student might make, such as incorrect carrying or digit addition.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 22,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 23,
+          "pageStart": 41,
+          "pageEnd": 44,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 24,
+          "pageStart": 44,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T12:45:10.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the total number of sacks of sugar produced on both days if the factory produced 3,264 sacks on the first day and 3,135 sacks on the second day?",
+      "choices": [
+        "6399",
+        "6398",
+        "6397",
+        "6396"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding the number of sacks produced on both days, 3,264 + 3,135, results in 6,399. The other options are incorrect because they represent sums that would result from addition errors or miscalculations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दोनों दिनों में चीनी के बैगों की कुल संख्या क्या है यदि कारखाना पहले दिन 3,264 बैग और दूसरे दिन 3,135 बैग उत्पादित करता है?",
+          "choices": [
+            "6399",
+            "6398",
+            "6397",
+            "6396"
+          ],
+          "solution": "दोनों दिनों में उत्पादित बैगों की संख्या को जोड़ने पर, 3,264 + 3,135, 6,399 परिणाम मिलता है। अन्य विकल्प गलत हैं क्योंकि वे जोड़ में त्रुटियों या गणना त्रुटियों से प्राप्त योगों का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the digits from right to left without carrying over correctly",
+        "Adding the digits from right to left without carrying over correctly",
+        "Adds the numbers but subtracts 3 instead of adding 3 in the units place"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 6399, and the author's solution is accurate. The distractors are plausible errors that a student might make when adding large numbers, such as incorrect carrying or digit manipulation.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 22,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 23,
+          "pageStart": 41,
+          "pageEnd": 44,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 24,
+          "pageStart": 44,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T12:45:10.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The balance of Hirakani women’s saving bank account is ₹6718. To this amount ₹2845 is added as the current month’s saving. What is the total amount in that account?",
+      "choices": [
+        "9563",
+        "9564",
+        "9562",
+        "9565"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 9563. To find the total amount in the account, we add ₹6718 and ₹2845. 6718 + 2845 = 9563. The other options are incorrect because they result from adding the numbers incorrectly, such as miscalculating the sum or forgetting to carry over.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हिराकानी महिलाओं के बचत बैंक खाते का शेष ₹6718 है। इस राशि में वर्तमान माह के बचत के रूप में ₹2845 जोड़ा जाता है। उस खाते में कुल राशि क्या है?",
+          "choices": [
+            "9563",
+            "9564",
+            "9562",
+            "9565"
+          ],
+          "solution": "सही उत्तर 9563 है। खाते में कुल राशि ज्ञात करने के लिए हम ₹6718 और ₹2845 को जोड़ते हैं। 6718 + 2845 = 9563। अन्य विकल्प गलत हैं क्योंकि वे संख्याओं को गलत तरीके से जोड़ने से प्राप्त होते हैं, जैसे कि योग की गणना गलत करना या ले जाना भूल जाना।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate banking terminology. The correct answer is in the same position (option 1), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हिराकानी महिलांच्या बचत बँक खात्याचा तौल 6718 रुपये आहे. या रकमेमध्ये या महिन्याच्या बचतीसाठी 2845 रुपये जोडले जातात. त्या खात्यामध्ये एकूण रक्कम किती आहे?",
+          "choices": [
+            "9563",
+            "9564",
+            "9562",
+            "9565"
+          ],
+          "solution": "योग्य उत्तर 9563 आहे. खात्यामध्ये एकूण रक्कम शोधण्यासाठी, आम्ही 6718 आणि 2845 जोडतो. 6718 + 2845 = 9563. इतर उत्तरे चुकीची आहेत कारण ते अंक चुकीचे जोडल्यामुळे येतात, जसे की बेरीज करताना चूक करणे किंवा फरक विसरल्यामुळे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical context, and uses appropriate Marathi terms for financial concepts like 'बचत बँक खात्याचा तौल' (balance of a savings bank account). The options and solution are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the digits individually without carrying over",
+        "Adding the digits individually without carrying over",
+        "Adding the digits individually without carrying over"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 9563, and the solution is mathematically sound. The distractors are plausible errors that could result from not carrying over during addition, which is a common misconception for students learning arithmetic.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 22,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 23,
+          "pageStart": 41,
+          "pageEnd": 44,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 24,
+          "pageStart": 44,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T12:45:10.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -1,0 +1,1480 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 14 — Semiconductors",
+  "name": "Semiconductors",
+  "slug": "balbharati-physics-11-semiconductors",
+  "summary": "Semiconductors are materials with electrical conductivity between conductors and insulators, used in electronic devices.",
+  "position": 14,
+  "source": "generated against Balbharati Physics, Class 11, chapter 14 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अर्धचालक",
+      "summary": "अर्धचालक ऐसे पदार्थ होते हैं जिनकी विद्युत चालकता चालक और विद्युत रोधी के बीच होती है, जिनका उपयोग इलेक्ट्रॉनिक उपकरणों में किया जाता है।"
+    },
+    "mr": {
+      "name": "अर्धचालक",
+      "summary": "अर्धचालक हे अशा पदार्थ आहेत ज्यांची विद्युत चालकता चालक आणि विद्युत रोधक यांच्या मध्ये असते, ज्यांचा विद्युत उपकरणांमध्ये वापर केला जातो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T08:46:18.648Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the primary reason semiconductors are useful in electronic devices?",
+      "choices": [
+        "They are always conductors",
+        "They have very high electrical conductivity",
+        "Their electrical conductivity can be tailored to suit requirements",
+        "They are never insulators"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct option is that their electrical conductivity can be tailored to suit requirements, which allows semiconductors to function effectively in a wide range of electronic applications. Semiconductors are not always conductors or insulators, and their conductivity is not inherently very high, as it can be controlled through doping and other methods.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अर्धचालक किसी इलेक्ट्रॉनिक उपकरण में उपयोगी क्यों होते हैं?",
+          "choices": [
+            "वे हमेशा चालक होते हैं",
+            "उनकी विद्युत चालकता बहुत अधिक होती है",
+            "उनकी विद्युत चालकता को आवश्यकतानुसार बदला जा सकता है",
+            "वे कभी विद्युत रोधक नहीं होते"
+          ],
+          "solution": "सही विकल्प यह है कि उनकी विद्युत चालकता को आवश्यकतानुसार बदला जा सकता है, जिससे अर्धचालक कई प्रकार के इलेक्ट्रॉनिक अनुप्रयोगों में सुचारू रूप से काम कर सकते हैं। अर्धचालक हमेशा चालक या विद्युत रोधक नहीं होते, और उनकी चालकता स्वाभाविक रूप से बहुत अधिक नहीं होती, क्योंकि इसे डॉपिंग और अन्य विधियों द्वारा नियंत्रित किया जा सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard technical terms from Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अर्धवाहकांच्या इलेक्ट्रॉनिक उपकरणांमध्ये उपयुक्ततेचे प्राथमिक कारण काय आहे?",
+          "choices": [
+            "ते नेहमी वाहक असतात",
+            "त्यांची विद्युत वाहकता खूप जास्त असते",
+            "त्यांची विद्युत वाहकता आवश्यकतांनुसार समायोजित केली जाऊ शकते",
+            "ते नेहमी अवाहक नसतात"
+          ],
+          "solution": "योग्य पर्याय म्हणजे त्यांची विद्युत वाहकता आवश्यकतांनुसार समायोजित केली जाऊ शकते, ज्यामुळे अर्धवाहकांना विस्तृत इलेक्ट्रॉनिक अनुप्रयोगांमध्ये प्रभावीपणे कार्य करण्यास मदत होते. अर्धवाहक नेहमी वाहक किंवा अवाहक असत नाहीत, आणि त्यांची वाहकता स्वाभाविकपणे जास्त नसते, कारण त्यांची वाहकता डॉपिंग आणि इतर पद्धतींमार्फत नियंत्रित केली जाऊ शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses semiconductors with conductors",
+        "Overgeneralizes the conductivity of semiconductors",
+        null,
+        "Does not understand the adaptability of semiconductors"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as semiconductors are useful because their conductivity can be tailored. The other options reflect common misconceptions about semiconductors.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 335,
+          "pageStart": 252,
+          "pageEnd": 252,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 336,
+          "pageStart": 252,
+          "pageEnd": 253,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 337,
+          "pageStart": 253,
+          "pageEnd": 253,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the effect of forward bias on the potential barrier of a p-n junction?",
+      "choices": [
+        "It increases the potential barrier",
+        "It decreases the potential barrier",
+        "It has no effect on the potential barrier",
+        "It reverses the potential barrier"
+      ],
+      "answerIndex": 1,
+      "solution": "When a p-n junction is forward biased, the external voltage applied opposes the built-in potential of the junction, which reduces the width of the potential barrier. This makes it easier for charge carriers to cross the junction. The other options are incorrect because they suggest the opposite effect or no effect, which is not what happens in forward bias.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "p-n संधि पर अग्रगामी बायस का संभावित बारिक के ऊपर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह संभावित बारिक को बढ़ा देता है",
+            "यह संभावित बारिक को कम कर देता है",
+            "यह संभावित बारिक पर कोई प्रभाव नहीं डालता है",
+            "यह संभावित बारिक को उलट देता है"
+          ],
+          "solution": "जब p-n संधि को अग्रगामी बायस में रखा जाता है, तो बाहरी वोल्टेज संधि के निर्मित विभव के विरुद्ध कार्य करता है, जो संभावित बारिक की चौड़ाई कम कर देता है। इससे आवेश वाहकों के संधि पार करने में आसानी हो जाती है। अन्य विकल्प गलत हैं क्योंकि वे विपरीत प्रभाव का सुझाव देते हैं या कोई प्रभाव नहीं होने का सुझाव देते हैं, जो अग्रगामी बायस में नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the technical terms used in Indian textbooks, and preserves the meaning and structure of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प-एन जंक्शनच्या विद्युत संभरणावर अग्रप्रवाह बायसचा काय परिणाम होतो?",
+          "choices": [
+            "ते विद्युत संभरण वाढवते",
+            "ते विद्युत संभरण कमी करते",
+            "त्याचा विद्युत संभरणवर कोणताही परिणाम होत नाही",
+            "ते विद्युत संभरण उलट करते"
+          ],
+          "solution": "जेव्हा प-एन जंक्शन अग्रप्रवाह बायस केला जातो, तेव्हा बाह्य विद्युत विभव जंक्शनच्या बिल्ट-इन पोटेन्शियलला विरोध करतो, जे विद्युत संभरणाच्या रुंदीला कमी करतो. हे आवेश वाहकांना जंक्शन ओलांडण्यास सोपे करते. इतर विकल्प चुकीचे आहेत कारण ते उलट परिणाम सूचित करतात किंवा कोणताही परिणाम नसल्याचे सूचित करतात, जे अग्रप्रवाह बायसमध्ये घडत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the technical terminology used in Marathi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "This suggests the opposite of what actually happens during forward bias",
+        null,
+        "This is incorrect as forward bias reduces the potential barrier, not leaves it unchanged",
+        "This is incorrect as forward bias does not reverse the potential barrier"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that forward bias reduces the potential barrier by opposing the built-in potential. All distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 347,
+          "pageStart": 260,
+          "pageEnd": 260,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 348,
+          "pageStart": 260,
+          "pageEnd": 261,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 349,
+          "pageStart": 261,
+          "pageEnd": 262,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following materials has an electrical conductivity between that of a conductor and an insulator?",
+      "choices": [
+        "Silver",
+        "Glass",
+        "Copper",
+        "Silicon"
+      ],
+      "answerIndex": 3,
+      "solution": "Silicon is a semiconductor, which means its electrical conductivity is between that of a conductor and an insulator. Conductors like silver and copper allow electricity to flow very easily, while insulators like glass resist the flow of electricity almost completely.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस पदार्थ की विद्युत चालकता चालक और विद्युत रोधी के बीच होती है?",
+          "choices": [
+            "चांदी",
+            "कांच",
+            "तांबा",
+            "सिलिकॉन"
+          ],
+          "solution": "सिलिकॉन अर्धचालक है, जिसका अर्थ है कि इसकी विद्युत चालकता चालक और विद्युत रोधी के बीच होती है। चालक जैसे चांदी और तांबा विद्युत के प्रवाह को बहुत आसानी से अनुमति देते हैं, जबकि विद्युत रोधी जैसे कांच विद्युत के प्रवाह का लगभग पूरी तरह से विरोध करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the terms used are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या सामग्रीची विद्युत वाहकता एका वाहक आणि अवाहक दरम्यान असते?",
+          "choices": [
+            "चांदी",
+            "काच",
+            "तांबे",
+            "सिलिकॉन"
+          ],
+          "solution": "सिलिकॉन हा अर्धवाहक आहे, ज्याची विद्युत वाहकता एका वाहक आणि अवाहक दरम्यान असते. चांदी आणि तांबे यासारखे वाहक विद्युत प्रवाह खूप सहज पार करतात, तर काच यासारखे अवाहक विद्युत प्रवाहाला खूप जास्त प्रतिबंध करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Selects a conductor",
+        "Selects an insulator",
+        "Confuses semiconductors with conductors",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Silicon (option 3), as it is a semiconductor with conductivity between conductors and insulators. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 335,
+          "pageStart": 252,
+          "pageEnd": 252,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 336,
+          "pageStart": 252,
+          "pageEnd": 253,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 337,
+          "pageStart": 253,
+          "pageEnd": 253,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used for the continuum of energy levels formed due to the interaction of electrons in a solid?",
+      "choices": [
+        "Energy band",
+        "Energy level",
+        "Energy gap",
+        "Valence band"
+      ],
+      "answerIndex": 0,
+      "solution": "The term for the continuum of energy levels formed due to electron interactions in a solid is an energy band. Energy level refers to a single state, energy gap is the space between bands, and valence band is a specific band that contains electrons involved in bonding.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ठोस में इलेक्ट्रॉनों के अंतरक्रिया के कारण बने ऊर्जा स्तरों के सतत के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "ऊर्जा बैंड",
+            "ऊर्जा स्तर",
+            "ऊर्जा अंतराल",
+            "संयोजकता बैंड"
+          ],
+          "solution": "एक ठोस में इलेक्ट्रॉनों के अंतरक्रिया के कारण बने ऊर्जा स्तरों के सतत के लिए ऊर्जा बैंड शब्द प्रयोग किया जाता है। ऊर्जा स्तर एक अकेले अवस्था के लिए होता है, ऊर्जा अंतराल बैंड के बीच की जगह होती है और संयोजकता बैंड एक विशिष्ट बैंड होता है जो संयोजन में भाग लेने वाले इलेक्ट्रॉनों को समाहित करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology and meaning of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ठोस मध्ये इलेक्ट्रॉनच्या अंतर्क्रियेमुळे तयार होणाऱ्या ऊर्जा स्तरांच्या सतततेला कोणते नाव दिले जाते?",
+          "choices": [
+            "ऊर्जा पट्टा",
+            "ऊर्जा स्तर",
+            "ऊर्जा अंतर",
+            "संयोजकता पट्टा"
+          ],
+          "solution": "ठोस मध्ये इलेक्ट्रॉनच्या अंतर्क्रियेमुळे तयार होणाऱ्या ऊर्जा स्तरांच्या सतततेला ऊर्जा पट्टा म्हणतात. ऊर्जा स्तर म्हणजे एक अवस्था असते, ऊर्जा अंतर हा पट्ट्यांमधील अंतर असतो आणि संयोजकता पट्टा हा एक विशिष्ट पट्टा असतो जो बंधनात असलेल्या इलेक्ट्रॉन्स घेतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a single energy level with a group of levels",
+        "Refers to a single level instead of a group",
+        "Refers to the gap between bands instead of the group of levels itself"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 'Energy band,' and the explanations for the distractors align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 338,
+          "pageStart": 253,
+          "pageEnd": 254,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 339,
+          "pageStart": 254,
+          "pageEnd": 254,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 340,
+          "pageStart": 255,
+          "pageEnd": 255,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In which type of solid do the valence band and conduction band overlap?",
+      "choices": [
+        "Semiconductor",
+        "Insulator",
+        "Metal",
+        "Gas"
+      ],
+      "answerIndex": 2,
+      "solution": "In metals, the valence band and conduction band overlap, allowing electrons to move freely and conduct electricity. Semiconductors have a small band gap between the valence and conduction bands, preventing free electron movement. Insulators have a large band gap, making it very difficult for electrons to move. Gases do not form energy bands in the same way as solids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के ठोस में बैंड और चालन बैंड ओवरलैप होते हैं?",
+          "choices": [
+            "अर्धचालक",
+            "विद्युत रोधी",
+            "धातु",
+            "गैस"
+          ],
+          "solution": "धातुओं में बैंड और चालन बैंड ओवरलैप होते हैं, जिससे इलेक्ट्रॉन स्वतंत्र रूप से गति कर सकते हैं और विद्युत का संचालन कर सकते हैं। अर्धचालकों में बैंड और चालन बैंड के बीच एक छोटा बैंड अंतर होता है, जो इलेक्ट्रॉन की स्वतंत्र गति को रोकता है। विद्युत रोधी में बड़ा बैंड अंतर होता है, जिससे इलेक्ट्रॉन की गति बहुत कठिन हो जाती है। गैस ठोसों की तरह ऊर्जा बैंड नहीं बनाती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi technical terms for solid-state physics.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या घनद्रव्यामध्ये वैलेन्स बँड आणि कंडक्शन बँड ओव्हरलॅप होतात?",
+          "choices": [
+            "अर्धसंवाहक",
+            "अवाहक",
+            "धातू",
+            "गॅस"
+          ],
+          "solution": "धातूंमध्ये, वैलेन्स बँड आणि कंडक्शन बँड ओव्हरलॅप होतात, जेणेकरून इलेक्ट्रॉन स्वतंत्रपणे चालू शकतात आणि विद्युत प्रवाह घडू शकतो. अर्धसंवाहकांमध्ये वैलेन्स बँड आणि कंडक्शन बँडमध्ये लहान बँड अंतर असते, जेणेकरून इलेक्ट्रॉनचा स्वतंत्र चाल अडकतो. अवाहकांमध्ये मोठे बँड अंतर असते, जेणेकरून इलेक्ट्रॉनचा चाल खूप कठीण होतो. गॅस घनद्रव्यांप्रमाणे ऊर्जा बँड तयार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terminology commonly used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a semiconductor",
+        "Describes an insulator",
+        null,
+        "Incorrectly assumes gases have energy bands"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Metals have overlapping valence and conduction bands, which allows for good electrical conductivity. The other options are correctly dismissed based on their band structures.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 338,
+          "pageStart": 253,
+          "pageEnd": 254,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 339,
+          "pageStart": 254,
+          "pageEnd": 254,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 340,
+          "pageStart": 255,
+          "pageEnd": 255,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main purpose of doping in a semiconductor?",
+      "choices": [
+        "To decrease conductivity",
+        "To increase conductivity",
+        "To make it a semi-conductor",
+        "To make it an insulator"
+      ],
+      "answerIndex": 1,
+      "solution": "The main purpose of doping in a semiconductor is to increase its conductivity. Doping introduces impurities that add free charge carriers, enhancing the material's ability to conduct electricity. The other options are incorrect because doping does not decrease conductivity, nor does it change the material into a conductor or insulator.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अर्धचालक में डॉपिंग का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "चालकता कम करना",
+            "चालकता बढ़ाना",
+            "इसे अर्धचालक बनाना",
+            "इसे विद्युत रोधी बनाना"
+          ],
+          "solution": "अर्धचालक में डॉपिंग का मुख्य उद्देश्य इसकी चालकता बढ़ाना होता है। डॉपिंग अशुद्धियाँ डालता है जो मुक्त आवेश वाहक जोड़ता है, जिससे सामग्री की विद्युत चालन क्षमता में वृद्धि होती है। अन्य विकल्प गलत हैं क्योंकि डॉपिंग चालकता कम नहीं करता है, न ही इस सामग्री को चालक या विद्युत रोधी में बदल देता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate technical terms used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अर्धवाहकात डॉपिंगचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "वाहकता कमी करणे",
+            "वाहकता वाढवणे",
+            "त्याला अर्धवाहक बनवणे",
+            "त्याला विद्युत अवाहक बनवणे"
+          ],
+          "solution": "अर्धवाहकात डॉपिंगचा मुख्य उद्देश त्याची वाहकता वाढवणे आहे. डॉपिंग अशुद्धी जोडते जी मुक्त आवेश वाहक जोडतात, ज्यामुळे विद्युत वाहू शक्ती वाढते. इतर विकल्प चुकीचे आहेत कारण डॉपिंग वाहकता कमी करत नाही, आणि त्यामुळे वाहक किंवा अवाहक बनवत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for semiconductor concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of doping with a decrease in conductivity",
+        null,
+        "Confuses the purpose of doping with the original state of the material",
+        "Misunderstands the role of doping in semiconductors"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the correct answer. Doping increases conductivity, and the reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 341,
+          "pageStart": 255,
+          "pageEnd": 256,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 342,
+          "pageStart": 256,
+          "pageEnd": 257,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 343,
+          "pageStart": 257,
+          "pageEnd": 257,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a p-n junction diode is reverse biased, what happens to the resistance offered by the diode?",
+      "choices": [
+        "It increases to a very high value",
+        "It decreases to a very low value",
+        "It becomes zero",
+        "It remains constant"
+      ],
+      "answerIndex": 0,
+      "solution": "When a p-n junction diode is reverse biased, the depletion region widens, preventing the flow of current and causing the resistance to increase significantly. This makes the diode act like an open circuit, which means the resistance does not decrease, become zero, or remain constant. The correct answer is that it increases to a very high value.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक p-n जंक्शन डायोड को विपरीत बायस किया जाता है, तो डायोड द्वारा प्रतिरोध क्या होता है?",
+          "choices": [
+            "यह बहुत उच्च मान तक बढ़ जाता है",
+            "यह बहुत कम मान तक घट जाता है",
+            "यह शून्य हो जाता है",
+            "यह नियत रहता है"
+          ],
+          "solution": "जब एक p-n जंक्शन डायोड को विपरीत बायस किया जाता है, तो आवेशित क्षेत्र विस्तारित हो जाता है, जिससे धारा के प्रवाह को रोक दिया जाता है और प्रतिरोध में महत्वपूर्ण वृद्धि हो जाती है। इससे डायोड खुले परिपथ की तरह व्यवहार करता है, जिसका अर्थ है कि प्रतिरोध कम नहीं होता, शून्य नहीं होता या नियत नहीं रहता। सही उत्तर यह है कि यह बहुत उच्च मान तक बढ़ जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as per Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक पी-एन जंक्शन डायोड रिवर्स बायस केला जातो, तर डायोड द्वारे प्रतिकार कशाप्रकारे बदलतो?",
+          "choices": [
+            "तो खूप उच्च मूल्यापर्यंत वाढतो",
+            "तो खूप कमी मूल्यापर्यंत कमी होतो",
+            "तो शून्य होतो",
+            "तो स्थिर राहतो"
+          ],
+          "solution": "जेव्हा एक पी-एन जंक्शन डायोड रिवर्स बायस केला जातो तेव्हा डिप्लेशन क्षेत्र विस्तारतो, ज्यामुळे विद्युत प्रवाह रोखला जातो आणि प्रतिकार खूप वाढतो. हे डायोड ओपन सर्किट सारखे कार्य करते, ज्यामुळे प्रतिकार कमी होत नाही, शून्य होत नाही किंवा स्थिर राहत नाही. योग्य उत्तर असे आहे की तो खूप उच्च मूल्यापर्यंत वाढतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the behavior of a reverse biased diode",
+        "Confuses forward and reverse bias behavior",
+        "Confuses forward biased behavior with reverse biased behavior"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the physical behavior of a p-n junction diode under reverse bias. The correct answer is option 0, and the reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 353,
+          "pageStart": 264,
+          "pageEnd": 264,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 354,
+          "pageStart": 264,
+          "pageEnd": 265,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 355,
+          "pageStart": 265,
+          "pageEnd": 265,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to the current through a reverse biased p-n junction when the voltage reaches the breakdown voltage?",
+      "choices": [
+        "It decreases abruptly",
+        "It increases abruptly",
+        "It remains constant",
+        "It becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'it increases abruptly' because when a reverse biased p-n junction reaches the breakdown voltage, the electric field becomes strong enough to cause a large number of charge carriers to flow, resulting in a sudden increase in current. A pupil who thinks the current remains constant would choose the wrong option.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अपसारी बायस वाले p-n जंक्शन में धारा क्या होती है जब वोल्टेज ब्रेकडाउन वोल्टेज तक पहुंच जाता है?",
+          "choices": [
+            "यह तीव्र रूप से कम हो जाती है",
+            "यह तीव्र रूप से बढ़ जाती है",
+            "यह स्थिर रहती है",
+            "यह शून्य हो जाती है"
+          ],
+          "solution": "सही उत्तर 'यह तीव्र रूप से बढ़ जाती है' है क्योंकि जब एक अपसारी बायस वाले p-n जंक्शन के ब्रेकडाउन वोल्टेज तक पहुंच जाता है, तो विद्युत क्षेत्र पर्याप्त रूप से मजबूत हो जाता है जिसके कारण बड़ी संख्या में आवेश वाहक प्रवाहित होते हैं, जिसके परिणामस्वरूप धारा में अचानक वृद्धि होती है। एक छात्र जो धारा स्थिर रहती है विचार करता है, वह गलत विकल्प चुनता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रतिकूल विद्युत बल असलेल्या पी-एन जंक्शनमध्ये विद्युत प्रवाह काय होतो जेव्हा विद्युत विभव ब्रेकडाउन व्होल्टेज गाठतो?",
+          "choices": [
+            "तो अचानक कमी होतो",
+            "तो अचानक वाढतो",
+            "तो अचानक राहतो",
+            "तो शून्य होतो"
+          ],
+          "solution": "सही उत्तर 'तो अचानक वाढतो' आहे कारण जेव्हा प्रतिकूल विद्युत बल असलेल्या पी-एन जंक्शन ब्रेकडाउन व्होल्टेज गाठतो तेव्हा विद्युत क्षेत्र खूप मजबूत होते ज्यामुळे खूप मोठ्या संख्येने आवेश वाहक वाहत असतात, ज्यामुळे प्रवाहात अचानक वाढ होते. एखाद्या विद्यार्थ्याने जर प्रवाह अचानक राहतो असे वाटले तर तो चुकीचा उत्तर निवडेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the technical terms used in Marathi textbooks, and preserves the meaning, structure, and logic of the original question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the current is not affected by voltage",
+        null,
+        "Confuses the behavior of forward and reverse bias",
+        "Does not understand the concept of breakdown voltage"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the current increases abruptly at breakdown voltage, and the reasoning aligns with the physical behavior of p-n junctions. The distractor explanations are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 356,
+          "pageStart": 266,
+          "pageEnd": 266,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 357,
+          "pageStart": 266,
+          "pageEnd": 266,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following statements is correct about the band structure of a semiconductor?",
+      "choices": [
+        "The conduction band and valence band overlap",
+        "There is a small energy gap between the conduction band and valence band",
+        "The valence band is completely filled with electrons",
+        "The conduction band is completely empty"
+      ],
+      "answerIndex": 1,
+      "solution": "A semiconductor has a small energy gap between the conduction band and valence band, which allows electrons to jump to the conduction band under certain conditions, enabling conductivity. The overlap of bands describes a metal, while completely filled valence or empty conduction bands describe insulators, not semiconductors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन अर्धचालक के बैंड संरचना के बारे में सही है?",
+          "choices": [
+            "कंडक्शन बैंड और वैलेंस बैंड ओवरलैप करते हैं",
+            "कंडक्शन बैंड और वैलेंस बैंड के बीच एक छोटा ऊर्जा अंतराल होता है",
+            "वैलेंस बैंड पूरी तरह से इलेक्ट्रॉन से भरा होता है",
+            "कंडक्शन बैंड पूरी तरह से खाली होता है"
+          ],
+          "solution": "एक अर्धचालक में कंडक्शन बैंड और वैलेंस बैंड के बीच एक छोटा ऊर्जा अंतराल होता है, जो निश्चित परिस्थितियों में इलेक्ट्रॉनों के कंडक्शन बैंड में जाने की अनुमति देता है, जिससे चालकता होती है। बैंड के ओवरलैप का अर्थ धातु होता है, जबकि पूरी तरह से भरे वैलेंस बैंड या खाली कंडक्शन बैंड अचालकों को दर्शाते हैं, अर्धचालक नहीं।",
+          "imageAlt": "अर्धचालक में वैलेंस बैंड और कंडक्शन बैंड के बीच बैंड अंतराल का आरेख",
+          "critique": "Translation is accurate and maintains the technical meaning and structure of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान अर्धचालकाच्या बँड संरचनेबद्दल बरोबर आहे?",
+          "choices": [
+            "कंडक्शन बँड आणि वॅलेन्स बँड एकमेकांशी ओव्हरलॅप करतात",
+            "कंडक्शन बँड आणि वॅलेन्स बँडमध्ये लहान ऊर्जा अंतर असते",
+            "वॅलेन्स बँड पूर्णतः इलेक्ट्रॉननी भरलेला असतो",
+            "कंडक्शन बँड पूर्णतः खाली असतो"
+          ],
+          "solution": "अर्धचालकाला कंडक्शन बँड आणि वॅलेन्स बँडमध्ये लहान ऊर्जा अंतर असते, जे विशिष्ट परिस्थितीत इलेक्ट्रॉन वॅलेन्स बँडमधून कंडक्शन बँडमध्ये जाण्यास परवानगी देते, जेणेकरून विद्युत प्रवाह वाढतो. बँडचा ओव्हरलॅप मेटलचे वर्णन करतो, तर पूर्णतः भरलेला वॅलेन्स किंवा खाली असलेला कंडक्शन बँड इन्सुलेटरचे वर्णन करतात, अर्धचालकांचे नव्हे.",
+          "imageAlt": "अर्धचालकात वॅलेन्स आणि कंडक्शन बँडमधील बँड अंतर दाखविणारा आकृती",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram showing the band gap between the valence and conduction bands in a semiconductor",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 2,
+              "y": 2,
+              "label": "V"
+            },
+            {
+              "id": "B",
+              "x": 6,
+              "y": 2,
+              "label": "C"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "kind": "segment",
+              "length": {
+                "value": 4,
+                "unit": "units"
+              },
+              "label": "G"
+            }
+          ],
+          "texts": [
+            {
+              "x": 4,
+              "y": 1,
+              "label": "bandGap"
+            }
+          ]
+        },
+        "labels": {
+          "V": {
+            "en": "Valence band"
+          },
+          "C": {
+            "en": "Conduction band"
+          },
+          "G": {
+            "en": "Band gap"
+          },
+          "bandGap": {
+            "en": "Band gap",
+            "hi": "बैंड अंतराल",
+            "mr": "बँड अंतर"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Describes the band structure of a metal",
+        null,
+        "Assumes no energy gap exists",
+        "Incorrectly describes the state of the bands"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as semiconductors have a small energy gap between the valence and conduction bands. The other options describe metals (option 0) or incorrect assumptions about band filling (options 2 and 3).",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 335,
+          "pageStart": 252,
+          "pageEnd": 252,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 336,
+          "pageStart": 252,
+          "pageEnd": 253,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 337,
+          "pageStart": 253,
+          "pageEnd": 253,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A polymer semiconductor is used in a wearable medical device. Which of the following is an advantage of using such a material?",
+      "choices": [
+        "High thermal conductivity",
+        "Low power consumption",
+        "High melting point",
+        "High brittleness"
+      ],
+      "answerIndex": 1,
+      "solution": "Polymer semiconductors are advantageous in wearable devices because they can operate with minimal energy, leading to low power consumption. High thermal conductivity is not a characteristic that benefits wearable applications, as it does not contribute to energy efficiency. High melting point and high brittleness would hinder their use in flexible, long-term wearable devices.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पॉलिमर अर्धचालक का उपयोग एक वेअरेबल मेडिकल डिवाइस में किया जाता है। निम्नलिखित में से कौन-सा ऐसे सामग्री का लाभ है?",
+          "choices": [
+            "उच्च तापीय चालकता",
+            "कम शक्ति खपत",
+            "उच्च गलनांक",
+            "उच्च भंगुरता"
+          ],
+          "solution": "पॉलिमर अर्धचालक वेअरेबल डिवाइस में लाभदायक होते हैं क्योंकि वे कम ऊर्जा के साथ काम कर सकते हैं, जिसके परिणामस्वरूप कम शक्ति खपत होती है। उच्च तापीय चालकता वेअरेबल अनुप्रयोगों के लिए लाभदायक गुण नहीं है, क्योंकि यह ऊर्जा दक्षता में योगदान नहीं करता। उच्च गलनांक और उच्च भंगुरता लचीले, लंबे समय तक वेअरेबल डिवाइसों में उनके उपयोग को बाधित करेगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक पॉलिमर अर्धवाहक वैद्यकीय उपकरणात वापरला जातो. खालीलपैकी कोणते अशा सामग्रीचे फायदा आहे?",
+          "choices": [
+            "उच्च तापीय वाहकता",
+            "कमी ऊर्जा उपभोग",
+            "उच्च द्रवणबिंदू",
+            "उच्च भंगुरता"
+          ],
+          "solution": "पॉलिमर अर्धवाहकांचा वापर वैद्यकीय उपकरणांमध्ये फायदेशीर असतो कारण ते कमी ऊर्जेसह कार्य करू शकतात, ज्यामुळे ऊर्जा उपभोग कमी होतो. उच्च तापीय वाहकता हा गुण वैद्यकीय अनुप्रयोगांसाठी फायदेशीर नसतो, कारण तो ऊर्जा दक्षतेमध्ये योगदान नकारतो. उच्च द्रवणबिंदू आणि उच्च भंगुरता हे लचकेदार, लांबकाळ वापरण्यायोग्य उपकरणांमध्ये वापराला अडथळा निर्माण करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses properties of semiconductors with those of conductors like metals",
+        null,
+        "Confusing material properties of semiconductors with those of metals or ceramics",
+        "Associates material properties with other characteristics"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies low power consumption as an advantage of polymer semiconductors for wearable devices. The reasoning for the wrong options aligns with common misconceptions about material properties.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 350,
+          "pageStart": 262,
+          "pageEnd": 262,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 351,
+          "pageStart": 262,
+          "pageEnd": 263,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 352,
+          "pageStart": 263,
+          "pageEnd": 264,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do polymer semiconductors have a different conduction mechanism compared to traditional silicon-based semiconductors?",
+      "choices": [
+        "They have a larger band gap",
+        "They are made of organic materials",
+        "They are not affected by temperature",
+        "They have a fixed number of charge carriers"
+      ],
+      "answerIndex": 1,
+      "solution": "Polymer semiconductors are made of organic materials, which have a different electronic structure compared to silicon-based semiconductors, leading to a distinct conduction mechanism. Other options are incorrect because polymer semiconductors can have smaller band gaps, their conductivity is affected by temperature, and the number of charge carriers can vary depending on conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पॉलीमर अर्धचालक किसी भी अन्य आधुनिक सिलिकॉन-आधारित अर्धचालकों के विपरीत किस प्रकार के चालन यांत्रिकी का उपयोग करते हैं?",
+          "choices": [
+            "उनके पास एक बड़ा बैंड अंतराल होता है",
+            "उन्हें जैविक सामग्री से बनाया जाता है",
+            "उन्हें तापमान द्वारा प्रभावित नहीं किया जाता है",
+            "उनके पास निश्चित संख्या में आवेश वाहक होते हैं"
+          ],
+          "solution": "पॉलीमर अर्धचालक जैविक सामग्री से बने होते हैं, जिनकी इलेक्ट्रॉनिक संरचना सिलिकॉन-आधारित अर्धचालकों की तुलना में अलग होती है, जिसके कारण उनके चालन यांत्रिकी भी अलग होती है। अन्य विकल्प गलत हैं क्योंकि पॉलीमर अर्धचालकों के पास छोटा बैंड अंतराल हो सकता है, उनकी चालकता तापमान द्वारा प्रभावित होती है, और आवेश वाहक की संख्या स्थिति के आधार पर बदल सकती है।",
+          "imageAlt": "पौधा और जानवर कोशिकाओं का चित्र",
+          "critique": "The translation accurately reflects the original meaning, with appropriate technical terms used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पॉलिमर सेमीकंडक्टर्स चे विद्युत वाहकता यंत्रणा पारंपारिक सिलिकॉन-आधारित सेमीकंडक्टर्स पेक्षा वेगळी का असते?",
+          "choices": [
+            "त्यांचा बँड अंतर जास्त असतो",
+            "ते ऑर्गॅनिक सामग्री बनलेले असतात",
+            "त्यांना तापमानाचा प्रभाव होत नाही",
+            "त्यांच्याकडे निश्चित संख्येचे आवेश वाहक असतात"
+          ],
+          "solution": "पॉलिमर सेमीकंडक्टर्स ऑर्गॅनिक सामग्री बनलेले असतात, ज्यांची इलेक्ट्रॉनिक संरचना सिलिकॉन-आधारित सेमीकंडक्टर्स पेक्षा वेगळी असते, ज्यामुळे वेगळी विद्युत वाहकता यंत्रणा असते. इतर विकल्प चुकीचे आहेत कारण पॉलिमर सेमीकंडक्टर्स लहान बँड अंतर असू शकतात, त्यांची वाहकता तापमानाच्या प्रभावाखाली येते आणि आवेश वाहकांची संख्या परिस्थितीवर अवलंबून असू शकते.",
+          "imageAlt": "वनस्पती आणि प्राणी कोशिकांचा आरेख",
+          "critique": "The translation is accurate and maintains the technical integrity of the original question. The Marathi terms used are standard in the context of semiconductor physics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram showing plant and animal cells",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "plantCell",
+              "x": 30,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "cellWall",
+                "membrane",
+                "nucleus",
+                "vacuole",
+                "chloroplast",
+                "cytoplasm"
+              ]
+            },
+            {
+              "part": "animalCell",
+              "x": 70,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "membrane",
+                "nucleus",
+                "cytoplasm",
+                "mitochondrion"
+              ]
+            }
+          ],
+          "texts": [
+            {
+              "x": 50,
+              "y": 10,
+              "label": "C"
+            }
+          ]
+        },
+        "labels": {
+          "cellWall": {
+            "en": "Cell Wall",
+            "hi": "कोशिका भित्ति",
+            "mr": "कोशिका भिंत"
+          },
+          "membrane": {
+            "en": "Membrane",
+            "hi": "मेम्ब्रेन",
+            "mr": "कोशिका झिल्ली"
+          },
+          "nucleus": {
+            "en": "Nucleus",
+            "hi": "नाभिक",
+            "mr": "न्यूक्लियस"
+          },
+          "vacuole": {
+            "en": "Vacuole",
+            "hi": "रसधानी",
+            "mr": "वॅक्यूओल"
+          },
+          "chloroplast": {
+            "en": "Chloroplast",
+            "hi": "क्लोरोप्लास्ट",
+            "mr": "क्लोरोप्लास्ट"
+          },
+          "cytoplasm": {
+            "en": "Cytoplasm",
+            "hi": "साइटोप्लाज्म",
+            "mr": "कोशिकाद्रव्य"
+          },
+          "mitochondrion": {
+            "en": "Mitochondrion",
+            "hi": "माइटोकॉन्ड्रियन",
+            "mr": "माइटोकॉन्ड्रियन"
+          },
+          "C": {
+            "en": "Cell Types"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Focuses on band gap rather than material composition",
+        null,
+        "Ignores the impact of temperature on polymer semiconductors",
+        "Misunderstands the variability of charge carriers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is flawed due to the irrelevant diagram showing plant and animal cells, which has no connection to the content about semiconductors. The correct answer is 1, and the author's reasoning for the other options is valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 335,
+          "pageStart": 252,
+          "pageEnd": 252,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 336,
+          "pageStart": 252,
+          "pageEnd": 253,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 337,
+          "pageStart": 253,
+          "pageEnd": 253,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a pure semiconductor, the number of electrons equals the number of holes. Why is this the case?",
+      "choices": [
+        "Because the material is doped",
+        "Because electrons and holes are generated in pairs",
+        "Because the semiconductor is in reverse bias",
+        "Because the temperature is high"
+      ],
+      "answerIndex": 1,
+      "solution": "In intrinsic (pure) semiconductors, electrons and holes are generated in pairs due to thermal excitation, which ensures their numbers are equal. Doping introduces impurities and changes the carrier concentration, so it is not the reason. Reverse bias and high temperature do not cause this equality in pure semiconductors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शुद्ध अर्धचालक में, इलेक्ट्रॉनों की संख्या छिद्रों की संख्या के बराबर होती है। ऐसा क्यों होता है?",
+          "choices": [
+            "क्योंकि सामग्री डोप की गई है",
+            "क्योंकि इलेक्ट्रॉन और छिद्र जोड़े में उत्पन्न होते हैं",
+            "क्योंकि अर्धचालक विपरीत बायस में है",
+            "क्योंकि तापमान उच्च है"
+          ],
+          "solution": "अक्षुण्ण (शुद्ध) अर्धचालकों में ऊष्मीय उत्थान के कारण इलेक्ट्रॉन और छिद्र जोड़े में उत्पन्न होते हैं, जो उनकी संख्या के बराबर होने की गारंटी देते हैं। डोपिंग अशुद्धियां प्रवेश कराती है और वाहक घनत्व को बदल देती है, इसलिए यह कारण नहीं है। विपरीत बायस और उच्च तापमान शुद्ध अर्धचालकों में इस समानता के कारण नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शुद्ध अर्धवाहकात इलेक्ट्रॉनांची संख्या छिद्रांच्या संख्येसारखी असते. हे का असते?",
+          "choices": [
+            "कारण सामग्री डॉप केली गेली आहे",
+            "कारण इलेक्ट्रॉन आणि छिद्र जोड्यांमध्ये तयार होतात",
+            "कारण अर्धवाहक उलट बायसमध्ये आहे",
+            "कारण तापमान उच्च आहे"
+          ],
+          "solution": "अंतर्गत (शुद्ध) अर्धवाहकांमध्ये उष्मीय उत्तेजनामुळे इलेक्ट्रॉन आणि छिद्र जोड्यांमध्ये तयार होतात, जे त्यांच्या संख्या समान असण्याची खात्री देते. डॉपिंग अशुद्धी जोडते आणि वाहक संख्या बदलते, म्हणून ते कारण नाही. उलट बायस आणि उच्च तापमान शुद्ध अर्धवाहकांमध्ये ही समानता उत्पन्न करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for semiconductor concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the effect of doping on carrier concentration",
+        null,
+        "Confuses the conditions for carrier generation",
+        "Believes temperature alone causes carrier equality"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that in intrinsic semiconductors, electrons and holes are generated in pairs due to thermal excitation, leading to equal numbers. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 350,
+          "pageStart": 262,
+          "pageEnd": 262,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 351,
+          "pageStart": 262,
+          "pageEnd": 263,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 352,
+          "pageStart": 263,
+          "pageEnd": 264,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A thermistor is used in a temperature control circuit. What happens to its resistance when the temperature increases?",
+      "choices": [
+        "It increases for NTC thermistors",
+        "It decreases for PTC thermistors",
+        "It increases for both NTC and PTC thermistors",
+        "It decreases for NTC thermistors"
+      ],
+      "answerIndex": 3,
+      "solution": "The resistance of an NTC thermistor decreases as temperature increases because its material properties cause it to conduct more easily when heated. PTC thermistors, on the other hand, have increasing resistance with temperature, so the statement about PTC thermistors is incorrect. The other options incorrectly suggest resistance increases for NTC or both types, which contradicts the behavior of NTC thermistors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक थर्मिस्टर का उपयोग तापमान नियंत्रण परिपथ में किया जाता है। जब तापमान बढ़ता है तो इसका प्रतिरोध क्या होता है?",
+          "choices": [
+            "NTC थर्मिस्टर के लिए यह बढ़ता है",
+            "PTC थर्मिस्टर के लिए यह घटता है",
+            "NTC और PTC थर्मिस्टर दोनों के लिए यह बढ़ता है",
+            "NTC थर्मिस्टर के लिए यह घटता है"
+          ],
+          "solution": "NTC थर्मिस्टर के प्रतिरोध में तापमान बढ़ने पर कमी आती है क्योंकि इसके सामग्री गुण गर्म होने पर अधिक आसानी से विद्युत के चालन की अनुमति देते हैं। दूसरी ओर PTC थर्मिस्टर के प्रतिरोध में तापमान बढ़ने पर वृद्धि होती है, इसलिए PTC थर्मिस्टर के बारे में कथन गलत है। अन्य विकल्प गलत रूप से सुझाते हैं कि NTC के लिए प्रतिरोध बढ़ता है या दोनों प्रकार के लिए बढ़ता है, जो NTC थर्मिस्टर के व्यवहार के विरोधी है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक थर्मिस्टर तापमान नियंत्रण परिपथात वापरले जाते. जेव्हा तापमान वाढतो तेव्हा त्याचा प्रतिरोध काय होतो?",
+          "choices": [
+            "NTC थर्मिस्टरसाठी तो वाढतो",
+            "PTC थर्मिस्टरसाठी तो कमी होतो",
+            "NTC आणि PTC थर्मिस्टरसाठी दोन्ही वाढतो",
+            "NTC थर्मिस्टरसाठी तो कमी होतो"
+          ],
+          "solution": "NTC थर्मिस्टरचा प्रतिरोध तापमान वाढत जाताना कमी होतो कारण त्याच्या वस्तुमानाच्या गुणधर्मांमुळे तापल्यावर ते अधिक सोपे वाहत जाते. PTC थर्मिस्टर दुसरीकडे, तापमानासह प्रतिरोध वाढतो, म्हणून PTC थर्मिस्टरबद्दलचा विधान अयोग्य आहे. इतर विकल्प NTC किंवा दोन्ही प्रकारांसाठी प्रतिरोध वाढत असल्याचा चुकीचा अंदाज देतात, जे NTC थर्मिस्टरच्या वर्तनाशी विरोधात आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the technical terms in Marathi, and preserves the meaning and structure of the original question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the behavior of NTC thermistors",
+        "Confuses the behavior of PTC thermistors",
+        "Misunderstands the behavior of both types of thermistors",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 3, as NTC thermistors decrease in resistance with increasing temperature. The author's solution and reasoning are accurate, and the distractors reflect common misconceptions about thermistor behavior.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 353,
+          "pageStart": 264,
+          "pageEnd": 264,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 354,
+          "pageStart": 264,
+          "pageEnd": 265,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 355,
+          "pageStart": 265,
+          "pageEnd": 265,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the conductivity of an n-type semiconductor greater than that of a p-type semiconductor even with the same level of doping?",
+      "choices": [
+        "Because electrons move faster than holes",
+        "Because the number of charge carriers is higher in n-type",
+        "Because the energy gap is smaller in n-type",
+        "Because the band structure is different"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'because electrons move faster than holes' because in an n-type semiconductor, the majority charge carriers are electrons, which have higher mobility than holes in a p-type semiconductor. A pupil who thinks the number of charge carriers is the reason would choose the wrong option.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "n-प्रकार के अर्धचालक की चालकता p-प्रकार के अर्धचालक की तुलना में अधिक क्यों होती है जबकि डॉपिंग का स्तर समान होता है?",
+          "choices": [
+            "क्योंकि इलेक्ट्रॉन छिद्रों की तुलना में तेज गति से चलते हैं",
+            "क्योंकि n-प्रकार में आवेश वाहकों की संख्या अधिक होती है",
+            "क्योंकि n-प्रकार में ऊर्जा अंतराल छोटा होता है",
+            "क्योंकि बैंड संरचना अलग होती है"
+          ],
+          "solution": "सही उत्तर 'क्योंकि इलेक्ट्रॉन छिद्रों की तुलना में तेज गति से चलते हैं' है क्योंकि n-प्रकार के अर्धचालक में अधिकांश आवेश वाहक इलेक्ट्रॉन होते हैं, जो p-प्रकार के अर्धचालक में छिद्रों की तुलना में अधिक गतिशीलता रखते हैं। एक छात्र जो आवेश वाहकों की संख्या के कारण के रूप में सोचता है, गलत विकल्प चुन लेगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "n-प्रकारच्या अर्धवाहकाची वाहकता p-प्रकारच्या अर्धवाहकापेक्षा जास्त का असते, जर दोन्ही अर्धवाहकांचे डॉपिंग एकसारखे असेल?",
+          "choices": [
+            "कारण इलेक्ट्रॉन्स होल्सपेक्षा जास्त वेगाने चालतात",
+            "कारण n-प्रकारमध्ये आवेश वाहकांची संख्या जास्त असते",
+            "कारण n-प्रकारमध्ये ऊर्जा अंतर लहान असते",
+            "कारण बँड संरचना वेगळी असते"
+          ],
+          "solution": "सही उत्तर 'इलेक्ट्रॉन्स होल्सपेक्षा जास्त वेगाने चालतात' कारण n-प्रकारच्या अर्धवाहकामध्ये आवेश वाहक म्हणून इलेक्ट्रॉन्स असतात, जे p-प्रकारच्या अर्धवाहकामधील होल्सपेक्षा जास्त गतिशीलता असते. आवेश वाहकांची संख्या हा कारण असल्याचा विचार करणारा विद्यार्थी चूकीचा उत्तर निवडेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the number of charge carriers is the main factor",
+        "Confuses the role of doping with mobility",
+        "Does not understand the concept of carrier mobility"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as electrons have higher mobility than holes, which is the primary reason for greater conductivity in n-type semiconductors. The author's solution is sound, and the reasons for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 356,
+          "pageStart": 266,
+          "pageEnd": 266,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 357,
+          "pageStart": 266,
+          "pageEnd": 266,
+          "headingPath": [
+            "14. Semiconductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:46:18.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

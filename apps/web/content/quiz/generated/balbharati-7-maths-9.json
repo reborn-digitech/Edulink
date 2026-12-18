@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T22:20:22.683Z",
+  "generatedAt": "2026-11-07T10:01:58.921Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -966,6 +966,478 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T11:58:24.066Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the number of diameters in a circle increases, what happens to the number of divisions they create?",
+      "choices": [
+        "It decreases",
+        "It remains the same",
+        "It increases",
+        "It becomes zero"
+      ],
+      "answerIndex": 2,
+      "solution": "When the number of diameters in a circle increases, the number of divisions they create also increases because each diameter splits the circle into more sections. More diameters mean more lines crossing the circle, leading to more divisions. The other options do not align with how diameters divide a circle into segments.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वृत्त में व्यासों की संख्या बढ़ती है, तो उनके द्वारा बने विभाजनों की संख्या क्या होती है?",
+          "choices": [
+            "यह कम हो जाता है",
+            "यह एक समान रहता है",
+            "यह बढ़ जाता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "जब एक वृत्त में व्यासों की संख्या बढ़ती है, तो उनके द्वारा बने विभाजनों की संख्या भी बढ़ जाती है क्योंकि प्रत्येक व्यास वृत्त को अधिक खंडों में विभाजित करता है। अधिक व्यास अधिक रेखाओं के वृत्त को पार करने के कारण अधिक विभाजन बनाते हैं। अन्य विकल्प व्यासों द्वारा वृत्त के खंडों में विभाजन के तरीके के साथ संगत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळातील व्यासांची संख्या वाढल्यास ते तयार करत असलेल्या विभागांची संख्या काय होते?",
+          "choices": [
+            "ती कमी होते",
+            "ती एकसारखी राहते",
+            "ती वाढते",
+            "ती शून्य होते"
+          ],
+          "solution": "जेव्हा वर्तुळातील व्यासांची संख्या वाढते तेव्हा ते तयार करत असलेल्या विभागांची संख्या देखील वाढते कारण प्रत्येक व्यास वर्तुळाला अधिक भागांमध्ये विभागतो. अधिक व्यास वर्तुळाला अधिक रेषांनी छेदतात, जे अधिक विभाग तयार करतात. इतर विकल्प व्यासांमुळे वर्तुळाचे विभाग होण्याच्या प्रक्रियेशी संगत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'व्यास' (diameter) and 'विभाग' (divisions).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the relationship between the variables",
+        "incorrectly assumes the relationship is constant",
+        null,
+        "incorrectly assumes the relationship is inverse"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (It increases), as the number of divisions created by diameters in a circle increases with the number of diameters. The reasoning in the author's solution is sound and matches the key.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 45,
+          "pageStart": 73,
+          "pageEnd": 74,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 46,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 47,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:01:58.921Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In a business, if the profit is shared in the same proportion as the investment, what is the relationship between the investment and the profit?",
+      "choices": [
+        "Directly proportional",
+        "Inversely proportional",
+        "Not related",
+        "Partially related"
+      ],
+      "answerIndex": 0,
+      "solution": "If profit is shared in the same proportion as investment, then as investment increases, profit also increases by the same ratio, making them directly proportional. Inversely proportional would mean that as investment increases, profit decreases, which contradicts the given relationship. Not related and partially related are incorrect because the relationship is clearly defined and consistent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यापार में, यदि लाभ निवेश के समान अनुपात में बांटा जाता है, तो निवेश और लाभ के बीच संबंध क्या है?",
+          "choices": [
+            "सीधा अनुपात में",
+            "व्युत्क्रम अनुपात में",
+            "संबंधित नहीं",
+            "आंशिक रूप से संबंधित"
+          ],
+          "solution": "यदि लाभ निवेश के समान अनुपात में बांटा जाता है, तो निवेश बढ़ने पर लाभ भी समान अनुपात में बढ़ता है, जिससे वे सीधा अनुपात में होते हैं। व्युत्क्रम अनुपात में अर्थात् निवेश बढ़ने पर लाभ घटता है, जो दिए गए संबंध के विरोधी है। संबंधित नहीं और आंशिक रूप से संबंधित गलत हैं क्योंकि संबंध स्पष्ट और संगत है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "व्यवसायात, जर नफा गुंतवणुकीच्या तुलनेत एकसारख्या प्रमाणात वाटला जातो, तर गुंतवणुकीचा नफ्याशी काय संबंध असतो?",
+          "choices": [
+            "सीधा अनुपातात",
+            "उलटा अनुपातात",
+            "संबंध नाही",
+            "आंशिकरित्या संबंधित"
+          ],
+          "solution": "जर नफा गुंतवणुकीच्या तुलनेत एकसारख्या प्रमाणात वाटला जातो, तर गुंतवणुकीत वाढ झाल्यास नफा देखील एकसारख्या गुणोत्तराने वाढतो, ज्यामुळे ते सीधा अनुपातात असतात. उलटा अनुपातात असल्यास गुंतवणुकीत वाढ झाल्यास नफा कमी होतो, जे दिलेल्या संबंधाशी विरोधात असतो. संबंध नाही आणि आंशिकरित्या संबंधित हे चूक असतात कारण संबंध स्पष्ट आणि संगत असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses inverse proportion with direct proportion",
+        "Misunderstands the relationship between investment and profit",
+        "Incorrectly assumes a partial relationship"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies the direct proportionality between investment and profit. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 48,
+          "pageStart": 76,
+          "pageEnd": 77,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 49,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two",
+            "(dividing by 5)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:01:58.921Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two partners invested 8000 and 12000 rupees respectively, what is the ratio of their profits?",
+      "choices": [
+        "2:3",
+        "3:2",
+        "1:2",
+        "2:1"
+      ],
+      "answerIndex": 0,
+      "solution": "The ratio of their investments is 8000:12000, which simplifies to 2:3. Since profit is typically shared in proportion to the amount invested, the correct ratio of their profits is 2:3. The option 3:2 is the inverse and therefore incorrect. The options 1:2 and 2:1 do not match the investment ratio and are also incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो भागीदारों ने क्रमशः 8000 और 12000 रुपये निवेश किए, तो उनके लाभ का अनुपात क्या है?",
+          "choices": [
+            "2:3",
+            "3:2",
+            "1:2",
+            "2:1"
+          ],
+          "solution": "उनके निवेश का अनुपात 8000:12000 है, जो सरलीकृत होकर 2:3 हो जाता है। लाभ आमतौर पर निवेश की राशि के अनुपात में बांटा जाता है, इसलिए उनके लाभ का सही अनुपात 2:3 है। विकल्प 3:2 व्युत्क्रम है और इसलिए गलत है। विकल्प 1:2 और 2:1 निवेश के अनुपात के अनुरूप नहीं हैं और इन्हें भी गलत माना जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन भागीदारांनी क्रमशः 8000 आणि 12000 रुपये गुंतवले, तर त्यांच्या नफ्याचे गुणोत्तर किती असेल?",
+          "choices": [
+            "2:3",
+            "3:2",
+            "1:2",
+            "2:1"
+          ],
+          "solution": "त्यांच्या गुंतवणुकीचे गुणोत्तर 8000:12000 आहे, जे सोपे केल्यास 2:3 असते. नफा सामान्यतः गुंतवलेल्या रकमेच्या प्रमाणात वाटला जातो, म्हणून त्यांच्या नफ्याचे योग्य गुणोत्तर 2:3 असेल. 3:2 हा पर्याय उलटा आहे आणि म्हणून चूकीचा आहे. 1:2 आणि 2:1 हे पर्याय गुंतवणुकीच्या गुणोत्तराशी जुळत नाहीत आणि ते देखील चूकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of the ratio",
+        "Incorrectly assumes a different ratio",
+        "Incorrectly assumes a different ratio"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The ratio of investments is 8000:12000, which simplifies to 2:3, and the profit is shared in the same ratio. The distractors reflect common misconceptions such as reversing the ratio or assuming an incorrect proportion.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 48,
+          "pageStart": 76,
+          "pageEnd": 77,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 49,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two",
+            "(dividing by 5)"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:01:58.921Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the number of students and the number of laddoos each one gets are in inverse proportion, and 45 students get 2 laddoos each, how many laddoos would 30 students get each?",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 0,
+      "solution": "The number of students and the number of laddoos each one gets are in inverse proportion. So, the total number of laddoos is 45 × 2 = 90. If 30 students are there, each would get 90 / 30 = 3 laddoos. The other options are incorrect because they do not maintain the inverse proportionality between students and laddoos.",
+      "checkExpr": "45*2/30",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि छात्रों की संख्या और प्रत्येक छात्र को मिले लड्डूओं की संख्या व्युत्क्रम अनुपात में है, और 45 छात्र प्रत्येक को 2 लड्डू मिलते हैं, तो 30 छात्र प्रत्येक को कितने लड्डू मिलेंगे?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "छात्रों की संख्या और प्रत्येक छात्र को मिले लड्डूओं की संख्या व्युत्क्रम अनुपात में है। इसलिए, कुल लड्डूओं की संख्या 45 × 2 = 90 है। यदि 30 छात्र हैं, तो प्रत्येक को 90 / 30 = 3 लड्डू मिलेंगे। अन्य विकल्प गलत हैं क्योंकि वे छात्रों और लड्डूओं के बीच व्युत्क्रम अनुपात को बरकरार नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर विद्यार्थ्यांची संख्या आणि प्रत्येक विद्यार्थी मिळणारे लड्डू व्यस्त प्रमाणात असतील, आणि 45 विद्यार्थ्यांना प्रत्येकी 2 लड्डू मिळतात, तर 30 विद्यार्थ्यांना प्रत्येकी किती लड्डू मिळतील?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "विद्यार्थ्यांची संख्या आणि प्रत्येक विद्यार्थी मिळणारे लड्डू व्यस्त प्रमाणात असतात. म्हणून, लड्डूंची एकूण संख्या 45 × 2 = 90 आहे. जर 30 विद्यार्थी असतील, तर प्रत्येकी 90 / 30 = 3 लड्डू मिळतील. इतर विकल्प चुकीचे आहेत कारण ते विद्यार्थ्यांची संख्या आणि लड्डूंच्या संख्येमधील व्यस्त प्रमाणात बदल ठेवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for 'inverse proportion' and related terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses inverse proportion with direct proportion, thinking more students means more laddoos",
+        "Believes inverse proportion means multiplying the numbers instead of dividing",
+        "Believes that increasing the number of students means increasing the number of laddoos per student"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the concept of inverse proportion by calculating the total number of laddoos (45 × 2 = 90) and then dividing by the new number of students (90 / 30 = 3). The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 45,
+          "pageStart": 73,
+          "pageEnd": 74,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 46,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 47,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:01:58.921Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A bus travels 120 km to a farm at a speed of 40 km/h. How long does it take?",
+      "choices": [
+        "2 hours",
+        "3 hours",
+        "4 hours",
+        "5 hours"
+      ],
+      "answerIndex": 1,
+      "solution": "The time taken is calculated as distance divided by speed, which is 120 / 40 = 3 hours. The other options result from incorrect arithmetic or misinterpretation of the relationship between speed and time.",
+      "checkExpr": "120/40",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बस 40 किमी/घंटा की गति से एक खेत तक 120 किमी की दूरी तय करती है। इसके लिए कितना समय लगता है?",
+          "choices": [
+            "2 घंटे",
+            "3 घंटे",
+            "4 घंटे",
+            "5 घंटे"
+          ],
+          "solution": "समय की गणना दूरी को गति से विभाजित करके की जाती है, जो 120 / 40 = 3 घंटे है। अन्य विकल्प गलत अंकगणित या गति और समय के संबंध के गलत अर्थानुमान के कारण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक बस 40 किमी/तास वेगाने शेताकडे 120 किमी जाते. तिला किती वेळ लागतो?",
+          "choices": [
+            "2 तास",
+            "3 तास",
+            "4 तास",
+            "5 तास"
+          ],
+          "solution": "वेळ हा अंतराचे वेगाने भागाकार असतो, जो 120 / 40 = 3 तास असतो. इतर विकल्प अपयशी गणितातील चूक किंवा वेग आणि वेळच्या संबंधाच्या चुकीच्या व्याख्येमुळे येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for distance, speed, and time.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "divides 120 by 60 instead of 40",
+        null,
+        "multiplies 120 by 40",
+        "adds 120 and 40"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Time = distance / speed = 120 / 40 = 3 hours. The distractors reflect common arithmetic errors.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 45,
+          "pageStart": 73,
+          "pageEnd": 74,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 46,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 47,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Direct Proportion and Inverse Proportion",
+            "Part Two"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:01:58.921Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

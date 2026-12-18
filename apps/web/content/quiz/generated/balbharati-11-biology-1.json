@@ -1,0 +1,983 @@
+{
+  "subject": "BIOLOGY",
+  "classLevel": 11,
+  "chapter": "Chapter 1 — Living World",
+  "name": "Living World",
+  "slug": "balbharati-biology-11-living-world",
+  "summary": "The chapter explains the characteristics of living organisms and their classification.",
+  "position": 1,
+  "source": "generated against Balbharati Biology, Class 11, chapter 1 (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "जीवन दुनिया",
+      "summary": "अध्याय जीवित संसार के लक्षणों और उनके वर्गीकरण की व्याख्या करता है।"
+    },
+    "mr": {
+      "name": "जीवनाची जगात",
+      "summary": "ही अध्याय जीवित संसाराचे लक्षण आणि त्यांच्या वर्गीकरणाचे विवरण देते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी जीवशास्त्र इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T20:38:40.728Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of living organisms?",
+      "choices": [
+        "They can move on their own",
+        "They can grow and develop",
+        "They can produce their own food",
+        "They can exist without energy"
+      ],
+      "answerIndex": 1,
+      "solution": "Living organisms can grow and develop, which is a fundamental characteristic of life. Not all organisms can move on their own, and while some can produce their own food, this is not true for all. All living things require energy to carry out essential life processes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जीवित जीवों का गुण है?",
+          "choices": [
+            "वे स्वयं गतिशील हो सकते हैं",
+            "वे बढ़ सकते हैं और विकसित हो सकते हैं",
+            "वे अपना भोजन बना सकते हैं",
+            "वे ऊर्जा के बिना अस्तित्व में रह सकते हैं"
+          ],
+          "solution": "जीवित जीव बढ़ सकते हैं और विकसित हो सकते हैं, जो जीवन की एक मूलभूत विशेषता है। सभी जीव स्वयं गतिशील नहीं हो सकते हैं, और कुछ जीव अपना भोजन बना सकते हैं, लेकिन यह सभी के लिए सत्य नहीं है। सभी जीवित चीजें आवश्यक जीवन प्रक्रियाओं के कार्यान्वयन के लिए ऊर्जा की आवश्यकता होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used in the question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जीवित जीवांचे लक्षण आहे?",
+          "choices": [
+            "ते स्वतः चालू शकतात",
+            "ते वाढू आणि विकसित होऊ शकतात",
+            "ते स्वतः आपले अन्न तयार करू शकतात",
+            "ते ऊर्जा शिवाय असू शकतात"
+          ],
+          "solution": "जीवित जीव वाढू आणि विकसित होऊ शकतात, जी जीवनाचे मूलभूत लक्षण आहे. सर्व जीव स्वतः चालू शकत नाहीत, आणि जरी काही जीव स्वतः आपले अन्न तयार करू शकत असले तरी ते सर्वांसाठी खरे नाही. सर्व जीवनाच्या महत्वाच्या प्रक्रिया घटनांसाठी ऊर्जा आवश्यक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses movement with being alive",
+        null,
+        "Believes all living things can photosynthesize",
+        "Belief that some organisms can survive without energy, not understanding the necessity of metabolism for life"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as growth and development are universal characteristics of living organisms. The author's reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Living World"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the primary purpose of a herbarium?",
+      "choices": [
+        "To display live plants",
+        "To store preserved plant specimens",
+        "To study animal behavior",
+        "To grow new species of plants"
+      ],
+      "answerIndex": 1,
+      "solution": "A herbarium's primary purpose is to store preserved plant specimens, which are used for scientific study. This is different from displaying live plants, studying animal behavior, or growing new species, as those activities do not align with the function of preserving plant samples for analysis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हर्बेरियम का प्राथमिक उद्देश्य क्या है?",
+          "choices": [
+            "जीवित पौधों को प्रदर्शित करना",
+            "संरक्षित पौधे के नमूने संग्रहीत करना",
+            "जानवरों के व्यवहार का अध्ययन करना",
+            "नए प्रकार के पौधों को उगाना"
+          ],
+          "solution": "हर्बेरियम का प्राथमिक उद्देश्य संरक्षित पौधे के नमूने संग्रहीत करना है, जिनका वैज्ञानिक अध्ययन किया जाता है। यह जीवित पौधों के प्रदर्शन, जानवरों के व्यवहार के अध्ययन या नए प्रकार के पौधों के उत्पादन से भिन्न है, क्योंकि ये गतिविधियां पौधों के नमूनों के संरक्षण के कार्य से संगत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original intent. The correct answer remains in the same position (option 2), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हर्बरियमचा प्राथमिक उद्देश काय आहे?",
+          "choices": [
+            "जीवंत वनस्पती दाखवणे",
+            "संचयित वनस्पती नमुने ठेवणे",
+            "प्राण्यांचे वर्तन अभ्यास करणे",
+            "नवीन प्रजातींची वाढ करणे"
+          ],
+          "solution": "हर्बरियमचा प्राथमिक उद्देश संचयित वनस्पती नमुने ठेवणे आहे, जे वैज्ञानिक अभ्यासासाठी वापरले जातात. हे जीवंत वनस्पती दाखवणे, प्राण्यांचे वर्तन अभ्यास करणे किंवा नवीन प्रजातींची वाढ करणे यांपेक्षा वेगळे आहे, कारण त्या क्रियांमध्ये विश्लेषणासाठी वनस्पती नमुन्यांचे संचय करणे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses herbarium with a botanical garden",
+        null,
+        "Incorrectly assumes it is for growing plants",
+        "Misunderstands the purpose of herbaria"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the primary purpose of a herbarium as storing preserved plant specimens. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Living World"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a taxonomical aid?",
+      "choices": [
+        "Herbarium",
+        "Metabolism",
+        "Reproduction",
+        "Ageing"
+      ],
+      "answerIndex": 0,
+      "solution": "A herbarium is a collection of preserved plant specimens used to identify and classify species, making it a taxonomical aid. Metabolism, reproduction, and ageing are biological processes, not tools or methods used in taxonomy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक वर्गीकरण सहायता का उदाहरण है?",
+          "choices": [
+            "हर्बेरियम",
+            "मेटाबॉलिज्म",
+            "प्रजनन",
+            "आयु बढ़ना"
+          ],
+          "solution": "हर्बेरियम वर्गीकरण में प्रयोग किए जाने वाले निर्धारित पौधों के नमूनों का संग्रह है, जिसके कारण यह एक वर्गीकरण सहायता है। मेटाबॉलिज्म, प्रजनन और आयु बढ़ना जैविक प्रक्रियाएं हैं, वर्गीकरण में प्रयोग किए जाने वाले उपकरण या विधियां नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वर्गीकरणाचे साधन आहे?",
+          "choices": [
+            "हर्बरियम",
+            "मेटाबॉलिझम",
+            "प्रजोत्पादन",
+            "वयाची प्रगती"
+          ],
+          "solution": "हर्बरियम हे वर्गीकरणाचे साधन आहे कारण ते विलुप्त झालेल्या वनस्पतींच्या नमुन्यांची एकत्रित केलेली वस्तु आहे जी प्रजातींची ओळख आणि वर्गीकरण करण्यासाठी वापरली जाते. मेटाबॉलिझम, प्रजोत्पादन आणि वयाची प्रगती ही जैविक प्रक्रिया आहेत, नाही की वर्गीकरणासाठी वापरले जाणारे साधन किंवा पद्धती.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "mistakes a biological process for a taxonomical aid",
+        "knows the definition of metabolism but confuses it with taxonomical aid",
+        "knows the definition of reproduction but confuses it with taxonomical aid"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Herbarium is a taxonomical aid used for preserving plant specimens, while the other options are biological processes or characteristics, not tools for taxonomy.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Living World"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why are tourists not allowed to collect shells from beaches in Andaman?",
+      "choices": [
+        "To protect the marine ecosystem",
+        "To prevent tourists from getting hurt",
+        "To prevent the beaches from becoming too clean",
+        "To encourage shell trading"
+      ],
+      "answerIndex": 0,
+      "solution": "Collecting shells can harm the marine ecosystem because shells provide habitats for various marine organisms and contribute to the beach's natural balance. The other options do not align with scientific understanding of ecological preservation. Removing shells can lead to long-term environmental damage, making the protection of the ecosystem the most accurate reason.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंडमान में समुद्र तटों से शेल क्यों एकत्र करने की अनुमति नहीं है?",
+          "choices": [
+            "समुद्री पारिस्थितिकी तंत्र की रक्षा के लिए",
+            "पर्यटकों को चोट लगने से बचाने के लिए",
+            "समुद्र तटों के अत्यधिक साफ होने से रोकने के लिए",
+            "शेल व्यापार को बढ़ावा देने के लिए"
+          ],
+          "solution": "शेल एकत्र करना समुद्री पारिस्थितिकी तंत्र को नुकसान पहुंचा सकता है क्योंकि शेल विभिन्न समुद्री जीवों के आवास के रूप में कार्य करते हैं और समुद्र तट के प्राकृतिक संतुलन में योगदान देते हैं। अन्य विकल्प आर्थिक संरक्षण के वैज्ञानिक ज्ञान के साथ मेल नहीं खाते। शेल हटाना लंबे समय तक पर्यावरणीय नुकसान का कारण बन सकता है, जिसके कारण पारिस्थितिकी तंत्र की सुरक्षा सबसे सटीक कारण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate ecological terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अंडमानमधील समुद्रकिनार्यांवरून खुर्च्या एकत्रित करण्यास भेटी देणार्‍यांना अनुमती नसते कारण काय?",
+          "choices": [
+            "समुद्री पर्यावरणाची रक्षा करण्यासाठी",
+            "भेटी देणार्‍यांना जखम होऊ नये म्हणून रोखण्यासाठी",
+            "समुद्रकिनार्यांना खूप स्वच्छ बनू नये म्हणून रोखण्यासाठी",
+            "खुर्च्यांच्या व्यापाराला प्रोत्साहन देण्यासाठी"
+          ],
+          "solution": "खुर्च्या एकत्रित करणे समुद्री पर्यावरणाला नुकसान पोहोचू शकते कारण खुर्च्या विविध समुद्री जीवांसाठी आवास प्रदान करतात आणि समुद्रकिनार्याच्या प्राकृतिक संतुलनात योगदान देतात. इतर विकल्प समुद्री पर्यावरणाच्या संरक्षणाच्या वैज्ञानिक अस्तित्वाशी जुळत नाहीत. खुर्च्या काढून टाकल्यामुळे लांब मुदतीत पर्यावरणीय नुकसान होऊ शकते, ज्यामुळे पर्यावरणाची रक्षा ही सर्वात योग्य कारण ठरते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for ecological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students may think collecting shells is dangerous",
+        "Belief that removing shells makes beaches less natural or aesthetically pleasing",
+        "Believing that protecting shells is a way to boost local economy"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as shells are part of the marine ecosystem and their removal can cause environmental harm. The reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a plant is not able to perform metabolism, what will happen?",
+      "choices": [
+        "It will grow rapidly",
+        "It will reproduce",
+        "It will die",
+        "It will respond to stimuli"
+      ],
+      "answerIndex": 2,
+      "solution": "Metabolism is the process by which organisms convert food into energy and maintain life functions. Without metabolism, a plant cannot sustain these functions and will eventually die. The other options are not directly dependent on metabolism and can occur independently of it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधा उपापचय करने में असमर्थ है, तो क्या होगा?",
+          "choices": [
+            "यह तेजी से बढ़ेगा",
+            "यह प्रजनन करेगा",
+            "यह मर जाएगा",
+            "यह उत्तेजना का प्रतिक्रिया करेगा"
+          ],
+          "solution": "उपापचय एक प्रक्रिया है जिसमें जीव भोजन को ऊर्जा में बदलते हैं और जीवन कार्य बनाए रखते हैं। उपापचय के बिना, एक पौधा इन कार्यों को स्थायी रूप से बनाए रख नहीं सकता और अंततः मर जाएगा। अन्य विकल्प उपापचय पर सीधे निर्भर नहीं करते और इन्हें इसके बिना भी हो सकता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला पोषणाचे रूपांतर ऊर्जेमध्ये करणे शक्य नसेल, तर काय होईल?",
+          "choices": [
+            "ती वेगाने वाढेल",
+            "ती प्रजोत्पादन करेल",
+            "ती मरेल",
+            "ती उत्तेजनांवर प्रतिक्रिया देईल"
+          ],
+          "solution": "पोषणाचे रूपांतर ऊर्जेमध्ये करणे हा प्रक्रिया आहे ज्यामुळे जीव ऊर्जा मिळवतात आणि जीवन क्रिया बरोबर राखतात. पोषणाचे रूपांतर ऊर्जेमध्ये करणे न झाल्यास, वनस्पती या क्रियांना टिकवू शकत नाही आणि अखेर मरेल. इतर विकल्प पोषणाच्या रूपांतरावर अवलंबून नसतात आणि ते त्यापासून स्वतंत्रपणे होऊ शकतात.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses metabolism with growth",
+        "Incorrectly assumes reproduction is the key factor",
+        null,
+        "Misunderstands the role of metabolism"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed with a clear correct answer. The reasoning provided by the author is accurate and aligns with biological principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Living World"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Why are penguins acclimatised when kept in a zoo away from their natural habitat?",
+      "choices": [
+        "To increase their size",
+        "To protect them from predators",
+        "To help them adapt to new conditions",
+        "To make them reproduce faster"
+      ],
+      "answerIndex": 2,
+      "solution": "Penguins are acclimatised in a zoo to help them adjust to the new environment they are in, which is different from their natural habitat. This process allows them to survive and thrive under different conditions. The other options, such as increasing size or making them reproduce faster, are not related to the purpose of acclimatisation. Protecting them from predators is a separate concern and not the main reason for acclimatisation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पेंगुइन को अपने प्राकृतिक आवास से दूर एक बाग में रखे जाने पर अक्लीमेटेड क्यों किया जाता है?",
+          "choices": [
+            "उनके आकार में वृद्धि करना",
+            "उन्हें शिकारियों से बचाना",
+            "उन्हें नए स्थिति में अनुकूलित करना",
+            "उन्हें तेजी से प्रजनन करने के लिए बनाना"
+          ],
+          "solution": "पेंगुइन को बाग में अक्लीमेट किया जाता है ताकि वे अपने प्राकृतिक आवास से अलग नए वातावरण में अनुकूलित हो सकें। इस प्रक्रिया के माध्यम से वे अलग-अलग स्थिति में जीवित रह सकते हैं और विकसित हो सकते हैं। अन्य विकल्प, जैसे आकार बढ़ाना या तेजी से प्रजनन करना, अक्लीमेटेशन के उद्देश्य से संबंधित नहीं हैं। शिकारियों से बचाना एक अलग मुद्दा है और अक्लीमेटेशन का मुख्य कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately rendered in Hindi, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पेंग्विन्स त्यांच्या प्राकृतिक वासस्थानापासून दूर राखले जातात तेव्हा ते अॅक्लिमेटेड का होतात?",
+          "choices": [
+            "त्यांच्या आकारात वाढ करणे",
+            "त्यांना शिकारीमुक्त ठेवणे",
+            "त्यांना नवीन परिस्थितीत समायोजित करण्यास मदत करणे",
+            "त्यांना जलद बरोबरी करणे"
+          ],
+          "solution": "पेंग्विन्स जू बरोबर अॅक्लिमेटेड करण्यात येतात कारण त्यांना त्यांच्या प्राकृतिक वासस्थानापासून वेगळ्या नवीन वातावरणात समायोजित करावे लागते. हा प्रक्रिया त्यांना वेगळ्या परिस्थितीत जगण्यास आणि विकसित होण्यास मदत करते. इतर विकल्प, जसे की आकार वाढवणे किंवा त्यांना जलद बरोबरी करणे, अॅक्लिमेटेशनच्या उद्देशाशी संबंधित नाहीत. त्यांना शिकारीमुक्त ठेवणे हा एक वेगळा प्रश्न आहे आणि अॅक्लिमेटेशनचा मुख्य कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks acclimatisation is about increasing size",
+        "Believes it is for protection from predators",
+        null,
+        "Assumes it is for faster reproduction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as acclimatisation refers to adapting to new environmental conditions. The author's reasoning aligns with this, and the misconceptions listed for the other options are plausible student errors.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main difference between a botanical garden and a biodiversity park?",
+      "choices": [
+        "Botanical gardens have live plants, biodiversity parks have preserved specimens",
+        "Botanical gardens are for scientific study, biodiversity parks are for public recreation",
+        "Botanical gardens are in urban areas, biodiversity parks are in rural areas",
+        "Botanical gardens focus on specific plants, biodiversity parks include a variety of species"
+      ],
+      "answerIndex": 3,
+      "solution": "Botanical gardens focus on specific plants, while biodiversity parks include a variety of species because biodiversity parks aim to preserve and showcase a wide range of living organisms in their natural ecosystems. The other options are incorrect because they misrepresent the purpose and characteristics of these spaces, such as implying that botanical gardens do not have live plants or that biodiversity parks are solely for recreation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बॉटेनिकल गार्डन और बायोडाइवर्सिटी पार्क में मुख्य अंतर क्या है?",
+          "choices": [
+            "बॉटेनिकल गार्डन में जीवित पौधे होते हैं, बायोडाइवर्सिटी पार्क में संरक्षित नमूने होते हैं",
+            "बॉटेनिकल गार्डन वैज्ञानिक अध्ययन के लिए होते हैं, बायोडाइवर्सिटी पार्क लोगों के आनंद के लिए होते हैं",
+            "बॉटेनिकल गार्डन शहरी क्षेत्रों में होते हैं, बायोडाइवर्सिटी पार्क ग्रामीण क्षेत्रों में होते हैं",
+            "बॉटेनिकल गार्डन विशिष्ट पौधों पर केंद्रित होते हैं, बायोडाइवर्सिटी पार्क में विविध प्रजातियां शामिल होती हैं"
+          ],
+          "solution": "बॉटेनिकल गार्डन विशिष्ट पौधों पर केंद्रित होते हैं, जबकि बायोडाइवर्सिटी पार्क में विविध प्रजातियां शामिल होती हैं क्योंकि बायोडाइवर्सिटी पार्क अपने प्राकृतिक पारिस्थितिक प्रणालियों में जीवित जीवों के विस्तृत वर्ग को संरक्षित और प्रदर्शित करने के लिए बनाए जाते हैं। अन्य विकल्प इन स्थानों के उद्देश्य और विशेषताओं को गलत तरीके से दर्शाते हैं, जैसे कि यह बताने के प्रयास में कि बॉटेनिकल गार्डन में जीवित पौधे नहीं होते हैं या बायोडाइवर्सिटी पार्क केवल आनंद के लिए होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बॉटनिकल गार्डन आणि बायोडायव्हर्सिटी पार्कमध्ये मुख्य फरक काय आहे?",
+          "choices": [
+            "बॉटनिकल गार्डनमध्ये जिवंत वनस्पती असतात, बायोडायव्हर्सिटी पार्कमध्ये सांभाळलेले नमुने असतात",
+            "बॉटनिकल गार्डन सायंसिफिक अभ्यासासाठी असतात, बायोडायव्हर्सिटी पार्क पब्लिक रिक्रिएशनसाठी असतात",
+            "बॉटनिकल गार्डन शहरी भागात असतात, बायोडायव्हर्सिटी पार्क ग्रामीण भागात असतात",
+            "बॉटनिकल गार्डनमध्ये विशिष्ट वनस्पतींवर भर असतो, बायोडायव्हर्सिटी पार्कमध्ये विविध प्रजातींचा समावेश असतो"
+          ],
+          "solution": "बॉटनिकल गार्डनमध्ये विशिष्ट वनस्पतींवर भर असतो, तर बायोडायव्हर्सिटी पार्कमध्ये विविध प्रजातींचा समावेश असतो कारण बायोडायव्हर्सिटी पार्कमध्ये त्यांच्या प्राकृतिक परिसंस्थांमध्ये जीवन आणि विविधता जिवंत ठेवण्याचा उद्देश असतो. इतर विकल्प अयोग्य आहेत कारण ते या स्थानांच्या उद्देशांचे आणि वैशिष्ट्यांचे असत्य चित्रण करतात, जसे की बॉटनिकल गार्डनमध्ये जिवंत वनस्पती नसतात असे समजू नये किंवा बायोडायव्हर्सिटी पार्क सर्वात रिक्रिएशनसाठी असतात असे समजू नये.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for botanical and biodiversity concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks botanical gardens have preserved specimens",
+        "Thinks the purpose of a botanical garden is for public recreation",
+        "Thinks location is the main difference",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as it reflects the core distinction between the focus on specific plants in botanical gardens and the broader variety of species in biodiversity parks. The author's reasoning aligns with this, and the misconceptions listed for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following statements is true about mules and sterile worker bees?",
+      "choices": [
+        "They are not living because they cannot reproduce",
+        "They are considered non-living because they cannot respond to stimuli",
+        "They are living because they can perform metabolism",
+        "They are living because they can grow and develop"
+      ],
+      "answerIndex": 2,
+      "solution": "Mules and sterile worker bees are considered living because they can perform metabolism, which is a fundamental characteristic of life. Although they cannot reproduce, this does not disqualify them from being classified as living. The other options are incorrect because they incorrectly assume that reproduction or the ability to respond to stimuli is the sole criterion for being living.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन घोड़े और बेरी के अक्षम कार्यकर्ता मधुमक्खियों के बारे में सही है?",
+          "choices": [
+            "वे जीवित नहीं हैं क्योंकि वे प्रजनन नहीं कर सकते",
+            "वे अजीव हैं क्योंकि वे उत्तेजना पर प्रतिक्रिया नहीं कर सकते",
+            "वे जीवित हैं क्योंकि वे उपापचय कर सकते हैं",
+            "वे जीवित हैं क्योंकि वे वृद्धि और विकास कर सकते हैं"
+          ],
+          "solution": "घोड़े और बेरी के अक्षम कार्यकर्ता मधुमक्खियाँ जीवित मानी जाती हैं क्योंकि वे उपापचय कर सकती हैं, जो जीवन की एक मूलभूत विशेषता है। यद्यपि वे प्रजनन नहीं कर सकती हैं, इसका अर्थ यह नहीं है कि उन्हें जीवित मानने से वंचित कर दिया जाए। अन्य विकल्प गलत हैं क्योंकि वे गलत ढंग से यह मानते हैं कि प्रजनन या उत्तेजना पर प्रतिक्रिया करना जीवित होने की एकमात्र शर्त है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील पैकी कोणता विधान घोडे आणि बेसी निर्जीव कामगार बालकांबद्दल खरे आहे?",
+          "choices": [
+            "ते जीवन नाहीत कारण ते प्रजोत्पादन करू शकत नाहीत",
+            "ते निर्जीव मानले जातात कारण ते उत्तेजनांवर प्रतिक्रिया देऊ शकत नाहीत",
+            "ते जीवन आहेत कारण ते एखाद्या विकासाचे कार्य करू शकतात",
+            "ते जीवन आहेत कारण ते एखाद्या विकासाचे कार्य करू शकतात"
+          ],
+          "solution": "घोडे आणि बेसी निर्जीव कामगार बालकांना जीवन आहे म्हणून मानले जाते कारण ते एखाद्या विकासाचे कार्य करू शकतात, जी जीवनाची आधारभूत वैशिष्ट्ये आहे. त्यांना प्रजोत्पादन करू शकत नाहीत, हे त्यांना जीवनाच्या वर्गीकरणापासून वगळत नाही. इतर विकल्प चुकीचे आहेत कारण ते जीवनाच्या वर्गीकरणाच्या एकमेव मानदंड म्हणून प्रजोत्पादन किंवा उत्तेजनांवर प्रतिक्रिया देण्याच्या क्षमतेचा चुकीचा अंदाज घेतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes reproduction is essential for life",
+        "Misunderstands the definition of living beings",
+        null,
+        "Confuses the role of reproduction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as mules and sterile worker bees are living organisms that cannot reproduce but still exhibit other characteristics of life such as metabolism. The author's solution is sound and aligns with biological principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Living World"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the purpose of a greenhouse in a botanical garden?",
+      "choices": [
+        "To grow plants for sale",
+        "To protect plants from harsh weather",
+        "To provide a habitat for animals",
+        "To display rare plants"
+      ],
+      "answerIndex": 1,
+      "solution": "A greenhouse provides a controlled environment that shields plants from extreme weather, helping them thrive. Protecting plants from harsh weather is the primary scientific purpose of a greenhouse. The other options do not align with the main function of a greenhouse, which is focused on plant care rather than sales, animal habitats, or display.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बॉटेनिकल गार्डन में ग्रीनहाउस का उद्देश्य क्या होता है?",
+          "choices": [
+            "बिक्री के लिए पौधे उगाना",
+            "कठोर वायुमंडल से पौधों की रक्षा करना",
+            "जानवरों के लिए आवास प्रदान करना",
+            "दुर्लभ पौधों को प्रदर्शित करना"
+          ],
+          "solution": "एक ग्रीनहाउस एक नियंत्रित वातावरण प्रदान करता है जो पौधों को चरम वायुमंडल से बचाता है, जिससे वे अच्छी तरह से बढ़ सकें। कठोर वायुमंडल से पौधों की रक्षा करना ग्रीनहाउस का मुख्य वैज्ञानिक उद्देश्य है। अन्य विकल्प ग्रीनहाउस के मुख्य कार्य से मेल नहीं खाते, जो पौधों के लिए देखभाल पर केंद्रित होता है, न कि बिक्री, जानवरों के आवास या प्रदर्शन पर।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Hindi curriculum, and the correct answer remains option 1.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बॉटॅनिक गार्डन मध्ये ग्रीनहाऊसचा उद्देश काय आहे?",
+          "choices": [
+            "विक्रीसाठी वनस्पती लावणे",
+            "कठोर हवामानापासून वनस्पती वाचवणे",
+            "प्राण्यांसाठी आवास प्रदान करणे",
+            "दुर्मिळ वनस्पती दाखवणे"
+          ],
+          "solution": "ग्रीनहाऊस एक नियंत्रित वातावरण प्रदान करतो जो वनस्पतींना चरम हवामानापासून बचावतो, जेणेकरून त्यांचा विकास होऊ शकेल. कठोर हवामानापासून वनस्पती वाचवणे हा ग्रीनहाऊसचा मुख्य वैज्ञानिक उद्देश आहे. इतर विकल्प ग्रीनहाऊसच्या मुख्य कार्याशी जुळत नाहीत, जे विक्री, प्राण्यांचे आवास किंवा प्रदर्शनावर केंद्रित नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for botanical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks it is for selling plants",
+        null,
+        "Believes it is for animal habitats",
+        "Assumes it is for displaying rare plants"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as greenhouses are primarily used to protect plants from harsh weather. The other options reflect common misconceptions about the purpose of greenhouses.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why are living fossils important in the study of biodiversity?",
+      "choices": [
+        "They show that all organisms remain the same over time",
+        "They show that organisms can change rapidly",
+        "They show ancient organisms that have remained largely unchanged",
+        "They show that organisms can only survive in specific environments"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct option is that living fossils show ancient organisms that have remained largely unchanged, which helps scientists understand how certain species have persisted with little change over time. This provides insight into evolutionary stability and biodiversity. The other options are incorrect because they either suggest organisms do not change, change too quickly, or are limited to specific environments, which does not align with the concept of living fossils.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जीवित जीवाश्म क्यों जैव विविधता के अध्ययन में महत्वपूर्ण हैं?",
+          "choices": [
+            "वे दर्शाते हैं कि सभी जीव विविधता के समय एक रहते हैं",
+            "वे दर्शाते हैं कि जीव तेजी से बदल सकते हैं",
+            "वे पुराने जीव दर्शाते हैं जो लगभग अपरिवर्तित रहे हैं",
+            "वे दर्शाते हैं कि जीव केवल विशिष्ट पर्यावरण में ही जीवित रह सकते हैं"
+          ],
+          "solution": "सही विकल्प यह है कि जीवित जीवाश्म पुराने जीव दर्शाते हैं जो लगभग अपरिवर्तित रहे हैं, जो वैज्ञानिकों को यह समझने में सहायता करता है कि कौन से प्रजातियां लगभग बिना किसी परिवर्तन के समय के साथ बरकरार रही हैं। यह विकास की निरंतरता और जैव विविधता के बारे में जानकारी प्रदान करता है। अन्य विकल्प गलत हैं क्योंकि वे यह सुझाव देते हैं कि जीव बदल नहीं सकते, जल्दी बदल सकते हैं, या विशिष्ट पर्यावरण में ही जीवित रह सकते हैं, जो जीवित जीवाश्म के अवधारणा के साथ मेल नहीं खाता।",
+          "imageAlt": null,
+          "critique": "Translation accurately conveys the original meaning with appropriate Hindi terminology. The correct answer remains in the same position (option 3), and all distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जीवित जीवांची बायोडायवर्सिटीच्या अभ्यासात काय महत्व आहे?",
+          "choices": [
+            "ते दर्शवतात की सर्व जीव वेळेत बदलत नाहीत",
+            "ते दर्शवतात की जीव जलद बदलू शकतात",
+            "ते जुन्या जीवांचे दर्शन करतात जे जास्तीत जास्त बदललेले नाहीत",
+            "ते दर्शवतात की जीव केवळ विशिष्ट परिस्थितीत जगू शकतात"
+          ],
+          "solution": "सही विकल्प हा आहे की जीवित जीव जुन्या जीवांचे दर्शन करतात जे जास्तीत जास्त बदललेले नाहीत, जे वैज्ञानिकांना काही प्रजातींनी वेळेत थोड्याफार बदलाशिवाय कसे टिकून राहिल्याचे समज देते. हे विकासाच्या स्थिरतेच्या आणि बायोडायवर्सिटीच्या अभ्यासात मदत करते. इतर विकल्प चुकीचे आहेत कारण ते जीव बदलत नाहीत, जलद बदलतात किंवा विशिष्ट परिस्थितीतच जगू शकतात, जे जीवित जीवांच्या अवधारणेशी जुळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes all organisms remain the same",
+        "Misunderstands the concept of living fossils",
+        null,
+        "Confuses the role of environmental factors"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as living fossils are ancient organisms that have remained largely unchanged, which is a well-established concept in biology. The other options reflect common misconceptions about evolution and biodiversity.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Living World"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T20:38:40.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

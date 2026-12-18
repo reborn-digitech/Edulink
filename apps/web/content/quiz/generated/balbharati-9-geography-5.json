@@ -1,0 +1,771 @@
+{
+  "subject": "GEOGRAPHY",
+  "classLevel": 9,
+  "chapter": "Chapter 5 — Precipitation",
+  "name": "Precipitation",
+  "slug": "balbharati-geography-9-precipitation",
+  "summary": "Precipitation is the falling of water from the sky in the form of rain, snow, sleet, or hail.",
+  "position": 5,
+  "source": "generated against Balbharati Geography, Class 9, chapter 5 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 5 - वर्षा",
+      "summary": "वर्षा आकाश से पानी के रूप में बरसात, हिमपात, हिमरेग या हिमानी के रूप में गिरती है।"
+    },
+    "mr": {
+      "name": "अध्याय 5 - पावस",
+      "summary": "पावस हवेतून पाणी वर्षा, हिमपात, हिमरेग किंवा हिमानी या रूपात पडतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी भूगोल इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-13T18:46:36.791Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for water falling from the clouds in solid or liquid form?",
+      "choices": [
+        "Snowfall",
+        "Dew",
+        "Fog",
+        "Hail"
+      ],
+      "answerIndex": 0,
+      "solution": "Snowfall is the term used for water falling from the clouds in solid form, which is a type of precipitation. Dew and fog are forms of condensation that occur near the ground, not from clouds. Hail is a type of solid precipitation but refers specifically to ice pellets, not the general term for water falling from clouds.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बादलों से ठोस या द्रव रूप में गिरने वाले पानी के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "हिमपात",
+            "कोहरा",
+            "ओस",
+            "बर्फ"
+          ],
+          "solution": "हिमपात बादलों से ठोस रूप में गिरने वाले पानी के लिए शब्द है, जो वर्षा के एक प्रकार है। ओस और कोहरा जमाव के रूप में भूमि के पास होते हैं, बादलों से नहीं। बर्फ ठोस वर्षा के एक प्रकार है लेकिन बादलों से गिरने वाले पानी के सामान्य शब्द के लिए विशेष रूप से बर्फ के टुकड़ों के लिए प्रयोग किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेघांमधून घन व द्रव रूपात पाणी पडल्याचा शब्द काय आहे?",
+          "choices": [
+            "हिमपाला",
+            "कडक",
+            "मेघ",
+            "हिमपात"
+          ],
+          "solution": "हिमपाला मेघांमधून घन रूपात पाणी पडल्याचा शब्द आहे, जो वर्षाच्या एक प्रकार आहे. कडक आणि मेघ जमीन जवळ घनीभवनाच्या रूपात आहेत, मेघांमधून पाणी पडत नाही. हिमपात घन वर्षाच्या प्रकाराचा एक प्रकार आहे परंतु मेघांमधून पाणी पडल्याच्या सामान्य शब्दाचा उल्लेख करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for weather concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a specific form of precipitation with the general term",
+        "Refers to a form of condensation, not precipitation",
+        "Refers to a form of condensation, not precipitation"
+      ],
+      "solverAnswers": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. Snowfall is a specific form of precipitation, and the question correctly identifies it as the term for water falling from clouds in solid form. The other options are either forms of condensation or specific types of precipitation, not the general term.",
+      "sources": [
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 40,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 41,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 42,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T18:46:36.791Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why do we not get hailstones frequently in our region?",
+      "choices": [
+        "Because of the lack of upward air flow",
+        "Because of the low temperature",
+        "Because of the high altitude",
+        "Because of the low humidity"
+      ],
+      "answerIndex": 0,
+      "solution": "Hail forms when strong upward air currents carry water droplets high into the atmosphere where they freeze. Without sufficient upward flow, these droplets cannot reach the cold upper regions needed to form hail. Low temperature, high altitude, and low humidity do not directly prevent the formation of hail as effectively as the absence of upward air movement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हमारे क्षेत्र में हम अक्सर बर्फ के गोले क्यों नहीं पाते?",
+          "choices": [
+            "ऊपर की ओर हवा के प्रवाह के अभाव के कारण",
+            "निम्न तापमान के कारण",
+            "उच्च ऊंचाई के कारण",
+            "निम्न आर्द्रता के कारण"
+          ],
+          "solution": "हिम बर्फ के गोले तब बनते हैं जब मजबूत ऊपर की ओर हवा के प्रवाह जल के बूंदों को वातावरण के ऊपरी हिस्से में ले जाते हैं जहां वे जम जाते हैं। बर्फ के गोले बनाने के लिए आवश्यक ठंडे ऊपरी क्षेत्रों तक पहुंचने के लिए बर्फ के गोले के लिए पर्याप्त ऊपर की ओर हवा के प्रवाह के अभाव में ये बूंदें नहीं पहुंच सकतीं। निम्न तापमान, उच्च ऊंचाई और निम्न आर्द्रता ऊपर की ओर हवा के प्रवाह के अभाव के समान रूप से बर्फ के गोले के निर्माण को रोकने में सक्षम नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original logical relationship with the solution. The correct answer remains in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आमच्या प्रदेशात ओलांडणे वारंवार का मिळत नाहीत?",
+          "choices": [
+            "उभयांच्या हवेच्या प्रवाहाच्या अभावामुळे",
+            "कमी तापमानामुळे",
+            "उंचीच्या उच्चतेमुळे",
+            "कमी आर्द्रतेमुळे"
+          ],
+          "solution": "ओलांडणे तयार होते जेव्हा तीव्र उभयांच्या हवेच्या प्रवाहामुळे पाण्याच्या थेंबांना वातावरणात जाऊन ते थांबतात. उभयांच्या हवेच्या प्रवाहाच्या पुरेशा अभावामुळे, या थेंबांना हवेच्या थंड वरच्या भागात पोहोचता येत नाहीत जेथे ओलांडणे तयार होतात. कमी तापमान, उंची आणि कमी आर्द्रता हे ओलांडणे तयार होण्याला उभयांच्या हवेच्या प्रवाहाच्या अभावापेक्षा अधिक प्रभावीपणे अडथळा नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for meteorological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks lower temperature prevents hail formation, not realizing that hail requires strong updrafts and specific atmospheric conditions",
+        "Believes high altitude leads to hail formation, confusing it with snowfall conditions",
+        "Pupils might confuse humidity with the availability of water vapor needed for hail formation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as hail requires upward air flow to form. The author's reasoning is sound, and the misconceptions listed for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 40,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 41,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 42,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T18:46:36.791Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would you use to protect yourself from a severe hailstorm?",
+      "choices": [
+        "Umbrella",
+        "Raincoat",
+        "Helmet",
+        "Gloves"
+      ],
+      "answerIndex": 2,
+      "solution": "A helmet is the best choice because hailstones can be large and heavy, and a helmet provides direct protection for the head. An umbrella and raincoat are not designed to withstand the impact of hail, and gloves do not offer protection from falling hail.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आप किसका उपयोग गंभीर बर्फबारी से अपने आप को बचाने के लिए करेंगे?",
+          "choices": [
+            "छाता",
+            "बरसात का कपड़ा",
+            "हेलमेट",
+            "दस्ताने"
+          ],
+          "solution": "हेलमेट सबसे अच्छा विकल्प है क्योंकि हिम बर्फ के टुकड़े बड़े और भारी हो सकते हैं, और हेलमेट सिर के लिए सीधा संरक्षण प्रदान करता है। छाता और बरसात का कपड़ा हिम बर्फ के प्रहार का सामना करने के लिए डिज़ाइन नहीं किए गए हैं, और दस्ताने हिम बर्फ गिरने से बचाने में सहायता नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are standard in Hindi textbooks, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तुम्ही एका गंभीर हिमस्फीतीच्या विरुद्ध आपल्याला काय वापराल?",
+          "choices": [
+            "छत्र",
+            "वर्षाव वस्त्र",
+            "हेल्मेट",
+            "हातोडे"
+          ],
+          "solution": "हेल्मेट हा सर्वोत्तम निवड आहे कारण हिमस्फीतीच्या दांड्या मोठ्या आणि भारी असू शकतात आणि हेल्मेट डोक्याला थेट संरक्षण प्रदान करते. छत्र आणि वर्षाव वस्त्र हिमस्फीतीच्या धक्क्याला सहन करण्यासाठी डिझाइन केलेले नाहीत, आणि हातोडे हिमस्फीती घालताना आपल्याला संरक्षण प्रदान करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for technical terms like 'हेल्मेट' (helmet) and 'वर्षाव वस्त्र' (raincoat).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Common protective item for rain, not hail",
+        "Common protective item for rain, not hail",
+        null,
+        "Incorrect choice for protection from hail"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound. Hailstones can be large and dangerous, so a helmet provides better protection than an umbrella or raincoat, which are designed for rain, not hail. Gloves are not relevant for head protection.",
+      "sources": [
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 40,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 41,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 42,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T18:46:36.791Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to the moisture-laden winds when they encounter a mountain range?",
+      "choices": [
+        "They rise and cause rainfall on the windward side",
+        "They sink and cause drought",
+        "They split and form two separate weather systems",
+        "They remain unchanged"
+      ],
+      "answerIndex": 0,
+      "solution": "Moisture-laden winds rise as they meet a mountain range, causing condensation and rainfall on the windward side due to the cooling and lifting of the air. The other options are incorrect because the winds do not sink and cause drought, they do not split into separate weather systems, and they are not unchanged as they interact with the mountain.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पर्वत श्रृंखला के सामने आने पर नमी-भरे हवाओं के साथ क्या होता है?",
+          "choices": [
+            "वे ऊपर उठती हैं और हवादार तरफ वर्षा करती हैं",
+            "वे नीचे गिरती हैं और शुष्कता पैदा करती हैं",
+            "वे टूट जाती हैं और दो अलग-अलग मौसम प्रणालियाँ बनाती हैं",
+            "वे अपरिवर्तित रहती हैं"
+          ],
+          "solution": "नमी-भरे हवाएँ पर्वत श्रृंखला के सामने आने पर ऊपर उठती हैं, जिससे हवादार तरफ वर्षा होती है क्योंकि हवा ठंडी होकर ऊपर उठ जाती है। अन्य विकल्प गलत हैं क्योंकि हवाएँ नीचे नहीं गिरती हैं और शुष्कता नहीं पैदा करती हैं, वे अलग-अलग मौसम प्रणालियों में टूट नहीं जाती हैं और वे पर्वत के संपर्क में आने के बाद अपरिवर्तित नहीं रहती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, maintaining the scientific accuracy and logical structure of the question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पर्वत श्रेणी भेटल्यानंतर नम वायू काय होतो?",
+          "choices": [
+            "ते वाऱ्याच्या बाजूला वर जातात आणि वर्षाव होतो",
+            "ते खाली जातात आणि शुष्कता होते",
+            "ते विभक्त होतात आणि दोन वेगळे हवामान प्रणाली तयार होतात",
+            "ते बदललेले राहतात"
+          ],
+          "solution": "नम वायू पर्वत श्रेणी भेटतात तेव्हा वर जातात, जेणेकरून वायू थंड होऊन वर उठतो आणि वाऱ्याच्या बाजूला वर्षाव होतो. इतर विकल्प अयोग्य आहेत कारण वायू खाली जात नाहीत आणि शुष्कता होत नाही, ते वेगळे हवामान प्रणाली तयार करत नाहीत आणि ते बदललेले राहत नाहीत कारण ते पर्वताशी अंतर्क्रिया करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the windward side with the leeward side",
+        "Misunderstands the process of wind movement over mountains",
+        "Misinterprets the effect of mountain ranges on wind patterns"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as moisture-laden winds rise when encountering a mountain range, causing rainfall on the windward side. The other options reflect common misconceptions about orographic precipitation.",
+      "sources": [
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 43,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 44,
+          "pageStart": 56,
+          "pageEnd": 57,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 45,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T18:46:36.791Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a form of condensation that occurs due to the cooling of air near the surface?",
+      "choices": [
+        "Fog",
+        "Snowfall",
+        "Hail",
+        "Rainfall"
+      ],
+      "answerIndex": 0,
+      "solution": "Fog is a form of condensation that occurs when air near the surface cools to its dew point, causing water vapor to condense into tiny droplets. Snowfall, hail, and rainfall involve the formation of precipitation through different processes, not direct condensation near the surface.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक संघनन का रूप है जो सतह के पास हवा के ठंडा होने के कारण होता है?",
+          "choices": [
+            "कोहरा",
+            "बर्फ बरसना",
+            "हिम बरसना",
+            "वर्षा"
+          ],
+          "solution": "कोहरा एक संघनन का रूप है जो तब होता है जब सतह के पास की हवा अपने तापमान पर ठंडा हो जाती है, जिससे जल वाष्प सूक्ष्म बूंदों में संघनित हो जाती है। बर्फ बरसना, हिम बरसना और वर्षा के बरसने की प्रक्रिया अलग तरीकों से होती है, जो सतह के पास सीधे संघनन के कारण नहीं होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वायूच्या सतहाजवळ थंड होण्यामुळे घनीभवनाचे एक प्रकार आहे?",
+          "choices": [
+            "कालखंड",
+            "हिमपात",
+            "बर्फाचा दाब",
+            "वृष्टिपात"
+          ],
+          "solution": "कालखंड हा वायूच्या सतहाजवळ थंड होण्यामुळे घनीभवनाचा एक प्रकार आहे, जेव्हा वायू त्याच्या ओलावा बिंदूपर्यंत थंड होतो आणि जल वाफ छोट्या थुंक्यांमध्ये घनीभूत होते. हिमपात, बर्फाचा दाब आणि वृष्टिपात हे विविध प्रक्रियांमुळे अवकाशात वर जाणारे अवक्षेप तयार होतात, सतहाजवळ थंड होण्यामुळे घनीभवनाच्या प्रक्रियेमुळे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. 'कालखंड' is the correct term for 'fog' in Marathi, and the other options are correctly translated as 'snowfall', 'hail', and 'rainfall'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses condensation near the surface with precipitation that forms in the atmosphere",
+        "Form of precipitation, not condensation",
+        "Form of precipitation, not condensation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. Fog is indeed a form of condensation near the surface, while snowfall, hail, and rainfall are forms of precipitation. The author's reasoning for the distractors is accurate and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 40,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 41,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 42,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T18:46:36.791Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In which of the following places would you expect the most frequent occurrence of convectional rainfall?",
+      "choices": [
+        "Equatorial region",
+        "Polar region",
+        "Mountainous region",
+        "Coastal region"
+      ],
+      "answerIndex": 0,
+      "solution": "Convectional rainfall occurs due to heating of the earth's surface, causing warm air to rise and cool, leading to condensation and rain. This is most common in the equatorial region where the sun's rays are most direct. Polar, mountainous, and coastal regions are not typically associated with convectional rainfall.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस स्थान पर आप संवहनी वर्षा के सबसे अधिक बार होने की उम्मीद करेंगे?",
+          "choices": [
+            "भूमध्य रेखा क्षेत्र",
+            "ध्रुवीय क्षेत्र",
+            "पर्वतीय क्षेत्र",
+            "तटीय क्षेत्र"
+          ],
+          "solution": "संवहनी वर्षा पृथ्वी के पृष्ठ के तापन के कारण होती है, जिससे गर्म हवा ऊपर उठती है और ठंडी हो जाती है, जिसके कारण वाष्पीकरण और वर्षा होती है। यह भूमध्य रेखा क्षेत्र में सबसे अधिक होती है जहां सूर्य की किरणें सबसे अधिक सीधी होती हैं। ध्रुवीय, पर्वतीय और तटीय क्षेत्र संवहनी वर्षा से जुड़े नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi geography terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील ठिकाणी कोणत्यात अधिकतम वारंवार उष्णतावर्धन वर्षाची अपेक्षा असेल?",
+          "choices": [
+            "भूमध्यरेखीय क्षेत्र",
+            "ध्रुवीय क्षेत्र",
+            "पर्वतीय क्षेत्र",
+            "तटीय क्षेत्र"
+          ],
+          "solution": "उष्णतावर्धन वर्षाचा उदय भूमीच्या पृष्ठभागाच्या उत्तापामुळे होतो, ज्यामुळे उष्ण हवा वर उठते आणि थंड होऊन वाफ बनते आणि पाऊस पडतो. हे भूमध्यरेखीय क्षेत्रात सर्वात सामान्य असते, जेथे सूर्याचे किरण सर्वात थेट असतात. ध्रुवीय, पर्वतीय आणि तटीय क्षेत्रे उष्णतावर्धन वर्षासह सामान्यतः जोडली जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Polar regions have cold climates",
+        "Mountainous regions have orographic rainfall",
+        "Coastal regions have cyclonic rainfall"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the equatorial region as the most likely place for convectional rainfall due to intense solar heating. The reasons for the other options are accurate and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 46,
+          "pageStart": 58,
+          "pageEnd": 59,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 47,
+          "pageStart": 59,
+          "pageEnd": 59,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T18:46:36.791Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following processes is responsible for the formation of snowflakes in the atmosphere?",
+      "choices": [
+        "Sublimation",
+        "Condensation",
+        "Evaporation",
+        "Precipitation"
+      ],
+      "answerIndex": 0,
+      "solution": "Sublimation is the process where water vapor changes directly into a solid without becoming a liquid, which is how snowflakes form in the atmosphere. Condensation involves water vapor turning into liquid, evaporation is the reverse of that, and precipitation refers to any form of water falling from the sky, not the formation of snowflakes themselves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी प्रक्रिया वातावरण में हिमपात के निर्माण के लिए उत्तरदायी है?",
+          "choices": [
+            "उत्तेजन",
+            "संघनन",
+            "वाष्पीकरण",
+            "अपक्षय"
+          ],
+          "solution": "उत्तेजन एक प्रक्रिया है जिसमें जल वाष्प सीधे ठोस में बदल जाता है बिना तरल बने, जो वातावरण में हिमपात के निर्माण के लिए होता है। संघनन में जल वाष्प तरल में बदलता है, वाष्पीकरण इसके विपरीत है, और अपक्षय किसी भी जल के आकाश से गिरने के रूप को संदर्भित करता है, न कि हिमपात के निर्माण के लिए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are correctly translated according to standard Hindi science curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील प्रक्रिया मध्ये कोणती वातावरणात बर्फाचे थुंबे तयार होतात?",
+          "choices": [
+            "उत्तेजन",
+            "घनीकरण",
+            "वाष्पीकरण",
+            "वर्षण"
+          ],
+          "solution": "उत्तेजन ही प्रक्रिया आहे जेव्हा पाण्याचा वाफ तरल न बनता थर्मल रूपात बदलतो, जे वातावरणात बर्फाचे थुंबे तयार करते. घनीकरण हा पाण्याचा वाफ तरल बनतो, वाष्पीकरण हा त्याचा विरुद्ध आहे, आणि वर्षण हा आकाशातून पाण्याच्या कोणत्याही रूपात पडण्याचा संदर्भ आहे, बर्फाच्या थुंब्यांच्या तयारीला नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate technical terms used in Marathi education context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses condensation with the direct formation of solid ice from vapor, thinking it's the same as dew or frost formation.",
+        "Confuses evaporation with the process of snowflake formation, thinking water vapor turns into snow directly without considering temperature changes",
+        "Confuses snowfall as a type of precipitation rather than understanding sublimation as the direct phase change from vapor to solid."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (Sublimation), as the question describes the direct transformation of water vapor into snowflakes, which is a classic example of sublimation. The author's reasoning is accurate and aligns with the scientific definition of the process.",
+      "sources": [
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 40,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 41,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 42,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T18:46:36.791Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is acid rain considered harmful to both living and non-living objects?",
+      "choices": [
+        "It contains dissolved salts",
+        "It contains dissolved acids",
+        "It contains dissolved gases",
+        "It contains dissolved toxins"
+      ],
+      "answerIndex": 1,
+      "solution": "Acid rain contains dissolved acids like nitric and sulfuric acid, which are formed when gases from air pollution react with water vapor. These acids are harmful to both living and non-living objects. Salts, cold temperature, and heavy rain are not the primary causes of harm in acid rain.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अम्लीय वर्षा जीवित और अजीवित वस्तुओं दोनों के लिए क्यों खतरनाक मानी जाती है?",
+          "choices": [
+            "इसमें घुलित लवण होते हैं",
+            "इसमें घुलित अम्ल होते हैं",
+            "इसमें घुलित गैसें होती हैं",
+            "इसमें घुलित विष होते हैं"
+          ],
+          "solution": "अम्लीय वर्षा में घुलित अम्ल जैसे नाइट्रिक और सल्फ्यूरिक अम्ल होते हैं जो वायु प्रदूषण से निकलने वाली गैसों के जल वाष्प के साथ अभिक्रिया करके बनते हैं। ये अम्ल जीवित और अजीवित वस्तुओं दोनों के लिए हानिकारक होते हैं। लवण, ठंडी तापमान और भारी बरसात अम्लीय वर्षा में हानि के प्रमुख कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms commonly found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अम्ल वर्षाचे जीवित आणि अजीवित वस्तूंसाठी अनुकूल का मानले जाते?",
+          "choices": [
+            "त्यामध्ये विरलित लवण असतात",
+            "त्यामध्ये विरलित अम्ल असतात",
+            "त्यामध्ये विरलित वायू असतात",
+            "त्यामध्ये विरलित विष असतात"
+          ],
+          "solution": "अम्ल वर्षामध्ये नाइट्रिक आणि सल्फ्यूरिक अम्ल असतात, जे वायू प्रदूषणाच्या वायू जल वाफेसह प्रतिक्रिया करून तयार होतात. या अम्लांना जीवित आणि अजीवित वस्तूंसाठी हानिकारक मानले जाते. लवण, थंड तापमान आणि भारी पाऊस अम्ल वर्षाच्या हानीचे मुख्य कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student believes acid rain is similar to salty water due to confusion with other types of polluted water",
+        null,
+        "students may confuse acid rain with general atmospheric gases rather than recognizing the specific harmful effect of acids",
+        "students may confuse acid rain with general pollution effects"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as acid rain is defined by the presence of dissolved acids like nitric and sulfuric acid. The other options represent plausible but incorrect explanations, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 46,
+          "pageStart": 58,
+          "pageEnd": 59,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        },
+        {
+          "document": "balbharati/9/geography/903020011.pdf",
+          "ordinal": 47,
+          "pageStart": 59,
+          "pageEnd": 59,
+          "headingPath": [
+            "5. Precipitation"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T18:46:36.791Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

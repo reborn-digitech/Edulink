@@ -1328,6 +1328,107 @@
       "generatedAt": "2026-10-19T11:01:48.301Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Why might the puffing of a puri be a good example for teaching scientific investigation?",
+      "choices": [
+        "Because it is a complex process that only experts can understand",
+        "Because it is an everyday phenomenon that can be observed and experimented with",
+        "Because it is only relevant to professional chefs",
+        "Because it is not influenced by any scientific principles"
+      ],
+      "answerIndex": 1,
+      "solution": "The puffing of a puri is an everyday phenomenon that can be easily observed and tested, making it a practical example for teaching scientific investigation. This allows students to apply scientific methods to familiar experiences. The other options are incorrect because they either overcomplicate the process, limit its relevance, or deny the role of scientific principles in the phenomenon.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पुरी के फूलने का एक अच्छा उदाहरण क्यों हो सकता है विज्ञान की जांच सिखाने के लिए?",
+          "choices": [
+            "क्योंकि यह एक जटिल प्रक्रिया है जिसे केवल विशेषज्ञ समझ सकते हैं",
+            "क्योंकि यह एक दैनिक घटना है जिसे देखा जा सकता है और परीक्षण किया जा सकता है",
+            "क्योंकि यह केवल पेशेवर शेफ के लिए संबंधित है",
+            "क्योंकि यह किसी वैज्ञानिक सिद्धांतों द्वारा प्रभावित नहीं होता है"
+          ],
+          "solution": "पुरी के फूलने की घटना एक दैनिक घटना है जिसे आसानी से देखा जा सकता है और परीक्षण किया जा सकता है, जिससे यह विज्ञान की जांच सिखाने के लिए एक व्यावहारिक उदाहरण बन जाता है। इससे छात्रों को ज्ञान के वैज्ञानिक तरीकों को सामान्य अनुभवों पर लागू करने का अवसर मिलता है। अन्य विकल्प गलत हैं क्योंकि वे प्रक्रिया को अत्यधिक जटिल बना देते हैं, इसकी संबंधितता को सीमित कर देते हैं या इस घटना में वैज्ञानिक सिद्धांतों की भूमिका को अस्वीकार कर देते हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पुरीच्या फुगण्याचा विषय विज्ञान अन्वेषणाच्या शिक्षणासाठी चांगला उदाहरण का असू शकतो?",
+          "choices": [
+            "कारण हे एक जटिल प्रक्रिया आहे जी फक्त तज्ञांना समजते",
+            "कारण हे दैनिक घटना आहे जी अवलोकन करता येऊ शकते आणि प्रयोग करता येऊ शकते",
+            "कारण हे फक्त पेशेवर शेफसाठी उपयुक्त आहे",
+            "कारण हे कोणत्याही वैज्ञानिक नियमांना प्रभावित करत नाही"
+          ],
+          "solution": "पुरीच्या फुगण्याचा विषय दैनिक घटना आहे जी सहज अवलोकन करता येऊ शकते आणि तपासता येऊ शकते, ज्यामुळे तो विज्ञान अन्वेषणाच्या शिक्षणासाठी व्यावहारिक उदाहरण बनतो. यामुळे विद्यार्थ्यांना ओळखीच्या अनुभवांवर विज्ञानीय विधी लागू करता येतात. इतर विकल्प चुकीचे आहेत कारण ते प्रक्रियेला अतिशय जटिल करतात, तिच्या संबंधिततेला मर्यादित करतात किंवा घटनेमध्ये वैज्ञानिक नियमांच्या भूमिकेला नाकारतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the example as being too complex",
+        null,
+        "Fails to recognize the everyday relevance of the example",
+        "Incorrectly assumes the example is not scientific"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the puffing of a puri is an everyday phenomenon that can be observed and experimented with, aligning with the purpose of teaching scientific investigation. The other options are clearly incorrect and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu101.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: — Exploring the Investigative World of Science",
+            "Shaka Era 19",
+            "Chaitra"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu101.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: — Exploring the Investigative World of Science",
+            "Shaka Era 19",
+            "Chaitra"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu101.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: — Exploring the Investigative World of Science",
+            "Shaka Era 19",
+            "Chaitra"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:05:25.452Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

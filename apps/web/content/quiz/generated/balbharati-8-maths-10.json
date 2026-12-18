@@ -514,6 +514,300 @@
       "generatedAt": "2026-11-01T00:47:20.746Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for an algebraic expression in one variable where the index of each term is a whole number?",
+      "choices": [
+        "Polynomial",
+        "Equation",
+        "Expression",
+        "Identity"
+      ],
+      "answerIndex": 0,
+      "solution": "A polynomial is an algebraic expression in one variable where each term has a whole number exponent. The term 'polynomial' specifically refers to this characteristic. An equation is a statement that two expressions are equal, an expression is a general term for mathematical phrases, and an identity is an equation that holds true for all values of the variable.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बीजगणितीय व्यंजक में एक चर के लिए प्रत्येक पद के सूचकांक के लिए क्या शब्द होता है?",
+          "choices": [
+            "बहुपद",
+            "समीकरण",
+            "व्यंजक",
+            "सर्वसमिका"
+          ],
+          "solution": "एक बहुपद एक बीजगणितीय व्यंजक होता है जिसमें एक चर होता है और प्रत्येक पद में पूर्ण संख्या घात होती है। शब्द 'बहुपद' विशेष रूप से इस विशेषता के संदर्भ में उपयोग किया जाता है। एक समीकरण दो व्यंजकों के बराबर होने का कथन होता है, एक व्यंजक गणितीय वाक्यों के लिए एक सामान्य शब्द है और एक सर्वसमिका एक समीकरण होती है जो चर के सभी मानों के लिए सत्य होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चलातील बीजगणितीय व्यंजकाचा शब्द काय आहे ज्यातील प्रत्येक पदाचा अंक एक पूर्णांक आहे?",
+          "choices": [
+            "बहुपदी",
+            "समीकरण",
+            "व्यंजक",
+            "सर्वसमिका"
+          ],
+          "solution": "बहुपदी हा एका चलातील बीजगणितीय व्यंजक आहे ज्यातील प्रत्येक पदाचा अंक पूर्णांक असतो. 'बहुपदी' शब्दाचा विशिष्ट अर्थ हा विशिष्ट वैशिष्ट्याचा असतो. समीकरण हा दोन व्यंजकांच्या समानतेचा दावा आहे, व्यंजक हा गणितीय वाक्यांच्या सामान्य शब्दाने वर्णन केलेला असतो आणि सर्वसमिका हा चलाच्या सर्व मूल्यांसाठी खरा असलेला समीकरण असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses polynomial with equation",
+        "Confuses polynomial with expression",
+        "Confuses polynomial with identity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the correct answer is clearly 0 (Polynomial). The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 45,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 46,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 47,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:36:32.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a polynomial in one variable?",
+      "choices": [
+        "3y + 2y + y + 5",
+        "3x + 2y + z",
+        "x^2 + y^2 + z^2",
+        "x^3 + 2y^2 + 3z"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct option, '3y + 2y + y + 5', is a polynomial in one variable because it contains only one variable, y, and all exponents of y are whole numbers. The other options include multiple variables, which disqualifies them from being polynomials in one variable.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक चर में बहुपद का उदाहरण है?",
+          "choices": [
+            "3y + 2y + y + 5",
+            "3x + 2y + z",
+            "x^2 + y^2 + z^2",
+            "x^3 + 2y^2 + 3z"
+          ],
+          "solution": "सही विकल्प, '3y + 2y + y + 5', एक चर में बहुपद है क्योंकि इसमें केवल एक चर, y, है और y के सभी घातांक पूर्ण संख्याएँ हैं। अन्य विकल्प बहुत सारे चर शामिल करते हैं, जिसके कारण वे एक चर में बहुपद नहीं हो सकते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक चलातील बहुपदीचे उदाहरण आहे?",
+          "choices": [
+            "3y + 2y + y + 5",
+            "3x + 2y + z",
+            "x^2 + y^2 + z^2",
+            "x^3 + 2y^2 + 3z"
+          ],
+          "solution": "सही विकल्प, '3y + 2y + y + 5', एक चलातील बहुपदी आहे कारण त्यामध्ये केवळ एक चल, y, आहे आणि y च्या सर्व घातांचे मूल्य पूर्ण संख्या आहेत. इतर विकल्पांमध्ये बहुतेक चल असतात, ज्यामुळे ते एक चलातील बहुपदी नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Includes multiple variables",
+        "Includes multiple variables",
+        "Includes multiple variables"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as it contains only one variable (y). The other options contain multiple variables, which disqualifies them as polynomials in one variable.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 45,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 46,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 47,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:36:32.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the quotient when (6x^2 + 8x) is divided by 2x?",
+      "choices": [
+        "3x + 4",
+        "3x + 4x",
+        "2x + 4",
+        "3x + 2"
+      ],
+      "answerIndex": 0,
+      "solution": "Dividing (6x^2 + 8x) by 2x involves dividing each term by 2x. 6x^2 divided by 2x is 3x, and 8x divided by 2x is 4, resulting in 3x + 4. The other options incorrectly combine terms or miscalculate the division.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "6x^2 + 8x के 2x से भाग देने पर भागफल क्या होता है?",
+          "choices": [
+            "3x + 4",
+            "3x + 4x",
+            "2x + 4",
+            "3x + 2"
+          ],
+          "solution": "6x^2 + 8x के 2x से भाग देने में प्रत्येक पद को 2x से भाग दिया जाता है। 6x^2 के 2x से भाग देने पर 3x प्राप्त होता है तथा 8x के 2x से भाग देने पर 4 प्राप्त होता है, जिससे 3x + 4 प्राप्त होता है। अन्य विकल्प गलत रूप से पदों को मिलाते हैं या भाग की गणना गलत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "6x^2 + 8x चे 2x ने भागाकार केल्यास भागाकार काय असेल?",
+          "choices": [
+            "3x + 4",
+            "3x + 4x",
+            "2x + 4",
+            "3x + 2"
+          ],
+          "solution": "6x^2 + 8x चे 2x ने भागाकार करण्यासाठी प्रत्येक पद 2x ने भागाकार करावे लागते. 6x^2 चे 2x ने भागाकार केल्यास 3x होतो आणि 8x चे 2x ने भागाकार केल्यास 4 होतो, जे 3x + 4 च्या रूपात असते. इतर विकल्प चुकीच्या पद्धतीने पद जोडतात किंवा भागाकार चुकीचा करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Includes an extra term",
+        "Fails to simplify the division",
+        "Confuses coefficients"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3x + 4, as dividing each term of the polynomial by 2x yields 3x + 4. The other options contain common misconceptions such as adding extra terms, failing to simplify, or confusing coefficients.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 45,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 46,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 47,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "10. Division of Polynomials",
+            "Part 2"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:36:32.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-10-30T21:34:25.227Z",
+  "generatedAt": "2026-11-06T20:47:25.553Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -710,6 +710,101 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T12:58:00.482Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a pair of twin primes?",
+      "choices": [
+        "7 and 9",
+        "11 and 13",
+        "2: 23 and 27",
+        "41 and 47"
+      ],
+      "answerIndex": 1,
+      "solution": "11 and 13 are twin primes because their difference is 2. The other options have a difference greater than 2. 7 and 9 are not both prime, and 23 and 29, 41 and 47 are not twins.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा द्विक अभाज्य संख्याओं का युग्म है?",
+          "choices": [
+            "7 और 9",
+            "11 और 13",
+            "23 और 27",
+            "41 और 47"
+          ],
+          "solution": "11 और 13 द्विक अभाज्य संख्याएँ हैं क्योंकि उनका अंतर 2 है। अन्य विकल्पों में अंतर 2 से अधिक है। 7 और 9 दोनों अभाज्य नहीं हैं, और 23 और 29, 41 और 47 द्विक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते द्विगुण अभाज्य संख्यांचे जोडे आहे?",
+          "choices": [
+            "7 आणि 9",
+            "11 आणि 13",
+            "23 आणि 27",
+            "41 आणि 47"
+          ],
+          "solution": "11 आणि 13 ही द्विगुण अभाज्य संख्या आहेत कारण त्यांच्यात 2 चा फरक आहे. इतर विकल्पांमध्ये 2 पेक्षा जास्त फरक आहे. 7 आणि 9 दोन्ही अभाज्य नाहीत, आणि 23 आणि 29, 41 आणि 47 ही द्विगुण नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "One number is not prime",
+        null,
+        "Believes twin primes must both be odd and assumes 27 is prime",
+        "Difference is not 2"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (11 and 13), as they are both prime and differ by 2. The other options are correctly dismissed: 7 and 9 includes a non-prime, 23 and 27 includes a non-prime, and 41 and 47 have a difference greater than 2.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 30,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "4. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 31,
+          "pageStart": 43,
+          "pageEnd": 46,
+          "headingPath": [
+            "4. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 32,
+          "pageStart": 46,
+          "pageEnd": 46,
+          "headingPath": [
+            "4. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:47:25.553Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

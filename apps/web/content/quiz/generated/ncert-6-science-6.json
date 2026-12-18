@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T19:43:56.254Z",
+  "generatedAt": "2026-11-07T07:45:32.530Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -5926,6 +5926,418 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T20:10:00.807Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which property of materials is determined by weighing?",
+      "choices": [
+        "Mass",
+        "Volume",
+        "Density",
+        "Solubility"
+      ],
+      "answerIndex": 0,
+      "solution": "Mass is determined by weighing because it measures the amount of matter in an object. Volume measures the space an object takes up, density is mass divided by volume, and solubility refers to how a substance dissolves in a liquid, none of which are directly measured by weighing.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस सामग्री के गुण का निर्धारण भार द्वारा किया जाता है?",
+          "choices": [
+            "द्रव्यमान",
+            "आयतन",
+            "घनत्व",
+            "विलेयता"
+          ],
+          "solution": "द्रव्यमान का निर्धारण भार द्वारा किया जाता है क्योंकि यह वस्तु में पदार्थ की मात्रा को मापता है। आयतन वस्तु द्वारा लिए गए स्थान को मापता है, घनत्व द्रव्यमान को आयतन से भाग देने पर प्राप्त होता है, और विलेयता एक पदार्थ के द्रव में घुलने की क्षमता को संदर्भित करता है, जिनमें से कोई भी भार द्वारा सीधे मापा नहीं जाता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सामग्रीच्या कोणत्या गुणधर्माचे वजन करून निर्धारित केले जाते?",
+          "choices": [
+            "द्रव्यमान",
+            "आयतन",
+            "घनता",
+            "विलेयता"
+          ],
+          "solution": "द्रव्यमान वजन करून निर्धारित केले जाते कारण ते वस्तूमध्ये असलेल्या पदार्थाचे प्रमाण मोजते. आयतन वस्तूने घेतलेल्या जागेचे मोजते, घनता द्रव्यमानाचे आयतनाने भागाकार असते आणि विलेयता एखाद्या द्रव्याच्या द्रवात विलीन होण्याच्या क्षमतेचे सूचित करते, जे वजन करून थेट मोजता येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses mass with weight",
+        "Confuses volume with mass",
+        "Confuses density with mass"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer (mass) and plausible distractors based on common misconceptions. The solution is accurate and aligns with the key.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.3 What are the different Properties of",
+            "Make your own ORS!"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.3 What are the different Properties of",
+            "Make your own ORS!"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.4 What is Matter?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:45:32.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a transparent material?",
+      "choices": [
+        "Frosted glass",
+        "Butter paper",
+        "Wood",
+        "Glass tumbler"
+      ],
+      "answerIndex": 3,
+      "solution": "Glass tumbler is transparent because light can pass through it clearly. Frosted glass and butter paper allow light to pass but scatter it, making them translucent. Wood does not allow light to pass through, making it opaque.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा पारदर्शी सामग्री का उदाहरण है?",
+          "choices": [
+            "फ्रॉस्टेड ग्लास",
+            "बटर पेपर",
+            "लकड़ी",
+            "ग्लास टम्बलर"
+          ],
+          "solution": "ग्लास टम्बलर पारदर्शी होता है क्योंकि प्रकाश इसमें स्पष्ट रूप से गुजर जाता है। फ्रॉस्टेड ग्लास और बटर पेपर प्रकाश को गुजरने देते हैं लेकिन इसे बिखेर देते हैं, जिसके कारण ये अर्धपारदर्शी होते हैं। लकड़ी प्रकाश के गुजरने की अनुमति नहीं देती, जिसके कारण यह अपारदर्शी होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक पारदर्शक सामग्रीचे उदाहरण आहे?",
+          "choices": [
+            "फ्रॉस्टेड काच",
+            "मक्खनाचा कागद",
+            "लाकड",
+            "काचेचा ग्लास"
+          ],
+          "solution": "काचेचा ग्लास पारदर्शक आहे कारण प्रकाश त्यातून स्पष्टपणे जाऊ शकतो. फ्रॉस्टेड काच आणि मक्खनाचा कागद प्रकाश जाऊ देतात परंतु त्यांच्यातून प्रकाश बिखरतो, ज्यामुळे ते अर्धपारदर्शक बनतात. लाकडातून प्रकाश जाऊ शकत नाही, ज्यामुळे ते अपारदर्शक बनतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses translucent with transparent",
+        "Confuses translucent with transparent",
+        "Confuses opaque with transparent",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Glass tumbler), as glass is a transparent material. Frosted glass and butter paper are translucent, and wood is opaque. The author's reasoning aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.3 What are the different Properties of",
+            "Materials?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.3 What are the different Properties of",
+            "Materials?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.3 What are the different Properties of",
+            "Materials?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:45:32.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which material would be best suited for making a tumbler that can hold water?",
+      "choices": [
+        "Cloth",
+        "Paper",
+        "Plastic",
+        "Wood"
+      ],
+      "answerIndex": 2,
+      "solution": "Plastic is the best choice because it is waterproof and does not allow water to pass through it. Cloth and paper absorb water, making them unsuitable for holding liquids. Wood can also absorb water and may swell or break down over time. Therefore, plastic is the most appropriate material for a tumbler that holds water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा सामग्री एक टम्बलर बनाने के लिए सबसे उपयुक्त होगी जो पानी रख सके?",
+          "choices": [
+            "कपड़ा",
+            "कागज",
+            "प्लास्टिक",
+            "लकड़ी"
+          ],
+          "solution": "प्लास्टिक सबसे अच्छा विकल्प है क्योंकि यह पानी के अपारगम्य होता है और यह पानी को नहीं छोड़ता है। कपड़ा और कागज पानी को अवशोषित कर लेते हैं, जिसके कारण इन्हें तरल पदार्थों के रखने के लिए अनुपयुक्त बना दिया जाता है। लकड़ी भी पानी को अवशोषित कर सकती है और समय के साथ फूल सकती है या टूट सकती है। इसलिए, पानी रखने वाले टम्बलर के लिए प्लास्टिक सबसे उपयुक्त सामग्री है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. All options are correctly translated and maintain their original correctness. The solution is faithful to the original explanation.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता सामग्री जल धारण करण्यासाठी एक टम्हाळा बनवण्यासाठी सर्वोत्तम असेल?",
+          "choices": [
+            "कपडा",
+            "कागद",
+            "प्लास्टिक",
+            "लाकड"
+          ],
+          "solution": "प्लास्टिक हा सर्वोत्तम निवड आहे कारण तो पाणी निरोधक आहे आणि पाणी त्यामधून जाऊ देत नाही. कपडा आणि कागद पाणी शोषून घेतात, ज्यामुळे ते द्रव्य धारण करण्यासाठी अनुपयुक्त ठरतात. लाकडही पाणी शोषून घेऊ शकते आणि वेळेसह फुगून जाऊ शकते किंवा तुटू शकते. त्यामुळे, पाणी धारण करणाऱ्या टम्हाळ्यासाठी प्लास्टिक ही उपयुक्त सामग्री आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a material that does not hold water.",
+        "Chooses a material that does not hold water.",
+        null,
+        "Chooses a material that does not hold water."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Plastic is the only material among the options that can hold water, making it the best choice for a tumbler.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "उपादानं भवेत्तस्ा (मूषा्ा:) मृत् त्त का लोहमेव च।",
+            "(रसरतनसमुचच् –१०.३)"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.2 How to Group Materials?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.2 How to Group Materials?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:45:32.530Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a material is transparent, which of the following is most likely true about it?",
+      "choices": [
+        "It is opaque",
+        "It is not easily seen through",
+        "It allows light to pass through",
+        "It is not a solid"
+      ],
+      "answerIndex": 2,
+      "solution": "A transparent material allows light to pass through completely, which is the defining characteristic of transparency. The option stating it is opaque is incorrect because opacity means light does not pass through. The option stating it is not easily seen through is also incorrect because transparency means it is easily seen through. The option about being a solid is unrelated to the property of transparency.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई पदार्थ अम्परदर्शी है, तो निम्नलिखित में से कौन-सा इसके बारे में सबसे अधिक संभावित सत्य है?",
+          "choices": [
+            "यह अपारदर्शी है",
+            "यह आसानी से देखा जा सकता है",
+            "यह प्रकाश के पार जाने देता है",
+            "यह एक ठोस नहीं है"
+          ],
+          "solution": "एक अम्परदर्शी पदार्थ पूरी तरह से प्रकाश के पार जाने देता है, जो अम्परदर्शिता की परिभाषा है। अपारदर्शी होने का विकल्प गलत है क्योंकि अपारदर्शिता का अर्थ है कि प्रकाश पार नहीं होता। आसानी से देखा जा सकता है के विकल्प को भी गलत कहा जा सकता है क्योंकि अम्परदर्शिता का अर्थ है कि इसे आसानी से देखा जा सकता है। ठोस होने के विकल्प का संबंध अम्परदर्शिता के गुण से असंबंधित है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोणता द्रव्य दृश्यमान असेल, तर खालीलपैकी कोणते सर्वात शक्य खरे असेल?",
+          "choices": [
+            "ते अदृश्य आहे",
+            "ते सहज दिसत नाही",
+            "ते प्रकाश वाहून नेते",
+            "ते घन नाही"
+          ],
+          "solution": "एका दृश्यमान द्रव्याचा प्रकाश पूर्णपणे वाहून नेणे ही दृश्यमानतेची वैशिष्ट्य आहे. अदृश्य असल्याचा विधान अयोग्य आहे कारण अदृश्यतेचा अर्थ प्रकाश वाहून नेणे नाही. सहज दिसत नाही असल्याचा विधान देखील अयोग्य आहे कारण दृश्यमानतेचा अर्थ सहज दिसत असणे आहे. घन नसण्याचा विधान दृश्यमानतेच्या गुणधर्माशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses transparency with opacity",
+        "Confuses transparency with being difficult to see through",
+        null,
+        "Incorrectly assumes transparency refers to being a liquid or gas"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that transparency means light passes through, and the distractors reflect common misconceptions about the terms opaque, translucent, and the physical state of materials.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.4 What is Matter?",
+            "गु मन्द हिम ह्निग्ध श् ‍लक्ष्ण सा नद्र मृ्दु ह्थिराः| गुष्णाः ससूक् म हिश्दा: हिंशहिः स हिपर्यराः||"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.4 What is Matter?",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.4 What is Matter?",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu106.pdf",
+          "ordinal": 12,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 6: Materials Around Us",
+            "6.4 What is Matter?",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:45:32.530Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

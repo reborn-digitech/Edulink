@@ -4689,6 +4689,639 @@
       "generatedAt": "2026-10-19T12:46:48.376Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the maximum amount of solute that can be dissolved in a fixed quantity of solvent at a particular temperature called?",
+      "choices": [
+        "Solubility",
+        "Saturation",
+        "Dissolution",
+        "Concentration"
+      ],
+      "answerIndex": 0,
+      "solution": "Solubility is the term used to describe the maximum amount of solute that can dissolve in a given amount of solvent at a specific temperature. Saturation refers to a solution that contains the maximum amount of solute possible, but it does not define the concept itself. Dissolution is the process of a solute dissolving, not the maximum amount. Concentration is a general measure of the amount of solute in a solution, not the maximum possible.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी निश्चित मात्रा में विलायक में घुले हुए विलेय की अधिकतम मात्रा क्या कहलाती है?",
+          "choices": [
+            "घुलावट",
+            "संतृप्ति",
+            "विलयन",
+            "सांद्रता"
+          ],
+          "solution": "घुलावट किसी विशिष्ट तापमान पर एक निश्चित मात्रा में विलायक में घुले हुए विलेय की अधिकतम मात्रा के बारे में शब्द है। संतृप्ति उस विलयन के बारे में है जिसमें अधिकतम संभव विलेय होता है, लेकिन यह अवधारणा को परिभाषित नहीं करता है। विलयन विलेय के विलयन की प्रक्रिया है, न कि अधिकतम मात्रा। सांद्रता विलयन में विलेय की मात्रा का एक सामान्य माप है, न कि अधिकतम संभव मात्रा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका निश्चित परिमाणाच्या विलायकात एखाद्या विरघळ्याच्या अधिकतम परिमाणाला काय म्हणतात?",
+          "choices": [
+            "विलेयता",
+            "संतृप्तता",
+            "विलयन",
+            "सांद्रता"
+          ],
+          "solution": "विलेयता हा शब्द एखाद्या विरघळ्याच्या अधिकतम परिमाणाच्या विलायकात विरघळण्याच्या क्षमतेच्या वर्णनासाठी वापरला जातो. संतृप्तता हा एखाद्या विलयनाचा असा गुणधर्म आहे ज्यामध्ये विरघळ्याचे अधिकतम परिमाण असते, परंतु तो संकल्पनेचे वर्णन करत नाही. विलयन हा विरघळ्याच्या विलीन होण्याच्या प्रक्रियेला म्हणतात, नाही की अधिकतम परिमाणाला. सांद्रता हा विलयनातील विरघळ्याच्या परिमाणाचा सामान्य मापदंड आहे, नाही की अधिकतम शक्य परिमाणाला.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses solubility with saturation, which refers to the state of a solution.",
+        "Confuses solubility with dissolution, which is the process of mixing.",
+        "Confuses solubility with concentration, which is a general term for the amount of solute in a solution."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly supported by the definition provided. The distractors represent common misconceptions about related terms.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 14,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 15,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:32:19.814Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a solute in a solution of sugar and water?",
+      "choices": [
+        "Water",
+        "Sugar",
+        "Air",
+        "Salt"
+      ],
+      "answerIndex": 1,
+      "solution": "In a solution, the solute is the substance that dissolves in the solvent. In the case of sugar and water, sugar is the solute and water is the solvent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन चीनी और पानी के घोल में एक विलेय है?",
+          "choices": [
+            "पानी",
+            "चीनी",
+            "हवा",
+            "नमक"
+          ],
+          "solution": "एक घोल में, विलेय वह पदार्थ होता है जो विलायक में घुल जाता है। चीनी और पानी के मामले में, चीनी विलेय होती है और पानी विलायक होता है।",
+          "imageAlt": "एक बीकर में तरल पदार्थ जिसमें चीनी पानी में घुल रही है",
+          "critique": "Translation is accurate, technical terms are correctly used in Hindi, and the question structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी चुना आणि पाण्याच्या द्रावणात एक विलेय आहे?",
+          "choices": [
+            "पाणी",
+            "चुना",
+            "वायू",
+            "खारा"
+          ],
+          "solution": "द्रावणात, विलेय हा तत्व असतो जो विलायकात विरघळतो. चुना आणि पाण्याच्या द्रावणाच्या बाबतीत, चुना हा विलेय आहे आणि पाणी हा विलायक आहे.",
+          "imageAlt": "एक बेकर मध्ये पाण्यात विरघळत असलेला चुना दाखवत असलेला द्रव",
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A beaker with a liquid showing sugar dissolving in water",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "beaker",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "liquid"
+              ]
+            }
+          ],
+          "texts": [
+            {
+              "x": 50,
+              "y": 10,
+              "label": "solute"
+            }
+          ]
+        },
+        "labels": {
+          "solute": {
+            "en": "sugar",
+            "hi": "चीनी",
+            "mr": "चुना"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses solvent with solute",
+        null,
+        "Confusion between solutions and mixtures of gases",
+        "not a solute in this specific solution"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is correct. The correct answer is sugar, and the reasoning aligns with standard definitions of solute and solvent.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.2 How Much Solute Can a Fixed Amount of",
+            "Activity 9.1: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.2 How Much Solute Can a Fixed Amount of",
+            "Activity 9.1: Let us investigate"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:32:19.814Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student measures the volume of a stone using a measuring cylinder, what will happen to the water level?",
+      "choices": [
+        "It will decrease",
+        "It will remain the same",
+        "It will increase",
+        "It will become cloudy"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'It will increase'. When a stone is placed in a measuring cylinder filled with water, it displaces the water, causing the water level to rise. The other options are incorrect because they do not reflect the physical principle of displacement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक मापन बेलन का उपयोग करके एक पत्थर के आयतन को मापता है, तो पानी का स्तर क्या होगा?",
+          "choices": [
+            "यह कम हो जाएगा",
+            "यह वही रहेगा",
+            "यह बढ़ जाएगा",
+            "यह धूली हो जाएगा"
+          ],
+          "solution": "सही उत्तर 'यह बढ़ जाएगा' है। जब एक पत्थर को पानी से भरे मापन बेलन में रखा जाता है, तो यह पानी को विस्थापित कर देता है, जिसके कारण पानी का स्तर बढ़ जाता है। अन्य विकल्प गलत हैं क्योंकि वे विस्थापन के भौतिक सिद्धांत को दर्शाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने मोजणीच्या नळीचा वापर करून एका शिलाखंडाचा आयतन मोजला, तर पाण्याचा पातळी काय होईल?",
+          "choices": [
+            "ती कमी होईल",
+            "ती त्याच राहील",
+            "ती वाढेल",
+            "ती ढगाळ होईल"
+          ],
+          "solution": "सही उत्तर 'ती वाढेल' आहे. पाण्याने भरलेल्या मोजणीच्या नळीत शिलाखंड ठेवल्यास, तो पाणी विस्थापित करतो, ज्यामुळे पाण्याचा पातळी वाढतो. इतर विकल्प अयोग्य आहेत कारण ते विस्थापनाच्या भौतिक तत्त्वाला प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think that the stone absorbs water and reduces the level",
+        "A pupil might think that the stone does not affect the water level",
+        null,
+        "A pupil might think that the stone changes the water's colour"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The stone displaces water, causing the water level to rise, which matches the correct answer. The author's reasoning for the distractors reflects plausible student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Activity 9.5: Let us measure 50 mL of water"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:32:19.814Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Why does a bamboo raft float on water?",
+      "choices": [
+        "Because it is heavy",
+        "Because it is made of wood",
+        "Because it is less dense than water",
+        "Because it is hollow"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Because it is less dense than water'. Bamboo rafts float because they are less dense than water, allowing them to displace a volume of water equal to their own weight. The other options are incorrect because they do not explain the principle of buoyancy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बांस के तैराक क्यों पानी पर तैरता है?",
+          "choices": [
+            "क्योंकि यह भारी है",
+            "क्योंकि यह लकड़ी से बना है",
+            "क्योंकि यह पानी की तुलना में कम घनत्व वाला है",
+            "क्योंकि यह खोखला है"
+          ],
+          "solution": "सही उत्तर 'क्योंकि यह पानी की तुलना में कम घनत्व वाला है' है। बांस के तैराक पानी पर तैरते हैं क्योंकि वे पानी के कम घनत्व वाले होते हैं, जिससे वे अपने वजन के बराबर आयतन वाले पानी को विस्थापित कर सकते हैं। अन्य विकल्प गलत हैं क्योंकि वे उत्प्लावन के सिद्धांत को समझाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the scientific concept of buoyancy using standard terminology. The answer key and explanation align perfectly with the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बांबूचा तुकडा पाण्यावर का तरंगतो?",
+          "choices": [
+            "कारण तो भारी आहे",
+            "कारण तो लाकडाचा बनलेला आहे",
+            "कारण तो पाण्यापेक्षा कमी घनत्वाचा आहे",
+            "कारण तो खोल आहे"
+          ],
+          "solution": "बरोबर उत्तर 'कारण तो पाण्यापेक्षा कमी घनत्वाचा आहे' आहे. बांबूचा तुकडा पाण्यावर तरंगतो कारण तो पाण्यापेक्षा कमी घनत्वाचा असतो, जेणेकरून तो आपल्या वजनाइतका पाणी विस्थापित करू शकतो. इतर विकल्प बॉयन्सीच्या तत्वाचे व्याख्यान करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. 'घनत्व' is the correct Marathi term for 'density' used in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think that weight alone determines floating",
+        "A pupil might think that material alone determines floating",
+        null,
+        "A pupil might think that shape alone determines floating"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, and the correct answer is clearly supported by the principle of buoyancy. The distractors reflect common misconceptions about floating and density.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Activity 9.5: Let us measure 50 mL of water"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:32:19.814Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the density of a substance increases, what happens to its volume?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It remains the same",
+        "It becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It decreases'. If the density of a substance increases, its volume decreases, assuming the mass remains constant. This is because density is mass divided by volume. The other options are incorrect because they contradict the relationship between density and volume.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी पदार्थ का घनत्व बढ़ता है, तो इसका आयतन क्या होता है?",
+          "choices": [
+            "यह बढ़ता है",
+            "यह घटता है",
+            "यह एक ही रहता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "सही उत्तर 'यह घटता है' है। यदि किसी पदार्थ का घनत्व बढ़ता है, तो इसका आयतन घटता है, यदि द्रव्यमान अपरिवर्तित रहे। यह घनत्व के द्रव्यमान के आयतन से विभाजन के कारण होता है। अन्य विकल्प गलत हैं क्योंकि वे घनत्व और आयतन के संबंध के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोणत्याही द्रव्याची घनता वाढते, तर त्याचा आयतन काय होतो?",
+          "choices": [
+            "तो वाढतो",
+            "तो घटतो",
+            "तो एकसारखा राहतो",
+            "तो शून्य होतो"
+          ],
+          "solution": "बरोबर उत्तर 'तो घटतो' आहे. जर कोणत्याही द्रव्याची घनता वाढते, तर त्याचा आयतन घटतो, जर द्रव्यमान स्थिर राहिल्यास. हे घनता म्हणजे द्रव्यमान भागिले आयतन असे असते. इतर उत्तरे चुकीची आहेत कारण ते घनता आणि आयतन यांच्या संबंधाला विरोध करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think that density and volume are directly proportional",
+        null,
+        "A pupil might think that volume is unaffected by density",
+        "A pupil might think that volume becomes zero when density increases"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is logically sound. The key is correct, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Activity 9.5: Let us measure 50 mL of water"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Safety First"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:32:19.814Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following best explains why the meniscus is formed in a measuring cylinder?",
+      "choices": [
+        "It is caused by the weight of the liquid",
+        "It is caused by the surface tension of the liquid",
+        "It is caused by the shape of the cylinder",
+        "It is caused by the temperature of the liquid"
+      ],
+      "answerIndex": 1,
+      "solution": "The meniscus is formed due to the surface tension of the liquid, which causes it to curve at the edges. This phenomenon is observed in all liquids and is important for accurate volume measurement. The other options do not correctly explain the cause of the meniscus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा वास्तव में मापन बेलन में मेनिस्कस के बनने की व्याख्या करता है?",
+          "choices": [
+            "इसका कारण तरल का भार है",
+            "इसका कारण तरल की सतह तनाव है",
+            "इसका कारण बेलन के आकार है",
+            "इसका कारण तरल के तापमान है"
+          ],
+          "solution": "मेनिस्कस तरल के सतह तनाव के कारण बनता है, जो इसे किनारों पर वक्र कर देता है। यह घटना सभी तरलों में देखी जाती है और सटीक आयतन मापन के लिए महत्वपूर्ण है। अन्य विकल्प मेनिस्कस के कारण की सही व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वाटा मोजण्याच्या बेलीत असलेल्या मेनिस्कसच्या निर्मितीचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "ते द्रवाच्या वजनामुळे होते",
+            "ते द्रवाच्या सततापृष्ठामुळे होते",
+            "ते बेलीच्या आकृतीमुळे होते",
+            "ते द्रवाच्या तापमानामुळे होते"
+          ],
+          "solution": "मेनिस्कस द्रवाच्या सततापृष्ठामुळे तयार होतो, जे त्याच्या किनारांवर वक्रता उत्पन्न करतो. हे घटना सर्व द्रवांमध्ये दिसते आणि अचूक आयतन मोजण्यासाठी महत्वाची आहे. इतर विकल्प असलेल्या मेनिस्कसच्या कारणाचे योग्य स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the cause of the meniscus with weight",
+        null,
+        "Thinks the shape of the cylinder is the main factor",
+        "Assumes temperature affects the meniscus formation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as surface tension is the primary cause of the meniscus. The other options represent common misconceptions about the phenomenon.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Activity 9.3: Let us measure"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu109.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: — The Amazing World of Solutes, Solvents, and Solutions",
+            "9.5 What Is Density?",
+            "Activity 9.4: Let us observe and calculate"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:32:19.814Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

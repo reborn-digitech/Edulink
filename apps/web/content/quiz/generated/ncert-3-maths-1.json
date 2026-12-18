@@ -808,6 +808,104 @@
       "generatedAt": "2026-10-22T20:52:50.101Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a number name with two words?",
+      "choices": [
+        "Ten",
+        "Fifty",
+        "Seventy",
+        "Forty-two"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'forty-two' because it is written with two words separated by a hyphen. The other options are single words and do not meet the requirement of having two words in their name.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा दो शब्दों वाले संख्या के नाम का उदाहरण है?",
+          "choices": [
+            "दस",
+            "पचास",
+            "सत्तासी",
+            "चालीस-दो"
+          ],
+          "solution": "सही उत्तर 'चालीस-दो' है क्योंकि इसे एक बारीक रेखा द्वारा अलग किए गए दो शब्दों में लिखा जाता है। अन्य विकल्प एकल शब्द हैं और उनके नाम में दो शब्द होने की आवश्यकता के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original question and solution, with appropriate Hindi number names and correct grammatical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते दोन शब्दांच्या संख्या नावाचे उदाहरण आहे?",
+          "choices": [
+            "दहा",
+            "पन्नास",
+            "सत्तर",
+            "चाळीस-दोन"
+          ],
+          "solution": "बरोबर उत्तर 'चाळीस-दोन' आहे कारण ते एका छेदाने विभाजित दोन शब्दांमध्ये लिहिले जाते. इतर विकल्प एकल शब्द आहेत आणि त्यांच्या नावामध्ये दोन शब्द असण्याच्या आवश्यकतेला पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi numerical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks 'ten' has two words",
+        "Thinks 'fifty' has two words",
+        "Thinks 'seventy' has two words','Correct answer",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. 'Forty-two' is the only two-word number name among the options, and the reasoning is sound.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: What’s in a Name?"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm101.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: What’s in a Name?",
+            "Karti k"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm101.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: What’s in a Name?",
+            "Karti k",
+            "Let us Think"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:34:33.543Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

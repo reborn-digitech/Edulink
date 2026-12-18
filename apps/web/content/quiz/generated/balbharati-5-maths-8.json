@@ -1,0 +1,499 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 8 — Multiples and Factors",
+  "name": "Multiples and Factors",
+  "slug": "balbharati-maths-5-multiples-and-factors",
+  "summary": "This chapter teaches about multiples and factors of numbers and how to find them.",
+  "position": 8,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 8 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 8 - गुणज और गुणनखंड",
+      "summary": "इस अध्याय में संख्याओं के गुणज और गुणनखंड और उन्हें कैसे खोजें इसके बारे में सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 8 - गुणज आणि गुणक",
+      "summary": "ही अध्याय संख्यांचे गुणज आणि गुणक कसे शोधायचे याबद्दल शिकवते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:48:51.109Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is a multiple of 10?",
+      "choices": [
+        "15",
+        "20",
+        "25",
+        "35"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 20 because 20 is divisible by 10. 15, 25, and 35 are not divisible by 10.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या 10 का गुणज है?",
+          "choices": [
+            "15",
+            "20",
+            "25",
+            "35"
+          ],
+          "solution": "सही उत्तर 20 है क्योंकि 20, 10 से विभाज्य है। 15, 25 और 35, 10 से विभाज्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 10 चा गुणक आहे?",
+          "choices": [
+            "15",
+            "20",
+            "25",
+            "35"
+          ],
+          "solution": "बरोबर उत्तर 20 आहे कारण 20 ला 10 ने भाग जातो. 15, 25 आणि 35 ला 10 ने भाग जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses multiples of 5 with multiples of 10",
+        null,
+        "Confuses multiples of 5 with multiples of 10",
+        "Confuses multiples of 5 with multiples of 10"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 20, which is a multiple of 10. The other options are multiples of 5 but not 10, and the author's reasoning for the distractors is valid as it reflects a common misconception.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 39,
+          "pageStart": 56,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 40,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 41,
+          "pageStart": 58,
+          "pageEnd": 59,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:48:51.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a composite number?",
+      "choices": [
+        "7",
+        "11",
+        "13",
+        "15"
+      ],
+      "answerIndex": 3,
+      "solution": "A composite number has more than two factors. Among the options, 15 is a composite number because it has factors 1, 3, 5, and 15. 7, 11, and 13 are prime numbers because they have only two factors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक भाज्य संख्या है?",
+          "choices": [
+            "7",
+            "11",
+            "13",
+            "15"
+          ],
+          "solution": "एक भाज्य संख्या के दो से अधिक गुणनखंड होते हैं। विकल्पों में, 15 एक भाज्य संख्या है क्योंकि इसके गुणनखंड 1, 3, 5 और 15 हैं। 7, 11 और 13 अभाज्य संख्याएँ हैं क्योंकि इनके केवल दो गुणनखंड होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'भाज्य संख्या' (composite number) and 'अभाज्य संख्या' (prime number) are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणती एक संयुक्त संख्या आहे?",
+          "choices": [
+            "7",
+            "11",
+            "13",
+            "15"
+          ],
+          "solution": "एका संयुक्त संख्येचे दोनपेक्षा जास्त अपवर्तक असतात. पर्यायांमध्ये, 15 ही एक संयुक्त संख्या आहे कारण तिचे अपवर्तक 1, 3, 5 आणि 15 असतात. 7, 11 आणि 13 ही अभाज्य संख्या आहेत कारण त्यांचे केवळ दोन अपवर्तक असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses prime numbers with composite numbers",
+        "Confuses prime numbers with composite numbers",
+        "Confuses prime numbers with composite numbers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. 15 is a composite number with more than two factors, while 7, 11, and 13 are prime numbers. The distractors are all prime numbers, and the reasoning that students confuse them with composite numbers is valid.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 42,
+          "pageStart": 59,
+          "pageEnd": 61,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 43,
+          "pageStart": 61,
+          "pageEnd": 61,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:48:51.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 12 is a multiple of 6, then what is the smallest multiple of 12 that is also a multiple of 6?",
+      "choices": [
+        "12",
+        "18",
+        "24",
+        "30"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 12 because 12 is a multiple of 6 and the smallest multiple of itself. 18 is a multiple of 6 but not the smallest multiple of 12. 24 is a multiple of 12 but not the smallest. 30 is a multiple of 6 but not the smallest multiple of 12.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 12, 6 का गुणज है, तो 12 का सबसे छोटा गुणज क्या है जो 6 का भी गुणज है?",
+          "choices": [
+            "12",
+            "18",
+            "24",
+            "30"
+          ],
+          "solution": "सही उत्तर 12 है क्योंकि 12, 6 का गुणज है और इसका सबसे छोटा गुणज है। 18, 6 का गुणज है लेकिन 12 का सबसे छोटा गुणज नहीं है। 24, 12 का गुणज है लेकिन सबसे छोटा नहीं है। 30, 6 का गुणज है लेकिन 12 का सबसे छोटा गुणज नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 12 हा 6 चा गुणक असेल, तर 12 चा सर्वात लहान गुणक कोणता असेल जो 6 चा गुणक देखील असेल?",
+          "choices": [
+            "12",
+            "18",
+            "24",
+            "30"
+          ],
+          "solution": "बरोबर उत्तर 12 आहे कारण 12 हा 6 चा गुणक आहे आणि तो आपल्याच गुणकापैकी सर्वात लहान आहे. 18 हा 6 चा गुणक आहे पण 12 चा सर्वात लहान गुणक नाही. 24 हा 12 चा गुणक आहे पण सर्वात लहान नाही. 30 हा 6 चा गुणक आहे पण 12 चा सर्वात लहान गुणक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses multiples of 6 with multiples of 12",
+        "Confuses multiples of 6 with multiples of 12",
+        "Confuses multiples of 6 with multiples of 12"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is logically sound. The correct answer is 12, as it is the smallest multiple of 12 that is also a multiple of 6. The author's reasoning is correct, and the distractors are based on a plausible misconception.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 39,
+          "pageStart": 56,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 40,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 41,
+          "pageStart": 58,
+          "pageEnd": 59,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:48:51.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following numbers is the smallest number that is divisible by both 12 and 18?",
+      "choices": [
+        "36",
+        "24",
+        "18",
+        "12"
+      ],
+      "answerIndex": 0,
+      "solution": "The smallest number divisible by both 12 and 18 is their least common multiple. The LCM of 12 and 18 is 36. 24 is divisible by 12 but not by 18. 18 is divisible by 18 but not by 12. 12 is divisible by 12 but not by 18.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या वह सबसे छोटी संख्या है जो 12 और 18 दोनों से विभाज्य है?",
+          "choices": [
+            "36",
+            "24",
+            "18",
+            "12"
+          ],
+          "solution": "12 और 18 दोनों से विभाज्य सबसे छोटी संख्या उनका लघुत्तम समापवर्त्य होता है। 12 और 18 का ल.स. 36 है। 24, 12 से विभाज्य है लेकिन 18 से नहीं। 18, 18 से विभाज्य है लेकिन 12 से नहीं। 12, 12 से विभाज्य है लेकिन 18 से नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 12 आणि 18 दोन्ही ने भागल्याचा सर्वात लहान संख्या आहे?",
+          "choices": [
+            "36",
+            "24",
+            "18",
+            "12"
+          ],
+          "solution": "12 आणि 18 दोन्ही ने भागल्याचा सर्वात लहान संख्या त्यांचा लघुत्तम सामाईक अपवर्तक आहे. 12 आणि 18 चा लघुत्तम सामाईक अपवर्तक 36 आहे. 24 ला 12 ने भाग जातो पण 18 ने भाग जात नाही. 18 ला 18 ने भाग जातो पण 12 ने भाग जात नाही. 12 ला 12 ने भाग जातो पण 18 ने भाग जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses LCM with a multiple of one of the numbers but not the other",
+        "Confuses the least common multiple with one of the original numbers",
+        "Student thinks the smallest number divisible by 12 and 18 is the smaller of the two numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the least common multiple of 12 and 18 as 36, and the reasoning for each distractor aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 42,
+          "pageStart": 59,
+          "pageEnd": 61,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 43,
+          "pageStart": 61,
+          "pageEnd": 61,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:48:51.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If 12 is a multiple of 6, what is the next multiple of 6 after 12?",
+      "choices": [
+        "14",
+        "16",
+        "18",
+        "20"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 18 because 18 is the next number after 12 that is a multiple of 6. 14, 16, and 20 are not multiples of 6.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 12, 6 का गुणज है, तो 12 के बाद अगला 6 का गुणज क्या है?",
+          "choices": [
+            "14",
+            "16",
+            "18",
+            "20"
+          ],
+          "solution": "सही उत्तर 18 है क्योंकि 18, 12 के बाद अगला 6 का गुणज है। 14, 16 और 20, 6 के गुणज नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "6 चा गुणक 12 असल्यास 12 नंतरचा 6 चा गुणक कोणता असेल?",
+          "choices": [
+            "14",
+            "16",
+            "18",
+            "20"
+          ],
+          "solution": "बरोबर उत्तर 18 असेल कारण 18 हा 12 नंतरचा संख्या आहे जी 6 चा गुणक आहे. 14, 16 आणि 20 हे 6 चे गुणक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses multiples of 2 with multiples of 6",
+        "Confuses multiples of 2 with multiples of 6",
+        null,
+        "Confuses multiples of 2 with multiples of 6"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 18, as it is the next multiple of 6 after 12. The distractors (14, 16, 20) are even numbers but not multiples of 6. The author's reasoning for the wrong options is valid, as students might confuse multiples of 2 with multiples of 6.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 39,
+          "pageStart": 56,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 40,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 41,
+          "pageStart": 58,
+          "pageEnd": 59,
+          "headingPath": [
+            "8. Multiples and Factors",
+            "Part Two"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:48:51.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

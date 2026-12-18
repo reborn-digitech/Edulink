@@ -1,0 +1,1698 @@
+{
+  "subject": "CHEMISTRY",
+  "classLevel": 11,
+  "chapter": "Chapter 8 — Elements of Group 1 and 2",
+  "name": "Elements of Group 1 and 2",
+  "slug": "balbharati-chemistry-11-elements-of-group-1-and-2",
+  "summary": "This chapter discusses the properties and characteristics of elements in Group 1 and Group 2 of the periodic table.",
+  "position": 8,
+  "source": "generated against Balbharati Chemistry, Class 11, chapter 8 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 8 - समूह 1 और 2 के तत्व",
+      "summary": "इस अध्याय में आवर्त सारणी के समूह 1 और 2 के तत्वों के गुण और विशेषताओं की चर्चा की गई है।"
+    },
+    "mr": {
+      "name": "अध्याय 8 - समूह 1 आणि 2 चे घटक",
+      "summary": "हा अध्याय आवर्त सारणीतील समूह 1 आणि 2 च्या घटकांच्या गुणधर्मांची चर्चा करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी रसायनशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T15:49:00.963Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which element is the first element in the periodic table?",
+      "choices": [
+        "Hydrogen",
+        "Helium",
+        "Lithium",
+        "Beryllium"
+      ],
+      "answerIndex": 0,
+      "solution": "Hydrogen is the first element in the periodic table because it has the lowest atomic number, which is 1. Helium, lithium, and beryllium all have higher atomic numbers and therefore appear later in the periodic table.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा तत्व आवर्त सारणी का पहला तत्व है?",
+          "choices": [
+            "हाइड्रोजन",
+            "हीलियम",
+            "लिथियम",
+            "बेरिलियम"
+          ],
+          "solution": "हाइड्रोजन आवर्त सारणी का पहला तत्व है क्योंकि इसकी परमाणु संख्या सबसे कम है, जो 1 है। हीलियम, लिथियम और बेरिलियम की परमाणु संख्या अधिक है और इसलिए आवर्त सारणी में बाद में आते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with proper use of Hindi scientific terms. The structure and meaning match the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता घटक आवर्त सारणीतील पहिला घटक आहे?",
+          "choices": [
+            "हायड्रोजन",
+            "हिलियम",
+            "लिथियम",
+            "बेरिलियम"
+          ],
+          "solution": "हायड्रोजन आवर्त सारणीतील पहिला घटक आहे कारण त्याचा सर्वात कमी परमाणु क्रमांक 1 आहे. हिलियम, लिथियम आणि बेरिलियम यांचा परमाणु क्रमांक जास्त असल्याने ते आवर्त सारणीत नंतर येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses hydrogen with helium, which is the second element",
+        "selects lithium, which is the third element",
+        "chooses beryllium, which is the fourth element"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly hydrogen. The author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 151,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 152,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 153,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which group in the periodic table contains elements with a valency of one?",
+      "choices": [
+        "Group 1",
+        "Group 2",
+        "Group 13",
+        "Group 17"
+      ],
+      "answerIndex": 0,
+      "solution": "Elements in Group 1 have one electron in their outermost shell, which they can lose to form a +1 ion, giving them a valency of one. Group 2 elements lose two electrons, resulting in a valency of two. Group 13 elements typically lose three electrons, and Group 17 elements gain one electron, making their valencies different from one.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आवर्त सारणी के किस समूह में एक बंधुता वाले तत्व होते हैं?",
+          "choices": [
+            "समूह 1",
+            "समूह 2",
+            "समूह 13",
+            "समूह 17"
+          ],
+          "solution": "समूह 1 के तत्वों में उनके बाह्यतम कोश में एक इलेक्ट्रॉन होता है, जिसे वे +1 आयन बनाने के लिए खो देते हैं, जिसके कारण उनकी बंधुता एक होती है। समूह 2 के तत्व दो इलेक्ट्रॉन खो देते हैं, जिसके कारण उनकी बंधुता दो होती है। समूह 13 के तत्व आमतौर पर तीन इलेक्ट्रॉन खो देते हैं, और समूह 17 के तत्व एक इलेक्ट्रॉन ग्रहण कर लेते हैं, जिसके कारण उनकी बंधुता एक से अलग होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आवर्त सारणीमधील कोणत्या गटामध्ये एक वैयक्तिकता असलेले घटक आहेत?",
+          "choices": [
+            "गट 1",
+            "गट 2",
+            "गट 13",
+            "गट 17"
+          ],
+          "solution": "गट 1 मधील घटकांमध्ये त्यांच्या बाह्यतम कक्षामध्ये एक इलेक्ट्रॉन असतो, जो ते +1 आयॉन बनविण्यासाठी गमावू शकतात, ज्यामुळे त्यांची वैयक्तिकता एक होते. गट 2 च्या घटकांनी दोन इलेक्ट्रॉन गमावले जातात, ज्यामुळे त्यांची वैयक्तिकता दोन होते. गट 13 च्या घटक सामान्यतः तीन इलेक्ट्रॉन गमावतात, आणि गट 17 च्या घटकांनी एक इलेक्ट्रॉन जोडला जातो, ज्यामुळे त्यांची वैयक्तिकता एक नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses group 1 with group 2",
+        "Confuses group number with the number of valence electrons, thinking group 13 elements have one valence electron",
+        "Confuses halogens with alkali metals due to similar reactivity patterns"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly Group 1. The author's reasoning for the distractors reflects common misconceptions among students.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 154,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 155,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 156,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which group in the periodic table contains elements with a valency of two?",
+      "choices": [
+        "Group 1",
+        "Group 2",
+        "Group 13",
+        "Group 17"
+      ],
+      "answerIndex": 1,
+      "solution": "Elements in Group 2 have two electrons in their outermost shell, which they can lose to form ions with a +2 charge, giving them a valency of two. Group 1 elements have one electron to lose, resulting in a valency of one. Group 13 elements typically have a valency of three, and Group 17 elements usually have a valency of one, as they gain one electron to complete their outer shell.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आवर्त सारणी के किस समूह में द्विसंयोजकता वाले तत्व होते हैं?",
+          "choices": [
+            "समूह 1",
+            "समूह 2",
+            "समूह 13",
+            "समूह 17"
+          ],
+          "solution": "समूह 2 के तत्वों में उनके बाह्यतम कक्ष में दो इलेक्ट्रॉन होते हैं, जो वे खो देते हैं और +2 आवेश वाले आयन बनाते हैं, जिसके कारण उनकी द्विसंयोजकता होती है। समूह 1 के तत्वों में एक इलेक्ट्रॉन खो देने के कारण एक संयोजकता होती है। समूह 13 के तत्व आमतौर पर तीन संयोजकता रखते हैं, और समूह 17 के तत्व अपने बाह्यतम कक्ष को पूरा करने के लिए एक इलेक्ट्रॉन जोड़ते हैं, जिसके कारण उनकी संयोजकता एक होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are in line with standard Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आवर्त सारणीतील कोणत्या गटामध्ये द्विसंयोजकता असलेले घटक आहेत?",
+          "choices": [
+            "गट 1",
+            "गट 2",
+            "गट 13",
+            "गट 17"
+          ],
+          "solution": "गट 2 मधील घटकांमध्ये त्यांच्या बाह्यतम कक्षात दोन इलेक्ट्रॉन असतात, जे ते निर्माण करून धनावेश असलेले आयन बनवू शकतात ज्यामुळे त्यांची संयोजकता दोन होते. गट 1 मधील घटकांमध्ये एक इलेक्ट्रॉन असतो, जे निर्माण करून त्यांची संयोजकता एक होते. गट 13 मधील घटकांची सामान्यतः संयोजकता तीन असते, आणि गट 17 मधील घटकांची संयोजकता सामान्यतः एक असते, कारण ते आपला बाह्यतम कक्ष पूर्ण करण्यासाठी एक इलेक्ट्रॉन जोडू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses group 1 with group 2",
+        null,
+        "Does not recall the valency of group 2",
+        "Misremember the valency of group 13, which has 3 valence electrons, but is not relevant here, and Group 17 has a valency of 1, but is not the correct group for valency two in this context."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Group 2, as these elements have a valency of two. The reasoning in the author's solution is sound, and the misconceptions listed for the distractors are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 154,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 155,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 156,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the general electronic configuration of group 1 elements?",
+      "choices": [
+        "ns",
+        "ns^2",
+        "np^1",
+        "np^2"
+      ],
+      "answerIndex": 0,
+      "solution": "Group 1 elements have one electron in their outermost shell, which corresponds to the electronic configuration ns. This is because they are in the s-block and have a single valence electron. The other options represent different electron configurations found in other groups of the periodic table.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समूह 1 तत्वों का सामान्य इलेक्ट्रॉनिक विन्यास क्या है?",
+          "choices": [
+            "ns",
+            "ns^2",
+            "np^1",
+            "np^2"
+          ],
+          "solution": "समूह 1 तत्वों के बाह्यतम कोश में एक इलेक्ट्रॉन होता है, जो इलेक्ट्रॉनिक विन्यास ns के अनुरूप होता है। इसका कारण यह है कि वे s-ब्लॉक में होते हैं और एक एकल संयोजी इलेक्ट्रॉन होता है। अन्य विकल्प अन्य समूहों में पाए जाने वाले विभिन्न इलेक्ट्रॉनिक विन्यासों का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used for 's-block' and 'valence electron' as found in standard Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समूह 1 घटकांची सामान्य इलेक्ट्रॉनिक विन्यास कशाप्रमाणे असतो?",
+          "choices": [
+            "ns",
+            "ns^2",
+            "np^1",
+            "np^2"
+          ],
+          "solution": "समूह 1 घटकांमध्ये त्यांच्या बाह्यतम कक्षात एक इलेक्ट्रॉन असतो, जे इलेक्ट्रॉनिक विन्यास ns ला अनुरूप असतो. हे कारण ते s-ब्लॉकमध्ये असून एक एकल वैधता इलेक्ट्रॉन असतो. इतर विकल्पांमध्ये इतर समूहांमध्ये आढळणारे इलेक्ट्रॉनिक विन्यास असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure of the question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses group 1 with group 2",
+        "Does not recall the electronic configuration of group 1",
+        "Misunderstands the configuration of group 13, which has np^1, but is not relevant here, and group 17 has np^5, which is also not relevant here."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is ns, as group 1 elements have one electron in their outermost s orbital. The other options correspond to different groups, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 154,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 155,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 156,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the general electronic configuration of group 2 elements?",
+      "choices": [
+        "ns",
+        "ns^2",
+        "np^1",
+        "np^2"
+      ],
+      "answerIndex": 1,
+      "solution": "Group 2 elements have two electrons in their outermost s orbital, which gives them the electronic configuration ns^2. This is a characteristic of all elements in this group. The other options represent configurations for different groups, such as group 1 or p-block elements, and therefore do not apply.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समूह 2 के तत्वों का सामान्य इलेक्ट्रॉनिक विन्यास क्या है?",
+          "choices": [
+            "ns",
+            "ns^2",
+            "np^1",
+            "np^2"
+          ],
+          "solution": "समूह 2 के तत्वों के बाह्यतम s कक्षक में दो इलेक्ट्रॉन होते हैं, जिसके कारण इनका इलेक्ट्रॉनिक विन्यास ns^2 होता है। यह इस समूह के सभी तत्वों की विशेषता है। अन्य विकल्प विभिन्न समूहों, जैसे समूह 1 या p-ब्लॉक तत्वों के विन्यास का प्रतिनिधित्व करते हैं, इसलिए इनका उपयोग नहीं किया जा सकता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समूह 2 घटकांचे सामान्य इलेक्ट्रॉनिक विन्यास काय आहे?",
+          "choices": [
+            "ns",
+            "ns^2",
+            "np^1",
+            "np^2"
+          ],
+          "solution": "समूह 2 घटकांमध्ये त्यांच्या बाह्यतम s ऑर्बिटलमध्ये दोन इलेक्ट्रॉन असतात, ज्यामुळे त्यांचा इलेक्ट्रॉनिक विन्यास ns^2 असतो. हे समूहातील सर्व घटकांचे वैशिष्ट्य आहे. इतर विकल्पांमध्ये वेगवेगळ्या समूहांचे विन्यास असतात, जसे की समूह 1 किंवा p-ब्लॉक घटक, आणि त्यामुळे ते लागू होत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses group 2 with group 1",
+        null,
+        "Does not recall the electronic configuration of group 2",
+        "Misunderstands the configuration of group 13, which has np^1, but is not relevant here, and group 17 has np^5, which is also not relevant here."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is ns^2, which matches the general electronic configuration of group 2 elements. The author's reasoning is sound and aligns with standard chemistry knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 154,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 155,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 156,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a property of hydrogen peroxide?",
+      "choices": [
+        "It is a strong reducing agent in basic medium",
+        "It is a strong oxidising agent in acidic medium",
+        "It is a colourless liquid with a strong odour",
+        "It is immiscible with water"
+      ],
+      "answerIndex": 1,
+      "solution": "Hydrogen peroxide acts as a strong oxidising agent in acidic medium due to its ability to accept electrons in such conditions. It is not a strong reducing agent, as it tends to oxidise rather than reduce. It is a colourless liquid, not a very pale blue one, and it is fully miscible with water, not immiscible.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा हाइड्रोजन परॉक्साइड का गुण है?",
+          "choices": [
+            "यह क्षारीय माध्यम में एक मजबूत अपचायक एजेंट है",
+            "यह अम्लीय माध्यम में एक मजबूत ऑक्सीकारक एजेंट है",
+            "यह एक रंगहीन तरल पदार्थ है जिसकी एक मजबूत गंध है",
+            "यह पानी के साथ अमिश्रणीय है"
+          ],
+          "solution": "हाइड्रोजन परॉक्साइड अम्लीय माध्यम में एक मजबूत ऑक्सीकारक एजेंट के रूप में कार्य करता है क्योंकि ऐसी स्थितियों में इसकी इलेक्ट्रॉन ग्रहण करने की क्षमता होती है। यह एक मजबूत अपचायक एजेंट नहीं है, क्योंकि यह अपचयन के बजाय ऑक्सीकरण करता है। यह एक रंगहीन तरल पदार्थ है, न कि एक बहुत हल्के नीले रंग का। यह पानी के साथ पूरी तरह से मिश्रणीय है, न कि अमिश्रणीय।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता हायड्रोजन परऑक्साइडचा गुणधर्म आहे?",
+          "choices": [
+            "ते क्षारीय माध्यमात एक तीव्र अपचायक एजंट आहे",
+            "ते अम्लीय माध्यमात एक तीव्र ऑक्सीकरण एजंट आहे",
+            "ते एक रंगहीन द्रव आहे आणि त्याचा तीव्र वास आहे",
+            "ते पाण्याशी अमिश्रणीय आहे"
+          ],
+          "solution": "हायड्रोजन परऑक्साइड अम्लीय माध्यमात तीव्र ऑक्सीकरण एजंट म्हणून कार्य करते, कारण अशा परिस्थितीत त्याची इलेक्ट्रॉन ग्रहण करण्याची क्षमता असते. ते तीव्र अपचायक एजंट नसते, कारण ते अपचयन करण्याऐवजी ऑक्सीकरण करते. ते रंगहीन द्रव असते, त्याचा रंग खूप पांढरा नसतो, आणि ते पाण्याशी पूर्णपणे विलीन होते, त्यामुळे ते अमिश्रणीय नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the medium in which hydrogen peroxide acts as an oxidising agent",
+        null,
+        "Misunderstands the strength of hydrogen peroxide as an oxidising agent",
+        "Incorrectly assumes the colour and solubility of hydrogen peroxide"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as hydrogen peroxide acts as a strong oxidizing agent in acidic medium. The author's solution is accurate, and the reasons for the distractors align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 166,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 167,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 168,
+          "pageStart": 132,
+          "pageEnd": 132,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following reactions is used to prepare dihydrogen in the laboratory?",
+      "choices": [
+        "Zn(s) + 2HCl(aq) → ZnCl2(aq) + H2(g)",
+        "1: C(s) + H2O(l) → CO2(g) + H2(g)",
+        "2H2O(l) → H2(g) + O2(g)",
+        "3: CH4(g) + H2O(g) → CO(g) + 3H2(g)"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct reaction involves zinc reacting with hydrochloric acid to produce zinc chloride and dihydrogen gas, which is a common laboratory method. Option 1 shows a combustion reaction of carbon, not a preparation method. Option 2 is the electrolysis of water, typically not used in standard laboratory settings. Option 3 represents a steam reforming process, used industrially, not in the lab.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी अभिक्रिया प्रयोगशाला में डाइहाइड्रोजन के निर्माण के लिए प्रयोग की जाती है?",
+          "choices": [
+            "Zn(s) + 2HCl(aq) → ZnCl2(aq) + H2(g)",
+            "C(s) + H2O(l) → CO2(g) + H2(g)",
+            "2H2O(l) → H2(g) + O2(g)",
+            "CH4(g) + H2O(g) → CO(g) + 3H2(g)"
+          ],
+          "solution": "सही अभिक्रिया जिंक के जिंक क्लोराइड और डाइहाइड्रोजन गैस के उत्पादन के लिए हाइड्रोक्लोरिक अम्ल के साथ अभिक्रिया करती है, जो एक सामान्य प्रयोगशाला विधि है। विकल्प 1 कार्बन की दहन अभिक्रिया दर्शाता है, निर्माण विधि नहीं। विकल्प 2 पानी के विद्युत अपघटन के लिए है, जिसका आमतौर पर मानक प्रयोगशाला सेटिंग में उपयोग नहीं किया जाता है। विकल्प 3 भाप पुनर्जनन प्रक्रिया का प्रतिनिधित्व करता है, जिसका उद्योग में उपयोग किया जाता है, प्रयोगशाला में नहीं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately translated, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणती अभिक्रिया शाळेत डायहायड्रोजन तयार करण्यासाठी वापरली जाते?",
+          "choices": [
+            "Zn(s) + 2HCl(aq) → ZnCl2(aq) + H2(g)",
+            "C(s) + H2O(l) → CO2(g) + H2(g)",
+            "2H2O(l) → H2(g) + O2(g)",
+            "CH4(g) + H2O(g) → CO(g) + 3H2(g)"
+          ],
+          "solution": "योग्य अभिक्रिया द्वारे जिंक लवणीय हायड्रोक्लोरिक अम्लाशी अभिक्रिया करून जिंक क्लोराइड आणि डायहायड्रोजन वायू तयार होतो, ही एक सामान्य शाळेतील पद्धत आहे. पर्याय 1 मध्ये कार्बनची ज्वलन अभिक्रिया दर्शवली आहे, जी एक तयारीची पद्धत नाही. पर्याय 2 ही पाण्याची विद्युत अपघटन आहे, जी सामान्य शाळेतील वातावरणात वापरली जात नाही. पर्याय 3 ही भाप पुनर्जनक प्रक्रिया दर्शवते, जी औद्योगिकरित्या वापरली जाते, शाळेत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the reaction of steam with carbon to produce water gas with the correct lab preparation of hydrogen",
+        "Confuses the stoichiometry of water electrolysis",
+        "Confuses the steam methane reforming reaction with the actual lab preparation of dihydrogen"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as it represents the standard laboratory preparation of dihydrogen by reacting zinc with dilute HCl. The other options are either industrial processes or involve incorrect stoichiometry or reactions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 151,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 152,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 153,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is the correct formula for sodium hydroxide?",
+      "choices": [
+        "Na₂O",
+        "NaOH",
+        "NaCl",
+        "Na₂CO₃"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct formula for sodium hydroxide is NaOH. Sodium hydroxide is an ionic compound formed between sodium (Na⁺) and hydroxide (OH⁻) ions. Na₂O is sodium oxide, NaCl is sodium chloride, and Na₂CO₃ is sodium carbonate. These are different compounds with different chemical properties.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सोडियम हाइड्रॉक्साइड का सही सूत्र है?",
+          "choices": [
+            "Na₂O",
+            "NaOH",
+            "NaCl",
+            "Na₂CO₃"
+          ],
+          "solution": "सोडियम हाइड्रॉक्साइड का सही सूत्र NaOH है। सोडियम हाइड्रॉक्साइड एक आयनिक यौगिक है जो सोडियम (Na⁺) और हाइड्रॉक्साइड (OH⁻) आयनों के बीच बनता है। Na₂O सोडियम ऑक्साइड है, NaCl सोडियम क्लोराइड है और Na₂CO₃ सोडियम कार्बोनेट है। ये विभिन्न यौगिक हैं जिनके विभिन्न रासायनिक गुण होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match Indian curriculum usage, and the correct answer remains option (2) as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते सोडियम हायड्रॉक्साइडचे योग्य सूत्र आहे?",
+          "choices": [
+            "Na₂O",
+            "NaOH",
+            "NaCl",
+            "Na₂CO₃"
+          ],
+          "solution": "सोडियम हायड्रॉक्साइडचे योग्य सूत्र NaOH आहे. सोडियम हायड्रॉक्साइड हे आयनिक यौगिक आहे जो सोडियम (Na⁺) आणि हायड्रॉक्साइड (OH⁻) आयनांमध्ये बनतो. Na₂O हे सोडियम ऑक्साइड आहे, NaCl हे सोडियम क्लोराइड आहे आणि Na₂CO₃ हे सोडियम कार्बोनेट आहे. या वेगवेगळ्या यौगिकांचे वेगवेगळे रासायनिक गुणधर्म आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses sodium hydroxide with sodium oxide",
+        null,
+        "Confuses sodium hydroxide with sodium chloride",
+        "Confuses sodium hydroxide with sodium carbonate"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution correctly identifies NaOH as the formula for sodium hydroxide. The distractors are common compounds that students might confuse with sodium hydroxide, and the reasons provided align with typical student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 163,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 164,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 165,
+          "pageStart": 130,
+          "pageEnd": 130,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason hydrogen is placed separately in the periodic table?",
+      "choices": [
+        "It has a unique electronic configuration",
+        "It is the lightest element",
+        "It is not reactive",
+        "It is a noble gas"
+      ],
+      "answerIndex": 0,
+      "solution": "Hydrogen is placed separately because its electronic configuration is unique, allowing it to behave like both alkali metals and halogens. The other options are incorrect because hydrogen is not the lightest element in terms of chemical behavior, it is highly reactive, and it is not a noble gas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हाइड्रोजन को आवर्त सारणी में अलग क्यों रखा गया है?",
+          "choices": [
+            "इसका एक अद्वितीय इलेक्ट्रॉनिक विन्यास है",
+            "यह सबसे हल्का तत्व है",
+            "यह अक्रिय है",
+            "यह एक निष्क्रिय गैस है"
+          ],
+          "solution": "हाइड्रोजन को अलग रखा गया क्योंकि इसका इलेक्ट्रॉनिक विन्यास अद्वितीय है, जिसके कारण यह एल्कली धातुओं और हैलोजन दोनों के समान व्यवहार कर सकता है। अन्य विकल्प गलत हैं क्योंकि हाइड्रोजन रासायनिक व्यवहार के आधार पर सबसे हल्का तत्व नहीं है, यह बहुत अभिक्रियाशील है और यह एक निष्क्रिय गैस नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आवर्त सारणीत हायड्रोजनच वेगळ्यापणे ठेवले जाण्याचे मुख्य कारण काय आहे?",
+          "choices": [
+            "त्याचे एक अद्वितीय इलेक्ट्रॉनिक विन्यास आहे",
+            "ते सर्वात हलके घटक आहे",
+            "ते अक्रिय आहे",
+            "ते निष्क्रिय वायू आहे"
+          ],
+          "solution": "हायड्रोजन वेगळ्यापणे ठेवले जाते कारण त्याचे इलेक्ट्रॉनिक विन्यास अद्वितीय आहे, ज्यामुळे ते अल्कली धातूंसारखे आणि हॅलोजनसारखे वर्तन करू शकते. इतर विकल्प चुकीचे आहेत कारण हायड्रोजन रासायनिक वर्तनाच्या दृष्टीने सर्वात हलके घटक नाही, ते उच्च प्रतीचे अभिक्रियाशील आहे आणि ते निष्क्रिय वायू नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students often confuse the reason for hydrogen's placement with its physical properties",
+        "selects the lightest element, which is true but not the main reason for its placement",
+        "chooses a property that is not true about hydrogen"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as hydrogen's unique electronic configuration justifies its separate placement. The other options are either incorrect (like option 3) or not the main reason (like options 1 and 2). The author's reasoning aligns with the solution.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 151,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 152,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 153,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The atomic radius of potassium is greater than that of sodium. What is the main reason for this?",
+      "choices": [
+        "The atomic number of potassium is higher than that of sodium",
+        "The nuclear charge of potassium is higher than that of sodium",
+        "Potassium has more electrons in its valence shell than sodium",
+        "Potassium has a larger number of energy levels than sodium"
+      ],
+      "answerIndex": 3,
+      "solution": "The atomic radius increases down a group because the number of energy levels increases. Potassium is below sodium in group 1, so it has more energy levels, making its atomic radius larger. The other options are incorrect because atomic number and nuclear charge are not the main reasons for the difference in atomic radius in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पोटैशियम की परमाणु त्रिज्या सोडियम की तुलना में बड़ी होती है। इसका मुख्य कारण क्या है?",
+          "choices": [
+            "पोटैशियम की परमाणु संख्या सोडियम की तुलना में अधिक होती है",
+            "पोटैशियम के नाभिकीय आवेश सोडियम के नाभिकीय आवेश से अधिक होता है",
+            "पोटैशियम में सोडियम की तुलना में अपने संयोजी कोश में अधिक इलेक्ट्रॉन होते हैं",
+            "पोटैशियम में सोडियम की तुलना में अधिक ऊर्जा स्तर होते हैं"
+          ],
+          "solution": "एक समूह में नीचे जाने पर परमाणु त्रिज्या बढ़ जाती है क्योंकि ऊर्जा स्तरों की संख्या बढ़ जाती है। पोटैशियम समूह 1 में सोडियम के नीचे होता है, इसलिए इसके अधिक ऊर्जा स्तर होते हैं, जिसके कारण इसकी परमाणु त्रिज्या बड़ी होती है। अन्य विकल्प गलत हैं क्योंकि परमाणु संख्या और नाभिकीय आवेश इस मामले में परमाणु त्रिज्या में अंतर के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "केरीयमचा परमाणू त्रिज्या सोडियमपेकी जास्त आहे. ह्याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "केरीयमचा परमाणु क्रमांक सोडियमपेकी जास्त आहे",
+            "केरीयमचा न्यूक्लियस आवेश सोडियमपेकी जास्त आहे",
+            "केरीयमला सोडियमपेकी जास्त इलेक्ट्रॉन त्याच्या बाह्य शेलात आहेत",
+            "केरीयमला सोडियमपेकी जास्त ऊर्जा स्तर आहेत"
+          ],
+          "solution": "एका गटात खाली जाताना परमाणु त्रिज्या वाढते कारण ऊर्जा स्तरांची संख्या वाढते. केरीयम हा गट 1 मध्ये सोडियमपेकी खाली आहे, म्हणून त्याला जास्त ऊर्जा स्तर असतात, ज्यामुळे त्याची परमाणु त्रिज्या जास्त असते. इतर विकल्प चुकीचे आहेत कारण ह्यांमध्ये परमाणु क्रमांक आणि न्यूक्लियस आवेश हे मुख्य कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses atomic number with atomic size",
+        "Confuses nuclear charge with atomic size",
+        "Incorrectly assumes valence electrons determine atomic size in this context",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the increase in atomic radius down a group is due to an increase in the number of energy levels. The reasoning for the distractors aligns with common misconceptions about atomic structure.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 157,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 158,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 159,
+          "pageStart": 126,
+          "pageEnd": 126,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is the most abundant element in the universe?",
+      "choices": [
+        "Hydrogen",
+        "Oxygen",
+        "Carbon",
+        "Iron"
+      ],
+      "answerIndex": 0,
+      "solution": "Hydrogen is the most abundant element in the universe because it was primarily formed during the Big Bang and is the main fuel for stars. Oxygen, carbon, and iron are much less abundant, as they are produced in smaller quantities through stellar processes and supernovae.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन ब्रह्मांड में सबसे प्रचुरता से पाया जाने वाला तत्व है?",
+          "choices": [
+            "हाइड्रोजन",
+            "ऑक्सीजन",
+            "कार्बन",
+            "लोहा"
+          ],
+          "solution": "हाइड्रोजन ब्रह्मांड में सबसे प्रचुरता से पाया जाने वाला तत्व है क्योंकि यह मुख्य रूप से बिग बैंग के दौरान बना था और तारों का मुख्य ईंधन है। ऑक्सीजन, कार्बन और लोहा बहुत कम पाए जाते हैं, क्योंकि ये तारे के प्रक्रियाओं और सुपरनोवा के माध्यम से छोटी मात्रा में बनते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी ब्रह्मांडात सर्वाधिक प्रमाणात असलेला घटक कोणता आहे?",
+          "choices": [
+            "हायड्रोजन",
+            "ऑक्सिजन",
+            "कार्बन",
+            "लोह"
+          ],
+          "solution": "ब्रह्मांडात सर्वाधिक प्रमाणात हायड्रोजन असतो कारण तो मुख्यतः बिग बॅंग च्या काळात तयार झाला आणि तो ताऱ्यांचा मुख्य ईंधन आहे. ऑक्सिजन, कार्बन आणि लोह ताऱ्यांच्या प्रक्रियांमुळे आणि सुपरनोव्हामुळे लहान प्रमाणात तयार होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and answer are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the most abundant element in the universe with the most abundant in Earth's atmosphere",
+        "Confuses hydrogen with carbon due to carbon's frequent mention in organic chemistry and life-related contexts.",
+        "Confuses the most abundant element with a common metal found in Earth's core"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and fact-based. Hydrogen is indeed the most abundant element in the universe, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 151,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 152,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 153,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The first ionization enthalpy of magnesium is higher than that of sodium. What is the main reason for this?",
+      "choices": [
+        "Magnesium has a smaller atomic radius than sodium",
+        "The valence electrons in magnesium are more tightly held than in sodium",
+        "Magnesium has a higher number of electrons than sodium",
+        "Magnesium is more reactive than sodium"
+      ],
+      "answerIndex": 1,
+      "solution": "The first ionization enthalpy is the energy required to remove an electron from a neutral atom. Magnesium has a higher nuclear charge and its valence electrons are more tightly held than sodium's, making it harder to remove an electron. The other options are incorrect because atomic radius and reactivity do not directly explain the higher ionization enthalpy in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मैग्नीशियम की प्रथम आयनीकरण एन्थैल्पी सोडियम की तुलना में अधिक होती है। इसका मुख्य कारण क्या है?",
+          "choices": [
+            "मैग्नीशियम का परमाणु त्रिज्या सोडियम की तुलना में छोटा होता है",
+            "मैग्नीशियम के संयोजी इलेक्ट्रॉन सोडियम की तुलना में अधिक मजबूती से बंधे होते हैं",
+            "मैग्नीशियम में सोडियम की तुलना में अधिक इलेक्ट्रॉन होते हैं",
+            "मैग्नीशियम सोडियम की तुलना में अधिक अभिक्रियाशील होता है"
+          ],
+          "solution": "प्रथम आयनीकरण एन्थैल्पी एक उदासीन परमाणु से एक इलेक्ट्रॉन को हटाने की आवश्यकता ऊर्जा होती है। मैग्नीशियम में अधिक नाभिकीय आवेश होता है और इसके संयोजी इलेक्ट्रॉन सोडियम की तुलना में अधिक मजबूती से बंधे होते हैं, जिसके कारण इलेक्ट्रॉन को हटाना कठिन होता है। अन्य विकल्प गलत हैं क्योंकि परमाणु त्रिज्या और अभिक्रियाशीलता इस मामले में उच्च आयनीकरण एन्थैल्पी के लिए सीधे रूप से व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मॅग्नेशियमचा पहिला आयनीकरण एन्थॅल्पी सोडियमपेकी जास्त आहे. ह्याचे मुख्य कारण काय आहे?",
+          "choices": [
+            "मॅग्नेशियमचा परमाणू त्रिज्या सोडियमपेकी लहान आहे",
+            "मॅग्नेशियममधील बाह्य इलेक्ट्रॉन सोडियमपेकी जास्त घटक असतात",
+            "मॅग्नेशियममध्ये सोडियमपेकी जास्त इलेक्ट्रॉन असतात",
+            "मॅग्नेशियम सोडियमपेकी जास्त प्रतिक्रियाशील आहे"
+          ],
+          "solution": "पहिला आयनीकरण एन्थॅल्पी हा निरपेक्ष परमाणूमधून एक इलेक्ट्रॉन काढून टाकण्यासाठी आवश्यक ऊर्जा आहे. मॅग्नेशियममध्ये जास्त न्यूक्लियर चार्ज असून त्याचे बाह्य इलेक्ट्रॉन सोडियमपेकी जास्त घटक असतात, ज्यामुळे इलेक्ट्रॉन काढून टाकणे कठीण होते. इतर विकल्प अयोग्य आहेत कारण परमाणू त्रिज्या आणि प्रतिक्रियाशीलता हे या प्रकरणात जास्त आयनीकरण एन्थॅल्पीचे लक्षण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses atomic radius with ionization enthalpy",
+        null,
+        "Misunderstands the relationship between electron binding and ionization enthalpy",
+        "Incorrectly assumes electron count affects ionization enthalpy directly"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the valence electrons in magnesium are more tightly held due to higher nuclear charge, which directly explains the higher ionization enthalpy. The other options reflect common misconceptions about atomic radius, electron count, and reactivity.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 157,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 158,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 159,
+          "pageStart": 126,
+          "pageEnd": 126,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following elements is expected to have the highest ionization enthalpy?",
+      "choices": [
+        "Magnesium",
+        "Calcium",
+        "Sodium",
+        "Potassium"
+      ],
+      "answerIndex": 0,
+      "solution": "Magnesium has the highest ionization enthalpy among the given elements because it is in a higher period and has a smaller atomic size compared to calcium, sodium, and potassium. Ionization enthalpy generally increases across a period due to the increasing nuclear charge and decreasing atomic size, which makes it harder to remove an electron. Therefore, magnesium, being in period 3, has a higher ionization enthalpy than calcium (period 4) and the alkali metals sodium and potassium (periods 3 and 4 respectively).",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा तत्व अपेक्षित आयनन एन्थैल्पी के उच्चतम मान की अपेक्षा कर सकता है?",
+          "choices": [
+            "मैग्नीशियम",
+            "कैल्शियम",
+            "सोडियम",
+            "पोटैशियम"
+          ],
+          "solution": "मैग्नीशियम दिए गए तत्वों में आयनन एन्थैल्पी के उच्चतम मान की अपेक्षा कर सकता है क्योंकि यह एक उच्चतर आवर्त में होता है और कैल्शियम, सोडियम और पोटैशियम की तुलना में छोटा परमाणु आकार होता है। आयनन एन्थैल्पी सामान्य रूप से आवर्त में बढ़ती है क्योंकि परमाणु केंद्रक के आवेश में वृद्धि होती है और परमाणु आकार घटता है, जो इलेक्ट्रॉन के निकालने में कठिनाई पैदा करता है। इसलिए, मैग्नीशियम, जो आवर्त 3 में होता है, कैल्शियम (आवर्त 4) और अल्कली धातुओं सोडियम और पोटैशियम (क्रमशः आवर्त 3 और 4) की तुलना में अधिक आयनन एन्थैल्पी रखता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता घटक उत्सर्जन एन्थॅल्पीच्या उच्चतम मूल्याची अपेक्षा ठेवतो?",
+          "choices": [
+            "मॅग्नेशियम",
+            "कॅल्शियम",
+            "सोडियम",
+            "पोटॅशियम"
+          ],
+          "solution": "मॅग्नेशियम दिलेल्या घटकांमध्ये उत्सर्जन एन्थॅल्पीच्या उच्चतम मूल्याची अपेक्षा ठेवतो कारण तो उच्च आवर्तात असून कॅल्शियम, सोडियम आणि पोटॅशियम यांच्या तुलनेत लहान परमाणु आकार असतो. आवर्ताच्या दिशेने उत्सर्जन एन्थॅल्पी सामान्यतः वाढते, त्याचे कारण वाढते नाभिकीय आवेश आणि घटकाच्या परमाणु आकारात कमी होणे आहे, जे इलेक्ट्रॉन काढून टाकणे कठीण करते. त्यामुळे, मॅग्नेशियम, जो आवर्त 3 मध्ये असतो, तो कॅल्शियम (आवर्त 4) आणि अल्कली धातू सोडियम आणि पोटॅशियम (आवर्त 3 आणि 4) यांच्या तुलनेत उत्सर्जन एन्थॅल्पीच्या उच्चतम मूल्याची अपेक्षा ठेवतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology used in Marathi textbooks, and preserves the structure and meaning of the original question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses periodic trends in ionization enthalpy",
+        "Confuses atomic size with ionization enthalpy",
+        "Confuses ionization enthalpy with metallic character"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies magnesium as having the highest ionization enthalpy among the given elements due to its position in the periodic table. The reasoning aligns with the trend of increasing ionization enthalpy across a period.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 163,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 164,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 165,
+          "pageStart": 130,
+          "pageEnd": 130,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does LiCl have some covalent character while NaCl is predominantly ionic?",
+      "choices": [
+        "Li has a higher ionization enthalpy than Na",
+        "Li has a smaller size and higher charge density than Na",
+        "Na has more electrons in its valence shell than Li",
+        "Na has a higher electronegativity than Li"
+      ],
+      "answerIndex": 1,
+      "solution": "Li⁺ has a smaller size and higher charge density than Na⁺, which allows it to polarize the Cl⁻ ion more, resulting in some covalent character in LiCl. The other options are incorrect because ionization enthalpy, valence electrons, and electronegativity do not directly explain the covalent character in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "LiCl में कुछ सहसंयोजक प्रकृति क्यों होती है जबकि NaCl अधिकांशतः आयनिक होता है?",
+          "choices": [
+            "Li के आयनन एन्थैल्पी Na की तुलना में अधिक होती है",
+            "Li का आकार छोटा और आवेश घनत्व Na की तुलना में अधिक होता है",
+            "Na के बाह्य कोश में Li की तुलना में अधिक इलेक्ट्रॉन होते हैं",
+            "Na की विद्युत संयोजकता Li की तुलना में अधिक होती है"
+          ],
+          "solution": "Li⁺ का आकार छोटा होता है और आवेश घनत्व Na⁺ की तुलना में अधिक होता है, जिसके कारण यह Cl⁻ आयन को अधिक प्रभावित कर सकता है, जिससे LiCl में कुछ सहसंयोजक प्रकृति उत्पन्न होती है। अन्य विकल्प गलत हैं क्योंकि आयनन एन्थैल्पी, बाह्य कोश में इलेक्ट्रॉन और विद्युत संयोजकता इस संदर्भ में सहसंयोजक प्रकृति की व्याख्या करने में सीधे से नहीं आते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ली क्लोराइडमध्ये कोव्हेंट पारदर्शकता का असते आणि नॅटो नॅटो क्लोराइडमध्ये अधिक प्रमाणात आयनिक का असते?",
+          "choices": [
+            "लीच्या आयनीकरण एन्थॅल्पी ने नॅटोच्या तुलनेत जास्त असते",
+            "लीचा आकार लहान असून नॅटोच्या तुलनेत जास्त आवेश घनता असते",
+            "नॅटोला लीच्या तुलनेत अधिक वैद्युत विद्युत विभाजन असते",
+            "नॅटोची विद्युत ऋणता लीच्या तुलनेत जास्त असते"
+          ],
+          "solution": "ली+ चा आकार लहान असून नॅटो+ च्या तुलनेत जास्त आवेश घनता असते, ज्यामुळे तो क्लोराइड आयॉनला अधिक पोलराइज करू शकतो, ज्यामुळे ली क्लोराइडमध्ये कोव्हेंट पारदर्शकता असते. इतर विकल्प चुकीचे आहेत कारण आयनीकरण एन्थॅल्पी, वैद्युत विभाजन आणि विद्युत ऋणता हे या संदर्भात कोव्हेंट पारदर्शकतेचे व्याख्यान न करता नक्की नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms and meaning of the original question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ionization enthalpy with polarizing power",
+        null,
+        "Incorrectly assumes valence electrons determine covalent character",
+        "Incorrectly assumes electronegativity affects covalent character in this context"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as Li⁺ has a smaller size and higher charge density than Na⁺, leading to greater polarization of Cl⁻ and covalent character in LiCl. The other options are incorrect because ionization enthalpy, valence electrons, and electronegativity do not directly explain the covalent character in this context.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 157,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 158,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 159,
+          "pageStart": 126,
+          "pageEnd": 126,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following statements about sodium carbonate is correct?",
+      "choices": [
+        "It is highly soluble in water in its anhydrous form",
+        "It is used as a water softener because it reacts with calcium and magnesium ions",
+        "It is not affected by atmospheric CO₂",
+        "It is prepared by the Solvay process using potassium chloride"
+      ],
+      "answerIndex": 1,
+      "solution": "Sodium carbonate is used as a water softener because it reacts with calcium and magnesium ions in hard water, forming insoluble carbonates that precipitate out. This removes the hardness-causing ions from the water. Sodium carbonate is highly soluble in water in its decahydrate form, not in its anhydrous form. It is affected by atmospheric CO₂, which can convert it back into sodium bicarbonate. The Solvay process uses sodium chloride, not potassium chloride, to prepare sodium carbonate.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन सोडियम कार्बोनेट के बारे में सही है?",
+          "choices": [
+            "इसके अनहाइड्रस रूप में पानी में यह अत्यधिक विलेय होता है",
+            "इसका जल की कठोरता को कम करने के लिए उपयोग किया जाता है क्योंकि यह कैल्शियम एवं मैग्नीशियम आयनों के साथ अभिक्रिया करता है",
+            "इसे वातावरणीय CO₂ से कोई प्रभाव नहीं पड़ता",
+            "इसका निर्माण सोल्वे प्रक्रिया द्वारा पोटैशियम क्लोराइड के उपयोग से किया जाता है"
+          ],
+          "solution": "सोडियम कार्बोनेट का जल की कठोरता को कम करने के लिए उपयोग किया जाता है क्योंकि यह कठोर जल में कैल्शियम एवं मैग्नीशियम आयनों के साथ अभिक्रिया करके अविलेय कार्बोनेट बनाता है जो अवक्षेपित हो जाते हैं। इससे जल की कठोरता उत्पन्न करने वाले आयन जल से दूर हो जाते हैं। सोडियम कार्बोनेट अपने डेकाहाइड्रेट रूप में पानी में अत्यधिक विलेय होता है, अनहाइड्रेट रूप में नहीं। इसे वातावरणीय CO₂ द्वारा प्रभावित किया जा सकता है, जो इसे सोडियम बाइकार्बोनेट में परिवर्तित कर सकता है। सोल्वे प्रक्रिया में सोडियम क्लोराइड का उपयोग किया जाता है, पोटैशियम क्लोराइड के बजाय, सोडियम कार्बोनेट के निर्माण के लिए।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोडियम कार्बोनेट बद्दल खालीलपैकी कोणता विधान बरोबर आहे?",
+          "choices": [
+            "त्याच्या अनहायड्रस रूपात पाण्यात त्याची उच्च द्राव्यता असते",
+            "त्याचा वापर कॅल्शियम आणि मॅग्नेशियम आयॉनसह प्रतिक्रिया करून पाण्याचे मऊ करण्यासाठी केला जातो",
+            "त्याला वातावरणातील CO₂ पासून प्रभावित केले जात नाही",
+            "त्याचे तयारी केरोसिन क्लोराइड वापरून सॉल्वे प्रक्रियेद्वारे केले जाते"
+          ],
+          "solution": "सोडियम कार्बोनेट पाण्याचे मऊ करण्यासाठी वापरला जातो कारण तो कठोर पाण्यातील कॅल्शियम आणि मॅग्नेशियम आयॉनसह प्रतिक्रिया करून अविलीन कार्बोनेट बनवतो जे अवक्षेप पडतात. हे कठोरता निर्माण करणारे आयॉन्स पाण्यातून काढून टाकतात. सोडियम कार्बोनेट त्याच्या डेकाहायड्रेट रूपात पाण्यात उच्च द्राव्यता असते, त्याच्या अनहायड्रस रूपात नाही. त्याला वातावरणातील CO₂ पासून प्रभावित केले जाते, जे त्याला सोडियम बाइकार्बोनेटमध्ये बदलू शकते. सॉल्वे प्रक्रियेद्वारे सोडियम क्लोराइड वापरला जातो, केरोसिन क्लोराइड नाही, सोडियम कार्बोनेट तयार करण्यासाठी.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology appropriate for a Marathi-medium science curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses solubility of different forms of sodium carbonate",
+        null,
+        "Confuses the role of sodium carbonate in water treatment",
+        "Confuses the reagents used in the Solvay process"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the use of sodium carbonate as a water softener and explains the other options accurately. The reasoning for the wrong options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 163,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 164,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 165,
+          "pageStart": 130,
+          "pageEnd": 130,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is an example of a reaction where hydrogen peroxide acts as a reducing agent?",
+      "choices": [
+        "2Fe²⁺ + 2H⁺ + H₂O₂ → 2Fe³⁺ + 2H₂O",
+        "2MnO₄⁻ + 6H⁺ + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂",
+        "H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O",
+        "H₂O₂ → 2H₂O + O₂"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is '2MnO₄⁻ + 6H⁺ + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂' because in this reaction, hydrogen peroxide donates electrons and is oxidized, acting as a reducing agent. The option '2Fe²⁺ + 2H⁺ + H₂O₂ → 2Fe³⁺ + 2H₂O' shows hydrogen peroxide acting as an oxidizing agent. The option 'H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O' is a reduction reaction, not involving a reducing agent. The option 'H₂O₂ → 2H₂O + O₂' represents decomposition, not a reducing action.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अभिक्रिया का उदाहरण है जिसमें हाइड्रोजन परॉक्साइड अपचायक के रूप में कार्य करता है?",
+          "choices": [
+            "2Fe²⁺ + 2H⁺ + H₂O₂ → 2Fe³⁺ + 2H₂O",
+            "2MnO₄⁻ + 6H⁺ + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂",
+            "H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O",
+            "H₂O₂ → 2H₂O + O₂"
+          ],
+          "solution": "सही विकल्प '2MnO₄⁻ + 6H⁺ + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂' है क्योंकि इस अभिक्रिया में हाइड्रोजन परॉक्साइड इलेक्ट्रॉन देता है और ऑक्सीकृत होता है, अपचायक के रूप में कार्य करता है। विकल्प '2Fe²⁺ + 2H⁺ + H₂O₂ → 2Fe³⁺ + 2H₂O' में हाइड्रोजन परॉक्साइड ऑक्सीकारक के रूप में कार्य करता है। विकल्प 'H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O' अपचयन अभिक्रिया है, जिसमें अपचायक की भूमिका नहीं होती। विकल्प 'H₂O₂ → 2H₂O + O₂' वियोजन के रूप में है, अपचायक क्रिया नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अभिक्रियेचा उदाहरण आहे जेथे हायड्रोजन परॉक्साइड घटक पदार्थ म्हणून कार्य करते?",
+          "choices": [
+            "2Fe²⁺ + 2H⁺ + H₂O₂ → 2Fe³⁺ + 2H₂O",
+            "2MnO₄⁻ + 6H⁺ + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂",
+            "H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O",
+            "H₂O₂ → 2H₂O + O₂"
+          ],
+          "solution": "सही विकल्प '2MnO₄⁻ + 6H⁺ + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂' आहे कारण या अभिक्रियेत, हायड्रोजन परॉक्साइड इलेक्ट्रॉन देते आणि ऑक्सीकृत होते, घटक पदार्थ म्हणून कार्य करते. विकल्प '2Fe²⁺ + 2H⁺ + H₂O₂ → 2Fe³⁺ + 2H₂O' हायड्रोजन परॉक्साइड ऑक्सीकरण पदार्थ म्हणून कार्य करत असल्याचे दर्शवतो. विकल्प 'H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O' घटना अभिक्रिया आहे, घटक पदार्थाचा वापर करत नाही. विकल्प 'H₂O₂ → 2H₂O + O₂' विघटन दर्शवतो, घटक क्रिया नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning, with appropriate Marathi terminology for chemical reactions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses oxidizing and reducing agents",
+        null,
+        "does not recognize the context of a reducing agent",
+        "misinterprets the reaction as a reduction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, where H₂O₂ is oxidized to O₂, acting as a reducing agent. The other options either show H₂O₂ as an oxidizing agent, as a reduction, or in a decomposition reaction, which are all common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 166,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 167,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 168,
+          "pageStart": 132,
+          "pageEnd": 132,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is lithium aluminium hydride (LAH) used in organic synthesis?",
+      "choices": [
+        "It is a source of hydride ions",
+        "It is a source of oxygen ions",
+        "It is a source of chloride ions",
+        "It is a source of nitride ions"
+      ],
+      "answerIndex": 0,
+      "solution": "Lithium aluminium hydride (LAH) is a source of hydride ions, which are essential for reducing organic compounds in synthesis. The other options are incorrect because LAH does not release oxygen, chloride, or nitride ions under typical reaction conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्यों लिथियम एलुमिनियम हाइड्राइड (LAH) का जैव-रसायन संश्लेषण में उपयोग किया जाता है?",
+          "choices": [
+            "यह हाइड्राइड आयनों का स्रोत है",
+            "यह ऑक्सीजन आयनों का स्रोत है",
+            "यह क्लोराइड आयनों का स्रोत है",
+            "यह नाइट्राइड आयनों का स्रोत है"
+          ],
+          "solution": "लिथियम एलुमिनियम हाइड्राइड (LAH) हाइड्राइड आयनों का स्रोत है, जो संश्लेषण में जैव-रसायन के अपचयन के लिए आवश्यक हैं। अन्य विकल्प गलत हैं क्योंकि LAH सामान्य प्रतिक्रिया परिस्थितियों में ऑक्सीजन, क्लोराइड या नाइट्राइड आयन नहीं छोड़ता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium chemistry textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ऑर्गेनिक संश्लेषणात लिथियम अल्यूमिनियम हायड्राइड (LAH) का वापर केला जातो?",
+          "choices": [
+            "हायड्राइड आयनांचा स्रोत आहे",
+            "ऑक्सिजन आयनांचा स्रोत आहे",
+            "क्लोराइड आयनांचा स्रोत आहे",
+            "नाइट्राइड आयनांचा स्रोत आहे"
+          ],
+          "solution": "लिथियम अल्यूमिनियम हायड्राइड (LAH) हायड्राइड आयनांचा स्रोत आहे, जे संश्लेषणात ऑर्गेनिक यौगिकांच्या घटनेसाठी आवश्यक आहेत. इतर विकल्प चुकीचे आहेत कारण LAH सामान्य अभिक्रिया परिस्थितीत ऑक्सिजन, क्लोराइड किंवा नाइट्राइड आयन निर्मुक्त करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for chemical ions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the type of ions released by LAH",
+        "Incorrectly assumes the type of ions released by LAH",
+        "Misunderstands the composition of LAH"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is clearly supported by the chemical nature of lithium aluminium hydride, and the distractors reflect common misconceptions about its composition.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 166,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 167,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 168,
+          "pageStart": 132,
+          "pageEnd": 132,
+          "headingPath": [
+            "8. Elements of Group 1 and 2",
+            "8. Elements of Groups 1 and Group 2",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:49:00.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

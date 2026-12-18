@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T21:12:42.876Z",
+  "generatedAt": "2026-11-07T09:17:29.933Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -877,6 +877,671 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T10:29:42.802Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the product of (-3) × 4?",
+      "choices": [
+        "-12",
+        "12",
+        "7",
+        "-1"
+      ],
+      "answerIndex": 0,
+      "solution": "The product of a negative integer and a positive integer is a negative integer. So, (-3) × 4 = -12. The option '12' is incorrect because it ignores the sign. The option '7' is incorrect as it adds the numbers instead of multiplying. The option '-1' is incorrect as it incorrectly adds the absolute values and keeps the sign.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "(-3) × 4 का गुणनफल क्या है?",
+          "choices": [
+            "-12",
+            "12",
+            "7",
+            "-1"
+          ],
+          "solution": "एक ऋणात्मक पूर्णांक और एक धनात्मक पूर्णांक का गुणनफल एक ऋणात्मक पूर्णांक होता है। अतः (-3) × 4 = -12। विकल्प '12' गलत है क्योंकि यह चिह्न को अनदेखा कर देता है। विकल्प '7' गलत है क्योंकि यह संख्याओं को जोड़ देता है बजाय गुणा के। विकल्प '-1' गलत है क्योंकि यह निरपेक्ष मानों को जोड़ देता है और चिह्न बनाए रखता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "(-3) × 4 चा गुणाकार किती आहे?",
+          "choices": [
+            "-12",
+            "12",
+            "7",
+            "-1"
+          ],
+          "solution": "ऋणात्मक पूर्णांक आणि धनात्मक पूर्णांकचा गुणाकार ऋणात्मक पूर्णांक असतो. म्हणून, (-3) × 4 = -12. विकल्प '12' अयोग्य आहे कारण तो चिन्ह नजरअंदाज करतो. विकल्प '7' अयोग्य आहे कारण तो संख्या जोडतो आणि गुणाकार करत नाही. विकल्प '-1' अयोग्य आहे कारण तो निरपेक्ष मूल्य जोडतो आणि चिन्ह ठेवतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses sign",
+        "ignores sign",
+        "adds instead of multiplies numbers and keeps sign of one number incorrectly (adds 3 and 4 and keeps negative sign)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is -12, and the author's reasoning aligns with common student misconceptions. All distractors are plausible errors for students learning integer multiplication.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 14,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:17:29.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the result of 7 × (-2)?",
+      "choices": [
+        "-14",
+        "14",
+        "-9",
+        "9"
+      ],
+      "answerIndex": 0,
+      "solution": "The product of a positive integer and a negative integer is a negative integer. So, 7 × (-2) = -14. The option '14' is incorrect because it ignores the sign. The option '-9' is incorrect as it adds the numbers instead of multiplying. The option '9' is incorrect as it adds the absolute values and keeps the positive sign incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "7 × (-2) का परिणाम क्या है?",
+          "choices": [
+            "-14",
+            "14",
+            "-9",
+            "9"
+          ],
+          "solution": "एक धनात्मक पूर्णांक और एक ऋणात्मक पूर्णांक का गुणन एक ऋणात्मक पूर्णांक होता है। इसलिए, 7 × (-2) = -14। विकल्प '14' गलत है क्योंकि यह चिह्न को अनदेखा कर देता है। विकल्प '-9' गलत है क्योंकि यह संख्याओं को गुणा के बजाय जोड़ देता है। विकल्प '9' गलत है क्योंकि यह निरपेक्ष मानों को जोड़ देता है और धनात्मक चिह्न को गलती से बनाए रखता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "7 × (-2) चा परिणाम काय आहे?",
+          "choices": [
+            "-14",
+            "14",
+            "-9",
+            "9"
+          ],
+          "solution": "धनात्मक पूर्णांक आणि ऋणात्मक पूर्णांकचा गुणाकार ऋणात्मक पूर्णांक असतो. म्हणून, 7 × (-2) = -14. विकल्प '14' अयोग्य आहे कारण तो चिन्ह नजर टाळतो. विकल्प '-9' अयोग्य आहे कारण तो संख्या जोडतो आणि गुणाकार करत नाही. विकल्प '9' अयोग्य आहे कारण तो निरपेक्ष मूल्य जोडतो आणि चिन्ह चुकीचे ठेवतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "ignores sign",
+        "confuses sign",
+        "adds instead of multiplies numbers and keeps sign of one number incorrectly (adds 7 and 2 and keeps negative sign)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 14,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:17:29.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the result of multiplying two negative integers?",
+      "choices": [
+        "Positive integer",
+        "Negative integer",
+        "Zero",
+        "Fraction"
+      ],
+      "answerIndex": 0,
+      "solution": "Multiplying two negative integers results in a positive integer because the negatives cancel each other out. A negative times a negative equals a positive. A negative integer would be the result if only one of the numbers was negative, and zero or a fraction would not result from multiplying two integers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो ऋणात्मक पूर्णांकों का गुणन करने पर परिणाम क्या होता है?",
+          "choices": [
+            "धनात्मक पूर्णांक",
+            "ऋणात्मक पूर्णांक",
+            "शून्य",
+            "भिन्न"
+          ],
+          "solution": "दो ऋणात्मक पूर्णांकों का गुणन एक धनात्मक पूर्णांक देता है क्योंकि ऋणात्मक एक दूसरे को रद्द कर देते हैं। ऋणात्मक गुणा ऋणात्मक के बजाय धनात्मक देता है। यदि केवल एक संख्या ऋणात्मक होती तो ऋणात्मक पूर्णांक परिणाम होता। शून्य या भिन्न दो पूर्णांकों के गुणन से नहीं आता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन ऋण पूर्णांकांचा गुणाकार करण्याचा निकाल काय असतो?",
+          "choices": [
+            "धन पूर्णांक",
+            "ऋण पूर्णांक",
+            "शून्य",
+            "अपूर्णांक"
+          ],
+          "solution": "दोन ऋण पूर्णांकांचा गुणाकार धन पूर्णांक असतो कारण ऋण चिन्ह एकमेकांना रद्द करतात. ऋण व ऋण एकत्र गुणल्यास धन येतो. जर केवळ एक संख्या ऋण असेल तर ऋण पूर्णांक निकाल येईल आणि शून्य किंवा अपूर्णांक दोन पूर्णांकांच्या गुणाकारातून येणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the rule for multiplying negative numbers",
+        "Does not understand the concept of negative integers",
+        "Thinks the product of negative numbers is zero instead of positive or negative numbers or a fraction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Positive integer), as the product of two negative integers is always positive. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 14,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:17:29.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the result of multiplying two positive integers?",
+      "choices": [
+        "Positive integer",
+        "Negative integer",
+        "Zero",
+        "Fraction"
+      ],
+      "answerIndex": 0,
+      "solution": "Multiplying two positive integers always results in a positive integer because the product of two numbers with the same sign is positive. A negative integer would result from multiplying a positive and a negative number, not two positives. Zero is not possible because neither of the integers is zero, and a fraction would require at least one of the numbers to be a non-integer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो धनात्मक पूर्णांकों के गुणन का परिणाम क्या होता है?",
+          "choices": [
+            "धनात्मक पूर्णांक",
+            "ऋणात्मक पूर्णांक",
+            "शून्य",
+            "भिन्न"
+          ],
+          "solution": "दो धनात्मक पूर्णांकों का गुणन हमेशा एक धनात्मक पूर्णांक होता है क्योंकि एक ही चिह्न वाली दो संख्याओं का गुणन धनात्मक होता है। एक ऋणात्मक पूर्णांक तभी प्राप्त होता है जब एक धनात्मक और एक ऋणात्मक संख्या का गुणन किया जाता है, दो धनात्मक संख्याओं के गुणन से नहीं। शून्य संभव नहीं है क्योंकि दोनों संख्याएँ शून्य नहीं हैं, और भिन्न तभी प्राप्त होता है जब कम से कम एक संख्या अपूर्णांक हो।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन धनात्मक पूर्णांकांचा गुणाकार करण्याचा निकाल काय असतो?",
+          "choices": [
+            "धनात्मक पूर्णांक",
+            "ऋणात्मक पूर्णांक",
+            "शून्य",
+            "अपूर्णांक"
+          ],
+          "solution": "दोन धनात्मक पूर्णांकांचा गुणाकार धनात्मक पूर्णांक असतो कारण समान चिन्ह असलेल्या दोन संख्यांचा गुणाकार धनात्मक असतो. धनात्मक आणि ऋणात्मक संख्यांचा गुणाकार ऋणात्मक पूर्णांक असतो, दोन धनात्मक संख्यांचा नाही. शून्य असू शकत नाही कारण दोन्ही संख्यांमध्ये शून्य नसते आणि अपूर्णांक असण्यासाठी कमीत कमी एक संख्या अपूर्णांक असावी लागते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the rule for multiplying positive numbers",
+        "Does not understand the concept of positive integers",
+        "Thinks the product of positive numbers is zero instead of positive or negative numbers or a fraction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 0. The reasoning for the distractors aligns with common misconceptions students might have about integer multiplication.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 14,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:17:29.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the result of (-5) × (-6)?",
+      "choices": [
+        "-30",
+        "30",
+        "-11",
+        "11"
+      ],
+      "answerIndex": 1,
+      "solution": "The product of two negative integers is a positive integer. So, (-5) × (-6) = 30. The option '-30' is incorrect because it ignores the sign of both numbers. The option '-11' is incorrect as it adds the numbers instead of multiplying. The option '11' is incorrect as it adds the absolute values and keeps the positive sign incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "(-5) × (-6) का परिणाम क्या है?",
+          "choices": [
+            "-30",
+            "30",
+            "-11",
+            "11"
+          ],
+          "solution": "दो ऋणात्मक पूर्णांकों का गुणन एक धनात्मक पूर्णांक होता है। अतः (-5) × (-6) = 30। विकल्प '-30' गलत है क्योंकि यह दोनों संख्याओं के चिह्न को अनदेखा कर देता है। विकल्प '-11' गलत है क्योंकि यह संख्याओं को जोड़ देता है बजाय गुणा के। विकल्प '11' गलत है क्योंकि यह निरपेक्ष मानों को जोड़ देता है और धनात्मक चिह्न गलती से रख लेता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "(-5) × (-6) चा निकाल काय आहे?",
+          "choices": [
+            "-30",
+            "30",
+            "-11",
+            "11"
+          ],
+          "solution": "दोन ऋण पूर्णांकांचा गुणाकार एक धन पूर्णांक असतो. म्हणून, (-5) × (-6) = 30. पर्याय '-30' अयोग्य आहे कारण तो दोन्ही संख्यांच्या चिन्हांचा अनुसरण करत नाही. पर्याय '-11' अयोग्य आहे कारण तो संख्यांची बेरीज करतो आणि गुणाकार करत नाही. पर्याय '11' अयोग्य आहे कारण तो निरपेक्ष मूल्यांची बेरीज करतो आणि चिन्ह चुकून धन ठेवतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "ignores sign of both numbers",
+        null,
+        "Confuses multiplication of integers with addition of integers",
+        "adds instead of multiplies numbers and keeps sign of one number incorrectly (adds 5 and 6 and keeps negative sign)"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the rule that the product of two negative integers is positive. The reasoning for the distractors aligns with common misconceptions, such as ignoring signs or confusing addition with multiplication.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 14,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:17:29.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If (-3) × (a) = 24, then what is the value of a?",
+      "choices": [
+        "-8",
+        "8",
+        "-6",
+        "6"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the value of 'a', divide 24 by (-3). So, a = 24 ÷ (-3) = -8. The option '8' is incorrect because it ignores the sign. The option '-6' is incorrect as it divides incorrectly and keeps the negative sign. The option '6' is incorrect as it divides incorrectly and keeps the positive sign.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (-3) × (a) = 24 हो, तो a का मान क्या है?",
+          "choices": [
+            "-8",
+            "8",
+            "-6",
+            "6"
+          ],
+          "solution": "a के मान को ज्ञात करने के लिए 24 को (-3) से विभाजित करें। अतः a = 24 ÷ (-3) = -8। विकल्प '8' गलत है क्योंकि यह चिह्न को अनदेखा कर देता है। विकल्प '-6' गलत है क्योंकि यह गलत विभाजन करता है और ऋणात्मक चिह्न बनाए रखता है। विकल्प '6' गलत है क्योंकि यह गलत विभाजन करता है और धनात्मक चिह्न बनाए रखता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (-3) × (a) = 24, तर a ची किंमत काय आहे?",
+          "choices": [
+            "-8",
+            "8",
+            "-6",
+            "6"
+          ],
+          "solution": "a ची किंमत शोधण्यासाठी, 24 ला (-3) ने भागा. म्हणून, a = 24 ÷ (-3) = -8. ऑप्शन '8' अचूक नाही कारण ते चिन्ह नजरअंदाज करते. ऑप्शन '-6' अचूक नाही कारण ते चुकीचे भागाकार करते आणि ऋणात्मक चिन्ह ठेवते. ऑप्शन '6' अचूक नाही कारण ते चुकीचे भागाकार करते आणि धनात्मक चिन्ह ठेवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "ignores sign",
+        "confuses sign",
+        "divides incorrectly and keeps sign of one number incorrectly (divides 24 by 3 and keeps negative sign)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Dividing 24 by -3 gives -8, which matches option 0. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 14,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:17:29.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the result of dividing two negative integers?",
+      "choices": [
+        "Positive integer",
+        "Negative integer",
+        "Zero",
+        "Fraction"
+      ],
+      "answerIndex": 0,
+      "solution": "Dividing two negative integers results in a positive integer because the negatives cancel each other out. A negative integer would be the result if only one of the numbers was negative. Zero is not possible because no integer divided by another equals zero unless the numerator is zero. A fraction would result if the division did not produce a whole number, but integers are whole numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो ऋणात्मक पूर्णांकों के भाग का परिणाम क्या होता है?",
+          "choices": [
+            "धनात्मक पूर्णांक",
+            "ऋणात्मक पूर्णांक",
+            "शून्य",
+            "भिन्न"
+          ],
+          "solution": "दो ऋणात्मक पूर्णांकों का भाग धनात्मक पूर्णांक होता है क्योंकि ऋणात्मक एक दूसरे को रद्द कर देते हैं। यदि केवल एक संख्या ऋणात्मक होती तो ऋणात्मक पूर्णांक परिणाम होता। शून्य संभव नहीं है क्योंकि कोई भी पूर्णांक दूसरे पूर्णांक से भाग देने पर शून्य नहीं होता, बल्कि अंश शून्य होने पर ही शून्य होता है। भिन्न तभी परिणाम होता है जब भाग एक पूर्णांक नहीं होता, लेकिन पूर्णांक पूर्ण संख्याएँ होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन ऋण पूर्णांकांच्या भागाकाराचा परिणाम काय असतो?",
+          "choices": [
+            "धनात्मक पूर्णांक",
+            "ऋणात्मक पूर्णांक",
+            "शून्य",
+            "भिन्न"
+          ],
+          "solution": "दोन ऋण पूर्णांकांच्या भागाकाराने धनात्मक पूर्णांक मिळतो कारण ऋण चिन्ह एकमेकांना रद्द करतात. जर केवळ एक संख्या ऋण असेल तर ऋणात्मक पूर्णांक मिळेल. शून्य शक्य नाही कारण कोणताही पूर्णांक दुसऱ्या पूर्णांकाने भागल्यास शून्य मिळत नाही, जर अंशांक शून्य नसेल तर. जर भागाकाराने पूर्णांक मिळत नसेल तर भिन्न मिळेल, परंतु पूर्णांक हे पूर्ण संख्या असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the rule for dividing negative numbers",
+        "Does not understand the concept of negative integers",
+        "Thinks the quotient of negative numbers is zero instead of positive or negative numbers or a fraction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (positive integer), as dividing two negative integers yields a positive result. The author's reasoning for the distractors aligns with common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 14,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Multiplication and Division of Integers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:17:29.933Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

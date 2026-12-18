@@ -1685,6 +1685,509 @@
       "generatedAt": "2026-10-23T03:47:50.917Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many octants are formed by the coordinate planes in three-dimensional space?",
+      "choices": [
+        "6",
+        "8",
+        "4",
+        "12"
+      ],
+      "answerIndex": 1,
+      "solution": "The coordinate planes divide the space into 8 octants. The correct answer is '8'. The other options are incorrect as they do not match the standard division of space by three planes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिआयामी अंतरिक्ष में निर्देशांक तल कितने अष्टांश बनाते हैं?",
+          "choices": [
+            "6",
+            "8",
+            "4",
+            "12"
+          ],
+          "solution": "निर्देशांक तल अंतरिक्ष को 8 अष्टांश में विभाजित करते हैं। सही उत्तर '8' है। अन्य विकल्प गलत हैं क्योंकि वे तीन तलों द्वारा अंतरिक्ष के मानक विभाजन के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिविमीय अवकाशातील निर्देशक प्लेन्स द्वारे किती ऑक्टॅंट तयार होतात?",
+          "choices": [
+            "6",
+            "8",
+            "4",
+            "12"
+          ],
+          "solution": "निर्देशक प्लेन्स अवकाशाला 8 ऑक्टॅंटमध्ये विभागतात. योग्य उत्तर '8' आहे. इतर विकल्प असतात कारण ते तीन प्लेन्स द्वारे अवकाशाच्या मानक विभाजनाशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the number of octants with 6",
+        null,
+        "Chooses 4 instead of 8",
+        "Chooses 12 as the number of octants"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward, and the correct answer is 8 octants. The solution is correct and matches the key. The distractors represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:23:54.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the three planes determined by the pair of axes in three-dimensional geometry?",
+      "choices": [
+        "Coordinate planes",
+        "Octants",
+        "Axes",
+        "Triplet"
+      ],
+      "answerIndex": 0,
+      "solution": "The three planes determined by the pair of axes in three-dimensional geometry are called coordinate planes because they form the basis for locating points in space. Octants refer to the eight regions divided by these planes, axes are the lines used to define the coordinate system, and triplet describes a set of three coordinates, not the planes themselves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिविम ज्यामिति में अक्षों के युग्म द्वारा निर्धारित तीन समतलों के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "निर्देशांक समतल",
+            "अष्टांश",
+            "अक्ष",
+            "त्रिक"
+          ],
+          "solution": "त्रिविम ज्यामिति में अक्षों के युग्म द्वारा निर्धारित तीन समतलों को निर्देशांक समतल कहा जाता है क्योंकि वे अंतरिक्ष में बिंदुओं की स्थिति निर्धारित करने के आधार के रूप में कार्य करते हैं। अष्टांश इन समतलों द्वारा विभाजित आठ क्षेत्रों को संदर्भित करते हैं, अक्ष निर्देशांक प्रणाली को परिभाषित करने के लिए उपयोग किए जाने वाले रेखाओं को संदर्भित करते हैं और त्रिक तीन निर्देशांकों के समूह को संदर्भित करता है, न कि समतलों को स्वयं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिविमीय ज्यामितीमध्ये अक्षांच्या जोडीने निर्धारित केलेल्या तीन प्लेनच्या नावाचा शब्द काय आहे?",
+          "choices": [
+            "समन्वय प्लेन",
+            "ऑक्टंट्स",
+            "अक्ष",
+            "ट्रिपलेट"
+          ],
+          "solution": "त्रिविमीय ज्यामितीमध्ये अक्षांच्या जोडीने निर्धारित केलेल्या तीन प्लेनला समन्वय प्लेन म्हणतात कारण ते अंतर्गत बिंदूंच्या स्थानाच्या आधारावर असतात. ऑक्टंट्स हे या प्लेनद्वारे विभाजित असलेल्या आठ भागांचे नाव आहे, अक्ष हे समन्वय प्रणाली विकसित करण्यासाठी वापरलेल्या रेषांचे नाव आहे आणि ट्रिपलेट हे तीन समन्वयांच्या सेटचे नाव आहे, प्लेनच्या नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi mathematics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses octants with planes",
+        "Refers to the division of space into parts",
+        "Refers to the representation of a point"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 0. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:23:54.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the form of the coordinates of a point in the XY-plane?",
+      "choices": [
+        "(x, y, 0)",
+        "(x, 0, z)",
+        "(0, y, z)",
+        "(x, y, z)"
+      ],
+      "answerIndex": 0,
+      "solution": "A point in the XY-plane has its z-coordinate as 0. Therefore, the coordinates are of the form (x, y, 0). The other options have non-zero values for coordinates that should be zero in the XY-plane.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "XY-समतल में एक बिंदु के निर्देशांक का रूप क्या होता है?",
+          "choices": [
+            "(x, y, 0)",
+            "(x, 0, z)",
+            "(0, y, z)",
+            "(x, y, z)"
+          ],
+          "solution": "XY-समतल में एक बिंदु के z-निर्देशांक शून्य होता है। इसलिए निर्देशांक (x, y, 0) के रूप में होते हैं। अन्य विकल्पों में समतल में शून्य होने वाले निर्देशांक के शून्य के अलावा मान होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "XY-मापक तलामधील बिंदूच्या निर्देशकांची रूपे काय आहेत?",
+          "choices": [
+            "(x, y, 0)",
+            "(x, 0, z)",
+            "(0, y, z)",
+            "(x, y, z)"
+          ],
+          "solution": "XY-मापक तलामधील बिंदूच्या z-निर्देशकाची मूल्य 0 असते. म्हणून निर्देशकांची रूपे (x, y, 0) असते. उरलेल्या पर्यायांमध्ये XY-मापक तलामध्ये शून्य असणाऱ्या निर्देशकांची मूल्ये शून्येतर असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for coordinate planes and axes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a point with z-coordinate non-zero",
+        "Chooses a point with x-coordinate zero",
+        "Chooses a general point in 3D space"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the mathematical definition of the XY-plane, where the z-coordinate is always zero.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:23:54.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about a point on the x-axis in three-dimensional geometry?",
+      "choices": [
+        "It has coordinates (x, 0, 0)",
+        "It has coordinates (0, y, 0)",
+        "It has coordinates (0, 0, z)",
+        "It has coordinates (x, y, z)"
+      ],
+      "answerIndex": 0,
+      "solution": "A point on the x-axis in three-dimensional geometry has its y and z coordinates equal to zero, so its coordinates are (x, 0, 0). The option (0, y, 0) represents a point on the y-axis, (0, 0, z) represents a point on the z-axis, and (x, y, z) represents a general point in space, not specifically on the x-axis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिविमीय ज्यामिति में x-अक्ष पर स्थित एक बिंदु के बारे में निम्नलिखित में से कौन-सा सही है?",
+          "choices": [
+            "इसके निर्देशांक (x, 0, 0) हैं",
+            "इसके निर्देशांक (0, y, 0) हैं",
+            "इसके निर्देशांक (0, 0, z) हैं",
+            "इसके निर्देशांक (x, y, z) हैं"
+          ],
+          "solution": "त्रिविमीय ज्यामिति में x-अक्ष पर स्थित एक बिंदु के y और z निर्देशांक शून्य के बराबर होते हैं, इसलिए इसके निर्देशांक (x, 0, 0) होते हैं। विकल्प (0, y, 0) y-अक्ष पर स्थित एक बिंदु को दर्शाता है, (0, 0, z) z-अक्ष पर स्थित एक बिंदु को दर्शाता है, और (x, y, z) अंतरिक्ष में एक सामान्य बिंदु को दर्शाता है, जो विशेष रूप से x-अक्ष पर नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिविमीय ज्यामितीमध्ये x-अक्षावरील बिंदूबद्दल खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "त्याचे निर्देशक (x, 0, 0) असतात",
+            "त्याचे निर्देशक (0, y, 0) असतात",
+            "त्याचे निर्देशक (0, 0, z) असतात",
+            "त्याचे निर्देशक (x, y, z) असतात"
+          ],
+          "solution": "त्रिविमीय ज्यामितीमध्ये x-अक्षावरील बिंदूच्या y आणि z निर्देशक शून्य असतात, म्हणून त्याचे निर्देशक (x, 0, 0) असतात. (0, y, 0) बिंदू y-अक्षावर असतो, (0, 0, z) बिंदू z-अक्षावर असतो आणि (x, y, z) अंतर्गत बिंदू असतो, x-अक्षावर नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for coordinate geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Describes a point on the y-axis",
+        "Describes a point on the z-axis",
+        "Describes a general point in space"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with standard three-dimensional geometry principles. The x-axis is defined by points where y and z coordinates are zero.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:23:54.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a point P lies on the x-axis, what can be said about its y and z coordinates?",
+      "choices": [
+        "They are both positive",
+        "They are both zero",
+        "They are both negative",
+        "They are both non-zero"
+      ],
+      "answerIndex": 1,
+      "solution": "A point on the x-axis has no displacement in the y or z directions, so both coordinates must be zero. The other options suggest the y and z coordinates can be positive, negative, or non-zero, which would place the point off the x-axis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बिंदु P x-अक्ष पर स्थित है, तो इसके y और z निर्देशांकों के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "दोनों धनात्मक हैं",
+            "दोनों शून्य हैं",
+            "दोनों ऋणात्मक हैं",
+            "दोनों अशून्य हैं"
+          ],
+          "solution": "x-अक्ष पर स्थित एक बिंदु के y या z दिशाओं में कोई विस्थापन नहीं होता है, अतः दोनों निर्देशांक शून्य होने चाहिए। अन्य विकल्प बताते हैं कि y और z निर्देशांक धनात्मक, ऋणात्मक या अशून्य हो सकते हैं, जो बिंदु को x-अक्ष से बाहर रखता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बिंदू P x-अक्षावर असेल, तर त्याच्या y आणि z समन्वयाबद्दल काय म्हणता येईल?",
+          "choices": [
+            "ते दोन्ही धनात्मक असतात",
+            "ते दोन्ही शून्य असतात",
+            "ते दोन्ही ऋणात्मक असतात",
+            "ते दोन्ही शून्येतर असतात"
+          ],
+          "solution": "x-अक्षावर असलेल्या बिंदूला y किंवा z दिशेने कोणताही विस्थापन नसतो, म्हणून दोन्ही समन्वय शून्य असतात. इतर विकल्पांमध्ये y आणि z समन्वय धनात्मक, ऋणात्मक किंवा शून्येतर असू शकतात, जे बिंदूला x-अक्षाबाहेर ठेवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes y and z coordinates are positive",
+        null,
+        "Confuses the definition of a point on the x-axis",
+        "Incorrectly assumes y and z coordinates are non-zero"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the mathematical definition of coordinates on the x-axis. The correct answer is option 1, as any point on the x-axis has y and z coordinates equal to zero.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:23:54.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In three-dimensional geometry, what is the significance of the term 'octants'?",
+      "choices": [
+        "It refers to the number of dimensions",
+        "It refers to the regions formed by the coordinate planes",
+        "It refers to the number of points in space",
+        "It refers to the number of planes in the coordinate system"
+      ],
+      "answerIndex": 1,
+      "solution": "The term 'octants' refers to the regions formed by the coordinate planes because three perpendicular planes divide space into eight distinct sections. The other options are incorrect because they do not accurately describe the geometric division created by these planes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिआयामी ज्यामिति में 'अष्टांश' शब्द का महत्व क्या है?",
+          "choices": [
+            "इसका अर्थ आयामों की संख्या से होता है",
+            "इसका अर्थ समतलों द्वारा बने क्षेत्रों से होता है",
+            "इसका अर्थ अंतरिक्ष में बिंदुओं की संख्या से होता है",
+            "इसका अर्थ समन्वय प्रणाली में समतलों की संख्या से होता है"
+          ],
+          "solution": "शब्द 'अष्टांश' समतलों द्वारा बने क्षेत्रों के लिए है क्योंकि तीन लंबवत समतल अंतरिक्ष को आठ अलग-अलग भागों में विभाजित करते हैं। अन्य विकल्प गलत हैं क्योंकि वे इन समतलों द्वारा बनाई गई ज्यामितीय विभाजन का सही वर्णन नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the same meaning, correct answer, and distractors. Technical terms like 'octants' are appropriately translated as 'अष्टांश' and 'coordinate planes' as 'समतलों'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the term 'octants' as referring to dimensions.",
+        null,
+        "Confuses the definition of points in space with octants.",
+        "Misunderstands the term 'octants' as referring to planes."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as octants are the eight regions formed by the intersection of the three coordinate planes. The other options reflect common misconceptions about the term 'octants'.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh111.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: Introduction to Three Dimensional Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:23:54.534Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

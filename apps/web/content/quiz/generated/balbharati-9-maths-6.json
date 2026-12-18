@@ -786,6 +786,388 @@
       "generatedAt": "2026-11-02T16:15:57.923Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the purpose of the Public Provident Fund (PPF) in the context of income tax?",
+      "choices": [
+        "To save money for retirement",
+        "To reduce taxable income",
+        "To invest in government securities",
+        "To get a loan from the government"
+      ],
+      "answerIndex": 1,
+      "solution": "The Public Provident Fund (PPF) allows individuals to save money in a tax-saving instrument, and contributions to it are eligible for deduction from taxable income under specific tax laws. This directly reduces the amount of income that is subject to taxation. Choosing to save for retirement or invest in government securities may be related to PPF but does not address its primary tax benefit. The idea of getting a loan from the government is unrelated to the purpose of PPF.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आय कर के संदर्भ में पब्लिक प्रोविडेंट फंड (पीपीएफ) का उद्देश्य क्या है?",
+          "choices": [
+            "सेवानिवृत्ति के लिए पैसा बचाना",
+            "करयोग्य आय कम करना",
+            "सरकारी सुरक्षाओं में निवेश करना",
+            "सरकार से लोन प्राप्त करना"
+          ],
+          "solution": "पब्लिक प्रोविडेंट फंड (पीपीएफ) व्यक्तियों के लिए एक कर-बचत उपकरण में पैसा बचाने की अनुमति देता है, और इसमें योगदान विशिष्ट कर कानूनों के तहत करयोग्य आय से घटाने के लिए योग्य होता है। यह सीधे उस आय की राशि को कम करता है जिस पर कर लगाया जाता है। सेवानिवृत्ति के लिए बचत करना या सरकारी सुरक्षाओं में निवेश करना पीपीएफ से संबंधित हो सकता है लेकिन इसके मुख्य कर लाभ को संबोधित नहीं करता। सरकार से लोन प्राप्त करने की अवधारणा पीपीएफ के उद्देश्य से असंबंधित है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for tax concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आयकराच्या संदर्भात पब्लिक प्रॉविडेंट फंड (PPF) चा उद्देश काय आहे?",
+          "choices": [
+            "निवृत्तीसाठी पैसे बचत करणे",
+            "करयोग्य उत्पन्न कमी करणे",
+            "सरकारी सुरक्षित पत्रांमध्ये गुंतवणूक करणे",
+            "सरकारकडून कर्ज मिळवणे"
+          ],
+          "solution": "पब्लिक प्रॉविडेंट फंड (PPF) मध्ये व्यक्तींना कर-बचत उपकरणामध्ये पैसे बचत करण्याची संधी दिली जाते आणि याच्या योगदानाची कर विधी अंतर्गत विशिष्ट कर नियमांमध्ये करयोग्य उत्पन्नापासून वजा करता येते. हे लक्षात घेतल्यास कर लागू होणारे उत्पन्नाचा एक भाग कमी होतो. निवृत्तीसाठी बचत करणे किंवा सरकारी सुरक्षित पत्रांमध्ये गुंतवणूक करणे PPF शी संबंधित असू शकते परंतु ते त्याच्या मुख्य कर फायद्याला जास्त नक्की करत नाही. सरकारकडून कर्ज मिळवण्याची कल्पना PPF च्या उद्देशाशी असंबंधित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for financial concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the purpose of PPF with retirement savings",
+        null,
+        "misunderstands the role of PPF in tax planning",
+        "misinterprets the function of PPF as a loan facility"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as PPF contributions are indeed deductible under Section 80C, reducing taxable income. The other options represent common misconceptions about PPF.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 66,
+          "pageStart": 114,
+          "pageEnd": 115,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 67,
+          "pageStart": 115,
+          "pageEnd": 117,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 68,
+          "pageStart": 117,
+          "pageEnd": 117,
+          "headingPath": [
+            "6. Financial Planning",
+            "Problem set 6"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:16:09.657Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If Mr. Shah invested ₹3,20,000 in a bank at 10% compound interest for 2 years, what was the total amount he received after 2 years?",
+      "choices": [
+        "₹3,87,200",
+        "₹4,00,000",
+        "₹3,60,000",
+        "₹4,20,000"
+      ],
+      "answerIndex": 0,
+      "solution": "The compound interest for 2 years at 10% on ₹3,20,000 is calculated as ₹3,20,000 × (1 + 0.10)^2 = ₹3,87,200. The other options do not match the correct calculation using the compound interest formula. ₹4,00,000 would be simple interest for 2 years, ₹3,60,000 is incorrect for the given rate and time, and ₹4,20,000 is too high for this scenario.",
+      "checkExpr": "320000*1.1^2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर मिस्टर शाह ने 3,20,000 रुपये बैंक में 10% चक्रवृद्धि ब्याज पर 2 साल के लिए निवेश किया, तो 2 साल बाद उन्हें कुल कितनी राशि मिली?",
+          "choices": [
+            "3,87,200 रुपये",
+            "4,00,000 रुपये",
+            "3,60,000 रुपये",
+            "4,20,000 रुपये"
+          ],
+          "solution": "10% ब्याज पर 3,20,000 रुपये के लिए 2 साल के चक्रवृद्धि ब्याज की गणना 3,20,000 × (1 + 0.10)^2 = 3,87,200 रुपये के रूप में की गई है। अन्य विकल्प सही गणना के साथ मेल नहीं खाते। 4,00,000 रुपये दो साल के साधारण ब्याज के बराबर है, 3,60,000 रुपये दी गई दर और समय के लिए गलत है, और 4,20,000 रुपये इस परिदृश्य के लिए बहुत अधिक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate financial terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "श्री शह यांनी ₹3,20,000 बँकेत 10% चक्रवर्धन व्याजाने 2 वर्षांसाठी गुंतवले, तर 2 वर्षानंतर त्यांना किती एकूण रक्कम मिळाली?",
+          "choices": [
+            "₹3,87,200",
+            "₹4,00,000",
+            "₹3,60,000",
+            "₹4,20,000"
+          ],
+          "solution": "₹3,20,000 चे 10% चक्रवर्धन व्याजाने 2 वर्षांसाठी गणना ₹3,20,000 × (1 + 0.10)^2 = ₹3,87,200 असते. इतर विकल्प चक्रवर्धन व्याजाच्या सूत्राचा वापर करून योग्य गणनेशी मेळ खात नाहीत. ₹4,00,000 हा 2 वर्षांसाठी साधे व्याज असेल, ₹3,60,000 हा दिलेल्या दर आणि कालावधीसाठी चुकीचा आहे आणि ₹4,20,000 हा या परिस्थितीसाठी खूप जास्त आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 1), and all distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds interest once instead of twice",
+        "Uses simple interest",
+        "Incorrectly calculates the rate of interest"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is ₹3,87,200, calculated using compound interest formula. The author's solution is correct, and the reasons for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 57,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 58,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 59,
+          "pageStart": 105,
+          "pageEnd": 107,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:16:09.657Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Mr. Hiralal invested Rs. 2,15,000 in a Mutual Fund. He got Rs. 3,05,000 after 2 years. What is the gain?",
+      "choices": [
+        "Rs. 80,000",
+        "Rs. 85,000",
+        "Rs. 90,000",
+        "Rs. 95,000"
+      ],
+      "answerIndex": 2,
+      "solution": "The gain is calculated as the final amount minus the initial investment. So, Rs. 3,05,000 - Rs. 2,15,000 = Rs. 90,000. The other options are incorrect because they do not match the correct subtraction.",
+      "checkExpr": "305000-215000",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मिस्टर हिरालाल ने म्यूचुअल फंड में 2,15,000 रुपए निवेश किए। 2 साल बाद उन्हें 3,05,000 रुपए मिले। लाभ क्या है?",
+          "choices": [
+            "80,000 रुपए",
+            "85,000 रुपए",
+            "90,000 रुपए",
+            "95,000 रुपए"
+          ],
+          "solution": "लाभ की गणना अंतिम राशि में से प्रारंभिक निवेश को घटाकर की जाती है। अतः, 3,05,000 रुपए - 2,15,000 रुपए = 90,000 रुपए। अन्य विकल्प गलत हैं क्योंकि वे सही घटाव के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मिस्त्री हिरालाल यांनी एका म्युच्युअल फंडमध्ये २,१५,००० रुपये गुंतवले. दोन वर्षांनंतर त्यांना ३,०५,००० रुपये मिळाले. नफा किती आहे?",
+          "choices": [
+            "८०,००० रुपये",
+            "८५,००० रुपये",
+            "९०,००० रुपये",
+            "९५,००० रुपये"
+          ],
+          "solution": "नफा हा अंतिम रक्कम माइनस प्रारंभिक गुंतवणूक असा काढला जातो. म्हणून, ३,०५,००० रुपये - २,१५,००० रुपये = ९०,००० रुपये. इतर विकल्प चुकीचे आहेत कारण ते योग्य वजाबाकीच्या बरोबर नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate use of local terminology like 'म्युच्युअल फंड' and 'नफा'. The calculation and answer are correctly preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly adds the investment and final amount",
+        "uses a different investment amount",
+        null,
+        "uses a different final amount"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The gain is indeed the final amount minus the initial investment, which equals Rs. 90,000. The author's reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 66,
+          "pageStart": 114,
+          "pageEnd": 115,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 67,
+          "pageStart": 115,
+          "pageEnd": 117,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 68,
+          "pageStart": 117,
+          "pageEnd": 117,
+          "headingPath": [
+            "6. Financial Planning",
+            "Problem set 6"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:16:09.657Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person saves ₹500 per month for emergencies, how much will they have saved after 1 year?",
+      "choices": [
+        "₹6,000",
+        "₹5,000",
+        "₹7,200",
+        "₹4,800"
+      ],
+      "answerIndex": 0,
+      "solution": "Saving ₹500 per month for 12 months results in ₹6,000. The other options either miscalculate the monthly savings or the time period.",
+      "checkExpr": "500*12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति आपातकाल के लिए प्रतिमाह ₹500 बचाता है, तो 1 साल के बाद उसके पास कितना बचत होगा?",
+          "choices": [
+            "₹6,000",
+            "₹5,000",
+            "₹7,200",
+            "₹4,800"
+          ],
+          "solution": "प्रतिमाह ₹500 की बचत 12 महीनों के लिए ₹6,000 के बराबर होती है। अन्य विकल्प या तो मासिक बचत की गणना में गलती करते हैं या समय अवधि की।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position (option 1), and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीने आपत्कालासाठी एका महिन्याला ₹500 बचत केली, तर एका वर्षानंतर त्यांची बचत किती होईल?",
+          "choices": [
+            "₹6,000",
+            "₹5,000",
+            "₹7,200",
+            "₹4,800"
+          ],
+          "solution": "एका महिन्याला ₹500 बचत केल्यास 12 महिन्यांत ₹6,000 बचत होते. इतर विकल्प बचत किंमत किंवा वेळेच्या गणनेमध्ये चूक करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Multiplies by 10 instead of 12",
+        "Fails to account for 12 months",
+        "Adds an extra amount by mistake"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward, and the correct answer is clearly ₹6,000. The author's reasoning for the distractors is plausible and reflects common student errors.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 57,
+          "pageStart": 103,
+          "pageEnd": 104,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 58,
+          "pageStart": 104,
+          "pageEnd": 105,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 59,
+          "pageStart": 105,
+          "pageEnd": 107,
+          "headingPath": [
+            "6. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:16:09.657Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

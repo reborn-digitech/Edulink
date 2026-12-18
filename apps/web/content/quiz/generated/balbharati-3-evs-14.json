@@ -1,0 +1,223 @@
+{
+  "subject": "EVS",
+  "classLevel": 3,
+  "chapter": "Chapter 14 — Family Tree",
+  "name": "Family Tree",
+  "slug": "balbharati-evs-3-family-tree",
+  "summary": "This chapter teaches about family relationships and how to draw a family tree.",
+  "position": 14,
+  "source": "generated against Balbharati Environmental Studies, Class 3, chapter 14 (\"३ री आपल्या सभोवतालचे जग भा २ इंग्रजी\", chapter 2) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "परिवार के पेड़ के बारे में जानकारी दी गई है।",
+      "summary": "इस अध्याय में परिवार के संबंध और परिवार के पेड़ को बनाने के बारे में सीखा जाता है।"
+    },
+    "mr": {
+      "name": "कुटुंब पेडाचे नाव",
+      "summary": "हा अध्याय वास्तविक परिवाराचे संबंध आणि कुटुंब पेडाचे आखण्याबद्दल शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "३ री आपल्या सभोवतालचे जग भा २ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T10:30:23.671Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 3,
+      "stem": "If a person is the daughter of your father’s brother, what is your relationship to that person?",
+      "choices": [
+        "Cousin",
+        "Sister",
+        "Brother",
+        "Nephew"
+      ],
+      "answerIndex": 0,
+      "solution": "If the person is the daughter of your father’s brother, then she is your cousin. The other options do not correctly represent the relationship described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति आपके पिता के भाई की पुत्री है, तो आप उस व्यक्ति से किस प्रकार के संबंध में हैं?",
+          "choices": [
+            "कजिन",
+            "बहन",
+            "भाई",
+            "भतीजा"
+          ],
+          "solution": "यदि व्यक्ति आपके पिता के भाई की पुत्री है, तो वह आपकी कजिन है। अन्य विकल्प वर्णित संबंध को सही से प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and options, with appropriate terminology used for family relations.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोणी व्यक्ती तुमच्या वडिलांच्या भाऊची दुहेरी असेल, तर तुमचा त्या व्यक्तीशी काय संबंध असेल?",
+          "choices": [
+            "मामा/मामीचा नातेवारी",
+            "बहीण",
+            "भाऊ",
+            "नातू"
+          ],
+          "solution": "जर व्यक्ती तुमच्या वडिलांच्या भाऊची दुहेरी असेल, तर ती तुमची मामा/मामीची नातेवारी असेल. इतर विकल्प वर्णन केलेल्या संबंधाला योग्यरित्या प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately conveys the original meaning with appropriate local terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the person is directly related as a sibling rather than a cousin",
+        "Confuses the relationship of a paternal uncle's daughter with a sibling",
+        "Confuses the relationship between a father's sibling's child and the speaker as a nephew instead of a cousin"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically leads to the answer 'Cousin'. The reasoning for the distractors aligns with common misconceptions about family relationships.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 15,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Family Tree"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 16,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Family Tree",
+            "Who am I"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 17,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Family Tree",
+            "Activity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T10:30:23.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If Varsha's mother's father is her grandfather, then what is the relationship between Varsha and her mother's father's father?",
+      "choices": [
+        "Great-grandfather",
+        "Grandfather",
+        "Father",
+        "Uncle"
+      ],
+      "answerIndex": 0,
+      "solution": "Varsha's mother's father is her grandfather, so her mother's father's father is her great-grandfather. The other options are incorrect because they do not match the correct generational relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि वर्षा के माँ के पिता उसके दादा हैं, तो वर्षा और उसकी माँ के पिता के पिता के बीच संबंध क्या है?",
+          "choices": [
+            "प्रपितामह",
+            "दादा",
+            "पिता",
+            "चाचा"
+          ],
+          "solution": "वर्षा की माँ के पिता उसके दादा हैं, इसलिए उसकी माँ के पिता के पिता उसके प्रपितामह हैं। अन्य विकल्प गलत हैं क्योंकि वे सही पीढ़ीगत संबंध के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर वर्षाच्या आईच्या वडिलांचे वडिल तिचे आजी-आजोबा असतील, तर वर्षा आणि आईच्या वडिलांच्या वडिलांचे संबंध काय असतील?",
+          "choices": [
+            "महाआजी",
+            "आजी-आजोबा",
+            "वडील",
+            "मामा"
+          ],
+          "solution": "वर्षाच्या आईच्या वडिलांचे वडिल तिचे आजी-आजोबा असतात, म्हणून आईच्या वडिलांच्या वडिलांचे तिचे महाआजी असतात. इतर विकल्प चुकीचे आहेत कारण ते योग्य पिढीच्या संबंधाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms for family relationships.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses great-grandfather with grandfather.",
+        "Thinks the relationship is father.",
+        "Believes the relationship is uncle."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies that Varsha's mother's father's father is her great-grandfather. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 15,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Family Tree"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 16,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Family Tree",
+            "Who am I"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 17,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Family Tree",
+            "Activity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T10:30:23.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

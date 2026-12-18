@@ -1846,6 +1846,1004 @@
       "generatedAt": "2026-10-21T03:05:38.054Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the function of the sclerenchymatous sheath surrounding the vascular bundles in a monocot stem?",
+      "choices": [
+        "To provide structural support",
+        "To transport water and minerals",
+        "To store food",
+        "To perform photosynthesis"
+      ],
+      "answerIndex": 0,
+      "solution": "The sclerenchymatous sheath surrounding vascular bundles in a monocot stem is composed of sclerenchyma cells, which are specialized for providing structural support due to their thick, lignified cell walls. This makes 'To provide structural support' the correct answer. Transporting water and minerals is the role of xylem, storing food is typically done by parenchyma, and photosynthesis occurs in mesophyll cells.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक एकलबीजपत्री तने में वास्कुलर बंडल के चारों ओर स्क्लेरेनकाइमेटस शीथ का कार्य क्या होता है?",
+          "choices": [
+            "संरचनात्मक समर्थन प्रदान करना",
+            "जल एवं खनिज का परिवहन करना",
+            "भोजन का भंडारण करना",
+            "प्रकाश संश्लेषण करना"
+          ],
+          "solution": "एक एकलबीजपत्री तने में वास्कुलर बंडल के चारों ओर स्थित स्क्लेरेनकाइमेटस शीथ स्क्लेरेनकाइमा कोशिकाओं से बनी होती है, जो मोटी एवं लिग्निफाइड कोशिका भित्ति के कारण संरचनात्मक समर्थन प्रदान करने के लिए विशिष्ट होती है। इस कारण 'संरचनात्मक समर्थन प्रदान करना' सही उत्तर है। जल एवं खनिज का परिवहन जाइलम का कार्य होता है, भोजन का भंडारण आमतौर पर पैरेंकाइमा द्वारा किया जाता है, एवं प्रकाश संश्लेषण मेसोफिल कोशिकाओं में होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate botanical terminology used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मॉनोकॉट स्टेममधील वैस्क्युलर बंडल्सच्या जवळ असलेल्या स्क्लेरेन्काइमेटस शीथचे कार्य काय आहे?",
+          "choices": [
+            "संरचनात्मक समर्थन प्रदान करणे",
+            "पाणी आणि खनिज वाहून नेणे",
+            "खाद्य पदार्थ भंडारण करणे",
+            "प्रकाशसंश्लेषण करणे"
+          ],
+          "solution": "मॉनोकॉट स्टेममधील वैस्क्युलर बंडल्सच्या जवळ असलेला स्क्लेरेन्काइमेटस शीथ स्क्लेरेन्काइमा कोशिकांमधून बनलेला असतो, जे त्यांच्या मोठ्या, लिग्निफाइड कोशिका भिंतीमुळे संरचनात्मक समर्थन प्रदान करण्यासाठी विशेषीकृत आहेत. हे 'संरचनात्मक समर्थन प्रदान करणे' हे बरोबर उत्तर बनवते. पाणी आणि खनिज वाहून नेणे हे जाइलेमचे कार्य आहे, खाद्य पदार्थ भंडारण हे सामान्यतः पॅरेन्काइमाचे कार्य असते आणि प्रकाशसंश्लेषण मेसोफिल कोशिकांमध्ये होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and options are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of sclerenchyma with that of xylem",
+        "Incorrectly assumes the sheath is involved in food storage",
+        "Misidentifies the role of the sheath in photosynthesis"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with botanical knowledge. The sclerenchymatous sheath in monocot stems provides structural support, and the reasoning for the other options is valid.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the primary function of the vascular bundles in a plant?",
+      "choices": [
+        "Storage of food",
+        "Transportation of water and minerals",
+        "Production of oxygen",
+        "Protection of the plant"
+      ],
+      "answerIndex": 1,
+      "solution": "The primary function of the vascular bundles is the transportation of water, minerals, and photosynthates. They do not store food, produce oxygen, or provide protection, which are functions of other plant tissues.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे में वास्कुलर बंडल का प्राथमिक कार्य क्या है?",
+          "choices": [
+            "भोजन का भंडारण",
+            "जल एवं खनिज का परिवहन",
+            "ऑक्सीजन का उत्पादन",
+            "पौधे की सुरक्षा"
+          ],
+          "solution": "वास्कुलर बंडल का प्राथमिक कार्य जल, खनिज एवं प्रकाश संश्लेषण उत्पादों का परिवहन है। ये भोजन का भंडारण नहीं करते, ऑक्सीजन उत्पादित नहीं करते और पौधे की सुरक्षा नहीं करते, जो अन्य पौधे ऊतकों के कार्य हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतीमधील रससंचाच्या वाहिन्यांचे प्राथमिक कार्य काय आहे?",
+          "choices": [
+            "खाद्याची भंडारण",
+            "पाणी आणि खनिजांचा परिवहन",
+            "ऑक्सीजनचे उत्पादन",
+            "वनस्पतीचे रक्षण"
+          ],
+          "solution": "रससंचाच्या वाहिन्यांचे प्राथमिक कार्य पाणी, खनिज आणि प्रकाशसंश्लेषणाच्या उत्पादनांचा परिवहन आहे. ते खाद्याचे भंडारण, ऑक्सीजनचे उत्पादन किंवा वनस्पतीचे रक्षण करत नाहीत, जे इतर वनस्पती ऊतींचे कार्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of vascular bundles with that of storage tissues.",
+        null,
+        "Misunderstands the role of vascular bundles, thinking they produce oxygen.",
+        "Believes that protection is the main function of vascular bundles."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is accurate and aligns with the correct answer. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a plant has no cambium in its vascular bundles, what can be inferred about the plant?",
+      "choices": [
+        "It can form secondary growth",
+        "It is a monocot",
+        "It has radial vascular bundles",
+        "It has conjoint vascular bundles"
+      ],
+      "answerIndex": 1,
+      "solution": "Plants with no cambium in their vascular bundles are monocots. Cambium is present in dicots, allowing them to form secondary growth. Radial and conjoint vascular bundles are arrangements, not indicators of cambium presence.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे में वास्कुलर बंडल में कैम्बियम नहीं है, तो पौधे के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह द्विबीजपत्री हो सकता है",
+            "यह एक एकबीजपत्री है",
+            "इसमें अक्षीय वास्कुलर बंडल होते हैं",
+            "इसमें संयुक्त वास्कुलर बंडल होते हैं"
+          ],
+          "solution": "वास्कुलर बंडल में कैम्बियम न होने वाले पौधे एकबीजपत्री होते हैं। द्विबीजपत्री में कैम्बियम होता है, जिसके कारण इनमें द्वितीयक वृद्धि हो सकती है। अक्षीय और संयुक्त वास्कुलर बंडल व्यवस्थाएं हैं, जो कैम्बियम की उपस्थिति के संकेत नहीं हैं।",
+          "imageAlt": "एक समतल दर्पण का चित्र जिसमें आपतित किरण, परावर्तित किरण और अभिलंब है",
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला तिच्या वाहक बंडलमध्ये कॅम्बियम नसेल, तर त्या वनस्पतीबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती द्विबीजपत्री असू शकते",
+            "ती एकबीजपत्री असते",
+            "तिला अक्षीय वाहक बंडल असतात",
+            "तिला संयुक्त वाहक बंडल असतात"
+          ],
+          "solution": "वाहक बंडलमध्ये कॅम्बियम नसलेल्या वनस्पती एकबीजपत्री असतात. द्विबीजपत्रीमध्ये कॅम्बियम असतो, ज्यामुळे त्यांना द्वितीयक वृद्धी होऊ शकते. अक्षीय आणि संयुक्त वाहक बंडल व्यवस्था आहेत, जे कॅम्बियम उपस्थितीचे संकेत नाहीत.",
+          "imageAlt": "समतल दर्पणाचा आकृती, ज्यामध्ये आपतन किरण, परावर्तित किरण आणि सामान्य रेषा आहेत",
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram of a plane mirror with incident ray, reflected ray, and normal",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "planeMirror",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "incidentRay",
+                "reflectedRay",
+                "normal"
+              ],
+              "text": {
+                "incidentRay": "incident_ray",
+                "reflectedRay": "reflected_ray",
+                "normal": "normal"
+              }
+            }
+          ]
+        },
+        "labels": {
+          "incident_ray": {
+            "en": "incident ray",
+            "hi": "आपतित किरण",
+            "mr": "आपतन किरण"
+          },
+          "reflected_ray": {
+            "en": "reflected ray",
+            "hi": "परावर्तित किरण",
+            "mr": "परावर्तित किरण"
+          },
+          "normal": {
+            "en": "normal",
+            "hi": "अभिलंब",
+            "mr": "सामान्य रेषा"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses monocots with dicots",
+        null,
+        "mistakes vascular bundle arrangement for cambium presence",
+        "mistakes vascular bundle arrangement for cambium presence"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is about plant anatomy, specifically vascular bundles and cambium. The correct answer is 1 (monocot), as monocots lack a vascular cambium, while dicots have it. The other options refer to bundle arrangements, not cambium presence, which matches the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a dicotyledonous stem, the vascular bundles are arranged in a ring. What is the significance of this arrangement?",
+      "choices": [
+        "It allows for the plant to grow taller",
+        "It ensures the plant can undergo secondary growth",
+        "It provides structural support to the stem",
+        "It helps in the transport of water and minerals"
+      ],
+      "answerIndex": 1,
+      "solution": "The ring arrangement of vascular bundles in a dicot stem allows for secondary growth. This is because the vascular bundles are open, meaning they have a cambium that can produce new xylem and phloem. The other options are incorrect because the ring arrangement is not directly responsible for height growth, structural support, or water transport, which are other functions of the stem. The correct answer is that it ensures the plant can undergo secondary growth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक द्विबीजपत्री प्रांग में, जातीय पैकेज एक वृत्त में व्यवस्थित होते हैं। इस व्यवस्था का क्या महत्व है?",
+          "choices": [
+            "इससे पौधा ऊंचा हो सकता है",
+            "इससे पौधा द्वितीयक वृद्धि कर सकता है",
+            "इससे प्रांग के लिए संरचनात्मक समर्थन प्रदान किया जाता है",
+            "इससे जल एवं खनिज के परिवहन में सहायता मिलती है"
+          ],
+          "solution": "द्विबीजपत्री प्रांग में जातीय पैकेज के वृत्ताकार व्यवस्था के कारण द्वितीयक वृद्धि हो सकती है। इसके कारण जातीय पैकेज खुले होते हैं, जिनमें कैम्बियम होता है जो नए जाइलम एवं फ्लोएम का उत्पादन कर सकता है। अन्य विकल्प गलत हैं क्योंकि वृत्ताकार व्यवस्था ऊंचाई बढ़ाने, संरचनात्मक समर्थन या जल एवं खनिज के परिवहन के लिए सीधे उत्तरदायी नहीं होती है, जो प्रांग के अन्य कार्य हैं। सही उत्तर यह है कि यह पौधा के द्वितीयक वृद्धि करने की क्षमता प्रदान करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate botanical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका द्विबीजपत्री पाकळीमध्ये, वाहक बंडल्स एका वर्तुळात व्यवस्थित केलेले असतात. ह्या व्यवस्थेचा अर्थ काय आहे?",
+          "choices": [
+            "हे वनस्पतीला उंच वाढण्यास परवानगी देते",
+            "हे वनस्पतीला द्वितीयक वाढ करण्यास खात्री देते",
+            "हे पाकळीला वैयक्तिक समर्थन पुरवते",
+            "हे पाणी आणि खनिजांच्या परिवहनास मदत करते"
+          ],
+          "solution": "द्विबीजपत्री पाकळीमध्ये वाहक बंडल्सची वर्तुळाकार व्यवस्था द्वितीयक वाढ करण्यास परवानगी देते. हे कारण असे आहे की वाहक बंडल्स खुले असतात, जे नवीन जाइलेम आणि फ्लोएम तयार करण्यासाठी कॅम्बियम असते. इतर विकल्प चुकीचे आहेत कारण वर्तुळाकार व्यवस्था उंच वाढीसाठी, वैयक्तिक समर्थनासाठी किंवा पाणी आणि खनिजांच्या परिवहनासाठी थेट जबाबदार नाही, जे पाकळीच्या इतर कार्यांचा अंतर्भाव आहे. योग्य उत्तर असे आहे की ते वनस्पतीला द्वितीयक वाढ करण्यास खात्री देते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think that the ring shape is for height growth, which is not the main function of vascular bundles.",
+        null,
+        "A pupil might confuse the ring arrangement with structural support, which is provided by other tissues like collenchyma and sclerenchyma.",
+        "A pupil might think that the arrangement helps in water transport, but this is more related to the xylem's structure and not the ring shape."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the ring arrangement of vascular bundles in a dicot stem allows for secondary growth due to the presence of a vascular cambium. The other options are plausible but incorrect, and the author's reasoning for the distractors reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student observes a transverse section of a plant stem with vascular bundles arranged in a ring and a well-developed pith, what type of stem is it most likely to be?",
+      "choices": [
+        "Monocot stem",
+        "Dicot stem",
+        "Gymnosperm stem",
+        "Bryophyte stem"
+      ],
+      "answerIndex": 1,
+      "solution": "A dicot stem typically has vascular bundles arranged in a ring and a well-developed pith, which matches the observation. Monocots have scattered vascular bundles instead of a ring arrangement. Gymnosperms and bryophytes do not have the same vascular structure as described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक पौधे के तने के अनुप्रस्थ काट का अवलोकन करता है जिसमें वास्कुलर बंडल एक वृत्त में व्यवस्थित होते हैं और एक अच्छी तरह से विकसित पिथ होता है, तो यह तना अधिक संभावना कौन सा होगा?",
+          "choices": [
+            "एक एकबीजपत्री तना",
+            "एक द्विबीजपत्री तना",
+            "एक गैम्नोस्पर्म तना",
+            "एक ब्रायोफाइट तना"
+          ],
+          "solution": "एक द्विबीजपत्री तना में आमतौर पर वास्कुलर बंडल एक वृत्त में व्यवस्थित होते हैं और एक अच्छी तरह से विकसित पिथ होता है, जो अवलोकन के साथ मेल खाता है। एकबीजपत्री में बजाय वृत्त व्यवस्था के बिखरे हुए वास्कुलर बंडल होते हैं। गैम्नोस्पर्म और ब्रायोफाइट ऐसी वास्कुलर संरचना नहीं रखते जैसा कि वर्णित किया गया है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard botanical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने एका वनस्पतीच्या तंतूच्या अनुलंब काटाचा अवलोकन केला आणि त्यात वाहक बंडल्स वृत्ताकार व्यवस्थित असल्याचे आणि चांगल्या प्रकारे विकसित पिथ असल्याचे दिसले, तर ते तंतू अधिक शक्यतो असे कोणत्या प्रकारचे असेल?",
+          "choices": [
+            "एकबीजपत्री तंतू",
+            "द्विबीजपत्री तंतू",
+            "शिंगी वृक्षाचा तंतू",
+            "शैवालाचा तंतू"
+          ],
+          "solution": "द्विबीजपत्री तंतूमध्ये वाहक बंडल्स वृत्ताकार व्यवस्थित असतात आणि चांगल्या प्रकारे विकसित पिथ असते, जे अवलोकनाशी जुळते. एकबीजपत्री वनस्पतींमध्ये वाहक बंडल्स विखुरलेले असतात. शिंगी वृक्ष आणि शैवालांमध्ये वर वर्णिलेल्या वाहक रचनेचा असा नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misidentifies the arrangement of vascular bundles in monocots",
+        null,
+        "Incorrectly associates the presence of a pith with monocots",
+        "Lacks knowledge of plant classification"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 1 (Dicot stem), as dicots have vascular bundles arranged in a ring and a well-developed pith. The distractors reflect common misconceptions about vascular bundle arrangement and plant classification.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A student observes a transverse section of a plant and notes that the vascular bundles are conjoint, scattered, and surrounded by a sclerenchymatous sheath, and that phloem parenchyma is absent. What type of stem is this most likely to be?",
+      "choices": [
+        "Dicot stem",
+        "Monocot stem",
+        "Gymnosperm stem",
+        "Bryophyte stem"
+      ],
+      "answerIndex": 1,
+      "solution": "Monocot stems typically have vascular bundles that are conjoint, scattered, and surrounded by a sclerenchymatous sheath, and they lack phloem parenchyma. This matches the observed features. Dicot stems have vascular bundles arranged in a ring, not scattered. Gymnosperms and bryophytes do not have the same vascular structure as described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक पौधे के अनुप्रस्थ काट का अवलोकन करता है और नोट करता है कि वास्कुलर बंडल संयुक्त, बिखरे हुए हैं और स्क्लेरेनकाइमेटस शीथ द्वारा घिरे हुए हैं, और कि फ्लोएम पैरेन्काइमा अनुपस्थित है। यह बेहद संभावना है कि यह किस प्रकार का तना है?",
+          "choices": [
+            "द्विबीजपत्री तना",
+            "एकबीजपत्री तना",
+            "जिम्नोस्पर्म तना",
+            "ब्रायोफाइट तना"
+          ],
+          "solution": "एकबीजपत्री तनों में सामान्य रूप से वास्कुलर बंडल संयुक्त, बिखरे हुए होते हैं और एक स्क्लेरेनकाइमेटस शीथ द्वारा घिरे हुए होते हैं, और उनमें फ्लोएम पैरेन्काइमा अनुपस्थित होता है। यह अवलोकित विशेषताओं के साथ मेल खाता है। द्विबीजपत्री तनों में वास्कुलर बंडल एक वृत्त में व्यवस्थित होते हैं, न कि बिखरे हुए। जिम्नोस्पर्म और ब्रायोफाइट में वर्णित वास्कुलर संरचना नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate botanical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने एका वनस्पतीचा अनुलंब छेद निरीक्षण केला आणि नोंद केली की वाहक बंडल्स संयुक्त, विखुरलेले आहेत आणि एका स्क्लेरेनकाइमेटस शीथने वेढलेले आहेत, आणि फ्लोएम पॅरेन्काइमा अनुपस्थित आहे. हा असा तंतू कोणत्या प्रकारचा असू शकतो?",
+          "choices": [
+            "द्विबीजपत्री तंतू",
+            "एकबीजपत्री तंतू",
+            "शिक्षित वृक्षाचा तंतू",
+            "ब्रायोफाईटचा तंतू"
+          ],
+          "solution": "एकबीजपत्री तंतूंमध्ये वाहक बंडल्स संयुक्त, विखुरलेले असतात आणि एका स्क्लेरेनकाइमेटस शीथने वेढलेले असतात आणि त्यांमध्ये फ्लोएम पॅरेन्काइमा असत नाही. हे निरीक्षित लक्षणांच्या जुळत आहे. द्विबीजपत्री तंतूंमध्ये वाहक बंडल्स वृत्ताकार असतात, विखुरलेले नसतात. शिक्षित वृक्षां आणि ब्रायोफाईट्समध्ये वर वर्णिलेल्या वाहक संरचनेचा असा नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the vascular bundle arrangement in monocots and dicots",
+        null,
+        "Misinterprets the absence of phloem parenchyma as a feature of dicots",
+        "Incorrectly assumes that gymnosperms have similar vascular structures"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question correctly identifies monocot stems based on the described features. The reasoning in the solution is sound and aligns with standard botanical knowledge.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A researcher observes that in a plant, the stomata open during the day and close at night. What is the most likely reason for this behavior?",
+      "choices": [
+        "To reduce water loss at night",
+        "To increase photosynthesis during the day",
+        "To prevent the entry of pathogens",
+        "To ensure pollination"
+      ],
+      "answerIndex": 0,
+      "solution": "Stomata open during the day to allow gas exchange for photosynthesis and close at night to reduce water loss through transpiration. This behavior is an adaptation to environmental conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अनुसंधानकर्ता देखता है कि एक पौधे में स्टोमेटा दिन में खुलते हैं और रात में बंद हो जाते हैं। इस व्यवहार के लिए सबसे संभावित कारण क्या है?",
+          "choices": [
+            "रात में जल हानि कम करने के लिए",
+            "दिन में प्रकाश संश्लेषण बढ़ाने के लिए",
+            "पैथोजन के प्रवेश को रोकने के लिए",
+            "परागण सुनिश्चित करने के लिए"
+          ],
+          "solution": "स्टोमेटा दिन में खुलते हैं ताकि गैस के आदान-प्रदान के लिए अवसर मिल सके और रात में जल हानि के माध्यम से वाष्पीकरण को कम करने के लिए बंद हो जाते हैं। यह वातावरणीय स्थितियों के अनुकूलन के रूप में होता है।",
+          "imageAlt": "एक समतल दर्पण का चित्र जिसमें आपतित किरण, परावर्तित किरण और अभिलंब शामिल है",
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विज्ञानीने अवलोकन केले की एका वनस्पतीत, स्टोमेटा दिवसात खुलतात आणि रात्रीत बंद होतात. ह्या वर्तनाचे सर्वात शक्य कारण काय असू शकते?",
+          "choices": [
+            "रात्रीत पाणी गमावणे कमी करण्यासाठी",
+            "दिवसात प्रकाशसंश्लेषण वाढवण्यासाठी",
+            "प्रतिकारकांच्या प्रवेशाच्या रोखण्यासाठी",
+            "परागणाची खात्री करण्यासाठी"
+          ],
+          "solution": "स्टोमेटा दिवसात खुलतात कारण ते गॅसच्या विनिमयासाठी आवश्यक असतात आणि रात्रीत पाणी गमावण्याच्या वाष्पीकरणाच्या रोखण्यासाठी बंद होतात. हे वातावरणीय परिस्थितींच्या अनुकूलनाचे उदाहरण आहे.",
+          "imageAlt": "समतल दर्पणाचा आकृती ज्यात आपतन किरण, परावर्तित किरण आणि सामान्य असतो",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram of a plane mirror with incident ray, reflected ray, and normal",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "planeMirror",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "incidentRay",
+                "reflectedRay",
+                "normal"
+              ],
+              "text": {
+                "incidentRay": "incident_ray",
+                "reflectedRay": "reflected_ray",
+                "normal": "normal"
+              }
+            }
+          ]
+        },
+        "labels": {
+          "incident_ray": {
+            "en": "incident ray",
+            "hi": "आपतित किरण",
+            "mr": "आपतन किरण"
+          },
+          "reflected_ray": {
+            "en": "reflected ray",
+            "hi": "परावर्तित किरण",
+            "mr": "परावर्तित किरण"
+          },
+          "normal": {
+            "en": "normal",
+            "hi": "अभिलंब",
+            "mr": "सामान्य"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "confuses the purpose of stomatal opening with photosynthesis",
+        "mistakes the role of stomata in pathogen prevention",
+        "mistakes the role of stomata in pollination"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is about stomatal behavior in plants, and the correct answer is 0. The solution correctly explains that stomata open during the day for gas exchange and close at night to reduce water loss. The reasons for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A researcher observes that in a plant, the pistil matures several days before the stamens in all flowers. What is the most significant consequence of this timing difference?",
+      "choices": [
+        "It guarantees self-pollination",
+        "It promotes autogamy",
+        "It ensures cross-pollination",
+        "It leads to geitonogamy"
+      ],
+      "answerIndex": 2,
+      "solution": "If the pistil matures before the stamens, it increases the likelihood that pollen from other flowers will be available for pollination, which promotes cross-pollination. Self-pollination and geitonogamy involve pollen from the same flower or plant, which is less likely if the female part is mature before the male part. Autogamy is a form of self-pollination and does not align with the timing described. The correct answer is that it ensures cross-pollination.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अनुसंधानकर्ता देखता है कि एक पौधे में, सभी पुष्पों में वर्तिकाग्र कई दिन पहले परिपक्व हो जाता है। इस समय अंतर का सबसे महत्वपूर्ण परिणाम क्या है?",
+          "choices": [
+            "यह स्व-परागण की गारंटी देता है",
+            "यह स्वपरागण को बढ़ावा देता है",
+            "यह पर-परागण की गारंटी देता है",
+            "यह जियोटोनोगैमी के कारण होता है"
+          ],
+          "solution": "यदि वर्तिकाग्र पहले परिपक्व होता है, तो पराग के अन्य पुष्पों से उपलब्ध होने की संभावना बढ़ जाती है, जो पर-परागण को बढ़ावा देता है। स्व-परागण और जियोटोनोगैमी में एक ही पुष्प या पौधे के पराग का उपयोग होता है, जो यदि मादा भाग पुरुष भाग से पहले परिपक्व होता है तो कम संभावना होती है। स्वपरागण एक प्रकार का स्व-परागण है और वर्णित समय के साथ मेल नहीं खाता। सही उत्तर यह है कि यह पर-परागण की गारंटी देता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and logical structure. All options are correctly translated, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीत फुलांमध्ये पुंकेसरांपेक्षा पुष्पास्तंभ अगदी दिवस आधी परिपक्व होतो, असे एका अभ्यासकाचे निरीक्षण आहे. ह्या समय फरकाचा सर्वात महत्वाचा परिणाम काय असेल?",
+          "choices": [
+            "ते स्व-परागणाची खात्री करते",
+            "ते स्व-परागणाला उत्तेजित करते",
+            "ते अंतःपरागणाची खात्री करते",
+            "ते जेटोनोगॅमीला लावते"
+          ],
+          "solution": "जर पुष्पास्तंभ पुंकेसरांपेक्षा आधी परिपक्व होत असेल तर त्यामुळे इतर फुलांमधून परागाची उपलब्धता अधिक असते, जे अंतःपरागणाला उत्तेजित करते. स्व-परागण आणि जेटोनोगॅमी हे एकाच फुलाच्या किंवा वनस्पतीच्या परागावर आधारित असतात, जे पुरुष भागापेक्षा स्त्री भाग आधी परिपक्व असल्यास कमी शक्य असतात. अतः अतःपरागण हे स्व-परागणाचे एक प्रकार आहे आणि ते वर्णन केलेल्या समयाशी जुळत नाही. योग्य उत्तर अंतःपरागणाची खात्री करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The logic and meaning of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think that this timing guarantees self-pollination, which is not the case.",
+        "A pupil might confuse autogamy with cross-pollination.",
+        null,
+        "A pupil might think that this leads to geitonogamy, which involves pollination within the same plant but not necessarily due to this timing."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the timing of pistil maturation before stamens promotes cross-pollination, as the female part is ready to receive pollen from other flowers. The reasoning for the distractors is valid, as they reflect common misconceptions about pollination types.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A researcher observes that in a plant, the vascular bundles in the stem are conjoint and open, with endarch protoxylem. Which type of plant is this likely to be?",
+      "choices": [
+        "Monocot",
+        "Dicot",
+        "Gymnosperm",
+        "Fern"
+      ],
+      "answerIndex": 1,
+      "solution": "The presence of conjoint, open vascular bundles with endarch protoxylem is characteristic of a dicot plant. Monocots have closed vascular bundles, and gymnosperms and ferns have different vascular structures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक शोधकर्ता देखता है कि एक पौधे में तने में वास्कुलर बंडल संयुक्त और खुले हैं, जिनमें एंडार्क प्रोटोक्साइलम है। यह पौधा किस प्रकार का हो सकता है?",
+          "choices": [
+            "एकबीजपत्री",
+            "द्विबीजपत्री",
+            "स्त्रीपुष्पी",
+            "शैवाल"
+          ],
+          "solution": "संयुक्त, खुले वास्कुलर बंडल की उपस्थिति जिसमें एंडार्क प्रोटोक्साइलम होता है, द्विबीजपत्री पौधे की विशेषता होती है। एकबीजपत्री में बंद वास्कुलर बंडल होते हैं, और स्त्रीपुष्पी और शैवाल में विभिन्न वास्कुलर संरचनाएं होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard botanical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वैज्ञानिकाने एका वनस्पतीत त्याच्या तंतूमधील रक्तवाहिनी बंडल्स एकत्रित आणि खुल्या असल्याचे निरीक्षण केले आहे, ज्यात अंतर्गत प्रोटोक्साइलम असते. ही वनस्पती असण्याची शक्यता कोणत्या प्रकारची असू शकते?",
+          "choices": [
+            "एकबीजपत्री",
+            "द्विबीजपत्री",
+            "शेवटीकरणी",
+            "मासिक"
+          ],
+          "solution": "एकत्रित, खुले रक्तवाहिनी बंडल्स आणि अंतर्गत प्रोटोक्साइलम च्या उपस्थिती द्विबीजपत्री वनस्पतीच्या वैशिष्ट्यांचा अंग आहे. एकबीजपत्री वनस्पतींमध्ये बंद रक्तवाहिनी बंडल्स असतात, आणि शेवटीकरणी आणि मासिक वनस्पतींमध्ये वेगळे रक्तवाहिनी संरचना असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology used in Marathi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the vascular bundle characteristics of monocots with those of dicots.",
+        null,
+        "Does not recognize the difference between dicot and monocot vascular bundles.",
+        "Misidentifies the plant type based on incorrect assumptions about vascular structures."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Dicots have conjoint, open vascular bundles with endarch protoxylem, which matches the description. Monocots have closed bundles, and gymnosperms and ferns have different vascular structures.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a monocot leaf, why are the stomata present on both the upper and lower surfaces?",
+      "choices": [
+        "To increase the rate of photosynthesis",
+        "To allow for efficient gas exchange in both directions",
+        "To reduce water loss by transpiration",
+        "To provide structural support"
+      ],
+      "answerIndex": 1,
+      "solution": "In monocot leaves, stomata are present on both surfaces to allow for efficient gas exchange in both directions. This is different from dicot leaves, which have more stomata on the lower surface. It does not primarily reduce water loss or provide structural support.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक एकबीजपत्री पत्ती में, लैमिना और निचली सतह दोनों पर स्टोमेटा क्यों होते हैं?",
+          "choices": [
+            "प्रकाश संश्लेषण की दर बढ़ाने के लिए",
+            "दोनों दिशाओं में प्रभावी गैस विनिमय के लिए",
+            "वाष्पीकरण द्वारा जल हानि कम करने के लिए",
+            "संरचनात्मक समर्थन प्रदान करने के लिए"
+          ],
+          "solution": "एकबीजपत्री पत्तियों में, दोनों सतहों पर स्टोमेटा होते हैं ताकि दोनों दिशाओं में प्रभावी गैस विनिमय हो सके। यह द्विबीजपत्री पत्तियों से भिन्न है, जिनमें अधिक स्टोमेटा निचली सतह पर होते हैं। यह मुख्य रूप से जल हानि कम नहीं करता या संरचनात्मक समर्थन प्रदान नहीं करता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate botanical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एककशेप शेंडीच्या पानात, दोन्ही वरच्या आणि खालच्या पृष्ठभागावर स्टोमेटा का असतात?",
+          "choices": [
+            "प्रकाशसंश्लेषणाच्या दरात वाढ करण्यासाठी",
+            "दोन्ही दिशांमध्ये वायू विनिमयासाठी पर्याप्त व्यवहार करण्यासाठी",
+            "वाफ वाहून जाणारा जास्तीत जास्त निर्जलीकरण कमी करण्यासाठी",
+            "रचनात्मक समर्थन प्रदान करण्यासाठी"
+          ],
+          "solution": "एककशेप पानांमध्ये, दोन्ही पृष्ठभागांवर स्टोमेटा असतात जेणेकरून दोन्ही दिशांमध्ये वायू विनिमयासाठी पर्याप्त व्यवहार करता येईल. हे द्विकशेप पानांपेक्षा वेगळे असते, ज्यांमध्ये खालच्या पृष्ठभागावर जास्त स्टोमेटा असतात. ते जास्तीत जास्त निर्जलीकरण कमी करण्यासाठी किंवा रचनात्मक समर्थन प्रदान करण्यासाठी मुख्यतः नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that the main purpose of stomata is to increase photosynthesis, which is not their primary function.",
+        null,
+        "Confuses the function of stomata in monocots with that in dicots.",
+        "Misunderstands the role of stomata in water conservation."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 1, and the author's reasoning aligns with botanical facts. The distractors reflect common misconceptions about stomatal function.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:24:40.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

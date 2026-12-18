@@ -1,0 +1,934 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 12 — Perimeter and Area",
+  "name": "Perimeter and Area",
+  "slug": "balbharati-maths-5-perimeter-and-area",
+  "summary": "This chapter teaches how to calculate the perimeter and area of simple shapes like rectangles and squares.",
+  "position": 12,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 12 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 12 - परिमाप आणि क्षेत्रफल।",
+      "summary": "हा अध्याय सरळ आकृत्या जसे आयत आणि चौरस च्या परिमाप आणि क्षेत्रफळाची गणना करण्याबद्दल शिकवतो।"
+    },
+    "mr": {
+      "name": "अध्याय 12 - परिमाप आणि क्षेत्रफळ.",
+      "summary": "हा अध्याय सरळ आकृत्या जसे आयत आणि चौरस च्या परिमाप आणि क्षेत्रफळाची गणना करण्याबद्दल शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T22:13:17.407Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What is the area of a square with a side of 5 cm?",
+      "choices": [
+        "10 sq cm",
+        "15 sq cm",
+        "20 sq cm",
+        "25 sq cm"
+      ],
+      "answerIndex": 3,
+      "solution": "The area of a square is calculated by squaring the length of one of its sides. For a side of 5 cm, 5 × 5 equals 25. The correct answer is 25 sq cm. The other options do not result from correctly squaring the side length.",
+      "checkExpr": "5*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5 सेमी भुजा वाले वर्ग का क्षेत्रफल क्या है?",
+          "choices": [
+            "10 वर्ग सेमी",
+            "15 वर्ग सेमी",
+            "20 वर्ग सेमी",
+            "25 वर्ग सेमी"
+          ],
+          "solution": "एक वर्ग का क्षेत्रफल इसकी एक भुजा की लंबाई के वर्ग द्वारा गणना की जाती है। 5 सेमी भुजा के लिए, 5 × 5 बराबर 25 होता है। सही उत्तर 25 वर्ग सेमी है। अन्य विकल्प भुजा की लंबाई के सही वर्ग द्वारा परिणाम नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 सेमी बाजू असलेल्या चौरसाचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "10 चौ. सेमी",
+            "15 चौ. सेमी",
+            "20 चौ. सेमी",
+            "25 चौ. सेमी"
+          ],
+          "solution": "चौरसाचे क्षेत्रफळ एका बाजूच्या लांबीच्या वर्गाने गणले जाते. 5 सेमी बाजूसाठी, 5 × 5 च्या 25 च्या बरोबर येते. योग्य उत्तर 25 चौ. सेमी आहे. इतर उत्तरे बाजूच्या लांबीच्या वर्गाने योग्यरित्या गणली जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the side twice instead of multiplying.",
+        "Multiplies the side by 3 instead of itself.",
+        "Multiplies the side by 4 instead of itself.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 25 sq cm, as the area of a square is side squared. The distractors reflect common misconceptions such as adding, multiplying by 3, or multiplying by 4.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 60,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 61,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A rectangular park has a length of 100 m and a width of 80 m. What is its perimeter?",
+      "choices": [
+        "180 m",
+        "360 m",
+        "160 m",
+        "200 m"
+      ],
+      "answerIndex": 1,
+      "solution": "The perimeter of a rectangle is calculated as 2 × length + 2 × breadth. Using the given values, 2 × 100 + 2 × 80 = 200 + 160 = 360. The other options are incorrect calculations or do not match the formula.",
+      "checkExpr": "2*100+2*80",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयताकार पार्क की लंबाई 100 मीटर और चौड़ाई 80 मीटर है। इसका परिमाप क्या है?",
+          "choices": [
+            "180 मीटर",
+            "360 मीटर",
+            "160 मीटर",
+            "200 मीटर"
+          ],
+          "solution": "एक आयत का परिमाप 2 × लंबाई + 2 × चौड़ाई के रूप में गणना किया जाता है। दिए गए मानों का उपयोग करते हुए, 2 × 100 + 2 × 80 = 200 + 160 = 360। अन्य विकल्प गलत गणना हैं या सूत्र के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आयताकृती उद्यानाची लांबी 100 मी आणि रुंदी 80 मी आहे. त्याचा फेरफट्टा किती आहे?",
+          "choices": [
+            "180 मी",
+            "360 मी",
+            "160 मी",
+            "200 मी"
+          ],
+          "solution": "आयताचा फेरफट्टा 2 × लांबी + 2 × रुंदी असा काढला जातो. दिलेल्या मूल्यांचा वापर करून, 2 × 100 + 2 × 80 = 200 + 160 = 360. इतर विकल्प चुकीच्या गणना किंवा सूत्राशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the length and width instead of doubling them",
+        null,
+        "Calculates only one side of the rectangle",
+        "Calculates length + breadth + length"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the perimeter formula for a rectangle. The correct answer is 360 m, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 57,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 58,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 59,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the perimeter of a square with a side of 5 cm?",
+      "choices": [
+        "10 cm",
+        "15 cm",
+        "20 cm",
+        "25 cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The perimeter of a square is calculated as 4 × length of one side. Using the given value, 4 × 5 = 20. The other options are incorrect calculations or do not match the formula.",
+      "checkExpr": "4*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5 सेमी भुजा वाले वर्ग का परिमाप क्या है?",
+          "choices": [
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी",
+            "25 सेमी"
+          ],
+          "solution": "वर्ग का परिमाप 4 × एक भुजा की लंबाई के रूप में गणना किया जाता है। दिए गए मान का उपयोग करके, 4 × 5 = 20। अन्य विकल्प गलत गणना हैं या सूत्र के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरसाची बाजू 5 सेमी असल्यास त्याचा परिमाण किती असेल?",
+          "choices": [
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी",
+            "25 सेमी"
+          ],
+          "solution": "चौरसाचा परिमाण 4 × एका बाजूची लांबी असे काढला जातो. दिलेल्या मूल्यानुसार, 4 × 5 = 20. इतर विकल्प चुकीचे गणना किंवा सूत्राशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculates 2 × length of one side",
+        "Calculates 3 × length of one side",
+        null,
+        "Calculates the area of the square"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 20 cm, as the perimeter of a square is 4 × side length. The distractors reflect common misconceptions: doubling or tripling the side length, or confusing area with perimeter.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 57,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 58,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 59,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A square room has a side of 4 m. What is the cost of laying the floor if the cost is 35 rupees per sq m?",
+      "choices": [
+        "140 rupees",
+        "280 rupees",
+        "560 rupees",
+        "1120 rupees"
+      ],
+      "answerIndex": 2,
+      "solution": "The area of the square room is 4 × 4 = 16 sq m. At 35 rupees per sq m, the cost is 16 × 35 = 560. The correct answer is '560 rupees'. The other options are incorrect calculations based on wrong area or multiplication.",
+      "checkExpr": "4*4*35",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्गाकार कमरे की भुजा 4 मीटर है। यदि फर्श बिछाने की कीमत 35 रुपये प्रति वर्ग मीटर है, तो फर्श बिछाने की कीमत क्या है?",
+          "choices": [
+            "140 रुपये",
+            "280 रुपये",
+            "560 रुपये",
+            "1120 रुपये"
+          ],
+          "solution": "वर्गाकार कमरे का क्षेत्रफल 4 × 4 = 16 वर्ग मीटर है। 35 रुपये प्रति वर्ग मीटर की दर से, कीमत 16 × 35 = 560 है। सही उत्तर '560 रुपये' है। अन्य विकल्प गलत क्षेत्रफल या गुणा के आधार पर गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक चौरस कोपरा 4 मीटर बाजू असलेला आहे. जर फरशी बसविण्याचा खर्च 35 रुपये प्रति चौरस मीटर असेल तर फरशी बसविण्याचा खर्च किती असेल?",
+          "choices": [
+            "140 रुपये",
+            "280 रुपये",
+            "560 रुपये",
+            "1120 रुपये"
+          ],
+          "solution": "चौरस कोपराचे क्षेत्रफळ 4 × 4 = 16 चौ. मी. आहे. 35 रुपये प्रति चौ. मी. असल्यास खर्च 16 × 35 = 560 रुपये आहे. योग्य उत्तर '560 रुपये' आहे. इतर उत्तरे चूकीचे क्षेत्रफळ किंवा गुणाकार वापरून चूकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies 4 × 35 instead of 16 × 35.",
+        "Pupil calculates perimeter instead of area (4 m x 4 m = 16, but 4 m x 7 m = 28, and 28 x 10 = 280)",
+        null,
+        "Multiplies 4 × 4 × 35 incorrectly."
+      ],
+      "solverAnswers": [
+        2,
+        3,
+        2,
+        2,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 560 rupees, calculated by finding the area of the square (4x4=16) and multiplying by the cost per square meter (16x35=560). The distractors reflect common misconceptions such as using the perimeter instead of area, multiplying only the side length by the cost, or incorrectly calculating the total.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 60,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 61,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the length of a rectangle is 7 cm and its breadth is 3 cm, what is its perimeter?",
+      "choices": [
+        "10 cm",
+        "20 cm",
+        "14 cm",
+        "21 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "The perimeter of a rectangle is calculated as 2 × length + 2 × breadth. Using the given values, 2 × 7 + 2 × 3 = 14 + 6 = 20. The other options are incorrect calculations or do not match the formula.",
+      "checkExpr": "2*7+2*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक आयत की लंबाई 7 सेमी और चौड़ाई 3 सेमी है, तो इसका परिमाप क्या है?",
+          "choices": [
+            "10 सेमी",
+            "20 सेमी",
+            "14 सेमी",
+            "21 सेमी"
+          ],
+          "solution": "एक आयत का परिमाप 2 × लंबाई + 2 × चौड़ाई के रूप में गणना की जाती है। दिए गए मानों का उपयोग करके, 2 × 7 + 2 × 3 = 14 + 6 = 20। अन्य विकल्प गलत गणना हैं या सूत्र के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "All elements match the original. The Hindi translation is accurate, uses standard terms, and maintains the same logical structure and meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका आयताची लांबी 7 सेमी आणि त्याची रुंदी 3 सेमी असेल, तर त्याची परिमिती किती असेल?",
+          "choices": [
+            "10 सेमी",
+            "20 सेमी",
+            "14 सेमी",
+            "21 सेमी"
+          ],
+          "solution": "एका आयताची परिमिती 2 × लांबी + 2 × रुंदी असे काढली जाते. दिलेल्या मूल्यांचा वापर करून, 2 × 7 + 2 × 3 = 14 + 6 = 20. इतर विकल्प अयोग्य गणना आहेत किंवा सूत्राशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the length and breadth",
+        null,
+        "Calculates 2 × length only",
+        "Calculates length × breadth"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the perimeter formula for a rectangle. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 57,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 58,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 59,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the length of a rectangle is 20 m and its width is 12 m, what is its perimeter?",
+      "choices": [
+        "64 m",
+        "52 m",
+        "44 m",
+        "32 m"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of a rectangle is calculated as 2 × length + 2 × width. Substituting the values, 2 × 20 + 2 × 12 = 40 + 24 = 64 m. The option '52 m' is incorrect as it adds the length and width without doubling them. The option '44 m' is too small and does not account for the full perimeter. The option '32 m' is incorrect and does not match the calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक आयत की लंबाई 20 मीटर और चौड़ाई 12 मीटर है, तो इसका परिमाप क्या है?",
+          "choices": [
+            "64 मीटर",
+            "52 मीटर",
+            "44 मीटर",
+            "32 मीटर"
+          ],
+          "solution": "आयत का परिमाप 2 × लंबाई + 2 × चौड़ाई के रूप में गणना किया जाता है। मान रखने पर, 2 × 20 + 2 × 12 = 40 + 24 = 64 मीटर। विकल्प '52 मीटर' गलत है क्योंकि यह लंबाई और चौड़ाई को डबल किए बिना जोड़ देता है। विकल्प '44 मीटर' बहुत छोटा है और पूरे परिमाप का ध्यान नहीं रखता। विकल्प '32 मीटर' गलत है और गणना के साथ मेल नहीं खाता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौकोनाची लांबी 20 मी आहे आणि त्याची रुंदी 12 मी आहे, तर त्याचा परिमाण किती आहे?",
+          "choices": [
+            "64 मी",
+            "52 मी",
+            "44 मी",
+            "32 मी"
+          ],
+          "solution": "चौकोनाचा परिमाण 2 × लांबी + 2 × रुंदी असा गणला जातो. मूल्यांचा वापर करून, 2 × 20 + 2 × 12 = 40 + 24 = 64 मी. '52 मी' हा विकल्प चूक आहे कारण तो लांबी आणि रुंदी जोडतो आणि त्यांचे दुप्पट करत नाही. '44 मी' हा विकल्प खूप लहान आहे आणि पूर्ण परिमाण ध्यानात घेत नाही. '32 मी' हा विकल्प चूक आहे आणि गणनेशी मेळ नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds the length and width instead of doubling them",
+        "underestimates the perimeter by not doubling the values",
+        "overlooks the multiplication step in the formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 64 m, calculated as 2 × (20 + 12). The author's solution and reasoning are accurate, and the misconceptions described for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 57,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 58,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 59,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the perimeter of a square is 24 cm, what is its area?",
+      "choices": [
+        "36 sq cm",
+        "16 sq cm",
+        "24 sq cm",
+        "48 sq cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of a square is 4 times the length of its side. So, 24 cm ÷ 4 = 6 cm (side length). The area of a square is calculated by multiplying the length of its side by itself. So, 6 × 6 = 36. The option '16 sq cm' is incorrect because it results from multiplying 4 × 4 instead of 6 × 6. The option '24 sq cm' is incorrect because it results from multiplying 6 × 4 instead of 6 × 6. The option '48 sq cm' is incorrect because it results from multiplying 6 × 8 instead of 6 × 6.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वर्ग का परिमाप 24 सेमी है, तो इसका क्षेत्रफल क्या है?",
+          "choices": [
+            "36 वर्ग सेमी",
+            "16 वर्ग सेमी",
+            "24 वर्ग सेमी",
+            "48 वर्ग सेमी"
+          ],
+          "solution": "एक वर्ग का परिमाप इसकी भुजा की लंबाई के 4 गुना होता है। इसलिए, 24 सेमी ÷ 4 = 6 सेमी (भुजा की लंबाई)। एक वर्ग का क्षेत्रफल इसकी भुजा की लंबाई को खुद से गुणा करके निकाला जाता है। इसलिए, 6 × 6 = 36। विकल्प '16 वर्ग सेमी' गलत है क्योंकि इसका परिणाम 4 × 4 के बजाय 6 × 6 से आता है। विकल्प '24 वर्ग सेमी' गलत है क्योंकि इसका परिणाम 6 × 4 के बजाय 6 × 6 से आता है। विकल्प '48 वर्ग सेमी' गलत है क्योंकि इसका परिणाम 6 × 8 के बजाय 6 × 6 से आता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English content with appropriate mathematical terminology and maintains the same logical structure and answer.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरसाचा परिमाण 24 सेंमी असल्यास त्याचे क्षेत्रफळ किती असेल?",
+          "choices": [
+            "36 चौ. सेंमी",
+            "16 चौ. सेंमी",
+            "24 चौ. सेंमी",
+            "48 चौ. सेंमी"
+          ],
+          "solution": "एका चौरसाचा परिमाण 4 पट त्याच्या बाजूच्या लांबीचे असते. म्हणून, 24 सेंमी ÷ 4 = 6 सेंमी (बाजूची लांबी). चौरसाचे क्षेत्रफळ त्याच्या बाजूच्या लांबीच्या गुणाकाराने काढले जाते. म्हणून, 6 × 6 = 36. '16 चौ. सेंमी' ही निवड चूक असेल कारण ती 6 × 6 ऐवजी 4 × 4 च्या गुणाकाराने मिळते. '24 चौ. सेंमी' ही निवड चूक असेल कारण ती 6 × 6 ऐवजी 6 × 4 च्या गुणाकाराने मिळते. '48 चौ. सेंमी' ही निवड चूक असेल कारण ती 6 × 6 ऐवजी 6 × 8 च्या गुणाकाराने मिळते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology commonly found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the perimeter with the side length and squares it incorrectly",
+        "Confuses perimeter with area, thinking that the perimeter equals the area",
+        "Confuses perimeter with area, multiplying perimeter by side length instead of squaring the side length"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 60,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 61,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The perimeter of a square is 40 cm. What is the area of the square?",
+      "choices": [
+        "100 sq cm",
+        "160 sq cm",
+        "40 sq cm",
+        "200 sq cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The perimeter of a square is 4 × side. If the perimeter is 40 cm, the side is 10 cm. The area is 10 × 10 = 100 sq cm. The correct answer is '100 sq cm'. The other options are incorrect because they do not follow the formula for area after calculating the side from the perimeter.",
+      "checkExpr": "(40/4)*(40/4)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग का परिमाप 40 सेमी है। वर्ग का क्षेत्रफल क्या है?",
+          "choices": [
+            "100 वर्ग सेमी",
+            "160 वर्ग सेमी",
+            "40 वर्ग सेमी",
+            "200 वर्ग सेमी"
+          ],
+          "solution": "एक वर्ग का परिमाप 4 × भुजा होता है। यदि परिमाप 40 सेमी है, तो भुजा 10 सेमी होती है। क्षेत्रफल 10 × 10 = 100 वर्ग सेमी होता है। सही उत्तर '100 वर्ग सेमी' है। अन्य विकल्प गलत हैं क्योंकि वे परिमाप से भुजा की गणना के बाद क्षेत्रफल के सूत्र का अनुसरण नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi math textbooks. The translation is accurate and maintains the original meaning and structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरसाचा परिमाण 40 सेमी आहे. चौरसाचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "100 वर्ग सेमी",
+            "160 वर्ग सेमी",
+            "40 वर्ग सेमी",
+            "200 वर्ग सेमी"
+          ],
+          "solution": "चौरसाचा परिमाण 4 × बाजू असतो. जर परिमाण 40 सेमी असेल, तर बाजू 10 सेमी असेल. क्षेत्रफळ 10 × 10 = 100 वर्ग सेमी असेल. योग्य उत्तर '100 वर्ग सेमी' आहे. इतर उत्तरे चुकीची आहेत कारण परिमाणावरून बाजू काढल्यानंतर क्षेत्रफळाच्या सूत्राचा अनुसरण केला जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Calculates perimeter as area by multiplying side length by 4 instead of squaring it",
+        "Confuses perimeter with area, thinking area is side length multiplied by 10 instead of side length squared",
+        "Confuses perimeter with area by multiplying perimeter by side length"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically leads to the correct answer. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 60,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 61,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the area of a circle is equal to the sum of the areas of two circles of radii 24 cm and 7 cm, find the diameter of the circle.",
+      "choices": [
+        "25 cm",
+        "50 cm",
+        "75 cm",
+        "100 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "The area of a circle is πr². The sum of the areas of the two circles is π(24² + 7²) = π(576 + 49) = π(625). The radius of the new circle is √625 = 25 cm, so the diameter is 50 cm. The option '25 cm' is the radius, not the diameter. The option '75 cm' is incorrect and does not match the calculation. The option '100 cm' is too large and does not match the calculation.",
+      "checkExpr": "2*25",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वृत्त का क्षेत्रफल दो वृत्तों के क्षेत्रफलों के योग के बराबर है जिनकी त्रिज्याएँ 24 सेमी और 7 सेमी हैं, तो वृत्त का व्यास ज्ञात कीजिए।",
+          "choices": [
+            "25 सेमी",
+            "50 सेमी",
+            "75 सेमी",
+            "100 सेमी"
+          ],
+          "solution": "एक वृत्त का क्षेत्रफल πr² होता है। दो वृत्तों के क्षेत्रफलों का योग π(24² + 7²) = π(576 + 49) = π(625) है। नए वृत्त की त्रिज्या √625 = 25 सेमी है, अतः व्यास 50 सेमी है। विकल्प '25 सेमी' त्रिज्या है, न कि व्यास। विकल्प '75 सेमी' गलत है और गणना के अनुरूप नहीं है। विकल्प '100 सेमी' बहुत बड़ा है और गणना के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution correctly identifies the diameter as 50 cm, and the explanation of why other options are wrong is consistent with the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाचे क्षेत्रफळ दोन वर्तुळांच्या क्षेत्रफळांच्या बेरजेसह समान आहे, ज्यांचे त्रिज्या 24 सेमी आणि 7 सेमी आहेत, तर वर्तुळाचा व्यास काढा.",
+          "choices": [
+            "25 सेमी",
+            "50 सेमी",
+            "75 सेमी",
+            "100 सेमी"
+          ],
+          "solution": "एका वर्तुळाचे क्षेत्रफळ πr² आहे. दोन वर्तुळांच्या क्षेत्रफळांची बेरीज π(24² + 7²) = π(576 + 49) = π(625) आहे. नवीन वर्तुळाची त्रिज्या √625 = 25 सेमी आहे, म्हणून व्यास 50 सेमी आहे. विकल्प '25 सेमी' हा त्रिज्या आहे, नाहीतर व्यास. विकल्प '75 सेमी' अयोग्य आहे आणि गणनेशी मेळ नाही. विकल्प '100 सेमी' खूप मोठा आहे आणि गणनेशी मेळ नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses radius with diameter",
+        null,
+        "overestimates the diameter",
+        "overestimates the diameter"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the radius as 25 cm and then doubles it to get the diameter of 50 cm. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 57,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 58,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 59,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A square and a rectangle have the same area. If the side of the square is 10 cm and the length of the rectangle is 20 cm, what is the width of the rectangle?",
+      "choices": [
+        "5 cm",
+        "10 cm",
+        "15 cm",
+        "20 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The area of the square is 10 × 10 = 100 sq cm. Since the area of the rectangle is the same, 20 × width = 100. Solving for width gives 5 cm. The correct answer is '5 cm'. The other options are incorrect because they do not satisfy the equation for the area of the rectangle.",
+      "checkExpr": "10*10/20",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग और एक आयत के समान क्षेत्रफल हैं। यदि वर्ग की भुजा 10 सेमी है और आयत की लंबाई 20 सेमी है, तो आयत की चौड़ाई क्या है?",
+          "choices": [
+            "5 सेमी",
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "वर्ग का क्षेत्रफल 10 × 10 = 100 वर्ग सेमी है। चूंकि आयत का क्षेत्रफल समान है, 20 × चौड़ाई = 100। चौड़ाई के लिए हल करने पर 5 सेमी प्राप्त होता है। सही उत्तर '5 सेमी' है। अन्य विकल्प आयत के क्षेत्रफल के समीकरण को संतुष्ट नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरस आणि आयताचे क्षेत्रफळ समान आहे. जर चौरसाच्या बाजूची लांबी 10 सेमी असेल आणि आयताच्या लांबीची लांबी 20 सेमी असेल, तर आयताची रुंदी किती असेल?",
+          "choices": [
+            "5 सेमी",
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "चौरसाचे क्षेत्रफळ 10 × 10 = 100 चौ. सेमी आहे. आयताचे क्षेत्रफळ त्याच असल्याने, 20 × रुंदी = 100. रुंदीसाठी समीकरण सोडवल्यास 5 सेमी मिळते. योग्य उत्तर '5 सेमी' आहे. इतर उत्तरे चौरसाच्या क्षेत्रफळाच्या समीकरणाला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the perimeter of the square with the area, thinking that since the square's perimeter is 40 cm, the rectangle's width must also be 10 cm to make the perimeter equal.",
+        "Uses the side of the square as the width.",
+        "Uses the length of the rectangle as the width."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the area of the square and uses it to find the width of the rectangle. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 60,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 61,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "12. Perimeter and Area"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:13:17.407Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

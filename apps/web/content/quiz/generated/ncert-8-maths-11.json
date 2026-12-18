@@ -1232,6 +1232,755 @@
       "generatedAt": "2026-11-02T09:46:45.155Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the shape left over after cutting off the four corners of an imaginary square, with each cut going between midpoints of adjacent edges?",
+      "choices": [
+        "A square",
+        "A rectangle",
+        "An octagon",
+        "A hexagon"
+      ],
+      "answerIndex": 2,
+      "solution": "The shape left over is an octagon. When the four corners of a square are cut off between midpoints of adjacent edges, each corner cut creates a new side, resulting in a total of eight sides. A square has four sides and a rectangle also has four sides, so they are not correct. A hexagon has six sides, which does not match the result of the cuts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक काल्पनिक वर्ग के चार कोनों को काट दिया जाता है, जहां प्रत्येक कटाई संलग्न किनारों के मध्य बिंदुओं के बीच जाती है, तो बचे हुए आकार कौन-सा होता है?",
+          "choices": [
+            "एक वर्ग",
+            "एक आयत",
+            "एक अष्टभुज",
+            "एक षट्भुज"
+          ],
+          "solution": "बचे हुए आकार एक अष्टभुज होता है। जब एक वर्ग के चार कोनों को संलग्न किनारों के मध्य बिंदुओं के बीच काटा जाता है, तो प्रत्येक कोना काटने से एक नई भुजा बनती है, जिसके कारण कुल आठ भुजाएं हो जाती हैं। एक वर्ग और एक आयत में चार भुजाएं होती हैं, इसलिए वे सही नहीं हैं। एक षट्भुज में छह भुजाएं होती हैं, जो कटाई के परिणाम से मेल नहीं खाती।",
+          "imageAlt": "एक वर्ग जिसके चार कोने संलग्न किनारों के मध्य बिंदुओं के बीच काट दिए गए हैं, जिससे एक अष्टभुज बनता है।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi geometry terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चौरसाच्या चार खुणट्या कापून टाकल्यानंतर उरलेल्या आकृतीचा आकार काय असेल? प्रत्येक काप जवळच्या बाजूंच्या मध्यबिंदूंमध्ये जातो.",
+          "choices": [
+            "एक चौरस",
+            "एक आयत",
+            "एक अष्टभुज",
+            "एक षट्भुज"
+          ],
+          "solution": "उरलेल्या आकृतीचा आकार अष्टभुज आहे. चौरसाच्या चार खुणट्या मध्यबिंदूंमध्ये कापल्यानंतर, प्रत्येक खुणटा कापल्याने नवीन बाजू तयार होते, ज्यामुळे एकूण आठ बाजू बनतात. चौरस आणि आयत दोन्हीला चार बाजू असतात, म्हणून ते बरोबर नाहीत. षट्भुजाला छह बाजू असतात, जे कापलेल्या नंतरच्या निकालाशी जुळत नाहीत.",
+          "imageAlt": "चौरसाच्या चार खुणट्या मध्यबिंदूंमध्ये कापल्यानंतर अष्टभुज तयार होतो.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A square with its four corners cut off between midpoints of adjacent edges, forming an octagon.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 10,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "B",
+              "x": 9,
+              "y": 1
+            },
+            {
+              "id": "C",
+              "x": 9,
+              "y": 9
+            },
+            {
+              "id": "D",
+              "x": 1,
+              "y": 9
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B"
+            },
+            {
+              "from": "B",
+              "to": "C"
+            },
+            {
+              "from": "C",
+              "to": "D"
+            },
+            {
+              "from": "D",
+              "to": "A"
+            }
+          ],
+          "polygons": [
+            {
+              "vertices": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "shade": true
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses the result of cutting the corners with a square",
+        "Confuses the result of cutting the corners with a rectangle",
+        null,
+        "Believes each cut removes a corner but keeps the original sides intact, resulting in 6 sides instead of 8"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Cutting off the corners of a square between midpoints of adjacent edges creates an octagon, as each cut adds a new side. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:44:04.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a square is divided into 9 smaller squares and the central square is removed, how many squares remain?",
+      "choices": [
+        "3",
+        "6",
+        "8",
+        "9"
+      ],
+      "answerIndex": 2,
+      "solution": "The square is divided into 9 smaller squares, and the central square is removed. This leaves 8 squares. The correct answer is 8. The option '3' is incorrect because it assumes only the corner squares remain. The option '6' is incorrect because it assumes some other configuration. The option '9' is incorrect because it forgets that one square is removed.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वर्ग को 9 छोटे वर्गों में विभाजित किया जाता है और केंद्रीय वर्ग को हटा दिया जाता है, तो कितने वर्ग बचते हैं?",
+          "choices": [
+            "3",
+            "6",
+            "8",
+            "9"
+          ],
+          "solution": "वर्ग को 9 छोटे वर्गों में विभाजित किया जाता है और केंद्रीय वर्ग को हटा दिया जाता है। इससे 8 वर्ग बचते हैं। सही उत्तर 8 है। विकल्प '3' गलत है क्योंकि यह यह मान लेता है कि केवल कोने के वर्ग बचते हैं। विकल्प '6' गलत है क्योंकि यह कुछ अन्य व्यवस्था के बारे में मान लेता है। विकल्प '9' गलत है क्योंकि यह यह भूल जाता है कि एक वर्ग हटा दिया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक चौरस 9 लहान चौरसांमध्ये विभागला गेला आणि त्यातील मध्यम चौरस काढून टाकला गेला तर किती चौरस उरतात?",
+          "choices": [
+            "3",
+            "6",
+            "8",
+            "9"
+          ],
+          "solution": "चौरस 9 लहान चौरसांमध्ये विभागला गेला आणि मध्यम चौरस काढून टाकला गेला. यामुळे 8 चौरस उरतात. योग्य उत्तर 8 आहे. विकल्प '3' चूक आहे कारण तो फक्त कोनातील चौरस उरल्याचा अंदाज घेतो. विकल्प '6' चूक आहे कारण तो अन्य काही व्यवस्थापनाचा अंदाज घेतो. विकल्प '9' चूक आहे कारण तो एक चौरस काढून टाकला गेल्याचा विचार करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes only corner squares remain",
+        "incorrectly counts remaining squares",
+        null,
+        "forgets that one square is removed"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Removing one square from a 3x3 grid leaves 8 squares. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:44:04.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the base of a pyramid has 10 sides, how many faces does the pyramid have?",
+      "choices": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "answerIndex": 1,
+      "solution": "A pyramid with a base that has 10 sides has 10 triangular faces connecting the base to the apex, plus the base itself, making a total of 11 faces. A base with 10 sides would have 10 triangular faces, not 10, 12, or 13.",
+      "checkExpr": "10+1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पिरामिड के आधार में 10 भुजाएं हैं, तो पिरामिड में कितने फलक होते हैं?",
+          "choices": [
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "solution": "एक पिरामिड जिसके आधार में 10 भुजाएं हैं, उसमें आधार के शीर्ष तक जाने वाले 10 त्रिभुजाकार फलक होते हैं, आधार के साथ मिलाकर कुल 11 फलक होते हैं। 10 भुजाओं वाला आधार 10 त्रिभुजाकार फलक वाला होता है, न कि 10, 12 या 13।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर पिरामिडच्या बेसला 10 बाजू असतील, तर पिरामिडला किती फेस असतील?",
+          "choices": [
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "solution": "10 बाजू असलेल्या बेस असलेल्या पिरामिडला 10 त्रिकोणाकृती फेस असतात जे बेसला शीर्षकापर्यंत जोडतात, आणि बेस स्वतःच असतो, ज्यामुळे एकूण 11 फेस होतात. 10 बाजू असलेल्या बेसला 10 त्रिकोणाकृती फेस असतात, नाहीतर 10, 12 किंवा 13.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometric terms like 'फेस' (face) and 'बेस' (base).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Counts only the triangular faces, forgetting the base",
+        null,
+        "Adds an extra face due to a miscalculation",
+        "Adds two extra faces due to a miscalculation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. A pyramid with a 10-sided base has 10 triangular faces and 1 base, totaling 11 faces. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:44:04.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the Sierpinski Carpet, at Step 1, how many holes are formed?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answerIndex": 1,
+      "solution": "At Step 1, the central square is removed, creating 1 hole. The correct answer is 1. The option '0' is incorrect because it assumes no squares are removed. The option '2' is incorrect because it assumes more than one hole is formed. The option '3' is incorrect because it assumes a different configuration.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सियर्पिंस्की कार्पेट में, चरण 1 में कितने छेद बनते हैं?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "solution": "चरण 1 में केंद्रीय वर्ग हटा दिया जाता है, जिससे 1 छेद बनता है। सही उत्तर 1 है। विकल्प '0' गलत है क्योंकि यह मान लेता है कि कोई वर्ग हटाया नहीं गया है। विकल्प '2' गलत है क्योंकि यह मान लेता है कि एक से अधिक छेद बनते हैं। विकल्प '3' गलत है क्योंकि यह एक अलग व्यवस्था को मान लेता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सियरपिंस्की कार्पेटमध्ये, चरण 1 मध्ये किती छिद्रे तयार होतात?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "solution": "चरण 1 मध्ये, मध्य चौरस काढला जातो, जे 1 छिद्र तयार करतो. योग्य उत्तर 1 आहे. विकल्प '0' अयोग्य आहे कारण तो असे असल्याचे गृहीत धरतो की कोणतेही चौरस काढले जात नाहीत. विकल्प '2' अयोग्य आहे कारण तो असे गृहीत धरतो की एकापेक्षा जास्त छिद्रे तयार होतात. विकल्प '3' अयोग्य आहे कारण तो वेगळ्या व्यवस्थेचे गृहीत धरतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes no squares are removed",
+        null,
+        "incorrectly counts holes",
+        "assumes a different configuration"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the solution correctly identifies that one hole is formed at Step 1 of the Sierpinski Carpet. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:44:04.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A solid has a rectangular profile from one viewpoint and a circular profile from another viewpoint. Which of the following is a possible solid?",
+      "choices": [
+        "A cylinder",
+        "A cone",
+        "A cube",
+        "A sphere"
+      ],
+      "answerIndex": 0,
+      "solution": "A cylinder has a rectangular profile when viewed from the side and a circular profile when viewed from the top. A cone has a triangular profile from the side and a circular profile from the top. A cube has a square profile from all viewpoints. A sphere has a circular profile from all viewpoints.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ठोस एक दृष्टिकोण से आयताकार प्रोफाइल रखता है और दूसरे दृष्टिकोण से वृत्ताकार प्रोफाइल रखता है। निम्नलिखित में से कौन-सा एक संभावित ठोस हो सकता है?",
+          "choices": [
+            "एक बेलन",
+            "एक शंकु",
+            "एक घन",
+            "एक गोला"
+          ],
+          "solution": "एक बेलन के पार्श्व दृष्टिकोण से आयताकार प्रोफाइल होता है और ऊपर से देखने पर वृत्ताकार प्रोफाइल होता है। एक शंकु के पार्श्व दृष्टिकोण से त्रिभुजाकार प्रोफाइल होता है और ऊपर से देखने पर वृत्ताकार प्रोफाइल होता है। एक घन के सभी दृष्टिकोणों से वर्गाकार प्रोफाइल होता है। एक गोला के सभी दृष्टिकोणों से वृत्ताकार प्रोफाइल होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi technical terms for geometric shapes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका ठिकाणाहून एका घनाचा आयताकृती आकार आहे आणि दुसऱ्या ठिकाणाहून वृत्ताकार आकार आहे. खालीलपैकी कोणता घन शक्य आहे?",
+          "choices": [
+            "एका बेलून",
+            "एका शंकू",
+            "एका घनाचा",
+            "एका गोलाचा"
+          ],
+          "solution": "एका बेलून बाजूने पाहिल्यास आयताकृती आकार असतो आणि वरून पाहिल्यास वृत्ताकृती आकार असतो. शंकू बाजूने पाहिल्यास त्रिकोणाकृती आकार असतो आणि वरून पाहिल्यास वृत्ताकृती आकार असतो. घनाचा सर्व दिशांनी चौरस आकार असतो. गोलाचा सर्व दिशांनी वृत्ताकृती आकार असतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, with appropriate technical terms (e.g., 'बेलून' for cylinder, 'शंकू' for cone, 'घन' for cube, 'गोला' for sphere). The solution correctly identifies the cylinder as the correct answer.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the profile of a cylinder with that of a cone",
+        "Confuses the profile of a cone with that of a cylinder",
+        "Incorrectly assumes a cube can have different profiles"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A cylinder can have a rectangular profile when viewed from the side and a circular profile when viewed from the top. The other options do not meet the criteria.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:44:04.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the starting perimeter of an equilateral triangle is 3 units, what is the perimeter at Step 1 of the Koch Snowflake?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 0,
+      "solution": "At Step 1 of the Koch Snowflake, each side is divided into 3 parts, and a new side is added in the middle. This increases the number of sides from 3 to 4, making the perimeter 4 units. The correct answer is 4. The option '5' is incorrect because it assumes an extra side is added to each side. The option '6' is incorrect because it assumes all sides are replaced. The option '7' is incorrect because it assumes an incorrect increase in sides.",
+      "checkExpr": "3*(4/3)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक समबाहु त्रिभुज की प्रारंभिक परिमाप 3 इकाई है, तो कोच स्नोफ्लेक के चरण 1 पर परिमाप क्या है?",
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "solution": "कोच स्नोफ्लेक के चरण 1 पर, प्रत्येक भुजा को 3 भागों में विभाजित किया जाता है और मध्य में एक नई भुजा जोड़ी जाती है। इससे भुजाओं की संख्या 3 से 4 हो जाती है, जिससे परिमाप 4 इकाई हो जाता है। सही उत्तर 4 है। विकल्प '5' गलत है क्योंकि यह यह मान लेता है कि प्रत्येक भुजा पर एक अतिरिक्त भुजा जोड़ी जाती है। विकल्प '6' गलत है क्योंकि यह सभी भुजाओं के बदल जाने की मान्यता रखता है। विकल्प '7' गलत है क्योंकि यह भुजाओं के बढ़ने की गलत वृद्धि की मान्यता रखता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समभुज त्रिकोणाचा सुरुवातीचा परिमाण 3 एकक असल्यास, कोच स्नोफ्लेकच्या चरण 1 चा परिमाण किती असेल?",
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "solution": "कोच स्नोफ्लेकच्या चरण 1 मध्ये, प्रत्येक बाजू 3 भागांमध्ये विभागली जाते आणि मध्यात एक नवीन बाजू जोडली जाते. हे 3 बाजूंपासून 4 बाजूंमध्ये वाढते, ज्यामुळे परिमाण 4 एकक होते. योग्य उत्तर 4 आहे. 5 असे असल्यास ते प्रत्येक बाजूला अतिरिक्त बाजू जोडल्याचा अंदाज घेते. 6 असे असल्यास ते सर्व बाजू बदलल्याचा अंदाज घेते. 7 असे असल्यास ते बाजूंच्या वाढीचा चुकीचा अंदाज घेते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly assumes extra side per side",
+        "assumes all sides are replaced",
+        "assumes incorrect increase in sides"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The perimeter increases from 3 to 4 units at Step 1 of the Koch Snowflake, as each side is divided into 3 parts and a new side is added in the middle, increasing the number of sides from 3 to 4.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.1 Fractals"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:44:04.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A solid has a trapezium-shaped profile from one viewpoint and a circular profile from another viewpoint. What is the most likely solid?",
+      "choices": [
+        "A cone",
+        "A cylinder",
+        "A frustum of a cone",
+        "A sphere"
+      ],
+      "answerIndex": 2,
+      "solution": "A frustum of a cone has a circular profile from the top and a trapezium-shaped profile from the side. A cone has a triangular profile from the side and a circular profile from the top. A cylinder has a rectangular profile from the side and a circular profile from the top. A sphere has a circular profile from all viewpoints.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ठोस एक दृष्टिकोण से समलम्ब चित्र के आकार का है और दूसरे दृष्टिकोण से वृत्ताकार है। सबसे संभावित ठोस क्या है?",
+          "choices": [
+            "एक शंकु",
+            "एक बेलन",
+            "एक शंकु का छिन्नक",
+            "एक गोला"
+          ],
+          "solution": "एक शंकु का छिन्नक ऊपर से वृत्ताकार प्रोफ़ाइल के साथ होता है और एक ओर से समलम्ब आकार के प्रोफ़ाइल के साथ होता है। एक शंकु के पार्श्व दृष्टिकोण से त्रिभुजाकार प्रोफ़ाइल होती है और ऊपर से वृत्ताकार प्रोफ़ाइल होती है। एक बेलन के पार्श्व दृष्टिकोण से आयताकार प्रोफ़ाइल होती है और ऊपर से वृत्ताकार प्रोफ़ाइल होती है। एक गोला के सभी दृष्टिकोणों से वृत्ताकार प्रोफ़ाइल होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms common in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका दृष्टिकोनापासून एका ठोसाचा आकार ट्रॅपेजियम आकाराचा असतो आणि दुसऱ्या दृष्टिकोनापासून तो वृत्ताकार असतो. तर तो ठोस सर्वात जास्त शक्यतो असू शकतो?",
+          "choices": [
+            "एका शंकू",
+            "एका बेलेन्स",
+            "एका शंकूचा अपवर्तित भाग",
+            "एका गोलाचा"
+          ],
+          "solution": "एका शंकूचा अपवर्तित भाग वरून वृत्ताकार आकार असतो आणि बाजूने ट्रॅपेजियम आकार असतो. एका शंकूचा बाजूने त्रिकोणाकार आकार असतो आणि वरून वृत्ताकार आकार असतो. एका बेलेन्सचा बाजूने आयताकार आकार असतो आणि वरून वृत्ताकार आकार असतो. एका गोलाचा सर्व दृष्टिकोनांपासून वृत्ताकार आकार असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the profile of a frustum with that of a cone",
+        "Confuses the profile of a frustum with that of a cylinder",
+        null,
+        "Incorrectly assumes a sphere can have different profiles"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies the frustum of a cone as the solid with a trapezium-shaped profile from one viewpoint and a circular profile from another. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp204.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Exploring Some Geometric Themes",
+            "4.2 Visualising Solids"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:44:04.479Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -984,6 +984,301 @@
       "generatedAt": "2026-10-22T17:28:23.556Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In an arithmetic progression, the 5th term is 17 and the 10th term is 32. What is the common difference?",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 0,
+      "solution": "The difference between the 5th and 10th term is 15, which is 5 times the common difference. So, d = 15 / 5 = 3. The correct option is 3. The other options do not match the difference between the terms.",
+      "checkExpr": "(32-17)/(10-5)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समांतर श्रेढ़ी में, 5वाँ पद 17 है और 10वाँ पद 32 है। सार्व अंतर क्या है?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "5वें और 10वें पद के बीच का अंतर 15 है, जो सार्व अंतर के 5 गुना के बराबर है। अतः d = 15 / 5 = 3। सही विकल्प 3 है। अन्य विकल्प पदों के अंतर के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate terminology and correct structure. The solution and options are consistent with the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अंकगणिती श्रेढीत, पाचवा पद 17 आहे आणि दहावा पद 32 आहे. सामान्य फरक किती आहे?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "पाचवा आणि दहावा पद दरम्यानचा फरक 15 आहे, जो सामान्य फरकाच्या 5 पट आहे. म्हणून, d = 15 / 5 = 3. योग्य पर्याय 3 आहे. इतर पर्याय पदांमधील फरकाशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for arithmetic progression.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the difference between the 5th and 10th term as the common difference instead of dividing by the number of steps between the terms",
+        "Mistakenly subtracts the 5th term from the 10th term without dividing by the number of steps between them",
+        "Confuses the difference between terms with the difference between sums of terms"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The difference between the 5th and 10th terms is 15, and there are 5 intervals between them, so the common difference is 15 / 5 = 3. The author's key is correct, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 12,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 14,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions",
+            "A NOTE TO THE READER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:41:01.204Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the 10th term of the arithmetic progression 5, 11, 17, 23, ...?",
+      "choices": [
+        "59",
+        "65",
+        "71",
+        "77"
+      ],
+      "answerIndex": 0,
+      "solution": "The first term a is 5, and the common difference d is 6 (11 - 5 = 6). Using the formula a = a + (n - 1)d, the 10th term is 5 + (10 - 1) * 6 = 59. The other options are incorrect because they either use the wrong formula or miscalculate the result.",
+      "checkExpr": "5 + (10 - 1)*6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंकगणितीय प्रगति 5, 11, 17, 23, ... का 10वां पद क्या है?",
+          "choices": [
+            "59",
+            "65",
+            "71",
+            "77"
+          ],
+          "solution": "प्रथम पद a 5 है, और सामान्य अंतर d 6 है (11 - 5 = 6)। सूत्र a = a + (n - 1)d का उपयोग करके, 10वां पद 5 + (10 - 1) * 6 = 59 है। अन्य विकल्प गलत हैं क्योंकि वे या तो गलत सूत्र का उपयोग करते हैं या परिणाम की गणना गलत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अंकगणिती श्रेढी 5, 11, 17, 23, ... चा 10 वा पद किती आहे?",
+          "choices": [
+            "59",
+            "65",
+            "71",
+            "77"
+          ],
+          "solution": "पहिला पद a 5 आहे, आणि सामान्य फरक d 6 आहे (11 - 5 = 6). सूत्र a = a + (n - 1)d वापरून, 10 वा पद 5 + (10 - 1) * 6 = 59 आहे. इतर विकल्प चूक आहेत कारण ते चूक असलेल्या सूत्राचा वापर करतात किंवा निकालाची चूक करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds the common difference only 8 times instead of 9",
+        "adds the common difference 10 times instead of 9",
+        "uses the wrong formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 59, calculated using the formula a_n = a + (n - 1)d. The author's solution is correct, and the reasoning for the distractors reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:41:01.204Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The sum of the first 1000 positive integers is:",
+      "choices": [
+        "500500",
+        "505000",
+        "500000",
+        "550000"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the first 1000 positive integers can be calculated using the formula n(n + 1)/2. Plugging in n = 1000 gives 1000 × 1001 / 2 = 500500. This is the correct answer. The other options are incorrect because they do not result from applying the correct mathematical formula.",
+      "checkExpr": "1000*1001/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रथम 1000 धनात्मक पूर्णांकों का योग है:",
+          "choices": [
+            "500500",
+            "505000",
+            "500000",
+            "550000"
+          ],
+          "solution": "प्रथम 1000 धनात्मक पूर्णांकों का योग सूत्र n(n + 1)/2 का उपयोग करके गणना की जा सकती है। n = 1000 रखने पर 1000 × 1001 / 2 = 500500 प्राप्त होता है। यह सही उत्तर है। अन्य विकल्प गलत हैं क्योंकि वे सही गणितीय सूत्र के उपयोग से प्राप्त नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पहिल्या 1000 धनात्मक पूर्णांकांची बेरीज आहे:",
+          "choices": [
+            "500500",
+            "505000",
+            "500000",
+            "550000"
+          ],
+          "solution": "पहिल्या 1000 धनात्मक पूर्णांकांची बेरीज सूत्र n(n + 1)/2 वापरून काढता येते. n = 1000 ठेवल्यास 1000 × 1001 / 2 = 500500 मिळते. हे बरोबर उत्तर आहे. इतर उत्तरे बरोबर गणितीय सूत्र वापरल्यामुळे मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Multiplies 1000 by 1000 instead of 1001",
+        "Uses the formula for the sum of the first 100 terms instead of 1000",
+        "Fails to divide by 2"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The formula n(n + 1)/2 is correctly applied for n = 1000, yielding 500500. The distractors are plausible errors students might make.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh105.pdf",
+          "ordinal": 11,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Arithmetic Progressions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:41:01.204Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

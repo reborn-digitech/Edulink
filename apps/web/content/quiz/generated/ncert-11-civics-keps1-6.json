@@ -1258,6 +1258,212 @@
       "generatedAt": "2026-10-21T08:18:15.592Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following statements best explains the idea of universal citizenship?",
+      "choices": [
+        "It allows all people to have the same rights regardless of their origin",
+        "It only applies to people who have lived in the country for a long time",
+        "It only applies to people who have family members already in the country",
+        "It ensures that everyone can become a citizen without any restrictions"
+      ],
+      "answerIndex": 0,
+      "solution": "Universal citizenship means that all individuals, regardless of where they come from, are entitled to the same rights and protections. This aligns with the idea that no one is excluded based on their origin. The other options limit citizenship based on residency, family ties, or remove necessary restrictions, which contradicts the principle of universal equality.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन सार्वभौम नागरिकता के विचार की सबसे अच्छी तरह से व्याख्या करता है?",
+          "choices": [
+            "यह सभी लोगों को उनकी उत्पत्ति के बिना के समान अधिकार प्रदान करता है",
+            "यह केवल उन लोगों पर लागू होता है जो देश में लंबे समय तक रहे हैं",
+            "यह केवल उन लोगों पर लागू होता है जिनके परिवार के सदस्य देश में पहले से ही हैं",
+            "यह सुनिश्चित करता है कि कोई भी बिना किसी सीमा के नागरिक बन सकता है"
+          ],
+          "solution": "सार्वभौम नागरिकता का अर्थ है कि सभी व्यक्ति जिनकी उत्पत्ति कहां से भी हो, समान अधिकार और संरक्षण के हकदार हैं। यह विचार इस बात के अनुरूप है कि किसी को उनकी उत्पत्ति के आधार पर बाहर नहीं रखा जाता है। अन्य विकल्प निवास, परिवार के संबंध या आवश्यक सीमाओं को हटा देने के आधार पर नागरिकता को सीमित करते हैं, जो सार्वभौम समानता के सिद्धांत के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer (option 1) is in the same position as in the English version. All distractors remain incorrect and distinct.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान सार्वत्रिक नागरिकत्वाच्या विचाराचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "ते सर्व लोकांना त्यांच्या उगमावर अवलंबून न राहता एकसारख्या हक्कांची परवानगी देते",
+            "ते केवळ देशात लांब काळ राहिलेल्या लोकांसाठी लागू होते",
+            "ते केवळ देशात आधीपासून असलेल्या कुटुंबाच्या सदस्यांसाठी लागू होते",
+            "ते सर्वांना कोणत्याही अडथळ्याशिवाय नागरिक बनण्याची खात्री देते"
+          ],
+          "solution": "सार्वत्रिक नागरिकत्व म्हणजे सर्व व्यक्तींना त्यांच्या उगमावर अवलंबून न राहता एकसारख्या हक्कांची आणि संरक्षणाची परवानगी देणे आहे. हे त्यांच्या उगमावर आधारित कोणालाही वगळले जात नाही या विचाराशी जुळते. इतर विधाने रहावास आणि कुटुंबाशी संबंध या आधारावर नागरिकत्व मर्यादित करतात, जे सार्वत्रिक समानतेच्या तत्वाशी विरोधी आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for 'universal citizenship' and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students may confuse universal citizenship with residency requirements",
+        "students may incorrectly believe citizenship is based on family connections rather than birth or residence",
+        "belief that universal citizenship means no barriers to citizenship"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as universal citizenship implies equal rights for all, regardless of origin. The other options reflect common misconceptions about citizenship requirements.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps106.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Citizenship",
+            "6.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps106.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Citizenship",
+            "6.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps106.pdf",
+          "ordinal": 14,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: Citizenship",
+            "6.6"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps106.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: Citizenship",
+            "6.6"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:59:25.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a group of people is denied the right to vote because they lack a fixed address, which aspect of citizenship is most affected?",
+      "choices": [
+        "Political rights",
+        "Social rights",
+        "Civil rights",
+        "Economic rights"
+      ],
+      "answerIndex": 0,
+      "solution": "Denying the right to vote due to lacking a fixed address directly impacts a person's ability to participate in governance, which is a core aspect of political rights. Social rights involve access to services like education and healthcare, civil rights relate to legal protections and freedoms, and economic rights concern access to work and resources. Therefore, the most affected aspect is political rights.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी समूह के लोगों को मताधिकार के अधिकार से वंचित कर दिया जाता है क्योंकि उनके पास एक निश्चित पता नहीं है, तो नागरिकता के कौन से पहलू पर सबसे अधिक प्रभाव पड़ता है?",
+          "choices": [
+            "राजनीतिक अधिकार",
+            "सामाजिक अधिकार",
+            "नागरिक अधिकार",
+            "आर्थिक अधिकार"
+          ],
+          "solution": "एक निश्चित पता के अभाव में मताधिकार के अधिकार के अभाव सीधे राजनीतिक अधिकारों के एक मुख्य पहलू, शासन में भाग लेने की क्षमता पर प्रभाव डालता है। सामाजिक अधिकार शिक्षा और स्वास्थ्य देखभाल जैसी सेवाओं तक पहुंच से संबंधित हैं, नागरिक अधिकार कानूनी संरक्षण और स्वतंत्रता से संबंधित हैं, और आर्थिक अधिकार काम और संसाधनों तक पहुंच से संबंधित हैं। इसलिए, सबसे अधिक प्रभावित पहलू राजनीतिक अधिकार है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Hindi terminology for citizenship aspects.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर लोकांच्या एका गटाला निश्चित पत्ता नसल्यामुळे मतदानाचा अधिकार दिला जात नाही, तर नागरिकत्वाचा कोणता भाग सर्वात जास्त प्रभावित होतो?",
+          "choices": [
+            "राजकीय अधिकार",
+            "सामाजिक अधिकार",
+            "नागरी अधिकार",
+            "आर्थिक अधिकार"
+          ],
+          "solution": "निश्चित पत्ता नसल्यामुळे मतदानाचा अधिकार नकारल्याने व्यक्तीच्या शासनात सहभागाच्या क्षमतेवर थेट परिणाम होतो, जे राजकीय अधिकारांचा मुख्य भाग आहे. सामाजिक अधिकारांमध्ये शिक्षण आणि आरोग्यसेवांची प्रवेशाची गरज असते, नागरी अधिकारांमध्ये कायदेशीर संरक्षण आणि स्वातंत्र्यांची गरज असते आणि आर्थिक अधिकारांमध्ये काम आणि संसाधनांच्या प्रवेशाची गरज असते. त्यामुळे, सर्वात जास्त प्रभावित अधिकार राजकीय अधिकार आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for citizenship aspects.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believing that voting is a social right rather than a political one",
+        "Confusing civil rights with the right to vote, not recognizing that political rights include voting",
+        "Believing that lack of address affects job opportunities and income"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies political rights as the aspect of citizenship most affected by denial of the right to vote. The solution is sound and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps106.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: Citizenship",
+            "6.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps106.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Citizenship",
+            "6.3"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps106.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Citizenship",
+            "6.3"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:59:25.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

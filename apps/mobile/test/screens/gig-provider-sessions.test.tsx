@@ -58,11 +58,11 @@ describe("a provider's sessions", () => {
     await waitFor(() => expect(calls().find((c) => c.line === `POST ${PATH}`)?.body).toMatchObject({ kind: "WORKSHOP", minutes: 90, seats: 12 }));
   });
 
-  it("a workshop seat's price is sent only past the four conditions, which are shown as a checklist with the one not met", async () => {
-    const { calls } = await mountStaff(<ProviderSessions />, "EXPERT", { ...SIDE, [`GET ${PATH}`]: () => json(view({ slots: [], gate: { ...GATE, mentoringOffer: true, canCharge: true } })), [`POST ${PATH}`]: () => json({ slotId: "s9" }, 201) });
-    expect((await screen.findAllByText("Before you can charge for a workshop seat")).length).toBeGreaterThan(0);
+  it("a workshop seat's price is sent only past the conditions of charging, which are shown as a checklist", async () => {
+    const { calls } = await mountStaff(<ProviderSessions />, "EXPERT", { ...SIDE, [`GET ${PATH}`]: () => json(view({ slots: [], gate: { ...GATE, payoutActive: true, canCharge: true } })), [`POST ${PATH}`]: () => json({ slotId: "s9" }, 201) });
+    expect((await screen.findAllByText("Before you can charge for a time")).length).toBeGreaterThan(0);
     expect(screen.getAllByText("✓ Identity papers verified by the operator").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("✓ A free one-to-one offered in the coming 30 days").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("✓ Bank account linked with Razorpay (Get paid)").length).toBeGreaterThan(0);
     await fireEvent.press(screen.getByRole("button", { name: "Workshop" }));
     await fireEvent.changeText(screen.getByLabelText("What it is about"), "ZZ Build a paper bridge");
     await fireEvent.changeText(screen.getByLabelText("Date"), "2030-11-06");
@@ -77,7 +77,7 @@ describe("a provider's sessions", () => {
     await mountStaff(<ProviderSessions />, "EXPERT", { ...SIDE, [`GET ${PATH}`]: () => json(view({ slots: [slot({ id: "s2", kind: "WORKSHOP", title: "ZZ Build a paper bridge", seats: 20, seatsTaken: 2, pricePaise: 10000, bookings: [booking({ id: "b2", paid: true })] })] })) });
     expect(await screen.findByText(/₹100 a seat past the free allowance/)).toBeTruthy();
     expect(screen.getByText("Paid seat")).toBeTruthy();
-    expect(screen.getAllByText("○ A free one-to-one offered in the coming 30 days").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("○ Bank account linked with Razorpay (Get paid)").length).toBeGreaterThan(0);
     // Get paid: nothing saved yet, so the form is open.
     expect(await screen.findByText("Not linked yet")).toBeTruthy();
     expect(screen.getByLabelText("Name of the payee")).toBeTruthy();

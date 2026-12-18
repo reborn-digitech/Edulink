@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T13:49:30.585Z",
+  "generatedAt": "2026-12-07T13:13:38.306Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1432,6 +1432,466 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T14:56:41.863Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the cost price is ₹143 and the selling price is ₹128, what is the loss?",
+      "choices": [
+        "₹15",
+        "₹143",
+        "₹128",
+        "₹14"
+      ],
+      "answerIndex": 0,
+      "solution": "The loss is calculated as the cost price minus the selling price. So, ₹143 - ₹128 = ₹15. The other options are incorrect because they do not subtract the selling price from the cost price.",
+      "checkExpr": "143-128",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि क्रय मूल्य ₹143 है और बिक्री मूल्य ₹128 है, तो हानि क्या है?",
+          "choices": [
+            "₹15",
+            "₹143",
+            "₹128",
+            "₹14"
+          ],
+          "solution": "हानि क्रय मूल्य घटाकर बिक्री मूल्य के बराबर होती है। इसलिए, ₹143 - ₹128 = ₹15। अन्य विकल्प गलत हैं क्योंकि वे बिक्री मूल्य को क्रय मूल्य से घटाने के बजाय अन्य तरीके से गणना करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर किंमत किंमत 143 रुपये असेल आणि विक्री किंमत 128 रुपये असेल, तर तोटा किती असेल?",
+          "choices": [
+            "15 रुपये",
+            "143 रुपये",
+            "128 रुपये",
+            "14 रुपये"
+          ],
+          "solution": "तोटा किंमत किंमत विक्री किंमत वजा करून गणला जातो. म्हणून, 143 रुपये - 128 रुपये = 15 रुपये. इतर विकल्प चुकीचे आहेत कारण ते विक्री किंमत किंमत वजा करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for 'cost price' and 'selling price'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student adds cost price and selling price instead of subtracting them",
+        "uses only the cost price",
+        "uses only the selling price"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The loss is indeed calculated as cost price minus selling price, which is ₹143 - ₹128 = ₹15. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 67,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 68,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T22:25:46.883Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the amount of money spent on purchasing an item?",
+      "choices": [
+        "Cost Price",
+        "Selling Price",
+        "Profit",
+        "Loss"
+      ],
+      "answerIndex": 0,
+      "solution": "The term used for the amount of money spent on purchasing an item is 'Cost Price'. This represents the initial expenditure on an item before any profit or loss is calculated. Selling Price is the amount received when the item is sold, Profit occurs when Selling Price is higher than Cost Price, and Loss occurs when Selling Price is lower than Cost Price.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी वस्तु के खरीदने पर खर्च की गई धनराशि के लिए प्रयुक्त शब्द क्या है?",
+          "choices": [
+            "क्रय मूल्य",
+            "बिक्री मूल्य",
+            "लाभ",
+            "हानि"
+          ],
+          "solution": "किसी वस्तु के खरीदने पर खर्च की गई धनराशि के लिए प्रयुक्त शब्द 'क्रय मूल्य' है। यह वस्तु पर शुरू में किए गए व्यय का प्रतिनिधित्व करता है जबकि कोई लाभ या हानि की गणना नहीं की गई है। बिक्री मूल्य वह धनराशि है जो वस्तु के बिक्री पर प्राप्त होती है, लाभ तब होता है जब बिक्री मूल्य क्रय मूल्य से अधिक होता है और हानि तब होती है जब बिक्री मूल्य क्रय मूल्य से कम होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi business terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या वस्तूच्या खरेदीवर खर्च केलेल्या पैशाच्या रकमेला काय म्हणतात?",
+          "choices": [
+            "खरेदी किंमत",
+            "विक्री किंमत",
+            "फायदा",
+            "तोटा"
+          ],
+          "solution": "कोणत्या वस्तूच्या खरेदीवर खर्च केलेल्या पैशाच्या रकमेला 'खरेदी किंमत' म्हणतात. ही वस्तूवरील प्रारंभिक खर्च असतो ज्यामुळे फायदा किंवा तोटा गणला जातो. विक्री किंमत ही वस्तू विकल्यावर मिळणारी रकमा असते, फायदा होतो जेव्हा विक्री किंमत खरेदी किंमतेपेक्षा जास्त असते आणि तोटा होतो जेव्हा विक्री किंमत खरेदी किंमतेपेक्षा कमी असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for business concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses cost price with selling price, thinking it refers to the money spent",
+        "Confuses cost price with profit, thinking profit is the amount spent on purchasing an item",
+        "Confuses cost price with loss, thinking loss is the amount spent on purchasing"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic definitions in profit and loss. The correct answer is clearly 'Cost Price', and the author's reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 64,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 65,
+          "pageStart": 100,
+          "pageEnd": 100,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 66,
+          "pageStart": 101,
+          "pageEnd": 101,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T01:44:05.255Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If eco-friendly bags were purchased for ₹357 and sold for ₹418, what is the profit?",
+      "choices": [
+        "₹61",
+        "₹357",
+        "₹418",
+        "₹775"
+      ],
+      "answerIndex": 0,
+      "solution": "The profit is calculated by subtracting the cost price from the selling price. So, ₹418 - ₹357 = ₹61. The option ₹357 is incorrect because it only shows the cost price. The option ₹418 is incorrect because it only shows the selling price. The option ₹775 is incorrect because it adds the cost price and selling price instead of subtracting.",
+      "checkExpr": "418-357",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि पर्यावरण के अनुकूल बैग ₹357 में खरीदे गए और ₹418 में बेचे गए, तो लाभ क्या है?",
+          "choices": [
+            "₹61",
+            "₹357",
+            "₹418",
+            "₹775"
+          ],
+          "solution": "लाभ की गणना क्रय मूल्य को बिक्री मूल्य में से घटाकर की जाती है। इसलिए, ₹418 - ₹357 = ₹61। ₹357 का विकल्प गलत है क्योंकि यह केवल क्रय मूल्य दिखाता है। ₹418 का विकल्प गलत है क्योंकि यह केवल बिक्री मूल्य दिखाता है। ₹775 का विकल्प गलत है क्योंकि यह क्रय मूल्य और बिक्री मूल्य को जोड़ देता है बजाय घटाने के।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi financial terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर ईको-मित्र बॅग खरेदी करून ₹357 लागले आणि ₹418 मध्ये विकल्या गेल्या तर नफा किती झाला?",
+          "choices": [
+            "₹61",
+            "₹357",
+            "₹418",
+            "₹775"
+          ],
+          "solution": "नफा किंमत विक्री किंमत मधून खरेदी किंमत वजा करून काढला जातो. म्हणून, ₹418 - ₹357 = ₹61. ₹357 चा विकल्प चुकीचा आहे कारण तो केवळ खरेदी किंमत दर्शवतो. ₹418 चा विकल्प चुकीचा आहे कारण तो केवळ विक्री किंमत दर्शवतो. ₹775 चा विकल्प चुकीचा आहे कारण तो खरेदी किंमत आणि विक्री किंमत जोडतो बरोबर वजा करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for cost price, selling price, and profit.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "only shows the cost price",
+        "only shows the selling price",
+        "adds the cost price and selling price"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, as profit is calculated by subtracting cost price from selling price. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 67,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 68,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T01:44:05.255Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used when the cost price is greater than the selling price?",
+      "choices": [
+        "Profit",
+        "Loss",
+        "Discount",
+        "Markup"
+      ],
+      "answerIndex": 1,
+      "solution": "When the cost price is greater than the selling price, it means the seller has lost money. This loss is called loss. The other options are incorrect because profit occurs when the selling price is greater than the cost price, and discount and markup are not directly related to the comparison between selling price and cost price.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब क्रय मूल्य बिक्री मूल्य से अधिक होता है, तो उसके लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "लाभ",
+            "हानि",
+            "छूट",
+            "मार्कअप"
+          ],
+          "solution": "जब क्रय मूल्य बिक्री मूल्य से अधिक होता है, तो इसका अर्थ है कि विक्रेता को नुकसान हुआ है। इस नुकसान को हानि कहा जाता है। अन्य विकल्प गलत हैं क्योंकि लाभ तब होता है जब बिक्री मूल्य क्रय मूल्य से अधिक होता है, और छूट और मार्कअप बिक्री मूल्य और क्रय मूल्य की तुलना से सीधे संबंधित नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi business terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खरेदी किंमत विक्री किंमतपेक्षा जास्त असताना त्यास काय म्हणतात?",
+          "choices": [
+            "फायदा",
+            "तोटा",
+            "सूट",
+            "मार्कअप"
+          ],
+          "solution": "खरेदी किंमत विक्री किंमतपेक्षा जास्त असताना विक्रेत्याला तोटा होतो. हा तोटा तोटा म्हणतात. इतर विकल्प चुकीचे आहेत कारण फायदा विक्री किंमत खरेदी किंमतपेक्षा जास्त असताना होतो आणि सूट आणि मार्कअप खरेदी किंमत आणि विक्री किंमत यांच्या तुलनेशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the correct answer position, and uses appropriate Marathi terms for business concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses loss with profit",
+        null,
+        "Does not understand the concept of loss",
+        "Does not know the term for price reduction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution correctly identifies 'Loss' as the term when cost price exceeds selling price. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 64,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 65,
+          "pageStart": 100,
+          "pageEnd": 100,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 66,
+          "pageStart": 101,
+          "pageEnd": 101,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:13:38.306Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the total cost price if the cost price is ₹3628 and the transportation cost is ₹289?",
+      "choices": [
+        "₹3917",
+        "₹3339",
+        "₹3628",
+        "₹289"
+      ],
+      "answerIndex": 0,
+      "solution": "The total cost price is calculated by adding the transportation cost to the cost price. So, ₹3628 + ₹289 = ₹3917. The other options are incorrect because they either ignore the transportation cost or use incorrect values.",
+      "checkExpr": "3628+289",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कुल लागत मूल्य क्या है यदि लागत मूल्य ₹3628 है और परिवहन लागत ₹289 है।",
+          "choices": [
+            "₹3917",
+            "₹3339",
+            "₹3628",
+            "₹289"
+          ],
+          "solution": "कुल लागत मूल्य की गणना परिवहन लागत को लागत मूल्य में जोड़कर की जाती है। अतः ₹3628 + ₹289 = ₹3917। अन्य विकल्प गलत हैं क्योंकि वे या तो परिवहन लागत को अनदेखा करते हैं या गलत मान का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for cost price and transportation cost.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एकूण खरेदी किंमत किती असेल जर खरेदी किंमत ₹3628 असेल आणि परिवहन खर्च ₹289 असेल?",
+          "choices": [
+            "₹3917",
+            "₹3339",
+            "₹3628",
+            "₹289"
+          ],
+          "solution": "एकूण खरेदी किंमत खरेदी किंमतीत परिवहन खर्च जोडून काढली जाते. म्हणून, ₹3628 + ₹289 = ₹3917. इतर विकल्प चुकीचे आहेत कारण ते परिवहन खर्च नजरअंदाज करतात किंवा चुकीच्या मूल्यांचा वापर करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for cost price and transportation cost.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses only the cost price and ignores the transportation cost",
+        "Subtracts the transportation cost from the cost price",
+        "Uses only the transportation cost"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is obtained by adding the cost price and the transportation cost, which gives ₹3917. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 67,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 68,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "12. Profit and Loss",
+            "Green Fair"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:13:38.306Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

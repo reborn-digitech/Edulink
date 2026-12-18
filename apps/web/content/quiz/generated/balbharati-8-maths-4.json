@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:13:20.877Z",
+  "generatedAt": "2026-11-07T18:53:56.316Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -972,6 +972,196 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:18:25.942Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In triangle ABC, if the altitudes from A and B intersect at point O, where is the orthocentre located?",
+      "choices": [
+        "At point A",
+        "At point B",
+        "At point O",
+        "At the midpoint of AB"
+      ],
+      "answerIndex": 2,
+      "solution": "The orthocentre of a triangle is the point where all three altitudes intersect. Since the altitudes from A and B meet at point O, this must be the orthocentre. The orthocentre is not typically located at a vertex or the midpoint of a side, so the other options are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिभुज ABC में, यदि A और B से खींचे गए लंब बिंदु O पर प्रतिच्छेद करते हैं, तो लंबकेंद्र कहाँ स्थित है?",
+          "choices": [
+            "बिंदु A पर",
+            "बिंदु B पर",
+            "बिंदु O पर",
+            "AB के मध्य बिंदु पर"
+          ],
+          "solution": "एक त्रिभुज का लंबकेंद्र वह बिंदु होता है जहाँ सभी तीन लंब प्रतिच्छेद करते हैं। चूंकि A और B से खींचे गए लंब बिंदु O पर मिलते हैं, इसलिए यह लंबकेंद्र होना चाहिए। लंबकेंद्र आमतौर पर एक शीर्ष या किसी भी भुजा के मध्य बिंदु पर स्थित नहीं होता है, इसलिए अन्य विकल्प गलत हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for geometry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोण ABC मध्ये, जर A आणि B या बिंदूंमार्फत जाणारे लंब बिंदू O वर छेदतात, तर लंबकेंद्र कुठे असेल?",
+          "choices": [
+            "बिंदू A वर",
+            "बिंदू B वर",
+            "बिंदू O वर",
+            "AB च्या मध्यबिंदू वर"
+          ],
+          "solution": "त्रिकोणाचे लंबकेंद्र हे तीन लंबांच्या छेदनबिंदू असते. A आणि B मार्फत जाणारे लंब बिंदू O वर छेदतात, म्हणून हे बिंदू लंबकेंद्र असेल. लंबकेंद्र सामान्यतः शिरोबिंदू किंवा बाजूच्या मध्यबिंदू वर असत नाही, म्हणून इतर विकल्प चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the orthocentre is at a vertex",
+        "Thinks the orthocentre is at a vertex",
+        null,
+        "Confuses the point of intersection of altitudes with the midpoint of a side"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the orthocenter is the point of intersection of the altitudes, and since the altitudes from A and B intersect at O, the orthocenter must be at O. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Altitudes and Medians of a triangle"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 19,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "4. Altitudes and Medians of a triangle"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 20,
+          "pageStart": 32,
+          "pageEnd": 32,
+          "headingPath": [
+            "4. Altitudes and Medians of a triangle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:53:56.316Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In triangle ABC, the altitudes from A and B are 3 cm and 4 cm respectively. If the area of the triangle is 12 cm², what is the length of side BC?",
+      "choices": [
+        "4 cm",
+        "6 cm",
+        "8 cm",
+        "12 cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The area of a triangle is (1/2) * base * height. Using the altitude from A (3 cm) as the height, the base BC can be calculated as (2 * area) / height = (2 * 12) / 3 = 8 cm. The other options do not satisfy this relationship.",
+      "checkExpr": "(2*12)/3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिभुज ABC में, A और B से लंब क्रमशः 3 सेमी और 4 सेमी हैं। यदि त्रिभुज का क्षेत्रफल 12 सेमी² है, तो भुजा BC की लंबाई क्या है?",
+          "choices": [
+            "4 सेमी",
+            "6 सेमी",
+            "8 सेमी",
+            "12 सेमी"
+          ],
+          "solution": "एक त्रिभुज का क्षेत्रफल (1/2) * आधार * ऊंचाई होता है। A से लंब (3 सेमी) को ऊंचाई के रूप में लेते हुए, आधार BC की गणना (2 * क्षेत्रफल) / ऊंचाई = (2 * 12) / 3 = 8 सेमी के रूप में की जा सकती है। अन्य विकल्प इस संबंध को संतुष्ट नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोण ABC मध्ये, A आणि B या शिरोबिंदूंमधून खालील अंतर 3 सेमी आणि 4 सेमी आहे. जर त्रिकोणाचे क्षेत्रफळ 12 सेमी² असेल, तर BC बाजूची लांबी किती असेल?",
+          "choices": [
+            "4 सेमी",
+            "6 सेमी",
+            "8 सेमी",
+            "12 सेमी"
+          ],
+          "solution": "त्रिकोणाचे क्षेत्रफळ हे (1/2) × आधार × उंची असते. A च्या उंची (3 सेमी) च्या आधारे, आधार BC ची गणना (2 × क्षेत्रफळ) / उंची = (2 × 12) / 3 = 8 सेमी असेल. इतर विकल्प या संबंधाला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses the wrong altitude for calculation",
+        "Fails to double the area before dividing",
+        null,
+        "Confuses the base with the height"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the formula for the area of a triangle. The correct answer is 8 cm, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 18,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Altitudes and Medians of a triangle"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 19,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "4. Altitudes and Medians of a triangle"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 20,
+          "pageStart": 32,
+          "pageEnd": 32,
+          "headingPath": [
+            "4. Altitudes and Medians of a triangle"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:53:56.316Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

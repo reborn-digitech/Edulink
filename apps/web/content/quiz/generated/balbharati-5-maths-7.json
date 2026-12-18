@@ -1,0 +1,590 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 7 — Circles",
+  "name": "Circles",
+  "slug": "balbharati-maths-5-circles",
+  "summary": "A circle is a closed curve with all points at the same distance from the center.",
+  "position": 7,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 7 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 7 - वृत्त",
+      "summary": "एक वृत्त एक बंद वक्र होता है जिसके सभी बिंदु केंद्र से एक ही दूरी पर होते हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 7 - वृत्त",
+      "summary": "वृत्त हे एक बंद वक्र असतो ज्याच्या सर्व बिंदू केंद्रापासून एकसारख्या अंतरावर असतात."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:44:13.252Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a line joining any two points on a circle?",
+      "choices": [
+        "Radius",
+        "Diameter",
+        "Chord",
+        "Arc"
+      ],
+      "answerIndex": 2,
+      "solution": "A chord is a line joining any two points on a circle. A radius connects the centre to a point on the circle, a diameter passes through the centre, and an arc is a part of the circumference. Hence, the correct answer is chord.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी एक रेखा है जो एक वृत्त के किन्हीं दो बिंदुओं को जोड़ती है?",
+          "choices": [
+            "त्रिज्या",
+            "व्यास",
+            "जीवा",
+            "चाप"
+          ],
+          "solution": "जीवा एक रेखा है जो एक वृत्त के किन्हीं दो बिंदुओं को जोड़ती है। त्रिज्या केंद्र को वृत्त के एक बिंदु से जोड़ती है, व्यास केंद्र से गुजरता है और चाप परिधि का एक हिस्सा होता है। अतः सही उत्तर जीवा है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता वर्तुळाच्या कोणत्याही दोन बिंदूंना जोडणारा रेषा आहे?",
+          "choices": [
+            "त्रिज्या",
+            "व्यास",
+            "जीवा",
+            "चाप"
+          ],
+          "solution": "जीवा वर्तुळाच्या कोणत्याही दोन बिंदूंना जोडणारा रेषा आहे. त्रिज्या केंद्राला वर्तुळाच्या बिंदूला जोडते, व्यास केंद्रामार्गे जातो आणि चाप कंसाचा एक भाग आहे. म्हणून, योग्य उत्तर जीवा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses radius with a line joining two points on the circle",
+        "Thinks diameter is the general term for any line on a circle",
+        null,
+        "Misunderstands the definition of an arc"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the solution correctly identifies the chord as the line joining two points on a circle. The distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 36,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 37,
+          "pageStart": 52,
+          "pageEnd": 54,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 38,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "7. Circles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:44:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a chord that passes through the centre of a circle?",
+      "choices": [
+        "Radius",
+        "Chord",
+        "Diameter",
+        "Arc"
+      ],
+      "answerIndex": 2,
+      "solution": "A diameter is a chord that passes through the centre of a circle. A radius connects the centre to a point on the circle, a chord is any line joining two points on the circle, and an arc is a part of the circumference. Hence, the correct answer is diameter.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक जीवा है जो वृत्त के केंद्र से गुजरती है?",
+          "choices": [
+            "त्रिज्या",
+            "जीवा",
+            "व्यास",
+            "चाप"
+          ],
+          "solution": "व्यास एक जीवा है जो वृत्त के केंद्र से गुजरती है। त्रिज्या केंद्र को वृत्त के एक बिंदु से जोड़ती है, जीवा किसी भी दो बिंदुओं को जोड़ने वाली रेखा है जो वृत्त पर होती है, और चाप वृत्त की परिधि का एक हिस्सा है। इसलिए सही उत्तर व्यास है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता वर्तुळाच्या केंद्रामार्गे जाणारा जीवा आहे?",
+          "choices": [
+            "त्रिज्या",
+            "जीवा",
+            "व्यास",
+            "चाप"
+          ],
+          "solution": "व्यास हा वर्तुळाच्या केंद्रामार्गे जाणारा जीवा आहे. त्रिज्या केंद्राला वर्तुळाच्या एका बिंदूला जोडते, जीवा वर्तुळाच्या दोन बिंदूंना जोडणारी रेषा आहे आणि चाप हा परिघाचा भाग आहे. म्हणूनच, योग्य उत्तर व्यास आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses radius with a chord passing through the centre",
+        "Thinks any chord is a diameter",
+        null,
+        "Misunderstands the definition of an arc"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed with a clear correct answer. The reasoning provided by the author is accurate and aligns with standard geometric definitions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 36,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 37,
+          "pageStart": 52,
+          "pageEnd": 54,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 38,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "7. Circles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:44:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct definition of a radius of a circle?",
+      "choices": [
+        "A line joining any two points on the circle",
+        "A chord passing through the centre of the circle",
+        "A line joining the centre of the circle to any point on the circle",
+        "A straight line that touches the circle at one point"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct definition of a radius of a circle is a line joining the centre of the circle to any point on the circle. A line joining any two points on the circle is a chord, not a radius. A chord passing through the centre is a diameter, not a radius. A straight line that touches the circle at one point is a tangent, not a radius.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक वृत्त की त्रिज्या की सही परिभाषा है?",
+          "choices": [
+            "वृत्त के किन्हीं दो बिंदुओं को जोड़ने वाली रेखा",
+            "वृत्त के केंद्र से गुजरने वाली जीवा",
+            "वृत्त के केंद्र से किसी बिंदु तक जाने वाली रेखा",
+            "एक सीधी रेखा जो वृत्त को एक बिंदु पर स्पर्श करती है"
+          ],
+          "solution": "वृत्त की त्रिज्या की सही परिभाषा वृत्त के केंद्र से किसी बिंदु तक जाने वाली रेखा है। किन्हीं दो बिंदुओं को जोड़ने वाली रेखा जीवा है, त्रिज्या नहीं। केंद्र से गुजरने वाली जीवा व्यास है, त्रिज्या नहीं। एक बिंदु पर स्पर्श करने वाली रेखा स्पर्श रेखा है, त्रिज्या नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वर्तुळाच्या त्रिज्येचे योग्य विधान आहे?",
+          "choices": [
+            "वर्तुळावरील कोणत्याही दोन बिंदूंना जोडणारा रेषा",
+            "वर्तुळाच्या केंद्रामार्गे जाणारा ज्या",
+            "वर्तुळाच्या केंद्राला वर्तुळावरील कोणत्याही बिंदूला जोडणारा रेषा",
+            "वर्तुळाला एका बिंदूत छेदणारा सरळ रेषा"
+          ],
+          "solution": "वर्तुळाच्या त्रिज्येचे योग्य विधान म्हणजे वर्तुळाच्या केंद्राला वर्तुळावरील कोणत्याही बिंदूला जोडणारा रेषा. वर्तुळावरील कोणत्याही दोन बिंदूंना जोडणारा रेषा ज्या आहे, ती त्रिज्या नाही. केंद्रामार्गे जाणारा ज्या व्यास आहे, तो त्रिज्या नाही. वर्तुळाला एका बिंदूत छेदणारा सरळ रेषा स्पर्श रेषा आहे, ती त्रिज्या नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses chord with radius",
+        "Confuses diameter with radius",
+        null,
+        "Confuses radius with tangent"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2. The solution correctly identifies the definition of a radius and distinguishes it from a chord, diameter, and tangent. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 36,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 37,
+          "pageStart": 52,
+          "pageEnd": 54,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 38,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "7. Circles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:44:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the radius of a circle is 4 cm, what is the length of its diameter?",
+      "choices": [
+        "2 cm",
+        "4 cm",
+        "8 cm",
+        "12 cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The diameter of a circle is twice the length of its radius. So, if the radius is 4 cm, the diameter is 2 × 4 = 8 cm. 2 cm is half the radius, not the diameter. 4 cm is the radius itself. 16 cm is four times the radius, not twice.",
+      "checkExpr": "2*4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वृत्त की त्रिज्या 4 सेमी है, तो इसके व्यास की लंबाई कितनी होगी?",
+          "choices": [
+            "2 सेमी",
+            "4 सेमी",
+            "8 सेमी",
+            "12 सेमी"
+          ],
+          "solution": "एक वृत्त का व्यास इसकी त्रिज्या के दोगुना होता है। इसलिए, यदि त्रिज्या 4 सेमी है, तो व्यास 2 × 4 = 8 सेमी होगा। 2 सेमी त्रिज्या के आधे के बराबर है, न कि व्यास के। 4 सेमी त्रिज्या के समान है। 16 सेमी त्रिज्या के चार गुना के बराबर है, न कि दोगुना के।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाच्या त्रिज्येचा लांबी 4 सेंमी असल्यास त्याच्या व्यासाची लांबी किती असेल?",
+          "choices": [
+            "2 सेंमी",
+            "4 सेंमी",
+            "8 सेंमी",
+            "12 सेंमी"
+          ],
+          "solution": "एका वर्तुळाचा व्यास त्याच्या त्रिज्येच्या दुप्पट असतो. म्हणून, जर त्रिज्या 4 सेंमी असेल तर व्यास 2 × 4 = 8 सेंमी असेल. 2 सेंमी ही त्रिज्येच्या अर्ध्या लांबीचे आहे, व्यास नाही. 4 सेंमी ही त्रिज्येच्या लांबीचे आहे. 12 सेंमी ही त्रिज्येच्या तिप्पट आहे, दुप्पट नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks diameter is half the radius",
+        "Confuses radius with diameter",
+        null,
+        "Confuses diameter with three times the radius instead of twice"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 36,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 37,
+          "pageStart": 52,
+          "pageEnd": 54,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 38,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "7. Circles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:44:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the diagram, points M and N are on the circle. If PM is a radius, what is the length of the diameter AB if PM is 5 cm?",
+      "choices": [
+        "5 cm",
+        "10 cm",
+        "15 cm",
+        "20 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "Since PM is a radius and the diameter is twice the radius, the diameter AB will be 2 × 5 = 10 cm. Hence, the correct answer is 10 cm.",
+      "checkExpr": "2*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आरेख में, बिंदु M और N वृत्त पर हैं। यदि PM एक त्रिज्या है, तो PM के 5 सेमी होने पर व्यास AB की लंबाई क्या होगी?",
+          "choices": [
+            "5 सेमी",
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "चूंकि PM एक त्रिज्या है और व्यास त्रिज्या का दोगुना होता है, इसलिए व्यास AB 2 × 5 = 10 सेमी होगा। अतः सही उत्तर 10 सेमी है।",
+          "imageAlt": "एक वृत्त जिसका केंद्र P है, त्रिज्या PM, व्यास AB और जीवा MN",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत, बिंदू M आणि N वर्तुळावर आहेत. जर PM एक त्रिज्या असेल, तर PM 5 सेमी असल्यास AB व्यासाची लांबी किती असेल?",
+          "choices": [
+            "5 सेमी",
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "कारण PM एक त्रिज्या आहे आणि व्यास त्रिज्येच्या दुप्पट आहे, तर AB व्यास 2 × 5 = 10 सेमी असेल. म्हणून, योग्य उत्तर 10 सेमी आहे.",
+          "imageAlt": "एक वर्तुळ, ज्याचे केंद्र P आहे, त्रिज्या PM, व्यास AB आणि जीवा MN",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A circle with center P, radius PM, diameter AB, and chord MN",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "P",
+              "x": 5,
+              "y": 3.5,
+              "label": "P"
+            },
+            {
+              "id": "M",
+              "x": 5,
+              "y": 6.5,
+              "label": "M"
+            },
+            {
+              "id": "N",
+              "x": 3,
+              "y": 3.5,
+              "label": "N"
+            },
+            {
+              "id": "A",
+              "x": 0,
+              "y": 3.5,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 10,
+              "y": 3.5,
+              "label": "B"
+            }
+          ],
+          "segments": [
+            {
+              "from": "P",
+              "to": "M",
+              "label": "PM",
+              "length": {
+                "value": 5,
+                "unit": "cm"
+              }
+            },
+            {
+              "from": "A",
+              "to": "B",
+              "label": "AB"
+            }
+          ],
+          "circles": [
+            {
+              "center": "P",
+              "radius": 3
+            }
+          ]
+        },
+        "labels": {
+          "P": {
+            "en": "P"
+          },
+          "PM": {
+            "en": "PM",
+            "hi": "PM",
+            "mr": "PM"
+          },
+          "AB": {
+            "en": "AB",
+            "hi": "AB",
+            "mr": "AB"
+          },
+          "M": {
+            "en": "M"
+          },
+          "N": {
+            "en": "N"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Thinks the diameter is equal to the radius",
+        null,
+        "Adds the radius three times instead of doubling it",
+        "Thinks the diameter is three times the radius"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 10 cm, as the diameter is twice the radius. The distractors reflect common misconceptions about the relationship between radius and diameter.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 36,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 37,
+          "pageStart": 52,
+          "pageEnd": 54,
+          "headingPath": [
+            "7. Circles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 38,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "7. Circles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:44:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

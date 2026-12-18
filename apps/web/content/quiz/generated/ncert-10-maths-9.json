@@ -132,6 +132,114 @@
       "generatedAt": "2026-10-30T05:29:17.747Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A vertical pole is tied to the ground with a 20 m long rope that makes an angle of 30° with the ground. What is the height of the pole?",
+      "choices": [
+        "10 m",
+        "15 m",
+        "20 m",
+        "25 m"
+      ],
+      "answerIndex": 0,
+      "solution": "The height of the pole can be found using the sine of the angle. Since the rope forms a 30° angle with the ground, sin(30°) = opposite/hypotenuse = height/20. sin(30°) is 0.5, so height = 0.5 * 20 = 10 m. The other options incorrectly apply different trigonometric ratios or assume the rope is vertical.",
+      "checkExpr": "20*0.5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जमीन से 20 मीटर लंबी रस्सी से जमीन पर लगे एक ऊर्ध्वाधर खंभे को बांधा गया है जो जमीन के साथ 30° का कोण बनाता है। खंभे की ऊंचाई क्या है?",
+          "choices": [
+            "10 मीटर",
+            "15 मीटर",
+            "20 मीटर",
+            "25 मीटर"
+          ],
+          "solution": "खंभे की ऊंचाई को कोण के साइन के उपयोग से ज्ञात किया जा सकता है। चूंकि रस्सी जमीन के साथ 30° का कोण बनाती है, इसलिए sin(30°) = विपरीत/कर्ण = ऊंचाई/20। sin(30°) 0.5 होता है, इसलिए ऊंचाई = 0.5 × 20 = 10 मीटर। अन्य विकल्प गलत त्रिकोणमितीय अनुपातों का उपयोग करते हैं या रस्सी के ऊर्ध्वाधर होने की गलत धारणा रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with appropriate technical terms and correct mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमीवरून 20 मी लांबीच्या रस्त्याने एक उभा खूण बांधला गेला आहे जो भूमीशी 30° कोन बनवतो. खूणाची उंची किती आहे?",
+          "choices": [
+            "10 मी",
+            "15 मी",
+            "20 मी",
+            "25 मी"
+          ],
+          "solution": "खूणाची उंची त्रिकोणमितीय नियमांच्या साहाय्याने शोधता येईल. कारण रस्ता भूमीशी 30° कोन बनवतो, तर sin(30°) = विरुद्ध/कर्ण = उंची/20. sin(30°) हा 0.5 आहे, म्हणून उंची = 0.5 × 20 = 10 मी. इतर विकल्प चुकीच्या त्रिकोणमितीय नियमांचा वापर करतात किंवा रस्ता उभा असल्याचा अंदाज घेतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 1).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses sine with cosine",
+        "Uses the hypotenuse as the height",
+        "Assumes the rope is vertical and takes its full length as the height"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly uses the sine function to find the height of the pole. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh109.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Some Applications of Trigonometry",
+            "OME"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh109.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Some Applications of Trigonometry",
+            "OME"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh109.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Some Applications of Trigonometry",
+            "OME"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh109.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: Some Applications of Trigonometry",
+            "OME"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:22:47.169Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

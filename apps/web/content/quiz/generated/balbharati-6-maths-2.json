@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T12:43:49.659Z",
+  "generatedAt": "2026-11-06T23:32:27.709Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1979,6 +1979,861 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T12:14:08.212Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is used to denote a point in geometry?",
+      "choices": [
+        "Small letters",
+        "Capital letters",
+        "Symbols",
+        "Numbers"
+      ],
+      "answerIndex": 1,
+      "solution": "In geometry, a point is represented by a capital letter. This is a standard convention in the subject. Small letters, symbols, and numbers are not used to denote points.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किसका उपयोग ज्यामिति में एक बिंदु को दर्शाने के लिए किया जाता है?",
+          "choices": [
+            "छोटे अक्षर",
+            "बड़े अक्षर",
+            "चिह्न",
+            "संख्याएँ"
+          ],
+          "solution": "ज्यामिति में एक बिंदु को बड़े अक्षर द्वारा दर्शाया जाता है। यह विषय में एक मानक परंपरा है। छोटे अक्षर, चिह्न और संख्याएँ बिंदुओं को दर्शाने के लिए उपयोग नहीं किए जाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are standard in Hindi textbooks, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी ज्याच्या माध्यमातून भूमितीमध्ये बिंदू दर्शविला जातो तो कोणता आहे?",
+          "choices": [
+            "लहान अक्षरे",
+            "मोठी अक्षरे",
+            "चिन्हे",
+            "संख्या"
+          ],
+          "solution": "भूमितीमध्ये बिंदूला मोठी अक्षरे वापरून दर्शविले जाते. ही विषयाची मानक परंपरा आहे. लहान अक्षरे, चिन्हे आणि संख्या बिंदू दर्शविण्यासाठी वापरली जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original English question and solution, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the notation for lines with points",
+        null,
+        "Confuses geometric notation with symbolic representation",
+        "Confuses geometric notation with numerical representation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Capital letters), as points in geometry are indeed denoted by capital letters. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 18,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 19,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:19:01.373Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of a flat surface that is infinite on all sides?",
+      "choices": [
+        "Plane",
+        "Line",
+        "Point",
+        "Ray"
+      ],
+      "answerIndex": 0,
+      "solution": "A flat surface that is infinite on all sides is called a plane. A line is one-dimensional and extends infinitely in two directions but has no thickness. A point has no size or dimension, and a ray starts at a point and extends infinitely in one direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्षैतिज सतह का नाम क्या है जो सभी दिशाओं में अनंत है?",
+          "choices": [
+            "समतल",
+            "रेखा",
+            "बिंदु",
+            "किरण"
+          ],
+          "solution": "सभी दिशाओं में अनंत क्षैतिज सतह को समतल कहा जाता है। एक रेखा एक आयामी होती है और दो दिशाओं में अनंत तक फैली रहती है लेकिन इसकी मोटाई नहीं होती। एक बिंदु का कोई आकार या आयाम नहीं होता है और एक किरण एक बिंदु से शुरू होती है और एक दिशा में अनंत तक फैलती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक तल जे सर्व बाजूंनी अनंत आहे त्याचे नाव काय आहे?",
+          "choices": [
+            "तल",
+            "रेषा",
+            "बिंदू",
+            "किरण"
+          ],
+          "solution": "एक तल जे सर्व बाजूंनी अनंत आहे त्याला तल म्हणतात. रेषा एक आयामी असून दोन दिशांमध्ये अनंतपणे विस्तारते परंतु कोणताही मोजमाप नाही. बिंदूला कोणताही आकार किंवा आयाम नसतो, आणि किरण एका बिंदूपासून सुरू होऊन एका दिशेने अनंतपणे विस्तारते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrect term for a flat surface",
+        "Incorrect term for a one-dimensional figure",
+        "Incorrect term for a zero-dimensional figure"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the correct answer is clearly 0 (Plane). The author's reasoning for the distractors aligns with common misconceptions about geometric terms.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 18,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 19,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:19:01.373Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the line shown in the figure if it passes through points D and E?",
+      "choices": [
+        "Line DE",
+        "Line ED",
+        "Line D and E",
+        "Line E"
+      ],
+      "answerIndex": 0,
+      "solution": "A line is named by using any two points on the line. Both Line DE and Line ED are correct, but Line DE is typically used when the points are listed in the order they appear on the line. Line D and E is not the proper way to name a line, and Line E refers to a single point, not a line.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चित्र में दिखाई गई रेखा का नाम क्या है यदि यह बिंदुओं D और E से गुजरती है?",
+          "choices": [
+            "रेखा DE",
+            "रेखा ED",
+            "रेखा D और E",
+            "रेखा E"
+          ],
+          "solution": "एक रेखा को रेखा पर किन्हीं दो बिंदुओं के उपयोग से नामित किया जाता है। दोनों रेखा DE और रेखा ED सही हैं, लेकिन रेखा DE आमतौर पर तब उपयोग की जाती है जब बिंदु रेखा पर उनके क्रम में होते हैं। रेखा D और E रेखा के उचित नाम के रूप में उपयोग नहीं किया जाता है, और रेखा E एक बिंदु के लिए होता है, रेखा नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत दाखवलेल्या रेषेचे नाव काय आहे जर ती बिंदू D आणि E मार्गे जात असेल?",
+          "choices": [
+            "रेषा DE",
+            "रेषा ED",
+            "रेषा D आणि E",
+            "रेषा E"
+          ],
+          "solution": "एका रेषेचे नाव रेषेवरील कोणत्याही दोन बिंदूंच्या वापराने दिले जाते. रेषा DE आणि रेषा ED दोन्ही बरोबर आहेत, परंतु रेषा DE हे बिंदूंच्या रेषेवर असलेल्या क्रमानुसार दिलेल्या नावाचा वापर होतो. रेषा D आणि E हे रेषेचे नाव देण्याचा योग्य प्रकार नाही, आणि रेषा E हे एका बिंदूचे नाव आहे, रेषेचे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of points when naming a line",
+        "Confuses the notation for a line with a phrase instead of using two points",
+        "Student thinks a line can be named after a single point"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 0. The solution is sound and the reasons for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 18,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 19,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:19:01.373Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the type of angle formed when the hour hand and minute hand of a clock point in opposite directions?",
+      "choices": [
+        "Acute angle",
+        "Right angle",
+        "Obtuse angle",
+        "Straight angle"
+      ],
+      "answerIndex": 3,
+      "solution": "When the hour hand and minute hand of a clock point in opposite directions, they form a straight angle, which measures 180°. The other options are types of angles with different measures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब घड़ी की घंटिया सुई और मिनट सुई विपरीत दिशाओं में इंगित करती हैं, तो कौन-सा कोण बनता है?",
+          "choices": [
+            "न्यून कोण",
+            "समकोण",
+            "अधिक कोण",
+            "सीधा कोण"
+          ],
+          "solution": "जब घड़ी की घंटिया सुई और मिनट सुई विपरीत दिशाओं में इंगित करती हैं, तो वे एक सीधा कोण बनाती हैं, जिसका माप 180° होता है। अन्य विकल्प अलग-अलग माप वाले कोणों के प्रकार हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and options, with appropriate terminology used for angles.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तासाच्या सूचक आणि मिनिटाच्या सूचक विरुद्ध दिशेने दाखवत असतील तर त्यांच्यामध्ये कोणत्या प्रकारचा कोन तयार होतो?",
+          "choices": [
+            "तीक्ष्ण कोन",
+            "समकोन",
+            "अधिक कोन",
+            "रेषीय कोन"
+          ],
+          "solution": "जेव्हा तासाच्या सूचक आणि मिनिटाच्या सूचक विरुद्ध दिशेने दाखवत असतात तेव्हा ते रेषीय कोन तयार करतात, जो 180° मोजतो. इतर विकल्पांमध्ये वेगवेगळ्या मोजमापांचे कोन असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses a straight angle with an acute angle",
+        "confuses a straight angle with a right angle",
+        "confuses a straight angle with an obtuse angle",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Straight angle' (option 3), as the hands are opposite each other and form 180°. The author's reasoning is sound and the misconceptions described are typical for this question.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 21,
+          "pageStart": 28,
+          "pageEnd": 30,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 23,
+          "pageStart": 31,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:19:01.373Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is true about collinear points?",
+      "choices": [
+        "They can be connected by a single line",
+        "They cannot be connected by a line",
+        "They form an angle",
+        "They are in different planes"
+      ],
+      "answerIndex": 0,
+      "solution": "Collinear points are points that can be connected by a single line. The other options are incorrect as they do not describe collinear points accurately.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सही है कॉलिनियर बिंदुओं के बारे में?",
+          "choices": [
+            "उन्हें एक ही रेखा द्वारा जोड़ा जा सकता है",
+            "उन्हें रेखा द्वारा जोड़ा नहीं जा सकता",
+            "वे एक कोण बनाते हैं",
+            "वे अलग-अलग समतल में होते हैं"
+          ],
+          "solution": "कॉलिनियर बिंदु वे होते हैं जिन्हें एक ही रेखा द्वारा जोड़ा जा सकता है। अन्य विकल्प गलत हैं क्योंकि वे कॉलिनियर बिंदुओं का सही वर्णन नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोलिनियर बिंदूबद्दल कोणते खरे आहे?",
+          "choices": [
+            "ते एका रेषेने जोडले जाऊ शकतात",
+            "ते रेषेने जोडले जाऊ शकत नाहीत",
+            "ते कोन तयार करतात",
+            "ते वेगवेगळ्या समतलात असतात"
+          ],
+          "solution": "कोलिनियर बिंदू हे बिंदू आहेत जे एका रेषेने जोडले जाऊ शकतात. इतर विकल्प खोटे आहेत कारण ते कोलिनियर बिंदू योग्यरित्या वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses collinear with non-collinear points",
+        "Incorrectly describes the property of collinear points",
+        "Misunderstands the definition of collinear points"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as collinear points are defined as points that lie on the same line. The other options represent common misconceptions about collinearity.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 18,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 19,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:19:01.373Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the basic geometric concept that has no length, width or thickness?",
+      "choices": [
+        "Line",
+        "Plane",
+        "Angle",
+        "Point"
+      ],
+      "answerIndex": 3,
+      "solution": "A point is the basic geometric concept that has no length, width, or thickness. A line is one-dimensional and extends infinitely in two directions, a plane is a flat surface that extends infinitely in all directions, and an angle is formed by two rays sharing a common endpoint.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आधुनिक ज्यामितीय अवधारणा का नाम क्या है जिसकी कोई लंबाई, चौड़ाई या मोटाई नहीं होती?",
+          "choices": [
+            "रेखा",
+            "समतल",
+            "कोण",
+            "बिंदु"
+          ],
+          "solution": "बिंदु वह आधुनिक ज्यामितीय अवधारणा है जिसकी कोई लंबाई, चौड़ाई या मोटाई नहीं होती। रेखा एक आयामी होती है और दो दिशाओं में अनंत तक फैली रहती है, समतल एक तल वाली सतह होती है जो सभी दिशाओं में अनंत तक फैली रहती है, और कोण दो किरणों द्वारा साझा किए गए एक सामान्य अंत बिंदु द्वारा बनाया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used for geometric concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतिमितीय अवधारणेचे नाव काय आहे ज्याला कोणताही लांबी, रुंदी किंवा मोठेपण नाही?",
+          "choices": [
+            "रेषा",
+            "तल",
+            "कोन",
+            "बिंदू"
+          ],
+          "solution": "बिंदू ही आकृतिमितीय अवधारणा आहे ज्याला कोणताही लांबी, रुंदी किंवा मोठेपण नाही. रेषा एक आयामी असते आणि दोन दिशांमध्ये अनंतपर्यंत विस्तारते, तल हा एक सपाट पृष्ठ असतो जो सर्व दिशांमध्ये अनंतपर्यंत विस्तारतो, आणि कोन दोन किरणांमध्ये सामान्य अंत बिंदू असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a point with a line, which is one-dimensional.",
+        "Confuses a point with a plane, which is a flat surface.",
+        "Confuses a point with an angle, which is formed by two rays.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Point,' which is the only geometric concept that has no length, width, or thickness.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 18,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 19,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T23:32:27.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the figure that is formed by two rays or line segments with a common point?",
+      "choices": [
+        "Point",
+        "Line",
+        "Plane",
+        "Angle"
+      ],
+      "answerIndex": 3,
+      "solution": "An angle is formed by two rays or line segments that share a common endpoint. A point has no size or shape, a line is a straight one-dimensional figure, and a plane is a flat two-dimensional surface. None of these correctly describe the figure formed by two rays or line segments meeting at a common point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो किरणों या रेखा खंडों के नाम क्या है जो एक सामान्य बिंदु के साथ एक आकृति बनाते हैं?",
+          "choices": [
+            "बिंदु",
+            "रेखा",
+            "समतल",
+            "कोण"
+          ],
+          "solution": "कोण दो किरणों या रेखा खंडों द्वारा बनाई जाती है जो एक सामान्य अंत बिंदु साझा करते हैं। एक बिंदु का कोई आकार या आकृति नहीं होता, एक रेखा एक सीधी एक आयामी आकृति होती है, और एक समतल एक फैली हुई द्वि-आयामी सतह होती है। इनमें से कोई भी एक सामान्य बिंदु पर मिलने वाले दो किरणों या रेखा खंडों द्वारा बनाई गई आकृति का सही वर्णन नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन किरण किंवा रेषाखंडांच्या एकसारख्या बिंदूने तयार होणाऱ्या आकृतीचे नाव काय आहे?",
+          "choices": [
+            "बिंदू",
+            "रेषा",
+            "समतल",
+            "कोन"
+          ],
+          "solution": "कोन हा दोन किरण किंवा रेषाखंडांनी एकसारख्या अंत बिंदूने तयार होतो. बिंदूला कोणताही आकार किंवा माप नसतो, रेषा ही एक थरडी आकृती असते आणि समतल ही एक चपटी द्विमितीय सतह असते. यापैकी कोणताही एक एकसारख्या बिंदूने दोन किरण किंवा रेषाखंडांनी तयार होणाऱ्या आकृतीचे वर्णन करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses an angle with a point, which has no dimensions.",
+        "Confuses an angle with a line, which is one-dimensional.",
+        "Confuses an angle with a plane, which is a flat surface.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions for the distractors. The solution correctly identifies the definition of an angle.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 18,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 19,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T23:32:27.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a one-dimensional figure that extends infinitely in both directions?",
+      "choices": [
+        "Line segment",
+        "Plane",
+        "Point",
+        "Line"
+      ],
+      "answerIndex": 3,
+      "solution": "A line is a one-dimensional figure that extends infinitely in both directions. A line segment has two endpoints and is finite, a plane is two-dimensional, and a point has no length, width, or height. Therefore, the correct answer is 'Line'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक आयामी आकृति है जो दोनों दिशाओं में अनंत रूप से फैली हुई है?",
+          "choices": [
+            "रेखा खंड",
+            "तल",
+            "बिंदु",
+            "रेखा"
+          ],
+          "solution": "एक रेखा एक आयामी आकृति है जो दोनों दिशाओं में अनंत रूप से फैली हुई है। एक रेखा खंड के दो अंत बिंदु होते हैं और यह सीमित होता है, तल द्वि-आयामी होता है, और बिंदु के कोई लंबाई, चौड़ाई या ऊंचाई नहीं होती है। इसलिए, सही उत्तर 'रेखा' है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक-आयामी आकृती जी दोन्ही दिशांनी अनंतपर्यंत विस्तारलेली आहे?",
+          "choices": [
+            "रेखाखंड",
+            "समतल",
+            "बिंदू",
+            "रेषा"
+          ],
+          "solution": "रेषा ही एक-आयामी आकृती आहे जी दोन्ही दिशांनी अनंतपर्यंत विस्तारलेली आहे. रेखाखंडाला दोन अंतबिंदू असतात आणि ती मर्यादित असते, समतल द्वि-आयामी असते आणि बिंदूला लांबी, रुंदी किंवा उंची नसते. म्हणून, योग्य उत्तर 'रेषा' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a line with a line segment, which has two endpoints.",
+        "Confuses a line with a plane, which is two-dimensional.",
+        "Confuses a line with a point, which has no dimensions.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 'Line' (option 3), and the author's reasoning for the other options is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 18,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 19,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T23:32:27.709Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How many lines can be drawn through three non-collinear points?",
+      "choices": [
+        "One",
+        "Two",
+        "Three",
+        "None"
+      ],
+      "answerIndex": 3,
+      "solution": "Non-collinear points do not all lie on the same straight line, so no single line can pass through all three. A line can be drawn through any two of the points, but not all three. Therefore, the correct answer is None.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तीन असंरेख बिंदुओं से कितनी रेखाएं खींची जा सकती हैं?",
+          "choices": [
+            "एक",
+            "दो",
+            "तीन",
+            "कोई नहीं"
+          ],
+          "solution": "असंरेख बिंदु एक ही सीधी रेखा पर स्थित नहीं होते हैं, इसलिए तीनों बिंदुओं से गुजरने वाली कोई एक रेखा नहीं खींची जा सकती है। किन्हीं दो बिंदुओं से एक रेखा खींची जा सकती है, लेकिन तीनों से नहीं। इसलिए सही उत्तर कोई नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन अ-सरल बिंदूंमधून किती रेषा काढता येतील?",
+          "choices": [
+            "एक",
+            "दोन",
+            "तीन",
+            "कोणतीही नाही"
+          ],
+          "solution": "अ-सरल बिंदू एका सरळ रेषेवर नसतात, म्हणून तीन बिंदूंमधून एका रेषेला जाऊ शकत नाही. कोणत्याही दोन बिंदूंमधून एक रेषा काढता येते, परंतु तीन बिंदूंमधून नाही. म्हणून, योग्य उत्तर कोणतीही नाही आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that only one line can be drawn through any three points.",
+        "Believes that two lines can be drawn through three points.",
+        "Believes that three lines can be drawn through three points.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is correct. The correct answer is 3 (None), as no single line can pass through three non-collinear points. The author's reasoning and the distractor explanations are valid and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 18,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 19,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Lines and Angles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T23:32:27.709Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

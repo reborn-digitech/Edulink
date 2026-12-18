@@ -46,7 +46,7 @@ describe("QA-61: the notification form while texts are off", () => {
 
 const ROUTE = { status: "NONE", requirements: [], linked: false, needsResend: false, readyToLink: false, locked: false, checkedAt: null, error: null };
 const PAYEE = { status: "NONE", payeeName: "ZZ Expert", upiId: null, bankLast4: "1234", ifsc: "ZZBK0000001", panLast4: "567Z", addressLine: "ZZ Road", city: "ZZ Town", postalCode: "411001", phone: "9800000000", gstStateCode: "27", gstin: null, note: null, kycVerified: false, transport: "devbox", route: ROUTE };
-const GATE = { paymentsOn: true, kycVerified: false, payoutActive: false, mentoringOffer: false, dutyDone: true, oneToOnesOwed: 0, canCharge: false, seatPriceMinPaise: 5000, seatPriceMaxPaise: 30000, commissionPercent: 15 };
+const GATE = { paymentsOn: true, kycVerified: false, payoutActive: false, canCharge: false, seatPriceMinPaise: 5000, seatPriceMaxPaise: 30000, commissionPercent: 15 };
 const payout = (payee: Record<string, unknown>, route: Record<string, unknown>) => expertPayoutSchema.parse({ payout: { ...PAYEE, ...payee, route: { ...ROUTE, ...route } }, gate: GATE });
 
 describe("the expert's Get paid card", () => {

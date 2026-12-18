@@ -568,6 +568,390 @@
       "generatedAt": "2026-10-22T23:26:38.071Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which bird is described as laying its eggs in a crow's nest?",
+      "choices": [
+        "Koel",
+        "Barbet",
+        "Indian Robin",
+        "Weaverbird"
+      ],
+      "answerIndex": 0,
+      "solution": "The Koel is known for not building its own nest and instead laying its eggs in the nests of other birds, such as crows. The barbet constructs its nest in tree trunks, the Indian Robin uses grass and twigs to build its nest, and the weaverbird creates its own complex nest, so none of these fit the description.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा पक्षी ऐसा वर्णित है जो अपने अंडे कौए के नेस्ट में देता है?",
+          "choices": [
+            "कोयल",
+            "बर्बेट",
+            "भारतीय रॉबिन",
+            "वेवरबर्ड"
+          ],
+          "solution": "कोयल के अपना नेस्ट नहीं बनाने के कारण वह अन्य पक्षियों जैसे कौए के नेस्ट में अपने अंडे देता है। बर्बेट वृक्ष के छिद्र में अपना नेस्ट बनाता है, भारतीय रॉबिन घास और डालियों का उपयोग करके अपना नेस्ट बनाता है और वेवरबर्ड अपना जटिल नेस्ट बनाता है, इसलिए इनमें से कोई भी वर्णन के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for bird species and nesting behavior.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या पक्षीचे अंडे कॉरच्या घोंट्यात टाकले जाते?",
+          "choices": [
+            "कोयल",
+            "बर्बेट",
+            "भारतीय रॉबिन",
+            "वेव्हरपक्षी"
+          ],
+          "solution": "कोयल घोंटा बांधण्याचा तंत्र नाही आणि त्यामुळे त्याचे अंडे इतर पक्षींच्या घोंट्यात टाकते, जसे की कॉर. बर्बेट झाडाच्या छिद्रात घोंटा बांधते, भारतीय रॉबिन घास आणि डांबराचा वापर करून घोंटा बांधते आणि वेव्हरपक्षी आपला जटिल घोंटा बांधतो, म्हणून यापैकी कोणताही घोंटा वर्णनास अनुरूप नाही.",
+          "imageAlt": null,
+          "critique": "Translation accurately conveys the original meaning with appropriate Marathi terminology for bird species and nesting behavior.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the Koel with the barbet, which builds its nest in a tree trunk.",
+        "Confuses the Koel with the Indian Robin, which builds its own nest.",
+        "Confuses the Koel with the weaverbird, which builds its own nest."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Koel), as the passage explicitly states that the Koel lays its eggs in a crow's nest. The other options are correctly dismissed as they build their own nests, which matches the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 16"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 16"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 16"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 16"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:38:46.929Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What kind of teeth do cows have for chewing grass?",
+      "choices": [
+        "Short front teeth",
+        "Large and flat teeth",
+        "Sharp curved teeth",
+        "Pointed teeth"
+      ],
+      "answerIndex": 1,
+      "solution": "Cows have large and flat teeth that are designed to grind tough grass efficiently. Short front teeth are used for grasping and cutting grass, not for chewing. Sharp curved teeth are typically found in predators for tearing meat, and pointed teeth are not adapted for the grinding needed to process plant material.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गाय के पास घास काटने के लिए किस प्रकार के दांत होते हैं?",
+          "choices": [
+            "छोटे सामने वाले दांत",
+            "बड़े और चपटे दांत",
+            "तीखे वक्र दांत",
+            "तीखे दांत"
+          ],
+          "solution": "गाय के पास बड़े और चपटे दांत होते हैं जो कठोर घास को कुशलतापूर्वक चबाने के लिए डिज़ाइन किए गए होते हैं। छोटे सामने वाले दांत घास को पकड़ने और काटने के लिए उपयोग किए जाते हैं, न कि चबाने के लिए। तीखे वक्र दांत आमतौर पर शिकारी जानवरों के पास होते हैं जो मांस फाड़ने के लिए होते हैं, और तीखे दांत पौधों के सामग्री के प्रक्रमण के लिए आवश्यक चबाने के लिए अनुकूलित नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोंबड्यांना घास चावण्यासाठी कोणत्या प्रकारचे दात असतात?",
+          "choices": [
+            "लहान आग्रही दात",
+            "मोठे आणि सपाट दात",
+            "तीक्ष्ण वक्र दात",
+            "शिंगासारखे दात"
+          ],
+          "solution": "कोंबड्यांना खोबरे घास चावण्यासाठी मोठे आणि सपाट दात असतात. लहान आग्रही दात घास धरण्यासाठी आणि कापण्यासाठी वापरले जातात, चावण्यासाठी नाही. तीक्ष्ण वक्र दात सामान्यतः शिकारी जीवांना मांस फाडण्यासाठी असतात, आणि शिंगासारखे दात वनस्पती पदार्थांचे प्रक्रिया करण्यासाठी अनुकूलित नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakenly refers to front teeth",
+        null,
+        "Confuses cows with predators like cats or snakes that have sharp teeth for tearing meat",
+        "Confuses with snake teeth"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as cows have large and flat teeth for grinding grass. The other options represent common misconceptions about animal dentition.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 16",
+            "Animal Teeth"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16",
+            "Find out about Your Own Teeth and Write."
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:38:46.929Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which animal has sharp curved teeth but does not chew its prey?",
+      "choices": [
+        "Cows",
+        "Cats",
+        "Squirrels",
+        "Snakes"
+      ],
+      "answerIndex": 3,
+      "solution": "Snakes have sharp curved teeth that are used to grasp and swallow prey whole, rather than chew. Cows have flat teeth for grinding plant material, cats have sharp teeth for tearing meat, and squirrels have continuously growing incisors for gnawing. Therefore, snakes are the only animals listed that do not chew their prey.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा जानवर तीखे वक्र दांत रखता है लेकिन अपने शिकार को कुतरता नहीं है?",
+          "choices": [
+            "गाय",
+            "बिल्लियां",
+            "चूहे",
+            "सांप"
+          ],
+          "solution": "सांप के तीखे वक्र दांत होते हैं जो शिकार को पकड़ने और पूरे निगलने के लिए उपयोग किए जाते हैं, बजाय कुतरने के। गायों के तले के दांत होते हैं जो पौधों के सामग्री को चबाने के लिए होते हैं, बिल्लियों के मांस को फाड़ने के लिए तीखे दांत होते हैं, और चूहों के अपने बढ़ते दांत होते हैं जो काटने के लिए होते हैं। इसलिए, सांप वे एकमात्र जानवर हैं जो अपने शिकार को कुतरते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्राण्याला तीव्र वक्र दात असतात परंतु ते आपल्या शिकाराचे चावणे नाही?",
+          "choices": [
+            "गायी",
+            "बिडे",
+            "कांदे",
+            "साप"
+          ],
+          "solution": "सापांना तीव्र वक्र दात असतात जे शिकार धरून ते पूर्णपणे निरोगी घालण्यासाठी वापरले जातात, चावण्यासाठी नाही. गायींचे चपटे दात वनस्पती पदार्थ चावण्यासाठी असतात, बिड्यांचे तीव्र दात मांस तोडण्यासाठी असतात आणि कांद्यांचे असीमित वाढणारे अग्रदात चावण्यासाठी असतात. त्यामुळे दिलेल्या यादीतील एकमेव प्राणी जो आपल्या शिकाराचे चावणे नाही तो साप आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses cows' teeth with snakes'",
+        "remembers cats' teeth for tearing meat",
+        "remembers squirrels' teeth growing constantly",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies snakes as the animal with sharp curved teeth that do not chew their prey, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 16",
+            "Animal Teeth"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16",
+            "Find out about Your Own Teeth and Write."
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:38:46.929Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which bird is described as using its beak to stitch leaves together to make a nest?",
+      "choices": [
+        "Barbet",
+        "Sunbird",
+        "Tailor bird",
+        "Koel"
+      ],
+      "answerIndex": 2,
+      "solution": "The tailor bird is known for using its beak to stitch leaves together to form a nest, which is a unique behavior among birds. The barbet typically excavates holes in trees for nesting, the sunbird uses a variety of materials like twigs and feathers, and the koel does not build its own nest but lays eggs in the nests of other birds.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा पक्षी अपने क्ल्व का उपयोग पत्तियों को एक साथ सिलने के लिए करता है ताकि एक घोंसला बन सके?",
+          "choices": [
+            "बार्बेट",
+            "सूर्यपक्षी",
+            "टेलर पक्षी",
+            "कोयल"
+          ],
+          "solution": "टेलर पक्षी को अपने क्ल्व का उपयोग पत्तियों को एक साथ सिलने के लिए करते हुए घोंसला बनाने के लिए जाना जाता है, जो पक्षियों में एक अद्वितीय व्यवहार है। बार्बेट आमतौर पर पेड़ों में छेद खोदकर घोंसला बनाता है, सूर्यपक्षी विभिन्न सामग्री जैसे डालियां और बाल उपयोग करता है, और कोयल अपना घोंसला नहीं बनाता है बल्कि अन्य पक्षियों के घोंसलों में अंडे देता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for bird species and nesting behavior.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता पक्षी आपल्या डोक्याच्या वापरून पाने जोडून एक घोंटा बनवतो?",
+          "choices": [
+            "बर्बेट",
+            "सूर्यपक्षी",
+            "टेलर पक्षी",
+            "कोयल"
+          ],
+          "solution": "टेलर पक्षी आपल्या डोक्याच्या वापरून पाने जोडून घोंटा बनवतो, हे पक्ष्यांमध्ये एक अद्वितीय वागणूक आहे. बर्बेट वृक्षांमध्ये छिद्र खोदून घोंटा बनवतो, सूर्यपक्षी विविध सामग्री जसे की डांबर आणि फवारे वापरतो आणि कोयल आपला घोंटा बनवत नाही तर इतर पक्ष्यांच्या घोंट्यात अंडी घालतो.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for bird species and nesting behavior.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the Barbet makes its nest by stitching leaves, but it makes its nest in a tree trunk",
+        "Thinks the Sunbird stitches leaves, but it uses hair, grass, twigs, etc., to build its nest",
+        null,
+        "Thinks the Koel stitches leaves, but it does not make its own nest at all, it lays its eggs in a crow’s nest"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Tailor bird), as the solution correctly identifies that the tailor bird uses its beak to stitch leaves together. The reasoning for the other options is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 16"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 16"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 16"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap116.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 16"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:38:46.929Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

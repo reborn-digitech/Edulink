@@ -3527,6 +3527,1005 @@
       "generatedAt": "2026-10-19T16:17:55.093Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of a colloid?",
+      "choices": [
+        "Milk",
+        "Salt water",
+        "Sandy water",
+        "Sugar solution"
+      ],
+      "answerIndex": 0,
+      "solution": "Milk is a colloid because it has particles that are larger than those in a solution but do not settle down. Salt water is a solution, sandy water is a suspension, and sugar solution is also a solution.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक कोलॉइड का उदाहरण है?",
+          "choices": [
+            "दूध",
+            "नमक का जल",
+            "रेत का जल",
+            "चीनी का घोल"
+          ],
+          "solution": "दूध एक कोलॉइड है क्योंकि इसमें कण विलयन के कणों के मुकाबले बड़े होते हैं लेकिन बराबर नहीं रहते। नमक का जल एक विलयन है, रेत का जल एक झाग है और चीनी का घोल भी एक विलयन है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms (कोलॉइड, विलयन, झाग) are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोलॉइडचा उदाहरण कोणता आहे?",
+          "choices": [
+            "दूध",
+            "खारा पाणी",
+            "मातीचे पाणी",
+            "शर्करा द्रावण"
+          ],
+          "solution": "दूध कोलॉइड आहे कारण त्यात असे कण असतात जे द्रावणापेक्षा मोठे असतात परंतु खाली पडत नाहीत. खारे पाणी द्रावण आहे, मातीचे पाणी अवक्षेपण आहे आणि शर्करा द्रावण द्रावण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a colloid with a solution",
+        "Confuses a colloid with a solution",
+        "Confuses a colloid with a suspension"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Milk is indeed a colloid, and the other options are correctly identified as solutions or suspensions. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 19,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.4 How Can We Separate the Components of",
+            "5.4.4 Colloids"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following mixtures are correctly classified as homogeneous (Hm) and heterogeneous (Ht)?",
+      "choices": [
+        "Air — Hm, Milk — Ht, Sugar solution — Hm, Smoke — Hm",
+        "Brass — Ht, Fog — Ht, Vinegar — Ht, Muddy water — Hm",
+        "Copper sulfate solution — Hm, Salt solution — Hm, Milk — Hm, Bronze — Hm",
+        "Muddy water — Ht, Milk — Ht, Blood — Ht, Brass — Hm"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct option is 'Muddy water — Ht, Milk — Ht, Blood — Ht, Brass — Hm' because muddy water and milk are heterogeneous mixtures, blood is also a heterogeneous mixture, and brass is a homogeneous mixture. The other options incorrectly classify some mixtures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित मिश्रणों में से कौन-से सही रूप से समांगी (Hm) और विषमांगी (Ht) के रूप में वर्गीकृत हैं?",
+          "choices": [
+            "हवा — Hm, दूध — Ht, चीनी घोल — Hm, धुआं — Hm",
+            "ब्रॉन्ज — Ht, कोहरा — Ht, सिरका — Ht, गंदा पानी — Hm",
+            "तांबा सल्फेट घोल — Hm, नमक घोल — Hm, दूध — Hm, ब्रॉन्ज — Hm",
+            "गंदा पानी — Ht, दूध — Ht, रक्त — Ht, ब्रॉन्ज — Hm"
+          ],
+          "solution": "सही विकल्प 'गंदा पानी — Ht, दूध — Ht, रक्त — Ht, ब्रॉन्ज — Hm' है क्योंकि गंदा पानी और दूध विषमांगी मिश्रण हैं, रक्त भी एक विषमांगी मिश्रण है, और ब्रॉन्ज एक समांगी मिश्रण है। अन्य विकल्प कुछ मिश्रणों के गलत वर्गीकरण करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question with appropriate terminology and maintains the correct answer position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील पैकी कोणते असमान आणि असमान असे मिश्रण योग्यरित्या वर्गीकृत केले गेले आहेत?",
+          "choices": [
+            "हवा — हम, दूध — ह्त, शर्करा द्रावण — हम, धूम — हम",
+            "ब्रॅस — ह्त, कोहरा — ह्त, सिरका — ह्त, गाळाचे पाणी — हम",
+            "तांब्याचे सल्फेट द्रावण — हम, खारट पाणी — हम, दूध — हम, ब्रॉंझ — हम",
+            "गाळाचे पाणी — ह्त, दूध — ह्त, रक्त — ह्त, ब्रॅस — हम"
+          ],
+          "solution": "योग्य पर्याय 'गाळाचे पाणी — ह्त, दूध — ह्त, रक्त — ह्त, ब्रॅस — हम' आहे कारण गाळाचे पाणी आणि दूध हे असमान मिश्रण आहेत, रक्त देखील असमान मिश्रण आहे आणि ब्रॅस हे समान मिश्रण आहे. इतर पर्यायांमध्ये काही मिश्रणांचे चुकीचे वर्गीकरण केले गेले आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'हम' (homogeneous) and 'ह्त' (heterogeneous) are correctly used as per Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the classification of mixtures like milk and air",
+        "Incorrectly classifies brass as heterogeneous",
+        "Incorrectly classifies milk and bronze as homogeneous mixtures",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct classification is option 3. Muddy water, milk, and blood are all heterogeneous, while brass is homogeneous. The other options contain incorrect classifications, such as mistaking milk or bronze as homogeneous.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect",
+            "Revise, Reflect, Refine"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following salts has the highest solubility in water at 40 °C according to Table 5.4?",
+      "choices": [
+        "Potassium nitrate",
+        "Sodium chloride",
+        "Potassium chloride",
+        "Ammonium chloride"
+      ],
+      "answerIndex": 0,
+      "solution": "According to Table 5.4, potassium nitrate has the highest solubility in water at 40 °C. The other salts have lower solubility values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा लवण जल में 40 °C पर सबसे अधिक विलेयता रखता है, जैसा कि सारणी 5.4 में दर्शाया गया है?",
+          "choices": [
+            "पोटैशियम नाइट्रेट",
+            "सोडियम क्लोराइड",
+            "पोटैशियम क्लोराइड",
+            "अमोनियम क्लोराइड"
+          ],
+          "solution": "सारणी 5.4 के अनुसार, पोटैशियम नाइट्रेट जल में 40 °C पर सबसे अधिक विलेयता रखता है। अन्य लवणों की विलेयता मान कम होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता लवण 40 °C वर पाण्यात उत्कृष्ट द्राव्यता असते याचा शोध तालिका 5.4 वरून घ्या?",
+          "choices": [
+            "पोटॅशियम नाइट्रेट",
+            "सोडियम क्लोराइड",
+            "पोटॅशियम क्लोराइड",
+            "अमोनियम क्लोराइड"
+          ],
+          "solution": "तालिका 5.4 नुसार, 40 °C वर पाण्यात पोटॅशियम नाइट्रेट ची उत्कृष्ट द्राव्यता असते. इतर लवणांची द्राव्यता कमी असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Mistakenly identifies sodium chloride as the most soluble",
+        "Confuses solubility trends with similar-sounding salts",
+        "Confuses solubility trends with temperature, thinking higher temperature decreases solubility for all salts"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is potassium nitrate (option 0), as it has the highest solubility in water at 40°C. The author's reasoning is sound and matches the expected understanding for a level 2 question.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 26,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a solution where the solute is a liquid and the solvent is a liquid?",
+      "choices": [
+        "Milk powder dissolved in water",
+        "Glucose dissolved in water",
+        "Vinegar",
+        "Salt dissolved in water"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Vinegar' because it is a solution where the solute (acetic acid) and the solvent (water) are both liquids. Milk powder and salt are solids dissolved in water, while glucose is also a solid dissolved in water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक विलयन का उदाहरण है जहां विलेय द्रव है और विलायक भी द्रव है?",
+          "choices": [
+            "जल में दूध का चूर्ण घुला हुआ",
+            "जल में ग्लूकोज घुला हुआ",
+            "सिरका",
+            "जल में नमक घुला हुआ"
+          ],
+          "solution": "सही उत्तर 'सिरका' है क्योंकि यह एक विलयन है जहां विलेय (एसिटिक अम्ल) और विलायक (जल) दोनों ही द्रव हैं। दूध का चूर्ण और नमक जल में घुले ठोस पदार्थ हैं, जबकि ग्लूकोज भी जल में घुले ठोस पदार्थ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium science context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक उदाहरण आहे जेथे विलेय द्रव आहे आणि विलायक द्रव आहे?",
+          "choices": [
+            "पाण्यात विरघळलेले दूध चूर्ण",
+            "पाण्यात विरघळलेले ग्लूकोज",
+            "सिरका",
+            "पाण्यात विरघळलेले खारे"
+          ],
+          "solution": "बरोबर उत्तर 'सिरका' आहे कारण ते एक द्रावण आहे जेथे विलेय (एसिटिक ऍसिड) आणि विलायक (पाणी) दोन्ही द्रव आहेत. दूध चूर्ण आणि खारा घन आहेत जे पाण्यात विरघळतात, तर ग्लूकोज देखील पाण्यात विरघळलेले घन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a solid solute with a liquid solute",
+        "Confuses a solid solute with a liquid solute",
+        null,
+        "Confuses solubility of solids in liquids with the definition of a liquid-liquid solution"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Vinegar is a liquid-liquid solution with acetic acid as the solute and water as the solvent. The other options involve solid solutes dissolved in liquid solvents.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.2 How do we express concentration?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.3 Solubility of substances"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.3 Solubility of substances"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.1 Crystallization"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of adding sulfuric acid while preparing copper sulfate crystals?",
+      "choices": [
+        "To increase the solubility of copper sulfate",
+        "To prevent unwanted reactions",
+        "To speed up the crystallization process",
+        "To increase the size of the crystals"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'To prevent unwanted reactions' because sulfuric acid is added to the solution to prevent unwanted reactions that might occur during the crystallization process. The other options are not the primary purpose of adding sulfuric acid in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कॉपर सल्फेट के क्रिस्टल बनाते समय सल्फ्यूरिक एसिड डालने का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "कॉपर सल्फेट की विलेयता बढ़ाना",
+            "अवांछित प्रतिक्रियाओं को रोकना",
+            "क्रिस्टलन प्रक्रिया को तेज करना",
+            "क्रिस्टल के आकार को बढ़ाना"
+          ],
+          "solution": "सही उत्तर 'अवांछित प्रतिक्रियाओं को रोकना' है क्योंकि सल्फ्यूरिक एसिड को क्रिस्टलन प्रक्रिया के दौरान हो सकने वाली अवांछित प्रतिक्रियाओं को रोकने के लिए घोल में डाला जाता है। अन्य विकल्प इस संदर्भ में सल्फ्यूरिक एसिड के डालने के मुख्य उद्देश्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तांब्याचे सल्फेट क्रिस्टल तयार करताना सल्फ्यूरिक अॅसिड जोडण्याचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "तांब्याच्या सल्फेटची द्राव्यता वाढवणे",
+            "अवांछित प्रतिक्रिया रोखणे",
+            "क्रिस्टलीकरण प्रक्रिया वेगवान करणे",
+            "क्रिस्टलच्या आकारात वाढ करणे"
+          ],
+          "solution": "बरोबर उत्तर 'अवांछित प्रतिक्रिया रोखणे' आहे कारण सल्फ्यूरिक अॅसिड घोलण्यात जोडला जातो जेणेकरून क्रिस्टलीकरण प्रक्रियेदरम्यान अवांछित प्रतिक्रिया रोखली जाऊ शकेल. इतर विकल्प ह्या संदर्भात सल्फ्यूरिक अॅसिड जोडण्याचा मुख्य उद्देश नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of sulfuric acid with increasing solubility",
+        null,
+        "Confuses the role of sulfuric acid with speeding up crystallization",
+        "Confuses the role of sulfuric acid with increasing crystal size"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as sulfuric acid is added to prevent unwanted reactions during the preparation of copper sulfate crystals. The other options represent common misconceptions about the role of sulfuric acid.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.2 How do we express concentration?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.3 Solubility of substances"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.3 Solubility of substances"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.1 Crystallization"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which method is best suited for separating a mixture of immiscible liquids like oil and water?",
+      "choices": [
+        "Filtration",
+        "Distillation",
+        "Decantation",
+        "Chromatography"
+      ],
+      "answerIndex": 2,
+      "solution": "Decantation is the process of separating immiscible liquids by carefully pouring off the upper layer after allowing the mixture to settle. Filtration is used for solid-liquid mixtures, distillation is for liquids with different boiling points, and chromatography is for separating components of a solution based on solubility.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तेल और पानी जैसे अमिश्रणीय द्रवों के मिश्रण को अलग करने के लिए कौन सी विधि सबसे उपयुक्त है?",
+          "choices": [
+            "अपोलन",
+            "आसवन",
+            "अलग करना",
+            "क्रोमैटोग्राफी"
+          ],
+          "solution": "अलग करना एक प्रक्रिया है जिसमें मिश्रण के बर्तन को अलग करने के बाद ऊपरी पर слो को धीरे-धीरे ढाल दिया जाता है। अपोलन ठोस-द्रव मिश्रण के लिए उपयोग किया जाता है, आसवन अलग-अलग क्वथनांक वाले द्रवों के लिए और क्रोमैटोग्राफी विलयन के घटकों को विलेयता के आधार पर अलग करने के लिए उपयोग किया जाता है।",
+          "imageAlt": "दो बीकर, एक में तेल और दूसरे में पानी, जिसमें अलग करने की प्रक्रिया को दर्शाने वाली तीर के साथ।",
+          "critique": "The Hindi translation is accurate and maintains the original meaning, with appropriate technical terms used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तेल आणि पाणी अशा अमिश्रित द्रव्यांच्या मिश्रणाचे विलगीकरण करण्यासाठी कोणती पद्धत सर्वात योग्य आहे?",
+          "choices": [
+            "विलगीकरण",
+            "उत्तापन",
+            "निर्मलीकरण",
+            "क्रोमॅटोग्राफी"
+          ],
+          "solution": "निर्मलीकरण ही अमिश्रित द्रव्यांचे विलगीकरण करण्याची प्रक्रिया आहे जिथे मिश्रण विसर्जित होऊ दिल्यानंतर वरच्या परतीवरून खालच्या परतीचे निर्मलीकरण करण्याचा प्रयत्न केला जातो. विलगीकरण ही घन-द्रव मिश्रणांसाठी वापरले जाते, उत्तापन ही वेगवेगळ्या उबक बिंदू असलेल्या द्रवांसाठी आहे आणि क्रोमॅटोग्राफी ही विलयनाचे घटक विलेयतेवर आधारित विलगीकरणासाठी वापरली जाते.",
+          "imageAlt": "एका बेकरमध्ये तेल आणि दुसऱ्या बेकरमध्ये पाणी असते, निर्मलीकरण प्रक्रियेचे निर्देश करणारा तीर असतो.",
+          "critique": "The Marathi translation is accurate, with appropriate technical terms used in a Marathi-medium context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Two beakers, one containing oil and the other containing water, with an arrow showing the process of decanting.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "beaker",
+              "x": 50,
+              "y": 30,
+              "size": 30,
+              "labels": [
+                "liquid"
+              ],
+              "text": {
+                "liquid": "oil"
+              }
+            },
+            {
+              "part": "beaker",
+              "x": 50,
+              "y": 50,
+              "size": 30,
+              "labels": [
+                "liquid"
+              ],
+              "text": {
+                "liquid": "water"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                50,
+                50
+              ],
+              "label": "decanting",
+              "curved": true
+            }
+          ]
+        },
+        "labels": {
+          "oil": {
+            "en": "oil",
+            "hi": "तेल",
+            "mr": "तेल"
+          },
+          "water": {
+            "en": "water",
+            "hi": "पानी",
+            "mr": "पाणी"
+          },
+          "decanting": {
+            "en": "decanting",
+            "hi": "अलग करना",
+            "mr": "निर्मलीकरण"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses decantation with filtration, which is for solids",
+        "Thinks distillation is for immiscible liquids, but it is for liquids with different boiling points",
+        null,
+        "Chooses chromatography, which is for soluble components in a solution"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is decantation, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.2 Distillation"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.3 Paper Chromatography"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.3 Paper Chromatography"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 15,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.4 How Can We Separate the Components of",
+            "5.4.1 Separation of two immiscible liquids"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which method is used to obtain pure salt crystals from a salt solution?",
+      "choices": [
+        "Filtration",
+        "Distillation",
+        "Crystallization",
+        "Sublimation"
+      ],
+      "answerIndex": 2,
+      "solution": "Crystallization is the correct method because it involves cooling a saturated solution to form pure salt crystals as the solvent evaporates. Filtration removes solid impurities but does not separate dissolved salt from water. Distillation separates liquids based on boiling points, which is unnecessary here. Sublimation involves a solid turning directly into a gas, which does not apply to salt.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक नमक के घोल से शुद्ध नमक के क्रिस्टल कैसे प्राप्त किए जाते हैं?",
+          "choices": [
+            "अपोलन",
+            "आसवन",
+            "क्रिस्टलीकरण",
+            "उत्केशन"
+          ],
+          "solution": "क्रिस्टलीकरण सही विधि है क्योंकि इसमें एक संतृप्त घोल के ठंडा करने के द्वारा विलायक वाष्पित होने पर शुद्ध नमक के क्रिस्टल बनते हैं। अपोलन ठोस अशुद्धियाँ हटाता है लेकिन घुलित नमक को पानी से अलग नहीं करता। आसवन वाष्पन बिंदु के आधार पर तरल पदार्थों को अलग करता है, जो यहाँ आवश्यक नहीं है। उत्केशन में एक ठोस सीधे गैस में बदल जाता है, जो नमक के लिए लागू नहीं होता।",
+          "imageAlt": null,
+          "critique": "All technical terms are correctly translated and match standard Hindi science terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एखाद्या खालील द्रावणापासून शुद्ध लवण घनाची मिळवण्यासाठी कोणती पद्धत वापरली जाते?",
+          "choices": [
+            "विलगीकरण",
+            "आस्थापन",
+            "घनीकरण",
+            "उत्केंद्रण"
+          ],
+          "solution": "घनीकरण ही योग्य पद्धत आहे कारण ती संतृप्त द्रावणाच्या थंड करण्यामुळे द्रावक वायुमान झाल्यास शुद्ध लवण घनाची मिळवते. विलगीकरण घोललेल्या लवणापासून पाणी वेगळे करत नाही. आस्थापन द्रावकांच्या उबरण्याच्या बिंदूंवर आधारित द्रावकांचे वेगळे करते, जे येथे आवश्यक नाही. उत्केंद्रण ही घन पदार्थाच्या सीधा वाफेमध्ये बदलण्याची प्रक्रिया आहे, जी लवणासाठी लागू होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi scientific terminology used. The solution correctly explains why the other options are incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the process of removing impurities with obtaining pure crystals",
+        "Thinks distillation is used for separating solids from liquids",
+        null,
+        "Does not understand the purpose of cooling a solution to form crystals"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies crystallization as the method used to obtain pure salt crystals from a solution. The explanation of why the other options are incorrect aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.1 Crystallization"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.1 Crystallization"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.2 Distillation"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a correct classification of a solution?",
+      "choices": [
+        "Large-sized particles, set down when left undisturbed, cannot be separated by filtration",
+        "Small-sized particles, transparent, do not settle down",
+        "Moderate-sized particles, scatter light, can be separated by filtration",
+        "Particles remain evenly distributed, opaque, settle down"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct classification is 'Small-sized particles, transparent, do not settle down'. Solutions have particles smaller than 1 nm, are transparent, and do not settle. Large-sized particles and settling indicate a suspension. Moderate-sized particles and scattering light indicate a colloid. Opaque and settling particles are characteristic of a suspension.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक समाधान का सही वर्गीकरण है?",
+          "choices": [
+            "बड़े आकार के कण, अप्रत्यक्ष रखे जाने पर बरामद हो जाते हैं, फिल्ट्रेशन द्वारा अलग नहीं किए जा सकते हैं",
+            "छोटे आकार के कण, पारदर्शी, बरामद नहीं होते",
+            "मध्यम आकार के कण, प्रकाश को बिखेरते हैं, फिल्ट्रेशन द्वारा अलग किए जा सकते हैं",
+            "कण समान रूप से वितरित रहते हैं, अपारदर्शी, बरामद हो जाते हैं"
+          ],
+          "solution": "सही वर्गीकरण 'छोटे आकार के कण, पारदर्शी, बरामद नहीं होते' है। समाधान में कण 1 नैनोमीटर से छोटे होते हैं, पारदर्शी होते हैं और बरामद नहीं होते। बड़े आकार के कण और बरामद होना एक निलंबन के लक्षण हैं। मध्यम आकार के कण और प्रकाश का बिखराव एक कोलॉइड के लक्षण हैं। अपारदर्शी और बरामद होने वाले कण एक निलंबन के लक्षण हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक द्रावणाचे योग्य वर्गीकरण आहे?",
+          "choices": [
+            "मोठ्या आकाराचे कण, अविचलित ठेवल्यास खाली पडतात, फिल्टरिंगद्वारे विलग करता येतात",
+            "छोट्या आकाराचे कण, पारदर्शक, खाली पडत नाहीत",
+            "मध्यम आकाराचे कण, प्रकाश बिखेरतात, फिल्टरिंगद्वारे विलग करता येतात",
+            "कण एकारूपी वितरित राहतात, अपारदर्शक, खाली पडतात"
+          ],
+          "solution": "योग्य वर्गीकरण 'छोट्या आकाराचे कण, पारदर्शक, खाली पडत नाहीत' आहे. द्रावणातील कण 1 nm पेक्षा लहान असतात, पारदर्शक असतात आणि खाली पडत नाहीत. मोठ्या आकाराचे कण आणि खाली पडणे एक अविलीन दर्शवते. मध्यम आकाराचे कण आणि प्रकाश बिखेरणे एक अमूल्य दर्शवते. अपारदर्शक आणि खाली पडणारे कण अविलीन चे लक्षण आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English content, with appropriate terminology used in a Marathi science context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a suspension",
+        null,
+        "Confuses a colloid with a solution",
+        "Incorrectly describes a suspension"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct classification of a solution is 'Small-sized particles, transparent, do not settle down'. The solution is sound and matches the author's key.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.5 Tyndall Effect",
+            "Revise, Reflect, Refine"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A chemist mixes two ideal liquids A and B to form a homogeneous mixture. The densities of the liquids are 2.0 g/mL for A and 3 g/mL for B. When she drops a small object into the mixture, it neither sinks nor floats. If the mixture is made of 40% A and 60% B, by volume, what is the density of the object?",
+      "choices": [
+        "2.60 g/mL",
+        "2.50 g/mL",
+        "2.40 g/mL",
+        "1.50 g/mL"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 2.60 g/mL because the density of the object must be equal to the density of the mixture. The density of the mixture is calculated as (0.4 × 2.0 g/mL) + (0.6 × 3.0 g/mL) = 0.8 + 1.8 = 2.60 g/mL. The other options are incorrect because they do not match this calculation.",
+      "checkExpr": "(0.4*2.0)+(0.6*3.0)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रसायनज्ञ दो आदर्श द्रव A और B को मिलाकर एक समांगी मिश्रण बनाती है। द्रवों के घनत्व 2.0 ग्राम/मिलीलीटर A और 3 ग्राम/मिलीलीटर B हैं। जब वह मिश्रण में एक छोटी वस्तु डालती है, तो वह न तो डूबती है और न ही तैरती है। यदि मिश्रण में 40% A और 60% B आयतन के आधार पर है, तो वस्तु का घनत्व क्या है?",
+          "choices": [
+            "2.60 ग्राम/मिलीलीटर",
+            "2.50 ग्राम/मिलीलीटर",
+            "2.40 ग्राम/मिलीलीटर",
+            "1.50 ग्राम/मिलीलीटर"
+          ],
+          "solution": "सही उत्तर 2.60 ग्राम/मिलीलीटर है क्योंकि वस्तु का घनत्व मिश्रण के घनत्व के बराबर होना चाहिए। मिश्रण का घनत्व (0.4 × 2.0 ग्राम/मिलीलीटर) + (0.6 × 3.0 ग्राम/मिलीलीटर) = 0.8 + 1.8 = 2.60 ग्राम/मिलीलीटर के रूप में गणना की जाती है। अन्य विकल्प गलत हैं क्योंकि वे इस गणना के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक रसायनशास्त्रज्ञ दोन आदर्श द्रव A आणि B चे मिश्रण करते. द्रवांच्या घनता 2.0 ग्रॅम/मिली आहेत A आणि 3 ग्रॅम/मिली B च्या. जेव्हा तिने छोट्या वस्तूला मिश्रणात टाकले, तेव्हा ती खोलून जात नाही किंवा तरंगत नाही. जर मिश्रणाचे 40% A आणि 60% B आहे, तर वॉल्यूम अनुसार, वस्तूची घनता किती असेल?",
+          "choices": [
+            "2.60 ग्रॅम/मिली",
+            "2.50 ग्रॅम/मिली",
+            "2.40 ग्रॅम/मिली",
+            "1.50 ग्रॅम/मिली"
+          ],
+          "solution": "सही उत्तर 2.60 ग्रॅम/मिली आहे कारण वस्तूची घनता मिश्रणाच्या घनतेसारखी असावी. मिश्रणाची घनता गणना केली जाते (0.4 × 2.0 ग्रॅम/मिली) + (0.6 × 3.0 ग्रॅम/मिली) = 0.8 + 1.8 = 2.60 ग्रॅम/मिली. इतर उत्तरे चुकीची आहेत कारण ते या गणनेशी मेळ बसत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student assumes the density is the average of the two densities without considering the volume percentages.",
+        "Confuses volume percentages with mass percentages, assuming the density is a simple weighted average of the volumes instead of considering mass.",
+        "Uses only one component's density"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The object's density must equal the mixture's density, which is calculated correctly as 2.60 g/mL using the volume percentages. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.2 How do we express concentration?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.3 Solubility of substances"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.2 Solutions",
+            "5.2.3 Solubility of substances"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc105.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Exploring Mixtures and their Separation",
+            "5.3 Methods of Separation of Homogeneous Mixtures",
+            "5.3.1 Crystallization"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:26:07.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

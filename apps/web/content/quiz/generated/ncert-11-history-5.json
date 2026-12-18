@@ -829,6 +829,522 @@
       "generatedAt": "2026-10-21T05:40:42.155Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What was the main reason Copernicus was hesitant to publish his manuscript?",
+      "choices": [
+        "He was not a scientist",
+        "He feared the reaction of traditionalist clergymen",
+        "He did not believe in the heliocentric theory",
+        "He wanted to keep it a secret"
+      ],
+      "answerIndex": 1,
+      "solution": "The main reason Copernicus was hesitant to publish his manuscript was his fear of the reaction from traditionalist clergymen, as his heliocentric theory challenged established beliefs. The other options are incorrect because there is no evidence he was not a scientist, he did believe in the heliocentric theory, and there is no indication he wanted to keep it a secret.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कॉपरनिकस ने अपने पाठ के प्रकाशन में क्यों असहजता महसूस की?",
+          "choices": [
+            "वह एक वैज्ञानिक नहीं था",
+            "उसे पारंपरिक धार्मिक वर्ग के प्रतिक्रिया का डर था",
+            "उसे हेलियोसेंट्रिक सिद्धांत में विश्वास नहीं था",
+            "वह इसे रहस्य में रखना चाहता था"
+          ],
+          "solution": "कॉपरनिकस ने अपने पाठ के प्रकाशन में असहजता महसूस की क्योंकि उसे पारंपरिक धार्मिक वर्ग की प्रतिक्रिया का डर था, क्योंकि उसका हेलियोसेंट्रिक सिद्धांत स्थापित विश्वासों के विरुद्ध था। अन्य विकल्प गलत हैं क्योंकि कोई साक्ष्य नहीं है कि वह एक वैज्ञानिक नहीं था, वह हेलियोसेंट्रिक सिद्धांत में विश्वास करता था और कोई संकेत नहीं है कि वह इसे रहस्य में रखना चाहता था।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कॉपर्निकसने त्याचा हस्तलिखित पुस्तक प्रकाशित करण्यास का टाळले?",
+          "choices": [
+            "तो वैज्ञानिक नव्हता",
+            "त्याला पारंपरिक धार्मिक वर्गाच्या प्रतिक्रियेचा भय होता",
+            "त्याला अभिकेंद्रीय सिद्धांतावर विश्वास नव्हता",
+            "तो ते रहस्यात ठेवायचा होता"
+          ],
+          "solution": "कॉपर्निकसने त्याचा हस्तलिखित पुस्तक प्रकाशित करण्यास टाळले कारण त्याला पारंपरिक धार्मिक वर्गाच्या प्रतिक्रियेचा भय होता, कारण त्याचा अभिकेंद्रीय सिद्धांत स्थापित विश्वासांचे आव्हान करत होता. इतर विकल्प अयोग्य आहेत कारण त्याला वैज्ञानिक नसल्याचे कोणतेही पुरावे नाहीत, त्याला अभिकेंद्रीय सिद्धांतावर विश्वास होता आणि त्याने ते रहस्यात ठेवायचे असल्याचे कोणतेही सूचना नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands Copernicus's motivation",
+        null,
+        "Incorrectly assumes he did not believe in his theory",
+        "Overstates his desire for secrecy"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as Copernicus was indeed hesitant to publish due to fear of backlash from traditionalist clergymen. The other options are incorrect and represent common misconceptions about his motivations.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 15,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "The Copernican Revolution"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 16,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Reading the Universe"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 17,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Was there a European ‘Renaissance’ in the Fourteenth Century?"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 18,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:37:20.858Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which subject was popular in European universities due to the need for lawyers and notaries?",
+      "choices": [
+        "History",
+        "Medicine",
+        "Law",
+        "Theology"
+      ],
+      "answerIndex": 2,
+      "solution": "Law was a popular subject in European universities because it provided the necessary skills for writing and interpreting legal documents, which were essential for commerce and governance. History, Medicine, and Theology were not primarily driven by the need for lawyers and notaries. The demand for legal expertise made Law the most relevant and widely studied subject.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यूरोपीय विश्वविद्यालयों में कानूनी वकीलों और नोटरी की आवश्यकता के कारण कौन-सा विषय लोकप्रिय रहा?",
+          "choices": [
+            "इतिहास",
+            "चिकित्सा",
+            "कानून",
+            "धर्मशास्त्र"
+          ],
+          "solution": "कानून यूरोपीय विश्वविद्यालयों में लोकप्रिय रहा क्योंकि यह व्यापार और शासन के लिए कानूनी दस्तावेजों के लेखन और व्याख्या के आवश्यक कौशल प्रदान करता था। इतिहास, चिकित्सा और धर्मशास्त्र कानूनी वकीलों और नोटरी की आवश्यकता के कारण नहीं अपनाए गए। कानूनी विशेषज्ञता की मांग ने कानून को सबसे उपयुक्त और व्यापक अध्ययन किया गया विषय बना दिया।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "युरोपियन विद्यापीठांमध्ये कायदा आणि नोटरींच्या आवश्यकतेमुळे कोणता विषय लोकप्रिय होता?",
+          "choices": [
+            "इतिहास",
+            "उपचार",
+            "कायदा",
+            "दर्शनशास्त्र"
+          ],
+          "solution": "कायदा युरोपियन विद्यापीठांमध्ये लोकप्रिय होता कारण तो व्यापार आणि शासनासाठी आवश्यक असलेल्या कायदेशीर दस्तऐवजांचे लेखन आणि अर्थ घेण्याच्या कौशल्यांना प्रदान करतो. इतिहास, उपचार आणि दर्शनशास्त्र लोकप्रिय विषय बनले नाहीत कारण त्यांच्यामागे कायदेशीर विशेषज्ञांची आवश्यकता नव्हती. कायदेशीर विशेषज्ञांची मागणी कायदा विषयाला सर्वात जास्त अनुरूप आणि अभ्यासलेल्या विषयाची बनवले.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for academic subjects.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses history with the study of the past",
+        "mentions medicine as a subject but not as the reason for popularity",
+        null,
+        "theology was not the main reason for the popularity of the subject"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies Law as the subject popular due to the need for lawyers and notaries, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Universities and Humanism"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Universities and Humanism"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "The Humanist View of History"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:37:20.858Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What did the Protestant Reformation primarily challenge in the Catholic Church?",
+      "choices": [
+        "The use of Latin in religious texts",
+        "The practice of selling indulgences",
+        "The role of the Bible in religious practice",
+        "The practice of fasting"
+      ],
+      "answerIndex": 1,
+      "solution": "The Protestant Reformation primarily challenged the practice of selling indulgences, which were believed to reduce punishment for sins. This practice was widely criticized for being corrupt and exploiting people's fear of punishment. The other options, while related to religious practices, were not the central issue that sparked the Reformation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रोटेस्टेंट अप्रसादन ने मुख्य रूप से कैथोलिक चर्च में क्या चुनौती दी?",
+          "choices": [
+            "धार्मिक पाठों में लैटिन के उपयोग",
+            "माफी बेचने के अभ्यास",
+            "बाइबल की धार्मिक प्रथा में भूमिका",
+            "उपवास के अभ्यास"
+          ],
+          "solution": "प्रोटेस्टेंट अप्रसादन ने मुख्य रूप से माफी बेचने के अभ्यास की चुनौती दी, जिन्हें गुनाहों के दंड को कम करने के लिए माना जाता था। इस अभ्यास को भ्रष्ट और लोगों के दंड के डर के शोषण के रूप में व्यापक रूप से आलोचित किया गया। अन्य विकल्प, जबकि धार्मिक प्रथाओं से संबंधित हैं, अप्रसादन के उद्दीपन के केंद्रीय मुद्दे नहीं थे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The key answer remains in the same position, and the distractors are still incorrect. Technical terms like 'indulgences' are translated appropriately as 'माफी' (forgiveness) rather than transliterated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रोटेस्टंट रिफॉर्मेशनने कॅथलिक चर्चमध्ये मुख्यतः काय आव्हान दिले?",
+          "choices": [
+            "धार्मिक ग्रंथांमध्ये लॅटिनचा वापर",
+            "इंडल्जेन्सेस विकण्याची प्रथा",
+            "बाइबलचा धार्मिक अभ्यासामध्ये भूमिका",
+            "तारूण्याची प्रथा"
+          ],
+          "solution": "प्रोटेस्टंट रिफॉर्मेशनने मुख्यतः इंडल्जेन्सेस विकण्याची प्रथा आव्हान दिली, जी गुन्ह्यांच्या शिक्षेच्या कमी करण्याची विश्वास आहे. ही प्रथा अन्यायकर आणि लोकांच्या शिक्षेच्या भीतीचा फायदा घेणारी मानली जात होती. इतर विकल्प, जे धार्मिक प्रथांशी संबंधित आहेत, त्यांनी रिफॉर्मेशनला उद्दीपन दिले नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the issue of Latin with the main challenge of indulgences",
+        null,
+        "belief that the Reformation opposed the Bible rather than supporting it",
+        "Confuses the role of the Pope with the main issue"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the Protestant Reformation primarily challenged the sale of indulgences. The other options represent common misconceptions about the Reformation.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Debates within Christianity"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 13,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Debates within Christianity"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 14,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Debates within Christianity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:37:20.858Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a university in Europe during the 14th century wanted to introduce humanist subjects, which of the following would it most likely focus on?",
+      "choices": [
+        "The study of law and theology",
+        "The study of ancient Greek and Roman texts",
+        "The study of modern scientific theories",
+        "The study of religious scriptures"
+      ],
+      "answerIndex": 1,
+      "solution": "Humanism in the 14th century emphasized the revival of classical learning, particularly the works of ancient Greek and Roman authors, which focused on subjects like grammar, rhetoric, and philosophy. The study of law and theology, modern scientific theories, and religious scriptures do not reflect the core principles of humanist education, which prioritized secular and classical knowledge over religious or scientific inquiry.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "14वीं शताब्दी में यूरोप में एक विश्वविद्यालय मानववादी विषयों को पेश करना चाहता है, तो निम्नलिखित में से कौन सा इसके लिए सबसे अधिक संभावित ध्यान केंद्रित करेगा?",
+          "choices": [
+            "कानून और थियोलॉजी के अध्ययन",
+            "प्राचीन ग्रीक और रोमन पाठ्यक्रम के अध्ययन",
+            "आधुनिक वैज्ञानिक सिद्धांतों के अध्ययन",
+            "धार्मिक पाठ्यक्रम के अध्ययन"
+          ],
+          "solution": "14वीं शताब्दी में मानववाद ने प्राचीन ग्रीक और रोमन लेखकों के कार्यों के पुनर्जीवन पर जोर दिया, जो व्याकरण, रिटॉरिक और दर्शन जैसे विषयों पर केंद्रित रहे। कानून और थियोलॉजी, आधुनिक वैज्ञानिक सिद्धांत और धार्मिक पाठ्यक्रम के अध्ययन मानववादी शिक्षा के मूल सिद्धांतों का प्रतिनिधित्व नहीं करते, जो धार्मिक या वैज्ञानिक अन्वेषण के बजाय धार्मिक और पारंपरिक ज्ञान के पक्ष में है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, maintains the correct answer position, keeps the distractors incorrect, and uses appropriate Hindi academic terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "14 व्या शतकात युरोपमधील विद्यापीठाने मानवतावादी विषय प्रस्थापित करायचे असतील तर खालीलपैकी कोणते त्यांना सर्वात जास्त लक्ष केंद्रित करावे लागेल?",
+          "choices": [
+            "कायदा आणि धर्मशास्त्राचा अभ्यास",
+            "प्राचीन ग्रीक आणि रोमन पाठ्यपुस्तकांचा अभ्यास",
+            "आधुनिक वैज्ञानिक सिद्धांतांचा अभ्यास",
+            "धार्मिक ग्रंथांचा अभ्यास"
+          ],
+          "solution": "14 व्या शतकात मानवतावादाचा जोरदार उदय झाला, ज्याने प्राचीन ग्रीक आणि रोमन लेखकांच्या कृतींचा पुनरुज्जीवन केला, जे विषयांवर केंद्रित होते जसे की व्याकरण, वादविवाद आणि दर्शन. कायदा आणि धर्मशास्त्र, आधुनिक वैज्ञानिक सिद्धांत आणि धार्मिक ग्रंथांचा अभ्यास हे मानवतावादी शिक्षणाच्या मुख्य तत्वांचे प्रतिनिधित्व करत नाहीत, जे धार्मिक किंवा वैज्ञानिक अन्वेषणाऐवजी अधिक वैश्विक आणि प्राचीन ज्ञानावर जोर देते.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for historical and educational concepts. The correct answer remains option (1), and the distractors are still incorrect in the Marathi version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on the traditional subjects still dominant in universities",
+        null,
+        "Believing humanism began with the Scientific Revolution rather than the Renaissance",
+        "Confuses humanism with religious study"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about the Renaissance and humanism.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Universities and Humanism"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Universities and Humanism"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "The Humanist View of History"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:37:20.858Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following statements best explains why the humanist culture of Italy spread more rapidly across the Alps from the end of the fifteenth century?",
+      "choices": [
+        "Because of the discovery of new artistic techniques",
+        "Because of the revival of Roman architecture",
+        "Because of the spread of printed books",
+        "Because of the influence of Mongol rulers"
+      ],
+      "answerIndex": 2,
+      "solution": "The spread of printed books allowed humanist ideas to be shared more quickly and widely across regions, which facilitated their rapid dissemination. Other factors, like artistic techniques or Roman architecture, were not as directly linked to the speed of cultural spread. The influence of Mongol rulers and the revival of Roman architecture were not primary causes for the spread of humanist culture in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन इटली के मानवतावादी संस्कृति के 15 वीं शताब्दी के अंत से आल्प्स के पार अधिक तेजी से फैलने के लिए सबसे अच्छा स्पष्टीकरण देता है?",
+          "choices": [
+            "नए कलात्मक तकनीकों की खोज के कारण",
+            "रोमन वास्तुकला के पुनर्जीवन के कारण",
+            "मुद्रित पुस्तकों के फैलाव के कारण",
+            "मंगोल शासकों के प्रभाव के कारण"
+          ],
+          "solution": "मुद्रित पुस्तकों के फैलाव ने मानवतावादी विचारों को क्षेत्रों के बीच अधिक तेजी से और व्यापक रूप से साझा करने की अनुमति दी, जिससे उनका तेजी से प्रसार हुआ। अन्य कारक, जैसे कलात्मक तकनीक या रोमन वास्तुकला, सांस्कृतिक फैलाव की गति के साथ इतना सीधा संबंध नहीं रखते थे। मंगोल शासकों के प्रभाव और रोमन वास्तुकला के पुनर्जीवन इस संदर्भ में मानवतावादी संस्कृति के फैलाव के प्रमुख कारण नहीं थे।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with standard educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान इटलीमधील मानवतावादी संस्कृतीच्या १५ व्या शतकाच्या अखेरपासून आल्प्सच्या दक्षिणेकडे वेगाने पसरण्याच्या विषयी सर्वात चांगल्या प्रकारे स्पष्टीकरण देतो?",
+          "choices": [
+            "नवीन कलात्मक तंत्रामुळे",
+            "रोमन वास्तुकला च्या पुनरुज्जीवनामुळे",
+            "मुद्रित पुस्तकांच्या पसरल्यामुळे",
+            "मंगोल राजांच्या प्रभावामुळे"
+          ],
+          "solution": "मुद्रित पुस्तकांच्या पसरल्यामुळे मानवतावादी विचार वेगाने आणि व्यापकपणे क्षेत्रांमध्ये सामायिक करता येऊ शकले, ज्यामुळे त्यांचा वेगाने पसरण्यास मदत झाली. कलात्मक तंत्रांच्या वा रोमन वास्तुकलेच्या पुनरुज्जीवनाच्या अन्य कारणांचा संस्कृतीच्या पसरण्याशी सीधा संबंध नव्हता. मंगोल राजांच्या प्रभावाच्या वा रोमन वास्तुकलेच्या पुनरुज्जीवनाचा ह्या संदर्भात मानवतावादी संस्कृतीच्या पसरण्यासाठी प्राथमिक कारण नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on artistic techniques instead of the main reason",
+        "Mistakes architectural revival as the key factor",
+        null,
+        "Confuses the role of Mongol rulers with the role of printed books"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the spread of printed books was a key factor in the rapid dissemination of humanist ideas. The other options, while possibly related, are not identified as the primary reason in the passage.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Artists and Realism"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "Artists and Realism"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs105.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Changing Cultural Traditions",
+            "THEME",
+            "The First Printed Books"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:37:20.858Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

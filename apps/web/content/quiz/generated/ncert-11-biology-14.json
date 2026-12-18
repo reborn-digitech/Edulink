@@ -1259,6 +1259,781 @@
       "generatedAt": "2026-10-28T15:31:06.606Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which gas is transported mainly as oxyhaemoglobin?",
+      "choices": [
+        "Carbon dioxide",
+        "Nitrogen",
+        "Oxygen",
+        "Hydrogen"
+      ],
+      "answerIndex": 2,
+      "solution": "Oxygen is transported mainly as oxyhaemoglobin in the blood. This is because haemoglobin has a high affinity for oxygen, allowing it to bind and carry oxygen efficiently. Carbon dioxide is transported mainly as bicarbonate, not as oxyhaemoglobin. Nitrogen and hydrogen are not transported in this manner.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी गैस ओक्सीहीमोग्लोबिन के रूप में मुख्य रूप से परिवहन की जाती है?",
+          "choices": [
+            "कार्बन डाइऑक्साइड",
+            "नाइट्रोजन",
+            "ऑक्सीजन",
+            "हाइड्रोजन"
+          ],
+          "solution": "रक्त में ऑक्सीजन का मुख्य रूप से ओक्सीहीमोग्लोबिन के रूप में परिवहन होता है। इसका कारण हीमोग्लोबिन की ऑक्सीजन के प्रति उच्च आसक्ति है, जिसके कारण यह ऑक्सीजन को बांधकर और इसके परिवहन की दक्षता से ले जाने में सक्षम है। कार्बन डाइऑक्साइड का मुख्य रूप से बाइकार्बोनेट के रूप में परिवहन होता है, ओक्सीहीमोग्लोबिन के रूप में नहीं। नाइट्रोजन और हाइड्रोजन इस प्रकार से परिवहन नहीं की जाती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are correctly used in Hindi, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ऑक्सीहिमोग्लोबिन म्हणून मुख्यतः कोणता वायू परिवहन केला जातो?",
+          "choices": [
+            "कार्बन डायऑक्साइड",
+            "नाइट्रोजन",
+            "ऑक्सीजन",
+            "हायड्रोजन"
+          ],
+          "solution": "रक्तात ऑक्सीजन मुख्यतः ऑक्सीहिमोग्लोबिन म्हणून परिवहन केला जातो. हिमोग्लोबिनला ऑक्सीजनशी उच्च अफिनिटी असते, ज्यामुळे ते ऑक्सीजनसह बांधून त्याचे वाहन करण्यास शक्तिशाली असते. कार्बन डायऑक्साइड मुख्यतः बाइकार्बोनेट म्हणून परिवहन केला जातो, ऑक्सीहिमोग्लोबिन म्हणून नाही. नाइट्रोजन आणि हायड्रोजन यांचे या प्रकारे परिवहन होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses oxygen with carbon dioxide",
+        "Misunderstands the role of haemoglobin",
+        null,
+        "Confuses the gas transported as oxyhaemoglobin with another gas in the blood"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. Oxygen is indeed transported mainly as oxyhaemoglobin, and the explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:18:01.643Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a gas exchange site in the human body?",
+      "choices": [
+        "The trachea",
+        "The bronchi",
+        "The alveoli",
+        "The larynx"
+      ],
+      "answerIndex": 2,
+      "solution": "The alveoli are tiny air sacs surrounded by capillaries, allowing oxygen to enter the bloodstream and carbon dioxide to exit. The trachea, bronchi, and larynx are part of the airway that transport air but do not facilitate gas exchange. Gas exchange requires a large surface area and thin walls, which the alveoli provide.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मानव शरीर में गैस विनिमय के स्थान का उदाहरण निम्नलिखित में से कौन-सा है?",
+          "choices": [
+            "ट्रैकिया",
+            "ब्रॉन्की",
+            "एल्विओली",
+            "लारिक्स"
+          ],
+          "solution": "एल्विओली छोटे हवा के थैले होते हैं जो रक्त के छोटे रोधों से घिरे होते हैं, जिससे ऑक्सीजन रक्त में प्रवेश करता है और कार्बन डाइऑक्साइड बाहर निकलता है। ट्रैकिया, ब्रॉन्की और लारिक्स हवा के परिवहन के हिस्से हैं लेकिन गैस विनिमय को सुविधा नहीं देते। गैस विनिमय के लिए बड़ा सतह क्षेत्र और पतली दीवारें आवश्यक होती हैं, जो एल्विओली प्रदान करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and correct answer position. All distractors remain incorrect, and the solution aligns with the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानव शरीरातील वायु विनिमय स्थळाचे उदाहरण खालीलपैकी कोणते आहे?",
+          "choices": [
+            "ट्रॅकिया",
+            "ब्रॉन्की",
+            "एल्विओली",
+            "लारिनक्स"
+          ],
+          "solution": "एल्विओली ही रक्तवाहिन्यांनी वेढलेल्या छोट्या हवा खोकल्या असतात, ज्यामुळे ऑक्सीजन रक्तात प्रवेश करतो आणि कार्बन डायऑक्साइड बाहेर पडतो. ट्रॅकिया, ब्रॉन्की आणि लारिनक्स हवामार्गाच्या भाग असतात जे हवा वाहून नेतात परंतु वायू विनिमय करत नाहीत. वायू विनिमयासाठी मोठा पृष्ठभाग आणि पातळ भिंती आवश्यक असतात, जे एल्विओली देतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The correct answer (3) is in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the conducting part with the exchange part",
+        "Confuses the conducting part with the exchange part",
+        null,
+        "Incorrectly identifies the function of the larynx"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the alveoli as the site of gas exchange, and the reasons for the incorrect options align with common misconceptions about the respiratory system.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:18:01.643Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the primary method of oxygen transport in the blood?",
+      "choices": [
+        "Dissolved in plasma",
+        "Bound to haemoglobin",
+        "Transported as bicarbonate",
+        "Carried by white blood cells"
+      ],
+      "answerIndex": 1,
+      "solution": "Oxygen is primarily transported in the blood by binding to haemoglobin, which allows for efficient delivery to tissues. Dissolved oxygen in plasma is minimal and not the main method. Bicarbonate is involved in carbon dioxide transport, not oxygen. White blood cells do not play a role in oxygen transport.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी ऑक्सीजन परिवहन की प्राथमिक विधि है?",
+          "choices": [
+            "प्लाज्मा में घुलित",
+            "हीमोग्लोबिन से बंधा",
+            "बाइकार्बोनेट के रूप में परिवहन किया जाता है",
+            "श्वेत रक्त कोशिकाओं द्वारा ले जाया जाता है"
+          ],
+          "solution": "रक्त में ऑक्सीजन के परिवहन की प्राथमिक विधि हीमोग्लोबिन से बंधकर होती है, जो ऊतकों तक दक्षतापूर्वक पहुंच की अनुमति देता है। प्लाज्मा में घुलित ऑक्सीजन न्यून होता है और मुख्य विधि नहीं है। बाइकार्बोनेट कार्बन डाइऑक्साइड के परिवहन में शामिल होता है, ऑक्सीजन के नहीं। श्वेत रक्त कोशिकाएं ऑक्सीजन परिवहन में कोई भूमिका नहीं निभातीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी रक्तात ऑक्सीजनच्या वाहतुकीची प्राथमिक पद्धत कोणती आहे?",
+          "choices": [
+            "प्लाज्मामध्ये विरल रूपात",
+            "हिमोग्लोबिनशी बांधलेले",
+            "बाइकार्बोनेटच्या रूपात वाहून नेले जाते",
+            "श्वेत रक्ताणू द्वारे वाहून नेले जाते"
+          ],
+          "solution": "ऑक्सीजन रक्तात हिमोग्लोबिनशी बांधून वाहून नेली जाते, जे ऊतींमध्ये द्रुत वितरणासाठी अनुकूल आहे. प्लाज्मामध्ये विरल ऑक्सीजन अत्यल्प असते आणि मुख्य पद्धत नाही. बाइकार्बोनेट कार्बन डायऑक्साइडच्या वाहतुकीशी संलग्न असते, ऑक्सीजनशी नाही. श्वेत रक्ताणू ऑक्सीजनच्या वाहतुकीत कोणतीही भूमिका बजावत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the dissolved form of oxygen with the main transport method",
+        null,
+        "Mistakes bicarbonate as the main transport mechanism",
+        "Does not understand the role of blood cells in oxygen transport"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Bound to haemoglobin), which is the primary method of oxygen transport in the blood. The author's solution and reasoning are accurate and align with biological facts.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:18:01.643Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a person's intra-pulmonary pressure becomes higher than the atmospheric pressure, what will happen?",
+      "choices": [
+        "Air will be forced into the lungs",
+        "Air will be expelled from the lungs",
+        "The diaphragm will contract",
+        "The ribs will lift up"
+      ],
+      "answerIndex": 1,
+      "solution": "When the intra-pulmonary pressure exceeds atmospheric pressure, air is forced out of the lungs because pressure differences drive air movement. This occurs during expiration, not inspiration. The other options describe events that happen when pressure is lower, allowing air to enter the lungs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति के फेफड़ों के भीतर का दबाव वातावरणीय दबाव से अधिक हो जाता है, तो क्या होगा?",
+          "choices": [
+            "हवा फेफड़ों में भर जाएगी",
+            "हवा फेफड़ों से बाहर निकल जाएगी",
+            "डायफ्राम संकुचित हो जाएगा",
+            "कंकाल ऊपर उठ जाएगा"
+          ],
+          "solution": "जब फेफड़ों के भीतर का दबाव वातावरणीय दबाव से अधिक हो जाता है, तो हवा फेफड़ों से बाहर निकल जाती है क्योंकि दबाव अंतर हवा के गति को नियंत्रित करता है। यह श्वास छोड़ने के दौरान होता है, न कि श्वास लेने के दौरान। अन्य विकल्प ऐसी घटनाओं का वर्णन करते हैं जो दबाव कम होने पर होती हैं, जिससे हवा फेफड़ों में प्रवेश करती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi medical terminology, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीच्या अंतःपुरीय दाब वातावरणाच्या दाबापेक्षा जास्त असेल, तर काय होईल?",
+          "choices": [
+            "वायू फुफ्फुसांमध्ये प्रवेश करेल",
+            "वायू फुफ्फुसांमधून बाहेर पडेल",
+            "डायफ्राम संकुचित होईल",
+            "कंबरेची खांबे वर उठतील"
+          ],
+          "solution": "जेव्हा अंतःपुरीय दाब वातावरणाच्या दाबापेक्षा जास्त असतो तेव्हा वायू फुफ्फुसांमधून बाहेर पडतो कारण दाबातील फरक वायूच्या गतीला चालना देतो. हे श्वास बाहेर काढण्याच्या काळात होते, नाहीतर श्वास घेण्याच्या काळात. इतर विकल्प अशा वेळी घडतात जेव्हा दाब कमी असतो आणि वायू फुफ्फुसांमध्ये प्रवेश करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the condition for inspiration with that for expiration",
+        null,
+        "Incorrectly identifies the cause of air expulsion",
+        "Misunderstands the role of the diaphragm in expiration"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. When intra-pulmonary pressure exceeds atmospheric pressure, air is expelled from the lungs, which is the mechanism of expiration. The other options describe processes associated with inspiration, not expiration.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:18:01.643Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a person's alveoli are damaged, which of the following is most likely to occur?",
+      "choices": [
+        "Increased ability to absorb oxygen",
+        "Decreased ability to absorb oxygen",
+        "Increased production of carbon dioxide",
+        "Decreased production of carbon dioxide"
+      ],
+      "answerIndex": 1,
+      "solution": "The alveoli are the sites where oxygen diffuses into the blood and carbon dioxide diffuses out. If the alveoli are damaged, the exchange of gases is impaired, leading to decreased oxygen absorption. The other options do not logically follow from alveolar damage.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति के एल्विओली क्षतिग्रस्त हो जाते हैं, तो निम्नलिखित में से कौन-सा सबसे अधिक संभावित घटित हो सकता है?",
+          "choices": [
+            "ऑक्सीजन के अवशोषण में वृद्धि",
+            "ऑक्सीजन के अवशोषण में कमी",
+            "कार्बन डाइऑक्साइड के उत्पादन में वृद्धि",
+            "कार्बन डाइऑक्साइड के उत्पादन में कमी"
+          ],
+          "solution": "एल्विओली वे स्थान हैं जहां ऑक्सीजन रक्त में विसरित होती है और कार्बन डाइऑक्साइड बाहर निकलती है। यदि एल्विओली क्षतिग्रस्त हो जाते हैं, तो गैसों के आदान-प्रदान में बाधा आ जाती है, जिसके कारण ऑक्सीजन के अवशोषण में कमी आ जाती है। अन्य विकल्प एल्विओलर क्षति से तार्किक रूप से निकलते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीच्या वातकोशांचे नुकसान झाले असेल, तर खालीलपैकी कोणते जास्त शक्य आहे?",
+          "choices": [
+            "ऑक्सीजन शोषून घेण्याची क्षमता वाढली",
+            "ऑक्सीजन शोषून घेण्याची क्षमता कमी झाली",
+            "कार्बन डायऑक्साइडचे उत्पादन वाढले",
+            "कार्बन डायऑक्साइडचे उत्पादन कमी झाले"
+          ],
+          "solution": "वातकोश हे ते स्थान आहेत जेथे ऑक्सीजन रक्तात विसर्जित होतो आणि कार्बन डायऑक्साइड बाहेर विसर्जित होतो. जर वातकोश नुकसानग्रस्त असतील तर वायूंचा विनिमय अडथळा येतो, जे ऑक्सीजन शोषून घेण्याची क्षमता कमी करते. इतर विकल्प वातकोशाच्या नुकसानामुळे तार्किक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakes damage as a factor that improves gas exchange",
+        null,
+        "Confuses oxygen absorption with carbon dioxide production",
+        "Does not understand the role of alveoli in gas exchange"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that damaged alveoli impair gas exchange, leading to decreased oxygen absorption. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:18:01.643Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In the case of a person with emphysema, which of the following is the most likely reason for difficulty in breathing?",
+      "choices": [
+        "Increased surface area of alveoli leading to more oxygen absorption",
+        "Decreased surface area of alveoli leading to less oxygen absorption",
+        "Increased thickness of the diffusion membrane",
+        "Decreased solubility of oxygen in blood"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is decreased surface area of alveoli leading to less oxygen absorption. In emphysema, the destruction of alveolar walls reduces the total surface area available for gas exchange, making it harder for oxygen to enter the bloodstream. The other options are incorrect because emphysema does not increase surface area, thicken the diffusion membrane, or alter the solubility of oxygen in blood.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एम्फिजेमा वाले व्यक्ति के मामले में, सांस लेने में कठिनाई के लिए निम्नलिखित में से कौन-सा सबसे संभावित कारण है?",
+          "choices": [
+            "एल्वियोली के सतह क्षेत्र में वृद्धि जिसके कारण अधिक ऑक्सीजन अवशोषित होती है",
+            "एल्वियोली के सतह क्षेत्र में कमी जिसके कारण कम ऑक्सीजन अवशोषित होती है",
+            "विसरण झिल्ली की मोटाई में वृद्धि",
+            "रक्त में ऑक्सीजन की विलेयता में कमी"
+          ],
+          "solution": "सही उत्तर एल्वियोली के सतह क्षेत्र में कमी जिसके कारण कम ऑक्सीजन अवशोषित होती है। एम्फिजेमा में एल्वियोली की दीवारों के नष्ट हो जाने से गैस विनिमय के लिए उपलब्ध कुल सतह क्षेत्र कम हो जाता है, जिसके कारण ऑक्सीजन रक्त में प्रवेश करना कठिन हो जाता है। अन्य विकल्प गलत हैं क्योंकि एम्फिजेमा सतह क्षेत्र में वृद्धि नहीं करता, विसरण झिल्ली की मोटाई नहीं बढ़ाता और रक्त में ऑक्सीजन की विलेयता को नहीं बदलता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate medical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एम्फिसेमा असलेल्या व्यक्तीच्या बाबतीत, श्वास घेण्यात येणाऱ्या कठीणतेचे सर्वात शक्य कारण खालीलपैकी काय आहे?",
+          "choices": [
+            "अल्व्होलाच्या पृष्ठभागाची वाढ झाल्यामुळे अधिक ऑक्सीजन अवशोषित होते",
+            "अल्व्होलाच्या पृष्ठभागाची कमी झाल्यामुळे ऑक्सीजन अवशोषित होत नाही",
+            "विसर्जन झिल्लीची जास्त जाडी",
+            "रक्तात ऑक्सीजनची द्राव्यता कमी झाली आहे"
+          ],
+          "solution": "सही उत्तर अल्व्होलाच्या पृष्ठभागाची कमी झाल्यामुळे ऑक्सीजन अवशोषित होत नाही आहे. एम्फिसेमामध्ये अल्व्होलाच्या भिंतींचा नाश होतो, ज्यामुळे गॅस विनिमयासाठी उपलब्ध पृष्ठभाग कमी होतो, ज्यामुळे ऑक्सीजन रक्तात प्रवेश करणे कठीण होते. इतर विकल्प चुकीचे आहेत कारण एम्फिसेमामध्ये पृष्ठभाग वाढत नाही, विसर्जन झिल्ली जास्त जाड होत नाही किंवा रक्तात ऑक्सीजनची द्राव्यता बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes that damage to alveoli increases the surface area, which is the opposite of what happens in emphysema.",
+        null,
+        "Confuses the effect of emphysema on the diffusion membrane, thinking it becomes thicker rather than losing surface area.",
+        "Misunderstands the role of solubility in breathing difficulties, not realizing that emphysema primarily affects surface area, not oxygen solubility."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as emphysema causes destruction of alveolar walls, reducing surface area and impairing gas exchange. The author's reasoning is sound and aligns with the biological understanding of the condition.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:18:01.643Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person's residual volume is increased, what effect will it have on their vital capacity?",
+      "choices": [
+        "It will increase",
+        "It will decrease",
+        "It will remain the same",
+        "It will fluctuate unpredictably"
+      ],
+      "answerIndex": 1,
+      "solution": "Vital capacity is the maximum amount of air that can be exhaled after a deep inhalation, and it is determined by the expiratory reserve volume, tidal volume, and inspiratory reserve volume. Residual volume, which is the air that remains in the lungs after maximal exhalation, is not included in the calculation of vital capacity. Therefore, an increase in residual volume does not affect vital capacity. The other options incorrectly suggest a relationship that does not exist based on the physiological definition of vital capacity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति का अवशिष्ट आयतन बढ़ जाता है, तो इसका उसकी जीवनकालीन क्षमता पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "इसके मान में वृद्धि होगी",
+            "इसके मान में कमी होगी",
+            "इसका मान एक समान रहेगा",
+            "इसका मान अनिश्चित रूप से उतार-चढ़ाव करेगा"
+          ],
+          "solution": "जीवनकालीन क्षमता एक गहरी सांस लेने के बाद निकाले जा सकने वाले अधिकतम हवा की मात्रा होती है और इसकी गणना निःश्वसन आयतन, टाइडल आयतन और श्वासोच्छ्वास आयतन द्वारा की जाती है। अवशिष्ट आयतन, जो अधिकतम निःश्वसन के बाद फेफड़ों में बचे हुए हवा की मात्रा होती है, जीवनकालीन क्षमता की गणना में शामिल नहीं होती है। इसलिए, अवशिष्ट आयतन में वृद्धि जीवनकालीन क्षमता के मान पर प्रभाव नहीं डालती है। अन्य विकल्प जीवनकालीन क्षमता के शारीरिक परिभाषा के आधार पर असत्य संबंध के बारे में गलत रूप से सुझाव देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate medical terminology used in a Hindi context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीचा अवशिष्ट आयुध वाढला, तर त्याच्या जीवनक्षमतेवर काय परिणाम होईल?",
+          "choices": [
+            "ते वाढेल",
+            "ते कमी होईल",
+            "ते एकसारखे राहील",
+            "ते अपेक्षित नकारात्मक रूपात दोलन करेल"
+          ],
+          "solution": "जीवनक्षमता ही गहिरा श्वास घेतल्यानंतर बाहेर काढल्या जाऊ शकणारा वायुचा अधिकतम प्रमाण आहे आणि ती निःश्वास अवशिष्ट आयुध, श्वास आयुध आणि श्वास घेण्याचे अवशिष्ट आयुध यांवर अवलंबून असते. अवशिष्ट आयुध हे गरजेनुसार श्वास बाहेर काढल्यानंतर फुफ्फुसात राहणारा वायू आहे आणि जीवनक्षमतेच्या गणनेमध्ये त्याचा समावेश नसतो. त्यामुळे अवशिष्ट आयुधात वाढ होणे जीवनक्षमतेवर परिणाम करत नाही. इतर विकल्प जीवनक्षमतेच्या शारीरशास्त्रीय व्याख्येवर आधारित असलेल्या अस्तित्वाशी असलेल्या संबंधाचा चुकीचा अंदाज दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation accurately preserves the scientific terminology and meaning of the original question. The structure and logic of the solution are maintained, and the correct answer remains option (1).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the components of vital capacity",
+        null,
+        "Misunderstands the definition of residual volume",
+        "Incorrectly assumes a direct relationship between the two volumes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that residual volume is not part of the vital capacity calculation, and thus an increase in residual volume does not affect vital capacity. The reasoning aligns with standard physiology.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:18:01.643Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person has a condition that reduces the concentration of carbonic anhydrase in their blood, which of the following will most likely occur?",
+      "choices": [
+        "Increased formation of bicarbonate ions in blood",
+        "Decreased formation of bicarbonate ions in blood",
+        "Increased release of oxygen from haemoglobin",
+        "Decreased release of oxygen from haemoglobin"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is decreased formation of bicarbonate ions in blood. Carbonic anhydrase catalyzes the reaction between carbon dioxide and water to form bicarbonate ions, so a reduction in this enzyme would slow that process. The other options are incorrect because increased bicarbonate formation would require more enzyme activity, and oxygen release from hemoglobin is influenced by factors like pH and carbon dioxide levels, not directly by carbonic anhydrase concentration.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति में कार्बोनिक एनहाइड्रेज एंजाइम के सांस्कृतिक सांद्रता को कम करने वाली स्थिति है, तो निम्नलिखित में से कौन-सा अत्यधिक संभावना है?",
+          "choices": [
+            "रक्त में बाइकार्बोनेट आयनों के बनने में वृद्धि",
+            "रक्त में बाइकार्बोनेट आयनों के बनने में कमी",
+            "हीमोग्लोबिन से ऑक्सीजन के उत्सर्जन में वृद्धि",
+            "हीमोग्लोबिन से ऑक्सीजन के उत्सर्जन में कमी"
+          ],
+          "solution": "सही उत्तर रक्त में बाइकार्बोनेट आयनों के बनने में कमी है। कार्बोनिक एनहाइड्रेज एंजाइम कार्बन डाइऑक्साइड और पानी के बीच अभिक्रिया को उत्प्रेरित करता है, जिससे बाइकार्बोनेट आयन बनते हैं, इसलिए इस एंजाइम की मात्रा में कमी इस प्रक्रिया को धीमा कर देगी। अन्य विकल्प गलत हैं क्योंकि बाइकार्बोनेट आयनों के बनने में वृद्धि के लिए अधिक एंजाइम गतिविधि की आवश्यकता होती है, और हीमोग्लोबिन से ऑक्सीजन के उत्सर्जन कार्बन डाइऑक्साइड के स्तर और pH के जैसे कारकों द्वारा प्रभावित होता है, न कि कार्बोनिक एनहाइड्रेज के सांद्रता से सीधे।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीला कार्बॉनिक एनहायड्रेजच्या रक्तातील एकाग्रतेला कमी करणारी अवस्था असेल, तर खालीलपैकी काय अपेक्षित असेल?",
+          "choices": [
+            "रक्तात बाइकार्बोनेट आयनांची वाढलेली निर्मिती",
+            "रक्तात बाइकार्बोनेट आयनांची कमी झालेली निर्मिती",
+            "हिमोग्लोबिनमधून ऑक्सीजनचा वाढलेला बाहेर फेक",
+            "हिमोग्लोबिनमधून ऑक्सीजनचा कमी झालेला बाहेर फेक"
+          ],
+          "solution": "योग्य उत्तर रक्तात बाइकार्बोनेट आयनांची कमी झालेली निर्मिती आहे. कार्बॉनिक एनहायड्रेज कार्बन डायऑक्साइड आणि पाणी यांच्यात अभिक्रिया करते आणि बाइकार्बोनेट आयन तयार करते, म्हणून हा एन्झाइम कमी झाल्याने हा प्रक्रिया धीमी होईल. इतर विकल्प चुकीचे आहेत कारण बाइकार्बोनेट निर्मिती वाढलेली असावी तर एन्झाइम क्रियाशीलता वाढलेली असावी आणि हिमोग्लोबिनमधून ऑक्सीजनचा बाहेर फेक एचपी आणि कार्बन डायऑक्साइडच्या पातळीवर अवलंबून असतो, कार्बॉनिक एनहायड्रेजच्या एकाग्रतेवर नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Marathi-medium biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes that reduced carbonic anhydrase leads to more bicarbonate formation, which is the opposite of what happens when the enzyme is less available.",
+        null,
+        "Confuses the role of carbonic anhydrase with oxygen release from haemoglobin, which is governed by different factors like pO and H concentration.",
+        "Misunderstands the mechanism of oxygen release, thinking it is directly affected by carbonic anhydrase levels, which it is not."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that carbonic anhydrase is essential for converting CO2 to bicarbonate, and its reduction would decrease bicarbonate formation. The reasoning for the other options aligns with common misconceptions about the enzyme's role.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo114.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: NIT",
+            "HUMAN PHYSIOLOGY",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:18:01.643Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

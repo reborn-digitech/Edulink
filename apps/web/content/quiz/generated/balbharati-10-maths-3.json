@@ -845,6 +845,481 @@
       "generatedAt": "2026-11-06T18:23:31.250Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the common difference of an arithmetic progression?",
+      "choices": [
+        "The difference between the first and second term",
+        "The difference between any two consecutive terms",
+        "The sum of the first two terms",
+        "The product of the first two terms"
+      ],
+      "answerIndex": 1,
+      "solution": "The common difference of an arithmetic progression is the difference between any two consecutive terms. This is the defining characteristic of an AP. The other options are incorrect because they do not represent the definition of the common difference. The option 'The difference between the first and second term' is correct but not general, as the common difference must be consistent between all consecutive terms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समांतर श्रेढ़ी का सामान्य अंतर क्या है?",
+          "choices": [
+            "पहले और दूसरे पद के बीच का अंतर",
+            "किन्हीं दो क्रमागत पदों के बीच का अंतर",
+            "पहले दो पदों का योग",
+            "पहले दो पदों का गुणन"
+          ],
+          "solution": "एक समांतर श्रेढ़ी का सामान्य अंतर किन्हीं दो क्रमागत पदों के बीच का अंतर होता है। यह एपी की परिभाषा है। अन्य विकल्प गलत हैं क्योंकि वे सामान्य अंतर की परिभाषा का प्रतिनिधित्व नहीं करते। 'पहले और दूसरे पद के बीच का अंतर' विकल्प सही है लेकिन सामान्य नहीं है, क्योंकि सामान्य अंतर के लिए सभी क्रमागत पदों के बीच अंतर समान होना चाहिए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अंकगणिती श्रेढीचा सामान्य फरक काय आहे?",
+          "choices": [
+            "पहिल्या आणि दुसऱ्या पदात फरक",
+            "कोणत्याही दोन लगतच्या पदात फरक",
+            "पहिल्या दोन पदांची बेरीज",
+            "पहिल्या दोन पदांचा गुणाकार"
+          ],
+          "solution": "अंकगणिती श्रेढीचा सामान्य फरक कोणत्याही दोन लगतच्या पदात फरक आहे. हे एपी चे निर्धारक लक्षण आहे. इतर विकल्प चुकीचे आहेत कारण ते सामान्य फरकाचे निर्धारण दर्शवत नाहीत. 'पहिल्या आणि दुसऱ्या पदात फरक' विकल्प बरोबर आहे परंतु सामान्य नाही, कारण सामान्य फरक सर्व लगतच्या पदांमध्ये स्थिर असावा लागतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "believes the common difference is only between the first and second term",
+        null,
+        "confuses the definition of common difference with the sum",
+        "confuses the definition of common difference with the product"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies option 1 as the correct answer. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 37,
+          "pageStart": 84,
+          "pageEnd": 86,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 38,
+          "pageStart": 86,
+          "pageEnd": 88,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 39,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:10:26.898Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the sum of the first 30 natural numbers?",
+      "choices": [
+        "464",
+        "465",
+        "462",
+        "461"
+      ],
+      "answerIndex": 1,
+      "solution": "The sum of the first n natural numbers is given by n(n+1)/2. For n = 30, this is 30*31/2 = 465. The other options are incorrect calculations.",
+      "checkExpr": "30*31/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रथम 30 प्राकृत संख्याओं का योग क्या है?",
+          "choices": [
+            "464",
+            "465",
+            "462",
+            "461"
+          ],
+          "solution": "प्रथम n प्राकृत संख्याओं का योग n(n+1)/2 द्वारा दिया जाता है। n = 30 के लिए, यह 30*31/2 = 465 है। अन्य विकल्प गलत गणनाएं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पहिल्या 30 प्राकृतिक संख्यांची बेरीज किती आहे?",
+          "choices": [
+            "464",
+            "465",
+            "462",
+            "461"
+          ],
+          "solution": "पहिल्या n प्राकृतिक संख्यांची बेरीज n(n+1)/2 ने दिली जाते. n = 30 साठी, ही 30*31/2 = 465 असते. इतर विकल्प चुकीच्या गणना आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly calculates 30*30/2",
+        null,
+        "adds numbers incorrectly",
+        "subtracts 1 from the correct value"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the formula for the sum of the first n natural numbers. The author's reasoning for the distractors is plausible and reflects common student errors.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 37,
+          "pageStart": 84,
+          "pageEnd": 86,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 38,
+          "pageStart": 86,
+          "pageEnd": 88,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 39,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:10:26.898Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the first term of an arithmetic progression is 5 and the common difference is 7, what is the fifth term?",
+      "choices": [
+        "35",
+        "40",
+        "33",
+        "47"
+      ],
+      "answerIndex": 2,
+      "solution": "The nth term of an arithmetic progression is given by a + (n - 1)d. Here, the first term a is 5, the common difference d is 7, and the fifth term is when n = 5. So, 5 + (5 - 1) × 7 = 5 + 28 = 33. The other options result from incorrect calculations or misapplication of the formula.",
+      "checkExpr": "5 + (5-1)*7",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक समांतर श्रेढ़ी का प्रथम पद 5 है और सार्व अंतर 7 है, तो पांचवां पद क्या है?",
+          "choices": [
+            "35",
+            "40",
+            "33",
+            "47"
+          ],
+          "solution": "समांतर श्रेढ़ी का nवां पद a + (n - 1)d द्वारा दिया जाता है। यहां, प्रथम पद a 5 है, सार्व अंतर d 7 है, और पांचवां पद जब n = 5 होता है। इसलिए, 5 + (5 - 1) × 7 = 5 + 28 = 33। अन्य विकल्प गलत गणना या सूत्र के गलत उपयोग के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are standard in Hindi textbooks, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर अंकगणिती श्रेढीचा पहिला पद 5 आहे आणि सामान्य फरक 7 आहे, तर पाचवा पद काय असेल?",
+          "choices": [
+            "35",
+            "40",
+            "33",
+            "47"
+          ],
+          "solution": "अंकगणिती श्रेढीचे n वे पद a + (n - 1)d नुसार दिले जाते. येथे पहिले पद a 5 आहे, सामान्य फरक d 7 आहे, आणि पाचवे पद n = 5 वेळी असते. म्हणून, 5 + (5 - 1) × 7 = 5 + 28 = 33. इतर विकल्प अपयशी गणना किंवा सूत्राच्या चुकीच्या अनुप्रयोगामुळे येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds 5 and 7 directly, ignoring the formula",
+        "Adds 5 and 7, then multiplies by 5 instead of using the formula",
+        null,
+        "Thinks the formula is a + n × d, which is incorrect"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 33, calculated using the formula a + (n - 1)d. The author's solution and reasoning for the distractors are accurate and reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 28,
+          "pageStart": 65,
+          "pageEnd": 66,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 29,
+          "pageStart": 66,
+          "pageEnd": 68,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 30,
+          "pageStart": 68,
+          "pageEnd": 71,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:10:26.898Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the sum of the first 10 even natural numbers?",
+      "choices": [
+        "110",
+        "100",
+        "120",
+        "90"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the first n even natural numbers is given by the formula n(n + 1). Here, n = 10. Substituting, we get 10(10 + 1) = 10 * 11 = 110. The option '110' is correct. The other options result from miscalculating the formula or the value of n.",
+      "checkExpr": "10*(10+1)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रथम 10 सम प्राकृतिक संख्याओं का योग क्या है?",
+          "choices": [
+            "110",
+            "100",
+            "120",
+            "90"
+          ],
+          "solution": "प्रथम n सम प्राकृतिक संख्याओं का योग सूत्र n(n + 1) द्वारा दिया जाता है। यहां, n = 10। प्रतिस्थापन करने पर, हमें 10(10 + 1) = 10 * 11 = 110 मिलता है। विकल्प '110' सही है। अन्य विकल्प सूत्र या n के मान की गलत गणना के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रथम 10 सम प्राकृतिक संख्यांची बेरीज किती असते?",
+          "choices": [
+            "110",
+            "100",
+            "120",
+            "90"
+          ],
+          "solution": "प्रथम n सम प्राकृतिक संख्यांची बेरीज सूत्र n(n + 1) नुसार दिली जाते. इथे, n = 10. प्रतिस्थापित करून, आपल्याला 10(10 + 1) = 10 * 11 = 110 मिळते. विकल्प '110' बरोबर आहे. इतर विकल्पांमध्ये सूत्र किंवा n च्या मूल्याच्या चुकीच्या गणनेमुळे येतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Calculates the sum incorrectly by using the formula for the sum of natural numbers",
+        "Uses the wrong formula for the sum of even numbers",
+        "Uses the wrong value of n"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The formula for the sum of the first n even natural numbers is indeed n(n + 1), and substituting n = 10 gives 110. The other options are plausible errors, such as using the wrong formula or incorrect value of n.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 34,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 35,
+          "pageStart": 79,
+          "pageEnd": 81,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 36,
+          "pageStart": 81,
+          "pageEnd": 83,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:10:26.898Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the 5th term of an arithmetic progression is 17 and the 8th term is 29, what is the common difference?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 0,
+      "solution": "The common difference can be found by subtracting the 5th term from the 8th term and dividing by the number of terms between them. So, (29 - 17) / (8 - 5) = 12 / 3 = 4. The other options are incorrect as they result from miscalculating the difference or the number of terms between the given terms.",
+      "checkExpr": "(29-17)/(8-5)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक समांतर श्रेढ़ी का 5वां पद 17 है और 8वां पद 29 है, तो सार्व अंतर क्या है?",
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "solution": "सार्व अंतर को 5वें पद को 8वें पद से घटाकर और उनके बीच के पदों की संख्या से विभाजित करके ज्ञात किया जा सकता है। अतः, (29 - 17) / (8 - 5) = 12 / 3 = 4। अन्य विकल्प गलत हैं क्योंकि वे अंतर या पदों की संख्या के गलत हिसाब से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर अंकगणिती श्रेढीचा 5 वा पद 17 आहे आणि 8 वा पद 29 आहे, तर सामान्य फरक किती आहे?",
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "solution": "सामान्य फरक म्हणजे 5 व्या पदाचे मूल्य 8 व्या पदाच्या मूल्यापासून वजा करून त्याला त्यांच्यातील पदांच्या संख्येने भागल्यास मिळतो. म्हणून, (29 - 17) / (8 - 5) = 12 / 3 = 4. इतर विकल्प चुकीचे आहेत कारण ते फरक किंवा दिलेल्या पदांमधील पदांच्या संख्येच्या चुकीच्या गणनेमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the difference between the 5th and 8th terms as the common difference instead of dividing by the number of steps between the terms",
+        "Confuses the difference between the 5th and 8th term with the common difference by subtracting 17 from 29 instead of dividing by the number of steps between terms",
+        "Student incorrectly subtracts the 5th term from the 8th term without accounting for the number of steps between the terms"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The common difference is calculated properly by taking the difference between the 8th and 5th terms and dividing by the number of steps (3). The author's reasoning for the distractors is also valid, as they reflect common misconceptions about how to calculate the common difference in an arithmetic progression.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 31,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 32,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 33,
+          "pageStart": 75,
+          "pageEnd": 77,
+          "headingPath": [
+            "3. Arithmetic Progression"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:10:26.898Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1,0 +1,943 @@
+{
+  "subject": "MATHS",
+  "classLevel": 3,
+  "chapter": "Chapter 13 — Measurement of Time",
+  "name": "Measurement of Time",
+  "slug": "balbharati-maths-3-measurement-of-time",
+  "summary": "Students learn to tell time using clocks and understand units of time like hours, minutes, and seconds.",
+  "position": 13,
+  "source": "generated against Balbharati Mathematics, Class 3, chapter 13 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 13 - समय की माप",
+      "summary": "छात्र समय के इकाइयों जैसे घंटे, मिनट और सेकंड को समझते हैं और घड़ियों का उपयोग करके समय का पता लगाते हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 13 - वेळेची मोजणी",
+      "summary": "विद्यार्थी घड्याळांचा वापर करून वेळ ओळखतात आणि तास, मिनिटे आणि सेकंड या एककांची समज घेतात."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "३ री गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T08:22:38.493Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "How many minutes are there in an hour?",
+      "choices": [
+        "60",
+        "30",
+        "15",
+        "5"
+      ],
+      "answerIndex": 0,
+      "solution": "An hour is defined as 60 minutes based on the standard time measurement system. This is a universally accepted fact in science. The other options represent smaller fractions of an hour and are therefore incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घंटे में कितने मिनट होते हैं?",
+          "choices": [
+            "60",
+            "30",
+            "15",
+            "5"
+          ],
+          "solution": "एक घंटा मानक समय माप प्रणाली के आधार पर 60 मिनट होता है। यह विज्ञान में वैश्विक रूप से स्वीकृत तथ्य है। अन्य विकल्प घंटे के छोटे अंश होते हैं और इसलिए गलत हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका तासात किती मिनिटे असतात?",
+          "choices": [
+            "60",
+            "30",
+            "15",
+            "5"
+          ],
+          "solution": "एका तासाला 60 मिनिटे असतात, हे मानक वेळ निर्धारित करण्याच्या पद्धतीने ठरवले गेले आहे. हे विज्ञानात सर्वस्वी मान्यता पावलेले तथ्य आहे. इतर विकल्पांमध्ये तासाच्या लहान भागाचे मूल्य दर्शवले गेले आहे आणि म्हणूनच ते चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for time units.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses minutes with hours",
+        "confuses half hour with full hour",
+        "confuses quarter hour with full hour"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic recall. The correct answer is 60 minutes in an hour, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 59,
+          "pageStart": 123,
+          "pageEnd": 125,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 60,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 61,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the correct number of days in February 2024?",
+      "choices": [
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "answerIndex": 1,
+      "solution": "February 2024 has 29 days because 2024 is a leap year. Leap years occur every four years and add an extra day to February. The other options do not match the established rule for leap years.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न में से कौन-सा फरवरी 2024 में दिनों की सही संख्या है?",
+          "choices": [
+            "28",
+            "29",
+            "30",
+            "31"
+          ],
+          "solution": "फरवरी 2024 में 29 दिन होते हैं क्योंकि 2024 लीप वर्ष है। लीप वर्ष प्रत्येक चार साल बाद होता है और फरवरी में एक अतिरिक्त दिन जोड़ दिया जाता है। अन्य विकल्प लीप वर्ष के स्थापित नियम के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English version in meaning, structure, and terminology. All options and the solution are correctly translated and maintain the original intent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता फेब्रुवारी 2024 मध्ये दिवसांचा बरोबर संख्या आहे?",
+          "choices": [
+            "28",
+            "29",
+            "30",
+            "31"
+          ],
+          "solution": "फेब्रुवारी 2024 मध्ये 29 दिवस आहेत कारण 2024 एक लीप वर्ष आहे. लीप वर्ष चार वर्षांनी एकदा येतात आणि फेब्रुवारीला एक अतिरिक्त दिवस जोडतात. इतर विकल्प लीप वर्षांच्या नियमांशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for 'leap year' and 'days'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses non-leap year with leap year",
+        null,
+        "Confuses February with months that have 30 days, like April or June",
+        "Believes all months have 31 days"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is valid and the solution is correct. 2024 is a leap year, so February has 29 days. The distractors represent common misconceptions about the number of days in February and other months.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 62,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the minute hand on a clock show?",
+      "choices": [
+        "Hours",
+        "Minutes",
+        "Seconds",
+        "Days"
+      ],
+      "answerIndex": 1,
+      "solution": "The minute hand on a clock moves around the clock face to indicate the minutes past the hour. It does not show hours, seconds, or days, as those are measured by different parts of the clock. The correct answer is minutes because that is the specific unit of time the minute hand is designed to track.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "घड़ी पर मिनट की सुई क्या दर्शाती है?",
+          "choices": [
+            "घंटे",
+            "मिनट",
+            "सेकंड",
+            "दिन"
+          ],
+          "solution": "घड़ी पर मिनट की सुई घंटे के बाद मिनट बताने के लिए घड़ी के चेहरे पर घूमती है। यह घंटे, सेकंड या दिन नहीं दर्शाती है, क्योंकि ये घड़ी के अलग-अलग हिस्सों द्वारा मापे जाते हैं। सही उत्तर मिनट है क्योंकि यह वह विशिष्ट इकाई है जिसे मिनट की सुई ट्रैक करने के लिए डिज़ाइन किया गया है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "घड्याळावरील मिनिटे सुई काय दर्शविते?",
+          "choices": [
+            "तास",
+            "मिनिटे",
+            "सेकंद",
+            "दिवस"
+          ],
+          "solution": "घड्याळावरील मिनिटे सुई घड्याळाच्या चेहऱ्यावर फिरून तासानंतर मिनिटे दर्शविते. तास, सेकंद किंवा दिवस यांची नोंद घड्याळाच्या इतर भागांद्वारे केली जाते. योग्य उत्तर मिनिटे आहे कारण मिनिटे हा तासानंतर मोजल्या जाणार्या विशिष्ट वेळेचा एकक आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology common in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses minute hand with hour hand",
+        null,
+        "confuses minutes with seconds",
+        "confuses minutes with days"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 59,
+          "pageStart": 123,
+          "pageEnd": 125,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 60,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 61,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the minute hand is at 4, how many minutes have passed?",
+      "choices": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "answerIndex": 2,
+      "solution": "If the minute hand is at 4, 20 minutes have passed. Each number on the clock represents 5 minutes, so 4 × 5 = 20. The other options do not match this calculation based on the standard clock face.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि मिनट की सुई 4 पर है, तो कितने मिनट गुजर गए?",
+          "choices": [
+            "10",
+            "15",
+            "20",
+            "25"
+          ],
+          "solution": "यदि मिनट की सुई 4 पर है, तो 20 मिनट गुजर गए। घड़ी पर प्रत्येक संख्या 5 मिनट के बराबर होती है, अतः 4 × 5 = 20। अन्य विकल्प मानक घड़ी के चित्र पर आधारित इस गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर मिनिटाचा सूचक 4 वर असेल, तर किती मिनिटे गेली?",
+          "choices": [
+            "10",
+            "15",
+            "20",
+            "25"
+          ],
+          "solution": "जर मिनिटाचा सूचक 4 वर असेल, तर 20 मिनिटे गेली. घड्याळावरील प्रत्येक संख्या 5 मिनिटे दर्शवते, म्हणून 4 × 5 = 20. इतर विकल्प मानक घड्याळाच्या चित्रावरील गणनेशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for clock-related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds 5 minutes incorrectly",
+        "Mistakenly uses 3 instead of 4",
+        null,
+        "Thinks the minute hand at 4 shows 25 minutes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The minute hand at 4 corresponds to 20 minutes, as each number on the clock represents 5 minutes (5×4 = 20). The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 59,
+          "pageStart": 123,
+          "pageEnd": 125,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 60,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 61,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the hour hand is between 1 and 2, and the minute hand is at 3, what time is it?",
+      "choices": [
+        "1:15",
+        "1:30",
+        "2:15",
+        "2:30"
+      ],
+      "answerIndex": 0,
+      "solution": "If the hour hand is between 1 and 2, and the minute hand is at 3, the time is 1:15. The minute hand at 3 represents 15 minutes, and the hour hand between 1 and 2 shows it is after 1 o'clock but not yet 2. The other options are incorrect because 1:30 would have the minute hand at 6, 2:15 would have the hour hand near 2, and 2:30 would have the minute hand at 6 and the hour hand near 2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि घंटा की सुई 1 और 2 के बीच में है, और मिनट की सुई 3 पर है, तो समय क्या है?",
+          "choices": [
+            "1:15",
+            "1:30",
+            "2:15",
+            "2:30"
+          ],
+          "solution": "यदि घंटा की सुई 1 और 2 के बीच में है, और मिनट की सुई 3 पर है, तो समय 1:15 है। मिनट की सुई 3 के स्थान पर 15 मिनट का प्रतिनिधित्व करती है, और घंटा की सुई 1 और 2 के बीच में होने से यह समय 1 बजे से बाद है लेकिन 2 बजे से पहले है। अन्य विकल्प गलत हैं क्योंकि 1:30 के लिए मिनट की सुई 6 पर होगी, 2:15 के लिए घंटा की सुई लगभग 2 के पास होगी, और 2:30 के लिए मिनट की सुई 6 पर होगी और घंटा की सुई लगभग 2 के पास होगी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तासाचा हात 1 आणि 2 च्या मध्ये असेल आणि मिनिटांचा हात 3 वर असेल, तर वेळ किती आहे?",
+          "choices": [
+            "1:15",
+            "1:30",
+            "2:15",
+            "2:30"
+          ],
+          "solution": "जर तासाचा हात 1 आणि 2 च्या मध्ये असेल आणि मिनिटांचा हात 3 वर असेल, तर वेळ 1:15 आहे. मिनिटांचा हात 3 वर 15 मिनिटे दर्शवतो, आणि तासाचा हात 1 आणि 2 च्या मध्ये असल्याने तो 1 वाजल्यानंतर पण 2 वाजेपर्यंत नाही. इतर विकल्प चुकीचे आहेत कारण 1:30 वर मिनिटांचा हात 6 वर असेल, 2:15 वर तासाचा हात 2 च्या जवळ असेल आणि 2:30 वर मिनिटांचा हात 6 वर असेल आणि तासाचा हात 2 च्या जवळ असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for clock hands and time.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the minute hand position with 6",
+        "Misinterprets the hour hand position",
+        "Thinks the minute hand at 3 shows 30 minutes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The minute hand at 3 indicates 15 minutes, and the hour hand between 1 and 2 indicates it is 1:15. The other options are invalid based on standard clock reading conventions.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 59,
+          "pageStart": 123,
+          "pageEnd": 125,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 60,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 61,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What does the phrase 'quarter to' mean in terms of time?",
+      "choices": [
+        "15 minutes before the hour",
+        "30 minutes before the hour",
+        "45 minutes before the hour",
+        "60 minutes before the hour"
+      ],
+      "answerIndex": 0,
+      "solution": "The phrase 'quarter to' refers to 15 minutes before the hour because a quarter of an hour is 15 minutes. The other options represent different fractions of an hour, such as half an hour (30 minutes) or three-quarters of an hour (45 minutes), which do not match the meaning of 'quarter.'",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समय के संदर्भ में 'चौथाई से पहले' शब्द का क्या अर्थ है?",
+          "choices": [
+            "एक घंटे से 15 मिनट पहले",
+            "एक घंटे से 30 मिनट पहले",
+            "एक घंटे से 45 मिनट पहले",
+            "एक घंटे से 60 मिनट पहले"
+          ],
+          "solution": "शब्द 'चौथाई से पहले' एक घंटे से 15 मिनट पहले को संदर्भित करता है क्योंकि एक घंटे की चौथाई 15 मिनट होती है। अन्य विकल्प घंटे के अलग-अलग अंशों का प्रतिनिधित्व करते हैं, जैसे आधा घंटा (30 मिनट) या तीन-चौथाई घंटा (45 मिनट), जो 'चौथाई' के अर्थ के मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for time expressions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कालावधीच्या दृष्टीने 'चौथाई वाजत नाही' असे वाक्यांश काय अर्थ आहे?",
+          "choices": [
+            "तासापूर्वी 15 मिनिटे",
+            "तासापूर्वी 30 मिनिटे",
+            "तासापूर्वी 45 मिनिटे",
+            "तासापूर्वी 60 मिनिटे"
+          ],
+          "solution": "वाक्यांश 'चौथाई वाजत नाही' तासापूर्वी 15 मिनिटे अर्थ आहे कारण एका तासाची चौथाई 15 मिनिटे आहे. इतर विकल्पांमध्ये तासाच्या विविध भागांचा अर्थ आहे, जसे की अर्धा तास (30 मिनिटे) किंवा तीन-चौथाई तास (45 मिनिटे), जे 'चौथाई' च्या अर्थाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses half past with quarter to",
+        "confuses three quarters with quarter to",
+        "confuses full hour with quarter to"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as 'quarter to' refers to 15 minutes before the hour. The other options reflect common misconceptions about time intervals.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 59,
+          "pageStart": 123,
+          "pageEnd": 125,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 60,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 61,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A student has to complete an activity based on the calendar. If the activity is to be completed on the 2nd day of the week starting from Monday, which day is that?",
+      "choices": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "answerIndex": 0,
+      "solution": "The days of the week follow a specific order, starting with Monday. The second day in this sequence is Tuesday. Wednesday, Thursday, and Friday come after Tuesday, so they are not the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को कैलेंडर पर आधारित एक गतिविधि पूरा करनी है। यदि गतिविधि सोमवार से शुरू होने वाले सप्ताह के दूसरे दिन पूरा की जानी है, तो वह दिन कौन सा है?",
+          "choices": [
+            "मंगलवार",
+            "बुधवार",
+            "गुरुवार",
+            "शुक्रवार"
+          ],
+          "solution": "सप्ताह के दिनों का क्रम निश्चित होता है, जो सोमवार से शुरू होता है। इस क्रम में दूसरा दिन मंगलवार होता है। बुधवार, गुरुवार और शुक्रवार मंगलवार के बाद आते हैं, इसलिए वे सही उत्तर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terms for days of the week.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला कॅलेंडर आधारित कार्य पूर्ण करावे लागते. जर कार्य मंगळवारापासून सुरू होणाऱ्या आठवड्याच्या 2 व्या दिवसावर पूर्ण करावे लागत असेल, तर तो दिवस कोणता असेल?",
+          "choices": [
+            "मंगळवार",
+            "बुधवार",
+            "गुरूवार",
+            "शुक्रवार"
+          ],
+          "solution": "आठवड्याचे दिवस मंगळवारापासून सुरू होतात. या क्रमात दुसरा दिवस मंगळवार असतो. बुधवार, गुरूवार आणि शुक्रवार मंगळवारनंतर येतात, त्यामुळे ते योग्य उत्तर नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms for days of the week.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "mistakenly starts counting from Sunday",
+        "counts the first day as the second",
+        "confuses the sequence of the days"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the correct answer is Tuesday. The reasoning provided by the author is accurate and aligns with the correct solution.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 62,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a student starts school at 9:00 am and reaches at 9:30 am, how many minutes did it take?",
+      "choices": [
+        "15",
+        "30",
+        "45",
+        "60"
+      ],
+      "answerIndex": 1,
+      "solution": "The student started at 9:00 am and arrived at 9:30 am, which is a 30-minute difference. This is calculated by subtracting the start time from the arrival time. The other options do not represent the correct time interval between the two times.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र स्कूल 9:00 बजे प्रातः शुरू करता है और 9:30 बजे पहुंचता है, तो इसे कितने मिनट लगे?",
+          "choices": [
+            "15",
+            "30",
+            "45",
+            "60"
+          ],
+          "solution": "छात्र 9:00 बजे प्रातः शुरू करता है और 9:30 बजे पहुंचता है, जो 30 मिनट का अंतर है। यह शुरू के समय को आगमन समय से घटाकर गणना की जाती है। अन्य विकल्प दोनों समयों के बीच सही समय अंतर का प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने 9:00 वाजता शाळा सुरू केली आणि 9:30 वाजता पोहोचला, तर त्याला किती मिनिटे लागली?",
+          "choices": [
+            "15",
+            "30",
+            "45",
+            "60"
+          ],
+          "solution": "विद्यार्थी 9:00 वाजता शाळा सुरू केली आणि 9:30 वाजता पोहोचला, जे 30 मिनिटांचा फरक आहे. हा फरक शाळा सुरू होण्याच्या वेळेची उशीर वजा करून काढला जातो. इतर विकल्प दोन वेळांमधील योग्य वेळेचा फरक दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses 15 minutes with the time difference",
+        null,
+        "confuses 45 minutes with the time difference",
+        "confuses 60 minutes with the time difference"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward. The time difference between 9:00 am and 9:30 am is 30 minutes, making option 1 correct. The author's reasoning for the distractors is valid, as students might confuse the time difference with other values.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 59,
+          "pageStart": 123,
+          "pageEnd": 125,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 60,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 61,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the time is 8:45, how many minutes are left until the next hour?",
+      "choices": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "answerIndex": 1,
+      "solution": "If the time is 8:45, 15 minutes are left until the next hour. A full hour has 60 minutes, so subtracting 45 from 60 gives 15. The other options do not match this calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि समय 8:45 है, तो अगले घंटे तक कितने मिनट बचे हैं?",
+          "choices": [
+            "10",
+            "15",
+            "20",
+            "25"
+          ],
+          "solution": "यदि समय 8:45 है, तो अगले घंटे तक 15 मिनट बचे हैं। एक पूरा घंटा 60 मिनट का होता है, अतः 45 को 60 में से घटाने पर 15 प्राप्त होता है। अन्य विकल्प इस गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for time and mathematics.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर वेळ 8:45 असेल, तर आगामी तासापर्यंत किती मिनिटे बाकी आहेत?",
+          "choices": [
+            "10",
+            "15",
+            "20",
+            "25"
+          ],
+          "solution": "जर वेळ 8:45 असेल, तर आगामी तासापर्यंत 15 मिनिटे बाकी आहेत. एक पूर्ण तास 60 मिनिटे असतात, म्हणून 45 चे 60 मधून बेरीज करून 15 मिनिटे मिळतात. इतर विकल्प या गणनेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution explanation is correctly translated and matches the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakenly subtracts 30 minutes",
+        null,
+        "Adds 5 minutes incorrectly",
+        "Thinks 8:45 has 25 minutes left"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 15 minutes, as 8:45 is 15 minutes away from 9:00. The author's reasoning is sound, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 59,
+          "pageStart": 123,
+          "pageEnd": 125,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 60,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 61,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the hour hand is between 3 and 4, and the minute hand is at 9, what time is it?",
+      "choices": [
+        "3:15",
+        "3:30",
+        "3:45",
+        "4:15"
+      ],
+      "answerIndex": 2,
+      "solution": "The minute hand at 9 indicates 45 minutes because each number on the clock represents 5 minutes (9 × 5 = 45). The hour hand between 3 and 4 means the hour is 3, so the time is 3:45. 3:15 and 3:30 would have the minute hand at 3 and 6, respectively, and 4:15 would have the hour hand closer to 4.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि घंटा की सुई 3 और 4 के बीच में है, और मिनट की सुई 9 पर है, तो समय क्या है?",
+          "choices": [
+            "3:15",
+            "3:30",
+            "3:45",
+            "4:15"
+          ],
+          "solution": "मिनट की सुई 9 पर होने से 45 मिनट का संकेत मिलता है क्योंकि घड़ी पर प्रत्येक संख्या 5 मिनट के बराबर होती है (9 × 5 = 45)। घंटा की सुई 3 और 4 के बीच में होने से घंटा 3 है, इसलिए समय 3:45 है। 3:15 और 3:30 के लिए मिनट की सुई क्रमशः 3 और 6 पर होगी, और 4:15 के लिए घंटा की सुई 4 के पास होगी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तासाचा हात 3 आणि 4 दरम्यान असेल आणि मिनिटांचा हात 9 वर असेल, तर वेळ किती आहे?",
+          "choices": [
+            "3:15",
+            "3:30",
+            "3:45",
+            "4:15"
+          ],
+          "solution": "मिनिटांचा हात 9 वर असल्यामुळे 45 मिनिटे असतात कारण घड्याळावरील प्रत्येक संख्या 5 मिनिटे दर्शवते (9 × 5 = 45). तासाचा हात 3 आणि 4 दरम्यान असल्यामुळे तास 3 असतो, म्हणून वेळ 3:45 आहे. 3:15 आणि 3:30 वर मिनिटांचा हात क्रमशः 3 आणि 6 वर असेल आणि 4:15 वर तासाचा हात 4 जवळ असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for clock-related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses 15 minutes with the minute hand at 9",
+        "confuses 30 minutes with the minute hand at 9",
+        null,
+        "confuses 15 minutes past 4 with the hour hand between 3 and 4"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The minute hand at 9 indicates 45 minutes, and the hour hand between 3 and 4 indicates 3:45. The distractors reflect common misconceptions about minute hand positions.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 59,
+          "pageStart": 123,
+          "pageEnd": 125,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 60,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 61,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Measurement of Time"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:22:38.493Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

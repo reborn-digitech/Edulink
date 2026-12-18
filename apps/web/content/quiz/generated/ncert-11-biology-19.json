@@ -2472,6 +2472,956 @@
       "generatedAt": "2026-10-21T05:01:17.756Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a function of glucocorticoids?",
+      "choices": [
+        "Stimulate the reabsorption of sodium and water",
+        "Regulate the balance of water and electrolytes",
+        "Stimulate gluconeogenesis",
+        "Inhibit cellular uptake of amino acids"
+      ],
+      "answerIndex": 2,
+      "solution": "Glucocorticoids, such as cortisol, stimulate gluconeogenesis, which is the process of producing glucose from non-carbohydrate sources. This function is distinct from the roles of other hormones, such as aldosterone, which regulates water and electrolyte balance. The other options describe functions of different hormones or are incorrect in relation to glucocorticoids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ग्लूकोकॉर्टिकॉइड का कार्य है?",
+          "choices": [
+            "सोडियम एवं जल के पुनः अवशोषण को उत्तेजित करें",
+            "जल एवं इलेक्ट्रोलाइट के संतुलन को नियंत्रित करें",
+            "ग्लूकोनियोजेनेसिस को उत्तेजित करें",
+            "कोशिकीय एमीनो एसिड के अवशोषण को अवरुद्ध करें"
+          ],
+          "solution": "ग्लूकोकॉर्टिकॉइड, जैसे कि कॉर्टिसॉल, ग्लूकोनियोजेनेसिस को उत्तेजित करते हैं, जो ग्लूकोज के उत्पादन की प्रक्रिया है। यह कार्य अन्य हॉर्मोनों, जैसे एल्डोस्टेरॉन के कार्यों से अलग है, जो जल एवं इलेक्ट्रोलाइट के संतुलन को नियंत्रित करता है। अन्य विकल्प अलग हॉर्मोनों के कार्यों का वर्णन करते हैं या ग्लूकोकॉर्टिकॉइड के संबंध में गलत हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ग्लुकोकॉर्टिकॉइडचे कार्य आहे?",
+          "choices": [
+            "सोडियम आणि पाणी पुनर्अवशोषणास प्रोत्साहन देणे",
+            "पाणी आणि इलेक्ट्रोलाइटच्या संतुलनाचे नियमन करणे",
+            "ग्लुकोनियोजेनेसिसला प्रोत्साहन देणे",
+            "कोशिकांमध्ये अमीनो अम्लांच्या अंतर्ग्रहणाला अवरोधित करणे"
+          ],
+          "solution": "ग्लुकोकॉर्टिकॉइड, जसे की कॉर्टिसॉल, ग्लुकोनियोजेनेसिसला प्रोत्साहन देतात, जे अणुकार्बन स्रोतांपासून ग्लूकोज तयार करण्याची प्रक्रिया आहे. हे कार्य अल्डोस्टेरॉनसारख्या इतर हॉर्मोनच्या कार्यापासून भिन्न आहे, जे पाणी आणि इलेक्ट्रोलाइटच्या संतुलनाचे नियमन करते. इतर विकल्पांमध्ये इतर हॉर्मोनचे कार्य वर्णन केले गेले आहे किंवा ग्लुकोकॉर्टिकॉइडशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses aldosterone with glucocorticoids, which have different functions",
+        "Confuses the function of mineralocorticoids with glucocorticoids",
+        null,
+        "Misunderstands the role of glucocorticoids in protein metabolism"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as glucocorticoids like cortisol are known to stimulate gluconeogenesis. The other options are correctly identified as misconceptions related to aldosterone and mineralocorticoids.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which hormone is responsible for the regulation of the 24-hour rhythm of the body?",
+      "choices": [
+        "Melatonin",
+        "Thyroxine",
+        "Adrenaline",
+        "Oxytocin"
+      ],
+      "answerIndex": 0,
+      "solution": "Melatonin is produced by the pineal gland and directly influences the body's 24-hour rhythm, or circadian cycle. Thyroxine regulates metabolism, adrenaline is involved in the body's stress response, and oxytocin plays a role in reproductive processes. Therefore, the correct answer is melatonin.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शरीर की 24 घंटे की गति के नियमन के लिए कौन-सा हार्मोन उत्तरदायी है?",
+          "choices": [
+            "मेलाटोनिन",
+            "थायरॉक्सिन",
+            "एड्रेनलीन",
+            "ऑक्सीटोसिन"
+          ],
+          "solution": "मेलाटोनिन पिनियल ग्रंथि द्वारा उत्पन्न किया जाता है और शरीर की 24 घंटे की गति, यानी सर्काडियन चक्र को सीधे प्रभावित करता है। थायरॉक्सिन उपापचय के नियमन में भाग लेता है, एड्रेनलीन शरीर की तनाव प्रतिक्रिया में शामिल होता है और ऑक्सीटोसिन जनन प्रक्रियाओं में भूमिका निभाता है। इसलिए सही उत्तर मेलाटोनिन है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शरीराच्या 24 तासांच्या दर्शनाच्या नियमनासाठी कोणता हॉर्मोन जबाबदार आहे?",
+          "choices": [
+            "मेलॅटॉनिन",
+            "थायरॉक्सिन",
+            "एड्रेनलीन",
+            "ऑक्सिटॉसिन"
+          ],
+          "solution": "मेलॅटॉनिन हे पिनिअल ग्रंथीमधून तयार होते आणि लगेच शरीराच्या 24 तासांच्या दर्शनाच्या, किंवा सरकाडियन चक्राच्या प्रभावित करते. थायरॉक्सिन हे उत्सर्जन नियमित करते, एड्रेनलीन हा शरीराच्या तणाव प्रतिसादात संलग्न असतो आणि ऑक्सिटॉसिन हा प्रजनन प्रक्रियांमध्ये भूमिका बजावते. म्हणूनच योग्य उत्तर मेलॅटॉनिन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses thyroid hormone with circadian rhythm regulator",
+        "Confuses the hormone responsible for stress responses with circadian rhythm regulation",
+        "Confuses the hormone that regulates sleep with one that regulates childbirth and lactation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the scientific understanding that melatonin, secreted by the pineal gland, regulates the circadian rhythm. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main function of vasopressin?",
+      "choices": [
+        "Stimulate uterine contractions",
+        "Regulate pigmentation of the skin",
+        "Reduce water loss through urine",
+        "Increase heart rate"
+      ],
+      "answerIndex": 2,
+      "solution": "Vasopressin works by increasing water reabsorption in the kidneys, which decreases the amount of water lost in urine. This function is essential for maintaining proper hydration and blood pressure. Oxytocin is responsible for uterine contractions, melanocyte-stimulating hormone regulates skin pigmentation, and adrenaline increases heart rate. Therefore, the correct answer is to reduce water loss through urine.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वैसोप्रेसिन का मुख्य कार्य क्या है?",
+          "choices": [
+            "गर्भाशय के संकुचन को उत्तेजित करना",
+            "त्वचा के वर्णक को नियंत्रित करना",
+            "मूत्र के माध्यम से जल के हानि को कम करना",
+            "हृदय की गति बढ़ाना"
+          ],
+          "solution": "वैसोप्रेसिन किडनी में जल के पुनः अवशोषण को बढ़ाता है, जो मूत्र के माध्यम से जल के हानि को कम करता है। यह कार्य उचित जल संतुलन और रक्त दबाव बनाए रखने के लिए महत्वपूर्ण है। ऑक्सीटोसिन गर्भाशय के संकुचन के लिए उत्तरदायी है, मेलानोसाइट-स्टिमुलेटिंग हार्मोन त्वचा के वर्णक के नियंत्रण के लिए उत्तरदायी है, और एड्रीनलीन हृदय की गति बढ़ाता है। इसलिए, सही उत्तर मूत्र के माध्यम से जल के हानि को कम करना है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate medical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वैसोप्रेसिनचे मुख्य कार्य काय आहे?",
+          "choices": [
+            "रक्ताच्या वाहतुकीत वाढ करणे",
+            "त्वचेच्या रंगाची नियमन करणे",
+            "मूत्रामुळे पाणी गमावणे कमी करणे",
+            "हृदयाच्या धडधडीत वाढ करणे"
+          ],
+          "solution": "वैसोप्रेसिन किडनीत पाणी पुनर्अवशोषित करण्यामध्ये कार्य करते, ज्यामुळे मूत्रामुळे पाणी गमावल्याची रक्कम कमी होते. हे कार्य योग्य द्रवपदार्थ आणि रक्तदाब राखण्यासाठी महत्वपूर्ण आहे. ऑक्सिटॉसिन रक्ताच्या वाहतुकीत वाढ करते, मेलानोसायट-स्टिम्युलेटिंग हॉर्मोन त्वचेच्या रंगाची नियमन करते, आणि एड्रेनलाईन हृदयाच्या धडधडीत वाढ करते. त्यामुळे योग्य उत्तर मूत्रामुळे पाणी गमावणे कमी करणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses vasopressin with oxytocin",
+        "Confuses vasopressin with MSH",
+        null,
+        "Confuses vasopressin with adrenaline"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies vasopressin as antidiuretic hormone, which reduces water loss through urine. The reasoning for the distractors aligns with common misconceptions about the functions of related hormones.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following hormones is secreted by the heart and helps in reducing blood pressure?",
+      "choices": [
+        "Insulin",
+        "Epinephrine",
+        "Atrial natriuretic factor",
+        "Glucagon"
+      ],
+      "answerIndex": 2,
+      "solution": "Atrial natriuretic factor is a hormone produced by the heart that helps lower blood pressure by promoting the excretion of sodium and water through the kidneys. Insulin and glucagon are involved in regulating blood sugar levels and are produced by the pancreas, while epinephrine increases heart rate and blood pressure and is released by the adrenal glands.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित हॉर्मोन में से कौन दिल से स्रावित होता है और रक्त दाब कम करने में मदद करता है?",
+          "choices": [
+            "इंसुलिन",
+            "एपीनेफ्रिन",
+            "एट्रियल नैट्रियूरेटिक कारक",
+            "ग्लूकागॉन"
+          ],
+          "solution": "एट्रियल नैट्रियूरेटिक कारक दिल द्वारा उत्पन्न एक हॉर्मोन है जो किडनी के माध्यम से सोडियम और पानी के उत्सर्जन को बढ़ाकर रक्त दाब को कम करने में मदद करता है। इंसुलिन और ग्लूकागॉन रक्त शर्करा के स्तर के नियमन में शामिल हैं और अग्नाशय द्वारा उत्पन्न किए जाते हैं, जबकि एपीनेफ्रिन हृदय की गति बढ़ाता है और रक्त दाब बढ़ाता है और अग्न्याशय ग्रंथि द्वारा छोड़ा जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the technical terminology used in Hindi medical textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता हार्मोन दिलामधून स्रावित होतो आणि रक्तदाब कमी करण्यात मदत करतो?",
+          "choices": [
+            "इन्सुलिन",
+            "एपिनेफ्रिन",
+            "अट्रियल नॅट्रियूरेटिक फॅक्टर",
+            "ग्लूकॅगॉन"
+          ],
+          "solution": "अट्रियल नॅट्रियूरेटिक फॅक्टर हा हार्मोन दिलामधून तयार होतो आणि रक्तदाब कमी करण्यासाठी किडनीमार्फत सोडियम आणि पाणी बाहेर काढण्याच्या प्रक्रियेला प्रोत्साहन देतो. इन्सुलिन आणि ग्लूकॅगॉन हे रक्तातील शर्करा पातळी नियंत्रित करण्यास जबाबदार असून ते अग्न्याशयामधून तयार होतात, तर एपिनेफ्रिन हा हृदयाच्या वेगाला आणि रक्तदाबाला वाढवतो आणि अड्रीनल ग्रंथीमधून स्रावित होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for medical concepts. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of insulin with that of ANF",
+        "Identifies the hormone secreted by the adrenal glands",
+        null,
+        "Recognizes the hormone secreted by the pancreas"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies atrial natriuretic factor as the hormone secreted by the heart that reduces blood pressure. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A person experiences symptoms like weight loss, increased metabolic rate, and protrusion of the eyeballs. Which condition is this most likely to be?",
+      "choices": [
+        "Diabetes insipidus",
+        "Goitre",
+        "Exopthalmic goitre",
+        "Cretinism"
+      ],
+      "answerIndex": 2,
+      "solution": "Exopthalmic goitre, also known as Graves' disease, is a condition where the thyroid becomes overactive, leading to symptoms like weight loss, increased metabolic rate, and bulging eyes. Diabetes insipidus affects water balance and is unrelated to thyroid function. Goitre refers to an enlarged thyroid, often due to iodine deficiency, and cretinism is a condition caused by severe thyroid hormone deficiency in infancy. Therefore, the correct answer is exopthalmic goitre.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यक्ति के लक्षण जैसे वजन घटना, बढ़ा हुआ उत्सर्जन दर और आंखों के बाहर निकले हुए होने के लक्षण हैं। यह स्थिति सबसे अधिक संभावना कौन सी होगी?",
+          "choices": [
+            "डायबिटीज इंसिपिडस",
+            "गाइटर",
+            "एक्सोफ्थैल्मिक गाइटर",
+            "क्रेटिनिज्म"
+          ],
+          "solution": "एक्सोफ्थैल्मिक गाइटर, जिसे ग्राव्स रोग के नाम से जाना जाता है, एक ऐसी स्थिति है जिसमें थायरॉयड अत्यधिक सक्रिय हो जाता है, जिसके कारण वजन घटना, बढ़ा हुआ उत्सर्जन दर और आंखों के बाहर निकले होने के लक्षण हो सकते हैं। डायबिटीज इंसिपिडस पानी के संतुलन पर प्रभाव डालता है और थायरॉयड कार्य के साथ असंबंधित है। गाइटर आयोडीन की कमी के कारण बढ़े हुए थायरॉयड को संदर्भित करता है, और क्रेटिनिज्म शिशु के अत्यधिक थायरॉयड हार्मोन की कमी के कारण एक स्थिति है। इसलिए, सही उत्तर एक्सोफ्थैल्मिक गाइटर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate medical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीला वजन कमी होणे, वाढलेला उपासना दर आणि डोळ्यांच्या बाहेर फुगलेल्या डोळ्यांचे लक्षण असतात. ही अवस्था सर्वात जास्त कोणती असू शकते?",
+          "choices": [
+            "डायबिटीज इन्सिपिडस",
+            "गॉइटर",
+            "एक्सोफ्थॅल्मिक गॉइटर",
+            "क्रेटिनिझम"
+          ],
+          "solution": "एक्सोफ्थॅल्मिक गॉइटर, जे ग्रेव्ह्स रोग म्हणून ओळखले जाते, ही एक अशी अवस्था आहे जेथे थायरॉइड अतिशय अॅक्टिव्ह होते, ज्यामुळे वजन कमी होणे, वाढलेला उपासना दर आणि डोळ्यांच्या बाहेर फुगलेल्या डोळ्यांचे लक्षण होते. डायबिटीज इन्सिपिडस ही पाणी संतुलनावर प्रभाव पाडते आणि थायरॉइड कार्याशी निगडीत नाही. गॉइटर हा थायरॉइडच्या वाढलेल्या आकाराचा उल्लेख आहे, जे आयोडीनच्या कमतरतेमुळे होऊ शकते, आणि क्रेटिनिझम ही शिशु वयात थायरॉइड हार्मोनच्या गंभीर कमतरतेमुळे होणारी अवस्था आहे. त्यामुळे योग्य उत्तर एक्सोफ्थॅल्मिक गॉइटर आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate medical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses diabetes insipidus with thyroid condition",
+        "Confuses goitre with thyroid condition",
+        null,
+        "Confuses cretinism with thyroid condition"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution correctly identifies exopthalmic goitre as the condition matching the symptoms. The distractors are plausible misconceptions related to other endocrine disorders.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A patient shows symptoms of high blood pressure, increased heart rate, and low blood glucose. Which hormone might be responsible for these symptoms?",
+      "choices": [
+        "Cortisol",
+        "Adrenaline",
+        "Insulin",
+        "Glucagon"
+      ],
+      "answerIndex": 1,
+      "solution": "Adrenaline increases heart rate and blood pressure, and can also cause low blood glucose by stimulating glycogenolysis. Cortisol maintains cardiovascular function but does not cause low blood glucose. Insulin lowers blood glucose but does not increase heart rate or blood pressure. Glucagon increases blood glucose but does not cause low blood glucose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रोगी के उच्च रक्त दबाव, बढ़ी हुई हृदय गति और कम रक्त ग्लूकोज के लक्षण हैं। इन लक्षणों के लिए कौन सा हार्मोन जिम्मेदार हो सकता है?",
+          "choices": [
+            "कॉर्टिसॉल",
+            "एड्रीनलीन",
+            "इंसुलिन",
+            "ग्लूकैगॉन"
+          ],
+          "solution": "एड्रीनलीन हृदय गति और रक्त दबाव बढ़ाता है, और ग्लाइकोजेनोलिसिस को उत्तेजित करके कम रक्त ग्लूकोज के कारण हो सकता है। कॉर्टिसॉल कार्डियोवैस्कुलर कार्यक्षमता को बनाए रखता है लेकिन कम रक्त ग्लूकोज के कारण नहीं होता है। इंसुलिन रक्त ग्लूकोज को कम करता है लेकिन हृदय गति या रक्त दबाव को बढ़ाता नहीं है। ग्लूकैगॉन रक्त ग्लूकोज को बढ़ाता है लेकिन कम रक्त ग्लूकोज के कारण नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका रुग्णाला उच्च रक्तदाब, वाढलेला हृदय ठोका आणि खालचा रक्तातील ग्लूकोज दिसतो. हे लक्षण कोणत्या हार्मोनमुळे होऊ शकतात?",
+          "choices": [
+            "कॉर्टिसॉल",
+            "एड्रेनलाईन",
+            "इन्सुलिन",
+            "ग्लूकॅगॉन"
+          ],
+          "solution": "एड्रेनलाईन हृदय ठोका आणि रक्तदाब वाढवते आणि ग्लायकोजनोलिसिस उत्तेजित करून रक्तातील ग्लूकोज खालचा करू शकते. कॉर्टिसॉल हृदय वाहिनीचे कार्य टिकवून ठेवते परंतु रक्तातील ग्लूकोज खालचा करत नाही. इन्सुलिन रक्तातील ग्लूकोज खालचा करते परंतु हृदय ठोका किंवा रक्तदाब वाढवत नाही. ग्लूकॅगॉन रक्तातील ग्लूकोज वाढवते परंतु रक्तातील ग्लूकोज खालचा करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses adrenaline with cortisol",
+        null,
+        "Confuses adrenaline with insulin",
+        "Confuses adrenaline with glucagon"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies adrenaline as the hormone responsible for the symptoms described. The reasoning for the distractors aligns with common misconceptions about the functions of these hormones.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a hormone is a steroid, which of the following is most likely to be true about its mechanism of action?",
+      "choices": [
+        "It binds to receptors on the cell membrane and triggers the production of second messengers",
+        "It enters the cell and interacts with the genome to regulate gene expression",
+        "It is stored in vesicles and released when needed",
+        "It is water-soluble and travels through the bloodstream"
+      ],
+      "answerIndex": 1,
+      "solution": "Steroid hormones are lipophilic, allowing them to pass through the cell membrane and bind to intracellular receptors, which then interact with the genome to regulate gene expression. Protein hormones typically bind to cell membrane receptors and use second messengers, while water-soluble hormones do not easily enter cells. Storage in vesicles is more common for peptide hormones, not steroids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक हार्मोन स्टेरॉइड है, तो निम्नलिखित में से कौन-सा उसके क्रियाविधि के बारे में सबसे अधिक संभावित सत्य होगा?",
+          "choices": [
+            "यह कोशिका झिल्ली पर अभिनिम्नों से जुड़ता है और द्वितीयक संदेशवाहकों के उत्पादन को उत्तेजित करता है",
+            "यह कोशिका में प्रवेश करता है और जीन अभिव्यक्ति के नियमन के लिए जीनोम के साथ अंतःक्रिया करता है",
+            "यह वेसिकल में भंडारित रहता है और आवश्यकता पड़ने पर निकल जाता है",
+            "यह जल-विलेय होता है और रक्तप्रवाह में यात्रा करता है"
+          ],
+          "solution": "स्टेरॉइड हार्मोन वसा-विलेय होते हैं, जिसके कारण वे कोशिका झिल्ली के माध्यम से पार हो सकते हैं और अंतःकोशिकीय अभिनिम्नों से जुड़ सकते हैं, जो जीनोम के साथ अंतःक्रिया करके जीन अभिव्यक्ति के नियमन में भाग लेते हैं। प्रोटीन हार्मोन आमतौर पर कोशिका झिल्ली अभिनिम्नों से जुड़ते हैं और द्वितीयक संदेशवाहकों का उपयोग करते हैं, जबकि जल-विलेय हार्मोन कोशिकाओं में आसानी से प्रवेश नहीं कर सकते। वेसिकल में भंडारण आमतौर पर पेप्टाइड हार्मोन के लिए होता है, स्टेरॉइड के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology and meaning of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा हॉर्मोन स्टेरॉइड असेल, तर खालीलपैकी कोणते त्याच्या क्रियापद्धतीबद्दल सर्वात शक्य असेल?",
+          "choices": [
+            "तो कोशिकेच्या कोशिकाकलेच्या रिसेप्टरशी जुळतो आणि द्वितीय संदेशवाहकांची उत्पादन करतो",
+            "तो कोशिकेत प्रवेश करतो आणि जीन व्यवस्थापनासाठी जीनोमशी बंधन करतो",
+            "तो वेसिकलमध्ये भंडारलेला असतो आणि आवश्यकतेनुसार स्रावित होतो",
+            "तो पाण्यात विरघळणारा असतो आणि रक्तप्रवाहात वाहतो"
+          ],
+          "solution": "स्टेरॉइड हॉर्मोन लिपोफिलिक असतात, ज्यामुळे ते कोशिकाकलेमधून पार करू शकतात आणि अंतःकोशिकीय रिसेप्टरशी बंधन करू शकतात, जे जीन व्यवस्थापनासाठी जीनोमशी बंधन करतात. प्रोटीन हॉर्मोन सामान्यतः कोशिकाकलेच्या रिसेप्टरशी जुळतात आणि द्वितीय संदेशवाहकांचा वापर करतात, जर जलविलेय हॉर्मोन कोशिकांमध्ये सहज प्रवेश करू शकत नाहीत. वेसिकलमध्ये भंडारण हे पेप्टाइड हॉर्मोनसाठी अधिक सामान्य असते, स्टेरॉइडसाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes the mechanism of protein hormones",
+        null,
+        "Confuses the solubility of steroid hormones",
+        "Incorrectly assumes that all hormones are stored in vesicles"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as steroid hormones are lipophilic and can enter the cell to interact with the genome. The other options describe mechanisms for protein hormones or are incorrect.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the primary function of thymosins?",
+      "choices": [
+        "Regulate blood calcium levels",
+        "Regulate the sleep-wake cycle",
+        "Support red blood cell formation",
+        "Differentiate T-lymphocytes"
+      ],
+      "answerIndex": 3,
+      "solution": "Thymosins are responsible for the development and maturation of T-lymphocytes, which are crucial for cell-mediated immunity. Other functions, like regulating blood calcium, are handled by different hormones such as parathyroid hormone. Similarly, melatonin controls the sleep-wake cycle, and thyroid hormones support red blood cell formation. Therefore, the correct answer is to differentiate T-lymphocytes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "थाइमोसिन का प्राथमिक कार्य क्या है?",
+          "choices": [
+            "रक्त कैल्शियम स्तर के नियमन",
+            "नींद-जागरण चक्र के नियमन",
+            "लाल रक्त कोशिका निर्माण में सहायता करना",
+            "टी-लिम्फोसाइट के विभेदन में सहायता करना"
+          ],
+          "solution": "थाइमोसिन टी-लिम्फोसाइट के विकास एवं परिपक्वता के लिए उत्तरदायी होते हैं, जो कोशिका-आधारित प्रतिरक्षा के लिए महत्वपूर्ण होते हैं। अन्य कार्य, जैसे रक्त कैल्शियम के नियमन, अलग हार्मोन जैसे पैराथायरॉइड हार्मोन द्वारा किए जाते हैं। इसी प्रकार, मेलाटोनिन नींद-जागरण चक्र को नियंत्रित करता है, और थायरॉइड हार्मोन लाल रक्त कोशिका निर्माण में सहायता करते हैं। इसलिए सही उत्तर टी-लिम्फोसाइट के विभेदन में सहायता करना है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used in a Hindi-medium biology context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "थायमोसिनचे प्राथमिक कार्य काय आहे?",
+          "choices": [
+            "रक्त कॅल्शियमचे पातळी नियंत्रित करणे",
+            "नींद-जागरण चक्र नियंत्रित करणे",
+            "लाल रक्त पेशींचे निर्माण समर्थन करणे",
+            "टी-लिम्फोसाइटचे विविधीकरण करणे"
+          ],
+          "solution": "थायमोसिन टी-लिम्फोसाइटच्या विकास आणि परिणतीसाठी जबाबदार आहेत, जे कोशिका-मध्यस्थित प्रतिरोधक शक्तीसाठी महत्वपूर्ण आहेत. इतर कार्ये, जसे की रक्त कॅल्शियमचे पातळी नियंत्रित करणे, इतर हॉर्मोन जसे की पॅराथायरॉइड हॉर्मोन द्वारे केले जातात. समानपणे, मेलॅटॉनिन नींद-जागरण चक्र नियंत्रित करते आणि थायरॉइड हॉर्मोन लाल रक्त पेशींच्या निर्माणाला समर्थन करतात. त्यामुळे, योग्य उत्तर टी-लिम्फोसाइटचे विविधीकरण करणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses thymosins with TCT and PTH",
+        "Confuses thymosins with melatonin",
+        "Confuses thymosins with thyroid hormones",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the role of thymosins in T-lymphocyte differentiation and correctly attributes the other functions to other hormones. The reasoning aligns with standard biological knowledge.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person has a deficiency in aldosterone, which of the following would most likely occur?",
+      "choices": [
+        "Increased blood pressure",
+        "Increased reabsorption of Na and water",
+        "Decreased blood volume",
+        "Decreased excretion of K and phosphate ions"
+      ],
+      "answerIndex": 2,
+      "solution": "Aldosterone stimulates the reabsorption of Na and water and excretion of K and phosphate. A deficiency would lead to decreased reabsorption of Na and water, resulting in decreased blood volume. The other options describe the normal function of aldosterone.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति में अल्डोस्टेरॉन की कमी होती है, तो निम्नलिखित में से कौन-सा अत्यधिक संभावना है?",
+          "choices": [
+            "बढ़ी हुई रक्त दाब",
+            "Na एवं जल के पुनः अवशोषण में वृद्धि",
+            "कम रक्त आयतन",
+            "K एवं फॉस्फेट आयनों के उत्सर्जन में कमी"
+          ],
+          "solution": "अल्डोस्टेरॉन Na एवं जल के पुनः अवशोषण एवं K एवं फॉस्फेट के उत्सर्जन को उत्तेजित करता है। अल्डोस्टेरॉन की कमी नाटी एवं जल के पुनः अवशोषण में कमी के कारण रक्त आयतन में कमी के कारण होगी। अन्य विकल्प अल्डोस्टेरॉन के सामान्य कार्य का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used for medical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीला अल्डोस्टेरॉनची कमतरता असेल, तर खालीलपैकी काय असण्याची शक्यता सर्वात जास्त असेल?",
+          "choices": [
+            "रक्तदाब वाढला",
+            "Na आणि पाणी पुन्हा अवशोषित करणे वाढली",
+            "रक्त आयता कमी झाला",
+            "K आणि फॉस्फेट आयनांचा निर्मोक कमी झाला"
+          ],
+          "solution": "अल्डोस्टेरॉन नॅट्रियम आणि पाणी पुन्हा अवशोषित करतो आणि के आणि फॉस्फेट निर्मोक करतो. कमतरतेमुळे नॅट्रियम आणि पाणी पुन्हा अवशोषित करणे कमी होते, ज्यामुळे रक्त आयता कमी होतो. इतर विकल्प अल्डोस्टेरॉनच्या सामान्य कार्याचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning. Technical terms like 'अल्डोस्टेरॉन' (aldosterone), 'नॅट्रियम' (sodium), 'के' (potassium), 'फॉस्फेट' (phosphate) are correctly used as per Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses aldosterone deficiency with increased blood pressure",
+        "Confuses aldosterone deficiency with increased reabsorption of Na and water",
+        null,
+        "Confuses aldosterone deficiency with decreased excretion of K and phosphate ions"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the physiological role of aldosterone. The key is properly justified, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important for hormones to bind to specific receptors on target cells?",
+      "choices": [
+        "To ensure that the hormone is broken down quickly in the bloodstream",
+        "To prevent the hormone from affecting non-target cells",
+        "To increase the rate of hormone synthesis",
+        "To allow the hormone to travel long distances in the bloodstream"
+      ],
+      "answerIndex": 1,
+      "solution": "Hormones must bind to specific receptors to ensure they only affect the cells they are intended to, preventing unintended effects on other cells. This specificity is crucial for proper bodily function. The other options do not relate to the role of receptor specificity in hormone action.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हार्मोन के लक्षित कोशिकाओं पर विशिष्ट स्थानों पर बंधन क्यों महत्वपूर्ण है?",
+          "choices": [
+            "ताकि हार्मोन रक्त प्रवाह में तेजी से टूट जाए",
+            "ताकि हार्मोन अन्य कोशिकाओं को प्रभावित न करे",
+            "ताकि हार्मोन के संश्लेषण की दर बढ़ जाए",
+            "ताकि हार्मोन रक्त प्रवाह में लंबी दूरी तक यात्रा कर सके"
+          ],
+          "solution": "हार्मोन को विशिष्ट स्थानों पर बंधन आवश्यक है ताकि वे केवल उन कोशिकाओं को प्रभावित कर सकें जिनके लिए वे बने हों, अन्य कोशिकाओं पर अनपेक्षित प्रभाव रोकने के लिए। इस विशिष्टता का शरीर के सही कार्य के लिए बहुत महत्व है। अन्य विकल्प हार्मोन के कार्य में स्थानों की विशिष्टता के कार्य से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हॉर्मोन्सना लक्ष्य कोशिकांवरील विशिष्ट रिसेप्टरशी बांधले जाणे का महत्वपूर्ण आहे?",
+          "choices": [
+            "हॉर्मोन रक्तात वेगाने तोडले जाईल याची खात्री करणे",
+            "हॉर्मोन निर्देशित नसलेल्या कोशिकांवर प्रभाव टाकू नये याची खात्री करणे",
+            "हॉर्मोन निर्मितीच्या दरात वाढ करणे",
+            "हॉर्मोन रक्तात दूर अंतरावर पसरू शकेल याची खात्री करणे"
+          ],
+          "solution": "हॉर्मोन्सना विशिष्ट रिसेप्टरशी बांधले जाणे आवश्यक आहे कारण त्यांनी त्यांच्या निर्देशित कोशिकांवरच लक्ष ठेवावे लागते आणि इतर कोशिकांवर अपेक्षित नसलेला प्रभाव टाकू नये. ही विशिष्टता शरीराच्या योग्य कार्यासाठी महत्वपूर्ण आहे. इतर विकल्प हॉर्मोन क्रियेमध्ये रिसेप्टर विशिष्टतेच्या भूमिकेशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the role of receptor specificity in hormone breakdown",
+        null,
+        "Fails to recognize that receptor specificity prevents hormone effects on non-target cells",
+        "Confuses receptor function with hormone transport"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as receptor specificity ensures that hormones only affect target cells. The other options reflect common misconceptions about hormone function.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo119.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 19: Oordination and",
+            "19.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T05:14:05.368Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

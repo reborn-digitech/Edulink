@@ -1,0 +1,549 @@
+{
+  "subject": "MATHS",
+  "classLevel": 3,
+  "chapter": "Chapter 14 — Patterns",
+  "name": "Patterns",
+  "slug": "balbharati-maths-3-patterns",
+  "summary": "The chapter teaches how to recognize and create patterns using numbers and shapes.",
+  "position": 14,
+  "source": "generated against Balbharati Mathematics, Class 3, chapter 14 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 14 - पैटर्न",
+      "summary": "अध्याय में संख्याओं और आकृतियों के पैटर्न की पहचान और बनाना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 14 - पॅटर्न",
+      "summary": "हा अध्याय संख्या आणि आकृतींच्या पॅटर्न ओळखण्यास आणि तयार करण्यास शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "३ री गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T08:31:38.935Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the next number in the pattern 3, 6, 9, 12?",
+      "choices": [
+        "15",
+        "13",
+        "14",
+        "16"
+      ],
+      "answerIndex": 0,
+      "solution": "The pattern increases by 3 each time. Adding 3 to 12 gives 15. 13 is 1 more than 12, 14 is 2 more, and 16 is 4 more, so they are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पैटर्न 3, 6, 9, 12 में अगली संख्या क्या है?",
+          "choices": [
+            "15",
+            "13",
+            "14",
+            "16"
+          ],
+          "solution": "पैटर्न प्रत्येक बार 3 से बढ़ता है। 12 में 3 जोड़ने पर 15 प्राप्त होता है। 13, 12 से 1 अधिक है, 14, 12 से 2 अधिक है और 16, 12 से 4 अधिक है, इसलिए वे गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीतील अनुक्रम 3, 6, 9, 12 चा आगेला संख्या कोणती?",
+          "choices": [
+            "15",
+            "13",
+            "14",
+            "16"
+          ],
+          "solution": "आकृतीतील अनुक्रम प्रत्येकवेळी 3 ने वाढत आहे. 12 मध्ये 3 जोडल्यास 15 मिळते. 13 ही 12 पेक्षा 1 ने जास्त आहे, 14 ही 2 ने जास्त आहे आणि 16 ही 4 ने जास्त आहे, म्हणून ते चूक आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds 1 to the previous number",
+        "adds 2 to the previous number",
+        "adds 4 to the previous number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The pattern is clearly an arithmetic sequence with a common difference of 3. The solution correctly identifies 15 as the next number, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 63,
+          "pageStart": 131,
+          "pageEnd": 133,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 64,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 65,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 66,
+          "pageStart": 138,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:31:38.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of a pattern?",
+      "choices": [
+        "A line of cars in a parking lot",
+        "A random collection of toys",
+        "A group of people standing in a circle",
+        "A set of numbers increasing by 2"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'A set of numbers increasing by 2' because it shows a clear and consistent pattern. The other options do not represent a predictable or repeating sequence.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक पैटर्न का उदाहरण है?",
+          "choices": [
+            "पार्किंग लॉट में एक पंक्ति में कारें",
+            "खिलौनों का यादृच्छिक संग्रह",
+            "एक वृत्त में खड़े लोगों का समूह",
+            "2 द्वारा बढ़ती संख्याओं का सेट"
+          ],
+          "solution": "सही उत्तर '2 द्वारा बढ़ती संख्याओं का सेट' है क्योंकि यह एक स्पष्ट और नियमित पैटर्न दर्शाता है। अन्य विकल्प पूर्वानुमान योग्य या दोहराए जाने वाले अनुक्रम का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The correct answer remains in the same position, and the distractors are still incorrect. Technical terms like 'पैटर्न' (pattern) are used appropriately.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक पॅटर्नचे उदाहरण आहे?",
+          "choices": [
+            "पार्किंग लॉटमधील कारची लाईन",
+            "खेळण्यांची अयोग्य गोळा",
+            "वर्तुळात उभे राहिलेल्या लोकांचा गट",
+            "दोनने वाढत जाणारी संख्यांची एकत्रित वस्तु"
+          ],
+          "solution": "बरोबर उत्तर 'दोनने वाढत जाणारी संख्यांची एकत्रित वस्तु' आहे कारण ते स्पष्ट आणि संतत असलेल्या पॅटर्नचे दर्शन करते. इतर विकल्प पूर्वनिर्धारित किंवा पुनरावृत्ती करणारा अनुक्रम दर्शवित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for 'pattern' and 'sequence'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses randomness with pattern",
+        "Fails to recognize a sequence",
+        "Chooses a non-repeating arrangement",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly the only option that demonstrates a clear, consistent pattern. The distractors are plausible misconceptions for students at this level.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 63,
+          "pageStart": 131,
+          "pageEnd": 133,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 64,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 65,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 66,
+          "pageStart": 138,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:31:38.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following patterns follows the rule 'add 3' starting from 5?",
+      "choices": [
+        "5, 8, 11, 14",
+        "5, 7, 10, 13",
+        "5, 9, 12, 15",
+        "5, 6, 9, 12"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is '5, 8, 11, 14' because each number increases by 3. The other options do not follow the 'add 3' rule consistently.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा पैटर्न 5 से शुरू होकर '3 जोड़ें' के नियम का अनुसरण करता है?",
+          "choices": [
+            "5, 8, 11, 14",
+            "5, 7, 10, 13",
+            "5, 9, 12, 15",
+            "5, 6, 9, 12"
+          ],
+          "solution": "सही उत्तर '5, 8, 11, 14' है क्योंकि प्रत्येक संख्या में 3 की वृद्धि होती है। अन्य विकल्प '3 जोड़ें' के नियम का अनुसरण नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील पैकी कोणता आकृती नियम '3 जोडा' च्या पायाभूत 5 पासून अनुसरतो?",
+          "choices": [
+            "5, 8, 11, 14",
+            "5, 7, 10, 13",
+            "5, 9, 12, 15",
+            "5, 6, 9, 12"
+          ],
+          "solution": "सही उत्तर '5, 8, 11, 14' आहे कारण प्रत्येक संख्या 3 ने वाढते. इतर विकल्प '3 जोडा' नियमाचे नियमितपणे अनुसरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses adding 3 with adding 2 then 3 then 3",
+        "Adds 2 instead of 3",
+        "Adds 4 instead of 3"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct pattern is 5, 8, 11, 14, as each number increases by 3. The other options have inconsistent or incorrect increments, and the author's reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 63,
+          "pageStart": 131,
+          "pageEnd": 133,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 64,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 65,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 66,
+          "pageStart": 138,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:31:38.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If Paresh jumps in steps of 6 from the number 18, what is the next number he will land on?",
+      "choices": [
+        "24",
+        "22",
+        "20",
+        "18"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 6 to 18 gives 24. 22 is 4 more than 18, 20 is 2 more, and 18 is the starting number, so they are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि परेश संख्या 18 से 6 के कदमों में लंगड़ाता है, तो वह अगली कौन सी संख्या पर उतरेगा?",
+          "choices": [
+            "24",
+            "22",
+            "20",
+            "18"
+          ],
+          "solution": "18 में 6 जोड़ने पर 24 प्राप्त होता है। 22, 18 से 4 अधिक है, 20, 18 से 2 अधिक है और 18 शुरुआती संख्या है, इसलिए वे गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पृथ्वी 18 या संख्येपासून 6 च्या टप्प्याने उडी मारतो, तर तो लगेच कोणती संख्या लागून राहील?",
+          "choices": [
+            "24",
+            "22",
+            "20",
+            "18"
+          ],
+          "solution": "18 मध्ये 6 जोडल्यास 24 मिळते. 22 ही 18 पेकी 4 अधिक आहे, 20 ही 2 अधिक आहे आणि 18 ही सुरुवातीची संख्या आहे, म्हणून ते चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate mathematical terminology used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds 4 to the starting number",
+        "adds 2 to the starting number",
+        "does not add anything to the starting number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 24, as adding 6 to 18 gives 24. The other options represent incorrect additions or no addition at all, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 63,
+          "pageStart": 131,
+          "pageEnd": 133,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 64,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 65,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 66,
+          "pageStart": 138,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:31:38.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a pattern starts at 5 and increases by 3 each time, what is the 10th number in the sequence?",
+      "choices": [
+        "32",
+        "35",
+        "29",
+        "38"
+      ],
+      "answerIndex": 0,
+      "solution": "The sequence is 5, 8, 11, 14, 17, 20, 23, 26, 29, 32. 35 is the 11th number, 29 is the 9th, and 38 is the 12th, so they are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पैटर्न 5 से शुरू होता है और प्रत्येक बार 3 बढ़ता है, तो अनुक्रम में 10वां संख्या क्या है?",
+          "choices": [
+            "32",
+            "35",
+            "29",
+            "38"
+          ],
+          "solution": "अनुक्रम 5, 8, 11, 14, 17, 20, 23, 26, 29, 32 है। 35 ग्यारहवां संख्या है, 29 नौवां है, और 38 बारहवां है, इसलिए वे गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक क्रम 5 वरून सुरू होतो आणि प्रत्येक वेळी 3 ने वाढतो, तर त्या अनुक्रमातील 10वा संख्या काय असेल?",
+          "choices": [
+            "32",
+            "35",
+            "29",
+            "38"
+          ],
+          "solution": "अनुक्रम 5, 8, 11, 14, 17, 20, 23, 26, 29, 32 आहे. 35 ही 11वी संख्या आहे, 29 ही 9वी आहे, आणि 38 ही 12वी आहे, त्यामुळे ते चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "counts 11 steps from the starting number",
+        "counts 9 steps from the starting number",
+        "counts 12 steps from the starting number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 32, as the 10th term in the sequence starting at 5 and increasing by 3 each time is 5 + 3*(10-1) = 32. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 63,
+          "pageStart": 131,
+          "pageEnd": 133,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 64,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 65,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 66,
+          "pageStart": 138,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T08:31:38.935Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -4,24 +4,24 @@
   "chapter": "Chapter 3 — Mindful Eating: A Path to a Healthy Body",
   "name": "Mindful Eating: A Path to a Healthy Body",
   "slug": "science-6-mindful-eating-a-pathto-a-healthy-body",
-  "summary": "This chapter explains how to eat mindfully and choose a balanced diet for a healthy life.",
+  "summary": "This chapter discusses different types of food, their components, how to test them, and the importance of a balanced diet and nutritious grains.",
   "position": 3,
   "source": "generated against NCERT Science, Class 6, chapter 3 (Reprint 2026-27)",
   "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
   "translations": {
     "hi": {
-      "name": "खाने के बारे में ध्यान से सोचना: स्वस्थ शरीर का रास्ता",
-      "summary": "इस अध्याय में ध्यान से खाने और स्वस्थ जीवन के लिए संतुलित आहार के चयन के बारे में समझाया गया है।"
+      "name": "खाने के बारे में ध्यान रखना: स्वस्थ शरीर का रास्ता",
+      "summary": "यह अध्याय विभिन्न प्रकार के भोजन, उनके घटक, उनकी जांच करने के तरीके और संतुलित आहार और पोषक अनाज के महत्व के बारे में बताता है।"
     },
     "mr": {
-      "name": "मन से खाणे चाल: आरोग्याचा मार्ग",
-      "summary": "हा अध्याय आरोग्यासाठी मनाने आणि संतुलित आहार निवडण्याच्या मार्गाबद्दल समज देतो."
+      "name": "खाणे बद्दल ध्यान देणे: स्वस्थ शरीराचा मार्ग",
+      "summary": "हा अध्याय विविध भोजनाचे प्रकार, त्यांचे घटक, त्यांची तपासणी करण्याचे पद्धती आणि संतुलित आहार आणि पोषक अन्नांच्या महत्वाबद्दल सांगतो."
     }
   },
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T18:58:11.032Z",
+  "generatedAt": "2026-11-07T07:10:58.350Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -6015,6 +6015,938 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T19:32:21.058Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a nutrient that helps in body growth and repair?",
+      "choices": [
+        "Carbohydrates",
+        "Fats",
+        "Vitamins",
+        "Proteins"
+      ],
+      "answerIndex": 3,
+      "solution": "Proteins are the correct answer because they are essential for building and repairing tissues in the body. Carbohydrates provide energy, fats also serve as an energy source and help with cell structure, and vitamins support various bodily functions but do not directly contribute to growth and repair.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक पोषक तत्व है जो शरीर के विकास और मरम्मत में सहायता करता है?",
+          "choices": [
+            "कार्बोहाइड्रेट्स",
+            "वसा",
+            "विटामिन्स",
+            "प्रोटीन्स"
+          ],
+          "solution": "प्रोटीन्स सही उत्तर है क्योंकि वे शरीर में ऊतकों के निर्माण और मरम्मत के लिए आवश्यक होते हैं। कार्बोहाइड्रेट्स ऊर्जा प्रदान करते हैं, वसा भी ऊर्जा के स्रोत के रूप में कार्य करते हैं और कोशिका संरचना में सहायता करते हैं, और विटामिन्स शरीर के विभिन्न कार्यों का समर्थन करते हैं लेकिन विकास और मरम्मत में सीधे योगदान नहीं देते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पोषक तत्व शरीराच्या वाढीसाठी आणि नैसर्गिक बरोबरीसाठी मदत करतो?",
+          "choices": [
+            "कार्बोहायड्रेट्स",
+            "तेले",
+            "व्हिटॅमिन्स",
+            "प्रोटीन्स"
+          ],
+          "solution": "प्रोटीन्स हे बरोबरीसाठी आणि शरीराच्या ऊतींच्या बांधकामासाठी आवश्यक असतात. कार्बोहायड्रेट्स ऊर्जा पुरवतात, तेले ऊर्जा स्त्रोत आणि सेल संरचना मदत करतात, आणि व्हिटॅमिन्स शरीराच्या विविध कार्यांना मदत करतात परंतु वाढीसाठी आणि बरोबरीसाठी सीधा योगदान देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses energy sources with body-building nutrients",
+        "Confuses energy sources with body-building nutrients",
+        "Confuses protective nutrients with body-building nutrients",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Proteins), as they are the primary nutrients for body growth and repair. The author's reasoning aligns with scientific understanding, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of a food that is rich in dietary fibre?",
+      "choices": [
+        "White bread",
+        "Noodles",
+        "Biscuits",
+        "Whole grains"
+      ],
+      "answerIndex": 3,
+      "solution": "Whole grains are rich in dietary fibre because they contain the entire grain kernel, including the bran and germ, which are high in fibre. White bread, noodles, and biscuits are made from refined grains that have had the fibre-rich parts removed during processing. Therefore, whole grains are the best source of dietary fibre among the options provided.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक ऐसा भोजन का उदाहरण है जो आहार रेशे में समृद्ध है?",
+          "choices": [
+            "सफेद रोटी",
+            "नूडल्स",
+            "बिस्कुट",
+            "पूर्ण अनाज"
+          ],
+          "solution": "पूर्ण अनाज आहार रेशे में समृद्ध होते हैं क्योंकि वे पूरे अनाज के दाने को समाविष्ट करते हैं, जिसमें ब्रान और जर्म शामिल होते हैं, जो रेशे में समृद्ध होते हैं। सफेद रोटी, नूडल्स और बिस्कुट अनाज के अपरिष्कृत रूप से बनाए जाते हैं जिनमें प्रक्रिया के दौरान रेशे वाले हिस्से हटा दिए जाते हैं। इसलिए, प्रदान किए गए विकल्पों में पूर्ण अनाज आहार रेशे का सबसे अच्छा स्रोत है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for dietary fibre and grain types.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते खाद्य पदार्थ आहारी फायबरमध्ये समृद्ध आहे?",
+          "choices": [
+            "काळ्या रोटी",
+            "नूडल्स",
+            "बिस्किट",
+            "पूर्ण धान्य"
+          ],
+          "solution": "पूर्ण धान्य आहारी फायबरमध्ये समृद्ध असतात कारण ते पूर्ण धान्याच्या कोरड्या भागासह ब्रॅन आणि गर्म घटकांचा समावेश करतात, जे फायबरमध्ये समृद्ध असतात. काळ्या रोटी, नूडल्स आणि बिस्किट अशा खाद्य पदार्थांमध्ये फायबरमध्ये समृद्ध भाग उत्पादन प्रक्रियेदरम्यान दूर केले गेले आहेत. त्यामुळे, पूर्ण धान्य हे प्रदान केलेल्या पर्यायांमध्ये आहारी फायबरचे उत्तम स्रोत आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for dietary fibre and grain types.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a processed food low in fibre",
+        "Chooses a processed food low in fibre",
+        "Chooses a processed food low in fibre",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies whole grains as the only option rich in dietary fibre, and the reasoning aligns with the author's explanation. The distractors are all processed foods low in fibre, which is a valid and common misconception.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a person misses a meal, why do they feel tired and less energetic?",
+      "choices": [
+        "Because they are not used to skipping meals",
+        "Because the body needs food to function properly",
+        "Because they have not exercised enough",
+        "Because they are not getting enough sleep"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is because the body needs food to function properly. Food provides the energy and nutrients necessary for the body to carry out its daily activities. The other options are not directly related to the body's need for energy from food.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति एक भोजन छोड़ देता है, तो वह थका हुआ और कम ऊर्जावान क्यों महसूस करता है?",
+          "choices": [
+            "क्योंकि वे भोजन छोड़ने के अभ्यस्त नहीं हैं",
+            "क्योंकि शरीर को भोजन की आवश्यकता होती है ताकि ठीक तरह से काम कर सके",
+            "क्योंकि वे पर्याप्त व्यायाम नहीं करते",
+            "क्योंकि वे पर्याप्त नींद नहीं पा रहे हैं"
+          ],
+          "solution": "सही उत्तर यह है कि शरीर को भोजन की आवश्यकता होती है ताकि ठीक तरह से काम कर सके। भोजन शरीर के दैनिक कार्य करने के लिए आवश्यक ऊर्जा और पोषक तत्व प्रदान करता है। अन्य विकल्प भोजन से ऊर्जा की आवश्यकता के सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately conveys the original meaning with appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीला एका भोजनाचा अभाव असेल, तर त्यांना थकलेले आणि कमी ऊर्जावान वाटते कारण?",
+          "choices": [
+            "कारण ते भोजन उडवण्याच्या सवयीला नाहीत",
+            "कारण शरीराला योग्यरित्या कार्य करण्यासाठी खाद्य आवश्यक आहे",
+            "कारण त्यांनी पुरेसे व्यायाम केलेला नाही",
+            "कारण त्यांना पुरेसे झोप मिळत नाही"
+          ],
+          "solution": "योग्य उत्तर हे शरीराला योग्यरित्या कार्य करण्यासाठी खाद्य आवश्यक आहे. खाद्य शरीराला दैनिक क्रियाकलाप करण्यासाठी आवश्यक ऊर्जा आणि पोषक तत्व पुरवते. इतर विकल्प खाद्यापासून ऊर्जेच्या आवश्यकतेशी सीधा संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes a personal habit rather than a biological reason",
+        null,
+        "Mistakes the reason for feeling tired as being due to lack of exercise",
+        "Confuses the cause of tiredness with lack of sleep"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the body needs food for energy and proper function. The other options represent common misconceptions about the causes of tiredness.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.1 What Do We Eat?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.1 What Do We Eat?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.1 What Do We Eat?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.2 What are the Components of Food?",
+            "स्वस्थ आहार, स्वस्थ जी्व न"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main function of proteins in our diet?",
+      "choices": [
+        "Provide energy",
+        "Build and repair body tissues",
+        "Strengthen bones",
+        "Improve vision"
+      ],
+      "answerIndex": 1,
+      "solution": "Proteins are body-building nutrients and help in building and repairing body tissues. While carbohydrates provide energy, vitamins strengthen the body, and some nutrients improve vision, the main function of proteins is to build and repair tissues. The other options are incorrect because they describe the roles of other nutrients.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हमारे आहार में प्रोटीन का मुख्य कार्य क्या है?",
+          "choices": [
+            "ऊर्जा प्रदान करना",
+            "शरीर के ऊतकों का निर्माण एवं मरम्मत करना",
+            "हड्डियों को मजबूत करना",
+            "दृष्टि में सुधार करना"
+          ],
+          "solution": "प्रोटीन शरीर-निर्माणकारी पोषक तत्व होते हैं एवं शरीर के ऊतकों के निर्माण एवं मरम्मत में सहायता करते हैं। जबकि कार्बोहाइड्रेट ऊर्जा प्रदान करते हैं, विटामिन शरीर को मजबूत करते हैं, एवं कुछ पोषक तत्व दृष्टि में सुधार करते हैं, प्रोटीन का मुख्य कार्य ऊतकों के निर्माण एवं मरम्मत करना होता है। अन्य विकल्प गलत हैं क्योंकि वे अन्य पोषक तत्वों के कार्यों का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with textbook language.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आमच्या आहारात प्रोटीनचे मुख्य कार्य काय आहे?",
+          "choices": [
+            "ऊर्जा पुरवतात",
+            "शरीराचे तंतू बांधतात आणि त्यांचे नुकसान भरून काढतात",
+            "हाडे मजबूत करतात",
+            "दृष्टी सुधारतात"
+          ],
+          "solution": "प्रोटीन हे शरीर बांधणारे पोषक घटक आहेत आणि शरीराच्या तंतूंच्या बांधकामात आणि नुकसान भरून काढण्यात मदत करतात. कार्बोहायड्रेट्स ऊर्जा पुरवतात, व्हिटॅमिन्स शरीर मजबूत करतात, आणि काही पोषक घटक दृष्टी सुधारतात, पण प्रोटीनचे मुख्य कार्य तंतूंच्या बांधकामात आणि नुकसान भरून काढण्यात आहे. इतर विकल्प चुकीचे आहेत कारण ते इतर पोषक घटकांच्या कार्याचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of carbohydrates",
+        null,
+        "Thinks proteins strengthen bones",
+        "Mistakenly believes proteins improve vision"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as proteins are primarily responsible for building and repairing body tissues. The author's reasoning aligns with standard nutritional science, and the misconceptions listed for the wrong options are common among students.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Why are laddoos considered a good source of energy, especially in winter?",
+      "choices": [
+        "Because they are sweet and tasty",
+        "Because they contain ghee and nuts",
+        "Because they are easy to make",
+        "Because they are traditional"
+      ],
+      "answerIndex": 1,
+      "solution": "Laddoos containing ghee and nuts are considered a good source of energy because fats like those in ghee and nuts provide a high amount of energy, which helps in keeping the body warm during winter. Other options do not relate to the energy content or the specific properties that make laddoos effective for energy. Sweetness, taste, ease of preparation, and tradition do not directly contribute to energy provision.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सर्दियों में लड्डू ऊर्जा के अच्छे स्रोत माने जाते हैं, क्यों?",
+          "choices": [
+            "क्योंकि वे मीठे और स्वादिष्ट होते हैं",
+            "क्योंकि वे घी और नट्स रखते हैं",
+            "क्योंकि वे बनाने में आसान होते हैं",
+            "क्योंकि वे पारंपरिक होते हैं"
+          ],
+          "solution": "घी और नट्स वाले लड्डू ऊर्जा के अच्छे स्रोत माने जाते हैं क्योंकि घी और नट्स में वसा जैसे पदार्थ ऊर्जा की उच्च मात्रा प्रदान करते हैं, जो सर्दियों में शरीर को गर्म रखने में मदद करते हैं। अन्य विकल्प ऊर्जा सामग्री या लड्डू के ऊर्जा प्रदान करने में विशिष्ट गुणों से संबंधित नहीं हैं। मीठापन, स्वाद, बनाने की आसानी और पारंपरिकता ऊर्जा प्रदान करने में सीधे योगदान नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology common in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शिशिरात लड्डू ऊर्जा चांगला स्रोत म्हणून का गणले जातात?",
+          "choices": [
+            "कारण ते मीठ आणि स्वादिष्ट आहेत",
+            "कारण त्यांमध्ये घी आणि बदाम आहेत",
+            "कारण ते बनवण्यास सोपे आहेत",
+            "कारण ते पारंपारिक आहेत"
+          ],
+          "solution": "घी आणि बदाम असलेले लड्डू ऊर्जा चांगला स्रोत मानले जातात कारण घी आणि बदाम यांसारख्या चरबींमधून उच्च प्रमाणात ऊर्जा मिळते, जी शिशिरात शरीराला गरम ठेवण्यास मदत करते. इतर विकल्प ऊर्जा विषयक नाहीत किंवा लड्डू ऊर्जा करिता प्रभावी बनवतात अशा विशिष्ट गुणांशी संबंधित नाहीत. मीठ, स्वाद, बनवण्याची सोपेपणा आणि पारंपारिकता ऊर्जा प्रदान करण्याशी सीधा संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology for food items and energy concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on taste rather than nutritional value",
+        null,
+        "Focuses on tradition rather than energy content",
+        "Mistakes the reason for their popularity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as ghee and nuts provide energy through fat, which is essential in winter. The other options focus on taste, tradition, or ease of preparation, which are not related to the energy content.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.1 What Do We Eat?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.1 What Do We Eat?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.1 What Do We Eat?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.2 What are the Components of Food?",
+            "स्वस्थ आहार, स्वस्थ जी्व न"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Reshma has trouble seeing in dim light. The doctor prescribed a vitamin supplement and advised her to include certain foods in her diet. Which deficiency disease is she most likely suffering from?",
+      "choices": [
+        "Scurvy",
+        "Rickets",
+        "Night blindness",
+        "Anemia"
+      ],
+      "answerIndex": 2,
+      "solution": "Night blindness is caused by a deficiency of vitamin A. Since Reshma has trouble seeing in dim light, this is the most likely deficiency. Scurvy is caused by a lack of vitamin C, rickets by a lack of vitamin D, and anemia by a lack of iron. The other options are incorrect because they are caused by different deficiencies.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रेशमा कम रोशनी में देखने में कठिनाई महसूस करती है। डॉक्टर ने एक विटामिन सुप्लीमेंट की निर्धारित की और उसे अपने आहार में कुछ खाद्य पदार्थों को शामिल करने की सलाह दी। वह अधिक संभावना से किस कमी रोग में पीड़ित है?",
+          "choices": [
+            "स्कर्वी",
+            "रिकेट्स",
+            "रात की अंधापन",
+            "एनीमिया"
+          ],
+          "solution": "रात की अंधापन विटामिन ए की कमी के कारण होती है। चूंकि रेशमा कम रोशनी में देखने में कठिनाई महसूस करती है, इसलिए यह सबसे संभावित कमी है। स्कर्वी विटामिन सी की कमी के कारण होती है, रिकेट्स विटामिन डी की कमी के कारण होती है, और एनीमिया लौह धातु की कमी के कारण होती है। अन्य विकल्प गलत हैं क्योंकि वे अलग-अलग कमियों के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेश्माला अंधारात दिसण्यास त्रास होत आहे. डॉक्टरांनी तिला व्हिटॅमिन सप्लीमेंट लिहिला आहे आणि तिला आहारात काही खाद्यपदार्थ समाविष्ट करण्याचा सल्ला दिला आहे. तिला सर्वात जास्त कोणत्या अभावजन्य आजाराची लागण झाली असावी?",
+          "choices": [
+            "स्कर्वी",
+            "रिकेट्स",
+            "रात्रीची अंधता",
+            "एनेमिया"
+          ],
+          "solution": "रात्रीची अंधता व्हिटॅमिन ए च्या अभावामुळे होते. रेश्माला अंधारात दिसण्यास त्रास होत असल्यामुळे हा अभावजन्य आजार असणे शक्य आहे. स्कर्वी व्हिटॅमिन सी च्या अभावामुळे होते, रिकेट्स व्हिटॅमिन डी च्या अभावामुळे आणि एनेमिया लोहाच्या अभावामुळे होते. इतर विकल्प चुकीचे आहेत कारण त्यांच्यामुळे वेगळ्या अभावांमुळे आजार होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses scurvy with night blindness",
+        "Thinks rickets is related to vision",
+        null,
+        "Mistakenly believes anemia causes vision problems"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The reasoning is sound and aligns with standard nutritional science.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate",
+            "Learning further"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a protective nutrient?",
+      "choices": [
+        "Carbohydrates",
+        "Fats",
+        "Proteins",
+        "Vitamins"
+      ],
+      "answerIndex": 3,
+      "solution": "Vitamins are considered protective nutrients because they support the body's immune system and help prevent diseases. Unlike carbohydrates, fats, and proteins, which provide energy or build body structures, vitamins play a crucial role in maintaining overall health and protecting the body from illness.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक संरक्षक पोषक तत्व है?",
+          "choices": [
+            "कार्बोहाइड्रेट्स",
+            "वसा",
+            "प्रोटीन",
+            "विटामिन"
+          ],
+          "solution": "विटामिन संरक्षक पोषक तत्व माने जाते हैं क्योंकि वे शरीर के प्रतिरक्षा प्रणाली को समर्थन देते हैं और बीमारियों से बचाव में मदद करते हैं। कार्बोहाइड्रेट्स, वसा और प्रोटीन के विपरीत, जो ऊर्जा प्रदान करते हैं या शरीर की संरचना बनाते हैं, विटामिन स्वास्थ्य के रखरखाव में आवश्यक भूमिका निभाते हैं और शरीर को बीमारी से सुरक्षित रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard Hindi terminology for nutrients.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रक्षक पोषक घटक आहे?",
+          "choices": [
+            "कार्बोहायड्रेट्स",
+            "तेले",
+            "प्रोटीन्स",
+            "व्हिटॅमिन्स"
+          ],
+          "solution": "व्हिटॅमिन्स रक्षक पोषक घटक मानले जातात कारण ते शरीराच्या प्रतिकार व्यवस्थेला समर्थन देतात आणि आजारांपासून बचाव करतात. कार्बोहायड्रेट्स, तेले आणि प्रोटीन्स ऊर्जा पुरवतात किंवा शरीराच्या संरचनेचे बांधकाम करतात, तर व्हिटॅमिन्स एकूण आरोग्य बनविण्यात आणि आजारांपासून शरीराचे रक्षण करण्यात महत्त्वपूर्ण भूमिका बजावतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for nutritional concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses energy-providing nutrients",
+        "Confuses fat sources",
+        "Confuses protein sources",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Vitamins are indeed considered protective nutrients as they support the immune system and help prevent disease, as stated in the author's solution.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.2 What are the Components of Food?",
+            "स्वस्थ आहार, स्वस्थ जी्व न"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.2 What are the Components of Food?",
+            "स्वस्थ आहार, स्वस्थ जी्व न"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.2 What are the Components of Food?",
+            "स्वस्थ आहार, स्वस्थ जी्व न"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important to eat food that is locally grown?",
+      "choices": [
+        "It reduces food miles and supports local farmers",
+        "It is always cheaper",
+        "It is always more nutritious",
+        "It is always fresher"
+      ],
+      "answerIndex": 0,
+      "solution": "Eating locally grown food reduces food miles, which lowers transportation-related pollution and supports local agricultural communities. While local food can sometimes be fresher or more nutritious, these are not the main scientific reasons for its importance. The primary benefit is the environmental and economic impact of reducing long-distance transport.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्थानीय रूप से उगाए गए खाद्य पदार्थ का खाना क्यों महत्वपूर्ण है?",
+          "choices": [
+            "इससे खाद्य दूरी कम होती है और स्थानीय किसानों का समर्थन होता है",
+            "यह हमेशा सस्ता होता है",
+            "यह हमेशा अधिक पोषक होता है",
+            "यह हमेशा ताजा होता है"
+          ],
+          "solution": "स्थानीय रूप से उगाए गए खाद्य पदार्थ का खाना खाद्य दूरी कम करता है, जो परिवहन से जुड़े प्रदूषण को कम करता है और स्थानीय कृषि समुदायों का समर्थन करता है। यहां तक कि स्थानीय खाद्य पदार्थ कभी-कभी ताजा या अधिक पोषक हो सकता है, लेकिन इसके महत्व के मुख्य वैज्ञानिक कारण नहीं हैं। मुख्य लाभ लंबी दूरी के परिवहन के वातावरणीय और आर्थिक प्रभाव को कम करना है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with textbook language.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "स्थानिकरित्या उत्पादित खाद्य पदार्थ खाणे का महत्वाचे आहे?",
+          "choices": [
+            "ते खाद्य अंतर कमी करते आणि स्थानिक शेतकऱ्यांना समर्थन करते",
+            "ते नेहमीच खर्चिक असते",
+            "ते नेहमीच अधिक पोषक असते",
+            "ते नेहमीच ताजे असते"
+          ],
+          "solution": "स्थानिकरित्या उत्पादित खाद्य पदार्थ खाणे खाद्य अंतर कमी करते, जे परिवहनाशी संबंधित वातावरणीय प्रदूषण कमी करते आणि स्थानिक कृषी समुदायांना समर्थन करते. स्थानिक खाद्य पदार्थ अकस्मात ताजे किंवा पोषक असू शकते, परंतु त्याचे महत्व यांच्या वैज्ञानिक कारणांमध्ये नाही. प्रमुख फायदा लांब अंतराच्या परिवहनाच्या वातावरणीय आणि आर्थिक परिणामांवर असतो.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for 'food miles' ('खाद्य अंतर') and other concepts. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students may believe that local food is always less expensive without considering factors like seasonality or production costs",
+        "Believes all locally grown food is automatically healthier than non-local food",
+        "Pupils may incorrectly assume that all locally grown food is fresher without considering transportation or storage methods"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as it accurately reflects the primary reasons given for eating locally grown food. The other options represent common misconceptions that students might hold.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.4 Balanced Diet"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 11,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.4 Balanced Diet"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 12,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.5 Millets: Nutrition-rich Cereals"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.6 Food Miles: From Farm to Our Plate"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What happens to some nutrients when vegetables are cooked?",
+      "choices": [
+        "They increase",
+        "They remain the same",
+        "They get destroyed",
+        "They change colour"
+      ],
+      "answerIndex": 2,
+      "solution": "Cooking can break down certain nutrients, especially heat-sensitive ones like vitamin C, making them less available in the food. This process explains why some nutrients are lost when vegetables are cooked. The other options are incorrect because nutrients do not typically increase, remain the same, or change color due to cooking.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कुछ पोषक तत्वों के साथ भोजन करते समय क्या होता है?",
+          "choices": [
+            "वे बढ़ जाते हैं",
+            "वे समान रहते हैं",
+            "वे नष्ट हो जाते हैं",
+            "वे रंग बदल जाते हैं"
+          ],
+          "solution": "भोजन करने से कुछ पोषक तत्व, विशेष रूप से ताप संवेदनशील पोषक तत्व जैसे विटामिन सी, टूट सकते हैं, जिससे खाद्य पदार्थ में उनकी उपलब्धता कम हो जाती है। इस प्रक्रिया के कारण कुछ पोषक तत्वों के भोजन करते समय नुकसान हो जाता है। अन्य विकल्प गलत हैं क्योंकि पोषक तत्व आमतौर पर बढ़ नहीं सकते, समान नहीं रहते, या भोजन के कारण रंग नहीं बदलते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for nutrients and vitamins.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाकूच्या शिजवल्यानंतर काही पोषक घटकांचा काय फेरफार होतो?",
+          "choices": [
+            "ते वाढतात",
+            "ते असेच रहातात",
+            "ते नष्ट होतात",
+            "ते रंग बदलतात"
+          ],
+          "solution": "शिजवण अनेक पोषक घटकांचे विघटन करू शकते, विशेषतः उष्णतासंवेदनशील पोषक घटकांचे जसे की व्हिटॅमिन सी, ज्यामुळे ते खाद्यपदार्थात उपलब्ध नसतात. हा प्रक्रिया शाकूच्या शिजवल्यानंतर काही पोषक घटक गमावले जातात याचे स्पष्टीकरण देते. इतर विकल्प अयोग्य आहेत कारण पोषक घटक सामान्यतः वाढत नाहीत, असेच रहात नाहीत, किंवा शिजवल्यामुळे रंग बदलत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for nutrients and cooking processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes nutrients increase",
+        "Overlooks the effect of heat on nutrients",
+        null,
+        "Focuses on appearance rather than nutritional value"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that cooking can destroy certain nutrients, such as vitamin C, and aligns with the author's key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.2 What are the Components of Food?",
+            "स्वस्थ आहार, स्वस्थ जी्व न"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.2 What are the Components of Food?",
+            "स्वस्थ आहार, स्वस्थ जी्व न"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu103.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Mindful Eating: A Pathto a Healthy Body",
+            "3.2 What are the Components of Food?",
+            "स्वस्थ आहार, स्वस्थ जी्व न"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T07:10:58.350Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

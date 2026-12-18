@@ -7,7 +7,10 @@ import { PLATFORM_FEATURES, platformFeatureSchema, type FeatureCode } from "./pl
  * these three are bought by one person for themselves, or by a guardian for a pupil under eighteen.
  *
  *   STUDENT  the question bank's practice, the assistant and, since decision 0007 (6 Nov 2026), the platform's
- *            competition marketplace (a school's own competitions, which are calendar events, are free)
+ *            competition marketplace (a school's own competitions, which are calendar events, are free), and, since
+ *            the owner's word of 16 December 2026 (decision 0008, amendment), signing up for an expert: booking a seat
+ *            in an expert's time and asking for a mentor. A seat already held stays the pupil's to read, join, give
+ *            up and rate without the plan; a teacher's or an alumni mentor's time needs none
  *   TEACHER  the assistant, the question bank (setting work from it, worksheets), the teachers' question gig,
  *            offering teaching sessions (a single session, a series or a weekly session, each sold per seat),
  *            the job board as a reader — decision 0008 (7 Nov 2026) added the bank
@@ -24,7 +27,7 @@ export type PlanCode = z.infer<typeof personPlanSchema>;
 
 /** The features each plan opens, in the contracts' feature order. The plan rows start from this list. */
 export const PLAN_FEATURES: Record<PlanCode, readonly FeatureCode[]> = {
-  STUDENT: ["ASSISTANT", "QUESTION_BANK", "COMPETITIONS"],
+  STUDENT: ["ASSISTANT", "QUESTION_BANK", "EXPERT_SESSIONS", "COMPETITIONS"],
   TEACHER: ["ASSISTANT", "QUESTION_BANK", "QUESTION_GIG", "TEACHER_SESSIONS", "JOB_BOARD"],
   EXPERT: ["EXPERT_SESSIONS"],
 };

@@ -974,6 +974,784 @@
       "generatedAt": "2026-11-02T15:16:53.027Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the definition of disjoint sets?",
+      "choices": [
+        "Two sets that have at least one common element",
+        "Two sets that have all elements in common",
+        "Two sets that have no elements in common",
+        "Two sets that have all elements in the universal set"
+      ],
+      "answerIndex": 2,
+      "solution": "Disjoint sets are two sets that have no elements in common, which is the standard mathematical definition. The first option describes sets that intersect, the second describes sets that are identical, and the fourth refers to a concept unrelated to disjointedness.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा असंयुक्त समुच्चयों की परिभाषा है?",
+          "choices": [
+            "दो समुच्चय जिनमें कम से कम एक सामान्य अवयव होता है",
+            "दो समुच्चय जिनमें सभी अवयव सामान्य होते हैं",
+            "दो समुच्चय जिनमें कोई अवयव सामान्य नहीं होता है",
+            "दो समुच्चय जिनमें सभी अवयव सार्विक समुच्चय में होते हैं"
+          ],
+          "solution": "असंयुक्त समुच्चय वे होते हैं जिनमें कोई अवयव सामान्य नहीं होता है, जो मानक गणितीय परिभाषा है। पहला विकल्प समुच्चयों के प्रतिच्छेद को दर्शाता है, दूसरा विकल्प समान समुच्चयों को दर्शाता है, और चौथा विकल्प असंयुक्तता से असंबंधित अवधारणा को दर्शाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विच्छिन्न समुच्चयाचे निर्वचन आहे?",
+          "choices": [
+            "एकमेकांशी कमीत कमी एक घटक सामायिक असलेले दोन समुच्चय",
+            "सर्व घटक सामायिक असलेले दोन समुच्चय",
+            "कोणताही घटक सामायिक नसलेले दोन समुच्चय",
+            "सर्वात व्यापक समुच्चयातील सर्व घटक असलेले दोन समुच्चय"
+          ],
+          "solution": "विच्छिन्न समुच्चय म्हणजे कोणताही घटक सामायिक नसलेले दोन समुच्चय, हे मानक गणितीय निर्वचन आहे. पहिले विकल्प संगत समुच्चयाचे वर्णन करते, दुसरे विकल्प समान समुच्चयाचे वर्णन करते आणि चौथे विकल्प विच्छिन्नतेशी संबंधित नसलेल्या एका संकल्पनेचे वर्णन करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses disjoint sets with intersecting sets",
+        "Confuses disjoint sets with identical sets",
+        null,
+        "Does not understand the definition of disjoint sets"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as disjoint sets are defined as sets with no elements in common. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Sets",
+            "f Í"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 12,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Sets",
+            "Ç f"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 13,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "1. Sets",
+            "È f"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:32:24.559Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a finite set?",
+      "choices": [
+        "Set of all natural numbers",
+        "Set of all integers",
+        "Set of all even numbers",
+        "Set of all students in a class"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Set of all students in a class'. A finite set has a limited number of elements, and the number of students in a class is finite. The other options are infinite sets.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक परिमित समुच्चय है?",
+          "choices": [
+            "सभी प्राकृत संख्याओं का समुच्चय",
+            "सभी पूर्णांकों का समुच्चय",
+            "सभी सम संख्याओं का समुच्चय",
+            "एक कक्षा में सभी छात्रों का समुच्चय"
+          ],
+          "solution": "सही उत्तर 'एक कक्षा में सभी छात्रों का समुच्चय' है। एक परिमित समुच्चय में सीमित संख्या में अवयव होते हैं, और कक्षा में छात्रों की संख्या परिमित होती है। अन्य विकल्प अनंत समुच्चय हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक अंतिम सेट आहे?",
+          "choices": [
+            "सर्व प्राकृतिक संख्यांचा सेट",
+            "सर्व पूर्णांकांचा सेट",
+            "सर्व सम संख्यांचा सेट",
+            "एका वर्गातील सर्व विद्यार्थ्यांचा सेट"
+          ],
+          "solution": "बरोबर उत्तर 'एका वर्गातील सर्व विद्यार्थ्यांचा सेट' आहे. अंतिम सेटमध्ये मर्यादित घटक असतात आणि एका वर्गातील विद्यार्थ्यांची संख्या अंतिम असते. इतर विकल्प अनंत सेट आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses finite and infinite sets",
+        "Includes all numbers in a set instead of a specific group",
+        "Fails to recognize that a class has a limited number of students",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The set of all students in a class is finite, while the other options are infinite sets. The reasoning aligns with the definition of finite sets.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 14,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "1. Sets",
+            "È f"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 15,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Sets",
+            "Problem set 1"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 16,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Sets",
+            "Ç f"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:32:24.559Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If A = {2, 4, 6, 8, 10, 12, 14}, what is the rule method to represent this set?",
+      "choices": [
+        "{x | x is a prime number less than 15}",
+        "{x | x is an odd number less than 15}",
+        "{x | x is an even number less than 15}",
+        "{x | x is a multiple of 3 less than 15}"
+      ],
+      "answerIndex": 2,
+      "solution": "The set A consists of even numbers less than 15. The rule method for this set is {x | x is an even number less than 15}. The other options do not match the elements of the set A.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि A = {2, 4, 6, 8, 10, 12, 14}, तो इस सेट को प्रस्तुत करने के लिए नियम विधि क्या है?",
+          "choices": [
+            "{x | x 15 से कम अभाज्य संख्या है}",
+            "{x | x 15 से कम विषम संख्या है}",
+            "{x | x 15 से कम सम संख्या है}",
+            "{x | x 15 से कम 3 का गुणज है}"
+          ],
+          "solution": "सेट A में सम संख्याएँ हैं जो 15 से कम हैं। इस सेट के लिए नियम विधि {x | x 15 से कम सम संख्या है} है। अन्य विकल्प सेट A के तत्वों के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "A = {2, 4, 6, 8, 10, 12, 14} असल्यास हा समुच्चय नियम पद्धतीने कसा दाखवला जाईल?",
+          "choices": [
+            "{x | x 15 पेक्षा कमी असलेला अभाज्य संख्या आहे}",
+            "{x | x 15 पेक्षा कमी असलेली विषम संख्या आहे}",
+            "{x | x 15 पेक्षा कमी असलेली सम संख्या आहे}",
+            "{x | x 15 पेक्षा कमी असलेली 3 ची बहुकल्पी आहे}"
+          ],
+          "solution": "समुच्चय A मध्ये 15 पेक्षा कमी सम संख्या आहेत. ह्या समुच्चयासाठी नियम पद्धती {x | x 15 पेक्षा कमी असलेली सम संख्या आहे}. इतर पर्याय समुच्चय A च्या घटकांसह मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses even numbers with prime numbers",
+        "Confuses even numbers with odd numbers",
+        null,
+        "Confuses even numbers with multiples of 3"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as the set A contains even numbers less than 15. The other options represent different sets and are correctly identified as misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Sets"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Sets"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Sets",
+            "Ï N"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:32:24.559Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a subset of the set {1, 2, 3, 4}",
+      "choices": [
+        "{1, 2}",
+        "{1, 5}",
+        "{2, 3, 5}",
+        "{4, 5, 6}"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is {1, 2} because all elements of this set are also in the set {1, 2, 3, 4}. The other options have elements that are not in the original set, so they are not subsets.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सेट {1, 2, 3, 4} का उपसमुच्चय है?",
+          "choices": [
+            "{1, 2}",
+            "{1, 5}",
+            "{2, 3, 5}",
+            "{4, 5, 6}"
+          ],
+          "solution": "सही उत्तर {1, 2} है क्योंकि इस सेट के सभी अवयव सेट {1, 2, 3, 4} में भी हैं। अन्य विकल्पों में ऐसे अवयव हैं जो मूल सेट में नहीं हैं, इसलिए वे उपसमुच्चय नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संच {1, 2, 3, 4} चा उपसंच आहे?",
+          "choices": [
+            "{1, 2}",
+            "{1, 5}",
+            "{2, 3, 5}",
+            "{4, 5, 6}"
+          ],
+          "solution": "बरोबर उत्तर {1, 2} आहे कारण ह्या संचातील सर्व घटक {1, 2, 3, 4} संचात आहेत. इतर विकल्पांमध्ये मूळ संचात नसलेले घटक आहेत, म्हणून ते उपसंच नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that a subset can include numbers not in the original set",
+        "Includes an element not in the original set",
+        "Includes an element not in the original set"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The only valid subset is {1, 2}, as all its elements are in the original set {1, 2, 3, 4}. The other options contain elements not in the original set, so they are not subsets.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Sets",
+            "Ï N"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Sets",
+            "Ï N"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Sets",
+            "f Í"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:32:24.559Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If A is the set of all natural numbers less than 10 and B is the set of all odd numbers less than 10, what is the number of elements in A ∪ B?",
+      "choices": [
+        "9",
+        "5",
+        "10",
+        "7"
+      ],
+      "answerIndex": 0,
+      "solution": "Set A = {1, 2, 3, 4, 5, 6, 7, 8, 9} and set B = {1, 3, 5, 7, 9}. The union of A and B is {1, 2, 3, 4, 5, 6, 7, 8, 9}, which has 9 elements. The second option is the number of elements in B. The third option is the number of elements in A if it were from 1 to 10, which is not the case here. The fourth option is the number of elements in B, not the union.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि A सभी प्राकृत संख्याओं का समुच्चय है जो 10 से कम हैं और B सभी विषम संख्याओं का समुच्चय है जो 10 से कम हैं, तो A ∪ B में अवयवों की संख्या क्या है?",
+          "choices": [
+            "9",
+            "5",
+            "10",
+            "7"
+          ],
+          "solution": "समुच्चय A = {1, 2, 3, 4, 5, 6, 7, 8, 9} और समुच्चय B = {1, 3, 5, 7, 9}। A और B का संयोजन {1, 2, 3, 4, 5, 6, 7, 8, 9} है, जिसमें 9 अवयव हैं। दूसरा विकल्प B में अवयवों की संख्या है। तीसरा विकल्प A में अवयवों की संख्या है यदि यह 1 से 10 तक होता, जो यहां नहीं है। चौथा विकल्प B में अवयवों की संख्या है, न कि संयोजन में।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "A हा 10 पेक्षा कमी असलेल्या सर्व प्राकृतिक संख्यांचा समुच्चय असून B हा 10 पेक्षा कमी असलेल्या सर्व विषम संख्यांचा समुच्चय असल्यास A ∪ B मध्ये घटकांची संख्या किती आहे?",
+          "choices": [
+            "9",
+            "5",
+            "10",
+            "7"
+          ],
+          "solution": "समुच्चय A = {1, 2, 3, 4, 5, 6, 7, 8, 9} आणि समुच्चय B = {1, 3, 5, 7, 9}. A आणि B चा युनियन {1, 2, 3, 4, 5, 6, 7, 8, 9} आहे, ज्यामध्ये 9 घटक आहेत. दुसरा विकल्प B मध्ये घटकांची संख्या आहे. तिसरा विकल्प A मध्ये घटकांची संख्या आहे जर तो 1 ते 10 पर्यंत असत तर, जे येथे नाही. चौथा विकल्प B मध्ये घटकांची संख्या आहे, युनियन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the number of odd numbers with the union of A and B",
+        "confuses the number of elements in B with the number of elements in the union",
+        "includes 10 in the set A, which is not the case according to the question, and does not realize that the union of A and B is the same as set A itself"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A ∪ B is the same as A because B is a subset of A. The union contains all elements of A, which are 9 elements.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Sets",
+            "f Í"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 12,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Sets",
+            "Ç f"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 13,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "1. Sets",
+            "È f"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:32:24.559Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a set has elements that can be counted, what type of set is it?",
+      "choices": [
+        "Infinite set",
+        "Empty set",
+        "Finite set",
+        "Singleton set"
+      ],
+      "answerIndex": 2,
+      "solution": "A finite set is one where the number of elements is limited and can be counted. Since the question describes a set with countable elements, it must be a finite set. An infinite set has an uncountable number of elements, an empty set has no elements, and a singleton set has exactly one element, none of which match the description of a countable set.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी समुच्चय में अवयव होते हैं जिनकी गणना की जा सकती है, तो ऐसा समुच्चय किस प्रकार का होता है?",
+          "choices": [
+            "अनंत समुच्चय",
+            "रिक्त समुच्चय",
+            "परिमित समुच्चय",
+            "एकल समुच्चय"
+          ],
+          "solution": "एक परिमित समुच्चय वह होता है जिसमें अवयवों की संख्या सीमित होती है और गिनी जा सकती है। चूंकि प्रश्न एक समुच्चय का वर्णन करता है जिसमें गिने जा सकने वाले अवयव होते हैं, इसलिए यह एक परिमित समुच्चय होना चाहिए। एक अनंत समुच्चय में अवयवों की संख्या अनंत होती है, एक रिक्त समुच्चय में कोई अवयव नहीं होता, और एक एकल समुच्चय में केवल एक अवयव होता है, जो कि गिने जा सकने वाले समुच्चय के वर्णन के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi curriculum, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या सेटमध्ये गणता शकता असे घटक असतील तर तो प्रकारचा सेट कोणता असेल?",
+          "choices": [
+            "अनंत सेट",
+            "रिक्त सेट",
+            "परिमित सेट",
+            "एकल सेट"
+          ],
+          "solution": "परिमित सेट हा एखाद्या सेटचा प्रकार आहे ज्यामध्ये घटकांची संख्या मर्यादित असते आणि गणता शकता. प्रश्नामध्ये गणता शकता असे घटक असलेल्या सेटचे वर्णन केले आहे, त्यामुळे तो परिमित सेट असला पाहिजे. अनंत सेटमध्ये गणता शकत नसलेले घटक असतात, रिक्त सेटमध्ये कोणतेही घटक नसतात आणि एकल सेटमध्ये ठीक एक घटक असतो, जे प्रश्नामध्ये वर्णिलेल्या गणता शकता असलेल्या सेटच्या वर्णनाशी मेळ नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses finite sets with infinite sets",
+        "Confuses finite sets with empty sets",
+        null,
+        "Confuses finite sets with singleton sets"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed, and the correct answer is 'Finite set' (option 2). The reasoning in the author's solution is sound, and the distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Sets"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Sets"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Sets",
+            "Ï N"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:32:24.559Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a set P contains all the letters of the word 'indian', what is the number of elements in set P?",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 4. The word 'indian' has the letters i, n, d, i, a, n. Removing duplicates, the set P = {i, n, d, a}, which has 4 elements. The other options are incorrect because they do not remove duplicate letters correctly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि सेट P में शब्द 'indian' के सभी अक्षर हैं, तो सेट P में अवयवों की संख्या क्या है?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "सही उत्तर 4 है। शब्द 'indian' में अक्षर i, n, d, i, a, n हैं। डुप्लिकेट अक्षर हटाने के बाद, सेट P = {i, n, d, a} होता है, जिसमें 4 अवयव होते हैं। अन्य विकल्प गलत हैं क्योंकि वे डुप्लिकेट अक्षरों को सही तरीके से हटाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for sets and elements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर सेट P मध्ये 'indian' शब्दाचे सर्व अक्षरे असतील, तर सेट P मध्ये घटकांची संख्या किती असेल?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "बरोबर उत्तर 4 आहे. 'indian' शब्दामध्ये अक्षरे i, n, d, i, a, n आहेत. डुप्लिकेट घटक दूर केल्यानंतर, सेट P = {i, n, d, a}, ज्यामध्ये 4 घटक आहेत. इतर उत्तरे चुकीची आहेत कारण ते डुप्लिकेट अक्षरे चुकून दूर करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for sets and elements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Counts the total number of letters in the word instead of unique letters",
+        null,
+        "Includes duplicate letters in the set",
+        "Counts the number of vowels instead of unique letters"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The set P contains unique letters from the word 'indian', which are i, n, d, a — a total of 4 elements. The distractors reflect common misconceptions such as counting all letters, including duplicates, or counting vowels.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 14,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "1. Sets",
+            "È f"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 15,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Sets",
+            "Problem set 1"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 16,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Sets",
+            "Ç f"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:32:24.559Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a set has only one element, what is it called?",
+      "choices": [
+        "Empty set",
+        "Infinite set",
+        "Finite set",
+        "Singleton set"
+      ],
+      "answerIndex": 3,
+      "solution": "A singleton set is the term used for a set that contains exactly one element. An empty set has no elements, an infinite set has an unlimited number of elements, and a finite set can have any number of elements but not infinite. Therefore, the correct answer is singleton set.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी समुच्चय में केवल एक अवयव हो, तो इसे क्या कहा जाता है?",
+          "choices": [
+            "रिक्त समुच्चय",
+            "अनंत समुच्चय",
+            "सीमित समुच्चय",
+            "एकल समुच्चय"
+          ],
+          "solution": "एकल समुच्चय उस समुच्चय के लिए उपयोग किया जाता है जिसमें ठीक एक अवयव होता है। एक रिक्त समुच्चय में कोई अवयव नहीं होता है, एक अनंत समुच्चय में असीमित संख्या में अवयव होते हैं, और एक सीमित समुच्चय में कोई भी संख्या में अवयव हो सकते हैं लेकिन अनंत नहीं। इसलिए, सही उत्तर एकल समुच्चय है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका सेटमध्ये केवळ एक घटक असल्यास त्याला काय म्हणतात?",
+          "choices": [
+            "रिक्त सेट",
+            "अनंत सेट",
+            "सीमित सेट",
+            "एकल सेट"
+          ],
+          "solution": "एकल सेट हे असे सेट आहे ज्यामध्ये ठीक एक घटक असतो. रिक्त सेटमध्ये कोणतेही घटक नसतात, अनंत सेटमध्ये अमर्यादित घटक असतात आणि सीमित सेटमध्ये कोणतेही घटक असू शकतात परंतु अनंत नाहीत. म्हणून, योग्य उत्तर एकल सेट आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses singleton sets with empty sets",
+        "Confuses singleton sets with infinite sets",
+        "Confuses singleton sets with finite sets",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 'Singleton set' as it is the standard term for a set containing exactly one element. The other options are incorrect: an empty set has no elements, an infinite set has infinitely many, and a finite set can have any number of elements, not just one.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Sets"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Sets"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Sets",
+            "Ï N"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:32:24.559Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

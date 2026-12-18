@@ -2380,6 +2380,1114 @@
       "generatedAt": "2026-10-21T03:28:41.174Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a property of enzymes?",
+      "choices": [
+        "They are made up of carbohydrates",
+        "They are not affected by temperature",
+        "They increase the activation energy of a reaction",
+        "They are specific to their substrates"
+      ],
+      "answerIndex": 3,
+      "solution": "Enzymes are biological catalysts that are specific to their substrates, meaning they only act on particular molecules. The other options are incorrect because enzymes are made of proteins, they are affected by temperature, and they decrease the activation energy of a reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एंजाइम का गुण है?",
+          "choices": [
+            "वे कार्बोहाइड्रेट से बने होते हैं",
+            "वे तापमान से प्रभावित नहीं होते हैं",
+            "वे अभिक्रिया के सक्रियण ऊर्जा को बढ़ाते हैं",
+            "वे अपने उपादानों के लिए विशिष्ट होते हैं"
+          ],
+          "solution": "एंजाइम जैविक उत्प्रेरक होते हैं जो अपने उपादानों के लिए विशिष्ट होते हैं, अर्थात वे केवल विशिष्ट अणुओं पर कार्य करते हैं। अन्य विकल्प गलत हैं क्योंकि एंजाइम प्रोटीन से बने होते हैं, वे तापमान से प्रभावित होते हैं और वे अभिक्रिया के सक्रियण ऊर्जा को कम करते हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation is accurate, maintains original meaning, and uses standard biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एंजाइमचे गुणधर्म आहे?",
+          "choices": [
+            "ते कार्बोहायड्रेटमधून बनलेले असतात",
+            "त्यांना तापमानाचा प्रभाव होत नाही",
+            "ते अभिक्रियेच्या सक्रियण ऊर्जेला वाढवतात",
+            "ते त्यांच्या पात्रांच्या विशिष्ट असतात"
+          ],
+          "solution": "एंजाइम हे जैविक उत्प्रेरक असतात जे त्यांच्या पात्रांच्या विशिष्ट असतात, म्हणजे ते केवळ विशिष्ट अणूंवर कार्य करतात. इतर विकल्प अयोग्य आहेत कारण एंजाइम प्रोटीनमधून बनलेले असतात, त्यांना तापमानाचा प्रभाव होतो आणि ते अभिक्रियेच्या सक्रियण ऊर्जेला कमी करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses enzymes with carbohydrates",
+        "Incorrectly assumes enzymes are not affected by temperature",
+        "Misunderstands the role of enzymes in reactions",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about enzymes.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a macromolecule?",
+      "choices": [
+        "Amino acid",
+        "Glycerol",
+        "Nucleotide",
+        "Protein"
+      ],
+      "answerIndex": 3,
+      "solution": "Proteins are considered macromolecules because they are large, complex molecules made up of many smaller units. Amino acids and glycerol are much smaller molecules, and nucleotides, while important building blocks, are not classified as macromolecules on their own.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक मैक्रोमॉलिक्यूल है?",
+          "choices": [
+            "एमिनो एसिड",
+            "ग्लिसरॉल",
+            "न्यूक्लियोटाइड",
+            "प्रोटीन"
+          ],
+          "solution": "प्रोटीन को मैक्रोमॉलिक्यूल माना जाता है क्योंकि वे बड़े एवं जटिल अणु होते हैं जो कई छोटे इकाइयों से बने होते हैं। एमिनो एसिड एवं ग्लिसरॉल बहुत छोटे अणु होते हैं, एवं न्यूक्लियोटाइड, यद्यपि महत्वपूर्ण निर्माण ब्लॉक होते हैं, लेकिन अकेले मैक्रोमॉलिक्यूल के रूप में वर्गीकृत नहीं किए जाते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक मॅक्रोमॉलेक्यूल आहे?",
+          "choices": [
+            "अमिनो अम्ल",
+            "ग्लिसरॉल",
+            "न्यूक्लिओटाइड",
+            "प्रोटीन"
+          ],
+          "solution": "प्रोटीन मॅक्रोमॉलेक्यूल मानले जातात कारण ते जास्तीत जास्त लहान एककांनी बनलेले मोठे आणि जटिल अणू आहेत. अमिनो अम्ल आणि ग्लिसरॉल खूप लहान अणू आहेत, आणि न्यूक्लिओटाइड, जे महत्वपूर्ण बिल्डिंग ब्लॉक आहेत, त्यांना स्वतंत्रपणे मॅक्रोमॉलेक्यूल म्हणून वर्गीकृत केले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses small molecules with macromolecules",
+        "Confuses small molecules with macromolecules",
+        "Confuses building blocks with macromolecules",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Protein). The solution correctly identifies proteins as macromolecules and explains that amino acids, glycerol, and nucleotides are not. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 17,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 18,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a nitrogen base found in nucleotides?",
+      "choices": [
+        "Glycine",
+        "Alanine",
+        "Serine",
+        "Adenine"
+      ],
+      "answerIndex": 3,
+      "solution": "Adenine is a nitrogen base found in nucleotides. Glycine, alanine, and serine are amino acids, not nitrogen bases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन न्यूक्लियोटाइड में पाया जाने वाला नाइट्रोजन क्षार है?",
+          "choices": [
+            "ग्लाइसिन",
+            "एलानीन",
+            "सेरीन",
+            "एडीनीन"
+          ],
+          "solution": "एडीनीन न्यूक्लियोटाइड में पाया जाने वाला नाइट्रोजन क्षार है। ग्लाइसिन, एलानीन और सेरीन एमिनो एसिड हैं, नाइट्रोजन क्षार नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता न्यूक्लिओटाइडमध्ये आढळणारा नाइट्रोजन बेस आहे?",
+          "choices": [
+            "ग्लायसिन",
+            "अलानिन",
+            "सेरीन",
+            "एडेनिन"
+          ],
+          "solution": "एडेनिन न्यूक्लिओटाइडमध्ये आढळणारा नाइट्रोजन बेस आहे. ग्लायसिन, अलानिन आणि सेरीन अमिनो ऍसिड आहेत, नाइट्रोजन बेस नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses amino acids with nitrogen bases",
+        "Confuses amino acids with nitrogen bases",
+        "Confuses amino acids with nitrogen bases",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Adenine is a nitrogenous base found in nucleotides, while glycine, alanine, and serine are amino acids. The distractors are all amino acids, and the author's reasoning correctly identifies the misconception.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 9",
+            "9.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 9",
+            "9.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 9",
+            "9.3"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main reason proteins are considered heteropolymers?",
+      "choices": [
+        "They have only one type of monomer",
+        "They have multiple types of amino acids",
+        "They are made of different types of sugars",
+        "They are made of nucleotides"
+      ],
+      "answerIndex": 1,
+      "solution": "Proteins are considered heteropolymers because they are composed of multiple types of amino acids, which are the building blocks that vary in structure and function. Other options are incorrect because sugars are part of polysaccharides, and nucleotides are the monomers of nucleic acids, not proteins.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रोटीन को असमान बहुलक माना जाता है क्योंकि यह क्यों होता है?",
+          "choices": [
+            "इनमें केवल एक प्रकार का मोनोमर होता है",
+            "इनमें विभिन्न प्रकार के एमिनो एसिड होते हैं",
+            "इनमें विभिन्न प्रकार के शर्करा होते हैं",
+            "इनमें न्यूक्लियोटाइड होते हैं"
+          ],
+          "solution": "प्रोटीन को असमान बहुलक माना जाता है क्योंकि यह विभिन्न प्रकार के एमिनो एसिड से बने होते हैं, जो संरचना और कार्य में भिन्न होते हैं। अन्य विकल्प गलत हैं क्योंकि शर्करा पॉलीसैकराइड के भाग होती हैं और न्यूक्लियोटाइड न्यूक्लिक एसिड के मोनोमर होते हैं, प्रोटीन के नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriately used in Hindi, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रोटीन्स असे हेटेरोपॉलिमर मानले जातात त्याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "त्यांमध्ये केवळ एक प्रकारचा मॉनोमर असतो",
+            "त्यांमध्ये विविध प्रकारचे अमिनो ऍसिड असतात",
+            "ते विविध प्रकारच्या शर्करा बनलेले असतात",
+            "ते न्यूक्लिओटाइड्स बनलेले असतात"
+          ],
+          "solution": "प्रोटीन्स असे हेटेरोपॉलिमर मानले जातात कारण ते विविध प्रकारच्या अमिनो ऍसिडांनी बनलेले असतात, जे रचना आणि कार्यात विविध असतात. इतर विकल्प चुकीचे आहेत कारण शर्करा पॉलीसॅकराइड्सच्या घटक असतात आणि न्यूक्लिओटाइड्स हे न्यूक्लिक ऍसिड्सचे मॉनोमर असतात, प्रोटीन्सचे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses heteropolymer with homopolymer",
+        null,
+        "Confuses polysaccharides with proteins, thinking proteins are made of sugars instead of amino acids",
+        "Confusing proteins with nucleic acids, which are made of nucleotides"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 1, as proteins are heteropolymers due to having multiple types of amino acids. The distractors reflect common misconceptions about polymers, such as confusing proteins with polysaccharides or nucleic acids.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9",
+            "9.4"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9",
+            "9.5"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9",
+            "9.6"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 10,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9",
+            "9.6"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a key characteristic of an enzyme's active site?",
+      "choices": [
+        "It is a region where the enzyme is permanently altered",
+        "It is a crevice or pocket that binds the substrate",
+        "It is a site where the product is stored permanently",
+        "It is a part of the enzyme that is not involved in the reaction"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that the active site is a crevice or pocket that binds the substrate. This is because the active site is specifically shaped to fit the substrate, allowing the enzyme to catalyze the reaction. The other options are incorrect because the enzyme is not permanently altered at the active site, the product is not stored there, and the active site is directly involved in the chemical reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एंजाइम के सक्रिय स्थल की एक मुख्य विशेषता है?",
+          "choices": [
+            "यह एंजाइम के अस्थायी रूप से बदल जाता है",
+            "यह एक अवतल या गुहा है जो आवेशित को बांधता है",
+            "यह उत्पाद के अस्थायी रूप से संग्रहीत करने का स्थल है",
+            "यह एंजाइम का वह हिस्सा है जो अभिक्रिया में शामिल नहीं होता"
+          ],
+          "solution": "सही उत्तर यह है कि सक्रिय स्थल एक अवतल या गुहा है जो आवेशित को बांधता है। इसका कारण यह है कि सक्रिय स्थल आवेशित के साथ विशिष्ट रूप से आकार में मेल खाता है, जिससे एंजाइम अभिक्रिया को उत्प्रेरित कर सकता है। अन्य विकल्प गलत हैं क्योंकि एंजाइम सक्रिय स्थल पर अस्थायी रूप से बदल नहीं जाता है, उत्पाद वहां संग्रहीत नहीं होता है और सक्रिय स्थल रासायनिक अभिक्रिया में सीधे शामिल होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी एखाद्या एन्झाइमच्या सक्रिय स्थानाचा मुख्य लक्षण कोणते आहे?",
+          "choices": [
+            "ते एन्झाइमचे अस्थायी बदललेले असते",
+            "ते अणूला बांधणारा खोल वा खुणाचा असतो",
+            "ते उत्पादन अस्थायीपणे ठेवणारे स्थान असते",
+            "ते एन्झाइमच्या प्रतिक्रियेत सहभागी नसलेले भाग असते"
+          ],
+          "solution": "सही उत्तर असे आहे की सक्रिय स्थान अणूला बांधणारा खोल वा खुणाचा असतो. हे असे कारण आहे की सक्रिय स्थान अणूसाठी विशिष्ट आकाराचे असते, ज्यामुळे एन्झाइम प्रतिक्रिया उत्प्रेरित करू शकतो. इतर विकल्प चुकीचे आहेत कारण एन्झाइम सक्रिय स्थानावर अस्थायी बदलले जात नाहीत, उत्पादन सक्रिय स्थानावर ठेवले जात नाहीत आणि सक्रिय स्थान रासायनिक प्रतिक्रियेत सीधा सहभागी असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the role of the active site",
+        null,
+        "incorrectly assumes the active site is a storage area",
+        "mistakenly believes the active site is inactive in the reaction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as the active site is indeed a crevice or pocket that binds the substrate. The other options represent common misconceptions about enzyme function.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9",
+            "9.6"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main function of co-factors in enzyme activity?",
+      "choices": [
+        "To increase the size of the enzyme",
+        "To provide a site for substrate binding",
+        "To help the enzyme perform its catalytic function",
+        "To prevent the enzyme from denaturing"
+      ],
+      "answerIndex": 2,
+      "solution": "Co-factors are non-protein components that help enzymes perform their catalytic function. They are essential for the enzyme to work properly, as the catalytic activity is lost when they are removed. The other options are incorrect because co-factors do not increase the size of the enzyme, they are not the site for substrate binding, and they do not prevent denaturation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एंजाइम गतिविधि में सह-कारकों का मुख्य कार्य क्या है?",
+          "choices": [
+            "एंजाइम के आकार को बढ़ाना",
+            "एक स्थान प्रदान करना जहां उपादान बंधित होता है",
+            "एंजाइम के कैटालिटिक कार्य करने में सहायता करना",
+            "एंजाइम के अपघटन को रोकना"
+          ],
+          "solution": "सह-कारक गैर-प्रोटीन घटक होते हैं जो एंजाइम के कैटालिटिक कार्य करने में सहायता करते हैं। वे एंजाइम के सही तरीके से कार्य करने के लिए आवश्यक होते हैं, क्योंकि जब उन्हें हटा दिया जाता है तो कैटालिटिक सक्रियता खो जाती है। अन्य विकल्प गलत हैं क्योंकि सह-कारक एंजाइम के आकार को बढ़ाते नहीं हैं, वे उपादान बंधन का स्थान नहीं होते हैं और वे अपघटन को रोकते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एन्झाइम क्रियाशीलतेत सहअणुंची मुख्य कार्ये काय आहे?",
+          "choices": [
+            "एन्झाइमच्या आकारात वाढ करणे",
+            "अणुबद्धकासाठी जागा पुरवणे",
+            "एन्झाइमच्या उत्प्रेरक क्रियाशीलतेला मदत करणे",
+            "एन्झाइमच्या अकर्मणीकरणाला रोखणे"
+          ],
+          "solution": "सहअणु अणुबद्धकाचे अन्य प्रोटीन घटक आहेत जे एन्झाइमच्या उत्प्रेरक क्रियाशीलतेला मदत करतात. एन्झाइम योग्यरित्या कार्य करण्यासाठी ते आवश्यक असतात, कारण जेव्हा त्यांना हटवले जाते तेव्हा उत्प्रेरक क्रियाशीलता गमावली जाते. इतर विकल्प चुकीचे आहेत कारण सहअणु एन्झाइमच्या आकारात वाढ करत नाहीत, ते अणुबद्धकासाठी जागा नाहीत आणि ते अकर्मणीकरण रोखत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the role of co-factors",
+        "Confuses co-factors with the active site",
+        null,
+        "Incorrectly assumes co-factors prevent denaturation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about cofactors.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an enzyme is isolated from a thermophilic organism, what is likely to happen to it at high temperatures?",
+      "choices": [
+        "It will denature and lose function",
+        "It will become more active",
+        "It will stop working completely",
+        "It will function normally"
+      ],
+      "answerIndex": 3,
+      "solution": "Enzymes from thermophilic organisms are adapted to function at high temperatures, so they will continue to work normally. The other options describe the behavior of typical enzymes or incorrect assumptions about thermophilic enzymes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक एंजाइम को एक थर्मोफिलिक जीव से अलग किया जाता है, तो उच्च तापमान पर इसके संभावित परिणाम क्या होगा?",
+          "choices": [
+            "इसके विकृत हो जाने और कार्य करना बंद कर देने की संभावना है",
+            "इसकी गतिविधि बढ़ जाएगी",
+            "इसका कार्य पूरी तरह बंद हो जाएगा",
+            "इसका कार्य सामान्य रूप से होता रहेगा"
+          ],
+          "solution": "थर्मोफिलिक जीवों से प्राप्त एंजाइम उच्च तापमान पर कार्य करने के लिए अनुकूलित होते हैं, इसलिए वे सामान्य रूप से कार्य करते रहेंगे। अन्य विकल्प सामान्य एंजाइमों के व्यवहार का वर्णन करते हैं या थर्मोफिलिक एंजाइमों के बारे में गलत धारणाओं का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा एन्झाइम थर्मोफिलिक जीवामधून अलग केला जातो, तर उच्च तापमानावर त्याचा काय विचार होईल?",
+          "choices": [
+            "तो निष्क्रिय होईल आणि कार्य गमावील",
+            "तो अधिक सक्रिय होईल",
+            "तो पूर्णपणे कार्य करणे बंद करील",
+            "तो सामान्यपणे कार्य करील"
+          ],
+          "solution": "थर्मोफिलिक जीवांमधून घेतलेले एन्झाइम उच्च तापमानावर कार्य करण्यासाठी समायोजित असतात, म्हणून ते सामान्यपणे कार्य करतील. इतर विकल्पांमध्ये सामान्य एन्झाइमचे वर्णन किंवा थर्मोफिलिक एन्झाइमबद्दल चुकीच्या अपेक्षा असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes all enzymes behave the same way at high temperatures",
+        "Incorrectly assumes thermophilic enzymes become more active at high temperatures",
+        "Misunderstands the stability of thermophilic enzymes at high temperatures",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that thermophilic enzymes are adapted to high temperatures and will function normally, while the distractors reflect common misconceptions about enzyme behavior.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9",
+            "9.6"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would be the likely effect of increasing the temperature beyond 40°C on most enzymes?",
+      "choices": [
+        "The enzymes would become more stable",
+        "The enzymes would denature and lose function",
+        "The enzymes would increase their catalytic rate",
+        "The enzymes would not be affected"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that the enzymes would denature and lose function. Enzymes have specific three-dimensional structures that are essential for their function, and high temperatures disrupt these structures, leading to denaturation. The other options are incorrect because enzymes do not become more stable at high temperatures, their catalytic rate typically decreases after denaturation, and they are indeed affected by temperature changes beyond their optimal range.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "40°C से अधिक तापमान बढ़ाने पर अधिकांश एंजाइमों पर संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "एंजाइम अधिक स्थायी हो जाएंगे",
+            "एंजाइम विकृत हो जाएंगे और कार्य खो देंगे",
+            "एंजाइम अपनी उत्प्रेरक दर में वृद्धि कर देंगे",
+            "एंजाइम प्रभावित नहीं होंगे"
+          ],
+          "solution": "सही उत्तर यह है कि एंजाइम विकृत हो जाएंगे और कार्य खो देंगे। एंजाइमों के विशिष्ट त्रि-आयामी संरचनाएं होती हैं जो उनके कार्य के लिए आवश्यक होती हैं, और उच्च तापमान इन संरचनाओं को बाधित कर देता है, जिसके परिणामस्वरूप विकृति होती है। अन्य विकल्प गलत हैं क्योंकि उच्च तापमान पर एंजाइम अधिक स्थायी नहीं होते हैं, विकृति के बाद उत्प्रेरक दर आमतौर पर कम हो जाती है, और वे अपने अनुकूल तापमान के बाहर तापमान परिवर्तनों से प्रभावित होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for enzymes and denaturation.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "40°C पेक्षा जास्त तापमान वाढवल्याने सर्वसामान्य एन्झाईमवर कोणता अपेक्षित परिणाम होईल?",
+          "choices": [
+            "एन्झाईम अधिक स्थिर होतील",
+            "एन्झाईम निष्क्रिय होऊन कार्य गमावतील",
+            "एन्झाईम त्यांच्या उत्प्रेरक दरात वाढ करतील",
+            "एन्झाईम असर नसतील"
+          ],
+          "solution": "एन्झाईम निष्क्रिय होऊन कार्य गमावतील हे योग्य उत्तर आहे. एन्झाईमच्या विशिष्ट त्रिपरिमाणीय संरचना त्यांच्या कार्यासाठी आवश्यक असतात, आणि उच्च तापमान या संरचना खराब करतात, ज्यामुळे एन्झाईम निष्क्रिय होतात. इतर विकल्प अयोग्य आहेत कारण उच्च तापमानावर एन्झाईम स्थिर होत नाहीत, उत्प्रेरक दर निष्क्रियतेनंतर सामान्यतः कमी होतो, आणि त्यांना त्यांच्या आदर्श विस्तारापेक्षा तापमानात बदल होतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the effect of temperature on enzymes",
+        null,
+        "assumes that enzymes perform better at high temperatures",
+        "fails to recognize that temperature affects enzyme function"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as enzymes typically denature and lose function when exposed to temperatures above their optimal range, which for most is around 40°C. The other options reflect common misconceptions about enzyme behavior at high temperatures.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9",
+            "9.6"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the concentration of a substrate increases beyond the saturation point, what happens to the reaction velocity?",
+      "choices": [
+        "It increases continuously",
+        "It decreases",
+        "It remains constant",
+        "It becomes zero"
+      ],
+      "answerIndex": 2,
+      "solution": "When the substrate concentration exceeds the saturation point, the reaction velocity remains constant because all enzyme molecules are already bound to the substrate. The other options are incorrect because the velocity does not increase continuously, decrease, or become zero after saturation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक अभिकर्मक की सांद्रता संतृप्ति बिंदु से अधिक हो जाती है, तो अभिक्रिया के वेग पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह लगातार बढ़ता रहता है",
+            "यह घट जाता है",
+            "यह अपरिवर्तित रहता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "जब एक अभिकर्मक की सांद्रता संतृप्ति बिंदु से अधिक हो जाती है, तो अभिक्रिया का वेग अपरिवर्तित रहता है क्योंकि सभी एंजाइम अणु पहले से ही अभिकर्मक से जुड़े हुए होते हैं। अन्य विकल्प गलत हैं क्योंकि वेग लगातार बढ़ता नहीं है, घटता नहीं है या संतृप्ति के बाद शून्य नहीं हो जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर अभिक्रिया वेगाच्या बाबतीत अपरिमित बिंदूपेक्षा पदार्थाची एकाग्रता वाढली, तर अभिक्रिया वेगाचा काय फरक पडतो?",
+          "choices": [
+            "तो सतत वाढतो",
+            "तो कमी होतो",
+            "तो अचल राहतो",
+            "तो शून्य होतो"
+          ],
+          "solution": "जेव्हा पदार्थाची एकाग्रता अपरिमित बिंदूपेक्षा जास्त होते, तेव्हा अभिक्रिया वेग अचल राहतो कारण सर्व एन्झाइम अणू पदार्थाशी जोडलेले असतात. इतर विकल्प अयोग्य आहेत कारण वेग सतत वाढत नाही, कमी होत नाही किंवा अपरिमित बिंदूनंतर शून्य होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the velocity keeps increasing",
+        "Assumes the velocity decreases after saturation",
+        null,
+        "Incorrectly thinks the velocity stops entirely"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 2, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following biomolecules is most likely to pass through a plasma membrane without the help of a transporter?",
+      "choices": [
+        "Glucose",
+        "DNA",
+        "Water",
+        "Potassium ions"
+      ],
+      "answerIndex": 2,
+      "solution": "Water is a small, non-polar molecule that can diffuse through the plasma membrane without the need for a transporter. Glucose, DNA, and potassium ions require transporters or channels to cross the membrane. The other options are incorrect because they cannot pass through the membrane freely.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित जैव अणुओं में से कौन-सा सबसे अधिक संभावना है कि प्लाज्मा झिल्ली से परिवहनकर्ता के बिना गुजर जाए?",
+          "choices": [
+            "ग्लूकोज",
+            "डीएनए",
+            "जल",
+            "पोटैशियम आयन"
+          ],
+          "solution": "जल एक छोटा, ध्रुवीय नहीं अणु है जो प्लाज्मा झिल्ली से परिवहनकर्ता के बिना विसरित हो सकता है। ग्लूकोज, डीएनए और पोटैशियम आयन झिल्ली को पार करने के लिए परिवहनकर्ता या चैनल की आवश्यकता होती है। अन्य विकल्प गलत हैं क्योंकि वे झिल्ली से मुक्त रूप से नहीं गुजर सकते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Hindi-medium biology curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता जैव अणू प्लाझ्मा झिल्लीमधून परिवहकाच्या मदतशिवाय जाण्याची शक्यता अधिक असते?",
+          "choices": [
+            "ग्लूकोज",
+            "डीएनए",
+            "पाणी",
+            "पोटॅशियम आयन"
+          ],
+          "solution": "पाणी लहान, अधुल्य अणू आहे जो प्लाझ्मा झिल्लीमधून परिवहकाच्या आवश्यकतेशिवाय प्रसरित होऊ शकतो. ग्लूकोज, डीएनए आणि पोटॅशियम आयन झिल्लीमधून जाण्यासाठी परिवहक किंवा चॅनेलची आवश्यकता असते. इतर विकल्प चुकीचे आहेत कारण ते झिल्लीमधून मुक्तपणे जाऊ शकत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes glucose can pass freely through the membrane",
+        "Believes DNA can diffuse through the membrane",
+        null,
+        "Incorrectly thinks potassium ions do not need transporters"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies water as the only biomolecule that can pass through the plasma membrane without a transporter, due to its small size and non-polar nature. The reasoning for the other options reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 9",
+            "9.6",
+            "δ P"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the tertiary structure of a protein essential for its function?",
+      "choices": [
+        "It determines the primary sequence of amino acids",
+        "It allows the protein to fold into a three-dimensional shape",
+        "It provides the energy for the protein to function",
+        "It helps in the formation of disulphide bonds"
+      ],
+      "answerIndex": 1,
+      "solution": "The tertiary structure allows the protein to fold into a three-dimensional shape, which is crucial for its specific function. The primary sequence is determined by the genetic code, not the tertiary structure. While energy and disulphide bonds play roles in structure, they are not the main reason for the protein's function.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रोटीन की तृतीयक संरचना इसके कार्य के लिए क्यों महत्वपूर्ण है?",
+          "choices": [
+            "यह अमीनो अम्ल के प्राथमिक क्रम का निर्धारण करता है",
+            "यह प्रोटीन के त्रिआयामी आकार में मोड़ने की अनुमति देता है",
+            "यह प्रोटीन के कार्य के लिए ऊर्जा प्रदान करता है",
+            "यह डाइसल्फाइड बंधन के निर्माण में सहायता करता है"
+          ],
+          "solution": "तृतीयक संरचना प्रोटीन के त्रिआयामी आकार में मोड़ने की अनुमति देती है, जो इसके विशिष्ट कार्य के लिए आवश्यक है। प्राथमिक क्रम आनुवंशिक कोड द्वारा निर्धारित किया जाता है, न कि तृतीयक संरचना द्वारा। ऊर्जा और डाइसल्फाइड बंधन संरचना में भूमिका निभाते हैं, लेकिन वे प्रोटीन के कार्य के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रोटीनच्या तृतीयक रचनेची तिच्या कार्यासाठी आवश्यकता का आहे?",
+          "choices": [
+            "ती अमिनो अम्लांच्या प्राथमिक अनुक्रमाचे निर्धारण करते",
+            "ती प्रोटीनला त्रिविमीय आकारात मोडते",
+            "ती प्रोटीनच्या कार्यासाठी ऊर्जेचे पुरवठा करते",
+            "ती डायसल्फाईड बंध तयार करण्यात मदत करते"
+          ],
+          "solution": "तृतीयक रचना प्रोटीनला त्रिविमीय आकारात मोडण्यास परवानगी देते, जी तिच्या विशिष्ट कार्यासाठी आवश्यक आहे. प्राथमिक अनुक्रम जीन कोड द्वारे निर्धारित केला जातो, तृतीयक रचनेद्वारे नव्हे. ऊर्जा आणि डायसल्फाईड बंध रचनेसाठी भूमिका बजावतात, परंतु प्रोटीनच्या कार्यासाठी त्यांचा मुख्य कारण नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses primary and tertiary structures",
+        null,
+        "Believes that proteins require external energy to function, rather than relying on their structure for catalytic or functional activity",
+        "Refers to a different aspect of protein structure"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the tertiary structure indeed gives the protein its 3D shape, which is essential for function. The other options reflect common misconceptions about protein structure.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9",
+            "9.4"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9",
+            "9.5"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9",
+            "9.6"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo109.pdf",
+          "ordinal": 10,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9",
+            "9.6"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:13:14.894Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1,0 +1,935 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 17 — Continuity",
+  "name": "Continuity",
+  "slug": "balbharati-maths-11-continuity",
+  "summary": "This chapter explains the concept of continuity of a function at a point and over an interval.",
+  "position": 17,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 17 (\"११ वी गणित कला-विज्ञान भा-२ इंग्रजी\", chapter 8) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 17 - संततता",
+      "summary": "इस अध्याय में एक बिंदु और एक अंतराल पर फलन के संततता की अवधारणा समझाई गई है।"
+    },
+    "mr": {
+      "name": "अध्याय 17 - संततता",
+      "summary": "हा अध्याय बिंदू आणि अंतरालात फलनाच्या संतततेची अवधारणा समजावून सांगतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-२ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T02:18:25.305Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "A function has a removable discontinuity at x = a if",
+      "choices": [
+        "the function is defined at x = a but the limit does not exist",
+        "the function is not defined at x = a and the limit also does not exist",
+        "the limit exists but the function is not defined at x = a or the function value does not match the limit",
+        "the function is defined at x = a and the limit also exists but they are not equal"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct option states that a removable discontinuity occurs when the limit exists but the function is not defined at x = a or the function value does not match the limit. This is because a removable discontinuity can be 'fixed' by redefining the function at that point to match the limit. The other options describe situations where the limit does not exist or where the function is defined but does not match the limit, which do not meet the criteria for a removable discontinuity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक फलन x = a पर एक आसंजनीय असंतता होती है यदि",
+          "choices": [
+            "फलन x = a पर परिभाषित है लेकिन सीमा अस्तित्व में नहीं है",
+            "फलन x = a पर परिभाषित नहीं है और सीमा भी अस्तित्व में नहीं है",
+            "सीमा अस्तित्व में है लेकिन फलन x = a पर परिभाषित नहीं है या फलन का मान सीमा के बराबर नहीं है",
+            "फलन x = a पर परिभाषित है और सीमा भी अस्तित्व में है लेकिन वे बराबर नहीं हैं"
+          ],
+          "solution": "सही विकल्प यह बताता है कि एक आसंजनीय असंतता तब होती है जब सीमा अस्तित्व में होती है लेकिन फलन x = a पर परिभाषित नहीं होता है या फलन का मान सीमा के बराबर नहीं होता है। इसका कारण यह है कि एक आसंजनीय असंतता को उस बिंदु पर फलन को सीमा के बराबर परिभाषित करके 'सुधारा' जा सकता है। अन्य विकल्प सीमा के अस्तित्व में न होने की स्थिति या फलन के परिभाषित होने लेकिन सीमा के बराबर न होने की स्थिति का वर्णन करते हैं, जो आसंजनीय असंतता की आवश्यकताओं को पूरा नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer (option 3) maintaining its position and validity. The technical terms like 'आसंजनीय असंतता' (removable discontinuity) are appropriate for a Hindi-medium textbook.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कार्य x = a वर अनुच्छेद असतो जर",
+          "choices": [
+            "कार्य x = a वर परिभाषित केले गेले आहे परंतु सीमा अस्तित्वात नाही",
+            "कार्य x = a वर परिभाषित केले गेले नाही आणि सीमाही अस्तित्वात नाही",
+            "सीमा अस्तित्वात आहे परंतु कार्य x = a वर परिभाषित केले गेले नाही किंवा कार्य मूल्य सीमेशी मेळ नाही",
+            "कार्य x = a वर परिभाषित केले गेले आहे आणि सीमा अस्तित्वात आहे परंतु ते असमान आहेत"
+          ],
+          "solution": "योग्य पर्याय सांगतो की एक दूर करता येणारा अनुच्छेद तेव्हा घडतो जेव्हा सीमा अस्तित्वात आहे परंतु कार्य x = a वर परिभाषित केले गेले नाही किंवा कार्य मूल्य सीमेशी मेळ नाही. हे कारण असे आहे की दूर करता येणारा अनुच्छेद त्या बिंदूवर कार्याच्या मूल्याच्या सीमेशी मेळ बसवून दूर केला जाऊ शकतो. इतर पर्याय सीमा अस्तित्वात नसल्याच्या वेळी घडतात किंवा कार्य परिभाषित असल्याच्या वेळी ते सीमेशी मेळ नसल्याच्या घटनांचे वर्णन करतात, जे दूर करता येणारा अनुच्छेद असण्याच्या मापदंडांना अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "student confuses removable discontinuity with a situation where the function is defined but the limit doesn't exist",
+        "mistakenly assumes both the function and the limit are undefined",
+        null,
+        "fails to consider that the function value may not match the limit"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, which correctly identifies that a removable discontinuity occurs when the limit exists but the function is either undefined at the point or the function value does not match the limit. The other options describe different types of discontinuities or misunderstand the definition of removable discontinuity.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 133,
+          "pageStart": 173,
+          "pageEnd": 174,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 134,
+          "pageStart": 174,
+          "pageEnd": 175,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 135,
+          "pageStart": 176,
+          "pageEnd": 177,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What type of discontinuity is present in a function when the left and right limits exist but are not equal?",
+      "choices": [
+        "Removable discontinuity",
+        "Jump discontinuity",
+        "Infinite discontinuity",
+        "Oscillating discontinuity"
+      ],
+      "answerIndex": 1,
+      "solution": "A function has a jump discontinuity when the left and right limits exist but are not equal. This is the case when the function has different values on either side of the point, but neither of them is undefined. The other options are incorrect because a removable discontinuity occurs when the limit exists but is not equal to the function's value, infinite discontinuity involves the function going to infinity, and oscillating discontinuity involves the function oscillating without converging.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के असंततता की उपस्थिति होती है जब फलन में बाएं और दाएं सीमाएं मौजूद होती हैं लेकिन बराबर नहीं होती हैं?",
+          "choices": [
+            "हटाने योग्य असंततता",
+            "कूद असंततता",
+            "अनंत असंततता",
+            "दोलन असंततता"
+          ],
+          "solution": "जब बाएं और दाएं सीमाएं मौजूद होती हैं लेकिन बराबर नहीं होती हैं तो फलन के पास कूद असंततता होती है। यह तब होता है जब फलन बिंदु के दोनों ओर अलग-अलग मान रखता है, लेकिन इनमें से कोई भी अपरिभाषित नहीं होता है। अन्य विकल्प गलत हैं क्योंकि हटाने योग्य असंततता तब होती है जब सीमा मौजूद होती है लेकिन फलन के मान के बराबर नहीं होती है, अनंत असंततता में फलन अनंत की ओर जाता है और दोलन असंततता में फलन अभिसरण के बिना दोलन करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका फलनात डावी आणि उजवी सीमा असतात परंतु त्या समान नसतात तर त्यात कोणत्या प्रकारची असंततता असते?",
+          "choices": [
+            "दूर करता येणारी असंततता",
+            "उडी असंततता",
+            "अनंत असंततता",
+            "दोलन असंततता"
+          ],
+          "solution": "एका फलनाला उडी असंततता असते जेव्हा डावी आणि उजवी सीमा असतात परंतु त्या समान नसतात. हा प्रकार असतो जेव्हा फलनाचे बिंदूच्या दोन्ही बाजूंवर वेगवेगळी मूल्ये असतात, परंतु त्यापैकी कोणतीही अअस्तित्वात नसते. इतर विकल्प चुकीचे आहेत कारण दूर करता येणारी असंततता असते जेव्हा सीमा असते परंतु ती फलनाच्या मूल्याशी समान नसते, अनंत असंततता फलनाच्या अनंताकडे जाण्याची असते आणि दोलन असंततता फलनाच्या अभिसरण न करण्याची असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses jump discontinuity with removable discontinuity",
+        null,
+        "Incorrectly assumes that the function must go to infinity for a discontinuity",
+        "Misunderstands oscillating discontinuity as a type of jump discontinuity."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies jump discontinuity as the correct answer. The author's solution and reasoning are accurate and align with standard definitions of discontinuities.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 136,
+          "pageStart": 177,
+          "pageEnd": 179,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 137,
+          "pageStart": 179,
+          "pageEnd": 181,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 138,
+          "pageStart": 181,
+          "pageEnd": 182,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A function f(x) is defined as f(x) = 3x + 1 for x < 3 and f(x) = 2 - 3x for x ≥ 3. Is the function continuous at x = 3?",
+      "choices": [
+        "Yes",
+        "No",
+        "Not enough information",
+        "Depends on the value of x"
+      ],
+      "answerIndex": 1,
+      "solution": "To check continuity at x = 3, we compare the left-hand limit (3(3) + 1 = 10) and the right-hand limit (2 - 3(3) = -7). Since the left-hand and right-hand limits are not equal, the function is not continuous at x = 3. The answer is 'No' because the limits do not match.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक फलन f(x) को f(x) = 3x + 1, x < 3 के लिए परिभाषित किया गया है और f(x) = 2 - 3x, x ≥ 3 के लिए परिभाषित किया गया है। क्या फलन x = 3 पर सतत है?",
+          "choices": [
+            "हाँ",
+            "नहीं",
+            "पर्याप्त जानकारी नहीं है",
+            "x के मान पर निर्भर करता है"
+          ],
+          "solution": "x = 3 पर सततता की जांच करने के लिए, हम बाएं-हाथ की सीमा (3(3) + 1 = 10) और दाएं-हाथ की सीमा (2 - 3(3) = -7) की तुलना करते हैं। बाएं-हाथ की सीमा और दाएं-हाथ की सीमा बराबर नहीं हैं, इसलिए फलन x = 3 पर सतत नहीं है। उत्तर 'नहीं' है क्योंकि सीमाएं मेल नहीं खाती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक फंक्शन f(x) व्यवस्थापित केले गेले आहे जेणेकरून f(x) = 3x + 1 जेव्हा x < 3 आहे आणि f(x) = 2 - 3x जेव्हा x ≥ 3 आहे. x = 3 वर फंक्शन संतत आहे का?",
+          "choices": [
+            "होय",
+            "नाही",
+            "पुरेसे माहिती नाही",
+            "x च्या मूल्यावर अवलंबून असते"
+          ],
+          "solution": "x = 3 वर संततता तपासण्यासाठी, आम्ही बाजूच्या सीमा (3(3) + 1 = 10) आणि उजव्या बाजूच्या सीमा (2 - 3(3) = -7) तुलना करतो. बाजूच्या आणि उजव्या बाजूच्या सीमा समान नसल्यामुळे, x = 3 वर फंक्शन संतत नाही. उत्तर 'नाही' आहे कारण सीमा जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for limits and continuity.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the function is continuous without checking the limits",
+        null,
+        "Confuses the expressions for different intervals",
+        "Treats the function as a single continuous expression"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the left-hand and right-hand limits and identifies that they are not equal, leading to the conclusion that the function is not continuous at x = 3. The reasoning for the wrong options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 136,
+          "pageStart": 177,
+          "pageEnd": 179,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 137,
+          "pageStart": 179,
+          "pageEnd": 181,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 138,
+          "pageStart": 181,
+          "pageEnd": 182,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The graph of a function is a straight line in the interval (2.5 - h, 2.5 + h), where h is a very small positive number. What can be concluded about the function at x = 2.5?",
+      "choices": [
+        "The function is discontinuous at x = 2.5",
+        "1: The function is differentiable at x = 2.5 but not continuous",
+        "The function is continuous and differentiable at x = 2.5",
+        "3: The function has a jump discontinuity at x = 2.5"
+      ],
+      "answerIndex": 2,
+      "solution": "If the graph of a function is a straight line in a small interval around a point, the function is both continuous and differentiable at that point. The other options describe discontinuous or non-differentiable behavior, which contradicts the given information.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी फलन का ग्राफ अंतराल (2.5 - h, 2.5 + h) में एक सीधी रेखा है, जहां h एक बहुत छोटी धनात्मक संख्या है। x = 2.5 पर फलन के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "फलन x = 2.5 पर असंतत है",
+            "फलन x = 2.5 पर अवकलनीय है लेकिन संतत नहीं है",
+            "फलन x = 2.5 पर संतत और अवकलनीय है",
+            "फलन x = 2.5 पर एक कूद असंतति के साथ है"
+          ],
+          "solution": "यदि किसी फलन का ग्राफ किसी बिंदु के निकट एक सीधी रेखा है, तो उस बिंदु पर फलन दोनों संतत और अवकलनीय होता है। अन्य विकल्प असंतत या अनवकलनीय व्यवहार का वर्णन करते हैं, जो दिए गए जानकारी के विरोधी हैं।",
+          "imageAlt": "एक ग्राफ जो फलन f(x) के लिए अंतराल (2.5 - h, 2.5 + h) में एक सीधी रेखा दिखाता है।",
+          "critique": "Translation accurately preserves mathematical meaning, terminology, and logical structure. Options are in correct order, and the correct answer (option 2) remains the only valid choice.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका फलनाचा आलेख अंतरल (2.5 - h, 2.5 + h) मध्ये एका सरळ रेषा आहे, जेथे h एक खूप लहान धनात्मक संख्या आहे. x = 2.5 वर फलनाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "फलन x = 2.5 वर असंतत आहे",
+            "x = 2.5 वर फलन विवेचक आहे पण संतत नाही",
+            "फलन x = 2.5 वर संतत आणि विवेचक आहे",
+            "x = 2.5 वर फलनाला छेदन असंततता आहे"
+          ],
+          "solution": "जर एका फलनाचा आलेख एका बिंदूच्या आजूबाजूच्या लहान अंतरात सरळ रेषा असेल, तर त्या बिंदूवर फलन संतत आणि विवेचक असते. इतर विकल्पांमध्ये असंतत किंवा अविवेचक वर्तन वर्णन केले गेले आहे, जे दिलेल्या माहितीशी विरोधाभास आहे.",
+          "imageAlt": "2.5 - h ते 2.5 + h च्या अंतरात फलन f(x) चा आलेख सरळ रेषा दर्शवितो.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A graph showing a straight line for a function f(x) in the interval (2.5 - h, 2.5 + h).",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": 0,
+            "max": 5,
+            "step": 1
+          },
+          "y": {
+            "min": 0,
+            "max": 5,
+            "step": 1
+          },
+          "grid": true,
+          "curves": [
+            {
+              "poly": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "from": 0,
+              "to": 5,
+              "dashed": false,
+              "label": "f"
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Student mistakenly assumes that a straight line segment implies a discontinuity",
+        "student confuses differentiability with continuity and thinks differentiability can exist without continuity",
+        null,
+        "Student confuses the presence of a straight line segment with a jump discontinuity, not recognizing that a straight line implies continuity and differentiability in that interval"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies that a straight line in a small interval implies continuity and differentiability. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 139,
+          "pageStart": 182,
+          "pageEnd": 184,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 140,
+          "pageStart": 184,
+          "pageEnd": 185,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 141,
+          "pageStart": 185,
+          "pageEnd": 186,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The function f(x) is defined as f(x) = log(x + 2) for x ≠ 0 and f(0) = k. If f(x) is continuous at x = 0, what is the value of k?",
+      "choices": [
+        "log(2)",
+        "log(1)",
+        "log(0)",
+        "log(3)"
+      ],
+      "answerIndex": 0,
+      "solution": "For the function f(x) = log(x + 2) to be continuous at x = 0, f(0) must equal the limit as x approaches 0, which is log(0 + 2) = log(2). Therefore, k must be log(2). Option 1 is incorrect because it assumes the value is log(1), which is 0. Option 2 is incorrect because it assumes the value is log(0), which is undefined. Option 3 is incorrect because it assumes the value is log(3), which is not the limit as x approaches 0.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) को f(x) = log(x + 2) के रूप में परिभाषित किया गया है जब x ≠ 0 और f(0) = k है। यदि f(x), x = 0 पर संतत है, तो k का मान क्या है?",
+          "choices": [
+            "log(2)",
+            "log(1)",
+            "log(0)",
+            "log(3)"
+          ],
+          "solution": "फलन f(x) = log(x + 2) के लिए x = 0 पर संतत होने के लिए, f(0) को x के 0 के अभिसरण के बराबर होना चाहिए, जो log(0 + 2) = log(2) है। इसलिए, k को log(2) होना चाहिए। विकल्प 1 गलत है क्योंकि यह मान लेता है कि मान log(1) है, जो 0 है। विकल्प 2 गलत है क्योंकि यह मान लेता है कि मान log(0) है, जो अपरिभाषित है। विकल्प 3 गलत है क्योंकि यह मान लेता है कि मान log(3) है, जो x के 0 के अभिसरण के बराबर नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) असे व्याख्यात केले गेले आहे की f(x) = log(x + 2) x ≠ 0 आणि f(0) = k. जर f(x) x = 0 वर सतत असेल, तर k ची किंमत काय असेल?",
+          "choices": [
+            "log(2)",
+            "log(1)",
+            "log(0)",
+            "log(3)"
+          ],
+          "solution": "फंक्शन f(x) = log(x + 2) च्या x = 0 वर सतत असण्यासाठी, f(0) ला x च्या 0 च्या दिशेने जाणाऱ्या सीमेसह समान असावे, जी log(0 + 2) = log(2) आहे. म्हणून, k ला log(2) असावे. पर्याय 1 चुकीचा आहे कारण तो log(1) ची किंमत घेतो, जी 0 आहे. पर्याय 2 चुकीचा आहे कारण तो log(0) ची किंमत घेतो, जी अअस्तित्वात नाही. पर्याय 3 चुकीचा आहे कारण तो log(3) ची किंमत घेतो, जी x च्या 0 च्या दिशेने जाणाऱ्या सीमेसह समान नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes the value is log(1) which is 0",
+        "incorrectly assumes the value is log(0) which is undefined",
+        "assumes the value is log(3) instead of log(2)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is log(2), as the function must be continuous at x = 0, meaning f(0) must equal the limit of f(x) as x approaches 0. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 142,
+          "pageStart": 186,
+          "pageEnd": 188,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 143,
+          "pageStart": 188,
+          "pageEnd": 188,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The function f(x) is defined as f(x) = x sin(1/x) for x ≠ 0, and f(0) = 0. Is f(x) continuous at x = 0?",
+      "choices": [
+        "Yes, because the function is defined at x = 0",
+        "No, because the function is not defined at x = 0",
+        "Yes, because the limit as x approaches 0 exists and matches the function value",
+        "No, because the limit as x approaches 0 does not exist"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct option states that the function is continuous at x = 0 because the limit as x approaches 0 exists and matches the function value. This is true because as x approaches 0, x sin(1/x) is squeezed between -|x| and |x|, both of which approach 0. The other options are incorrect because the function is defined at x = 0, and the limit does exist, which is necessary for continuity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) को f(x) = x sin(1/x) के रूप में परिभाषित किया गया है जब x ≠ 0 होता है, और f(0) = 0 होता है। क्या f(x), x = 0 पर सतत है?",
+          "choices": [
+            "हाँ, क्योंकि फलन x = 0 पर परिभाषित है",
+            "नहीं, क्योंकि फलन x = 0 पर परिभाषित नहीं है",
+            "हाँ, क्योंकि x शून्य की ओर अग्रसर होता है तो सीमा मौजूद है और फलन मान के साथ मेल खाती है",
+            "नहीं, क्योंकि x शून्य की ओर अग्रसर होता है तो सीमा मौजूद नहीं है"
+          ],
+          "solution": "सही विकल्प यह बताता है कि फलन x = 0 पर सतत है क्योंकि x शून्य की ओर अग्रसर होता है तो सीमा मौजूद है और फलन मान के साथ मेल खाती है। यह सत्य है क्योंकि x शून्य की ओर अग्रसर होता है, x sin(1/x) -|x| और |x| के बीच दबाया जाता है, जो दोनों शून्य की ओर अग्रसर होते हैं। अन्य विकल्प गलत हैं क्योंकि फलन x = 0 पर परिभाषित है, और सीमा मौजूद है, जो सततता के लिए आवश्यक है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) व्याख्यात केले गेले आहे f(x) = x sin(1/x) x ≠ 0 आणि f(0) = 0 यासाठी. x = 0 वर f(x) संतत आहे का?",
+          "choices": [
+            "होय, कारण फंक्शन x = 0 वर व्याख्यात आहे",
+            "नाही, कारण फंक्शन x = 0 वर व्याख्यात नाही",
+            "होय, कारण x च्या 0 च्या दिशेने जात असताना सीमा असते आणि ती फंक्शन मूल्याशी मेळ जुमानते",
+            "नाही, कारण x च्या 0 च्या दिशेने जात असताना सीमा असत नाही"
+          ],
+          "solution": "सही विकल्प सांगतो की x = 0 वर फंक्शन संतत आहे कारण x च्या 0 च्या दिशेने जात असताना सीमा असते आणि ती फंक्शन मूल्याशी मेळ जुमानते. हे खरे आहे कारण x च्या 0 च्या दिशेने जात असताना x sin(1/x) हा -|x| आणि |x| दरम्यान असतो, जे दोन्ही 0 च्या दिशेने जातात. इतर विकल्प चुकीचे आहेत कारण फंक्शन x = 0 वर व्याख्यात आहे, आणि सीमा असते, जे संतततेसाठी आवश्यक आहे.",
+          "imageAlt": null,
+          "critique": "The key is incorrect. In the Marathi version, option (2) says 'No, because the function is not defined at x = 0', but the function *is* defined at x = 0 (f(0) = 0). The correct answer should be option (3), not (2).",
+          "flag": "translation critique: not one answer at the same position"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "fails to consider the limit",
+        "incorrectly assumes the function is not defined at x = 0",
+        null,
+        "ignores that the limit exists and matches the function value"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the function is continuous at x = 0 because the limit exists and matches the function value. The reasoning aligns with the squeeze theorem, and the distractors reflect common misconceptions about continuity.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 133,
+          "pageStart": 173,
+          "pageEnd": 174,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 134,
+          "pageStart": 174,
+          "pageEnd": 175,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 135,
+          "pageStart": 176,
+          "pageEnd": 177,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a function f(x) is defined as f(x) = (x^2 - 4)/(x - 2) for x ≠ 2, and f(2) = k, what value of k makes f(x) continuous at x = 2?",
+      "choices": [
+        "k = 2",
+        "k = 4",
+        "k = 6",
+        "k = 8"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option states that k = 4 makes the function continuous at x = 2. This is because the function simplifies to f(x) = x + 2 for x ≠ 2, and the limit as x approaches 2 is 4. The other options are incorrect because they do not match the limit value, which is necessary for continuity.",
+      "checkExpr": "2+2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक फलन f(x) को f(x) = (x^2 - 4)/(x - 2) के रूप में परिभाषित किया जाता है जहां x ≠ 2, और f(2) = k, तो x = 2 पर f(x) के सतत होने के लिए k का क्या मान होना चाहिए?",
+          "choices": [
+            "k = 2",
+            "k = 4",
+            "k = 6",
+            "k = 8"
+          ],
+          "solution": "सही विकल्प बताता है कि x = 2 पर फलन के सतत होने के लिए k = 4 होना चाहिए। ऐसा इसलिए है क्योंकि फलन f(x) = x + 2 के रूप में सरलीकृत हो जाता है जहां x ≠ 2, और x के 2 के निकट अंतराल का मान 4 होता है। अन्य विकल्प गलत हैं क्योंकि वे अंतराल के मान के साथ मेल नहीं खाते, जो सततता के लिए आवश्यक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर फंक्शन f(x) असे निर्धारित केले गेले आहे की f(x) = (x^2 - 4)/(x - 2) x ≠ 2 साठी, आणि f(2) = k, तर x = 2 वर f(x) सतत बनविण्यासाठी k ची किंमत काय असावी?",
+          "choices": [
+            "k = 2",
+            "k = 4",
+            "k = 6",
+            "k = 8"
+          ],
+          "solution": "सही विकल्प सांगतो की x = 2 वर फंक्शन सतत बनविण्यासाठी k = 4 असावे. हे कारण फंक्शन f(x) = x + 2 वर असे सोपे केले जाऊ शकते जेव्हा x ≠ 2 असते आणि x च्या 2 च्या दिशेने जात असताना सीमा 4 असते. इतर विकल्प चुकीचे आहेत कारण ते सीमा मूल्याशी मेळ नाही घालतात, जे सतततेसाठी आवश्यक आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology commonly found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "chooses the value of x instead of the limit",
+        null,
+        "adds the numerator and denominator directly",
+        "incorrectly multiplies the terms in the numerator"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The function simplifies to f(x) = x + 2 for x ≠ 2, and the limit as x approaches 2 is 4. Therefore, k = 4 makes the function continuous at x = 2.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 133,
+          "pageStart": 173,
+          "pageEnd": 174,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 134,
+          "pageStart": 174,
+          "pageEnd": 175,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 135,
+          "pageStart": 176,
+          "pageEnd": 177,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a function has a removable discontinuity at a point, what can be done to make it continuous at that point?",
+      "choices": [
+        "Change the value of the function at that point to match the limit",
+        "Change the limit of the function at that point",
+        "Make the function undefined at that point",
+        "Make the function discontinuous at that point"
+      ],
+      "answerIndex": 0,
+      "solution": "To make a function continuous at a point where it has a removable discontinuity, the value of the function at that point should be changed to match the limit of the function at that point. This is because the discontinuity is removable, meaning the limit exists but the function's value does not match it. The other options are incorrect because changing the limit or making the function undefined or discontinuous would not fix the issue; the correct approach is to redefine the function's value.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी फलन में एक बिंदु पर आसंजनीय असंतता है, तो उस बिंदु पर सतत बनाने के लिए क्या किया जा सकता है?",
+          "choices": [
+            "उस बिंदु पर फलन के मान को सीमा के अनुरूप बदल देना चाहिए",
+            "उस बिंदु पर फलन की सीमा को बदल देना चाहिए",
+            "उस बिंदु पर फलन को अपरिभाषित बना देना चाहिए",
+            "उस बिंदु पर फलन को असंतत बना देना चाहिए"
+          ],
+          "solution": "एक बिंदु पर आसंजनीय असंतता के कारण फलन को सतत बनाने के लिए, उस बिंदु पर फलन के मान को फलन की सीमा के अनुरूप बदल देना चाहिए। इसका कारण यह है कि असंतता आसंजनीय है, जिसका अर्थ है कि सीमा मौजूद है लेकिन फलन के मान के साथ यह मेल नहीं खाती। अन्य विकल्प गलत हैं क्योंकि सीमा को बदलना या फलन को अपरिभाषित या असंतत बनाना समस्या को हल नहीं करेगा; सही दृष्टिकोण फलन के मान को पुनः परिभाषित करना है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका बिंदूवर फलनाला दूर करता येणारा असंततत्व असेल, तर त्या बिंदूवर त्याला संतत बनविण्यासाठी काय करता येईल?",
+          "choices": [
+            "त्या बिंदूवर फलनाच्या मूल्याचा बदल करा जेणेकरून तो सीमेशी मेळ जाईल",
+            "त्या बिंदूवर फलनाच्या सीमेचा बदल करा",
+            "त्या बिंदूवर फलनाला अअस्तित्वात नसलेले करा",
+            "त्या बिंदूवर फलनाला असंतत करा"
+          ],
+          "solution": "जर एका बिंदूवर फलनाला दूर करता येणारा असंततत्व असेल, तर त्या बिंदूवर फलनाच्या मूल्याचा बदल करून तो सीमेशी मेळ जाऊ द्यावा लागेल. हे कारण असे आहे की असंततत्व दूर करता येणारे असल्यामुळे, सीमा असते परंतु फलनाचे मूल्य तिला मिळत नाही. इतर विकल्प अयोग्य आहेत कारण सीमा बदलणे किंवा फलनाला अअस्तित्वात नसलेले किंवा असंतत करणे असे असंततत्व दूर करण्यासाठी योग्य पाऊल नाही; योग्य पाऊल म्हणजे फलनाच्या मूल्याची पुनर्व्यवस्थापना करणे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the definition of removable discontinuity",
+        "Assumes the limit needs to be changed rather than the function's value",
+        "Incorrectly believes that making the function undefined would help in removing the discontinuity."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 0, as a removable discontinuity can be fixed by redefining the function's value to match the limit. The other options reflect common misconceptions about the nature of removable discontinuities.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 136,
+          "pageStart": 177,
+          "pageEnd": 179,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 137,
+          "pageStart": 179,
+          "pageEnd": 181,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 138,
+          "pageStart": 181,
+          "pageEnd": 182,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a function is defined as f(x) = ax + b for x ∈ R, and it is continuous at x = 1, what can be said about the values of a and b?",
+      "choices": [
+        "a and b can be any real numbers",
+        "a must be non-zero",
+        "a must be zero",
+        "b must be equal to a"
+      ],
+      "answerIndex": 0,
+      "solution": "A linear function f(x) = ax + b is always continuous for all real numbers, regardless of the values of a and b. Therefore, a and b can be any real numbers. The other options are unnecessary restrictions on the function.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक फलन को f(x) = ax + b के रूप में परिभाषित किया गया है जहां x ∈ R, और यह x = 1 पर सतत है, तो a और b के मानों के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "a और b कोई भी वास्तविक संख्या हो सकती हैं",
+            "a शून्येतर होना चाहिए",
+            "a शून्य होना चाहिए",
+            "b को a के बराबर होना चाहिए"
+          ],
+          "solution": "एक रैखिक फलन f(x) = ax + b सभी वास्तविक संख्याओं के लिए हमेशा सतत होता है, a और b के मानों के बिना। इसलिए, a और b कोई भी वास्तविक संख्या हो सकती हैं। अन्य विकल्प फलन पर आवश्यक बाधाएं हैं।",
+          "imageAlt": "एक रैखिक फलन f(x) = ax + b का ग्राफ, जो दर्शाता है कि यह सभी x के लिए सतत है।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक फंक्शन f(x) = ax + b असेल आणि x ∈ R आणि x = 1 वर ते संतत असेल, तर a आणि b च्या मूल्याबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "a आणि b अवश्यच वास्तविक संख्या असावेत",
+            "a शून्येतर असावा",
+            "a शून्य असावा",
+            "b ला a बरोबर असावे"
+          ],
+          "solution": "एक रेषीय फंक्शन f(x) = ax + b सर्व वास्तविक संख्यांसाठी संतत असते, a आणि b च्या मूल्यांवर अवलंबून नाही. म्हणूनच a आणि b अवश्यच वास्तविक संख्या असू शकतात. इतर विकल्प फंक्शनवर अवांछित सीमा आहेत.",
+          "imageAlt": "एक रेषीय फंक्शन f(x) = ax + b चा आलेख, जो दर्शवतो की तो सर्व x साठी संतत आहे.",
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A graph of a linear function f(x) = ax + b, showing that it is continuous for all x.",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": -2,
+            "max": 2,
+            "step": 1
+          },
+          "y": {
+            "min": -2,
+            "max": 2,
+            "step": 1
+          },
+          "grid": true,
+          "curves": [
+            {
+              "poly": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "from": -2,
+              "to": 2,
+              "dashed": false,
+              "label": "f"
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "students might incorrectly think that continuity requires a non-zero slope",
+        "Student thinks continuity requires the function to be constant",
+        "students might incorrectly think that continuity requires the function to have a specific relationship between a and b, such as b = a"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A linear function f(x) = ax + b is continuous for all real numbers regardless of the values of a and b. The other options represent common misconceptions about continuity.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 139,
+          "pageStart": 182,
+          "pageEnd": 184,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 140,
+          "pageStart": 184,
+          "pageEnd": 185,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 141,
+          "pageStart": 185,
+          "pageEnd": 186,
+          "headingPath": [
+            "8. Continuity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:18:25.305Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

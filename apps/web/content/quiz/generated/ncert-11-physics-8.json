@@ -404,6 +404,929 @@
       "generatedAt": "2026-10-23T04:26:01.962Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the type of stress that occurs when a solid deforms due to parallel forces applied on its upper and lower faces?",
+      "choices": [
+        "Tensile stress",
+        "Compressive stress",
+        "Hydraulic stress",
+        "Shearing stress"
+      ],
+      "answerIndex": 3,
+      "solution": "Shearing stress occurs when parallel forces are applied on the upper and lower faces of a solid, causing it to deform. Tensile and compressive stresses involve stretching or compression along the length of the object. Hydraulic stress involves uniform pressure from a fluid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ठोस के ऊपरी और निचले फलकों पर लगने वाले समांतर बलों के कारण ठोस के विकृत होने वाले तनाव के प्रकार क्या है?",
+          "choices": [
+            "खींचाव तनाव",
+            "दबाव तनाव",
+            "द्रव तनाव",
+            "कर्षण तनाव"
+          ],
+          "solution": "जब एक ठोस के ऊपरी और निचले फलकों पर समांतर बल लगाए जाते हैं, तो कर्षण तनाव होता है जिसके कारण ठोस विकृत हो जाता है। खींचाव और दबाव तनाव वस्तु के लंबाई के अनुदिश खिंचाव या संपीड़न के कारण होते हैं। द्रव तनाव एक द्रव द्वारा एकसमान दबाव के कारण होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as per Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घन पदार्थाच्या वरच्या आणि खालच्या फलकांवर लागू केलेल्या समांतर बलांमुळे घन पदार्थाच्या विकृतीचा प्रकार कोणता असतो?",
+          "choices": [
+            "ताण ताण",
+            "दाब ताण",
+            "द्रव ताण",
+            "कर्तन ताण"
+          ],
+          "solution": "कर्तन ताण हा ताण असतो जेव्हा घन पदार्थाच्या वरच्या आणि खालच्या फलकांवर समांतर बलांचा अवलंब केला जातो आणि घन पदार्थ विकृत होतो. ताण आणि दाब ताणात वस्तूच्या लांबीच्या दिशेने विस्तार किंवा दाब असतो. द्रव ताणात द्रवामुळे एकसारखा दाब असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses stretching with shearing",
+        "Confuses compression with shearing",
+        "Thinks stress is caused by fluid pressure only",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies shearing stress as the type of stress caused by parallel forces on opposite faces. The author's solution and reasoning are accurate and align with standard physics definitions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 12,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 13,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the law that states that stress is proportional to strain for small deformations?",
+      "choices": [
+        "Hooke’s Law",
+        "Ohm’s Law",
+        "Archimedes’ Principle",
+        "Newton’s Law"
+      ],
+      "answerIndex": 0,
+      "solution": "Hooke’s Law describes the relationship where stress is proportional to strain for small deformations. Ohm’s Law relates voltage and current, Archimedes’ Principle explains buoyancy, and Newton’s Laws deal with motion and forces. Therefore, the correct answer is Hooke’s Law.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "छोटे विकृतियों के लिए तनाव विकृति के समानुपाती होता है, इस नियम का नाम क्या है?",
+          "choices": [
+            "हुक का नियम",
+            "ओम का नियम",
+            "आर्किमिडीज का सिद्धांत",
+            "न्यूटन का नियम"
+          ],
+          "solution": "हुक का नियम तनाव विकृति के संबंध को व्यक्त करता है जबकि छोटे विकृतियां होती हैं। ओम का नियम वोल्टेज और धारा के संबंध को दर्शाता है, आर्किमिडीज का सिद्धांत उत्प्लावन की व्याख्या करता है और न्यूटन के नियम गति और बल के साथ संबंधित होते हैं। इसलिए सही उत्तर हुक का नियम है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terminology as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लहान विकृतीसाठी ताण व विकृतीच्या प्रमाणात असलेल्या कायद्याचे नाव काय आहे?",
+          "choices": [
+            "हुकचा कायदा",
+            "ओमचा कायदा",
+            "आर्किमिडीजचा नियम",
+            "न्यूटनचा कायदा"
+          ],
+          "solution": "हुकचा कायदा ताण व विकृतीच्या प्रमाणात असलेल्या संबंधाचे वर्णन करतो. ओमचा कायदा विद्युत विभव आणि विद्युत प्रवाहाच्या संबंधाचे वर्णन करतो, आर्किमिडीजचा नियम उत्प्लावनाच्या संबंधात असतो आणि न्यूटनचे कायदे गती आणि बलांच्या संबंधात असतात. त्यामुळे योग्य उत्तर हुकचा कायदा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses Hooke’s Law with Ohm’s Law",
+        "confuses Hooke’s Law with Archimedes’ Principle",
+        "confuses Hooke’s Law with Newton’s Law"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and correctly identifies Hooke’s Law as the correct answer. The distractors are common misconceptions, and the solution is accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which type of stress causes a change in the volume of a material?",
+      "choices": [
+        "Tensile stress",
+        "Compressive stress",
+        "Shearing stress",
+        "Hydraulic stress"
+      ],
+      "answerIndex": 3,
+      "solution": "Hydraulic stress occurs when a material is submerged in a fluid and experiences pressure from all directions, leading to a change in its volume. Tensile and compressive stresses affect the length of a material, while shearing stress affects its shape. The correct answer is hydraulic stress.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के तनाव के कारण किसी पदार्थ के आयतन में परिवर्तन होता है?",
+          "choices": [
+            "खींचाव तनाव",
+            "दबाव तनाव",
+            "कर्षण तनाव",
+            "द्रव तनाव"
+          ],
+          "solution": "द्रव तनाव तब होता है जब कोई पदार्थ द्रव में डूबा होता है और सभी दिशाओं से दबाव का सामना करता है, जिसके कारण इसके आयतन में परिवर्तन होता है। खींचाव और दबाव तनाव पदार्थ की लंबाई पर प्रभाव डालते हैं, जबकि कर्षण तनाव इसके आकार पर प्रभाव डालता है। सही उत्तर द्रव तनाव है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या ताणामुळे पदार्थाचा आयतन बदलतो?",
+          "choices": [
+            "ताण ताण",
+            "दाब ताण",
+            "कत्तर ताण",
+            "द्रव ताण"
+          ],
+          "solution": "द्रव ताण होतो जेव्हा एखादा पदार्थ द्रवात बुडवला जातो आणि त्याला सर्व दिशांनी दाब असतो, ज्यामुळे त्याचा आयतन बदलतो. ताण आणि दाब ताण पदार्थाच्या लांबीवर प्रभाव पाडतात, तर कत्तर ताण त्याच्या आकृतीवर प्रभाव पाडतो. योग्य उत्तर द्रव ताण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses tensile stress with volume change",
+        "Confuses compressive stress with volume change",
+        "Confuses shearing stress with volume change",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies hydraulic stress as the type that causes volume change, while the other options are correctly dismissed as causing length or shape changes. The reasoning aligns with standard physics concepts.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is defined as the ratio of lateral strain to longitudinal strain in a stretched wire?",
+      "choices": [
+        "Young's modulus",
+        "Bulk modulus",
+        "Shear modulus",
+        "Poisson's ratio"
+      ],
+      "answerIndex": 3,
+      "solution": "Poisson's ratio is defined as the ratio of lateral strain to longitudinal strain in a stretched wire. Young's modulus relates to tensile stress and strain, bulk modulus relates to volumetric stress and strain, and shear modulus relates to shear stress and strain. Therefore, the correct answer is Poisson's ratio.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा खींचे गए तार में पार्श्व विकृति के अनुपात के लंबवत विकृति के रूप में परिभाषित किया जाता है?",
+          "choices": [
+            "यंग का प्रत्यास्थता गुणांक",
+            "आयतन प्रत्यास्थता गुणांक",
+            "कर्षण प्रत्यास्थता गुणांक",
+            "पोइसों का अनुपात"
+          ],
+          "solution": "पोइसों का अनुपात खींचे गए तार में पार्श्व विकृति के अनुपात के लंबवत विकृति के रूप में परिभाषित किया जाता है। यंग का प्रत्यास्थता गुणांक तनन तनाव और विकृति से संबंधित है, आयतन प्रत्यास्थता गुणांक आयतन तनाव और विकृति से संबंधित है, और कर्षण प्रत्यास्थता गुणांक कर्षण तनाव और विकृति से संबंधित है। इसलिए, सही उत्तर पोइसों का अनुपात है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ताराच्या विस्तारात अनुलंब विकृतीच्या तुलनेत आडव्या विकृतीचे गुणोत्तर म्हणून व्याख्यात केले जाते?",
+          "choices": [
+            "यंगचा गुणांक",
+            "आयताकृती गुणांक",
+            "कर्षण गुणांक",
+            "पॉइसॉनचा गुणांक"
+          ],
+          "solution": "पॉइसॉनचा गुणांक हा ताराच्या विस्तारात अनुलंब विकृतीच्या तुलनेत आडव्या विकृतीचे गुणोत्तर म्हणून व्याख्यात केला जातो. यंगचा गुणांक ताण आणि विकृतीशी संबंधित आहे, आयताकृती गुणांक आयताकृती ताण आणि विकृतीशी संबंधित आहे, आणि कर्षण गुणांक कर्षण ताण आणि विकृतीशी संबंधित आहे. म्हणूनच, योग्य उत्तर पॉइसॉनचा गुणांक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi technical terms from textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses Young's modulus with Poisson's ratio",
+        "Confuses bulk modulus with Poisson's ratio",
+        "Confuses shear modulus with Poisson's ratio",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies Poisson's ratio as the correct answer. The distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main factor that determines the strength of a material?",
+      "choices": [
+        "Elasticity",
+        "Density",
+        "Young's modulus",
+        "Thermal expansion"
+      ],
+      "answerIndex": 2,
+      "solution": "Young's modulus is a measure of a material's stiffness and indicates how much it will deform under stress. It is a direct measure of the material's strength. The other options are not directly related to strength as measured by deformation under stress.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी सामग्री की मजबूती को निर्धारित करने वाला मुख्य कारक क्या है?",
+          "choices": [
+            "प्रत्यास्थता",
+            "घनत्व",
+            "यंग के मापांक",
+            "ऊष्मीय प्रसार"
+          ],
+          "solution": "यंग के मापांक किसी सामग्री की कठोरता का माप है और यह दबाव के तहत इसके विकृतिकरण को दर्शाता है। यह सामग्री की मजबूती का सीधा माप है। अन्य विकल्प दबाव के तहत विकृतिकरण द्वारा मजबूती के रूप में सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and answer position. All distractors remain incorrect, and the solution correctly identifies Young's modulus as the correct answer.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता मुख्य कारक द्रव्याच्या शक्तीचे निर्धारण करतो?",
+          "choices": [
+            "लोच",
+            "घनता",
+            "यंगचा नियतांक",
+            "तापीय विस्तार"
+          ],
+          "solution": "यंगचा नियतांक हा द्रव्याच्या कठोरतेचे माप आहे आणि त्याच्या ताणाखाली विकृतीचे निर्धारण करतो. हा द्रव्याच्या शक्तीचे सीधा माप आहे. इतर विकल्प ताणाखाली विकृतीद्वारे मोजल्या जाणार्या शक्तीशी सीधा संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses elasticity with strength",
+        "Density is not directly related to strength",
+        null,
+        "Thermal expansion is unrelated to strength"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, as Young's modulus is a direct measure of a material's stiffness and strength under stress. The other options are not directly related to strength.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 15,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two wires of the same diameter and material are loaded with different weights, how will their elongation compare?",
+      "choices": [
+        "They will have the same elongation",
+        "The heavier wire will elongate more",
+        "The lighter wire will elongate more",
+        "Elongation depends only on material"
+      ],
+      "answerIndex": 1,
+      "solution": "Elongation is directly proportional to the force applied. Since the wires are of the same diameter and material, the one with the heavier load will experience more elongation. The material and diameter being the same, the force is the determining factor. The other options ignore the effect of force on elongation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक ही व्यास और सामग्री वाले दो तारों को अलग-अलग भार से भारित किया जाता है, तो उनकी लम्बाई बढ़ाव (एलांगेशन) कैसे तुलना करेंगे?",
+          "choices": [
+            "उनकी लम्बाई बढ़ाव समान होगी",
+            "भारी तार अधिक बढ़ेगा",
+            "हल्का तार अधिक बढ़ेगा",
+            "लम्बाई बढ़ाव केवल सामग्री पर निर्भर करता है"
+          ],
+          "solution": "लम्बाई बढ़ाव लगाए गए बल के सीधे आनुपातिक होता है। चूंकि तारों का व्यास और सामग्री एक ही है, भारी भार वाला तार अधिक बढ़ेगा। सामग्री और व्यास एक ही होने के कारण, बल निर्णायक कारक है। अन्य विकल्प बल के बढ़ाव पर प्रभाव को अनदेखा करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate technical terms as per Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन तार एकसारख्या व्यासाच्या आणि द्रव्याच्या असतील आणि वेगवेगळ्या वजनाने भारित केल्या जात असतील, तर त्यांची विस्तारणे कशी तुलना करायची?",
+          "choices": [
+            "त्यांना एकसारखे विस्तारण असेल",
+            "भारी तार जास्त विस्तारेल",
+            "हलकी तार जास्त विस्तारेल",
+            "विस्तारण द्रव्यावर अवलंबून असते"
+          ],
+          "solution": "विस्तारण लागू केलेल्या बलाशी दुय्यम अनुपातात असते. जर तार एकसारख्या व्यासाच्या आणि द्रव्याच्या असतील, तर भारी भार असलेली तार जास्त विस्तारेल. द्रव्य आणि व्यास एकसारखे असल्याने, बल हा निर्णायक कारक असतो. इतर विकल्प विस्तारणावर बलाच्या प्रभावाला नजरअंदाज करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes that the same diameter and material ensure the same elongation regardless of force",
+        null,
+        "Fails to understand that force affects elongation",
+        "Ignores the role of force in elongation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that elongation is directly proportional to the applied force, and since the wires are identical in material and diameter, the heavier load will cause more elongation. The reasoning aligns with the physics of stress and strain.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 15,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a material is stretched beyond its yield point, what happens to it when the load is removed?",
+      "choices": [
+        "It regains its original dimensions",
+        "It does not regain its original dimensions",
+        "It breaks immediately",
+        "It becomes stronger"
+      ],
+      "answerIndex": 1,
+      "solution": "When a material is stretched beyond its yield point, it undergoes plastic deformation, meaning it does not return to its original shape after the load is removed. This is because the internal structure of the material has been altered. The correct answer is It does not regain its original dimensions. The other options are incorrect because materials do not always break immediately, and strengthening is not a direct result of exceeding the yield point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई पदार्थ अपने यील्ड बिंदु से अधिक खींचा जाता है, तो भार हटाए जाने पर इसके साथ क्या होता है?",
+          "choices": [
+            "यह अपने मूल आयामों को पुनः प्राप्त कर लेता है",
+            "यह अपने मूल आयामों को पुनः प्राप्त नहीं करता है",
+            "यह तुरंत टूट जाता है",
+            "यह मजबूत हो जाता है"
+          ],
+          "solution": "जब कोई पदार्थ अपने यील्ड बिंदु से अधिक खींचा जाता है, तो यह प्लास्टिक विकृति के अधीन आ जाता है, जिसका अर्थ है कि भार हटाए जाने के बाद यह अपने मूल आकार में वापस नहीं आता है। इसका कारण यह है कि पदार्थ की आंतरिक संरचना बदल गई है। सही उत्तर 'यह अपने मूल आयामों को पुनः प्राप्त नहीं करता है' है। अन्य विकल्प गलत हैं क्योंकि पदार्थ तुरंत टूट जाने की संभावना हमेशा नहीं होती, और यील्ड बिंदु के अतिक्रमण का सीधा परिणाम मजबूत होना नहीं होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका सामग्रीला त्याच्या यील्ड बिंदूपेक्षा बाहेर खेचल्यास, ताण दूर केल्यानंतर त्याचा काय विचार होईल?",
+          "choices": [
+            "ती आपल्या मूळ आकारात परत येते",
+            "ती मूळ आकारात परत येत नाही",
+            "ती तात्काळ तुटते",
+            "ती मजबूत होते"
+          ],
+          "solution": "जेव्हा एका सामग्रीला त्याच्या यील्ड बिंदूपेक्षा बाहेर खेचल्यास, ती अस्थायी विकृती घेते, ज्यामुळे ताण दूर केल्यानंतर ती मूळ आकारात परत येत नाही. हे त्याच्या आंतरिक संरचनेत बदल झाल्यामुळे आहे. योग्य उत्तर आहे 'ती मूळ आकारात परत येत नाही'. इतर विकल्प अयोग्य आहेत कारण सामग्री तात्काळ तुटत नाही आणि यील्ड बिंदूच्या बाहेर जाणे मजबूतीचा सीधा निकाल नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks the material regains its original dimensions",
+        null,
+        "thinks the material breaks immediately",
+        "thinks the material becomes stronger"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The material does not regain its original dimensions after being stretched beyond the yield point, which is a fundamental concept in the mechanical properties of solids.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the unit of Young's modulus?",
+      "choices": [
+        "Pascal",
+        "Newton",
+        "Metre",
+        "Second"
+      ],
+      "answerIndex": 0,
+      "solution": "Young's modulus is a measure of stiffness and is defined as stress divided by strain. Since stress has units of force per area, and the standard unit of force is the Newton while the standard unit of area is the square metre, the unit of stress—and therefore Young's modulus—is the Pascal. Newton is a unit of force, Metre is a unit of length, and Second is a unit of time, none of which correctly represent the unit of Young's modulus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यंग के मापांक का मात्रक क्या है?",
+          "choices": [
+            "पास्कल",
+            "न्यूटन",
+            "मीटर",
+            "सेकंड"
+          ],
+          "solution": "यंग के मापांक की कठोरता का माप है और इसे तनाव के विभाजन विकृति द्वारा परिभाषित किया जाता है। चूंकि तनाव के मात्रक बल प्रति क्षेत्रफल होते हैं, और बल के मानक मात्रक न्यूटन हैं जबकि क्षेत्रफल के मानक मात्रक वर्ग मीटर हैं, तनाव के मात्रक और इसलिए यंग के मापांक के मात्रक पास्कल हैं। न्यूटन बल का मात्रक है, मीटर लंबाई का मात्रक है और सेकंड समय का मात्रक है, जिनमें से कोई भी यंग के मापांक के मात्रक का सही प्रतिनिधित्व नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, uses standard technical terms, and maintains the meaning and structure of the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "यंगच्या मॉड्यूलसची एकक काय आहे?",
+          "choices": [
+            "पॅस्कल",
+            "न्यूटन",
+            "मीटर",
+            "सेकंद"
+          ],
+          "solution": "यंगच्या मॉड्यूलसची एकक ताकदाच्या मापनाचे एकक आहे आणि ते ताण आणि विस्ताराच्या गुणोत्तराने व्यक्त केले जाते. ताणाचे एकक बलाचे एकक आहे आणि क्षेत्रफळाचे एकक चौरस मीटर आहे, त्यामुळे ताणाचे एकक आणि त्यामुळे यंगच्या मॉड्यूलसचे एकक पॅस्कल आहे. न्यूटन बलाचे एकक आहे, मीटर लांबीचे एकक आहे आणि सेकंद वेळेचे एकक आहे, जे यंगच्या मॉड्यूलसचे एकक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms. The solution correctly explains why the other options are incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses Pascal with Newton",
+        "confuses Pascal with Metre",
+        "confuses Pascal with Second"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Young's modulus has the same unit as stress, which is Pascal (N/m²). The other options are units of force, length, and time, respectively, and are reasonable distractors for students who confuse the concepts.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A wire is stretched by a force and then cooled. What effect will this have on the tension in the wire?",
+      "choices": [
+        "Tension increases",
+        "Tension decreases",
+        "Tension remains the same",
+        "Tension becomes zero"
+      ],
+      "answerIndex": 0,
+      "solution": "When a wire is cooled, it contracts. This contraction increases the tension in the wire because the length decreases while the force remains the same. The other options do not consider the effect of thermal contraction on tension.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तार को बल द्वारा खींचा जाता है और फिर ठंडा किया जाता है। इसके परिणामस्वरूप तार में तनाव पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "तनाव बढ़ जाता है",
+            "तनाव घट जाता है",
+            "तनाव वही रहता है",
+            "तनाव शून्य हो जाता है"
+          ],
+          "solution": "जब एक तार को ठंडा किया जाता है, तो यह संकुचित हो जाता है। इस संकुचन के कारण तार में तनाव बढ़ जाता है क्योंकि लंबाई घट जाती है जबकि बल समान रहता है। अन्य विकल्प तापीय संकुचन के तनाव पर प्रभाव को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तार एका बलाने वाढवली जाते आणि नंतर थंड केली जाते. हे तारेतील ताणावर काय परिणाम होईल?",
+          "choices": [
+            "ताण वाढतो",
+            "ताण कमी होतो",
+            "ताण बरोबर राहतो",
+            "ताण शून्य होतो"
+          ],
+          "solution": "जेव्हा तार थंड केली जाते, तेव्हा ती खिचली जाते. ही खिचलेली तारेतील ताण वाढवते कारण लांबी कमी होते तर बल समान राहते. इतर विकल्प तापमानाच्या संकुचनाच्या परिणामाचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'ताण' (tension) and 'खिचली' (contracted) as used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to understand that cooling causes contraction and increases tension",
+        "Assumes that cooling has no effect on tension",
+        "Incorrectly believes that cooling reduces the force applied"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies that cooling causes contraction, which increases tension. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 15,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is true for a brittle material based on its stress-strain curve?",
+      "choices": [
+        "The ultimate tensile strength and fracture point are close",
+        "The ultimate tensile strength and fracture point are far apart",
+        "It has a large elastic region",
+        "It shows a well-defined plastic region"
+      ],
+      "answerIndex": 0,
+      "solution": "Brittle materials typically have their ultimate tensile strength and fracture point close together on a stress-strain curve, indicating little to no plastic deformation before breaking. Ductile materials, in contrast, have a large elastic region and a well-defined plastic region, allowing them to deform significantly before fracture. Therefore, the correct answer is The ultimate tensile strength and fracture point are close.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक ब्रिटल सामग्री के लिए इसके तनाव-विकृति वक्र पर सत्य है?",
+          "choices": [
+            "अंतिम तन्यता सामर्थ्य और अपघटन बिंदु निकट होते हैं",
+            "अंतिम तन्यता सामर्थ्य और अपघटन बिंदु दूर होते हैं",
+            "इसके पास एक बड़ा प्रत्यास्थ क्षेत्र होता है",
+            "इसके पास एक अच्छी तरह से परिभाषित प्लास्टिक क्षेत्र होता है"
+          ],
+          "solution": "ब्रिटल सामग्री के लिए आमतौर पर अंतिम तन्यता सामर्थ्य और अपघटन बिंदु तनाव-विकृति वक्र पर निकट होते हैं, जो टूटने से पहले लगभग कोई प्लास्टिक विकृति न होने के संकेत देते हैं। दूसरी ओर, डक्टाइल सामग्री के पास एक बड़ा प्रत्यास्थ क्षेत्र और अच्छी तरह से परिभाषित प्लास्टिक क्षेत्र होता है, जो टूटने से पहले बड़े विकृति की अनुमति देता है। इसलिए सही उत्तर अंतिम तन्यता सामर्थ्य और अपघटन बिंदु निकट होते हैं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi engineering textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक तीव्र पदार्थासाठी खरे आहे त्याच्या ताण-विस्तार वक्रावर आधारित?",
+          "choices": [
+            "अंतिम ताण शक्ती आणि फुटण्याचा बिंदू जवळ असतात",
+            "अंतिम ताण शक्ती आणि फुटण्याचा बिंदू दूर असतात",
+            "त्याचा मोठा प्रत्यास्थ क्षेत्र असतो",
+            "त्याला चांगल्या प्रकारे परिभाषित प्लास्टिक क्षेत्र असतो"
+          ],
+          "solution": "तीव्र पदार्थांच्या ताण-विस्तार वक्रावर अंतिम ताण शक्ती आणि फुटण्याचा बिंदू जवळ असतात, जे त्यांना फुटण्यापूर्वी थोड्या अस्तराच्या विकृतीचा संकेत देतात. दुसरीकडे, विस्तारित पदार्थांचा मोठा प्रत्यास्थ क्षेत्र आणि चांगल्या प्रकारे परिभाषित प्लास्टिक क्षेत्र असतो, ज्यामुळे ते फुटण्यापूर्वी मोठ्या प्रमाणात विकृत होऊ शकतात. त्यामुळे योग्य उत्तर अंतिम ताण शक्ती आणि फुटण्याचा बिंदू जवळ असतात आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses brittle with ductile materials",
+        "confuses brittle with ductile materials",
+        "confuses brittle with ductile materials"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that brittle materials have their ultimate tensile strength and fracture point close together, and the reasoning aligns with standard material science principles.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph201.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:02:53.912Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -868,6 +868,645 @@
       "generatedAt": "2026-11-02T15:29:39.710Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of a rational number?",
+      "choices": [
+        "√2",
+        "π",
+        "1/3",
+        "3: 1.333..."
+      ],
+      "answerIndex": 2,
+      "solution": "A rational number can be expressed as a fraction of two integers. 1/3 is a rational number because it is already in the form p/q where p and q are integers. √2, π, and √3 are irrational numbers because they cannot be expressed as simple fractions and have non-terminating, non-repeating decimal expansions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक परिमेय संख्या का उदाहरण है?",
+          "choices": [
+            "√2",
+            "π",
+            "1/3",
+            "1.333..."
+          ],
+          "solution": "एक परिमेय संख्या दो पूर्णांकों के अनुपात के रूप में व्यक्त की जा सकती है। 1/3 एक परिमेय संख्या है क्योंकि यह पहले से ही p/q के रूप में है जहां p और q पूर्णांक हैं। √2, π और √3 अपरिमेय संख्याएं हैं क्योंकि उन्हें सरल भिन्नों के रूप में व्यक्त नहीं किया जा सकता है और उनके दशमलव विस्तार असीमित और अनियमित होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अपरिमेय संख्येचे उदाहरण आहे?",
+          "choices": [
+            "√2",
+            "π",
+            "1/3",
+            "1.333..."
+          ],
+          "solution": "अपरिमेय संख्या दोन पूर्णांकांच्या अंशात व्यक्त केली जाऊ शकत नाही. 1/3 ही अपरिमेय संख्या नाही कारण ती p/q च्या रूपात आहे जेथे p आणि q पूर्णांक आहेत. √2, π आणि √3 ह्या अपरिमेय संख्या आहेत कारण त्यांना साध्या अपूर्णांकांमध्ये व्यक्त करता येत नाही आणि त्यांचे दशांश प्रसार अंततः नसतो आणि नियमित नसतो.",
+          "imageAlt": null,
+          "critique": "The stem and solution have opposite meaning (asking for irrational number instead of rational).",
+          "flag": "translation critique: meaning changed"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses irrational numbers with rational numbers",
+        "Confuses irrational numbers with rational numbers",
+        null,
+        "Confuses repeating decimals with irrational numbers"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (1/3), which is a rational number. The other options are irrational. The author's reasoning is sound and matches the misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 17,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Real Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 18,
+          "pageStart": 31,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Real Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 19,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Real Numbers"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:43:27.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a rational number is added to an irrational number, what type of number is the result?",
+      "choices": [
+        "Rational number",
+        "Irrational number",
+        "Integer",
+        "Fraction"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is an irrational number. This is because adding a rational number to an irrational number results in an irrational number. A pupil might think the result is rational, but this is not true according to the properties of irrational numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक परिमेय संख्या एक अपरिमेय संख्या में जोड़ दी जाती है, तो परिणाम किस प्रकार की संख्या होती है?",
+          "choices": [
+            "परिमेय संख्या",
+            "अपरिमेय संख्या",
+            "पूर्णांक",
+            "भिन्न"
+          ],
+          "solution": "सही उत्तर अपरिमेय संख्या है। इसका कारण यह है कि एक परिमेय संख्या को एक अपरिमेय संख्या में जोड़ने पर एक अपरिमेय संख्या प्राप्त होती है। एक छात्र यह सोच सकता है कि परिणाम परिमेय होगा, लेकिन अपरिमेय संख्याओं के गुणधर्मों के अनुसार यह सत्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अपरिमेय संख्या आणि एक परिमेय संख्या जोडली गेली असता, त्या निकालाची प्रकृती कोणती असते?",
+          "choices": [
+            "परिमेय संख्या",
+            "अपरिमेय संख्या",
+            "पूर्णांक",
+            "अपूर्णांक"
+          ],
+          "solution": "बरोबर उत्तर अपरिमेय संख्या आहे. हे कारण असे आहे की अपरिमेय संख्येला परिमेय संख्येने जोडल्यास अपरिमेय संख्या मिळते. एका विद्यार्थी असे विचार करू शकतो की निकाल परिमेय संख्या असेल, परंतु अपरिमेय संख्यांच्या गुणधर्मांमुळे हे खरे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that rational numbers can make the result rational",
+        null,
+        "Thinks the result is an integer",
+        "Confuses fractions with irrational numbers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the mathematical principle that the sum of a rational and an irrational number is always irrational. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 20,
+          "pageStart": 34,
+          "pageEnd": 36,
+          "headingPath": [
+            "2. Real Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 21,
+          "pageStart": 36,
+          "pageEnd": 38,
+          "headingPath": [
+            "2. Real Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 22,
+          "pageStart": 38,
+          "pageEnd": 40,
+          "headingPath": [
+            "2. Real Numbers",
+            "But"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:43:27.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the conjugate of a binomial surd is used to rationalize its denominator, what is the result?",
+      "choices": [
+        "A rational number",
+        "An irrational number",
+        "A whole number",
+        "A negative number"
+      ],
+      "answerIndex": 0,
+      "solution": "The product of a binomial surd and its conjugate is always a rational number. This is because the surd terms cancel out, leaving a rational number. The other options do not describe the result accurately.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक द्विपद संयुग्मी का उपयोग इसके हर के अपरिमेयता को दूर करने के लिए किया जाता है, तो परिणाम क्या होता है?",
+          "choices": [
+            "एक परिमेय संख्या",
+            "एक अपरिमेय संख्या",
+            "एक पूर्ण संख्या",
+            "एक ऋणात्मक संख्या"
+          ],
+          "solution": "एक द्विपद संयुग्मी और इसके अपरिमेय का गुणनफल हमेशा एक परिमेय संख्या होता है। इसका कारण यह है कि अपरिमेय पद एक दूसरे को रद्द कर देते हैं, जिससे एक परिमेय संख्या बचती है। अन्य विकल्प सही रूप से परिणाम का वर्णन नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बाइनॉमियल सर्ड च्या छेदाचे अपवर्तन करण्यासाठी बाइनॉमियल सर्ड च्या संयुगमाचा वापर केला जातो, तर परिणाम काय असतो?",
+          "choices": [
+            "एक परिमेय संख्या",
+            "एक अपरिमेय संख्या",
+            "एक पूर्ण संख्या",
+            "एक ऋणात्मक संख्या"
+          ],
+          "solution": "बाइनॉमियल सर्ड आणि त्याच्या संयुगमाचा गुणाकार हमेशा एक परिमेय संख्या असतो. हे असे असते कारण सर्ड विषयक अंश रद्द होतात, जेणेकरून एक परिमेय संख्या उरते. इतर विकल्प योग्य वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that rationalizing the denominator leaves the expression irrational",
+        "Students may incorrectly believe that rationalizing always results in a whole number, not realizing it can be any rational number, not necessarily an integer.",
+        "Confuses the result of rationalizing with the sign of the number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The product of a binomial surd and its conjugate is always rational, making option 0 the correct answer. The author's reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 23,
+          "pageStart": 40,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Real Numbers",
+            "But"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 24,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "2. Real Numbers",
+            "Problem set 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:43:27.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the value of | -3 |?",
+      "choices": [
+        "3",
+        "-3",
+        "0",
+        "1"
+      ],
+      "answerIndex": 0,
+      "solution": "The absolute value of a number is its distance from zero on the number line, regardless of direction. So, | -3 | is 3. The other options do not correctly represent the absolute value of -3.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "|-3| का मान क्या है?",
+          "choices": [
+            "3",
+            "-3",
+            "0",
+            "1"
+          ],
+          "solution": "किसी संख्या का परम मान संख्या रेखा पर शून्य से दूरी होती है, दिशा के बिना। इसलिए |-3| का मान 3 है। अन्य विकल्प -3 के परम मान को सही ढंग से नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "| -3 | ची किंमत काय आहे?",
+          "choices": [
+            "3",
+            "-3",
+            "0",
+            "1"
+          ],
+          "solution": "एखाद्या संख्येची निरपेक्ष किंमत अंकगणित रेषेवर शून्यपासून त्या संख्येच्या अंतराच्या बरोबर असते, दिशेच्या निर्णयावर अवलंबून नसते. म्हणून | -3 | ची किंमत 3 आहे. इतर पर्याय -3 ची निरपेक्ष किंमत बरोबर दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology and correct answer positioning.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks absolute value is the same as the original number, ignoring the negative sign",
+        "Confuses the value with the negative number",
+        "Misunderstands absolute value as zero when it is not necessarily so', 'Assumes absolute value is always 1 when it is not"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The absolute value of -3 is indeed 3, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 23,
+          "pageStart": 40,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Real Numbers",
+            "But"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 24,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "2. Real Numbers",
+            "Problem set 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:43:27.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following numbers is irrational?",
+      "choices": [
+        "√16",
+        "√25",
+        "√49",
+        "√11"
+      ],
+      "answerIndex": 3,
+      "solution": "√11 is irrational because 11 is not a perfect square. √16, √25, and √49 are all perfect squares and therefore rational numbers. The other options do not meet the criteria for an irrational number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या अपरिमेय है?",
+          "choices": [
+            "√16",
+            "√25",
+            "√49",
+            "√11"
+          ],
+          "solution": "√11 अपरिमेय है क्योंकि 11 एक पूर्ण वर्ग नहीं है। √16, √25 और √49 सभी पूर्ण वर्ग हैं और इसलिए परिमेय संख्याएं हैं। अन्य विकल्प अपरिमेय संख्या के मानक के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या अपरिमेय आहे?",
+          "choices": [
+            "√16",
+            "√25",
+            "√49",
+            "√11"
+          ],
+          "solution": "√11 अपरिमेय आहे कारण 11 एक पूर्ण वर्ग नाही. √16, √25 आणि √49 सर्व पूर्ण वर्ग आहेत आणि म्हणूनच परिमेय संख्या आहेत. इतर विकल्प अपरिमेय संख्येच्या मानदंडांची पूर्तता करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Perfect square is rational",
+        "Perfect square is rational",
+        "Perfect square is rational',''Correct answer",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies √11 as irrational because 11 is not a perfect square, while the others are perfect squares and thus rational. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 23,
+          "pageStart": 40,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Real Numbers",
+            "But"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 24,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "2. Real Numbers",
+            "Problem set 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:43:27.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If √a is a surd, which of the following must be true?",
+      "choices": [
+        "a is a perfect square",
+        "a is a negative number",
+        "a is a positive rational number",
+        "a is an integer"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that a is a positive rational number. A surd is the irrational root of a positive rational number. A pupil might think that a must be a perfect square or an integer, but that is not necessary for it to be a surd.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि √a एक संख्या है, तो निम्नलिखित में से कौन-सा आवश्यक रूप से सत्य होना चाहिए?",
+          "choices": [
+            "a एक पूर्ण वर्ग है",
+            "a एक ऋणात्मक संख्या है",
+            "a एक धनात्मक परिमेय संख्या है",
+            "a एक पूर्णांक है"
+          ],
+          "solution": "सही उत्तर यह है कि a एक धनात्मक परिमेय संख्या है। एक संख्या एक धनात्मक परिमेय संख्या का अपरिमेय मूल होता है। एक छात्र सोच सकता है कि a एक पूर्ण वर्ग या पूर्णांक होना आवश्यक है, लेकिन इसके लिए आवश्यक नहीं है कि यह एक संख्या हो।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर √a एक सर्द असेल, तर खालीलपैकी कोणते अवश्य खरे असेल?",
+          "choices": [
+            "a एक पूर्ण वर्ग असतो",
+            "a एक ऋण संख्या असते",
+            "a एक धनात्मक अपरिमेय संख्या असते",
+            "a एक पूर्णांक असते"
+          ],
+          "solution": "सही उत्तर असे आहे की a एक धनात्मक अपरिमेय संख्या असते. एक सर्द धनात्मक अपरिमेय संख्येचा अपरिमेय मूळ असतो. एक विद्यार्थी असे समजू शकतो की a एक पूर्ण वर्ग किंवा पूर्णांक असावा, परंतु ते सर्द असण्यासाठी आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes surds must come from perfect squares",
+        "Thinks surds can be from negative numbers",
+        null,
+        "Confuses integers with rational numbers"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A surd is defined as an irrational root of a positive rational number, which makes option 2 the only correct choice. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 20,
+          "pageStart": 34,
+          "pageEnd": 36,
+          "headingPath": [
+            "2. Real Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 21,
+          "pageStart": 36,
+          "pageEnd": 38,
+          "headingPath": [
+            "2. Real Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 22,
+          "pageStart": 38,
+          "pageEnd": 40,
+          "headingPath": [
+            "2. Real Numbers",
+            "But"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:43:27.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a number is not a perfect square, what type of number is its square root?",
+      "choices": [
+        "Natural number",
+        "Rational number",
+        "Irrational number",
+        "Integer"
+      ],
+      "answerIndex": 2,
+      "solution": "If a number is not a perfect square, its square root is irrational. This is because the square root of a non-perfect square cannot be expressed as a fraction of two integers. The other options do not describe the correct type of number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या एक पूर्ण वर्ग नहीं है, तो इसका वर्गमूल किस प्रकार की संख्या होती है?",
+          "choices": [
+            "प्राकृत संख्या",
+            "परिमेय संख्या",
+            "अपरिमेय संख्या",
+            "पूर्णांक"
+          ],
+          "solution": "यदि कोई संख्या एक पूर्ण वर्ग नहीं है, तो इसका वर्गमूल अपरिमेय होता है। ऐसा इसलिए होता है क्योंकि एक अपूर्ण वर्ग के वर्गमूल को दो पूर्णांकों के अनुपात के रूप में व्यक्त नहीं किया जा सकता। अन्य विकल्प सही प्रकार की संख्या का वर्णन नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are standard in Hindi math textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या पूर्ण वर्ग नसेल, तर तिच्या वर्गमूळाचा प्रकार काय असतो?",
+          "choices": [
+            "प्राकृतिक संख्या",
+            "अपरिमेय संख्या",
+            "अपरिमेय संख्या",
+            "पूर्णांक"
+          ],
+          "solution": "जर एक संख्या पूर्ण वर्ग नसेल, तर तिच्या वर्गमूळाचा प्रकार अपरिमेय असतो. हे कारण असे आहे की अपूर्ण वर्गाच्या वर्गमूळाला दोन पूर्णांकांच्या अंशात व्यक्त करता येत नाही. इतर विकल्प योग्य प्रकार दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "Option (2) and (3) are identical in Marathi, making the question invalid. The correct answer should be (2), but (3) is a duplicate, causing confusion.",
+          "flag": "translation critique: not one answer at the same position; a distractor no longer wrong"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes non-perfect squares have square roots that are counting numbers",
+        "Rational numbers can be expressed as a fraction",
+        null,
+        "Integers are whole numbers, not fractions',''Correct answer"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The square root of a non-perfect square is indeed irrational, and the reasoning aligns with mathematical principles.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 23,
+          "pageStart": 40,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Real Numbers",
+            "But"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 24,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "2. Real Numbers",
+            "Problem set 2"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:43:27.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

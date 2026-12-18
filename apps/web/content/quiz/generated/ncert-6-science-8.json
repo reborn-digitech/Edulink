@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T20:09:25.016Z",
+  "generatedAt": "2026-11-07T08:08:17.383Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -6325,6 +6325,1111 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T21:04:31.811Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main property of water vapour that allows it to spread throughout a room?",
+      "choices": [
+        "It has a fixed shape",
+        "It has a fixed volume",
+        "It takes the shape of its container",
+        "It spreads out in all directions"
+      ],
+      "answerIndex": 3,
+      "solution": "Water vapour consists of molecules that move freely and rapidly, allowing them to spread out and fill all available space. Unlike liquids, which take the shape of their container, water vapour does not have a fixed shape or volume. Therefore, the correct answer is that it spreads out in all directions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जल वाष्प के मुख्य गुण क्या है जो एक कमरे में इसके फैलाव की अनुमति देता है?",
+          "choices": [
+            "इसका एक निश्चित आकार होता है",
+            "इसका एक निश्चित आयतन होता है",
+            "इसका अपने बर्तन के आकार को लेता है",
+            "यह सभी दिशाओं में फैल जाता है"
+          ],
+          "solution": "जल वाष्प अणुओं से बना होता है जो स्वतंत्र रूप से और तेजी से गति करते हैं, जिससे यह सभी उपलब्ध स्थान भर सकते हैं। तरल पदार्थों के विपरीत, जो अपने बर्तन के आकार को लेते हैं, जल वाष्प का कोई निश्चित आकार या आयतन नहीं होता है। इसलिए, सही उत्तर यह है कि यह सभी दिशाओं में फैल जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोठेही जाऊ शकणारा जल बाष्पाचा मुख्य गुण काय आहे?",
+          "choices": [
+            "त्याचे निश्चित आकार असतो",
+            "त्याचे निश्चित आयतन असतो",
+            "त्याचा आपल्या वास्तविक वास्तविक आकार घेतो",
+            "तो सर्व दिशांना पसरतो"
+          ],
+          "solution": "जल बाष्प म्हणजे अणू आहेत जे मुक्तपणे आणि वेगाने चालतात, ज्यामुळे ते सर्व उपलब्ध जागा भरू शकतात. द्रव पदार्थांपेक्षा, जे आपल्या वास्तविक आकार घेतात, जल बाष्पला निश्चित आकार किंवा आयतन नसतो. म्हणूनच योग्य उत्तर तो सर्व दिशांना पसरतो असे आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer (option 3) is in the same position as in the English version. All distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses liquid properties with gas",
+        "Thinks water vapour has a fixed shape",
+        "Believes it takes the shape of the container",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 3, as water vapour, being a gas, spreads out in all directions. The author's reasoning is accurate and aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.3 What are the Different States of Water?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.3 What are the Different States of Water?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student leaves an ice cube on a table, what will happen over time?",
+      "choices": [
+        "It will turn into water",
+        "It will become colder",
+        "It will turn into a gas",
+        "It will become a gas"
+      ],
+      "answerIndex": 0,
+      "solution": "Ice is a solid form of water, and when left at room temperature, it absorbs heat from the surroundings, causing it to melt into liquid water. The other options are incorrect because ice does not get colder when left out, nor does it turn directly into a gas without first becoming a liquid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक बर्फ के टुकड़ा टेबल पर छोड़ दे, तो समय के साथ क्या होगा?",
+          "choices": [
+            "यह पानी में बदल जाएगा",
+            "यह ठंडा हो जाएगा",
+            "यह गैस में बदल जाएगा",
+            "यह गैस में बदल जाएगा"
+          ],
+          "solution": "बर्फ पानी का ठोस रूप होता है, और जब इसे कमरे के तापमान पर छोड़ दिया जाता है, तो यह अपने आसपास के ऊष्मा को अवशोषित करता है, जिसके कारण यह तरल पानी में पिघल जाता है। अन्य विकल्प गलत हैं क्योंकि बर्फ के बाहर छोड़े जाने पर यह ठंडा नहीं होता है, और इसे पहले तरल में बदले बिना गैस में बदलने के लिए नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने मेजावर बर्फाचा तुकडा ठेवला, तर काळानुरूप काय होईल?",
+          "choices": [
+            "तो पाणी बनेल",
+            "तो थंड होईल",
+            "तो वायू बनेल",
+            "तो वायू बनेल"
+          ],
+          "solution": "बर्फ पाण्याचा घन रूप असतो, आणि खोलीत ठेवल्यास तो आजूबाजूच्या उष्णता शोषून त्याचे द्रव पाणी म्हणून वितळणे होते. इतर विकल्प चुकीचे आहेत कारण बर्फ बाहेर ठेवल्यास तो थंड होत नाही, आणि तो द्रव पाणी न झाल्याशिवाय वायू म्हणून बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students may think that ice gets colder over time instead of melting",
+        "Confuses melting with vaporization, thinking ice directly turns into gas without becoming liquid first",
+        "incorrectly assumes ice turns directly into gas"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as ice melts into water when left at room temperature. The other options reflect common misconceptions about phase changes.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.1 Investigating Water’s Disappearing Act"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student places a wet cloth over a glass of water, what is the most likely effect on the temperature of the water?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It remains the same",
+        "It becomes warmer than the surroundings"
+      ],
+      "answerIndex": 1,
+      "solution": "The temperature of the water is likely to decrease because the evaporation of water from the cloth will cause a cooling effect. The process of evaporation absorbs heat from the surroundings, including the water in the glass. The temperature will not increase because evaporation is a cooling process. It will not remain the same because evaporation causes a change. It will not become warmer than the surroundings because evaporation cools the water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक गिलास पानी पर एक भिगोई हुई कपड़ा रखता है, तो पानी के तापमान पर सबसे संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "यह बढ़ जाता है",
+            "यह घट जाता है",
+            "यह एक ही रहता है",
+            "यह आसपास के मुकाबले गर्म हो जाता है"
+          ],
+          "solution": "पानी का तापमान घटने की संभावना है क्योंकि कपड़े से पानी के वाष्पीकरण के कारण शीतलन प्रभाव होगा। वाष्पीकरण की प्रक्रिया वातावरण से ऊष्मा को अवशोषित करती है, जिसमें गिलास में पानी भी शामिल है। तापमान बढ़ेगा क्योंकि वाष्पीकरण एक शीतलन प्रक्रिया है। यह एक ही रहे क्योंकि वाष्पीकरण परिवर्तन लाता है। यह आसपास के मुकाबले गर्म नहीं होगा क्योंकि वाष्पीकरण पानी को ठंडा करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. The correct answer remains option (1), and all distractors are still incorrect. The terminology used is appropriate for a Hindi-medium science curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक विद्यार्थी एका पाण्याच्या ग्लासवर एक ओला कपडा ठेवेल, तर पाण्याच्या तापमानावर सर्वात जास्त परिणाम काय असेल?",
+          "choices": [
+            "ते वाढते",
+            "ते कमी होते",
+            "ते त्याच राहते",
+            "ते आजूबाजूपेक्षा उबदार होते"
+          ],
+          "solution": "पाण्याचे तापमान कमी होण्याची शक्यता असते कारण कपड्यातून पाण्याचा बाष्पीभवन तापमान कमी करणारा प्रकार असतो. बाष्पीभवनाची प्रक्रिया आजूबाजूतून ऊष्मा शोषून घेते, ज्यामध्ये ग्लासमधील पाणी देखील समाविष्ट असते. बाष्पीभवन एक शीतलन प्रक्रिया असल्याने पाण्याचे तापमान वाढणार नाही. बाष्पीभवन कारणामुळे तापमान बदलत असल्याने ते त्याच राहणार नाही. बाष्पीभवनामुळे पाणी आजूबाजूपेक्षा उबदार होणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific concepts, and uses appropriate Marathi terminology for evaporation and cooling.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses evaporation with a heating process",
+        null,
+        "Confuses evaporation with no temperature change, not understanding that evaporation cools the water",
+        "Confuses the cooling effect with an increase in temperature"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that evaporation causes cooling, leading to a decrease in the water's temperature. The reasoning for the distractors aligns with common misconceptions about evaporation.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.6 cooling Effect"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.7 How Do clouds Give us Rain?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 12,
+          "pageStart": 16,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.7 How Do clouds Give us Rain?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen to water if it is left in a hot sunny place?",
+      "choices": [
+        "It would evaporate faster",
+        "It would freeze",
+        "It would condense",
+        "It would turn into a solid"
+      ],
+      "answerIndex": 0,
+      "solution": "Water left in a hot sunny place would evaporate faster because heat increases the kinetic energy of water molecules, causing them to escape into the air more quickly. Freezing requires a decrease in temperature, not an increase, so it would not freeze. Condensation involves the cooling of water vapor into liquid, which does not occur in a hot environment. Turning into a solid also requires cooling, not heating.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गर्म सूर्य वाले स्थान पर पानी छोड़ दिया जाए तो क्या होगा?",
+          "choices": [
+            "यह तेजी से वाष्पित हो जाएगा",
+            "यह जम जाएगा",
+            "यह संघनित हो जाएगा",
+            "यह ठोस में बदल जाएगा"
+          ],
+          "solution": "गर्म सूर्य वाले स्थान पर छोड़े गए पानी के ताप बढ़ने से पानी के अणुओं की गतिज ऊर्जा बढ़ जाती है, जिसके कारण वे हवा में अधिक तेजी से भाप के रूप में छोड़ दिए जाते हैं। जमने के लिए तापमान में कमी की आवश्यकता होती है, न कि वृद्धि, इसलिए यह जम नहीं जाएगा। संघनन में पानी के भाप के तरल में बदलने की प्रक्रिया होती है, जो गर्म वातावरण में नहीं होती। ठोस में बदलने के लिए भी तापमान में कमी की आवश्यकता होती है, न कि वृद्धि।",
+          "imageAlt": "एक बीकर में पानी के सूर्य के नीचे दिखाया गया है",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हवामान उकडलेल्या ठिकाणी पाणी सोडल्यास काय होईल?",
+          "choices": [
+            "ते जलमुक्त होईल जास्त वेगाने",
+            "ते थांबेल",
+            "ते घनीभूत होईल",
+            "ते घन रूपात बदलेल"
+          ],
+          "solution": "उकडलेल्या ठिकाणी ठेवलेले पाणी जलमुक्त होईल जास्त वेगाने, कारण उष्णता पाण्याच्या अणूंच्या किनेटिक ऊर्जेमध्ये वाढ करते, ज्यामुळे ते हवेत बाहेर पडतात. थांबण्यास तापमानाची घट हवी आहे, नाहीतर उष्णता वाढत आहे, म्हणून ते थांबणार नाही. घनीभवन हे पाण्याच्या वाफेच्या थंडी घेऊन द्रव बनवण्याचे घडते, जे उष्ण वातावरणात घडत नाही. घन रूपात बदलण्यास थंडी हवी आहे, नाहीतर उष्णता वाढत आहे.",
+          "imageAlt": "एक चित्र ज्यात पाण्याने भरलेला बीकर सूर्याखाली दाखवला आहे",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi scientific terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram showing a beaker with water under the sun",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "sunEarthMoon",
+              "x": 90,
+              "y": 10,
+              "size": 20,
+              "labels": [
+                "sun"
+              ]
+            },
+            {
+              "part": "beaker",
+              "x": 50,
+              "y": 30,
+              "size": 30,
+              "labels": [
+                "liquid"
+              ]
+            }
+          ]
+        },
+        "labels": {
+          "liquid": {
+            "en": "Water",
+            "hi": "पानी",
+            "mr": "पाणी"
+          },
+          "sun": {
+            "en": "Sun",
+            "hi": "सूर्य",
+            "mr": "सूर्य"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "thinks water freezes in hot places",
+        "thinks water condenses in hot places",
+        "thinks water turns into a solid in hot places"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions for the distractors. The solution correctly identifies evaporation as the process that occurs when water is exposed to heat.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.4 How can We change the States of Water?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.5 How can Water be Evaporated Faster or",
+            "Slower?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.5 How can Water be Evaporated Faster or",
+            "Slower?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a student adds ice to a glass of water and the outer surface becomes wet, what is the most likely explanation?",
+      "choices": [
+        "Water has seeped through the glass",
+        "The ice has melted and dripped",
+        "Water vapour has condensed on the glass",
+        "The water has frozen on the outside"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct explanation is that water vapour has condensed on the glass. When ice is added to water, the glass cools down, causing water vapour in the air to condense into liquid droplets on its surface. The other options are incorrect because water does not typically seep through glass, ice melting and dripping would not cause the entire surface to be wet, and water freezing on the outside would require the temperature to be below freezing, which is not the case here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक ग्लास पानी में बर्फ डालता है और बाहरी सतह गीली हो जाती है, तो सबसे संभावित स्पष्टीकरण क्या है?",
+          "choices": [
+            "पानी ग्लास से गुजर गया है",
+            "बर्फ पिघल गई और बूंदें गिर गई हैं",
+            "वायु में जल वाष्प ग्लास पर द्रवित हो गई है",
+            "बाहरी सतह पर पानी जम गया है"
+          ],
+          "solution": "सही स्पष्टीकरण यह है कि वायु में जल वाष्प ग्लास पर द्रवित हो गई है। जब बर्फ पानी में डाली जाती है, तो ग्लास ठंडा हो जाता है, जिसके कारण हवा में जल वाष्प द्रवित होकर इसकी सतह पर बूंदें बन जाती हैं। अन्य विकल्प गलत हैं क्योंकि पानी आमतौर पर ग्लास से नहीं गुजरता, बर्फ पिघलकर बूंदें गिरने से पूरी सतह गीली नहीं हो सकती, और बाहरी सतह पर पानी जमने के लिए तापमान हिमांक से नीचे होना आवश्यक होता है, जो यहां नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology consistent with Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक विद्यार्थी पाण्याच्या ग्लासमध्ये बर्फ घालतो आणि बाहेरील सतह ओली होते, तर शक्यतोला स्पष्टीकरण काय असेल?",
+          "choices": [
+            "पाणी ग्लासमधून बाहेर फिरले आहे",
+            "बर्फ पाण्यामध्ये घालल्यामुळे ओले झाले",
+            "ग्लासवर पाण्याचा वाफ घनीभूत झाला आहे",
+            "बाहेरील पाणी बर्फात बदलले आहे"
+          ],
+          "solution": "सही स्पष्टीकरण म्हणजे पाण्याचा वाफ ग्लासवर घनीभूत झाला आहे. जेव्हा बर्फ पाण्यामध्ये घालला जातो, तेव्हा ग्लास थंड होतो, ज्यामुळे हवेतील पाण्याच्या वाफाचे घनीभवन ग्लासच्या सतहवर होते. इतर विकल्प चुकीचे आहेत कारण पाणी सामान्यतः ग्लासमधून बाहेर फिरत नाही, बर्फ पाण्यामध्ये घालल्यामुळे ओले होणे ग्लासच्या पूर्ण सतहला ओले करू शकत नाही, आणि पाण्याचे बाहेरील बर्फात बदलणे हवेच्या तापमानापेक्षा कमी असल्यास शक्य आहे, जे येथे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes water can seep through glass",
+        "confuses melting with condensation",
+        null,
+        "misunderstands the process of freezing"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as condensation of water vapor from the air on the cold glass surface explains the wetness. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.1 Investigating Water’s Disappearing Act"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Why is sludge left in heaps for 3–4 days before being used as manure?",
+      "choices": [
+        "To allow it to dry completely",
+        "To increase its weight",
+        "To reduce its volume by removing water",
+        "To make it more toxic"
+      ],
+      "answerIndex": 0,
+      "solution": "Sludge is left in heaps to allow evaporation of water, which helps in drying it out. This reduces its volume and makes it easier to transport. The other options do not correctly explain the purpose of leaving it in heaps.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्लज को खाद के रूप में उपयोग करने से पहले 3-4 दिनों तक ढेर में छोड़ दिया जाता है क्यों?",
+          "choices": [
+            "इसे पूरी तरह से सुखाने के लिए",
+            "इसके वजन को बढ़ाने के लिए",
+            "पानी के हटाने से इसके आयतन को कम करने के लिए",
+            "इसे अधिक विषैला बनाने के लिए"
+          ],
+          "solution": "स्लज को ढेर में छोड़ दिया जाता है ताकि इसके पानी के वाष्पीकरण की अनुमति दी जा सके, जो इसे सुखाने में सहायता करता है। इससे इसके आयतन कम हो जाते हैं और इसे परिवहन करना आसान हो जाता है। अन्य विकल्प सही तरीके से ढेर में छोड़े जाने के उद्देश्य की व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "स्लेज लावण्यासाठी 3-4 दिवस ढीगात ठेवला जातो का?",
+          "choices": [
+            "त्याला पूर्णपणे वाळवण्यासाठी",
+            "त्याचा वजन वाढवण्यासाठी",
+            "पाणी काढून त्याचा आकार लहान करण्यासाठी",
+            "त्याला जास्त विषारी करण्यासाठी"
+          ],
+          "solution": "स्लेज ढीगात ठेवला जातो जेणेकरून त्यातील पाणी वाफ बनून जाईल, जे त्याला वाळवते. हे त्याचा आकार लहान करते आणि त्याच्या परिवहनास सोपे करते. इतर विकल्प ढीगात ठेवण्याच्या उद्देशाचे योग्य स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students may think that adding water or other substances increases weight, not realizing it's about reducing moisture content",
+        "Students may think that removing water reduces the amount of sludge, not realizing that the main purpose is to make it safer and less odorous",
+        "Misunderstands volume reduction as a goal\",\"Thinks evaporation increases toxicity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the purpose of leaving sludge in heaps is to allow evaporation and drying. The author's reasoning for the other options reflects common misconceptions about the process.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.7 How Do clouds Give us Rain?",
+            "Let us enhance our learning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In an experiment, a student observes that the mass of water in a tumbler increases over time when it is covered with a steel plate. What could be the reason for this observation?",
+      "choices": [
+        "Water is evaporating",
+        "Water is condensing on the steel plate",
+        "Water is leaking out of the tumbler",
+        "The temperature is decreasing"
+      ],
+      "answerIndex": 1,
+      "solution": "The increase in mass indicates that water is adding to the system, which happens when water vapour from the air condenses on the steel plate and turns into liquid. Evaporation would decrease the mass, leakage would not consistently increase it, and a decreasing temperature is not directly related to the mass change. Therefore, the correct answer is that water is condensing on the steel plate.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक छात्र देखता है कि जब एक टम्बलर को एक स्टील प्लेट से ढक दिया जाता है तो टम्बलर में पानी का द्रव्यमान समय के साथ बढ़ जाता है। इस अवलोकन के लिए कौन सा कारण हो सकता है?",
+          "choices": [
+            "पानी वाष्पीकृत हो रहा है",
+            "पानी स्टील प्लेट पर द्रवित हो रहा है",
+            "पानी टम्बलर से बाहर निकल रहा है",
+            "तापमान घट रहा है"
+          ],
+          "solution": "द्रव्यमान में वृद्धि दर्शाती है कि पानी प्रणाली में जुड़ रहा है, जो तब होता है जब हवा से जल वाष्प स्टील प्लेट पर द्रवित होकर तरल में बदल जाती है। वाष्पीकरण द्रव्यमान कम कर देगा, लीकेज से द्रव्यमान नियमित रूप से बढ़ेगा नहीं, और तापमान में कमी द्रव्यमान परिवर्तन से सीधे संबंधित नहीं है। इसलिए, सही उत्तर यह है कि पानी स्टील प्लेट पर द्रवित हो रहा है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and logical structure. The correct answer remains option (2), and all distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, एका विद्यार्थीने लक्षात घेतले की एका टम्बलरमधील पाण्याचा वजन वेळेसह वाढत आहे जेव्हा तो स्टील प्लेटने झाकलेला असतो. या अवलोकनाचे कारण काय असू शकते?",
+          "choices": [
+            "पाणी बाष्पीभूत होत आहे",
+            "पाणी स्टील प्लेटवर वाफ बनून तयार होत आहे",
+            "पाणी टम्बलरमधून बाहेर पडत आहे",
+            "तापमान कमी होत आहे"
+          ],
+          "solution": "वजनात वाढ सूचित करते की पाणी प्रणालीत जोडले जात आहे, जे वायूमधून पाण्याच्या वाफेने स्टील प्लेटवर घनीभूत होऊन द्रव बनत असताना होते. बाष्पीभवन वजन कमी करते, फुटणे नियमितपणे वाढवत नाही आणि तापमान कमी होणे वजन बदलाशी सीधा संबंध नाही. त्यामुळे, योग्य उत्तर असे की पाणी स्टील प्लेटवर वाफ बनून तयार होत आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks evaporation is the cause",
+        null,
+        "Believes the tumbler is leaking",
+        "Does not connect temperature to the process"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that condensation on the steel plate would increase the mass of water in the tumbler. The reasoning for the other options is sound and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.3 What are the Different States of Water?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.3 What are the Different States of Water?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a student leaves a cup of water in the sun, what will happen to the water over time?",
+      "choices": [
+        "It will turn into ice",
+        "It will evaporate and disappear",
+        "It will condense into droplets",
+        "It will freeze and form a solid"
+      ],
+      "answerIndex": 1,
+      "solution": "When water is left in the sun, it gains heat energy, which increases the movement of its molecules, causing them to escape into the air as vapor. This process is called evaporation, which is why the water will eventually disappear. Freezing and condensation require cooling, not heating, and turning into ice would not happen in the sun.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र सूर्य में एक कप पानी छोड़ देता है, तो समय के साथ पानी क्या होगा?",
+          "choices": [
+            "यह बर्फ में बदल जाएगा",
+            "यह वाष्पीकृत होकर लुप्त हो जाएगा",
+            "यह बूंदों में संघनित हो जाएगा",
+            "यह जमकर ठोस बन जाएगा"
+          ],
+          "solution": "जब पानी को सूर्य में छोड़ दिया जाता है, तो यह ऊष्मा ऊर्जा प्राप्त करता है, जो इसके अणुओं के गति को बढ़ा देता है, जिसके कारण ये हवा में वाष्प के रूप में भापित हो जाते हैं। इस प्रक्रिया को वाष्पीकरण कहते हैं, जिसके कारण पानी अंततः लुप्त हो जाता है। हिमीकरण और संघनन के लिए शीतलन की आवश्यकता होती है, न कि गर्मी, और सूर्य में बर्फ में बदलना संभव नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने सूर्यात एका कपमध्ये पाणी ठेवले, तर वेळेनुसार पाणी काय होईल?",
+          "choices": [
+            "ते बर्फात बदलेल",
+            "ते वास्तविक वाफ म्हणून उडून जाईल",
+            "ते थेंबांमध्ये संघनित होईल",
+            "ते ठिसू झालेले घन पदार्थ बनेल"
+          ],
+          "solution": "जेव्हा पाणी सूर्यात ठेवले जाते, तेव्हा त्याला ऊष्मा ऊर्जा मिळते, जी त्याच्या अणूंच्या गतीला वाढवते, ज्यामुळे ते हवेत वाफ म्हणून बाहेर जातात. हा प्रक्रिया उत्सारण म्हणून ओळखली जाते, ज्यामुळे पाणी अखेर निघून जाईल. बर्फ बनवणे आणि संघनन ही थंडीच्या आवश्यकतेनुसार होते, नाहीतर ऊष्मा घेणे, आणि सूर्यात बर्फ बनणे होणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses freezing with evaporation",
+        null,
+        "misunderstands the process of condensation",
+        "assumes water will freeze in sunlight"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as water left in the sun will evaporate due to heat. The other options reflect common misconceptions about freezing, condensation, and evaporation.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.1 Investigating Water’s Disappearing Act"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a science experiment, a student observes that water in a container placed in a closed room does not evaporate, but water in a container placed in an open area does. What is the most likely explanation for this observation?",
+      "choices": [
+        "The closed room has less water vapour",
+        "The closed room has more water vapour",
+        "The open area has higher temperature",
+        "The open area has more air movement"
+      ],
+      "answerIndex": 3,
+      "solution": "The most likely explanation is that the open area has more air movement, which increases the rate of evaporation. In a closed room, if there is no air movement, evaporation will be slower or may not occur. The closed room may still have air, but without movement, evaporation is limited. The temperature is not necessarily higher in the open area, and the amount of water vapour in the closed room is not necessarily more than in the open area.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विज्ञान प्रयोग में, एक छात्र देखता है कि बंद कमरे में रखे बर्तन में पानी वाष्पित नहीं होता है, लेकिन खुले क्षेत्र में रखे बर्तन में पानी वाष्पित हो जाता है। इस अवलोकन के लिए सबसे संभावित स्पष्टीकरण क्या है?",
+          "choices": [
+            "बंद कमरा के पास कम जल वाष्प है",
+            "बंद कमरा के पास अधिक जल वाष्प है",
+            "खुला क्षेत्र में अधिक तापमान है",
+            "खुला क्षेत्र में अधिक हवा की गति है"
+          ],
+          "solution": "सबसे संभावित स्पष्टीकरण यह है कि खुले क्षेत्र में अधिक हवा की गति है, जो वाष्पीकरण की दर को बढ़ाती है। एक बंद कमरे में, यदि कोई हवा की गति नहीं है, तो वाष्पीकरण धीमा हो जाएगा या हो सकता है कि नहीं होगा। बंद कमरे में हवा हो सकती है, लेकिन बिना गति के, वाष्पीकरण सीमित रहता है। तापमान आवश्यक रूप से खुले क्षेत्र में अधिक नहीं होता है, और बंद कमरे में जल वाष्प की मात्रा आवश्यक रूप से खुले क्षेत्र की तुलना में अधिक नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विज्ञान प्रयोगात, एका विद्यार्थीने नोंद केले की बंद खोलीत ठेवलेल्या भांड्यातील पाणी बाष्पीभवन होत नाही, परंतु खुल्या क्षेत्रात ठेवलेल्या भांड्यातील पाणी बाष्पीभवन होते. ह्या निरीक्षणाचे सर्वात शक्य विवरण काय आहे?",
+          "choices": [
+            "बंद खोलीत कमी जल वाफ आहे",
+            "बंद खोलीत जास्त जल वाफ आहे",
+            "खुल्या क्षेत्रात उच्च तापमान आहे",
+            "खुल्या क्षेत्रात जास्त हवेचा प्रवाह आहे"
+          ],
+          "solution": "खुल्या क्षेत्रात जास्त हवेचा प्रवाह असल्यामुळे बाष्पीभवनाचा दर वाढतो. बंद खोलीत जर हवेचा प्रवाह नसेल तर बाष्पीभवन धीमा होईल किंवा घडू शकत नाही. बंद खोलीत हवा असू शकते, परंतु प्रवाह नसल्यामुळे बाष्पीभवन मर्यादित असतो. खुल्या क्षेत्रात तापमान अवश्य उच्च असेल असे नाही, आणि बंद खोलीत जल वाफची मात्रा खुल्या क्षेत्रापेक्षा जास्त असेल असे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students often confuse the role of water vapour in evaporation, thinking that lower vapour pressure in a closed room prevents evaporation.",
+        "Confuses the role of humidity in evaporation",
+        "Assumes that temperature is the main factor affecting evaporation, not air movement",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as air movement increases evaporation. The author's reasoning is sound, and the misconceptions listed for the other options are valid and commonly held by students.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.6 cooling Effect"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.7 How Do clouds Give us Rain?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 12,
+          "pageStart": 16,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.7 How Do clouds Give us Rain?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does blowing air across wet and dry hands create a cooling effect?",
+      "choices": [
+        "Air absorbs heat from the skin",
+        "Air increases the rate of evaporation",
+        "Air reduces the temperature of the surroundings",
+        "Air increases the humidity around the hands"
+      ],
+      "answerIndex": 1,
+      "solution": "Blowing air increases the rate of evaporation of water from the wet hand, which requires heat and thus causes a cooling effect. The other options do not explain the cooling effect correctly. Air does not reduce the temperature of the surroundings or increase humidity, and it does not absorb heat directly from the skin.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आर्द्र और शुष्क हाथों पर हवा बहाने से ठंडक का अनुभव क्यों होता है?",
+          "choices": [
+            "हवा त्वचा से ऊष्मा अवशोषित करती है",
+            "हवा वाष्पीकरण की दर बढ़ाती है",
+            "हवा आसपास के तापमान को कम करती है",
+            "हवा हाथों के आसपास आर्द्रता बढ़ाती है"
+          ],
+          "solution": "हवा के बहाने से आर्द्र हाथ से पानी के वाष्पीकरण की दर बढ़ जाती है जिसके लिए ऊष्मा की आवश्यकता होती है और इस प्रकार ठंडक का अनुभव होता है। अन्य विकल्प सही तरीके से ठंडक के कारण की व्याख्या नहीं करते हैं। हवा आसपास के तापमान को कम नहीं करती या आर्द्रता बढ़ाती है, और यह सीधे तौर पर त्वचा से ऊष्मा अवशोषित नहीं करती।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आईस वर वाफ फुंकणे गरम आणि थंड हातांवर काय परिणाम करते?",
+          "choices": [
+            "हवा त्वचेपासून ऊष्मा शोषते",
+            "हवा वाफ बाष्पीभवनाच्या दराला वाढते",
+            "हवा आजूबाजूच्या तापमानाला कमी करते",
+            "हवा हातांच्या आजूबाजूला आर्द्रता वाढते"
+          ],
+          "solution": "हवा वाफ बाष्पीभवनाच्या दराला वाढते, ज्यामुळे ऊष्मा आवश्यक असतो आणि त्यामुळे थंडीचा अनुभव होतो. इतर विकल्प थंडीच्या परिणामाचे योग्य विवरण देत नाहीत. हवा आजूबाजूच्या तापमानाला कमी करत नाही किंवा आर्द्रता वाढवत नाही, आणि ती त्वचेपासून ऊष्मा थेट शोषत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses heat absorption with evaporation",
+        null,
+        "Thinks air directly cools the skin",
+        "Misunderstands humidity as a cooling factor\",\"Confuses evaporation with heat transfer"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as blowing air increases evaporation, which cools the skin. The other options represent common misconceptions about heat transfer and evaporation.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.7 How Do clouds Give us Rain?",
+            "Let us enhance our learning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following best explains why the mass of water in the tumbler increased during the condensation experiment?",
+      "choices": [
+        "The water in the tumbler expanded",
+        "The water vapour from the air turned into liquid",
+        "The tumbler gained heat",
+        "The balance was inaccurate"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that water vapour from the air turned into liquid, as condensation converts gas into liquid, adding mass to the tumbler. Water expanding would not necessarily increase mass, gaining heat would not directly add mass, and an inaccurate balance is not a scientific explanation for the observed change.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गुंबद में पानी के द्रव्यमान में वृद्धि के लिए सबसे अच्छा स्पष्टीकरण है?",
+          "choices": [
+            "गुंबद में पानी फैल गया",
+            "हवा से जल वाष्प द्रव में बदल गई",
+            "गुंबद गर्मी प्राप्त कर गया",
+            "तौलना अनिश्चित था"
+          ],
+          "solution": "सही उत्तर यह है कि हवा से जल वाष्प द्रव में बदल गई, क्योंकि संघनन गैस को द्रव में बदल देता है, जो गुंबद में द्रव्यमान जोड़ता है। पानी के फैलने से द्रव्यमान आवश्यक रूप से बढ़ेगा नहीं, गर्मी प्राप्त करना द्रव्यमान को सीधे नहीं जोड़ता, और अनिश्चित तौलना अवलोकित परिवर्तन के लिए वैज्ञानिक स्पष्टीकरण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वास्तविक उत्तर घनीभवन प्रयोगादरम्यान ग्लासमधील पाण्याच्या द्रव्यमानात वाढ होण्याचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "ग्लासमधील पाणी विस्तारले",
+            "हवेतील जलवायू द्रव बनला",
+            "ग्लास उष्णता शोषली",
+            "तांबा अचूक नव्हता"
+          ],
+          "solution": "हवेतील जलवायू द्रव बनला, कारण घनीभवन वायूला द्रवात बदलते आणि ग्लासमध्ये द्रव्यमान जोडते. पाणी विस्तारल्यामुळे द्रव्यमान वाढल्याचे नक्की नाही. उष्णता शोषल्यामुळे द्रव्यमान जोडले जात नाही आणि अचूक तांबा नसल्यामुळे निरीक्षित बदलाचे वैज्ञानिक स्पष्टीकरण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks physical expansion causes mass change",
+        null,
+        "Does not understand the concept of condensation",
+        "Believes the balance is the main factor"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as condensation of water vapor from the air into liquid increases the mass of water in the tumbler. The other options reflect common misconceptions about expansion, heat gain, and balance accuracy.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.2 Another Mystery"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.3 What are the Different States of Water?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu108.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: A Journey through States of Water",
+            "8.3 What are the Different States of Water?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:08:17.383Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

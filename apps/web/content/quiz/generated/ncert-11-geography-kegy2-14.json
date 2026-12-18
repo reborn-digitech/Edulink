@@ -1266,6 +1266,466 @@
       "generatedAt": "2026-10-21T07:35:46.027Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What are the different levels of biodiversity?",
+      "choices": [
+        "Species, ecosystem, and genetic",
+        "Population, community, and habitat",
+        "Trophic, ecological, and biological",
+        "Physical, chemical, and biological"
+      ],
+      "answerIndex": 0,
+      "solution": "The different levels of biodiversity are species, ecosystem, and genetic. The other options describe different concepts that are not directly related to the levels of biodiversity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जैव विविधता के विभिन्न स्तर क्या हैं?",
+          "choices": [
+            "प्रजाति, पारिस्थितिक तंत्र, एवं आनुवंशिक",
+            "जनसंख्या, समुदाय, एवं आवास",
+            "पोषी, पारिस्थितिक, एवं जैविक",
+            "भौतिक, रासायनिक, एवं जैविक"
+          ],
+          "solution": "जैव विविधता के विभिन्न स्तर प्रजाति, पारिस्थितिक तंत्र, एवं आनुवंशिक हैं। अन्य विकल्प जैव विविधता के स्तरों से सीधे संबंधित नहीं हैं बल्कि अलग अवधारणाओं को दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विविधता किती पातळ्यांमध्ये असते?",
+          "choices": [
+            "प्रजाती, पर्यावरण आणि आनुवंशिक",
+            "लोकसंख्या, समुदाय आणि वासस्थान",
+            "पोषण, पारिस्थितिक आणि जैविक",
+            "भौतिक, रासायनिक आणि जैविक"
+          ],
+          "solution": "विविधतेचे विविध पातळी प्रजाती, पर्यावरण आणि आनुवंशिक असतात. इतर विकल्पांमध्ये विविधतेच्या पातळ्यांशी सीधा संबंध नसलेल्या वेगळ्या संकल्पना असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses biodiversity levels with ecological concepts",
+        "Confuses biodiversity levels with ecological concepts",
+        "Confuses biodiversity levels with ecological concepts"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as biodiversity is indeed categorized into species, ecosystem, and genetic levels. The other options describe ecological or biological concepts but not the levels of biodiversity.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T14:06:07.494Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What do you understand by ‘hotspots’?",
+      "choices": [
+        "Areas with high biodiversity",
+        "Areas with high pollution",
+        "Areas with high population",
+        "Areas with high rainfall"
+      ],
+      "answerIndex": 0,
+      "solution": "Hotspots are areas with high biodiversity. The other options are incorrect because they describe different environmental conditions that are not the defining characteristic of hotspots.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आप 'हॉटस्पॉट्स' के बारे में क्या समझते हैं?",
+          "choices": [
+            "उच्च जैव विविधता वाले क्षेत्र",
+            "उच्च प्रदूषण वाले क्षेत्र",
+            "उच्च जनसंख्या वाले क्षेत्र",
+            "उच्च वर्षा वाले क्षेत्र"
+          ],
+          "solution": "हॉटस्पॉट्स उच्च जैव विविधता वाले क्षेत्र होते हैं। अन्य विकल्प गलत हैं क्योंकि वे अलग-अलग पर्यावरणीय स्थितियों का वर्णन करते हैं जो हॉटस्पॉट्स की परिभाषा के लिए नहीं होते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तुम्हाला 'हॉटस्पॉट्स' चे काय अर्थ वाटतो?",
+          "choices": [
+            "उच्च जैवविविधता असलेल्या भाग",
+            "उच्च दूषण असलेल्या भाग",
+            "उच्च लोकसंख्या असलेल्या भाग",
+            "उच्च पाऊस असलेल्या भाग"
+          ],
+          "solution": "हॉटस्पॉट्स म्हणजे उच्च जैवविविधता असलेल्या भाग आहेत. इतर विकल्प चुकीचे आहेत कारण ते वेगवेगळ्या पर्यावरणीय अवस्था दर्शवतात ज्या हॉटस्पॉट्स च्या विशिष्ट लक्षणांना विचारात घेत नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for environmental concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses hotspots with polluted areas",
+        "Confuses hotspots with densely populated areas",
+        "Confuses hotspots with rainy areas"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions in the distractors. The solution correctly identifies the definition of hotspots as areas with high biodiversity.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T14:06:07.494Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the term 'agro-biodiversity' refer to?",
+      "choices": [
+        "The diversity of crops and livestock",
+        "The diversity of forests and rivers",
+        "The diversity of animals and plants in the wild",
+        "The diversity of species in urban areas"
+      ],
+      "answerIndex": 0,
+      "solution": "Agro-biodiversity specifically refers to the variety of crops and livestock used in agricultural systems. Other options describe different forms of biodiversity, such as that found in natural ecosystems or urban environments, which are not the focus of agro-biodiversity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अग्रो-बायोडाइवर्सिटी शब्द क्या संदर्भित करता है?",
+          "choices": [
+            "फसलों और पशुधन की विविधता",
+            "वनों और नदियों की विविधता",
+            "जंगल में जानवरों और पौधों की विविधता",
+            "शहरी क्षेत्रों में प्रजातियों की विविधता"
+          ],
+          "solution": "अग्रो-बायोडाइवर्सिटी विशेष रूप से कृषि प्रणालियों में उपयोग की जाने वाली फसलों और पशुधन की विविधता को संदर्भित करता है। अन्य विकल्प प्राकृतिक पारिस्थितिक तंत्र या शहरी वातावरण में पाई जाने वाली विविधता को संदर्भित करते हैं, जो अग्रो-बायोडाइवर्सिटी के केंद्र में नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शब्द 'अग्रो-बायोडायवर्सिटी' चा अर्थ काय आहे?",
+          "choices": [
+            "शेतीतील वापरल्या जाणार्या विविध पिकांची आणि पशुपालनाची विविधता",
+            "वनांची आणि नद्यांची विविधता",
+            "जंगलातील प्राणी आणि वनस्पतींची विविधता",
+            "शहरी क्षेत्रांमधील प्रजातींची विविधता"
+          ],
+          "solution": "अग्रो-बायोडायवर्सिटी शेतीतील वापरल्या जाणार्या विविध पिकांची आणि पशुपालनाची विविधता दर्शवते. इतर विकल्पांमध्ये प्राकृतिक पर्यावरण किंवा शहरी वातावरणात आढळणारी विविधता दर्शवली जाते, जी अग्रो-बायोडायवर्सिटीच्या लक्षात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biodiversity concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "This is the general definition of biodiversity, not specific to agro-biodiversity.",
+        "This refers to natural biodiversity, not agro-biodiversity.",
+        "This refers to urban biodiversity, not agro-biodiversity."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as agro-biodiversity specifically refers to the diversity of crops and livestock. The other options describe broader or different types of biodiversity, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T14:06:07.494Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason for the loss of biodiversity?",
+      "choices": [
+        "Climate change",
+        "Human activities",
+        "Natural disasters",
+        "Volcanic eruptions"
+      ],
+      "answerIndex": 1,
+      "solution": "The main reason for the loss of biodiversity is human activities. While climate change, natural disasters, and volcanic eruptions can affect ecosystems, they are not the primary drivers of biodiversity loss. Human actions such as deforestation, pollution, and overexploitation have the most significant and widespread impact on species and their habitats.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जैव विविधता के नुकसान का मुख्य कारण क्या है?",
+          "choices": [
+            "जलवायु परिवर्तन",
+            "मानव गतिविधियां",
+            "प्राकृतिक आपदाएं",
+            "ज्वालामुखी विस्फोट"
+          ],
+          "solution": "जैव विविधता के नुकसान का मुख्य कारण मानव गतिविधियां हैं। जलवायु परिवर्तन, प्राकृतिक आपदाएं और ज्वालामुखी विस्फोट पारिस्थितिकी तंत्र को प्रभावित कर सकते हैं, लेकिन वे जैव विविधता के नुकसान के प्रमुख चालक नहीं हैं। वनों की कटाई, प्रदूषण और अत्यधिक उपभोग जैसी मानव क्रियाएं प्रजातियों और उनके आवासों पर सबसे बड़ा और व्यापक प्रभाव डालती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi terminology used in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बायोडायवर्सिटीच्या नुकसानाचे मुख्य कारण काय आहे?",
+          "choices": [
+            "जलवायु बदल",
+            "मानवी क्रियाकलाप",
+            "स्वाभाविक विपत्ती",
+            "ज्वालामुखी उद्रेक"
+          ],
+          "solution": "बायोडायवर्सिटीच्या नुकसानाचे मुख्य कारण मानवी क्रियाकलाप आहेत. जलवायु बदल, स्वाभाविक विपत्ती आणि ज्वालामुखी उद्रेक जैवविविधतेला प्रभावित करू शकतात, परंतु ते बायोडायवर्सिटीच्या नुकसानाचे प्रमुख कारण नाहीत. वन नाश, दूषण आणि अतिउपयोग यासारख्या मानवी क्रियाकलापांचा प्राणी आणि त्यांच्या आवासांवर सर्वात मोठा आणि व्यापक परिणाम होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakenly identifies climate change as the main cause",
+        null,
+        "Mistakenly identifies natural disasters as the main cause",
+        "Mistakenly identifies volcanic eruptions as the main cause"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Human activities are widely recognized as the primary cause of biodiversity loss, and the other options are indeed not the main causes.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T14:06:07.494Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the primary reason for the loss of species in tropical regions?",
+      "choices": [
+        "Overexploitation of natural resources",
+        "Earthquakes and volcanic eruptions",
+        "Deforestation and habitat destruction",
+        "Pesticides and pollutants"
+      ],
+      "answerIndex": 2,
+      "solution": "Deforestation and habitat destruction are the primary reasons for the loss of species in tropical regions because they directly eliminate the environments where species live, leading to their decline or extinction. Overexploitation of natural resources can also harm species, but it is not as directly destructive to ecosystems as habitat loss. Earthquakes and volcanic eruptions are natural events that rarely impact species on a large scale, and pesticides and pollutants, while harmful, are not the main cause of species loss in these areas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ट्रॉपिकल क्षेत्रों में प्रजातियों के नुकसान का प्राथमिक कारण क्या है?",
+          "choices": [
+            "प्राकृतिक संसाधनों का अत्यधिक उपयोग",
+            "भूकंप और ज्वालामुखी विस्फोट",
+            "वनों की कटाई और आवास का नाश",
+            "कीटनाशक और प्रदूषक"
+          ],
+          "solution": "वनों की कटाई और आवास का नाश ट्रॉपिकल क्षेत्रों में प्रजातियों के नुकसान का प्राथमिक कारण है क्योंकि ये सीधे उन पर्यावरणों को नष्ट करते हैं जहां प्रजातियां रहती हैं, जिसके परिणामस्वरूप उनके अस्तित्व के लिए खतरा पैदा हो जाता है। प्राकृतिक संसाधनों का अत्यधिक उपयोग प्रजातियों को नुकसान पहुंचा सकता है, लेकिन यह आवास के नाश की तुलना में पर्यावरण के लिए कम नुकसानदायक होता है। भूकंप और ज्वालामुखी विस्फोट प्राकृतिक घटनाएं हैं जो बड़े पैमाने पर प्रजातियों पर असर नहीं डालतीं, और कीटनाशक और प्रदूषक, यद्यपि हानिकारक हैं, इन क्षेत्रों में प्रजातियों के नुकसान का मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for ecological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ट्रॉपिकल क्षेत्रांमध्ये प्रजातींच्या हरवण्याचे प्राथमिक कारण काय आहे?",
+          "choices": [
+            "प्राकृतिक संसाधनांचा अतिशयोक्तीपूर्वक वापर",
+            "भूकंप आणि ज्वालामुखी उफाळ",
+            "वन विनाश आणि आवास नष्ट करणे",
+            "कीटकनाशक आणि अपशिष्ट पदार्थ"
+          ],
+          "solution": "वन विनाश आणि आवास नष्ट करणे हे ट्रॉपिकल क्षेत्रांमध्ये प्रजातींच्या हरवण्याचे प्राथमिक कारण आहे कारण ते प्रजातींच्या जीवनाच्या वातावरणांना थेट नाहीसा करतात, ज्यामुळे त्यांच्या अस्तित्वाचा धोका निर्माण होतो. प्राकृतिक संसाधनांचा अतिशयोक्तीपूर्वक वापर देखील प्रजातींना नुकसान पोहोचू शकतो, परंतु ते आवास नष्ट करण्यापेक्षा पर्यावरणाला कमी नुकसानकारक आहे. भूकंप आणि ज्वालामुखी उफाळ हे प्राकृतिक घटना आहेत ज्या विशाल प्रमाणावर प्रजातींवर प्रभाव टाकत नाहीत, आणि कीटकनाशक आणि अपशिष्ट पदार्थ जरी नुकसानकारक असले तरी ते या क्षेत्रांमध्ये प्रजातींच्या हरवण्याचे मुख्य कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook language.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mentions a contributing factor but not the primary cause",
+        "Mentions natural calamities, which are not the main cause",
+        null,
+        "Refers to pollutants, which are a secondary issue compared to habitat destruction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Deforestation and habitat destruction), which aligns with the author's key. The solution is sound, as habitat destruction is widely recognized as the primary cause of species loss in tropical regions. The author's reasoning for the other options is valid, as they are secondary or less significant factors.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy214.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: NIT IFE ON THE ARTH",
+            "IODIVERSITY AND ONSERVATION"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T14:06:07.494Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1,0 +1,409 @@
+{
+  "subject": "MATHS",
+  "classLevel": 9,
+  "chapter": "Chapter 15 — Trigonometry",
+  "name": "Trigonometry",
+  "slug": "balbharati-maths-9-trigonometry",
+  "summary": "Trigonometry deals with the relationships between the angles and sides of triangles.",
+  "position": 15,
+  "source": "generated against Balbharati Mathematics, Class 9, chapter 15 (\"९ वी गणित भाग-२ इंग्रजी\", chapter 8) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 15 - त्रिकोणमिति",
+      "summary": "त्रिकोणमिति त्रिभुज के कोणों और भुजाओं के बीच संबंधों के बारे में है।"
+    },
+    "mr": {
+      "name": "अध्याय 15 - त्रिकोणमिती",
+      "summary": "त्रिकोणमिती त्रिकोणाच्या कोन आणि बाजूंमधील संबंधांच्या अभ्यासाचा विषय आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी गणित भाग-२ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-08T05:37:18.549Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "In a right-angled triangle, what is the name of the side next to the angle being considered?",
+      "choices": [
+        "Hypotenuse",
+        "Opposite side",
+        "Adjacent side",
+        "Base"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Adjacent side' because it is the side that is next to the angle being considered in a right-angled triangle. 'Hypotenuse' is the side opposite the right angle. 'Opposite side' is across from the angle. 'Base' is not a specific term used in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, विचाराधीन कोण के निकट स्थित भुजा का नाम क्या है?",
+          "choices": [
+            "कर्ण",
+            "विपरीत भुजा",
+            "समीपवर्ती भुजा",
+            "आधार"
+          ],
+          "solution": "सही उत्तर 'समीपवर्ती भुजा' है क्योंकि यह एक समकोण त्रिभुज में विचाराधीन कोण के निकट स्थित भुजा है। 'कर्ण' समकोण के विपरीत भुजा है। 'विपरीत भुजा' कोण के विपरीत भुजा है। 'आधार' इस संदर्भ में एक विशिष्ट शब्द नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, विचारात घेतलेल्या कोनाजवळच्या बाजूचे नाव काय आहे?",
+          "choices": [
+            "कर्ण",
+            "विरुद्ध बाजू",
+            "समीप बाजू",
+            "आधार"
+          ],
+          "solution": "हे बरोबर उत्तर 'समीप बाजू' आहे कारण ते समकोन त्रिकोणात विचारात घेतलेल्या कोनाजवळची बाजू आहे. 'कर्ण' हा समकोनाच्या विरुद्ध बाजू आहे. 'विरुद्ध बाजू' ही कोनाच्या विरुद्ध बाजू आहे. 'आधार' हा या संदर्भात विशिष्ट शब्द नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of the adjacent side with hypotenuse",
+        "Confuses the definition of the adjacent side with opposite side",
+        null,
+        "Uses a general term instead of the specific term for the side next to the angle"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 'Adjacent side'. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 67,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 68,
+          "pageStart": 111,
+          "pageEnd": 113,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 69,
+          "pageStart": 113,
+          "pageEnd": 116,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:37:18.549Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a right-angled triangle, what is the ratio of the adjacent side to the hypotenuse called?",
+      "choices": [
+        "sine",
+        "cosine",
+        "tangent",
+        "secant"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is cosine. Cosine is defined as the ratio of the adjacent side to the hypotenuse in a right-angled triangle. Sine is the ratio of the opposite side to the hypotenuse, tangent is the ratio of the opposite side to the adjacent side, and secant is the reciprocal of cosine.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, समान्तर भुजा और कर्ण के अनुपात को क्या कहा जाता है?",
+          "choices": [
+            "ज्या",
+            "कोज्या",
+            "स्पर्शज्या",
+            "खंडज्या"
+          ],
+          "solution": "सही उत्तर कोज्या है। कोज्या की परिभाषा एक समकोण त्रिभुज में समान्तर भुजा और कर्ण के अनुपात के रूप में की गई है। ज्या कर्ण के विपरीत भुजा के अनुपात के रूप में परिभाषित की गई है, स्पर्शज्या विपरीत भुजा और समान्तर भुजा के अनुपात के रूप में परिभाषित की गई है और खंडज्या कोज्या के व्युत्क्रम के रूप में परिभाषित की गई है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All mathematical terms are correctly translated and match standard Hindi textbook usage.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, जावक बाजू आणि कर्णाचा गुणोत्तर काय म्हणतात?",
+          "choices": [
+            "ज्या",
+            "कोज्या",
+            "स्पर्शज्या",
+            "कर्णज्या"
+          ],
+          "solution": "बरोबर उत्तर कोज्या आहे. कोज्या एका समकोन त्रिकोणात जावक बाजू आणि कर्णाचा गुणोत्तर म्हणून व्याख्यात केला जातो. ज्या हा विरुद्ध बाजू आणि कर्णाचा गुणोत्तर आहे, स्पर्शज्या हा विरुद्ध बाजू आणि जावक बाजूचा गुणोत्तर आहे आणि कर्णज्या हा कोज्याच्या व्यस्त आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi mathematical terminology used (e.g., 'कोज्या' for 'cosine', 'ज्या' for 'sine', 'स्पर्शज्या' for 'tangent', 'कर्णज्या' for 'secant').",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses cosine with sine, which is the opposite over hypotenuse.",
+        null,
+        "Confuses adjacent over hypotenuse with opposite over adjacent",
+        "Confuses reciprocal trigonometric ratios with the basic ones"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly formulated and the solution is sound. The correct answer is 'cosine', and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 67,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 68,
+          "pageStart": 111,
+          "pageEnd": 113,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 69,
+          "pageStart": 113,
+          "pageEnd": 116,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:37:18.549Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a right-angled triangle, if the angle is 30°, what is the ratio of the side opposite to this angle to the hypotenuse?",
+      "choices": [
+        "1:2",
+        "1:3",
+        "2:1",
+        "3:1"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is '1:2' because in a 30°-60°-90° triangle, the side opposite the 30° angle is half the length of the hypotenuse. '1:3' is incorrect as it does not match the known ratio. '2:1' and '3:1' are incorrect as they do not reflect the 30°-60°-90° triangle properties.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, यदि कोण 30° है, तो इस कोण के सम्मुख भुजा और कर्ण का अनुपात क्या है?",
+          "choices": [
+            "1:2",
+            "1:3",
+            "2:1",
+            "3:1"
+          ],
+          "solution": "सही उत्तर '1:2' है क्योंकि 30°-60°-90° त्रिभुज में, 30° कोण के सम्मुख भुजा कर्ण के आधे के बराबर होती है। '1:3' गलत है क्योंकि यह ज्ञात अनुपात के साथ मेल नहीं खाता। '2:1' और '3:1' गलत हैं क्योंकि ये 30°-60°-90° त्रिभुज के गुणों को दर्शाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, जर कोन 30° असेल, तर या कोनाच्या समोरील बाजू आणि कर्णाचे गुणोत्तर काय असेल?",
+          "choices": [
+            "1:2",
+            "1:3",
+            "2:1",
+            "3:1"
+          ],
+          "solution": "सही उत्तर '1:2' आहे कारण 30°-60°-90° त्रिकोणात, 30° कोनाच्या समोरील बाजू कर्णाच्या अर्ध्या लांबीची असते. '1:3' चूक आहे कारण ते ज्ञात गुणोत्तराशी मेळ नाही. '2:1' आणि '3:1' देखील चूक आहेत कारण ते 30°-60°-90° त्रिकोणाच्या गुणधर्मांना प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the ratio of the 30°-60°-90° triangle with 1:3",
+        "Confuses the ratio of the 30°-60°-90° triangle with 2:1",
+        "Confuses the ratio of the 30°-60°-90° triangle with 3:1"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly formulated and the solution is sound. The correct answer is 1:2, which aligns with the known properties of a 30°-60°-90° triangle. The distractors reflect common misconceptions about the side ratios in such triangles.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 67,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 68,
+          "pageStart": 111,
+          "pageEnd": 113,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 69,
+          "pageStart": 113,
+          "pageEnd": 116,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:37:18.549Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If sin θ = cos θ, what is the value of θ?",
+      "choices": [
+        "0°",
+        "30°",
+        "45°",
+        "60°"
+      ],
+      "answerIndex": 2,
+      "solution": "The value of θ is 45° because at this angle, the sine and cosine functions are equal, both being 1/√2. For other angles, such as 0°, 30°, or 60°, the values of sine and cosine differ, so they do not satisfy the equation sin θ = cos θ.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sin θ = cos θ, तो θ का मान क्या है?",
+          "choices": [
+            "0°",
+            "30°",
+            "45°",
+            "60°"
+          ],
+          "solution": "θ का मान 45° है क्योंकि इस कोण पर, ज्या एवं कोज्या फलन समान होते हैं, दोनों 1/√2 होते हैं। अन्य कोणों, जैसे 0°, 30° या 60°, के लिए ज्या एवं कोज्या के मान भिन्न होते हैं, इसलिए वे समीकरण sin θ = cos θ को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sin θ = cos θ, तर θ ची किंमत काय असेल?",
+          "choices": [
+            "0°",
+            "30°",
+            "45°",
+            "60°"
+          ],
+          "solution": "θ ची किंमत 45° असेल कारण या कोनावर साइन आणि कॉसाइन फंक्शन समान असतात, दोन्ही 1/√2 असतात. इतर कोनांसाठी, जसे 0°, 30° किंवा 60°, साइन आणि कॉसाइन च्या किंमती वेगळ्या असतात, त्यामुळे ते समीकरण sin θ = cos θ ला पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses sin 0° with cos 0°",
+        "mistakenly assumes sin 30° equals cos 30°",
+        null,
+        "confuses sin 60° with cos 60°"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The equation sin θ = cos θ is satisfied only when θ = 45° (or π/4 radians), as both sine and cosine equal 1/√2 at that angle. The other options do not satisfy the equation.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 70,
+          "pageStart": 116,
+          "pageEnd": 119,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 71,
+          "pageStart": 119,
+          "pageEnd": 122,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 72,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "8. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:37:18.549Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

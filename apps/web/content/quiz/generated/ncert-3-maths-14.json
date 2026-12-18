@@ -122,6 +122,866 @@
       "generatedAt": "2026-10-28T03:04:28.089Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of symmetry?",
+      "choices": [
+        "A picture of a car",
+        "A drawing of a flower with two identical sides",
+        "A drawing of a house with one door",
+        "A drawing of a tree with one branch"
+      ],
+      "answerIndex": 1,
+      "solution": "A symmetrical object has two identical halves. A drawing of a flower with two identical sides shows this clearly. A picture of a car, a house with one door, and a tree with one branch do not have two identical halves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन सा सममिति का उदाहरण है?",
+          "choices": [
+            "एक कार का चित्र",
+            "एक फूल का चित्र जिसके दो समान भाग हैं",
+            "एक घर का चित्र जिसमें एक दरवाजा है",
+            "एक पेड़ का चित्र जिसमें एक शाखा है"
+          ],
+          "solution": "एक सममित वस्तु के दो समान आधे होते हैं। एक फूल का चित्र जिसके दो समान भाग हैं इसको स्पष्ट रूप से दर्शाता है। एक कार का चित्र, एक घर का चित्र जिसमें एक दरवाजा है और एक पेड़ का चित्र जिसमें एक शाखा है, दो समान आधे नहीं रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The correct answer remains option (2) and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते सममितीचे उदाहरण आहे?",
+          "choices": [
+            "एका कारचे चित्र",
+            "एका फुलाचे चित्र ज्याच्या दोन एकसारख्या बाजू आहेत",
+            "एका घराचे चित्र ज्यात एक दरवाजा आहे",
+            "एका वृक्षाचे चित्र ज्यात एक डांबर आहे"
+          ],
+          "solution": "सममितीचा वस्तूमध्ये दोन एकसारखे अर्धे असतात. एका फुलाचे चित्र ज्याच्या दोन एकसारख्या बाजू आहेत याचे स्पष्टपणे दर्शन होते. एका कारचे चित्र, एक दरवाजा असलेले घर आणि एक डांबर असलेला वृक्ष यांमध्ये दोन एकसारखे अर्धे नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for symmetry and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses symmetry with any object",
+        null,
+        "Does not understand what symmetry means",
+        "Thinks symmetry requires only one part of an object to be the same as another"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as a flower with two identical sides demonstrates symmetry. The other options are incorrectly labeled as not showing symmetry, and the reasons provided align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:36:50.899Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a symmetrical object?",
+      "choices": [
+        "A triangle with all sides different",
+        "A rectangle with sides of different lengths",
+        "A circle with a single line drawn through it",
+        "A square with a line drawn through its center"
+      ],
+      "answerIndex": 3,
+      "solution": "A square with a line drawn through its center shows symmetry because both halves are identical. A triangle with all sides different and a rectangle with sides of different lengths are not symmetrical. A circle with a single line drawn through it is not necessarily symmetrical unless the line passes through the center.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक सममित वस्तु का उदाहरण है?",
+          "choices": [
+            "सभी भुजाएं अलग वाला त्रिभुज",
+            "अलग-अलग लंबाई वाला आयत",
+            "इसके माध्य से गुजरने वाली एक रेखा वाला वृत्त",
+            "अपने केंद्र से गुजरने वाली रेखा वाला वर्ग"
+          ],
+          "solution": "केंद्र से गुजरने वाली रेखा वाला वर्ग सममिति दर्शाता है क्योंकि दोनों आधे भाग समान हैं। सभी भुजाएं अलग वाला त्रिभुज और अलग-अलग लंबाई वाला आयत सममित नहीं हैं। एक रेखा वाला वृत्त सममित नहीं है जब तक कि रेखा केंद्र से न गुजरे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate terminology and correct answer placement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक सममित वस्तूचे उदाहरण आहे?",
+          "choices": [
+            "सर्व बाजू वेगळ्या असलेला त्रिकोण",
+            "वेगळ्या लांबीच्या बाजू असलेला चौकोन",
+            "त्यामध्ये एक रेषा काढलेला वर्तुळ",
+            "त्याच्या केंद्रामार्गे रेषा काढलेला चौरस"
+          ],
+          "solution": "केंद्रामार्गे रेषा काढलेला चौरस सममिती दर्शवतो कारण दोन्ही अर्ध्यांमध्ये एकसारखे असते. सर्व बाजू वेगळ्या असलेला त्रिकोण आणि वेगळ्या लांबीच्या बाजू असलेला चौकोन सममित नाहीत. वर्तुळामध्ये एक रेषा काढली असली तरी ती केंद्रामार्गे जाऊन नसल्यास ते सममित नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses symmetry with shape",
+        "Fails to recognize symmetry in a square",
+        "Does not understand that a line through the center is needed for symmetry",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as a square with a line through its center is symmetrical. The other options are incorrect for the reasons given. The author's solution is sound and aligns with the correct understanding of symmetry.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:36:50.899Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What activity do Soni and Avi do to create tiles?",
+      "choices": [
+        "They draw pictures",
+        "They join different shapes",
+        "They paint the tiles",
+        "They buy tiles from a shop"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is that they join different shapes, which is the method used to create tiles. Drawing pictures, painting, or buying tiles are not the activities described for making tiles. The process of joining shapes is the key action in tile creation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सोनी और अवि टाइल्स बनाने के लिए कौन सी गतिविधि करते हैं?",
+          "choices": [
+            "वे चित्र बनाते हैं",
+            "वे अलग-अलग आकृतियाँ जोड़ते हैं",
+            "वे टाइल्स को रंगते हैं",
+            "वे एक दुकान से टाइल्स खरीदते हैं"
+          ],
+          "solution": "सही विकल्प यह है कि वे अलग-अलग आकृतियाँ जोड़ते हैं, जो टाइल्स बनाने के लिए उपयोग की जाने वाली विधि है। चित्र बनाना, रंगना या टाइल्स खरीदना टाइल्स बनाने के लिए वर्णित गतिविधियाँ नहीं हैं। आकृतियों को जोड़ना टाइल बनाने की मुख्य क्रिया है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोनी आणि अवि टाइल्स तयार करण्यासाठी कोणती क्रिया करतात?",
+          "choices": [
+            "ते चित्रे काढतात",
+            "ते वेगवेगळ्या आकृत्या जोडतात",
+            "ते टाइल्स रंगतात",
+            "ते दुकानातून टाइल्स खरेदी करतात"
+          ],
+          "solution": "योग्य पर्याय ते वेगवेगळ्या आकृत्या जोडतात, जी टाइल्स तयार करण्याच्या पद्धतीत वापरली जाते. चित्रे काढणे, रंगवणे किंवा टाइल्स खरेदी करणे टाइल्स तयार करण्याच्या वर्णनात नाहीत. आकृत्या जोडण्याची प्रक्रिया टाइल्स तयार करण्याची मुख्य क्रिया आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks drawing is the main activity.",
+        null,
+        "Misunderstands the process of tile creation.",
+        "Believes they buy tiles instead of making them."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage explicitly states that Soni and Avi create tiles by joining different shapes. The other options are not supported by the passage and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 5,
+          "pageStart": 16,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Net of a Cylinder"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 6,
+          "pageStart": 27,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Diene's Blocks"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:36:50.899Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What do Soni and Avi use to create their tiles?",
+      "choices": [
+        "Rangometry shapes",
+        "Paints",
+        "Stones",
+        "Bamboo"
+      ],
+      "answerIndex": 0,
+      "solution": "Rangometry shapes are the correct answer because they are geometric patterns used to design and create tiles. Paints, stones, and bamboo are not described as the primary materials used for tile creation in the context of the question.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सोनी और अवि अपने टाइल्स बनाने के लिए किसका उपयोग करते हैं?",
+          "choices": [
+            "रंगमीट्री आकृतियां",
+            "रंग",
+            "पत्थर",
+            "बांस"
+          ],
+          "solution": "रंगमीट्री आकृतियां सही उत्तर है क्योंकि ये ज्यामितीय पैटर्न हैं जिनका उपयोग टाइल्स डिज़ाइन करने और बनाने के लिए किया जाता है। रंग, पत्थर और बांस प्रश्न के संदर्भ में टाइल बनाने के मुख्य सामग्री के रूप में वर्णित नहीं किए गए हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोनी आणि अवि त्यांच्या टाइल्स तयार करण्यासाठी काय वापरतात?",
+          "choices": [
+            "रंगोमेट्री आकृती",
+            "रंगवण्याचे रंग",
+            "दगड",
+            "बांबू"
+          ],
+          "solution": "रंगोमेट्री आकृती हा योग्य उत्तर आहे कारण त्या भूमितीय पॅटर्न आहेत ज्यांचा वापर टाइल्स डिझाइन करण्यासाठी केला जातो. रंगवण्याचे रंग, दगड आणि बांबू यांचा वापर टाइल्स तयार करण्यासाठी मुख्य सामग्री म्हणून वर्णन केला गेलेला नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the material used for painting",
+        "Incorrect assumption about the material",
+        "Incorrect assumption about the material"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage explicitly mentions 'rangometry shapes' as the material used by Soni and Avi. The other options are not supported by the text and are likely distractors based on common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 5,
+          "pageStart": 16,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Net of a Cylinder"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 6,
+          "pageStart": 27,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Diene's Blocks"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:36:50.899Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a mala has 8 beads, 4 of one color and 4 of another, how many symmetrical malas can be made?",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answerIndex": 1,
+      "solution": "If a mala has 8 beads, 4 of each color, then 4 symmetrical malas can be made. This is because each mala must have 4 beads of each color to maintain symmetry. A mala with 2 beads of one color and 6 of another cannot be symmetrical. A mala with 6 beads of one color and 2 of another also cannot be symmetrical. A mala with 2 beads of each color is not possible because there are 8 beads total.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक माला में 8 चूड़ियाँ हैं, जिनमें एक रंग की 4 और दूसरे रंग की 4 हैं, तो कितनी सममित मालाएँ बनाई जा सकती हैं?",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "solution": "यदि एक माला में 8 चूड़ियाँ हैं, जिनमें प्रत्येक रंग की 4 हैं, तो 4 सममित मालाएँ बनाई जा सकती हैं। इसका कारण यह है कि प्रत्येक माला में सममित रखने के लिए प्रत्येक रंग की 4 चूड़ियाँ होनी चाहिए। 2 चूड़ियाँ एक रंग और 6 दूसरे रंग की वाली माला सममित नहीं हो सकती। 6 चूड़ियाँ एक रंग और 2 दूसरे रंग की वाली माला भी सममित नहीं हो सकती। 2 चूड़ियाँ प्रत्येक रंग की वाली माला संभव नहीं है क्योंकि कुल 8 चूड़ियाँ हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक माळ 8 चूर्ण असतील, ज्यात एका रंगाचे 4 आणि दुसऱ्या रंगाचे 4 असतील, तर किती सममित माळा बनवता येतील?",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "solution": "जर एक माळ 8 चूर्ण असतील, ज्यात प्रत्येक रंगाचे 4 असतील, तर 4 सममित माळा बनवता येतात. हे कारण एक माळात प्रत्येक रंगाचे 4 चूर्ण असणे आवश्यक आहे कारण त्यामुळे सममिती राखली जाऊ शकते. एका रंगाचे 2 आणि दुसऱ्या रंगाचे 6 चूर्ण असलेल्या माळाला सममिती राखता येत नाही. एका रंगाचे 6 आणि दुसऱ्या रंगाचे 2 चूर्ण असलेल्या माळाला सममिती राखता येत नाही. प्रत्येक रंगाचे 2 चूर्ण असलेल्या माळाला बनवता येत नाही कारण एकूण 8 चूर्ण असतील.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student thinks that only two symmetrical arrangements are possible by placing the same color on both ends.",
+        null,
+        "Believes that all arrangements with 4 beads of each color are symmetrical, not accounting for rotational or reflectional symmetry constraints",
+        "Fails to understand that 4 beads of each color are needed for symmetry"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 4, as the author states. The reasoning is sound: only arrangements with 4 beads of each color can be symmetrical, and there are 4 such symmetrical configurations. The distractors reflect common misconceptions about symmetry and bead distribution.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:36:50.899Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is not a symmetrical object?",
+      "choices": [
+        "A butterfly",
+        "A rectangle",
+        "A triangle",
+        "A circle"
+      ],
+      "answerIndex": 2,
+      "solution": "A triangle is not always symmetrical. A butterfly, a rectangle, and a circle can all have lines of symmetry. A triangle, however, only has symmetry if it is an equilateral triangle. Other types of triangles, like scalene triangles, do not have symmetry.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक सममित वस्तु नहीं है?",
+          "choices": [
+            "एक तितली",
+            "एक आयत",
+            "एक त्रिभुज",
+            "एक वृत्त"
+          ],
+          "solution": "एक त्रिभुज हमेशा सममित नहीं होता है। एक तितली, एक आयत और एक वृत्त सभी सममित रेखाओं के साथ हो सकते हैं। एक त्रिभुज, हालांकि, केवल तभी सममित होता है जब यह एक समबाहु त्रिभुज होता है। अन्य प्रकार के त्रिभुज, जैसे विषमबाहु त्रिभुज, सममित नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, structure, and technical terms of the original English question. All options are correctly translated and maintain their original logical status as correct or incorrect. The solution is also accurately translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता सममितीय वस्तू नाही?",
+          "choices": [
+            "एक बटरफ्लाय",
+            "एक चौरस",
+            "एक त्रिकोण",
+            "एक वर्तुळ"
+          ],
+          "solution": "त्रिकोण सदैव सममितीय नसतो. बटरफ्लाय, चौरस आणि वर्तुळ यांना सममितीची रेषा असू शकते. त्रिकोणाची सममिती असते केवळ जेव्हा तो समभुज त्रिकोण असतो. इतर त्रिकोण, जसे की समभुज नसलेले त्रिकोण, त्यांना सममिती नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Knows that butterflies have symmetry",
+        "Knows that rectangles have symmetry",
+        null,
+        "Does not know that not all triangles are symmetrical"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, but the question is misleading. While an equilateral triangle is symmetrical, the question does not specify the type of triangle. A scalene triangle is not symmetrical, but the question implies that 'a triangle' as a general term is not symmetrical, which is incorrect. The correct answer should be 'a scalene triangle' rather than 'a triangle' in general.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:36:50.899Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the picture, which of the following is symmetrical?",
+      "choices": [
+        "A butterfly with one wing",
+        "A leaf with identical halves",
+        "A house with one door and one window",
+        "A car with one wheel and one door"
+      ],
+      "answerIndex": 1,
+      "solution": "A leaf with identical halves is symmetrical because both sides are mirror images of each other. A butterfly with one wing is not symmetrical because the wings are not the same. A house with one door and a car with one wheel lack balance and equal distribution on both sides, making them asymmetrical.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चित्र में, निम्नलिखित में से कौन सममित है?",
+          "choices": [
+            "एक पंख वाला तितली",
+            "एक पत्ता जिसके दोनों आधे समान हैं",
+            "एक घर जिसमें एक दरवाजा और एक खिड़की है",
+            "एक कार जिसमें एक पहिया और एक दरवाजा है"
+          ],
+          "solution": "एक पत्ता जिसके दोनों आधे समान हैं सममित है क्योंकि दोनों तरफ दर्पण छवि होती है। एक पंख वाला तितली सममित नहीं है क्योंकि पंख समान नहीं होते। एक दरवाजा वाला घर और एक पहिया वाली कार दोनों तरफ संतुलन और समान वितरण की कमी के कारण असममित होते हैं।",
+          "imageAlt": "एक पत्ता जिसके दोनों आधे समान हैं",
+          "critique": "The Hindi translation accurately preserves the meaning, options, and solution. Technical terms like 'सममित' (symmetrical) and 'दर्पण छवि' (mirror image) are appropriately used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चित्रात, खालीलपैकी कोणते सममित आहे?",
+          "choices": [
+            "एक पंख असलेले एक बिडी",
+            "एक पान ज्याचे दोन्ही अर्धे एकसारखे आहेत",
+            "एक घर ज्यात एक दरवाजा आणि एक खिडकी आहे",
+            "एक कार ज्यात एक चाक आणि एक दरवाजा आहे"
+          ],
+          "solution": "एक पान ज्याचे दोन्ही अर्धे एकसारखे आहेत हे सममित आहे कारण दोन्ही बाजू एकमेकांचे दर्पण छाया आहेत. एक पंख असलेले बिडी सममित नाही कारण पंख एकसारखे नाहीत. एक दरवाजा असलेले घर आणि एक चाक असलेली कार दोन्ही बाजूंवर संतुलन आणि समान वितरण नसल्यामुळे असममित आहेत.",
+          "imageAlt": "एक पान ज्याचे दोन्ही अर्धे एकसारखे आहेत",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for symmetry and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A leaf with identical halves",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "leaf",
+              "x": 50,
+              "y": 31,
+              "size": 40,
+              "labels": [
+                "lamina",
+                "midrib",
+                "vein",
+                "petiole"
+              ],
+              "text": {
+                "lamina": "lamina",
+                "midrib": "midrib",
+                "vein": "vein",
+                "petiole": "petiole"
+              }
+            }
+          ]
+        },
+        "labels": {
+          "lamina": {
+            "en": "lamina",
+            "hi": "पत्ते का शरीर",
+            "mr": "पानाचा भाग"
+          },
+          "midrib": {
+            "en": "midrib",
+            "hi": "मध्य शिरा",
+            "mr": "मध्यरेखा"
+          },
+          "vein": {
+            "en": "vein",
+            "hi": "रेखा",
+            "mr": "नाडी"
+          },
+          "petiole": {
+            "en": "petiole",
+            "hi": "पत्ते का आधार",
+            "mr": "पानाचा बाजू"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Student thinks symmetry means only one side needs to be present",
+        null,
+        "Student thinks symmetry only requires one matching feature, not both sides being identical",
+        "Student thinks symmetry requires equal numbers of parts, not identical halves"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as a leaf with identical halves is symmetrical. The other options represent common misconceptions about symmetry, such as thinking only one side is needed, or that symmetry requires matching features rather than identical halves.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Think"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:36:50.899Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If Avi and Soni are making tiles by joining rangometry shapes, what is the purpose of tracing the tiles to create different paths?",
+      "choices": [
+        "To make the tiles look nice",
+        "To create patterns",
+        "To make the tiles fit together without gaps",
+        "To make the tiles heavier"
+      ],
+      "answerIndex": 2,
+      "solution": "Tracing the tiles to create different paths helps ensure they fit together without gaps, which is essential for forming a continuous and seamless surface. This method allows the tiles to align properly, maintaining structural integrity. The other options do not relate to the fundamental principle of how tiles interact when arranged together.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर अवि और सोनी रंगमटरी आकृतियों को जोड़कर टाइल्स बना रहे हैं, तो अलग-अलग पथ बनाने के लिए टाइल्स के निशान लेने का उद्देश्य क्या है?",
+          "choices": [
+            "टाइल्स को खूबसूरत बनाने के लिए",
+            "पैटर्न बनाने के लिए",
+            "टाइल्स को बिना अंतर के फिट होने के लिए",
+            "टाइल्स को भारी बनाने के लिए"
+          ],
+          "solution": "टाइल्स के निशान लेकर अलग-अलग पथ बनाना उन्हें बिना अंतर के फिट होने की गारंटी देता है, जो एक लगातार और बिना दांते वाली सतह बनाने के लिए आवश्यक है। इस विधि के माध्यम से टाइल्स सही ढंग से संरचनात्मक अखंडता बनाए रखती हैं। अन्य विकल्प टाइल्स के एक साथ व्यवस्थित होने के मूल सिद्धांत से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option (2). The distractors remain incorrect and distinct.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अवि आणि सोनी रंगमापी आकृत्या जोडून टाइल्स तयार करत आहेत, विविध मार्ग तयार करण्यासाठी टाइल्सचे अनुलिपी करण्याचा उद्देश काय आहे?",
+          "choices": [
+            "टाइल्स चांगल्या दिसाव्यात",
+            "आकृत्या तयार करण्यासाठी",
+            "टाइल्स खाली न जाऊ देण्यासाठी",
+            "टाइल्स भारी करण्यासाठी"
+          ],
+          "solution": "टाइल्स विविध मार्ग तयार करण्यासाठी अनुलिपी करणे त्यांच्या खाली जाण्याची अडचण टाळण्यास मदत करते, जे एक सतत आणि असुरक्षित सतह तयार करण्यासाठी आवश्यक आहे. हा पद्धत टाइल्स योग्यरित्या समायोजित करण्यास मदत करते, संरचनात्मक अखंडता ठेवते. इतर विकल्प टाइल्स एकत्र ठेवल्यावर कसे वागतात याशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for tiling concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the purpose of tracing",
+        "Misunderstands the purpose of tracing",
+        null,
+        "Misunderstands the purpose of tracing"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as tracing tiles to create paths is a method used in tessellation to ensure they fit together without gaps. The other options are incorrect and represent common misconceptions about the purpose of tracing.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 3,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 4,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 5,
+          "pageStart": 16,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Net of a Cylinder"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm114.pdf",
+          "ordinal": 6,
+          "pageStart": 27,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 14: The Surajkund Fair",
+            "Diene's Blocks"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:36:50.899Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

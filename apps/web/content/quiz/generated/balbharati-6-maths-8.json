@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T13:27:11.989Z",
+  "generatedAt": "2026-12-07T12:53:42.071Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2009,6 +2009,652 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T14:01:33.723Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the shape formed by joining three non-collinear points?",
+      "choices": [
+        "Quadrilateral",
+        "Triangle",
+        "Pentagon",
+        "Hexagon"
+      ],
+      "answerIndex": 1,
+      "solution": "A triangle is formed by joining three non-collinear points because the term 'triangle' specifically refers to a three-sided polygon. A quadrilateral has four sides, a pentagon has five, and a hexagon has six, which do not match the description of three points. Therefore, the correct answer is triangle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तीन गैर-सरल बिंदुओं को जोड़ने से बने आकृति का नाम क्या है?",
+          "choices": [
+            "चतुर्भुज",
+            "त्रिभुज",
+            "पंचभुज",
+            "षट्भुज"
+          ],
+          "solution": "तीन गैर-सरल बिंदुओं को जोड़ने से एक त्रिभुज बनता है क्योंकि शब्द 'त्रिभुज' विशेष रूप से तीन भुजाओं वाले बहुभुज को संदर्भित करता है। चतुर्भुज में चार भुजाएं होती हैं, पंचभुज में पांच होती हैं और षट्भुज में छह होती हैं, जो तीन बिंदुओं के वर्णन के अनुरूप नहीं होती हैं। इसलिए, सही उत्तर त्रिभुज है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology as taught in Hindi-medium curricula.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन असमरेख बिंदू जोडल्याने तयार होणाऱ्या आकृतीचे नाव काय आहे?",
+          "choices": [
+            "चतुर्भुज",
+            "त्रिकोण",
+            "पंचभुज",
+            "षड्भुज"
+          ],
+          "solution": "तीन असमरेख बिंदू जोडल्याने त्रिकोण तयार होतो कारण शब्द 'त्रिकोण' विशेषतः तीन बाजू असलेल्या बहुभुजला संदर्भित करतो. चतुर्भुजाला चार बाजू असतात, पंचभुजाला पाच, आणि षड्भुजाला छह, जे तीन बिंदूंच्या वर्णनाशी जुळत नाहीत. म्हणून, योग्य उत्तर त्रिकोण आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses standard mathematical terminology as taught in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses triangle with a four-sided figure",
+        null,
+        "Chooses a shape with more sides than a triangle",
+        "Chooses a shape with even more sides than a triangle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies 'Triangle' as the correct answer. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 48,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 49,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 50,
+          "pageStart": 75,
+          "pageEnd": 77,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:35:40.362Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which are the adjacent sides of side XW in quadrilateral XYZW?",
+      "choices": [
+        "XY and YZ",
+        "YZ and ZW",
+        "XY and ZW",
+        "YZ and WX"
+      ],
+      "answerIndex": 3,
+      "solution": "Adjacent sides in a quadrilateral share a common vertex. Side XW is between points X and W. The sides adjacent to XW are YZ and WX, as they share a common vertex with it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चतुर्भुज XYZW में भुजा XW की संलग्न भुजाएँ कौन-कौन सी हैं?",
+          "choices": [
+            "XY और YZ",
+            "YZ और ZW",
+            "XY और ZW",
+            "YZ और WX"
+          ],
+          "solution": "एक चतुर्भुज में संलग्न भुजाएँ एक सामान्य शीर्ष साझा करती हैं। भुजा XW बिंदुओं X और W के बीच है। XW के संलग्न भुजाएँ YZ और WX हैं, क्योंकि वे इसके साथ एक सामान्य शीर्ष साझा करती हैं।",
+          "imageAlt": "चतुर्भुज XYZW जिसके शीर्ष चिह्नित हैं X, Y, Z, W",
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चतुर्भुज XYZW मध्ये XW च्या संलग्न बाजू कोणत्या आहेत?",
+          "choices": [
+            "XY आणि YZ",
+            "YZ आणि ZW",
+            "XY आणि ZW",
+            "YZ आणि WX"
+          ],
+          "solution": "चतुर्भुजात संलग्न बाजू एका सामायिक शिरोबिंदू शेअर करतात. XW बाजू X आणि W च्या दरम्यान आहे. XW च्या संलग्न बाजू YZ आणि WX आहेत, कारण त्या त्याशी एका सामायिक शिरोबिंदू शेअर करतात.",
+          "imageAlt": "चतुर्भुज XYZW ज्याचे शिरोबिंदू X, Y, Z, W लेबल केलेले आहेत",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Quadrilateral XYZW with vertices labeled X, Y, Z, W",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "X",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "Y",
+              "x": 3,
+              "y": 1
+            },
+            {
+              "id": "Z",
+              "x": 3,
+              "y": 3
+            },
+            {
+              "id": "W",
+              "x": 1,
+              "y": 3
+            }
+          ],
+          "segments": [
+            {
+              "from": "X",
+              "to": "Y"
+            },
+            {
+              "from": "Y",
+              "to": "Z"
+            },
+            {
+              "from": "Z",
+              "to": "W"
+            },
+            {
+              "from": "W",
+              "to": "X"
+            }
+          ]
+        },
+        "labels": {
+          "X": {
+            "en": "X"
+          },
+          "Y": {
+            "en": "Y"
+          },
+          "Z": {
+            "en": "Z"
+          },
+          "W": {
+            "en": "W"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses adjacent sides with opposite sides",
+        "Confuses the order of the vertices",
+        "Confuses adjacent sides with opposite sides",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (YZ and WX), as adjacent sides share a common vertex. The solution is sound, but the explanation is slightly misleading, as YZ does not share a vertex with XW. The correct adjacent sides to XW are WX (same side) and WZ (not listed). The author's reasoning appears to have a minor error.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 51,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:56:22.769Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which is the opposite angle of angle W in quadrilateral XYZW?",
+      "choices": [
+        "Angle X",
+        "Angle Y",
+        "Angle Z",
+        "Angle W"
+      ],
+      "answerIndex": 0,
+      "solution": "In a quadrilateral, opposite angles are the ones that do not share a side. Angle W is at point W. The angle opposite to W would be angle X, as it is at the vertex not connected to W.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चतुर्भुज XYZW में कोण W का विपरीत कोण कौन-सा है?",
+          "choices": [
+            "कोण X",
+            "कोण Y",
+            "कोण Z",
+            "कोण W"
+          ],
+          "solution": "एक चतुर्भुज में, विपरीत कोण वे होते हैं जो एक किनारा साझा नहीं करते। कोण W बिंदु W पर है। W के विपरीत कोण X होगा, क्योंकि यह बिंदु जो W से जुड़ा नहीं है।",
+          "imageAlt": "चतुर्भुज XYZW जिसके शीर्ष X, Y, Z, W चिह्नित हैं",
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in a Hindi-medium math context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चतुर्भुज XYZW मध्ये कोन W चा विरुद्ध कोन कोणता आहे?",
+          "choices": [
+            "कोन X",
+            "कोन Y",
+            "कोन Z",
+            "कोन W"
+          ],
+          "solution": "चतुर्भुजात विरुद्ध कोन असे कोन असतात जे एका बाजूशी संबद्ध नसतात. कोन W बिंदू W वर आहे. W चा विरुद्ध कोन X असेल, कारण तो बिंदू W शी संबद्ध नसलेल्या शीर्षावर आहे.",
+          "imageAlt": "चतुर्भुज XYZW चे शीर्षक X, Y, Z, W असे आहेत",
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi geometry terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Quadrilateral XYZW with vertices labeled X, Y, Z, W",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "X",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "Y",
+              "x": 3,
+              "y": 1
+            },
+            {
+              "id": "Z",
+              "x": 3,
+              "y": 3
+            },
+            {
+              "id": "W",
+              "x": 1,
+              "y": 3
+            }
+          ],
+          "segments": [
+            {
+              "from": "X",
+              "to": "Y"
+            },
+            {
+              "from": "Y",
+              "to": "Z"
+            },
+            {
+              "from": "Z",
+              "to": "W"
+            },
+            {
+              "from": "W",
+              "to": "X"
+            }
+          ]
+        },
+        "labels": {
+          "X": {
+            "en": "X"
+          },
+          "Y": {
+            "en": "Y"
+          },
+          "Z": {
+            "en": "Z"
+          },
+          "W": {
+            "en": "W"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses adjacent angle with opposite angle in a quadrilateral",
+        "Confuses adjacent angles with opposite angles",
+        "Confuses adjacent angles with opposite angles"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that opposite angles in a quadrilateral are those that do not share a side. Angle W is not connected to angle X, making angle X the correct opposite angle.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 51,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:56:22.769Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a triangle with all angles less than 90 degrees?",
+      "choices": [
+        "Right angled triangle",
+        "Equilateral triangle",
+        "Acute angled triangle",
+        "Isosceles triangle"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Acute angled triangle' because an acute triangle is defined as a triangle where all three angles are less than 90 degrees. A right angled triangle has one angle exactly 90 degrees, an equilateral triangle has all angles equal to 60 degrees (which is also acute, but not the most specific term), and an isosceles triangle refers to a triangle with two equal sides, not necessarily the angle measures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक त्रिभुज है जिसके सभी कोण 90 डिग्री से कम हैं?",
+          "choices": [
+            "समकोण त्रिभुज",
+            "समबाहु त्रिभुज",
+            "न्यूनकोण त्रिभुज",
+            "समद्विबाहु त्रिभुज"
+          ],
+          "solution": "सही उत्तर 'न्यूनकोण त्रिभुज' है क्योंकि एक न्यूनकोण त्रिभुज की परिभाषा है कि इसके तीनों कोण 90 डिग्री से कम होते हैं। एक समकोण त्रिभुज में एक कोण ठीक 90 डिग्री होता है, एक समबाहु त्रिभुज में सभी कोण 60 डिग्री के बराबर होते हैं (जो भी न्यूनकोण है, लेकिन इसके लिए सबसे विशिष्ट शब्द नहीं है), और एक समद्विबाहु त्रिभुज एक त्रिभुज है जिसकी दो भुजाएं बराबर होती हैं, जो कोण मापों के संबंध में आवश्यक नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Indian curriculum terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता त्रिकोण आहे ज्याचे सर्व कोन 90 अंशांपेक्षा कमी असतात?",
+          "choices": [
+            "काटकोन त्रिकोण",
+            "समभुज त्रिकोण",
+            "तीक्ष्ण कोन असलेला त्रिकोण",
+            "समद्विभुज त्रिकोण"
+          ],
+          "solution": "बरोबर उत्तर 'तीक्ष्ण कोन असलेला त्रिकोण' आहे कारण तीक्ष्ण त्रिकोण म्हणजे तीनही कोन 90 अंशांपेक्षा कमी असलेला त्रिकोण आहे. काटकोन त्रिकोणाचा एक कोन तर 90 अंश असतो, समभुज त्रिकोणाचे सर्व कोन 60 अंश असतात (जे तीक्ष्ण असतात, परंतु त्याचे सर्वात विशिष्ट नाव नाही), आणि समद्विभुज त्रिकोण म्हणजे दोन समान बाजू असलेला त्रिकोण, कोनांच्या मापाबद्दल निश्चित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses acute with right",
+        "Confuses acute with equilateral",
+        null,
+        "Confuses acute with isosceles"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Acute angled triangle' as it is defined as a triangle with all angles less than 90 degrees. The other options are correctly identified as incorrect. The misconceptions listed are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 51,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:53:42.071Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of a scalene triangle?",
+      "choices": [
+        "A triangle with all sides equal",
+        "A triangle with two sides equal",
+        "A triangle with all sides of different lengths",
+        "A triangle with two sides of different lengths"
+      ],
+      "answerIndex": 2,
+      "solution": "A scalene triangle is a triangle where all three sides are of different lengths. The other options describe an equilateral triangle (all sides equal), an isosceles triangle (two sides equal), and a right-angled triangle (one angle is 90 degrees), which are different types of triangles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक समबाहु त्रिभुज का उदाहरण है?",
+          "choices": [
+            "सभी भुजाओं के बराबर वाला त्रिभुज",
+            "दो भुजाओं के बराबर वाला त्रिभुज",
+            "सभी भुजाओं के अलग-अलग लंबाई वाला त्रिभुज",
+            "दो भुजाओं के अलग-अलग लंबाई वाला त्रिभुज"
+          ],
+          "solution": "एक समबाहु त्रिभुज एक त्रिभुज है जहां तीनों भुजाएं अलग-अलग लंबाई की होती हैं। अन्य विकल्प एक समभुज त्रिभुज (सभी भुजाएं बराबर) को दर्शाते हैं, एक समद्विबाहु त्रिभुज (दो भुजाएं बराबर) और एक समकोण त्रिभुज (एक कोण 90 डिग्री होता है), जो अलग-अलग प्रकार के त्रिभुज हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation has a critical error: the question asks for a 'scalene triangle' but the stem says 'equilateral triangle'. The correct answer should be option 3, but the key says 2. This is a major inconsistency.",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक समभुज त्रिकोणाचे उदाहरण आहे?",
+          "choices": [
+            "सर्व बाजू बरोबर असलेला त्रिकोण",
+            "दोन बाजू बरोबर असलेला त्रिकोण",
+            "सर्व बाजू वेगवेगळ्या लांबीच्या असलेला त्रिकोण",
+            "दोन बाजू वेगवेगळ्या लांबीच्या असलेला त्रिकोण"
+          ],
+          "solution": "एक समभुज त्रिकोण हा त्रिकोण आहे ज्याच्या तीन बाजू वेगवेगळ्या लांबीच्या असतात. इतर विकल्पांमध्ये समभुज त्रिकोण (सर्व बाजू बरोबर) आणि समद्विबाहू त्रिकोण (दोन बाजू बरोबर) आणि समकोनी त्रिकोण (एक कोन 90 अंश असलेला) यांचे वर्णन आहे, जे वेगवेगळ्या प्रकारचे त्रिकोण आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms like 'समभुज त्रिकोण' (scalene triangle), 'समद्विबाहू त्रिकोण' (isosceles triangle), and 'समकोनी त्रिकोण' (right-angled triangle) are standard in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes an equilateral triangle",
+        "Describes an isosceles triangle",
+        null,
+        "Confuses scalene with isosceles, thinking it only needs two sides to be different"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as a scalene triangle is defined by having all sides of different lengths. The other options correctly describe equilateral, isosceles, and a potential misunderstanding of scalene.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 48,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 49,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 50,
+          "pageStart": 75,
+          "pageEnd": 77,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:53:42.071Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a possible value for the third side of a triangle if two of its sides are 5 cm and 7 cm?",
+      "choices": [
+        "3 cm",
+        "11 cm",
+        "13 cm",
+        "14 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "In a triangle, the sum of the lengths of any two sides must be greater than the length of the third side. If the two given sides are 5 cm and 7 cm, the third side must be less than 12 cm (5 + 7) and more than 2 cm (7 - 5). Therefore, 3 cm is a valid value for the third side, while 12 cm, 13 cm, and 14 cm are not. The other options are incorrect because they do not satisfy the triangle inequality theorem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा त्रिभुज के तीसरे भुजा का संभावित मान हो सकता है यदि इसकी दो भुजाएं 5 सेमी और 7 सेमी हैं?",
+          "choices": [
+            "3 सेमी",
+            "11 सेमी",
+            "13 सेमी",
+            "14 सेमी"
+          ],
+          "solution": "एक त्रिभुज में, किन्हीं दो भुजाओं की लंबाई के योग को तीसरी भुजा की लंबाई से अधिक होना चाहिए। यदि दिए गए दो भुजाएं 5 सेमी और 7 सेमी हैं, तो तीसरी भुजा 12 सेमी (5 + 7) से कम और 2 सेमी (7 - 5) से अधिक होनी चाहिए। अतः 3 सेमी तीसरी भुजा के लिए एक वैध मान है, जबकि 12 सेमी, 13 सेमी और 14 सेमी नहीं हैं। अन्य विकल्प गलत हैं क्योंकि वे त्रिभुज असमानता प्रमेय को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी त्रिकोणाच्या तिसर्‍या बाजूचे शक्य मूल्य कोणते आहे जर त्याच्या दोन बाजू 5 सेंमी आणि 7 सेंमी असतील?",
+          "choices": [
+            "3 सेंमी",
+            "11 सेंमी",
+            "13 सेंमी",
+            "14 सेंमी"
+          ],
+          "solution": "त्रिकोणात, कोणत्याही दोन बाजूंच्या लांबींची बेरीज तिसर्‍या बाजूच्या लांबीपेक्षा जास्त असते. जर दिलेल्या दोन बाजू 5 सेंमी आणि 7 सेंमी असतील, तर तिसरी बाजू 12 सेंमी (5 + 7) पेक्षा कमी आणि 2 सेंमी (7 - 5) पेक्षा जास्त असावी. त्यामुळे 3 सेंमी हे तिसर्‍या बाजूचे वैध मूल्य आहे, तर 12 सेंमी, 13 सेंमी आणि 14 सेंमी नाहीत. इतर विकल्प चुकीचे आहेत कारण ते त्रिकोणाच्या असमानता प्रमेयाचे नियम पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the third side can be the sum of the other two sides instead of being less than their sum",
+        "Confuses the triangle inequality theorem and assumes the third side can be equal to the sum of the other two, which is not possible in a triangle, so 12 cm is incorrect, as it would not form a valid triangle.",
+        "Assumes the third side can be greater than the sum of the other two sides, which is not possible, so 13 cm is incorrect, as it would not form a valid triangle. 14 cm is also incorrect for the same reason."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the triangle inequality theorem, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 48,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 49,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 50,
+          "pageStart": 75,
+          "pageEnd": 77,
+          "headingPath": [
+            "8. Triangles and Squares"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:53:42.071Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

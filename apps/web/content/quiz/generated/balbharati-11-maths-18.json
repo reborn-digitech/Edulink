@@ -1,0 +1,979 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 18 — Differentiation",
+  "name": "Differentiation",
+  "slug": "balbharati-maths-11-differentiation",
+  "summary": "Differentiation is the process of finding the derivative of a function, which represents the rate of change of the function with respect to a variable.",
+  "position": 18,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 18 (\"११ वी गणित कला-विज्ञान भा-२ इंग्रजी\", chapter 9) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 18 - अवकलन",
+      "summary": "अवकलन एक ऐसी प्रक्रिया है जिसमें किसी फलन के अवकलज को ज्ञात किया जाता है, जो चर के सापेक्ष फलन के परिवर्तन की दर को दर्शाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 18 - अवकलन",
+      "summary": "अवकलन हे फलनाच्या अवकलजाचे शोधण्याची प्रक्रिया आहे, जो चलाच्या सापेक्ष फलनाच्या बदलाच्या दराचे दर्शवते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-२ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T02:31:50.199Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the rate of change of a function at a point with respect to the variable?",
+      "choices": [
+        "Derivative",
+        "Limit",
+        "Integral",
+        "Function"
+      ],
+      "answerIndex": 0,
+      "solution": "The term used to describe the rate of change of a function at a point with respect to the variable is the derivative. A limit is a foundational concept in calculus but refers to the value a function approaches, not the rate of change itself. An integral represents the accumulation of a function over an interval, not the instantaneous rate of change. A function is a general relationship between variables, not a measure of change.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चर के सापेक्ष एक फलन के एक बिंदु पर परिवर्तन की दर के लिए उपयोग किया जाने वाला शब्द क्या है?",
+          "choices": [
+            "अवकलज",
+            "सीमा",
+            "समाकल",
+            "फलन"
+          ],
+          "solution": "एक चर के सापेक्ष एक फलन के एक बिंदु पर परिवर्तन की दर के लिए उपयोग किया जाने वाला शब्द अवकलज है। सीमा कलन की एक मूलभूत अवधारणा है लेकिन एक फलन द्वारा अपनाई जाने वाली मान की ओर जाती है, न कि परिवर्तन की दर के रूप में। समाकल किसी अंतराल में एक फलन के एकत्रीकरण का प्रतिनिधित्व करता है, न कि तात्कालिक परिवर्तन की दर के रूप में। एक फलन चर के बीच एक सामान्य संबंध है, न कि परिवर्तन के माप के रूप में।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका फलनाच्या बिंदूवर चलाच्या संदर्भात बदलाच्या दराचे वर्णन करण्यासाठी वापरलेले शब्द काय आहे?",
+          "choices": [
+            "व्युत्पन्न",
+            "सीमा",
+            "संकलित",
+            "फलन"
+          ],
+          "solution": "एका फलनाच्या बिंदूवर चलाच्या संदर्भात बदलाच्या दराचे वर्णन करण्यासाठी वापरलेले शब्द व्युत्पन्न आहे. सीमा हा कॅल्क्युलसमधील एक मूलभूत संकल्पना आहे परंतु फलनाच्या मूल्याच्या जवळ जाण्याचे वर्णन करते, बदलाच्या दराचे नव्हे. संकलित एखाद्या फलनाच्या अंतरावर जमा होणारे मूल्य दर्शवते, बदलाच्या तात्काळ दराचे नव्हे. फलन हा चलांमधील सामान्य संबंध आहे, बदलाचे मापन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the concept of a derivative with a limit, which is a different concept in calculus.",
+        "Refers to the reverse process of differentiation, which is integration.",
+        "Does not understand the specific terminology used to describe the rate of change of a function."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the key is correct. The solution accurately identifies 'derivative' as the correct term, and the explanations for the distractors align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 144,
+          "pageStart": 189,
+          "pageEnd": 189,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 145,
+          "pageStart": 189,
+          "pageEnd": 191,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 146,
+          "pageStart": 191,
+          "pageEnd": 193,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the derivative of the sum of two differentiable functions?",
+      "choices": [
+        "The sum of their derivatives",
+        "The product of their derivatives",
+        "The difference of their derivatives",
+        "The quotient of their derivatives"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of the sum of two differentiable functions is the sum of their derivatives because differentiation is a linear operation. This means that the rate of change of a sum is the sum of the rates of change. The other options involve operations like multiplication, subtraction, or division, which are governed by different rules and do not apply to the derivative of a sum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो अवकलनीय फलनों के योग का अवकलज क्या है?",
+          "choices": [
+            "उनके अवकलजों का योग",
+            "उनके अवकलजों का गुणनफल",
+            "उनके अवकलजों का अंतर",
+            "उनके अवकलजों का भागफल"
+          ],
+          "solution": "दो अवकलनीय फलनों के योग का अवकलज उनके अवकलजों का योग होता है क्योंकि अवकलन एक रैखिक संक्रिया है। इसका अर्थ है कि योग की दर बदलाव अवकलजों की दर बदलाव के योग होती है। अन्य विकल्प गुणन, घटाव या भाग के अंतर्गत आते हैं, जो योग के अवकलज के लिए अनुप्रयुक्त नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन विवेच्य फंक्शनच्या बेरजेचा व्युत्पन्न काय आहे?",
+          "choices": [
+            "त्यांच्या व्युत्पन्नांची बेरीज",
+            "त्यांच्या व्युत्पन्नांचा गुणाकार",
+            "त्यांच्या व्युत्पन्नांचा फरक",
+            "त्यांच्या व्युत्पन्नांचा भागाकार"
+          ],
+          "solution": "दोन विवेच्य फंक्शनच्या बेरजेचा व्युत्पन्न त्यांच्या व्युत्पन्नांची बेरीज असते कारण विवेचन एक रेषीय क्रिया आहे. हे अर्थात बेरजेचा दर बदल हा बदलांच्या बेरजेचा दर असतो. इतर विकल्पांमध्ये गुणाकार, वजाबाकी किंवा भागाकार अशा क्रियांचा समावेश असतो, ज्या बेरजेच्या व्युत्पन्नासाठी लागू होत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for calculus concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the rule for sum with the rule for product",
+        "Confuses the rule for sum with the rule for difference",
+        "Confuses the rule for sum with the rule for quotient"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of the basic differentiation rule for the sum of functions. The correct answer is clearly 0, and the author's reasoning for the other options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 150,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 151,
+          "pageStart": 199,
+          "pageEnd": 201,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 152,
+          "pageStart": 201,
+          "pageEnd": 203,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the derivative of the sum of two differentiable functions u and v with respect to x?",
+      "choices": [
+        "du/dx + dv/dx",
+        "du/dx - dv/dx",
+        "u*v",
+        "u/v"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of the sum of two differentiable functions u and v with respect to x is the sum of their individual derivatives. This follows directly from the linearity of differentiation. The other options correspond to the difference, product, and quotient rules, which apply to different operations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "x के सापेक्ष दो अवकलनीय फलनों u और v के योग का अवकलज क्या है?",
+          "choices": [
+            "du/dx + dv/dx",
+            "du/dx - dv/dx",
+            "u*v",
+            "u/v"
+          ],
+          "solution": "x के सापेक्ष दो अवकलनीय फलनों u और v के योग का अवकलज उनके व्यक्तिगत अवकलजों के योग के बराबर होता है। यह अवकलन के रेखीयता के नियम से सीधे निकलता है। अन्य विकल्प अंतर, गुणन और भागफल नियमों के अनुरूप हैं, जो अलग-अलग संक्रियाओं के लिए लागू होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "x च्या संदर्भात दोन विविधीकरणीय फलनां u आणि v च्या बेरजेचा व्युत्पन्न काय आहे?",
+          "choices": [
+            "du/dx + dv/dx",
+            "du/dx - dv/dx",
+            "u*v",
+            "u/v"
+          ],
+          "solution": "x च्या संदर्भात दोन विविधीकरणीय फलनां u आणि v च्या बेरजेचा व्युत्पन्न हे त्यांच्या विशिष्ट व्युत्पन्नांच्या बेरजेसारखा असतो. हे व्युत्पन्नाच्या रेषीयतेमुळे लगेच अनुसरलेले आहे. इतर विकल्प विसंगती, उत्पादन आणि भागाकार नियमांसाठी असतात, जे विविध क्रियांसाठी लागू होतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the rule for difference with the rule for sum",
+        "refers to the product rule instead of the sum rule",
+        "refers to the quotient rule instead of the sum rule"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's solution and reasoning are accurate and align with standard calculus principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 150,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 151,
+          "pageStart": 199,
+          "pageEnd": 201,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 152,
+          "pageStart": 201,
+          "pageEnd": 203,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a function f(x) is differentiable at a point x = a, what does it imply about the function at that point?",
+      "choices": [
+        "The function is continuous at x = a",
+        "The function has a maximum at x = a",
+        "The function has a minimum at x = a",
+        "The function is not defined at x = a"
+      ],
+      "answerIndex": 0,
+      "solution": "If a function is differentiable at a point, it must be continuous at that point, as differentiability implies continuity. The other options are incorrect because a maximum or minimum at a point does not necessarily require differentiability, and differentiability inherently requires the function to be defined at that point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक फलन f(x) किसी बिंदु x = a पर अवकलनीय है, तो इसका अर्थ उस बिंदु पर फलन के संबंध में क्या होता है?",
+          "choices": [
+            "फलन x = a पर संतत है",
+            "फलन x = a पर एक उच्चतम है",
+            "फलन x = a पर एक निम्नतम है",
+            "फलन x = a पर परिभाषित नहीं है"
+          ],
+          "solution": "यदि एक फलन किसी बिंदु पर अवकलनीय है, तो इसका अर्थ है कि वह बिंदु पर संतत होता है, क्योंकि अवकलनीयता संततता को संदर्भित करती है। अन्य विकल्प गलत हैं क्योंकि किसी बिंदु पर उच्चतम या निम्नतम होना आवश्यक रूप से अवकलनीयता की आवश्यकता नहीं रखता है, और अवकलनीयता आवश्यक रूप से उस बिंदु पर फलन के परिभाषित होने की आवश्यकता रखती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका फंक्शन f(x) चा x = a बिंदूवर विवेचक असल्यास, त्या बिंदूवर फंक्शनबद्दल काय अर्थ आहे?",
+          "choices": [
+            "फंक्शन x = a वर संतत आहे",
+            "फंक्शन x = a वर एक उच्चतम आहे",
+            "फंक्शन x = a वर एक निम्नतम आहे",
+            "फंक्शन x = a वर अस्तित्वात नाही"
+          ],
+          "solution": "एका फंक्शन विवेचक असल्यास, त्या बिंदूवर संतत असल्याचे निश्चित आहे, कारण विवेचकता संतततेचा अंगभूत असतो. इतर विकल्प चुकीचे आहेत कारण एखाद्या बिंदूवर उच्चतम किंवा निम्नतम असल्याची गरज विवेचकतेची नसते, आणि विवेचकता फंक्शन त्या बिंदूवर अस्तित्वात असल्याचे आवश्यकता असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes that differentiability implies a maximum or minimum, which is not necessarily true.",
+        "Confuses the conditions for maxima and minima with differentiability.",
+        "Does not understand that differentiability implies the function is defined at that point."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as differentiability at a point implies continuity at that point. The other options represent common misconceptions: assuming differentiability implies extrema (options 1 and 2), or thinking differentiability doesn't require the function to be defined (option 3).",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 144,
+          "pageStart": 189,
+          "pageEnd": 189,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 145,
+          "pageStart": 189,
+          "pageEnd": 191,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 146,
+          "pageStart": 191,
+          "pageEnd": 193,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the derivative of the function f(x) = x^n, where n is a natural number, with respect to x?",
+      "choices": [
+        "n x^{n-1}",
+        "n x^{n+1}",
+        "x^n",
+        "n x"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of x^n with respect to x is n x^{n-1}, which follows from the power rule in calculus. The option n x^{n+1} would imply an incorrect increase in the exponent, x^n is the original function, not its derivative, and n x is only correct if n = 1, which is not generally true for all natural numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) = x^n का व्युत्पन्न, जहाँ n एक प्राकृत संख्या है, x के सापेक्ष क्या है?",
+          "choices": [
+            "n x^{n-1}",
+            "n x^{n+1}",
+            "x^n",
+            "n x"
+          ],
+          "solution": "x^n का x के सापेक्ष व्युत्पन्न n x^{n-1} होता है, जो कलन के घात सूत्र से अनुसरण करता है। n x^{n+1} विकल्प घात में गलत वृद्धि को दर्शाता है, x^n मूल फलन है, न कि इसका व्युत्पन्न, और n x केवल तभी सही होता है जब n = 1 हो, जो सभी प्राकृत संख्याओं के लिए सामान्य रूप से सत्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) = x^n चा x च्या संदर्भात अवकलज काय आहे, जेथे n एक प्राकृतिक संख्या आहे?",
+          "choices": [
+            "n x^{n-1}",
+            "n x^{n+1}",
+            "x^n",
+            "n x"
+          ],
+          "solution": "x^n चा x च्या संदर्भात अवकलज n x^{n-1} आहे, जे कॅल्क्युलस मधील शक्ती नियमावरून येते. n x^{n+1} चा अर्थ असा होतो की घातांकाची चुकीची वाढ होत आहे, x^n मूळ फंक्शन आहे, जे अवकलज नाही, आणि n x फक्त तेव्हा बरोबर असतो जेव्हा n = 1, जे सामान्यतः सर्व प्राकृतिक संख्यांसाठी खरे नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 1 to the exponent instead of subtracting 1.",
+        "Confuses the derivative formula with the original function.",
+        "Does not apply the power rule correctly."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct derivative of x^n is n x^{n-1}, which matches the key. The other options represent common misconceptions: adding 1 to the exponent, confusing the derivative with the original function, and incorrectly applying the power rule.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 144,
+          "pageStart": 189,
+          "pageEnd": 189,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 145,
+          "pageStart": 189,
+          "pageEnd": 191,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 146,
+          "pageStart": 191,
+          "pageEnd": 193,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the derivative of f(x) = log(3x - 2) at x = 1?",
+      "choices": [
+        "3/(3x - 2)",
+        "1/(3x - 2)",
+        "-3/(3x - 2)",
+        "-1/(3x - 2)"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of log(3x - 2) is 3/(3x - 2). At x = 1, this becomes 3/(3*1 - 2) = 3/1 = 3. The other options incorrectly apply the derivative of the logarithmic function by using the wrong coefficient or sign. Option 1 is correct because it applies the chain rule correctly and substitutes x = 1 into the expression.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "f(x) = log(3x - 2) के x = 1 पर अवकलज क्या है?",
+          "choices": [
+            "3/(3x - 2)",
+            "1/(3x - 2)",
+            "-3/(3x - 2)",
+            "-1/(3x - 2)"
+          ],
+          "solution": "log(3x - 2) का अवकलज 3/(3x - 2) है। x = 1 पर, यह 3/(3*1 - 2) = 3/1 = 3 बन जाता है। अन्य विकल्प गलत गुणांक या चिह्न का उपयोग करके लघुगणकीय फलन के अवकलज को गलत तरीके से लागू करते हैं। विकल्प 1 सही है क्योंकि यह श्रृंखला नियम को सही तरीके से लागू करता है और x = 1 को व्यंजक में प्रतिस्थापित करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "f(x) = log(3x - 2) चे x = 1 वर अवकलज किती आहे?",
+          "choices": [
+            "3/(3x - 2)",
+            "1/(3x - 2)",
+            "-3/(3x - 2)",
+            "-1/(3x - 2)"
+          ],
+          "solution": "log(3x - 2) चे अवकलज 3/(3x - 2) आहे. x = 1 वर, हे 3/(3*1 - 2) = 3/1 = 3 असते. इतर विकल्प लघुगणकीय फलनाच्या अवकलजाचा चुकीचा गुणक किंवा चिन्ह वापरतात. पर्याय 1 अचूक आहे कारण तो चेन नियमाचा योग्यरित्या अवकलज वापरतो आणि x = 1 ची किंमत व्यंजकात ठेवतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the derivative of log(u) with 1/u instead of u'/u",
+        "Incorrectly applies the derivative of the logarithmic function by using the wrong coefficient",
+        "Incorrectly applies the derivative of the logarithmic function by using the wrong sign and coefficient"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct derivative of log(3x - 2) is 3/(3x - 2), which matches option 0. The author's solution is correct and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 147,
+          "pageStart": 193,
+          "pageEnd": 195,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 148,
+          "pageStart": 195,
+          "pageEnd": 196,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 149,
+          "pageStart": 196,
+          "pageEnd": 198,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a rule for differentiating the product of two functions?",
+      "choices": [
+        "u'v + uv'",
+        "u'v - uv'",
+        "u'v'",
+        "u/v'"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct rule for differentiating the product of two functions is u'v + uv', which accounts for the rate of change of both functions. The other options incorrectly represent the difference of products, the derivative of the product of derivatives, and the derivative of a quotient, none of which apply to the product rule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा दो फलनों के गुणन के अवकलन का नियम है?",
+          "choices": [
+            "u'v + uv'",
+            "u'v - uv'",
+            "u'v'",
+            "u/v'"
+          ],
+          "solution": "दो फलनों के गुणन के अवकलन का सही नियम u'v + uv' है, जो दोनों फलनों के परिवर्तन की दर को ध्यान में रखता है। अन्य विकल्प गुणनफल के अंतर, अवकलजों के गुणन के अवकलज और भागफल के अवकलज के गलत प्रतिनिधित्व करते हैं, जो गुणन के नियम के लिए उपयुक्त नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते दोन फलनांच्या गुणाकाराच्या व्युत्पन्नाचे नियम आहे?",
+          "choices": [
+            "u'v + uv'",
+            "u'v - uv'",
+            "u'v'",
+            "u/v'"
+          ],
+          "solution": "दोन फलनांच्या गुणाकाराच्या व्युत्पन्नाचे योग्य नियम u'v + uv' आहे, जो दोन्ही फलनांच्या बदलाच्या दराचा गणना करतो. इतर विकल्प गुणाकाराच्या फरकाचे अपयोगी दर्शवतात, व्युत्पन्नांच्या गुणाकाराचे व्युत्पन्न आणि भागाकाराचे व्युत्पन्न यांचे अपयोगी दर्शवतात, जे गुणाकाराच्या नियमाला लागू होत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "refers to the difference rule instead of the product rule",
+        "incorrectly states the product rule as u'v'",
+        "refers to the quotient rule instead of the product rule"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is the product rule, u'v + uv', which matches option 0. The other options are standard misconceptions: option 1 is the derivative of a difference, option 2 is an incomplete product rule, and option 3 is the derivative of a quotient.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 150,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 151,
+          "pageStart": 199,
+          "pageEnd": 201,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 152,
+          "pageStart": 201,
+          "pageEnd": 203,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If y = tan(x), what is the derivative of y with respect to x?",
+      "choices": [
+        "sec^2(x)",
+        "sec(x)tan(x)",
+        "sin(x)",
+        "tan(x)"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of tan(x) with respect to x is sec^2(x), which is a fundamental result in calculus. The other options are incorrect: sec(x)tan(x) is the derivative of sec(x), sin(x) is not related to the derivative of tan(x), and tan(x) is the original function, not its derivative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि y = tan(x), x के सापेक्ष y का अवकलज क्या है?",
+          "choices": [
+            "sec^2(x)",
+            "sec(x)tan(x)",
+            "sin(x)",
+            "tan(x)"
+          ],
+          "solution": "tan(x) का x के सापेक्ष अवकलज sec^2(x) होता है, जो कलन का एक मूलभूत परिणाम है। अन्य विकल्प गलत हैं: sec(x)tan(x) sec(x) का अवकलज है, sin(x) tan(x) के अवकलज से संबंधित नहीं है, और tan(x) मूल फलन है, अवकलज नहीं।",
+          "imageAlt": null,
+          "critique": "All technical terms (like 'अवकलज', 'sec', 'tan', 'sin') are correctly translated and match standard Hindi textbook terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर y = tan(x) असेल, तर x च्या संदर्भात y चा व्युत्पन्न काय आहे?",
+          "choices": [
+            "sec^2(x)",
+            "sec(x)tan(x)",
+            "sin(x)",
+            "tan(x)"
+          ],
+          "solution": "tan(x) चा x च्या संदर्भात व्युत्पन्न sec^2(x) आहे, जो कॅल्क्युलस मधील एक मूलभूत निकाल आहे. इतर विकल्प चूक आहेत: sec(x)tan(x) हा sec(x) चा व्युत्पन्न आहे, sin(x) हा tan(x) च्या व्युत्पन्न संबंधित नाही आणि tan(x) हा मूळ फलन आहे, व्युत्पन्न नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the derivative of tan(x) with the derivative of sec(x)",
+        "Confuses derivative of tan(x) with derivative of sin(x)",
+        "Does not understand that the derivative of tan(x) is not the function itself."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct derivative of tan(x) is sec²(x), which matches the key. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 144,
+          "pageStart": 189,
+          "pageEnd": 189,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 145,
+          "pageStart": 189,
+          "pageEnd": 191,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 146,
+          "pageStart": 191,
+          "pageEnd": 193,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If y = e^x + log x, what is dy/dx?",
+      "choices": [
+        "e^x + 1/x",
+        "e^x - 1/x",
+        "e^x + x",
+        "e^x - x"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of e^x is e^x, and the derivative of log x is 1/x. Therefore, dy/dx = e^x + 1/x. The other options either misapply the derivative of log x or incorrectly simplify the expression.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि y = e^x + log x, तो dy/dx क्या है?",
+          "choices": [
+            "e^x + 1/x",
+            "e^x - 1/x",
+            "e^x + x",
+            "e^x - x"
+          ],
+          "solution": "e^x का अवकलज e^x होता है, और log x का अवकलज 1/x होता है। अतः dy/dx = e^x + 1/x। अन्य विकल्प या log x के अवकलज का गलत उपयोग करते हैं या व्यंजक को गलत तरीके से सरल करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर y = e^x + log x असेल, तर dy/dx काय असेल?",
+          "choices": [
+            "e^x + 1/x",
+            "e^x - 1/x",
+            "e^x + x",
+            "e^x - x"
+          ],
+          "solution": "e^x चा व्युत्पन्न e^x असतो, आणि log x चा व्युत्पन्न 1/x असतो. म्हणून, dy/dx = e^x + 1/x. इतर विकल्पांमध्ये log x चा व्युत्पन्न चुकून लागू केला गेला आहे किंवा व्यंजक चुकून सोपा केला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the derivative of log x with -1/x instead of 1/x",
+        "Confuses the derivative of log x with the derivative of x",
+        "Confuses the derivative of log x with the derivative of x"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The derivative of e^x is e^x, and the derivative of log x is 1/x. The correct answer is e^x + 1/x, which matches option 0. The distractors reflect common misconceptions about the derivative of log x.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 150,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 151,
+          "pageStart": 199,
+          "pageEnd": 201,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 152,
+          "pageStart": 201,
+          "pageEnd": 203,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If f(x) = e^x, what is the derivative of f(x) with respect to x?",
+      "choices": [
+        "e^x",
+        "x e^{x-1}",
+        "x e^x",
+        "e^{x-1}"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of e^x with respect to x is e^x, as this is a fundamental property of the exponential function, where the rate of change is proportional to the function itself. The option x e^{x-1} incorrectly applies the power rule, which does not apply to exponential functions. The option x e^x introduces an unnecessary factor of x, and e^{x-1} changes the base of the exponent, neither of which is correct.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि f(x) = e^x है, तो x के सापेक्ष f(x) का अवकलज क्या है?",
+          "choices": [
+            "e^x",
+            "x e^{x-1}",
+            "x e^x",
+            "e^{x-1}"
+          ],
+          "solution": "e^x का x के सापेक्ष अवकलज e^x होता है, जो एक मूलभूत गुण है जहां दर परिवर्तन फलन के समानुपाती होती है। विकल्प x e^{x-1} गैर-सही रूप से घातांक नियम का उपयोग करता है, जो घातीय फलनों पर लागू नहीं होता है। विकल्प x e^x अतिरिक्त x के गुणक को जोड़ देता है, और e^{x-1} घातांक के आधार को बदल देता है, जो दोनों ही सही नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "f(x) = e^x असल्यास f(x) चा x नुसार अवकलज काय आहे?",
+          "choices": [
+            "e^x",
+            "x e^{x-1}",
+            "x e^x",
+            "e^{x-1}"
+          ],
+          "solution": "e^x चा x नुसार अवकलज e^x आहे, हे एक आधारभूत गुणधर्म आहे, जेथे बदलाचा दर फलनाच्या आत्माशक्तीशी अनुपाती असतो. x e^{x-1} ची अशी अपूर्ण विधी असते, जी घातांकी फलनांसाठी लागू होत नाही. x e^x चा अवकलज असतो जो अतिरिक्त x चा घटक जोडतो आणि e^{x-1} चा घातांकाचा आधार बदलतो, जे दोन्ही अचूक नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Applies the power rule incorrectly, assuming the derivative involves a factor of x.",
+        "Confuses the derivative of e^x with a different exponential function.",
+        "Does not recognize that the derivative of e^x is the same as the function itself."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the correct answer is clearly e^x. The author's reasoning for the distractors aligns with common misconceptions, such as applying the power rule incorrectly or confusing exponential derivatives.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 144,
+          "pageStart": 189,
+          "pageEnd": 189,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 145,
+          "pageStart": 189,
+          "pageEnd": 191,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 146,
+          "pageStart": 191,
+          "pageEnd": 193,
+          "headingPath": [
+            "9. Differentiation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:31:50.199Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

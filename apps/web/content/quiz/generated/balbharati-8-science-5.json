@@ -4098,6 +4098,654 @@
       "generatedAt": "2026-10-19T08:49:59.403Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which scientist proposed the atomic theory stating that atoms are indivisible and indestructible?",
+      "choices": [
+        "John Dalton",
+        "J.J. Thomson",
+        "Ernest Rutherford",
+        "Niels Bohr"
+      ],
+      "answerIndex": 0,
+      "solution": "John Dalton proposed the atomic theory stating that atoms are indivisible and indestructible. J.J. Thomson is known for the plum pudding model, Ernest Rutherford for the nuclear model, and Niels Bohr for the planetary model of the atom.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस वैज्ञानिक ने परमाणु सिद्धांत प्रस्तावित किया जिसमें कहा गया कि परमाणु अविभाज्य और अविनाशी हैं?",
+          "choices": [
+            "जॉन डाल्टन",
+            "जे. जे. थॉमसन",
+            "एर्नेस्ट रदरफोर्ड",
+            "नील्स बोहर"
+          ],
+          "solution": "जॉन डाल्टन ने परमाणु सिद्धांत प्रस्तावित किया जिसमें कहा गया कि परमाणु अविभाज्य और अविनाशी हैं। जे. जे. थॉमसन के प्लम पुड्डिंग मॉडल के लिए जाना जाता है, एर्नेस्ट रदरफोर्ड के परमाणु के नाभिकीय मॉडल के लिए और नील्स बोहर के परमाणु के ग्रहीय मॉडल के लिए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All scientific terms are in standard Hindi usage.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या वैज्ञानिकाने परमाणू सिद्धांत मांडला ज्यामध्ये परमाणू अविभाज्य आणि अनावश्यक आहेत?",
+          "choices": [
+            "जॉन डाल्टन",
+            "जे.जे. थॉम्सन",
+            "एर्नेस्ट रदरफोर्ड",
+            "नील्स बोहर"
+          ],
+          "solution": "जॉन डाल्टन ने परमाणू सिद्धांत मांडला ज्यामध्ये परमाणू अविभाज्य आणि अनावश्यक आहेत. जे.जे. थॉम्सन ला प्लम पुड्डिंग मॉडेलसाठी ओळखले जाते, एर्नेस्ट रदरफोर्ड ला न्यूक्लियस मॉडेलसाठी आणि नील्स बोहर ला प्लॅनेटरी मॉडेलसाठी ओळखले जाते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology commonly found in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses Dalton with Thomson",
+        "Confuses Dalton with Rutherford",
+        "Confuses Dalton with Bohr"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly John Dalton. The distractors are plausible and based on common misconceptions about the contributions of different scientists to atomic theory.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 43,
+          "pageStart": 38,
+          "pageEnd": 38,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 44,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 45,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:52:52.984Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the total number of protons and neutrons in an atom called?",
+      "choices": [
+        "Atomic number",
+        "Atomic mass number",
+        "Electron number",
+        "Nucleus number"
+      ],
+      "answerIndex": 1,
+      "solution": "The total number of protons and neutrons in an atom is called the atomic mass number. The atomic number refers to the number of protons, the electron number is equal to the atomic number in a neutral atom, and nucleus number is not a standard term. Hence, the correct answer is atomic mass number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परमाणु में प्रोटॉन और न्यूट्रॉन की कुल संख्या क्या कहलाती है?",
+          "choices": [
+            "परमाणु संख्या",
+            "परमाणु द्रव्यमान संख्या",
+            "इलेक्ट्रॉन संख्या",
+            "नाभिक संख्या"
+          ],
+          "solution": "एक परमाणु में प्रोटॉन और न्यूट्रॉन की कुल संख्या को परमाणु द्रव्यमान संख्या कहते हैं। परमाणु संख्या प्रोटॉन की संख्या को संदर्भित करती है, इलेक्ट्रॉन संख्या उदासीन परमाणु में परमाणु संख्या के बराबर होती है, और नाभिक संख्या एक मानक शब्द नहीं है। अतः सही उत्तर परमाणु द्रव्यमान संख्या है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका परमाणूमध्ये प्रोटॉन आणि न्यूट्रॉनची एकूण संख्या कशी म्हणतात?",
+          "choices": [
+            "परमाणु क्रमांक",
+            "परमाणु द्रव्यमान क्रमांक",
+            "इलेक्ट्रॉन क्रमांक",
+            "न्यूक्लियस क्रमांक"
+          ],
+          "solution": "एका परमाणूमध्ये प्रोटॉन आणि न्यूट्रॉनची एकूण संख्या परमाणु द्रव्यमान क्रमांक म्हणतात. परमाणु क्रमांक हा प्रोटॉनच्या संख्येला संदर्भित करतो, इलेक्ट्रॉन क्रमांक हा निरोगी परमाणूमध्ये परमाणु क्रमांकाच्या बरोबरीने असतो आणि न्यूक्लियस क्रमांक हा मानक शब्द नाही. म्हणूनच योग्य उत्तर परमाणु द्रव्यमान क्रमांक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to the number of protons",
+        null,
+        "Confuses atomic mass number with atomic number",
+        "Does not know the correct term for the total number of protons and neutrons"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies the atomic mass number as the total number of protons and neutrons. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 46,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 47,
+          "pageStart": 41,
+          "pageEnd": 41,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 48,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:52:52.984Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about isotopes?",
+      "choices": [
+        "They have different atomic numbers",
+        "They have different mass numbers",
+        "They have different numbers of protons",
+        "They have different numbers of electrons"
+      ],
+      "answerIndex": 1,
+      "solution": "Isotopes are atoms of the same element with the same atomic number but different mass numbers. This means they have the same number of protons but different numbers of neutrons. The other options are incorrect because they describe differences in atomic number, protons, or electrons, which are not characteristics of isotopes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा समस्थानिकों के बारे में सत्य है?",
+          "choices": [
+            "उनकी परमाणु संख्या अलग-अलग होती है",
+            "उनकी द्रव्यमान संख्या अलग-अलग होती है",
+            "उनके प्रोटॉनों की संख्या अलग-अलग होती है",
+            "उनके इलेक्ट्रॉनों की संख्या अलग-अलग होती है"
+          ],
+          "solution": "समस्थानिक एक ही तत्व के परमाणु होते हैं जिनकी परमाणु संख्या समान होती है लेकिन द्रव्यमान संख्या अलग-अलग होती है। इसका अर्थ है कि उनके प्रोटॉनों की संख्या समान होती है लेकिन न्यूट्रॉनों की संख्या अलग-अलग होती है। अन्य विकल्प गलत हैं क्योंकि वे परमाणु संख्या, प्रोटॉन या इलेक्ट्रॉन में अंतर का वर्णन करते हैं, जो समस्थानिकों की विशेषता नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते आइसोटोपबद्दल खरे आहे?",
+          "choices": [
+            "त्यांचे विविध परमाणु क्रमांक असतात",
+            "त्यांचे विविध द्रव्यमान क्रमांक असतात",
+            "त्यांचे विविध प्रोटॉन संख्या असतात",
+            "त्यांचे विविध इलेक्ट्रॉन संख्या असतात"
+          ],
+          "solution": "आइसोटोप म्हणजे एकाच घटकाचे परमाणू जे समान परमाणु क्रमांक असतात परंतु विविध द्रव्यमान क्रमांक असतात. हे अर्थ त्यांच्याकडे समान प्रोटॉन संख्या असतात परंतु विविध न्यूट्रॉन संख्या असतात. इतर विकल्प अयोग्य आहेत कारण ते परमाणु क्रमांक, प्रोटॉन किंवा इलेक्ट्रॉनमधील फरकांचे वर्णन करतात, जे आइसोटोपच्या वैशिष्ट्यांचे नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks isotopes have different atomic numbers, which is not true.",
+        null,
+        "Believes isotopes have different numbers of protons, which is incorrect.",
+        "Assumes isotopes have different numbers of electrons, which is not the case for neutral atoms."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that isotopes have the same atomic number (and thus same number of protons) but different mass numbers due to varying neutrons. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 52,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 53,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 54,
+          "pageStart": 47,
+          "pageEnd": 48,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:52:52.984Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "An element has 3 electrons in its outermost shell. What is the valency of this element?",
+      "choices": [
+        "3",
+        "5",
+        "7",
+        "8"
+      ],
+      "answerIndex": 0,
+      "solution": "The valency of an element is the number of electrons it can lose, gain, or share to complete its octet. If an element has 3 electrons in its outermost shell, it needs to lose these 3 electrons to achieve a stable configuration. Hence, its valency is 3. The other options are incorrect because 5 would be the valency if the element had 5 electrons and needed to gain 3, 7 would be if it needed to gain 1, and 8 would be for a noble gas with a full octet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तत्व के बाह्यतम कोश में 3 इलेक्ट्रॉन हैं। इस तत्व की संयोजकता क्या है?",
+          "choices": [
+            "3",
+            "5",
+            "7",
+            "8"
+          ],
+          "solution": "एक तत्व की संयोजकता वह संख्या होती है जिसके द्वारा यह अपने ऑक्टेट को पूरा करने के लिए इलेक्ट्रॉन खो सकता है, प्राप्त कर सकता है या साझा कर सकता है। यदि एक तत्व के बाह्यतम कोश में 3 इलेक्ट्रॉन हैं, तो इसे अपने स्थायी विन्यास प्राप्त करने के लिए इन 3 इलेक्ट्रॉन को खो देना होता है। इसलिए इसकी संयोजकता 3 होती है। अन्य विकल्प गलत हैं क्योंकि 5 संयोजकता तब होती जब तत्व के पास 5 इलेक्ट्रॉन होते और इसे 3 इलेक्ट्रॉन प्राप्त करने की आवश्यकता होती, 7 संयोजकता तब होती जब इसे 1 इलेक्ट्रॉन प्राप्त करने की आवश्यकता होती और 8 संयोजकता एक आदर्श गैस के लिए होती जिसके पास पूर्ण ऑक्टेट होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'संयोजकता' (valency) and 'ऑक्टेट' (octet) as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक घटक आपल्या बाह्यतम कक्षात 3 इलेक्ट्रॉन असल्यास, या घटकाची वलेन्सी किती असेल?",
+          "choices": [
+            "3",
+            "5",
+            "7",
+            "8"
+          ],
+          "solution": "एका घटकाची वलेन्सी ही त्याच्या ऑक्टेट पूर्ण करण्यासाठी तो निर्गमित, ग्रहण किंवा सामायिक करू शकणारी इलेक्ट्रॉनांची संख्या आहे. जर एका घटकाला बाह्यतम कक्षात 3 इलेक्ट्रॉन असतील तर तो आपल्या स्थिर रचना प्राप्त करण्यासाठी या 3 इलेक्ट्रॉन निर्गमित करेल. त्यामुळे त्याची वलेन्सी 3 असेल. इतर विकल्प अयोग्य असतील कारण 5 ही वलेन्सी असेल जर घटकाला 5 इलेक्ट्रॉन असतील आणि त्यांना 3 ग्रहण करावे लागतील, 7 ही वलेन्सी असेल जर त्याला 1 ग्रहण करावा लागत असेल आणि 8 ही वलेन्सी असेल जर तो निस्तारित गॅस असेल आणि त्याच्या ऑक्टेट पूर्ण असेल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks valency is always 8 minus the number of valence electrons, but misapplies it as 8 minus 3 instead of 8 minus 5.",
+        "Thinks that the element needs to gain electrons to complete the octet.",
+        "Believes that the element needs to gain 1 electron to complete the octet, which is incorrect for 3 electrons in the shell."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The element with 3 valence electrons will lose 3 electrons to achieve a stable configuration, giving it a valency of 3. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 52,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 53,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 54,
+          "pageStart": 47,
+          "pageEnd": 48,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:52:52.984Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is true about the nucleus of an atom?",
+      "choices": [
+        "It contains electrons and neutrons",
+        "It contains protons and electrons",
+        "It contains protons and neutrons",
+        "It contains only protons"
+      ],
+      "answerIndex": 2,
+      "solution": "The nucleus of an atom contains protons and neutrons, which are the two main subatomic particles found in the nucleus. Electrons are not part of the nucleus; they exist in regions outside the nucleus. The other options are incorrect because they either include electrons, which are not in the nucleus, or exclude neutrons, which are essential components of the nucleus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा परमाणु के नाभिक के बारे में सत्य है?",
+          "choices": [
+            "इसमें इलेक्ट्रॉन और न्यूट्रॉन होते हैं",
+            "इसमें प्रोटॉन और इलेक्ट्रॉन होते हैं",
+            "इसमें प्रोटॉन और न्यूट्रॉन होते हैं",
+            "इसमें केवल प्रोटॉन होते हैं"
+          ],
+          "solution": "किसी परमाणु के नाभिक में प्रोटॉन और न्यूट्रॉन होते हैं, जो नाभिक में पाए जाने वाले दो मुख्य उप-परमाणु कण हैं। इलेक्ट्रॉन नाभिक का हिस्सा नहीं होते हैं; वे नाभिक के बाहर क्षेत्रों में विद्यमान रहते हैं। अन्य विकल्प गलत हैं क्योंकि वे या तो इलेक्ट्रॉन शामिल करते हैं, जो नाभिक में नहीं होते हैं, या न्यूट्रॉन को छोड़ देते हैं, जो नाभिक के आवश्यक घटक हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अणूच्या केंद्रकाबद्दल खरे आहे?",
+          "choices": [
+            "त्यामध्ये इलेक्ट्रॉन आणि न्यूट्रॉन असतात",
+            "त्यामध्ये प्रोटॉन आणि इलेक्ट्रॉन असतात",
+            "त्यामध्ये प्रोटॉन आणि न्यूट्रॉन असतात",
+            "त्यामध्ये केवळ प्रोटॉन असतात"
+          ],
+          "solution": "अणूच्या केंद्रकामध्ये प्रोटॉन आणि न्यूट्रॉन ही दोन मुख्य उपाणुक कण असतात. इलेक्ट्रॉन केंद्रकाचा भाग नसतात; ते केंद्रकाच्या बाहेर विस्तारलेल्या क्षेत्रामध्ये असतात. इतर विकल्प खरे नसतात कारण ते इलेक्ट्रॉन जोडतात, जे केंद्रकाचा भाग नसतात, किंवा न्यूट्रॉन वगळतात, जे केंद्रकाचे महत्वाचे घटक आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the nucleus with the electron cloud",
+        "Confuses the nucleus with the electron cloud",
+        null,
+        "Incorrectly excludes neutrons from the nucleus"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the nucleus contains protons and neutrons, and the reasoning aligns with standard atomic structure knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 55,
+          "pageStart": 48,
+          "pageEnd": 48,
+          "headingPath": [
+            "5. Inside the Atom",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:52:52.984Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If an atom has 10 protons and 10 electrons, what can be inferred about its charge?",
+      "choices": [
+        "It is positively charged",
+        "It is negatively charged",
+        "It is neutral",
+        "It has no charge"
+      ],
+      "answerIndex": 2,
+      "solution": "An atom with 10 protons and 10 electrons has an equal number of positive and negative charges, which cancel each other out, resulting in a neutral charge. Protons carry a positive charge, and electrons carry a negative charge, so when their numbers are equal, the overall charge is zero. The other options suggest a net charge, which would only occur if the numbers of protons and electrons were unequal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक परमाणु में 10 प्रोटॉन और 10 इलेक्ट्रॉन हैं, तो इसके आवेश के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह धनावेशित है",
+            "यह ऋणावेशित है",
+            "यह उदासीन है",
+            "इसका कोई आवेश नहीं है"
+          ],
+          "solution": "10 प्रोटॉन और 10 इलेक्ट्रॉन वाला एक परमाणु धनात्मक और ऋणात्मक आवेशों की समान संख्या रखता है, जो एक दूसरे को निष्क्रिय कर देते हैं, जिसके परिणामस्वरूप एक उदासीन आवेश होता है। प्रोटॉन धनात्मक आवेश ले लेते हैं, और इलेक्ट्रॉन ऋणात्मक आवेश ले लेते हैं, इसलिए जब उनकी संख्या समान होती है, तो कुल आवेश शून्य होता है। अन्य विकल्प एक शुद्ध आवेश की ओर इशारा करते हैं, जो केवल तभी होता है जब प्रोटॉन और इलेक्ट्रॉन की संख्या असमान होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका परमाणूत 10 प्रोटॉन आणि 10 इलेक्ट्रॉन असल्यास, त्याच्या आवेशाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "तो धनावेशित आहे",
+            "तो ऋणावेशित आहे",
+            "तो निरपेक्ष आहे",
+            "त्याला आवेश नाही"
+          ],
+          "solution": "10 प्रोटॉन आणि 10 इलेक्ट्रॉन असलेला परमाणू धनावेश आणि ऋणावेश यांच्या समान संख्येने आहे, जे एकमेकांना रद्द करतात आणि निरपेक्ष आवेशाची निर्मिती होते. प्रोटॉन धनावेशित असतात आणि इलेक्ट्रॉन ऋणावेशित असतात, म्हणून जेव्हा त्यांची संख्या समान असते तेव्हा समग्र आवेश शून्य असतो. इतर विकल्पांमध्ये नेट आवेशाचा अंदाज आहे, जो केवळ जेव्हा प्रोटॉन आणि इलेक्ट्रॉनची संख्या असमान असेल तेव्हा घडू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the number of protons with the overall charge",
+        "Misunderstands the role of electrons in charge balance",
+        null,
+        "Assumes that atoms cannot have a neutral charge"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 2 (neutral), as the number of protons equals the number of electrons, resulting in no net charge. The distractors reflect common misconceptions about atomic charge.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 43,
+          "pageStart": 38,
+          "pageEnd": 38,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 44,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 45,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:52:52.984Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The atomic number of an element is 15. How many electrons are present in its outermost shell?",
+      "choices": [
+        "3",
+        "5",
+        "7",
+        "8"
+      ],
+      "answerIndex": 1,
+      "solution": "The atomic number of 15 indicates the element has 15 electrons. The electronic configuration of this element is 2, 8, 5. The outermost shell contains 5 electrons. The other options are incorrect because 3 would be for an element with 3 electrons in the outer shell, 7 would be for an element with 7, and 8 would be for a noble gas with a full octet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी तत्व की परमाणु संख्या 15 है। इसके बाहरी कोश में कितने इलेक्ट्रॉन उपस्थित हैं?",
+          "choices": [
+            "3",
+            "5",
+            "7",
+            "8"
+          ],
+          "solution": "परमाणु संख्या 15 का अर्थ है कि तत्व में 15 इलेक्ट्रॉन हैं। इस तत्व का इलेक्ट्रॉनिक विन्यास 2, 8, 5 है। बाहरी कोश में 5 इलेक्ट्रॉन होते हैं। अन्य विकल्प गलत हैं क्योंकि 3 बाहरी कोश में 3 इलेक्ट्रॉन वाले तत्व के लिए होता है, 7 सात इलेक्ट्रॉन वाले तत्व के लिए होता है और 8 एक पूर्ण अष्टक वाले आबंधी तत्व के लिए होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घटकाचा परमाणु क्रमांक 15 आहे. त्याच्या बाह्य शेलमध्ये किती इलेक्ट्रॉन असतात?",
+          "choices": [
+            "3",
+            "5",
+            "7",
+            "8"
+          ],
+          "solution": "परमाणु क्रमांक 15 चा अर्थ घटकाला 15 इलेक्ट्रॉन असतात. ह्या घटकाची इलेक्ट्रॉन वितरण 2, 8, 5 आहे. बाह्य शेलमध्ये 5 इलेक्ट्रॉन असतात. इतर विकल्प अयोग्य आहेत कारण 3 बाह्य शेलमध्ये 3 इलेक्ट्रॉन असलेल्या घटकासाठी असेल, 7 बाह्य शेलमध्ये 7 इलेक्ट्रॉन असलेल्या घटकासाठी असेल आणि 8 एका निष्क्रिय गॅसच्या पूर्ण अष्टकासाठी असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The solution correctly identifies option (2) as the answer, and the distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the element has 3 electrons in the outer shell.",
+        null,
+        "Believes the element has 7 electrons in the outer shell.",
+        "Assumes the element has a full octet, which is not the case for atomic number 15."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the element with atomic number 15 (phosphorus) and its electronic configuration (2, 8, 5), leading to the correct answer of 5 electrons in the outermost shell. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 52,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 53,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 54,
+          "pageStart": 47,
+          "pageEnd": 48,
+          "headingPath": [
+            "5. Inside the Atom"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:52:52.984Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

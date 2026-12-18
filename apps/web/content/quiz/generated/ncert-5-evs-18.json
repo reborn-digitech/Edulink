@@ -879,6 +879,481 @@
       "generatedAt": "2026-10-23T02:14:06.875Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What was the main reason Jatrya's family moved to Mumbai?",
+      "choices": [
+        "To find better jobs",
+        "To escape from the village",
+        "To visit relatives",
+        "To see the city"
+      ],
+      "answerIndex": 0,
+      "solution": "The main reason Jatrya's family moved to Mumbai was to find better job opportunities, as this would provide the necessary income for essential expenses. The other options do not align with the need for financial stability and support for their family's basic needs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जटरिया के परिवार ने मुंबई जाने का मुख्य कारण क्या था?",
+          "choices": [
+            "बेहतर नौकरी खोजने के लिए",
+            "गांव से भागने के लिए",
+            "रिश्तेदारों के देखने के लिए",
+            "शहर के देखने के लिए"
+          ],
+          "solution": "जटरिया के परिवार ने मुंबई जाने का मुख्य कारण बेहतर नौकरी खोजना था, क्योंकि इससे आवश्यक खर्चों के लिए आवश्यक आय प्राप्त हो सकती है। अन्य विकल्प वित्तीय स्थिरता और अपने परिवार की आवश्यकताओं के समर्थन के लिए अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology common in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जत्र्याच्या कुटुंबाने मुंबईला जाण्याचे मुख्य कारण काय होते?",
+          "choices": [
+            "बेटर नोकरी शोधण्यासाठी",
+            "गावातून फरार होण्यासाठी",
+            "नातेवाईकांना भेटण्यासाठी",
+            "शहराचा अनुभव घेण्यासाठी"
+          ],
+          "solution": "जत्र्याच्या कुटुंबाने मुंबईला जाण्याचे मुख्य कारण बेटर नोकरी शोधणे होते, कारण ही आवश्यक खर्चासाठी आवश्यक उत्पन्न पुरवेल. इतर विकल्प त्यांच्या कुटुंबाच्या मूलभूत आवश्यकतांसाठी आर्थिक स्थिरतेच्या आवश्यकतेशी संरेखित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology and logical structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the reason for migration with a general idea of moving",
+        "Incorrectly assumes the move was to escape the village",
+        "Mistakenly thinks the move was for a visit or tourism purpose only"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage explicitly states the family moved for work and financial reasons. The other options represent common misconceptions about the purpose of migration.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:54:58.773Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes the main problem Jatrya faced in Sinduri village?",
+      "choices": [
+        "He did not have enough money to buy food",
+        "He had to work very hard to grow crops",
+        "He could not find a place to keep his animals",
+        "He could not find enough water to drink"
+      ],
+      "answerIndex": 2,
+      "solution": "Jatrya could not find a place to keep his animals in Sinduri village, which was a critical issue for him. This problem directly impacted his ability to manage his livestock, unlike the other options, which do not reflect the primary challenge he faced. The other choices, such as lack of money or water, are not the central issue described in the scenario.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जटरिया के लिए सिंदूरी गांव में मुख्य समस्या का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "उसके पास खाना खरीदने के लिए पर्याप्त धन नहीं था",
+            "उसे फसल उगाने के लिए बहुत कठिन मेहनत करनी पड़ी",
+            "उसे अपने जानवरों को रखने के लिए एक जगह नहीं मिली",
+            "उसे पीने के लिए पर्याप्त पानी नहीं मिला"
+          ],
+          "solution": "सिंदूरी गांव में जटरिया के लिए अपने जानवरों को रखने के लिए एक जगह नहीं मिली, जो उसके लिए एक महत्वपूर्ण समस्या थी। इस समस्या ने उसके पशुओं के प्रबंधन के समर्थन को सीधे प्रभावित किया, जबकि अन्य विकल्पों में, जैसे धन की कमी या पानी की कमी, मुख्य चुनौती के रूप में नहीं देखा गया। अन्य विकल्प, जैसे धन की कमी या पानी की कमी, स्थिति में वर्णित मुख्य समस्या नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जत्र्याला सिंदूरी गावात भेटलेल्या मुख्य समस्येचे उत्तम वर्णन करते?",
+          "choices": [
+            "त्याला खाद्य खरेदी करण्यासाठी पुरेसे पैसे नव्हते",
+            "त्याला शेती करण्यासाठी खूप काम करावे लागले",
+            "त्याला आपल्या प्राण्यांना ठेवण्यासाठी जागा शोधावी लागली",
+            "त्याला पिण्यासाठी पुरेसे पाणी मिळाले नाही"
+          ],
+          "solution": "सिंदूरी गावात जत्र्याला आपल्या प्राण्यांना ठेवण्यासाठी जागा शोधावी लागली, ही त्यासाठी आवश्यक असलेली महत्त्वपूर्ण समस्या होती. ही समस्या त्याच्या प्राण्यांच्या व्यवस्थापनावर लक्षणीय परिणाम केला, जे इतर विकल्पांपेक्षा वेगळे आहे, जे त्याच्या मुख्य आव्हानाचे वर्णन करत नाहीत. इतर विकल्प, जसे की पैशांची कमतरता किंवा पाणी न मिळणे, संदर्भात वर्णन केलेल्या मुख्य समस्येचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology and structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes financial hardship is the main issue, not the lack of infrastructure or living conditions",
+        "Pupils may think that hard work is the main problem, not the lack of resources or suitable land",
+        null,
+        "Believes the main problem was a lack of water rather than the lack of space for animals"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the passage explicitly states that Jatrya could not find a place to keep his animals. The other options are plausible but not the main issue as described in the text. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:54:58.773Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would Jatrya have done if he had not left his village?",
+      "choices": [
+        "He would have worked in the city",
+        "He would have worked in the forest",
+        "He would have continued living with his family",
+        "He would have continued farming"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'He would have continued farming' because it aligns with the idea that Jatrya was familiar with and comfortable in his village lifestyle. The other options suggest changes in location or lifestyle that are not supported by the reasoning provided. Working in the city or forest would imply a shift from his established routine, and continuing to live with his family is less specific than farming, which directly relates to his known activities.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जत्र्या ने अपने गांव छोड़ने के बजाय क्या किया होता?",
+          "choices": [
+            "वह शहर में काम करता",
+            "वह जंगल में काम करता",
+            "वह अपने परिवार के साथ रहता",
+            "वह कृषि कार्य करता"
+          ],
+          "solution": "सही उत्तर 'वह कृषि कार्य करता' है क्योंकि यह विचार के साथ मेल खाता है कि जत्र्या अपने गांव के जीवन शैली में परिचित था और आरामदायक महसूस करता था। अन्य विकल्प उसके स्थापित रूटीन से विचलित होने के अर्थ में हैं, और परिवार के साथ रहना खेती के साथ तुलना में कम विशिष्ट है, जो उसके ज्ञात कार्यों से सीधे संबंधित है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जत्र्याने आपल्या गावातून न गेल्यास तो काय केला असता?",
+          "choices": [
+            "तो शहरात काम करीत असता",
+            "तो जंगलात काम करीत असता",
+            "तो आपल्या कुटुंबासोबत राहिला असता",
+            "तो शेती करीत असता"
+          ],
+          "solution": "बरोबर उत्तर 'तो शेती करीत असता' आहे कारण ते जत्र्याच्या गावातील जीवनशैलीशी जुळते. उरलेल्या विकल्पांमध्ये त्याच्या स्थिर आयुष्यापासून विचलन होते आणि कुटुंबासोबत राहणे हे शेतीपेक्षा कमी विशिष्ट आहे, जी त्याच्या ओळखीच्या क्रियांशी संबंधित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "believes leaving the village means staying in the city, not returning to rural life",
+        "students may think that leaving the village means returning to traditional rural work",
+        "Believes that leaving the village is the only way to change life, not realizing that staying could also mean continuing family life",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the passage implies Jatrya would have continued farming. The author's reasoning aligns with the text, and the distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:54:58.773Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Why did Jatrya feel excited about moving to the new village?",
+      "choices": [
+        "He thought he would have a better life",
+        "He wanted to live with his sister",
+        "He wanted to see the city",
+        "He wanted to go to school"
+      ],
+      "answerIndex": 0,
+      "solution": "Jatrya felt excited because he believed the new village would offer improved living conditions, such as access to electricity, a tap, and a bus to the city, which suggested a better quality of life. The other options, like living with his sister, seeing the city, or going to school, were not the primary reasons for his excitement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जत्र्या क्यों उत्साहित महसूस कर रहा था क्योंकि वह नए गांव में जा रहा था?",
+          "choices": [
+            "उसे लगा कि उसे बेहतर जीवन मिलेगा",
+            "उसे अपनी बहन के साथ रहना चाहिए",
+            "उसे शहर देखना चाहिए",
+            "उसे स्कूल जाना चाहिए"
+          ],
+          "solution": "जत्र्या उत्साहित इसलिए महसूस कर रहा था क्योंकि उसे लगा कि नए गांव में बेहतर रहने की स्थिति मिलेगी, जैसे बिजली, नल और शहर तक की बस, जो जीवन की बेहतर गुणवत्ता के संकेत देते हैं। अन्य विकल्प, जैसे अपनी बहन के साथ रहना, शहर देखना या स्कूल जाना, उसके उत्साह के प्रमुख कारण नहीं थे।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, maintains the correct answer position, and uses appropriate Hindi terminology consistent with standard textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जत्र्याला नवीन गावात जाण्याचा उत्साह का झाला?",
+          "choices": [
+            "त्याला वाटले की त्याला चांगले जीवन मिळेल",
+            "त्याला आपल्या बहिणीसोबत राहायचे होते",
+            "त्याला शहर पाहायचे होते",
+            "त्याला शाळेत जायचे होते"
+          ],
+          "solution": "जत्र्याला उत्साह झाला कारण तो विश्वास करत होता की नवीन गावात उत्तम जीवनाची सुविधा असेल, जसे की वीज, ट्यूबवॉल आणि शहरासाठी बस, जी जीवनाच्या चांगल्या गुणवत्तेचा सूचक होते. इतर विकल्प, जसे की आपल्या बहिणीसोबत राहणे, शहर पाहणे किंवा शाळेत जाणे, हे त्याच्या उत्साहाचे प्रमुख कारण नव्हते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a specific part of the better life but not the overall reason",
+        "Incorrectly assumes the move was for family reasons",
+        "Focuses on one detail rather than the overall improvement"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the passage implies Jatrya was excited about the overall improvement in living conditions. The other options focus on specific details or misinterpret the main reason for his excitement.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:54:58.773Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason that Jatrya's family had to move from Khedi?",
+      "choices": [
+        "They wanted to find a better life",
+        "They were forced to leave due to the dam",
+        "They were transferred for a job",
+        "They were not welcomed in their village"
+      ],
+      "answerIndex": 1,
+      "solution": "The main reason Jatrya's family had to move was because a dam was constructed, leading to the flooding of their village. The other options do not align with the actual cause described, which is the environmental impact of the dam. There is no indication that they moved for personal gain, job transfer, or social rejection.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जटरिया के परिवार के खेड़ी से चले जाने का मुख्य कारण क्या है?",
+          "choices": [
+            "उन्होंने एक बेहतर जीवन खोजने के लिए चाहा",
+            "उन्हें बांध के कारण छोड़ने के लिए मजबूर कर दिया गया",
+            "एक नौकरी के लिए ट्रांसफर कर दिया गया",
+            "उन्हें अपने गांव में स्वागत नहीं किया गया"
+          ],
+          "solution": "जटरिया के परिवार के चले जाने का मुख्य कारण बांध के निर्माण के कारण उनके गांव के बाढ़ में डूब जाना था। अन्य विकल्प वास्तविक कारण के साथ मेल नहीं खाते हैं, जो बांध के पर्यावरणीय प्रभाव है। इसका कोई संकेत नहीं है कि उन्होंने व्यक्तिगत लाभ, नौकरी के ट्रांसफर या सामाजिक अस्वीकृति के लिए चले गए।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जत्र्याच्या कुटुंबाने खेडीहून जाण्याचा मुख्य कारण काय होता?",
+          "choices": [
+            "त्यांना एक चांगले जीवन मिळावे असे वाटले",
+            "डॅममुळे त्यांना जावे लागले",
+            "नोकरीसाठी त्यांना बदली करण्यात आली",
+            "त्यांना त्यांच्या गावात स्वागत करण्यात आले नाही"
+          ],
+          "solution": "जत्र्याच्या कुटुंबाने खेडीहून जाण्याचा मुख्य कारण डॅम बांधल्यामुळे झालेला त्यांच्या गावाचा बरसातीत बुडणे होता. इतर विकल्प खरोखर निर्दिष्ट कारणाशी संगत नाहीत, जे डॅमच्या पर्यावरणीय परिणामाशी संबंधित आहे. त्यांनी व्यक्तिगत लाभासाठी, नोकरीसाठी किंवा सामाजिक अपमानासाठी जाण्याचे निर्देश नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option (1), and all distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupils might think the family moved voluntarily for improvement, not realizing the forced displacement due to the dam.",
+        null,
+        "Believes relocation was due to employment opportunities rather than displacement from a dam project",
+        "Believes the family was rejected by their own community rather than displaced by external factors"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the passage clearly states that the dam caused the village to be flooded, forcing Jatrya's family to move. The other options represent plausible but incorrect interpretations of the situation.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap118.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 18: No Place for Us?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:54:58.773Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

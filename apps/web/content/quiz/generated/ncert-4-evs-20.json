@@ -517,6 +517,204 @@
       "generatedAt": "2026-10-22T23:41:21.485Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of the mid-day meal in schools?",
+      "choices": [
+        "To provide children with fresh, hot, and properly cooked food",
+        "To allow children to bring their own food",
+        "To help children stay awake during class by giving them energy",
+        "To encourage children to skip class and eat outside"
+      ],
+      "answerIndex": 0,
+      "solution": "The main purpose of the mid-day meal in schools is to provide children with fresh, hot, and properly cooked food, ensuring they receive a nutritious meal. The other options do not align with the actual goal of the meal, as allowing children to bring their own food or encouraging them to skip class are not related to the purpose of providing a school meal. Giving energy to stay awake is a possible side effect but not the main purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्कूल में मध्याह्न भोजन का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "बच्चों को ताजा, गर्म और सही तरीके से पका हुआ भोजन प्रदान करना",
+            "बच्चों को अपना खाना लाने की अनुमति देना",
+            "कक्षा में बच्चों को जागित रखने के लिए उन्हें ऊर्जा देना",
+            "बच्चों को कक्षा छोड़कर बाहर खाने के लिए प्रेरित करना"
+          ],
+          "solution": "स्कूल में मध्याह्न भोजन का मुख्य उद्देश्य बच्चों को ताजा, गर्म और सही तरीके से पका हुआ भोजन प्रदान करना है, जिससे वे पौष्टिक भोजन प्राप्त कर सकें। अन्य विकल्प स्कूल भोजन के वास्तविक उद्देश्य से संबंधित नहीं हैं, क्योंकि बच्चों को अपना खाना लाने की अनुमति देना या उन्हें कक्षा छोड़कर बाहर खाने के लिए प्रेरित करना भोजन के उद्देश्य से संबंधित नहीं है। जागित रखने के लिए ऊर्जा देना एक संभावित परिणाम हो सकता है लेकिन मुख्य उद्देश्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with educational contexts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाळांमध्ये मध्यान्हाच्या भोजनाचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "मुलांना ताजे, उबदार आणि योग्यरित्या शिजवलेले खाद्य पुरवणे",
+            "मुलांना आपले खाद्य आणण्याची परवानगी देणे",
+            "वर्गात जागृत राहण्यासाठी मुलांना ऊर्जा देणे",
+            "मुलांना वर्ग सोडून बाहेर खाण्यास प्रोत्साहित करणे"
+          ],
+          "solution": "शाळांमध्ये मध्यान्हाच्या भोजनाचा मुख्य उद्देश मुलांना ताजे, उबदार आणि योग्यरित्या शिजवलेले खाद्य पुरवणे आहे, जेणेकरून त्यांना पौष्टिक भोजन मिळेल. इतर विकल्प मध्यान्हाच्या भोजनाच्या खर्या उद्देशाशी संबंधित नाहीत, कारण मुलांना आपले खाद्य आणण्याची परवानगी देणे किंवा त्यांना वर्ग सोडून बाहेर खाण्यास प्रोत्साहित करणे शाळेच्या भोजनाच्या उद्देशाशी संबंधित नाहीत. ऊर्जा देऊन जागृत राहण्याचा एक शक्य बाजू असू शकते परंतु तो मुख्य उद्देश नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the mid-day meal is just a time for children to eat their own food from home",
+        "Students might think the main purpose is to keep kids alert rather than address hunger or nutrition",
+        "Believes the meal is a break from school activities rather than a part of the school day"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as it directly aligns with the stated purpose of the mid-day meal. The other options reflect common misconceptions about the meal's purpose.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap120.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 20",
+            "Mid-day Meal"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap120.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 20",
+            "Mid-day Meal"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap120.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 20",
+            "Mid-day MMid-day MealMid-day Meal",
+            "EVERY CHILD’S RIGHT"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:49:16.373Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen if a child does not get a mid-day meal in school?",
+      "choices": [
+        "They might not be able to study properly",
+        "They would get extra food at home",
+        "They would be given a snack later",
+        "They would get more homework"
+      ],
+      "answerIndex": 0,
+      "solution": "Not receiving a mid-day meal can affect a child's ability to concentrate and focus on their studies, which is essential for proper learning. The other options are not supported by the science of nutrition and education. There is no guaranteed extra food at home, no guaranteed snack later, and no logical connection between missing a meal and receiving more homework.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर एक बच्चे को स्कूल में मध्याह्न भोजन नहीं मिलता है तो क्या होगा?",
+          "choices": [
+            "वे अच्छी तरह से पढ़ाई नहीं कर सकेंगे",
+            "वे घर पर अतिरिक्त भोजन पाएंगे",
+            "वे बाद में एक चाय दिया जाएगा",
+            "वे अधिक गृहकार्य पाएंगे"
+          ],
+          "solution": "मध्याह्न भोजन न मिलने से बच्चे के ध्यान केंद्रित करने और अपनी शिक्षा पर ध्यान देने में कठिनाई हो सकती है जो शिक्षा के लिए आवश्यक है। अन्य विकल्प आहार विज्ञान और शिक्षा के विज्ञान द्वारा समर्थित नहीं हैं। घर पर अतिरिक्त भोजन की कोई गारंटी नहीं है, बाद में कोई चाय देने की कोई गारंटी नहीं है और एक भोजन छूटने के बीच अधिक गृहकार्य पाने का कोई तार्किक संबंध नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original intent. The correct answer (option 1) is in the same position. The distractors remain incorrect in the Hindi version, and the technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाळेत एका मुलाला मध्यान्हाचा भोजन न मिळाल्यास काय होईल?",
+          "choices": [
+            "त्याला योग्यरित्या अभ्यास करता येणार नाही",
+            "त्याला घरी अतिरिक्त खाद्य मिळेल",
+            "त्याला नंतर एक लहान खाद्य मिळेल",
+            "त्याला अधिक घरचे काम मिळेल"
+          ],
+          "solution": "मध्यान्हाचा भोजन न मिळाल्यास मुलाच्या लक्षावर आणि अभ्यासावर परिणाम होऊ शकतो, जे योग्य शिक्षणासाठी आवश्यक आहे. इतर विकल्प आहार आणि शिक्षणाच्या विज्ञानाने समर्थित नाहीत. घरी अतिरिक्त खाद्य मिळण्याची खात्री नाही, नंतर खाद्य मिळण्याची खात्री नाही आणि एका भोजनाच्या अभावामुळे अधिक घरचे काम मिळण्याचा तार्किक संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students might think that missing a school meal means they will receive more food elsewhere",
+        "belief that schools automatically provide alternative food if mid-day meal is missed",
+        "students might think that school provides food as a reward for good behavior or academic performance"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage implies that lack of food affects a child's ability to study. The other options are not supported by the passage and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap120.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 20",
+            "Mid-day Meal"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap120.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 20",
+            "Mid-day Meal"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap120.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 20",
+            "Mid-day MMid-day MealMid-day Meal",
+            "EVERY CHILD’S RIGHT"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:49:16.373Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

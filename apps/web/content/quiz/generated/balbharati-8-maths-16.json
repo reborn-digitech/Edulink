@@ -929,6 +929,264 @@
       "generatedAt": "2026-11-01T01:21:28.810Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A cube has a volume of 64 cm³. What is the total surface area of the cube?",
+      "choices": [
+        "64 cm²",
+        "96 cm²",
+        "128 cm²",
+        "192 cm²"
+      ],
+      "answerIndex": 1,
+      "solution": "The volume of a cube is given by a³, where a is the side length. Given that the volume is 64 cm³, the side length is 4 cm. The total surface area of a cube is 6a². Substituting a = 4 cm gives 6 × 4² = 96 cm². The other options result from incorrect calculations, such as using the volume formula instead of the surface area formula or miscalculating the side length.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घन का आयतन 64 सेमी³ है। घन के कुल पृष्ठीय क्षेत्रफल क्या है?",
+          "choices": [
+            "64 सेमी²",
+            "96 सेमी²",
+            "128 सेमी²",
+            "192 सेमी²"
+          ],
+          "solution": "एक घन का आयतन a³ द्वारा दिया जाता है, जहां a भुजा की लंबाई है। दिया गया है कि आयतन 64 सेमी³ है, तो भुजा की लंबाई 4 सेमी है। घन के कुल पृष्ठीय क्षेत्रफल को 6a² द्वारा दिया जाता है। a = 4 सेमी रखने पर 6 × 4² = 96 सेमी² प्राप्त होता है। अन्य विकल्प गलत गणना के कारण होते हैं, जैसे आयतन के सूत्र का उपयोग पृष्ठीय क्षेत्रफल के सूत्र के स्थान पर करना या भुजा की लंबाई की गलत गणना करना।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घनाचे आयतन 64 सेमी³ आहे. घनाचे एकूण पृष्ठभाग किती आहे?",
+          "choices": [
+            "64 सेमी²",
+            "96 सेमी²",
+            "128 सेमी²",
+            "192 सेमी²"
+          ],
+          "solution": "घनाचे आयतन a³ असते, जेथे a बाजूची लांबी आहे. आयतन 64 सेमी³ असल्याने, बाजूची लांबी 4 सेमी आहे. घनाचे एकूण पृष्ठभाग 6a² असते. a = 4 सेमी ठेवून 6 × 4² = 96 सेमी² मिळते. इतर विकल्प चुकीच्या गणना, जसे आयतनाच्या सूत्राचा वापर करणे आणि पृष्ठभागाच्या सूत्राऐवजी वापर करणे किंवा बाजूची लांबी चुकून गणली जाणे यामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses the volume formula instead of the surface area formula",
+        null,
+        "Miscalculates the side length",
+        "Fails to multiply by 6 for all faces"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The side length is correctly calculated as 4 cm from the volume, and the surface area is correctly calculated as 6 × 4² = 96 cm². The distractors reflect common misconceptions, such as using volume instead of surface area, miscalculating the side length, and forgetting to multiply by 6.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 74,
+          "pageStart": 120,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Surface area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 75,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "16. Surface area and Volume"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:04:51.978Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A cylinder has a curved surface area of 440 cm² and a height of 10 cm. What is the radius of the base of the cylinder?",
+      "choices": [
+        "7 cm",
+        "14 cm",
+        "21 cm",
+        "28 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The curved surface area of a cylinder is given by the formula 2πrh. Given that the curved surface area is 440 cm² and the height is 10 cm, substituting the values gives 2 × 3.14 × r × 10 = 440. Solving for r, we get r = 440 / (62.8) = 7 cm. The other options result from incorrect calculations, such as using the total surface area formula instead of the curved surface area or using an incorrect value for π.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बेलन के वक्र पृष्ठ क्षेत्रफल 440 वर्ग सेमी है और ऊंचाई 10 सेमी है। बेलन के आधार की त्रिज्या क्या है?",
+          "choices": [
+            "7 सेमी",
+            "14 सेमी",
+            "21 सेमी",
+            "28 सेमी"
+          ],
+          "solution": "एक बेलन के वक्र पृष्ठ क्षेत्रफल के सूत्र 2πrh द्वारा दिया जाता है। दिया गया है कि वक्र पृष्ठ क्षेत्रफल 440 वर्ग सेमी है और ऊंचाई 10 सेमी है। मान रखने पर 2 × 3.14 × r × 10 = 440 प्राप्त होता है। r के लिए हल करने पर हमें r = 440 / (62.8) = 7 सेमी प्राप्त होता है। अन्य विकल्प गलत गणना के कारण, जैसे कि वक्र पृष्ठ क्षेत्रफल के स्थान पर कुल पृष्ठ क्षेत्रफल के सूत्र का उपयोग करना या π के गलत मान का उपयोग करना होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाकार वक्र सतह 440 सेमी² असलेल्या व उंची 10 सेमी असलेल्या बेलेने वर्तुळाकार शिरस्ता किती असेल?",
+          "choices": [
+            "7 सेमी",
+            "14 सेमी",
+            "21 सेमी",
+            "28 सेमी"
+          ],
+          "solution": "एका बेलेने वर्तुळाकार वक्र सतह 2πrh या सूत्राने दिली जाते. जर वक्र सतह 440 सेमी² असेल आणि उंची 10 सेमी असेल, तर मूल्यांची बदली करण्यास 2 × 3.14 × r × 10 = 440 असेल. r चे मूल्य शोधण्यासाठी, r = 440 / (62.8) = 7 सेमी मिळते. इतर विकल्प चुकीच्या गणना करून मिळतात, जसे की वक्र सतहच्या सूत्राऐवजी एकूण सतहच्या सूत्राचा वापर करणे किंवा π च्या चुकीच्या मूल्याचा वापर करणे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terminology as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses total surface area formula instead of curved surface area formula",
+        "Miscalculates the value of π or the division step",
+        "Incorrectly applies the formula for volume instead of surface area"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly uses the curved surface area formula and arrives at the correct answer of 7 cm. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 74,
+          "pageStart": 120,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Surface area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 75,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "16. Surface area and Volume"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:04:51.978Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A rectangular sheet of paper is rolled along its length to form a cylinder. The same sheet is then rolled along its breadth to form another cylinder. What is the ratio of the volumes of the two cylinders?",
+      "choices": [
+        "1:1",
+        "1:2",
+        "2:1",
+        "4:1"
+      ],
+      "answerIndex": 2,
+      "solution": "When the sheet is rolled along its length, the circumference of the base is the length of the sheet, and the height is the breadth. When rolled along its breadth, the circumference is the breadth, and the height is the length. The volume of a cylinder is πr²h. Using the circumference to find the radius in each case, the volumes are found to be in the ratio 2:1. The other options result from incorrect assumptions about the relationship between the dimensions and the volume, or from miscalculations in determining the radii.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयताकार कागज की चादर को इसकी लंबाई के साथ घुमाकर एक बेलन बनाया जाता है। उसी चादर को इसकी चौड़ाई के साथ घुमाकर एक अन्य बेलन बनाया जाता है। दोनों बेलनों के आयतनों का अनुपात क्या है?",
+          "choices": [
+            "1:1",
+            "1:2",
+            "2:1",
+            "4:1"
+          ],
+          "solution": "जब चादर को इसकी लंबाई के साथ घुमाया जाता है, तो आधार की परिधि चादर की लंबाई होती है, और ऊंचाई चौड़ाई होती है। जब इसे चौड़ाई के साथ घुमाया जाता है, तो परिधि चौड़ाई होती है, और ऊंचाई लंबाई होती है। बेलन का आयतन πr²h होता है। परिधि का उपयोग दोनों मामलों में त्रिज्या ज्ञात करने के लिए किया जाता है, आयतन 2:1 के अनुपात में पाए जाते हैं। अन्य विकल्प आयतन और आयामों के संबंध में गलत धारणाओं या त्रिज्या निर्धारित करते समय गणना त्रुटियों के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms for geometry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आयताकृती कागदाच्या पत्रकाच्या लांबीने घातल्याने एक वर्तुळाकार निर्माण केले जाते. त्याच पत्रकाच्या रुंदीने घातल्याने दुसरा वर्तुळाकार निर्माण केला जातो. दोन वर्तुळाकृती चोरसांच्या आयतनांचे गुणोत्तर काय आहे?",
+          "choices": [
+            "1:1",
+            "1:2",
+            "2:1",
+            "4:1"
+          ],
+          "solution": "जेव्हा पत्रक त्याच्या लांबीने घातले जाते तेव्हा त्याच्या तळाच्या वर्तुळाची परिघ  पत्रकाच्या लांबीच्या बरोबर असते आणि उंची रुंदी असते. जेव्हा त्याच्या रुंदीने घातले जाते तेव्हा त्याच्या तळाच्या वर्तुळाची परिघ रुंदीच्या बरोबर असते आणि उंची लांबी असते. वर्तुळाकृती चोरसाचे आयतन πr²h असते. परिघ वापरून प्रत्येक प्रकरणात त्रिज्या शोधून, आयतनांचे गुणोत्तर 2:1 असते. इतर विकल्प आकारमान आणि आयतन यांच्या संबंधावर चुकीच्या अंदाजांमुळे किंवा त्रिज्या शोधण्यात चूक केल्यामुळे येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the volumes are the same because the sheet is the same",
+        "Confuses the relationship between circumference and radius",
+        null,
+        "Fails to account for the square of the radius in the volume formula"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that rolling the sheet along its length and breadth results in different radii and heights, leading to a volume ratio of 2:1. The reasoning aligns with the mathematical derivation.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 74,
+          "pageStart": 120,
+          "pageEnd": 122,
+          "headingPath": [
+            "16. Surface area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 75,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "16. Surface area and Volume"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:04:51.978Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

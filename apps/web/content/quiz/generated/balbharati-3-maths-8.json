@@ -1,0 +1,206 @@
+{
+  "subject": "MATHS",
+  "classLevel": 3,
+  "chapter": "Chapter 8 — Multiplication",
+  "name": "Multiplication",
+  "slug": "balbharati-maths-3-multiplication",
+  "summary": "Multiplication is repeated addition of the same number.",
+  "position": 8,
+  "source": "generated against Balbharati Mathematics, Class 3, chapter 8 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 8 - गुणा करना।",
+      "summary": "गुणा करना एक ही संख्या के बार-बार जोड़ होता है।"
+    },
+    "mr": {
+      "name": "अध्याय 8 - गुणाकार करणे.",
+      "summary": "गुणाकार हा एकाच संख्येचा बारंबार जोडा असतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "३ री गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T04:28:06.751Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the product of 100 and 6?",
+      "choices": [
+        "500",
+        "600",
+        "700",
+        "800"
+      ],
+      "answerIndex": 1,
+      "solution": "Multiplying 100 by 6 gives 600. The correct answer is 600 because 100 times 6 equals 600. The other options are incorrect because they do not result from multiplying 100 by 6.",
+      "checkExpr": "100*6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "multiplies 100 by 5 instead of 6",
+        null,
+        "adds 100 six times incorrectly",
+        "multiplies 100 by 8 instead of 6"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 600, as 100 × 6 = 600. The distractors represent plausible errors such as multiplying by a different number or adding incorrectly.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 41,
+          "pageStart": 90,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 42,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T04:28:06.751Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the product of 100 and 7?",
+      "choices": [
+        "600",
+        "700",
+        "800",
+        "900"
+      ],
+      "answerIndex": 1,
+      "solution": "Multiplying 100 by 7 gives 700 because 100 times any number simply adds two zeros to that number. The other options are not the result of 100 multiplied by 7.",
+      "checkExpr": "100*7",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "multiplies 100 by 6 instead of 7",
+        null,
+        "adds 100 seven times incorrectly",
+        "multiplies 100 by 9 instead of 7"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 700, as 100 × 7 = 700. The distractors are plausible errors, such as multiplying by 6, adding incorrectly, or multiplying by 9.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 41,
+          "pageStart": 90,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 42,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T04:28:06.751Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 65 ropes, each of 4 meters long, are placed one after the other, how long will the total rope be?",
+      "choices": [
+        "260",
+        "240",
+        "280",
+        "300"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the total length, multiply the number of ropes by the length of each rope: 65 × 4 = 260. The correct answer is 260 because it is the product of 65 and 4. The other options are incorrect as they do not result from this multiplication.",
+      "checkExpr": "65*4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {},
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "multiplies 65 by 3 instead of 4",
+        "adds 65 four times incorrectly",
+        "multiplies 65 by 5 instead of 4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct calculation is 65 × 4 = 260. The author's solution and reasoning are accurate, and the distractors reflect plausible student errors.",
+      "sources": [
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 41,
+          "pageStart": 90,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/3/mathematics/303060004.pdf",
+          "ordinal": 42,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T04:28:06.751Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 11 — Problems on Measurement",
+  "name": "Problems on Measurement",
+  "slug": "balbharati-maths-5-problems-on-measurement",
+  "summary": "Students learn to solve real-life problems involving measurement of length, weight, and capacity.",
+  "position": 11,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 11 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "मापन पर समस्याएं।",
+      "summary": "छात्र मापन के वास्तविक जीवन की समस्याओं को हल करते हैं जैसे लंबाई, भार और क्षमता।"
+    },
+    "mr": {
+      "name": "मापनावरी समस्या",
+      "summary": "विद्यार्थी लांबी, वजन आणि क्षमतेच्या मापनावर आधारित वास्तविक जीवनातील समस्यांचे निराकरण करतात."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T22:10:04.753Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which unit is used to measure capacity?",
+      "choices": [
+        "Gram",
+        "Metre",
+        "Paise",
+        "Litre"
+      ],
+      "answerIndex": 3,
+      "solution": "Litre is the unit used to measure capacity, as it is specifically designed to quantify the volume of liquids or the space a substance can occupy. Gram measures mass, metre measures length, and paise is a currency unit, none of which relate to capacity. Therefore, the correct answer is 'Litre'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्षमता मापने के लिए कौन-सी इकाई प्रयोग की जाती है?",
+          "choices": [
+            "ग्राम",
+            "मीटर",
+            "पैसा",
+            "लीटर"
+          ],
+          "solution": "लीटर क्षमता मापने के लिए इकाई है, क्योंकि यह तरल पदार्थों के आयतन या एक ठोस पदार्थ द्वारा अंतरिक्ष के मापन के लिए विशेष रूप से डिज़ाइन किया गया है। ग्राम द्रव्यमान मापता है, मीटर लंबाई मापता है और पैसा एक मुद्रा इकाई है, जो क्षमता से संबंधित नहीं है। इसलिए, सही उत्तर 'लीटर' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "क्षमता मोजण्यासाठी कोणता एकक वापरला जातो?",
+          "choices": [
+            "ग्रॅम",
+            "मीटर",
+            "पैसा",
+            "लीटर"
+          ],
+          "solution": "लीटर हे क्षमता मोजण्यासाठी वापरले जाणारे एकक आहे, कारण ते द्रवांच्या आणि एखाद्या पदार्थाने घेतलेल्या जागेच्या आयतेपणाचे मोजण्यासाठी विशेषतः डिझाइन केले गेले आहे. ग्रॅम हे द्रव्यमान मोजते, मीटर लांबी मोजते आणि पैसा हे एक विनिमय मूल्य आहे, जे क्षमतेशी संबंधित नाही. म्हणून, योग्य उत्तर 'लीटर' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mass with capacity",
+        "Confuses length with capacity",
+        "Confuses money with capacity",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 'Litre'. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 54,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 55,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 56,
+          "pageStart": 76,
+          "pageEnd": 77,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:10:04.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which unit is used to measure mass?",
+      "choices": [
+        "Rupees",
+        "Gram",
+        "Litre",
+        "Hours"
+      ],
+      "answerIndex": 1,
+      "solution": "Gram is the unit used to measure mass, as it is a standard unit in the metric system for this purpose. Rupees are a currency, litre measures volume, and hours measure time, none of which are related to mass. Therefore, the correct answer is 'Gram'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस इकाई का उपयोग द्रव्यमान मापने के लिए किया जाता है?",
+          "choices": [
+            "रुपए",
+            "ग्राम",
+            "लीटर",
+            "घंटे"
+          ],
+          "solution": "ग्राम द्रव्यमान मापने के लिए इकाई है, क्योंकि यह माप की मानक इकाई है। रुपए एक मुद्रा है, लीटर आयतन मापता है और घंटे समय मापते हैं, जो द्रव्यमान से संबंधित नहीं हैं। इसलिए, सही उत्तर 'ग्राम' है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्रव्यमान मोजण्यासाठी कोणता एकक वापरला जातो?",
+          "choices": [
+            "रुपये",
+            "ग्रॅम",
+            "लिटर",
+            "तास"
+          ],
+          "solution": "द्रव्यमान मोजण्यासाठी ग्रॅम हा एकक वापरला जातो, कारण हा मापन प्रणालीतील मानक एकक आहे. रुपये हे मुद्रा आहेत, लिटर आयतन मोजतो आणि तास वेळ मोजतो, जे द्रव्यमानाशी संबंधित नाहीत. म्हणून, योग्य उत्तर 'ग्रॅम' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses money with mass",
+        null,
+        "Confuses capacity with mass",
+        "Confuses time with mass"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 'Gram'. The distractors are all common misconceptions where students confuse units of mass with other quantities like money, capacity, and time.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 54,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 55,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 56,
+          "pageStart": 76,
+          "pageEnd": 77,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:10:04.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which unit is used to measure time?",
+      "choices": [
+        "Kilometre",
+        "Gram",
+        "Minute",
+        "Litre"
+      ],
+      "answerIndex": 2,
+      "solution": "Minute is the correct unit for measuring time, as it is a standard unit used to quantify durations. Kilometre measures distance, gram measures mass, and litre measures volume, none of which are related to time. Therefore, the correct answer is 'Minute'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समय को मापने के लिए कौन सी इकाई का उपयोग किया जाता है?",
+          "choices": [
+            "किलोमीटर",
+            "ग्राम",
+            "मिनट",
+            "लीटर"
+          ],
+          "solution": "मिनट समय को मापने के लिए सही इकाई है, क्योंकि यह अवधियों को मापने के लिए मानक इकाई है। किलोमीटर दूरी को मापता है, ग्राम द्रव्यमान को मापता है और लीटर आयतन को मापता है, जो समय से संबंधित नहीं है। इसलिए सही उत्तर 'मिनट' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and standard Hindi terms are used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता एकक वेळ निश्चित करण्यासाठी वापरला जातो?",
+          "choices": [
+            "किलोमीटर",
+            "ग्रॅम",
+            "मिनिट",
+            "लिटर"
+          ],
+          "solution": "मिनिट हे वेळ मोजण्यासाठी योग्य एकक आहे, कारण ते मानक एकक आहे जे कालावधी निश्चित करण्यासाठी वापरले जाते. किलोमीटर अंतर मोजतो, ग्रॅम द्रव्यमान मोजतो आणि लिटर आयतन मोजतो, जे सर्व वेळेशी संबंधित नाहीत. म्हणून, योग्य उत्तर 'मिनिट' आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses standard Marathi terms for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses length with time",
+        "Confuses mass with time",
+        null,
+        "Confuses capacity with time"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Minute' as it is the only unit used to measure time. The other options are units for length, mass, and capacity, respectively. The author's reasoning is sound and matches common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 54,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 55,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 56,
+          "pageStart": 76,
+          "pageEnd": 77,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:10:04.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the result of adding 37 km 250 m and 15 km 950 m?",
+      "choices": [
+        "53 km 200 m",
+        "52 km 200 m",
+        "53 km 100 m",
+        "52 km 100 m"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 37 km 250 m and 15 km 950 m involves adding the kilometers and meters separately. 37 km + 15 km = 52 km, and 250 m + 950 m = 1200 m, which is equivalent to 1 km 200 m. Adding that to 52 km gives 53 km 200 m. The other options either miscalculate the total kilometers or the meters.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "37 किमी 250 मी और 15 किमी 950 मी के जोड़ का परिणाम क्या है?",
+          "choices": [
+            "53 किमी 200 मी",
+            "52 किमी 200 मी",
+            "53 किमी 100 मी",
+            "52 किमी 100 मी"
+          ],
+          "solution": "37 किमी 250 मी और 15 किमी 950 मी को जोड़ना किमी और मीटर के अलग-अलग जोड़ने पर आधारित है। 37 किमी + 15 किमी = 52 किमी, और 250 मी + 950 मी = 1200 मी, जो 1 किमी 200 मी के बराबर है। इसे 52 किमी में जोड़ने पर 53 किमी 200 मी प्राप्त होता है। अन्य विकल्प या तो कुल किमी की गणना गलत करते हैं या मीटर की।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "37 किमी 250 मी आणि 15 किमी 950 मी ची बेरीज किती असेल?",
+          "choices": [
+            "53 किमी 200 मी",
+            "52 किमी 200 मी",
+            "53 किमी 100 मी",
+            "52 किमी 100 मी"
+          ],
+          "solution": "37 किमी 250 मी आणि 15 किमी 950 मी ची बेरीज करताना किमी आणि मीटर अलग अलग बेरीज करावे लागतात. 37 किमी + 15 किमी = 52 किमी, आणि 250 मी + 950 मी = 1200 मी, जे 1 किमी 200 मी च्या बरोबरीचे असते. त्याला 52 किमी मध्ये जोडल्यास 53 किमी 200 मी मिळते. इतर विकल्प किमी किंवा मीटर ची एकूण बेरीज चुकून दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the kilometers first (37 + 15 = 52) and then the meters (250 + 950 = 1200 = 1 km 200 m) but forgetting to add the extra kilometer from the meters.",
+        "Adding the meters without converting to kilometers first, then forgetting to carry over the extra kilometer",
+        "Adding the meters first without converting 1200 m to 1 km, then subtracting 1 km from the total"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 53 km 200 m. The solution correctly adds 37 km 250 m and 15 km 950 m by converting 1200 m to 1 km and adding it to the total kilometers. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 54,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 55,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 56,
+          "pageStart": 76,
+          "pageEnd": 77,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:10:04.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the result of adding 22 m 50 cm and 25 m 75 cm?",
+      "choices": [
+        "48 m 25 cm",
+        "47 m 125 cm",
+        "48 m 15 cm",
+        "47 m 15 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 22 meters 50 centimeters and 25 meters 75 centimeters involves summing the meters and centimeters separately. 22 + 25 equals 47 meters, and 50 + 75 equals 125 centimeters. Since 125 centimeters is equivalent to 1 meter 25 centimeters, the total becomes 48 meters 25 centimeters. The other options either miscalculate the sum or fail to convert centimeters to meters properly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "22 मीटर 50 सेंटीमीटर और 25 मीटर 75 सेंटीमीटर के योग का परिणाम क्या है?",
+          "choices": [
+            "48 मीटर 25 सेंटीमीटर",
+            "47 मीटर 125 सेंटीमीटर",
+            "48 मीटर 15 सेंटीमीटर",
+            "47 मीटर 15 सेंटीमीटर"
+          ],
+          "solution": "22 मीटर 50 सेंटीमीटर और 25 मीटर 75 सेंटीमीटर को जोड़ना मीटर और सेंटीमीटर के अलग-अलग योग के साथ होता है। 22 + 25 के बराबर 47 मीटर होता है, और 50 + 75 के बराबर 125 सेंटीमीटर होता है। 125 सेंटीमीटर के बराबर 1 मीटर 25 सेंटीमीटर होता है, इसलिए कुल 48 मीटर 25 सेंटीमीटर हो जाता है। अन्य विकल्प योग की गणना गलत करते हैं या सेंटीमीटर को मीटर में बदलने में असमर्थ होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with appropriate use of standard Hindi terms for measurements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "22 मी 50 सेमी आणि 25 मी 75 सेमी जोडल्याने कोणता निकाल मिळतो?",
+          "choices": [
+            "48 मी 25 सेमी",
+            "47 मी 125 सेमी",
+            "48 मी 15 सेमी",
+            "47 मी 15 सेमी"
+          ],
+          "solution": "22 मी 50 सेमी आणि 25 मी 75 सेमी जोडणे हे मीटर आणि सेंटीमीटर अलग अलग जोडणे आहे. 22 + 25 हे 47 मीटर आहे, आणि 50 + 75 हे 125 सेंटीमीटर आहे. 125 सेंटीमीटर हे 1 मीटर 25 सेंटीमीटर च्या बरोबरीचे आहे, त्यामुळे एकूण 48 मीटर 25 सेंटीमीटर होते. इतर विकल्प कमीत कमी जोडण्याचे किंवा सेंटीमीटर ते मीटर मध्ये बदलण्याचे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for measurements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student adds centimeters without converting to meters, resulting in an invalid unit",
+        "Student adds meters and centimeters separately without carrying over the extra 100 cm to meters",
+        "Confuses adding centimeters as if they are separate from meters, not carrying over the extra 100 cm as 1 meter"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 48 m 25 cm. The solution is sound and matches the author's key. The distractors reflect common misconceptions about unit conversion and addition of mixed units.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 54,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 55,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 56,
+          "pageStart": 76,
+          "pageEnd": 77,
+          "headingPath": [
+            "11. Problems on Measurement"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:10:04.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

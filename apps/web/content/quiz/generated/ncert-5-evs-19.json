@@ -404,6 +404,101 @@
       "generatedAt": "2026-10-23T02:18:51.237Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What was the reason for putting neem leaves in the wooden box?",
+      "choices": [
+        "To protect the seeds from insects",
+        "To keep the seeds dry",
+        "To make the box smell good",
+        "To decorate the box"
+      ],
+      "answerIndex": 0,
+      "solution": "Neem leaves have natural insect-repelling properties, which help protect the seeds from being damaged by insects. The other options, such as keeping the seeds dry or making the box smell good, are not supported by the scientific properties of neem leaves. Decorating the box is also not a scientifically valid reason for using neem leaves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लकड़ी के बॉक्स में नीम के पत्ते क्यों रखे गए?",
+          "choices": [
+            "बीजों को कीटों से बचाने के लिए",
+            "बीजों को सुखा रखने के लिए",
+            "बॉक्स को अच्छा गंध देने के लिए",
+            "बॉक्स को सजाने के लिए"
+          ],
+          "solution": "नीम के पत्तों में प्राकृतिक कीट-प्रतिरोधी गुण होते हैं, जो बीजों को कीटों द्वारा नुकसान पहुंचाने से बचाते हैं। अन्य विकल्प, जैसे बीजों को सुखा रखना या बॉक्स को अच्छा गंध देना, नीम के पत्तों के वैज्ञानिक गुणों द्वारा समर्थित नहीं हैं। बॉक्स को सजाना भी नीम के पत्तों के उपयोग के लिए वैज्ञानिक रूप से वैध कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लाकडी बॉक्समध्ये नीम पाने का ठेवली गेली?",
+          "choices": [
+            "बीजांना फवारे विरूद्ध रक्षण करण्यासाठी",
+            "बीजांना शुष्क ठेवण्यासाठी",
+            "बॉक्सला चांगला वास देण्यासाठी",
+            "बॉक्सला सजवण्यासाठी"
+          ],
+          "solution": "नीम पानांमध्ये प्राकृतिक कीटक-विरोधी गुणधर्म असतात, जे बीजांना कीटकांकडून नुकसान होऊ नये म्हणून रक्षण करतात. बीजांना शुष्क ठेवणे किंवा बॉक्सला चांगला वास देणे या बाबी नीम पानांच्या वैज्ञानिक गुणधर्मांनी समर्थित नाहीत. बॉक्सला सजवणे हा देखील नीम पानांच्या वापरासाठी वैज्ञानिकरित्या वैध कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly assumes the purpose of neem leaves",
+        "focuses on the storage condition rather than the specific purpose",
+        "suggests a decorative purpose, not a protective one"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as neem leaves are known for their insect-repelling properties. The other options are not supported by the passage and represent common misconceptions about the purpose of neem leaves.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap119.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 19: A Seed Tells a Farmer’s Story"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap119.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 19: A Seed Tells a Farmer’s Story"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap119.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 19: A Seed Tells a Farmer’s Story"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:59:01.953Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

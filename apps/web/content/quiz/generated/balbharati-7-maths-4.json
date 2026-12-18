@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T21:20:57.629Z",
+  "generatedAt": "2026-11-07T09:27:47.099Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2034,6 +2034,481 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T10:59:29.825Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about angles in a linear pair?",
+      "choices": [
+        "They are complementary",
+        "They are vertically opposite",
+        "They are supplementary",
+        "They are congruent"
+      ],
+      "answerIndex": 2,
+      "solution": "Angles in a linear pair are supplementary because they form a straight line and their measures add up to 180 degrees. Complementary angles add up to 90 degrees, vertically opposite angles are formed when two lines intersect, and equal angles are not necessarily in a linear pair.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा रेखीय युग्म में कोणों के बारे में सही है?",
+          "choices": [
+            "वे पूरक होते हैं",
+            "वे लंबवत विपरीत होते हैं",
+            "वे संपूरक होते हैं",
+            "वे सर्वांगसम होते हैं"
+          ],
+          "solution": "रेखीय युग्म में कोण संपूरक होते हैं क्योंकि वे एक सीधी रेखा बनाते हैं और उनके माप एक साथ 180 डिग्री होते हैं। पूरक कोण 90 डिग्री तक जुड़ते हैं, लंबवत विपरीत कोण दो रेखाओं के प्रतिच्छेदन से बनते हैं, और सर्वांगसम कोण आवश्यक रूप से एक रेखीय युग्म में नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रेषीय जोडीतील कोनांबद्दल खरे आहे?",
+          "choices": [
+            "ते पूरक आहेत",
+            "ते व्हर्टिकलपर्यंत आहेत",
+            "ते संपूरक आहेत",
+            "ते सर्वसम आहेत"
+          ],
+          "solution": "रेषीय जोडीतील कोन संपूरक आहेत कारण ते एका थरगाल रेषेचा भाग आहेत आणि त्यांच्या मापांची बेरीज 180 अंश आहे. पूरक कोनांची बेरीज 90 अंश आहे, व्हर्टिकलपर्यंत कोन दोन रेषांच्या छेदनबिंदूवर तयार होतात, आणि सर्वसम कोन जरी रेषीय जोडीत असले तरी त्यांची बेरीज नक्की 180 अंश असेल असे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses linear pair with complementary angles",
+        "Incorrectly associates linear pair with vertically opposite angles",
+        null,
+        "students often confuse linear pairs with vertical angles, thinking they are always equal"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that angles in a linear pair are supplementary, as they form a straight line and add up to 180 degrees. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 25,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 26,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 27,
+          "pageStart": 43,
+          "pageEnd": 43,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:27:47.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an angle measures 110°, what is the measure of its supplement?",
+      "choices": [
+        "70°",
+        "110°",
+        "290°",
+        "90°"
+      ],
+      "answerIndex": 0,
+      "solution": "The supplement of an angle is found by subtracting its measure from 180°. So, 180° - 110° = 70°. The other options do not correctly calculate the supplement.",
+      "checkExpr": "180-110",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोण का माप 110° है, तो इसके संपूरक का माप क्या है?",
+          "choices": [
+            "70°",
+            "110°",
+            "290°",
+            "90°"
+          ],
+          "solution": "कोण के संपूरक की गणना 180° में से इसके माप को घटाकर की जाती है। इसलिए, 180° - 110° = 70°। अन्य विकल्प सही रूप से संपूरक की गणना नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक कोन 110° च्या मापाचा असेल, तर त्याच्या पूरकाचे माप किती असेल?",
+          "choices": [
+            "70°",
+            "110°",
+            "290°",
+            "90°"
+          ],
+          "solution": "कोनाचे पूरक ते कोन असते ज्याचे माप 180° मधून त्या कोनाचे माप वजा केल्याने मिळते. म्हणून, 180° - 110° = 70°. इतर विकल्प योग्यरित्या पूरक गणले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses supplementary angles with congruent angles",
+        "Confuses supplementary angle with reflex angle by adding 180° to the given angle",
+        "Confuses supplementary angles with complementary angles"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, and the reasoning aligns with common misconceptions. The correct answer is 70°, and the distractors reflect typical errors students might make.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 22,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 23,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 24,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:27:47.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two angles are supplementary, what is the sum of their measures?",
+      "choices": [
+        "90°",
+        "180°",
+        "360°",
+        "45°"
+      ],
+      "answerIndex": 1,
+      "solution": "Supplementary angles are defined as two angles whose measures add up to 180°. The other options are incorrect because 90° is the sum of complementary angles, 360° is the total for a full circle, and 45° is not a standard angle sum in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो कोण संपूरक हैं, तो उनके मापों का योग क्या है?",
+          "choices": [
+            "90°",
+            "180°",
+            "360°",
+            "45°"
+          ],
+          "solution": "संपूरक कोण दो कोण होते हैं जिनके मापों का योग 180° होता है। अन्य विकल्प गलत हैं क्योंकि 90° संपूरक कोणों के योग के बजाय पूरक कोणों के योग के रूप में होता है, 360° एक पूर्ण वृत्त के कुल कोण होते हैं और 45° इस संदर्भ में एक मानक कोण योग नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, and the correct answer remains in the same position. The technical terms like 'संपूरक कोण' (supplementary angles) are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन कोन अतिरिक्त असतील, तर त्यांच्या मापांची बेरीज किती असते?",
+          "choices": [
+            "90°",
+            "180°",
+            "360°",
+            "45°"
+          ],
+          "solution": "अतिरिक्त कोन म्हणजे दोन कोन ज्यांच्या मापांची बेरीज 180° असते. इतर विकल्प चूक आहेत कारण 90° ही अपूर्णांक कोनांची बेरीज आहे, 360° ही पूर्ण वर्तुळाची एकूण बेरीज आहे आणि 45° ही या संदर्भात सामान्य कोन बेरीज नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses supplementary angles with complementary angles",
+        null,
+        "Incorrectly assumes the sum is 360°",
+        "Misinterprets the definition of supplementary angles as 45°"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear definition of supplementary angles. The correct answer is 180°, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 22,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 23,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 24,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:27:47.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In the figure, ∠A and ∠B are adjacent angles and form a linear pair. If m∠A = 50°, what is the measure of ∠B?",
+      "choices": [
+        "130°",
+        "100°",
+        "120°",
+        "50°"
+      ],
+      "answerIndex": 0,
+      "solution": "Since ∠A and ∠B form a linear pair, their measures must add up to 180°. If ∠A is 50°, then ∠B = 180° - 50° = 130°. The other options are incorrect because 100° and 120° are not valid sums for a linear pair, and 50° would mean the angles are not supplementary.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आकृति में, ∠A और ∠B समीपवर्ती कोण हैं और एक रैखिक युग्म बनाते हैं। यदि m∠A = 50°, तो ∠B का माप क्या है?",
+          "choices": [
+            "130°",
+            "100°",
+            "120°",
+            "50°"
+          ],
+          "solution": "क्योंकि ∠A और ∠B एक रैखिक युग्म बनाते हैं, इसके मापों का योग 180° होना चाहिए। यदि ∠A 50° है, तो ∠B = 180° - 50° = 130°। अन्य विकल्प गलत हैं क्योंकि 100° और 120° एक रैखिक युग्म के लिए वैध योग नहीं हैं, और 50° के बराबर होने पर कोण संपूरक नहीं होंगे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard geometry terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत, ∠A आणि ∠B हे जवळचे कोन आहेत आणि रेषीय जोडी बनवतात. जर m∠A = 50° असेल, तर ∠B चे माप किती असेल?",
+          "choices": [
+            "130°",
+            "100°",
+            "120°",
+            "50°"
+          ],
+          "solution": "कारण ∠A आणि ∠B रेषीय जोडी बनवतात, त्यांच्या मापांची बेरीज 180° असावी. जर ∠A 50° असेल, तर ∠B = 180° - 50° = 130°. इतर विकल्प अयोग्य आहेत कारण 100° आणि 120° रेषीय जोडीसाठी वैध बेरीज नाहीत आणि 50° असेल तर कोन असंपूर्ण असतील.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 50° to 80° instead of subtracting from 180°",
+        "Chooses a value that is not the supplement of 50°",
+        "Misunderstands the relationship between adjacent angles and the linear pair"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the definition of a linear pair. The correct answer is 130°, and the reasoning for the other options is plausible for common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 22,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 23,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 24,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:27:47.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If two complementary angles are in the ratio 2:3, what is the measure of the smaller angle?",
+      "choices": [
+        "36°",
+        "54°",
+        "18°",
+        "72°"
+      ],
+      "answerIndex": 0,
+      "solution": "Let the two angles be 2x and 3x. Since they are complementary, 2x + 3x = 90°. Solving for x gives x = 18°, so the smaller angle is 2x = 36°. The other options do not correctly solve the equation or apply the ratio.",
+      "checkExpr": "(90/(2+3))*2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो पूरक कोण 2:3 के अनुपात में हैं, तो छोटे कोण का माप क्या है?",
+          "choices": [
+            "36°",
+            "54°",
+            "18°",
+            "72°"
+          ],
+          "solution": "मान लीजिए दो कोण 2x और 3x हैं। चूंकि वे पूरक हैं, 2x + 3x = 90°। x के लिए हल करने पर x = 18° प्राप्त होता है, इसलिए छोटा कोण 2x = 36° है। अन्य विकल्प गलत रूप से समीकरण हल करते हैं या अनुपात का उपयोग नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन पूरक कोन 2:3 च्या गुणोत्तरात असतील, तर लहान कोनाचे माप किती असेल?",
+          "choices": [
+            "36°",
+            "54°",
+            "18°",
+            "72°"
+          ],
+          "solution": "मानू दोन कोन 2x आणि 3x आहेत. ते पूरक असल्याने, 2x + 3x = 90°. x चे मूल्य शोधल्यास x = 18°, म्हणून लहान कोन 2x = 36° असेल. इतर विकल्प योग्यरित्या समीकरण सोडवत नाहीत किंवा गुणोत्तर लागू करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for 'complementary angles' and 'ratio'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses complementary angles with supplementary angles, thinking 2:3 ratio adds to 180° instead of 90°",
+        "Confuses the ratio and calculates the larger angle instead",
+        "Fails to apply the ratio properly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the definition of complementary angles. The correct answer is 36°, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 22,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 23,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 24,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "4. Angles and Pairs of Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:27:47.099Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -907,6 +907,595 @@
       "generatedAt": "2026-11-02T10:16:13.422Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the formula for the area of a trapezium?",
+      "choices": [
+        "Area = base × height",
+        "Area = ½ × product of diagonals",
+        "Area = ½ × height × sum of parallel sides",
+        "Area = base × height × sum of parallel sides"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct formula for the area of a trapezium is ½ × height × sum of parallel sides. The other options are incorrect because they do not match the standard formula for the area of a trapezium. The first option is the formula for a parallelogram, the second is for a rhombus, and the fourth is not a standard formula at all.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समलंब चतुर्भुज के क्षेत्रफल का सूत्र क्या है?",
+          "choices": [
+            "क्षेत्रफल = आधार × ऊंचाई",
+            "क्षेत्रफल = ½ × विकर्णों का गुणनफल",
+            "क्षेत्रफल = ½ × ऊंचाई × समांतर भुजाओं का योग",
+            "क्षेत्रफल = आधार × ऊंचाई × समांतर भुजाओं का योग"
+          ],
+          "solution": "एक समलंब चतुर्भुज के क्षेत्रफल का सही सूत्र ½ × ऊंचाई × समांतर भुजाओं का योग है। अन्य विकल्प गलत हैं क्योंकि वे समलंब चतुर्भुज के क्षेत्रफल के मानक सूत्र के अनुरूप नहीं हैं। पहला विकल्प समांतर चतुर्भुज के लिए है, दूसरा विकल्प समचतुर्भुज के लिए है, और चौथा विकल्प कोई मानक सूत्र नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणाच्या क्षेत्रफळाचा सूत्र काय आहे?",
+          "choices": [
+            "क्षेत्रफळ = आधार × उंची",
+            "क्षेत्रफळ = ½ × विकर्णांचा गुणाकार",
+            "क्षेत्रफळ = ½ × उंची × समांतर बाजूंची बेरीज",
+            "क्षेत्रफळ = आधार × उंची × समांतर बाजूंची बेरीज"
+          ],
+          "solution": "त्रिकोणाच्या क्षेत्रफळाचा योग्य सूत्र ½ × उंची × समांतर बाजूंची बेरीज आहे. इतर विकल्प चुकीचे आहेत कारण ते त्रिकोणाच्या क्षेत्रफळाच्या मानक सूत्राशी जुळत नाहीत. पहिला विकल्प समांतर चौकोनाचा सूत्र आहे, दुसरा विकर्णांचा गुणाकार आहे आणि चौथा विकल्प कोणताही मानक सूत्र नाही.",
+          "imageAlt": null,
+          "critique": "The question is about a 'trapezium' in English, but the Marathi translation incorrectly refers to it as 'त्रिकोण' (triangle). This is a major meaning error. The correct Marathi term for trapezium is 'समलंब चौकोन' or 'समलंब चौकोनाचा'.",
+          "flag": "translation critique: meaning changed; terms not the board's"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula for a parallelogram",
+        "Confuses the formula for a rhombus",
+        null,
+        "Confuses the formula for the area of a trapezium with a combination of base, height, and parallel sides, thinking they should all be multiplied together"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct formula for the area of a trapezium is indeed ½ × height × sum of parallel sides. The other options are correctly identified as misconceptions or incorrect formulas.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 9,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 10,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 11,
+          "pageStart": 24,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 7: Area",
+            "SUMMARY",
+            "LEARNING MATERIAL SHEETS"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:12:16.882Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the correct formula for the area of a rhombus?",
+      "choices": [
+        "Area = base × height",
+        "Area = ½ × product of diagonals",
+        "Area = ½ × base × height",
+        "Area = base × height × sum of parallel sides"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct formula for the area of a rhombus is ½ × product of diagonals. The other options are incorrect because they do not match the standard formula for the area of a rhombus. The first option is the formula for a parallelogram, the third is for a trapezium, and the fourth is not a standard formula at all.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक समचतुर्भुज के क्षेत्रफल का सही सूत्र है?",
+          "choices": [
+            "क्षेत्रफल = आधार × ऊंचाई",
+            "क्षेत्रफल = ½ × विकर्णों का गुणनफल",
+            "क्षेत्रफल = ½ × आधार × ऊंचाई",
+            "क्षेत्रफल = आधार × ऊंचाई × समांतर भुजाओं का योग"
+          ],
+          "solution": "एक समचतुर्भुज के क्षेत्रफल का सही सूत्र ½ × विकर्णों का गुणनफल है। अन्य विकल्प गलत हैं क्योंकि वे समचतुर्भुज के क्षेत्रफल के मानक सूत्र के अनुरूप नहीं हैं। पहला विकल्प समांतर चतुर्भुज के लिए है, तीसरा विकल्प समलंब चतुर्भुज के लिए है, और चौथा विकल्प कोई मानक सूत्र ही नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते चौरसाच्या क्षेत्रफळाचे योग्य सूत्र आहे?",
+          "choices": [
+            "क्षेत्रफळ = आधार × उंची",
+            "क्षेत्रफळ = ½ × विकर्णांचा गुणाकार",
+            "क्षेत्रफळ = ½ × आधार × उंची",
+            "क्षेत्रफळ = आधार × उंची × समांतर बाजूंची बेरीज"
+          ],
+          "solution": "चौरसाच्या क्षेत्रफळाचे योग्य सूत्र ½ × विकर्णांचा गुणाकार आहे. इतर पर्याय चौरसाच्या क्षेत्रफळाच्या मानक सूत्राशी जुळत नाहीत. पहिला पर्याय समांतर चौकोनाचे सूत्र आहे, तिसरा पर्याय समलंब चौकोनाचे आहे आणि चौथा पर्याय खास नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology. The correct answer remains option (2), and the distractors are still incorrect as in the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula for a parallelogram",
+        null,
+        "Confuses the formula for the area of a triangle with that of a rhombus",
+        "Confuses the formula for a trapezium"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct formula for the area of a rhombus is ½ × product of diagonals. The other options are incorrect, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 9,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 10,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 11,
+          "pageStart": 24,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 7: Area",
+            "SUMMARY",
+            "LEARNING MATERIAL SHEETS"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:12:16.882Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A rectangular field has a length of 14 m and a width of 12 m. A crosspath is built inside it. What additional measurement is needed to find the area of the crosspath?",
+      "choices": [
+        "The width of the crosspath",
+        "The perimeter of the field",
+        "The number of trees in the field",
+        "The height of the field"
+      ],
+      "answerIndex": 0,
+      "solution": "To calculate the area of the crosspath, we need to know its width. The perimeter, number of trees, and height are not directly relevant to calculating the crosspath's area.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयताकार मैदान की लंबाई 14 मीटर और चौड़ाई 12 मीटर है। इसके अंदर एक क्रॉस पथ बनाया गया है। क्रॉस पथ का क्षेत्रफल ज्ञात करने के लिए अतिरिक्त कौन-सी माप की आवश्यकता है?",
+          "choices": [
+            "क्रॉस पथ की चौड़ाई",
+            "मैदान का परिमाप",
+            "मैदान में पेड़ों की संख्या",
+            "मैदान की ऊंचाई"
+          ],
+          "solution": "क्रॉस पथ के क्षेत्रफल की गणना करने के लिए हमें इसकी चौड़ाई की आवश्यकता होती है। परिमाप, पेड़ों की संख्या और ऊंचाई क्रॉस पथ के क्षेत्रफल की गणना से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आयताकृती खेळाची जागा 14 मीटर लांब आहे आणि 12 मीटर रुंद आहे. त्यामध्ये एक चौकशी काढली गेली आहे. चौकशीच्या क्षेत्राचे शिवाय अतिरिक्त मापन काय आहे जे शोधण्यासाठी आवश्यक आहे?",
+          "choices": [
+            "चौकशीची रुंदी",
+            "खेळाची परिमिती",
+            "खेळातील झाडांची संख्या",
+            "खेळाची उंची"
+          ],
+          "solution": "चौकशीच्या क्षेत्राचे गणना करण्यासाठी, आम्हाला तिच्या रुंदीची आवश्यकता असते. परिमिती, झाडांची संख्या आणि उंची चौकशीच्या क्षेत्राच्या गणनेशी सीधा संबंधित नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses perimeter with area, thinking perimeter can determine area",
+        "Confuses area with count of objects in the field",
+        "does not understand what a crosspath is"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 0, as the width of the crosspath is necessary to calculate its area. The other options are clearly irrelevant, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:12:16.882Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the area of a trapezium with parallel sides of 8 cm and 12 cm and a height of 5 cm?",
+      "choices": [
+        "50 cm²",
+        "65 cm²",
+        "70 cm²",
+        "40 cm²"
+      ],
+      "answerIndex": 0,
+      "solution": "The formula for the area of a trapezium is ½ × (sum of parallel sides) × height. Substituting the values, we get ½ × (8 + 12) × 5 = ½ × 20 × 5 = 10 × 5 = 50 cm². The answer 60 cm² is obtained by miscalculating the sum of the parallel sides as 24 instead of 20. The other options result from incorrect calculations or misapplying the formula.",
+      "checkExpr": "(8+12)/2*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "8 सेमी और 12 सेमी के समांतर भुजाओं वाले एक समलंब का क्षेत्रफल क्या है और ऊंचाई 5 सेमी है?",
+          "choices": [
+            "50 वर्ग सेमी",
+            "65 वर्ग सेमी",
+            "70 वर्ग सेमी",
+            "40 वर्ग सेमी"
+          ],
+          "solution": "समलंब के क्षेत्रफल का सूत्र ½ × (समांतर भुजाओं का योग) × ऊंचाई होता है। मान रखने पर, हमें ½ × (8 + 12) × 5 = ½ × 20 × 5 = 10 × 5 = 50 वर्ग सेमी मिलता है। समांतर भुजाओं के योग को 24 के बजाय 20 मानकर 60 वर्ग सेमी का उत्तर प्राप्त किया जाता है। अन्य विकल्प गलत गणना या सूत्र के गलत उपयोग से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "8 सेमी आणि 12 सेमी लांबीच्या समांतर बाजूंसह आणि 5 सेमी उंची असलेल्या चौकोनाचे क्षेत्रफळ किती असेल?",
+          "choices": [
+            "50 सेमी²",
+            "65 सेमी²",
+            "70 सेमी²",
+            "40 सेमी²"
+          ],
+          "solution": "चौकोनाच्या क्षेत्रफळाचा सूत्र ½ × (समांतर बाजूंची बेरीज) × उंची आहे. मूल्यांचा वापर करून, आपणास ½ × (8 + 12) × 5 = ½ × 20 × 5 = 10 × 5 = 50 सेमी² मिळते. समांतर बाजूंची बेरीज 20 ऐवजी 24 मानल्यामुळे 60 सेमी² उत्तर मिळते. इतर उत्तरे चुकीच्या गणना किंवा सूत्राच्या चुकीच्या अॅप्लिकेशनमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the parallel sides and multiplying by height without dividing by 2",
+        "Confuses the formula for the area of a trapezium with adding the bases and multiplying by height without dividing by 2",
+        "Miscalculates the area by forgetting to divide by 2, using (8 + 12) * 5 = 100, then incorrectly halving it to 40"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 50 cm², calculated using the trapezium area formula. The author's solution and reasoning for the distractors are accurate and reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 9,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 10,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 11,
+          "pageStart": 24,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 7: Area",
+            "SUMMARY",
+            "LEARNING MATERIAL SHEETS"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:12:16.882Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A triangle has base BC and third vertex A lying on a line l parallel to BC. If BC = 6 cm and the perpendicular distance from A to BC is 4 cm, what is the area of the triangle?",
+      "choices": [
+        "12 cm²",
+        "18 cm²",
+        "24 cm²",
+        "36 cm²"
+      ],
+      "answerIndex": 0,
+      "solution": "The area of a triangle is ½ × base × height. Here, the base is 6 cm and the height is 4 cm, so ½ × 6 × 4 = 12 cm². Other options incorrectly multiply base and height without halving, or use incorrect values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज के आधार BC है और तीसरा शीर्ष A रेखा l पर है जो BC के समांतर है। यदि BC = 6 सेमी और A की BC से लंब दूरी 4 सेमी है, तो त्रिभुज का क्षेत्रफल क्या है?",
+          "choices": [
+            "12 सेमी²",
+            "18 सेमी²",
+            "24 सेमी²",
+            "36 सेमी²"
+          ],
+          "solution": "एक त्रिभुज का क्षेत्रफल ½ × आधार × ऊंचाई होता है। यहां, आधार 6 सेमी और ऊंचाई 4 सेमी है, इसलिए ½ × 6 × 4 = 12 सेमी²। अन्य विकल्प आधार और ऊंचाई को बिना आधा किए गुणा कर देते हैं, या गलत मानों का उपयोग करते हैं।",
+          "imageAlt": "एक त्रिभुज ABC जिसका आधार BC = 6 सेमी है और शीर्ष A रेखा l पर है जो BC के समांतर है। A की BC से लंब दूरी 4 सेमी है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणाचे बेस BC आहे आणि तिसरा शिरोबिंदू A बीसीला समांतर असलेल्या रेषेवर आहे. जर BC = 6 सेमी आणि A ची BC पासून लंब अंतर 4 सेमी असेल, तर त्रिकोणाचे क्षेत्रफळ किती असेल?",
+          "choices": [
+            "12 सेमी²",
+            "18 सेमी²",
+            "24 सेमी²",
+            "36 सेमी²"
+          ],
+          "solution": "त्रिकोणाचे क्षेत्रफळ ½ × आधार × उंची असते. येथे आधार 6 सेमी आहे आणि उंची 4 सेमी आहे, म्हणून ½ × 6 × 4 = 12 सेमी². इतर विकल्प आधार आणि उंची गुणिल्यानंतर अर्धा करत नाहीत किंवा चुकीच्या मूल्यांचा वापर करतात.",
+          "imageAlt": "त्रिकोण ABC ज्याचे बेस BC = 6 सेमी आहे आणि शिरोबिंदू A बीसीला समांतर असलेल्या रेषेवर आहे. A ची BC पासून लंब अंतर 4 सेमी आहे.",
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A triangle ABC with base BC = 6 cm and vertex A lying on a line l parallel to BC. The perpendicular distance from A to BC is 4 cm.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "B",
+              "x": 2,
+              "y": 2,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 8,
+              "y": 2,
+              "label": "C"
+            },
+            {
+              "id": "A",
+              "x": 5,
+              "y": 5,
+              "label": "A"
+            },
+            {
+              "id": "O",
+              "x": 5,
+              "y": 5,
+              "label": "O"
+            }
+          ],
+          "segments": [
+            {
+              "from": "B",
+              "to": "C",
+              "label": "BC"
+            },
+            {
+              "from": "A",
+              "to": "B",
+              "kind": "segment"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "kind": "segment"
+            },
+            {
+              "from": "A",
+              "to": "O",
+              "kind": "segment",
+              "dashed": true
+            }
+          ],
+          "arcs": [
+            {
+              "center": "O",
+              "radius": 1,
+              "from": 0,
+              "to": 180,
+              "sector": false,
+              "shade": false
+            }
+          ],
+          "texts": [
+            {
+              "x": 5,
+              "y": 6,
+              "label": "l"
+            }
+          ]
+        },
+        "labels": {
+          "BC": {
+            "en": "BC",
+            "hi": "BC",
+            "mr": "BC"
+          },
+          "A": {
+            "en": "A"
+          },
+          "B": {
+            "en": "B"
+          },
+          "C": {
+            "en": "C"
+          },
+          "l": {
+            "en": "l"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "multiplies base and height without dividing by 2",
+        "uses incorrect base or height values",
+        "assumes the height is greater than it is"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The area of a triangle is ½ × base × height, and the given values (6 cm and 4 cm) yield 12 cm². The distractors reflect common misconceptions, such as forgetting to halve the product or using incorrect values.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp207.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Area",
+            "7.1 Rectangle and Squares"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T22:12:16.882Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

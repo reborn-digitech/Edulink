@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T03:26:06.466Z",
+  "generatedAt": "2026-11-07T14:00:16.441Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2339,6 +2339,701 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T15:57:02.733Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of the plasticity of soil?",
+      "choices": [
+        "Soil being used to make earthen pots",
+        "Soil holding water for the whole year",
+        "Soil being used to grow plants",
+        "Soil having different types of particles"
+      ],
+      "answerIndex": 0,
+      "solution": "Plasticity of soil refers to its ability to be shaped when wet, which is demonstrated when soil is used to make earthen pots. This shows the soil's capacity to change form under pressure. The other options describe soil's water retention, fertility, or composition, which are not related to plasticity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा मिट्टी की प्लास्टिसिटी का उदाहरण है?",
+          "choices": [
+            "मिट्टी का गारे के बर्तन बनाने में उपयोग करना",
+            "मिट्टी के पूरे वर्ष तक पानी धारण करना",
+            "मिट्टी का पौधों के उगाने में उपयोग करना",
+            "मिट्टी में विभिन्न प्रकार के कण होना"
+          ],
+          "solution": "मिट्टी की प्लास्टिसिटी का अर्थ है गीली अवस्था में आकृति बदलने की क्षमता, जो मिट्टी के गारे के बर्तन बनाने में देखी जा सकती है। यह मिट्टी के आकृति बदलने की क्षमता को दर्शाता है। अन्य विकल्प मिट्टी के जल धारण क्षमता, उर्वरकता या संरचना का वर्णन करते हैं, जो प्लास्टिसिटी से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जमीनच्या प्लास्टिकतेचे उदाहरण आहे?",
+          "choices": [
+            "जमीन खांबड्याचे बांधण्यासाठी वापरणे",
+            "जमीन एकूण वर्षभर पाणी धरणे",
+            "जमीन वनस्पती लावण्यासाठी वापरणे",
+            "जमीन विविध प्रकारच्या कणांनी बनलेली असणे"
+          ],
+          "solution": "जमीनची प्लास्टिकता ही तिची नम अवस्थेत आकार बदलण्याची क्षमता आहे, जी जमीन खांबड्याचे बांधण्यासाठी वापरल्यास दर्शवली जाते. हे जमीनच्या दाबाखाली आकार बदलण्याची क्षमतेचे द्योतक आहे. इतर विकल्प जमीनच्या पाणी धारणेची, पोषकता किंवा रचनेची वर्णन करतात, जी प्लास्टिकतेशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi technical terms used for soil properties.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Mistakenly identifies soil's water holding capacity as plasticity",
+        "Confuses the purpose of soil with its properties",
+        "Misinterprets soil texture as plasticity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as plasticity refers to the ability of soil to be shaped, which is demonstrated by making earthen pots. The other options represent misunderstandings of soil properties such as water retention, utility for plant growth, and texture.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 30,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 31,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 32,
+          "pageStart": 34,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 33,
+          "pageStart": 35,
+          "pageEnd": 35,
+          "headingPath": [
+            "3. Properties of Natural Resources",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:00:16.441Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main reason why sandy soil is less fertile?",
+      "choices": [
+        "It contains a large proportion of organic materials",
+        "It is easy to plough",
+        "It has a high water holding capacity",
+        "The particles do not dissolve in water"
+      ],
+      "answerIndex": 3,
+      "solution": "Sandy soil is less fertile because its particles do not dissolve in water, which limits the ability of the soil to retain and supply nutrients. This lack of nutrient retention directly affects plant growth. Other options are incorrect because organic materials would increase fertility, ease of ploughing is unrelated to fertility, and high water holding capacity would generally improve fertility.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रेतीली मिट्टी कम उपजाऊ क्यों होती है?",
+          "choices": [
+            "इसमें जैविक पदार्थों का बड़ा अनुपात होता है",
+            "इसे जोतना आसान होता है",
+            "इसकी जल धारण क्षमता उच्च होती है",
+            "कण पानी में घुल नहीं जाते"
+          ],
+          "solution": "रेतीली मिट्टी कम उपजाऊ होती है क्योंकि इसके कण पानी में घुल नहीं जाते, जो मिट्टी के पोषक तत्वों को बरकरार रखने और प्रदान करने की क्षमता को सीमित करता है। इस अभाव के कारण पौधों की वृद्धि प्रभावित होती है। अन्य विकल्प गलत हैं क्योंकि जैविक पदार्थों की उपस्थिति उपजाऊपन बढ़ाएगी, जोतने में आसानी उपजाऊपन से संबंधित नहीं है, और उच्च जल धारण क्षमता आमतौर पर उपजाऊपन में सुधार करती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for soil science.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोरड्या मातीची फळबाग ओळखा?",
+          "choices": [
+            "त्यात जैविक सामग्रीचा मोठा भाग असतो",
+            "ती खोदण्यास सोपी असते",
+            "तिची पाणी धारण क्षमता उच्च असते",
+            "कणांना पाण्यात विरघळत नाही"
+          ],
+          "solution": "कोरड्या मातीची फळबाग ओळखा कारण तिच्या कणांना पाण्यात विरघळत नाही, जे मातीच्या पोषक घटकांच्या रखेवटी आणि पुरवठ्याच्या क्षमतेवर मर्यादा आणते. ही घटना वनस्पतींच्या वाढीवर सीधा परिणाम करते. इतर विकल्प चुकीचे आहेत कारण जैविक सामग्री फळबाग वाढवेल, खोदण्यास सोपी असणे फळबागेशी संबंधित नाही आणि उच्च पाणी धारण क्षमता सामान्यतः फळबाग वाढवेल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option 3, and all distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses silt soil with sandy soil",
+        "Focuses on ease of ploughing, which is mentioned but not the main reason for low fertility",
+        "Focuses on water holding capacity, which is a property of clay soil, not sandy soil",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as sandy soil's low fertility is due to its particles not dissolving in water, which prevents nutrient availability. The author's reasoning is sound and matches the scientific understanding.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 30,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 31,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 32,
+          "pageStart": 34,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 33,
+          "pageStart": 35,
+          "pageEnd": 35,
+          "headingPath": [
+            "3. Properties of Natural Resources",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:00:16.441Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is an example of a natural resource that can be reused and recycled?",
+      "choices": [
+        "Sunlight",
+        "Fresh water",
+        "Coal",
+        "Natural gas"
+      ],
+      "answerIndex": 1,
+      "solution": "Fresh water is a natural resource that can be reused and recycled through processes like purification and recharging of groundwater. The correct answer is 'Fresh water'. Sunlight is not a resource that can be reused in this way. Coal and natural gas are non-renewable resources and cannot be easily reused or recycled.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक प्राकृतिक संसाधन है जिसका पुनः उपयोग एवं पुनर्चक्रण किया जा सकता है?",
+          "choices": [
+            "सूर्य का प्रकाश",
+            "ताजा जल",
+            "कोयला",
+            "प्राकृतिक गैस"
+          ],
+          "solution": "ताजा जल एक प्राकृतिक संसाधन है जिसका पुनः उपयोग एवं पुनर्चक्रण जल के शोधन एवं भूजल के पुनर्भरण के प्रक्रमों द्वारा किया जा सकता है। सही उत्तर 'ताजा जल' है। सूर्य का प्रकाश एक ऐसा संसाधन नहीं है जिसका इस तरह पुनः उपयोग किया जा सके। कोयला एवं प्राकृतिक गैस अक्षय संसाधन नहीं हैं एवं इनका सरलता से पुनः उपयोग या पुनर्चक्रण नहीं किया जा सकता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for natural resources.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक प्राकृतिक संसाधन आहे जे पुनर्वापर केले जाऊ शकते आणि पुनर्संकलन केले जाऊ शकते?",
+          "choices": [
+            "सूर्यप्रकाश",
+            "ताजे पाणी",
+            "कोळसा",
+            "प्राकृतिक वायू"
+          ],
+          "solution": "ताजे पाणी हे पुनर्परिशोधन आणि भूजलाच्या पुनर्भरतेच्या प्रक्रियांद्वारे पुनर्वापर केले जाऊ शकते. योग्य उत्तर 'ताजे पाणी' आहे. सूर्यप्रकाश हे अशा प्रकारे पुनर्वापर करता येणारे संसाधन नाही. कोळसा आणि प्राकृतिक वायू हे अक्षय नसलेले संसाधन आहेत आणि त्यांचा सहज पुनर्वापर किंवा पुनर्संकलन करता येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for environmental concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses renewable and non-renewable resources",
+        null,
+        "Misunderstands the concept of reuse and recycling",
+        "Fails to differentiate between renewable and non-renewable resources"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Fresh water is a natural resource that can be reused and recycled through purification and recharging. The other options are either non-renewable (coal, natural gas) or not a resource that can be reused in the same way (sunlight).",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 24,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 25,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 26,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:00:16.441Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is an example of the principle that air pressure decreases when its velocity increases?",
+      "choices": [
+        "A balloon inflating",
+        "A straw fountain",
+        "A glass of water with ice cubes",
+        "A paper flying in the wind"
+      ],
+      "answerIndex": 3,
+      "solution": "When wind blows, the air velocity increases, and the pressure decreases. This is why a paper flies in the wind. The other options do not demonstrate this principle. A balloon inflating is due to air entering it, a straw fountain is due to pressure differences, and a glass with ice cubes involves condensation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा वायु के दाब में कमी होने के सिद्धांत का उदाहरण है जब इसका वेग बढ़ जाता है?",
+          "choices": [
+            "एक गुब्बारा फूल रहा है",
+            "एक नली के ऊपर जल का फव्वारा",
+            "बर्फ के टुकड़ों वाला एक ग्लास पानी",
+            "हवा में उड़ता हुआ कागज"
+          ],
+          "solution": "जब हवा बहती है, तो वायु के वेग में वृद्धि होती है और दाब कम हो जाता है। इसी कारण एक कागज हवा में उड़ जाता है। अन्य विकल्प इस सिद्धांत को दर्शाते नहीं हैं। एक गुब्बारा फूल रहा है इसका कारण वायु के अंदर जाना है, एक नली के ऊपर जल का फव्वारा दाब अंतर के कारण होता है, और बर्फ के टुकड़ों वाले ग्लास में वाष्पीकरण शामिल होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वायु दाब कमी होतो जेव्हा त्याचा वेग वाढतो या नियमाचे उदाहरण आहे?",
+          "choices": [
+            "एक बॅलून फुगत आहे",
+            "एक चूस फवारा",
+            "बर्फाच्या घनट्यांसह एक ग्लास पाणी",
+            "वाऱ्यात उडणारा एक कागद"
+          ],
+          "solution": "जेव्हा वाऱ्याचा वेग वाढतो तेव्हा वायुचा दाब कमी होतो. यामुळे वाऱ्यात उडणारा कागद आहे. इतर विकल्प या नियमाचे उदाहरण दर्शवत नाहीत. बॅलून फुगत असतो कारण त्यात वायू जातो, चूस फवारा दाबातील फरकामुळे होतो आणि बर्फाच्या घनट्यांसह ग्लास पाणी वाफ बनण्यामुळे होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option (3) and the distractors are still incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses inflation with pressure changes",
+        "Thinks the fountain is due to pressure, not velocity",
+        "Mixes up condensation with pressure changes",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the principle of air pressure decreasing with velocity is demonstrated by a paper flying in the wind. The author's reasoning aligns with the physics of Bernoulli's principle. The distractors reflect common misconceptions about pressure and velocity.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 24,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 25,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 26,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:00:16.441Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a glass of water is kept in the freezer, from which part does the water first start freezing?",
+      "choices": [
+        "From the top surface",
+        "From the bottom",
+        "From the middle",
+        "From all sides equally"
+      ],
+      "answerIndex": 0,
+      "solution": "Water's density is highest at 4°C, so as it cools, the denser water sinks, and the less dense water remains at the surface. When the surface temperature drops below 4°C, the water there begins to freeze first. The bottom and middle would not freeze first because the colder, less dense water stays near the top. Freezing from all sides equally does not occur because the surface is the first to reach the freezing point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक ग्लास पानी को फ्रीजर में रखा जाता है, तो पानी पहले किस हिस्से से जमना शुरू हो जाता है?",
+          "choices": [
+            "ऊपरी सतह से",
+            "तल से",
+            "मध्य से",
+            "सभी ओर से बराबर रूप से"
+          ],
+          "solution": "पानी की घनत्व 4°C पर सबसे अधिक होता है, इसलिए जब यह ठंडा होता है, तो घने पानी का नीचे डूब जाता है और कम घनत्व वाला पानी सतह पर रहता है। जब सतह का तापमान 4°C से नीचे गिर जाता है, तो वहां पानी पहले जमना शुरू हो जाता है। तल और मध्य पहले जम नहीं सकते क्योंकि ठंडा, कम घनत्व वाला पानी ऊपर रहता है। सभी ओर से बराबर रूप से जमना नहीं होता क्योंकि सतह सबसे पहले हिमांक बिंदु तक पहुंचती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard scientific terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका काचेच्या ग्लासमध्ये पाणी फ्रीजरमध्ये ठेवले जाईल, तर पाणी सर्वप्रथम कुठून थांबत जाईल?",
+          "choices": [
+            "उपरी सतह वरून",
+            "तळावरून",
+            "मध्यातून",
+            "सर्व बाजूंनी समान प्रमाणात"
+          ],
+          "solution": "पाण्याची घनता 4°C वर सर्वात जास्त असते, म्हणून जेव्हा ते थंड होते तेव्हा घनतर पाणी खाली जाते आणि कमी घनतेचे पाणी सतहवर राहते. जेव्हा सतहचे तापमान 4°C पेक्षा कमी होते, तेव्हा तिथे पाणी सर्वप्रथम जमते. तळावर आणि मध्यातून जमणे सर्वप्रथम होत नाही कारण थंड, कमी घनतेचे पाणी वर राहते. सर्व बाजूंनी समान प्रमाणात जमणे होत नाही कारण सतह सर्वात प्रथम जमण्याच्या बिंदूला पोहोचते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific concepts, with appropriate Marathi terminology used for physical properties like 'घनता' (density) and 'तापमान' (temperature).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes freezing starts from the bottom due to gravity",
+        "Misunderstands the temperature gradient in water",
+        "Incorrectly assumes uniform freezing"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that water's anomalous expansion causes it to freeze from the top first, as the surface cools below 4°C first. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 27,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 28,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 29,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:00:16.441Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does a glass of water with ice cubes develop water droplets on its outer surface?",
+      "choices": [
+        "Because air is transparent",
+        "Because air has mass and weight",
+        "Because of the condensation of water vapour",
+        "Because of the scattering of light"
+      ],
+      "answerIndex": 2,
+      "solution": "The water droplets form when the air around the glass cools down, causing the water vapour in the air to condense. This is a result of the cooling of the air and the decrease in its capacity to hold moisture. The other options are unrelated to the formation of water droplets.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बर्फ के टुकड़ों वाले पानी के गिलास की बाहरी सतह पर पानी की बूंदें क्यों बन जाती हैं?",
+          "choices": [
+            "क्योंकि हवा अमाध्य है",
+            "क्योंकि हवा के द्रव्यमान और भार होता है",
+            "जल वाष्प के द्रवीकरण के कारण",
+            "प्रकाश के प्रकीर्णन के कारण"
+          ],
+          "solution": "जब गिलास के आसपास की हवा ठंडी हो जाती है, तो हवा में जल वाष्प द्रवीकृत हो जाती है। यह हवा के ठंडा होने और इसके नमी को धारण करने की क्षमता में कमी के कारण होता है। अन्य विकल्प पानी की बूंदों के बनने से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi science terminology, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हायड्रोजन व ऑक्सिजन एकत्र येऊन कोणता रसायनिक द्रव्य तयार करतात?",
+          "choices": [
+            "कार्बन डायऑक्साइड",
+            "हायड्रोजन परॉक्साइड",
+            "पाणी",
+            "मिथेन"
+          ],
+          "solution": "हायड्रोजन व ऑक्सिजन एकत्र येऊन पाणी तयार करतात. इतर पर्याय योग्य नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi question is completely different from the English question. The stem and options in Marathi are about hydrogen and oxygen forming a chemical compound, while the English question is about water droplets forming on a glass with ice. The key and solution also do not match. This is a complete mismatch.",
+          "flag": "translation critique: meaning changed; not one answer at the same position; a distractor no longer wrong; terms not the board's"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses transparency with condensation",
+        "Thinks the experiment shows mass and weight",
+        null,
+        "Does not understand the concept of condensation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, and the solution correctly identifies condensation as the cause. The distractors reflect common misconceptions about transparency, mass, and light scattering.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 24,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 25,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 26,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:00:16.441Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important to test the pH of the soil before planting crops?",
+      "choices": [
+        "To determine the type of soil",
+        "To check for the presence of organic matter",
+        "To know the acidity or alkalinity of the soil",
+        "To calculate the water holding capacity"
+      ],
+      "answerIndex": 2,
+      "solution": "Testing the pH of the soil helps determine its acidity or alkalinity, which directly affects plant growth and nutrient absorption. The other options, such as identifying soil type or organic matter, are not specifically measured by pH testing. Water holding capacity is influenced by soil texture, not pH.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फसलें उगाने से पहले मिट्टी के pH का परीक्षण करना क्यों महत्वपूर्ण है?",
+          "choices": [
+            "मिट्टी के प्रकार का निर्धारण करना",
+            "कार्बनिक पदार्थ की उपस्थिति की जांच करना",
+            "मिट्टी की अम्लीयता या क्षारीयता का ज्ञान होना",
+            "जल धारण क्षमता की गणना करना"
+          ],
+          "solution": "मिट्टी के pH का परीक्षण करने से मिट्टी की अम्लीयता या क्षारीयता का ज्ञान होता है, जो पौधों के विकास और पोषक तत्व अवशोषण पर सीधा प्रभाव डालता है। अन्य विकल्प, जैसे मिट्टी के प्रकार की पहचान या कार्बनिक पदार्थ की जांच, pH परीक्षण द्वारा विशिष्ट रूप से मापा नहीं जाता है। जल धारण क्षमता मिट्टी के बुनावट पर निर्भर करती है, न कि pH पर।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शेतीसाठी शेतीच्या खोलीच्या pH चा तपास का करावा लागतो?",
+          "choices": [
+            "खोलीच्या प्रकाराचे निर्धारण करण्यासाठी",
+            "कार्बनिक पदार्थांच्या उपस्थितीची तपासणी करण्यासाठी",
+            "खोलीच्या आम्लता किंवा क्षारता जाणून घेण्यासाठी",
+            "पाणी धारण क्षमतेची गणना करण्यासाठी"
+          ],
+          "solution": "खोलीच्या pH चा तपास करणे खोलीच्या आम्लता किंवा क्षारता जाणून घेण्यास मदत करते, जी वनस्पतींच्या वाढी आणि पोषक द्रव्यांच्या अवशोषणावर सीधा परिणाम करते. इतर विकल्प, खोलीच्या प्रकाराचे ओळखणे किंवा कार्बनिक पदार्थांची उपस्थिती, pH तपासणीने विशिष्टपणे मोजले जात नाहीत. पाणी धारण क्षमता खोलीच्या तांत्रिक गुणधर्मांवर अवलंबून असते, pH वर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses soil texture with pH testing",
+        "Confuses organic matter testing with pH testing",
+        null,
+        "Confuses water holding capacity with pH testing"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as pH testing directly determines soil acidity or alkalinity. The other options are common misconceptions about what pH testing measures.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 30,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 31,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 32,
+          "pageStart": 34,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. Properties of Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 33,
+          "pageStart": 35,
+          "pageEnd": 35,
+          "headingPath": [
+            "3. Properties of Natural Resources",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:00:16.441Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

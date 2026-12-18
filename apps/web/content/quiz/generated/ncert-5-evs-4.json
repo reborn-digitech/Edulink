@@ -440,6 +440,422 @@
       "generatedAt": "2026-10-23T01:18:12.857Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What did Aman's mother do with unripe mangoes?",
+      "choices": [
+        "She threw them away",
+        "She made pickles",
+        "She ate them raw",
+        "She sold them"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that she made pickles because unripe mangoes are commonly used in pickling due to their tartness and firm texture. The other options are incorrect because throwing them away or eating them raw is not typical, and selling them is not mentioned as an action taken by her.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अमन की माँ अपरिपक्व आमों के साथ क्या कर गई?",
+          "choices": [
+            "उन्हें फेंक दिया",
+            "उन्होंने एक चटनी बनाई",
+            "उन्होंने कच्चा खाया",
+            "उन्होंने बेच दिया"
+          ],
+          "solution": "सही उत्तर यह है कि उन्होंने चटनी बनाई क्योंकि अपरिपक्व आमों के खट्टापन और कठोर बर्तन के कारण चटनी बनाने के लिए आमतौर पर उपयोग किया जाता है। अन्य विकल्प गलत हैं क्योंकि उन्हें फेंक देना या कच्चा खाना सामान्य नहीं है, और उन्हें बेच देना उसके द्वारा किए गए कार्य के रूप में उल्लेख नहीं किया गया है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अमनच्या आईने अपकाळी आंब्यांचा काय उपयोग केला?",
+          "choices": [
+            "तिने त्यांना फेकून दिले",
+            "तिने त्यांचे अचार बनवले",
+            "तिने त्यांना खाल्ले खरखरीत",
+            "तिने त्यांना विकले"
+          ],
+          "solution": "बरोबर उत्तर असे की तिने अचार बनवले कारण अपकाळी आंबे त्यांच्या खारटपणामुळे आणि ठिसूळ ताकदीमुळे अचार बनवण्यासाठी सामान्यतः वापरले जातात. इतर विकल्प चुकीचे आहेत कारण त्यांना फेकून देणे किंवा खाल्ले खरखरीत असे करणे सामान्य नाही, आणि त्यांना विकले असे तिच्या कृतीमध्ये उल्लेखले गेलेले नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for food items and actions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the action of throwing away with the actual action",
+        null,
+        "Does not understand the purpose of unripe mangoes",
+        "Thinks unripe mangoes are eaten raw without processing"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies option 1 as the correct answer based on the passage. The reasoning for the other options reflects common misconceptions about the use of unripe mangoes.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:52:17.731Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What should you do if you find food that has spoiled?",
+      "choices": [
+        "Eat it anyway",
+        "Throw it away",
+        "Share it with others",
+        "Keep it for later"
+      ],
+      "answerIndex": 1,
+      "solution": "Spoiled food can contain harmful bacteria that may cause illness, so the safest action is to throw it away. Eating it or sharing it could make people sick, and keeping it for later is also unsafe because the spoilage may have already started.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आपको खराब खाद्य पदार्थ मिले तो आप क्या करेंगे?",
+          "choices": [
+            "हां, खा लें",
+            "उसे फेंक दें",
+            "दूसरों के साथ बांट दें",
+            "बाद में रख लें"
+          ],
+          "solution": "खराब खाद्य पदार्थ हानिकारक बैक्टीरिया रख सकता है जो बीमारी पैदा कर सकता है, इसलिए सबसे सुरक्षित कदम उसे फेंक देना है। खाना खाना या बांटना लोगों को बीमार कर सकता है, और बाद में रखना भी असुरक्षित है क्योंकि खराबी पहले से ही शुरू हो चुकी हो सकती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and intent of the original English question. Technical terms like 'खराब खाद्य पदार्थ' (spoiled food) and 'हानिकारक बैक्टीरिया' (harmful bacteria) are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खाद्य पदार्थ खराब झाल्यास तुम्हाला काय करावे लागेल?",
+          "choices": [
+            "ते खाणे",
+            "ते फेकून द्यावे",
+            "ते इतरांसोबत वाटले पाहिजे",
+            "ते नंतर ठेवावे"
+          ],
+          "solution": "खाबलेला खाद्य पदार्थ हानिकारक जीवाणूंचा असू शकतो जो आजार लावू शकतो, म्हणून त्याचा सर्वात सुरक्षित कृत्य ते फेकून देणे आहे. ते खाणे किंवा इतरांसोबत वाटले पाहिजे असे करणे लोकांना आजारी करू शकते, आणि नंतर ठेवणे देखील असुरक्षित आहे कारण खराबी आधीच सुरू झाली असू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for health and safety concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks it is safe to eat spoiled food",
+        null,
+        "Does not understand the risk of eating spoiled food",
+        "Believes sharing spoiled food is acceptable"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Throw it away), as spoiled food is unsafe to consume. The reasoning provided by the author aligns with standard food safety practices, and the misconceptions listed for the other options are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:52:17.731Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Why did the brothers help make mamidi tandra?",
+      "choices": [
+        "To get money",
+        "To learn how to cook",
+        "To help their mother",
+        "To have a treat"
+      ],
+      "answerIndex": 2,
+      "solution": "The brothers helped make mamidi tandra because they wanted to assist their mother with the task. The other options, such as getting money or having a treat, are not based on the reason given in the scenario. Learning how to cook is not explicitly mentioned as their motivation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भाईयों ने मामिडी तंडरा बनाने में क्यों सहायता की?",
+          "choices": [
+            "पैसा पाने के लिए",
+            "पकाना सीखने के लिए",
+            "अपनी माँ की सहायता करने के लिए",
+            "एक विशेष भोजन पाने के लिए"
+          ],
+          "solution": "भाईयों ने मामिडी तंडरा बनाने में सहायता की क्योंकि वे अपनी माँ की सहायता करना चाहते थे। अन्य विकल्प, जैसे पैसा पाना या एक विशेष भोजन पाना, स्थिति में दिए गए कारण पर आधारित नहीं हैं। पकाना सीखना उनके प्रेरणा के रूप में स्पष्ट रूप से उल्लिखित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बंधूंनी ममिदी तंद्रा बनवण्यास का मदत केली?",
+          "choices": [
+            "पैसा मिळविण्यासाठी",
+            "कसे राहिले शिकण्यासाठी",
+            "आपल्या आईला मदत करण्यासाठी",
+            "एक उपहार मिळविण्यासाठी"
+          ],
+          "solution": "बंधूंनी ममिदी तंद्रा बनवण्यास मदत केली कारण त्यांना आईला या कामात मदत करायची होती. इतर विकल्प, जसे पैसा मिळविण्यासाठी किंवा उपहार मिळविण्यासाठी, या परिस्थितीत दिलेल्या कारणावर आधारित नाहीत. राहिले शिकण्याचा विकल्प त्यांच्या प्रेरणाच्या उद्देशाच्या अचूक उल्लेखाने नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the main motive was to earn money",
+        "Does not understand the purpose of learning",
+        null,
+        "Believes the treat was the main reason"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the passage explicitly states the brothers helped their mother. The other options are plausible but not supported by the text, and the author's reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:52:17.731Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Why did Amma choose the most ripe mangoes for making mamidi tandra?",
+      "choices": [
+        "To make it sweet",
+        "To make it last longer",
+        "To make it look better",
+        "To make it easier to rot"
+      ],
+      "answerIndex": 0,
+      "solution": "Ripe mangoes are naturally sweeter, which makes them ideal for making mamidi tandra. The correct answer is 'To make it sweet' because ripeness increases sugar content. The other options are incorrect because ripeness does not extend shelf life, improve appearance, or accelerate rotting.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अम्मा ने ममिडी तंडरा बनाने के लिए सबसे अधिक पके आम क्यों चुने?",
+          "choices": [
+            "इसे मीठा बनाने के लिए",
+            "इसे अधिक देर तक रखने के लिए",
+            "इसे बेहतर दिखाने के लिए",
+            "इसे अधिक जल्दी खराब होने के लिए"
+          ],
+          "solution": "पके आम एकाएक मीठे होते हैं, जो ममिडी तंडरा बनाने के लिए उपयुक्त होते हैं। सही उत्तर 'इसे मीठा बनाने के लिए' है क्योंकि पकावट शर्करा सामग्री बढ़ाती है। अन्य विकल्प गलत हैं क्योंकि पकावट भंडारण अवधि नहीं बढ़ाती, दिखावा सुधारती नहीं है या खराब होने की गति बढ़ाती है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the structure matches the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अम्माने मामिडी तंडरा बनवण्यासाठी सर्वात जास्त पकलेले आंबे का निवडले?",
+          "choices": [
+            "त्याला मीठ बनविण्यासाठी",
+            "त्याला जास्त काळ टिकविण्यासाठी",
+            "त्याला चांगले दिसायला",
+            "त्याला सोपे खराब होऊ द्यायला"
+          ],
+          "solution": "पकलेले आंबे आत्मसिद्ध खारट असतात, जे मामिडी तंडरासाठी योग्य असतात. बरोबर उत्तर 'त्याला मीठ बनविण्यासाठी' असे कारण आहे की पकवण्यामुळे शर्करा वाढते. इतर विकल्प चूक आहेत कारण पकवण्यामुळे शेल्फ जीवन वाढत नाही, दिसायला चांगले नाही आणि खराब होणे वेगवान होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for food preparation terms like 'मामिडी तंडरा' and 'पकलेले आंबे'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes ripe mangoes spoil faster and are not suitable for preservation",
+        "Students might think that ripe mangoes are chosen for appearance rather than taste or preservation",
+        "Believes ripeness accelerates spoilage rather than preservation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as ripe mangoes are sweeter and better for making mamidi tandra. The other options reflect common misconceptions about ripeness and preservation.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap104.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Mangoes Round the Year"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:52:17.731Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

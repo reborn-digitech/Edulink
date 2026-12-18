@@ -1320,6 +1320,762 @@
       "generatedAt": "2026-10-22T23:34:15.433Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why did the guest refuse to drink a cold drink at Suguna's house?",
+      "choices": [
+        "He was not thirsty",
+        "He thought the water was unclean",
+        "He preferred tea over cold drinks",
+        "He was on a diet"
+      ],
+      "answerIndex": 1,
+      "solution": "The guest refused to drink a cold drink because he thought the water was unclean. This is based on the idea that if water is not clean, it can cause illness, making it unsafe to consume. The other options, such as not being thirsty or preferring tea, are not directly related to the reason given for refusing the drink.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सुगुणा के घर पर अतिथि ठंडा पेय न क्यों पीना चाहता था?",
+          "choices": [
+            "उसे थकान महसूस हो रही थी",
+            "उसे लगा कि पानी अशुद्ध है",
+            "उसे चाय का बर्तन ठंडा पेय से बेहतर लगा",
+            "उसे आहार लेने के लिए बर्तन में ठंडा पेय लेना चाहिए"
+          ],
+          "solution": "अतिथि ठंडा पेय नहीं पीना चाहता था क्योंकि उसे लगा कि पानी अशुद्ध है। यह विचार इस बात पर आधारित है कि अशुद्ध पानी बीमारी का कारण बन सकता है, जिससे इसका सेवन असुरक्षित हो जाता है। अन्य विकल्प, जैसे कि थकान महसूस होना या चाय का वरीयता देना, पेय न पीने के कारण के रूप में सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, with appropriate Hindi terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सुगुणाच्या घरी गेस्टला ठिसर ड्रिंक पिण्यास का नकार दिला?",
+          "choices": [
+            "त्याला तहान नव्हती",
+            "त्याला वाटले की पाणी अशुद्ध होते",
+            "त्याला चहा ठिसर ड्रिंकपेक्षा जास्त आवडत होता",
+            "तो डाएटवर होता"
+          ],
+          "solution": "गेस्टने ठिसर ड्रिंक पिण्यास नकार दिला कारण त्याला वाटले की पाणी अशुद्ध होते. हे विचारावर आधारित आहे की जर पाणी अशुद्ध असेल तर ते आजार लावू शकते, जे खाण्यासाठी असुरक्षित ठरते. इतर विकल्प, जसे की तहान नसणे किंवा चहाची पसंती, ड्रिंक पिण्यास नकार दिल्याच्या कारणाशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the guest's reason with general preferences",
+        null,
+        "Incorrectly assumes the guest had no thirst",
+        "Thinks the guest had a diet restriction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage explicitly states the guest refused the drink due to concerns about the water's cleanliness. The other options are not supported by the text and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 18",
+            "What to Drink?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 18",
+            "Water Games"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 18",
+            "Can We Drink This?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 18",
+            "Can We Drink This?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:45:24.622Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason the woman in Bazaar Gaon was angry?",
+      "choices": [
+        "She did not like the water park",
+        "She was tired of carrying buckets",
+        "Her family had no water to drink",
+        "She was upset about the noise in the park"
+      ],
+      "answerIndex": 2,
+      "solution": "The woman in Bazaar Gaon was angry because her family had no water to drink. The situation described indicates a severe water shortage, making this the most logical and directly supported reason. The other options do not align with the circumstances described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बाजार गांव की महिला रोषित क्यों थी?",
+          "choices": [
+            "उसे पानी के उद्यान पसंद नहीं थे",
+            "उसे बर्तन ले जाना थका दे रहा था",
+            "उसके परिवार के पास पीने के लिए पानी नहीं था",
+            "उसे पार्क में शोर से नाराजगी हुई"
+          ],
+          "solution": "बाजार गांव की महिला अपने परिवार के पास पीने के लिए पानी न होने के कारण रोषित थी। वर्णित स्थिति एक गंभीर पानी की कमी का संकेत देती है, जिसके कारण यह सबसे तार्किक और सीधे समर्थित कारण है। अन्य विकल्प वर्णित परिस्थितियों के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English text in meaning, structure, and terminology. The correct answer remains in the same position, and the distractors are still incorrect. Technical terms like 'पानी की कमी' (water shortage) are appropriately used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बाजार गावची महिला रागाने का आहे?",
+          "choices": [
+            "तिला पाणी उद्यान पसंत नव्हते",
+            "तिला बाल्टी घेण्याची थकवा होता",
+            "तिच्या कुटुंबाला पिण्यासाठी पाणी नव्हते",
+            "तिला उद्यानातील आवाजामुळे चिडले होते"
+          ],
+          "solution": "बाजार गावची महिला तिच्या कुटुंबाला पिण्यासाठी पाणी नसल्यामुळे रागाने होती. वर्णन केलेली परिस्थिती गंभीर पाणी कमी दर्शवते, ज्यामुळे हा सर्वात योग्य आणि सीधा समर्थित कारण ठरतो. इतर विकल्प वर्णन केलेल्या परिस्थितीशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The correct answer remains in the same position (option 2), and the distractors are still incorrect in the Marathi version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the woman's reason with general annoyance",
+        "Thinks the woman was tired of carrying water",
+        null,
+        "Misinterprets the woman's anger as being about noise"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the passage explicitly states the woman was angry due to lack of water. The other options represent plausible but unsupported interpretations.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 18",
+            "What to Drink?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 18",
+            "Water Games"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 18",
+            "Can We Drink This?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 18",
+            "Can We Drink This?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:45:24.622Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What did the children in Holgundi learn from their experience?",
+      "choices": [
+        "Water is not important for plants",
+        "They should not drink water from taps",
+        "They should plan for the future",
+        "They should not use taps for drinking"
+      ],
+      "answerIndex": 2,
+      "solution": "The children learned the importance of long-term planning by preparing for future water shortages. This is shown through their actions in addressing the problem proactively. The other options suggest negative attitudes toward water or taps, which are not supported by their behavior.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "होलगुंडी के बच्चों ने अपने अनुभव से क्या सीखा?",
+          "choices": [
+            "पौधों के लिए पानी आवश्यक नहीं है",
+            "वे नलों से पानी नहीं पीना चाहिए",
+            "वे भविष्य के लिए योजना बनानी चाहिए",
+            "वे नलों के लिए पीने के लिए उपयोग नहीं करना चाहिए"
+          ],
+          "solution": "बच्चों ने भविष्य के पानी की कमी के लिए तैयारी करके लंबे समय के योजना बनाने के महत्व की सीख ली। इसको उनके समस्या के प्रति सक्रिय रूप से उत्तर देने के माध्यम से दिखाया गया है। अन्य विकल्प पानी या नलों के प्रति नकारात्मक दृष्टिकोण दर्शाते हैं, जो उनके व्यवहार द्वारा समर्थित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "होलगुंडीतील मुलांनी आपल्या अनुभवातून काय शिकले?",
+          "choices": [
+            "वनस्पतींसाठी पाणी अत्यंत महत्वाचे नाही",
+            "त्यांनी टॉर्चमधून पाणी पिणे टाळावे",
+            "त्यांनी भविष्याची योजना करावी",
+            "त्यांनी टॉर्चसाठी पाणी वापरू नये"
+          ],
+          "solution": "मुलांनी भविष्यातील पाणी कमतरतेच्या तयारी करून लांबलचक योजनेच्या महत्वाची शिक्षा घेतली. हे त्यांच्या समस्येच्या प्रतिसादातून दर्शविले जाते. इतर विकल्प पाण्यावर वा टॉर्चवर नकारात्मक दृष्टिकोन दर्शवतात, जे त्यांच्या वर्तनाने समर्थित नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Marathi curriculum, and the correct answer remains option 2.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students may confuse the importance of water for plants with the context of drinking water in schools",
+        "students may incorrectly believe that tap water is unsafe based on a misunderstanding of the water source",
+        null,
+        "Students might think taps are unsafe based on a misunderstanding of the water source"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the passage indicates the children learned the importance of planning for the future. The other options are incorrect and reflect common misconceptions about water usage and safety.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 18",
+            "Water Survey in School"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 18",
+            "Water Survey in School"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 18",
+            "Children show the Way"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 18",
+            "Children show the Way"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:45:24.622Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What should people do if they face a shortage of water in their house?",
+      "choices": [
+        "Wait for the tanker to arrive",
+        "Drink water from the water park",
+        "Use water from the previous day",
+        "Take boiled water from a neighbor"
+      ],
+      "answerIndex": 0,
+      "solution": "If people face a shortage of water in their house, they should wait for the tanker to arrive because it provides a direct and reliable source of water. Drinking from a water park is unsafe and not a standard practice. Using water from the previous day is not hygienic or sufficient. Taking boiled water from a neighbor is not a sustainable or safe solution without proper verification.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "घर में पानी की कमी का सामना करने पर लोग क्या करना चाहिए?",
+          "choices": [
+            "टैंकर के आने की प्रतीक्षा करें",
+            "पानी के पार्क से पानी पीएं",
+            "पिछले दिन के पानी का उपयोग करें",
+            "एक पड़ोसी से उबला हुआ पानी ले लें"
+          ],
+          "solution": "अगर लोगों के घर में पानी की कमी होती है, तो वे टैंकर के आने की प्रतीक्षा करनी चाहिए क्योंकि यह एक सीधा और विश्वसनीय स्रोत है। पानी के पार्क से पीना असुरक्षित होता है और मानक प्रथा नहीं है। पिछले दिन के पानी का उपयोग अस्वच्छ और अपर्याप्त होता है। पड़ोसी से उबला हुआ पानी लेना स्थायी या सुरक्षित समाधान नहीं है बिना उचित पुष्टि के।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for technical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "घरात पाण्याची टंचाई असल्यास लोक काय करावे?",
+          "choices": [
+            "टॅंकर येण्याची वाट पाहावी",
+            "पाण्याच्या उद्यानातून पाणी पिऊ द्यावे",
+            "मागील दिवसाचे पाणी वापरावे",
+            "गृहस्थाचे उकडलेले पाणी घेऊ द्यावे"
+          ],
+          "solution": "जर घरात पाण्याची टंचाई असेल तर टॅंकर येण्याची वाट पाहावी कारण ते पाण्याचा सीधा आणि विश्वासार्ह स्रोत प्रदान करते. पाण्याच्या उद्यानातून पाणी पिणे असुरक्षित आहे आणि मानक प्रथा नाही. मागील दिवसाचे पाणी वापरणे जीवनसंचार आणि पुरेसे नाही. गृहस्थाचे उकडलेले पाणी घेणे विश्वासार्ह आणि सुरक्षित नाही जर तपासणी नसेल तर.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that public water sources are safe to drink from even when they are not intended for consumption",
+        "Believes that water can be reused without any risk, not understanding that water quality degrades over time",
+        "Believes that boiling water from a neighbor is safe without checking if it's clean or potable"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as waiting for the tanker is the most practical and logical solution in the context of a water shortage. The other options involve unsafe or impractical actions, and the author's reasons for the distractors align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 18",
+            "What to Drink?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 18",
+            "Water Games"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 18",
+            "Can We Drink This?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 18",
+            "Can We Drink This?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:45:24.622Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What could have happened if Raziya had not read the newspaper about the water contamination?",
+      "choices": [
+        "People would have enjoyed the water park",
+        "People would have gotten sick",
+        "People would have boiled the water",
+        "People would have used the water for cooking"
+      ],
+      "answerIndex": 1,
+      "solution": "If Raziya had not read the newspaper about the water contamination, people would have gotten sick because the water was contaminated and could cause illness. Boiling the water or using it for cooking would not have prevented the sickness caused by the contaminants. Enjoying the water park would not have been possible if the water was unsafe.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "राजिया ने जल प्रदूषण के बारे में समाचार पत्र न पढ़े तो क्या हो सकता था?",
+          "choices": [
+            "लोग जल पार्क का आनंद ले सकते",
+            "लोग बीमार हो गए होते",
+            "लोग पानी उबाल लेते",
+            "लोग पानी को खाना बनाने के लिए उपयोग करते"
+          ],
+          "solution": "यदि राजिया ने जल प्रदूषण के बारे में समाचार पत्र न पढ़ा होता तो लोग बीमार हो गए होते क्योंकि पानी प्रदूषित था और बीमारी का कारण बन सकता था। पानी को उबालना या खाना बनाने के लिए उपयोग करना जहरीले पदार्थों के कारण होने वाली बीमारी को रोक नहीं सकता था। यदि पानी असुरक्षित था तो जल पार्क का आनंद लेना संभव नहीं रहता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रजियाने पाणी दूषित होण्याबद्दल वृत्तपत्र वाचले नसते तर काय घडले असते?",
+          "choices": [
+            "लोकांना पाणी उद्यान आवडले असते",
+            "लोक आजारी पडले असते",
+            "लोकांनी पाणी उकळले असते",
+            "लोकांनी पाणी राखण्यासाठी वापरले असते"
+          ],
+          "solution": "रजियाने पाणी दूषित होण्याबद्दल वृत्तपत्र वाचले नसते तर लोक आजारी पडले असते कारण पाणी दूषित होते आणि आजार उत्पन्न करू शकते. पाणी उकळणे किंवा राखण्यासाठी वापरणे दूषित पदार्थांमुळे होणारा आजार रोखू शकले नसते. पाणी असुरक्षित असल्यास पाणी उद्यान आवडले जाऊ शकले नसते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the water was safe to drink",
+        null,
+        "Believes people would have boiled the water",
+        "Assumes people would have used the water for cooking"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The reasoning in the solution aligns with the passage's implications.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 18",
+            "What to Drink?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 18",
+            "Water Games"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 18",
+            "Can We Drink This?"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 18",
+            "Can We Drink This?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:45:24.622Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What steps did the children in Holgundi take to solve the water problem?",
+      "choices": [
+        "They built a dam",
+        "They stopped using water for drinking",
+        "They cleaned the tank and planted trees",
+        "They stopped using water for cooking"
+      ],
+      "answerIndex": 2,
+      "solution": "The children cleaned the tank and planted trees, which helped improve the water supply by preventing contamination and promoting water retention. The other options, such as building a dam or stopping water use, are not supported by the actions described. Cleaning the tank and planting trees directly address water quality and availability.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "होलगुंडी के बच्चों ने जल समस्या को हल करने के लिए कौन से कदम उठाए?",
+          "choices": [
+            "उन्होंने बांध बनाया",
+            "उन्होंने पीने के लिए पानी बंद कर दिया",
+            "उन्होंने तालाब को साफ किया और पेड़ लगाए",
+            "उन्होंने पकाने के लिए पानी बंद कर दिया"
+          ],
+          "solution": "बच्चों ने तालाब को साफ किया और पेड़ लगाए, जिससे जल आपूर्ति में सुधार हुआ क्योंकि यह प्रदूषण रोकने और जल अवशोषण को बढ़ावा देने में मदद करता है। अन्य विकल्प, जैसे बांध बनाना या पानी के उपयोग को रोकना, वर्णन किए गए कार्यों द्वारा समर्थित नहीं हैं। तालाब को साफ करना और पेड़ लगाना सीधे रूप से जल गुणवत्ता और उपलब्धता को संबोधित करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हॉलगुंडीतील मुलांनी पाणी समस्या सोडवण्यासाठी कोणती उपाययोजना केली?",
+          "choices": [
+            "त्यांनी एक बांध बांधला",
+            "त्यांनी पिण्यासाठी पाणी बंद केले",
+            "त्यांनी टाकी साफ केली आणि झाडे लावली",
+            "त्यांनी रांगोळीसाठी पाणी बंद केले"
+          ],
+          "solution": "मुलांनी टाकी साफ केली आणि झाडे लावली, जे पाणी पुरवठा सुधारित करण्यात मदत केली. बांध बांधणे किंवा पाणी वापर थांबवणे अशा इतर विकल्पांचे वर्णन केलेल्या कृतींनी समर्थन केले जात नाही. टाकी साफ करणे आणि झाडे लावणे यामुळे पाण्याची गुणवत्ता आणि उपलब्धता दोन्ही उत्तम होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "students might confuse water management solutions with engineering projects like dams",
+        "Confuses the solution to the water problem with an unnecessary restriction on water use",
+        null,
+        "students might think reducing water use is the solution, not addressing the source or cleanliness"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the passage explicitly mentions cleaning the tank and planting trees. The other options are not supported by the text and represent common misconceptions about water management.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 18",
+            "Water Survey in School"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 18",
+            "Water Survey in School"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 18",
+            "Children show the Way"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 18",
+            "Children show the Way"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:45:24.622Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the water in a school is not safe for drinking, which of the following steps should be taken to make it safe?",
+      "choices": [
+        "Pour it into a matka",
+        "Use a long-handled ladle",
+        "Cover the matka",
+        "Boil it"
+      ],
+      "answerIndex": 3,
+      "solution": "Boiling water is a common and effective method to make it safe for drinking. The other options, such as pouring it into a matka, using a long-handled ladle, or covering the matka, are steps that help in storing or accessing water but do not make it safe to drink.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि विद्यालय में पानी पीने के लिए सुरक्षित नहीं है, तो इनमें से कौन-सी विधि इसे सुरक्षित बनाने के लिए अपनाई जानी चाहिए?",
+          "choices": [
+            "इसे एक मटका में डाल दें",
+            "एक लंबे हाथ वाले लॉडल का उपयोग करें",
+            "मटका ढक दें",
+            "इसे उबाल दें"
+          ],
+          "solution": "पानी को उबालना पीने के लिए सुरक्षित बनाने की एक सामान्य और प्रभावी विधि है। अन्य विकल्प, जैसे पानी को मटका में डालना, लंबे हाथ वाले लॉडल का उपयोग करना या मटका ढक देना, पानी के भंडारण या पहुंच में सहायता करते हैं लेकिन इसे पीने के लिए सुरक्षित नहीं बनाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option 3, and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाळेतील पाणी घेण्यासाठी सुरक्षित नसल्यास, ते सुरक्षित करण्यासाठी खालीलपैकी कोणता पाऊल घ्यावा?",
+          "choices": [
+            "ते मटकात ओता",
+            "लांब धुरळ्याच्या लाडूने वापरा",
+            "मटका झाका",
+            "ते उकळवा"
+          ],
+          "solution": "उकळलेले पाणी घेण्यासाठी सुरक्षित करण्याचा सामान्य आणि प्रभावी पद्धत आहे. उरलेल्या पर्यायांमध्ये, जसे की मटकात ओतणे, लांब धुरळ्याच्या लाडूने वापरणे किंवा मटका झाकणे, यांनी पाणी जमा करण्यासाठी किंवा पाणी प्राप्त करण्यासाठी मदत होते परंतु ते पिण्यासाठी सुरक्षित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on storing water",
+        "Focuses on accessing water",
+        "Focuses on covering water containers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is to boil the water, as it kills harmful pathogens. The other options are related to storage or access, not purification. The author's reasoning for the wrong options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 18",
+            "Water Survey in School"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 18",
+            "Water Survey in School"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 18",
+            "Children show the Way"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap118.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 18",
+            "Children show the Way"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:45:24.622Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

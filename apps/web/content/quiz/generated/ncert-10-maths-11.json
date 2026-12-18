@@ -1,0 +1,468 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 11 — Areas Related to Circles",
+  "name": "Areas Related to Circles",
+  "slug": "maths-10-areas-related-circles",
+  "summary": "This chapter explains how to calculate areas of different parts of a circle, like sectors and segments.",
+  "position": 11,
+  "source": "generated against NCERT Mathematics, Class 10, chapter 11 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "11. वृत्तों से संबंधित क्षेत्रफल।",
+      "summary": "इस अध्याय में वृत्त के विभिन्न भागों, जैसे त्रिज्यखंड और वृत्तखंड के क्षेत्रफल की गणना कैसे करें, इसका वर्णन किया गया है।"
+    },
+    "mr": {
+      "name": "11. वृत्तांशाशी जुडलेले क्षेत्रफळां.",
+      "summary": "हा अध्याय वृत्ताच्या विविध भागांच्या क्षेत्रफळांची गणना कशी करायची हे सांगतो, जसे की त्रिज्यखंड आणि वृत्तखंड."
+    }
+  },
+  "board": "NCERT",
+  "book": "Mathematics",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-10T20:33:57.013Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": false,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What is the term used for the portion of a circular region enclosed by two radii and the corresponding arc?",
+      "choices": [
+        "Sector",
+        "Segment",
+        "Chord",
+        "Diameter"
+      ],
+      "answerIndex": 0,
+      "solution": "A sector is the region enclosed by two radii and the arc between them. A segment is the area between a chord and an arc, a chord is a line connecting two points on the circle, and a diameter is a line passing through the center. Therefore, the correct term is sector.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्तीय क्षेत्र के भाग के लिए कौन-सा शब्द प्रयोग किया जाता है जो दो त्रिज्याओं और संगत चाप द्वारा घिरा होता है?",
+          "choices": [
+            "सेक्टर",
+            "खंड",
+            "जीवा",
+            "व्यास"
+          ],
+          "solution": "एक सेक्टर वह क्षेत्र होता है जो दो त्रिज्याओं और उनके बीच के चाप द्वारा घिरा होता है। खंड जीवा और चाप के बीच के क्षेत्र के लिए शब्द है, जीवा वृत्त पर दो बिंदुओं को जोड़ने वाली रेखा है और व्यास केंद्र से गुजरने वाली रेखा है। अतः सही शब्द सेक्टर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are correctly translated and match standard Hindi textbook usage.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वृत्तीय क्षेत्राच्या भागाचे नाव काय आहे जो दोन त्रिज्या आणि त्यांच्या संगत चापाने घेरलेला असतो?",
+          "choices": [
+            "सेक्टर",
+            "सेगमेंट",
+            "ज्या",
+            "व्यास"
+          ],
+          "solution": "सेक्टर हा दोन त्रिज्या आणि त्यांच्या दरम्यानच्या चापाने घेरलेला प्रदेश आहे. सेगमेंट हा ज्या आणि चापामध्ये असलेला क्षेत्र आहे, ज्या हा वृत्ताच्या दोन बिंदूंना जोडणारा रेषा आहे आणि व्यास हा केंद्रातून जाणारा रेषा आहे. म्हणून, योग्य शब्द सेक्टर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses sector with segment",
+        "Confuses sector with chord",
+        "Confuses sector with diameter"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is accurate. The correct answer is 'Sector', and the reasons for the other options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:33:57.013Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used for the portion of a circular region enclosed between a chord and the corresponding arc?",
+      "choices": [
+        "Sector",
+        "Segment",
+        "Chord",
+        "Diameter"
+      ],
+      "answerIndex": 1,
+      "solution": "A segment is the region of a circle bounded by a chord and the corresponding arc. A sector is bounded by two radii and an arc, not a chord. A chord is just a line connecting two points on the circle, and a diameter is a specific type of chord passing through the center. Therefore, the correct answer is 'Segment'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्तीय क्षेत्र के उस भाग के लिए क्या शब्द प्रयोग किया जाता है जो एक जीवा और उसके संगत चाप के बीच स्थित होता है?",
+          "choices": [
+            "सेक्टर",
+            "खंड",
+            "जीवा",
+            "व्यास"
+          ],
+          "solution": "खंड वृत्त का वह क्षेत्र होता है जो एक जीवा और उसके संगत चाप द्वारा घिरा होता है। सेक्टर दो त्रिज्याओं और एक चाप द्वारा घिरा होता है, जीवा नहीं। जीवा केवल वृत्त पर दो बिंदुओं को जोड़ने वाली रेखा होती है और व्यास केंद्र से गुजरने वाली एक विशिष्ट प्रकार की जीवा होती है। अतः सही उत्तर 'खंड' है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Hindi terms used for geometric concepts. The solution correctly identifies the answer and explains the differences between the options.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळीय क्षेत्राच्या भागाचे नाव काय आहे जो एका जीवा आणि त्याच्या संगत चापामध्ये बंद आहे?",
+          "choices": [
+            "सेक्टर",
+            "सेगमेंट",
+            "जीवा",
+            "व्यास"
+          ],
+          "solution": "सेगमेंट हे वर्तुळाच्या क्षेत्राचा भाग आहे जो जीवा आणि त्याच्या संगत चापाने घेरलेला आहे. सेक्टर हा दोन त्रिज्या आणि चापाने घेरलेला असतो, जीवा नाही. जीवा हे वर्तुळावरील दोन बिंदूंना जोडणारी रेषा आहे, आणि व्यास ही केंद्रामार्गे जाणारी एक विशिष्ट जीवा आहे. म्हणूनच योग्य उत्तर 'सेगमेंट' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi mathematics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses segment with sector",
+        null,
+        "Confuses segment with chord",
+        "Confuses segment with diameter"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies 'Segment' as the correct answer. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:33:57.013Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the formula for the length of an arc of a sector of a circle with radius r and angle θ (in degrees)?",
+      "choices": [
+        "(θ/360) × πr",
+        "(θ/360) × 2πr",
+        "(θ/180) × πr",
+        "(θ/180) × 2πr"
+      ],
+      "answerIndex": 1,
+      "solution": "The length of an arc of a sector is calculated using the formula (θ/360) × 2πr. This formula accounts for the fraction of the circle's circumference that the arc represents. The other options are incorrect because they use the wrong fraction or the wrong formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त के त्रिज्या r और कोण θ (डिग्री में) वाले एक त्रिज्यखंड के चाप की लंबाई का सूत्र क्या है?",
+          "choices": [
+            "(θ/360) × πr",
+            "(θ/360) × 2πr",
+            "(θ/180) × πr",
+            "(θ/180) × 2πr"
+          ],
+          "solution": "एक त्रिज्यखंड के चाप की लंबाई की गणना सूत्र (θ/360) × 2πr के उपयोग से की जाती है। यह सूत्र चाप द्वारा प्रतिनिधित्व किए गए वृत्त की परिधि के अंश को ध्यान में रखता है। अन्य विकल्प गलत अंश या गलत सूत्र का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळाच्या त्रिज्या r आणि कोन θ (डिग्रीमध्ये) असलेल्या त्रिज्याखंडाच्या चापाच्या लांबीसाठी सूत्र काय आहे?",
+          "choices": [
+            "(θ/360) × πr",
+            "(θ/360) × 2πr",
+            "(θ/180) × πr",
+            "(θ/180) × 2πr"
+          ],
+          "solution": "त्रिज्याखंडाच्या चापाच्या लांबीचे सूत्र (θ/360) × 2πr आहे. हे सूत्र वर्तुळाच्या परिघाच्या भागाच्या अंशाचा विचार करते. इतर विकल्प चुकीचा अंश किंवा चुकीचे सूत्र वापरतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses the wrong fraction of the circle's circumference.",
+        null,
+        "Uses the wrong formula for the circumference.",
+        "Uses the wrong fraction of the circle's circumference and the wrong formula for the circumference."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct formula for the arc length is (θ/360) × 2πr, which matches option 1. The other options either use incorrect fractions or incorrect formulas for circumference.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:33:57.013Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the formula for the area of a sector of a circle with radius r and angle θ (in degrees)?",
+      "choices": [
+        "θ/360 × πr²",
+        "θ/180 × πr²",
+        "θ/90 × 2πr",
+        "θ/720 × 2πr²"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct formula is θ/360 × πr². The other options incorrectly use different fractions of the full circle, such as 180 (half the circle), 90 (a quarter), or 720 (double the circle).",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त के एक त्रिज्यखंड के क्षेत्रफल का सूत्र क्या है जिसकी त्रिज्या r और कोण θ (डिग्री में) है?",
+          "choices": [
+            "θ/360 × πr²",
+            "θ/180 × πr²",
+            "θ/90 × 2πr",
+            "θ/720 × 2πr²"
+          ],
+          "solution": "सही सूत्र θ/360 × πr² है। अन्य विकल्प गलत ढंग से पूर्ण वृत्त के अंश का उपयोग करते हैं, जैसे 180 (वृत्त के आधा), 90 (चौथाई) या 720 (दोगुना वृत्त)।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाच्या त्रिज्या r आणि कोन θ (डिग्रीमध्ये) असलेल्या वर्तुळाच्या वर्तुळखंडाच्या क्षेत्रफळाचा सूत्र काय आहे?",
+          "choices": [
+            "θ/360 × πr²",
+            "θ/180 × πr²",
+            "θ/90 × 2πr",
+            "θ/720 × 2πr²"
+          ],
+          "solution": "सही सूत्र θ/360 × πr² आहे. इतर विकल्प चुकीच्या पूर्ण वर्तुळाच्या भिन्न भागाचा वापर करतात, जसे की 180 (पूर्ण वर्तुळाच्या अर्ध्या), 90 (चौथाई) किंवा 720 (दुप्पट वर्तुळ).",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the fraction of the circle",
+        "Confuses the formula for area of a sector with that of arc length and uses 2πr instead of πr²",
+        "Confuses the formula for area with the formula for arc length and doubles the denominator"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is θ/360 × πr², which is the standard formula for the area of a sector. The other options represent common misconceptions, such as using incorrect fractions of the circle or confusing area with arc length.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:33:57.013Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The circumference of two circles are in the ratio 3:4. What is the ratio of their areas?",
+      "choices": [
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9"
+      ],
+      "answerIndex": 2,
+      "solution": "The ratio of the circumferences of two circles is equal to the ratio of their radii. If the ratio of the radii is 3:4, then the ratio of their areas is (3²):(4²) = 9:16. Other options are either the inverse of the correct ratio or the ratio of the radii itself. Hence, the correct answer is '9:16'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो वृत्तों की परिधि का अनुपात 3:4 है। उनके क्षेत्रफलों का अनुपात क्या है?",
+          "choices": [
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9"
+          ],
+          "solution": "दो वृत्तों की परिधि का अनुपात उनकी त्रिज्याओं के अनुपात के बराबर होता है। यदि त्रिज्याओं का अनुपात 3:4 है, तो क्षेत्रफलों का अनुपात (3²):(4²) = 9:16 होता है। अन्य विकल्प सही अनुपात के व्युत्क्रम या त्रिज्याओं के अनुपात के होते हैं। अतः सही उत्तर '9:16' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन वर्तुळांच्या परिघांचे गुणोत्तर 3:4 आहे. त्यांच्या क्षेत्रफळांचे गुणोत्तर किती आहे?",
+          "choices": [
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9"
+          ],
+          "solution": "दोन वर्तुळांच्या परिघांचे गुणोत्तर त्यांच्या त्रिज्यांच्या गुणोत्तराबरोबर असते. जर त्रिज्यांचे गुणोत्तर 3:4 असेल तर त्यांच्या क्षेत्रफळांचे गुणोत्तर (3²):(4²) = 9:16 असते. इतर विकल्प अचूक गुणोत्तराचे उलटे असतात किंवा त्रिज्यांचे गुणोत्तर असते. म्हणून अचूक उत्तर '9:16' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for circles, circumference, and area.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Takes the ratio of the radii as the ratio of the areas",
+        "Takes the inverse of the correct ratio",
+        null,
+        "Confuses the ratio of the areas with the ratio of the diameters"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The ratio of the areas of two circles is the square of the ratio of their radii, which is (3/4)² = 9/16.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh111.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: REAS ELATED TO IRCLES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:33:57.013Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -1,0 +1,1454 @@
+{
+  "subject": "CHEMISTRY",
+  "classLevel": 11,
+  "chapter": "Chapter 9 — Hydrocarbons",
+  "name": "Hydrocarbons",
+  "slug": "chemistry-11-hydrocarbons",
+  "summary": "Hydrocarbons are compounds made of hydrogen and carbon, and they are classified into alkanes, alkenes, and alkynes based on their structure and bonding.",
+  "position": 9,
+  "source": "generated against NCERT Chemistry, Class 11, chapter 9 (\"Chemistry Part II\", chapter 3) (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "हाइड्रोकार्बन",
+      "summary": "हाइड्रोकार्बन हाइड्रोजन और कार्बन से बने यौगिक होते हैं और उनकी संरचना और बंधन के आधार पर एल्केन, एल्कीन और एल्काइन में वर्गीकृत किया जाता है।"
+    },
+    "mr": {
+      "name": "हायड्रोकार्बन",
+      "summary": "हायड्रोकार्बन हायड्रोजन आणि कार्बन असलेले यौगिक असतात आणि त्यांच्या संरचना आणि बंधनांच्या आधारावर अल्केन, अल्कीन आणि अल्काइन मध्ये वर्गीकृत केले जाते."
+    }
+  },
+  "board": "NCERT",
+  "book": "Chemistry Part II",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-14T20:25:35.722Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": false,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the general formula of alkenes?",
+      "choices": [
+        "CnH2n+2",
+        "CnH2n",
+        "CnH2n-2",
+        "CnHn"
+      ],
+      "answerIndex": 1,
+      "solution": "Alkenes are unsaturated hydrocarbons with at least one double bond, which reduces the number of hydrogen atoms compared to alkanes. Since alkanes have the formula CnH2n+2, alkenes, having two fewer hydrogens, follow the formula CnH2n. The option 'CnH2n' is correct because it reflects this reduction in hydrogen atoms. The other options do not match the expected hydrogen count for alkenes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एल्कीन्स का सामान्य सूत्र क्या है?",
+          "choices": [
+            "CnH2n+2",
+            "CnH2n",
+            "CnH2n-2",
+            "CnHn"
+          ],
+          "solution": "एल्कीन्स असंतृप्त हाइड्रोकार्बन होते हैं जिनमें कम से कम एक द्विबंध होता है, जो एल्केन्स की तुलना में हाइड्रोजन परमाणुओं की संख्या कम कर देता है। चूंकि एल्केन्स का सूत्र CnH2n+2 होता है, एल्कीन्स, जिनमें दो कम हाइड्रोजन होती है, CnH2n सूत्र के अनुसार होते हैं। विकल्प 'CnH2n' सही है क्योंकि यह हाइड्रोजन परमाणुओं की संख्या में कमी को दर्शाता है। अन्य विकल्प एल्कीन्स के अपेक्षित हाइड्रोजन गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation is accurate, but the key is incorrect - it should be option 2, not 1",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "अल्कीनचे सामान्य सूत्र काय आहे?",
+          "choices": [
+            "CnH2n+2",
+            "CnH2n",
+            "CnH2n-2",
+            "CnHn"
+          ],
+          "solution": "अल्कीन हे कमी असंतृप्त हायड्रोकार्बन आहेत ज्यांमध्ये कमीत कमी एक द्विबंध असतो, जो अल्केनसह तुलनेत हायड्रोजनच्या संख्येमध्ये कमी करतो. कारण अल्केनसचे सूत्र CnH2n+2 असते, अल्कीनसमध्ये दोन हायड्रोजन कमी असतात, त्यामुळे त्यांचे सूत्र CnH2n असते. 'CnH2n' विकल्प बरोबर आहे कारण तो हायड्रोजनच्या संख्येतील ही कमी दर्शवतो. इतर विकल्प अल्कीनसाठी अपेक्षित हायड्रोजनच्या संख्येशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the correct answer position, and uses appropriate technical terms. The solution correctly explains the reasoning behind the correct answer.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula of alkanes with that of alkenes",
+        null,
+        "Incorrectly assumes alkenes have fewer hydrogen atoms than required",
+        "Incorrectly assumes alkenes have the same number of hydrogen atoms as carbon atoms"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Alkenes have the general formula CnH2n, which is two fewer hydrogens than alkanes (CnH2n+2). The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 13,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 14,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a saturated hydrocarbon?",
+      "choices": [
+        "Ethene",
+        "Propyne",
+        "Benzene",
+        "Propane"
+      ],
+      "answerIndex": 3,
+      "solution": "Propane is a saturated hydrocarbon because it contains only single bonds between carbon atoms. Ethene has a double bond, propyne has a triple bond, and benzene has a ring structure with alternating double bonds, making them unsaturated. Saturated hydrocarbons have the maximum number of hydrogen atoms bonded to each carbon.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक संतृप्त हाइड्रोकार्बन का उदाहरण है?",
+          "choices": [
+            "एथीन",
+            "प्रोपाइन",
+            "बेंजीन",
+            "प्रोपेन"
+          ],
+          "solution": "प्रोपेन एक संतृप्त हाइड्रोकार्बन है क्योंकि इसमें कार्बन परमाणुओं के बीच केवल एकल बंध होते हैं। एथीन में द्विबंध होता है, प्रोपाइन में त्रिबंध होता है और बेंजीन में एक वलय संरचना होती है जिसमें अद्वितीय द्विबंध होते हैं, जिसके कारण वे असंतृप्त होते हैं। संतृप्त हाइड्रोकार्बन में प्रत्येक कार्बन परमाणु पर अधिकतम हाइड्रोजन परमाणु बंधित होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for organic chemistry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक संतृप्त हायड्रोकार्बनचे उदाहरण आहे?",
+          "choices": [
+            "एथीन",
+            "प्रोपायिन",
+            "बेंझीन",
+            "प्रोपेन"
+          ],
+          "solution": "प्रोपेन हा एक संतृप्त हायड्रोकार्बन आहे कारण त्यामध्ये कार्बन परमाणूंमध्ये केवळ एकाधिक बंध असतात. एथीनमध्ये द्विबंध असतो, प्रोपायिनमध्ये त्रिबंध असतो आणि बेंझीनमध्ये अल्टर्नेटिंग द्विबंध असलेली वर्तुळ संरचना असते, ज्यामुळे ते असंतृप्त हायड्रोकार्बन ठरतात. संतृप्त हायड्रोकार्बनमध्ये प्रत्येक कार्बनला अधिकतम हायड्रोजन परमाणू बंधन असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemistry concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "an unsaturated hydrocarbon with a double bond",
+        "an unsaturated hydrocarbon with a triple bond",
+        "an aromatic hydrocarbon with a ring structure",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies propane as a saturated hydrocarbon (an alkane), and the reasoning for the other options is accurate. The distractors are all common misconceptions about unsaturated hydrocarbons.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following statements correctly describes a primary carbon atom?",
+      "choices": [
+        "A carbon atom attached to four other carbon atoms",
+        "A carbon atom attached to three other carbon atoms",
+        "A carbon atom attached to two other carbon atoms and one hydrogen atom",
+        "A carbon atom attached to only one other carbon atom"
+      ],
+      "answerIndex": 3,
+      "solution": "A primary carbon atom is one that is attached to only one other carbon atom. This is because the definition of a primary carbon is based on the number of carbon atoms directly bonded to it. The other options describe secondary, tertiary, and quaternary carbon atoms respectively, which are attached to two, three, and four carbon atoms respectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन प्राथमिक कार्बन परमाणु का सही वर्णन करता है?",
+          "choices": [
+            "चार अन्य कार्बन परमाणुओं से जुड़ा एक कार्बन परमाणु",
+            "तीन अन्य कार्बन परमाणुओं से जुड़ा एक कार्बन परमाणु",
+            "दो अन्य कार्बन परमाणुओं और एक हाइड्रोजन परमाणु से जुड़ा एक कार्बन परमाणु",
+            "केवल एक अन्य कार्बन परमाणु से जुड़ा एक कार्बन परमाणु"
+          ],
+          "solution": "एक प्राथमिक कार्बन परमाणु वह होता है जो केवल एक अन्य कार्बन परमाणु से जुड़ा होता है। इसकी परिभाषा कार्बन परमाणुओं की संख्या पर आधारित होती है जो इसके सीधे जुड़े होते हैं। अन्य विकल्प क्रमशः द्वितीयक, तृतीयक और चतुर्थक कार्बन परमाणुओं का वर्णन करते हैं, जो क्रमशः दो, तीन और चार कार्बन परमाणुओं से जुड़े होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for organic chemistry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान प्राथमिक कार्बन परमाणूचे योग्य वर्णन करते?",
+          "choices": [
+            "चार इतर कार्बन परमाणूंशी जोडलेला कार्बन परमाणू",
+            "तीन इतर कार्बन परमाणूंशी जोडलेला कार्बन परमाणू",
+            "दोन इतर कार्बन परमाणूंशी आणि एक हायड्रोजन परमाणूशी जोडलेला कार्बन परमाणू",
+            "केवळ एका इतर कार्बन परमाणूशी जोडलेला कार्बन परमाणू"
+          ],
+          "solution": "प्राथमिक कार्बन परमाणू म्हणजे केवळ एका इतर कार्बन परमाणूशी जोडलेला कार्बन परमाणू आहे. हे कारण असे आहे की प्राथमिक कार्बनची व्याख्या त्याला सीधा जोडलेल्या कार्बन परमाणूंच्या संख्येवर आधारित आहे. इतर विकल्पांमध्ये द्वितीयक, तृतीयक आणि चतुर्थक कार्बन परमाणूंचे वर्णन केले आहे, जे क्रमशः दोन, तीन आणि चार कार्बन परमाणूंशी जोडलेले असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses primary carbon with quaternary carbon",
+        "Confuses primary with tertiary carbon atoms",
+        "Confuses the definition of primary carbon with the number of bonds rather than the number of carbon attachments",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that a primary carbon is attached to only one other carbon atom. The reasoning aligns with standard organic chemistry definitions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a common electrophilic substitution reaction of arenes?",
+      "choices": [
+        "Nitration",
+        "Combustion",
+        "Addition",
+        "Oxidation"
+      ],
+      "answerIndex": 0,
+      "solution": "Nitration is a common electrophilic substitution reaction of arenes. In this reaction, a nitro group is introduced into the benzene ring. Combustion and oxidation are not electrophilic substitution reactions. Addition reactions are not common for arenes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एरीन्स की एक सामान्य इलेक्ट्रॉनस्नेही विस्थापन अभिक्रिया है?",
+          "choices": [
+            "नाइट्रीकरण",
+            "दहन",
+            "योग",
+            "ऑक्सीकरण"
+          ],
+          "solution": "नाइट्रीकरण एरीन्स की एक सामान्य इलेक्ट्रॉनस्नेही विस्थापन अभिक्रिया है। इस अभिक्रिया में बेंजीन वलय में एक नाइट्रो समूह प्रवेश करता है। दहन एवं ऑक्सीकरण इलेक्ट्रॉनस्नेही विस्थापन अभिक्रियाएं नहीं हैं। योग अभिक्रियाएं एरीन्स के लिए सामान्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium chemistry textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अरीनचा सामान्य इलेक्ट्रॉन आकर्षक विस्थापन अभिक्रिया आहे?",
+          "choices": [
+            "नाइट्रेशन",
+            "दहन",
+            "जोड",
+            "ऑक्सिडेशन"
+          ],
+          "solution": "नाइट्रेशन ही अरीनची सामान्य इलेक्ट्रॉन आकर्षक विस्थापन अभिक्रिया आहे. या अभिक्रियेत बेन्झीन वलयात नाइट्रो गट जोडला जातो. दहन आणि ऑक्सिडेशन ही इलेक्ट्रॉन आकर्षक विस्थापन अभिक्रिया नाहीत. अॅडिशन अभिक्रिया अरीनसाठी सामान्य नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses electrophilic substitution with other types of reactions",
+        "Confuses electrophilic substitution with combustion",
+        "Confuses electrophilic substitution with addition reactions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is nitration, which is a classic electrophilic substitution reaction in arenes. The other options are incorrect because combustion and oxidation are not substitution reactions, and addition reactions are not common for aromatic compounds.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 30,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 31,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 32,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the IUPAC name of the compound CH3–CH2–CH2–CH2–CH2–CH3?",
+      "choices": [
+        "Hexane",
+        "Pentane",
+        "Butane",
+        "Heptane"
+      ],
+      "answerIndex": 0,
+      "solution": "The compound has six carbon atoms, so its IUPAC name is hexane. The other options represent compounds with different numbers of carbon atoms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यौगिक CH3–CH2–CH2–CH2–CH2–CH3 का IUPAC नाम क्या है?",
+          "choices": [
+            "हेक्सेन",
+            "पेंटेन",
+            "ब्यूटेन",
+            "हेप्टेन"
+          ],
+          "solution": "यौगिक में छह कार्बन परमाणु हैं, अतः इसका IUPAC नाम हेक्सेन है। अन्य विकल्प अलग-अलग संख्या में कार्बन परमाणु वाले यौगिकों का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "All terms are standard IUPAC names used in Hindi chemistry textbooks. The translation is accurate and maintains the original meaning and structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "या यौगिक CH3–CH2–CH2–CH2–CH2–CH3 चे IUPAC नाव काय आहे?",
+          "choices": [
+            "हेक्सेन",
+            "पेंटेन",
+            "ब्यूटेन",
+            "हेप्टेन"
+          ],
+          "solution": "या यौगिकात छह कार्बन परमाणू आहेत, म्हणून त्याचे IUPAC नाव हेक्सेन आहे. इतर नावे वेगळ्या कार्बन परमाणूंच्या संख्येचे प्रतिनिधित्व करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi chemical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the number of carbon atoms",
+        "Confuses the number of carbon atoms",
+        "Confuses the number of carbon atoms"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward. The compound has six carbon atoms in a straight chain, so the correct IUPAC name is hexane. The other options are incorrect due to confusion with the number of carbon atoms, which is a common misconception.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 33,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 34,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 35,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In the Friedel-Crafts alkylation reaction, what is the role of anhydrous aluminium chloride?",
+      "choices": [
+        "It acts as a base",
+        "It acts as a Lewis acid",
+        "It acts as a nucleophile",
+        "It acts as a reducing agent"
+      ],
+      "answerIndex": 1,
+      "solution": "Anhydrous aluminium chloride acts as a Lewis acid in the Friedel-Crafts alkylation reaction. It helps in the generation of the electrophile. A base, nucleophile, or reducing agent does not play this role in this reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फ्रीडल-क्राफ्ट एल्काइलेशन अभिक्रिया में, अनहाइड्रस एल्यूमीनियम क्लोराइड की भूमिका क्या होती है?",
+          "choices": [
+            "यह एक क्षार के रूप में कार्य करता है",
+            "यह एक लुईस अम्ल के रूप में कार्य करता है",
+            "यह एक न्यूक्लियोफाइल के रूप में कार्य करता है",
+            "यह एक अपचायक के रूप में कार्य करता है"
+          ],
+          "solution": "अनहाइड्रस एल्यूमीनियम क्लोराइड फ्रीडल-क्राफ्ट एल्काइलेशन अभिक्रिया में एक लुईस अम्ल के रूप में कार्य करता है। यह इलेक्ट्रोफाइल के उत्पादन में सहायता करता है। क्षार, न्यूक्लियोफाइल या अपचायक इस अभिक्रिया में इस भूमिका को नहीं निभाते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फ्रिडल-क्राफ्ट्स अल्काइलेशन अभिक्रियेत, अनहायड्रस अल्युमिनियम क्लोराइडची भूमिका काय असते?",
+          "choices": [
+            "ते एक बेस म्हणून कार्य करते",
+            "ते ल्यूविस अम्ल म्हणून कार्य करते",
+            "ते न्यूक्लिओफाइल म्हणून कार्य करते",
+            "ते घटक एजंट म्हणून कार्य करते"
+          ],
+          "solution": "अनहायड्रस अल्युमिनियम क्लोराइड फ्रिडल-क्राफ्ट्स अल्काइलेशन अभिक्रियेत ल्यूविस अम्ल म्हणून कार्य करते. ते इलेक्ट्रॉफाइल तयार करण्यामध्ये मदत करते. बेस, न्यूक्लिओफाइल किंवा घटक एजंट ही भूमिका ही अभिक्रियेत नसते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses Lewis acid with base",
+        null,
+        "Does not understand the role of AlCl3 in the reaction",
+        "Confuses Lewis acid with nucleophile or reducing agent"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as anhydrous AlCl3 functions as a Lewis acid in Friedel-Crafts alkylation by coordinating with the alkyl halide to generate an electrophilic species. The other options represent common misconceptions about the role of AlCl3.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 30,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 31,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 32,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a meta directing group?",
+      "choices": [
+        "–NO2",
+        "–OH",
+        "–NH2",
+        "–CH3"
+      ],
+      "answerIndex": 0,
+      "solution": "The nitro group (–NO2) is a meta directing group because it withdraws electrons through resonance, destabilizing the ortho and para positions and stabilizing the meta position. The other groups, such as –OH, –NH2, and –CH3, are electron-donating and direct electrophilic substitution to the ortho and para positions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक मेटा निर्देशित समूह है?",
+          "choices": [
+            "–NO2",
+            "–OH",
+            "–NH2",
+            "–CH3"
+          ],
+          "solution": "नाइट्रो समूह (–NO2) मेटा निर्देशित समूह है क्योंकि यह अपने अनुनाद के माध्यम से इलेक्ट्रॉन निकालता है, ओर्थो और पैरा स्थितियों को अस्थायी बनाता है और मेटा स्थिति को स्थायी बनाता है। अन्य समूह, जैसे –OH, –NH2 और –CH3, इलेक्ट्रॉन दाता होते हैं और इलेक्ट्रॉन स्थानांतरण को ओर्थो और पैरा स्थितियों की ओर निर्देशित करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used in a Hindi-medium chemistry context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता मेटा दिशानिर्देशक गट आहे?",
+          "choices": [
+            "–NO2",
+            "–OH",
+            "–NH2",
+            "–CH3"
+          ],
+          "solution": "नाइट्रो गट (–NO2) मेटा दिशानिर्देशक गट आहे कारण तो रेजोनन्स माध्यमातून इलेक्ट्रॉन विस्थापित करतो, ऑर्थो आणि पॅरा स्थानांचे अस्थिरीकरण करतो आणि मेटा स्थानाचे स्थिरीकरण करतो. इतर गट, जसे की –OH, –NH2 आणि –CH3, इलेक्ट्रॉन-दान करतात आणि इलेक्ट्रॉफिलिक प्रतिस्पर्धा ऑर्थो आणि पॅरा स्थानांकडे दिशानिर्देश करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, retains the original meaning, and uses appropriate Marathi terminology for organic chemistry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses activating groups with deactivating groups",
+        "Confuses activating groups with deactivating groups",
+        "Confuses activating groups with deactivating groups"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (–NO2), as it is a classic meta-directing group. The other options (–OH, –NH2, –CH3) are activating groups that direct to ortho and para positions, not meta. The author's reasoning is accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 33,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 34,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 35,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of a compound that shows geometrical isomerism?",
+      "choices": [
+        "Ethene",
+        "Propane",
+        "Butane",
+        "Pentene"
+      ],
+      "answerIndex": 0,
+      "solution": "Ethene (C2H4) can exhibit geometrical (cis-trans) isomerism due to the restricted rotation around the double bond. Propane and butane are alkanes and do not show such isomerism. Pentene may show isomerism but is not the best example.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक ऐसा यौगिक है जो भू-आकृति समावयवता दर्शाता है?",
+          "choices": [
+            "एथीन",
+            "प्रोपेन",
+            "ब्यूटेन",
+            "पेंटीन"
+          ],
+          "solution": "एथीन (C2H4) द्विबंध के चारों ओर सीमित घूर्णन के कारण भू-आकृति (सिस-ट्रांस) समावयवता प्रदर्शित कर सकता है। प्रोपेन एवं ब्यूटेन एल्केन हैं एवं ऐसी समावयवता नहीं दर्शाते। पेंटीन समावयवता दर्शा सकता है लेकिन यह सबसे अच्छा उदाहरण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक अणू ज्यामुळे भौमितीय आयसोमेरिझम दर्शवतो त्याचे उदाहरण आहे?",
+          "choices": [
+            "एथीन",
+            "प्रोपेन",
+            "ब्युटेन",
+            "पेंटीन"
+          ],
+          "solution": "एथीन (C2H4) दुहेरी बंधाच्या आजूबाजूच्या परिवर्तनामुळे भौमितीय (सिस-ट्रान्स) आयसोमेरिझम दर्शवू शकते. प्रोपेन आणि ब्युटेन हे अल्केन आहेत आणि अशा प्रकारच्या आयसोमेरिझम दर्शवत नाहीत. पेंटीन आयसोमेरिझम दर्शवू शकतो पण ते सर्वोत्तम उदाहरण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses alkanes with alkenes",
+        "Confuses alkanes with alkenes",
+        "Confuses alkanes with alkenes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Ethene (option 0), as it has a double bond that restricts rotation, allowing for cis-trans isomerism. The other options are alkanes (propane, butane) or alkenes that may have other types of isomerism but not geometrical isomerism as clearly as ethene. The author's reasoning is sound.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 33,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 34,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 35,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following reactions is used for the preparation of higher alkanes containing an even number of carbon atoms?",
+      "choices": [
+        "Haloalkane reaction with sodium in dry ether",
+        "Decarboxylation of carboxylic acids",
+        "Combustion of alkanes",
+        "Substitution reaction with halogens"
+      ],
+      "answerIndex": 0,
+      "solution": "The reaction of haloalkanes with sodium in dry ether, known as the Wurtz reaction, produces higher alkanes with an even number of carbon atoms by joining two alkyl groups. Decarboxylation of carboxylic acids results in alkanes with one fewer carbon, combustion produces carbon dioxide and water, and substitution reactions replace hydrogen with halogens, not forming alkanes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी अभिक्रिया एक सम संख्या में कार्बन परमाणुओं वाले उच्च एल्केन के निर्माण के लिए प्रयोग की जाती है?",
+          "choices": [
+            "शुष्क ईथर में हैलोएल्केन की अभिक्रिया सोडियम के साथ",
+            "कार्बोक्सिलिक अम्ल का डीकार्बोक्सिलेशन",
+            "एल्केन का दहन",
+            "हैलोजन के साथ विस्थापन अभिक्रिया"
+          ],
+          "solution": "हैलोएल्केन की शुष्क ईथर में सोडियम के साथ अभिक्रिया, जिसे वर्ट्ज अभिक्रिया कहा जाता है, दो एल्किल समूहों के जुड़ने से एक सम संख्या में कार्बन परमाणुओं वाले उच्च एल्केन का निर्माण करती है। कार्बोक्सिलिक अम्ल के डीकार्बोक्सिलेशन से एक कम कार्बन वाले एल्केन बनते हैं, दहन कार्बन डाइऑक्साइड और पानी देता है, और विस्थापन अभिक्रियाएं हाइड्रोजन को हैलोजन से बदल देती हैं, एल्केन नहीं बनाती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains technical terms, and preserves the logic of the question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणती अभिक्रिया जास्तीत जास्त कार्बन परमाणू असलेल्या अल्केनच्या तयारीसाठी वापरली जाते?",
+          "choices": [
+            "हॅलोअल्केनची सोडियमशी शुष्क ईथरमध्ये अभिक्रिया",
+            "कार्बॉक्सिलिक ऍसिडची डेकार्बॉक्सिलेशन",
+            "अल्केनची ज्वलन",
+            "हॅलोजनशी संयोजन अभिक्रिया"
+          ],
+          "solution": "हॅलोअल्केनची सोडियमशी शुष्क ईथरमध्ये अभिक्रिया, जी वर्ट्झ अभिक्रिया म्हणून ओळखली जाते, दोन अल्किल गटांच्या जोडणीमुळे जास्तीत जास्त कार्बन परमाणू असलेल्या अल्केन तयार करते. कार्बॉक्सिलिक ऍसिडची डेकार्बॉक्सिलेशन एक कमी कार्बन असलेल्या अल्केन तयार करते, ज्वलन कार्बन डायऑक्साइड आणि पाणी तयार करते, आणि संयोजन अभिक्रिया हायड्रोजनला हॅलोजनने बदलते, अल्केन तयार करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi chemistry textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the Wurtz reaction with other reactions",
+        "Thinks decarboxylation forms higher alkanes",
+        "Misunderstands the purpose of combustion reactions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as the Wurtz reaction is indeed used to prepare higher alkanes with an even number of carbon atoms. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the effect of the –OH group on the benzene ring in terms of electrophilic substitution reactions?",
+      "choices": [
+        "It deactivates the ring",
+        "It activates the ring and directs substitution to the meta position",
+        "It activates the ring and directs substitution to the ortho and para positions",
+        "It has no effect on the ring"
+      ],
+      "answerIndex": 2,
+      "solution": "The –OH group activates the ring and directs substitution to the ortho and para positions. It does not deactivate the ring or direct substitution to the meta position. It does have an effect on the ring.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बेंजीन वलय में –OH समूह का इलेक्ट्रॉनस्नेही प्रतिस्थापन अभिक्रियाओं पर क्या प्रभाव होता है?",
+          "choices": [
+            "यह वलय को अक्रिय कर देता है",
+            "यह वलय को सक्रिय करता है और प्रतिस्थापन को मेटा स्थिति की ओर निर्देशित करता है",
+            "यह वलय को सक्रिय करता है और प्रतिस्थापन को ऑर्थो और पैरा स्थितियों की ओर निर्देशित करता है",
+            "यह वलय पर कोई प्रभाव नहीं डालता है"
+          ],
+          "solution": "–OH समूह वलय को सक्रिय करता है और प्रतिस्थापन को ऑर्थो और पैरा स्थितियों की ओर निर्देशित करता है। यह वलय को अक्रिय नहीं करता है या प्रतिस्थापन को मेटा स्थिति की ओर नहीं निर्देशित करता है। यह वलय पर एक प्रभाव डालता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium chemistry textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बेन्झीन वलयावरील –OH गटाचा इलेक्ट्रॉनस्नेही प्रतिस्थापन अभिक्रियांमध्ये काय परिणाम होतो?",
+          "choices": [
+            "तो वलय निष्क्रिय करतो",
+            "तो वलय अॅक्टिव्ह करतो आणि प्रतिस्थापन मेटा स्थानाकडे दिशाबद्ध करतो",
+            "तो वलय अॅक्टिव्ह करतो आणि प्रतिस्थापन ऑर्थो आणि पॅरा स्थानांकडे दिशाबद्ध करतो",
+            "तो वलयवर कोणताही परिणाम करत नाही"
+          ],
+          "solution": "–OH गट वलय अॅक्टिव्ह करतो आणि प्रतिस्थापन ऑर्थो आणि पॅरा स्थानांकडे दिशाबद्ध करतो. तो वलय निष्क्रिय करत नाही किंवा प्रतिस्थापन मेटा स्थानाकडे दिशाबद्ध करत नाही. तो वलयवर परिणाम करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for organic chemistry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of activating groups with deactivating groups",
+        "Confuses the directive influence of activating groups with deactivating groups",
+        null,
+        "Does not understand the directive influence of the –OH group"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2. The –OH group is an activating group that directs electrophilic substitution to the ortho and para positions. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 30,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 31,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 32,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following compounds will undergo electrophilic substitution reactions easily?",
+      "choices": [
+        "Benzene",
+        "Ethane",
+        "Ethyne",
+        "Propane"
+      ],
+      "answerIndex": 0,
+      "solution": "Benzene undergoes electrophilic substitution reactions easily due to its stable ring structure and delocalized electrons, which make it reactive towards electrophiles. Ethane, ethyne, and propane lack this stability and electron delocalization, making them less reactive in such reactions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा यौगिक इलेक्ट्रॉन स्नेही प्रतिस्थापन अभिक्रियाएं आसानी से करेगा?",
+          "choices": [
+            "बेंजीन",
+            "एथेन",
+            "एथाइन",
+            "प्रोपेन"
+          ],
+          "solution": "बेंजीन अपनी स्थायी वलय संरचना और विस्थानीकृत इलेक्ट्रॉन के कारण इलेक्ट्रॉन स्नेही प्रतिस्थापन अभिक्रियाएं आसानी से करता है, जो इसे इलेक्ट्रॉन स्नेही के प्रति प्रतिक्रियाशील बनाता है। एथेन, एथाइन और प्रोपेन के पास इस स्थायित्व और इलेक्ट्रॉन विस्थानीकरण की कमी होती है, जिसके कारण इनकी ऐसी अभिक्रियाओं में कम प्रतिक्रियाशीलता होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the correct answer position, and uses standard Hindi chemical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता यौगिक इलेक्ट्रॉनफिलिक संयोजन प्रतिक्रियांना सहजपणे जाऊ शकतो?",
+          "choices": [
+            "बेंझीन",
+            "इथेन",
+            "इथाईन",
+            "प्रोपेन"
+          ],
+          "solution": "बेंझीन इलेक्ट्रॉनफिलिक संयोजन प्रतिक्रियांना सहजपणे जातो, कारण त्याची स्थिर वलय संरचना आणि विस्थापित इलेक्ट्रॉन इलेक्ट्रॉनफिल्स विरूद्ध प्रतिक्रियाशील बनवतात. इथेन, इथाईन आणि प्रोपेन यांना ही स्थिरता आणि इलेक्ट्रॉन विस्थापन नाही, ज्यामुळे अशा प्रतिक्रियांमध्ये ते कमी प्रतिक्रियाशील असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses alkanes with aromatic compounds",
+        "Confuses alkanes with aromatic compounds",
+        "Confuses alkynes with aromatic compounds"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Benzene, an aromatic hydrocarbon, undergoes electrophilic substitution reactions easily, while alkanes (ethane, propane) and alkynes (ethyne) do not.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 33,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 34,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 35,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "An alkene 'A' on ozonolysis gives a mixture of ethanal and pentan-3-one. What is the IUPAC name of 'A'?",
+      "choices": [
+        "3-hexene",
+        "4-hexene",
+        "2-hexene",
+        "5-hexene"
+      ],
+      "answerIndex": 1,
+      "solution": "Ozonolysis of an alkene produces carbonyl compounds. The products ethanal and pentan-3-one suggest that the original alkene had a double bond between carbons 4 and 5. The IUPAC name is 4-hexene. The other options do not produce the correct ozonolysis products.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एल्कीन 'A' के ओजोनीकरण से एथेनल एवं पेंटेन-3-ओन के मिश्रण का निर्माण होता है। 'A' का आई. यू. पी. ए. सी. नाम क्या है?",
+          "choices": [
+            "3-हेक्सीन",
+            "4-हेक्सीन",
+            "2-हेक्सीन",
+            "5-हेक्सीन"
+          ],
+          "solution": "एल्कीन के ओजोनीकरण से कार्बोनिल यौगिक बनते हैं। एथेनल एवं पेंटेन-3-ओन उत्पाद दर्शाते हैं कि मूल एल्कीन में कार्बन 4 एवं 5 के बीच द्विबंध है। आई. यू. पी. ए. सी. नाम 4-हेक्सीन है। अन्य विकल्प सही ओजोनीकरण उत्पाद उत्पन्न नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original question and solution with appropriate Hindi chemical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अल्कीन 'A' च्या ओझोनोलिसिसमुळे इथेनॉल आणि पेंटन-3-ओनच्या मिश्रणाचा उत्पादन होतो. 'A' चे IUPAC नाव काय आहे?",
+          "choices": [
+            "3-हेक्सीन",
+            "4-हेक्सीन",
+            "2-हेक्सीन",
+            "5-हेक्सीन"
+          ],
+          "solution": "अल्कीनच्या ओझोनोलिसिसमुळे कार्बोनिल यौगिके तयार होतात. इथेनॉल आणि पेंटन-3-ओन हे उत्पादन असल्यामुळे मूळ अल्कीनच्या कार्बन 4 आणि 5 च्या दरम्यान द्विबंध असला पाहिजे. IUPAC नाव 4-हेक्सीन असेल. इतर विकल्प योग्य ओझोनोलिसिस उत्पादन देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the technical terminology used in Marathi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly identifies the position of the double bond",
+        null,
+        "Incorrectly identifies the position of the double bond",
+        "Incorrectly identifies the position of the double bond"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that ozonolysis of 4-hexene would yield ethanal and pentan-3-one. The other options do not produce the correct products.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 33,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 34,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 35,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If two different alkyl halides are used in the Wurtz reaction, what would be the possible product?",
+      "choices": [
+        "Only the alkane from the first halide",
+        "Only the alkane from the second halide",
+        "A mixture of alkanes from both halides",
+        "No product is formed"
+      ],
+      "answerIndex": 2,
+      "solution": "When two different alkyl halides undergo the Wurtz reaction, each can independently react to form their respective alkanes, leading to a mixture of products. The correct option reflects the nature of the reaction, which allows for the formation of multiple alkanes. The other options are incorrect because they assume only one product is formed, which does not account for the independent reactivity of each alkyl halide.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि Wurtz अभिक्रिया में दो अलग-अलग एल्किल हैलाइड का उपयोग किया जाता है, तो संभावित उत्पाद क्या होगा?",
+          "choices": [
+            "केवल पहले हैलाइड के एल्केन",
+            "केवल दूसरे हैलाइड के एल्केन",
+            "दोनों हैलाइड के एल्केन का मिश्रण",
+            "कोई उत्पाद नहीं बनता"
+          ],
+          "solution": "जब दो अलग-अलग एल्किल हैलाइड Wurtz अभिक्रिया में भाग लेते हैं, तो प्रत्येक अपने-अपने एल्केन के रूप में अभिक्रिया कर सकता है, जिससे उत्पादों का मिश्रण बनता है। सही विकल्प अभिक्रिया की प्रकृति को दर्शाता है, जो कि विभिन्न एल्केनों के बनने की अनुमति देती है। अन्य विकल्प गलत हैं क्योंकि वे एक ही उत्पाद के बनने की अपेक्षा करते हैं, जो कि प्रत्येक एल्किल हैलाइड की स्वतंत्र अभिक्रियाशीलता को ध्यान में नहीं रखता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium chemistry textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर वर्ट्झ प्रतिक्रियेत दोन वेगवेगळे अल्किल हॅलाइड वापरले जात असतील, तर शक्य उत्पादन काय असेल?",
+          "choices": [
+            "केवळ पहिल्या हॅलाइडमधून अल्केन",
+            "केवळ दुसऱ्या हॅलाइडमधून अल्केन",
+            "दोन्ही हॅलाइडमधून अल्केनचा मिश्रण",
+            "कोणताही उत्पादन तयार होत नाही"
+          ],
+          "solution": "जर दोन वेगवेगळे अल्किल हॅलाइड वर्ट्झ प्रतिक्रियेत घेतले जात असतील, तर प्रत्येक अल्किल हॅलाइड स्वतंत्रपणे आपल्या संबंधित अल्केनचे निर्माण करू शकते, ज्यामुळे उत्पादनाचे मिश्रण तयार होते. योग्य विकल्प प्रतिक्रियेच्या प्रकृतीचे प्रतिबिंबित करतो, ज्यामुळे अल्केनचे अनेक उत्पादन तयार होतात. इतर विकल्प चुकीचे आहेत कारण ते फक्त एक उत्पादन तयार होत असल्याचा अंदाज घेतात, जे दर्शवते की प्रत्येक अल्किल हॅलाइडची स्वतंत्र प्रतिक्रियाशीलता लक्षात घेतली जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemistry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks only one alkyl halide contributes to the product",
+        "Assumes only the second halide reacts",
+        null,
+        "Believes no reaction occurs with different halides"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the Wurtz reaction with two different alkyl halides leads to a mixture of alkanes. The author's reasoning is sound and matches the correct chemistry.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the main reason for the increase in boiling point of alkanes with an increase in the number of carbon atoms?",
+      "choices": [
+        "Increase in branching",
+        "Increase in molecular mass",
+        "Increase in hydrogen bonding",
+        "Increase in polarity"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is increase in molecular mass. As the number of carbon atoms increases, the molecule becomes heavier, leading to stronger London dispersion forces, which require more energy to overcome, thus increasing the boiling point. Branching reduces surface area and weakens intermolecular forces, hydrogen bonding does not occur in alkanes, and alkanes are nonpolar.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एल्केन के क्वथनांक में वृद्धि का मुख्य कारण क्या है जब कार्बन परमाणुओं की संख्या बढ़ जाती है?",
+          "choices": [
+            "शाखांकरण में वृद्धि",
+            "अणु द्रव्यमान में वृद्धि",
+            "हाइड्रोजन बंधन में वृद्धि",
+            "ध्रुवता में वृद्धि"
+          ],
+          "solution": "सही उत्तर अणु द्रव्यमान में वृद्धि है। जैसे-जैसे कार्बन परमाणुओं की संख्या बढ़ती है, अणु भारी हो जाता है, जिसके कारण लॉन्डन विस्थापन बल अधिक मजबूत हो जाते हैं, जिन्हें अतिक्रमण करने के लिए अधिक ऊर्जा की आवश्यकता होती है, जिसके कारण क्वथनांक बढ़ जाता है। शाखांकरण सतह क्षेत्र को कम कर देता है और अंतरआण्विक बलों को कमजोर कर देता है, हाइड्रोजन बंधन एल्केन में नहीं होता है, और एल्केन अध्रुवीय होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्बन परमाणूंच्या संख्येमध्ये वाढ झाल्यामुळे अल्केनच्या उबवण्याच्या बिंदूत वाढ होण्याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "शाखनाची वाढ",
+            "अणु द्रव्यमानाची वाढ",
+            "हायड्रोजन बंधनाची वाढ",
+            "ध्रुवत्वाची वाढ"
+          ],
+          "solution": "योग्य उत्तर अणु द्रव्यमानाची वाढ आहे. कार्बन परमाणूंच्या संख्येमध्ये वाढ झाल्यामुळे अणू भारी होतो, ज्यामुळे लॉन्डन विसर्जन बल अधिक शक्तिशाली होतात, ज्यांना तोडण्यासाठी अधिक ऊर्जा लागते, त्यामुळे उबवण्याचा बिंदू वाढतो. शाखन सतहीय क्षेत्र कमी करते आणि अणुमध्ये आकर्षण बल कमजोर करते, हायड्रोजन बंधन अल्केनमध्ये होत नाही, आणि अल्केन अध्रुवीय असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of branching on boiling point",
+        null,
+        "Thinks molecular mass has no impact on boiling point",
+        "Assumes alkanes have hydrogen bonding"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the increase in molecular mass leads to stronger London dispersion forces, which require more energy to overcome, thus increasing the boiling point. The other options are incorrect: branching decreases surface area and intermolecular forces, alkanes do not exhibit hydrogen bonding, and they are nonpolar.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is an example of a compound that follows the Hückel (4n+2)π electron rule?",
+      "choices": [
+        "Benzene",
+        "Cyclohexane",
+        "Ethane",
+        "Cyclohexene"
+      ],
+      "answerIndex": 0,
+      "solution": "Benzene is a classic example of an aromatic compound that follows the Hückel (4n+2)π electron rule. Cyclohexane and ethane are non-aromatic, and cyclohexene is not aromatic due to the presence of only one double bond.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक ऐसा यौगिक है जो हुकेल (4n+2) π इलेक्ट्रॉन नियम का अनुसरण करता है?",
+          "choices": [
+            "बेंजीन",
+            "साइक्लोहेक्सेन",
+            "एथेन",
+            "साइक्लोहेक्सीन"
+          ],
+          "solution": "बेंजीन एक शास्त्रीय उदाहरण है जो हुकेल (4n+2) π इलेक्ट्रॉन नियम का अनुसरण करता है। साइक्लोहेक्सेन और एथेन अअरोमैटिक हैं, और साइक्लोहेक्सीन एक डबल बॉन्ड की उपस्थिति के कारण अअरोमैटिक है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक अणू आहे जो ह्यूकेल (4n+2)π इलेक्ट्रॉन नियम पालन करतो?",
+          "choices": [
+            "बेन्झीन",
+            "सायक्लोहेक्झेन",
+            "इथेन",
+            "सायक्लोहेक्झीन"
+          ],
+          "solution": "बेन्झीन हा एक आरोमॅटिक अणूचा श्रेष्ठ उदाहरण आहे जो ह्यूकेल (4n+2)π इलेक्ट्रॉन नियम पालन करतो. सायक्लोहेक्झेन आणि इथेन अनारोमॅटिक आहेत, आणि सायक्लोहेक्झीन एकच द्विबंध असल्यामुळे अनारोमॅटिक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the correct answer position, and uses appropriate Marathi terminology for chemical compounds.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses non-aromatic compounds with aromatic compounds",
+        "Confuses non-aromatic compounds with aromatic compounds",
+        "Confuses non-aromatic compounds with aromatic compounds"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Benzene is an aromatic compound with 6 π electrons (n=1, 4n+2 = 6), satisfying the Hückel rule. The other options are non-aromatic and do not meet the criteria.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 33,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 34,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech203.pdf",
+          "ordinal": 35,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 3: Hydrocarbons"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T20:25:35.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

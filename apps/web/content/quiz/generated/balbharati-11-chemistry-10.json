@@ -1,0 +1,1208 @@
+{
+  "subject": "CHEMISTRY",
+  "classLevel": 11,
+  "chapter": "Chapter 10 — States of Matter",
+  "name": "States of Matter",
+  "slug": "balbharati-chemistry-11-states-of-matter",
+  "summary": "This chapter explains the different states of matter and their properties.",
+  "position": 10,
+  "source": "generated against Balbharati Chemistry, Class 11, chapter 10 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अवस्थाएं द्रव्य — यह अध्याय द्रव्य की विभिन्न अवस्थाओं और उनके गुणों की व्याख्या करता है।",
+      "summary": "यह अध्याय द्रव्य की विभिन्न अवस्थाओं और उनके गुणों की व्याख्या करता है।"
+    },
+    "mr": {
+      "name": "द्रव्याच्या अवस्था - हा अध्याय द्रव्याच्या विविध अवस्था आणि त्यांच्या गुणधर्मांचे विवरण देतो.",
+      "summary": "हा अध्याय द्रव्याच्या विविध अवस्था आणि त्यांच्या गुणधर्मांचे विवरण देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी रसायनशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T16:20:08.463Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the equation that describes the state of an ideal gas?",
+      "choices": [
+        "Boyle's Law",
+        "Charles' Law",
+        "Avogadro's Law",
+        "Ideal Gas Equation"
+      ],
+      "answerIndex": 3,
+      "solution": "The equation that describes the state of an ideal gas is PV = nRT, which is known as the Ideal Gas Equation. This equation relates pressure, volume, temperature, and the amount of gas, providing a complete description of the gas's state. Other options, like Boyle's Law or Charles' Law, only describe specific relationships between two variables, not the overall state of the gas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आदर्श गैस के अवस्था का वर्णन करने वाले समीकरण का नाम क्या है?",
+          "choices": [
+            "बॉयल का नियम",
+            "चार्ल्स का नियम",
+            "एवोगाड्रो का नियम",
+            "आदर्श गैस समीकरण"
+          ],
+          "solution": "आदर्श गैस के अवस्था का वर्णन करने वाला समीकरण PV = nRT है, जिसे आदर्श गैस समीकरण कहा जाता है। इस समीकरण में दाब, आयतन, तापमान और गैस की मात्रा के बीच संबंध होता है, जो गैस की अवस्था का पूर्ण वर्णन प्रदान करता है। अन्य विकल्प, जैसे बॉयल के नियम या चार्ल्स के नियम, केवल दो चर के बीच विशिष्ट संबंध का वर्णन करते हैं, गैस की समग्र अवस्था का नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आदर्श वायूच्या अवस्थेचे वर्णन करणाऱ्या समीकरणाचे नाव काय आहे?",
+          "choices": [
+            "बॉयलचे नियम",
+            "चार्ल्सचे नियम",
+            "अवोगॅड्रोचे नियम",
+            "आदर्श वायू समीकरण"
+          ],
+          "solution": "आदर्श वायूच्या अवस्थेचे वर्णन करणारे समीकरण PV = nRT आहे, जे आदर्श वायू समीकरण म्हणून ओळखले जाते. हे समीकरण दाब, आयतन, तापमान आणि वायूच्या मात्रेच्या अंतर्संबंधांना जोडते, वायूच्या अवस्थेचे एकूण वर्णन प्रदान करते. बॉयलचे नियम किंवा चार्ल्सचे नियम यांच्या अंतर्गत दोन चलांमधील विशिष्ट संबंध मात्र वर्णन करतात, वायूच्या एकूण अवस्थेचे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses specific gas laws with the general equation",
+        "Confuses specific gas laws with the general equation",
+        "Confuses specific gas laws with the general equation",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Ideal Gas Equation,' and the other options are correctly identified as specific gas laws, not the general equation of state.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 199,
+          "pageStart": 157,
+          "pageEnd": 158,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 200,
+          "pageStart": 158,
+          "pageEnd": 159,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 201,
+          "pageStart": 159,
+          "pageEnd": 160,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the unit of viscosity?",
+      "choices": [
+        "dynes",
+        "newton",
+        "gram",
+        "poise"
+      ],
+      "answerIndex": 3,
+      "solution": "The unit of viscosity is the poise, which is specifically used to measure the resistance of a fluid to flow. Dynes and newtons are units of force, while gram is a unit of mass, none of which are used to quantify viscosity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी विस्कॉसिटी की इकाई है?",
+          "choices": [
+            "डाइन",
+            "न्यूटन",
+            "ग्राम",
+            "पॉइज"
+          ],
+          "solution": "विस्कॉसिटी की इकाई पॉइज है जिसका विशेष रूप से तरल के प्रवाह के प्रतिरोध को मापने के लिए उपयोग किया जाता है। डाइन और न्यूटन बल की इकाई हैं, जबकि ग्राम द्रव्यमान की इकाई है, जिनमें से कोई भी विस्कॉसिटी को मापने के लिए उपयोग नहीं किया जाता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विस्कॉसिटीचे एकक आहे?",
+          "choices": [
+            "डायन्स",
+            "न्यूटन",
+            "ग्रॅम",
+            "पॉइज"
+          ],
+          "solution": "विस्कॉसिटीचे एकक पॉइज आहे, जे द्रवाच्या प्रवाहाला प्रतिकार मोजण्यासाठी विशेषतः वापरले जाते. डायन्स आणि न्यूटन बलाचे एकक आहेत, तर ग्रॅम द्रव्यमानाचे एकक आहे, जे कोणतेही विस्कॉसिटी निर्धारित करण्यासाठी वापरले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses force units with viscosity units",
+        "Confuses force units with viscosity units",
+        "Confuses mass units with viscosity units",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'poise' as it is the unit of viscosity. The other options are units of force (dynes, newton) and mass (gram), which are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 211,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 212,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 213,
+          "pageStart": 168,
+          "pageEnd": 169,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 214,
+          "pageStart": 169,
+          "pageEnd": 169,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A substance is found to have particles that are loosely packed and can move a small distance. What state of matter is this substance in?",
+      "choices": [
+        "Solid",
+        "Liquid",
+        "Gas",
+        "Plasma"
+      ],
+      "answerIndex": 1,
+      "solution": "A liquid has particles that are loosely packed and can move a small distance, which matches the description in the question. Solids have particles that are tightly packed and only vibrate in place. Gases have particles that are far apart and move freely. Plasma is a high-energy state where particles are ionized and not relevant here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पदार्थ के कण ढीले-ढीले बंधे हुए हैं और छोटी दूरी तक गति कर सकते हैं। यह पदार्थ किस अवस्था में है?",
+          "choices": [
+            "ठोस",
+            "द्रव",
+            "गैस",
+            "प्लाज्मा"
+          ],
+          "solution": "द्रव के कण ढीले-ढीले बंधे हुए होते हैं और छोटी दूरी तक गति कर सकते हैं, जो प्रश्न में वर्णित विवरण के साथ मेल खाता है। ठोस के कण घनी बंधे होते हैं और केवल अपने स्थान पर दोलन करते हैं। गैस के कण दूर बंधे होते हैं और स्वतंत्र रूप से गति करते हैं। प्लाज्मा एक उच्च ऊर्जा अवस्था है जहां कण आयनित होते हैं और यहां इसकी आवश्यकता नहीं होती।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for states of matter.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पदार्थाचे कण अतिशय कमी अंतर चालू शकतात आणि अस्तरात असतात. हा पदार्थ कोणत्या पातळीवर असतो?",
+          "choices": [
+            "ठोस",
+            "तरल",
+            "वायू",
+            "प्लाझ्मा"
+          ],
+          "solution": "तरलमध्ये कण अस्तरात असतात आणि अतिशय कमी अंतर चालू शकतात, जे प्रश्नातील वर्णनाशी जुळते. ठोसमध्ये कण घन असतात आणि ठिकाणी झटके मारतात. वायूमध्ये कण दूर असतात आणि स्वतंत्रपणे चालू शकतात. प्लाझ्मा ही उच्च-ऊर्जा पातळी आहे जेथे कण आयनीकृत असतात आणि येथे असे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for states of matter.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes the state of a solid",
+        null,
+        "Describes the state of a gas",
+        "Confuses plasma with a state of matter"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Liquid (option 1), as the description matches the properties of a liquid. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 184,
+          "pageStart": 145,
+          "pageEnd": 145,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 185,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 186,
+          "pageStart": 146,
+          "pageEnd": 147,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a gas is cooled at constant pressure, what will happen to its volume?",
+      "choices": [
+        "It will increase",
+        "It will decrease",
+        "It will remain the same",
+        "It will become zero"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It will decrease' because, according to Charles's Law, the volume of a gas is directly proportional to its temperature when pressure is constant. Cooling the gas reduces its temperature, so its volume decreases. The other options are incorrect: volume does not increase or remain the same when cooled, and it cannot become zero unless the temperature reaches absolute zero, which is not possible in practice. A student might think volume remains the same if they are not familiar with gas laws or confuse the effects of pressure and temperature.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि गैस को स्थिर दाब पर ठंडा किया जाए, तो इसका आयतन क्या होगा?",
+          "choices": [
+            "इसका आयतन बढ़ जाएगा",
+            "इसका आयतन घट जाएगा",
+            "इसका आयतन एक समान रहेगा",
+            "इसका आयतन शून्य हो जाएगा"
+          ],
+          "solution": "सही उत्तर 'इसका आयतन घट जाएगा' है क्योंकि चार्ल्स के नियम के अनुसार, दाब स्थिर रहने पर गैस का आयतन इसके तापमान के सीधे समानुपाती होता है। गैस के ठंडा होने से इसका तापमान कम हो जाता है, इसलिए इसका आयतन घट जाता है। अन्य विकल्प गलत हैं: ठंडा होने पर आयतन बढ़ नहीं सकता या एक समान नहीं रह सकता, और यह शून्य हो सकता है केवल तभी जब तापमान निरपेक्ष शून्य तक पहुंच जाए, जो व्यावहारिक रूप से संभव नहीं है। एक छात्र गैस के नियमों के बारे में अनजान होने के कारण या दाब और तापमान के प्रभावों को गलत तरीके से समझने के कारण आयतन एक समान रहने का अनुमान लगा सकता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या वायूला स्थिर दाबावर थंड केले जाते, तर त्याचा आयतन काय होईल?",
+          "choices": [
+            "तो वाढेल",
+            "तो घटेल",
+            "तो बरोबर राहील",
+            "तो शून्य होईल"
+          ],
+          "solution": "हे योग्य उत्तर 'तो घटेल' आहे कारण चार्ल्सच्या नियमानुसार, दाब स्थिर असताना वायूचा आयतन त्याच्या तापमानाशी व्याप्तीत असतो. वायूला थंड केल्याने त्याचे तापमान कमी होते, त्यामुळे त्याचा आयतन घटतो. इतर विकल्प चुकीचे आहेत: थंड केल्याने आयतन वाढत नाही किंवा बरोबर राहत नाही, आणि तापमान शून्य शून्य डिग्री केल्सियस नसल्यास आयतन शून्य होऊ शकत नाही, जे वास्तविकतेत शक्य नाही. एखादा विद्यार्थी जर वायूच्या नियमांच्या ज्ञानाशिवाय असेल किंवा दाब आणि तापमानच्या परिणामांचा गैरसमज करेल तर तो आयतन बरोबर राहत असल्याचा अंदाज घेऊ शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes volume remains constant during cooling",
+        null,
+        "Confuses gas behavior with incompressibility of solids and liquids",
+        "Assumes volume becomes zero at low temperatures"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies Charles's Law and the reasoning aligns with the expected misconceptions of students. All distractors are plausible and reflect common misunderstandings.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 190,
+          "pageStart": 149,
+          "pageEnd": 149,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 191,
+          "pageStart": 149,
+          "pageEnd": 150,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 192,
+          "pageStart": 150,
+          "pageEnd": 151,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A gas is confined in a container and its pressure is increased while keeping the temperature and number of moles constant. What happens to the volume of the gas?",
+      "choices": [
+        "Increases",
+        "Decreases",
+        "Remains the same",
+        "First increases then decreases"
+      ],
+      "answerIndex": 1,
+      "solution": "According to Boyle's law, pressure and volume are inversely proportional when temperature and number of moles are constant. If pressure increases, volume must decrease to maintain the product PV as constant. The other options are incorrect because they contradict the inverse relationship described by Boyle's law.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गैस एक पात्र में बंद है और इसके दबाव को तापमान और मोल की संख्या स्थिर रखते हुए बढ़ाया जाता है। गैस के आयतन पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "बढ़ जाता है",
+            "घट जाता है",
+            "समान रहता है",
+            "पहले बढ़ जाता है फिर घट जाता है"
+          ],
+          "solution": "बॉयल के नियम के अनुसार, जब तापमान और मोल की संख्या स्थिर होती है तो दबाव और आयतन व्युत्क्रमानुपाती होते हैं। यदि दबाव बढ़ता है तो आयतन कम होना चाहिए ताकि PV का गुणनफल स्थिर रहे। अन्य विकल्प बॉयल के नियम द्वारा वर्णित व्युत्क्रमानुपाती संबंध के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वायू एका बंद वास्तूमध्ये बंद आहे आणि त्याचा दाब तापमान आणि मोलच्या संख्या स्थिर ठेवून वाढवला जातो. वायूचा आयतन काय होतो?",
+          "choices": [
+            "वाढतो",
+            "कमी होतो",
+            "स्थिर रहातो",
+            "सर्वप्रथम वाढतो नंतर कमी होतो"
+          ],
+          "solution": "बॉयलच्या नियमानुसार, तापमान आणि मोलच्या संख्या स्थिर असताना दाब आणि आयतन व्यस्त प्रमाणात असतात. जर दाब वाढला, तर PV चा गुणाकार स्थिर ठेवण्यासाठी आयतन कमी होणे आवश्यक असते. इतर विकल्प बॉयलच्या नियमाने वर्णिलेल्या व्यस्त संबंधाला विरोध करतात म्हणून अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A student might think pressure and volume are directly proportional.",
+        null,
+        "A student might incorrectly assume the volume stays the same.",
+        "A student might think the volume first increases due to some misunderstanding of the law."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies Boyle's law, which states that pressure and volume are inversely proportional when temperature and moles are constant. The reasoning is sound and matches the key.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 193,
+          "pageStart": 151,
+          "pageEnd": 152,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 194,
+          "pageStart": 152,
+          "pageEnd": 153,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 195,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "At constant temperature, the pressure of 22.4 dm³ volume of an ideal gas was increased from 105 kPa to 210 kPa. What is the new volume?",
+      "choices": [
+        "44.8 dm³",
+        "11.2 dm³",
+        "22.4 dm³",
+        "5.6 dm³"
+      ],
+      "answerIndex": 1,
+      "solution": "According to Boyle's law, pressure and volume are inversely proportional at constant temperature. So the new volume is 11.2 dm³. The other options are incorrect calculations or misunderstandings of the law.",
+      "checkExpr": "22.4 * 105 / 210",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्थिर ताप पर, एक आदर्श गैस के 22.4 डीएम³ आयतन का दाब 105 केपीए से बढ़ाकर 210 केपीए कर दिया गया। नया आयतन क्या है?",
+          "choices": [
+            "44.8 डीएम³",
+            "11.2 डीएम³",
+            "22.4 डीएम³",
+            "5.6 डीएम³"
+          ],
+          "solution": "बॉयल के नियम के अनुसार, स्थिर ताप पर दाब एवं आयतन व्युत्क्रमानुपाती होते हैं। अतः नया आयतन 11.2 डीएम³ है। अन्य विकल्प गलत गणना या नियम के असही समझ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "स्थिर तापमानावर, एका आदर्श वायूच्या 22.4 dm³ आयतनाचा दाब 105 kPa पासून 210 kPa पर्यंत वाढवला गेला. नवीन आयतन किती आहे?",
+          "choices": [
+            "44.8 dm³",
+            "11.2 dm³",
+            "22.4 dm³",
+            "5.6 dm³"
+          ],
+          "solution": "बॉयलच्या नियमानुसार, स्थिर तापमानावर दाब आणि आयतन व्यस्तपणे अनुपाती असतात. म्हणून नवीन आयतन 11.2 dm³ आहे. इतर विकल्प चुकीच्या गणना किंवा नियमाच्या चुकीच्या समजामुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly doubles the volume instead of halving",
+        null,
+        "Confuses pressure and volume as directly proportional instead of inversely proportional",
+        "Incorrectly halves the volume by a different factor"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies Boyle's law (P1V1 = P2V2) and calculates the new volume as 11.2 dm³. The reasoning aligns with the correct understanding of inverse proportionality between pressure and volume at constant temperature.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 211,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 212,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 213,
+          "pageStart": 168,
+          "pageEnd": 169,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 214,
+          "pageStart": 169,
+          "pageEnd": 169,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following statements about ideal and real gases is correct?",
+      "choices": [
+        "Ideal gases obey Boyle’s and Charles’ law at all temperatures and pressures.",
+        "Real gases show deviation from Boyle’s and Charles’ law at all temperatures and pressures.",
+        "Real gases have negligible volume compared to the total volume they occupy.",
+        "Ideal gases have no intermolecular attraction between molecules."
+      ],
+      "answerIndex": 3,
+      "solution": "The correct statement is that ideal gases have no intermolecular attraction between molecules. This is because ideal gases are assumed to have no forces of attraction between their molecules, which is one of the fundamental assumptions of the ideal gas model. The other options are incorrect because ideal gases only obey Boyle’s and Charles’ law under specific conditions (low pressure and high temperature), real gases do not show deviation at all conditions, and real gases have significant volume compared to the total volume they occupy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन आदर्श और वास्तविक गैसों के बारे में सही है?",
+          "choices": [
+            "आदर्श गैसें सभी तापमान और दाब पर बॉयल के नियम और चार्ल्स के नियम का पालन करती हैं।",
+            "वास्तविक गैसें सभी तापमान और दाब पर बॉयल के नियम और चार्ल्स के नियम से विचलित होती हैं।",
+            "वास्तविक गैसें उनके द्वारा अपनाए गए कुल आयतन की तुलना में नगण्य आयतन रखती हैं।",
+            "आदर्श गैसें अणुओं के बीच अंतरअणुक आकर्षण नहीं रखती हैं।"
+          ],
+          "solution": "सही कथन यह है कि आदर्श गैसें अणुओं के बीच कोई अंतरअणुक आकर्षण नहीं रखती हैं। यह आदर्श गैस मॉडल के मूल अनुमानों में से एक है। अन्य विकल्प गलत हैं क्योंकि आदर्श गैसें केवल विशिष्ट स्थितियों (कम दाब और उच्च तापमान) में बॉयल के नियम और चार्ल्स के नियम का पालन करती हैं, वास्तविक गैसें सभी स्थितियों में विचलन नहीं दर्शाती हैं, और वास्तविक गैसें उनके द्वारा अपनाए गए कुल आयतन की तुलना में महत्वपूर्ण आयतन रखती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान आदर्श आणि खर्च वायूबद्दल बरोबर आहे?",
+          "choices": [
+            "आदर्श वायू बॉयलच्या आणि चार्ल्सच्या कायद्याचे सर्व तापमान आणि दाबांवर पालन करतात.",
+            "खर्च वायू सर्व तापमान आणि दाबांवर बॉयलच्या आणि चार्ल्सच्या कायद्यापासून विचलित होतात.",
+            "खर्च वायू त्यांनी व्यापलेल्या एकूण आयतनापेक्षा नगण्य आयतन असतो.",
+            "आदर्श वायूमध्ये अणूंमध्ये अंतरअणु आकर्षण नसते."
+          ],
+          "solution": "बरोबर विधान आहे की आदर्श वायूमध्ये अणूंमध्ये अंतरअणु आकर्षण नसते. हे आदर्श वायूच्या मॉडेलच्या मूलभूत अंदाजांपैकी एक आहे. इतर विधाने चुकीची आहेत कारण आदर्श वायू केवळ विशिष्ट परिस्थितींमध्ये (कमी दाब आणि उच्च तापमान) बॉयलच्या आणि चार्ल्सच्या कायद्याचे पालन करतात, खर्च वायू सर्व परिस्थितींमध्ये विचलित होत नाहीत, आणि खर्च वायू त्यांनी व्यापलेल्या एकूण आयतनापेक्षा महत्त्वाचा आयतन असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. Technical terms like 'आदर्श वायू' (ideal gas), 'खर्च वायू' (real gas), 'बॉयलच्या आणि चार्ल्सच्या कायद्याचे' (Boyle's and Charles' law), and 'अंतरअणु आकर्षण' (intermolecular attraction) are appropriate for a Marathi-medium science curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the conditions under which ideal gases obey the laws with all conditions.",
+        "Believes all real gases always deviate from the laws, which is not true.",
+        "Misunderstands the assumption about volume in ideal gases.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 3, as ideal gases are defined as having no intermolecular attractions. The other options contain common misconceptions about ideal and real gases.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 205,
+          "pageStart": 162,
+          "pageEnd": 163,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 206,
+          "pageStart": 163,
+          "pageEnd": 164,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 207,
+          "pageStart": 164,
+          "pageEnd": 164,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What will happen to the size of a methane bubble as it rises from the bottom of the North Sea to the surface?",
+      "choices": [
+        "Increases",
+        "Decreases because the temperature gets colder",
+        "Remains the same",
+        "Fluctuates"
+      ],
+      "answerIndex": 0,
+      "solution": "As the methane bubble rises, the external pressure decreases, causing the volume of the gas to increase. The other options do not correctly describe the effect of decreasing pressure on a gas bubble.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मीथेन बुलबुले का आकार उत्तरी सागर के तल से सतह तक ऊपर आने पर क्या होगा?",
+          "choices": [
+            "बढ़ जाता है",
+            "कम हो जाता है क्योंकि तापमान ठंडा हो जाता है",
+            "वही रहता है",
+            "उतार-चढ़ाव करता रहता है"
+          ],
+          "solution": "जैसे-जैसे मीथेन बुलबुला ऊपर आता है, बाहरी दबाव कम हो जाता है, जिसके कारण गैस के आयतन में वृद्धि होती है। अन्य विकल्प बाहरी दबाव में कमी के प्रभाव को सही ढंग से वर्णित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मीथेनच्या बुडबुड्याचा आकार उत्तर सागराच्या तळापासून पृष्ठभागापर्यंत वाढेल का?",
+          "choices": [
+            "वाढतो",
+            "कमी होतो कारण तापमान कमी होते",
+            "समान राहतो",
+            "कमी-जास्त होतो"
+          ],
+          "solution": "मीथेनचा बुडबुडा वर जात असताना बाह्य दाब कमी होतो, ज्यामुळे वायूचा आकार वाढतो. इतर विकल्प दाब कमी होण्याच्या परिणामाचे योग्य वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. Technical terms like 'दाब' (pressure) and 'तापमान' (temperature) are correctly used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student assumes temperature change alone affects gas volume, ignoring pressure changes",
+        "Confuses pressure effects on gas",
+        "Misunderstands the effect of pressure on gas volume"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies Boyle's Law, recognizing that decreasing pressure causes gas volume to increase. The reasoning for the distractors aligns with common misconceptions about gas behavior.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 211,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 212,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 213,
+          "pageStart": 168,
+          "pageEnd": 169,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 214,
+          "pageStart": 169,
+          "pageEnd": 169,
+          "headingPath": [
+            "10. States of Matter",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a substance is heated and its particles begin to move freely and occupy the entire volume of the container, what is it most likely undergoing?",
+      "choices": [
+        "Melting",
+        "Vaporization",
+        "Freezing",
+        "Condensation"
+      ],
+      "answerIndex": 1,
+      "solution": "Vaporization is the process where a substance's particles gain enough energy to overcome intermolecular forces and move freely, filling the entire container. Melting only allows particles to move past each other but not fill the container completely. Freezing and condensation involve particles losing energy and becoming more ordered, which is the opposite of what is described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई पदार्थ गर्म किया जाता है और इसके कण स्वतंत्र रूप से गतिमान हो जाते हैं और बर्तन के पूरे आयतन को अपनाते हैं, तो यह सबसे अधिक संभावना किसके अधीन हो रहा है?",
+          "choices": [
+            "गलन",
+            "वाष्पीकरण",
+            "हिमीकरण",
+            "तरलीकरण"
+          ],
+          "solution": "वाष्पीकरण वह प्रक्रिया है जिसमें किसी पदार्थ के कणों को पर्याप्त ऊर्जा प्राप्त होती है जिससे वे अंतरआणविक बलों को जीत सकें और स्वतंत्र रूप से गति कर सकें, जिससे वे पूरे बर्तन को अपनाते हैं। गलन केवल कणों को एक दूसरे के पास गति करने की अनुमति देता है लेकिन बर्तन के पूरे आयतन को अपनाने की अनुमति नहीं देता। हिमीकरण और तरलीकरण में कणों को ऊर्जा के हानि होती है और वे अधिक व्यवस्थित हो जाते हैं, जो विवरण के विपरीत है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा पदार्थ गरम केला जातो आणि त्याचे कण स्वतंत्रपणे चालू लागतात आणि वास्तविक विस्तार घेतात, तर तो संभवतः कोणत्या प्रक्रियेत जात आहे?",
+          "choices": [
+            "गलन",
+            "वाष्पीकरण",
+            "हिमीकरण",
+            "घनीकरण"
+          ],
+          "solution": "वाष्पीकरण ही प्रक्रिया आहे जेव्हा एखाद्या पदार्थाचे कण आंतरआण्विक बलांचा विरोध करण्यासाठी पुरेसे ऊर्जा मिळते आणि स्वतंत्रपणे चालू लागतात, जे पूर्ण वास्तविक विस्तार भरते. गलन केवळ कणांना एकमेकांच्या मागे जाण्याची परवानगी देते परंतु पूर्ण वास्तविक विस्तार भरत नाही. हिमीकरण आणि घनीकरण ही प्रक्रिया कणांना ऊर्जा गमावून अधिक संरचित होण्याची आहे, जे वर्णन केलेल्या विरुद्ध आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Involves partial overcoming of intermolecular forces",
+        null,
+        "Involves the reverse of vaporization",
+        "Involves the reverse of vaporization"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 'Vaporization' as it involves particles moving freely and occupying the entire volume of the container. The reasoning provided by the author is accurate and aligns with the scientific understanding of phase changes.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 184,
+          "pageStart": 145,
+          "pageEnd": 145,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 185,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 186,
+          "pageStart": 146,
+          "pageEnd": 147,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A gas at 300 K and 1 atm pressure occupies a volume of 500 mL. If the pressure is increased to 2 atm while keeping temperature constant, what is the new volume of the gas?",
+      "choices": [
+        "250 mL",
+        "500 mL",
+        "750 mL",
+        "1000 mL"
+      ],
+      "answerIndex": 0,
+      "solution": "Using Boyle's law, P₁V₁ = P₂V₂. Substituting the values, 1 atm × 500 mL = 2 atm × V₂. Solving for V₂ gives 250 mL. The other options are incorrect because they do not satisfy the inverse relationship between pressure and volume.",
+      "checkExpr": "(1*500)/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "300 K और 1 वायुमंडल दबाव पर एक गैस 500 मिलीलीटर का आयतन घेरती है। यदि तापमान स्थिर रखते हुए दबाव को 2 वायुमंडल तक बढ़ा दिया जाता है, तो गैस का नया आयतन क्या होगा?",
+          "choices": [
+            "250 मिलीलीटर",
+            "500 मिलीलीटर",
+            "750 मिलीलीटर",
+            "1000 मिलीलीटर"
+          ],
+          "solution": "बॉयल के नियम का उपयोग करके, P₁V₁ = P₂V₂। मानों को प्रतिस्थापित करने पर, 1 वायुमंडल × 500 मिलीलीटर = 2 वायुमंडल × V₂। V₂ के लिए हल करने पर 250 मिलीलीटर प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे दबाव और आयतन के व्युत्क्रम संबंध को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "300 K आणि 1 atm दाबावर असलेल्या वायूने 500 mL आयतन घेतला. जर तापमान स्थिर ठेवून दाब 2 atm केला, तर वायूचा नवीन आयतन किती असेल?",
+          "choices": [
+            "250 mL",
+            "500 mL",
+            "750 mL",
+            "1000 mL"
+          ],
+          "solution": "बॉइलच्या नियमानुसार, P₁V₁ = P₂V₂. मूल्यांचा वापर करून, 1 atm × 500 mL = 2 atm × V₂. V₂ चे मूल्य शोधल्यास 250 mL मिळते. इतर विकल्प चुकीचे आहेत कारण ते दाब आणि आयतन यांच्या व्यस्त संबंधाला पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "A student might think the volume doubles with pressure.",
+        "A student might think the volume remains the same.",
+        "A student might think the volume increases with pressure."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies Boyle's law and arrives at the correct answer. The reasoning for the distractors aligns with common misconceptions about the relationship between pressure and volume.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 193,
+          "pageStart": 151,
+          "pageEnd": 152,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 194,
+          "pageStart": 152,
+          "pageEnd": 153,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 195,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A gas is compressed to half its original volume while keeping temperature and number of moles constant. What happens to its density?",
+      "choices": [
+        "It doubles",
+        "It halves",
+        "It remains the same",
+        "It increases by four times"
+      ],
+      "answerIndex": 0,
+      "solution": "Density is mass per unit volume. When the volume is halved, the same mass occupies half the volume, so the density doubles. The other options are incorrect because they do not correctly apply the relationship between volume and density.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गैस को अपने मूल आयतन के आधे तक संपीडित किया जाता है जबकि तापमान और मोल की संख्या स्थिर रखी जाती है। इसके घनत्व पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह दोगुना हो जाता है",
+            "यह आधा हो जाता है",
+            "यह एक ही रहता है",
+            "यह चार गुना बढ़ जाता है"
+          ],
+          "solution": "घनत्व द्रव्यमान प्रति इकाई आयतन होता है। जब आयतन आधा हो जाता है, तो वही द्रव्यमान आधे आयतन में रहता है, इसलिए घनत्व दोगुना हो जाता है। अन्य विकल्प गलत हैं क्योंकि वे आयतन और घनत्व के बीच संबंध के सही अनुप्रयोग के बजाय गलत रूप से लागू होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used for physical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वायूला त्याच्या मूल्याच्या अर्ध्या आयतनापर्यंत दाबले जाते आणि तापमान आणि मोल संख्या स्थिर ठेवली जाते. त्याची घनता काय होते?",
+          "choices": [
+            "ती दुप्पट होते",
+            "ती अर्धी होते",
+            "ती समान रहाते",
+            "ती चार पट होते"
+          ],
+          "solution": "घनता एकक आयतनातील द्रव्यमान आहे. जेव्हा आयतन अर्धा होतो, तेव्हा त्याचे द्रव्यमान अर्ध्या आयतनात व्यापते, त्यामुळे घनता दुप्पट होते. इतर विकल्प अयोग्य आहेत कारण ते आयतन आणि घनतेच्या संबंधाच्या योग्य अपलोड नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "A student might think density is inversely proportional to volume but not account for the factor of 2.",
+        "A student might think density remains constant with volume.",
+        "A student might incorrectly assume a different relationship between density and volume."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that halving the volume while keeping mass constant doubles the density. The reasoning for the distractors aligns with common misconceptions about the relationship between volume and density.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 193,
+          "pageStart": 151,
+          "pageEnd": 152,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 194,
+          "pageStart": 152,
+          "pageEnd": 153,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 195,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "According to the ideal gas equation, if the volume of a gas is halved and the temperature is doubled, what happens to the pressure?",
+      "choices": [
+        "It increases by a factor of 3",
+        "It doubles",
+        "It quadruples",
+        "It halves"
+      ],
+      "answerIndex": 2,
+      "solution": "The ideal gas equation PV = nRT shows that pressure is directly proportional to temperature and inversely proportional to volume. If volume is halved (V becomes V/2) and temperature is doubled (T becomes 2T), the pressure becomes (P × 2T)/(V/2) = 4P. Hence, the pressure quadruples. The option 'It remains the same' is incorrect because pressure changes with temperature and volume. 'It doubles' is incorrect because the combined effect is more than doubling. 'It halves' is incorrect as pressure increases, not decreases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आदर्श गैस समीकरण के अनुसार, यदि एक गैस के आयतन को आधा कर दिया जाए और तापमान को दोगुना कर दिया जाए, तो दाब पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "इसके मान में 3 गुना वृद्धि होती है",
+            "इसके मान में दोगुना वृद्धि होती है",
+            "इसके मान में चार गुना वृद्धि होती है",
+            "इसके मान में आधा हो जाता है"
+          ],
+          "solution": "आदर्श गैस समीकरण PV = nRT दर्शाता है कि दाब तापमान के सीधे आनुपातिक और आयतन के व्युत्क्रमानुपाती होता है। यदि आयतन आधा कर दिया जाए (V के स्थान पर V/2) और तापमान दोगुना कर दिया जाए (T के स्थान पर 2T), तो दाब हो जाता है (P × 2T)/(V/2) = 4P। अतः दाब चार गुना हो जाता है। 'इसका मान अपरिवर्तित रहता है' विकल्प गलत है क्योंकि दाब तापमान और आयतन के साथ बदलता है। 'इसके मान में दोगुना वृद्धि होती है' विकल्प गलत है क्योंकि संयुक्त प्रभाव दोगुने से अधिक होता है। 'इसके मान में आधा हो जाता है' विकल्प गलत है क्योंकि दाब घटता नहीं, बल्कि बढ़ता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आदर्श वायू समीकरणानुसार, जर एखाद्या वायूचा आयतन अर्धा केला जातो आणि तापमान दुप्पट केले जाते, तर दाबावर काय परिणाम होतो?",
+          "choices": [
+            "तो 3 गुणित वाढतो",
+            "तो दुप्पट होतो",
+            "तो चौपट होतो",
+            "तो अर्धा होतो"
+          ],
+          "solution": "आदर्श वायू समीकरण PV = nRT दर्शवते की दाब तापमानाशी लक्ष्य आणि आयतनाशी विलोम आहे. जर आयतन अर्धा केला जातो (V हा V/2 होतो) आणि तापमान दुप्पट केला जातो (T हा 2T होतो), तर दाब (P × 2T)/(V/2) = 4P होतो. म्हणून, दाब चौपट होतो. 'तो अचल राहतो' ही निवड चुकीची आहे कारण दाब तापमान आणि आयतनावर अवलंबून असतो. 'तो दुप्पट होतो' ही निवड चुकीची आहे कारण तापमान आणि आयतनाचा संयुक्त परिणाम दुप्पटपेक्षा जास्त असतो. 'तो अर्धा होतो' ही निवड चुकीची आहे कारण दाब घटत नाही तर वाढतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "The student mistakenly adds the factors of volume and temperature change instead of multiplying them.",
+        "Fails to account for the combined effect of both changes",
+        null,
+        "Incorrectly assumes only one factor affects pressure"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the ideal gas law and accounts for the combined effect of halving the volume and doubling the temperature, leading to a fourfold increase in pressure. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 199,
+          "pageStart": 157,
+          "pageEnd": 158,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 200,
+          "pageStart": 158,
+          "pageEnd": 159,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 201,
+          "pageStart": 159,
+          "pageEnd": 160,
+          "headingPath": [
+            "10. States of Matter"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:20:08.463Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

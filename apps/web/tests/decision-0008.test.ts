@@ -66,7 +66,8 @@ describe("the plans and the share (decision 0008)", () => {
   it("every plan is priced alike, and the TEACHER plan holds the question bank beside what 0006 gave it", async () => {
     expect(PLAN_PRICE_PAISE).toEqual({ MONTH: 9900, YEAR: 99900 });
     expect([...PLAN_FEATURES.TEACHER].sort()).toEqual(["ASSISTANT", "JOB_BOARD", "QUESTION_BANK", "QUESTION_GIG", "TEACHER_SESSIONS"]);
-    expect([...PLAN_FEATURES.STUDENT].sort()).toEqual(["ASSISTANT", "COMPETITIONS", "QUESTION_BANK"]);
+    // The owner's word of 16 December 2026 (0008, amendment): signing up with an expert is in the pupil's plan.
+    expect([...PLAN_FEATURES.STUDENT].sort()).toEqual(["ASSISTANT", "COMPETITIONS", "EXPERT_SESSIONS", "QUESTION_BANK"]);
     expect(PLAN_FEATURES.EXPERT).toEqual(["EXPERT_SESSIONS"]);
     // The data migration of 7 November 2026 appended the bank to the TEACHER row, from which grants and passes write.
     const row = await db.personPlan.findUnique({ where: { code: "TEACHER" }, select: { features: true } });

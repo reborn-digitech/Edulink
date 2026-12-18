@@ -957,6 +957,187 @@
       "generatedAt": "2026-10-23T02:57:54.576Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following represents the solution of the inequality 2 ≤ 3x – 4 ≤ 5?",
+      "choices": [
+        "x ≤ 2",
+        "x ≤ 3",
+        "2 ≤ x ≤ 3",
+        "3 ≤ x ≤ 5"
+      ],
+      "answerIndex": 2,
+      "solution": "The inequality 2 ≤ 3x – 4 ≤ 5 can be solved by adding 4 to all parts, resulting in 6 ≤ 3x ≤ 9. Dividing all parts by 3 gives 2 ≤ x ≤ 3. The option '2 ≤ x ≤ 3' correctly represents this solution. The other options either incorrectly reverse the inequality or misrepresent the bounds.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन असमानता 2 ≤ 3x – 4 ≤ 5 के हल का प्रतिनिधित्व करता है?",
+          "choices": [
+            "x ≤ 2",
+            "x ≤ 3",
+            "2 ≤ x ≤ 3",
+            "3 ≤ x ≤ 5"
+          ],
+          "solution": "असमानता 2 ≤ 3x – 4 ≤ 5 को सभी भागों में 4 जोड़कर हल किया जा सकता है, जिसके परिणामस्वरूप 6 ≤ 3x ≤ 9 प्राप्त होता है। सभी भागों को 3 से विभाजित करने पर 2 ≤ x ≤ 3 प्राप्त होता है। विकल्प '2 ≤ x ≤ 3' सही हल का सही प्रतिनिधित्व करता है। अन्य विकल्प असमानता को गलत ढंग से उल्टा कर देते हैं या सीमाओं का गलत प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते असमानतेचे उपाय दर्शविते 2 ≤ 3x – 4 ≤ 5?",
+          "choices": [
+            "x ≤ 2",
+            "x ≤ 3",
+            "2 ≤ x ≤ 3",
+            "3 ≤ x ≤ 5"
+          ],
+          "solution": "असमानता 2 ≤ 3x – 4 ≤ 5 चे उपाय करण्यासाठी 3 भागांमध्ये 4 जोडले जाते, ज्यामुळे 6 ≤ 3x ≤ 9 मिळते. 3 ने भागल्याने 2 ≤ x ≤ 3 मिळते. '2 ≤ x ≤ 3' उपाय योग्यरित्या दर्शविते. इतर विकल्प असमानता उलट करतात किंवा सीमा चुकीच्या प्रकारे दर्शवितात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student incorrectly solves the inequality by reversing the direction of the inequality without dividing by a negative number.",
+        "Student incorrectly solves only the right inequality and forgets to adjust the left side",
+        null,
+        "Does not correctly solve the compound inequality"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh105.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Linear Inequalities"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh105.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Linear Inequalities"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:18:00.775Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following statements is true about the inequality 30x < 200, where x represents the number of rice packets Ravi can buy?",
+      "choices": [
+        "The solution set includes all real numbers.",
+        "The solution set includes all integers.",
+        "The solution set includes only non-negative integers.",
+        "The solution set includes all integers greater than 6."
+      ],
+      "answerIndex": 2,
+      "solution": "The inequality 30x < 200 simplifies to x < 20/3, which is approximately 6.67. Since x represents the number of rice packets, it must be a non-negative integer. Therefore, the solution set includes only non-negative integers. The other options are incorrect because they include negative numbers, real numbers, or integers greater than 6, which do not satisfy the inequality.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन असमानता 30x < 200 के बारे में सत्य है, जहां x रवि द्वारा खरीदे गए चावल के बैगों की संख्या का प्रतिनिधित्व करता है?",
+          "choices": [
+            "हल सेट में सभी वास्तविक संख्याएं शामिल हैं।",
+            "हल सेट में सभी पूर्णांक शामिल हैं।",
+            "हल सेट में केवल गैर-ऋणात्मक पूर्णांक शामिल हैं।",
+            "हल सेट में 6 से बड़े सभी पूर्णांक शामिल हैं।"
+          ],
+          "solution": "असमानता 30x < 200 को x < 20/3 में सरल किया जा सकता है, जो लगभग 6.67 के बराबर है। चूंकि x चावल के बैगों की संख्या का प्रतिनिधित्व करता है, इसलिए यह एक गैर-ऋणात्मक पूर्णांक होना चाहिए। इसलिए, हल सेट में केवल गैर-ऋणात्मक पूर्णांक शामिल हैं। अन्य विकल्प गलत हैं क्योंकि वे ऋणात्मक संख्याओं, वास्तविक संख्याओं या 6 से बड़े पूर्णांकों को शामिल करते हैं, जो असमानता को संतुष्ट नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान असमानता 30x < 200 बद्दल खरा आहे, जेथे x रवी खरेदी करू शकणारी अन्नपदार्थांच्या बॅगची संख्या दर्शविते?",
+          "choices": [
+            "उकल सेट सर्व वास्तविक संख्या समाविष्ट करतो.",
+            "उकल सेट सर्व पूर्णांक समाविष्ट करतो.",
+            "उकल सेट केवळ अऋण पूर्णांक समाविष्ट करतो.",
+            "उकल सेट सर्व पूर्णांकांपेक्षा मोठे पूर्णांक समाविष्ट करतो."
+          ],
+          "solution": "असमानता 30x < 200 ला x < 20/3 असे सोपे केले जाऊ शकते, जे अंदाजे 6.67 आहे. कारण x अन्नपदार्थांच्या बॅगची संख्या दर्शविते, त्यामुळे तो अऋण पूर्णांक असावा. म्हणूनच, उकल सेट केवळ अऋण पूर्णांक समाविष्ट करतो. इतर विकल्प चुकीचे आहेत कारण ते ऋण संख्या, वास्तविक संख्या किंवा 6 पेक्षा मोठे पूर्णांक समाविष्ट करतात, जे असमानतेचे पालन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Includes all real numbers, not just integers.",
+        "Includes negative integers, which are not valid in this context.",
+        null,
+        "Includes all integers greater than 6, which is incorrect as the valid values are less than 7."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as x must be a non-negative integer representing the number of rice packets. The other options incorrectly include negative numbers, real numbers, or values greater than 6, which are not valid in this context.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Linear Inequalities"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Linear Inequalities"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh105.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Linear Inequalities"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:18:00.775Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

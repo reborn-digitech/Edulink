@@ -879,6 +879,663 @@
       "generatedAt": "2026-10-22T21:31:23.414Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following takes about 2–3 weeks?",
+      "choices": [
+        "Growing a carrot",
+        "Changing from summer to winter",
+        "Eating dinner",
+        "Brushing teeth"
+      ],
+      "answerIndex": 0,
+      "solution": "Growing a carrot typically takes about 2–3 weeks to reach maturity. Changing from summer to winter involves a seasonal transition that takes several months. Eating dinner and brushing teeth are both quick activities that take only minutes. Therefore, the correct answer is 'Growing a carrot'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किसके लिए लगभग 2-3 सप्ताह लगते हैं?",
+          "choices": [
+            "गाजर उगाना",
+            "गर्मी से शीतकाल में परिवर्तन",
+            "रात्रि भोजन करना",
+            "दांत साफ करना"
+          ],
+          "solution": "गाजर उगाना लगभग 2-3 सप्ताह में पकने लगती है। गर्मी से शीतकाल में परिवर्तन कई महीनों में होता है। रात्रि भोजन करना और दांत साफ करना दोनों ही केवल कुछ मिनट में हो जाते हैं। इसलिए सही उत्तर 'गाजर उगाना' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वेळेच्या 2-3 आठवड्यांचे घेते?",
+          "choices": [
+            "काकडी लावणे",
+            "उन्हाळा ते हिवाळा बदलणे",
+            "रात्रीचे जेवण करणे",
+            "दात ताडकले जाणे"
+          ],
+          "solution": "काकडी लावणे विकासासाठी सामान्यतः 2-3 आठवडे घेते. उन्हाळा ते हिवाळा बदलणे हा एक वर्षाचा वर्षांतर असतो जो काही महिने घेतो. रात्रीचे जेवण करणे आणि दात ताडकले जाणे दोन्ही लहान क्रियाकलाप आहेत जे केवळ मिनिटे घेतात. म्हणूनच योग्य उत्तर 'काकडी लावणे' आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology and logical structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses time duration",
+        "Confuses time duration",
+        "Confuses time duration"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Growing a carrot' as it takes 2–3 weeks. The other options are clearly much shorter in duration, and the author's reasoning aligns with common misconceptions about time duration.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Visit to Nani’s House (Grandma’s House)",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Visit to Nani’s House (Grandma’s House)",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:30:03.353Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is measured in minutes?",
+      "choices": [
+        "Growing a radish",
+        "Changing from summer to winter",
+        "Taking a shower",
+        "Completing a chapter in class"
+      ],
+      "answerIndex": 2,
+      "solution": "Taking a shower is an activity that takes minutes. Growing a radish takes weeks, changing from summer to winter takes months, and completing a chapter takes weeks.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा मिनट में मापा जाता है?",
+          "choices": [
+            "रादिश के बढ़ने के लिए",
+            "गर्मी से शीतकाल में परिवर्तित होना",
+            "स्नान करना",
+            "कक्षा में अध्याय पूरा करना"
+          ],
+          "solution": "स्नान करना एक ऐसी गतिविधि है जो मिनट में लगती है। रादिश के बढ़ने में हफ्ते लगते हैं, गर्मी से शीतकाल में परिवर्तित होने में महीने लगते हैं, और कक्षा में अध्याय पूरा करने में हफ्ते लगते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, with appropriate Hindi terms used for time units and activities.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक मिनिटांमध्ये मोजले जाते?",
+          "choices": [
+            "राडिश लावणे",
+            "उन्हाळा व शिवाला बदलणे",
+            "स्नान करणे",
+            "कक्षेत एक अध्याय पूर्ण करणे"
+          ],
+          "solution": "स्नान करणे ही क्रिया मिनिटांमध्ये घेतली जाते. राडिश लावणे आठवडे घेते, उन्हाळा व शिवाला बदलणे महिने घेते आणि कक्षेत एक अध्याय पूर्ण करणे आठवडे घेते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses weeks with minutes",
+        "Confuses months with minutes",
+        null,
+        "Student thinks that completing a chapter always takes a long time, not realizing it can be done in minutes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the reasoning provided. Taking a shower is typically measured in minutes, while the other options involve longer timeframes.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Visit to Nani’s House (Grandma’s House)",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Visit to Nani’s House (Grandma’s House)",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:30:03.353Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Hetal started her breakfast at 7:00 AM and finished at 7:15 AM. How many minutes did she take?",
+      "choices": [
+        "10 minutes",
+        "15 minutes",
+        "5 minutes",
+        "20 minutes"
+      ],
+      "answerIndex": 1,
+      "solution": "From 7:00 AM to 7:15 AM is 15 minutes. A pupil might subtract incorrectly or misread the time.",
+      "checkExpr": "15-0",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हेटल ने अपना नाश्ता 7:00 बजे पूर्वाह्न प्रारंभ किया और 7:15 बजे पूर्वाह्न खत्म किया। उसे कितने मिनट लगे?",
+          "choices": [
+            "10 मिनट",
+            "15 मिनट",
+            "5 मिनट",
+            "20 मिनट"
+          ],
+          "solution": "7:00 बजे पूर्वाह्न से 7:15 बजे पूर्वाह्न तक 15 मिनट होते हैं। एक छात्र गलती से घटा सकता है या समय गलती से पढ़ सकता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terms for time and math concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हेटलने सकाळी 7:00 वाजता नाश्ता सुरू केला आणि 7:15 वाजता संपवला. तिला किती मिनिट लागले?",
+          "choices": [
+            "10 मिनिट",
+            "15 मिनिट",
+            "5 मिनिट",
+            "20 मिनिट"
+          ],
+          "solution": "7:00 AM ते 7:15 AM पर्यंत 15 मिनिट आहेत. एखाद्या विद्यार्थ्याला चुकून बेरीज करावी लागू शकते किंवा वेळ चुकून वाचली जाऊ शकते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Subtracts incorrectly",
+        null,
+        "Confuses the end time with the duration, thinking the time taken is the difference between 7:00 AM and 7:05 AM",
+        "Misreads the time difference"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward. The correct answer is 15 minutes, and the author's reasoning for the distractors aligns with common misconceptions about time duration.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "July"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Age Fun"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Age Fun",
+            "Let us Play"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:30:03.353Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If Bincy was born on 2 May 2015, how old will she be on 2 May 2025?",
+      "choices": [
+        "10 years",
+        "11 years",
+        "12 years",
+        "9 years"
+      ],
+      "answerIndex": 0,
+      "solution": "From 2015 to 2025 is exactly 10 years. A pupil might miscalculate by adding an extra year or subtracting incorrectly.",
+      "checkExpr": "2025-2015",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि बिंसी का जन्म 2 मई 2015 को हुआ था, तो 2 मई 2025 को उसकी उम्र क्या होगी?",
+          "choices": [
+            "10 साल",
+            "11 साल",
+            "12 साल",
+            "9 साल"
+          ],
+          "solution": "2015 से 2025 तक ठीक 10 साल होते हैं। एक छात्र एक अतिरिक्त साल जोड़ देना या गलती से घटा देना गलती से कर सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बिंसीचा जन्म २ मे २०१५ रोजी झाला, तर २ मे २०२५ रोजी तिचे वय किती असेल?",
+          "choices": [
+            "१० वर्ष",
+            "११ वर्ष",
+            "१२ वर्ष",
+            "९ वर्ष"
+          ],
+          "solution": "२०१५ ते २०२५ हे अचूक १० वर्ष आहे. एखाद्या विद्यार्थ्याला एक वर्ष अतिरिक्त जोडून चूक करावी लागू शकते किंवा बरोबर वजा करावी लागू शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terms for age calculation.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Pupils often count the starting year as a full year, leading them to add one extra year to the age.",
+        "Adds an extra year due to confusion",
+        "Subtracts incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 10 years, as the time between 2015 and 2025 is exactly 10 years. The author's solution is correct, and the reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "July"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Age Fun"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Age Fun",
+            "Let us Play"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:30:03.353Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a sand clock takes 10 minutes to empty completely, how many times can it be used in 1 hour?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 2,
+      "solution": "In 1 hour, there are 60 minutes. Dividing 60 by 10 gives 6. So, the sand clock can be used 6 times in 1 hour. The correct answer is '6'.",
+      "checkExpr": "60/10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक रेत का घड़ी 10 मिनट में पूरी तरह खाली हो जाता है, तो 1 घंटे में इसका कितनी बार उपयोग किया जा सकता है?",
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "solution": "1 घंटे में 60 मिनट होते हैं। 60 को 10 से भाग देने पर 6 प्राप्त होता है। अतः 1 घंटे में रेत के घड़ी का 6 बार उपयोग किया जा सकता है। सही उत्तर '6' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains in the same position (option 2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक रेतीचा घडा पूर्णपणे खाली पडण्यास 10 मिनिटे घेतली तर 1 तासात तो किती वेळा वापरता येईल?",
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "solution": "1 तासात 60 मिनिटे असतात. 60 ला 10 ने भागल्यास 6 मिळते. म्हणून रेतीचा घडा 1 तासात 6 वेळा वापरता येईल. योग्य उत्तर '6' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for a textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 1 hour with 40 minutes, thinking 10 minutes fits 4 times",
+        "Confuses 1 hour with 50 minutes instead of 60",
+        null,
+        "Confuses 60 minutes with 60 seconds, thinking the sand clock can be used 60 times in an hour"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct: 60 minutes ÷ 10 minutes = 6. The correct answer is option 2 (6). The distractors reflect common misconceptions about time conversion.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Visit to Nani’s House (Grandma’s House)",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Visit to Nani’s House (Grandma’s House)",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:30:03.353Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If Hetal says there are 53 weeks in a year, is she correct?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only in a leap year",
+        "Only in a non-leap year"
+      ],
+      "answerIndex": 1,
+      "solution": "A year has 365 days, which is 52 weeks and 1 day. So, there are not 53 full weeks in a year. A student who understands the calculation of weeks based on days would know this. The other options are incorrect because they either overestimate or underestimate the number of weeks in a year.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर हेटल कहती है कि एक साल में 53 सप्ताह होते हैं, तो क्या वह सही है?",
+          "choices": [
+            "हाँ",
+            "नहीं",
+            "केवल लीप वर्ष में",
+            "केवल गैर-लीप वर्ष में"
+          ],
+          "solution": "एक साल में 365 दिन होते हैं, जो 52 सप्ताह और 1 दिन के बराबर होते हैं। अतः एक साल में 53 पूर्ण सप्ताह नहीं होते। दिनों के आधार पर सप्ताह की गणना करने वाला छात्र इसके बारे में जानता है। अन्य विकल्प गलत हैं क्योंकि वे एक साल में सप्ताह की संख्या के आकलन को अतिरेक या कम कर देते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology for 'leap year' and 'non-leap year'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हेटल म्हणते की एका वर्षात 53 आठवडे आहेत, की ती बरोबर आहे का?",
+          "choices": [
+            "होय",
+            "नाही",
+            "केवळ लीप वर्षात",
+            "केवळ अलीप वर्षात"
+          ],
+          "solution": "एका वर्षात 365 दिवस असतात, जे 52 आठवडे आणि 1 दिवस असतात. म्हणून एका वर्षात 53 पूर्ण आठवडे नसतात. दिवसांवर आधारित आठवड्यांची गणना करणारा विद्यार्थी हे जाणत असतो. इतर विकल्प चुकीचे असतात कारण ते वर्षातील आठवड्यांची संख्या जास्त किंवा कमी अंदाजे करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for 'leap year' and 'non-leap year'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks that 365 days equals exactly 53 weeks",
+        null,
+        "Student thinks extra days in leap year add an extra week",
+        "confuses leap year with the number of weeks"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A non-leap year has 365 days, which is 52 weeks and 1 day, so Hetal is incorrect in saying there are 53 weeks. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "July"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Age Fun"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Age Fun",
+            "Let us Play"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:30:03.353Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a sand clock takes 10 minutes to empty and a student uses it 5 times, how much total time has passed?",
+      "choices": [
+        "30 minutes",
+        "40 minutes",
+        "50 minutes",
+        "60 minutes"
+      ],
+      "answerIndex": 2,
+      "solution": "Multiplying 10 minutes by 5 gives 50 minutes. The other options are incorrect because they do not multiply correctly.",
+      "checkExpr": "10*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक रेत के घड़ी 10 मिनट में खाली हो जाती है और एक छात्र इसका 5 बार उपयोग करता है, तो कुल कितना समय बीत गया?",
+          "choices": [
+            "30 मिनट",
+            "40 मिनट",
+            "50 मिनट",
+            "60 मिनट"
+          ],
+          "solution": "10 मिनट को 5 से गुणा करने पर 50 मिनट प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि गुणा सही ढंग से नहीं किया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक रेतीचा घडा 10 मिनिटांत खाली पडतो आणि एका विद्यार्थीने तो 5 वेळा वापरतो, तर किती एकूण वेळ गेली आहे?",
+          "choices": [
+            "30 मिनिटे",
+            "40 मिनिटे",
+            "50 मिनिटे",
+            "60 मिनिटे"
+          ],
+          "solution": "10 मिनिटांचे 5 पट गुणाकार करून 50 मिनिटे मिळतात. इतर विकल्प चुकीचे आहेत कारण ते योग्यरित्या गुणाकार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student adds 10 minutes five times but incorrectly calculates 5 x 10 as 30 instead of 50",
+        "Student adds 10 minutes five times but mistakenly counts only four intervals instead of five",
+        null,
+        "Thinking that 5 times 10 minutes is 50, but adding 10 instead of multiplying"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 50 minutes (10 x 5). The author's solution is correct, and the reasoning for the distractors reflects plausible student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Visit to Nani’s House (Grandma’s House)",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm113.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 13: Time G oes O n",
+            "Visit to Nani’s House (Grandma’s House)",
+            "Let us Explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:30:03.353Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

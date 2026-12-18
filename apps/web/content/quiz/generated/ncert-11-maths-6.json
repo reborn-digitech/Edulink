@@ -1431,6 +1431,766 @@
       "generatedAt": "2026-10-23T03:04:54.823Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many different pairs of a pant and a shirt can Mohan dress up with if he has 3 pants and 2 shirts?",
+      "choices": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 6. According to the fundamental principle of counting, if an event can occur in m ways and another in n ways, the total number of ways both can occur in succession is m×n. Here, Mohan can choose a pant in 3 ways and a shirt in 2 ways, so 3×2=6. The option '3' is incorrect because it only counts the number of pants. The option '9' is incorrect because it multiplies 3×3, which is not the case. The option '12' is incorrect because it assumes 3×4, which is not the case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मोहन के पास 3 पैंट और 2 शर्ट हैं, तो वह कितने अलग-अलग पैंट और शर्ट के जोड़े अपने आप को कैसे पहन सकता है?",
+          "choices": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "solution": "सही उत्तर 6 है। मूलभूत गणना के सिद्धांत के अनुसार, यदि कोई घटना m तरीकों से हो सकती है और दूसरी घटना n तरीकों से हो सकती है, तो दोनों घटनाओं के अनुक्रम में कुल तरीकों की संख्या m×n होती है। यहां, मोहन एक पैंट 3 तरीकों से चुन सकता है और एक शर्ट 2 तरीकों से चुन सकता है, इसलिए 3×2=6। विकल्प '3' गलत है क्योंकि यह केवल पैंट की संख्या को गिनता है। विकल्प '9' गलत है क्योंकि यह 3×3 को गुणा करता है, जो सही नहीं है। विकल्प '12' गलत है क्योंकि यह 3×4 को मान लेता है, जो सही नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मोहनला 3 पॅंट आणि 2 शर्ट असल्यास तो किती वेगवेगळ्या पॅंट आणि शर्टच्या जोड्या घालू शकतो?",
+          "choices": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "solution": "बरोबर उत्तर 6 आहे. मूलभूत गणना नियमानुसार, जर एक घटना m प्रकारांनी घडू शकते आणि दुसरी n प्रकारांनी घडू शकते, तर दोन्ही घटना अनुक्रमाने घडण्याचे एकूण प्रकार m×n असतात. येथे, मोहनला पॅंट निवडण्याचे 3 प्रकार आहेत आणि शर्ट निवडण्याचे 2 प्रकार आहेत, म्हणून 3×2=6. ऑप्शन '3' चूक आहे कारण ते केवळ पॅंटची संख्या गणते. ऑप्शन '9' चूक आहे कारण ते 3×3 गुणाकार करते, जे निर्दिष्ट नाही. ऑप्शन '12' चूक आहे कारण ते 3×4 गुणाकार मानते, जे निर्दिष्ट नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the number of pants with the total",
+        null,
+        "multiplies the number of pants by itself",
+        "assumes an incorrect number of shirts"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests the fundamental principle of counting. The correct answer is 6, and the reasoning provided by the author is accurate. The distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:28:25.236Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many words can be formed from the letters of the word AGAIN, considering the repetition of the letter A?",
+      "choices": [
+        "60",
+        "120",
+        "30",
+        "24"
+      ],
+      "answerIndex": 0,
+      "solution": "The word AGAIN has 5 letters, with the letter A repeated twice. The formula to calculate the number of distinct arrangements is 5! divided by 2! (for the repeated A). This gives 120 / 2 = 60. The option 60 is correct. The option 120 assumes no repetition, which is incorrect. The option 30 is half of 60 and is not the correct value. The option 24 is the number of arrangements when A is fixed at the first position, which is not the total number of words.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगेन शब्द के अक्षरों से कितने शब्द बन सकते हैं, अक्षर A के पुनरावृत्ति के विचार में?",
+          "choices": [
+            "60",
+            "120",
+            "30",
+            "24"
+          ],
+          "solution": "अगेन शब्द में 5 अक्षर हैं, जिसमें अक्षर A दो बार दोहराया गया है। अलग-अलग व्यवस्थाओं की संख्या की गणना करने के लिए सूत्र 5! को 2! से विभाजित करना है (दोहराए गए A के लिए)। इससे 120 / 2 = 60 प्राप्त होता है। विकल्प 60 सही है। विकल्प 120 बिना पुनरावृत्ति के मान लेता है, जो गलत है। विकल्प 30, 60 का आधा है और सही मान नहीं है। विकल्प 24, जब A पहले स्थान पर निश्चित होता है, व्यवस्थाओं की संख्या होती है, जो कुल शब्दों की संख्या नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for permutations and combinations.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एगेन शब्दाच्या अक्षरांपासून किती शब्द तयार करता येतील, अक्षर A च्या पुनरावृत्तीचा विचार करता?",
+          "choices": [
+            "60",
+            "120",
+            "30",
+            "24"
+          ],
+          "solution": "एगेन शब्दामध्ये 5 अक्षरे आहेत, ज्यामध्ये अक्षर A दोनदा दोहरले गेले आहे. वेगळ्या व्यवस्थांची संख्या गणना करण्याचा सूत्र 5! ला 2! ने भागले जाते (पुनरावृत्ती अक्षरासाठी). हे 120 / 2 = 60 देते. 60 चा विकल्प बरोबर आहे. 120 चा विकल्प अपुनरावृत्तीचा असल्याचे मानतो, जे चूक आहे. 30 चा विकल्प 60 च्या अर्ध्याचा आहे आणि बरोबर मूल्य नाही. 24 चा विकल्प A च्या पहिल्या जागी ठेवल्यास असलेल्या व्यवस्थांचा आहे, जे एकूण शब्दांच्या संख्येचा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for permutations and combinations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes no repetition of letters",
+        "incorrect division",
+        "fixes A at the first position"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the number of distinct arrangements by dividing 5! by 2! due to the repeated letter A. The reasoning for the wrong options is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 16,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 17,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:28:25.236Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How many ways can 3 persons be selected from a group of 5 people?",
+      "choices": [
+        "10",
+        "15",
+        "20",
+        "30"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 10. This is calculated using the combination formula C(5,3) = 5! / (3! * (5-3)!) = 10. The other options are incorrect because they do not match the combination calculation. Adding the numbers instead of using the formula gives 15, multiplying gives 20, and 30 is an arbitrary number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5 लोगों के एक समूह में से 3 व्यक्तियों के चयन के कितने तरीके हैं?",
+          "choices": [
+            "10",
+            "15",
+            "20",
+            "30"
+          ],
+          "solution": "सही उत्तर 10 है। इसे संयोजन सूत्र C(5,3) = 5! / (3! * (5-3)!) = 10 के उपयोग से गणना की जाती है। अन्य विकल्प गलत हैं क्योंकि वे संयोजन की गणना के साथ मेल नहीं खाते। सूत्र के बजाय संख्याओं को जोड़ने से 15 प्राप्त होता है, गुणा करने से 20 प्राप्त होता है और 30 एक अनिश्चित संख्या है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 लोकांच्या गटापासून 3 लोकांची निवड किती प्रकारे केली जाऊ शकते?",
+          "choices": [
+            "10",
+            "15",
+            "20",
+            "30"
+          ],
+          "solution": "बरोबर उत्तर 10 आहे. हे कॉम्बिनेशन सूत्र C(5,3) = 5! / (3! * (5-3)!) = 10 वरून गणले जाते. इतर उत्तरे अयोग्य आहेत कारण ते कॉम्बिनेशन गणना जुळत नाहीत. सूत्राऐवजी संख्या जोडल्यास 15 मिळते, गुणाकार केल्यास 20 मिळते आणि 30 हे एक अकस्मात नंबर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds the numbers 5+3 instead of using the combination formula",
+        "multiplies 5×3 instead of using the combination formula",
+        "chooses an arbitrary number that is not the result of the combination formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly uses the combination formula C(5,3) = 10. The author's reasoning for the distractors aligns with common misconceptions, such as adding or multiplying instead of using the combination formula.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 14,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:28:25.236Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How many 4-digit numbers can be formed using the digits 1 to 9 without repetition?",
+      "choices": [
+        "P(9, 4)",
+        "P(9, 3)",
+        "P(9, 5)",
+        "P(9, 6)"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is P(9, 4) because we are choosing 4 digits from 9 without repetition and order matters. The other options are incorrect: P(9, 3) would form 3-digit numbers, P(9, 5) and P(9, 6) would form more than 4-digit numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंक 1 से 9 का उपयोग करके बिना पुनरावृत्ति के कितने 4-अंकीय संख्याएँ बनाई जा सकती हैं?",
+          "choices": [
+            "P(9, 4)",
+            "P(9, 3)",
+            "P(9, 5)",
+            "P(9, 6)"
+          ],
+          "solution": "सही उत्तर P(9, 4) है क्योंकि हम 9 में से 4 अंक चुन रहे हैं बिना पुनरावृत्ति के और क्रम महत्वपूर्ण है। अन्य विकल्प गलत हैं: P(9, 3) तीन अंकीय संख्याएँ बनाएगा, P(9, 5) और P(9, 6) चार से अधिक अंकीय संख्याएँ बनाएगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "9 अंकांपासून 1 ते 9 अंकांचा वापर करून 4 अंकी संख्या किती तयार करता येईल?",
+          "choices": [
+            "P(9, 4)",
+            "P(9, 3)",
+            "P(9, 5)",
+            "P(9, 6)"
+          ],
+          "solution": "सही उत्तर P(9, 4) आहे कारण आम्ही 9 अंकांपैकी 4 अंक निवडत आहोत आणि पुनरावृत्ती नाही आहे आणि क्रम महत्वाचा आहे. इतर विकल्प चुकीचे आहेत: P(9, 3) च्या वापराने 3 अंकी संख्या तयार होते, P(9, 5) आणि P(9, 6) च्या वापराने 4 अंकी संख्येपेक्षा जास्त अंकी संख्या तयार होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "chooses fewer digits than required",
+        "chooses more digits than required",
+        "chooses even more digits than required"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is correct. The correct answer is P(9, 4) because we are forming 4-digit numbers from 9 digits (1 to 9) without repetition, and order matters in permutations.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:28:25.236Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A committee of 3 persons is to be formed from 2 men and 3 women. In how many ways can this be done?",
+      "choices": [
+        "10",
+        "15",
+        "20",
+        "30"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 10. This is calculated using the combination formula C(5,3) = 5! / (3! * (5-3)!) = 10. The other options are incorrect because they do not match the combination calculation. Adding the numbers instead of using the formula gives 15, multiplying gives 20, and 30 is an arbitrary number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "3 व्यक्तियों की एक समिति को 2 पुरुषों और 3 महिलाओं से बनाना है। इसे कितने तरीकों से किया जा सकता है?",
+          "choices": [
+            "10",
+            "15",
+            "20",
+            "30"
+          ],
+          "solution": "सही उत्तर 10 है। इसे संयोजन सूत्र C(5,3) = 5! / (3! * (5-3)!) = 10 के उपयोग से गणना की गई है। अन्य विकल्प गलत हैं क्योंकि वे संयोजन गणना के साथ मेल नहीं खाते। सूत्र के बजाय संख्याओं को जोड़ने से 15 प्राप्त होता है, गुणा करने से 20 प्राप्त होता है, और 30 एक अकारण संख्या है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2 पुरुष आणि 3 स्त्रियांमधून 3 व्यक्तींचा एक समिती तयार करायची आहे. हे किती प्रकारे करता येईल?",
+          "choices": [
+            "10",
+            "15",
+            "20",
+            "30"
+          ],
+          "solution": "बरोबर उत्तर 10 आहे. हे संयोजन सूत्र C(5,3) = 5! / (3! * (5-3)!) = 10 वरून गणले जाते. इतर उत्तरे अचूक नाहीत कारण ते संयोजन गणना जुळत नाहीत. सूत्राऐवजी संख्या जोडल्यास 15 मिळतो, गुणाकार केल्यास 20 मिळतो आणि 30 हे अनियमित संख्या आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds the numbers 2+3 instead of using the combination formula",
+        "multiplies 2×3 instead of using the combination formula",
+        "chooses an arbitrary number that is not the result of the combination formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The question is straightforward, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 14,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:28:25.236Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How many ways can a team of 2 players be formed from 3 players X, Y, Z?",
+      "choices": [
+        "3",
+        "6",
+        "2",
+        "1"
+      ],
+      "answerIndex": 0,
+      "solution": "The question asks how many ways a team of 2 players can be formed from 3 players. Since the order does not matter in a team, this is a combination problem. The number of ways to choose 2 players out of 3 is calculated as C(3,2) = 3. The correct answer is 3. The option '6' is incorrect because it represents the number of permutations, not combinations. The option '2' is incorrect because it suggests only two possible teams, which is not the case. The option '1' is incorrect because it implies only one possible team, which is not true.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "3 खिलाड़ियों X, Y, Z में से 2 खिलाड़ियों की टीम कितने तरीकों से बनाई जा सकती है?",
+          "choices": [
+            "3",
+            "6",
+            "2",
+            "1"
+          ],
+          "solution": "प्रश्न यह पूछता है कि 3 खिलाड़ियों में से 2 खिलाड़ियों की टीम कितने तरीकों से बनाई जा सकती है। चूंकि टीम में क्रम का महत्व नहीं होता है, इसलिए यह एक संयोजन समस्या है। 3 खिलाड़ियों में से 2 खिलाड़ियों के चयन की संख्या C(3,2) = 3 के रूप में गणना की जाती है। सही उत्तर 3 है। विकल्प '6' गलत है क्योंकि यह संयोजन के बजाय व्यवस्थित विकल्पों की संख्या को दर्शाता है। विकल्प '2' गलत है क्योंकि यह दो संभावित टीमों के बारे में सोचता है, जो सही नहीं है। विकल्प '1' गलत है क्योंकि यह एक संभावित टीम के बारे में सोचता है, जो सही नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3 खेळाडूंमधून 2 खेळाडूंची टीम किती प्रकारे तयार केली जाऊ शकते? X, Y, Z?",
+          "choices": [
+            "3",
+            "6",
+            "2",
+            "1"
+          ],
+          "solution": "प्रश्नामध्ये 3 खेळाडूंमधून 2 खेळाडूंची टीम किती प्रकारे तयार करता येईल याचा विचार केला गेला आहे. टीममध्ये क्रम विचारात घेतला जात नाही म्हणून हे संयोजनाचे प्रश्न आहे. 3 खेळाडूंमधून 2 खेळाडूंची निवड करण्याच्या पद्धतींची संख्या C(3,2) = 3 असते. योग्य उत्तर 3 आहे. पर्याय '6' अयोग्य आहे कारण हे संचयांच्या बरोबरीत विन्यासांची संख्या दर्शवते. पर्याय '2' अयोग्य आहे कारण हे दर्शवते की केवळ दोन टीम तयार करता येतील जे खरे नाही. पर्याय '1' अयोग्य आहे कारण हे दर्शवते की केवळ एक टीम तयार करता येते जे खरे नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses permutations with combinations",
+        "incorrectly assumes only two teams are possible",
+        "incorrectly assumes only one team is possible"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the problem as a combination, calculates C(3,2) = 3, and properly explains why the other options are incorrect. The reasoning aligns with standard combinatorial principles.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 11,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:28:25.236Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How many 4-digit numbers can be formed using the digits 1, 2, 3, 4, 5 if no digit is repeated?",
+      "choices": [
+        "120",
+        "240",
+        "60",
+        "360"
+      ],
+      "answerIndex": 0,
+      "solution": "To form a 4-digit number using 5 distinct digits, we calculate the number of permutations of 5 digits taken 4 at a time. This is 5 × 4 × 3 × 2 = 120. The other options are incorrect because they either use incorrect multiplication steps (like 5 × 4 × 3 = 60) or miscalculate the permutation value (like 5 × 4 × 3 × 4 = 240).",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंक 1, 2, 3, 4, 5 का प्रयोग करके कितने 4 अंकों की संख्याएं बनाई जा सकती हैं यदि कोई अंक दोहराया नहीं जाता है?",
+          "choices": [
+            "120",
+            "240",
+            "60",
+            "360"
+          ],
+          "solution": "5 अंकों के एक चयन को 4 अंकों तक लेकर एक 4 अंकीय संख्या बनाने के लिए हम 5 अंकों के 4 अंकों के क्रमचय की गणना करते हैं। यह 5 × 4 × 3 × 2 = 120 है। अन्य विकल्प गलत हैं क्योंकि वे गलत गुणन चरणों (जैसे 5 × 4 × 3 = 60) का उपयोग करते हैं या क्रमचय मान की गलत गणना (जैसे 5 × 4 × 3 × 4 = 240) करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1, 2, 3, 4, 5 या अंकांचा वापर करून 4 अंकी संख्या किती तयार करता येईल जर अंक पुनरावृत्ती न करता असतील?",
+          "choices": [
+            "120",
+            "240",
+            "60",
+            "360"
+          ],
+          "solution": "5 विविध अंकांपासून 4 अंकी संख्या तयार करण्यासाठी, आम्ही 5 अंकांपासून 4 अंकांच्या विन्यासाची गणना करतो. हे 5 × 4 × 3 × 2 = 120 आहे. इतर विकल्प चुकीचे आहेत कारण ते चुकीच्या गुणाकार पद्धती (जसे 5 × 4 × 3 = 60) वापरतात किंवा विन्यास मूल्याची चुकीची गणना करतात (जसे 5 × 4 × 3 × 4 = 240).",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses 5 × 4 × 3 instead of 5 × 4 × 3 × 2",
+        "Uses 5 × 4 × 3 × 4 instead of 5 × 4 × 3 × 2",
+        "Uses 5 × 4 × 3 × 1 instead of 5 × 4 × 3 × 2"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 120, calculated as 5P4 = 5 × 4 × 3 × 2. The distractors reflect common misconceptions, such as stopping at 3 digits or repeating a digit.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 11,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:28:25.236Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "How many different words can be formed using all the letters of the word \"INVOLUTE\" if each word must contain exactly 3 vowels and 2 consonants?",
+      "choices": [
+        "240",
+        "2880",
+        "120",
+        "720"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 2880. First, we calculate the number of ways to choose 3 vowels from 4, which is C(4,3) = 4. Then, we calculate the number of ways to choose 2 consonants from 4, which is C(4,2) = 6. Multiplying these gives 4 × 6 = 24 combinations. Each combination has 5 letters, which can be arranged in 5! = 120 ways. Multiplying 24 × 120 gives 2880. The other options are incorrect because they do not match this calculation. 240 is 24 × 10, 120 is just the arrangement of letters, and 720 is 6 × 120.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अक्षरों के शब्दों की कितनी अलग-अलग संख्या शब्द",
+          "choices": [
+            "240",
+            "2880",
+            "120",
+            "720"
+          ],
+          "solution": "सही उत्तर 2880 है। सबसे पहले, हम 4 में से 3 स्वर चुनने के तरीकों की गणना करते हैं, जो C(4,3) = 4 है। फिर, हम 4 में से 2 व्यंजन चुनने के तरीकों की गणना करते हैं, जो C(4,2) = 6 है। इनको गुणा करने पर 4 × 6 = 24 संयोजन प्राप्त होते हैं। प्रत्येक संयोजन में 5 अक्षर होते हैं, जो 5! = 120 तरीकों से व्यवस्थित किए जा सकते हैं। 24 × 120 करने पर 2880 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे इस गणना के बराबर नहीं हैं। 240, 24 × 10 है, 120 अक्षरों की व्यवस्था है, और 720, 6 × 120 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer is in the same position (option 2), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "INVOLUTE शब्दाच्या सर्व अक्षरांचा वापर करून किती वेगवेगळे शब्द तयार केले जाऊ शकतात जर प्रत्येक शब्दामध्ये तीन व्हॉइसेल आणि दोन व्यंजन असतील?",
+          "choices": [
+            "240",
+            "2880",
+            "120",
+            "720"
+          ],
+          "solution": "योग्य उत्तर 2880 आहे. सर्वप्रथम, 4 व्हॉइसेलमधून 3 व्हॉइसेल निवडण्याच्या पद्धतींची संख्या C(4,3) = 4 आहे. नंतर, 4 व्यंजनमधून 2 व्यंजन निवडण्याच्या पद्धतींची संख्या C(4,2) = 6 आहे. यांच्या गुणाकाराने 4 × 6 = 24 संयोजन मिळतात. प्रत्येक संयोजनामध्ये 5 अक्षर असतात, जे 5! = 120 पद्धतींनी व्यवस्थित केले जाऊ शकतात. 24 × 120 चा गुणाकार 2880 देतो. इतर उत्तरे चुकीची आहेत कारण ते या गणनेशी जुळत नाहीत. 240 हे 24 × 10 आहे, 120 हे अक्षरांची व्यवस्था आहे, आणि 720 हे 6 × 120 आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "multiplies only the combinations of vowels and consonants without considering the arrangement of letters",
+        null,
+        "considers only the number of combinations of vowels and consonants without multiplying by the arrangement of letters",
+        "considers only the arrangement of letters without multiplying by the combinations of vowels and consonants"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The word 'INVOLUTE' has 4 vowels (I, O, U, E) and 4 consonants (N, V, L, T). Choosing 3 vowels from 4 and 2 consonants from 4 gives 4 × 6 = 24 combinations, and each group of 5 letters can be arranged in 5! = 120 ways, resulting in 24 × 120 = 2880.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh106.pdf",
+          "ordinal": 14,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 6: Permutations and Combinations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:28:25.236Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

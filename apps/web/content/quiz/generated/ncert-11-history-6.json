@@ -1338,6 +1338,914 @@
       "generatedAt": "2026-10-21T05:51:46.278Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following was a reason for the rapid industrial growth of the USA between 1860 and 1890?",
+      "choices": [
+        "The discovery of gold in California",
+        "The construction of railway lines",
+        "The expansion of large-scale agriculture",
+        "The introduction of anthropology"
+      ],
+      "answerIndex": 1,
+      "solution": "The construction of railway lines was a key factor in the rapid industrial growth of the USA between 1860 and 1890 because railways facilitated the movement of goods, people, and resources, which supported industrial expansion. The discovery of gold in California stimulated economic activity but did not directly drive industrial growth. The expansion of large-scale agriculture supported industry but was not the primary cause of industrial growth. Anthropology is a social science and has no direct connection to industrial development.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1860 और 1890 के बीच अमेरिका के तेजी से औद्योगिक विकास के लिए निम्न में से कौन एक कारण था?",
+          "choices": [
+            "कैलिफोर्निया में सोने की खोज",
+            "रेलवे लाइनों के निर्माण",
+            "बड़े पैमाने पर कृषि के विस्तार",
+            "अंतर्विज्ञान के परिचय"
+          ],
+          "solution": "1860 और 1890 के बीच अमेरिका के तेजी से औद्योगिक विकास के लिए रेलवे लाइनों के निर्माण एक महत्वपूर्ण कारक रहा क्योंकि रेलवे माल, लोगों और संसाधनों के आवागमन को सुविधाजनक बनाते थे, जो औद्योगिक विस्तार के समर्थन में रहे। कैलिफोर्निया में सोने की खोज आर्थिक गतिविधि को उत्तेजित करती रही, लेकिन औद्योगिक विकास को सीधे रूप से बढ़ावा नहीं दिया। बड़े पैमाने पर कृषि के विस्तार ने औद्योगिक कार्य को समर्थन किया, लेकिन औद्योगिक विकास के प्रमुख कारण नहीं रहे। अंतर्विज्ञान एक सामाजिक विज्ञान है और औद्योगिक विकास से कोई सीधा संबंध नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for historical and economic concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता 1860 आणि 1890 दरम्यान अमेरिकेच्या वेगवान औद्योगिक वाढीचा कारण होता?",
+          "choices": [
+            "कॅलिफोर्नियामध्ये सोन्याची शोधना",
+            "रेल्वे लाइनचे निर्माण",
+            "मोठ्या प्रमाणावर शेतीचा विस्तार",
+            "अंथ्रॉपॉलॉजीची विधाने"
+          ],
+          "solution": "1860 आणि 1890 दरम्यान अमेरिकेच्या वेगवान औद्योगिक वाढीचा मुख्य कारण रेल्वे लाइनचे निर्माण होते कारण रेल्वेने वस्तू, लोक आणि संसाधनांच्या गतिशीलतेला वाढले, जे औद्योगिक विस्ताराला समर्थन केले. कॅलिफोर्नियामध्ये सोन्याची शोधना आर्थिक क्रियाकलापांना उत्तेजन दिले, परंतु औद्योगिक वाढीला सीधा प्रभाव पडला नाही. मोठ्या प्रमाणावर शेतीचा विस्तार औद्योगिक विस्ताराला समर्थन केले, परंतु औद्योगिक वाढीचा प्रमुख कारण नव्हता. अंथ्रॉपॉलॉजी ही सामाजिक विज्ञान आहे आणि औद्योगिक विकासाशी तिला सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The correct answer remains option (1) and the distractors are still incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect with the cause",
+        null,
+        "Focuses on a supporting detail instead of the main cause",
+        "Ignores the broader context of industrial development"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the construction of railway lines was a key driver of industrial growth in the USA between 1860 and 1890. The author's reasoning is sound, and the explanations for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 19,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "The Native Peoples Lose their Land"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 20,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "The Gold Rush, and the Growth of Industries"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 21,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "Constitutional Rights"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which event marked the beginning of the Indian National Congress?",
+      "choices": [
+        "1829",
+        "1853",
+        "1876",
+        "1885"
+      ],
+      "answerIndex": 3,
+      "solution": "The Indian National Congress was established in 1885, marking its beginning. The other dates correspond to different historical events, such as the abolition of sati in 1829 and the introduction of railways and telegraph in 1853, which are not related to the formation of the Congress.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भारतीय राष्ट्रीय कांग्रेस की शुरुआत किस घटना ने चिह्नित की?",
+          "choices": [
+            "1829",
+            "1853",
+            "1876",
+            "1885"
+          ],
+          "solution": "भारतीय राष्ट्रीय कांग्रेस की स्थापना 1885 में हुई, जिससे इसकी शुरुआत हुई। अन्य तारीखें विभिन्न ऐतिहासिक घटनाओं के अनुरूप हैं, जैसे 1829 में सती प्रथा के उन्मूलन और 1853 में रेलवे और टेलीग्राफ के परिचय, जो कांग्रेस के गठन से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate historical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भारतीय राष्ट्रीय कॉंग्रेसच्या सुरुवातीचे कोणते घटना चिन्हांकित केले गेले?",
+          "choices": [
+            "1829",
+            "1853",
+            "1876",
+            "1885"
+          ],
+          "solution": "भारतीय राष्ट्रीय कॉंग्रेस 1885 मध्ये स्थापन करण्यात आली, जे त्याच्या सुरुवातीचे चिन्ह आहे. इतर तारखा इतिहासातील वेगवेगळ्या घटनांशी संबंधित आहेत, उदाहरणार्थ 1829 मध्ये सती प्रथेचा निषेध आणि 1853 मध्ये रेल्वे आणि टेलिग्राफची सुरुवात, जी कॉंग्रेसच्या निर्माणाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical events.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the date of the practice of sati being made illegal",
+        "confuses the date of the introduction of railway and telegraph",
+        "confuses the date of the famine in the Deccan region in 1876-78",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1885, when the Indian National Congress was founded. The other options correspond to real historical events mentioned in the passage, making them plausible distractors for students who confuse the dates.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "In which year did the Bhopal Gas Tragedy occur?",
+      "choices": [
+        "1971",
+        "1979",
+        "1984",
+        "1989"
+      ],
+      "answerIndex": 2,
+      "solution": "The Bhopal Gas Tragedy occurred in 1984, which is the correct answer because it is widely recognized as the year when a deadly gas leak happened at a pesticide plant. The other options correspond to different historical events that are not related to the Bhopal disaster.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बोपाल गैस त्रासदी किस वर्ष हुई थी?",
+          "choices": [
+            "1971",
+            "1979",
+            "1984",
+            "1989"
+          ],
+          "solution": "बोपाल गैस त्रासदी 1984 में हुई थी, जो कि सही उत्तर है क्योंकि इसे एक हानिकारक गैस रिसाव के रूप में व्यापक रूप से मान्यता प्राप्त है जो एक कीटनाशक कारखाने में हुआ था। अन्य विकल्प बोपाल आपदा से संबंधित नहीं हैं और अलग-अलग ऐतिहासिक घटनाओं के साथ संबंधित हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors are still incorrect, and the technical terms used are standard in Hindi educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बॉम्बे गॅस विपत्ती कोणत्या वर्षी घडली?",
+          "choices": [
+            "1971",
+            "1979",
+            "1984",
+            "1989"
+          ],
+          "solution": "बॉम्बे गॅस विपत्ती 1984 मध्ये घडली, जी बॉम्बे विपत्तीच्या वर्षाची योग्य उत्तर आहे कारण एका खतपालन विरोधी औषधाच्या कारखान्यात जीवघातक गॅस फुटली होती. इतर वर्षे बॉम्बे विपत्तीशी संबंधित नसलेल्या इतर ऐतिहासिक घटनांशी संबंधित आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical events.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the date of the Shah of Iran being overthrown",
+        "confuses the date of the mass demonstrations in Tiananmen Square",
+        null,
+        "confuses the date of Bangladesh gaining independence"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1984, which aligns with historical facts. The author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What was the main reason for the deportation of convicts to Australia?",
+      "choices": [
+        "To punish criminals",
+        "To build a new capital city",
+        "To establish a trade route",
+        "To increase the population"
+      ],
+      "answerIndex": 0,
+      "solution": "The main reason for the deportation of convicts to Australia was to punish criminals, as they were sent there as a form of punishment for their crimes. Building a new capital city, establishing a trade route, and increasing the population were not the primary purposes of the deportation. These alternatives do not align with the historical intent of using Australia as a penal colony.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ऑस्ट्रेलिया में दण्डित लोगों के भेजे जाने का मुख्य कारण क्या था?",
+          "choices": [
+            "अपराधियों को दंडित करना",
+            "एक नई राजधानी बनाना",
+            "एक व्यापार मार्ग स्थापित करना",
+            "जनसंख्या बढ़ाना"
+          ],
+          "solution": "ऑस्ट्रेलिया में दण्डित लोगों के भेजे जाने का मुख्य कारण अपराधियों को दंडित करना था, क्योंकि उन्हें अपराध के लिए एक प्रकार के दंड के रूप में भेजा जाता था। एक नई राजधानी बनाना, एक व्यापार मार्ग स्थापित करना और जनसंख्या बढ़ाना दण्डित लोगों के भेजे जाने के प्राथमिक उद्देश्य नहीं थे। ये विकल्प ऑस्ट्रेलिया के एक दण्ड उपनिवेश के रूप में इसके ऐतिहासिक उद्देश्य के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate historical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ऑस्ट्रेलियात दुरुस्ती गुन्हेगारांच्या निर्वासनाचा मुख्य कारण काय होता?",
+          "choices": [
+            "गुन्हेगारांना दंड देणे",
+            "एक नवीन राजधानी बांधणे",
+            "एक व्यापार मार्ग स्थापित करणे",
+            "लोकसंख्या वाढवणे"
+          ],
+          "solution": "ऑस्ट्रेलियात दुरुस्ती गुन्हेगारांच्या निर्वासनाचा मुख्य कारण गुन्हेगारांना दंड देणे होता, कारण त्यांना त्यांच्या गुन्ह्यांसाठी दंड म्हणून ऑस्ट्रेलियात पाठवले जात होते. एक नवीन राजधानी बांधणे, एक व्यापार मार्ग स्थापित करणे आणि लोकसंख्या वाढवणे हे निर्वासनाचे प्रमुख उद्दिष्ट नव्हते. या विकल्पांमध्ये ऑस्ट्रेलियाला एका दुरुस्ती गुन्हेगारांच्या राज्याच्या इच्छेनुसार वापरण्याचा ऐतिहासिक उद्देश नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Focuses on a political goal",
+        "Focuses on a development in the 20th century",
+        "Focuses on a demographic goal"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage implies that the main purpose was punishment. The other options are not supported by the passage and represent plausible but incorrect interpretations.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 25,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "A Description of the Sydney Area in 1790"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 26,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "The Winds of Change…"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 27,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "The Winds of Change…"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 28,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What was the main reason for the conflict between the Native Americans and the US government?",
+      "choices": [
+        "The desire to protect their land",
+        "The spread of European diseases",
+        "The introduction of new technologies",
+        "The demand for gold"
+      ],
+      "answerIndex": 0,
+      "solution": "The main reason for the conflict was the Native Americans' desire to protect their land from being taken by the US government. The spread of European diseases, introduction of new technologies, and demand for gold were significant factors in the broader context but did not drive the primary conflict. These other factors were consequences or secondary issues, not the central cause of the struggle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अमेरिकी सरकार और मूल अमेरिकी लोगों के बीच संघर्ष का मुख्य कारण क्या था?",
+          "choices": [
+            "अपने भूमि की रक्षा की इच्छा",
+            "यूरोपीय बीमारियों का प्रसार",
+            "नई तकनीकों का परिचय",
+            "सोने की मांग"
+          ],
+          "solution": "संघर्ष का मुख्य कारण मूल अमेरिकी लोगों की अपनी भूमि की रक्षा की इच्छा थी जिसे अमेरिकी सरकार द्वारा ले लिया जा रहा था। यूरोपीय बीमारियों का प्रसार, नई तकनीकों का परिचय और सोने की मांग व्यापक परिदृश्य में महत्वपूर्ण कारक रहे, लेकिन इन्होंने प्राथमिक संघर्ष को नहीं चलाया। इन अन्य कारकों के परिणाम या द्वितीयक मुद्दे रहे, लेकिन लड़ाई के केंद्रीय कारण नहीं रहे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology consistent with Indian history textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अमेरिकन निवासी आणि अमेरिकन सरकारमधील वादाचे मुख्य कारण काय होते?",
+          "choices": [
+            "त्यांच्या जमीन बचावण्याची इच्छा",
+            "युरोपियन आजारांचा प्रसार",
+            "नवीन तंत्रज्ञानाची विविधता",
+            "सोन्याची मागणी"
+          ],
+          "solution": "वादाचे मुख्य कारण अमेरिकन निवासी लोकांची त्यांच्या जमीन बचावण्याची इच्छा होती. युरोपियन आजारांचा प्रसार, नवीन तंत्रज्ञानाची विविधता आणि सोन्याची मागणी हे वैशिष्ट्यपूर्ण घटक होते परंतु त्यांनी मुख्य वादाला चालना दिली नाही. या इतर घटकांनी वैशिष्ट्यपूर्ण घटकांची भूमिका बजावली आणि ते लढाईचे मुख्य कारण नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Focuses on a secondary effect",
+        "Ignores the primary cause",
+        "Misinterprets the sequence of events"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage emphasizes land as the primary cause of conflict. The other options are secondary factors or misinterpretations, and the author's reasoning aligns with the solution.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 19,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "The Native Peoples Lose their Land"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 20,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "The Gold Rush, and the Growth of Industries"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 21,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "Constitutional Rights"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following best describes the reason for the British colonists' shift in attitude toward the Australian Aboriginal people after Captain Cook's death?",
+      "choices": [
+        "They blamed the Aboriginal people for Captain Cook's death",
+        "They saw the Aboriginal people as a threat to British colonization",
+        "They used the incident to justify violence against the Aboriginal people",
+        "They believed the Aboriginal people were too primitive to be civilized"
+      ],
+      "answerIndex": 2,
+      "solution": "The incident of Captain Cook's death was used by the British colonists to justify violent actions against the Aboriginal people, as it provided a rationale for their aggression. This option reflects how historical events can be manipulated to support harmful policies. The other options do not accurately represent the direct cause-and-effect relationship between the event and the colonists' actions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ब्रिटिश उपनिवेशवादियों के ऑस्ट्रेलियाई आदिवासी लोगों के प्रति अपने रवैये में परिवर्तन के कारण का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "उन्होंने आदिवासी लोगों के लिए कैप्टन कूक की मृत्यु के लिए दोषी ठहराया",
+            "उन्होंने आदिवासी लोगों को ब्रिटिश उपनिवेशवाद के लिए खतरा देखा",
+            "उन्होंने घटना का उपयोग आदिवासी लोगों के खिलाफ हिंसा के लिए आधार के रूप में किया",
+            "उन्होंने माना कि आदिवासी लोग उन्नति के लायक बहुत प्राचीन थे"
+          ],
+          "solution": "कैप्टन कूक की मृत्यु की घटना का ब्रिटिश उपनिवेशवादी आदिवासी लोगों के खिलाफ हिंसा के लिए आधार के रूप में उपयोग किया गया था, क्योंकि इसने उनकी हिंसा के लिए एक तर्क प्रदान किया। यह विकल्प इस बात का प्रतिनिधित्व करता है कि ऐतिहासिक घटनाएं हानिकारक नीतियों के समर्थन के लिए कैसे विकृत की जा सकती हैं। अन्य विकल्प घटना और उपनिवेशवादियों के कार्यों के बीच सीधे कारण और परिणाम के संबंध का सही रूप से प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The correct answer remains in the same position, and the distractors remain incorrect. Technical terms like 'उपनिवेशवादी' (colonists) and 'आदिवासी' (Aboriginal) are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ब्रिटिश उपनिवेशवादींच्या ऑस्ट्रेलियन आदिवासी लोकांबद्दलच्या विचारांत बदलाचे विशेष वर्णन करते ज्याने कॅप्टन कूकचा मृत्यू झाला?",
+          "choices": [
+            "त्यांनी आदिवासी लोकांच्या बद्दल कॅप्टन कूकच्या मृत्यूचा दोष दिला",
+            "त्यांनी आदिवासी लोकांना ब्रिटिश उपनिवेशवादासाठी धोका मानले",
+            "त्यांनी आदिवासी लोकांवरील हिंसेचे समर्थन करण्यासाठी घटनेचा उपयोग केला",
+            "त्यांनी आदिवासी लोकांना उन्नत करण्यासाठी खूप अप्रगत असल्याचे विश्वास केला"
+          ],
+          "solution": "कॅप्टन कूकच्या मृत्यूच्या घटनेचा ब्रिटिश उपनिवेशवादींनी आदिवासी लोकांवरील हिंसेचे समर्थन करण्यासाठी उपयोग केला, कारण त्याने त्यांच्या हिंसाचाराचे विचार दिले. ही विकल्प इतिहासातील घटनांचा दुष्प्रभाव दर्शवते जो नकारात्मक नीतींच्या समर्थनासाठी वापरला जाऊ शकतो. इतर विकल्प घटना आणि उपनिवेशवादींच्या कृतीमधील सीधा कारण-परिणाम निर्देश करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical and political concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "students may incorrectly assume the colonists attributed responsibility for Cook's death to the Aboriginal people",
+        "students may incorrectly believe that the primary reason for changing attitudes was fear of resistance rather than racism or justification for violence",
+        null,
+        "students may incorrectly assume that colonists viewed indigenous people as uncivilized based on cultural differences"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as it aligns with the author's explanation that the incident was used to justify violence. The other options reflect common misconceptions about the motivations of British colonists.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 22,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "The Winds of Change…"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 23,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "AUSTRALIA"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 24,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "The Europeans Reach Australia"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following events is directly linked to the spread of European settlements in the Americas and Australia?",
+      "choices": [
+        "The invention of the steam engine",
+        "The discovery of gold",
+        "The colonization of new territories",
+        "The establishment of the Indian National Congress"
+      ],
+      "answerIndex": 2,
+      "solution": "The colonization of new territories directly led to the spread of European settlements in the Americas and Australia, as it involved the establishment of permanent European presence in these regions. The invention of the steam engine, while significant for industrialization, did not directly cause settlement expansion. The discovery of gold may have spurred migration but was not the primary cause of widespread settlement. The Indian National Congress was a political organization in India and unrelated to European settlement in the Americas or Australia.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी घटना अमेरिका और ऑस्ट्रेलिया में यूरोपीय बस्तियों के फैलाव से सीधे जुड़ी हुई है?",
+          "choices": [
+            "भाप इंजन का आविष्कार",
+            "सोने की खोज",
+            "नए क्षेत्रों के उपनिवेशीकरण",
+            "भारतीय राष्ट्रीय कांग्रेस की स्थापना"
+          ],
+          "solution": "नए क्षेत्रों के उपनिवेशीकरण ने सीधे अमेरिका और ऑस्ट्रेलिया में यूरोपीय बस्तियों के फैलाव का कारण बना, क्योंकि इसमें इन क्षेत्रों में स्थायी यूरोपीय उपस्थिति की स्थापना शामिल थी। भाप इंजन के आविष्कार ने औद्योगिकरण के लिए महत्वपूर्ण योगदान दिया, लेकिन इसने बस्तियों के विस्तार के लिए सीधा कारण नहीं बना। सोने की खोज आवाजाही को बढ़ा सकती है, लेकिन यह व्यापक बस्तियों के फैलाव का मुख्य कारण नहीं थी। भारतीय राष्ट्रीय कांग्रेस भारत में एक राजनीतिक संगठन था और अमेरिका या ऑस्ट्रेलिया में यूरोपीय बस्तियों से इसका कोई संबंध नहीं था।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता घटना अमेरिका आणि ऑस्ट्रेलियामध्ये युरोपियन वसाहतींच्या पसरलेल्या घटनेशी सीधा संबंध आहे?",
+          "choices": [
+            "बाष्प इंजिनाची शोध लावणे",
+            "सोन्याचा शोध लावणे",
+            "नवीन क्षेत्रांची राजवट",
+            "भारतीय राष्ट्रीय कॉंग्रेसची स्थापना"
+          ],
+          "solution": "नवीन क्षेत्रांची राजवट ही अमेरिका आणि ऑस्ट्रेलियामध्ये युरोपियन वसाहतींच्या पसरलेल्या घटनेशी सीधा संबंध आहे, कारण त्यामध्ये या प्रदेशांमध्ये स्थायी युरोपियन उपस्थितीची स्थापना केली गेली. बाष्प इंजिनाची शोध लावणे, तर औद्योगिकरणासाठी महत्वपूर्ण आहे, परंतु वसाहतींच्या विस्ताराला सीधा कारण नव्हते. सोन्याचा शोध लावणे लोकसंख्या वाढली तरी व्यापक वसाहतींच्या मुख्य कारणाची नव्हते. भारतीय राष्ट्रीय कॉंग्रेस ही भारतामधील राजकीय संस्था होती आणि अमेरिका किंवा ऑस्ट्रेलियामध्ये युरोपियन वसाहतींशी तिचा कोणताही संबंध नव्हता.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes technological advancements directly caused European settlement expansion",
+        "Believes gold discoveries directly caused European settlement without understanding the broader context of colonization and exploration motives",
+        null,
+        "A student might confuse the Indian National Congress with a colonial or settlement-related event due to its association with India's history."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as colonization of new territories directly led to the spread of European settlements in the Americas and Australia. The other options are either unrelated or based on misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best describes the impact of European colonialism on indigenous cultures?",
+      "choices": [
+        "It completely erased indigenous cultures",
+        "It encouraged the growth of indigenous cultures",
+        "It allowed indigenous cultures to be preserved with minimal change",
+        "It challenged but did not erase indigenous cultures"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is that European colonialism challenged but did not erase indigenous cultures. This is supported by historical evidence showing that while colonial powers imposed their systems and often suppressed native traditions, many indigenous cultures survived and adapted. The other options are incorrect because they either suggest total destruction, which is not accurate, or imply no significant impact, which ignores the pressures indigenous groups faced.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा यूरोपीय उपनिवेशवाद के मूल जातियों के संस्कृति पर प्रभाव का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "इसने मूल जातियों की संस्कृति पूरी तरह नष्ट कर दी",
+            "इसने मूल जातियों की संस्कृति के विकास को प्रोत्साहित किया",
+            "इसने मूल जातियों की संस्कृति को लगभग बिना किसी परिवर्तन के संरक्षित कर दिया",
+            "इसने मूल जातियों की संस्कृति को चुनौती दी लेकिन उन्हें नष्ट नहीं किया"
+          ],
+          "solution": "सही उत्तर यह है कि यूरोपीय उपनिवेशवाद मूल जातियों की संस्कृति को चुनौती देता रहा लेकिन उन्हें नष्ट नहीं कर पाया। ऐतिहासिक साक्ष्य के अनुसार, जबकि उपनिवेशवादी शक्तियां अपने प्रणाली लागू करती रहीं और अक्सर स्थानीय परंपराओं को दबाती रहीं, लेकिन बहुत सी मूल जातियों की संस्कृति जीवित रही और अपनाव करती रही। अन्य विकल्प गलत हैं क्योंकि वे यह सुझाव देते हैं कि पूरी तरह नष्ट हो गई, जो सही नहीं है, या यह दावा करते हैं कि कोई महत्वपूर्ण प्रभाव नहीं पड़ा, जो मूल जातियों के सामने आए दबाव को अस्वीकार करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते इंडिजिनस संस्कृतीवर युरोपियन उपनिवेशवादाचा परिणाम सर्वात चांगला वर्णन करते?",
+          "choices": [
+            "त्याने इंडिजिनस संस्कृती जवर्दास्त नाहीशी केल्या",
+            "त्याने इंडिजिनस संस्कृतींच्या विकासाला प्रोत्साहन दिले",
+            "त्याने इंडिजिनस संस्कृतींचे अल्प बदलासह रक्षण केले",
+            "त्याने इंडिजिनस संस्कृतींचे आव्हान केले परंतु त्यांची नाहीशी केली"
+          ],
+          "solution": "बरोबर उत्तर असे आहे की युरोपियन उपनिवेशवादाने इंडिजिनस संस्कृतींचे आव्हान केले परंतु त्यांची नाहीशी केली. ऐतिहासिक उदाहरणांनी समर्थित आहे की जेव्हा उपनिवेशी शक्ती आपल्या पद्धती आणि वास्तविकता लागू करतात आणि त्यांच्या आदिवासी परंपरांचा दबाव टाकतात, तेव्हा अनेक इंडिजिनस संस्कृती जिवंत राहिल्या आणि अनुकूलन केले. इतर विकल्प चुकीचे आहेत कारण ते केवळ नाशाचा दावा करतात, जो अचूक नाही, किंवा असे सूचित करतात की कोणताही महत्वपूर्ण प्रभाव नाही, जे इंडिजिनस समूहांना सामोरे जाणार्या दबावाचा अस्तित्व नाकारते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Overstates the impact of colonialism",
+        "Understates the impact of colonialism",
+        "students often believe that colonialism had little effect on indigenous cultures",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer (3) aligns with the author's explanation that colonialism challenged but did not erase indigenous cultures. The other options are correctly identified as either overstating or understating the impact, and the reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 0,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Displacing Indigenous Peoples"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Displacing Indigenous Peoples"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Displacing Indigenous Peoples"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best describes the European view of the native tribes in the eighteenth century?",
+      "choices": [
+        "They were seen as equal partners in trade",
+        "They were admired for their simplicity and closeness to nature",
+        "They were considered 'uncivilised' due to their lack of literacy and urban life",
+        "They were respected for their knowledge of the land"
+      ],
+      "answerIndex": 2,
+      "solution": "In the eighteenth century, Europeans often judged other cultures based on their own standards of civilization, which included literacy, organized religion, and urban life. This led to the perception that native tribes were 'uncivilised' because they did not meet these criteria. The other options are incorrect because they reflect more positive or equal views, which were not characteristic of the dominant European perspective at the time.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा उपयुक्त यूरोपीय दृष्टिकोण के वर्णन करता है जिसे अठारहवीं शताब्दी में आदिवासी जनजातियों के बारे में रखा गया था?",
+          "choices": [
+            "उन्हें व्यापार में समान साझेदार के रूप में देखा गया",
+            "उनकी सरलता और प्रकृति के समीपता के लिए प्रशंसा की गई",
+            "उन्हें 'असभ्य' माना गया क्योंकि उनके पास साक्षरता और शहरी जीवन की कमी थी",
+            "उनके भूमि के ज्ञान के लिए सम्मान किया गया"
+          ],
+          "solution": "अठारहवीं शताब्दी में, यूरोपीय लोग अपने स्वयं के सभ्यता के मानकों के आधार पर अन्य संस्कृतियों के आकलन करते थे, जिसमें साक्षरता, संगठित धर्म और शहरी जीवन शामिल थे। इसके परिणामस्वरूप आदिवासी जनजातियों को 'असभ्य' माना गया क्योंकि वे इन मानकों के अनुरूप नहीं रहे। अन्य विकल्प गलत हैं क्योंकि वे अधिक सकारात्मक या समान दृष्टिकोण को दर्शाते हैं, जो उस समय के प्रमुख यूरोपीय दृष्टिकोण के अनुरूप नहीं थे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and correct answer placement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अठराव्या शतकातील युरोपियनच्या प्रादेशिक लोकांबद्दलच्या दृष्टिकोनाचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "त्यांना व्यापारात समान सहभागी म्हणून पाहिले जात होते",
+            "त्यांच्या सरलता आणि प्राकृतिक जीवनाशी जवळीक मागे त्यांचे आदर केले जात होते",
+            "त्यांना लेखन आणि शहरी जीवनाच्या अभावामुळे 'असभ्य' मानले जात होते",
+            "त्यांच्या भूमीच्या ज्ञानासाठी त्यांचा आदर केला जात होता"
+          ],
+          "solution": "अठराव्या शतकात, युरोपियन्सनी आपल्या स्वतःच्या सभ्यतेच्या मानकांवर आधारित इतर संस्कृतींचा आकलन केला. यामध्ये लेखन, व्यवस्थित धर्म आणि शहरी जीवन समाविष्ट होते. यामुळे प्रादेशिक लोकांना 'असभ्य' मानले जात होते कारण ते या मानकांना पूर्ण करत नव्हते. इतर विकल्प चुकीचे आहेत कारण ते अधिक सकारात्मक किंवा समान दृष्टिकोन दर्शवतात, जे त्या काळातील प्रमुख युरोपियन दृष्टिकोनाचे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misinterprets the European perspective as one of equality",
+        "confuses the idea of admiration for simplicity with the actual European view",
+        null,
+        "overlooks the specific criteria used by Europeans to judge 'civilisation'"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the European view in the 18th century was based on criteria like literacy, religion, and urban life, which led to the perception of native tribes as 'uncivilised'. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "Encounters with Europeans"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 14,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "Quebec American colonies"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs106.pdf",
+          "ordinal": 15,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: TOWARDS Modernisation",
+            "Timeline iv",
+            "Mutual Perceptions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:49:10.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

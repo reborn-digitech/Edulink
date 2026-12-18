@@ -1,0 +1,409 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 11 — Electric Current Through Conductors",
+  "name": "Electric Current Through Conductors",
+  "slug": "balbharati-physics-11-electric-current-through-conductors",
+  "summary": "Electric current is the flow of electric charge through a conductor.",
+  "position": 11,
+  "source": "generated against Balbharati Physics, Class 11, chapter 11 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "चालकों में विद्युत धारा",
+      "summary": "विद्युत धारा चालक में विद्युत आवेश के प्रवाह के कारण होती है।"
+    },
+    "mr": {
+      "name": "विद्युत प्रवाह चालकांमध्ये",
+      "summary": "विद्युत प्रवाह चालकांमध्ये विद्युत आवेशाच्या प्रवाहामुळे होतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T07:58:18.631Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an ohmic conductor?",
+      "choices": [
+        "transistor",
+        "vacuum tube",
+        "electrolyte",
+        "nichrome wire"
+      ],
+      "answerIndex": 3,
+      "solution": "An ohmic conductor is a material that follows Ohm's law, meaning the current through it is directly proportional to the voltage across it. Nichrome wire is an example of an ohmic conductor. A transistor and a vacuum tube are non-ohmic because their current-voltage relationship is not linear. An electrolyte is also non-ohmic as it does not follow Ohm's law.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन ओमीय चालक है?",
+          "choices": [
+            "ट्रांजिस्टर",
+            "निर्वात नली",
+            "विद्युत अपघट्य",
+            "निक्रोम तार"
+          ],
+          "solution": "ओमीय चालक एक ऐसा पदार्थ होता है जो ओम के नियम का अनुसरण करता है, अर्थात इसके माध्यम से प्रवाहित धारा इसके सिरों पर वोल्टता के सीधे समानुपाती होती है। निक्रोम तार ओमीय चालक का एक उदाहरण है। ट्रांजिस्टर और निर्वात नली गैर-ओमीय होते हैं क्योंकि इनके धारा-वोल्टता संबंध रेखीय नहीं होता है। विद्युत अपघट्य भी गैर-ओमीय होता है क्योंकि यह ओम के नियम का अनुसरण नहीं करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the technical meaning. All terms are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता ओह्मीय वाहक आहे?",
+          "choices": [
+            "ट्रान्सिस्टर",
+            "वैक्यूम ट्यूब",
+            "इलेक्ट्रॉलाईट",
+            "निक्रोम तार"
+          ],
+          "solution": "ओह्मीय वाहक म्हणजे ओह्मच्या नियमाचे अनुसरण करणारा द्रव्य आहे, ज्यामुळे त्यामधून वाहणारा विद्युतप्रवाह त्याच्या दुय्यमावरील विद्युत विभवाच्या थेट प्रमाणात असतो. निक्रोम तार हा ओह्मीय वाहकाचा उदाहरण आहे. ट्रान्सिस्टर आणि वैक्यूम ट्यूब हे अ-ओह्मीय आहेत कारण त्यांच्या विद्युत प्रवाह-विभव निर्भरतेचा संबंध रेषीय नाही. इलेक्ट्रॉलाईट देखील अ-ओह्मीय आहे कारण ते ओह्मच्या नियमाचे अनुसरण करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses semiconductor devices with ohmic conductors",
+        "mistakes non-linear devices for ohmic conductors",
+        "misunderstands the behavior of electrolytes",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Nichrome wire is indeed an ohmic conductor, while transistors, vacuum tubes, and electrolytes are non-ohmic. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 299,
+          "pageStart": 227,
+          "pageEnd": 228,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 300,
+          "pageStart": 228,
+          "pageEnd": 229,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 301,
+          "pageStart": 229,
+          "pageEnd": 229,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:58:18.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about the units of conductance?",
+      "choices": [
+        "It is measured in volts",
+        "It is measured in ohms",
+        "It is measured in amperes",
+        "It is measured in siemens"
+      ],
+      "answerIndex": 3,
+      "solution": "The unit of conductance is defined as the siemens, which is the reciprocal of the ohm. Volts measure voltage, ohms measure resistance, and amperes measure current, making them incorrect for conductance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा चालकता के मात्रकों के बारे में सही कथन है?",
+          "choices": [
+            "इसे वोल्ट में मापा जाता है",
+            "इसे ओम में मापा जाता है",
+            "इसे एम्पियर में मापा जाता है",
+            "इसे सिमेन्स में मापा जाता है"
+          ],
+          "solution": "चालकता का मात्रक सिमेन्स के रूप में परिभाषित किया जाता है, जो ओम के व्युत्क्रम के बराबर होता है। वोल्ट वोल्टता को मापते हैं, ओम प्रतिरोध को मापते हैं और एम्पियर धारा को मापते हैं, जिसके कारण ये चालकता के लिए असही हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान वाहकतेच्या एककांबद्दल बरोबर आहे?",
+          "choices": [
+            "ते व्होल्टमध्ये मोजले जाते",
+            "ते ओहममध्ये मोजले जाते",
+            "ते अम्पिअरमध्ये मोजले जाते",
+            "ते सिमेन्समध्ये मोजले जाते"
+          ],
+          "solution": "वाहकतेचे एकक सिमेन्स असते, जे ओहमच्या व्युत्क्रमाचे एकक आहे. व्होल्ट विद्युत विभव मोजतात, ओहम प्रतिरोध मोजतात आणि अम्पिअर विद्युत धारा मोजतात, ज्यामुळे ते वाहकतेसाठी अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the unit of conductance with that of voltage",
+        "Confuses the unit of conductance with that of resistance",
+        "Confuses the unit of conductance with that of current",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (siemens), as conductance is measured in siemens. The other options are units of voltage, resistance, and current, which are commonly confused with conductance.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 290,
+          "pageStart": 219,
+          "pageEnd": 220,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 291,
+          "pageStart": 220,
+          "pageEnd": 221,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 292,
+          "pageStart": 221,
+          "pageEnd": 222,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:58:18.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a primary cell?",
+      "choices": [
+        "lead acid battery",
+        "alkaline cell",
+        "fuel cell",
+        "solar cell"
+      ],
+      "answerIndex": 1,
+      "solution": "A primary cell is a type of battery that cannot be recharged. Alkaline cells are examples of primary cells. Lead acid batteries, fuel cells, and solar cells are secondary cells that can be recharged.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक प्राथमिक सेल का उदाहरण है?",
+          "choices": [
+            "लेड एसिड बैटरी",
+            "क्षारीय सेल",
+            "ईंधन सेल",
+            "सौर सेल"
+          ],
+          "solution": "एक प्राथमिक सेल एक प्रकार की बैटरी होती है जिसे पुनः आवेशित नहीं किया जा सकता। क्षारीय सेल प्राथमिक सेल के उदाहरण होते हैं। लेड एसिड बैटरी, ईंधन सेल और सौर सेल द्वितीयक सेल होते हैं जिन्हें पुनः आवेशित किया जा सकता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the technical terminology used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक प्राथमिक सेलचा उदाहरण आहे?",
+          "choices": [
+            "लेड अॅसिड बॅटरी",
+            "अल्कलाईन सेल",
+            "ईंधन सेल",
+            "सौर सेल"
+          ],
+          "solution": "एक प्राथमिक सेल हा बॅटरीचा प्रकार आहे ज्याला पुन्हा चार्ज करता येत नाही. अल्कलाईन सेल प्राथमिक सेलचे उदाहरण आहेत. लेड अॅसिड बॅटरी, ईंधन सेल आणि सौर सेल हे द्वितीयक सेल आहेत ज्यांना पुन्हा चार्ज करता येते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses secondary with primary cells",
+        null,
+        "mistakes fuel cells for primary cells",
+        "mistakes solar cells for primary cells"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Alkaline cells are primary cells that cannot be recharged, while lead acid batteries, fuel cells, and solar cells are secondary or non-rechargeable but not classified as primary cells.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 299,
+          "pageStart": 227,
+          "pageEnd": 228,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 300,
+          "pageStart": 228,
+          "pageEnd": 229,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 301,
+          "pageStart": 229,
+          "pageEnd": 229,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:58:18.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is the unit of current?",
+      "choices": [
+        "Coulomb",
+        "Volt",
+        "Ampere",
+        "Ohm"
+      ],
+      "answerIndex": 2,
+      "solution": "The unit of current is the ampere, which measures the flow of electric charge per second. Coulomb is the unit of electric charge, volt is the unit of electric potential difference, and ohm is the unit of electrical resistance. Ampere is the only unit that directly corresponds to current.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन विद्युत धारा का मात्रक है?",
+          "choices": [
+            "कूलॉम",
+            "वोल्ट",
+            "एम्पियर",
+            "ओम"
+          ],
+          "solution": "विद्युत धारा का मात्रक एम्पियर है, जो प्रति सेकंड विद्युत आवेश के प्रवाह को मापता है। कूलॉम विद्युत आवेश का मात्रक है, वोल्ट विद्युत विभवांतर का मात्रक है, और ओम विद्युत प्रतिरोध का मात्रक है। एम्पियर धारा के सीधे संबंधित मात्रक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी करंटचे एकक कोणते आहे?",
+          "choices": [
+            "कूलॉम",
+            "व्होल्ट",
+            "एम्पिअर",
+            "ओह्म"
+          ],
+          "solution": "करंटचे एकक एम्पिअर आहे, जे दर सेकंदाला विद्युत आवेशाच्या प्रवाहाचे मोजते. कूलॉम हे विद्युत आवेशाचे एकक आहे, व्होल्ट हे विद्युत विभवाचे एकक आहे आणि ओह्म हे विद्युत प्रतिकाराचे एकक आहे. एम्पिअर हे एकमेव एकक आहे जे विद्युत करंटशी सीध्या संबंधित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the unit of charge with the unit of current",
+        "Confuses the unit of voltage with the unit of current",
+        null,
+        "Confuses the unit of resistance with the unit of current"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic knowledge of SI units. The correct answer is 'Ampere' and the author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 287,
+          "pageStart": 217,
+          "pageEnd": 217,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 288,
+          "pageStart": 217,
+          "pageEnd": 218,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 289,
+          "pageStart": 218,
+          "pageEnd": 219,
+          "headingPath": [
+            "11. Electric Current Through Conductors"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:58:18.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T20:59:24.186Z",
+  "generatedAt": "2026-11-07T08:58:03.099Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4862,6 +4862,790 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T02:58:48.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the primary reason comets develop tails when they approach the Sun?",
+      "choices": [
+        "They evaporate due to the Sun's heat",
+        "They collide with other celestial bodies",
+        "They reflect sunlight from their surfaces",
+        "They rotate rapidly"
+      ],
+      "answerIndex": 0,
+      "solution": "The primary reason comets develop tails when they approach the Sun is that the Sun's heat causes the comet's frozen materials to evaporate, creating the tail. This process is a direct result of thermal energy from the Sun. The other options—colliding with celestial bodies, reflecting sunlight, or rotating rapidly—do not explain the formation of a comet's tail.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चंद्रमा के निकट जाने पर धूमकेतुओं के पूंछ क्यों बनती हैं?",
+          "choices": [
+            "वे सूर्य के ताप से वाष्पित हो जाते हैं",
+            "वे अन्य आकाशीय पिंडों से टकराते हैं",
+            "वे अपनी सतह से सूर्य के प्रकाश को परावर्तित करते हैं",
+            "वे तेजी से घूमते हैं"
+          ],
+          "solution": "जब धूमकेतु सूर्य के निकट आते हैं, तो उनके ठंडे पदार्थ ताप के कारण वाष्पित हो जाते हैं जिसके कारण उनकी पूंछ बनती है। यह प्रक्रिया सूर्य के ऊष्मा ऊर्जा के सीधे परिणाम हैं। अन्य विकल्पों- अन्य आकाशीय पिंडों से टकराना, सूर्य के प्रकाश को परावर्तित करना या तेजी से घूमना- धूमकेतु की पूंछ के निर्माण की व्याख्या नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कॉमेट्सच्या पुढे त्यांच्या आसपास जाताना झालेल्या लांब ओठांच्या मुख्य कारणाचा शोध घ्या?",
+          "choices": [
+            "ते सूर्याच्या उष्णतेमुळे वाफ होतात",
+            "ते इतर खगोलीय वस्तूंशी टक्कर देतात",
+            "ते त्यांच्या सतहांवरून सूर्याचे प्रकाश परावर्तित करतात",
+            "ते वेगाने फिरतात"
+          ],
+          "solution": "कॉमेट्सच्या पुढे त्यांच्या आसपास जाताना झालेल्या लांब ओठांच्या मुख्य कारणाचा शोध घ्या. सूर्याच्या उष्णतेमुळे कॉमेटच्या जमलेल्या पदार्थांचा वाफ होतो, जो ओठ तयार करतो. हा प्रक्रिया सूर्याच्या ऊष्मा ऊर्जेच्या थेट परिणामामुळे होतो. इतर विकल्प- खगोलीय वस्तूंशी टक्कर, सूर्याचे प्रकाश परावर्तित करणे, किंवा वेगाने फिरणे- कॉमेटच्या ओठांच्या निर्मितीला स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses evaporation with other processes",
+        "assumes comets collide with other objects",
+        "mistakes reflection for tail formation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as comets develop tails due to evaporation of frozen material when approaching the Sun. The other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.3 Our Solar System"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.3 Our Solar System"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.5 The Universe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:58:03.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a person is in the Northern Hemisphere and wants to find the North direction, which star should they look for?",
+      "choices": [
+        "Sirius",
+        "Betelgeuse",
+        "Polaris",
+        "Aldebaran"
+      ],
+      "answerIndex": 2,
+      "solution": "Polaris is the correct answer because it is positioned almost directly above the North Pole, making it a reliable guide for finding the North direction in the Northern Hemisphere. The other stars, such as Sirius, Betelgeuse, and Aldebaran, are not located near the North Pole and do not serve as directional markers for North.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति उत्तरी गोलार्ध में है और उत्तर दिशा ज्ञात करना चाहता है, तो वह कौन-सा तारा देखना चाहिए?",
+          "choices": [
+            "सिरियस",
+            "बेटेल्जुस",
+            "पोलरिस",
+            "अल्डेबरन"
+          ],
+          "solution": "पोलरिस सही उत्तर है क्योंकि यह लगभग सीधे उत्तरी ध्रुव के ऊपर स्थित होता है, जिसके कारण यह उत्तरी गोलार्ध में उत्तर दिशा ज्ञात करने के लिए एक विश्वसनीय निर्देशक होता है। अन्य तारे, जैसे सिरियस, बेटेल्जुस और अल्डेबरन, उत्तरी ध्रुव के पास स्थित नहीं होते हैं और उत्तर के लिए दिशा-निर्देशक के रूप में कार्य नहीं करते।",
+          "imageAlt": null,
+          "critique": "All terms are standard astronomical terms used in Hindi textbooks. The translation is accurate and maintains the original meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीला उत्तर गोलार्धात उत्तर दिशा शोधायची असेल, तर त्यांनी कोणता तारा बघायला हवा?",
+          "choices": [
+            "सिरियस",
+            "बेटेल्जेस",
+            "पोलारिस",
+            "अल्डेबरन"
+          ],
+          "solution": "पोलारिस हा बरोबर उत्तर आहे कारण तो लगभग उत्तर ध्रुवावर ठेवलेला आहे, जे उत्तर गोलार्धात उत्तर दिशा शोधण्यासाठी विश्वासार्ह मार्गदर्शक आहे. इतर तारे, जसे की सिरियस, बेटेल्जेस आणि अल्डेबरन, उत्तर ध्रुवाजवळ नसतात आणि उत्तराच्या दिशेच्या निर्देशक म्हणून काम करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi astronomical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Names a bright star but not the Pole Star",
+        "Names a star in the Orion constellation",
+        null,
+        "Names a star in the Taurus constellation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Polaris, as it is the Pole Star and appears nearly stationary in the Northern Hemisphere. The other options are bright stars but not the Pole Star, and the reasons provided by the author align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: Beyond Earth"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.1 Stars and Constellations"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.1 Stars and Constellations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:58:03.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a country successfully lands a spacecraft near the Moon's south pole, what can be inferred about their space program?",
+      "choices": [
+        "They have advanced technology",
+        "They have the most powerful rocket",
+        "They have the largest budget",
+        "They have the most scientists"
+      ],
+      "answerIndex": 0,
+      "solution": "Landing a spacecraft near the Moon's south pole requires complex engineering and precision, which indicates the use of advanced technology. The other options, such as having the most powerful rocket, the largest budget, or the most scientists, are not directly linked to the success of such a mission. Advanced technology is a necessary component for achieving such a feat, making it the most reasonable inference.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई देश चंद्रमा के दक्षिणी ध्रुव के पास एक अंतरिक्ष यान को सफलतापूर्वक उतारता है, तो उनके अंतरिक्ष कार्यक्रम के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "उनके पास उन्नत प्रौद्योगिकी है",
+            "उनके पास सबसे शक्तिशाली रॉकेट है",
+            "उनके पास सबसे बड़ा बजट है",
+            "उनके पास सबसे अधिक वैज्ञानिक हैं"
+          ],
+          "solution": "चंद्रमा के दक्षिणी ध्रुव के पास एक अंतरिक्ष यान को उतारना जटिल इंजीनियरिंग और अच्छी तरह से नियंत्रित आवश्यकता होती है, जो उन्नत प्रौद्योगिकी के उपयोग को दर्शाता है। अन्य विकल्प, जैसे सबसे शक्तिशाली रॉकेट, सबसे बड़ा बजट या सबसे अधिक वैज्ञानिक होना, ऐसे मिशन की सफलता से सीधा संबंधित नहीं हैं। उन्नत प्रौद्योगिकी ऐसी उपलब्धि हासिल करने के लिए आवश्यक घटक है, जिसके कारण इसे सबसे उचित निष्कर्ष माना जा सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा देश मूनच्या दक्षिण ध्रुवाजवळ एक अंतरिक्ष यान यशस्वीरित्या उतरवतो, तर त्याच्या अंतरिक्ष कार्यक्रमाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "त्यांच्याकडे उन्नत तंत्रज्ञान आहे",
+            "त्यांच्याकडे सर्वात शक्तिशाली रॉकेट आहे",
+            "त्यांच्याकडे सर्वात मोठा बजेट आहे",
+            "त्यांच्याकडे सर्वात जास्त वैज्ञानिक आहेत"
+          ],
+          "solution": "मूनच्या दक्षिण ध्रुवाजवळ अंतरिक्ष यान उतरवणे जटिल अभियांत्रिकी आणि अचूकतेची आवश्यकता असते, जे उन्नत तंत्रज्ञानाचा वापर दर्शवते. इतर विकल्प, जसे की सर्वात शक्तिशाली रॉकेट, सर्वात मोठा बजेट किंवा सर्वात जास्त वैज्ञानिक, अशा मिशनच्या यशाशी सीधा संबंध नसतो. अशा कृतीसाठी उन्नत तंत्रज्ञान आवश्यक घटक असते, ज्यामुळे ते सर्वात योग्य निष्कर्ष बनते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes technological advancement is measured by other factors",
+        "focuses on rocket power rather than overall capability",
+        "emphasizes budget over capability"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as landing near the Moon's south pole implies advanced technology. The other options are not directly supported and represent common misconceptions about what constitutes technological advancement.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.3 Our Solar System"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.3 Our Solar System"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.5 The Universe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:58:03.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a group of stars forms a pattern that looks like a boat, which part of the night sky might they be in?",
+      "choices": [
+        "Big Dipper",
+        "Little Dipper",
+        "Orion",
+        "Taurus"
+      ],
+      "answerIndex": 0,
+      "solution": "The Big Dipper is a group of stars that forms a shape resembling a boat, which is a well-known pattern in the night sky. The other options, such as the Little Dipper, Orion, and Taurus, do not form a boat-like shape. Orion is recognized for its three-star belt, and Taurus is known for its V-shaped pattern of stars.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि तारों का एक समूह एक नाव के आकार जैसा पैटर्न बनाता है, तो रात के आकाश का कौन-सा हिस्सा वे हो सकते हैं?",
+          "choices": [
+            "बिग डिपर",
+            "लिटिल डिपर",
+            "ओरियन",
+            "टॉरस"
+          ],
+          "solution": "बिग डिपर तारों का एक समूह है जो एक नाव के आकार जैसा आकार बनाता है, जो रात के आकाश में एक जाना-पहचाना पैटर्न है। अन्य विकल्प, जैसे लिटिल डिपर, ओरियन और टॉरस, एक नाव के आकार जैसा पैटर्न नहीं बनाते हैं। ओरियन के तीन तारों के बेल्ट के लिए जाना जाता है, और टॉरस के तारों के वी-आकार वाले पैटर्न के लिए जाना जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate use of Hindi astronomical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तारांच्या एका गटाने नकाशा बनवला जो नावेसारखा दिसतो, तर रात्रीच्या आकाशाचा कोणता भाग ते असू शकतो?",
+          "choices": [
+            "मोठा टाकी",
+            "लहान टाकी",
+            "ओरियन",
+            "तौरस"
+          ],
+          "solution": "मोठा टाकी हा तारांचा एक गट आहे जो नावेसारखा आकार बनवतो, जो रात्रीच्या आकाशात एक लोकप्रिय नकाशा आहे. इतर विकल्प, जसे की लहान टाकी, ओरियन आणि तौरस, नावेसारखा आकार बनवत नाहीत. ओरियन त्याच्या तीन तारांच्या बेल्टसाठी ओळखला जातो आणि तौरस हा तारांच्या V-आकाराच्या नकाशासाठी ओळखला जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms for astronomical constellations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the Little Dipper with a boat-like shape due to its similar curved handle",
+        "Names a constellation not linked to the boat pattern",
+        "Names a constellation associated with a different pattern"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (Big Dipper), as the Big Dipper is commonly described as resembling a boat. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: Beyond Earth"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.1 Stars and Constellations"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.1 Stars and Constellations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:58:03.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a country wants to study the Moon's surface in detail, which of the following would be the most suitable mission?",
+      "choices": [
+        "A spacecraft that lands on the Moon",
+        "A telescope in space",
+        "A satellite that orbits the Moon",
+        "A rocket that passes close to the Moon"
+      ],
+      "answerIndex": 0,
+      "solution": "A spacecraft that lands on the Moon allows for direct interaction with the surface, enabling detailed analysis of its composition and features. A telescope in space can observe the Moon but cannot study its surface in detail. A satellite that orbits the Moon provides data from a distance, which is less detailed than surface contact. A rocket that passes close to the Moon lacks the capability to conduct any meaningful surface study.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई देश मून की सतह का विस्तार से अध्ययन करना चाहता है, तो निम्नलिखित में से कौन-सा अभियान सबसे उपयुक्त होगा?",
+          "choices": [
+            "चांद पर उतरने वाला एक अंतरिक्ष यान",
+            "अंतरिक्ष में एक दूरबीन",
+            "चांद की कक्षा में घूमने वाला एक उपग्रह",
+            "चांद के पास से गुजरने वाला एक रॉकेट"
+          ],
+          "solution": "चांद पर उतरने वाला एक अंतरिक्ष यान सतह के साथ सीधा अंतरक्रिया की अनुमति देता है, जिससे इसके संरचना और विशेषताओं का विस्तार से विश्लेषण संभव होता है। अंतरिक्ष में एक दूरबीन चांद का अवलोकन कर सकती है लेकिन इसकी सतह का विस्तार से अध्ययन नहीं कर सकती। चांद की कक्षा में घूमने वाला एक उपग्रह दूर से डेटा प्रदान करता है, जो सतह के संपर्क की तुलना में कम विस्तार से होता है। चांद के पास से गुजरने वाला एक रॉकेट के पास कोई अर्थपूर्ण सतह अध्ययन करने की क्षमता नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका देशाला चंद्राच्या पृष्ठभागाचा विस्तृत अभ्यास करायचा असेल, तर खालीलपैकी कोणती मोहीम सर्वात उपयुक्त असेल?",
+          "choices": [
+            "चंद्रावर उतरणारा अंतरिक्ष यान",
+            "अंतरिक्षात असलेला दूरदर्शक",
+            "चंद्राच्या भोवती फिरणारा उपग्रह",
+            "चंद्राजवळ जाणारा रॉकेट"
+          ],
+          "solution": "चंद्रावर उतरणारा अंतरिक्ष यान पृष्ठभागाशी सीधा संपर्क साधू शकतो, ज्यामुळे त्याच्या रचना आणि वैशिष्ट्यांचा विस्तृत विश्लेषण होऊ शकतो. अंतरिक्षात असलेला दूरदर्शक चंद्राचा अभ्यास करू शकतो पण त्याच्या पृष्ठभागाचा विस्तृत अभ्यास करू शकत नाही. चंद्राच्या भोवती फिरणारा उपग्रह अंतरावरून माहिती पुरवतो, जी पृष्ठभागाशी संपर्कापेक्षा कमी तपशीलवार असते. चंद्राजवळ जाणारा रॉकेट पृष्ठभागाचा कोणताही अर्थपूर्ण अभ्यास करू शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "mistakes orbital missions for surface study",
+        "assumes space telescopes can study the surface in detail",
+        "overlooks the importance of landing for surface exploration"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as a lander or rover can directly study the Moon's surface. The other options do not allow for direct surface analysis, and the author's reasoning aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.3 Our Solar System"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.3 Our Solar System"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.5 The Universe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:58:03.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the term 'constellation' used today to refer to defined regions of the sky?",
+      "choices": [
+        "Because the patterns of stars are the most noticeable feature",
+        "Because the IAU created new names for stars",
+        "Because the old stories about stars are no longer relevant",
+        "Because the sky is divided into 88 regions"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is because the sky is divided into 88 regions. This reflects the current astronomical classification of the sky. The other options are incorrect as they do not align with the actual reason for the modern use of the term constellation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आजकल आकाश के परिभाषित क्षेत्रों के लिए 'उपग्रह' शब्द क्यों उपयोग किया जाता है?",
+          "choices": [
+            "क्योंकि तारों के पैटर्न सबसे अधिक ध्यान आकर्षित करते हैं",
+            "क्योंकि IAU ने तारों के लिए नए नाम बनाए",
+            "क्योंकि तारों के पुराने कहानियां अब असंबद्ध हैं",
+            "क्योंकि आकाश को 88 क्षेत्रों में विभाजित किया गया है"
+          ],
+          "solution": "सही उत्तर क्योंकि आकाश को 88 क्षेत्रों में विभाजित किया गया है। यह आकाश के वर्तमान खगोलीय वर्गीकरण को प्रतिबिंबित करता है। अन्य विकल्प गलत हैं क्योंकि वे आधुनिक उपग्रह शब्द के उपयोग के वास्तविक कारण के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Hindi translation has 'उपग्रह' (satellite) instead of 'constellation' - this is a critical error in terminology",
+          "flag": "translation critique: terms not the board's"
+        },
+        "mr": {
+          "stem": "आजच्या काळात 'खगोलीय विभाग' असे नाव दिलेल्या आकाशाच्या निश्चित क्षेत्रांना 'खगोलीय विभाग' म्हणून का ओळखले जाते?",
+          "choices": [
+            "कारण तारांचे आकृती लक्षात घेण्यासारखे असतात",
+            "कारण IAU ने तारांसाठी नवीन नावे ठरवली आहेत",
+            "कारण तारांबद्दल जुन्या कथा आता अप्रासंगिक आहेत",
+            "कारण आकाश 88 क्षेत्रांमध्ये विभागला गेला आहे"
+          ],
+          "solution": "योग्य उत्तर म्हणजे आकाश 88 क्षेत्रांमध्ये विभागला गेला आहे. हे आकाशाच्या आधुनिक खगोलीय वर्गीकरणाचे प्रतिबिंब आहे. इतर विकल्प चुकीचे आहेत कारण ते आधुनिक काळात 'खगोलीय विभाग' शब्दाच्या वापराच्या खर्या कारणाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate astronomical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to the historical use of the term",
+        "Incorrectly assumes the IAU changed the names of stars",
+        "Misinterprets the purpose of the term",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the IAU divided the sky into 88 regions. The other options reflect common misconceptions about the historical use of the term, the IAU's role in naming stars, and the relevance of old stories.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: Beyond Earth"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.1 Stars and Constellations"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.1 Stars and Constellations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:58:03.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the Indian Institute of Astrophysics (IIA) able to conduct its research in Hanle, Ladakh?",
+      "choices": [
+        "Because it is located in a dark sky reserve",
+        "Because it has a large number of telescopes",
+        "Because it is near a mountain peak",
+        "Because it has a lot of natural light"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is Because it is located in a dark sky reserve. Dark sky reserves have minimal light pollution, which is essential for observing celestial objects. The other options do not directly relate to the conditions needed for astrophysical research.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भारतीय एस्ट्रोफिजिक्स संस्थान (IIA) हनले, लद्दाख में अपने अनुसंधान क्यों कर सकता है?",
+          "choices": [
+            "क्योंकि यह एक अंधेरे आकाश अभयारण्य में स्थित है",
+            "क्योंकि इसके पास बहुत सारे दूरबीन हैं",
+            "क्योंकि यह एक पहाड़ के शिखर के पास है",
+            "क्योंकि इसके पास बहुत सारा प्राकृतिक प्रकाश है"
+          ],
+          "solution": "सही उत्तर यह है कि यह एक अंधेरे आकाश अभयारण्य में स्थित है। अंधेरे आकाश अभयारण्य में प्रकाश प्रदूषण कम होता है, जो खगोलीय वस्तुओं के अवलोकन के लिए आवश्यक है। अन्य विकल्प एस्ट्रोफिजिकल अनुसंधान की आवश्यकता के सीधे संबंध में नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भारतीय अस्ट्रॉफिजिक्स संस्थान (IIA) लडाखमधील हनले येथे असल्यामुळे त्याच्या अभ्यासाची परवानगी कशामुळे होते?",
+          "choices": [
+            "कारण ते डार्क स्काय रिझर्व्हमध्ये स्थित आहे",
+            "कारण त्याकडे मोठ्या संख्येने दूरदृष्टी आहेत",
+            "कारण ते पर्वताच्या शिखराजवळ आहे",
+            "कारण त्याकडे जास्त प्राकृतिक प्रकाश आहे"
+          ],
+          "solution": "योग्य उत्तर आहे कारण ते डार्क स्काय रिझर्व्हमध्ये स्थित आहे. डार्क स्काय रिझर्व्हमध्ये प्रकाश प्रदूषणाचा न्यूनतम असतो, जो खगोलीय वस्तूंच्या अवलोकनासाठी आवश्यक आहे. इतर विकल्प अस्ट्रॉफिजिकल अभ्यासासाठी आवश्यक असलेल्या परिस्थितीशी सीधा संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the presence of telescopes with the reason for research",
+        "Confuses location near a mountain with the reason for research",
+        "Confuses natural light with the need for dark skies"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the passage states that the Hanle Dark Sky Reserve is suitable for research due to minimal light pollution. The other options are plausible but not the primary reason, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 12,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.5 The Universe",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.5 The Universe",
+            "Learning further"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 14,
+          "pageStart": 23,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.5 The Universe",
+            "It is not the end, my friend!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:58:03.099Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the search for life in the Universe focused on exoplanets?",
+      "choices": [
+        "They are in the same galaxy as the Solar System",
+        "They can have conditions suitable for life",
+        "They are closer to Earth than other galaxies",
+        "They are easier to detect than other stars"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is that exoplanets can have conditions suitable for life, which is a key factor in the search for extraterrestrial life. Other options, such as being in the same galaxy or closer to Earth, are not directly relevant to the possibility of life. The ease of detection is a practical consideration but not the primary reason for focusing on exoplanets.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंतरिक्ष में जीवन की खोज क्यों बाहरी ग्रहों पर केंद्रित है?",
+          "choices": [
+            "वे सौर मंडल के समान गैलेक्सी में हैं",
+            "वे जीवन के लिए उपयुक्त स्थिति प्रदान कर सकते हैं",
+            "वे अन्य गैलेक्सी की तुलना में पृथ्वी के निकट हैं",
+            "अन्य तारों की तुलना में उन्हें आसानी से पहचाना जा सकता है"
+          ],
+          "solution": "सही विकल्प यह है कि बाहरी ग्रह जीवन के लिए उपयुक्त स्थिति प्रदान कर सकते हैं, जो बाहरी जीवन की खोज के लिए एक महत्वपूर्ण कारक है। अन्य विकल्प, जैसे कि एक ही गैलेक्सी में होना या पृथ्वी के निकट होना, जीवन की संभावना के सीधे रूप से संबंधित नहीं हैं। पहचान में आसानी एक व्यावहारिक विचार है लेकिन बाहरी ग्रहों पर ध्यान केंद्रित करने का मुख्य कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अंतरिक्षातील जीवनाच्या शोधाचा अंतरग्रहांवर फोकस का केला जातो?",
+          "choices": [
+            "ते सौर प्रणालीसारख्या गॅलक्सीमध्ये आहेत",
+            "त्यांना जीवनासाठी उपयुक्त परिस्थिती असू शकते",
+            "ते इतर गॅलक्सींपेक्षा पृथ्वीपासून जास्त जवळ आहेत",
+            "इतर तारांपेक्षा त्यांना शोधणे सोपे असते"
+          ],
+          "solution": "सही विकल्प असा आहे की अंतरग्रहांना जीवनासाठी उपयुक्त परिस्थिती असू शकते, हे बाह्य जीवनाच्या शोधासाठी महत्वाचा कारण आहे. इतर विकल्प, जसे की एकाच गॅलक्सीमध्ये असणे किंवा पृथ्वीपासून जवळ असणे, जीवनाच्या शक्यतेशी सीधा संबंध नाही. शोधण्याची सोपेपणा एक व्यावहारिक विचार असू शकते परंतु अंतरग्रहांवर लक्ष केंद्रित करण्याचा मुख्य कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, maintains the correct answer position, and uses appropriate Marathi terminology for astronomical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes distance is the main factor",
+        null,
+        "overlooks the importance of suitable conditions",
+        "confuses detectability with proximity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as it aligns with the reasoning that exoplanets may have conditions suitable for life. The other options are incorrect, and the author's reasons for rejecting them reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 9,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.3 Our Solar System"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 10,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.3 Our Solar System"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu112.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 12: Beyond Earth",
+            "12.5 The Universe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:58:03.099Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

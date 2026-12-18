@@ -1362,6 +1362,1012 @@
       "generatedAt": "2026-10-28T14:37:05.355Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a product of the light reaction of photosynthesis?",
+      "choices": [
+        "Oxygen",
+        "Glucose",
+        "Carbon dioxide",
+        "Water"
+      ],
+      "answerIndex": 0,
+      "solution": "Oxygen is produced during the light reaction of photosynthesis when water molecules are split. Glucose is a product of the Calvin cycle, not the light reaction. Carbon dioxide is used in the Calvin cycle, not produced during the light reaction. Water is a reactant, not a product, in the light reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन प्रकाश अभिक्रिया का उत्पाद है?",
+          "choices": [
+            "ऑक्सीजन",
+            "ग्लूकोज",
+            "कार्बन डाइऑक्साइड",
+            "जल"
+          ],
+          "solution": "प्रकाश अभिक्रिया में जल अणु विघटित होकर ऑक्सीजन उत्पन्न होती है। ग्लूकोज कैल्विन चक्र का उत्पाद है, न कि प्रकाश अभिक्रिया का। कार्बन डाइऑक्साइड कैल्विन चक्र में उपयोग की जाती है, न कि प्रकाश अभिक्रिया में उत्पन्न। जल प्रकाश अभिक्रिया में अभिकर्मक है, न कि उत्पाद।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate biological terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रकाश अभिक्रियेचे उत्पादन आहे?",
+          "choices": [
+            "ऑक्सीजन",
+            "ग्लूकोज",
+            "कार्बन डायऑक्साइड",
+            "पाणी"
+          ],
+          "solution": "प्रकाश अभिक्रियेदरम्यान पाण्याच्या अणूंचे विघटन होऊन ऑक्सीजन तयार होतो. ग्लूकोज हा कॅल्विन चक्राचे उत्पादन आहे, प्रकाश अभिक्रियेचे नाही. कार्बन डायऑक्साइड कॅल्विन चक्रामध्ये वापरला जातो, प्रकाश अभिक्रियेदरम्यान तयार होत नाही. पाणी प्रकाश अभिक्रियेमध्ये अभिक्रियक आहे, उत्पादन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the products of the dark reaction with the light reaction",
+        "Confuses the products of the dark reaction with the light reaction",
+        "Confuses the reactants with the products of the light reaction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. Oxygen is indeed a direct product of the light reaction, while the other options are either reactants or products of the dark reaction.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2",
+            "ATP NADPH U"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which pigment is the chief pigment associated with photosynthesis?",
+      "choices": [
+        "Chlorophyll b",
+        "Carotenoids",
+        "Xanthophylls",
+        "Chlorophyll a"
+      ],
+      "answerIndex": 3,
+      "solution": "Chlorophyll a is the chief pigment associated with photosynthesis because it has the highest absorption in the blue and red regions of the spectrum, which correspond to the wavelengths where the rate of photosynthesis is highest. Chlorophyll b absorbs light in different wavelengths but is not the main pigment driving the process. Xanthophylls and carotenoids are accessory pigments that help in light absorption but do not play the primary role. The correct answer is Chlorophyll a.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रकाश संश्लेषण से जुड़ा मुख्य पिगमेंट कौन सा है?",
+          "choices": [
+            "क्लोरोफिल बी",
+            "कैरोटीनॉइड्स",
+            "जैंथोफिल्स",
+            "क्लोरोफिल ए"
+          ],
+          "solution": "क्लोरोफिल ए प्रकाश संश्लेषण से जुड़ा मुख्य पिगमेंट है क्योंकि यह वर्णक्रम के नीले और लाल क्षेत्रों में सबसे अधिक अवशोषण करता है, जो प्रकाश संश्लेषण की दर अधिकतम होने वाले तरंग दैर्ध्य के संगत हैं। क्लोरोफिल बी अलग-अलग तरंग दैर्ध्य में प्रकाश का अवशोषण करता है लेकिन प्रक्रिया के मुख्य पिगमेंट नहीं है। जैंथोफिल्स और कैरोटीनॉइड्स प्रकाश अवशोषण में सहायता करने वाले एक्सीलरी पिगमेंट हैं लेकिन प्राथमिक भूमिका नहीं निभाते। सही उत्तर क्लोरोफिल ए है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology used in biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फोटोसिंथेसिससह जोडलेला मुख्य रंजक कोणता आहे?",
+          "choices": [
+            "क्लोरोफिल बी",
+            "कॅरोटेनॉइड्स",
+            "झॅंथोफिल्स",
+            "क्लोरोफिल ए"
+          ],
+          "solution": "क्लोरोफिल ए हा फोटोसिंथेसिससह जोडलेला मुख्य रंजक आहे कारण तो विशिष्ट तरंगलांबीत उच्च अवशोषण करतो ज्या तरंगलांबीत फोटोसिंथेसिसचा दर उच्च असतो. क्लोरोफिल बी वेगळ्या तरंगलांबीत अवशोषण करतो परंतु तो प्रक्रियेचा मुख्य रंजक नाही. झॅंथोफिल्स आणि कॅरोटेनॉइड्स हे सहाय्यक रंजक असतात जे प्रकाश अवशोषित करतात परंतु ते प्राथमिक भूमिका बजावत नाहीत. योग्य उत्तर क्लोरोफिल ए आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses chlorophyll b with the main pigment",
+        "Misidentifies accessory pigments as the main ones",
+        "Confuses xanthophylls with the main pigment",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. Chlorophyll a is indeed the main pigment responsible for photosynthesis, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the primary function of the reaction centre in a photosystem?",
+      "choices": [
+        "To absorb light energy",
+        "To split water molecules",
+        "To fix carbon dioxide",
+        "To generate glucose"
+      ],
+      "answerIndex": 0,
+      "solution": "The reaction centre is the site where light energy is absorbed and used to excite electrons, initiating the light-dependent reactions. The other options describe functions of other parts of the photosynthetic process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फोटोसिस्टम में अभिक्रिया केंद्र का प्राथमिक कार्य क्या है?",
+          "choices": [
+            "प्रकाश ऊर्जा को अवशोषित करना",
+            "जल अणुओं को विभाजित करना",
+            "कार्बन डाइऑक्साइड को स्थिर करना",
+            "ग्लूकोज का उत्पादन करना"
+          ],
+          "solution": "अभिक्रिया केंद्र प्रकाश ऊर्जा को अवशोषित करने और इलेक्ट्रॉनों को उत्तेजित करने के स्थान होता है, जो प्रकाश-निर्भर अभिक्रियाओं की शुरुआत करता है। अन्य विकल्प फोटोसंश्लेषण प्रक्रिया के अन्य भागों के कार्यों का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फोटोसिंथेसिसमध्ये प्रतिक्रिया केंद्राचे प्राथमिक कार्य काय आहे?",
+          "choices": [
+            "प्रकाश ऊर्जा शोषून घेणे",
+            "पाणी अणूंचे विभाजन करणे",
+            "कार्बन डायऑक्साइड फिक्स करणे",
+            "ग्लूकोज तयार करणे"
+          ],
+          "solution": "प्रतिक्रिया केंद्र हे एक ठिकाण आहे जेथे प्रकाश ऊर्जा शोषून घेऊन इलेक्ट्रॉन्स उत्तेजित केले जातात, ज्यामुळे प्रकाशावर अवलंबून असलेल्या प्रतिक्रिया सुरू होतात. इतर विकल्पांमध्ये फोटोसिंथेटिक प्रक्रियेच्या इतर भागांचे कार्य वर्णन केले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of the reaction centre with that of the water-splitting complex in Photosystem II",
+        "Confuses the light-dependent reactions with the Calvin cycle",
+        "Confuses the light-dependent and light-independent phases of photosynthesis"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the reaction centre as the site of light absorption, and the reasons for the other options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following processes is responsible for the release of oxygen during photosynthesis?",
+      "choices": [
+        "Light-dependent reactions",
+        "Calvin cycle",
+        "Photorespiration",
+        "Electron transport chain"
+      ],
+      "answerIndex": 0,
+      "solution": "The light-dependent reactions are responsible for the release of oxygen during photosynthesis, as water molecules are split to provide electrons and protons. The other options are incorrect because the Calvin cycle and photorespiration are not directly involved in oxygen release, and the electron transport chain is part of the light-dependent reactions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी प्रक्रिया प्रकाश संश्लेषण के दौरान ऑक्सीजन के उत्सर्जन के लिए उत्तरदायी है?",
+          "choices": [
+            "प्रकाश-निर्भर अभिक्रियाएं",
+            "कैल्विन चक्र",
+            "प्रकाश-श्वसन",
+            "इलेक्ट्रॉन परिवहन श्रृंखला"
+          ],
+          "solution": "प्रकाश-निर्भर अभिक्रियाएं प्रकाश संश्लेषण के दौरान ऑक्सीजन के उत्सर्जन के लिए उत्तरदायी हैं, क्योंकि जल अणुओं के विघटन से इलेक्ट्रॉन और प्रोटॉन प्राप्त होते हैं। अन्य विकल्प गलत हैं क्योंकि कैल्विन चक्र और प्रकाश-श्वसन सीधे ऑक्सीजन उत्सर्जन में शामिल नहीं हैं, और इलेक्ट्रॉन परिवहन श्रृंखला प्रकाश-निर्भर अभिक्रियाओं का हिस्सा है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता प्रक्रिया प्रकाशसंश्लेषण दरम्यान ऑक्सीजन विमोचनासाठी जबाबदार आहे?",
+          "choices": [
+            "प्रकाशावर अवलंबून असलेले प्रतिक्रिया",
+            "कॅल्विन चक्र",
+            "प्रकाशशोषण",
+            "इलेक्ट्रॉन वाहतूक श्रृंखला"
+          ],
+          "solution": "प्रकाशावर अवलंबून असलेल्या प्रतिक्रियांमुळे प्रकाशसंश्लेषण दरम्यान ऑक्सीजन विमोचित होतो, कारण जल अणूंचे विभाजन इलेक्ट्रॉन आणि प्रोटॉन प्रदान करते. इतर विकल्प अयोग्य आहेत कारण कॅल्विन चक्र आणि प्रकाशशोषण ऑक्सीजन विमोचनाशी सीधा संबंधित नाहीत आणि इलेक्ट्रॉन वाहतूक श्रृंखला प्रकाशावर अवलंबून असलेल्या प्रतिक्रियांचा भाग आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the light-dependent reactions with other processes",
+        "Incorrectly identifies the Calvin cycle as the source of oxygen",
+        "Confuses photorespiration with oxygen release"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Light-dependent reactions), as oxygen is released during the photolysis of water in this stage. The other options are correctly identified as incorrect, and the misconceptions described are common among students.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "PLANT PHYSIOLOGY"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "PLANT PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "PLANT PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of the proton gradient in the thylakoid membrane during photosynthesis?",
+      "choices": [
+        "To store energy for the dark reaction",
+        "To facilitate the movement of electrons",
+        "To create ATP through chemiosmosis",
+        "To reduce NADP"
+      ],
+      "answerIndex": 2,
+      "solution": "The proton gradient in the thylakoid membrane drives the synthesis of ATP through chemiosmosis as protons flow back through ATP synthase. This process is essential for capturing energy from light. Storing energy for the dark reaction is not the main purpose, and electron movement is driven by the electron transport chain, not the gradient itself. Reducing NADP is part of a different stage that uses electrons, not the proton gradient directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रकाश संश्लेषण के दौरान थायलेकॉइड झिल्ली में प्रोटॉन ढाल का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "अंधकार प्रतिक्रिया के लिए ऊर्जा संग्रहीत करना",
+            "इलेक्ट्रॉनों के गति को सुविधाजनक बनाना",
+            "केमिओस्मोसिस द्वारा ATP बनाना",
+            "NADP के अपचयन करना"
+          ],
+          "solution": "थायलेकॉइड झिल्ली में प्रोटॉन ढाल ATP संश्लेषण के लिए केमिओस्मोसिस द्वारा ऊर्जा के अंतर्ग्रहण को धक्का देता है जब प्रोटॉन ATP सिंथेसेज के माध्यम से वापस बहते हैं। यह प्रक्रिया प्रकाश से ऊर्जा के अंतर्ग्रहण के लिए आवश्यक है। अंधकार प्रतिक्रिया के लिए ऊर्जा संग्रहीत करना मुख्य उद्देश्य नहीं है, और इलेक्ट्रॉन के गति इलेक्ट्रॉन परिवहन श्रृंखला द्वारा उत्प्रेरित होता है, न कि ढाल से। NADP के अपचयन करना एक अलग चरण का हिस्सा है जो इलेक्ट्रॉनों का उपयोग करता है, न कि प्रोटॉन ढाल के सीधे रूप से।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फोटोसिंथेसिस दरम्यान थायलेकॉइड झिल्लीतील प्रोटॉन ग्रेडिएंटचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "गुप्त अभिक्रियेसाठी ऊर्जा साठवणे",
+            "इलेक्ट्रॉनच्या गतीला सुविधा देणे",
+            "केमिओस्मॉसिसद्वारे ATP तयार करणे",
+            "NADP चे अपचयन करणे"
+          ],
+          "solution": "थायलेकॉइड झिल्लीतील प्रोटॉन ग्रेडिएंट ATP संश्लेषणासाठी केमिओस्मॉसिसद्वारे ऊर्जा उत्पन्न करतो जेव्हा प्रोटॉन ATP सिंथेसिसमधून परत वाहतात. हा प्रक्रिया प्रकाशापासून ऊर्जा अंतर्ग्रहण करण्यासाठी आवश्यक आहे. गुप्त अभिक्रियेसाठी ऊर्जा साठवणे हा मुख्य उद्देश नाही आणि इलेक्ट्रॉनच्या गतीला सुविधा देणे इलेक्ट्रॉन वहन श्रृंखलेद्वारे घडते, प्रोटॉन ग्रेडिएंटमुळे नव्हे. NADP चे अपचयन हा इलेक्ट्रॉनच्या वापराच्या वेगळ्या टप्प्यात घडते, प्रोटॉन ग्रेडिएंटच्या द्वारे नव्हे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the role of the proton gradient",
+        "Misunderstands the role of the proton gradient",
+        null,
+        "Confuses the function of the proton gradient with that of electron transport"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the proton gradient drives ATP synthesis via chemiosmosis, and the reasons for the wrong options align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2",
+            "ATP NADPH U"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In which part of the plant does photosynthesis primarily occur?",
+      "choices": [
+        "Roots",
+        "Stems",
+        "Leaves",
+        "Flowers"
+      ],
+      "answerIndex": 2,
+      "solution": "Photosynthesis primarily occurs in the leaves of the plant, as they contain the highest concentration of chloroplasts, which are the sites of photosynthesis. Roots and stems do not have chloroplasts in significant amounts, and flowers are not involved in the process. The correct answer is Leaves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे के किस भाग में प्रकाश संश्लेषण मुख्य रूप से होता है?",
+          "choices": [
+            "जड़ें",
+            "तने",
+            "पत्तियाँ",
+            "फूल"
+          ],
+          "solution": "प्रकाश संश्लेषण पौधे की पत्तियों में मुख्य रूप से होता है, क्योंकि वे क्लोरोप्लास्ट के उच्चतम सांद्रता में होती हैं, जो प्रकाश संश्लेषण के स्थान होते हैं। जड़ें और तने में क्लोरोप्लास्ट की बहुत कम मात्रा होती है, और फूल प्रक्रिया में शामिल नहीं होते। सही उत्तर पत्तियाँ है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terms as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतीच्या कोणत्या भागात प्रकाशसंश्लेषण मुख्यतः होते?",
+          "choices": [
+            "मूळे",
+            "कांडे",
+            "पाने",
+            "पुष्पे"
+          ],
+          "solution": "प्रकाशसंश्लेषण वनस्पतीच्या पानांमध्ये मुख्यतः होते, कारण त्यांमध्ये प्रकाशसंश्लेषणाचे स्थान असलेले क्लोरोप्लास्टची सर्वाधिक गुंतागुंत असते. मूळे आणि कांडे यांमध्ये क्लोरोप्लास्टची अल्प मात्रा असते, आणि पुष्पे प्रक्रियेशी संलग्न नसतात. योग्य उत्तर पाने आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses roots with the site of photosynthesis",
+        "Confuses stems with the site of photosynthesis",
+        null,
+        "Confuses flowers with the site of photosynthesis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions for the distractors. The solution is accurate and matches the key.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes the role of accessory pigments in photosynthesis?",
+      "choices": [
+        "They absorb light and transfer energy to chlorophyll a",
+        "They split water molecules to release oxygen",
+        "They fix carbon dioxide into organic molecules",
+        "They convert light energy into chemical energy"
+      ],
+      "answerIndex": 0,
+      "solution": "Accessory pigments absorb light and transfer the energy to chlorophyll a, increasing the range of light wavelengths that can be used for photosynthesis. The other options describe functions of chlorophyll, water splitting, and the Calvin cycle, which are not the role of accessory pigments.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा फोटोसिंथेसिस में सहायक पिगमेंट के कार्य का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "वे प्रकाश अवशोषित करते हैं और ऊर्जा को क्लोरोफिल 'a' में स्थानांतरित करते हैं",
+            "वे जल अणुओं को टूटने देते हैं और ऑक्सीजन निकालते हैं",
+            "वे कार्बन डाइऑक्साइड को जैविक अणुओं में स्थिर करते हैं",
+            "वे प्रकाश ऊर्जा को रासायनिक ऊर्जा में बदलते हैं"
+          ],
+          "solution": "सहायक पिगमेंट प्रकाश अवशोषित करते हैं और ऊर्जा को क्लोरोफिल 'a' में स्थानांतरित करते हैं, जिससे प्रकाश ऊर्जा के उपयोग के लिए उपलब्ध तरंगदैर्ध्य की सीमा बढ़ जाती है। अन्य विकल्प क्लोरोफिल, जल विभाजन और कैल्विन चक्र के कार्यों का वर्णन करते हैं, जो सहायक पिगमेंट के कार्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रकाशसंश्लेषणातील सहायक रंजकांच्या भूमिकेचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "ते प्रकाश शोषून ऊर्जा क्लोरोफिल ए ला पाठवतात",
+            "ते पाणी अणूंचे विघटन करून ऑक्सीजन सोडतात",
+            "ते कार्बन डायऑक्साइडला जैविक अणूंमध्ये जमा करतात",
+            "ते प्रकाश ऊर्जेचे रासायनिक ऊर्जेमध्ये रूपांतर करतात"
+          ],
+          "solution": "सहायक रंजक प्रकाश शोषून ऊर्जा क्लोरोफिल ए ला पाठवतात, ज्यामुळे प्रकाशसंश्लेषणासाठी वापरता येणार्या प्रकाश तरंगलांबींचा विस्तार वाढतो. इतर विकल्प क्लोरोफिल, पाणी विघटन आणि कॅल्विन चक्राच्या कार्याचे वर्णन करतात, जे सहायक रंजकांच्या भूमिकेचे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of chlorophyll with accessory pigments",
+        "Misunderstands the process of water splitting",
+        "Incorrectly identifies the role of the Calvin cycle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as accessory pigments absorb light and transfer energy to chlorophyll a. The other options describe roles of chlorophyll, water splitting, and the Calvin cycle, which are not the function of accessory pigments. The author's reasoning for the wrong options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A researcher conducted an experiment to study the effect of light intensity on the rate of photosynthesis in two types of plants, P and Q. The results showed that plant P had a higher rate of photosynthesis at low light intensity, but its rate plateaued quickly. Plant Q had a lower rate at low light intensity but continued to increase with higher light intensity. Based on this, which type of plant is likely to be a C3 plant?",
+      "choices": [
+        "Plant P",
+        "Plant Q",
+        "Both P and Q",
+        "Neither P nor Q"
+      ],
+      "answerIndex": 0,
+      "solution": "Plant P is likely a C3 plant because C3 plants typically have a higher rate of photosynthesis at low light intensity but reach a plateau quickly due to photorespiration. Plant Q, which continues to increase in rate with higher light intensity, is more likely a C4 plant, which is more efficient at higher light intensities. The other options are incorrect because the description matches the characteristics of a C3 plant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अनुसंधानकर्ता ने प्रकाश की तीव्रता के प्रभाव का अध्ययन करने के लिए एक प्रयोग किया जिसमें दो प्रकार के पौधों, पी और क्यू, में प्रकाश संश्लेषण की दर पर अध्ययन किया गया। परिणाम दर्शाते हैं कि पौधा पी कम प्रकाश तीव्रता पर अधिक प्रकाश संश्लेषण की दर रखता है, लेकिन इसकी दर तेजी से स्थिर हो जाती है। पौधा क्यू कम प्रकाश तीव्रता पर कम दर रखता है लेकिन अधिक प्रकाश तीव्रता के साथ बढ़ता रहता है। इसके आधार पर, कौन-सा पौधा संभावित रूप से C3 पौधा होगा?",
+          "choices": [
+            "पौधा P",
+            "पौधा Q",
+            "P और Q दोनों",
+            "न तो P और न ही Q"
+          ],
+          "solution": "पौधा P संभावित रूप से C3 पौधा है क्योंकि C3 पौधों के पास कम प्रकाश तीव्रता पर अधिक प्रकाश संश्लेषण की दर होती है लेकिन फोटोरिस्पिरेशन के कारण इसकी दर तेजी से स्थिर हो जाती है। पौधा Q, जो अधिक प्रकाश तीव्रता के साथ दर में वृद्धि करता रहता है, C4 पौधा होने की संभावना अधिक है, जो उच्च प्रकाश तीव्रता में अधिक कुशल होता है। अन्य विकल्प गलत हैं क्योंकि वर्णन C3 पौधे के लक्षणों के अनुरूप है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अभ्यासाच्या प्रयोगात एका शास्त्रज्ञाने प्रकाशाच्या तीव्रतेच्या प्रभावाचा अभ्यास केला, ज्यामध्ये पानांच्या दोन प्रकारांच्या पानांच्या प्रकाशसंश्लेषणाच्या दरावर त्याचा प्रभाव अभ्यासला गेला. निकालानुसार, पान P ला कमी प्रकाशाच्या तीव्रतेवर जास्त प्रकाशसंश्लेषणाचा दर होता, परंतु त्याचा दर जलद थांबत होता. पान Q ला कमी प्रकाशाच्या तीव्रतेवर कमी प्रकाशसंश्लेषणाचा दर होता परंतु जास्त प्रकाशाच्या तीव्रतेवर तो वाढत राहिला. यावरून, कोणत्या प्रकारचे पान C3 पान असण्याची शक्यता आहे?",
+          "choices": [
+            "पान P",
+            "पान Q",
+            "P आणि Q दोन्ही",
+            "P आणि Q दोन्ही नाही"
+          ],
+          "solution": "पान P हे C3 पान असण्याची शक्यता आहे कारण C3 पानांमध्ये कमी प्रकाशाच्या तीव्रतेवर जास्त प्रकाशसंश्लेषणाचा दर असतो परंतु ते जलद थांबते कारण ते प्रकाशसंश्लेषणाच्या प्रक्रियेमध्ये फोटोरिस्पिरेशनला जास्त प्रतिसाद देतात. पान Q, ज्याचा प्रकाशसंश्लेषणाचा दर जास्त प्रकाशाच्या तीव्रतेवर वाढत राहतो, ते C4 पान असण्याची शक्यता आहे, जे जास्त प्रकाशाच्या तीव्रतेमध्ये अधिक दक्ष असतात. इतर विकल्प चुकीचे आहेत कारण वर्णन C3 पानाच्या वैशिष्ट्यांच्या जवळ आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the characteristics of C3 and C4 plants",
+        "Incorrectly assumes both plants are C4",
+        "Incorrectly assumes both plants are C3"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and correctly identifies Plant P as a C3 plant based on the described characteristics. The reasoning aligns with the known differences between C3 and C4 plants.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "PLANT PHYSIOLOGY"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "PLANT PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "PLANT PHYSIOLOGY",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a plant is exposed to a light spectrum that lacks blue and red wavelengths, what will happen to the rate of photosynthesis?",
+      "choices": [
+        "It will increase",
+        "It will decrease",
+        "It will remain the same",
+        "It will stop completely"
+      ],
+      "answerIndex": 1,
+      "solution": "Photosynthesis relies on chlorophyll a, which has the highest absorption in the blue and red regions of the spectrum. If a plant is exposed to light that lacks these wavelengths, the rate of photosynthesis will decrease because the chlorophyll cannot absorb the available light efficiently. The correct answer is It will decrease.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे को एक प्रकाश स्पेक्ट्रम के साथ उपस्थित किया जाता है जिसमें नीले और लाल तरंगदैर्ध्य की कमी होती है, तो प्रकाश संश्लेषण की दर पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह बढ़ जाएगी",
+            "यह घट जाएगी",
+            "यह समान रहेगी",
+            "यह पूरी तरह रुक जाएगी"
+          ],
+          "solution": "प्रकाश संश्लेषण क्लोरोफिल 'ए' पर निर्भर करता है, जिसका सबसे अधिक अवशोषण नीले और लाल क्षेत्र में होता है। यदि एक पौधे को ऐसे प्रकाश के साथ उपस्थित किया जाता है जिसमें इन तरंगदैर्ध्य की कमी होती है, तो प्रकाश संश्लेषण की दर घट जाएगी क्योंकि क्लोरोफिल उपलब्ध प्रकाश को अच्छी तरह से अवशोषित नहीं कर सकता। सही उत्तर है यह घट जाएगी।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला ब्लू आणि लाल तरंगलांबी अभावाने प्रकाशाच्या वर्णपटाला उघडले जाईल, तर प्रकाशसंश्लेषणाच्या दरावर काय परिणाम होईल?",
+          "choices": [
+            "तो वाढेल",
+            "तो घटेल",
+            "तो एकसारखा राहील",
+            "तो पूर्णपणे थांबेल"
+          ],
+          "solution": "प्रकाशसंश्लेषणाचा अवलंब क्लोरोफिल ए वर आहे, ज्याचा सर्वात जास्त अवशोषण वर्णपटाच्या ब्लू आणि लाल भागात होतो. जर एका वनस्पतीला ब्लू आणि लाल तरंगलांबी अभावाने प्रकाशाच्या वर्णपटाला उघडले जाईल, तर प्रकाशसंश्लेषणाचा दर घटेल, कारण क्लोरोफिल उपलब्ध प्रकाशाचा अवशोषण करू शकत नाही. योग्य उत्तर असे आहे की तो घटेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student believes that plants can use other wavelengths more efficiently than blue and red light",
+        null,
+        "Assumes the rate remains constant",
+        "Confuses the effect of light quality on the process"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and aligns with the correct reasoning. Chlorophyll a and b absorb light most efficiently in the blue and red regions, so a lack of these wavelengths would reduce the rate of photosynthesis.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a plant, the light-dependent reactions produce ATP and NADPH, which are used in the Calvin cycle to fix CO2. If a mutation prevents the synthesis of ATP, what would be the effect on the Calvin cycle?",
+      "choices": [
+        "The Calvin cycle would stop because it requires ATP",
+        "The Calvin cycle would continue at a higher rate",
+        "The Calvin cycle would use NADPH instead of ATP",
+        "The Calvin cycle would not be affected"
+      ],
+      "answerIndex": 0,
+      "solution": "The Calvin cycle requires ATP and NADPH produced during the light-dependent reactions. If ATP cannot be synthesized, the Calvin cycle cannot proceed. The other options are incorrect because they misrepresent the role of ATP in the Calvin cycle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पौधे में, प्रकाश-निर्भर प्रतिक्रियाएं ATP और NADPH उत्पन्न करती हैं, जिनका उपयोग कैल्विन चक्र में CO2 को स्थिर करने के लिए किया जाता है। यदि एक उत्परिवर्तन ATP के संश्लेषण को रोक देता है, तो कैल्विन चक्र पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "कैल्विन चक्र रुक जाएगा क्योंकि इसे ATP की आवश्यकता होती है",
+            "कैल्विन चक्र अधिक दर पर जारी रहेगा",
+            "कैल्विन चक्र NADPH के स्थान पर ATP का उपयोग करेगा",
+            "कैल्विन चक्र पर कोई प्रभाव नहीं पड़ेगा"
+          ],
+          "solution": "कैल्विन चक्र के लिए ATP और NADPH की आवश्यकता होती है जो प्रकाश-निर्भर प्रतिक्रियाओं में उत्पन्न होते हैं। यदि ATP के संश्लेषण को रोक दिया जाता है, तो कैल्विन चक्र आगे नहीं बढ़ सकता। अन्य विकल्प गलत हैं क्योंकि वे कैल्विन चक्र में ATP के कार्य को गलत तरीके से प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीत, प्रकाश-अवलंबी प्रतिक्रिया ATP आणि NADPH तयार करतात, जे कॅल्विन चक्रात CO2 जोडण्यासाठी वापरले जातात. जर उत्परिवर्तन ATP च्या संश्लेषणाला अडवित असेल, तर कॅल्विन चक्रावर काय परिणाम होईल?",
+          "choices": [
+            "कॅल्विन चक्र थांबेल कारण त्याला ATP आवश्यक असतो",
+            "कॅल्विन चक्र उच्च दराने चालू राहील",
+            "कॅल्विन चक्र NADPH च्या जागी ATP वापरेल",
+            "कॅल्विन चक्रला कोणताही परिणाम होणार नाही"
+          ],
+          "solution": "कॅल्विन चक्रला प्रकाश-अवलंबी प्रतिक्रियांमध्ये तयार झालेल्या ATP आणि NADPH आवश्यक असतात. जर ATP संश्लेषित करता येऊ शकत नसेल तर कॅल्विन चक्र चालू राहू शकत नाही. इतर विकल्प चुकीचे आहेत कारण ते कॅल्विन चक्रात ATP च्या भूमिकेचे अपुर्णपणे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, technical terms are appropriate for Marathi-medium curriculum, and the correct answer remains option (1).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes that NADPH can replace ATP",
+        "Misunderstands the dependency of the Calvin cycle on ATP",
+        "Fails to recognize the interdependence of light-dependent and light-independent reactions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that ATP is essential for the Calvin cycle, and the reasoning aligns with the biological understanding of photosynthesis.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo111.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: NIT",
+            "11.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T03:43:28.605Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

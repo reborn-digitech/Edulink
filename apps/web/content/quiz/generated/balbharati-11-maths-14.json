@@ -1,0 +1,513 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 14 — Sets and Relations",
+  "name": "Sets and Relations",
+  "slug": "balbharati-maths-11-sets-and-relations",
+  "summary": "This chapter introduces the concept of sets and relations, including their definitions, types, and representations.",
+  "position": 14,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 14 (\"११ वी गणित कला-विज्ञान भा-२ इंग्रजी\", chapter 5) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 14 - सेट आणि संबंध।",
+      "summary": "हा अध्याय सेट आणि संबंधांच्या अवधारणा, त्यांच्या विविध प्रकारांच्या आणि प्रतिनिधित्वांच्या ओळखीचा अभ्यास करतो।"
+    },
+    "mr": {
+      "name": "अध्याय 14 - सेट आणि संबंध.",
+      "summary": "हा अध्याय सेट आणि संबंधांच्या अवधारणा, त्यांच्या विविध प्रकारांच्या आणि प्रतिनिधित्वांच्या ओळखीचा अभ्यास करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-२ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T01:44:48.614Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the complement of a set A, denoted as A'?",
+      "choices": [
+        "The set of all elements in the universal set that are not in A",
+        "The set of all elements in A",
+        "The set of all elements in A that are also in another set",
+        "The set of all elements common to A and another set"
+      ],
+      "answerIndex": 0,
+      "solution": "The complement of a set A, denoted as A', is the set of all elements in the universal set that are not in A. This is a basic definition from the chapter. The other options misinterpret the concept of a complement, such as thinking it refers to elements within A or common elements with another set.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सेट A का पूरक, जिसे A' के रूप में निरूपित किया जाता है, क्या है?",
+          "choices": [
+            "सार्विक सेट में सभी अवयव जो A में नहीं हैं",
+            "A में सभी अवयव",
+            "A में सभी अवयव जो एक अन्य सेट में भी हैं",
+            "A और एक अन्य सेट के सामान्य अवयव"
+          ],
+          "solution": "सेट A का पूरक, जिसे A' के रूप में निरूपित किया जाता है, सार्विक सेट में सभी अवयव हैं जो A में नहीं हैं। यह अध्याय की आधारभूत परिभाषा है। अन्य विकल्प सेट के पूरक की अवधारणा को गलत तरीके से समझते हैं, जैसे कि यह सोचना कि यह A में अवयवों या एक अन्य सेट के सामान्य अवयवों के संबंध में है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original logical status (only option 1 is correct).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सेट A चा पूरक काय आहे, ज्याला A' असे दर्शविले जाते?",
+          "choices": [
+            "अविच्छिन्न सेटमधील सर्व घटक जे A मध्ये नाहीत",
+            "A मधील सर्व घटक",
+            "A मधील सर्व घटक जे दुसऱ्या सेटमध्ये देखील आहेत",
+            "A आणि दुसऱ्या सेटमधील सर्व सामान्य घटक"
+          ],
+          "solution": "सेट A चा पूरक, ज्याला A' असे दर्शविले जाते, हा अविच्छिन्न सेटमधील सर्व घटक आहेत जे A मध्ये नाहीत. ही अध्यायातील एक बेसिक व्याख्या आहे. इतर विकल्पांमध्ये पूरक ची असलेली अस्पष्टता आहे, उदाहरणार्थ, A मधील घटकांवर विचार करणे किंवा दुसऱ्या सेटमधील सामान्य घटकांवर विचार करणे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the complement with elements inside the set",
+        "Misunderstands the complement as the set itself",
+        "Thinks the complement refers to common elements with another set"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly defined as the set of all elements in the universal set not in A. The other options represent common misconceptions about the complement of a set.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 83,
+          "pageStart": 103,
+          "pageEnd": 105,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 84,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 85,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:44:48.614Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "If A = {1, 2, 3} and B = {2, 3, 4}, what is A - B?",
+      "choices": [
+        "{2, 3, 4}",
+        "{2, 3}",
+        "{1}",
+        "{4}"
+      ],
+      "answerIndex": 2,
+      "solution": "A - B represents the elements that are in A but not in B. In this case, 1 is in A but not in B, so A - B = {1}. The other options are incorrect because they include elements that are in B or exclude elements that should be included.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि A = {1, 2, 3} और B = {2, 3, 4} है, तो A - B क्या है?",
+          "choices": [
+            "{2, 3, 4}",
+            "{2, 3}",
+            "{1}",
+            "{4}"
+          ],
+          "solution": "A - B से अभिप्राय उन अवयवों से है जो A में हैं लेकिन B में नहीं हैं। इस मामले में, 1 A में है लेकिन B में नहीं है, इसलिए A - B = {1}। अन्य विकल्प गलत हैं क्योंकि वे B में अवयव शामिल करते हैं या उन अवयवों को छोड़ देते हैं जिन्हें शामिल करना चाहिए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर A = {1, 2, 3} आणि B = {2, 3, 4}, तर A - B किती आहे?",
+          "choices": [
+            "{2, 3, 4}",
+            "{2, 3}",
+            "{1}",
+            "{4}"
+          ],
+          "solution": "A - B हे A मध्ये असलेले घटक आहेत जे B मध्ये नाहीत. या प्रकरणात, 1 A मध्ये असतो पण B मध्ये नाही, म्हणून A - B = {1}. इतर विकल्प चुकीचे आहेत कारण ते B मध्ये असलेले घटक समाविष्ट करतात किंवा जे असणे आवश्यक आहे ते वगळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for set operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses set difference with union or retains elements from B instead of removing them",
+        "Includes only the common elements of A and B",
+        null,
+        "Includes elements of B instead of A"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is {1}, which matches the author's key. The solution is sound and the reasoning aligns with the correct understanding of set difference. The distractors reflect common misconceptions about set operations.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 83,
+          "pageStart": 103,
+          "pageEnd": 105,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 84,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 85,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:44:48.614Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If A = {1, 2, 3} and B = {4, 5, 6}, what is the number of elements in the Cartesian product A × B?",
+      "choices": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "answerIndex": 2,
+      "solution": "The Cartesian product A × B consists of all ordered pairs (a, b) where a is in A and b is in B. Since A has 3 elements and B has 3 elements, the Cartesian product A × B has 3 × 3 = 9 elements. The other options are incorrect because they do not reflect the correct calculation of the Cartesian product.",
+      "checkExpr": "3*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि A = {1, 2, 3} और B = {4, 5, 6} है, तो कार्टेशियन गुणन A × B में अवयवों की संख्या कितनी है?",
+          "choices": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "solution": "कार्टेशियन गुणन A × B में सभी क्रमित युग्म (a, b) शामिल होते हैं जहाँ a, A में है और b, B में है। क्योंकि A में 3 अवयव हैं और B में 3 अवयव हैं, तो कार्टेशियन गुणन A × B में 3 × 3 = 9 अवयव होते हैं। अन्य विकल्प गलत हैं क्योंकि वे कार्टेशियन गुणन की सही गणना को प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर A = {1, 2, 3} आणि B = {4, 5, 6} असेल, तर A × B च्या कार्टेशियन उत्पादनात घटकांची संख्या किती असेल?",
+          "choices": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "solution": "कार्टेशियन उत्पादन A × B मध्ये A मधील प्रत्येक घटक आणि B मधील प्रत्येक घटक असलेले सर्व क्रमित जोडे (a, b) समाविष्ट असतात. A मध्ये 3 घटक आहेत आणि B मध्ये 3 घटक आहेत, म्हणून A × B मध्ये 3 × 3 = 9 घटक असतात. इतर विकल्प चुकीचे आहेत कारण ते कार्टेशियन उत्पादनाच्या योग्य गणनेचे प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for set theory.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Counts the number of elements in A or B individually",
+        "Adds the number of elements in A and B",
+        null,
+        "Confuses the Cartesian product with the union of sets"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, as the Cartesian product of two sets with 3 elements each has 3 × 3 = 9 elements. The author's reasoning for the distractors is also valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 77,
+          "pageStart": 97,
+          "pageEnd": 97,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 78,
+          "pageStart": 97,
+          "pageEnd": 98,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 79,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:44:48.614Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a class of 50 students, 35 students like Mathematics and 22 students like Physics. If 10 students like both Mathematics and Physics, how many students like only Mathematics?",
+      "choices": [
+        "15",
+        "25",
+        "35",
+        "45"
+      ],
+      "answerIndex": 1,
+      "solution": "Students who like only Mathematics are those who like Mathematics but not Physics. Total students who like Mathematics = 35. Students who like both = 10. So, students who like only Mathematics = 35 - 10 = 25. The option '15' would be chosen by someone who subtracts the number of students who like both from the number of Physics students. The option '35' would be chosen by someone who counts all students who like Mathematics. The option '45' would be chosen by someone who adds the number of students who like both to the total.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "50 छात्रों की एक कक्षा में, 35 छात्र गणित पसंद करते हैं और 22 छात्र भौतिकी पसंद करते हैं। यदि 10 छात्र गणित और भौतिकी दोनों पसंद करते हैं, तो कितने छात्र केवल गणित पसंद करते हैं?",
+          "choices": [
+            "15",
+            "25",
+            "35",
+            "45"
+          ],
+          "solution": "केवल गणित पसंद करने वाले छात्र वे हैं जो गणित पसंद करते हैं लेकिन भौतिकी नहीं। गणित पसंद करने वाले कुल छात्र = 35। दोनों पसंद करने वाले छात्र = 10। इसलिए, केवल गणित पसंद करने वाले छात्र = 35 - 10 = 25। विकल्प '15' वह व्यक्ति चुनेगा जो दोनों पसंद करने वाले छात्रों की संख्या को भौतिकी पसंद करने वाले छात्रों की संख्या से घटा देगा। विकल्प '35' वह व्यक्ति चुनेगा जो गणित पसंद करने वाले कुल छात्रों की संख्या को गिन लेगा। विकल्प '45' वह व्यक्ति चुनेगा जो दोनों पसंद करने वाले छात्रों की संख्या को कुल छात्रों में जोड़ देगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology as per Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "50 विद्यार्थ्यांच्या वर्गात, 35 विद्यार्थी गणित आवडते आणि 22 विद्यार्थी भौतिकशास्त्र आवडते. जर 10 विद्यार्थी गणित आणि भौतिकशास्त्र दोन्ही आवडत असतील, तर किती विद्यार्थी फक्त गणित आवडतात?",
+          "choices": [
+            "15",
+            "25",
+            "35",
+            "45"
+          ],
+          "solution": "फक्त गणित आवडणारे विद्यार्थी हे विद्यार्थी आहेत जे गणित आवडतात पण भौतिकशास्त्र नाही. गणित आवडणारे एकूण विद्यार्थी = 35. दोन्ही आवडणारे विद्यार्थी = 10. म्हणून, फक्त गणित आवडणारे विद्यार्थी = 35 - 10 = 25. विकल्प '15' हा भौतिकशास्त्र आवडणारे विद्यार्थी मधून दोन्ही आवडणारे विद्यार्थी वजा करून घेतलेला असेल. विकल्प '35' हा गणित आवडणारे एकूण विद्यार्थी गणताना घेतलेला असेल. विकल्प '45' हा दोन्ही आवडणारे विद्यार्थी एकूण विद्यार्थी मध्ये जोडून घेतलेला असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "subtracts students who like both from Physics students",
+        null,
+        "counts all students who like Mathematics",
+        "adds students who like both to the total"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly subtracts the number of students who like both subjects from the total number who like Mathematics, arriving at the correct answer of 25. The author's explanations for the distractors are valid and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 83,
+          "pageStart": 103,
+          "pageEnd": 105,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 84,
+          "pageStart": 105,
+          "pageEnd": 106,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 85,
+          "pageStart": 106,
+          "pageEnd": 107,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:44:48.614Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If A = {1, 2, 3, 4, 5} and B = {1, 4, 5}, and R is a relation from A to B such that (x, y) ∈ R if 2x < y, which of the following is the domain of R?",
+      "choices": [
+        "{1, 2}",
+        "{1, 2, 3}",
+        "{2, 3}",
+        "{3, 4}"
+      ],
+      "answerIndex": 0,
+      "solution": "The domain of R is the set of first components of the relation R. From the given relation, we find that the valid elements of R are {(1, 4), (1, 5), (2, 5)}. Hence, the domain is {1, 2}. Option 1 is correct. Option 2 is incorrect because 3 is not in the domain. Option 3 is incorrect because 3 and 4 are not in the domain. Option 4 is incorrect because it doesn't match the actual domain.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि A = {1, 2, 3, 4, 5} और B = {1, 4, 5} है, और R, A से B में एक संबंध है जैसे कि (x, y) ∈ R यदि 2x < y, निम्न में से कौन R का प्रांत है?",
+          "choices": [
+            "{1, 2}",
+            "{1, 2, 3}",
+            "{2, 3}",
+            "{3, 4}"
+          ],
+          "solution": "R का प्रांत संबंध R के प्रथम घटकों का समुच्चय है। दिए गए संबंध से, हम पाते हैं कि R के मान्य अवयव {(1, 4), (1, 5), (2, 5)} हैं। इसलिए, प्रांत {1, 2} है। विकल्प 1 सही है। विकल्प 2 गलत है क्योंकि 3 प्रांत में नहीं है। विकल्प 3 गलत है क्योंकि 3 और 4 प्रांत में नहीं हैं। विकल्प 4 गलत है क्योंकि यह वास्तविक प्रांत के साथ मेल नहीं खाता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर A = {1, 2, 3, 4, 5} आणि B = {1, 4, 5} असेल आणि R हे A ते B चे एक संबंध असेल जेणेकरून (x, y) ∈ R जर 2x < y, तर खालीलपैकी कोणते R चे डोमेन आहे?",
+          "choices": [
+            "{1, 2}",
+            "{1, 2, 3}",
+            "{2, 3}",
+            "{3, 4}"
+          ],
+          "solution": "R चे डोमेन हे संबंध R च्या पहिल्या घटकांचा समूह असतो. दिलेल्या संबंधावरून आम्ही असे शोधतो की R चे वैध घटक {(1, 4), (1, 5), (2, 5)} आहेत. म्हणून डोमेन {1, 2} आहे. पर्याय 1 बरोबर आहे. पर्याय 2 चूक आहे कारण 3 डोमेनमध्ये नाही. पर्याय 3 चूक आहे कारण 3 आणि 4 डोमेनमध्ये नाहीत. पर्याय 4 चूक आहे कारण ते खरोखर डोमेनशी जुळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the domain with the entire set A instead of only the x-values that satisfy the relation",
+        "incorrectly includes elements not in the relation",
+        "incorrectly includes elements not in the relation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The relation R is {(1, 4), (1, 5), (2, 5)}, so the domain is {1, 2}, which matches option 0. The author's reasoning for the incorrect options is valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 92,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 93,
+          "pageStart": 113,
+          "pageEnd": 114,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 94,
+          "pageStart": 114,
+          "pageEnd": 115,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 95,
+          "pageStart": 115,
+          "pageEnd": 115,
+          "headingPath": [
+            "5. Sets and Relations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:44:48.614Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

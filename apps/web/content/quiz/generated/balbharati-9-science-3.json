@@ -1,0 +1,1453 @@
+{
+  "subject": "SCIENCE",
+  "classLevel": 9,
+  "chapter": "Chapter 3 — Current Electricity",
+  "name": "Current Electricity",
+  "slug": "balbharati-science-9-current-electricity",
+  "summary": "This chapter explains the basic concepts of electric current, its flow, and related laws.",
+  "position": 3,
+  "source": "generated against Balbharati Science, Class 9, chapter 3 (First Edition 2017)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "धारा विद्युत्",
+      "summary": "इस अध्याय में विद्युत धारा, इसके प्रवाह और संबंधित नियमों के आधारभूत अवधारणाओं की व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "विद्युत प्रवाह",
+      "summary": "हे अध्याय विद्युत प्रवाह, त्याच्या प्रवाह आणि संबंधित कायद्यांच्या मूलभूत अवधारणांचे विवरण देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी विज्ञान आणि तंत्रज्ञान इंग्रजी",
+  "edition": "First Edition 2017",
+  "generatedAt": "2026-11-08T17:38:17.759Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the SI unit of electric current?",
+      "choices": [
+        "Ohm",
+        "Volt",
+        "Coulomb",
+        "Ampere"
+      ],
+      "answerIndex": 3,
+      "solution": "The SI unit of electric current is defined as the ampere. Ohm measures electrical resistance, Volt measures electric potential difference, and Coulomb measures electric charge. Therefore, the correct answer is Ampere.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "विद्युत धारा का एसआई मात्रक क्या है?",
+          "choices": [
+            "ओम",
+            "वोल्ट",
+            "कूलॉम",
+            "एम्पियर"
+          ],
+          "solution": "विद्युत धारा का एसआई मात्रक एम्पियर के रूप में परिभाषित किया गया है। ओम विद्युत प्रतिरोध को मापता है, वोल्ट विद्युत विभवांतर को मापता है और कूलॉम विद्युत आवेश को मापता है। अतः सही उत्तर एम्पियर है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used for scientific concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत प्रवाहाचे एसआय एकक कोणते आहे?",
+          "choices": [
+            "ओम",
+            "व्होल्ट",
+            "कूलॉम",
+            "एम्पिअर"
+          ],
+          "solution": "विद्युत प्रवाहाचे एसआय एकक एम्पिअर म्हणून व्यवस्थित केले गेले आहे. ओम विद्युत प्रतिरोध मोजतो, व्होल्ट विद्युत विभवाचे फरक मोजतो आणि कूलॉम विद्युत आवेश मोजतो. म्हणून, योग्य उत्तर एम्पिअर आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are correctly used in Marathi, and the structure matches the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses unit of resistance with current",
+        "Confuses unit of potential difference with current",
+        "Confuses unit of charge with current",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic recall of SI units. The correct answer is Ampere, and the author's reasoning is accurate. The distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 39,
+          "pageStart": 42,
+          "pageEnd": 44,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 40,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 41,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a property of conductors?",
+      "choices": [
+        "They have very high resistance",
+        "They do not allow current to flow",
+        "They have very low resistance",
+        "They are used to block current flow"
+      ],
+      "answerIndex": 2,
+      "solution": "Conductors are substances that have very low resistance, allowing current to flow easily. The other options are incorrect because they describe insulators or are not properties of conductors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा चालक का गुण है?",
+          "choices": [
+            "उनका प्रतिरोध बहुत अधिक होता है",
+            "वे धारा के प्रवाह की अनुमति नहीं देते हैं",
+            "उनका प्रतिरोध बहुत कम होता है",
+            "वे धारा के प्रवाह को अवरुद्ध करने के लिए उपयोग किए जाते हैं"
+          ],
+          "solution": "चालक ऐसे पदार्थ होते हैं जिनका प्रतिरोध बहुत कम होता है, जिससे धारा आसानी से प्रवाहित हो सकती है। अन्य विकल्प गलत हैं क्योंकि वे विद्युत अवरोधकों के वर्णन करते हैं या चालकों के गुण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वाहकांचे गुणधर्म आहे?",
+          "choices": [
+            "त्यांना खूप उच्च प्रतिरोध असतो",
+            "ते विद्युत प्रवाह वाहू देत नाहीत",
+            "त्यांना खूप निम्न प्रतिरोध असतो",
+            "ते प्रवाह अडवण्यासाठी वापरले जातात"
+          ],
+          "solution": "वाहक हे अशा द्रव्यांचे नांव आहेत ज्यांचा प्रतिरोध खूप निम्न असतो, जेणेकरून प्रवाह सहज वाहू शकतो. इतर विकल्प अशी नाहीत जी वाहकांच्या गुणधर्मांचे वर्णन करतात किंवा अवाहकांचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for conductors, resistance, and current.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses conductors with insulators",
+        "Incorrectly describes the function of conductors",
+        null,
+        "Confuses conductors with insulators"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as conductors have low resistance and allow current to flow. The other options describe insulators or misrepresent the function of conductors.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 42,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 43,
+          "pageStart": 48,
+          "pageEnd": 48,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 44,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 45,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the unit of resistivity?",
+      "choices": [
+        "Ohm",
+        "Ohm-metre",
+        "Ohm per square metre",
+        "Ohm per metre"
+      ],
+      "answerIndex": 1,
+      "solution": "The unit of resistivity is ohm-metre. Ohm is the unit of resistance, not resistivity. Ohm per metre and ohm per square metre are not the correct units for resistivity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रोधकता का मात्रक क्या है?",
+          "choices": [
+            "ओम",
+            "ओम-मीटर",
+            "ओम प्रति वर्ग मीटर",
+            "ओम प्रति मीटर"
+          ],
+          "solution": "रोधकता का मात्रक ओम-मीटर है। ओम प्रतिरोध का मात्रक है, रोधकता का नहीं। ओम प्रति मीटर और ओम प्रति वर्ग मीटर रोधकता के सही मात्रक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate technical terms used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रोधकतेचे एकक कोणते आहे?",
+          "choices": [
+            "ओम",
+            "ओम-मीटर",
+            "ओम वर्गमीटर",
+            "ओम प्रति मीटर"
+          ],
+          "solution": "रोधकतेचे एकक ओम-मीटर आहे. ओम हे प्रतिरोधाचे एकक आहे, रोधकतेचे नाही. ओम प्रति मीटर आणि ओम वर्गमीटर रोधकतेचे योग्य एकक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses resistance with resistivity",
+        null,
+        "Confuses resistivity with surface resistance or area-related units",
+        "Confuses resistivity with resistance per unit length"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Ohm-metre' (option 1), as resistivity has units of ohm-metres. The other options reflect common misconceptions about the relationship between resistance, resistivity, and area/length.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 49,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the unit of potential difference?",
+      "choices": [
+        "Ohm",
+        "Ampere",
+        "Volt",
+        "Watt"
+      ],
+      "answerIndex": 2,
+      "solution": "The unit of potential difference is volt. Ohm is the unit of resistance, ampere is the unit of current, and watt is the unit of power. The other options are incorrect because they are units of other physical quantities. The unit of potential difference is not ohm, ampere, or watt, but volt.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्थिर विभव का मात्रक क्या है?",
+          "choices": [
+            "ओम",
+            "एम्पियर",
+            "वोल्ट",
+            "वाट"
+          ],
+          "solution": "स्थिर विभव का मात्रक वोल्ट है। ओम प्रतिरोध का मात्रक है, एम्पियर विद्युत धारा का मात्रक है, और वाट शक्ति का मात्रक है। अन्य विकल्प गलत हैं क्योंकि वे अन्य भौतिक राशियों के मात्रक हैं। स्थिर विभव का मात्रक ओम, एम्पियर या वाट नहीं है, बल्कि वोल्ट है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत विभवाचे एकक कोणते आहे?",
+          "choices": [
+            "ओम",
+            "अम्पिअर",
+            "व्होल्ट",
+            "वॉट"
+          ],
+          "solution": "विद्युत विभवाचे एकक व्होल्ट आहे. ओम हा प्रतिरोधाचे एकक आहे, अम्पिअर हा विद्युत धारेचे एकक आहे आणि वॉट हा शक्तीचे एकक आहे. इतर विकल्प चुकीचे आहेत कारण ते इतर भौतिक राशींचे एकक आहेत. विद्युत विभवाचे एकक ओम, अम्पिअर किंवा वॉट नसून व्होल्ट असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi equivalents for scientific terms. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Unit of resistance",
+        "Unit of current",
+        null,
+        "Unit of power"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and reasonable distractors based on common misconceptions. The solution is accurate and matches the key.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 36,
+          "pageStart": 40,
+          "pageEnd": 40,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 37,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 38,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason for connecting electrical appliances in parallel in a house?",
+      "choices": [
+        "To increase the total resistance in the circuit",
+        "To ensure the same potential difference across all appliances",
+        "To reduce the current flowing through the circuit",
+        "To make the appliances work in series"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'To ensure the same potential difference across all appliances' because in a parallel circuit, each appliance is connected directly to the power source, resulting in the same voltage across each. Increasing resistance, reducing current, or making appliances work in series would not provide consistent voltage to each device, which is essential for proper operation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घर में विद्युत उपकरणों को समान्तर में क्यों जोड़ा जाता है?",
+          "choices": [
+            "सर्किट में कुल प्रतिरोध बढ़ाने के लिए",
+            "सभी उपकरणों पर समान विभवांतर सुनिश्चित करने के लिए",
+            "सर्किट में बहने वाली धारा कम करने के लिए",
+            "उपकरणों को श्रृंखला में काम करने के लिए"
+          ],
+          "solution": "सही उत्तर 'सभी उपकरणों पर समान विभवांतर सुनिश्चित करने के लिए' है क्योंकि समान्तर परिपथ में प्रत्येक उपकरण को सीधे बिजली स्रोत से जोड़ा जाता है, जिससे प्रत्येक उपकरण पर समान वोल्टेज होता है। प्रतिरोध बढ़ाना, धारा कम करना या उपकरणों को श्रृंखला में काम करना प्रत्येक उपकरण के लिए एकसमान वोल्टेज प्रदान नहीं करेगा, जो सही काम करने के लिए आवश्यक है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "घरातील विद्युत उपकरणे समांतरमध्ये जोडली जातात याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "सर्किटमध्ये एकूण प्रतिरोध वाढवणे",
+            "सर्व उपकरणांवर एकसारखे विद्युत विभव खात्री करणे",
+            "सर्किटमधून प्रवाह कमी करणे",
+            "उपकरणे श्रेणीमध्ये कार्य करू देणे"
+          ],
+          "solution": "सही उत्तर 'सर्व उपकरणांवर एकसारखे विद्युत विभव खात्री करणे' आहे कारण समांतर सर्किटमध्ये प्रत्येक उपकरण दुय्यम स्रोतला थेट जोडले जाते, ज्यामुळे प्रत्येकावर एकसारखे विद्युत विभव असते. प्रतिरोध वाढवणे, प्रवाह कमी करणे किंवा उपकरणे श्रेणीमध्ये कार्य करू देणे हे उपकरणांना नियमित विद्युत विभव पुरवत नाहीत, जे योग्य कार्यासाठी आवश्यक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of parallel connections on resistance",
+        null,
+        "Misunderstands the purpose of parallel connections",
+        "Thinks parallel connections reduce current flow, which is not true in parallel circuits, as current divides among branches, not reduces overall current"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as parallel connections ensure the same potential difference across all appliances. The distractors reflect common misconceptions about resistance, current, and circuit configuration.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 46,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 47,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 48,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the potential difference between two points is 12 volts, and a charge of 3 coulombs is transferred between them, what is the work done?",
+      "choices": [
+        "4 joules",
+        "12 joules",
+        "24 joules",
+        "36 joules"
+      ],
+      "answerIndex": 3,
+      "solution": "The work done is calculated as the product of potential difference and charge transferred. So, 12 volts × 3 coulombs = 36 joules. The other options are incorrect because they do not correctly apply the formula for work done. 4 joules would be if the charge was 1 coulomb, 12 joules if the charge was 1 coulomb, and 24 joules if the charge was 2 coulombs.",
+      "checkExpr": "12*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो बिंदुओं के बीच विभवांतर 12 वोल्ट है, और उनके बीच 3 कूलॉम आवेश स्थानांतरित किया जाता है, तो किया गया कार्य क्या होगा?",
+          "choices": [
+            "4 जूल",
+            "12 जूल",
+            "24 जूल",
+            "36 जूल"
+          ],
+          "solution": "किया गया कार्य विभवांतर और स्थानांतरित आवेश के गुणनफल के रूप में गणना किया जाता है। अतः, 12 वोल्ट × 3 कूलॉम = 36 जूल। अन्य विकल्प गलत हैं क्योंकि वे कार्य के सूत्र का सही ढंग से उपयोग नहीं करते। 4 जूल तब होगा जब आवेश 1 कूलॉम हो, 12 जूल जब आवेश 1 कूलॉम हो, और 24 जूल जब आवेश 2 कूलॉम हो।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन बिंदूंमधील विद्युत विभव 12 व्होल्ट असेल आणि त्यांच्यात 3 कूलॉम आवेश वाहत जाईल, तर कार्य किती होईल?",
+          "choices": [
+            "4 ज्युल",
+            "12 ज्युल",
+            "24 ज्युल",
+            "36 ज्युल"
+          ],
+          "solution": "कार्य केले जाते विद्युत विभव आणि आवेशाच्या गुणाकाराने. म्हणून, 12 व्होल्ट × 3 कूलॉम = 36 ज्युल. इतर विकल्प अयोग्य आहेत कारण ते कार्य करण्याच्या सूत्राचा चुकीचा अवलंब करतात. 4 ज्युल हे जर आवेश 1 कूलॉम असेल तर असेल, 12 ज्युल हे जर आवेश 1 कूलॉम असेल तर असेल आणि 24 ज्युल हे जर आवेश 2 कूलॉम असेल तर असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Divides 12 by 3",
+        "Uses 12 as the answer without multiplying with charge",
+        "Uses 12 × 2 instead of 12 × 3",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 36 joules, as work done (W) = potential difference (V) × charge (Q). The author's solution is correct, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 36,
+          "pageStart": 40,
+          "pageEnd": 40,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 37,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 38,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a resistor of 10 Ω is connected in series with a resistor of 15 Ω, what is the effective resistance?",
+      "choices": [
+        "5 Ω",
+        "10 Ω",
+        "15 Ω",
+        "25 Ω"
+      ],
+      "answerIndex": 3,
+      "solution": "In a series circuit, the effective resistance is the sum of all resistances. So, 10 Ω + 15 Ω = 25 Ω. The other options are incorrect because they do not add the resistances correctly.",
+      "checkExpr": "10+15",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 10 ओम के एक प्रतिरोधक को 15 ओम के प्रतिरोधक के साथ श्रेणीक्रम में जोड़ा जाता है, तो प्रभावी प्रतिरोध क्या होगा?",
+          "choices": [
+            "5 ओम",
+            "10 ओम",
+            "15 ओम",
+            "25 ओम"
+          ],
+          "solution": "श्रेणी परिपथ में, प्रभावी प्रतिरोध सभी प्रतिरोधों के योग के बराबर होता है। अतः, 10 ओम + 15 ओम = 25 ओम। अन्य विकल्प गलत हैं क्योंकि वे प्रतिरोधों को सही तरीके से जोड़ते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 Ω आणि 15 Ω च्या प्रतिरोधकांना श्रेणीमध्ये जोडल्यास प्रभावी प्रतिरोध किती असेल?",
+          "choices": [
+            "5 Ω",
+            "10 Ω",
+            "15 Ω",
+            "25 Ω"
+          ],
+          "solution": "श्रेणी विद्युत परिपथात, प्रभावी प्रतिरोध सर्व प्रतिरोधांच्या बेरजेसारखा असतो. म्हणून, 10 Ω + 15 Ω = 25 Ω. इतर विकल्प चुकीचे आहेत कारण ते प्रतिरोधांची बेरजा चुकीच्या प्रकारे करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for electrical resistance.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Subtracts the resistances instead of adding",
+        "Chooses one of the resistances as the total",
+        "Chooses the second resistance as the total",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the rule for resistors in series, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 42,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 43,
+          "pageStart": 48,
+          "pageEnd": 48,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 44,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 45,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the resistance of a conductor is 6 ohms for a 1 m long nichrome wire, what will be its resistance if the length is reduced to 70 cm?",
+      "choices": [
+        "4.2 ohms",
+        "6.0 ohms",
+        "7.0 ohms",
+        "10.0 ohms"
+      ],
+      "answerIndex": 0,
+      "solution": "The resistance of a conductor is directly proportional to its length. So, if the length is reduced to 70% of the original, the resistance will also be 70% of the original. 70% of 6 ohms is 4.2 ohms. The other options are incorrect because they do not follow the direct proportionality between resistance and length.",
+      "checkExpr": "6*(70/100)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 1 मीटर लंबे निक्रोम तार का प्रतिरोध 6 ओम है, तो यदि लंबाई कम करके 70 सेमी कर दी जाए तो इसका प्रतिरोध क्या होगा?",
+          "choices": [
+            "4.2 ओम",
+            "6.0 ओम",
+            "7.0 ओम",
+            "10.0 ओम"
+          ],
+          "solution": "एक चालक का प्रतिरोध उसकी लंबाई के सीधे आनुपातिक होता है। अतः यदि लंबाई मूल मान के 70 प्रतिशत तक कम कर दी जाए तो प्रतिरोध भी मूल मान के 70 प्रतिशत रहेगा। 6 ओम के 70 प्रतिशत 4.2 ओम होता है। अन्य विकल्प गलत हैं क्योंकि वे प्रतिरोध और लंबाई के सीधे आनुपातिकता के नियम का अनुसरण नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका 1 मीटर लांबीच्या निक्रोम ताराचा विरोधकता 6 ओहम असेल, तर जर ताराची लांबी 70 सेंमी असेल तर त्याची विरोधकता किती असेल?",
+          "choices": [
+            "4.2 ओहम",
+            "6.0 ओहम",
+            "7.0 ओहम",
+            "10.0 ओहम"
+          ],
+          "solution": "एका वाहकाची विरोधकता त्याच्या लांबीशी लक्ष्यानुपाती असते. म्हणून, जर लांबीचे 70% असेल तर विरोधकताही 70% असेल. 6 ओहमचे 70% हे 4.2 ओहम आहे. इतर विकल्प चुकीचे आहेत कारण ते विरोधकता आणि लांबीमधील लक्ष्यानुपाती नियमाचे अनुसरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes resistance is independent of length and remains constant regardless of changes in the wire's dimensions",
+        "Believes resistance is proportional to the square of length",
+        "adds 10 ohms incorrectly to the original value of 6 ohms as a guess"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the principle that resistance is directly proportional to length. The calculation of 70% of 6 ohms is accurate, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 49,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two resistors are connected in series, their effective resistance is 80 ohms. What will be their effective resistance if they are connected in parallel?",
+      "choices": [
+        "20 ohms",
+        "40 ohms",
+        "80 ohms",
+        "160 ohms"
+      ],
+      "answerIndex": 0,
+      "solution": "When resistors are connected in parallel, the effective resistance is less than the smallest individual resistance. For two equal resistors, the effective resistance in parallel is half the value of each resistor. If their series resistance is 80 ohms, then each resistor is 40 ohms, and their parallel resistance is 20 ohms. The other options are incorrect because they do not reflect the relationship between series and parallel resistances.",
+      "checkExpr": "80/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो प्रतिरोधक श्रेणी में जुड़े हुए हैं, तो उनका प्रभावी प्रतिरोध 80 ओम है। यदि वे समान्तर में जुड़े हुए हैं तो उनका प्रभावी प्रतिरोध क्या होगा?",
+          "choices": [
+            "20 ओम",
+            "40 ओम",
+            "80 ओम",
+            "160 ओम"
+          ],
+          "solution": "जब प्रतिरोधक समान्तर में जुड़े हुए होते हैं, तो प्रभावी प्रतिरोध छोटे व्यक्तिगत प्रतिरोध से कम होता है। दो समान प्रतिरोधकों के लिए, समान्तर में प्रभावी प्रतिरोध प्रत्येक प्रतिरोध के मान का आधा होता है। यदि उनका श्रेणी प्रतिरोध 80 ओम है, तो प्रत्येक प्रतिरोध 40 ओम होगा, और उनका समान्तर प्रतिरोध 20 ओम होगा। अन्य विकल्प गलत हैं क्योंकि वे श्रेणी और समान्तर प्रतिरोधों के बीच संबंध को प्रतिबिंबित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन प्रतिरोधक श्रेणीमध्ये जोडले गेले असतील, तर त्यांचे प्रभावी प्रतिरोध 80 ओम असतो. जर ते समांतर मार्गाने जोडले गेले असतील तर त्यांचे प्रभावी प्रतिरोध किती असेल?",
+          "choices": [
+            "20 ओम",
+            "40 ओम",
+            "80 ओम",
+            "160 ओम"
+          ],
+          "solution": "जेव्हा प्रतिरोधक समांतर मार्गाने जोडले जातात तेव्हा प्रभावी प्रतिरोध सर्वात लहान वैयक्तिक प्रतिरोधापेक्षा कमी असतो. दोन समान प्रतिरोधकांसाठी समांतर मार्गात प्रभावी प्रतिरोध प्रत्येक प्रतिरोधाच्या मूल्याच्या अर्ध्या असतो. जर त्यांचे श्रेणी प्रतिरोध 80 ओम असेल तर प्रत्येक प्रतिरोध 40 ओम असेल आणि त्यांचे समांतर प्रतिरोध 20 ओम असेल. इतर विकल्प अयोग्य असतात कारण ते श्रेणी आणि समांतर प्रतिरोधांमधील संबंध दर्शवित नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes the parallel resistance equals the series resistance",
+        "adds 40 ohms incorrectly to the series value of 80 ohms",
+        "doubles the series resistance by mistake"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The key is valid because the resistors must each be 40 ohms (since their series resistance is 80 ohms), and their parallel resistance is 20 ohms. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 49,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In an electric circuit, what is the purpose of an ammeter?",
+      "choices": [
+        "To measure resistance",
+        "To measure potential difference",
+        "To measure current",
+        "To control the flow of current"
+      ],
+      "answerIndex": 2,
+      "solution": "An ammeter is designed to measure the flow of electric current in a circuit. Unlike a voltmeter, which measures potential difference, or a resistor, which can control or measure resistance, an ammeter specifically tracks the amount of current passing through. Therefore, the correct answer is To measure current.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विद्युत परिपथ में, एक ऐमीटर का उद्देश्य क्या है?",
+          "choices": [
+            "प्रतिरोध मापना",
+            "स्थितियां अंतर मापना",
+            "धारा मापना",
+            "धारा के प्रवाह को नियंत्रित करना"
+          ],
+          "solution": "एक ऐमीटर विद्युत धारा के प्रवाह को मापने के लिए डिज़ाइन किया गया है। वोल्टमीटर के विपरीत, जो स्थितियां अंतर मापता है, या प्रतिरोधक, जो प्रतिरोध को नियंत्रित कर सकता है या माप सकता है, ऐमीटर विशेष रूप से धारा की मात्रा का अनुसरण करता है। इसलिए, सही उत्तर धारा मापना है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi science textbooks, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत परिपथात अमीटरचा उद्देश काय आहे?",
+          "choices": [
+            "प्रतिरोध मोजणे",
+            "विद्युत विभवाचे अंतर मोजणे",
+            "विद्युत वाहक मोजणे",
+            "विद्युत वाहकाच्या प्रवाहाचे नियंत्रण करणे"
+          ],
+          "solution": "अमीटर विद्युत परिपथात विद्युत वाहकाच्या प्रवाहाचे मोजण्यासाठी डिझाइन केला जातो. व्हॉल्टमीटर विद्युत विभवाचे अंतर मोजतो आणि प्रतिरोधक प्रतिरोध मोजू शकतो, परंतु अमीटर विशेषतः परिपथातून जाणार्या विद्युत वाहकाच्या मात्रेचे निरीक्षण करतो. म्हणूनच, योग्य उत्तर आहे: विद्युत वाहक मोजणे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ammeter with resistor",
+        "Confuses ammeter with voltmeter",
+        null,
+        "Confuses ammeter with a variable resistor"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (To measure current). The solution is correct, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 39,
+          "pageStart": 42,
+          "pageEnd": 44,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 40,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 41,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a domestic electrical circuit, all the appliances are connected in parallel. What is the main advantage of this arrangement?",
+      "choices": [
+        "It reduces the total resistance of the circuit",
+        "It ensures that the potential difference across each appliance is the same",
+        "It increases the total current in the circuit",
+        "It ensures that the current through each appliance is the same"
+      ],
+      "answerIndex": 1,
+      "solution": "In a parallel circuit, the potential difference across each component is the same. This is a key advantage of connecting appliances in parallel, as it ensures that each appliance receives the same voltage, allowing them to function properly. The other options are incorrect because the total resistance in a parallel circuit is less than the smallest individual resistance, the total current depends on the sum of the currents through each appliance, and the current through each appliance varies depending on its resistance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "घरेलू विद्युत परिपथ में, सभी उपकरण समांतर में जुड़े होते हैं। इस व्यवस्था का मुख्य लाभ क्या है?",
+          "choices": [
+            "यह परिपथ के कुल प्रतिरोध को कम करता है",
+            "यह सुनिश्चित करता है कि प्रत्येक उपकरण पर विभवांतर समान होता है",
+            "यह परिपथ में कुल धारा को बढ़ाता है",
+            "यह सुनिश्चित करता है कि प्रत्येक उपकरण में धारा समान होती है"
+          ],
+          "solution": "समांतर परिपथ में प्रत्येक घटक पर विभवांतर समान होता है। यह समांतर में उपकरण जोड़ने के लाभ का मुख्य कारण है, क्योंकि यह सुनिश्चित करता है कि प्रत्येक उपकरण एक ही वोल्टता प्राप्त करता है, जिससे वे सही तरीके से काम कर सकते हैं। अन्य विकल्प गलत हैं क्योंकि समांतर परिपथ में कुल प्रतिरोध सबसे छोटे व्यक्तिगत प्रतिरोध से कम होता है, कुल धारा प्रत्येक उपकरण से गुजरने वाली धारा के योग पर निर्भर करती है, और प्रत्येक उपकरण में धारा उसके प्रतिरोध के आधार पर भिन्न होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms. The correct answer remains option (2), and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "घरेलू विद्युत परिपथात, सर्व उपकरणे समांतर मध्ये जोडली जातात. या व्यवस्थेचा मुख्य फायदा काय आहे?",
+          "choices": [
+            "हे परिपथाचा एकूण प्रतिरोध कमी करते",
+            "हे प्रत्येक उपकरणावरील विद्युत विभवाची समानता खात्री करते",
+            "हे परिपथातील एकूण विद्युत प्रवाह वाढवते",
+            "हे प्रत्येक उपकरणामार्फत विद्युत प्रवाहाची समानता खात्री करते"
+          ],
+          "solution": "समांतर परिपथात, प्रत्येक घटकावरील विद्युत विभव समान असतो. हा समांतर मध्ये उपकरणे जोडण्याच्या व्यवस्थेचा मुख्य फायदा आहे, ज्यामुळे प्रत्येक उपकरणाला समान व्होल्टेज मिळतो आणि ते योग्यरित्या कार्य करू शकतात. इतर विकल्प चुकीचे आहेत कारण समांतर परिपथातील एकूण प्रतिरोध सर्वात लहान व्यक्तिगत प्रतिरोधापेक्षा कमी असतो, एकूण विद्युत प्रवाह विविध उपकरणांमार्फत विद्युत प्रवाहाच्या बेरजेवर अवलंबून असतो आणि प्रत्येक उपकरणामार्फत विद्युत प्रवाह त्याच्या प्रतिरोधावर अवलंबून असतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of parallel connections on total resistance",
+        null,
+        "Believes the current through each appliance is the same, which is false in a parallel circuit",
+        "Misunderstands the relationship between current and resistance in parallel circuits"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the main advantage of a parallel circuit is that each appliance receives the same potential difference. The other options reflect common misconceptions about parallel circuits.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 46,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 47,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 48,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a fuse wire is rated at 5 A, what will happen if a current of 7 A flows through it?",
+      "choices": [
+        "It will melt",
+        "It will not melt",
+        "It will increase the resistance",
+        "It will decrease the potential difference"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'It will melt' because a fuse wire is designed to melt when the current exceeds its rated capacity, which stops the flow of electricity and prevents damage. The other options are incorrect because a fuse does not increase resistance, decrease potential difference, or remain unaffected when the current is too high.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक फ्यूज तार 5 एम्पियर के रेटेड है, तो यदि 7 एम्पियर की धारा इसमें प्रवाहित होती है तो क्या होगा?",
+          "choices": [
+            "यह पिघल जाएगा",
+            "यह पिघलेगा नहीं",
+            "इसका प्रतिरोध बढ़ जाएगा",
+            "इसका विभवान्तर घट जाएगा"
+          ],
+          "solution": "सही उत्तर 'यह पिघल जाएगा' है क्योंकि एक फ्यूज तार को डिज़ाइन किया गया है कि जब धारा इसकी रेटेड क्षमता से अधिक हो जाती है तो यह पिघल जाता है जिससे बिजली के प्रवाह को रोका जाता है और नुकसान से बचा जाता है। अन्य विकल्प गलत हैं क्योंकि फ्यूज धारा के अधिक होने पर प्रतिरोध नहीं बढ़ाता, विभवान्तर नहीं घटाता और अप्रभावित नहीं रहता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर फ्यूज तार 5 ए च्या दर्जाचा असेल, तर जर त्यामधून 7 ए चा विद्युत प्रवाह पार केला जाईल तर काय होईल?",
+          "choices": [
+            "तो घालावा",
+            "तो घालावा नाही",
+            "त्याचा प्रतिरोध वाढेल",
+            "त्याचा विद्युत विभव घटेल"
+          ],
+          "solution": "बरोबर उत्तर 'तो घालावा' आहे कारण फ्यूज तार विद्युत प्रवाह त्याच्या दर्जाच्या वर जाऊ दिल्यास घालावा असे डिझाइन केलेला असतो, जो विद्युत प्रवाह थांबवतो आणि नुकसान टाळतो. इतर विकल्प चुकीचे आहेत कारण फ्यूज प्रतिरोध वाढवत नाही, विद्युत विभव घटवत नाही, किंवा उच्च विद्युत प्रवाहासाठी अस्पष्ट राहत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the technical terms used in Marathi textbooks. The structure and meaning of the question and options are preserved correctly.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the fuse wire prevents current flow entirely",
+        "Confuses the function of the fuse with resistance",
+        "Believes the fuse wire reduces voltage, which is not its purpose"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 'It will melt' as a fuse is designed to melt when the current exceeds its rating. The distractors reflect common misconceptions about the function of a fuse.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 46,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 47,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 48,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A current of 1.4 A flows through a conductor. What is the total charge that flows in 5 minutes?",
+      "choices": [
+        "420 C",
+        "700 C",
+        "840 C",
+        "1200 C"
+      ],
+      "answerIndex": 0,
+      "solution": "Charge is calculated as current multiplied by time. 5 minutes is 300 seconds. So, 1.4 A * 300 s = 420 C. The other options are incorrect because they use wrong time conversions or miscalculate the multiplication.",
+      "checkExpr": "1.4*300",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक संवाहक में 1.4 एम्पियर की धारा प्रवाहित होती है। 5 मिनट में प्रवाहित कुल आवेश क्या होगा?",
+          "choices": [
+            "420 सी",
+            "700 सी",
+            "840 सी",
+            "1200 सी"
+          ],
+          "solution": "आवेश की गणना धारा गुणा समय द्वारा की जाती है। 5 मिनट 300 सेकंड होता है। अतः, 1.4 एम्पियर * 300 सेकंड = 420 सी। अन्य विकल्प गलत समय रूपांतरण या गणना के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1.4 A चा विद्युत प्रवाह एक विद्युत वाहकातून वाहत आहे. 5 मिनिटांत वाहणारा एकूण आवेश किती असेल?",
+          "choices": [
+            "420 C",
+            "700 C",
+            "840 C",
+            "1200 C"
+          ],
+          "solution": "आवेश विद्युत प्रवाह आणि वेळेच्या गुणाकाराने शोधला जातो. 5 मिनिटे म्हणजे 300 सेकंद आहेत. म्हणून, 1.4 A * 300 s = 420 C. इतर उत्तरे चुकीच्या वेळेच्या रूपांतरांमुळे किंवा गुणाकाराच्या चुकीमुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses 50 seconds instead of 300 seconds",
+        "multiplies 1.4 by 5 instead of 300",
+        "multiplies 1.4 by 600 instead of 300"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct: charge = current × time, and 5 minutes = 300 seconds. 1.4 A × 300 s = 420 C. The distractors reflect common errors in time conversion or multiplication.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 49,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a resistor of 10 Ω is connected in series with a resistor of 5 Ω, what is the ratio of the potential difference across the 10 Ω resistor to the 5 Ω resistor?",
+      "choices": [
+        "1:1",
+        "2:1",
+        "2: 1:2",
+        "5:1"
+      ],
+      "answerIndex": 1,
+      "solution": "In a series circuit, the potential difference across each resistor is proportional to its resistance. So, the ratio of potential differences is 10:5 = 2:1. The other options are incorrect because they do not reflect this proportionality.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 10 ओम के प्रतिरोधक को 5 ओम के प्रतिरोधक के साथ श्रेणीक्रम में जोड़ा जाता है, तो 10 ओम के प्रतिरोधक के सिरों पर विभवांतर का 5 ओम के प्रतिरोधक के सिरों पर विभवांतर से अनुपात क्या होगा?",
+          "choices": [
+            "1:1",
+            "2:1",
+            "2:1",
+            "5:1"
+          ],
+          "solution": "श्रेणीक्रम परिपथ में प्रत्येक प्रतिरोधक के सिरों पर विभवांतर उसके प्रतिरोध के समानुपाती होता है। अतः विभवांतरों का अनुपात 10:5 = 2:1 होगा। अन्य विकल्प गलत हैं क्योंकि ये इस समानुपात को प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 Ω चा प्रतिरोधक 5 Ω च्या प्रतिरोधकास श्रेणीमध्ये जोडला गेला असेल, तर 10 Ω प्रतिरोधकवरील विद्युत विभवाचे 5 Ω प्रतिरोधकवरील विद्युत विभवाशी अनुपात काय असेल?",
+          "choices": [
+            "1:1",
+            "2:1",
+            "1:2",
+            "5:1"
+          ],
+          "solution": "श्रेणी विजेच्या परिपथात, प्रत्येक प्रतिरोधकवरील विद्युत विभव त्याच्या प्रतिरोधाशी अनुलोम प्रमाणात असतो. म्हणून विद्युत विभवांचा अनुपात 10:5 = 2:1 असतो. इतर विकल्प चुकीचे आहेत कारण ते या प्रमाणात बदल दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes equal potential difference across all resistors",
+        null,
+        "Confuses the ratio of resistance with the ratio of voltage, thinking voltage divides inversely to resistance in series",
+        "Uses the ratio of resistances incorrectly"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the principle that in a series circuit, the potential difference across resistors is proportional to their resistance. The ratio 10:5 simplifies to 2:1, which matches the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 42,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 43,
+          "pageStart": 48,
+          "pageEnd": 48,
+          "headingPath": [
+            "3. Current Electricity",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 44,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 45,
+          "pageStart": 49,
+          "pageEnd": 51,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a parallel circuit, the total current is 10 A. If one resistor has a current of 4 A, what is the current through the other resistor?",
+      "choices": [
+        "2 A",
+        "4 A",
+        "6 A",
+        "8 A"
+      ],
+      "answerIndex": 2,
+      "solution": "In a parallel circuit, the total current is the sum of the currents through each resistor. If the total current is 10 A and one resistor has 4 A, the current through the other resistor must be 10 A - 4 A = 6 A. The other options are incorrect because they do not match the subtraction of the given current from the total current.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समांतर परिपथ में कुल धारा 10 एम्पियर है। यदि एक प्रतिरोधक में धारा 4 एम्पियर है, तो दूसरे प्रतिरोधक में धारा कितनी होगी?",
+          "choices": [
+            "2 एम्पियर",
+            "4 एम्पियर",
+            "6 एम्पियर",
+            "8 एम्पियर"
+          ],
+          "solution": "एक समांतर परिपथ में कुल धारा प्रत्येक प्रतिरोधक में धारा के योग के बराबर होती है। यदि कुल धारा 10 एम्पियर है और एक प्रतिरोधक में 4 एम्पियर है, तो दूसरे प्रतिरोधक में धारा 10 एम्पियर - 4 एम्पियर = 6 एम्पियर होगी। अन्य विकल्प गलत हैं क्योंकि वे दिए गए धारा के योग में से घटाने पर नहीं मिलते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 2), and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समांतर परिपथात एकूण विद्युतप्रवाह 10 A आहे. जर एका प्रतिरोधकात 4 A विद्युतप्रवाह असेल तर दुसऱ्या प्रतिरोधकातील विद्युतप्रवाह किती असेल?",
+          "choices": [
+            "2 A",
+            "4 A",
+            "6 A",
+            "8 A"
+          ],
+          "solution": "समांतर परिपथात, एकूण विद्युतप्रवाह प्रत्येक प्रतिरोधकातील विद्युतप्रवाहाच्या बेरजेइतका असतो. जर एकूण विद्युतप्रवाह 10 A असेल आणि एका प्रतिरोधकात 4 A असेल, तर दुसऱ्या प्रतिरोधकातील विद्युतप्रवाह 10 A - 4 A = 6 A असेल. इतर विकल्प चुकीचे आहेत कारण ते दिलेल्या विद्युतप्रवाहाची बेरजा एकूण विद्युतप्रवाहापासून वजा करून मिळालेल्या बेरजेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the meaning, and uses appropriate Marathi technical terms for electrical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes current divides equally among resistors in a parallel circuit",
+        "Student believes the current splits equally among resistors in a parallel circuit",
+        null,
+        "Confuses total current with the difference between total and one branch, but adds instead of subtracts"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the principle that in a parallel circuit, the total current is the sum of the currents through each branch. Subtracting 4 A from 10 A gives 6 A, which matches the correct answer. The distractors reflect common misconceptions about current division in parallel circuits.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 46,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 47,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 48,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Current Electricity",
+            "0.24"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:38:17.759Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

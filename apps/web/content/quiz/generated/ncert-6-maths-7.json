@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-10-29T10:39:26.171Z",
+  "generatedAt": "2026-11-07T04:41:16.907Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -6482,6 +6482,1112 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T09:47:35.809Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the fraction that represents a length of 1 unit divided into two equal parts?",
+      "choices": [
+        "1/2",
+        "2/1",
+        "1/3",
+        "1/4"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 1/2 because dividing 1 unit into two equal parts gives each part a length of 1/2. The other options represent different divisions of the unit and are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1 इकाई की लंबाई के द्वारा निरूपित भिन्न क्या है जिसे दो बराबर भागों में विभाजित किया गया है?",
+          "choices": [
+            "1/2",
+            "2/1",
+            "1/3",
+            "1/4"
+          ],
+          "solution": "सही उत्तर 1/2 है क्योंकि 1 इकाई के दो बराबर भागों में विभाजित करने पर प्रत्येक भाग की लंबाई 1/2 होती है। अन्य विकल्प इकाई के अलग-अलग विभाजन का प्रतिनिधित्व करते हैं और गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with appropriate mathematical terminology and correct answer placement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1 एककाच्या लांबीचे दोन समान भागांमध्ये विभाजित करणारा अपूर्णांक कोणता आहे?",
+          "choices": [
+            "1/2",
+            "2/1",
+            "1/3",
+            "1/4"
+          ],
+          "solution": "बरोबर उत्तर 1/2 आहे कारण 1 एककाचे दोन समान भागांमध्ये विभाजित करणे भागांमध्ये प्रत्येकाचे लांबी 1/2 असते. इतर विकल्प एककाच्या विविध विभाजनांना दर्शवतात आणि चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses numerator and denominator",
+        "Confuses division with multiplication",
+        "Thinks the unit is divided into three parts instead of two"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic understanding of fractions. The correct answer is clearly 1/2, and the author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.4 Marking Fraction Lengths on the Number Line"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.5 Mixed Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.6 Equivalent Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the correct way to compare two fractions?",
+      "choices": [
+        "Convert the fractions to equivalent fractions with different denominators",
+        "Convert the fractions to equivalent fractions with the same denominator",
+        "Add the numerators and denominators directly",
+        "Multiply the denominators and add the numerators"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct way to compare two fractions is to convert them into equivalent fractions with the same denominator. This allows for a direct comparison of the numerators. Adding numerators and denominators directly or multiplying denominators and adding numerators are incorrect methods. Converting to different denominators would not allow for a proper comparison.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा दो भिन्नों की तुलना करने का सही तरीका है?",
+          "choices": [
+            "भिन्नों को अलग-अलग हर वाले समतुल्य भिन्न में बदलें",
+            "भिन्नों को समान हर वाले समतुल्य भिन्न में बदलें",
+            "अंशों और हरों को सीधे जोड़ें",
+            "हरों को गुणा करें और अंशों को जोड़ें"
+          ],
+          "solution": "दो भिन्नों की तुलना करने का सही तरीका उन्हें समान हर वाले समतुल्य भिन्न में बदलना है। इससे अंशों की सीधी तुलना संभव हो जाती है। अंशों और हरों को सीधे जोड़ना या हरों को गुणा करके अंशों को जोड़ना गलत विधि है। अलग-अलग हर वाले समतुल्य भिन्न में बदलना सही तुलना नहीं कर सकता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer in the same position. The distractors remain incorrect and distinct.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता दोन अपूर्णांकांचा तुलना करण्याचा योग्य मार्ग आहे?",
+          "choices": [
+            "अपूर्णांकांना वेगवेगळ्या छेदांच्या तुल्य अपूर्णांकांमध्ये बदला",
+            "अपूर्णांकांना एकसारख्या छेदांच्या तुल्य अपूर्णांकांमध्ये बदला",
+            "सीमावाले आणि छेद थेट जोडा",
+            "छेद गुणाकार करा आणि सीमावाले जोडा"
+          ],
+          "solution": "दोन अपूर्णांकांची तुलना करण्याचा योग्य मार्ग त्यांना एकसारख्या छेदांच्या तुल्य अपूर्णांकांमध्ये बदलणे आहे. हे सीमावाल्यांची थेट तुलना करण्यास परवानगी देते. सीमावाले आणि छेद थेट जोडणे किंवा छेद गुणाकार करून सीमावाले जोडणे अयोग्य पद्धती आहेत. वेगवेगळ्या छेदांमध्ये बदलणे योग्य तुलना करण्यास परवानगी देत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for fractions and mathematical operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the method of comparison",
+        null,
+        "Believes fractions can be added by simply adding numerators and denominators separately",
+        "Incorrect method of addition without common denominator"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct method for comparing fractions is to convert them to equivalent fractions with the same denominator. The other options represent common misconceptions about fraction operations.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 11,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.7 Comparing Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 12,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.8 Addition and Subtraction of Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 13,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.8 Addition and Subtraction of Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 14,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.8 Addition and Subtraction of Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which fraction represents a length that is more than 1 unit?",
+      "choices": [
+        "1/3",
+        "2/5",
+        "5/2",
+        "3/4"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 5/2 because the numerator is greater than the denominator, which means the fraction is greater than 1 unit. The other options have numerators smaller than their denominators and are less than 1 unit.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा भिन्न एक लंबाई का प्रतिनिधित्व करता है जो 1 इकाई से अधिक है?",
+          "choices": [
+            "1/3",
+            "2/5",
+            "5/2",
+            "3/4"
+          ],
+          "solution": "सही उत्तर 5/2 है क्योंकि अंश भिन्न के हर से बड़ा है, जिसका अर्थ है कि भिन्न 1 इकाई से अधिक है। अन्य विकल्पों में अंश हर से छोटा होता है और वे 1 इकाई से कम होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता अपूर्णांक एककापेक्षा जास्त लांबी दर्शवतो?",
+          "choices": [
+            "1/3",
+            "2/5",
+            "5/2",
+            "3/4"
+          ],
+          "solution": "बरोबर उत्तर 5/2 आहे कारण अंश छेदापेक्षा मोठा आहे, ज्यामुळे अपूर्णांक 1 एककापेक्षा जास्त आहे. इतर विकल्पांमध्ये अंश छेदापेक्षा लहान असतात आणि ते 1 एककापेक्षा लहान असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fraction is less than 1 unit",
+        "Fraction is less than 1 unit",
+        null,
+        "Confuses the relationship between numerator and denominator"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The fraction 5/2 is greater than 1 because the numerator is larger than the denominator. The other options are all proper fractions and less than 1. The reasons for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.4 Marking Fraction Lengths on the Number Line"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.5 Mixed Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.6 Equivalent Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a length of 1 unit is divided into 5 equal parts, what is the fraction for one part?",
+      "choices": [
+        "1/5",
+        "5/1",
+        "1/4",
+        "5/4"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 1/5 because dividing 1 unit into 5 equal parts means each part is 1/5 of the unit. The other options represent incorrect divisions of the unit.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 1 इकाई की लंबाई को 5 बराबर भागों में विभाजित किया जाता है, तो एक भाग के लिए भिन्न क्या है?",
+          "choices": [
+            "1/5",
+            "5/1",
+            "1/4",
+            "5/4"
+          ],
+          "solution": "सही उत्तर 1/5 है क्योंकि 1 इकाई को 5 बराबर भागों में विभाजित करने से प्रत्येक भाग इकाई का 1/5 होता है। अन्य विकल्प इकाई के गलत विभाजन का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1 एकक लांबी 5 समान भागांमध्ये विभागली गेली असतील, तर एका भागाचा अपूर्णांक किती असेल?",
+          "choices": [
+            "1/5",
+            "5/1",
+            "1/4",
+            "5/4"
+          ],
+          "solution": "बरोबर उत्तर 1/5 आहे कारण 1 एकक लांबीला 5 समान भागांमध्ये विभागल्यास प्रत्येक भाग हा एककाच्या 1/5 असतो. इतर विकल्प एककाच्या चुकीच्या विभागांचे प्रतिनिधित्व करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the division with multiplication",
+        "Thinks the unit is divided into 4 parts instead of 5",
+        "Confuses the reciprocal of the correct fraction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 1/5, and the distractors reflect common misconceptions about fractions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.4 Marking Fraction Lengths on the Number Line"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.5 Mixed Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.6 Equivalent Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a strip of paper is folded into 4 equal parts, what is the length of each part as a fraction of the original strip?",
+      "choices": [
+        "1/2",
+        "1/3",
+        "1/4",
+        "1/5"
+      ],
+      "answerIndex": 2,
+      "solution": "When a strip of paper is folded into 4 equal parts, each part is one-fourth the length of the original strip because the whole is divided into four equal sections. The correct answer is 1/4. The other options, 1/2, 1/3, and 1/5, represent different divisions that do not match the four equal parts described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कागज के पट्टे को 4 बराबर भागों में मोड़ा जाता है, तो प्रत्येक भाग की लंबाई मूल पट्टे के लंबाई के रूप में क्या होगी?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "1/4",
+            "1/5"
+          ],
+          "solution": "जब एक कागज के पट्टे को 4 बराबर भागों में मोड़ा जाता है, तो प्रत्येक भाग मूल पट्टे की लंबाई के एक-चौथाई होता है क्योंकि पूरा चार बराबर भागों में विभाजित कर दिया जाता है। सही उत्तर 1/4 है। अन्य विकल्प, 1/2, 1/3 और 1/5, विभिन्न विभाजनों का प्रतिनिधित्व करते हैं जो चार बराबर भागों के वर्णन के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कागदाचा एक टुकडा 4 समान भागांमध्ये मोडला जातो, तर प्रत्येक भागाची लांबी मूळ टुकड्याच्या लांबीच्या अपेक्षेने किती असेल?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "1/4",
+            "1/5"
+          ],
+          "solution": "जर कागदाचा एक टुकडा 4 समान भागांमध्ये मोडला जातो, तर प्रत्येक भाग मूळ टुकड्याच्या लांबीच्या चौथ्या भागाइतका असतो कारण पूर्ण चार समान भागांमध्ये विभागले गेले आहे. योग्य उत्तर 1/4 आहे. इतर विकल्प, 1/2, 1/3 आणि 1/5, चार समान भागांमध्ये विभागलेल्या विधानाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the fraction with one half",
+        "confuses the fraction with one third",
+        null,
+        "confuses the fraction with one fifth"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 1/4, as folding a strip into 4 equal parts means each part is 1/4 of the original length. The distractors represent common misconceptions about fractions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.1 Fractional Units and Equal Shares"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.2 Fractional Units as Parts of a Whole"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.3 Measuring Using Fractional Units"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the big fish weighs 6 kg and the small fish weighs 2 kg, what is the total weight of both fish?",
+      "choices": [
+        "4 kg",
+        "6 kg",
+        "8 kg",
+        "10 kg"
+      ],
+      "answerIndex": 2,
+      "solution": "The big fish weighs 6 kg and the small fish weighs 2 kg. Adding these together gives 6 + 2 = 8 kg. The option 4 kg would be correct if we subtracted 2 kg from 6 kg, 6 kg would be correct if we only considered the weight of the big fish, and 10 kg would be correct if the weights were 8 kg and 2 kg.",
+      "checkExpr": "6+2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि बड़ा मछली 6 किग्रा भार रखती है और छोटा मछली 2 किग्रा भार रखती है, तो दोनों मछली का कुल भार क्या है?",
+          "choices": [
+            "4 किग्रा",
+            "6 किग्रा",
+            "8 किग्रा",
+            "10 किग्रा"
+          ],
+          "solution": "बड़ा मछली 6 किग्रा भार रखती है और छोटा मछली 2 किग्रा भार रखती है। इन्हें जोड़ने पर 6 + 2 = 8 किग्रा प्राप्त होता है। 4 किग्रा विकल्प तभी सही होता यदि हम 6 किग्रा में से 2 किग्रा घटा देते, 6 किग्रा विकल्प तभी सही होता यदि हम केवल बड़ा मछली के भार को ध्यान में रखते और 10 किग्रा विकल्प तभी सही होता यदि भार 8 किग्रा और 2 किग्रा होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मोठा मासा 6 किग्रा वजन करतो आणि लहान मासा 2 किग्रा वजन करतो, तर दोन्ही मासांचे एकूण वजन किती असेल?",
+          "choices": [
+            "4 किग्रा",
+            "6 किग्रा",
+            "8 किग्रा",
+            "10 किग्रा"
+          ],
+          "solution": "मोठा मासा 6 किग्रा वजन करतो आणि लहान मासा 2 किग्रा वजन करतो. यांचे एकूण वजन 6 + 2 = 8 किग्रा असेल. 4 किग्रा असेल जर आम्ही 6 किग्रा मधून 2 किग्रा वजा केला असता, 6 किग्रा असेल जर आम्ही मोठ्या मासाचे वजन फक्त बघितले असते, आणि 10 किग्रा असेल जर वजन 8 किग्रा आणि 2 किग्रा असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for weight and mathematical operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "subtracts 2 from 6 instead of adding",
+        "considers only the weight of the big fish",
+        null,
+        "adds 8 and 2 instead of 6 and 2"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward, and the correct answer is 8 kg. The author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 18,
+          "pageStart": 35,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.9 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 19,
+          "pageStart": 37,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.9 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 20,
+          "pageStart": 40,
+          "pageEnd": 43,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.9 A Pinch of History"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the mixed number form of 7/3?",
+      "choices": [
+        "2 1/3",
+        "3 1/3",
+        "1 3/2",
+        "2 1/2"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 2 1/3 because 7 divided by 3 is 2 with a remainder of 1. The other options incorrectly represent the division of 7 by 3.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "7/3 के मिश्रित संख्या रूप क्या है?",
+          "choices": [
+            "2 1/3",
+            "3 1/3",
+            "1 3/2",
+            "2 1/2"
+          ],
+          "solution": "सही उत्तर 2 1/3 है क्योंकि 7 को 3 से विभाजित करने पर 2 शेष 1 बचता है। अन्य विकल्प 7 के 3 से विभाजन को गलत तरीके से दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "7/3 चे मिश्र अंक रूप काय आहे?",
+          "choices": [
+            "2 1/3",
+            "3 1/3",
+            "1 3/2",
+            "2 1/2"
+          ],
+          "solution": "बरोबर उत्तर 2 1/3 आहे कारण 7 ला 3 ने भागल्यास 2 असे आणि 1 उरतो. इतर विकल्प 7 ला 3 ने भागण्याच्या चुकीच्या प्रतिनिधित्वाचे दर्शवितात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student incorrectly divides 7 by 3 and adds 3 instead of 2 as the whole number part.",
+        "Confuses the numerator and denominator when converting to a mixed number",
+        "Confuses the numerator and denominator when converting to a mixed number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct: 7 divided by 3 is 2 with a remainder of 1, so the mixed number is 2 1/3. The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.4 Marking Fraction Lengths on the Number Line"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.5 Mixed Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.6 Equivalent Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a chikki is broken into 3 equal pieces, what is the fractional unit of each piece?",
+      "choices": [
+        "1/2",
+        "1/3",
+        "1/4",
+        "1/5"
+      ],
+      "answerIndex": 1,
+      "solution": "When something is divided into 3 equal parts, each part is one-third of the whole. The correct answer is 1/3 because it represents one of three equal portions. The other options, 1/2, 1/4, and 1/5, represent different numbers of parts that do not match the division into three.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक चिकी को 3 बराबर टुकड़ों में तोड़ दिया जाए, तो प्रत्येक टुकड़े की भिन्न इकाई क्या होगी?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "1/4",
+            "1/5"
+          ],
+          "solution": "जब कोई चीज 3 बराबर भागों में विभाजित की जाती है, तो प्रत्येक भाग पूर्ण का एक तिहाई होता है। सही उत्तर 1/3 है क्योंकि यह तीन बराबर भागों में से एक का प्रतिनिधित्व करता है। अन्य विकल्प, 1/2, 1/4 और 1/5, विभिन्न संख्या के भागों का प्रतिनिधित्व करते हैं जो तीन में विभाजन के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका चिकीला 3 समान भागांमध्ये तुटले जाते, तर प्रत्येक भागाचे अपूर्णांक एकक काय आहे?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "1/4",
+            "1/5"
+          ],
+          "solution": "जेव्हा कोणत्याही गोष्टीला 3 समान भागांमध्ये विभाजित केले जाते, तेव्हा प्रत्येक भाग हा पूर्णांकाचा एक-तृतीयांश असतो. योग्य उत्तर 1/3 आहे कारण हे तीन समान भागांपैकी एक भाग दर्शवते. इतर निवडा 1/2, 1/4 आणि 1/5 हे वेगळ्या संख्येच्या भागांना दर्शवतात जे तीन भागांमध्ये विभाजित केलेल्या गोष्टीशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology commonly found in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the fraction with one half",
+        null,
+        "confuses the fraction with one fourth",
+        "confuses the fraction with one fifth"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 1/3, as the chikki is divided into 3 equal parts. The distractors represent common misconceptions about fractions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.1 Fractional Units and Equal Shares"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.2 Fractional Units as Parts of a Whole"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.3 Measuring Using Fractional Units"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 4 glasses of juice are divided equally among 7 children, and 5 glasses are divided equally among 7 children, which group gets a larger share?",
+      "choices": [
+        "Group 1",
+        "Group 2",
+        "Both groups get the same",
+        "Cannot determine"
+      ],
+      "answerIndex": 1,
+      "solution": "When dividing glasses of juice among children, the more glasses there are, the larger each child's share will be, assuming the number of children remains the same. Group 1 gets 4/7 of a glass each, while Group 2 gets 5/7 of a glass each. Since 5/7 is greater than 4/7, Group 2 receives a larger share. Group 1 is incorrect because it has fewer glasses. Both groups getting the same is incorrect because the fractions are different. Cannot determine is incorrect because the shares can be directly compared.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4 ग्लास जूस 7 बच्चों में समान रूप से बांटा जाता है, और 5 ग्लास 7 बच्चों में समान रूप से बांटा जाता है, तो कौन-सा समूह बड़ा हिस्सा प्राप्त करता है?",
+          "choices": [
+            "समूह 1",
+            "समूह 2",
+            "दोनों समूहों को समान हिस्सा मिलता है",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "जूस के ग्लास के बच्चों में बांटते समय, बच्चों की संख्या समान रहने पर अधिक ग्लास होने पर प्रत्येक बच्चे का हिस्सा अधिक होगा। समूह 1 को प्रत्येक 4/7 ग्लास मिलता है, जबकि समूह 2 को प्रत्येक 5/7 ग्लास मिलता है। 5/7, 4/7 से अधिक है, इसलिए समूह 2 को अधिक हिस्सा मिलता है। समूह 1 गलत है क्योंकि इसमें कम ग्लास हैं। दोनों समूहों को समान हिस्सा मिलता है गलत है क्योंकि भिन्न अलग हैं। निर्धारित नहीं किया जा सकता गलत है क्योंकि हिस्से की तुलना सीधे की जा सकती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4 ग्लास रस एका 7 मुलांमध्ये समान वाटले जातात, आणि 5 ग्लास रस एका 7 मुलांमध्ये समान वाटले जातात, तर कोणत्या गटाला जास्त भाग मिळतो?",
+          "choices": [
+            "गट 1",
+            "गट 2",
+            "दोन्ही गटांना समान भाग मिळतो",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "रसाचे ग्लास मुलांमध्ये वाटले जात असताना, मुलांच्या संख्या समान राहिल्यास जास्त ग्लास असलेल्या गटाला जास्त भाग मिळतो. गट 1 ला प्रत्येकी 4/7 ग्लास मिळतो, आणि गट 2 ला प्रत्येकी 5/7 ग्लास मिळतो. 5/7 हे 4/7 पेक्षा जास्त असल्याने गट 2 ला जास्त भाग मिळतो. गट 1 चुकीचा आहे कारण त्याला कमी ग्लास असतात. दोन्ही गटांना समान भाग मिळतो हे चुकीचे आहे कारण अंश वेगळे असतात. निश्चित करता येत नाही हे चुकीचे आहे कारण भागांची तुलना सीधा करता येते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the number of glasses and children",
+        null,
+        "does not recognize the difference in the number of glasses",
+        "does not understand that shares can be compared"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies that Group 2 gets a larger share because 5/7 > 4/7. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 21,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.9 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 22,
+          "pageStart": 45,
+          "pageEnd": 50,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.9 A Pinch of History"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following fractions is equivalent to the sum of 1/3 and 2/5 using Brahmagupta's method?",
+      "choices": [
+        "11/15",
+        "10/15",
+        "9/15",
+        "8/15"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the sum of 1/3 and 2/5, we first find a common denominator, which is 15. Converting both fractions, 1/3 becomes 5/15 and 2/5 becomes 6/15. Adding the numerators gives 5 + 6 = 11, so the sum is 11/15. The other options result from incorrect addition of numerators or incorrect common denominators.",
+      "checkExpr": "(1*5 + 2*3)/15",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न में से कौन-सा भिन्न 1/3 और 2/5 के योग के बराबर है, जबकि ब्रह्मगुप्त की विधि का उपयोग किया जाता है?",
+          "choices": [
+            "11/15",
+            "10/15",
+            "9/15",
+            "8/15"
+          ],
+          "solution": "1/3 और 2/5 के योग को ज्ञात करने के लिए, हम सबसे पहले एक सामान्य हर ज्ञात करते हैं, जो 15 है। दोनों भिन्नों को बदलते हुए, 1/3 बन जाता है 5/15 और 2/5 बन जाता है 6/15। अंशों को जोड़ने पर 5 + 6 = 11 प्राप्त होता है, इसलिए योग 11/15 है। अन्य विकल्प अंशों के गलत जोड़ या गलत सामान्य हर के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अपूर्णांक 1/3 आणि 2/5 च्या बेरजेसारखा असेल, जर ब्रह्मगुप्तांच्या पद्धतीने गणना केली तर?",
+          "choices": [
+            "11/15",
+            "10/15",
+            "9/15",
+            "8/15"
+          ],
+          "solution": "1/3 आणि 2/5 च्या बेरजा शोधण्यासाठी, आम्ही सर्वात लहान सामान्य छेद शोधतो, जो 15 आहे. दोन्ही अपूर्णांक रूपांतरित करताना, 1/3 हा 5/15 असतो आणि 2/5 हा 6/15 असतो. अंशांची बेरजा करताना 5 + 6 = 11 मिळते, म्हणून बेरजा 11/15 असते. इतर विकल्प अंशांच्या चुकीच्या बेरजेमुळे किंवा चुकीच्या सामान्य छेदामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding numerators and denominators separately without finding a common denominator",
+        "Confuses adding numerators and denominators separately without finding a common denominator",
+        "incorrectly calculates the equivalent fractions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the author's key. The correct answer is 11/15, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 11,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.7 Comparing Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 12,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.8 Addition and Subtraction of Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 13,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.8 Addition and Subtraction of Fractions"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 14,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.8 Addition and Subtraction of Fractions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the sum of three different fractional units that add up to 1?",
+      "choices": [
+        "1/2 + 1/3 + 1/6",
+        "1/2 + 1/4 + 1/8",
+        "1/3 + 1/3 + 1/3",
+        "1/2 + 1/5 + 1/10"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 1/2 + 1/3 + 1/6. This is the only combination of three different fractional units that add up to 1. The other options either repeat the same fraction or do not add up to 1.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1 के बराबर तीन अलग-अलग भिन्नात्मक इकाइयों का योग क्या है?",
+          "choices": [
+            "1/2 + 1/3 + 1/6",
+            "1/2 + 1/4 + 1/8",
+            "1/3 + 1/3 + 1/3",
+            "1/2 + 1/5 + 1/10"
+          ],
+          "solution": "सही उत्तर 1/2 + 1/3 + 1/6 है। यह ऐसा एकमात्र संयोजन है जो 1 के बराबर होता है। अन्य विकल्प या तो एक ही भिन्न की दोहराव करते हैं या 1 के बराबर नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1 च्या बरोबर जोडल्याने येणाऱ्या तीन वेगवेगळ्या अपूर्णांक एककांची बेरीज किती आहे?",
+          "choices": [
+            "1/2 + 1/3 + 1/6",
+            "1/2 + 1/4 + 1/8",
+            "1/3 + 1/3 + 1/3",
+            "1/2 + 1/5 + 1/10"
+          ],
+          "solution": "सही उत्तर 1/2 + 1/3 + 1/6 आहे. ही एकमेव तीन वेगवेगळ्या अपूर्णांक एककांची बेरीज आहे जी 1 च्या बरोबर येते. इतर विकल्पांमध्ये समान अपूर्णांक दुहेरी किंवा 1 च्या बरोबर येत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the original English question and maintains the same meaning, structure, and intent. Technical terms like 'अपूर्णांक एकक' (fractional units) are appropriately used in the Marathi context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The student thinks that each fraction must be half the previous one, without checking if they add up to 1",
+        "incorrectly assumes fractions can be repeated",
+        "Miscalculates the sum by adding denominators instead of finding a common denominator"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1/2 + 1/3 + 1/6, which sums to 1 and uses three different fractional units. The other options either repeat fractions, don't sum to 1, or have other errors. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 15,
+          "pageStart": 32,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.9 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 16,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.9 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp107.pdf",
+          "ordinal": 17,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "Chapter 7: Fractions",
+            "7.9 A Pinch of History"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:41:16.907Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

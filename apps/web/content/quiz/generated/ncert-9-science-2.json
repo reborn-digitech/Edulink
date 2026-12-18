@@ -4093,6 +4093,903 @@
       "generatedAt": "2026-10-19T15:36:33.212Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the basic unit of structure and function in all living organisms?",
+      "choices": [
+        "Tissue",
+        "Organ",
+        "Cell",
+        "System"
+      ],
+      "answerIndex": 2,
+      "solution": "The cell is the basic unit of structure and function in all living organisms because all life processes occur within cells. Tissues are groups of similar cells, organs are groups of tissues, and systems are groups of organs, so they are not the most fundamental unit. Therefore, the correct answer is 'Cell'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सभी जीवित जीवों में संरचना और कार्य की मूल इकाई क्या है?",
+          "choices": [
+            "ऊतक",
+            "अंग",
+            "कोशिका",
+            "प्रणाली"
+          ],
+          "solution": "कोशिका सभी जीवित जीवों में संरचना और कार्य की मूल इकाई है क्योंकि सभी जीवन प्रक्रियाएं कोशिकाओं में होती हैं। ऊतक समान कोशिकाओं के समूह होते हैं, अंग ऊतकों के समूह होते हैं, और प्रणाली अंगों के समूह होते हैं, इसलिए वे सबसे मूल इकाई नहीं हैं। अतः सही उत्तर 'कोशिका' है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सर्व जीवितांमधील रचना आणि कार्याची आधारीय एकक कोणती आहे?",
+          "choices": [
+            "ऊती",
+            "अंग",
+            "कोशिका",
+            "तंत्र"
+          ],
+          "solution": "कोशिका सर्व जीवितांमधील रचना आणि कार्याची आधारीय एकक आहे कारण सर्व जीवन प्रक्रिया कोशिकांमध्ये होतात. ऊती समान कोशिकांच्या गटांनी बनलेल्या असतात, अंग ऊतींच्या गटांनी बनलेल्या असतात आणि तंत्र अंगांच्या गटांनी बनलेल्या असतात, म्हणून ते सर्वात मूलभूत एकक नाहीत. म्हणूनच योग्य उत्तर 'कोशिका' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the basic unit with a group of cells",
+        "Confuses the basic unit with a group of tissues",
+        null,
+        "Confuses the basic unit with a group of organs"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Cell', and the explanations for the distractors align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.1 How to Study Cells?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.1 How to Study Cells?"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of mitochondria and plastids that suggests an evolutionary link to bacteria?",
+      "choices": [
+        "They have a nucleus",
+        "They have their own DNA and ribosomes",
+        "They are found only in animal cells",
+        "They are responsible for photosynthesis"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that mitochondria and plastids have their own DNA and ribosomes. This supports the idea that they evolved from free-living bacteria through endosymbiosis. The other options are incorrect because mitochondria and plastids lack a nucleus, plastids are found in plant cells, and only plastids are involved in photosynthesis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी गुणवत्ता माइटोकॉन्ड्रिया और प्लास्टिड की है जो बैक्टीरिया के साथ विकासवादी संबंध के बारे में संकेत देती है?",
+          "choices": [
+            "उनमें एक केंद्रक होता है",
+            "उनमें अपना डीएनए और राइबोसोम होता है",
+            "वे केवल पशु कोशिकाओं में पाए जाते हैं",
+            "वे प्रकाश संश्लेषण के लिए जिम्मेदार होते हैं"
+          ],
+          "solution": "सही उत्तर यह है कि माइटोकॉन्ड्रिया और प्लास्टिड के पास अपना डीएनए और राइबोसोम होता है। यह विचार के समर्थन में है कि वे एंडोसिम्बियोसिस के माध्यम से स्वतंत्र रूप से जीवित बैक्टीरिया से विकसित हुए हैं। अन्य विकल्प गलत हैं क्योंकि माइटोकॉन्ड्रिया और प्लास्टिड के पास केंद्रक नहीं होता है, प्लास्टिड केवल पौधा कोशिकाओं में पाए जाते हैं, और केवल प्लास्टिड प्रकाश संश्लेषण में शामिल होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते गुण अॅमिटोकॉन्ड्रिया आणि प्लास्टिडच्या विस्ताराच्या बॅक्टेरिया शिरस्ता द्वारे उत्पत्तीच्या विकासाच्या संदर्भात सूचित करते?",
+          "choices": [
+            "त्यांना न्यूक्लियस असतो",
+            "त्यांना त्यांचे स्वतःचे डीएनए आणि राइबोसोम असतात",
+            "ते फक्त प्राणीत असतात",
+            "ते प्रकाशसंश्लेषणाची जबाबदारी घेतात"
+          ],
+          "solution": "अॅमिटोकॉन्ड्रिया आणि प्लास्टिड त्यांचे स्वतःचे डीएनए आणि राइबोसोम असतात. हे बॅक्टेरिया च्या स्वतंत्र जीवनापासून एंडोसिम्बिओसिस मार्फत विकास होऊ शकतो याचा समर्थन करते. इतर विकल्प अयोग्य आहेत कारण अॅमिटोकॉन्ड्रिया आणि प्लास्टिड न्यूक्लियस नसतात, प्लास्टिड वनस्पतीत असतात आणि केवळ प्लास्टिड प्रकाशसंश्लेषणाची जबाबदारी घेतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms are appropriate for a Marathi-medium curriculum, and the structure matches the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mitochondria with other organelles",
+        null,
+        "Incorrectly assumes mitochondria lack DNA",
+        "Believes mitochondria are only in animal cells, not plant cells, and does not understand their role in photosynthesis"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as mitochondria and plastids have their own DNA and ribosomes, which supports the endosymbiotic theory. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System",
+            "2.3.1 Why do eukaryotic cells need these organelles?",
+            "Plastids — Centre for food synthesis in the plant cells and beyond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System",
+            "2.3.1 Why do eukaryotic cells need these organelles?",
+            "Vacuoles — The organelles for storage and support"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System",
+            "2.3.1 Why do eukaryotic cells need these organelles?",
+            "Activity 2.5: Let us enhance our skills"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a feature of prokaryotic cells?",
+      "choices": [
+        "They have a well-defined nucleus",
+        "They have membrane-bound organelles",
+        "They have a primitive nucleus called the nucleoid",
+        "They have a cytoskeleton"
+      ],
+      "answerIndex": 2,
+      "solution": "Prokaryotic cells lack a well-defined nucleus and membrane-bound organelles, but they have a primitive nucleus called the nucleoid. The presence of a cytoskeleton is not a feature of prokaryotic cells. The correct option is the one that mentions the nucleoid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी प्रोकैरियोटिक कोशिका की विशेषता है?",
+          "choices": [
+            "उनमें एक अच्छी तरह से परिभाषित केंद्रक होता है",
+            "उनमें कला-सीमित अंगक होते हैं",
+            "उनमें एक प्रारंभिक केंद्रक, जिसे न्यूक्लियॉइड कहा जाता है, होता है",
+            "उनमें साइटोस्केलेटन होता है"
+          ],
+          "solution": "प्रोकैरियोटिक कोशिकाओं में एक अच्छी तरह से परिभाषित केंद्रक और कला-सीमित अंगक नहीं होते हैं, लेकिन उनमें एक प्रारंभिक केंद्रक, जिसे न्यूक्लियॉइड कहा जाता है, होता है। साइटोस्केलेटन की उपस्थिति प्रोकैरियोटिक कोशिकाओं की विशेषता नहीं है। सही विकल्प वह है जो न्यूक्लियॉइड के बारे में बताता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रोकॅरियोटिक कोशिकांचे वैशिष्ट्य आहे?",
+          "choices": [
+            "त्यांच्याकडे एक निश्चित न्यूक्लियस असतो",
+            "त्यांच्याकडे कोशिकाकला-बांधलेले ऑर्गेनेल्स असतात",
+            "त्यांच्याकडे न्यूक्लिओइड नावाचा प्राथमिक न्यूक्लियस असतो",
+            "त्यांच्याकडे कोशिकाकला असतो"
+          ],
+          "solution": "प्रोकॅरियोटिक कोशिकांमध्ये निश्चित न्यूक्लियस आणि कोशिकाकला-बांधलेले ऑर्गेनेल्स नसतात, परंतु न्यूक्लिओइड नावाचा प्राथमिक न्यूक्लियस असतो. कोशिकाकला असणे प्रोकॅरियोटिक कोशिकांचे वैशिष्ट्य नाही. योग्य पर्याय न्यूक्लिओइड विषयी बोलणारा असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the structure of eukaryotic cells with prokaryotic cells",
+        "Confuses prokaryotic cells with eukaryotic cells",
+        null,
+        "Students often confuse the presence of a cytoskeleton in all cells, not realizing it is present in both prokaryotic and eukaryotic cells but not as complex."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that prokaryotic cells lack a well-defined nucleus and membrane-bound organelles, and instead have a nucleoid. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.2 Structure of a Cell",
+            "2.2.2 Cell wall — The outer covering of cells"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the primary purpose of a light microscope in studying cells?",
+      "choices": [
+        "To magnify the cell to see it clearly",
+        "To measure the size of the cell",
+        "To kill the cell",
+        "To stain the cell"
+      ],
+      "answerIndex": 0,
+      "solution": "The primary purpose of a light microscope is to magnify the cell so that its details can be seen clearly. Measuring the size of the cell is not its main function, as it is designed for visualization, not quantification. Killing the cell or staining the cell are not inherent purposes of the microscope itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिकाओं के अध्ययन में प्रकाश सूक्ष्मदर्शी का प्राथमिक उद्देश्य क्या है?",
+          "choices": [
+            "कोशिका को देखने के लिए बड़ा करना",
+            "कोशिका के आकार को मापना",
+            "कोशिका को मारना",
+            "कोशिका को रंगना"
+          ],
+          "solution": "प्रकाश सूक्ष्मदर्शी का प्राथमिक उद्देश्य कोशिका को बड़ा करना है ताकि इसके विवरण स्पष्ट रूप से देखे जा सकें। कोशिका के आकार को मापना इसका मुख्य कार्य नहीं है, क्योंकि यह विवरण देखने के लिए बनाया गया है, न कि मात्रा के लिए। कोशिका को मारना या रंगना सूक्ष्मदर्शी के स्वयं के अंतर्निहित उद्देश्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिका अभ्यासासाठी प्रकाश मायक्रोस्कोपचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "कोशिका आकाराने दिसू देण्यासाठी वाढविणे",
+            "कोशिकेचा आकार मोजणे",
+            "कोशिका मरविणे",
+            "कोशिका रंगविणे"
+          ],
+          "solution": "प्रकाश मायक्रोस्कोपचा मुख्य उद्देश कोशिका आकाराने दिसू देण्यासाठी वाढविणे आहे. कोशिकेचा आकार मोजणे त्याचा मुख्य कार्य नाही, कारण तो दृश्य अभ्यासासाठी डिझाइन केलेला आहे, नाही क्वांटिफिकेशनसाठी. कोशिका मरविणे किंवा कोशिका रंगविणे हे मायक्रोस्कोपचे अंतर्गत उद्देश नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a secondary function of the microscope",
+        "Chooses a measurement method",
+        "Chooses a method used in cell preparation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the primary purpose of a light microscope is to magnify objects for clear visibility. The other options are either secondary functions or unrelated to the main purpose of the microscope.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.1 How to Study Cells?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.1 How to Study Cells?"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen to a plant cell if it did not have a cell wall?",
+      "choices": [
+        "It would become rigid and maintain its shape",
+        "It would shrink and lose its shape",
+        "It would burst due to excessive water intake",
+        "It would divide more quickly"
+      ],
+      "answerIndex": 1,
+      "solution": "Without a cell wall, a plant cell would not be able to maintain its shape. The cell wall provides structural support and prevents the cell from shrinking. If a plant cell lacked a cell wall, it would lose its shape and may even burst if water enters. The correct answer is the second option.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पौधे कोशिका के कोशिका भित्ति के बिना क्या होगा?",
+          "choices": [
+            "यह कठोर हो जाएगी और अपनी आकृति बनाए रखेगी",
+            "यह सिकुड़ जाएगी और अपनी आकृति खो देगी",
+            "अत्यधिक पानी के अवशोषण के कारण यह फट जाएगी",
+            "यह अधिक तेजी से विभाजित हो जाएगी"
+          ],
+          "solution": "कोशिका भित्ति के बिना, एक पौधे कोशिका अपनी आकृति बनाए रखने में सक्षम नहीं होगी। कोशिका भित्ति संरचनात्मक समर्थन प्रदान करती है और कोशिका के सिकुड़ने से रोकती है। यदि एक पौधे कोशिका के पास कोशिका भित्ति नहीं होगी, तो यह अपनी आकृति खो देगी और यह शायद पानी के प्रवेश के कारण फट भी सकती है। सही उत्तर दूसरा विकल्प है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीच्या कोशिकेला कोशिकाभित्ती नसल्यास काय होईल?",
+          "choices": [
+            "ती घन बनेल आणि आकृती ठेवेल",
+            "ती खिळेल आणि आकृती गमावेल",
+            "अतिरिक्त पाणी घेतल्यामुळे ती फुटेल",
+            "ती जलद विभाजित होईल"
+          ],
+          "solution": "कोशिकाभित्ती नसल्यास, वनस्पतीच्या कोशिकेला आकृती ठेवता येणार नाही. कोशिकाभित्ती संरचनात्मक समर्थन प्रदान करते आणि कोशिकेला खिळण्यापासून रोखते. जर वनस्पतीच्या कोशिकेला कोशिकाभित्ती नसल्यास, ती आकृती गमावेल आणि पाणी जास्त घेतल्यास फुटू शकते. योग्य उत्तर दुसरे विकल्प आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of the cell wall with other cellular structures",
+        null,
+        "students may confuse plant cell wall function with that of animal cell membranes, thinking lack of wall leads to uncontrolled osmosis",
+        "Believes cell walls inhibit cell division, so removing them would speed it up"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and correctly identifies option 1 as the correct answer. The reasoning aligns with the biological function of the cell wall in plant cells.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.2 Structure of a Cell",
+            "2.2.2 Cell wall — The outer covering of cells"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A researcher places a plant cell in a solution and observes that it becomes flaccid. What can be inferred about the solution?",
+      "choices": [
+        "It is a hypotonic solution.",
+        "It is an isotonic solution.",
+        "It is a hypertonic solution.",
+        "It is a saline solution."
+      ],
+      "answerIndex": 2,
+      "solution": "If a plant cell becomes flaccid, it means it has lost water and the cell membrane has pulled away from the cell wall. This happens when the cell is placed in a hypertonic solution, where the solute concentration outside the cell is higher than inside, causing water to move out of the cell. A hypotonic solution would cause the cell to become turgid, an isotonic solution would keep it the same, and saline solution is not a direct description of the solution's tonicity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अनुसंधानकर्ता एक पौधे की कोशिका को एक विलयन में रखता है और देखता है कि यह नरम हो जाती है। विलयन के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक अल्पसान्द्र विलयन है।",
+            "यह एक समसान्द्र विलयन है।",
+            "यह एक अधिकसान्द्र विलयन है।",
+            "यह एक लवण विलयन है।"
+          ],
+          "solution": "यदि एक पौधे की कोशिका नरम हो जाती है, तो इसका अर्थ है कि यह पानी खो चुकी है और कोशिका झिल्ली कोशिका भित्ति से अलग हो गई है। इसका अर्थ है कि कोशिका को अधिकसान्द्र विलयन में रखा गया है, जहां कोशिका के बाहर विलेय की सांद्रता कोशिका के अंदर की तुलना में अधिक है, जिससे कोशिका से पानी बाहर निकल जाता है। अल्पसान्द्र विलयन कोशिका को तुरंत बना देगा, समसान्द्र विलयन इसे अपरिवर्तित रखेगा, और लवण विलयन विलयन की टोनिकिटी का सीधा वर्णन नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used in a Hindi-medium biology context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अभ्यासक एका वनस्पतीच्या कोशिकेला एका द्रावणात ठेवतो आणि त्याचा अवलोकन करतो की ती निर्जीव होते. द्रावणाबद्दल काय निष्कर्ष काढता येऊ शकतो?",
+          "choices": [
+            "हे एक अल्पपरासारक द्रावण आहे.",
+            "हे एक समपरासारक द्रावण आहे.",
+            "हे एक अतिपरासारक द्रावण आहे.",
+            "हे एक खालील द्रावण आहे."
+          ],
+          "solution": "जर वनस्पतीची कोशिका निर्जीव होत असेल, तर ती पाणी गमावले आहे आणि कोशिकाकला कोशिकाभित्तीपासून दूर झाली आहे. हे तेव्हा होते जेव्हा कोशिका अतिपरासारक द्रावणात ठेवली जाते, जेथे कोशिकेबाहेरील परासारक घटकांची गाडी कोशिकेअंतर्गत तुलनेत जास्त असते, ज्यामुळे पाणी कोशिकेबाहेर जाते. अल्पपरासारक द्रावणामुळे कोशिका तुर्गिड होईल, समपरासारक द्रावणामुळे ती तितकीच राहील आणि खालील द्रावण हे परासारकतेच्या विवरणाचे सीधे वर्णन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses hypertonic with hypotonic.",
+        "Confuses hypertonic with isotonic.",
+        null,
+        "Confuses hypertonic with saline solution."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a flaccid plant cell indicates a hypertonic environment. The reasoning aligns with standard osmosis principles, and the misconceptions listed for the wrong options are valid student errors.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.5 Cell Theory — The Unifying Principle of Biology",
+            "2.5.1 Do cells grow and reproduce forever?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.5 Cell Theory — The Unifying Principle of Biology",
+            "2.5.1 Do cells grow and reproduce forever?",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.5 Cell Theory — The Unifying Principle of Biology",
+            "2.5.1 Do cells grow and reproduce forever?",
+            "Revise, Reflect, Refine"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In an experiment, a student observes that a cell placed in a solution does not change in size. What can be concluded about the solution?",
+      "choices": [
+        "It is a hypotonic solution.",
+        "It is an isotonic solution.",
+        "It is a hypertonic solution.",
+        "It is a saline solution."
+      ],
+      "answerIndex": 1,
+      "solution": "If a cell does not change in size when placed in a solution, it means the solution is isotonic, i.e., it has the same solute concentration as the cell. In a hypotonic solution, the cell would swell, and in a hypertonic solution, it would shrink. A saline solution is not a direct description of the solution's tonicity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक छात्र देखता है कि एक कोशिका को एक विलयन में रखने पर आकार में कोई परिवर्तन नहीं होता। विलयन के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक असमपरासरी विलयन है।",
+            "यह एक समपरासरी विलयन है।",
+            "यह एक अधिकपरासरी विलयन है।",
+            "यह एक नमकीन विलयन है।"
+          ],
+          "solution": "यदि कोशिका को एक विलयन में रखने पर आकार में कोई परिवर्तन नहीं होता है, तो इसका अर्थ है कि विलयन समपरासरी है, अर्थात इसकी घुलित पदार्थ की सांद्रता कोशिका के समान है। एक असमपरासरी विलयन में, कोशिका फूल जाएगी, और एक अधिकपरासरी विलयन में, यह सिकुड़ जाएगी। एक नमकीन विलयन विलयन की टोनिकिटी के सीधे वर्णन के रूप में उपयोग नहीं किया जा सकता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology for osmosis-related concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, एका विद्यार्थीने असे निरीक्षण केले की एका कोशिकेला एका द्रावणात ठेवल्यास तिच्या आकारात कोणताही बदल होत नाही. द्रावणाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "हे एका अपारगम्य द्रावण आहे.",
+            "हे एका समपरिमाण द्रावण आहे.",
+            "हे एका अधिपरिमाण द्रावण आहे.",
+            "हे एका लवणयुक्त द्रावण आहे."
+          ],
+          "solution": "जर कोशिकेला द्रावणात ठेवल्यास तिच्या आकारात कोणताही बदल होत नसेल, तर द्रावण समपरिमाण आहे, अर्थात त्याच्या घटकांची एकसारखी घनता कोशिकेच्या घटकांच्या घनतेसारखी आहे. अपारगम्य द्रावणात कोशिका फुलेल आणि अधिपरिमाण द्रावणात ती खुंटेल. लवणयुक्त द्रावण हे द्रावणाच्या टोनिकिटीचे सीधे वर्णन नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and uses standard terminology. The correct answer remains option (2) in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses isotonic with hypotonic.",
+        null,
+        "Confuses isotonic with hypertonic.",
+        "Confuses isotonic with saline solution."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The cell not changing size indicates an isotonic solution, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.5 Cell Theory — The Unifying Principle of Biology",
+            "2.5.1 Do cells grow and reproduce forever?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.5 Cell Theory — The Unifying Principle of Biology",
+            "2.5.1 Do cells grow and reproduce forever?",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.5 Cell Theory — The Unifying Principle of Biology",
+            "2.5.1 Do cells grow and reproduce forever?",
+            "Revise, Reflect, Refine"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What would happen if gametes are formed by mitotic divisions instead of meiotic divisions?",
+      "choices": [
+        "The gametes would have double the number of chromosomes",
+        "The gametes would have the same number of chromosomes as the parent cells",
+        "The gametes would be identical to the parent cells",
+        "The gametes would be genetically diverse"
+      ],
+      "answerIndex": 0,
+      "solution": "If gametes were formed by mitotic divisions, they would have the same number of chromosomes as the parent cells, but since gametes are supposed to have half the number for proper fertilization, this would result in double the chromosomes. This would lead to genetic imbalances in the offspring. The other options are incorrect because mitosis does not produce genetic diversity, and gametes would not be identical to the parent cells in terms of chromosome number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि युग्मक में अर्द्धसूत्री विभाजन के स्थान पर असूत्री विभाजन द्वारा बने तो क्या होगा?",
+          "choices": [
+            "युग्मक में क्रोमोसोम की संख्या दोगुनी हो जाएगी",
+            "युग्मक में माता-पिता कोशिकाओं के समान क्रोमोसोम होंगे",
+            "युग्मक माता-पिता कोशिकाओं के समान होंगे",
+            "युग्मक आनुवंशिक रूप से विविध होंगे"
+          ],
+          "solution": "यदि युग्मक असूत्री विभाजन द्वारा बने तो वे माता-पिता कोशिकाओं के समान क्रोमोसोम संख्या रखेंगे, लेकिन युग्मक के लिए उचित निषेचन के लिए आधा क्रोमोसोम होना आवश्यक है, इसलिए इसके परिणामस्वरूप बच्चे में आनुवंशिक असंतुलन होगा। अन्य विकल्प गलत हैं क्योंकि असूत्री विभाजन आनुवंशिक विविधता नहीं पैदा करता है, और युग्मक माता-पिता कोशिकाओं के क्रोमोसोम संख्या के संदर्भ में समान नहीं होंगे।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गॅमीट्स मिटोटिक विभाजनाऐवजी मीओटिक विभाजनाद्वारे तयार होत असतील तर काय होईल?",
+          "choices": [
+            "गॅमीट्स जीवाणूच्या तुलनेत दुप्पट गुणसूत्रांची असतील",
+            "गॅमीट्स जीवाणूच्या समान गुणसूत्रांची असतील",
+            "गॅमीट्स जीवाणूशी एकरूप असतील",
+            "गॅमीट्स आनुवंशिकदृष्ट्या विविध असतील"
+          ],
+          "solution": "जर गॅमीट्स मिटोटिक विभाजनाद्वारे तयार होत असतील तर ते जीवाणूच्या समान गुणसूत्रांची असतील, परंतु योग्य निर्माणासाठी गॅमीट्सला अर्धा गुणसूत्र असणे आवश्यक असते, त्यामुळे हे बाळाला दुप्पट गुणसूत्र असेल. यामुळे आनुवंशिक असंतुलन उद्भवेल. इतर विकल्प चुकीचे असतील कारण मिटोसिस आनुवंशिक विविधता निर्माण करत नाही आणि गॅमीट्स गुणसूत्रांच्या संख्येच्या दृष्टीने जीवाणूशी एकरूप असत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms are appropriately used in Marathi, and the structure of the question and solution is preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students often confuse mitosis and meiosis, thinking that both produce cells with the same chromosome number",
+        "Confuses mitosis with meiosis",
+        "Misunderstands the genetic outcome of mitosis in gamete formation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0. Gametes formed by mitosis would have the same chromosome number as the parent cell, not half, so they would have double the number of chromosomes compared to normal gametes. The author's reasoning is sound and aligns with biological principles.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.5 Cell Theory — The Unifying Principle of Biology",
+            "2.5.1 Do cells grow and reproduce forever?",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 24,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.5 Cell Theory — The Unifying Principle of Biology",
+            "2.5.1 Do cells grow and reproduce forever?",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following statements about cell organelles is correct?",
+      "choices": [
+        "Cell organelles perform all functions of a cell independently without working together.",
+        "The nucleus contains DNA, which is the genetic material of the cell.",
+        "Mitochondria are found only in animal cells and not in plant cells.",
+        "The Golgi apparatus is responsible for the synthesis of proteins in the cell."
+      ],
+      "answerIndex": 1,
+      "solution": "The correct statement is that the nucleus contains DNA, which is the genetic material of the cell. The nucleus is the control center of the cell and contains the genetic material in the form of DNA. The first option is incorrect because cell organelles work together, not independently. The third option is incorrect because mitochondria are present in both animal and plant cells. The fourth option is incorrect because the Golgi apparatus is not responsible for protein synthesis; that is the role of ribosomes and the rough endoplasmic reticulum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कोशिका अंगकों के बारे में कथन सही है?",
+          "choices": [
+            "कोशिका अंगक कोशिका के सभी कार्यों को एक स्वतंत्र रूप से करते हैं बिना एक साथ काम किए।",
+            "न्यूक्लियस में डीएनए होता है, जो कोशिका का आनुवंशिक पदार्थ होता है।",
+            "माइटोकॉन्ड्रिया केवल पशु कोशिकाओं में पाए जाते हैं और पौधा कोशिकाओं में नहीं।",
+            "गॉल्जी उपकरण कोशिका में प्रोटीन के संश्लेषण के लिए उत्तरदायी होता है।"
+          ],
+          "solution": "सही कथन यह है कि न्यूक्लियस में डीएनए होता है, जो कोशिका का आनुवंशिक पदार्थ होता है। न्यूक्लियस कोशिका का नियंत्रण केंद्र होता है और डीएनए के रूप में आनुवंशिक पदार्थ रखता है। पहला विकल्प गलत है क्योंकि कोशिका अंगक एक साथ काम करते हैं, न कि स्वतंत्र रूप से। तीसरा विकल्प गलत है क्योंकि माइटोकॉन्ड्रिया दोनों पशु और पौधा कोशिकाओं में पाए जाते हैं। चौथा विकल्प गलत है क्योंकि गॉल्जी उपकरण प्रोटीन संश्लेषण के लिए उत्तरदायी नहीं होता है; यह राइबोसोम और कोशिका के कोशिका झिल्ली के कोशिका जालिका के कार्य है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology used in school-level biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिका अंगांबद्दल खालीलपैकी कोणता विधान बरोबर आहे?",
+          "choices": [
+            "कोशिका अंगे स्वतंत्रपणे कार्य करतात आणि एकत्र कार्य करत नाहीत.",
+            "न्यूक्लियसमध्ये डीएनए असतो, जो कोशिकेचा आनुवंशिक पदार्थ आहे.",
+            "माइटोकॉन्ड्रिया फक्त प्राण्यांच्या कोशिकांमध्ये असतात आणि वनस्पतींच्या कोशिकांमध्ये नसतात.",
+            "गॉल्जी अपारेटस कोशिकेतील प्रोटीनच्या संश्लेषणाची जबाबदारी घेते."
+          ],
+          "solution": "न्यूक्लियसमध्ये डीएनए असतो, जो कोशिकेचा आनुवंशिक पदार्थ आहे. न्यूक्लियस कोशिकेचे नियंत्रण केंद्र असते आणि डीएनए च्या रूपात आनुवंशिक पदार्थ असतो. पहिला विधान चुकीचे आहे कारण कोशिका अंगे एकत्र कार्य करतात, स्वतंत्रपणे कार्य करत नाहीत. तिसरा विधान चुकीचे आहे कारण माइटोकॉन्ड्रिया प्राण्यांच्या आणि वनस्पतींच्या दोन्ही कोशिकांमध्ये असतात. चौथा विधान चुकीचे आहे कारण गॉल्जी अपारेटस प्रोटीनच्या संश्लेषणाची जबाबदारी घेत नाही; ती राइबोसोम आणि खाजगी एंडोप्लाज्मिक रेटिक्युलमची जबाबदारी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that organelles do not work together.",
+        null,
+        "Confuses the role of the Golgi apparatus with that of ribosomes and the endoplasmic reticulum.",
+        "Misunderstands the presence of mitochondria in plant cells and animal cells alike."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as the nucleus indeed contains DNA, the genetic material. The other options reflect common misconceptions about organelle function and distribution.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 10,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System",
+            "2.3.1 Why do eukaryotic cells need these organelles?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System",
+            "2.3.1 Why do eukaryotic cells need these organelles?",
+            "Endoplasmic Reticulum (ER) — Manufacturing factory"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc102.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Cell: The Building Block of Life",
+            "2.3 The Cell Interior — A Coordinated Working System",
+            "2.3.1 Why do eukaryotic cells need these organelles?",
+            "Lysosomes — The clean-up system"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:40:18.427Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T14:03:24.766Z",
+  "generatedAt": "2026-12-07T13:23:30.720Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2750,6 +2750,988 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T15:34:52.860Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a perpendicular line?",
+      "choices": [
+        "A line that intersects another line at 90°",
+        "A line that intersects another line at 30°",
+        "A line that intersects another line at 60°",
+        "A line that is parallel to another line"
+      ],
+      "answerIndex": 0,
+      "solution": "A perpendicular line is defined as a line that intersects another line at a 90° angle, which is a right angle. The other options describe intersections at different angles or parallel lines, which do not meet the definition of perpendicularity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन लंब रेखा का उदाहरण है?",
+          "choices": [
+            "एक रेखा जो दूसरी रेखा को 90° पर काटती है",
+            "एक रेखा जो दूसरी रेखा को 30° पर काटती है",
+            "एक रेखा जो दूसरी रेखा को 60° पर काटती है",
+            "एक रेखा जो दूसरी रेखा के समांतर होती है"
+          ],
+          "solution": "लंब रेखा की परिभाषा एक रेखा है जो दूसरी रेखा को 90° के कोण पर काटती है, जो एक समकोण है। अन्य विकल्प विभिन्न कोणों पर काटने का वर्णन करते हैं या समांतर रेखाएं, जो लंबता की परिभाषा के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for geometry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते लंब रेषेचे उदाहरण आहे?",
+          "choices": [
+            "एक रेषा जी दुसरी रेषेला 90° वर छेदते",
+            "एक रेषा जी दुसरी रेषेला 30° वर छेदते",
+            "एक रेषा जी दुसरी रेषेला 60° वर छेदते",
+            "एक रेषा जी दुसरी रेषेला समांतर असते"
+          ],
+          "solution": "लंब रेषा म्हणजे दुसरी रेषेला 90° कोनात छेदणारी रेषा आहे, जो एक समकोन आहे. इतर विकल्पांमध्ये वेगवेगळ्या कोनांमध्ये छेदन किंवा समांतर रेषा असल्याचे वर्णन केले आहे, जे लंबत्वाच्या निर्वचनाला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses perpendicular with other angle measures, thinking any acute angle is special",
+        "Confuses perpendicular with common angles like 60°, thinking they are special cases of right angles",
+        "Confuses perpendicular with parallel lines"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The explanation provided by the author is accurate and matches the definition of perpendicular lines.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 76,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 77,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:13:10.333Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an angle is to be bisected using a compass, which of the following steps must be performed first?",
+      "choices": [
+        "Draw arcs on the two sides of the angle",
+        "Draw a line segment",
+        "Draw a perpendicular line",
+        "Draw a circle"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct step is to draw arcs on the two sides of the angle, as this creates reference points needed to construct the angle bisector. Drawing a line segment, a perpendicular line, or a circle does not establish the necessary starting points for the bisection process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कोण के समद्विभाजन के लिए एक परकार का उपयोग करते समय, निम्नलिखित में से कौन सा चरण पहले किया जाना चाहिए?",
+          "choices": [
+            "कोण के दोनों ओर चाप खींचें",
+            "एक रेखा खंड खींचें",
+            "एक लंब रेखा खींचें",
+            "एक वृत्त खींचें"
+          ],
+          "solution": "सही चरण कोण के दोनों ओर चाप खींचना है, क्योंकि यह कोण समद्विभाजक बनाने के लिए आवश्यक संदर्भ बिंदु बनाता है। एक रेखा खंड, एक लंब रेखा या एक वृत्त खींचना बिभाजन प्रक्रिया के लिए आवश्यक शुरुआती बिंदु स्थापित नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कोन दुभागण्यासाठी कंपास वापरला जात असेल, तर खालीलपैकी कोणता टप्पा सर्वात प्रथम केला पाहिजे?",
+          "choices": [
+            "कोनाच्या दोन बाजूंवर चाप काढा",
+            "एक रेषाखंड काढा",
+            "लंब रेषा काढा",
+            "एक वर्तुळ काढा"
+          ],
+          "solution": "कोनाच्या दोन बाजूंवर चाप काढणे हा योग्य टप्पा आहे, कारण हे कोनाच्या दुभागकासाठी आवश्यक बिंदू तयार करते. रेषाखंड, लंब रेषा किंवा वर्तुळ काढणे हे दुभागण्याच्या प्रक्रियेसाठी आवश्यक सुरुवातीचे बिंदू तयार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate geometric terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the initial step of angle bisection with the construction of a line segment",
+        "Confuses bisection with other constructions",
+        "Does not understand the purpose of a circle in angle bisection"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the first step in bisecting an angle with a compass is to draw arcs on the two sides of the angle. The other options represent common misconceptions about the process of angle bisection.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 76,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 77,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:13:10.333Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If you are given a line segment AB and asked to draw a perpendicular to AB at point P, which of the following steps should be done first?",
+      "choices": [
+        "Draw arcs on both sides of AB from point P",
+        "Draw a line segment of any length",
+        "Draw a circle with center P",
+        "Draw a line from point P at an angle"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct step is to draw arcs on both sides of AB from point P, which creates intersection points needed to construct the perpendicular. Drawing a line segment of any length, a circle with center P, or a line from point P at an angle does not establish the necessary reference points for the perpendicular construction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आपको एक रेखा खंड AB दिया जाता है और आपसे बिंदु P पर AB के लंबवत खींचने के लिए कहा जाता है, तो निम्नलिखित में से कौन सा चरण पहले किया जाना चाहिए?",
+          "choices": [
+            "बिंदु P से AB के दोनों ओर चाप खींचें",
+            "कोई भी लंबाई का रेखा खंड खींचें",
+            "केंद्र P के साथ एक वृत्त खींचें",
+            "बिंदु P से कोण पर एक रेखा खींचें"
+          ],
+          "solution": "सही चरण बिंदु P से AB के दोनों ओर चाप खींचना है, जो लंबवत खींचने के लिए आवश्यक प्रतिच्छेद बिंदु बनाता है। कोई भी लंबाई का रेखा खंड खींचना, केंद्र P के साथ एक वृत्त खींचना या बिंदु P से कोण पर एक रेखा खींचना लंबवत खींचने के लिए आवश्यक संदर्भ बिंदु स्थापित नहीं करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi geometry terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तुम्हाला एक रेखाखंड AB दिला जाईल आणि तुम्हाला AB वर बिंदू P वर लंब रेखा काढण्यास सांगितले जाईल, तर खालीलपैकी कोणता टप्पा सर्वात आधी करावा लागेल?",
+          "choices": [
+            "बिंदू P वरून AB च्या दोन्ही बाजूंवर चाप काढा",
+            "कोणत्याही लांबीचा रेखाखंड काढा",
+            "P च्या केंद्राने वर्तुळ काढा",
+            "बिंदू P वरून कोनात रेखा काढा"
+          ],
+          "solution": "योग्य टप्पा AB च्या दोन्ही बाजूंवर बिंदू P वरून चाप काढणे आहे, जे लंब रेखा बनविण्यासाठी आवश्यक छेदन बिंदू तयार करते. कोणत्याही लांबीचा रेखाखंड काढणे, P च्या केंद्राने वर्तुळ काढणे किंवा P वरून कोनात रेखा काढणे लंब रचनेसाठी आवश्यक आधार बिंदू तयार करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the initial step with a general drawing task, not specific to constructing a perpendicular",
+        "Confuses perpendicular construction with other geometric steps",
+        "Does not understand the role of arcs in perpendicular construction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct first step in constructing a perpendicular to a line segment at a point is to draw arcs on both sides of the line from that point, which matches the key. The other options represent common misconceptions or incorrect steps in the construction process.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 76,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 77,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:13:10.333Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student draws a line segment of length 6 cm and wants to draw a perpendicular at the midpoint of the segment. Which tool should the student use?",
+      "choices": [
+        "Set square",
+        "Protractor",
+        "Compass and ruler",
+        "Divider"
+      ],
+      "answerIndex": 2,
+      "solution": "To draw a perpendicular at the midpoint of a line segment, a compass and ruler are necessary to construct the perpendicular bisector. A set square is used for drawing parallel or perpendicular lines but not for constructing a bisector. A protractor measures angles but does not help in constructing a perpendicular. A divider is used for measuring lengths, not for drawing lines.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र 6 सेमी लंबाई के एक रेखा खंड के मध्य बिंदु पर लंब खींचना चाहता है। छात्र को कौन सा उपकरण उपयोग करना चाहिए?",
+          "choices": [
+            "सेट स्क्वेयर",
+            "प्रोट्रैक्टर",
+            "कम्पास और पट्टी",
+            "डिवाइडर"
+          ],
+          "solution": "एक रेखा खंड के मध्य बिंदु पर लंब खींचने के लिए, कम्पास और पट्टी की आवश्यकता होती है। सेट स्क्वेयर समांतर या लंब रेखाएं खींचने के लिए उपयोग किया जाता है लेकिन एक बिसेक्टर निर्माण के लिए उपयोग नहीं किया जा सकता। प्रोट्रैक्टर कोण मापता है लेकिन लंब खींचने में सहायता नहीं करता। डिवाइडर की लंबाई मापने के लिए उपयोग किया जाता है, लेकिन रेखाएं खींचने के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as per Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने 6 सेमी लांबीचा रेखाखंड आखला आहे आणि त्या रेखाखंडाच्या मध्यबिंदूवर लंब आखण्याचा प्रयत्न करत आहे. विद्यार्थीने कोणता उपकरण वापरावा?",
+          "choices": [
+            "सेट स्क्वेअर",
+            "प्रोट्रॅक्टर",
+            "कंपास आणि रुळ",
+            "डिवायडर"
+          ],
+          "solution": "एका रेखाखंडाच्या मध्यबिंदूवर लंब आखण्यासाठी, कंपास आणि रुळ आवश्यक असतात. सेट स्क्वेअर चौरस वा लंब रेखा आखण्यासाठी वापरला जातो, परंतु बिसेक्टर बनवण्यासाठी नाही. प्रोट्रॅक्टर कोन मोजतो, परंतु लंब बनवण्यास मदत करत नाही. डिवायडर लांबी मोजण्यासाठी वापरला जातो, परंतु रेखा आखण्यासाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks a set square is used",
+        "thinks a protractor is used",
+        null,
+        "thinks a divider is used"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct method to draw a perpendicular at the midpoint of a line segment involves using a compass and ruler to construct the perpendicular bisector. The other options are commonly mistaken tools for this task.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 73,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 74,
+          "pageStart": 113,
+          "pageEnd": 115,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 75,
+          "pageStart": 116,
+          "pageEnd": 118,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:13:10.333Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which tool is used to draw a line segment of a given length?",
+      "choices": [
+        "Ruler",
+        "Compass",
+        "Divider",
+        "Protractor"
+      ],
+      "answerIndex": 0,
+      "solution": "A ruler is used to draw a line segment of a given length because it has markings that allow for precise measurement and straight-line drawing. A compass is used for drawing circles or arcs, a divider is used for transferring measurements between points, and a protractor is used for measuring angles, none of which are suitable for drawing a line segment of a specific length.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा उपकरण दिए गए लंबाई के एक रेखा खंड को खींचने के लिए प्रयोग किया जाता है?",
+          "choices": [
+            "रूलर",
+            "कम्पास",
+            "डायवाइडर",
+            "प्रोट्रैक्टर"
+          ],
+          "solution": "एक रूलर दिए गए लंबाई के एक रेखा खंड को खींचने के लिए प्रयोग किया जाता है क्योंकि इसमें निर्दिष्ट माप के लिए चिह्न होते हैं और सीधी रेखा खींचने के लिए उपयोग किया जाता है। एक कम्पास का उपयोग वृत्त या चाप खींचने के लिए किया जाता है, डायवाइडर का उपयोग बिंदुओं के बीच माप के स्थानांतरण के लिए किया जाता है और प्रोट्रैक्टर का उपयोग कोणों के मापने के लिए किया जाता है, जो कि किसी विशिष्ट लंबाई के रेखा खंड के खींचने के लिए उपयुक्त नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi technical terms for the tools.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता उपकरण दिलेल्या लांबीचा रेषाखंड काढण्यासाठी वापरला जातो?",
+          "choices": [
+            "रूलर",
+            "कॉम्पास",
+            "डिवायडर",
+            "प्रोट्रॅक्टर"
+          ],
+          "solution": "रूलर दिलेल्या लांबीचा रेषाखंड काढण्यासाठी वापरला जातो कारण त्यावर चिन्हे असतात ज्यामुळे ठराविक उंची आणि सीधा रेषा आखायला मदत होते. कॉम्पास वर्तुळे किंवा वक्र आखण्यासाठी वापरला जातो, डिवायडर बिंदूंमधील मापन खालावून घेण्यासाठी वापरला जातो आणि प्रोट्रॅक्टर कोनांचे मापन करण्यासाठी वापरला जातो, जे सर्व रेषाखंडाच्या विशिष्ट लांबीच्या आखण्यासाठी योग्य नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for the tools.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses ruler with compass",
+        "Confuses divider with ruler",
+        "Confuses protractor with ruler"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Ruler), as it is the primary tool for drawing a line segment of a given length. The author's solution is accurate, and the misconceptions listed for the distractors are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 76,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 77,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:23:30.720Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the point from which all points on a circle are equidistant?",
+      "choices": [
+        "Radius",
+        "Diameter",
+        "Center",
+        "Circumference"
+      ],
+      "answerIndex": 2,
+      "solution": "The center of a circle is the point that is equidistant from all points on the circle. The radius is the distance from the center to the edge, the diameter is a line passing through the center, and the circumference is the total distance around the circle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त पर सभी बिंदुओं से समान दूरी पर स्थित बिंदु का नाम क्या है?",
+          "choices": [
+            "त्रिज्या",
+            "व्यास",
+            "केंद्र",
+            "परिधि"
+          ],
+          "solution": "एक वृत्त का केंद्र वह बिंदु होता है जो वृत्त पर सभी बिंदुओं से समान दूरी पर होता है। त्रिज्या केंद्र से किनारे तक की दूरी होती है, व्यास केंद्र से गुजरने वाली एक रेखा होती है, और परिधि वृत्त के चारों ओर कुल दूरी होती है।",
+          "imageAlt": null,
+          "critique": "All terms and meanings are accurately translated and match the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळावरील सर्व बिंदू एकसारख्या अंतरावर असणारा बिंदू कोणता असतो?",
+          "choices": [
+            "त्रिज्या",
+            "व्यास",
+            "केंद्र",
+            "परिघ"
+          ],
+          "solution": "वर्तुळाचे केंद्र हा बिंदू असतो जो वर्तुळावरील सर्व बिंदूंपासून समान अंतरावर असतो. त्रिज्या ही केंद्रापासून धारेपर्यंत अंतर असते, व्यास ही केंद्रमार्गे जाणारी रेषा असते आणि परिघ हा वर्तुळाच्या आजूबाजूचा एकूण अंतर असतो.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses radius with centre",
+        "Confuses diameter with centre",
+        null,
+        "Confuses the boundary of a circle with its center"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's solution and reasoning are accurate and align with standard geometric definitions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 73,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 74,
+          "pageStart": 113,
+          "pageEnd": 115,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 75,
+          "pageStart": 116,
+          "pageEnd": 118,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:23:30.720Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a method to draw an angle of a given measure?",
+      "choices": [
+        "Using a ruler and a protractor",
+        "Using only a ruler",
+        "Using only a compass",
+        "Using a magnifying glass"
+      ],
+      "answerIndex": 0,
+      "solution": "Using a ruler and a protractor allows for accurately drawing an angle of a given measure by first drawing a line and then measuring and marking the desired angle. A ruler alone cannot measure angles, a compass alone is used for constructing angles through arcs, and a magnifying glass does not help in drawing or measuring angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी एक विधि है जिसका उपयोग दिए गए माप के कोण को बनाने के लिए किया जाता है?",
+          "choices": [
+            "एक छात्रापट्टी और एक चापमापी का उपयोग करना",
+            "केवल एक छात्रापट्टी का उपयोग करना",
+            "केवल एक कम्पास का उपयोग करना",
+            "एक बरखा लेंस का उपयोग करना"
+          ],
+          "solution": "एक छात्रापट्टी और एक चापमापी का उपयोग करना दिए गए माप के कोण को सटीक रूप से बनाने की अनुमति देता है, जिसमें पहले एक रेखा खींची जाती है और फिर आवश्यक कोण को मापकर चिह्नित किया जाता है। केवल छात्रापट्टी कोणों को मापने में सक्षम नहीं होती, केवल कम्पास का उपयोग चापों द्वारा कोण बनाने के लिए किया जाता है, और बरखा लेंस कोणों को बनाने या मापने में सहायता नहीं करता।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi math textbooks. 'छात्रापट्टी' is the standard term for 'ruler', 'चापमापी' for 'protractor', 'कम्पास' for 'compass', and 'बरखा लेंस' for 'magnifying glass'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक दिलेल्या मापाच्या कोनाच्या रेखाटनाच्या पद्धतीचे उदाहरण आहे?",
+          "choices": [
+            "रूलर आणि प्रोट्रॅक्टर वापरणे",
+            "केवळ रूलर वापरणे",
+            "केवळ कंपास वापरणे",
+            "खोलीतील लेंस वापरणे"
+          ],
+          "solution": "रूलर आणि प्रोट्रॅक्टर वापरून दिलेल्या मापाच्या कोनाच्या रेखाटनासाठी एका रेषा आधी रेखाटली जाते आणि नंतर आवश्यक कोन मोजून नोंदवला जातो. केवळ रूलर कोन मोजू शकत नाही, केवळ कंपास वापरून चापांच्या माध्यमातून कोन रचले जातात आणि खोलीतील लेंस कोन रेखाटण्यात किंवा मोजण्यात मदत करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses drawing with measuring",
+        "Incorrect method for drawing angles",
+        "Incorrect method for drawing angles"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as a ruler and protractor are used to draw an angle of a given measure. The author's solution is correct, and the reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 76,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 77,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:23:30.720Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the definition of an angle bisector?",
+      "choices": [
+        "A ray that divides an angle into two equal parts",
+        "A line that is perpendicular to the angle",
+        "A line that extends the arms of the angle",
+        "A line that divides an angle into two unequal parts"
+      ],
+      "answerIndex": 0,
+      "solution": "An angle bisector is a ray that divides an angle into two equal parts, which is the fundamental geometric definition. A line that is perpendicular to the angle does not necessarily divide it, a line that extends the arms of the angle does not bisect it, and a line that divides an angle into two unequal parts contradicts the definition of a bisector.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोण के अर्धक की परिभाषा क्या है?",
+          "choices": [
+            "एक किरण जो कोण को दो समान भागों में विभाजित करती है",
+            "एक रेखा जो कोण के लंबवत होती है",
+            "एक रेखा जो कोण के भुजाओं को बढ़ाती है",
+            "एक रेखा जो कोण को दो असमान भागों में विभाजित करती है"
+          ],
+          "solution": "एक कोण के अर्धक एक किरण होती है जो कोण को दो समान भागों में विभाजित करती है, जो मूल ज्यामितीय परिभाषा है। एक कोण के लंबवत रेखा आवश्यक रूप से इसे विभाजित नहीं करती है, एक रेखा जो कोण के भुजाओं को बढ़ाती है इसे अर्धक नहीं करती है और एक रेखा जो कोण को दो असमान भागों में विभाजित करती है, अर्धक की परिभाषा के विरोधी है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate geometric terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोनाच्या द्विभाजकाची व्याख्या काय आहे?",
+          "choices": [
+            "एक किरण जो कोनाला दोन समान भागांमध्ये विभाजित करतो",
+            "एक रेषा जी कोनाला लंब आहे",
+            "एक रेषा जी कोनाच्या बाजूंना वाढवते",
+            "एक रेषा जी कोनाला दोन असमान भागांमध्ये विभाजित करते"
+          ],
+          "solution": "एक कोनाचा द्विभाजक हा एक किरण आहे जो कोनाला दोन समान भागांमध्ये विभाजित करतो, ही आधुनिक भूमितीची आधारभूत व्याख्या आहे. कोनाला लंब असलेली रेषा त्याला विभाजित करत नाही, कोनाच्या बाजूंना वाढवणारी रेषा त्याला द्विभाजित करत नाही आणि कोनाला दोन असमान भागांमध्ये विभाजित करणारी रेषा द्विभाजकाच्या व्याख्येच्या विरोधात आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses angle bisector with perpendicular line",
+        "Confuses angle bisector with an extension of angle sides",
+        "Confuses the definition of an angle bisector with a non-bisector"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly option 0. The other options represent common misconceptions about angle bisectors, which the author correctly identifies.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 76,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 77,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:23:30.720Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following methods can be used to draw a perpendicular at a point on a line?",
+      "choices": [
+        "Only using a ruler",
+        "Only using a protractor",
+        "Only using a set square",
+        "Using a compass, set square, or protractor"
+      ],
+      "answerIndex": 3,
+      "solution": "A perpendicular can be drawn at a point on a line using a compass, set square, or protractor, as each tool allows for accurate angle measurement or construction. A ruler alone cannot ensure a 90-degree angle, a protractor alone may lack precision without a straightedge, and a set square alone may not be sufficient without a way to mark the perpendicular line.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी विधि एक रेखा पर एक बिंदु पर लंब खींचने के लिए प्रयोग की जा सकती है?",
+          "choices": [
+            "केवल एक पैमाना के साथ",
+            "केवल एक डिग्री मापक के साथ",
+            "केवल एक सेट स्क्वेयर के साथ",
+            "एक कम्पास, सेट स्क्वेयर, या डिग्री मापक के साथ"
+          ],
+          "solution": "एक रेखा पर एक बिंदु पर लंब कम्पास, सेट स्क्वेयर या डिग्री मापक के साथ खींचा जा सकता है, क्योंकि प्रत्येक उपकरण कोण के सटीक माप या निर्माण की अनुमति देता है। केवल पैमाना एक 90 डिग्री कोण सुनिश्चित नहीं कर सकता, डिग्री मापक केवल एक सीधी किनारे के बिना अक्सर असटीक होता है, और सेट स्क्वेयर केवल एक लंब रेखा चिह्नित करने के तरीके के बिना पर्याप्त नहीं हो सकता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पद्धती रेखेवरील बिंदूवर लंब रेखा काढण्यासाठी वापरता येऊ शकते?",
+          "choices": [
+            "केवळ रुळ वापरून",
+            "केवळ प्रोट्रॅक्टर वापरून",
+            "केवळ सेट स्क्वेअर वापरून",
+            "कंपास, सेट स्क्वेअर किंवा प्रोट्रॅक्टर वापरून"
+          ],
+          "solution": "रेखेवरील बिंदूवर लंब रेखा कंपास, सेट स्क्वेअर किंवा प्रोट्रॅक्टर वापरून काढता येते, कारण या सर्व उपकरणांमध्ये खासगी कोन मोजण्यासाठी किंवा बांधण्यासाठी अचूकता असते. केवळ रुळ वापरून 90 अंशाचा कोन खात्री नसतो, प्रोट्रॅक्टर वापरून थेट रेखा न असल्यास अचूकता नसते आणि सेट स्क्वेअर वापरून लंब रेखा नोंदवण्यासाठी एखादी रेखा नसल्यास पुरेशी नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks only a ruler can be used",
+        "Thinks only a protractor can be used",
+        "Thinks only a set square can be used",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A perpendicular can indeed be drawn using a compass, set square, or protractor. The other options are incorrect because they limit the tools unnecessarily.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 73,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 74,
+          "pageStart": 113,
+          "pageEnd": 115,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 75,
+          "pageStart": 116,
+          "pageEnd": 118,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:23:30.720Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following tools is used to draw a circle with a given radius?",
+      "choices": [
+        "Ruler",
+        "Protractor",
+        "Compass",
+        "Set Square"
+      ],
+      "answerIndex": 2,
+      "solution": "A compass is used to draw a circle by fixing one end at a point and rotating the other end around it, maintaining a constant radius. A ruler is used for straight lines, a protractor for measuring angles, and a set square for creating right angles. The compass is the only tool that can create a circle with a specific radius.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा उपकरण दिए गए त्रिज्या के साथ एक वृत्त खींचने के लिए प्रयोग किया जाता है?",
+          "choices": [
+            "रूलर",
+            "प्रोट्रैक्टर",
+            "कम्पास",
+            "सेट स्क्वेयर"
+          ],
+          "solution": "एक कम्पास का उपयोग एक बिंदु पर एक सिरा लगाकर दूसरे सिरे को घुमाकर एक वृत्त खींचने के लिए किया जाता है, जो नियत त्रिज्या बनाए रखता है। एक रूलर सीधी रेखा के लिए, एक प्रोट्रैक्टर कोण मापने के लिए और एक सेट स्क्वेयर समकोण बनाने के लिए प्रयोग किया जाता है। कम्पास ही एक विशिष्ट त्रिज्या के साथ एक वृत्त बनाने वाला एकमात्र उपकरण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता उपकरण दिलेल्या त्रिज्येने वर्तुळ काढण्यासाठी वापरला जातो?",
+          "choices": [
+            "रुळ",
+            "प्रोट्रॅक्टर",
+            "कंपास",
+            "सेट स्क्वेअर"
+          ],
+          "solution": "कंपास एका बिंदूवर एका टोकाला ठेवून दुसऱ्या टोकाला फिरवून वर्तुळ काढण्यासाठी वापरला जातो, जेणेकरून त्रिज्या अचूक राहते. रुळ सरळ रेषा काढण्यासाठी, प्रोट्रॅक्टर कोन मोजण्यासाठी आणि सेट स्क्वेअर समकोन तयार करण्यासाठी वापरला जातो. कंपास हा एकमेव उपकरण आहे जे विशिष्ट त्रिज्येने वर्तुळ तयार करू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for the tools.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ruler with a tool for drawing circles",
+        "Thinks protractor is used for drawing circles",
+        null,
+        "Believes set square is used for drawing circles"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the correct answer is unambiguous. The reasoning provided by the author is accurate and matches the typical misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 73,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 74,
+          "pageStart": 113,
+          "pageEnd": 115,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 75,
+          "pageStart": 116,
+          "pageEnd": 118,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:23:30.720Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "How can you check if two angles are equal after constructing them?",
+      "choices": [
+        "By measuring them with a protractor",
+        "By comparing their sides",
+        "By folding the paper",
+        "By drawing a line between them"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct option is by measuring them with a protractor because a protractor directly measures the degree of an angle, allowing for an accurate comparison. Comparing their sides does not account for the actual angle measurement, folding the paper may not align the angles precisely, and drawing a line between them has no effect on determining the angle's measure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आप कैसे जांच सकते हैं कि दो कोण बनाने के बाद बराबर हैं?",
+          "choices": [
+            "एक प्रोट्रैक्टर के साथ उन्हें मापकर",
+            "उनके भुजाओं की तुलना करके",
+            "कागज को मोड़कर",
+            "उनके बीच एक रेखा खींचकर"
+          ],
+          "solution": "सही विकल्प एक प्रोट्रैक्टर के साथ उन्हें मापकर है क्योंकि प्रोट्रैक्टर सीधे कोण के डिग्री को मापता है, जिससे सटीक तुलना संभव होती है। उनके भुजाओं की तुलना करना कोण के वास्तविक माप को ध्यान में नहीं रखता, कागज को मोड़ना कोणों को सटीक रूप से संरेखित नहीं कर सकता, और उनके बीच एक रेखा खींचना कोण के माप के निर्धारण पर कोई प्रभाव नहीं डालता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कसे तपासाल की दोन खुर्च्या एकसारख्या आहेत की नाही ते बनवल्यानंतर?",
+          "choices": [
+            "प्रोट्रॅक्टर वापरून त्यांना मोजावे",
+            "त्यांच्या बाजू तुलना करून",
+            "कागद बेरीजून",
+            "त्यांच्यात रेषा काढून"
+          ],
+          "solution": "सही विकल्प प्रोट्रॅक्टर वापरून त्यांना मोजावे असा आहे कारण प्रोट्रॅक्टर एका कोनाच्या अंशाचे थेट मोजण्यास मदत करते, जेणेकरून एक अचूक तुलना करता येते. त्यांच्या बाजू तुलना करणे कोनाच्या खर्या मोजमापाची दखल घेत नाही, कागद बेरीजून कोन ठीक तरी जुळत नाहीत आणि त्यांच्यात रेषा काढणे कोनाच्या मोजमापावर कोणताही परिणाम करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses measuring with comparing sides",
+        "Confuses folding paper with measuring",
+        "Confuses drawing a line with measuring"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct method to check if two angles are equal is by measuring them with a protractor. The other options are either incorrect or based on misconceptions about angle comparison.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 76,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 77,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "14. Geometrical Constructions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:23:30.720Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

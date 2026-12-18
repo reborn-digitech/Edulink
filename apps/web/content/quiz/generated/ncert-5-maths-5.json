@@ -703,6 +703,576 @@
       "generatedAt": "2026-10-23T00:17:18.881Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How much distance did Saji walk in the whole day if he walked 3 km 450 m in the morning and 4 km 650 m in the evening?",
+      "choices": [
+        "7 km 100 m",
+        "8 km 100 m",
+        "9 km 100 m",
+        "10 km 100 m"
+      ],
+      "answerIndex": 1,
+      "solution": "Saji walked 3 km 450 m in the morning and 4 km 650 m in the evening. Adding the kilometers gives 3 + 4 = 7 km. Adding the meters gives 450 + 650 = 1,100 m, which is equal to 1 km 100 m. Adding 7 km and 1 km 100 m gives 8 km 100 m. The first option adds the kilometers and meters separately without converting the extra 1,100 m to 1 km 100 m. The third and fourth options are larger than the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "साजी ने दिन भर में कितनी दूरी तय की यदि वह सुबह 3 किमी 450 मी चला और शाम को 4 किमी 650 मी चला?",
+          "choices": [
+            "7 किमी 100 मी",
+            "8 किमी 100 मी",
+            "9 किमी 100 मी",
+            "10 किमी 100 मी"
+          ],
+          "solution": "साजी ने सुबह 3 किमी 450 मी और शाम को 4 किमी 650 मी चला। किलोमीटर जोड़ने पर 3 + 4 = 7 किमी प्राप्त होता है। मीटर जोड़ने पर 450 + 650 = 1,100 मी प्राप्त होता है, जो 1 किमी 100 मी के बराबर है। 7 किमी और 1 किमी 100 मी को जोड़ने पर 8 किमी 100 मी प्राप्त होता है। पहला विकल्प अतिरिक्त 1,100 मी को 1 किमी 100 मी में परिवर्तित किए बिना किलोमीटर और मीटर अलग-अलग जोड़ देता है। तीसरा और चौथा विकल्प सही उत्तर से बड़े हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "साजीने एकूण दिवसभर किती अंतर चालले, जर तो सकाळी 3 किमी 450 मीटर आणि सायंकाळी 4 किमी 650 मीटर चालला?",
+          "choices": [
+            "7 किमी 100 मीटर",
+            "8 किमी 100 मीटर",
+            "9 किमी 100 मीटर",
+            "10 किमी 100 मीटर"
+          ],
+          "solution": "साजीने सकाळी 3 किमी 450 मीटर आणि सायंकाळी 4 किमी 650 मीटर चालला. किमी जोडणे द्वारा 3 + 4 = 7 किमी मिळते. मीटर जोडणे द्वारा 450 + 650 = 1,100 मीटर, जे 1 किमी 100 मीटर च्या बरोबर आहे. 7 किमी आणि 1 किमी 100 मीटर जोडून 8 किमी 100 मीटर मिळते. पहिला विकल्प अतिरिक्त 1,100 मीटर चे 1 किमी 100 मीटर मध्ये रूपांतर करण्याविना किमी आणि मीटर जोडतो. तिसरा आणि चौथा विकल्प खर्च उत्तरापेक्षा मोठे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds the kilometers and meters separately without converting the extra meters to kilometers",
+        null,
+        "does not recognize that 1,100 m is 1 km 100 m",
+        "overestimates the total distance by adding incorrectly"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 8 km 100 m, as 3 km 450 m + 4 km 650 m = 7 km + 1,100 m = 8 km 100 m. The author's solution is correct and matches the reasoning for the distractors.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:05:41.382Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student measures the height of a tree as 12 m 45 cm. What is this height in centimetres?",
+      "choices": [
+        "1245 cm",
+        "12045 cm",
+        "12450 cm",
+        "124500 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 1245 cm because 12 m is 1200 cm, and adding 45 cm gives 1245 cm. A student who adds incorrectly might choose 12045 cm. A student who multiplies incorrectly might choose 12450 cm. A student who multiplies by 1000 might choose 124500 cm.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक पेड़ की ऊंचाई 12 मीटर 45 सेमी मापता है। इस ऊंचाई के सेंटीमीटर में क्या होगी?",
+          "choices": [
+            "1245 सेमी",
+            "12045 सेमी",
+            "12450 सेमी",
+            "124500 सेमी"
+          ],
+          "solution": "सही उत्तर 1245 सेमी है क्योंकि 12 मीटर 1200 सेमी होता है, और 45 सेमी जोड़ने पर 1245 सेमी प्राप्त होता है। गलती से जोड़ने वाला छात्र 12045 सेमी चुन सकता है। गलती से गुणा करने वाला छात्र 12450 सेमी चुन सकता है। 1000 से गुणा करने वाला छात्र 124500 सेमी चुन सकता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology for measurements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका झाडाची उंची 12 मी 45 सेमी असे मोजली. ही उंची सेंटीमीटरमध्ये किती असेल?",
+          "choices": [
+            "1245 सेमी",
+            "12045 सेमी",
+            "12450 सेमी",
+            "124500 सेमी"
+          ],
+          "solution": "योग्य उत्तर 1245 सेमी आहे कारण 12 मी 1200 सेमी आहे, आणि 45 सेमी मिळवल्याने 1245 सेमी मिळतो. चुकीच्या प्रकारे जोडल्यास विद्यार्थी 12045 सेमी निवडू शकतो. चुकीच्या प्रकारे गुणल्यास विद्यार्थी 12450 सेमी निवडू शकतो. 1000 ने गुणल्यास विद्यार्थी 124500 सेमी निवडू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds incorrectly",
+        "multiplies incorrectly",
+        "multiplies by 1000"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The conversion from meters to centimeters is properly explained, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:05:41.382Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A student measures the length of a line as 36 mm. How can this length be expressed in centimetres and millimetres?",
+      "choices": [
+        "3 cm 6 mm",
+        "30 cm 6 mm",
+        "3 cm 60 mm",
+        "30 cm 60 mm"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 3 cm 6 mm because 36 mm is equal to 3 cm and 6 mm. A student who misunderstands the conversion between millimetres and centimetres might think it is 30 cm 6 mm. A student who incorrectly adds the millimetre value might think it is 3 cm 60 mm. A student who makes a mistake in both conversion and addition might think it is 30 cm 60 mm.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक रेखा की लंबाई 36 मिमी मापता है। इस लंबाई को सेंटीमीटर और मिमी में कैसे व्यक्त किया जा सकता है?",
+          "choices": [
+            "3 सेंटीमीटर 6 मिमी",
+            "30 सेंटीमीटर 6 मिमी",
+            "3 सेंटीमीटर 60 मिमी",
+            "30 सेंटीमीटर 60 मिमी"
+          ],
+          "solution": "सही उत्तर 3 सेंटीमीटर 6 मिमी है क्योंकि 36 मिमी बराबर 3 सेंटीमीटर और 6 मिमी होता है। एक छात्र जो मिमी और सेंटीमीटर के बीच के रूपांतरण को गलत समझता है, वह यह सोच सकता है कि यह 30 सेंटीमीटर 6 मिमी है। एक छात्र जो मिमी मान को गलती से जोड़ देता है, वह यह सोच सकता है कि यह 3 सेंटीमीटर 60 मिमी है। एक छात्र जो रूपांतरण और जोड़ दोनों में गलती करता है, वह यह सोच सकता है कि यह 30 सेंटीमीटर 60 मिमी है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard Indian educational terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक विद्यार्थी रेषेचे लांबी 36 मिमी मोजतो. ही लांबी सेंटीमीटर आणि मिमी मध्ये कसे व्यक्त केली जाऊ शकते?",
+          "choices": [
+            "3 सें.मी. 6 मिमी.",
+            "30 सें.मी. 6 मिमी.",
+            "3 सें.मी. 60 मिमी.",
+            "30 सें.मी. 60 मिमी."
+          ],
+          "solution": "योग्य उत्तर 3 सें.मी. 6 मिमी. आहे कारण 36 मिमी हा 3 सें.मी. आणि 6 मिमी. बरोबर आहे. मिमी आणि सें.मी. च्या रूपांतराची चुकीची समज असलेला विद्यार्थी त्याला 30 सें.मी. 6 मिमी. म्हणू शकतो. मिमी मूल्याची चुकीची बेरीज करणारा विद्यार्थी 3 सें.मी. 60 मिमी. म्हणू शकतो. रूपांतर आणि बेरीज दोन्हीमध्ये चूक करणारा विद्यार्थी 30 सें.मी. 60 मिमी. म्हणू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi technical terms for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses millimetres with centimetres",
+        "adds the millimetre value incorrectly",
+        "adds the millimetre value incorrectly and confuses units"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3 cm 6 mm, as 36 mm equals 3 cm and 6 mm. The distractors reflect common misconceptions: confusing millimeters with centimeters, adding incorrectly, and combining both errors.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:05:41.382Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The total length of a route from Dibrugarh to Kanniyakumari is 4,187 km. If a train travels 1,200 km, how much more distance is left to cover?",
+      "choices": [
+        "2,987 km",
+        "2,980 km",
+        "2,985 km",
+        "2,977 km"
+      ],
+      "answerIndex": 0,
+      "solution": "The total distance is 4,187 km. After traveling 1,200 km, the remaining distance is 4,187 - 1,200 = 2,987 km. A pupil might subtract incorrectly, getting 2,980 km. They might also make a mistake in the subtraction process, thinking it is 2,985 km. Another pupil might subtract 1,200 from 4,180 instead of 4,187, getting 2,977 km.",
+      "checkExpr": "4187-1200",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डिब्रूगढ़ से कन्नियाकुमारी तक एक मार्ग की कुल लंबाई 4,187 किमी है। यदि एक ट्रेन 1,200 किमी यात्रा करती है, तो कवर करने के लिए कितनी अधिक दूरी बची हुई है?",
+          "choices": [
+            "2,987 किमी",
+            "2,980 किमी",
+            "2,985 किमी",
+            "2,977 किमी"
+          ],
+          "solution": "कुल दूरी 4,187 किमी है। 1,200 किमी यात्रा करने के बाद, शेष दूरी 4,187 - 1,200 = 2,987 किमी है। एक छात्र गलती से घटा देगा और 2,980 किमी प्राप्त करेगा। वे घटाने की प्रक्रिया में गलती कर सकते हैं, जिसमें 2,985 किमी प्राप्त हो सकता है। एक अन्य छात्र 4,187 के बजाय 4,180 से 1,200 घटा देगा, जिससे 2,977 किमी प्राप्त होगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with appropriate mathematical terminology and consistent answer choices.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डिब्रूगड ते कन्नियाकुमारी पर्यंत रस्त्याची एकूण लांबी 4,187 किमी आहे. जर एका रेल्वेने 1,200 किमी प्रवास केला, तर किती अधिक अंतर शिल्लक राहिले?",
+          "choices": [
+            "2,987 किमी",
+            "2,980 किमी",
+            "2,985 किमी",
+            "2,977 किमी"
+          ],
+          "solution": "एकूण अंतर 4,187 किमी आहे. 1,200 किमी प्रवास केल्यानंतर, उरलेले अंतर 4,187 - 1,200 = 2,987 किमी आहे. एका विद्यार्थ्याने चुकून बेरीज केली असेल, ज्यामुळे 2,980 किमी मिळाले. त्याच विद्यार्थ्याने बेरीज करताना चुक केली असेल, ज्यामुळे 2,985 किमी मिळाले. एका विद्यार्थ्याने 4,187 ऐवजी 4,180 मधून 1,200 बेरीज केले, ज्यामुळे 2,977 किमी मिळाले.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution explanation correctly identifies the correct answer and explains why the other options are incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "subtracts incorrectly",
+        "makes a mistake in subtraction process",
+        "subtracts 1,200 from 4,180 instead of 4,187"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2,987 km, calculated as 4,187 - 1,200. The distractors reflect plausible subtraction errors, making them valid distractors for a math problem at this level.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:05:41.382Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student measures the length of a sprout over 4 days. On day 1, the sprout is 2 cm 5 mm. On day 2, it is 4 cm 7 mm. What is the total growth of the sprout over these two days?",
+      "choices": [
+        "7 cm 2 mm",
+        "6 cm 12 mm",
+        "6 cm 2 mm",
+        "7 cm 12 mm"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 7 cm 2 mm because 2 cm 5 mm + 4 cm 7 mm = 6 cm 12 mm, which is 7 cm 2 mm. A student who fails to convert 12 mm to 1 cm might think it is 6 cm 12 mm. A student who adds the centimetres and millimetres separately might think it is 6 cm 2 mm. A student who adds incorrectly might think it is 7 cm 12 mm.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक अंकुर की लंबाई 4 दिनों में मापता है। दिन 1 पर, अंकुर 2 सेमी 5 मिमी है। दिन 2 पर, यह 4 सेमी 7 मिमी है। इन दो दिनों में अंकुर की कुल वृद्धि क्या है?",
+          "choices": [
+            "7 सेमी 2 मिमी",
+            "6 सेमी 12 मिमी",
+            "6 सेमी 2 मिमी",
+            "7 सेमी 12 मिमी"
+          ],
+          "solution": "सही उत्तर 7 सेमी 2 मिमी है क्योंकि 2 सेमी 5 मिमी + 4 सेमी 7 मिमी = 6 सेमी 12 मिमी, जो 7 सेमी 2 मिमी है। एक छात्र जो 12 मिमी को 1 सेमी में बदलना भूल जाता है, वह सोच सकता है कि यह 6 सेमी 12 मिमी है। एक छात्र जो सेमी और मिमी को अलग-अलग जोड़ देता है, वह सोच सकता है कि यह 6 सेमी 2 मिमी है। एक छात्र जो गलती से जोड़ देता है, वह सोच सकता है कि यह 7 सेमी 12 मिमी है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terms for measurements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने 4 दिवसांत एका बियाण्याच्या बागाडूच्या लांबीचे निरीक्षण केले. दिवस 1 ला, बागाडू 2 सें.मी. 5 मिमी. आहे. दिवस 2 ला, तो 4 सें.मी. 7 मिमी. आहे. या दोन दिवसांत बागाडूचा एकूण वाढ किती आहे?",
+          "choices": [
+            "7 सें.मी. 2 मिमी.",
+            "6 सें.मी. 12 मिमी.",
+            "6 सें.मी. 2 मिमी.",
+            "7 सें.मी. 12 मिमी."
+          ],
+          "solution": "बरोबर उत्तर 7 सें.मी. 2 मिमी. आहे कारण 2 सें.मी. 5 मिमी. + 4 सें.मी. 7 मिमी. = 6 सें.मी. 12 मिमी., जो 7 सें.मी. 2 मिमी. आहे. 12 मिमी. ला 1 सें.मी. मध्ये बदलण्याचा चूक केलेला विद्यार्थी 6 सें.मी. 12 मिमी. असे समजेल. सें.मी. आणि मिमी. जुळ्या वेगळ्या पद्धतीने जोडल्यामुळे विद्यार्थी 6 सें.मी. 2 मिमी. असे समजेल. चूक करून जोडल्यामुळे विद्यार्थी 7 सें.मी. 12 मिमी. असे समजेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for measurements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "fails to convert millimetres to centimetres",
+        "adds separately without conversion",
+        "adds incorrectly without conversion"
+      ],
+      "solverAnswers": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 7 cm 2 mm, as 2 cm 5 mm + 4 cm 7 mm = 6 cm 12 mm = 7 cm 2 mm. The author's explanations for the distractors are valid and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:05:41.382Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the height of the Statue of Unity is 182 m, and it is doubled, what is the height of the new statue?",
+      "choices": [
+        "364 m",
+        "362 m",
+        "360 m",
+        "366 m"
+      ],
+      "answerIndex": 0,
+      "solution": "The height of the Statue of Unity is 182 m. If it is doubled, the new height is 182 × 2 = 364 m. A pupil might think that doubling 182 gives 362 m, not realizing that 182 × 2 is 364. They might also make a mistake in multiplication, thinking it is 360 m. Another pupil might double 183 instead of 182, getting 366 m.",
+      "checkExpr": "182*2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एकता के मूर्ति की ऊंचाई 182 मीटर है, और इसे दोगुना कर दिया जाए, तो नई मूर्ति की ऊंचाई क्या होगी?",
+          "choices": [
+            "364 मी",
+            "362 मी",
+            "360 मी",
+            "366 मी"
+          ],
+          "solution": "एकता के मूर्ति की ऊंचाई 182 मी है। यदि इसे दोगुना कर दिया जाए, तो नई ऊंचाई 182 × 2 = 364 मी होगी। एक छात्र शायद सोचेगा कि 182 को दोगुना करने से 362 मी प्राप्त होता है, लेकिन यह नहीं समझेगा कि 182 × 2 = 364 होता है। वह गुणन में भी गलती कर सकता है, जिससे 360 मी प्राप्त हो सकता है। एक अन्य छात्र 182 के बजाय 183 को दोगुना कर देगा, जिससे 366 मी प्राप्त होगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "स्टॅट्यू ऑफ युनिटीची उंची 182 मी आहे, आणि ती दुप्पट केली जाते, तर नवीन स्टॅट्यूची उंची किती असेल?",
+          "choices": [
+            "364 मी",
+            "362 मी",
+            "360 मी",
+            "366 मी"
+          ],
+          "solution": "स्टॅट्यू ऑफ युनिटीची उंची 182 मी आहे. जर ती दुप्पट केली जाते, तर नवीन उंची 182 × 2 = 364 मी असते. एका विद्यार्थ्याला असे वाटू शकते की 182 चे दुप्पट करून 362 मी मिळते, परंतु 182 × 2 = 364 असे आहे. त्याला गणितात चूक करावी लागू शकते, असे वाटू शकते की 360 मी मिळते. एका विद्यार्थ्याला 182 च्या बरोबर 183 चे दुप्पट करून 366 मी मिळते असे वाटू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for mathematical operations and measurements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "thinks 182 × 2 = 362",
+        "makes a mistake in multiplication",
+        "doubles 183 instead of 182"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 364 m, as 182 × 2 = 364. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm105.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Far and Near"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:05:41.382Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

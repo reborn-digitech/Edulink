@@ -426,6 +426,114 @@
       "generatedAt": "2026-10-21T08:36:07.369Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of secularism as practiced in India?",
+      "choices": [
+        "A state religion being declared",
+        "Government funding for religious institutions",
+        "Gazetted holidays including festivals of all religions",
+        "Mandatory religious education in schools"
+      ],
+      "answerIndex": 2,
+      "solution": "Gazetted holidays including festivals of all religions reflect secularism in India by ensuring equal recognition of different faiths. Declaring a state religion violates the principle of secularism. Government funding for religious institutions could favor certain religions, undermining neutrality. Mandatory religious education would not be inclusive or neutral.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन भारत में अमूर्तता के रूप में अभ्यास का एक उदाहरण है?",
+          "choices": [
+            "एक राज्य धर्म की घोषणा",
+            "धार्मिक संस्थानों के लिए सरकारी वित्त पोषण",
+            "सभी धर्मों के त्योहारों के साथ घोषित अवकाश",
+            "स्कूलों में अनिवार्य धार्मिक शिक्षा"
+          ],
+          "solution": "सभी धर्मों के त्योहारों के साथ घोषित अवकाश भारत में अमूर्तता को दर्शाता है क्योंकि यह विभिन्न धर्मों के समान स्वीकृति सुनिश्चित करता है। एक राज्य धर्म की घोषणा अमूर्तता के सिद्धांत के विरुद्ध होती है। धार्मिक संस्थानों के लिए सरकारी वित्त पोषण कुछ धर्मों के पक्ष में हो सकता है, जो उदासीनता को अस्पष्ट करता है। अनिवार्य धार्मिक शिक्षा समावेशी या उदासीन नहीं होगी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. 'अमूर्तता' is the correct term for 'secularism' in Hindi educational contexts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते भारतात असलेल्या सॅक्युलरिझमच्या अंमलात आणण्याचे उदाहरण आहे?",
+          "choices": [
+            "एका धर्माला राज्य धर्म म्हणून जाहीर करणे",
+            "धार्मिक संस्थांसाठी सरकारी निधी",
+            "सर्व धर्मांच्या उत्सवांचा समावेश असलेले घोषित दिवस",
+            "शाळांमध्ये अनिवार्य धार्मिक शिक्षण"
+          ],
+          "solution": "घोषित दिवसांमध्ये सर्व धर्मांच्या उत्सवांचा समावेश असल्याने भारतात सॅक्युलरिझम दर्शवला जातो, ज्यामुळे विविध धर्मांचा समान ओळख असतो. राज्य धर्म जाहीर करणे सॅक्युलरिझमच्या तत्त्वाला उल्लंघन करते. धार्मिक संस्थांसाठी सरकारी निधी विशिष्ट धर्मांना फायदा देऊ शकतो, ज्यामुळे निष्पक्षता नष्ट होऊ शकते. अनिवार्य धार्मिक शिक्षण असल्याने समावेशक आणि निष्पक्ष नसेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for secularism and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the concept of secularism",
+        "Misinterprets state support as funding for religious institutions",
+        null,
+        "Believing that secularism requires religious instruction in schools"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as gazetted holidays including festivals of all religions reflect India's secularism. The other options either contradict secularism or misrepresent it, and the author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps108.pdf",
+          "ordinal": 16,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: Secularism",
+            "8.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps108.pdf",
+          "ordinal": 17,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 8: Secularism",
+            "8.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps108.pdf",
+          "ordinal": 18,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 8: Secularism",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps108.pdf",
+          "ordinal": 19,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 8: Secularism",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T18:23:34.083Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

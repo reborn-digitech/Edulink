@@ -1,0 +1,1210 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 8 — Sound",
+  "name": "Sound",
+  "slug": "balbharati-physics-11-sound",
+  "summary": "This chapter explains the properties and behavior of sound waves, including their production, propagation, and characteristics.",
+  "position": 8,
+  "source": "generated against Balbharati Physics, Class 11, chapter 8 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "ध्वनि",
+      "summary": "इस अध्याय में ध्वनि तरंगों के गुण और व्यवहार के बारे में समझाया गया है, जिसमें उत्पादन, प्रसार और विशेषताएं शामिल हैं।"
+    },
+    "mr": {
+      "name": "ध्वनी",
+      "summary": "हा अध्याय ध्वनी तरंगांच्या वैशिष्ट्यांच्या आणि वर्तनाच्या अभ्यासाचा आहे, ज्यामध्ये तयारी, प्रसार आणि वैशिष्ट्ये समाविष्ट आहेत."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T07:03:40.910Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the study of production, transmission, and reception of sound?",
+      "choices": [
+        "Acoustics",
+        "Optics",
+        "Thermodynamics",
+        "Electromagnetism"
+      ],
+      "answerIndex": 0,
+      "solution": "Acoustics is the scientific study of sound, including how it is produced, transmitted, and received. Optics deals with light, thermodynamics with heat and energy, and electromagnetism with electric and magnetic forces. Therefore, acoustics is the correct term for the study of sound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ध्वनि के उत्पादन, संचरण और ग्रहण के अध्ययन के लिए शब्द क्या है?",
+          "choices": [
+            "एकूस्टिक्स",
+            "ऑप्टिक्स",
+            "ऊष्मागतिकी",
+            "विद्युत चुंबकत्व"
+          ],
+          "solution": "एकूस्टिक्स ध्वनि के वैज्ञानिक अध्ययन के लिए शब्द है, जिसमें इसके उत्पादन, संचरण और ग्रहण शामिल है। ऑप्टिक्स प्रकाश से संबंधित है, ऊष्मागतिकी ऊष्मा और ऊर्जा से संबंधित है, और विद्युत चुंबकत्व विद्युत और चुंबकीय बलों से संबंधित है। इसलिए, ध्वनि के अध्ययन के लिए एकूस्टिक्स सही शब्द है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and structure of the original English question. All options are correctly translated and maintain their original meaning. The correct answer remains in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ध्वनीच्या उत्पादन, प्रसार आणि ग्रहणाच्या अभ्यासासाठी कोणते शब्द वापरला जातो?",
+          "choices": [
+            "अकूस्टिक्स",
+            "ऑप्टिक्स",
+            "ऊष्मागतिकी",
+            "विद्युतचुंबकत्व"
+          ],
+          "solution": "अकूस्टिक्स हा ध्वनीच्या वैज्ञानिक अभ्यासाचा शब्द आहे, ज्यामध्ये त्याचे उत्पादन, प्रसार आणि ग्रहण समाविष्ट आहे. ऑप्टिक्स हा प्रकाशाशी संबंधित आहे, ऊष्मागतिकी हा उष्मा आणि ऊर्जेशी संबंधित आहे आणि विद्युतचुंबकत्व हा विद्युत आणि चुंबकीय बलांशी संबंधित आहे. त्यामुळे, ध्वनीच्या अभ्यासासाठी अकूस्टिक्स हा योग्य शब्द आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses acoustics with optics, which is the study of light.",
+        "Confuses acoustics with thermodynamics, which is the study of heat and energy.",
+        "Confuses acoustics with electromagnetism, which is the study of electric and magnetic forces."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic recall. The correct answer is clearly 'Acoustics,' and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 214,
+          "pageStart": 160,
+          "pageEnd": 160,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 215,
+          "pageStart": 160,
+          "pageEnd": 161,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 216,
+          "pageStart": 161,
+          "pageEnd": 161,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What happens to the recorded frequency when there is relative approach between the listener and the source?",
+      "choices": [
+        "It decreases",
+        "It increases",
+        "It remains the same",
+        "It becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "When there is relative approach between the listener and the source, the recorded frequency increases. This is because the listener is moving towards the source or the source is moving towards the listener, causing the waves to be compressed and the frequency to be higher than the emitted frequency. The other options are incorrect because a decrease or no change in frequency occurs during relative recede, and the frequency cannot become zero in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब श्रोता और स्रोत के बीच सापेक्ष आगमन होता है तो रिकॉर्ड की गई आवृत्ति क्या होती है?",
+          "choices": [
+            "यह कम हो जाती है",
+            "यह बढ़ जाती है",
+            "यह एक ही रहती है",
+            "यह शून्य हो जाती है"
+          ],
+          "solution": "जब श्रोता और स्रोत के बीच सापेक्ष आगमन होता है तो रिकॉर्ड की गई आवृत्ति बढ़ जाती है। इसका कारण यह है कि श्रोता स्रोत की ओर गति कर रहा होता है या स्रोत श्रोता की ओर गति कर रहा होता है, जिसके कारण तरंगें संपीड़ित हो जाती हैं और आवृत्ति उत्सर्जित आवृत्ति की तुलना में अधिक हो जाती है। अन्य विकल्प गलत हैं क्योंकि आवृत्ति में कमी या कोई परिवर्तन न होना सापेक्ष पृथक्करण के समय होता है और इस संदर्भ में आवृत्ति शून्य नहीं हो सकती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. All options and the solution are correctly translated and maintain the intended logic.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "काही अंतरावर असलेल्या ऐकून घेणार्‍या आणि स्रोताच्या दरम्यान असलेल्या जवळ येण्यामुळे रेकॉर्ड केलेल्या विस्तारावर काय परिणाम होतो?",
+          "choices": [
+            "तो कमी होतो",
+            "तो वाढतो",
+            "तो बरोबर राहतो",
+            "तो शून्य होतो"
+          ],
+          "solution": "जेव्हा ऐकून घेणार्‍या आणि स्रोताच्या दरम्यान जवळ येणे होते, तेव्हा रेकॉर्ड केलेला विस्तार वाढतो. हे कारण ऐकून घेणारा स्रोताकडे जात आहे किंवा स्रोत ऐकून घेणार्‍याकडे जात आहे, ज्यामुळे तरंग दाबले जातात आणि विस्तार उत्सर्जित विस्तारापेक्षा जास्त असतो. इतर विकल्प अयोग्य आहेत कारण विस्तार कमी किंवा बदल नसतो तेव्हा दूर जाणे होते आणि या संदर्भात विस्तार शून्य होऊ शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical meaning. 'विस्तार' is the correct Marathi term for 'frequency' in this context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses relative approach with relative recede",
+        null,
+        "does not understand the effect of relative motion on frequency",
+        "incorrectly assumes no change in frequency during motion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that relative approach increases the recorded frequency due to wave compression. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 220,
+          "pageStart": 163,
+          "pageEnd": 164,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 221,
+          "pageStart": 164,
+          "pageEnd": 165,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 222,
+          "pageStart": 165,
+          "pageEnd": 166,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about transverse waves?",
+      "choices": [
+        "They can travel through gases only",
+        "They can travel through liquids and gases",
+        "They can travel through solids and on the surface of liquids",
+        "They can travel through vacuum"
+      ],
+      "answerIndex": 2,
+      "solution": "Transverse waves can travel through solids and on the surface of liquids because they require a medium with shape elasticity. They cannot travel through gases or vacuum as they need a medium to propagate. The option stating they can travel through solids and on the surface of liquids is correct. The other options are incorrect because they either restrict the medium too much or suggest they can travel through vacuum, which is not true for transverse waves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अनुप्रस्थ तरंगों के बारे में सही है?",
+          "choices": [
+            "वे केवल गैसों में यात्रा कर सकती हैं",
+            "वे तरल पदार्थों और गैसों में यात्रा कर सकती हैं",
+            "वे ठोस पदार्थों और तरल पदार्थों की सतह पर यात्रा कर सकती हैं",
+            "वे निर्वात में यात्रा कर सकती हैं"
+          ],
+          "solution": "अनुप्रस्थ तरंगें ठोस पदार्थों और तरल पदार्थों की सतह पर यात्रा कर सकती हैं क्योंकि उन्हें आकृति प्रत्यास्थता वाले माध्यम की आवश्यकता होती है। वे गैसों या निर्वात में यात्रा नहीं कर सकतीं क्योंकि उन्हें प्रसारित होने के लिए एक माध्यम की आवश्यकता होती है। ठोस पदार्थों और तरल पदार्थों की सतह पर यात्रा कर सकती हैं के कथन के अनुसार विकल्प सही है। अन्य विकल्प गलत हैं क्योंकि वे माध्यम को बहुत अधिक सीमित कर देते हैं या निर्वात में यात्रा कर सकती हैं के अनुमान को सुझाते हैं, जो अनुप्रस्थ तरंगों के लिए सही नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते तरंगांच्या अनुलंब तरंगांबद्दल खरे आहे?",
+          "choices": [
+            "ते फक्त वायूमध्ये पसरू शकतात",
+            "ते द्रव आणि वायूमध्ये पसरू शकतात",
+            "ते घन पदार्थ आणि द्रवांच्या पृष्ठभागावर पसरू शकतात",
+            "ते निर्वातात पसरू शकतात"
+          ],
+          "solution": "अनुलंब तरंग घन पदार्थ आणि द्रवांच्या पृष्ठभागावर पसरू शकतात कारण त्यांना आकृती पातळी असलेल्या माध्यमाची आवश्यकता असते. ते वायू किंवा निर्वातात पसरू शकत नाहीत कारण त्यांना पसरण्यासाठी माध्यम आवश्यक असते. जो विकल्प अनुलंब तरंग घन पदार्थ आणि द्रवांच्या पृष्ठभागावर पसरू शकतात असे सांगतो तो बरोबर आहे. इतर विकल्प चुकीचे आहेत कारण ते माध्यम खूप जास्त बांधकाम करतात किंवा निर्वातात पसरू शकतात असे सूचित करतात, जे अनुलंब तरंगांसाठी खरे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the properties of longitudinal waves with transverse waves",
+        "Fails to distinguish between the mediums transverse and longitudinal waves can travel through",
+        null,
+        "Misunderstands the requirement of a medium for transverse waves"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as transverse waves require a medium with shape elasticity, such as solids and the surface of liquids. The author's reasoning is accurate and aligns with the physics of wave propagation.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 205,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 206,
+          "pageStart": 154,
+          "pageEnd": 154,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 207,
+          "pageStart": 155,
+          "pageEnd": 155,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How does reverberation affect the clarity of sound in a hall?",
+      "choices": [
+        "It makes the sound clearer",
+        "It causes the sound to be prolonged and mixed",
+        "It increases the volume of the sound",
+        "It reduces the loudness of the sound"
+      ],
+      "answerIndex": 1,
+      "solution": "Reverberation causes sound waves to reflect multiple times, leading to a continuous sound that mixes with the original sound, making it less clear. The other options do not accurately describe the effect of reverberation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हॉल में ध्वनि की स्पष्टता पर प्रतिध्वनि कैसे प्रभावित करती है?",
+          "choices": [
+            "यह ध्वनि को स्पष्ट बना देती है",
+            "यह ध्वनि को लंबे समय तक बनाए रखती है और मिश्रित कर देती है",
+            "यह ध्वनि की तीव्रता बढ़ा देती है",
+            "यह ध्वनि की लौड़नेस कम कर देती है"
+          ],
+          "solution": "प्रतिध्वनि ध्वनि तरंगों के कई बार परावर्तित होने के कारण होती है जिसके कारण मूल ध्वनि के साथ मिलकर लगातार ध्वनि बनी रहती है जिसके कारण ध्वनि कम स्पष्ट हो जाती है। अन्य विकल्प प्रतिध्वनि के प्रभाव का सही वर्णन नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोंपलीत ध्वनीच्या स्पष्टतेवर परावर्तन कसे प्रभावित करते?",
+          "choices": [
+            "ते ध्वनीला स्पष्ट करते",
+            "ते ध्वनी लांब करतो आणि मिसळतो",
+            "ते ध्वनीच्या आवाजाची वाढ करते",
+            "ते ध्वनीच्या जोराची कमी करते"
+          ],
+          "solution": "परावर्तन ध्वनी तरंगांना एकापेक्षा जास्त वेळा परावर्तित करते, ज्यामुळे मूळ ध्वनीशी मिसळलेला एक चक्रीवार ध्वनी तयार होतो, जो स्पष्टता कमी करतो. इतर विकल्प परावर्तनच्या प्रभावाचे योग्य वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and natural, with appropriate Marathi terminology for a textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that sound reflection always improves clarity, not considering that excessive reflection causes confusion",
+        null,
+        "Student thinks reverberation only affects volume, not clarity or timing",
+        "Student confuses reverberation with sound absorption, thinking it makes sound quieter instead of more prolonged and mixed."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the solution correctly identifies option 1 as the correct answer. The author's reasoning for the distractors aligns with common misconceptions about reverberation.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 214,
+          "pageStart": 160,
+          "pageEnd": 160,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 215,
+          "pageStart": 160,
+          "pageEnd": 161,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 216,
+          "pageStart": 161,
+          "pageEnd": 161,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a longitudinal wave?",
+      "choices": [
+        "Light waves",
+        "Sound waves",
+        "Water waves",
+        "Radio waves"
+      ],
+      "answerIndex": 1,
+      "solution": "Sound waves are longitudinal waves because the particles of the medium vibrate parallel to the direction of wave propagation. Light waves, water waves, and radio waves are transverse waves. Hence, the correct answer is sound waves.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन अनुदैर्ध्य तरंग है?",
+          "choices": [
+            "प्रकाश तरंगें",
+            "ध्वनि तरंगें",
+            "जल तरंगें",
+            "रेडियो तरंगें"
+          ],
+          "solution": "ध्वनि तरंगें अनुदैर्ध्य तरंगें होती हैं क्योंकि माध्यम के कण तरंग प्रसार की दिशा के समांतर कंपन करते हैं। प्रकाश तरंगें, जल तरंगें और रेडियो तरंगें अनुप्रस्थ तरंगें होती हैं। अतः सही उत्तर ध्वनि तरंगें है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms (like 'अनुदैर्ध्य तरंग' for longitudinal wave) are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अनुदैर्घ्य तरंग आहे?",
+          "choices": [
+            "प्रकाश तरंग",
+            "ध्वनी तरंग",
+            "पाणी तरंग",
+            "रेडिओ तरंग"
+          ],
+          "solution": "ध्वनी तरंग अनुदैर्घ्य तरंग आहेत कारण माध्यमाच्या कणांचा कंपन तरंग प्रसाराच्या दिशेत असतो. प्रकाश तरंग, पाणी तरंग आणि रेडिओ तरंग अनुप्रस्थ तरंग आहेत. म्हणूनच योग्य उत्तर ध्वनी तरंग आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses types of waves",
+        null,
+        "Misunderstands the nature of water waves",
+        "Confuses radio waves with longitudinal waves"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. Sound waves are indeed longitudinal, while light, water, and radio waves are transverse (or a mix, as water waves can be both). The misconceptions listed are valid and reflect common student errors.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 208,
+          "pageStart": 155,
+          "pageEnd": 156,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 209,
+          "pageStart": 156,
+          "pageEnd": 156,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 210,
+          "pageStart": 157,
+          "pageEnd": 157,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A listener is moving towards a stationary source of sound with a velocity equal to the speed of sound in air. What is the effect on the frequency of the sound recorded by the listener?",
+      "choices": [
+        "It doubles",
+        "It remains the same",
+        "It becomes zero",
+        "It becomes infinity"
+      ],
+      "answerIndex": 0,
+      "solution": "If a listener is moving towards a stationary source with a velocity equal to the speed of sound, the observed frequency doubles. This is because the listener is effectively moving into the waves, increasing the number of waves encountered per second. The other options either incorrectly assume no change in frequency, or suggest extreme and unrealistic outcomes that are not supported by the Doppler effect formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक श्रोता वायु में ध्वनि के वेग के बराबर वेग से एक स्थिर ध्वनि स्रोत की ओर गति कर रहा है। श्रोता द्वारा रिकॉर्ड की गई ध्वनि की आवृत्ति पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह दुगनी हो जाती है",
+            "यह समान रहती है",
+            "यह शून्य हो जाती है",
+            "यह अनंत हो जाती है"
+          ],
+          "solution": "यदि एक श्रोता वायु में ध्वनि के वेग के बराबर वेग से एक स्थिर स्रोत की ओर गति कर रहा है, तो प्रेक्षित आवृत्ति दुगनी हो जाती है। यह इसलिए है क्योंकि श्रोता तरंगों में प्रवेश कर रहा है, जिससे प्रति सेकंड भेद जाने वाली तरंगों की संख्या बढ़ जाती है। अन्य विकल्प यह गलत ढंग से मानते हैं कि आवृत्ति में कोई परिवर्तन नहीं होता है, या यह सुझाव देते हैं कि आवृत्ति अत्यधिक और असंभावित परिणामों की ओर जाती है जो डॉप्लर प्रभाव के सूत्र द्वारा समर्थित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer (option 1) is in the same position as in the English version. All distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक ऐकणारा वायुमध्ये ध्वनीच्या वेगाच्या बरोबरीच्या वेगाने एका स्थिर ध्वनी स्रोताकडे जात आहे. ऐकणार्‍याकडून रेकॉर्ड केलेल्या ध्वनीच्या वारंवारतेवर काय परिणाम होतो?",
+          "choices": [
+            "ती दुप्पट होते",
+            "ती अचल रहते",
+            "ती शून्य होते",
+            "ती अनंत होते"
+          ],
+          "solution": "जर एक ऐकणारा स्थिर ध्वनी स्रोताकडे ध्वनीच्या वेगाच्या बरोबरीच्या वेगाने जात असेल तर ऐकलेली वारंवारता दुप्पट होते. हे ऐकणारा तरंगांमध्ये प्रवेश करत असल्यामुळे त्याला प्रति सेकंद अधिक तरंग भेटतात. इतर विकल्प वारंवारतेत कोणताही बदल नसल्याचे चुकीचे असंमत करतात, किंवा अतिशय असंभाव्य निकालांचा अंदाज घालतात जे डॉप्लर प्रभावाच्या सूत्राने समर्थित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes no Doppler shift occurs when there is relative motion between the listener and the source",
+        "Assumes that the listener's motion has no effect on the frequency of the sound",
+        "Assumes that the frequency becomes zero or infinite, which is not supported by the Doppler effect formula in this context."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the Doppler effect for a moving observer and a stationary source, leading to the conclusion that the observed frequency doubles. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 220,
+          "pageStart": 163,
+          "pageEnd": 164,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 221,
+          "pageStart": 164,
+          "pageEnd": 165,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 222,
+          "pageStart": 165,
+          "pageEnd": 166,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A sound wave has a frequency of 3600 Hz and is reflected by a moving object. The reflected frequency detected by the source is 6000 Hz. What does this indicate about the motion of the object?",
+      "choices": [
+        "The object is stationary",
+        "The object is moving towards the source",
+        "The object is moving away from the source",
+        "The object is moving perpendicular to the source"
+      ],
+      "answerIndex": 1,
+      "solution": "The increase in frequency indicates that the object is moving towards the source, as per the Doppler effect. If the object were stationary, the frequency would remain the same. If it were moving away, the frequency would decrease. If it were moving perpendicular, there would be no change in frequency. The correct answer is that the object is moving towards the source.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ध्वनि तरंग की आवृत्ति 3600 हर्ट्ज है और यह एक गतिशील वस्तु द्वारा परावर्तित होती है। स्रोत द्वारा अनुभव की गई परावर्तित आवृत्ति 6000 हर्ट्ज है। इसका अर्थ वस्तु की गति के बारे में क्या है?",
+          "choices": [
+            "वस्तु स्थिर है",
+            "वस्तु स्रोत की ओर गतिशील है",
+            "वस्तु स्रोत से दूर गतिशील है",
+            "वस्तु स्रोत के लंबवत गतिशील है"
+          ],
+          "solution": "आवृत्ति में वृद्धि दर्शाती है कि वस्तु स्रोत की ओर गतिशील है, डॉप्लर प्रभाव के अनुसार। यदि वस्तु स्थिर होती तो आवृत्ति समान रहती। यदि यह दूर जा रही होती तो आवृत्ति कम होती। यदि यह लंबवत गतिशील होती तो आवृत्ति में कोई परिवर्तन नहीं होता। सही उत्तर यह है कि वस्तु स्रोत की ओर गतिशील है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक ध्वनी तरंगाची वर्तनांक 3600 हर्ट्स आहे आणि तो गतिशील वस्तूमार्फत परावर्तित होतो. स्रोताद्वारे नोंदवलेली परावर्तित वर्तनांक 6000 हर्ट्स आहे. हे वस्तूच्या गतीबद्दल काय सूचित करते?",
+          "choices": [
+            "वस्तू स्थिर आहे",
+            "वस्तू स्रोताकडे गतिशील आहे",
+            "वस्तू स्रोतापासून दूर गतिशील आहे",
+            "वस्तू स्रोताच्या लांबच्या दिशेने गतिशील आहे"
+          ],
+          "solution": "वर्तनांकात वाढ होणे सूचित करते की वस्तू स्रोताकडे गतिशील आहे, डॉप्लर प्रभावानुसार. जर वस्तू स्थिर असती तर वर्तनांक बदललेला नसता. जर ती दूर गतिशील असती तर वर्तनांक कमी होत असता. जर ती लांबच्या दिशेने गतिशील असती तर वर्तनांकात कोणताही बदल होत नसता. योग्य उत्तर असे की वस्तू स्रोताकडे गतिशील आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'वर्तनांक' (frequency) and 'डॉप्लर प्रभाव' (Doppler effect).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes no motion due to frequency change",
+        null,
+        "Incorrectly assumes motion away from source",
+        "Misunderstands the effect of perpendicular motion on frequency"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the Doppler effect, noting that an increase in frequency indicates the object is moving toward the source. The reasoning for the distractors aligns with common misconceptions about the Doppler effect.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 223,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 224,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 225,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 226,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the effect of humidity on the speed of sound in air?",
+      "choices": [
+        "It decreases the speed of sound",
+        "It increases the speed of sound",
+        "It has no effect",
+        "It depends on the temperature"
+      ],
+      "answerIndex": 1,
+      "solution": "Humidity increases the speed of sound in air because water vapor is less dense than dry air, allowing sound to travel faster. The correct answer is that it increases the speed of sound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हवा में ध्वनि के वेग पर आर्द्रता का क्या प्रभाव होता है?",
+          "choices": [
+            "यह ध्वनि के वेग को कम कर देता है",
+            "यह ध्वनि के वेग को बढ़ा देता है",
+            "इसका कोई प्रभाव नहीं होता",
+            "यह तापमान पर निर्भर करता है"
+          ],
+          "solution": "आर्द्रता हवा में ध्वनि के वेग को बढ़ा देती है क्योंकि जल वाष्प शुष्क हवा की तुलना में कम घनत्व वाली होती है, जिससे ध्वनि तेजी से यात्रा कर सकती है। सही उत्तर यह है कि यह ध्वनि के वेग को बढ़ा देता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi textbook usage, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वायूमध्ये ध्वनीच्या वेगावर आर्द्रतेचा परिणाम काय असतो?",
+          "choices": [
+            "ते ध्वनीच्या वेगाला कमी करते",
+            "ते ध्वनीच्या वेगाला वाढते",
+            "त्याचा कोणताही परिणाम नसतो",
+            "ते तापमानावर अवलंबून असते"
+          ],
+          "solution": "आर्द्रता वायूमध्ये ध्वनीच्या वेगाला वाढते कारण पाण्याचा भाप शुष्क हवेपेक्षा कमी घनता असतो, ज्यामुळे ध्वनी जलद वाहतो. योग्य उत्तर हे आहे की ते ध्वनीच्या वेगाला वाढते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the effect of air density on sound speed",
+        null,
+        "Believes humidity has no impact on sound speed",
+        "Confuses the effect of temperature with humidity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Humidity increases the speed of sound because water vapor is less dense than dry air, which allows sound waves to propagate faster. The reasoning aligns with the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 223,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 224,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 225,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 226,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a sinusoidal wave, what is the distance between two successive particles that are in the same state of vibration?",
+      "choices": [
+        "Amplitude",
+        "Frequency",
+        "Wavelength",
+        "Period"
+      ],
+      "answerIndex": 2,
+      "solution": "Wavelength is the distance between two successive particles that are in the same state of vibration, which is a fundamental characteristic of sinusoidal waves. Amplitude refers to the maximum displacement from equilibrium, frequency is the number of cycles per unit time, and period is the time for one complete cycle. None of these describe the spatial distance between particles in the same vibrational state.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक साइनसॉइडल तरंग में, दो क्रमागत कणों के बीच दूरी क्या होती है जो एक ही कंपन अवस्था में होते हैं?",
+          "choices": [
+            "आयाम",
+            "आवृत्ति",
+            "तरंगदैर्घ्य",
+            "आवर्तकाल"
+          ],
+          "solution": "तरंगदैर्घ्य दो क्रमागत कणों के बीच दूरी होती है जो एक ही कंपन अवस्था में होते हैं, जो साइनसॉइडल तरंगों की एक मूलभूत विशेषता है। आयाम साम्यावस्था से अधिकतम विस्थापन को संदर्भित करता है, आवृत्ति एक इकाई समय में चक्रों की संख्या होती है, और आवर्तकाल एक पूर्ण चक्र के लिए समय होता है। इनमें से कोई भी कणों के बीच अंतरिक्षीय दूरी का वर्णन नहीं करता है जो एक ही कंपन अवस्था में होते हैं।",
+          "imageAlt": "एक समतल दर्पण का आरेख जिसमें एक आपतित किरण, एक परावर्तित किरण और एक अभिलंब होता है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका साइनसॉइडल लहरीत, एका समान विस्थापनाच्या अवस्थेत असलेल्या दोन अनुक्रमिक कणांमधील अंतर काय आहे?",
+          "choices": [
+            "आयाम",
+            "वारंवारता",
+            "तरंगलांबी",
+            "कालावधी"
+          ],
+          "solution": "तरंगलांबी हे एका समान विस्थापनाच्या अवस्थेत असलेल्या दोन अनुक्रमिक कणांमधील अंतर आहे, जे साइनसॉइडल लहरींचे एक मूलभूत गुणधर्म आहे. आयाम हे साम्यावस्थेपासून अधिकतम विस्थापन दर्शवतो, वारंवारता हे एकक वेळेतील चक्रांची संख्या आहे आणि कालावधी हे एक पूर्ण चक्राच्या वेळेचे मापन आहे. यापैकी कोणतेही एक कणांमधील अंतर वर्णन करत नाही.",
+          "imageAlt": "एका समतल दर्पणाचा आरेख ज्यात एक अभिसरण किरण, एक प्रतिबिंबित किरण आणि एक लंब असतो.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram showing a plane mirror with an incident ray, a reflected ray, and a normal.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "planeMirror",
+              "x": 50,
+              "y": 31.25,
+              "size": 30,
+              "labels": [
+                "incidentRay",
+                "reflectedRay",
+                "normal"
+              ],
+              "text": {
+                "incidentRay": "A",
+                "reflectedRay": "B",
+                "normal": "N"
+              }
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Refers to the maximum displacement of a particle from its rest position",
+        "Refers to the number of vibrations per second",
+        null,
+        "Confuses wavelength with period, which is the time taken for one complete vibration"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the correct answer is clearly 2 (Wavelength). The author's solution and reasoning are accurate and align with standard physics definitions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 202,
+          "pageStart": 152,
+          "pageEnd": 152,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 203,
+          "pageStart": 152,
+          "pageEnd": 153,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 204,
+          "pageStart": 153,
+          "pageEnd": 153,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a progressive wave, what does the term 'wavelength' refer to?",
+      "choices": [
+        "The time taken for one complete cycle",
+        "The distance between two consecutive particles with the same phase",
+        "The maximum displacement of a particle from its equilibrium position",
+        "The number of cycles per second"
+      ],
+      "answerIndex": 1,
+      "solution": "Wavelength refers to the distance between two consecutive particles that are in the same phase of their oscillation. This is the correct definition of wavelength. The other options refer to different wave properties: time for one cycle is the period, maximum displacement is amplitude, and number of cycles per second is frequency.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रगतिशील तरंग में, शब्द 'तरंगदैर्ध्य' क्या संदर्भित करता है?",
+          "choices": [
+            "एक पूर्ण चक्र के लिए लिया गया समय",
+            "एक ही चरण में दो क्रमागत कणों के बीच की दूरी",
+            "कण द्वारा अपनी साम्यावस्था से अधिकतम विस्थापन",
+            "प्रति सेकंड चक्रों की संख्या"
+          ],
+          "solution": "तरंगदैर्ध्य एक ही दोलन के चरण में दो क्रमागत कणों के बीच की दूरी को संदर्भित करता है। यह तरंगदैर्ध्य की सही परिभाषा है। अन्य विकल्प अलग-अलग तरंग गुणों को संदर्भित करते हैं: एक चक्र के लिए लिया गया समय आवर्तकाल है, अधिकतम विस्थापन आयाम है, और प्रति सेकंड चक्रों की संख्या आवृत्ति है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriately used in Hindi, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रगतिशील तरंगात, 'तरंगलांबी' शब्दाचा अर्थ काय आहे?",
+          "choices": [
+            "एक पूर्ण चक्रासाठी लागणारा वेळ",
+            "एकाच फेझमधील दोन लगतच्या कणांमधील अंतर",
+            "कणाच्या संतुलन स्थितीपासून अधिकतम विस्थापन",
+            "एका सेकंदातील चक्रांची संख्या"
+          ],
+          "solution": "तरंगलांबी हा एकाच फेझमधील दोन लगतच्या कणांमधील अंतर दर्शवते. हे तरंगलांबीचे योग्य विधान आहे. इतर पर्याय वेगवेगळ्या तरंग गुणधर्मांचे दर्शवतात: एका चक्रासाठी लागणारा वेळ हा आवर्तकाळ आहे, अधिकतम विस्थापन हा आयाम आहे आणि एका सेकंदातील चक्रांची संख्या ही विस्तार आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology for wave concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses wavelength with period",
+        null,
+        "Misunderstands the definition of wavelength",
+        "Confuses amplitude with wavelength"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as wavelength is defined as the distance between two consecutive particles in the same phase. The other options correctly correspond to period, amplitude, and frequency, respectively.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 205,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 206,
+          "pageStart": 154,
+          "pageEnd": 154,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 207,
+          "pageStart": 155,
+          "pageEnd": 155,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A wave is represented by the equation y(x,t) = a sin(kx - ωt + φ). What does this equation represent?",
+      "choices": [
+        "A wave moving in the positive x-direction",
+        "A wave moving in the negative x-direction",
+        "A standing wave",
+        "A non-periodic wave"
+      ],
+      "answerIndex": 0,
+      "solution": "The given equation represents a wave moving in the positive x-direction because the argument of the sine function is (kx - ωt + φ), which indicates that as time increases, the wave moves in the positive x-direction. If the argument were (kx + ωt + φ), it would represent a wave moving in the negative x-direction. A standing wave and a non-periodic wave would have different forms. Hence, the correct answer is a wave moving in the positive x-direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण y(x,t) = a sin(kx - ωt + φ) द्वारा एक तरंग का प्रतिनिधित्व किया जाता है। इस समीकरण का क्या अर्थ है?",
+          "choices": [
+            "धनात्मक x-दिशा में गतिशील एक तरंग",
+            "ऋणात्मक x-दिशा में गतिशील एक तरंग",
+            "एक नियत तरंग",
+            "एक अनावर्ती तरंग"
+          ],
+          "solution": "दी गई समीकरण धनात्मक x-दिशा में गतिशील एक तरंग का प्रतिनिधित्व करती है क्योंकि साइन फलन के आर्गुमेंट (kx - ωt + φ) है, जो इंगित करता है कि समय बढ़ने के साथ-साथ तरंग धनात्मक x-दिशा में गति करती है। यदि आर्गुमेंट (kx + ωt + φ) होता तो यह ऋणात्मक x-दिशा में गतिशील एक तरंग का प्रतिनिधित्व करता। एक नियत तरंग और एक अनावर्ती तरंग अलग रूप में होती हैं। अतः सही उत्तर धनात्मक x-दिशा में गतिशील एक तरंग है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण y(x,t) = a sin(kx - ωt + φ) असे एक तरंग दर्शविते. हे समीकरण काय दर्शविते?",
+          "choices": [
+            "धनात्मक x-दिशेत चालणारा तरंग",
+            "ऋणात्मक x-दिशेत चालणारा तरंग",
+            "थायर तरंग",
+            "अनावर्ती तरंग"
+          ],
+          "solution": "दिलेले समीकरण धनात्मक x-दिशेत चालणारा तरंग दर्शविते कारण साईन फंक्शनचा अर्गुमेंट (kx - ωt + φ) आहे, जो वेळ वाढत जात असताना x-दिशेत तरंगाच्या चालनाचा संकेत देतो. जर अर्गुमेंट (kx + ωt + φ) असता तर तो ऋणात्मक x-दिशेत चालणारा तरंग दर्शविला जाई. थायर तरंग आणि अनावर्ती तरंग वेगळ्या प्रकाराचे असतात. म्हणूनच योग्य उत्तर धनात्मक x-दिशेत चालणारा तरंग आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sign in the wave equation",
+        "Misunderstands the concept of standing waves",
+        "Misunderstands the difference between periodic and non-periodic waves"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the wave equation y(x,t) = a sin(kx - ωt + φ) represents a wave moving in the positive x-direction. The reasoning is sound and matches the standard form of a traveling wave.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 208,
+          "pageStart": 155,
+          "pageEnd": 156,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 209,
+          "pageStart": 156,
+          "pageEnd": 156,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 210,
+          "pageStart": 157,
+          "pageEnd": 157,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a medium, a wave travels with a speed of 400 m/s and has a frequency of 200 Hz. If the amplitude is doubled, what happens to the wavelength?",
+      "choices": [
+        "It doubles",
+        "It increases by a factor of four",
+        "It remains the same",
+        "It halves"
+      ],
+      "answerIndex": 2,
+      "solution": "The wavelength of a wave depends on the speed and frequency of the wave, not on its amplitude. Therefore, doubling the amplitude does not affect the wavelength. The correct answer is that the wavelength remains the same. The other options are incorrect because they suggest a relationship between amplitude and wavelength that does not exist.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक माध्यम में, एक तरंग 400 मी/से की गति से यात्रा करती है और इसकी आवृत्ति 200 हर्ट्ज है। यदि आयाम दुगुना कर दिया जाता है, तो तरंगदैर्ध्य पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह दुगुना हो जाता है",
+            "यह चार गुना बढ़ जाता है",
+            "यह समान रहता है",
+            "यह आधा हो जाता है"
+          ],
+          "solution": "किसी तरंग की तरंगदैर्ध्य तरंग की गति और आवृत्ति पर निर्भर करती है, आयाम पर नहीं। इसलिए आयाम को दुगुना करने से तरंगदैर्ध्य पर कोई प्रभाव नहीं पड़ता। सही उत्तर यह है कि तरंगदैर्ध्य समान रहता है। अन्य विकल्प गलत हैं क्योंकि वे आयाम और तरंगदैर्ध्य के बीच एक संबंध का सुझाव देते हैं जो वास्तव में नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका माध्यमात, एका तरंगाचा वेग 400 मी/से आहे आणि त्याची आवृत्ती 200 हर्ट्झ आहे. जर आयाम दुप्पट केला जात असेल, तर तरंगलांबीवर काय परिणाम होईल?",
+          "choices": [
+            "ती दुप्पट होते",
+            "ती चार पट वाढते",
+            "ती बरोबर राहते",
+            "ती अर्धी होते"
+          ],
+          "solution": "तरंगाची तरंगलांबी तरंगाच्या वेग आणि आवृत्तीवर अवलंबून असते, आयामावर नाही. म्हणून, आयाम दुप्पट करणे तरंगलांबीवर परिणाम करत नाही. योग्य उत्तर असे आहे की, तरंगलांबी बरोबर राहते. इतर विकल्प खोटे आहेत कारण ते आयाम आणि तरंगलांबीमध्ये संबंध सूचित करतात जो वास्तविक नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student believes amplitude and wavelength are directly proportional",
+        "Confuses amplitude with wavelength in wave equations",
+        null,
+        "Student thinks amplitude and wavelength are inversely related"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that wavelength is determined by speed and frequency, and is independent of amplitude. The reasoning is sound and matches the physical principles of wave motion.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 205,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 206,
+          "pageStart": 154,
+          "pageEnd": 154,
+          "headingPath": [
+            "8. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 207,
+          "pageStart": 155,
+          "pageEnd": 155,
+          "headingPath": [
+            "8. Sound"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:03:40.910Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

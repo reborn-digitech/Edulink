@@ -1172,6 +1172,677 @@
       "generatedAt": "2026-11-02T16:28:04.554Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for a diagram that shows the total production of a year as a bar, divided into parts representing different crops?",
+      "choices": [
+        "Simple bar-diagram",
+        "Joint bar-diagram",
+        "Sub-divided bar-diagram",
+        "Percentage bar-diagram"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct term is sub-divided bar-diagram because it specifically represents the total production of a year, with each bar divided into segments that show the contribution of different crops. A simple bar-diagram only displays one set of data without divisions, a joint bar-diagram compares multiple sets of data side by side, and a percentage bar-diagram illustrates data in relative proportions rather than absolute values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आरेख के लिए क्या शब्द है जो वर्ष के कुल उत्पादन को एक बार के रूप में दिखाता है, जो विभिन्न फसलों के प्रतिनिधित्व करने वाले भागों में विभाजित होता है?",
+          "choices": [
+            "सरल बार-आरेख",
+            "संयुक्त बार-आरेख",
+            "उप-विभाजित बार-आरेख",
+            "प्रतिशत बार-आरेख"
+          ],
+          "solution": "सही शब्द उप-विभाजित बार-आरेख है क्योंकि यह विशेष रूप से वर्ष के कुल उत्पादन को दर्शाता है, जहां प्रत्येक बार को विभिन्न फसलों के योगदान को दर्शाने वाले खंडों में विभाजित किया जाता है। एक सरल बार-आरेख केवल एक सेट डेटा को बिना विभाजन के दिखाता है, एक संयुक्त बार-आरेख कई सेट डेटा की तुलना साइड-बाय-साइड करता है, और एक प्रतिशत बार-आरेख निरपेक्ष मानों के बजाय आपेक्षिक अनुपात में डेटा को दर्शाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्षाच्या एकूण उत्पादनाचे आलेख कोणते नाव आहे ज्यामध्ये बार एकूण उत्पादन दर्शवतो आणि त्याला वेगवेगळ्या पिकांचे भागांमध्ये विभागले जाते?",
+          "choices": [
+            "साधा बार-आलेख",
+            "जॉइंट बार-आलेख",
+            "उप-विभाजित बार-आलेख",
+            "टक्केवारी बार-आलेख"
+          ],
+          "solution": "उप-विभाजित बार-आलेख हे योग्य शब्द आहे कारण ते विशिष्टपणे एका वर्षाच्या एकूण उत्पादनाचे दर्शवते, ज्यामध्ये प्रत्येक बार वेगवेगळ्या पिकांच्या योगदानाचे दर्शविणारे खंडांमध्ये विभागलेले असते. साधा बार-आलेख केवळ एक सेट डेटा दर्शवतो आणि विभाजन नसते, जॉइंट बार-आलेख बाजूला बाजूला अनेक सेट डेटा तुलना करतो आणि टक्केवारी बार-आलेख निरपेक्ष मूल्यांऐवजी आपेक्षिक प्रमाणात डेटा दर्शवतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses simple bar-diagram with sub-divided bar-diagram",
+        "Confuses joint bar-diagram with sub-divided bar-diagram",
+        null,
+        "Does not understand the concept of dividing a bar into parts for different crops"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the sub-divided bar-diagram as the correct term, and the reasoning aligns with standard statistical terminology. The misconceptions listed for the wrong options are plausible and reflect common student errors.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 69,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 70,
+          "pageStart": 119,
+          "pageEnd": 121,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 71,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:27:41.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the study of collecting, organizing, and interpreting numerical information called ?",
+      "choices": [
+        "Data",
+        "Statistics",
+        "Parameter",
+        "Sample"
+      ],
+      "answerIndex": 1,
+      "solution": "Statistics is the branch of science that deals with the collection, organization, and interpretation of numerical information. Data refers to the actual numbers or facts collected, not the study of them. A parameter is a numerical characteristic of a population, and a sample is a subset of a population used for analysis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "संख्यात्मक जानकारी के संग्रह, संगठन और अंतर्प्रेरणा के अध्ययन को क्या कहा जाता है ?",
+          "choices": [
+            "डेटा",
+            "सांख्यिकी",
+            "पैरामीटर",
+            "नमूना"
+          ],
+          "solution": "सांख्यिकी विज्ञान की वह शाखा है जो संख्यात्मक जानकारी के संग्रह, संगठन और अंतर्प्रेरणा से निपटती है। डेटा के अर्थ में वास्तविक संख्याएं या तथ्य होते हैं, जो अध्ययन के लिए नहीं होते हैं। पैरामीटर एक जनसंख्या के संख्यात्मक विशेषता होती है, और नमूना विश्लेषण के लिए जनसंख्या के एक उपसमूह होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for statistical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्यात्मक माहिती एकत्रित करण्याच्या, व्यवस्थित करण्याच्या आणि अर्थ सांगण्याच्या अभ्यासाला काय म्हणतात ?",
+          "choices": [
+            "डेटा",
+            "सांख्यिकी",
+            "पॅरामीटर",
+            "नमुना"
+          ],
+          "solution": "सांख्यिकी ही विज्ञानाची शाखा आहे जी संख्यात्मक माहिती एकत्रित करण्याच्या, व्यवस्थित करण्याच्या आणि अर्थ सांगण्याच्या अभ्यासाशी संबंधित आहे. डेटा ही एकत्रित केलेल्या संख्या किंवा तथ्यांना संबोधतो, त्याचा अभ्यास नाही. पॅरामीटर ही लोकसंख्येच्या संख्यात्मक वैशिष्ट्याला संबोधतो आणि नमुना ही विश्लेषणासाठी लोकसंख्येच्या उपसमूहाला संबोधतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the term 'data' with the study of data",
+        null,
+        "Does not understand the difference between statistics and a parameter",
+        "Does not understand the difference between statistics and a sample"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the correct answer is clearly 'Statistics'. The explanations for the distractors are valid misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 72,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 73,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 74,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:27:41.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which type of diagram is used to compare information by converting it into percentages?",
+      "choices": [
+        "Simple bar-diagram",
+        "Joint bar-diagram",
+        "Sub-divided bar-diagram",
+        "Percentage bar-diagram"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is percentage bar-diagram because it is specifically designed to represent data in terms of percentages, allowing for direct comparison between different categories. A simple bar-diagram shows absolute values without percentage conversion, a joint bar-diagram compares multiple sets of data side by side without using percentages, and a sub-divided bar-diagram shows parts of a whole but not necessarily in percentage form.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के आरेख का उपयोग प्रतिशत में परिवर्तित करके जानकारी की तुलना करने के लिए किया जाता है?",
+          "choices": [
+            "साधारण बार-आरेख",
+            "संयुक्त बार-आरेख",
+            "उप-विभाजित बार-आरेख",
+            "प्रतिशत बार-आरेख"
+          ],
+          "solution": "सही उत्तर प्रतिशत बार-आरेख है क्योंकि इसका विशेष रूप से प्रतिशत में डेटा के रूप में प्रस्तुत करने के लिए डिज़ाइन किया गया है, जो विभिन्न श्रेणियों के बीच सीधी तुलना की अनुमति देता है। एक साधारण बार-आरेख प्रतिशत रूपांतरण के बिना निरपेक्ष मान दिखाता है, एक संयुक्त बार-आरेख प्रतिशत के बिना विभिन्न सेट डेटा की तुलना करता है और एक उप-विभाजित बार-आरेख एक पूर्ण के हिस्से को दिखाता है लेकिन आवश्यक रूप से प्रतिशत रूप में नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "माहितीची तुलना करण्यासाठी शेकडेवारीत बदलून वापरल्या जाणार्‍या आकृतीचा प्रकार कोणता आहे?",
+          "choices": [
+            "साधा बार-आकृती",
+            "संयुक्त बार-आकृती",
+            "उप-विभाजित बार-आकृती",
+            "शेकडेवारी बार-आकृती"
+          ],
+          "solution": "सही उत्तर शेकडेवारी बार-आकृती आहे कारण ती शेकडेवारीत माहिती दर्शविण्यासाठी विशेषतः डिझाइन केली गेली आहे, ज्यामुळे विविध वर्गांमध्ये लक्षात ठेवणे शक्य होते. साधा बार-आकृती शेकडेवारीत बदललेल्या नक्की मूल्यांचे दर्शविते, संयुक्त बार-आकृती शेकडेवारी वापरल्याशिवाय विविध डेटा सेट्स तुलना करते आणि उप-विभाजित बार-आकृती एकूण भाग दर्शवते परंतु शेकडेवारीत नक्की नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Does not understand the role of percentages in diagrams",
+        "Confuses joint bar-diagram with percentage bar-diagram",
+        "Does not know the difference between sub-divided and percentage bar-diagrams",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 3. The author's reasoning is accurate and aligns with standard statistical concepts. The distractors are reasonable and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 69,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 70,
+          "pageStart": 119,
+          "pageEnd": 121,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 71,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:27:41.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term for the average of the lower class limit and the upper class limit?",
+      "choices": [
+        "Class limit",
+        "Class interval",
+        "Frequency",
+        "Class mark"
+      ],
+      "answerIndex": 3,
+      "solution": "The term for the average of the lower class limit and the upper class limit is 'class mark'. This is calculated by adding the lower and upper limits and dividing by two. 'Class limit' refers to the individual values that define a class, 'class interval' is the difference between the upper and lower limits, and 'frequency' is the number of data points in a class.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न वर्ग सीमा और ऊपरी वर्ग सीमा के औसत के लिए क्या शब्द है?",
+          "choices": [
+            "वर्ग सीमा",
+            "वर्ग अंतराल",
+            "बारंबारता",
+            "वर्ग चिह्न"
+          ],
+          "solution": "निम्न वर्ग सीमा और ऊपरी वर्ग सीमा के औसत के लिए शब्द 'वर्ग चिह्न' है। इसे निम्न और ऊपरी सीमाओं को जोड़कर दो से विभाजित करके गणना की जाती है। 'वर्ग सीमा' किसी वर्ग को परिभाषित करने वाले व्यक्तिगत मानों को संदर्भित करता है, 'वर्ग अंतराल' ऊपरी और निम्न सीमाओं के अंतर को संदर्भित करता है, और 'बारंबारता' किसी वर्ग में डेटा बिंदुओं की संख्या को संदर्भित करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for statistical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालच्या वर्ग सीमा आणि वरच्या वर्ग सीमा च्या सरासरीला काय म्हणतात?",
+          "choices": [
+            "वर्ग सीमा",
+            "वर्ग अंतर",
+            "बारंबारता",
+            "वर्ग मध्य"
+          ],
+          "solution": "खालच्या वर्ग सीमा आणि वरच्या वर्ग सीमा च्या सरासरीला 'वर्ग मध्य' म्हणतात. हे खालच्या आणि वरच्या सीमा जोडून दोन ने भागल्याने मिळते. 'वर्ग सीमा' ही वर्ग दर्शविणारी विशिष्ट मूल्ये आहेत, 'वर्ग अंतर' ही वरच्या आणि खालच्या सीमांच्या फरकाला म्हणतात, आणि 'बारंबारता' ही वर्गातील डेटा बिंदूंची संख्या आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi terminology used in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses class limit with class mark",
+        "Confuses class interval with class mark",
+        "Confuses frequency with class mark",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Class mark', and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 75,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "7. Statistics",
+            "Make it sure that the sum of all frequencies, N is 50."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 76,
+          "pageStart": 127,
+          "pageEnd": 130,
+          "headingPath": [
+            "7. Statistics",
+            "5-10 is 10 - 5 = 5."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 77,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "7. Statistics",
+            "5-10 is 10 - 5 = 5."
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:27:41.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a teacher collects the marks of students in a class by asking each student individually, what type of data is this?",
+      "choices": [
+        "Primary data",
+        "Secondary data",
+        "Qualitative data",
+        "Quantitative data"
+      ],
+      "answerIndex": 0,
+      "solution": "Primary data is collected directly from the source through observation or interaction. Since the teacher is collecting marks by asking each student, this is primary data. Secondary data comes from existing records, and quantitative data refers to numerical data, not the method of collection.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक शिक्षक किसी कक्षा में छात्रों के अंक एक-एक करके छात्रों से एकत्र करता है, तो यह किस प्रकार के आंकड़े हैं?",
+          "choices": [
+            "प्राथमिक आंकड़े",
+            "द्वितीयक आंकड़े",
+            "गुणात्मक आंकड़े",
+            "संख्यात्मक आंकड़े"
+          ],
+          "solution": "प्राथमिक आंकड़े सीधे स्रोत से अवलोकन या संपर्क के माध्यम से एकत्र किए जाते हैं। चूंकि शिक्षक छात्रों से अंक एक-एक करके एकत्र कर रहा है, इसलिए यह प्राथमिक आंकड़े हैं। द्वितीयक आंकड़े मौजूदा रिकॉर्ड से आते हैं, और संख्यात्मक आंकड़े संख्यात्मक आंकड़े होते हैं, न कि संग्रह की विधि।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक शिक्षक एका वर्गातील विद्यार्थ्यांचे गुण विद्यार्थी विशेषतः विचारून एकत्रित करत असेल, तर हा प्रकारचे डेटा कोणत्या प्रकारचा असेल?",
+          "choices": [
+            "प्राथमिक डेटा",
+            "द्वितीयक डेटा",
+            "गुणात्मक डेटा",
+            "संख्यात्मक डेटा"
+          ],
+          "solution": "प्राथमिक डेटा संसाधनापासून अवलोकन किंवा परस्पर क्रियाकलापाद्वारे सीधा एकत्रित केला जातो. जर शिक्षक विद्यार्थ्यांना विचारून गुण एकत्रित करत असेल, तर हा प्राथमिक डेटा असेल. द्वितीयक डेटा अस्तित्वात असलेल्या नोंदीपासून येतो, आणि संख्यात्मक डेटा संख्यात्मक डेटा दर्शवतो, जे डेटा एकत्रित करण्याच्या पद्धतीशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses primary data with secondary data due to misunderstanding of the source of collection.",
+        "Student confuses data type with data source, thinking primary data is always qualitative",
+        "Student confuses data type with data source, thinking primary data is always numerical"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the correct answer is clearly 0. The author's reasoning for the distractors aligns with common student misconceptions about primary vs. secondary data and qualitative vs. quantitative data.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 72,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 73,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 74,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:27:41.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the class mark is 10 and the class width is 6, what is the class interval?",
+      "choices": [
+        "6-10",
+        "10-16",
+        "7-13",
+        "4-10"
+      ],
+      "answerIndex": 2,
+      "solution": "The class mark is the midpoint of the class interval. If the class mark is 10 and the width is 6, then the lower limit is 10 - 3 = 7 and the upper limit is 10 + 3 = 13. So the class is 7-13. The option '6-10' is incorrect because it does not have 10 as the midpoint. '10-16' is incorrect because it does not have 10 as the midpoint. '4-10' is incorrect because it does not have 10 as the midpoint.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि वर्ग चिह्न 10 है और वर्ग चौड़ाई 6 है, तो वर्ग अंतराल क्या है?",
+          "choices": [
+            "6-10",
+            "10-16",
+            "7-13",
+            "4-10"
+          ],
+          "solution": "वर्ग चिह्न वर्ग अंतराल के मध्य बिंदु होता है। यदि वर्ग चिह्न 10 है और चौड़ाई 6 है, तो निम्न सीमा 10 - 3 = 7 होगी और ऊपरी सीमा 10 + 3 = 13 होगी। अतः वर्ग 7-13 होगा। विकल्प '6-10' गलत है क्योंकि इसमें 10 मध्य बिंदु नहीं है। '10-16' गलत है क्योंकि इसमें 10 मध्य बिंदु नहीं है। '4-10' गलत है क्योंकि इसमें 10 मध्य बिंदु नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर वर्ग मध्य 10 असेल आणि वर्ग रुंदी 6 असेल, तर वर्ग अंतर काय असेल?",
+          "choices": [
+            "6-10",
+            "10-16",
+            "7-13",
+            "4-10"
+          ],
+          "solution": "वर्ग मध्य वर्ग अंतराच्या मध्यबिंदू असतो. जर वर्ग मध्य 10 असेल आणि रुंदी 6 असेल, तर खालचा सीमा 10 - 3 = 7 आणि वरचा सीमा 10 + 3 = 13 असेल. म्हणून वर्ग 7-13 असेल. पर्याय '6-10' अयोग्य आहे कारण त्यामध्ये 10 मध्यबिंदू नाही. '10-16' अयोग्य आहे कारण त्यामध्ये 10 मध्यबिंदू नाही. '4-10' अयोग्य आहे कारण त्यामध्ये 10 मध्यबिंदू नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes that the class mark is the lower limit and the width is the upper limit, so 6-10",
+        "incorrectly assumes that the class mark is the lower limit and adds the width to it, so 10-16",
+        null,
+        "Confuses class width with the lower bound of the interval"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The class mark is the midpoint, so with a width of 6, the interval is 7-13. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 75,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "7. Statistics",
+            "Make it sure that the sum of all frequencies, N is 50."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 76,
+          "pageStart": 127,
+          "pageEnd": 130,
+          "headingPath": [
+            "7. Statistics",
+            "5-10 is 10 - 5 = 5."
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 77,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "7. Statistics",
+            "5-10 is 10 - 5 = 5."
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:27:41.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A survey was conducted in a school to find the average number of books read by students in a month. The data was collected by asking each student. What is the most appropriate term to describe this data?",
+      "choices": [
+        "Primary data",
+        "Secondary data",
+        "Sample data",
+        "Population data"
+      ],
+      "answerIndex": 0,
+      "solution": "Since the data was collected directly from the students by asking them, it is primary data. Secondary data comes from existing records, and sample and population data refer to the group being studied, not the method of collection.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक स्कूल में एक सर्वेक्षण किया गया था जिसमें एक महीने में छात्रों द्वारा पढ़े गए किताबों की औसत संख्या ज्ञात करने के लिए डेटा एकत्र किया गया था। प्रत्येक छात्र से पूछकर डेटा एकत्र किया गया। इस डेटा का वर्णन करने के लिए सबसे उपयुक्त शब्द क्या है?",
+          "choices": [
+            "प्राथमिक डेटा",
+            "द्वितीयक डेटा",
+            "नमूना डेटा",
+            "जनसंख्या डेटा"
+          ],
+          "solution": "चूंकि डेटा प्रत्यक्ष रूप से छात्रों से पूछकर एकत्र किया गया था, इसलिए यह प्राथमिक डेटा है। द्वितीयक डेटा मौजूदा रिकॉर्ड से आता है, और नमूना और जनसंख्या डेटा अध्ययन किए गए समूह के संदर्भ में आते हैं, न कि डेटा संग्रह के तरीके के संदर्भ में।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for statistical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शाळेत एका महिन्यात विद्यार्थ्यांद्वारे वाचलेल्या पुस्तकांच्या सरासरी संख्येचा अभ्यास करण्यासाठी एक सर्वेक्षण करण्यात आले. डेटा प्रत्येक विद्यार्थीला विचारून एकत्रित करण्यात आला. या डेटाचे वर्णन करण्यासाठी सर्वोत्तम शब्द कोणता आहे?",
+          "choices": [
+            "प्राथमिक डेटा",
+            "द्वितीयक डेटा",
+            "नमुना डेटा",
+            "लोकसंख्या डेटा"
+          ],
+          "solution": "कारण डेटा विद्यार्थ्यांपासून सीधा विचारून एकत्रित करण्यात आला होता, त्यामुळे तो प्राथमिक डेटा आहे. द्वितीयक डेटा अस्तित्वात असलेल्या नोंदीमधून येतो आणि नमुना आणि लोकसंख्या डेटा अभ्यास केलेल्या गटाशी संबंधित असतात, डेटा एकत्रित करण्याच्या पद्धतीशी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses primary data with secondary data, thinking that data from an official source is always secondary",
+        "Student confuses sample data with primary data, thinking that data collected from a subset is primary, not realizing primary data refers to data collected directly by the researcher.",
+        "Believes the entire group is always the data source, not considering how it's collected"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question correctly identifies primary data as the correct answer, as the data was collected directly from the source (students). The author's explanations for the distractors are valid misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 72,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 73,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 74,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "7. Statistics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:27:41.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

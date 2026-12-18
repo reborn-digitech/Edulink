@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T16:52:41.210Z",
+  "generatedAt": "2026-11-07T05:38:18.453Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1806,6 +1806,671 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T19:17:49.073Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the method used to separate components of a mixture by size?",
+      "choices": [
+        "Winnowing",
+        "Handpicking",
+        "Sedimentation",
+        "Sieving"
+      ],
+      "answerIndex": 3,
+      "solution": "The method used to separate components of a mixture by size is called sieving. A sieve has holes of specific sizes that allow smaller particles to pass through while retaining larger ones. Winnowing separates based on weight, handpicking is used for visible components, and sedimentation relies on particle settling due to gravity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मिश्रण के घटकों को आकार द्वारा अलग करने के लिए प्रयुक्त विधि का नाम क्या है?",
+          "choices": [
+            "पवन चलाना",
+            "हाथ से चुनना",
+            "अवसादन",
+            "छानना"
+          ],
+          "solution": "मिश्रण के घटकों को आकार द्वारा अलग करने के लिए छानना विधि का उपयोग किया जाता है। एक छानना में विशिष्ट आकार के छिद्र होते हैं जो छोटे कणों को पार करने देते हैं जबकि बड़े कणों को रख देते हैं। पवन चलाना भार पर आधारित होता है, हाथ से चुनना दृश्य घटकों के लिए उपयोग किया जाता है, और अवसादन गुरुत्वाकर्षण के कारण कणों के बैठने पर आधारित होता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi curriculum, and the correct answer remains option (4).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मिश्रणाच्या घटकांना आकारानुसार विलग करण्यासाठी वापरल्या जाणार्‍या पद्धतीचे नाव काय आहे?",
+          "choices": [
+            "विनोविंग",
+            "हाताने निवडा",
+            "अवक्षेपण",
+            "सिव्हिंग"
+          ],
+          "solution": "मिश्रणाच्या घटकांना आकारानुसार विलग करण्यासाठी वापरल्या जाणार्‍या पद्धतीला सिव्हिंग म्हणतात. एका सिव्हिंगमध्ये विशिष्ट आकाराच्या छिद्रांची व्यवस्था असते ज्यामुळे लहान घटक त्यांच्या माध्यमातून जातात आणि मोठे घटक त्यांच्यापासून विलग होतात. विनोविंग वजनानुसार विलग करते, हाताने निवडा दृश्य घटकांसाठी वापरला जातो आणि अवक्षेपण गुरुत्वाकर्षणामुळे कणांच्या बर्फावर बसण्यावर आधारित असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the correct answer position, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses sieving with winnowing",
+        "Confuses sieving with handpicking",
+        "Confuses sieving with sedimentation",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Sieving' as it separates components by size. The author's reasoning is accurate and matches the scientific understanding of the methods.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 28,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 29,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:38:18.453Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a method of separating components of a mixture?",
+      "choices": [
+        "Handpicking",
+        "Photosynthesis",
+        "Respiration",
+        "Fertilization"
+      ],
+      "answerIndex": 0,
+      "solution": "Handpicking is a method used to separate components of a mixture by physically removing one part from another, such as removing impurities from a solid. Photosynthesis, respiration, and fertilization are biological processes that do not involve separating substances. These processes are related to living organisms' functions, not the physical separation of mixtures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी एक मिश्रण के घटकों को अलग करने की विधि है?",
+          "choices": [
+            "हाथ से चुनना",
+            "प्रकाश संश्लेषण",
+            "श्वसन",
+            "निषेचन"
+          ],
+          "solution": "हाथ से चुनना एक विधि है जिसका उपयोग मिश्रण के घटकों को भौतिक रूप से एक दूसरे से अलग करने के लिए किया जाता है, जैसे कि ठोस से अशुद्धियों को अलग करना। प्रकाश संश्लेषण, श्वसन और निषेचन ऐसे जैविक प्रक्रम हैं जो पदार्थों के अलग करने से संबंधित नहीं हैं। इन प्रक्रमों का संबंध जीवित जीवों के कार्यों से होता है, मिश्रणों के भौतिक अलगाव से नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता मिश्रणाच्या घटकांना वेगळे करण्याचा पद्धत आहे?",
+          "choices": [
+            "हाताने निवडणे",
+            "प्रकाशसंश्लेषण",
+            "श्वसन",
+            "परागकोशिकांचे संलयन"
+          ],
+          "solution": "हाताने निवडणे ही मिश्रणाच्या घटकांना वेगळे करण्याची पद्धत आहे, जेव्हा एका घटकाला दुसऱ्यापासून भौतिकरीत्या हटवले जाते, उदाहरणार्थ, घटकांपासून अशुद्धी वेगळी करणे. प्रकाशसंश्लेषण, श्वसन आणि परागकोशिकांचे संलयन ही जैविक प्रक्रिया आहेत ज्या पदार्थांचे भौतिक वेगळे करण्याशी संबंधित नाहीत. या प्रक्रिया जीवितांच्या क्रियांशी संबंधित आहेत, मिश्रणाच्या भौतिक वेगळे करण्याशी नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses biological processes with separation methods",
+        "Confuses biological processes with separation methods",
+        "Confuses biological processes with separation methods"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Handpicking), as it is a valid method of separating components of a mixture. The other options are biological processes and not methods of separation. The author's reasoning is sound and aligns with the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 28,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 29,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:38:18.453Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a mixture of oil and water is left undisturbed, what happens?",
+      "choices": [
+        "They mix completely",
+        "They form two layers",
+        "They evaporate",
+        "They freeze"
+      ],
+      "answerIndex": 1,
+      "solution": "Oil and water do not mix because they have different densities, causing them to separate into two distinct layers. Oil is less dense than water, so it floats on top. Evaporation and freezing are not results of simply mixing oil and water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर तेल और पानी के मिश्रण को अस्थिर छोड़ दिया जाए तो क्या होता है?",
+          "choices": [
+            "वे पूरी तरह मिश्रित हो जाते हैं",
+            "वे दो परतों में बन जाते हैं",
+            "वे वाष्पित हो जाते हैं",
+            "वे जम जाते हैं"
+          ],
+          "solution": "तेल और पानी अलग-अलग घनत्व के कारण मिश्रित नहीं होते हैं, जिसके कारण वे दो अलग-अलग परतों में अलग हो जाते हैं। तेल पानी की तुलना में कम घनत्व वाला होता है, इसलिए ऊपर तैरता है। वाष्पीकरण और जमना तेल और पानी के साथ मिश्रण के केवल परिणाम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तेल आणि पाणी यांचा मिश्रण अचूक ठेवल्यास काय होते?",
+          "choices": [
+            "ते पूर्णपणे मिसळतात",
+            "ते दोन थर बनवतात",
+            "ते बाष्पीभूत होतात",
+            "ते जमतात"
+          ],
+          "solution": "तेल आणि पाणी एकमेकांशी मिसळत नाहीत कारण त्यांचे घनत्व वेगवेगळे असतात, ज्यामुळे ते दोन वेगळे थर बनवतात. तेल पाण्यापेक्षा कमी घनत्व असल्यामुळे ते वर तरंगते. बाष्पीभवन आणि जमने हे तेल आणि पाणी मिसळल्यामुळे होणारे परिणाम नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes complete mixing",
+        null,
+        "Assumes freezing occurs without evidence",
+        "Assumes evaporation occurs without evidence"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as oil and water form two layers due to their different densities. The other options are incorrect and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 28,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 29,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:38:18.453Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a mixture of muddy water is left undisturbed, what happens to the soil particles?",
+      "choices": [
+        "They float on top",
+        "They settle at the bottom",
+        "They mix completely",
+        "They evaporate"
+      ],
+      "answerIndex": 1,
+      "solution": "When muddy water is left undisturbed, the soil particles settle at the bottom due to gravity. This occurs because the particles are denser than the water and cannot remain suspended indefinitely. The other options are incorrect because soil particles do not float, mix completely, or evaporate.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि मिट्टी के पानी के मिश्रण को अस्थायी रूप से छोड़ दिया जाए, तो मिट्टी के कण क्या हो जाते हैं?",
+          "choices": [
+            "वे ऊपर तैर जाते हैं",
+            "वे तल पर बैठ जाते हैं",
+            "वे पूरी तरह मिश्रित हो जाते हैं",
+            "वे वाष्पित हो जाते हैं"
+          ],
+          "solution": "जब मिट्टी के पानी को अस्थायी रूप से छोड़ दिया जाता है, तो मिट्टी के कण गुरुत्वाकर्षण के कारण तल पर बैठ जाते हैं। ऐसा इसलिए होता है क्योंकि कण पानी की तुलना में घनत्व में अधिक होते हैं और अनिश्चित काल तक लटके नहीं रह सकते। अन्य विकल्प गलत हैं क्योंकि मिट्टी के कण तैर नहीं सकते, पूरी तरह मिश्रित नहीं हो सकते और वाष्पित नहीं हो सकते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms like 'गुरुत्वाकर्षण' (gravity) and 'घनत्व' (density) are appropriate for a Hindi-medium science curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मातीच्या पाण्याच्या मिश्रणाला अचूक ठेवल्यास मातीच्या कणांचा काय विचार होतो?",
+          "choices": [
+            "ते वर तरंगतात",
+            "ते तळाशी बसतात",
+            "ते पूर्णपणे मिसळतात",
+            "ते वाफ बनून जातात"
+          ],
+          "solution": "मातीच्या पाण्याला अचूक ठेवल्यास जमीनीचे कण गुरुत्वाकर्षणामुळे तळाशी बसतात. हे त्यामुळे होते कारण कण पाण्यापेक्षा जास्त घन असतात आणि अनिर्वाय रूपाने उतरू शकत नाहीत. इतर विकल्प चूक आहेत कारण मातीचे कण तरंगत नाहीत, पूर्णपणे मिसळत नाहीत किंवा वाफ बनून जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology common in Marathi-medium science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses sedimentation with floating",
+        null,
+        "Confuses sedimentation with mixing",
+        "Confuses sedimentation with evaporation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as soil particles in muddy water settle at the bottom due to sedimentation. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 28,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 29,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:38:18.453Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which method is used to separate a mixture of coarse and fine sand?",
+      "choices": [
+        "Filtration",
+        "Winnowing",
+        "Sedimentation",
+        "Sieving"
+      ],
+      "answerIndex": 3,
+      "solution": "Sieving is used to separate mixtures based on particle size. Coarse and fine sand have different sizes, so a sieve can separate them effectively. Filtration is for separating solids from liquids, winnowing is for separating lighter and heavier particles, and sedimentation is for settling heavier particles in a liquid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोर्स और सूक्ष्म रेत के मिश्रण को कौन-सी विधि से अलग किया जाता है?",
+          "choices": [
+            "छानना",
+            "हवाई अलगीकरण",
+            "अवसादन",
+            "चालना"
+          ],
+          "solution": "चालना का उपयोग कणों के आकार के आधार पर मिश्रण को अलग करने के लिए किया जाता है। कोर्स और सूक्ष्म रेत के आकार अलग-अलग होते हैं, इसलिए एक छलनी के द्वारा उन्हें प्रभावी ढंग से अलग किया जा सकता है। छानना ठोसों को तरल से अलग करने के लिए होता है, हवाई अलगीकरण हल्के और भारी कणों को अलग करने के लिए होता है, और अवसादन भारी कणों को तरल में बैठाने के लिए होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोर्स आणि सूक्ष्म रेतीच्या मिश्रणाला विभक्त करण्यासाठी कोणती पद्धत वापरली जाते?",
+          "choices": [
+            "विलगीकरण",
+            "वातावरणाच्या विलगीकरणाने",
+            "स्थिरीकरण",
+            "सिव्हिंग"
+          ],
+          "solution": "सिव्हिंग वापरल्याने वस्तूंच्या कणांच्या आकारावर आधारित मिश्रण विभक्त केले जाते. कोर्स आणि सूक्ष्म रेतीच्या कणांचा आकार वेगवेगळा असतो, म्हणून एका सिव्हिंगचा वापर त्यांना अत्यंत प्रभावी पद्धतीने विभक्त करण्यासाठी केला जातो. विलगीकरण हा द्रव्यांमधून घन पदार्थ विभक्त करण्यासाठी वापरला जातो, वातावरणाच्या विलगीकरणाने हलके आणि भारी कण विभक्त केले जातात आणि स्थिरीकरण हा द्रव्यामध्ये भारी कण विसर्जित करण्यासाठी वापरला जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Used for liquids and solids",
+        "Used for separating light and heavy substances",
+        "Used for settling particles",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is sieving, as it separates particles based on size. The author's reasoning for the other options is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 28,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 29,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:38:18.453Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A farmer has a mixture of grains and chaff. Which method can be used to separate them?",
+      "choices": [
+        "Filtration",
+        "Handpicking",
+        "Winnowing",
+        "Sieving"
+      ],
+      "answerIndex": 2,
+      "solution": "Winnowing is the correct method because it uses wind or air to separate lighter chaff from heavier grains. Filtration is used for separating solids from liquids, handpicking is for large, visible objects, and sieving is for particles of different sizes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक किसान के पास अनाज और छिलके का मिश्रण है। इन्हें अलग करने के लिए कौन सी विधि का उपयोग किया जा सकता है?",
+          "choices": [
+            "छानना",
+            "हाथ से चुनना",
+            "हवा द्वारा अलग करना",
+            "छिद्रित करना"
+          ],
+          "solution": "हवा द्वारा अलग करना सही विधि है क्योंकि यह हवा या हवा का उपयोग करके हल्के छिलके को भारी अनाज से अलग करता है। छानना ठोस और द्रव के बीच अलग करने के लिए उपयोग किया जाता है, हाथ से चुनना बड़ी दृश्यमान वस्तुओं के लिए होता है और छिद्रित करना विभिन्न आकार के कणों के लिए होता है।",
+          "imageAlt": null,
+          "critique": "All terms are standard Hindi scientific terms used in textbooks. The translation accurately reflects the original meaning and structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शेतकऱ्याकडे गहू आणि चाफचा मिश्रण आहे. त्यांना वेगळे करण्यासाठी कोणती पद्धत वापरता येईल?",
+          "choices": [
+            "विलगीकरण",
+            "हाताने निवडा",
+            "विनोविंग",
+            "सिव्हिंग"
+          ],
+          "solution": "विनोविंग ही योग्य पद्धत आहे कारण ती हवा किंवा हवाभराच्या वापराने हलका चाफ आणि भारी गहू वेगळे करते. विलगीकरण हे द्रव्यांमधून घन पदार्थ वेगळे करण्यासाठी वापरले जाते, हाताने निवडा हे मोठ्या आणि दृश्य वस्तूंसाठी आहे आणि सिव्हिंग हे वेगवेगळ्या आकाराच्या कणांसाठी वापरले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning. Technical terms like 'winnowing' are translated appropriately as 'विनोविंग' which is the commonly used term in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Used for filtering solids from liquids",
+        "Used for removing small objects by hand",
+        null,
+        "Used for separating based on size"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is winnowing, as it is specifically used to separate heavier grains from lighter chaff using wind. The other methods are not suitable for this particular task.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 28,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 29,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:38:18.453Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do oil and water form two separate layers in a bottle?",
+      "choices": [
+        "Because oil is heavier than water",
+        "Because oil is lighter than water",
+        "Because oil is soluble in water",
+        "Because oil is a solid"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is because oil is lighter than water. Oil floats on water due to its lower density, which means it is less heavy per unit volume. The other options are incorrect because oil is not heavier, not soluble in water, and not a solid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तेल और पानी बोतल में दो अलग-अलग परतें क्यों बनाते हैं?",
+          "choices": [
+            "क्योंकि तेल पानी से भारी होता है",
+            "क्योंकि तेल पानी से हल्का होता है",
+            "क्योंकि तेल पानी में घुल जाता है",
+            "क्योंकि तेल एक ठोस है"
+          ],
+          "solution": "सही उत्तर यह है कि तेल पानी से हल्का होता है। तेल के कम घनत्व के कारण पानी पर तैरता है, जिसका अर्थ है कि इसका एक इकाई आयतन में भार कम होता है। अन्य विकल्प गलत हैं क्योंकि तेल भारी नहीं होता, पानी में घुल नहीं जाता और एक ठोस नहीं होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तेल आणि पाणी बोतलमध्ये दोन वेगळ्या पानांमध्ये का बनतात?",
+          "choices": [
+            "कारण तेल पाण्यापेक्षा भारी असते",
+            "कारण तेल पाण्यापेक्षा हलके असते",
+            "कारण तेल पाण्यात विरघळते",
+            "कारण तेल घन पदार्थ आहे"
+          ],
+          "solution": "योग्य उत्तर हे तेल पाण्यापेक्षा हलके असल्यामुळे आहे. तेल पाण्यावर त्याच्या कमी घनतेमुळे तरंगते, जे एकक आयतनासाठी कमी भार असल्याचा अर्थ आहे. इतर विकल्प चुकीचे आहेत कारण तेल भारी नाही, पाण्यात विरघळत नाही आणि घन पदार्थ नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes oil is heavier",
+        null,
+        "Assumes solubility where none exists",
+        "Misunderstands the state of oil"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as oil is less dense than water and floats on top. The other options reflect common misconceptions about density, solubility, and the physical state of oil.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 28,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 29,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "3. Let’s Separate the Components"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:38:18.453Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -1,0 +1,373 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 10 — Measuring Time",
+  "name": "Measuring Time",
+  "slug": "balbharati-maths-5-measuring-time",
+  "summary": "Students learn to measure time using clocks and calendars, and understand units like seconds, minutes, hours, days, weeks, months, and years.",
+  "position": 10,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 10 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 10 - समय मापन।",
+      "summary": "छात्र समय को घड़ियों और कैलेंडर के उपयोग से मापते हैं और सेकंड, मिनट, घंटा, दिन, सप्ताह, महीना और वर्ष जैसे इकाइयों को समझते हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 10 - वेळ मोजणे.",
+      "summary": "विद्यार्थी घड्याळ आणि कॅलेंडर वापरून वेळ मोजतात आणि सेकंड, मिनिट, तास, दिवस, आठवडा, महिना आणि वर्ष अशा एककांची समज बनवतात."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T22:04:21.442Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "How many minutes are there in 3 hours 45 minutes?",
+      "choices": [
+        "225 minutes",
+        "245 minutes",
+        "285 minutes",
+        "345 minutes"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 225 minutes. 3 hours is 180 minutes and 45 minutes makes it 180 + 45 = 225. The other options incorrectly add or convert the time.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "3 घंटे 45 मिनट में कितने मिनट होते हैं?",
+          "choices": [
+            "225 मिनट",
+            "245 मिनट",
+            "285 मिनट",
+            "345 मिनट"
+          ],
+          "solution": "सही उत्तर 225 मिनट है। 3 घंटे 180 मिनट होते हैं और 45 मिनट जोड़ने पर 180 + 45 = 225 होता है। अन्य विकल्प गलत तरीके से जोड़ या रूपांतरित करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi terms for time measurement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3 तास 45 मिनिटे मध्ये किती मिनिटे आहेत?",
+          "choices": [
+            "225 मिनिटे",
+            "245 मिनिटे",
+            "285 मिनिटे",
+            "345 मिनिटे"
+          ],
+          "solution": "बरोबर उत्तर 225 मिनिटे आहे. 3 तास 180 मिनिटे आहेत आणि 45 मिनिटे जोडल्याने 180 + 45 = 225 होते. इतर उत्तरांमध्ये चुकीचे जोडले किंवा रूपांतर केले गेले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for time units.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 3 hours with 240 minutes",
+        "Adds 3 hours and 45 minutes as 240 + 50 = 290",
+        "Adds 3 hours and 45 minutes as 300 + 45 = 345"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The calculation of 3 hours as 180 minutes and adding 45 minutes to get 225 is accurate. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 53,
+          "pageStart": 73,
+          "pageEnd": 73,
+          "headingPath": [
+            "10. Measuring Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:04:21.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a bus leaves Nashik at 5:00 AM and reaches Pune at 10:30 AM, how long does the journey take?",
+      "choices": [
+        "5 hours 30 minutes",
+        "6 hours 30 minutes",
+        "4 hours 30 minutes",
+        "5 hours 45 minutes"
+      ],
+      "answerIndex": 0,
+      "solution": "The journey starts at 5:00 AM and ends at 10:30 AM. From 5:00 AM to 10:00 AM is 5 hours, and from 10:00 AM to 10:30 AM is 30 minutes. The total is 5 hours 30 minutes. The other options incorrectly calculate the time difference.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बस नाशिक से सुबह 5:00 बजे निकलती है और दोपहर 10:30 बजे पुणे पहुंचती है, तो यात्रा कितनी देर लेती है?",
+          "choices": [
+            "5 घंटे 30 मिनट",
+            "6 घंटे 30 मिनट",
+            "4 घंटे 30 मिनट",
+            "5 घंटे 45 मिनट"
+          ],
+          "solution": "यात्रा सुबह 5:00 बजे शुरू होती है और दोपहर 10:30 बजे समाप्त होती है। 5:00 बजे से 10:00 बजे तक 5 घंटे होते हैं, और 10:00 बजे से 10:30 बजे तक 30 मिनट होते हैं। कुल 5 घंटे 30 मिनट होते हैं। अन्य विकल्प गलत तरीके से समय अंतर की गणना करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi time expressions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक बस नाशिक येथून सकाळी 5:00 वाजता निघाली आणि पुणे येथे सकाळी 10:30 वाजता पोहोचली, तर या प्रवासाचा कालावधी किती असेल?",
+          "choices": [
+            "5 तास 30 मिनिटे",
+            "6 तास 30 मिनिटे",
+            "4 तास 30 मिनिटे",
+            "5 तास 45 मिनिटे"
+          ],
+          "solution": "प्रवास सकाळी 5:00 वाजता सुरू झाला आणि सकाळी 10:30 वाजता संपला. 5:00 वाजते ते 10:00 वाजते 5 तास असतात, आणि 10:00 वाजते ते 10:30 वाजते 30 मिनिटे असतात. एकूण 5 तास 30 मिनिटे असतात. इतर विकल्प गैरप्रतिक्रिया करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for time expressions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student adds 5 hours to 10:30 instead of subtracting 5:00 from 10:30",
+        "Confuses the time difference by subtracting 5:00 from 10:30 without accounting for the 30 minutes correctly",
+        "Miscalculates the time by adding 45 minutes instead of 30 due to confusion with the minute hand position"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The calculation of 5 hours 30 minutes is accurate. The distractors represent plausible misconceptions about time calculation.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 50,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "10. Measuring Time"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 51,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "10. Measuring Time"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 52,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "10. Measuring Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:04:21.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A government office opens at 7 in the morning and closes at 3 in the afternoon. How long is this office open?",
+      "choices": [
+        "7 hours",
+        "8 hours",
+        "9 hours",
+        "10 hours"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 8 hours. From 7 a.m. to 3 p.m. is 8 hours. The other options incorrectly calculate the time difference.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक सरकारी कार्यालय सुबह 7 बजे खोला जाता है और दोपहर 3 बजे बंद हो जाता है। इस कार्यालय कितने समय तक खुला रहता है?",
+          "choices": [
+            "7 घंटे",
+            "8 घंटे",
+            "9 घंटे",
+            "10 घंटे"
+          ],
+          "solution": "सही उत्तर 8 घंटे है। सुबह 7 बजे से दोपहर 3 बजे तक 8 घंटे होते हैं। अन्य विकल्प समय अंतर की गलत गणना करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and options. All terms are standard in Hindi textbooks. The correct answer (option 2) is in the same position as in the English version. The solution correctly identifies 8 hours as the answer.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक शासकीय कार्यालय सकाळी 7 वाजता खुलते आणि दुपारी 3 वाजता बंद होते. हे कार्यालय किती वेळ खुले राहते?",
+          "choices": [
+            "7 तास",
+            "8 तास",
+            "9 तास",
+            "10 तास"
+          ],
+          "solution": "हे बरोबर उत्तर 8 तास आहे. सकाळी 7 वाजून दुपारी 3 वाजेपर्यंत 8 तास असतात. इतर उत्तरे वेळेचा फरक चुकून गणलेला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate local terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Counts from 7 a.m. to 3 p.m. as 7 hours",
+        null,
+        "Counts from 7 a.m. to 3 p.m. as 9 hours",
+        "Counts from 7 a.m. to 3 p.m. as 10 hours"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 8 hours (from 7 a.m. to 3 p.m.). The distractors represent common errors in calculating time differences.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 53,
+          "pageStart": 73,
+          "pageEnd": 73,
+          "headingPath": [
+            "10. Measuring Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:04:21.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the 24-hour clock, what is the correct representation of 20 minutes past 6 in the evening?",
+      "choices": [
+        "6:20",
+        "18:20",
+        "20:20",
+        "16:20"
+      ],
+      "answerIndex": 1,
+      "solution": "In the 24-hour clock, times after 12 noon are shown as 13:00, 14:00, and so on. So 20 minutes past 6 in the evening is 18:20. The other options incorrectly represent the time in the 12-hour format or use the wrong hour value.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "24 घंटे के घड़ी में, शाम के 6 बजे 20 मिनट का सही प्रतिनिधित्व क्या है?",
+          "choices": [
+            "6:20",
+            "18:20",
+            "20:20",
+            "16:20"
+          ],
+          "solution": "24 घंटे के घड़ी में, दोपहर 12 बजे के बाद के समय के रूप में 13:00, 14:00 आदि दिखाए जाते हैं। इसलिए शाम के 6 बजे 20 मिनट 18:20 है। अन्य विकल्प समय के 12 घंटे के रूप में गलत रूप से प्रतिनिधित्व करते हैं या गलत घंटा मान का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the meaning of the original English question and solution, with appropriate terminology used for 24-hour clock and time expressions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "24-तासाच्या घड्यालात, शेवटच्या दुपारी 6 च्या 20 मिनिटे काय असतील?",
+          "choices": [
+            "6:20",
+            "18:20",
+            "20:20",
+            "16:20"
+          ],
+          "solution": "24-तासाच्या घड्यालात, 12 वाजल्यानंतरचे वेळ 13:00, 14:00 अशा प्रकारे दर्शवले जातात. म्हणून दुपारी 6 च्या 20 मिनिटे हे 18:20 असते. इतर विकल्प 12-तासाच्या घड्यालात वेळ चुकीच्या प्रकारे दर्शवतात किंवा चुकीचा तास वापरतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used for 24-hour clock and time expressions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Represents the time in the 12-hour format",
+        null,
+        "Adds 20 minutes to 6:00 without considering the 24-hour format",
+        "Uses 16:20, which is 4 PM, not 6 PM"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 18:20, as 6 PM in 24-hour time is 18:00, and adding 20 minutes makes it 18:20. The other options reflect common misconceptions such as using 12-hour format, adding minutes without converting to 24-hour format, or using the wrong hour for 4 PM instead of 6 PM.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 50,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "10. Measuring Time"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 51,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "10. Measuring Time"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 52,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "10. Measuring Time"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:04:21.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

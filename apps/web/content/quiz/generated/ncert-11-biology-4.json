@@ -2474,6 +2474,1029 @@
       "generatedAt": "2026-10-23T07:28:27.619Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the primary purpose of classification of animals?",
+      "choices": [
+        "To identify the number of species",
+        "To study animal behavior",
+        "To assign a systematic position to newly described species",
+        "To classify animals based on their size"
+      ],
+      "answerIndex": 2,
+      "solution": "The primary purpose of classification is to assign a systematic position to newly described species. This helps in understanding the relationships between different organisms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जानवरों के वर्गीकरण का प्राथमिक उद्देश्य क्या है?",
+          "choices": [
+            "प्रजातियों की संख्या की पहचान करना",
+            "जानवरों के व्यवहार का अध्ययन करना",
+            "नए वर्णित प्रजातियों के लिए एक प्रणालीगत स्थिति निर्धारित करना",
+            "उनके आकार के आधार पर जानवरों का वर्गीकरण करना"
+          ],
+          "solution": "वर्गीकरण का प्राथमिक उद्देश्य नए वर्णित प्रजातियों के लिए एक प्रणालीगत स्थिति निर्धारित करना है। यह विभिन्न जीवों के बीच संबंधों को समझने में सहायता करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्राण्यांच्या वर्गीकरणाचा प्राथमिक उद्देश काय आहे?",
+          "choices": [
+            "प्रजातींची संख्या ओळखणे",
+            "प्राण्यांचे वर्तन अभ्यासणे",
+            "नवीन वर्णन केलेल्या प्रजातींसाठी व्यवस्थित स्थान देणे",
+            "त्यांच्या आकारावर आधारित प्राण्यांचे वर्गीकरण करणे"
+          ],
+          "solution": "वर्गीकरणाचा प्राथमिक उद्देश नवीन वर्णन केलेल्या प्रजातींसाठी व्यवस्थित स्थान देणे आहे. हे विविध जीवांमधील संबंध समजून घेण्यात मदत करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook usage.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses classification purpose with counting species",
+        "Confuses classification purpose with studying behavior",
+        null,
+        "Confuses classification purpose with size-based classification"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as classification's primary purpose is to assign a systematic position to new species. The other options reflect common misconceptions about the purpose of classification.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a characteristic of cnidarians?",
+      "choices": [
+        "They have a bilateral symmetry",
+        "They have a pseudocoelom",
+        "They have a gastro-vascular cavity",
+        "They have a closed circulatory system"
+      ],
+      "answerIndex": 2,
+      "solution": "Cnidarians have a gastro-vascular cavity for digestion. They are radially symmetrical, not bilaterally, and are diploblastic. They lack a pseudocoelom and have an open circulatory system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा संघ क्षेपक (स्पंज) का लक्षण है?",
+          "choices": [
+            "उनके पास द्विपार्श्विक सममिति होती है",
+            "उनके पास एक अर्ध-कोष्ठ होता है",
+            "उनके पास एक आहार-रसायनिक गुहा होती है",
+            "उनके पास एक बंद परिसंचरण तंत्र होता है"
+          ],
+          "solution": "स्पंज के पास पाचन के लिए एक आहार-रसायनिक गुहा होती है। वे अर्ध-सममित होते हैं, न कि द्विपार्श्विक, और द्विपर्ती होते हैं। उनके पास एक अर्ध-कोष्ठ नहीं होता है और उनका परिसंचरण तंत्र खुला होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Hindi-medium biology curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक संजीवी अंगाचे वैशिष्ट्य आहे?",
+          "choices": [
+            "त्यांची द्विपार्श्विक सममिती असते",
+            "त्यांचे अंतर्गत खोली असते",
+            "त्यांच्याकडे आहार-रसायनिक खोली असते",
+            "त्यांच्याकडे बंद परिसंचरण प्रणाली असते"
+          ],
+          "solution": "संजीवी अंगांमध्ये आहार-रसायनिक खोली असते. ते एकांतर सममितीचे असतात, नाहीतर द्विपार्श्विक. ते द्विपर्ती असतात. त्यांच्याकडे अंतर्गत खोली नसते आणि त्यांच्याकडे खुली परिसंचरण प्रणाली असते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English content with appropriate biological terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses radial with bilateral symmetry",
+        "Associates pseudocoelom with cnidarians",
+        null,
+        "Believes cnidarians have more complex systems like humans due to lack of understanding of their simple body structure"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as cnidarians do have a gastro-vascular cavity. The author's solution and reasoning are accurate and align with biological knowledge.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a feature of echinoderms?",
+      "choices": [
+        "They have a fibrous protein skeleton",
+        "They have a closed circulatory system",
+        "They have a water vascular system",
+        "They have an excretory system"
+      ],
+      "answerIndex": 2,
+      "solution": "Echinoderms have a water vascular system which helps in locomotion, capture and transport of food and respiration. The other options are incorrect because they either describe features not found in echinoderms or are incorrect descriptions of their features.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी एक बैलून जाति की विशेषता है?",
+          "choices": [
+            "उनके पास एक रेशेदार प्रोटीन कंकाल होता है",
+            "उनके पास एक बंद परिसंचरण प्रणाली होती है",
+            "उनके पास एक जल वास्कुलर प्रणाली होती है",
+            "उनके पास एक उत्सर्जन प्रणाली होती है"
+          ],
+          "solution": "बैलून जाति के पास जल वास्कुलर प्रणाली होती है जो गति, भोजन के अंतरण और श्वसन में सहायता करती है। अन्य विकल्प गलत हैं क्योंकि वे या तो बैलून जाति में पाए जाने वाली विशेषताओं का वर्णन नहीं करते हैं या उनकी विशेषताओं का गलत वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एकिनोडर्मचे लक्षण आहे?",
+          "choices": [
+            "त्यांचा फायब्रस प्रोटीन स्केलेटन असतो",
+            "त्यांचा बंद परिसंचरण प्रणाली असतो",
+            "त्यांचा पाणी वास्क्युलर प्रणाली असतो",
+            "त्यांचा उत्सर्जन प्रणाली असतो"
+          ],
+          "solution": "एकिनोडर्ममध्ये पाणी वास्क्युलर प्रणाली असते जी गती, खाद्य ग्रहण आणि परिवहन आणि श्वासोच्छ्वासामध्ये मदत करते. इतर विकल्प अयोग्य आहेत कारण ते एकिनोडर्ममध्ये नसलेल्या लक्षणांचे वर्णन करतात किंवा त्यांच्या लक्षणांचे अयोग्य वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses echinoderms with other phyla",
+        "Misunderstands the circulatory system of echinoderms",
+        null,
+        "Incorrectly identifies the feature of echinoderms as a different one"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as echinoderms are known for their water vascular system. The other options are incorrect because echinoderms do not have a fibrous protein skeleton (they have a calcareous skeleton), do not have a closed circulatory system (they have an open one), and while they do have some excretory structures, it is not a defining feature like the water vascular system.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student observed an animal with a notochord, a dorsal hollow nerve cord, and gill slits. Which of the following phyla does this animal belong to?",
+      "choices": [
+        "Porifera",
+        "Ctenophora",
+        "Echinodermata",
+        "Chordata"
+      ],
+      "answerIndex": 3,
+      "solution": "The animal has a notochord, a dorsal hollow nerve cord, and gill slits, which are the defining features of the phylum Chordata. Porifera lacks these features, Ctenophora has comb plates, and Echinodermata has a water vascular system. Therefore, the correct answer is Chordata.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने एक जीव को देखा जिसमें नोटोकॉर्ड, डोर्सल हॉलो तंत्रिका तंत्र और गलत झिल्लियां थीं। निम्नलिखित में से किस संघ में यह जीव शामिल होता है?",
+          "choices": [
+            "पोरिफेरा",
+            "क्टेनोफोरा",
+            "एकिनोडर्मेटा",
+            "कॉर्डेटा"
+          ],
+          "solution": "जीव में नोटोकॉर्ड, डोर्सल हॉलो तंत्रिका तंत्र और गलत झिल्लियां हैं, जो कॉर्डेटा संघ की परिभाषात्मक विशेषताएं हैं। पोरिफेरा में इन विशेषताओं की कमी है, क्टेनोफोरा में कॉम्ब प्लेट्स होती हैं और एकिनोडर्मेटा में जल वास्कुलर प्रणाली होती है। इसलिए, सही उत्तर कॉर्डेटा है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका प्राणी जाणीव केली ज्याच्या शरीरात नोटोकॉर्ड, डोक्याचा खोल तंत्रिका तार आणि गिल फाटे आहेत. खालीलपैकी कोणत्या प्राणी वर्गात हा प्राणी वर्गीकृत केला जातो?",
+          "choices": [
+            "पोरिफेरा",
+            "स्टेनोफोरा",
+            "ईचिनोडर्मेटा",
+            "कॉर्डेटा"
+          ],
+          "solution": "हा प्राणी नोटोकॉर्ड, डोक्याचा खोल तंत्रिका तार आणि गिल फाटे असल्याने या प्राणी वर्गाच्या विशिष्ट लक्षणांचा अंतर्भाव होतो. पोरिफेरामध्ये या लक्षणांचा अभाव आहे, स्टेनोफोरामध्ये कॉम्ब प्लेट्स असतात आणि ईचिनोडर्मेटामध्ये पाणी वाहिनी प्रणाली असते. म्हणूनच योग्य उत्तर कॉर्डेटा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the presence of a notochord with Porifera, which lacks a notochord.",
+        "Confuses the presence of gill slits with Ctenophora, which has comb plates instead.",
+        "Confuses the water vascular system with Echinodermata, which is not present here.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is Chordata, as it is the only phylum that includes animals with a notochord, a dorsal hollow nerve cord, and gill slits. The distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 14,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "An organism is found in a freshwater environment, has a dorso-ventrally flattened body, and is a parasitic flatworm. Which phylum does this organism belong to?",
+      "choices": [
+        "Porifera",
+        "Platyhelminthes",
+        "Annelida",
+        "Arthropoda"
+      ],
+      "answerIndex": 1,
+      "solution": "The organism described has a dorso-ventrally flattened body and is a parasitic flatworm, which are characteristics of the phylum Platyhelminthes. Porifera lack a flattened body, Annelida are segmented, and Arthropoda have a chitinous exoskeleton.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक जीव एक ताजा पानी के वातावरण में पाया जाता है, इसका ऊपरी-निचला तल चपटा होता है, और यह एक परजीवी फ्लैटवर्म है। इस जीव किस संघ के अंतर्गत आता है?",
+          "choices": [
+            "पोरिफेरा",
+            "प्लैटीहेलमिंथेस",
+            "एनिलिडा",
+            "एर्थ्रोपोडा"
+          ],
+          "solution": "वर्णित जीव के ऊपरी-निचला तल चपटा होता है और यह एक परजीवी फ्लैटवर्म है, जो प्लैटीहेलमिंथेस संघ की विशेषताएं हैं। पोरिफेरा में चपटा शरीर नहीं होता है, एनिलिडा खंडित होते हैं, और एर्थ्रोपोडा के पास काइटिन का बाह्य कंकाल होता है।",
+          "imageAlt": "एक फ्लैटवर्म का चित्र जिसमें चपटा शरीर, परजीवी प्रकृति और अग्नि कोशिकाएं दिखाई देती हैं।",
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका जीवाची ओळख करून दिली आहे जो ताज्या पाण्याच्या वातावरणात आढळतो, ज्याचे डोर्सो-वेंट्रली तलाव असते आणि जो परजीवी फ्लॅटवॉर्म आहे. हा जीव कोणत्या परिवारात येतो?",
+          "choices": [
+            "पोरिफेरा",
+            "प्लॅटिहेल्मिंथेस",
+            "एन्नेलिडा",
+            "अर्थ्रोपोडा"
+          ],
+          "solution": "वर्णिलेला जीव डोर्सो-वेंट्रली तलाव असलेला आणि परजीवी फ्लॅटवॉर्म असल्याने, हे परिवार प्लॅटिहेल्मिंथेस चे लक्षण आहेत. पोरिफेरामध्ये तलाव असत नाही, एन्नेलिडा अंगावर विभागलेले असतात आणि अर्थ्रोपोडामध्ये किटिन बाह्यकंठ असतो.",
+          "imageAlt": "फ्लॅटवॉर्मचा आकृती ज्यामध्ये तलाव शरीर, परजीवी प्रकृती आणि अग्निकोश दाखवले आहेत.",
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and answer are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram of a flatworm showing a flat body, parasitic nature, and flame cells.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "plantCell",
+              "x": 50,
+              "y": 30,
+              "size": 40,
+              "labels": [
+                "cellWall",
+                "membrane",
+                "nucleus",
+                "cytoplasm"
+              ],
+              "text": {}
+            }
+          ],
+          "arrows": [],
+          "texts": []
+        },
+        "labels": {
+          "cellWall": {
+            "en": "Flat Body",
+            "hi": "चपटा शरीर",
+            "mr": "तलाव शरीर"
+          },
+          "membrane": {
+            "en": "Parasitic",
+            "hi": "परजीवी",
+            "mr": "परजीवी"
+          },
+          "nucleus": {
+            "en": "Flame Cells",
+            "hi": "अग्नि कोशिकाएं",
+            "mr": "अग्निकोश"
+          },
+          "cytoplasm": {
+            "en": "Flatworm",
+            "hi": "फ्लैटवर्म",
+            "mr": "फ्लॅटवॉर्म"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses Porifera with Platyhelminthes",
+        null,
+        "Associates Annelida with parasitic flatworms",
+        "Confuses Arthropoda with Platyhelminthes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies Platyhelminthes as the phylum for a parasitic flatworm with a dorso-ventrally flattened body. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student observes an animal with moist skin, a three-chambered heart, and external fertilization. Which class does this animal belong to?",
+      "choices": [
+        "Osteichthyes",
+        "Reptilia",
+        "Aves",
+        "Amphibia"
+      ],
+      "answerIndex": 3,
+      "solution": "Amphibia is correct because amphibians typically have moist skin, a three-chambered heart, and undergo external fertilization. Osteichthyes are fish, which have gills and a different type of heart. Reptilia have dry, scaly skin and a more complex heart structure. Aves, or birds, have feathers and a four-chambered heart.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक जीव का अवलोकन करता है जिसकी आर्द्र त्वचा, तीन कक्ष वाला हृदय और बाह्य निषेचन है। इस जीव किस वर्ग में स्थित है?",
+          "choices": [
+            "ओस्टियोथाइसीज",
+            "रिप्टिलिया",
+            "एवीज",
+            "एम्फीबिया"
+          ],
+          "solution": "एम्फीबिया सही है क्योंकि उभयचरों के पास आमतौर पर आर्द्र त्वचा, तीन कक्ष वाला हृदय और बाह्य निषेचन होता है। ओस्टियोथाइसीज मछली होती हैं, जिनके पास गल्फ और अलग प्रकार का हृदय होता है। रिप्टिलिया के पास शुष्क, झरीली त्वचा और अधिक जटिल हृदय संरचना होती है। एवीज, या पक्षी, के पास पंख और चार कक्ष वाला हृदय होता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves scientific terminology and meaning; correct answer remains option (4) Amphibia.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका प्राणी निरीक्षण केले ज्याच्या त्वचेवर ओलावा आहे, तीन खोली असलेले हृदय आहे आणि बाह्य निषेचन होते. हा प्राणी कोणत्या वर्गात येतो?",
+          "choices": [
+            "ओस्टियोथायसीज",
+            "रेप्टिलिया",
+            "एव्हीज",
+            "एम्फिबिया"
+          ],
+          "solution": "एम्फिबिया हे बरोबर आहे कारण उभयचरांच्या त्वचेवर ओलावा असतो, तीन खोली असलेले हृदय असते आणि बाह्य निषेचन होते. ओस्टियोथायसीज हे मासे आहेत, ज्यांच्याकडे गिल्स असतात आणि वेगळे हृदय असते. रेप्टिलियाच्या त्वचेवर शुष्क, चिकण असतात आणि जटिल हृदयाची रचना असते. एव्हीज, किंवा पक्षी, ज्यांच्याकडे पावले असतात आणि चार खोली असलेले हृदय असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fish with amphibians",
+        "Confuses reptiles with amphibians",
+        "Confuses birds with amphibians",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Amphibia (option 3), as amphibians are the only class with moist skin, a three-chambered heart, and external fertilization. The other options are correctly ruled out by their defining characteristics.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student is given a cladogram that shows the evolutionary relationships among several animal phyla. One of the branches includes organisms with a pseudocoelom, a complete digestive system, and separate sexes. Which phylum is most likely to be placed on this branch?",
+      "choices": [
+        "Annelida",
+        "Arthropoda",
+        "Aschelminthes",
+        "Cnidaria"
+      ],
+      "answerIndex": 2,
+      "solution": "The phylum Aschelminthes includes organisms with a pseudocoelom, a complete digestive system, and separate sexes. Annelida have a true coelom, Arthropoda have a chitinous exoskeleton, and Cnidaria have radial symmetry and cnidoblasts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को एक क्लैडोग्राम दिया जाता है जो कई जानवरों के फायलम के विकास संबंधों को दर्शाता है। एक शाखा में पसूडोकेलॉम, एक पूर्ण पाचन तंत्र और अलग-अलग लिंग वाले जीव शामिल होते हैं। इस शाखा पर सबसे अधिक संभावना कौन सा फायलम रखा जाएगा?",
+          "choices": [
+            "एनिलिडा",
+            "एर्थ्रोपोडा",
+            "एस्चेलमिनथेस",
+            "क्नीडारिया"
+          ],
+          "solution": "फायलम एस्चेलमिनथेस में पसूडोकेलॉम, एक पूर्ण पाचन तंत्र और अलग-अलग लिंग वाले जीव शामिल होते हैं। एनिलिडा में एक वास्तविक केलॉम होता है, एर्थ्रोपोडा में एक काइटिनस बाह्य आवरण होता है और क्नीडारिया में अक्षीय सममिति और क्निडोब्लास्ट होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला क्लॅडोग्राम दिला जातो जो काही प्राणी फायलममधील विकासाच्या संबंधांचे दर्शन करतो. एका शाखेमध्ये पसूकोएलॉम, पूर्ण पाचन प्रणाली आणि वेगळे लिंग असलेल्या सजीवांचा समावेश आहे. ह्या शाखेवर अधिकतम कोणते फायलम ठेवले जाईल?",
+          "choices": [
+            "अन्नेलिडा",
+            "अर्थ्रोपोडा",
+            "अस्चेलमिनथेस",
+            "क्निडारिया"
+          ],
+          "solution": "फायलम अस्चेलमिनथेसमध्ये पसूकोएलॉम, पूर्ण पाचन प्रणाली आणि वेगळे लिंग असलेल्या सजीवांचा समावेश आहे. अन्नेलिडामध्ये खरा कोएलॉम असतो, अर्थ्रोपोडामध्ये किटिन अस्थिपंजर असतो आणि क्निडारियामध्ये अक्षीय सममिती आणि क्निडोब्लास्ट असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses Annelida with Aschelminthes",
+        "Associates Arthropoda with pseudocoelom",
+        null,
+        "Confuses Cnidaria with Aschelminthes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is Aschelminthes (option 2), as it is characterized by a pseudocoelom, a complete digestive system, and separate sexes. The other options have distinct features that differentiate them from Aschelminthes, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student is asked to identify a phylum based on the following features: (1) the body is segmented, (2) it has a true coelom, (3) it has a closed circulatory system, and (4) it has a ventral nerve cord. Which phylum is most likely to fit these features?",
+      "choices": [
+        "Annelida",
+        "Arthropoda",
+        "Mollusca",
+        "Platyhelminthes"
+      ],
+      "answerIndex": 0,
+      "solution": "The phylum Annelida includes organisms with segmented bodies, a true coelom, a closed circulatory system, and a ventral nerve cord. Arthropoda have a chitinous exoskeleton, Mollusca have a mantle and radula, and Platyhelminthes are flat and acoelomate.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को निम्नलिखित विशेषताओं के आधार पर एक जगत की पहचान करने के लिए कहा गया है: (1) शरीर संयुक्त है, (2) इसमें एक वास्तविक कोएलोम है, (3) इसमें एक बंद परिसंचरण प्रणाली है, और (4) इसमें एक निचला तंत्रिका तंतु है। इन विशेषताओं के अनुरूप कौन सा जगत सबसे अधिक संभावित है?",
+          "choices": [
+            "एनीलिडा",
+            "एर्थ्रोपोडा",
+            "मोलस्का",
+            "प्लैटीहेल्मिंथेस"
+          ],
+          "solution": "जगत एनीलिडा में शरीर के संयुक्त होने, एक वास्तविक कोएलोम, एक बंद परिसंचरण प्रणाली और एक निचला तंत्रिका तंतु की विशेषता होती है। एर्थ्रोपोडा के पास एक काइटिनस बाह्य कंकाल होता है, मोलस्का के पास एक मैंटल और रेडुला होती है और प्लैटीहेल्मिंथेस चपटे और अकोएलोमेट होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला खालील लक्षणांवरून एका वर्गाची ओळख करून दिली जाते: (1) शरीर विभागलेले आहे, (2) त्याचे खरे कोएलोम आहे, (3) त्याचे बंद परिसंचरण प्रणाली आहे, आणि (4) त्याचे खालील तंत्रिका तंतू आहे. या लक्षणांना सर्वात जास्त अनुरूप असणारा वर्ग कोणता असेल?",
+          "choices": [
+            "Annelida",
+            "Arthropoda",
+            "Mollusca",
+            "Platyhelminthes"
+          ],
+          "solution": "Annelida वर्गामध्ये विभागलेले शरीर, खरे कोएलोम, बंद परिसंचरण प्रणाली आणि खालील तंत्रिका तंतू असलेले सजीव असतात. Arthropoda चा खोल अस्थिपंजरा असतो, Mollusca मध्ये अंगावरील आवरण आणि रेड्युला असतो आणि Platyhelminthes चे तलकट आणि अकोएलोमेट असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses Annelida with Arthropoda",
+        "Associates Mollusca with segmented bodies",
+        "Confuses Platyhelminthes with Annelida"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Annelida fits all the given features: segmented body, true coelom, closed circulatory system, and ventral nerve cord. The other options are correctly ruled out based on their defining characteristics.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a taxon of animals is classified based on the presence of a water vascular system, which of the following is most likely to be the taxon?",
+      "choices": [
+        "Phylum Echinodermata",
+        "Phylum Chordata",
+        "Phylum Arthropoda",
+        "Phylum Mollusca"
+      ],
+      "answerIndex": 0,
+      "solution": "The presence of a water vascular system is a defining characteristic of Echinodermata. Chordata does not have this system, and Arthropoda and Mollusca also lack it. This requires an understanding of the unique features of each phylum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि जीवों के एक टैक्सॉन का वर्गीकरण जल वास्कुलर प्रणाली की उपस्थिति के आधार पर किया जाता है, तो निम्नलिखित में से कौन-सा टैक्सॉन सबसे अधिक संभावित होगा?",
+          "choices": [
+            "कोष्ठ ईकिनोडर्मेटा",
+            "कोष्ठ कोर्डेटा",
+            "कोष्ठ आर्थ्रोपोडा",
+            "कोष्ठ मोलस्का"
+          ],
+          "solution": "जल वास्कुलर प्रणाली की उपस्थिति ईकिनोडर्मेटा की एक निर्णायक विशेषता है। कोर्डेटा में इस प्रणाली की अनुपस्थिति होती है, और आर्थ्रोपोडा तथा मोलस्का भी इसकी अनुपस्थिति होती है। इसके लिए प्रत्येक कोष्ठ की विशिष्ट विशेषताओं की समझ आवश्यक होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर जीवांच्या वर्गीकरणात पाणी वाहिनी प्रणाली असल्याच्या उपस्थितीवर आधारित असेल, तर खालीलपैकी कोणता वर्ग अधिक शक्यतो असेल?",
+          "choices": [
+            "परिवर्ग ईकिनोडर्मेटा",
+            "परिवर्ग कॉर्डेटा",
+            "परिवर्ग अर्थ्रोपोडा",
+            "परिवर्ग मोलस्का"
+          ],
+          "solution": "पाणी वाहिनी प्रणाली असणे ही ईकिनोडर्मेटाची विशिष्ट लक्षणे आहे. कॉर्डेटा याला या प्रणाली नसते आणि अर्थ्रोपोडा आणि मोलस्काही याला नसतात. याची समज दरेक परिवर्गाच्या विशिष्ट लक्षणांवर अवलंबून असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses echinoderm features with those of chordates",
+        "Misunderstands the features of chordates",
+        "Confuses echinoderm features with those of arthropods"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. The water vascular system is a defining feature of Echinodermata, and the reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is a feature that distinguishes bony fishes from cartilaginous fishes?",
+      "choices": [
+        "Presence of a bony endoskeleton",
+        "Presence of gills",
+        "Presence of scales",
+        "Presence of a two-chambered heart"
+      ],
+      "answerIndex": 0,
+      "solution": "Bony fishes have a bony endoskeleton, while cartilaginous fishes have a cartilaginous one. Gills, scales, and a two-chambered heart are present in both types of fish.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी विशेषता अस्थि वाले मछलियों को स्नायुमय मछलियों से अलग करती है?",
+          "choices": [
+            "अस्थि वाले आंतरिक कंकाल की उपस्थिति",
+            "गल की उपस्थिति",
+            "कलाई की उपस्थिति",
+            "द्विकक्षीय हृदय की उपस्थिति"
+          ],
+          "solution": "अस्थि वाली मछलियों में अस्थि वाला आंतरिक कंकाल होता है, जबकि स्नायुमय मछलियों में स्नायुमय होता है। गल, कलाई एवं द्विकक्षीय हृदय दोनों प्रकार की मछलियों में पाए जाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता वैशिष्ट्य अस्थियुक्त मासे आणि जाडमांसी मासे यांच्यात फरक करते?",
+          "choices": [
+            "अस्थियुक्त आंतरिक खोली असणे",
+            "किरण असणे",
+            "त्वचेचे असणे",
+            "द्विकोष्ठक हृदय असणे"
+          ],
+          "solution": "अस्थियुक्त मासे अस्थियुक्त आंतरिक खोली असतात, तर जाडमांसी मासे जाडमांसी असतात. किरण, त्वचा आणि द्विकोष्ठक हृदय हे दोन्ही प्रकारच्या मासांमध्ये असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confusion between gill presence in all fish and actual distinguishing features between bony and cartilaginous fishes",
+        "Shared feature of all fish",
+        "Shared feature of all fish"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as bony fishes have a bony endoskeleton, while cartilaginous fishes have a cartilaginous one. The other features are shared by both groups, making them incorrect distinguishing characteristics.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo104.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:51:37.577Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

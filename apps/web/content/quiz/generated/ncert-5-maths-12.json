@@ -404,6 +404,196 @@
       "generatedAt": "2026-10-23T00:53:39.624Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How many seconds are there in 5 minutes?",
+      "choices": [
+        "200 seconds",
+        "250 seconds",
+        "300 seconds",
+        "350 seconds"
+      ],
+      "answerIndex": 2,
+      "solution": "Since 1 minute = 60 seconds, 5 minutes = 5 × 60 = 300 seconds. This is a direct conversion, which is a recall-based question. The other options are incorrect as they do not match the correct multiplication.",
+      "checkExpr": "5*60",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5 मिनट में कितने सेकंड होते हैं?",
+          "choices": [
+            "200 सेकंड",
+            "250 सेकंड",
+            "300 सेकंड",
+            "350 सेकंड"
+          ],
+          "solution": "चूंकि 1 मिनट = 60 सेकंड, इसलिए 5 मिनट = 5 × 60 = 300 सेकंड। यह एक सीधा रूपांतरण है, जो याद करने पर आधारित प्रश्न है। अन्य विकल्प गलत हैं क्योंकि वे सही गुणा के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 मिनिटांमध्ये किती सेकंद आहेत?",
+          "choices": [
+            "200 सेकंद",
+            "250 सेकंद",
+            "300 सेकंद",
+            "350 सेकंद"
+          ],
+          "solution": "कारण 1 मिनिट = 60 सेकंद, 5 मिनिट = 5 × 60 = 300 सेकंद. ही एक सीधी रूपांतरण आहे, जी आठवणीवर आधारित असते. इतर विकल्प चुकीचे आहेत कारण ते योग्य गुणाकाराशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for time units.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies 5 × 40 = 200.",
+        "Multiplies 5 × 50 = 250.",
+        null,
+        "Multiplies 5 × 70 = 350."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The distractors are based on plausible but incorrect multiplications.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: Racing Seconds"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm112.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 12: Racing Seconds"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm112.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: Racing Seconds"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:01:31.470Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a child can skip the rope 50 times in 10 seconds, how many times can they skip in 1 minute?",
+      "choices": [
+        "100 times",
+        "200 times",
+        "300 times",
+        "400 times"
+      ],
+      "answerIndex": 2,
+      "solution": "Since 1 minute is 60 seconds, and the child skips 50 times in 10 seconds, they can skip 50 × 6 = 300 times in 60 seconds. This requires understanding the relationship between time and rate, which is a combination of the chapter's ideas. The other options are incorrect as they do not match the correct multiplication.",
+      "checkExpr": "50*6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बच्चा 10 सेकंड में रोप कूद सकता है 50 बार, तो 1 मिनट में वह कितनी बार कूद सकता है?",
+          "choices": [
+            "100 बार",
+            "200 बार",
+            "300 बार",
+            "400 बार"
+          ],
+          "solution": "क्योंकि 1 मिनट 60 सेकंड होता है, और बच्चा 10 सेकंड में 50 बार कूदता है, वह 60 सेकंड में 50 × 6 = 300 बार कूद सकता है। इसके लिए समय और दर के बीच के संबंध की समझ की आवश्यकता होती है, जो अध्याय के विचारों के संयोजन है। अन्य विकल्प गलत हैं क्योंकि वे सही गुणन के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology and structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक मुलगा 10 सेकंदात 50 वेळा रोप उडवू शकतो, तर तो 1 मिनिटात किती वेळा उडवू शकेल?",
+          "choices": [
+            "100 वेळा",
+            "200 वेळा",
+            "300 वेळा",
+            "400 वेळा"
+          ],
+          "solution": "कारण 1 मिनिट 60 सेकंद असते, आणि मुलगा 10 सेकंदात 50 वेळा उडवतो, तर तो 60 सेकंदात 50 × 6 = 300 वेळा उडवू शकतो. हे समजण्यासाठी समय आणि दर यांच्यातील संबंध जाणून घेणे आवश्यक आहे, जे अध्यायाच्या विचारांचे संयोजन आहे. इतर विकल्प चुकीचे आहेत कारण ते योग्य गुणाकाराशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies incorrectly by 2 instead of 6.",
+        "Thinks 50 × 4 = 200.",
+        null,
+        "Does not convert seconds to minutes and multiplies 50 × 10 = 500."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The reasoning is sound, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: Racing Seconds"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm112.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 12: Racing Seconds"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm112.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: Racing Seconds"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:01:31.470Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

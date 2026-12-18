@@ -1938,6 +1938,1324 @@
       "generatedAt": "2026-10-22T21:39:01.304Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a common example of a shape with right angles?",
+      "choices": [
+        "A circle",
+        "A triangle",
+        "A rectangle",
+        "A star"
+      ],
+      "answerIndex": 2,
+      "solution": "A rectangle has four right angles, which are angles that measure exactly 90 degrees. A circle has no angles, a triangle can have one or more angles but not necessarily right angles, and a star typically has sharp points but not right angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक समान उदाहरण है एक आकृति का जिसमें समकोण होते हैं?",
+          "choices": [
+            "एक वृत्त",
+            "एक त्रिभुज",
+            "एक आयत",
+            "एक तारा"
+          ],
+          "solution": "एक आयत में चार समकोण होते हैं, जो कोण हैं जिनका माप ठीक 90 डिग्री होता है। एक वृत्त में कोई कोण नहीं होता है, एक त्रिभुज में एक या अधिक कोण हो सकते हैं लेकिन आवश्यक नहीं है कि वे समकोण हों, और एक तारा आमतौर पर तीखे सिरे होते हैं लेकिन समकोण नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता उदाहरण दुसऱ्याच्या खुणांसह आकृतीचा सामान्य उदाहरण आहे?",
+          "choices": [
+            "एक वर्तुळ",
+            "एक त्रिकोण",
+            "एक चौरस",
+            "एक तारा"
+          ],
+          "solution": "चौरसाला चार समकोन असतात, जे अचूक 90 अंशांचे कोन आहेत. वर्तुळाला कोन नसतात, त्रिकोणाला एक किंवा अधिक कोन असू शकतात परंतु ते आवश्यकतेनुसार समकोन असतील असे नाही आणि ताराला सामान्यतः तीक्ष्ण शिरे असतात परंतु त्यांचे समकोन नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the properties of different shapes.",
+        "Thinks all shapes have angles.",
+        null,
+        "Does not recognize the specific properties of a rectangle."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that a rectangle has right angles, and the reasoning for the other options is valid. All distractors are based on plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Right Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 7,
+          "pageStart": 18,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of these is a property of a right angle?",
+      "choices": [
+        "It is larger than a straight angle",
+        "It is equal to a straight angle",
+        "It is smaller than a straight angle",
+        "It is exactly one-fourth of a straight angle"
+      ],
+      "answerIndex": 3,
+      "solution": "A right angle is exactly one-fourth of a straight angle, which is 180 degrees. So a right angle is 90 degrees. The other options are incorrect because a right angle is neither larger nor equal to a straight angle, and it is not smaller than a straight angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "इनमें से कौन-सा एक समकोण का गुण है?",
+          "choices": [
+            "यह एक सीधे कोण से बड़ा होता है",
+            "यह एक सीधे कोण के बराबर होता है",
+            "यह एक सीधे कोण से छोटा होता है",
+            "यह एक सीधे कोण के एक चौथाई होता है"
+          ],
+          "solution": "एक समकोण एक सीधे कोण के एक चौथाई होता है, जो 180 डिग्री होता है। इसलिए एक समकोण 90 डिग्री होता है। अन्य विकल्प गलत हैं क्योंकि समकोण एक सीधे कोण से बड़ा या बराबर नहीं होता है और यह एक सीधे कोण से छोटा भी नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हे कोणते एक लंब कोनाचे गुणधर्म आहे?",
+          "choices": [
+            "तो सरळ कोनापेक्षा मोठा आहे",
+            "तो सरळ कोनाच्या बरोबर आहे",
+            "तो सरळ कोनापेक्षा लहान आहे",
+            "तो सरळ कोनाच्या एक-चौथाई बरोबर आहे"
+          ],
+          "solution": "एक लंब कोन सरळ कोनाच्या एक-चौथाई बरोबर आहे, जो 180 अंश आहे. म्हणून लंब कोन 90 अंश आहे. इतर विकल्प चुकीचे आहेत कारण लंब कोन सरळ कोनापेक्षा मोठा नाही आणि सरळ कोनाच्या बरोबर नाही, आणि तो सरळ कोनापेक्षा लहान नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for angles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the size of a right angle with that of a straight angle, thinking it is larger instead of smaller",
+        "Confuses right angle with straight angle, thinking they are the same measure",
+        "Thinks right angle is smaller than a straight angle but doesn't know the exact measure of a right angle",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as a right angle is exactly 90 degrees, which is one-fourth of a straight angle (180 degrees). The other options reflect common misconceptions about the relative sizes of angles.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Right Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 7,
+          "pageStart": 18,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the shape of a wheel?",
+      "choices": [
+        "A square",
+        "A circle",
+        "A triangle",
+        "A rectangle"
+      ],
+      "answerIndex": 1,
+      "solution": "The shape of a wheel is a circle. This is because a circle allows for smooth rolling motion, unlike other shapes that have corners or edges.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पहिया का आकार क्या होता है?",
+          "choices": [
+            "एक वर्ग",
+            "एक वृत्त",
+            "एक त्रिभुज",
+            "एक आयत"
+          ],
+          "solution": "एक पहिया का आकार एक वृत्त होता है। ऐसा इसलिए क्योंकि एक वृत्त चक्कर लगाने के लिए चिकना गति प्रदान करता है, जबकि अन्य आकृतियां कोने या किनारे होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चाकाचा आकार काय आहे?",
+          "choices": [
+            "एक चौरस",
+            "एक वर्तुळ",
+            "एक त्रिकोण",
+            "एक आयत"
+          ],
+          "solution": "चाकाचा आकार वर्तुळ आहे. हे कारण वर्तुळ चक्रीय गतीसाठी चांगले असते, जेव्हा इतर आकृती खुणा किंवा कोन असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks wheels are square.",
+        null,
+        "Confuses the shape of a wheel with a triangle.",
+        "Does not recognize the properties of a circle."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 1. The reasoning provided by the author is accurate and aligns with the correct answer. The distractors represent common misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Right Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 7,
+          "pageStart": 18,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which shape has 4 right angles?",
+      "choices": [
+        "A trapezium",
+        "A triangle",
+        "A parallelogram",
+        "A rectangle"
+      ],
+      "answerIndex": 3,
+      "solution": "A rectangle is defined as a quadrilateral with four right angles. A trapezium typically has no right angles or only one, and a parallelogram usually has two acute and two obtuse angles, unless it is a rectangle. A triangle cannot have four angles. Therefore, the correct answer is 'A rectangle'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सी आकृति में 4 समकोण होते हैं?",
+          "choices": [
+            "एक समलम्ब चतुर्भुज",
+            "एक त्रिभुज",
+            "एक समांतर चतुर्भुज",
+            "एक आयत"
+          ],
+          "solution": "एक आयत की परिभाषा चार समकोण वाला चतुर्भुज है। एक समलम्ब चतुर्भुज में आमतौर पर कोई समकोण नहीं होता या केवल एक होता है, और एक समांतर चतुर्भुज में आमतौर पर दो न्यूनकोण और दो अधिककोण होते हैं, यदि यह आयत नहीं है। एक त्रिभुज चार कोण नहीं रख सकता। अतः सही उत्तर 'एक आयत' है।",
+          "imageAlt": "एक आयत जिसके शीर्ष A, B, C और D हैं",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या आकृतीला 4 समकोन असतात?",
+          "choices": [
+            "एक समलंब",
+            "एक त्रिकोण",
+            "एक समांतरभुज",
+            "एक आयत"
+          ],
+          "solution": "एक आयत म्हणजे चार समकोन असलेला चौकोन आहे. समलंबाला सामान्यतः कोणतेही समकोन असत नाहीत किंवा फक्त एक समकोन असतो, आणि समांतरभुजाला सामान्यतः दोन तीक्ष्ण आणि दोन अधिक कोन असतात, जर तो आयत नसेल तर. त्रिकोणाला चार कोन असू शकत नाहीत. म्हणून, योग्य उत्तर 'एक आयत' आहे.",
+          "imageAlt": "एक आयत ज्याचे शिरोबिंदू A, B, C आणि D आहेत",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A rectangle with vertices A, B, C, and D",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 2,
+              "y": 2
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 2
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 5
+            },
+            {
+              "id": "D",
+              "x": 2,
+              "y": 5
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B"
+            },
+            {
+              "from": "B",
+              "to": "C"
+            },
+            {
+              "from": "C",
+              "to": "D"
+            },
+            {
+              "from": "D",
+              "to": "A"
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Misidentifies a trapezium as having 4 right angles",
+        "Misunderstands the properties of a triangle",
+        "Confuses a parallelogram with a rectangle",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'A rectangle' as it is the only shape among the options that always has 4 right angles.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 8,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a model of a building is made using a cube, what shape will the faces of the cube represent?",
+      "choices": [
+        "Triangles",
+        "Circles",
+        "Squares",
+        "Ovals"
+      ],
+      "answerIndex": 2,
+      "solution": "A cube has six square faces. So, if a model is made using a cube, the faces of the cube will represent squares. Circles, triangles, and ovals are not the shapes of the cube's faces.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक इमारत के मॉडल को एक घन के उपयोग से बनाया जाता है, तो घन के पृष्ठ कौन-सी आकृति प्रस्तुत करेंगे?",
+          "choices": [
+            "त्रिकोण",
+            "वृत्त",
+            "वर्ग",
+            "अंडाकार"
+          ],
+          "solution": "एक घन के छः वर्गाकार पृष्ठ होते हैं। अतः यदि एक मॉडल घन के उपयोग से बनाया जाता है, तो घन के पृष्ठ वर्ग प्रस्तुत करेंगे। वृत्त, त्रिकोण और अंडाकार घन के पृष्ठों की आकृति नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका इमारतीच्या मॉडेलमध्ये एका घनाचा वापर केला गेला असेल, तर घनाच्या पृष्ठांची आकृती कोणती असेल?",
+          "choices": [
+            "त्रिकोण",
+            "वृत्त",
+            "चौरस",
+            "अंडाकृती"
+          ],
+          "solution": "एका घनाच्या छह चौरस पृष्ठ असतात. म्हणून, जर घनाचा वापर मॉडेल तयार करण्यासाठी केला गेला असेल, तर घनाच्या पृष्ठांची आकृती चौरस असेल. वृत्त, त्रिकोण आणि अंडाकृती घनाच्या पृष्ठांच्या आकृती नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses cube faces with triangles",
+        "Thinks the faces are circular due to the shape's symmetry",
+        null,
+        "Believes the faces are ovals because of the 3D perspective"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the solution is correct. The correct answer is squares, and the distractors represent common misconceptions about the shape of a cube's faces.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "When Lines Meet"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a circular paper, if you fold it in half twice, what do you get?",
+      "choices": [
+        "A semicircle",
+        "A quarter circle",
+        "A triangle",
+        "A square"
+      ],
+      "answerIndex": 1,
+      "solution": "When you fold a circular paper in half, you get a semicircle. Folding it in half again results in a quarter circle. A triangle or a square is not a result of folding a circle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गोल कागज में, यदि आप इसे दो बार आधा मोड़ते हैं, तो आपको क्या मिलता है?",
+          "choices": [
+            "एक अर्धवृत्त",
+            "एक चौथाई वृत्त",
+            "एक त्रिभुज",
+            "एक वर्ग"
+          ],
+          "solution": "जब आप एक गोल कागज को आधा मोड़ते हैं, तो आपको एक अर्धवृत्त मिलता है। इसे फिर से आधा मोड़ने पर एक चौथाई वृत्त प्राप्त होता है। एक त्रिभुज या एक वर्ग गोल कागज के मोड़ने से प्राप्त नहीं होता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वृत्ताकार कागदाच्या अर्ध्यात जर तुम्ही त्याला दोनदा बाजूला मोडला, तर तुम्हाला काय मिळते?",
+          "choices": [
+            "अर्धवृत्त",
+            "चौथाई वृत्त",
+            "त्रिकोण",
+            "चौरस"
+          ],
+          "solution": "जेव्हा तुम्ही वृत्ताकार कागद अर्ध्यात मोडता, तेव्हा तुम्हाला अर्धवृत्त मिळते. त्याला अर्ध्यात आणखी एकदा मोडल्यास चौथाई वृत्त मिळते. त्रिकोण किंवा चौरस वृत्त मोडून मिळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms used for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks folding a circle gives a semicircle.",
+        null,
+        "Confuses the shape after two folds.",
+        "Does not understand the properties of a circle."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Folding a circle in half once creates a semicircle, and folding it again creates a quarter circle. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Right Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 7,
+          "pageStart": 18,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student made a model of a pyramid using 4 triangular faces and 1 square face. Which pyramid did the student make?",
+      "choices": [
+        "Triangular Pyramid",
+        "Square Pyramid",
+        "Hexagonal Pyramid",
+        "Pentagonal Pyramid"
+      ],
+      "answerIndex": 1,
+      "solution": "A square pyramid has a square base and four triangular faces that meet at a point. This matches the description of the student's model. A triangular pyramid has a triangular base, a hexagonal pyramid has a hexagonal base, and a pentagonal pyramid has a pentagonal base.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने 4 त्रिभुजाकार सतह और 1 वर्गाकार सतह का प्रयोग करके एक पिरामिड का मॉडल बनाया। छात्र ने कौन-सा पिरामिड बनाया?",
+          "choices": [
+            "त्रिभुजाकार पिरामिड",
+            "वर्गाकार पिरामिड",
+            "षट्भुजाकार पिरामिड",
+            "पंचभुजाकार पिरामिड"
+          ],
+          "solution": "एक वर्गाकार पिरामिड के एक वर्गाकार आधार और चार त्रिभुजाकार सतह होती हैं जो एक बिंदु पर मिलती हैं। यह छात्र के मॉडल के वर्णन के साथ मेल खाता है। एक त्रिभुजाकार पिरामिड के एक त्रिभुजाकार आधार होता है, एक षट्भुजाकार पिरामिड के षट्भुजाकार आधार होता है, और एक पंचभुजाकार पिरामिड के पंचभुजाकार आधार होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने 4 त्रिकोणी बाजू आणि 1 चौरस बाजू वापरून एका पिरामिडचे मॉडेल तयार केले. विद्यार्थीने कोणता पिरामिड तयार केला?",
+          "choices": [
+            "त्रिकोणी पिरामिड",
+            "चौरस पिरामिड",
+            "षटकोणी पिरामिड",
+            "पंचकोणी पिरामिड"
+          ],
+          "solution": "चौरस पिरामिडला चौरस आधार असतो आणि एका बिंदूवर भिन्न होणारी चार त्रिकोणी बाजू असतात. हे विद्यार्थीच्या मॉडेलच्या वर्णनाशी जुळते. त्रिकोणी पिरामिडला त्रिकोणी आधार असतो, षटकोणी पिरामिडला षटकोणी आधार असतो आणि पंचकोणी पिरामिडला पंचकोणी आधार असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a pyramid with a triangular base",
+        null,
+        "Confuses the base shape with a hexagon",
+        "Thinks the base is a pentagon due to the number of faces"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 'Square Pyramid' as it has a square base and four triangular faces. The distractors reflect common misconceptions about the base shapes of pyramids.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "When Lines Meet"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a shape has 4 sides and 2 right angles, which of these could it be?",
+      "choices": [
+        "Rectangle",
+        "Square",
+        "Parallelogram",
+        "Rhombus"
+      ],
+      "answerIndex": 2,
+      "solution": "A parallelogram can have 2 right angles, but not necessarily 4. A rectangle and a square always have 4 right angles. A rhombus can have 2 right angles if it is a square, but it is not guaranteed. The correct answer is parallelogram, as it can have 2 right angles in some cases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी आकृति में 4 भुजाएं और 2 समकोण हैं, तो इनमें से कौन-सा हो सकता है?",
+          "choices": [
+            "आयत",
+            "वर्ग",
+            "समांतर चतुर्भुज",
+            "समचतुर्भुज"
+          ],
+          "solution": "एक समांतर चतुर्भुज में 2 समकोण हो सकते हैं, लेकिन आवश्यक नहीं है। एक आयत और एक वर्ग हमेशा 4 समकोण रखते हैं। एक समचतुर्भुज तब 2 समकोण रख सकता है जब यह एक वर्ग होता है, लेकिन यह आवश्यक नहीं है। सही उत्तर समांतर चतुर्भुज है, क्योंकि कुछ मामलों में इसमें 2 समकोण हो सकते हैं।",
+          "imageAlt": "एक समांतर चतुर्भुज जिसमें A और B पर 2 समकोण हैं।",
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक आकृती 4 बाजू आणि 2 समकोन असतील, तर खालीलपैकी कोणती असू शकते?",
+          "choices": [
+            "आयत",
+            "चौरस",
+            "समांतरभुज",
+            "हेरोमस"
+          ],
+          "solution": "समांतरभुज आकृतीला 2 समकोन असू शकतात, परंतु नक्की 4 असतील असे नाही. आयत आणि चौरस नेहमी 4 समकोन असतात. हेरोमस जर चौरस असेल तर त्याला 2 समकोन असू शकतात, परंतु ते खात्रीशीर नाही. समांतरभुज आकृती असल्याने ती काही वेळा 2 समकोन असू शकते, त्यामुळे योग्य उत्तर समांतरभुज आहे.",
+          "imageAlt": "समांतरभुज आकृतीत A आणि B येथे 2 समकोन आहेत.",
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate geometric terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A parallelogram with 2 right angles at A and B.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 3,
+              "y": 1,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 4,
+              "y": 3,
+              "label": "C"
+            },
+            {
+              "id": "D",
+              "x": 2,
+              "y": 3,
+              "label": "D"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "label": "AB"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "label": "BC"
+            },
+            {
+              "from": "C",
+              "to": "D",
+              "label": "CD"
+            },
+            {
+              "from": "D",
+              "to": "A",
+              "label": "DA"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "A",
+              "from": "D",
+              "to": "B",
+              "mark": "right"
+            },
+            {
+              "vertex": "B",
+              "from": "A",
+              "to": "C",
+              "mark": "arc"
+            }
+          ]
+        },
+        "labels": {
+          "AB": {
+            "en": "AB",
+            "hi": "AB",
+            "mr": "AB"
+          },
+          "BC": {
+            "en": "BC",
+            "hi": "BC",
+            "mr": "BC"
+          },
+          "CD": {
+            "en": "CD",
+            "hi": "CD",
+            "mr": "CD"
+          },
+          "DA": {
+            "en": "DA",
+            "hi": "DA",
+            "mr": "DA"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Thinks rectangle has only 2 right angles",
+        "Thinks square has only 2 right angles",
+        null,
+        "Does not understand the properties of a rhombus"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A parallelogram can have 2 right angles, while a rectangle and square always have 4. A rhombus can have 2 right angles only if it is a square, which is not guaranteed. The reasoning aligns with the properties of the shapes.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Right Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 7,
+          "pageStart": 18,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A 3D shape has 5 faces, 8 edges, and 5 corners. What is this shape?",
+      "choices": [
+        "Triangular Prism",
+        "Square Pyramid",
+        "Cuboid",
+        "Cylinder"
+      ],
+      "answerIndex": 1,
+      "solution": "A square pyramid has 5 faces (1 square base and 4 triangular sides), 8 edges, and 5 corners. This matches the description. A triangular prism has 5 faces, 9 edges, and 6 corners. A cuboid has 6 faces, 12 edges, and 8 corners. A cylinder has 2 circular faces, 1 curved surface, and no corners.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक 3D आकृति में 5 फलक, 8 किनारे और 5 कोने हैं। यह आकृति क्या है?",
+          "choices": [
+            "त्रिभुजाकार प्रिज्म",
+            "वर्गाकार पिरामिड",
+            "घनाभ",
+            "बेलन"
+          ],
+          "solution": "एक वर्गाकार पिरामिड में 5 फलक (1 वर्ग आधार और 4 त्रिभुजाकार भुजाएं), 8 किनारे और 5 कोने होते हैं। यह विवरण के साथ मेल खाता है। एक त्रिभुजाकार प्रिज्म में 5 फलक, 9 किनारे और 6 कोने होते हैं। एक घनाभ में 6 फलक, 12 किनारे और 8 कोने होते हैं। एक बेलन में 2 वृत्ताकार फलक, 1 वक्र सतह और कोई कोना नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and logical structure of the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3D आकृतीला 5 फाटे, 8 कडा आणि 5 कोपरे आहेत. ही आकृती कोणती आहे?",
+          "choices": [
+            "त्रिकोणीय विस्तार",
+            "चौरसाकृती पिरामिड",
+            "भिंत",
+            "सिलिंडर"
+          ],
+          "solution": "चौरसाकृती पिरामिडला 5 फाटे (1 चौरस आधार आणि 4 त्रिकोणीय बाजू), 8 कडा आणि 5 कोपरे असतात. हे वर्णनाशी जुमानते. त्रिकोणीय विस्तारला 5 फाटे, 9 कडा आणि 6 कोपरे असतात. भिंतला 6 फाटे, 12 कडा आणि 8 कोपरे असतात. सिलिंडरला 2 वर्तुळाकृती फाटे, 1 वक्र पृष्ठ आणि कोपरे नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a shape with 5 faces but incorrect edges and corners",
+        null,
+        "Confuses the shape with a prism",
+        "Thinks the shape is a cuboid due to the number of faces"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the square pyramid as the shape with 5 faces, 8 edges, and 5 corners. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "When Lines Meet"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If you fold a circular paper in half, measure the crease, and then fold it in half again, what do you find about the creases?",
+      "choices": [
+        "They are all the same length",
+        "They are all different lengths",
+        "They are all radii",
+        "They are all diameters"
+      ],
+      "answerIndex": 0,
+      "solution": "When you fold a circular paper in half, the crease is a diameter. Folding it again gives another diameter. All diameters of a circle are the same length, so the creases are all the same length.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आप एक वृत्ताकार कागज को आधा मोड़ते हैं, मापते हैं और फिर आधा मोड़ते हैं, तो आप झुकाव के बारे में क्या पाते हैं?",
+          "choices": [
+            "वे सभी एक ही लंबाई के होते हैं",
+            "वे सभी अलग-अलग लंबाई के होते हैं",
+            "वे सभी त्रिज्याएँ होती हैं",
+            "वे सभी व्यास होते हैं"
+          ],
+          "solution": "जब आप एक वृत्ताकार कागज को आधा मोड़ते हैं, तो झुकाव एक व्यास होता है। फिर से मोड़ने से एक अन्य व्यास मिलता है। वृत्त के सभी व्यास एक ही लंबाई के होते हैं, इसलिए झुकाव सभी एक ही लंबाई के होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तुम्ही एका वर्तुळाकृती कागदाला अर्ध्यात तुटवून व मोजून त्याच्या टेढीचा अंदाज घेऊन आणखी अर्ध्यात तुटवाल, तर तुम्हाला टेढीबद्दल काय लक्षात येईल?",
+          "choices": [
+            "त्या सर्व एकसारख्या लांबीच्या असतात",
+            "त्या सर्व वेगळ्या लांबीच्या असतात",
+            "त्या सर्व त्रिज्या असतात",
+            "त्या सर्व व्यास असतात"
+          ],
+          "solution": "जेव्हा तुम्ही एका वर्तुळाकृती कागदाला अर्ध्यात तुटवाल, तेव्हा टेढी व्यास असते. आणखी अर्ध्यात तुटवाल तर दुसरा व्यास मिळतो. वर्तुळाचे सर्व व्यास एकसारख्या लांबीचे असतात, म्हणून टेढी सर्व एकसारख्या लांबीच्या असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks diameters vary in length.",
+        "Believes the creases are radii.",
+        "Does not understand the properties of a circle."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. All diameters of a circle are the same length, so the creases are all the same length. The distractors reflect common misconceptions about the properties of circles.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Right Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 7,
+          "pageStart": 18,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which shape has 2 right angles, 1 acute, and 1 obtuse angle and is not a rectangle?",
+      "choices": [
+        "A trapezium",
+        "A square",
+        "A rhombus",
+        "A parallelogram"
+      ],
+      "answerIndex": 0,
+      "solution": "A trapezium can have 2 right angles, 1 acute, and 1 obtuse angle. A square and a rectangle have 4 right angles. A triangle has only 3 angles. So the correct answer is 'A trapezium'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सी आकृति में 2 समकोण, 1 न्यूनकोण और 1 अधिककोण होता है और यह एक आयत नहीं होता?",
+          "choices": [
+            "एक समलम्ब चतुर्भुज",
+            "एक वर्ग",
+            "एक समचतुर्भुज",
+            "एक समांतर चतुर्भुज"
+          ],
+          "solution": "एक समलम्ब चतुर्भुज में 2 समकोण, 1 न्यूनकोण और 1 अधिककोण हो सकता है। एक वर्ग और आयत में 4 समकोण होते हैं। एक त्रिभुज में केवल 3 कोण होते हैं। अतः सही उत्तर 'एक समलम्ब चतुर्भुज' है।",
+          "imageAlt": "एक समलम्ब चतुर्भुज जिसके शीर्ष A, B, C और D हैं",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या आकृतीमध्ये 2 समकोन, 1 लघुकोन आणि 1 अधिककोन असतात आणि ती चौरस नाही?",
+          "choices": [
+            "एक ट्रॅपेजियम",
+            "एक चौरस",
+            "एक रोम्बस",
+            "एक समांतरभुज चौकोन"
+          ],
+          "solution": "ट्रॅपेजियममध्ये 2 समकोन, 1 लघुकोन आणि 1 अधिककोन असू शकतात. चौरस आणि चौरसाच्या आकृतीमध्ये 4 समकोन असतात. त्रिकोणामध्ये केवळ 3 कोन असतात. म्हणून सही उत्तर 'एक ट्रॅपेजियम' आहे.",
+          "imageAlt": "ट्रॅपेजियम ज्याचे शिरोबिंदू A, B, C आणि D आहेत",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi geometry terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A trapezium with vertices A, B, C, and D",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 2
+            },
+            {
+              "id": "B",
+              "x": 3,
+              "y": 1
+            },
+            {
+              "id": "C",
+              "x": 6,
+              "y": 1
+            },
+            {
+              "id": "D",
+              "x": 7,
+              "y": 3
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B"
+            },
+            {
+              "from": "B",
+              "to": "C"
+            },
+            {
+              "from": "C",
+              "to": "D"
+            },
+            {
+              "from": "D",
+              "to": "A"
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Believes all four-sided shapes with right angles are squares, ignoring angle count and shape properties.",
+        "A student might think a rhombus can have 2 right angles and 2 other angles without realizing all angles in a rhombus are either equal or supplementary.",
+        "Believes all parallelograms have one acute and one obtuse angle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A trapezium can have 2 right angles, 1 acute, and 1 obtuse angle, while a square, rhombus, and parallelogram do not meet the criteria. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm101.pdf",
+          "ordinal": 8,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 1: Shapes Around Us",
+            "Acute and Obtuse Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:42:34.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

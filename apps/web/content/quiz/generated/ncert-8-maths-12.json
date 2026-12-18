@@ -642,6 +642,987 @@
       "generatedAt": "2026-11-02T10:00:23.558Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Shreyas measured the heights of 24 students and found the average height to be 150.2 cm. However, the students were wearing shoes that added 1 cm to their height. What is the correct average height of the class?",
+      "choices": [
+        "151.2 cm",
+        "126.2 cm",
+        "150.2 cm",
+        "149.2 cm"
+      ],
+      "answerIndex": 3,
+      "solution": "The average height was calculated with shoes, which added 1 cm to each student's height. To find the correct average, we subtract 1 cm from the recorded average. The correct average is 150.2 - 1 = 149.2 cm. The other options either add 1 cm instead of subtracting, or use incorrect values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "श्रेयस ने 24 छात्रों की ऊंचाई मापी और औसत ऊंचाई 150.2 सेमी पाई। हालांकि, छात्र ऐसे जूते पहन रहे थे जिनमें 1 सेमी ऊंचाई जोड़ दी गई थी। कक्षा की सही औसत ऊंचाई क्या है?",
+          "choices": [
+            "151.2 सेमी",
+            "126.2 सेमी",
+            "150.2 सेमी",
+            "149.2 सेमी"
+          ],
+          "solution": "औसत ऊंचाई जूतों के साथ गणना की गई थी, जिनमें प्रत्येक छात्र की ऊंचाई में 1 सेमी जोड़ दिया गया था। सही औसत निकालने के लिए, हम रिकॉर्ड किए गए औसत में से 1 सेमी घटाते हैं। सही औसत 150.2 - 1 = 149.2 सेमी है। अन्य विकल्प या तो 1 सेमी जोड़ देते हैं या गलत मान का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (4) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "श्रेयसने 24 विद्यार्थ्यांच्या उंची तपासल्या आणि त्यांची सरासरी उंची 150.2 सेमी आढळली. तर विद्यार्थी जूते घालून होते जे त्यांच्या उंचीला 1 सेमी जोडले होते. वर्गाची खरी सरासरी उंची काय आहे?",
+          "choices": [
+            "151.2 सेमी",
+            "126.2 सेमी",
+            "150.2 सेमी",
+            "149.2 सेमी"
+          ],
+          "solution": "सरासरी उंची जूते घातलेल्या असताना गणली गेली होती, जे प्रत्येक विद्यार्थीच्या उंचीला 1 सेमी जोडले होते. खरी सरासरी मिळविण्यासाठी, आम्हाला नोंदवलेल्या सरासरीमधून 1 सेमी वजा करावा लागेल. खरी सरासरी 150.2 - 1 = 149.2 सेमी आहे. इतर विकल्पांमध्ये वजा करण्याऐवजी 1 सेमी जोडला गेला आहे, किंवा चुकीच्या मूल्यांचा वापर केला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original question and solution, with appropriate Marathi terminology and logical structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the average increases by 1 cm instead of decreases",
+        "Student subtracts the 1 cm from the average but incorrectly applies it to the total instead of adjusting the average directly",
+        "Uses the incorrect average provided in the question directly as the answer",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 149.2 cm, as the average was inflated by 1 cm due to shoes. The solution is sound and matches the reasoning.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.2 Visualising and Interpreting Data"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.2 Visualising and Interpreting Data"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the mean of a data set is 12, and a new value greater than 12 is added, what happens to the mean?",
+      "choices": [
+        "It decreases",
+        "It remains the same",
+        "It increases",
+        "It becomes zero"
+      ],
+      "answerIndex": 2,
+      "solution": "When a new value greater than the mean is added, the total sum of the data set increases, which causes the mean to rise. The mean is calculated by dividing the total sum by the number of values, so adding a value higher than the current mean will always result in a higher average. The other options do not align with how the mean is affected by adding values above or below it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि डेटा सेट का माध्य 12 है, और 12 से अधिक एक नया मान जोड़ा जाता है, तो माध्य पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह कम हो जाता है",
+            "यह समान रहता है",
+            "यह बढ़ जाता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "जब माध्य से अधिक एक नया मान जोड़ा जाता है, तो डेटा सेट का कुल योग बढ़ जाता है, जिसके कारण माध्य बढ़ जाता है। माध्य की गणना कुल योग को मानों की संख्या से विभाजित करके की जाती है, इसलिए माध्य से अधिक मान जोड़ने से हमेशा उच्च औसत प्राप्त होता है। अन्य विकल्प माध्य के उस प्रभाव के साथ मेल नहीं खाते जो माध्य से ऊपर या नीचे के मान जोड़ने से होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर डेटा सेटचे माध्य 12 असेल आणि 12 पेक्षा जास्त नवीन मूल्य जोडले जाईल, माध्यावर काय परिणाम होईल?",
+          "choices": [
+            "ते कमी होते",
+            "ते त्याच राहते",
+            "ते वाढते",
+            "ते शून्य होते"
+          ],
+          "solution": "जेव्हा माध्यापेक्षा जास्त मूल्य जोडले जाते, तेव्हा डेटा सेटचा एकूण बेरीज वाढते, जे माध्य वाढवते. माध्य एकूण बेरीजला मूल्यांच्या संख्येने भागल्याने गणले जाते, म्हणून माध्यापेक्षा जास्त मूल्य जोडल्याने नेहमी माध्य वाढते. इतर विकल्प माध्यावर जास्त किंवा कमी मूल्य जोडल्याने कसे प्रभावित होते याशी संगत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the mean decreases",
+        "Assumes no change in the mean",
+        null,
+        "Incorrectly assumes the mean becomes zero"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Adding a value greater than the current mean will always increase the mean, making option 2 the only valid choice. The author's reasoning aligns with the correct mathematical principle.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student tracks the daily sleep time of a family member for a week and finds that the total sleep time is 56 hours, what is the average sleep time per day?",
+      "choices": [
+        "6 hours",
+        "7 hours",
+        "8 hours",
+        "9 hours"
+      ],
+      "answerIndex": 2,
+      "solution": "To find the average sleep time per day, divide the total sleep time (56 hours) by the number of days (7). This gives 8 hours per day. The other options are incorrect calculations or guesses.",
+      "checkExpr": "56/7",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक परिवार के सदस्य के दैनिक नींद के समय का एक सप्ताह के लिए अनुसरण करता है और पाता है कि कुल नींद का समय 56 घंटे है, तो प्रतिदिन औसत नींद का समय क्या है?",
+          "choices": [
+            "6 घंटे",
+            "7 घंटे",
+            "8 घंटे",
+            "9 घंटे"
+          ],
+          "solution": "औसत नींद के समय को ज्ञात करने के लिए, कुल नींद के समय (56 घंटे) को दिनों की संख्या (7) से विभाजित करें। इससे प्रतिदिन 8 घंटे प्राप्त होते हैं। अन्य विकल्प गलत गणना या अनुमान हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने एका कुटुंबातील सदस्याच्या आठवड्यातील दैनिक झोपेच्या वेळेचा अभ्यास केला आणि त्यांच्या एकूण झोपेच्या वेळेचे 56 तास मिळाले, तर दररोज झोपेच्या वेळेचे सरासरी किती असेल?",
+          "choices": [
+            "6 तास",
+            "7 तास",
+            "8 तास",
+            "9 तास"
+          ],
+          "solution": "सरासरी झोपेच्या वेळेचे शोधण्यासाठी, एकूण झोपेच्या वेळा (56 तास) दिवसांच्या संख्येने (7) भागले पाहिजे. हे 8 तास प्रतिदिन देते. इतर विकल्प चुकीच्या गणना किंवा अनुमानावर आधारित आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terms for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "This is calculated by dividing 56 by 8.",
+        "This is the total sleep time, not the average.",
+        null,
+        "This is a guess without calculation."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 8 hours, as 56 divided by 7 equals 8. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 16,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.2 Visualising and Interpreting Data"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 17,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.2 Visualising and Interpreting Data",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Venkayya's farm has 15 coconut trees. The average harvest per tree was calculated as 25.6, but it was found that one tree’s harvest count was 3 more than the actual. What is the correct average harvest per tree?",
+      "choices": [
+        "25.6",
+        "25.4",
+        "25.2",
+        "25.8"
+      ],
+      "answerIndex": 1,
+      "solution": "The initial total harvest is calculated as 25.6 × 15 = 384. Since one tree’s count was 3 more than the actual, the actual total is 384 - 3 = 381. The correct average is 381 ÷ 15 = 25.4. The option 25.6 is the incorrect initial average. The option 25.2 is too low. The option 25.8 is too high.",
+      "checkExpr": "381/15",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वेंकटेय्या के खेत में 15 तेल के पेड़ हैं। प्रति पेड़ औसत उपज की गणना 25.6 के रूप में की गई, लेकिन यह पाया गया कि एक पेड़ की उपज की गणना 3 अधिक थी। प्रति पेड़ सही औसत उपज क्या है?",
+          "choices": [
+            "25.6",
+            "25.4",
+            "25.2",
+            "25.8"
+          ],
+          "solution": "प्रारंभिक कुल उपज की गणना 25.6 × 15 = 384 के रूप में की गई। चूंकि एक पेड़ की गणना 3 अधिक थी, वास्तविक कुल उपज 384 - 3 = 381 है। सही औसत 381 ÷ 15 = 25.4 है। विकल्प 25.6 गलत प्रारंभिक औसत है। विकल्प 25.2 बहुत कम है। विकल्प 25.8 बहुत अधिक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position, and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वेंकय्या यांच्या शेतात 15 तांबूल झाडे आहेत. प्रति झाडाचा सरासरी उत्पादन 25.6 होता, परंतु एका झाडाच्या उत्पादनाची गणना खर्या उत्पादनापेक्षा 3 ने जास्त झाली होती. प्रति झाडाचा खरा सरासरी उत्पादन काय आहे?",
+          "choices": [
+            "25.6",
+            "25.4",
+            "25.2",
+            "25.8"
+          ],
+          "solution": "प्रारंभिक एकूण उत्पादन 25.6 × 15 = 384 होते. एका झाडाच्या उत्पादनाची गणना खर्या उत्पादनापेक्षा 3 ने जास्त झाली होती, त्यामुळे खरा एकूण उत्पादन 384 - 3 = 381 होते. खरा सरासरी 381 ÷ 15 = 25.4 होते. 25.6 हा अयोग्य प्रारंभिक सरासरी आहे. 25.2 हा खूप कमी आहे. 25.8 हा खूप जास्त आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the initial average with the correct one",
+        null,
+        "subtracts 3 but does not divide by the number of trees",
+        "adds 3 instead of subtracting it"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The initial total is 25.6 × 15 = 384. Since one tree was overcounted by 3, the actual total is 384 - 3 = 381. Dividing by 15 gives 25.4, which matches the key.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the total number of coconuts harvested by Venkayya was 384, and one tree’s count was 3 more than the actual, what is the actual total harvest?",
+      "choices": [
+        "381",
+        "384",
+        "387",
+        "390"
+      ],
+      "answerIndex": 0,
+      "solution": "If the initial total was 384, and one tree’s count was 3 more than the actual, the actual total is 384 - 3 = 381. The option 384 is the initial total. The option 387 is incorrect as it adds 3 instead of subtracting. The option 390 is also incorrect as it adds more than 3.",
+      "checkExpr": "384-3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि वेंकय्या द्वारा एकत्र किए गए अंगूरों की कुल संख्या 384 थी, और एक पेड़ की गिनती वास्तविक के 3 अधिक थी, तो वास्तविक कुल उत्पादन क्या है?",
+          "choices": [
+            "381",
+            "384",
+            "387",
+            "390"
+          ],
+          "solution": "यदि प्रारंभिक कुल 384 था, और एक पेड़ की गिनती वास्तविक के 3 अधिक थी, तो वास्तविक कुल 384 - 3 = 381 है। विकल्प 384 प्रारंभिक कुल है। विकल्प 387 गलत है क्योंकि यह 3 जोड़ता है बजाय घटाने के। विकल्प 390 भी गलत है क्योंकि यह 3 से अधिक जोड़ता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (1) 381, and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वेंकटय्या यांनी एकूण कोकोस फळांची उत्पादने 384 होती, आणि एका वृक्षाची गणना खरोखरीपेक्षा 3 अधिक होती, तर खरोखरीचे एकूण उत्पादन किती होते?",
+          "choices": [
+            "381",
+            "384",
+            "387",
+            "390"
+          ],
+          "solution": "जर सुरुवातीचे एकूण 384 होते, आणि एका वृक्षाची गणना खरोखरीपेक्षा 3 अधिक होती, तर खरोखरीचे एकूण 384 - 3 = 381 होते. 384 हा विकल्प सुरुवातीचे एकूण आहे. 387 हा विकल्प चुकीचा आहे कारण तो 3 जोडले आहे न की वजा केले. 390 हा विकल्प देखील चुकीचा आहे कारण तो 3 पेक्षा जास्त जोडले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the logical structure, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "chooses the initial total instead of the actual",
+        "adds 3 instead of subtracting it",
+        "adds more than 3 to the initial total"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and the reasoning aligns with the misconception that students might have. The correct answer is 381, as the actual total is 3 less than the reported total.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the mean of 5 numbers is 10, what is the sum of all the numbers?",
+      "choices": [
+        "10",
+        "5",
+        "50",
+        "25"
+      ],
+      "answerIndex": 2,
+      "solution": "The mean is the sum of all numbers divided by the count, so the sum is 5 × 10 = 50. The other options do not correctly apply the formula for mean.",
+      "checkExpr": "5*10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 5 संख्याओं का माध्य 10 है, तो सभी संख्याओं का योग क्या है?",
+          "choices": [
+            "10",
+            "5",
+            "50",
+            "25"
+          ],
+          "solution": "माध्य सभी संख्याओं के योग को संख्याओं की संख्या से विभाजित करने पर प्राप्त होता है, अतः योग 5 × 10 = 50 है। अन्य विकल्प माध्य के सूत्र के सही अनुप्रयोग के बजाय गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 संख्यांचा घडता 10 असल्यास, सर्व संख्यांची बेरीज किती असेल?",
+          "choices": [
+            "10",
+            "5",
+            "50",
+            "25"
+          ],
+          "solution": "घडता ही सर्व संख्यांची बेरीज आणि गणना याचा भागाकार असतो, म्हणून सर्व संख्यांची बेरीज 5 × 10 = 50 असेल. इतर विकल्पांमध्ये घडता च्या सूत्राचा चुकीचा अवलंब केला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "believes the mean is the sum of the numbers, not the average",
+        "Student assumes mean is the sum divided by 1 instead of multiplied",
+        null,
+        "believes the mean is the average of the number of values and the mean, rather than the total sum divided by the number of values"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the mathematical definition of mean. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the moonrise and moonset times are plotted on a graph, and the new moon (amavasya) occurs on the 15th of the month, what can be inferred about the moon's position relative to the sun?",
+      "choices": [
+        "The moon is between the Earth and the sun",
+        "The moon is on the opposite side of the Earth from the sun",
+        "The moon is in the same direction as the sun from Earth",
+        "The moon is not visible from Earth"
+      ],
+      "answerIndex": 0,
+      "solution": "During a new moon, the moon is positioned between the Earth and the sun, which is why it is not visible from Earth. The other options describe different lunar phases, such as full moon or waxing gibbous, and are not correct for a new moon.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि चंद्रोदय और चंद्रास्त के समय एक ग्राफ पर खींचे जाएं, और अमावस्या पर चंद्रमा चंद्रमास के 15वें दिन होता है, तो सूर्य के संबंध में चंद्रमा की स्थिति के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "चंद्रमा पृथ्वी और सूर्य के बीच होता है",
+            "चंद्रमा पृथ्वी के विपरीत ओर सूर्य के बराबर होता है",
+            "चंद्रमा पृथ्वी से सूर्य की दिशा में होता है",
+            "चंद्रमा पृथ्वी से अदृश्य होता है"
+          ],
+          "solution": "अमावस्या के समय, चंद्रमा पृथ्वी और सूर्य के बीच स्थित होता है, इसलिए यह पृथ्वी से अदृश्य होता है। अन्य विकल्पों में अलग-अलग चंद्र चरणों का वर्णन किया गया है, जैसे पूर्णिमा या वृद्धिमान अर्धचंद्र, और अमावस्या के लिए सही नहीं हैं।",
+          "imageAlt": "अमावस्या के दौरान पृथ्वी और सूर्य के बीच चंद्रमा के एक चित्र।",
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चंद्राच्या उदय आणि अस्ताच्या वेळा ग्राफवर नोंदवल्या गेल्या असतील आणि चंद्राच्या नवरात्री (अमावस्या) चा दिवस महिन्याच्या 15 व्या दिवशी असेल, तर चंद्राच्या सूर्याशी तुलनेत काय अंतर असेल?",
+          "choices": [
+            "चंद्र पृथ्वी आणि सूर्यमध्ये असतो",
+            "चंद्र पृथ्वीच्या विरुद्ध बाजूला सूर्याच्या बाजूला असतो",
+            "चंद्र पृथ्वीपासून सूर्याच्या दिशेने असतो",
+            "चंद्र पृथ्वीपासून दिसत नाही"
+          ],
+          "solution": "नवरात्रीच्या वेळी, चंद्र पृथ्वी आणि सूर्यमध्ये असतो, ज्यामुळे तो पृथ्वीपासून दिसत नाही. इतर विकल्पांमध्ये अमावस्याच्या विरुद्ध चंद्राच्या फेसेस असतात, जसे की पूर्णिमा किंवा वॉकिंग गिब्बस, आणि अमावस्यासाठी योग्य नाहीत.",
+          "imageAlt": "एक आकृती जी अमावस्याच्या वेळी पृथ्वी आणि सूर्यमध्ये चंद्र दर्शवते.",
+          "critique": "The Marathi translation accurately reflects the English content, with appropriate terminology used in a Marathi educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram showing the moon between the Earth and the sun during a new moon (amavasya).",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "north",
+                "south"
+              ],
+              "text": {
+                "north": "Sun",
+                "south": "Earth"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                40,
+                30
+              ],
+              "to": [
+                60,
+                30
+              ],
+              "label": "Moon",
+              "curved": true
+            }
+          ],
+          "texts": [
+            {
+              "x": 50,
+              "y": 10,
+              "label": "Amavasya"
+            }
+          ]
+        },
+        "labels": {
+          "Sun": {
+            "en": "Sun",
+            "hi": "सूर्य",
+            "mr": "सूर्य"
+          },
+          "Earth": {
+            "en": "Earth",
+            "hi": "पृथ्वी",
+            "mr": "पृथ्वी"
+          },
+          "Moon": {
+            "en": "Moon",
+            "hi": "चंद्रमा",
+            "mr": "चंद्र"
+          },
+          "Amavasya": {
+            "en": "Amavasya",
+            "hi": "अमावस्या",
+            "mr": "अमावस्या"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "This describes a full moon, not a new moon.",
+        "This describes a full moon, not a new moon.",
+        "This is a general statement and does not specifically describe the new moon."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 0, as a new moon occurs when the moon is between the Earth and the sun. The author's reasoning for the other options is accurate, and the misconceptions described are common among students.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 16,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.2 Visualising and Interpreting Data"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 17,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.2 Visualising and Interpreting Data",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the mean of a set of numbers is 9 and one number is missing, which number should be added to keep the mean as 9?",
+      "choices": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answerIndex": 1,
+      "solution": "The mean is 9, so the total of all numbers including the missing one must be 9 × n, where n is the number of values. If one number is missing, the total of the known numbers is 9 × n - missing number. For the mean to remain 9, the missing number must be 9. Adding 8 would reduce the total, lowering the mean. Adding 10 would increase the total, raising the mean. Adding 11 would also raise the mean, which is incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी संख्या के समूह का माध्य 9 है और एक संख्या गायब है, तो माध्य 9 बनाए रखने के लिए कौन सी संख्या जोड़ी जानी चाहिए?",
+          "choices": [
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          "solution": "माध्य 9 है, इसलिए सभी संख्याओं का कुल योग गायब संख्या के साथ 9 × n होना चाहिए, जहां n मानों की संख्या है। यदि एक संख्या गायब है, तो ज्ञात संख्याओं का कुल योग 9 × n - गायब संख्या होगा। माध्य के 9 बने रहने के लिए, गायब संख्या को 9 होना चाहिए। 8 जोड़ने से कुल योग कम हो जाएगा, जिससे माध्य कम हो जाएगा। 10 जोड़ने से कुल योग बढ़ जाएगा, जिससे माध्य बढ़ जाएगा। 11 जोड़ने से भी माध्य बढ़ जाएगा, जो गलत है।",
+          "imageAlt": "एक बार चुंबक जिस पर दोनों ध्रुवों पर '9' लेबल है, और नीचे 'एक संख्या गायब है' का लेखन है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्यांच्या एका सेटचे मध्य 9 आहे आणि एक संख्या गहाळ आहे, मध्य 9 ठेवण्यासाठी कोणती संख्या जोडावी?",
+          "choices": [
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          "solution": "मध्य 9 आहे, म्हणून सर्व संख्यांचा एकूण बेरीज 9 × n असावी, जेथे n मूल्यांची संख्या आहे. जर एक संख्या गहाळ असेल, तर ज्ञात संख्यांचा एकूण बेरीज 9 × n - गहाळ संख्या असेल. मध्य 9 ठेवण्यासाठी, गहाळ संख्या 9 असावी. 8 जोडल्याने बेरीज कमी होईल आणि मध्य कमी होईल. 10 जोडल्याने बेरीज वाढेल आणि मध्य वाढेल. 11 जोडल्याने बेरीज वाढेल, जे चुकीचे आहे.",
+          "imageAlt": "एका बार मॅग्नेटवर '9' लेबल केले आहे, आणि त्याखाली 'एक संख्या गहाळ आहे' असे लिहिले आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A bar magnet with '9' labeled on both poles, and a text 'One number is missing' below it.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "north",
+                "south"
+              ],
+              "text": {
+                "north": "9",
+                "south": "9"
+              }
+            }
+          ],
+          "texts": [
+            {
+              "x": 50,
+              "y": 50,
+              "label": "missing"
+            }
+          ]
+        },
+        "labels": {
+          "missing": {
+            "en": "One number is missing",
+            "hi": "एक संख्या गायब है",
+            "mr": "एक संख्या गहाळ आहे"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Chooses a value less than the mean, reducing the total",
+        null,
+        "A student might think that adding a number equal to the current mean will increase the mean, so they choose a number higher than 9.",
+        "Chooses a value greater than the mean, increasing the total"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The mean is 9, so the missing number must be 9 to maintain the mean. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "The mean of a set of data with 15 values is 134. What is the sum of the data?",
+      "choices": [
+        "2010",
+        "2000",
+        "1980",
+        "1950"
+      ],
+      "answerIndex": 0,
+      "solution": "The mean is the sum of all values divided by the number of values. So, the sum of the data is 134 × 15 = 2010. The other options are incorrect due to miscalculations or misinterpretations of the relationship between mean and sum.",
+      "checkExpr": "134*15",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "15 मानों वाले डेटा सेट का माध्य 134 है। डेटा का योग क्या है?",
+          "choices": [
+            "2010",
+            "2000",
+            "1980",
+            "1950"
+          ],
+          "solution": "माध्य सभी मानों के योग को मानों की संख्या से विभाजित करने पर प्राप्त होता है। अतः डेटा का योग 134 × 15 = 2010 है। अन्य विकल्प गणना त्रुटि या माध्य और योग के संबंध के गलत अर्थात्पात के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "15 मूल्यांच्या डेटाचे सरासरी 134 आहे. डेटाची बेरीज किती आहे?",
+          "choices": [
+            "2010",
+            "2000",
+            "1980",
+            "1950"
+          ],
+          "solution": "सरासरी एकूण मूल्यांची बेरीज आणि मूल्यांच्या संख्येने भागलेली असते. म्हणून, डेटाची बेरीज 134 × 15 = 2010 आहे. इतर विकल्प चुकीच्या गणना किंवा सरासरी आणि बेरीजच्या संबंधाच्या चुकीच्या अटलक्षणामुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Multiplies 134 by 14 instead of 15",
+        "Multiplies 134 by 10 instead of 15",
+        "Multiplies 134 by 13 instead of 15"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the sum as 134 × 15 = 2010, which matches the correct answer. The distractors are explained by plausible calculation errors.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.1 The Balancing Act"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.2 Visualising and Interpreting Data"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp205.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Tales by Dots and Lines",
+            "5.2 Visualising and Interpreting Data"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:56:03.557Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }
