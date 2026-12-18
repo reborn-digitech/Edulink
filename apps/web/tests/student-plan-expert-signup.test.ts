@@ -47,10 +47,12 @@ const grant = (userKey: string) =>
 beforeAll(async () => {
   saved = await gigSettings();
   await db.gigSettings.update({ where: { id: "gigs" }, data: { pupilFreeOneToOnes: 5, pupilFreeWorkshops: 5, freeCancelHours: 12, workshopMaxSeats: 30, expertStartOneToOnes: 10, expertStartWorkshops: 4, expertMonthlyOneToOnes: 2, expertQuarterlyWorkshops: 1, teacherMonthlyGuidance: 4 } });
-  // Each school is enabled for its students (decision 0012): at one that is not, a pupil without the plan is answered
-  // as if the feature were not there, 404 FEATURE_OFF, and never meets the plan's 402 that the cases below ask.
+  // School A is enabled for its students (decision 0012) and school B is not: at a school not enabled, while the plan
+  // is asked for, a pupil without the plan whom the school's premium does not cover is answered as if the feature were
+  // not there, 404 FEATURE_OFF, and never meets the plan's 402 that the second case below asks; B's premium covers its
+  // pupils, and the cover is answered before that.
   for (const k of ["a", "b"] as const) {
-    const s = await db.school.create({ data: { name: `ZZ Plan Sign-up School ${k.toUpperCase()} ${STAMP}`, slug: `zz-plansign-${k}-${STAMP}`, code: `ZZP${k}${String(STAMP).slice(-6)}`, contactEmail: `zz-plansign-${k}-${STAMP}@test.invalid`, isTestFixture: true, studentPlanOpen: true }, select: { id: true } });
+    const s = await db.school.create({ data: { name: `ZZ Plan Sign-up School ${k.toUpperCase()} ${STAMP}`, slug: `zz-plansign-${k}-${STAMP}`, code: `ZZP${k}${String(STAMP).slice(-6)}`, contactEmail: `zz-plansign-${k}-${STAMP}@test.invalid`, isTestFixture: true, studentPlanOpen: k === "a" }, select: { id: true } });
     school[k] = s.id;
     await db.academicYear.create({ data: { schoolId: s.id, name: "2026–27", startDate: new Date("2026-06-01T00:00:00Z"), endDate: new Date("2027-04-30T00:00:00Z"), isCurrent: true } });
   }
@@ -74,6 +76,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  if (saved) await db.gigSettings.update({ where: { id: "gigs" }, data: saved });
   setActivePlansForTests([]);
   const users = Object.values(id);
   if (users.length) {
@@ -85,7 +88,6 @@ afterAll(async () => {
   const schools = [school.a, school.b].filter(Boolean);
   if (schools.length) await db.school.deleteMany({ where: { id: { in: schools } } });
   if (users.length) await db.user.deleteMany({ where: { id: { in: users } } });
-  if (saved) await db.gigSettings.update({ where: { id: "gigs" }, data: saved });
   await db.$disconnect();
 });
 
