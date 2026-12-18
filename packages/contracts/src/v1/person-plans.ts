@@ -17,7 +17,8 @@ import { PLATFORM_FEATURES, platformFeatureSchema, type FeatureCode } from "./pl
  *   EXPERT   offering time as an expert (sessions and mentoring), the same session shapes
  *
  * Every plan is ₹99 a month or ₹999 a year (decision 0008; PLAN_PRICE_PAISE below seeds a plan row the operator
- * has not priced). Sessions are sold per seat for everyone and are in no plan; a school posting a vacancy needs none. The
+ * has not priced). Sessions are sold per seat for everyone, and no plan pays for a seat: signing up with an expert is
+ * in the Student plan (above). A school posting a vacancy needs no plan. The
  * platform's feature switches (v1/platform-features.ts) stay above the plans: a feature the operator has off
  * is off for everyone, plan or not. What each word says to a person is a dictionary key (`plans.<CODE>.name`).
  */

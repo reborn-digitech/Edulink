@@ -20030,7 +20030,7 @@ export const en = {
     pageIntro: "What each plan includes and costs, and the one you hold.",
     paymentSoonTitle: "Payment opens soon",
     paymentSoonBody: "Plans cannot be paid for here yet. Until then, your school's office or the platform's operator can switch a plan on for you.",
-    sessionsNote: "Sessions with experts and teachers are paid for per seat and are in no plan.",
+    sessionsNote: "Sessions with experts and teachers are paid for per seat, and no plan pays for a seat: signing up with an expert is in the Student plan.",
   },
   // end plans
   // website-two (16 Oct 2026): the website editor (siteEditor) and the published pages' new words (siteWeb).
