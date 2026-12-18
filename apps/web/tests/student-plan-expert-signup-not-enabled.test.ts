@@ -154,7 +154,8 @@ describe("an expert's sign-up where the school is not enabled for its students (
     const listed = (await familySessions(pupilN())).children.find((c) => c.id === member.pn)!.bookings.map((b) => b.id);
     expect([listed.includes(seat), listed.includes(held)], "the two seats held, listed").toEqual([true, true]);
     expect(await joinLink(pupilN(), seat)).toMatchObject({ bookingId: seat, as: "SEAT" });
-    // The family's doors of a seat held, as the gate reads them for the pupil: each carries both session features.
+    // The family's doors of a seat held, as the gate reads them for the pupil: each carries both session features
+    // and asks the platform switch alone.
     const gated: string[] = [];
     for (const door of ["GET /api/v1/gigs/sessions", "POST /api/v1/gigs/sessions/zz/cancel", "POST /api/v1/gigs/sessions/zz/rate", "GET /api/v1/gigs/sessions/zz/join"]) {
       gated.push(await gateRequest(door, { role: "STUDENT", schoolId: school.n, userId: id.pn! }).then(String, (error: Error) => error.name));

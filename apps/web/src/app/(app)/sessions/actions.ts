@@ -7,6 +7,7 @@ import { requireApiSession } from "@/lib/api-reads/shared";
 import { bookSeat, bookSeries, cancelBooking, cancelSeries, cancelSlot, closeBooking, consentToBooking, offerSeries, offerSlot, rateBooking, reportUnheld, seatCheckout, setPremiumMeeting, setTeacherGuidance, type SeriesInput, type SlotInput } from "@/lib/gig-sessions";
 import type { GigResult } from "@/lib/gig-questions";
 import { assertFeatureForAction } from "@/lib/feature-page";
+import { assertFeatureSwitchOn } from "@/lib/platform-features";
 import { SESSION_FEATURES } from "@/lib/nav";
 import type { FeatureCode } from "@edulink/contracts";
 
@@ -19,10 +20,13 @@ type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
 const PAGES = ["/sessions", "/expert/sessions", "/teacher/guidance", "/admin/sessions"];
 
-async function run<T extends object>(work: () => Promise<GigResult<T>>, feature: FeatureCode | readonly FeatureCode[] = SESSION_FEATURES): Promise<Result<T>> {
+async function run<T extends object>(work: () => Promise<GigResult<T>>, feature: FeatureCode | readonly FeatureCode[] = SESSION_FEATURES, held = false): Promise<Result<T>> {
   try {
     // Open while expert or teacher sessions are on (15 Oct 2026); gig-sessions.ts refuses the provider kind that is off.
-    await assertFeatureForAction(feature);
+    // A seat already held is given up, said not held and rated by the platform switch alone, as at its doors
+    // (decision 0008's amendment of 16 December 2026).
+    if (held) await assertFeatureSwitchOn(typeof feature === "string" ? [feature] : feature);
+    else await assertFeatureForAction(feature);
     const result = await work();
     if (!result.ok) return { ok: false, error: (await getT())(result.errorKey, result.vars) };
     for (const page of PAGES) revalidatePath(page);
@@ -42,13 +46,13 @@ export async function consentAction(bookingId: string, approve: boolean) {
   return run(async () => consentToBooking(await requireApiSession(), bookingId, approve));
 }
 export async function cancelSeatAction(bookingId: string, reason: string) {
-  return run(async () => cancelBooking(await requireApiSession(), bookingId, reason));
+  return run(async () => cancelBooking(await requireApiSession(), bookingId, reason), SESSION_FEATURES, true);
 }
 export async function unheldAction(bookingId: string) {
-  return run(async () => reportUnheld(await requireApiSession(), bookingId));
+  return run(async () => reportUnheld(await requireApiSession(), bookingId), SESSION_FEATURES, true);
 }
 export async function rateAction(bookingId: string, rating: number, feedback: string) {
-  return run(async () => rateBooking(await requireApiSession(), bookingId, { rating, feedback }));
+  return run(async () => rateBooking(await requireApiSession(), bookingId, { rating, feedback }), SESSION_FEATURES, true);
 }
 export async function offerSlotAction(input: SlotInput) {
   return run(async () => offerSlot(await requireApiSession(), input));

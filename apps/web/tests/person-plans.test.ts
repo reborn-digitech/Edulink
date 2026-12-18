@@ -239,6 +239,11 @@ describe("the gate and the envelope", () => {
         "GET /api/v1/expert/payout",
         // decision 0012, decision 8: a guardian reads the sets a teacher assigned to their child, plan or not.
         "GET /api/v1/family/practice/once",
+        // decision 0008's amendment of 16 December 2026: a seat already held stays the family's whatever the plan.
+        "GET /api/v1/gigs/sessions",
+        "POST /api/v1/gigs/sessions/{bookingId}/cancel",
+        "POST /api/v1/gigs/sessions/{bookingId}/rate",
+        "POST /api/v1/gigs/sessions/{bookingId}/unheld",
         // seats (17 Oct 2026): the meeting link of a session already booked stays the provider's after their plan ends.
         "GET /api/v1/gigs/sessions/{bookingId}/join",
         "GET /api/v1/practice/once",

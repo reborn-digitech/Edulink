@@ -157,7 +157,9 @@ export const FEATURE_PAGES: readonly { prefix: string; features: readonly Featur
   { prefix: "/expert/sessions", features: ["EXPERT_SESSIONS"] },
   { prefix: "/expert/bookings", features: ["EXPERT_SESSIONS"], planFree: true },
   { prefix: "/expert/earnings", features: ["EXPERT_SESSIONS"], planFree: true },
-  { prefix: "/sessions", features: ["EXPERT_SESSIONS", "TEACHER_SESSIONS"] },
+  // The family's sessions ask the switch alone, as their doors do; where no seat is listed, the page draws the plan
+  // card, or is not found, for a person who may book neither kind (src/app/(app)/sessions/page.tsx).
+  { prefix: "/sessions", features: ["EXPERT_SESSIONS", "TEACHER_SESSIONS"], planFree: true },
   { prefix: "/admin/sessions", features: ["EXPERT_SESSIONS", "TEACHER_SESSIONS"] },
   { prefix: "/vacancies", features: ["JOB_BOARD"] },
   { prefix: "/admin/vacancies", features: ["JOB_BOARD"] },

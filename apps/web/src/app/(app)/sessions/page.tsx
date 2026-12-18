@@ -10,6 +10,9 @@ import { PageHeader } from "@/components/ui/page-header";
 import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { formatPaise } from "@edulink/i18n";
 import { BookSeat, BookSeries, ResumeCheckout, SeatActions } from "./family-forms";
+import { featurePageLock } from "@/lib/feature-page";
+import { SESSION_FEATURES } from "@/lib/nav";
+import { PlanCard } from "@/components/plan-card";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("gigs.sessionsTitle"), robots: { index: false, follow: false } };
@@ -29,6 +32,14 @@ export default async function SessionsPage({ searchParams }: { searchParams: Pro
   const t = await getT();
   const locale = await getLocale();
   const { children, freeCancelHours, paymentsOn } = await familySessions(ctx);
+  // The layout asks the platform switch alone, so a seat already held is listed whatever the plan (decision 0008's
+  // amendment of 16 December 2026). Where no seat is listed, a person who may book neither kind meets the plan
+  // card, or a page that is not found where the feature is hidden from them at their school (decision 0012,
+  // decision 3).
+  if (children.every((c) => c.bookings.length === 0)) {
+    const lock = await featurePageLock(SESSION_FEATURES);
+    if (lock) return <PlanCard {...lock} />;
+  }
   const byGuardian = ctx.role === "PARENT";
   // Who pays for a priced seat (seats, 17 Oct 2026): a guardian, or a pupil of eighteen or more for themselves.
   const selfPays = children.some((c) => c.selfPays);

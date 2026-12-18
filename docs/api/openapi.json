@@ -104725,7 +104725,7 @@
     },
     "/api/v1/gigs/sessions": {
       "get": {
-        "summary": "For a pupil, or each of a guardian's children: the free allowance of the school year (spent on free times alone), their seats (the meeting link only once one is confirmed and, when priced, paid), who pays for a priced seat, the times open to book (never with a link), and the series with a session open to them, each session with whether it is already theirs (decision 0008)",
+        "summary": "For a pupil, or each of a guardian's children: the free allowance of the school year (spent on free times alone), their seats (the meeting link only once one is confirmed and, when priced, paid), who pays for a priced seat, the times open to book (never with a link), and the series with a session open to them, each session with whether it is already theirs (decision 0008); the seats held are shown by the platform switch alone, and the times and series open to book only to a person who may book them; a person with no seat listed who may book neither kind is answered as booking answers them, 402 PLAN_REQUIRED or 404 FEATURE_OFF",
         "description": "Roles: STUDENT, PARENT.",
         "security": [
           {
@@ -104740,11 +104740,7 @@
           "EXPERT_SESSIONS",
           "TEACHER_SESSIONS"
         ],
-        "x-plans": [
-          "STUDENT",
-          "TEACHER",
-          "EXPERT"
-        ],
+        "x-plan-free": "the seats already held stay the family's to read whether the pupil holds the plan or not and whatever their school's enrolment, as they are joined (decision 0008, amendment of 16 December 2026; decision 0012, point 22)",
         "x-reach": {
           "STUDENT": "self",
           "PARENT": "ownChild"
@@ -105161,16 +105157,6 @@
           },
           "401": {
             "description": "No or invalid session",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "PLAN_REQUIRED: the feature is on and this person's role needs a plan they do not hold; `plan` names it",
             "content": {
               "application/json": {
                 "schema": {
@@ -105645,11 +105631,7 @@
           "EXPERT_SESSIONS",
           "TEACHER_SESSIONS"
         ],
-        "x-plans": [
-          "STUDENT",
-          "TEACHER",
-          "EXPERT"
-        ],
+        "x-plan-free": "a seat already held stays the family's to give up, and the provider's to cancel, whether they hold a plan or not and whatever their school's enrolment (decision 0006; decision 0008, amendment of 16 December 2026; decision 0012, point 22)",
         "x-reach": {
           "STUDENT": "self",
           "PARENT": "ownChild",
@@ -105694,16 +105676,6 @@
           },
           "401": {
             "description": "No or invalid session",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "PLAN_REQUIRED: the feature is on and this person's role needs a plan they do not hold; `plan` names it",
             "content": {
               "application/json": {
                 "schema": {
@@ -105792,11 +105764,7 @@
           "EXPERT_SESSIONS",
           "TEACHER_SESSIONS"
         ],
-        "x-plans": [
-          "STUDENT",
-          "TEACHER",
-          "EXPERT"
-        ],
+        "x-plan-free": "a seat already held stays the family's to say was not held, or to dispute, whether the pupil holds the plan or not and whatever their school's enrolment (decision 0008, amendment of 16 December 2026; decision 0012, point 22)",
         "x-reach": {
           "STUDENT": "self",
           "PARENT": "ownChild"
@@ -105905,16 +105873,6 @@
               }
             }
           },
-          "402": {
-            "description": "PLAN_REQUIRED: the feature is on and this person's role needs a plan they do not hold; `plan` names it",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
           "403": {
             "description": "This role may not",
             "content": {
@@ -105975,11 +105933,7 @@
           "EXPERT_SESSIONS",
           "TEACHER_SESSIONS"
         ],
-        "x-plans": [
-          "STUDENT",
-          "TEACHER",
-          "EXPERT"
-        ],
+        "x-plan-free": "a seat already held stays the family's to rate whether the pupil holds the plan or not and whatever their school's enrolment (decision 0008, amendment of 16 December 2026; decision 0012, point 22)",
         "x-reach": {
           "STUDENT": "self",
           "PARENT": "ownChild"
@@ -106009,16 +105963,6 @@
           },
           "401": {
             "description": "No or invalid session",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "PLAN_REQUIRED: the feature is on and this person's role needs a plan they do not hold; `plan` names it",
             "content": {
               "application/json": {
                 "schema": {

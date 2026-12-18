@@ -222,3 +222,26 @@ GIGS.push(
   say("POST", "/api/v1/gigs/sessions/{bookingId}/consent", "A guardian agrees to their child's ask, or declines it and the seat is given back; a yes to a priced time waits for the guardian's payment");
 }
 // end decision-564
+// held seats (decision 0008's amendment of 16 December 2026; decision 0012, point 22): the seats a family holds are
+// read, given up, said not held or disputed, and rated by the platform switch alone, so a plan that ends, or a
+// feature hidden at the pupil's school, takes no seat away. The cancel door is the provider's and the office's too:
+// a provider cancels a seat in a time they offered by the switch alone (decision 0006). Amended here, not edited in
+// place, as the blocks above are; it throws on a door that is not there.
+{
+  const keep = (method: Endpoint["method"], path: string, planFree: string, summary?: string) => {
+    const e = GIGS.find((x) => x.method === method && x.path === path);
+    if (!e) throw new Error(`api-catalog/gigs.ts (held seats): no ${method} ${path} to amend`);
+    e.planFree = planFree;
+    if (summary) e.summary = summary;
+  };
+  keep(
+    "GET",
+    "/api/v1/gigs/sessions",
+    "the seats already held stay the family's to read whether the pupil holds the plan or not and whatever their school's enrolment, as they are joined (decision 0008, amendment of 16 December 2026; decision 0012, point 22)",
+    "For a pupil, or each of a guardian's children: the free allowance of the school year (spent on free times alone), their seats (the meeting link only once one is confirmed and, when priced, paid), who pays for a priced seat, the times open to book (never with a link), and the series with a session open to them, each session with whether it is already theirs (decision 0008); the seats held are shown by the platform switch alone, and the times and series open to book only to a person who may book them; a person with no seat listed who may book neither kind is answered as booking answers them, 402 PLAN_REQUIRED or 404 FEATURE_OFF",
+  );
+  keep("POST", "/api/v1/gigs/sessions/{bookingId}/cancel", "a seat already held stays the family's to give up, and the provider's to cancel, whether they hold a plan or not and whatever their school's enrolment (decision 0006; decision 0008, amendment of 16 December 2026; decision 0012, point 22)");
+  keep("POST", "/api/v1/gigs/sessions/{bookingId}/unheld", "a seat already held stays the family's to say was not held, or to dispute, whether the pupil holds the plan or not and whatever their school's enrolment (decision 0008, amendment of 16 December 2026; decision 0012, point 22)");
+  keep("POST", "/api/v1/gigs/sessions/{bookingId}/rate", "a seat already held stays the family's to rate whether the pupil holds the plan or not and whatever their school's enrolment (decision 0008, amendment of 16 December 2026; decision 0012, point 22)");
+}
+// end held seats

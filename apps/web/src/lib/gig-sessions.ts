@@ -18,7 +18,7 @@ import type { BirthdateNotOnRecord, GigSeriesRule } from "@edulink/contracts";
 import { gigSettings, monthKey, type GigResult, type GigSettingsView } from "./gig-questions";
 import { HOLD_HOURS, UNPAID_SEAT_EXPIRY_MS, markCaptured, openCheckout, paymentSettings, paymentsOn, payoutAccountOf, refundSeatPayment, releaseDue, rupees, scheduleRelease, type PaymentSettings, type PayoutAccountView, type ReleaseRun, type SeatCheckout, type SessionPaymentStatus } from "./gig-payments";
 import type { ActiveContext } from "./session";
-import { assertChildMayUse, assertFeatureOn, assertFeatureSwitchOn, childLock, featureOn, mayUse, type WhoLike } from "./platform-features";
+import { assertChildMayUse, assertFeatureOn, assertFeatureSwitchOn, childLock, featureOn, mayUse, mayUseAny, type WhoLike } from "./platform-features";
 import { mentorsInStanding } from "./alumni-mentors";
 
 /**
@@ -127,6 +127,13 @@ async function kindOn(kind: string, who: WhoLike): Promise<boolean> {
 }
 async function assertKindOn(kind: "EXPERT" | "TEACHER" | "ALUMNUS", who: WhoLike): Promise<void> {
   if (kind !== "ALUMNUS") await assertFeatureOn(FEATURE_OF_KIND[kind], who);
+}
+/**
+ * A seat is given up, said not held and rated only while the platform switch of its own kind is on, as it is
+ * joined (joinLink): an alumni mentor's time asks none.
+ */
+async function assertSeatKindOn(kind: string): Promise<void> {
+  if (kind === "EXPERT" || kind === "TEACHER") await assertFeatureSwitchOn([FEATURE_OF_KIND[kind]]);
 }
 /** Which provider kinds a family may see now. */
 async function kindsOn(who: WhoLike): Promise<Set<string>> {
@@ -995,6 +1002,11 @@ export async function familySessions(ctx: ActiveContext, now: Date = new Date())
   // Only the kinds of session the platform has on (15 Oct 2026): the page shows what is on and hides what is off. The
   // seats held follow the switch alone; the times open to book, what this child may sign up for (16 Dec 2026).
   const kinds = await kindsSwitchedOn();
+  // Its door and its page ask the platform switch alone, so a seat already held is listed whatever the plan
+  // (decision 0008's amendment of 16 December 2026); the times open to book, and the series, are listed only to a
+  // person whom the booking door lets through, so a person who may book neither kind reads the seats held and is
+  // offered nothing.
+  const mayBook = await mayUseAny([FEATURE_OF_KIND.EXPERT, FEATURE_OF_KIND.TEACHER], ctx);
   const out: FamilyChild[] = [];
   for (const c of all) {
     const rows = await db.gigBooking.findMany({
@@ -1019,7 +1031,7 @@ export async function familySessions(ctx: ActiveContext, now: Date = new Date())
     // Only the pupil's own session reads an age (children): where they count as under eighteen with no date of birth on
     // record, they are told so beside their wait.
     const notOnRecord = c.underEighteen === true ? await birthdateNotOnRecord("a seat at a session", c.userId, c.schoolId) : null;
-    const open = await openFor(c, now, allowance, await kindsBookableBy(c.membershipId));
+    const open = mayBook ? await openFor(c, now, allowance, await kindsBookableBy(c.membershipId)) : [];
     out.push({
       id: c.membershipId,
       name: c.name,
@@ -1289,6 +1301,7 @@ export async function cancelBooking(ctx: ActiveContext, bookingId: string, reaso
   let by: "family" | "provider" | "office";
   if (ctx.role === "STUDENT" || ctx.role === "PARENT") {
     b = (await familyBooking(ctx, bookingId)).b;
+    await assertSeatKindOn(b.slot.providerKind);
     by = "family";
   } else if ((ctx.role === "ADMIN" || ctx.role === "PRINCIPAL") && ctx.schoolId) {
     b = await db.gigBooking.findFirst({ where: { id: bookingId, schoolId: ctx.schoolId }, select: LOADED });
@@ -1324,6 +1337,7 @@ export async function cancelBooking(ctx: ActiveContext, bookingId: string, reaso
 /** After it should have ended, the family says the provider did not hold it. It stops counting against the pupil. */
 export async function reportUnheld(ctx: ActiveContext, bookingId: string, now: Date = new Date()): Promise<GigResult<{ status: BookingStatus }>> {
   const { b, c } = await familyBooking(ctx, bookingId);
+    await assertSeatKindOn(b.slot.providerKind);
   if (b.status === "UNHELD") return { ok: true, status: "UNHELD" };
   if (b.status === "DISPUTED") return { ok: true, status: "DISPUTED" };
   if (MARKS.includes(b.status as BookingStatus)) return disputeMark(ctx, b, c, now);
@@ -1384,6 +1398,7 @@ async function disputeMark(ctx: ActiveContext, b: Loaded, c: Child, now: Date): 
 /** After a session was held, the family rates it, once. */
 export async function rateBooking(ctx: ActiveContext, bookingId: string, input: { rating: number; feedback?: string }, now: Date = new Date()): Promise<GigResult> {
   const { b } = await familyBooking(ctx, bookingId);
+    await assertSeatKindOn(b.slot.providerKind);
   if (!Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5) return { ok: false, errorKey: "gigs.refuseRating" };
   if (b.status !== "DELIVERED") return { ok: false, errorKey: "gigs.refuseNotDelivered" };
   const changed = await db.gigBooking.updateMany({ where: { id: b.id, schoolId: b.schoolId, status: "DELIVERED", rating: null }, data: { rating: input.rating, feedback: (input.feedback ?? "").trim().slice(0, 500) || null, ratedAt: now } });
