@@ -5,7 +5,7 @@
  * here is the database's second line, which a writer's refusal must always answer first.
  *
  * The cases that expect a CHECK by its name read it through refusedBy, which gives for a refused statement the name of
- * the CHECK that the database says refused it, and each sets a refused value beside the nearest one that is taken.
+ * the CHECK that the database says refused it, and each sets refused values beside values that are taken.
  *
  * As the database's owner (tests/setup.ts). A ZZ school and a ZZ person of the suite's own, and orders named by the
  * suite's stamp, removed after.
@@ -214,6 +214,10 @@ describe("each purchase's pricing", () => {
     // Paid ₹0.50 against our ₹0.50, an order is refused by the CHECK on its money (a price paid of ₹1 or more), which
     // the database asks before the one on its pricing; paid ₹1 against our ₹0.50, by the one on its pricing.
     expect([await student(50, 50), await student(100, 50)]).toEqual([CHECK.money, CHECK.pricing]);
+    // Our ₹0.99 at a discount of 1 % comes to ₹1 once rounded, so an order paid ₹1 passes the CHECK on its money and is
+    // refused for our price alone; our ₹1 at 1 % comes to ₹1 as well, and is taken.
+    const rounded = [await student(100, 99, { bps: 100 }), await student(100, 100, { bps: 100 })];
+    expect(rounded).toEqual([CHECK.pricing, "taken"]);
   });
 
   it("an order's discount of 0 and of 12.5 % is refused where the price paid is what it would give, and 100 %; 1 % and 99 % are taken, and our highest price at 1 %", async () => {
@@ -227,7 +231,7 @@ describe("each purchase's pricing", () => {
     expect(refused).toEqual([CHECK.pricing, CHECK.pricing, CHECK.pricing]);
     const taken = [await student(9_800, 9_900, { bps: 100 }), await student(100, 9_900, { bps: 9900 })];
     expect(taken).toEqual(["taken", "taken"]);
-    // ₹1,00,000 in paise times 9,900 passes a 4-byte integer: taken because the CHECK works the price as a bigint.
+    // ₹1,00,000 in paise times 9,900 overflows a 4-byte integer: taken because the CHECK works the price as a bigint.
     expect(await student(9_900_000, 10_000_000, { bps: 100 })).toBe("taken");
   });
 
