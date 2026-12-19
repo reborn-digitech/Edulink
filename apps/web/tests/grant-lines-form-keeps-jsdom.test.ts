@@ -2,7 +2,8 @@
 /**
  * The console's grant form (GrantLinesForm, src/app/root/features/plans.tsx) after a grant: the box keeps only the
  * lines not given, in their order (a line given drops out, and so does a line that names an account given on another
- * line), and the grant sends back the account each line's preview found and the preview's time.
+ * line), and the grant sends back the account each line's preview found and the preview's time. A place waiting is
+ * drawn with the sentence of a place waiting.
  *
  * The form is drawn by this app's own react-dom into vitest's DOM. Its server action is stood in for by answers this
  * file writes, its router and its toast by functions that do nothing, and its words are their keys.

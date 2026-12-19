@@ -498,8 +498,8 @@ export async function grantPlan(ctx: ActiveContext, input: GrantInput, now: Date
  * One grant's window: one GRANT row per feature of the plan, starting where the person's latest window of it ends,
  * written under the holder's lock with its audit row "operator.entitlement.grant" (with `more`, how the person was
  * found and a list's size, never the address or the number), the two together or neither; the person told in the
- * app. Given the time of the preview a grant comes from, a person given this plan by this operator since that time is
- * refused "plans.grantAlreadyGiven", nothing written.
+ * app. Given the time of the preview a grant comes from, a person given this plan by this operator since that time, by
+ * a grant not revoked, is refused "plans.grantAlreadyGiven", nothing written.
  */
 async function grantWindow(ctx: ActiveContext, personId: string, plan: PlanCode, months: number, rawNote: string | null, more: Record<string, string | number>, now: Date, previewedAt: Date | null): Promise<{ userId: string; plan: PlanCode; validFrom: Date; validTo: Date; created: number }> {
   const person = { id: personId };
@@ -598,10 +598,11 @@ async function placesOf(userId: string): Promise<GrantPlace[]> {
  * schools, or why the line gives nothing (no such account, not an address or a number, the same person again),
  * writes nothing, and answers its time. A grant sends back, for each line, the account its preview found (or null) and
  * the preview's time: each line is looked up again and given only where it finds the account its preview found, else
- * refused "plans.grantChangedSince"; a person given this plan by this operator since that preview is refused
- * "plans.grantAlreadyGiven". Each person found is given the plan as the email grant does: its own transaction, with
- * its own audit row (saying how the person was found and the list's size, never the address or the number), and its
- * own notice. Each line has its own outcome: a line whose grant fails says so, and the lines after it go on.
+ * refused "plans.grantChangedSince"; a person given this plan by this operator since that preview, by a grant not
+ * revoked, is refused "plans.grantAlreadyGiven". Each person found is given the plan as the email grant does: its own
+ * transaction, with its own audit row (saying how the person was found and the list's size, never the address or the
+ * number), and its own notice. Each line has its own outcome: a line whose grant fails says so, and the lines after it
+ * go on.
  */
 export async function grantByLines(
   ctx: ActiveContext,
