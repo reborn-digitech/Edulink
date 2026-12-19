@@ -233,7 +233,10 @@ type Holder = { userId: string; name: string; studentMembershipId: string | null
 /** A guardian's child as a holder, under eighteen by the rule on the institution's calendar (`adult` there). */
 const holderOfChild = (child: FamilyChild): Holder => ({ userId: child.studentUserId, name: child.name, studentMembershipId: child.studentMembershipId, self: false, minor: !child.adult, adultChild: child.adult, schoolId: child.schoolId });
 
-/** The holders this session may buy for, each with the one plan it buys: oneself by the session's role, or a guardian's children. */
+/**
+ * The holders this session may buy for, each with the one plan it buys: oneself by the session's role, or by the role a
+ * link or a body names with a school where that pair counts (judgedAt), or a guardian's children.
+ */
 async function holdersFor(ctx: ActiveContext, now: Date, at: SaleAt | null = null): Promise<{ plan: PlanCode; holder: Holder }[]> {
   const out: { plan: PlanCode; holder: Holder }[] = [];
   // A school and a role named by a link or a body that count (judgedAt): oneself alone, judged as that role there.
@@ -321,8 +324,9 @@ async function offersFor(ctx: ActiveContext, now: Date, reading: Reading, at: Sa
   const offers: PassOffer[] = [];
   for (const { plan, holder, judged } of shown) {
     const until = ends.get(plan)?.get(holder.userId) ?? null;
-    // A person's own Student offer that waits or is refused because they count as under eighteen says whether their
-    // date of birth is on record (decision 0012's amendment to point 32, clause (e)), at the school they are judged at.
+    // A person's own Student offer that reads not on sale or asks a guardian, whose holder counts as under eighteen,
+    // says whether their date of birth is on record (decision 0012's amendment to point 32, clause (e)), at the school
+    // they are judged at.
     const waits = judged.state === "NOT_ON_SALE" || judged.state === "ASK_GUARDIAN";
     const sign = plan === "STUDENT" && holder.self && holder.minor && waits && holder.schoolId ? await birthdateNotOnRecord("a plan's offer", holder.userId, holder.schoolId) : null;
     offers.push({
@@ -561,13 +565,14 @@ function priceNow(judged: Judged, period: PassPeriod): PassResult<never> {
 }
 
 /**
- * THE CHECKOUT: a plan and a period, for oneself or (a guardian) for one child. Refused, with the reason, unless the
- * offer is PAY. The price is the price at the holder's school as read now (decision 0012, point 18), never the
- * client's, and the order records how it was priced (point 19). Where that reading names a setting that cannot stand
- * against our price, both are read once more: a price that then stands is refused with the price as it now is, so that
- * the person checks it before paying; one that does not is not on sale. The order is made at the company's gateway with
- * our row's id as its receipt. A checkout reopened within half an hour for the same pass, priced alike at the same
- * school, is handed the same order. Audited "pass.order.start".
+ * THE CHECKOUT: a plan and a period, for oneself (by the session's role, or at a school and a role the body names, which
+ * judgedAt counts or the checkout refuses with nothing written) or (a guardian) for one child. Refused, with the reason,
+ * unless the offer is PAY. The price is the price at the holder's school as read now (decision 0012, point 18), never
+ * the client's, and the order records how it was priced (point 19). Where that reading names a setting that cannot
+ * stand against our price, both are read once more: a price that then stands is refused with the price as it now is,
+ * so that the person checks it before paying; one that does not is not on sale. The order is made at the company's
+ * gateway with our row's id as its receipt. A checkout reopened within half an hour for the same pass, priced alike at
+ * the same school, is handed the same order. Audited "pass.order.start".
  */
 export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCode; period: PassPeriod; studentMembershipId?: string | null; at?: PassSaleAt }, now: Date = new Date()): Promise<PassResult<{ order: PassOrderView; checkout: PassCheckout }>> {
   let reading = await saleReading();

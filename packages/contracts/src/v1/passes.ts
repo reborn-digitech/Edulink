@@ -56,8 +56,8 @@ export const passOfferSchema = z.object({
   prices: z.array(passPriceSchema),
   buy: passBuyStateSchema,
   /**
-   * On a person's own Student offer that waits or is refused because they count as under eighteen with no date of birth
-   * on record (decision 0012's amendment to point 32, clause (e)).
+   * On a person's own Student offer that reads not on sale or asks a guardian, whose holder counts as under eighteen
+   * with no date of birth on record (decision 0012's amendment to point 32, clause (e)).
    */
   birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
 });

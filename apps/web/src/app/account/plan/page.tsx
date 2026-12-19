@@ -115,8 +115,7 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
                     {o.buy === "PAY" && (
                       <>
                         <p className="text-xs text-fg-subtle">{t("passes.gstNote", { percent: overview.gstPercent })}</p>
-                        {/* Keyed on its periods and prices: its choice of period starts again when they change. */}
-                        <BuyPass key={o.prices.map((p) => `${p.period}:${p.amountPaise}:${p.totalPaise}`).join(" ")} offer={o} at={o.holder.self && view.at ? { schoolId: view.at.schoolId, role: view.at.role } : undefined} />
+                        <BuyPass offer={o} at={o.holder.self && view.at ? { schoolId: view.at.schoolId, role: view.at.role } : undefined} />
                       </>
                     )}
                     {o.buy === "ASK_GUARDIAN" && (

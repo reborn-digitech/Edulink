@@ -1,12 +1,13 @@
 /**
  * THE SALE'S SIGN AND LINK, AS THE APPLICATION ROLE (decision 0012, decision 3 and points 17 and 22, and its amendment
- * to point 32, clause (e)). A pupil's own offer of the Student plan that waits or is refused because they count as
- * under eighteen says, on the Plans page too, when their date of birth is not on record. A link or a checkout's body
- * may name a school and a role where that role's plan is asked for and the account holds its own place at that school
- * in that role: the person is then offered and charged that school's price, and a school and a role that do not count
- * are ignored on the page and refused at the checkout. At a school not enabled for their role a person reads no card of
- * the Student or Teacher plan, and their own plan's card names the price at their school. A guardian's link to a place
- * the child has left marks that child's offer where the child studies now.
+ * to point 32, clause (e)). A pupil's own offer of the Student plan that reads not on sale or asks a guardian, while
+ * they count as under eighteen, says, on the Plans page too, when their date of birth is not on record. A link or a
+ * checkout's body may name a school and a role where that role's plan is asked for and the account holds its own place
+ * at that school in that role: the person is then offered and charged that school's price, and a school and a role
+ * that do not count are ignored on the page and refused at the checkout. Where their own plan, the Student or the
+ * Teacher plan, is asked for and their school neither covers it nor is enabled for their role, a person reads no card
+ * of the Student or Teacher plan; at an enabled school their own plan's card names the price there. A guardian's link
+ * to a place the child has left marks that child's offer where the child studies now.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts). Each product
  * call runs under a session's cookie, as its request would, a door and a page under its route's own stamp; set-up,
@@ -68,7 +69,7 @@ const TWENTY = "2006-06-01";
 const SEVENTEEN = "2009-08-01";
 const born = (key: string) => new Date(`${key}T00:00:00.000Z`);
 const LEFT = () => new Date(Date.now() - 30 * 86_400_000);
-const COMPANY: CompanyDetails = { legalName: "ZZ Shalaghar Sign Private Limited", gstin: "27AAACZ1234A1Z5", address: "ZZ 3 Test Road, Pune", stateCode: "27", sacCode: "998431", invoicePrefix: "ZSL", gstPercent: 18, missing: [] };
+const COMPANY: CompanyDetails = { legalName: "ZZ Shalaghar Sign Private Limited", gstin: "27AAACZ1234A1Z5", address: "ZZ 3 Test Road, Pune", stateCode: "27", sacCode: "998431", invoicePrefix: "ZL", gstPercent: 18, missing: [] };
 const PRICES = { STUDENT: { monthly: 9_900, yearly: 99_900 }, TEACHER: { monthly: 19_900, yearly: 199_900 }, EXPERT: { monthly: 49_900, yearly: 499_900 } };
 const SHUT = { firstOnSale: null, minorSaleOpened: null };
 const OPEN = { firstOnSale: null, minorSaleOpened: new Date("2026-12-01T00:00:00.000Z") };
@@ -453,7 +454,7 @@ describe.skipIf(!ENV.appUser)("the sale's sign and link, as the application role
     expect(cardsOf(await pageOf(student, "shut", "STUDENT")), "not asked for").toBe("STUDENT TEACHER EXPERT");
   });
 
-  it("a session in a limited role's entry pays through a school and a role it holds a place in", async () => {
+  it("a session in a limited role's entry opens the checkout through a school and a role it holds a place in", async () => {
     const librarian = await person("Librarian");
     await seat(librarian, "library", "LIBRARIAN");
     await seat(librarian, "dear", "TEACHER");
@@ -490,7 +491,7 @@ describe.skipIf(!ENV.appUser)("the sale's sign and link, as the application role
     expect(await childSaleOpen(() => ask(pupil, "dear")), "the asking").toBe("reached 1");
   });
 
-  it("each offer keeps a choice of period of its own, and an offer whose periods or prices change starts again from its first period", async () => {
+  it("each offer keeps a choice of period of its own, and the page gives its buying form no key of its prices", async () => {
     const parent = await person("Parent");
     const child = await person("Pupil", { birthdate: born(SEVENTEEN) });
     await linked(parent, "dear", await seat(child, "dear", "STUDENT"));
@@ -502,7 +503,7 @@ describe.skipIf(!ENV.appUser)("the sale's sign and link, as the application role
     const before = await keys();
     await owner.school.update({ where: { id: where("cheap") }, data: { studentPlanDiscountBps: 2_500 } });
     try {
-      expect(before !== (await keys()) ? "changes" : "the same", "the key").toBe("changes");
+      expect(before === (await keys()) ? "the same" : "changes", "the key").toBe("the same");
     } finally {
       await owner.school.update({ where: { id: where("cheap") }, data: { studentPlanDiscountBps: 5_000 } });
     }

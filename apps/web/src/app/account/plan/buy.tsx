@@ -28,7 +28,11 @@ export function BuyPass({ offer, at }: { offer: PassOffer; at?: PassSaleAt }) {
   const t = useT();
   const locale = useLocale();
   const router = useRouter();
-  const [period, setPeriod] = useState<PassPeriod>(offer.prices.find((p) => p.period === "YEAR") ? "YEAR" : (offer.prices[0]?.period ?? "MONTH"));
+  const [picked, setPicked] = useState<PassPeriod | null>(null);
+  // The period picked while the offer still has it, at its price as the page now reads it (a refused checkout reads
+  // the page again, and the refusal names that period's price as it now is); else the year where the year is offered,
+  // else its one period. The period shown is the period sent.
+  const period: PassPeriod = picked !== null && offer.prices.some((p) => p.period === picked) ? picked : offer.prices.find((p) => p.period === "YEAR") ? "YEAR" : (offer.prices[0]?.period ?? "MONTH");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [checkout, setCheckout] = useState<GigCheckout | null>(null);
@@ -62,7 +66,7 @@ export function BuyPass({ offer, at }: { offer: PassOffer; at?: PassSaleAt }) {
         <div className="flex flex-wrap gap-2">
           {offer.prices.map((p) => (
             <label key={p.period} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-border px-3 py-2 text-sm text-fg has-[:checked]:border-accent">
-              <input type="radio" name={`period-${offer.plan}-${offer.holder.userId}-${offer.holder.studentMembershipId ?? "self"}`} value={p.period} checked={period === p.period} onChange={() => setPeriod(p.period)} />
+              <input type="radio" name={`period-${offer.plan}-${offer.holder.userId}-${offer.holder.studentMembershipId ?? "self"}`} value={p.period} checked={period === p.period} onChange={() => setPicked(p.period)} />
               <span>{p.period === "MONTH" ? t("passes.periodMonth") : t("passes.periodYear")}</span>
               <span className="tabular-nums text-fg-muted">{money(p.totalPaise)}</span>
             </label>
