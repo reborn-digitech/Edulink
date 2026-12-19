@@ -1,11 +1,13 @@
 /**
- * Who may enroll at a school, on its card (src/app/root/[schoolId]/terms-controls.tsx; decision 0012, decision 6): the two
- * switches "Students may enroll" and "Teachers may enroll" sit beside premium's and behave as premium's do. One turned on is
- * asked as a preview, then held behind the toast with Undo, drawn on while held: an Undo writes nothing, and the toast's going
- * writes it once, with the switch and the enrolment as the card read it. One turned off asks first in a sheet of its own,
- * with the server's sentence, and writes only on Confirm. While a switch is held the card's other controls wait. A held switch
- * the page sends as it is hidden goes to the enrolment door with the same body. A college has no Teachers switch. The plan
- * prices sheet asks the server's sentence for the setting chosen and saves that setting against the enrolment as read.
+ * Who may enroll at a school, on its card (src/app/root/[schoolId]/terms-controls.tsx; decision 0012, decision 6): the
+ * two switches "Students may enroll" and "Teachers may enroll" sit beside premium's and are asked and held as premium's
+ * are. One turned on is asked as a preview, then held behind the toast with Undo, drawn on while held: an Undo writes
+ * nothing, and the toast's going writes it once, with the switch, the enrolment as the card read it and what the
+ * preview showed a person pays there. One turned off asks first in a sheet of its own, with the server's sentence, and
+ * writes only on Confirm, with the same; refused as changed meanwhile, the sheet closes. While a switch is held the
+ * card's other controls wait. A held switch the page sends as it is hidden goes to the enrolment door with the same
+ * body. A college has no Teachers switch. The plan prices sheet asks the server's sentence for the setting chosen and
+ * saves that setting against the enrolment as read.
  *
  * WHAT RUNS HERE IS THE REAL COMPONENT in a real DOM, drawn as tests/terms-controls-held-payment.test.ts draws it: jsdom
  * borrowed from the phone app's jest, this app's own react-dom. The two action modules the card imports, the router and the

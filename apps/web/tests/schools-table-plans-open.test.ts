@@ -1,11 +1,12 @@
 /**
  * Who may enroll, on the Schools tab (src/app/root/subscriptions/schools-table.tsx; decision 0012, decision 6): a row's two
  * switches, beside premium's in its column group, and the bar's three acts over the chosen schools, behave as premium's do. A
- * row's switch turned on is asked as a preview, then held behind the toast with Undo: an Undo writes nothing, the toast's
- * going writes it with the switches the row showed, and the page hidden sends it to the enrolment door with what the preview
- * was reckoned against. One turned off asks first. The bar's "on" acts are held the same way, and its "off" asks first, for
- * the role chosen in its sheet. While a row's switch is held, that school's controls and the bar wait. A college draws no
- * Teachers switch. A list read without the enrolment draws none of this.
+ * row's switch turned on is asked as a preview, then held behind the toast with Undo: an Undo writes nothing, the
+ * toast's going writes it, and the page hidden sends it to the enrolment door, each with what the preview was reckoned
+ * against and what it showed a person pays there. One turned off asks first, and its Confirm sends the same. The bar's
+ * "on" acts are held the same way, and its "off" asks first, for the role chosen in its sheet. While a row's switch is
+ * held, that school's controls and the bar wait. A college draws no Teachers switch. A list read without the enrolment
+ * draws none of this.
  *
  * WHAT RUNS HERE IS THE REAL COMPONENT in a real DOM, drawn as tests/schools-table-late-undo.test.ts draws it: jsdom borrowed
  * from the phone app's jest, this app's own react-dom. The action module, the router, the toast and next/link are stood in
