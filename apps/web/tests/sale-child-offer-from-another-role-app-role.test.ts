@@ -353,7 +353,7 @@ describe.skipIf(!ENV.appUser)("a child's plan from another role's session, as th
     );
     expect(each.join(", "), "the reads").toBe("same, same, same");
   });
-  it("a link that names its child twice draws the Plans page with nothing of that child", async () => {
+  it("a link that names its child twice draws the Plans page without the card that says where that child's plan is shown", async () => {
     const { place } = await pupilAt("home");
     const teacher = await person("Teacher");
     await seat(teacher, "home", "TEACHER");
