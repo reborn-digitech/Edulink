@@ -13,6 +13,7 @@ import { childOfferElsewhere, myPassOrders, plansPageView } from "@/lib/pass-ord
 import { formatInZone } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
+import { PlanFeatures } from "@/components/plan-features";
 import { AskGuardian, BuyPass } from "./buy";
 import { toGuardiansEntry } from "./actions";
 
@@ -30,7 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * gateway in the seat flow's panel; "Ask your parent" in place of Pay for a pupil under eighteen; the passes bought
  * with their invoices; and what each plan includes, the Student and Teacher plans left out where the person's own is
  * not offered at their school. The plan card's Subscribe leads here (?plan=, ?school= and ?role= from the phone, and
- * ?child= for a guardian's child).
+ * ?child= for a guardian's child). Each Student or Teacher plan's offer that a plan card can stand behind, and the
+ * person's own plan's card among the cards of every plan at an enabled school, say what the plan gives the holder at
+ * the holder's school, each feature included or not (decision 0012, decision 9); the checkout sends that back with Pay,
+ * and the order records it.
  */
 export default async function YourPlanPage({ searchParams }: { searchParams: Promise<{ plan?: string; child?: string | string[]; school?: string; role?: string }> }) {
   const ctx = await requireUser();
@@ -63,6 +67,22 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
       return t("plans.priceNotSet");
     }
     return c.pricePaise > 0 || c.yearlyPricePaise > 0 ? t("plans.pricesNow", { monthly: formatPaise(c.pricePaise, locale), yearly: formatPaise(c.yearlyPricePaise, locale) }) : t("plans.priceNotSet");
+  };
+  // decision 0012 (decision 9): the person's own plan's card says what the plan gives them at their school, where their
+  // own offer says it; every other card names the features its plan's row names.
+  const featuresOf = (c: (typeof cards)[number]) => {
+    const reading = overview.offers.find((o) => o.holder.self && o.plan === c.code)?.features;
+    if (reading) return <PlanFeatures features={reading} testId={`plan-${c.code}-features`} t={t} />;
+    return (
+      <ul className="space-y-1">
+        {c.features.map((f) => (
+          <li key={f} className="flex items-center gap-2 text-sm text-fg">
+            <CheckCircleIcon weight="fill" className="size-4 shrink-0 text-ok" aria-hidden />
+            {t(FEATURE_META[f].nameKey)}
+          </li>
+        ))}
+      </ul>
+    );
   };
 
   return (
@@ -112,6 +132,7 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
                   <CardHeader title={t(PLAN_NAME_KEY[o.plan])} description={o.holder.self ? t("passes.forYou") : t("passes.forChild", { name: o.holder.name })} />
                   <CardBody className="space-y-3">
                     {o.holdsUntil && <p className="text-sm text-fg">{t("passes.extendsFrom", { date: lastDay(o.holdsUntil) })}</p>}
+                    {o.features && <PlanFeatures features={o.features} testId={`pass-offer-${o.plan}-features`} t={t} />}
                     {o.buy === "PAY" && (
                       <>
                         <p className="text-xs text-fg-subtle">{t("passes.gstNote", { percent: overview.gstPercent })}</p>
@@ -187,14 +208,7 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
                     )}
                   </p>
                   <p className="text-sm text-fg-muted">{t(PLAN_WHO_KEY[c.code])}</p>
-                  <ul className="space-y-1">
-                    {c.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-sm text-fg">
-                        <CheckCircleIcon weight="fill" className="size-4 shrink-0 text-ok" aria-hidden />
-                        {t(FEATURE_META[f].nameKey)}
-                      </li>
-                    ))}
-                  </ul>
+                  {featuresOf(c)}
                   <p className="text-sm text-fg">{priceOf(c)}</p>
                 </CardBody>
               </Card>

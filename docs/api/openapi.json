@@ -260469,7 +260469,7 @@
     },
     "/api/v1/account/pass": {
       "get": {
-        "summary": "The plans I hold and until when, and each pass I may buy — for myself by my role, or a guardian for each child — with its monthly and yearly price, the GST on it and the total, and whether I may pay, must ask a guardian, or it is not on sale",
+        "summary": "The plans I hold and until when, and each pass I may buy — for myself by my role, or a guardian for each child — with its monthly and yearly price, the GST on it and the total, and whether I may pay, must ask a guardian, or it is not on sale, and, on each Student or Teacher plan's offer that a plan card can stand behind, what the plan gives the holder at the holder's school: each feature included or not included, as feature codes",
         "description": "Any signed-in session but a limited role's; of those, DRIVER, LIBRARIAN, WARDEN, ALUMNUS, FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, RECRUITER, SUPPORT.",
         "security": [
           {
@@ -260634,6 +260634,40 @@
                               "afterCheck"
                             ],
                             "additionalProperties": false
+                          },
+                          "features": {
+                            "type": "object",
+                            "properties": {
+                              "included": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ASSISTANT",
+                                    "QUESTION_BANK",
+                                    "QUESTION_GIG",
+                                    "EXPERT_SESSIONS",
+                                    "TEACHER_SESSIONS",
+                                    "JOB_BOARD",
+                                    "TEXT_MESSAGING",
+                                    "COMPETITIONS"
+                                  ]
+                                },
+                                "maxItems": 8
+                              },
+                              "notIncluded": {
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/properties/offers/items/properties/features/properties/included/items"
+                                },
+                                "maxItems": 8
+                              }
+                            },
+                            "required": [
+                              "included",
+                              "notIncluded"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -260702,7 +260736,7 @@
     },
     "/api/v1/account/pass/checkout": {
       "post": {
-        "summary": "Open a pass's order at the company's gateway ({ plan, period, studentMembershipId? }, or { plan, period, at: { schoolId, role } }): for myself by my role, a guardian for a child, or for myself at a school and a role I hold a place in; the price at the holder's school today with its GST; the same order handed back when reopened within half an hour, priced alike at the same school; refused with the reason when the pass is not mine to pay for or not on sale; a body naming no school from a role that buys no plan is refused before it is judged; audited",
+        "summary": "Open a pass's order at the company's gateway ({ plan, period, studentMembershipId?, shown? }, or { plan, period, at: { schoolId, role }, shown? }): for myself by my role, a guardian for a child, or for myself at a school and a role I hold a place in; the price at the holder's school today with its GST; the same order handed back when reopened within half an hour, priced alike at the same school; refused with the reason when the pass is not mine to pay for or not on sale; a body naming no school from a role that buys no plan is refused before it is judged; audited; a body may send back what the page showed as included and not included (`shown`): for the Student and Teacher plans a reading the plan no longer gives there is refused with nothing written, and the order records what the plan gives the holder there at that moment",
         "description": "Any signed-in session but a limited role's; of those, DRIVER, LIBRARIAN, WARDEN, ALUMNUS, FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, RECRUITER, SUPPORT.",
         "security": [
           {
@@ -261011,6 +261045,40 @@
                     "required": [
                       "schoolId",
                       "role"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "shown": {
+                    "type": "object",
+                    "properties": {
+                      "included": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "ASSISTANT",
+                            "QUESTION_BANK",
+                            "QUESTION_GIG",
+                            "EXPERT_SESSIONS",
+                            "TEACHER_SESSIONS",
+                            "JOB_BOARD",
+                            "TEXT_MESSAGING",
+                            "COMPETITIONS"
+                          ]
+                        },
+                        "maxItems": 8
+                      },
+                      "notIncluded": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/properties/shown/properties/included/items"
+                        },
+                        "maxItems": 8
+                      }
+                    },
+                    "required": [
+                      "included",
+                      "notIncluded"
                     ],
                     "additionalProperties": false
                   }

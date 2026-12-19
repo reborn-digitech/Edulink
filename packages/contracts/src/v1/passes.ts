@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { personPlanSchema } from "./person-plans";
 import { birthdateNotOnRecordSchema } from "./own-birthdate";
+import { PLATFORM_FEATURES, platformFeatureSchema } from "./platform-features";
 
 /**
  * PASSES BOUGHT THROUGH THE COMPANY'S GATEWAY (17 October 2026; decision 0006, apps/web src/lib/pass-orders.ts).
@@ -41,6 +42,16 @@ const paise = z.number().int().nonnegative();
 export const passPriceSchema = z.object({ period: passPeriodSchema, amountPaise: paise, gstPaise: paise, totalPaise: paise });
 export type PassPrice = z.infer<typeof passPriceSchema>;
 
+/**
+ * WHAT THE PLAN GIVES ITS HOLDER THERE (decision 0012, decision 9 and point 31): each feature the plan names, in the
+ * plan's own order, either included or not included. Not included: a feature the operator has switched off for
+ * everyone; at the holder's school, the assistant where the school's ASSISTANT module is off, and teacher sessions
+ * where the school does not let its teachers offer guidance. Feature codes, never sentences: each app names a feature
+ * itself.
+ */
+export const passFeaturesSchema = z.object({ included: z.array(platformFeatureSchema).max(PLATFORM_FEATURES.length), notIncluded: z.array(platformFeatureSchema).max(PLATFORM_FEATURES.length) });
+export type PassFeatures = z.infer<typeof passFeaturesSchema>;
+
 /** One plan this person may buy, for themselves or (a guardian) for one child. */
 export const passOfferSchema = z.object({
   plan: personPlanSchema,
@@ -60,6 +71,12 @@ export const passOfferSchema = z.object({
    * with no date of birth on record (decision 0012's amendment to point 32, clause (e)).
    */
   birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
+  /**
+   * What the plan gives this holder at the holder's school, on a Student or Teacher plan's offer that a plan card can
+   * stand behind (not NOT_ASKED, not INCLUDED). Optional: the Expert plan's offer and an older server's carry none, and
+   * the phone then draws the plan's own features.
+   */
+  features: passFeaturesSchema.optional(),
 });
 export type PassOffer = z.infer<typeof passOfferSchema>;
 
@@ -123,10 +140,20 @@ export type PassSaleAt = z.infer<typeof passSaleAtSchema>;
 
 /**
  * POST /api/v1/account/pass/checkout — a plan, a period, and (a guardian) the child, or a school and a role the account
- * holds a place in; never both.
+ * holds a place in; never both; and what the checkout showed.
  */
 export const passCheckoutBodySchema = z
-  .object({ plan: personPlanSchema, period: passPeriodSchema, studentMembershipId: id.optional(), at: passSaleAtSchema.optional() })
+  .object({
+    plan: personPlanSchema,
+    period: passPeriodSchema,
+    studentMembershipId: id.optional(),
+    at: passSaleAtSchema.optional(),
+    /**
+     * What the checkout showed as included and not included when Pay was pressed, which the order of a Student or
+     * Teacher plan records.
+     */
+    shown: passFeaturesSchema.strict().optional(),
+  })
   .strict()
   .refine((body) => !(body.at && body.studentMembershipId), { message: "a child, or a school and a role: never both", path: ["at"] });
 export const passCheckoutMadeSchema = z.object({ order: passOrderSchema, checkout: passCheckoutSchema });

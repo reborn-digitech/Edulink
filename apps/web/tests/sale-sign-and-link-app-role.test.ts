@@ -207,8 +207,9 @@ const cardsOf = (html: string) => [...html.matchAll(/data-testid="plan-(STUDENT|
 function cardOf(html: string, plan: PlanCode): string {
   const from = html.indexOf(`data-testid="plan-${plan}"`);
   if (from < 0) return "";
-  const next = html.indexOf('data-testid="plan-', from + 10);
-  return html.slice(from, next < 0 ? undefined : next);
+  // Up to the next plan's card: a card holds ids of its own that begin "plan-" (what the plan gives there).
+  const next = html.slice(from + 10).search(/data-testid="plan-(STUDENT|TEACHER|EXPERT)"/);
+  return html.slice(from, next < 0 ? undefined : from + 10 + next);
 }
 /** The offers drawn, "<plan> <state>" each. */
 const offerTags = (html: string) => [...html.matchAll(/<[^>]*data-testid="pass-offer-\w+"[^>]*>/g)].map((m) => m[0]);

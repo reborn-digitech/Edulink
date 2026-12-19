@@ -216,13 +216,15 @@ export const plansOpenAt = cache(async (schoolId: string): Promise<{ students: b
   return plansOpenOfRow(s);
 });
 
-const SALE_SELECT = { kind: true, premiumStudents: true, premiumTeachers: true, subscriptionStatus: true, removedAt: true, studentPlanOpen: true, teacherPlanOpen: true, studentPlanDiscountBps: true, studentPlanMonthPaise: true, studentPlanYearPaise: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true } as const;
-export type SchoolForSale = { id: string; removed: boolean; cover: ReadonlySet<PlanCode>; open: { students: boolean; teachers: boolean }; price: Record<"STUDENT" | "TEACHER", PlanPrice> };
+const SALE_SELECT = { kind: true, premiumStudents: true, premiumTeachers: true, subscriptionStatus: true, removedAt: true, studentPlanOpen: true, teacherPlanOpen: true, studentPlanDiscountBps: true, studentPlanMonthPaise: true, studentPlanYearPaise: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true, teacherGuidanceOn: true, modules: { where: { module: "ASSISTANT" }, select: { id: true } } } as const;
+export type SchoolForSale = { id: string; removed: boolean; cover: ReadonlySet<PlanCode>; open: { students: boolean; teachers: boolean }; price: Record<"STUDENT" | "TEACHER", PlanPrice>; assistantOn: boolean; guidanceOn: boolean };
 
 /**
  * A SCHOOL, READ ONCE FOR THE SALE (decision 0012, points 15, 17 and 18): its cover, its two switches and its price for
  * each plan, in one read under that school's own binding. Asked once for a school in a call and handed on, before any
- * transaction the sale opens; it refuses to be asked from inside a tenant transaction's work.
+ * transaction the sale opens; it refuses to be asked from inside a tenant transaction's work. It also reads what the
+ * school itself switches of a plan's features: whether its ASSISTANT module is on and whether it lets its teachers
+ * offer guidance (decision 0012, decision 9).
  */
 export async function schoolForSale(schoolId: string): Promise<SchoolForSale> {
   if (isInTenantTransaction()) throw new Error("schoolForSale: asked from inside a tenant transaction's work");
@@ -233,6 +235,8 @@ export async function schoolForSale(schoolId: string): Promise<SchoolForSale> {
     removed: s.removedAt !== null,
     cover: coverOfRow(s),
     open: plansOpenOfRow(s),
+    assistantOn: s.modules.length > 0,
+    guidanceOn: s.teacherGuidanceOn,
     price: {
       STUDENT: { discountBps: s.studentPlanDiscountBps, monthPaise: s.studentPlanMonthPaise, yearPaise: s.studentPlanYearPaise },
       TEACHER: { discountBps: s.teacherPlanDiscountBps, monthPaise: s.teacherPlanMonthPaise, yearPaise: s.teacherPlanYearPaise },
@@ -261,7 +265,11 @@ export async function planLockStateFor(code: FeatureCode, who: { userId: string 
   return { plan, hidden: plan === "STUDENT" ? !open.students : !open.teachers };
 }
 
-/** What the plan card shows: the prices and what the plan includes. */
+/**
+ * THE PLAN AS ITS ROW STANDS: our two prices and the features it names, in the row's order. The Plans page's card of
+ * each plan reads it; so do the sale, for our prices and for the features a plan names, and the plan card
+ * (pass-orders.ts cardOffer gives the card the offer's price and what the plan gives).
+ */
 export async function planForCard(code: PlanCode): Promise<{ code: PlanCode; pricePaise: number; yearlyPricePaise: number; features: FeatureCode[] }> {
   const row = (await planRows()).find((r) => r.code === code);
   return { code, pricePaise: row?.pricePaise ?? 0, yearlyPricePaise: row?.yearlyPricePaise ?? 0, features: row ? featuresOfRow(row) : [...PLAN_FEATURES[code]] };

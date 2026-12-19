@@ -4,13 +4,16 @@ import { normaliseLocale } from "@edulink/i18n";
 import {
   PASS_PERIODS,
   PASS_REFUND_DAYS,
+  passFeaturesSchema,
   passSaleAtSchema,
   planPriceProblem,
   schoolPlanPrices,
+  type FeatureCode,
   type OperatorPassOrder,
   type OperatorPassOrders,
   type PassBuyState,
   type PassCheckout,
+  type PassFeatures,
   type PassOffer,
   type PassOrderStatus,
   type PassOrderView,
@@ -36,6 +39,7 @@ import { familyChildren, type FamilyChild } from "./family-child";
 import { schoolOfStudy } from "./student-place";
 import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import { planSaleDays } from "./plan-sale-days";
+import { featuresOn } from "./platform-features";
 import { companyDetails, invoiceNumberOf, invoiceSeriesOf, type CompanyDetails, type InvoiceParty } from "./gig-payments";
 import { createPassOrderAtGateway, GigGatewayError, paymentRefundedAtGateway, platformAccount, refundSeat, transport, verifySeatCheckout } from "./gig-gateway";
 import { activePlans, grantPassFromOrder, lockHolderPlan, moveUpAfterRefund, myPlans, PLAN_NAME_KEY, PLAN_TABLE, planForCard, planHeldUntilMany, planLastDay, passWindows, putBackPassEntitlements, revokePassEntitlements, windowsEndingBetween, schoolCover, schoolForSale, type SchoolForSale } from "./person-plans";
@@ -48,8 +52,9 @@ import type { ActiveContext } from "./session";
  * person pays is the taxable value, frozen on the order when it is made: for the Student and Teacher plans the price at
  * the holder's school (ours, ours less the school's discount, or the school's own: contracts schoolPlanPrices, decision
  * 0012 point 18), for the Expert plan ours. The order records how it was priced (point 19): the school, our price for
- * the period bought, and the school's discount or own price. GST at the pass's rate (GigSettings.passGstPercent, else
- * the company's rate) is added and the gateway charges the total.
+ * the period bought, and the school's discount or own price; and, for the Student and Teacher plans, what the plan gave
+ * the holder at the holder's school (decision 9). GST at the pass's rate (GigSettings.passGstPercent, else the
+ * company's rate) is added and the gateway charges the total.
  *
  * WHO PAYS. A student who is eighteen or over, a teacher and an expert buy their own plan, on a session of that role
  * (PLAN_TABLE), or at a school and a role that the request names and the account holds a place in (the phone's link,
@@ -273,8 +278,32 @@ async function buyState(input: { plan: PlanCode; asked: boolean; covered: boolea
   return "PAY";
 }
 
-/** One holder's offer as the sale judges it: its state (null: no offer), its periods and how each was priced. */
-type Judged = PricedAt & { state: PassBuyState | null };
+/**
+ * The offers that say what the plan gives there: a Student or Teacher plan's offer that a plan card can stand behind,
+ * not NOT_ASKED or INCLUDED.
+ */
+const SHOWS_FEATURES: ReadonlySet<PassBuyState> = new Set<PassBuyState>(["PAY", "ASK_GUARDIAN", "ADULT_BUYS_OWN", "NOT_ON_SALE"]);
+const showsFeatures = (plan: PlanCode, state: PassBuyState | null): boolean => plan !== "EXPERT" && state !== null && SHOWS_FEATURES.has(state);
+
+/**
+ * WHAT THE PLAN GIVES ITS HOLDER THERE (decision 0012, decision 9 and point 31): each feature the plan's row names,
+ * included or not. Not included: a feature the operator has switched off for everyone (`on`, the platform's switches);
+ * at the holder's school, the assistant where its ASSISTANT module is off and teacher sessions where it does not let
+ * its teachers offer guidance.
+ */
+function featuresAt(listed: readonly FeatureCode[], on: readonly FeatureCode[], school: { assistantOn: boolean; guidanceOn: boolean }): PassFeatures {
+  const off = (f: FeatureCode): boolean => !on.includes(f) || (f === "ASSISTANT" && !school.assistantOn) || (f === "TEACHER_SESSIONS" && !school.guidanceOn);
+  return { included: listed.filter((f) => !off(f)), notIncluded: listed.filter(off) };
+}
+
+/** Whether two readings of what a plan gives name the same features in each group, whatever their order. */
+const sameFeatures = (a: PassFeatures, b: PassFeatures): boolean => [...a.included].sort().join() === [...b.included].sort().join() && [...a.notIncluded].sort().join() === [...b.notIncluded].sort().join();
+
+/**
+ * One holder's offer as the sale judges it: its state (null: no offer), its periods and how each was priced, and the
+ * holder's school as read for it (null where none was read).
+ */
+type Judged = PricedAt & { state: PassBuyState | null; sale: SchoolForSale | null };
 
 /**
  * THE SALE AS ONE CALL READS IT, for the overview and the checkout alike: the company, the plans asked for, our prices
@@ -304,9 +333,21 @@ async function saleReading() {
     const priced = await pricesAt(plan, sale, rate, oursOf);
     const enabled = sale !== null && (plan === "STUDENT" ? sale.open.students : sale.open.teachers);
     const state = await buyState({ plan, asked: asked.has(plan), covered: sale?.cover.has(plan) ?? false, enabled, open, priced: priced.prices.length > 0, holder, minorSaleOpen });
-    return { ...priced, state };
+    return { ...priced, state, sale };
   };
-  return { rate, judge, schoolOf, oursOf, asked };
+  const listed = new Map<PlanCode, Promise<FeatureCode[]>>();
+  let on: Promise<FeatureCode[]> | null = null;
+  /**
+   * What a plan gives the holder at the school their offer was judged at (decision 0012, decision 9), on an offer that
+   * says it; else null.
+   */
+  const readingOf = async (plan: PlanCode, judged: Judged): Promise<PassFeatures | null> => {
+    if (!showsFeatures(plan, judged.state) || !judged.sale) return null;
+    const features = listed.get(plan) ?? planForCard(plan).then((row) => row.features);
+    listed.set(plan, features);
+    return featuresAt(await features, await (on ??= featuresOn()), judged.sale);
+  };
+  return { rate, judge, schoolOf, oursOf, asked, readingOf };
 }
 
 type Reading = Awaited<ReturnType<typeof saleReading>>;
@@ -314,7 +355,7 @@ type Reading = Awaited<ReturnType<typeof saleReading>>;
 /** The plans I hold, and each pass I may buy, for whom, at what price: judged at `at` where a named school counts. */
 async function offersFor(ctx: ActiveContext, now: Date, reading: Reading, at: SaleAt | null): Promise<PassOverview> {
   const held = await myPlans(ctx.user.id, now);
-  const shown: { plan: PlanCode; holder: Holder; judged: PricedAt & { state: PassBuyState } }[] = [];
+  const shown: { plan: PlanCode; holder: Holder; judged: Judged & { state: PassBuyState } }[] = [];
   for (const { plan, holder } of await holdersFor(ctx, now, at)) {
     const judged = await reading.judge(plan, holder);
     if (judged.state !== null) shown.push({ plan, holder, judged: { ...judged, state: judged.state } });
@@ -329,6 +370,9 @@ async function offersFor(ctx: ActiveContext, now: Date, reading: Reading, at: Sa
     // they are judged at.
     const waits = judged.state === "NOT_ON_SALE" || judged.state === "ASK_GUARDIAN";
     const sign = plan === "STUDENT" && holder.self && holder.minor && waits && holder.schoolId ? await birthdateNotOnRecord("a plan's offer", holder.userId, holder.schoolId) : null;
+    // What the plan gives the holder at the school they are judged at, on a Student or Teacher plan's offer that a plan
+    // card can stand behind (decision 0012, decision 9).
+    const features = await reading.readingOf(plan, judged);
     offers.push({
       plan,
       holder: { userId: holder.userId, name: holder.name, studentMembershipId: holder.studentMembershipId, self: holder.self },
@@ -336,6 +380,7 @@ async function offersFor(ctx: ActiveContext, now: Date, reading: Reading, at: Sa
       prices: judged.prices,
       buy: judged.state,
       ...(sign ? { birthdateNotOnRecord: sign } : {}),
+      ...(features ? { features } : {}),
     });
   }
   return { held: held.map((h) => ({ plan: h.plan, validTo: h.validTo.toISOString() })), gstPercent: reading.rate, offers };
@@ -393,6 +438,17 @@ export async function plansPageView(ctx: ActiveContext, link: { child?: string; 
   // The offer the link marks first, every other after it as it stood.
   if (marked) overview.offers.sort((a, b) => Number(b.holder.studentMembershipId === marked) - Number(a.holder.studentMembershipId === marked));
   return { overview, at, hideSchoolPlans, own, marked };
+}
+
+/**
+ * THE OFFER A PLAN CARD IS ABOUT (decision 0012, decision 9 and point 21): the one the Plans page marks for this plan
+ * and, on a guardian's card, for the child's place named, as the overview gives it. The card shows its price and what
+ * the plan gives there for a Student or Teacher plan, so that the card and the Plans page say the same.
+ */
+export async function cardOffer(ctx: ActiveContext, plan: PlanCode, studentMembershipId: string | null, now: Date = new Date()): Promise<PassOffer | null> {
+  const view = await plansPageView(ctx, studentMembershipId ? { child: studentMembershipId } : {}, now);
+  if (studentMembershipId) return view.marked ? (view.overview.offers.find((o) => o.plan === plan && o.holder.studentMembershipId === view.marked) ?? null) : null;
+  return view.overview.offers.find((o) => o.plan === plan && o.holder.self) ?? null;
 }
 
 /**
@@ -572,9 +628,12 @@ function priceNow(judged: Judged, period: PassPeriod): PassResult<never> {
  * stand against our price, both are read once more: a price that then stands is refused with the price as it now is,
  * so that the person checks it before paying; one that does not is not on sale. The order is made at the company's
  * gateway with our row's id as its receipt. A checkout reopened within half an hour for the same pass, priced alike at
- * the same school, is handed the same order. Audited "pass.order.start".
+ * the same school and with the same record of what the plan gives, is handed the same order. Audited
+ * "pass.order.start". The order of a Student or Teacher plan records what the plan gives the holder at the holder's
+ * school at that moment (decision 0012, decision 9); a reading sent back with Pay that differs from it is refused, and
+ * nothing is written.
  */
-export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCode; period: PassPeriod; studentMembershipId?: string | null; at?: PassSaleAt }, now: Date = new Date()): Promise<PassResult<{ order: PassOrderView; checkout: PassCheckout }>> {
+export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCode; period: PassPeriod; studentMembershipId?: string | null; at?: PassSaleAt; shown?: PassFeatures }, now: Date = new Date()): Promise<PassResult<{ order: PassOrderView; checkout: PassCheckout }>> {
   let reading = await saleReading();
   // A school and a role named in the body count, or the checkout is refused with nothing written (point 17).
   const at = input.at ? await judgedAt(ctx, input.at, reading) : null;
@@ -598,13 +657,18 @@ export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCo
   const price = judged.prices.find((p) => p.period === input.period);
   const record = judged.records.get(input.period);
   if (!price || !record) return { ok: false, errorKey: "passes.refusePeriod" };
+  // What the plan gives the holder there now (decision 0012, decision 9), as the overview reads it, from the answer the
+  // states were judged on: the order of a Student or Teacher plan records it, and a reading sent back with Pay that
+  // differs from it is refused, with nothing written.
+  const shown = await reading.readingOf(input.plan, judged);
+  if (shown && input.shown && !sameFeatures(input.shown, shown)) return { ok: false, errorKey: "passes.refuseIncludedChanged" };
 
   const payer = await db.user.findUniqueOrThrow({ where: { id: ctx.user.id }, select: { name: true, email: true, prefs: true } });
   const locale = normaliseLocale(readJson<{ locale?: string }>(payer.prefs, {}).locale);
   const title = await planTitle(input.plan, input.period, locale);
 
   const waiting = await db.passOrder.findFirst({
-    where: { payerUserId: ctx.user.id, userId: match.holder.userId, planCode: input.plan, period: input.period, status: "CREATED", totalPaise: price.totalPaise, pricedAtSchoolId: record.pricedAtSchoolId, listPricePaise: record.listPricePaise, schoolDiscountBps: record.schoolDiscountBps, schoolOwnPricePaise: record.schoolOwnPricePaise, createdAt: { gt: new Date(now.getTime() - REUSE_ORDER_MS) }, gatewayOrderId: { not: { startsWith: "pending_" } } },
+    where: { payerUserId: ctx.user.id, userId: match.holder.userId, planCode: input.plan, period: input.period, status: "CREATED", totalPaise: price.totalPaise, pricedAtSchoolId: record.pricedAtSchoolId, listPricePaise: record.listPricePaise, schoolDiscountBps: record.schoolDiscountBps, schoolOwnPricePaise: record.schoolOwnPricePaise, ...(shown ? { featuresShown: { equals: shown } } : {}), createdAt: { gt: new Date(now.getTime() - REUSE_ORDER_MS) }, gatewayOrderId: { not: { startsWith: "pending_" } } },
     orderBy: { createdAt: "desc" },
     select: ORDER_SELECT,
   });
@@ -618,7 +682,7 @@ export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCo
   let row: OrderRow;
   try {
     row = await db.passOrder.create({
-      data: { userId: match.holder.userId, payerUserId: ctx.user.id, planCode: input.plan, period: input.period, amountPaise: price.amountPaise, gstPaise: price.gstPaise, totalPaise: price.totalPaise, gstPercent: reading.rate, ...record, gatewayOrderId: `pending_${randomUUID()}`, status: "CREATED" },
+      data: { userId: match.holder.userId, payerUserId: ctx.user.id, planCode: input.plan, period: input.period, amountPaise: price.amountPaise, gstPaise: price.gstPaise, totalPaise: price.totalPaise, gstPercent: reading.rate, ...record, ...(shown ? { featuresShown: passFeaturesSchema.parse(shown) } : {}), gatewayOrderId: `pending_${randomUUID()}`, status: "CREATED" },
       select: ORDER_SELECT,
     });
   } catch (error) {

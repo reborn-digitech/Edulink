@@ -26,4 +26,26 @@ describe("the passes' contract: the sale's sign and link", () => {
   it("the body refuses a school and a role beside a child", async () => {
     expect(passCheckoutBodySchema.safeParse({ plan: "STUDENT", period: "YEAR", studentMembershipId: "czz0000000000000000child1", at: AT }).success).toBe(false);
   });
+
+  // What the plan gives there (decision 0012, decision 9): an offer carries it as feature codes, and the checkout's
+  // body sends back what the checkout showed.
+  it("an offer keeps what the plan gives there through the parse", async () => {
+    const reading = { included: ["QUESTION_BANK", "COMPETITIONS"], notIncluded: ["ASSISTANT"] };
+    const kept = (passOfferSchema.parse({ ...OFFER, buy: "PAY", features: reading }) as { features?: unknown }).features;
+    expect(kept ? "kept" : "dropped", "the offer's reading").toBe("kept");
+    expect(kept).toEqual(reading);
+  });
+
+  it("an offer that says nothing of what the plan gives still parses, as an older server sends it", async () => {
+    const parsed = passOfferSchema.safeParse(OFFER);
+    expect(parsed.success ? "parsed" : "refused", "an offer with no reading").toBe("parsed");
+    expect(parsed.success ? (parsed.data as { features?: unknown }).features : "refused").toBeUndefined();
+  });
+
+  it("the checkout's body takes what the checkout showed, held to the features' codes, and refuses a code that is no feature", async () => {
+    const shown = { included: ["QUESTION_BANK"], notIncluded: ["ASSISTANT"] };
+    expect(passCheckoutBodySchema.safeParse({ plan: "STUDENT", period: "YEAR", shown }).success ? "taken" : "refused", "the body").toBe("taken");
+    const unknown = { included: ["QUESTION_BANK"], notIncluded: ["NOT_A_FEATURE"] };
+    expect(passCheckoutBodySchema.safeParse({ plan: "STUDENT", period: "YEAR", shown: unknown }).success ? "taken" : "refused", "a code that is no feature").toBe("refused");
+  });
 });

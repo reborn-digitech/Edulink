@@ -12,7 +12,8 @@ import { useLocale, useT } from "@/lib/i18n";
  * BUYING A PASS (plans-pay, 17 October 2026; src/lib/pass-orders.ts): the period, the price at the holder's school with
  * its GST and the total, then Pay — the order at the company's gateway, opened in the seat flow's own panel (the
  * gateway's script, or the devbox wait), on the pass's own doors. The card details are typed on the gateway's page,
- * never here.
+ * never here. With Pay it sends back what the page showed as included and not included (`shown`), which the order
+ * records.
  */
 async function post<T>(path: string, body: unknown): Promise<{ ok: true; data: T } | { ok: false; error: string }> {
   const response = await fetch(path, { method: "POST", credentials: "include", headers: { accept: "application/json", "content-type": "application/json" }, body: JSON.stringify(body), cache: "no-store" });
@@ -88,7 +89,7 @@ export function BuyPass({ offer, at }: { offer: PassOffer; at?: PassSaleAt }) {
         onClick={async () => {
           setPending(true);
           setError(null);
-          const result = await post<{ checkout: PassCheckout }>("/api/v1/account/pass/checkout", { plan: offer.plan, period, ...(offer.holder.studentMembershipId ? { studentMembershipId: offer.holder.studentMembershipId } : at ? { at } : {}) });
+          const result = await post<{ checkout: PassCheckout }>("/api/v1/account/pass/checkout", { plan: offer.plan, period, ...(offer.holder.studentMembershipId ? { studentMembershipId: offer.holder.studentMembershipId } : at ? { at } : {}), ...(offer.features ? { shown: offer.features } : {}) });
           setPending(false);
           if (!result.ok) {
             setError(result.error);

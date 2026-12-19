@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react-native";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react-native";
 import { Linking } from "react-native";
 import { accountOverviewSchema, passOverviewSchema, sessionsListSchema, type RoleCode } from "@edulink/contracts";
 import { ToastProvider } from "@/components";
@@ -69,5 +69,37 @@ describe("your plan on the account screen", () => {
     await mount({});
     await screen.findAllByText("teacher@zz.test");
     await waitFor(() => expect(screen.queryByText("Your plan")).toBeNull());
+  });
+
+  // What the plan gives there (decision 0012, decision 9): the person's own offer, where it says so, gives the card the
+  // plan's name, its price at their school and what is included and not included there.
+  const READING = { included: ["ASSISTANT", "QUESTION_GIG", "TEACHER_SESSIONS", "QUESTION_BANK"], notIncluded: ["JOB_BOARD"] };
+  const priced = (features?: typeof READING) => ({
+    plan: "TEACHER",
+    holder: { userId: "u1", name: "ZZ Teacher", studentMembershipId: null, self: true },
+    holdsUntil: null,
+    prices: [
+      { period: "MONTH", amountPaise: 19900, gstPaise: 3582, totalPaise: 23482 },
+      { period: "YEAR", amountPaise: 199900, gstPaise: 35982, totalPaise: 235882 },
+    ],
+    buy: "PAY",
+    ...(features ? { features } : {}),
+  });
+
+  it("the account card shows the person's own plan: its price at their school and what is included and not included there", async () => {
+    await mount({ [PASS]: () => json(passOverviewSchema.parse({ held: [], gstPercent: 18, offers: [priced(READING)] })) });
+    expect(await screen.findByText("Your plan")).toBeTruthy();
+    expect(`the account card: ${screen.queryByTestId("plan-card-own") ? "drawn" : "absent"}`).toBe("the account card: drawn");
+    const own = within(screen.getByTestId("plan-card-own"));
+    expect(own.getByText("Teacher plan")).toBeTruthy();
+    expect(own.getByText(/₹199 a month · ₹1,999 a year/)).toBeTruthy();
+    expect(own.getByText("Included now")).toBeTruthy();
+    expect(within(own.getByTestId("plan-features-not-included")).getByText("Job board")).toBeTruthy();
+  });
+
+  it("an older server's offer, which says nothing of what the plan gives, leaves the account card as before", async () => {
+    await mount({ [PASS]: () => json(passOverviewSchema.parse({ held: [], gstPercent: 18, offers: [priced()] })) });
+    expect(await screen.findByText("Your plan")).toBeTruthy();
+    expect(`the account card: ${screen.queryByTestId("plan-card-own") ? "drawn" : "absent"}`).toBe("the account card: absent");
   });
 });

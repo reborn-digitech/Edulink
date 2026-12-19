@@ -1,11 +1,11 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react-native";
 import { Linking } from "react-native";
 import { passOverviewSchema } from "@edulink/contracts";
 import { ExpertAvailability } from "@/screens/expert/availability";
 import { Mentoring } from "@/screens/shared/mentoring";
 import { FamilyPractice } from "@/screens/family/practice";
 import { json, mountStaff, refused } from "./staff-harness";
-import { ME_PARENT, ME_STUDENT, renderFamily } from "./family-helpers";
+import { calls, ID, ME_PARENT, ME_STUDENT, renderFamily } from "./family-helpers";
 
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
 jest.mock("expo-router", () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => mockRouter.params }));
@@ -124,5 +124,98 @@ describe("a plan-locked screen on the phone (QA-18)", () => {
     expect(await screen.findByText("ZZ server fell over")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
     expect(screen.queryByTestId("plan-lock")).toBeNull();
+  });
+
+  // What the plan gives there (decision 0012, decision 9): the lock draws the reading on the offer of the holder it is
+  // about, each feature included or not, and the plan's own features where that offer carries none.
+  const offerOf = (studentMembershipId: string | null, month: number, year: number, features?: { included: string[]; notIncluded: string[] }) => ({
+    plan: "STUDENT",
+    holder: { userId: `u-${studentMembershipId ?? "self"}`, name: "ZZ Person", studentMembershipId, self: studentMembershipId === null },
+    holdsUntil: null,
+    prices: [
+      { period: "MONTH", amountPaise: month, gstPaise: Math.round(month * 0.18), totalPaise: Math.round(month * 1.18) },
+      { period: "YEAR", amountPaise: year, gstPaise: Math.round(year * 0.18), totalPaise: Math.round(year * 1.18) },
+    ],
+    buy: "PAY",
+    ...(features ? { features } : {}),
+  });
+  const overviewOf = (...offers: ReturnType<typeof offerOf>[]) => passOverviewSchema.parse({ held: [], gstPercent: 18, offers });
+  const LEAVES_THE_ASSISTANT = { included: ["QUESTION_BANK", "COMPETITIONS", "EXPERT_SESSIONS"], notIncluded: ["ASSISTANT"] };
+  const LEAVES_NOTHING = { included: ["ASSISTANT", "QUESTION_BANK", "COMPETITIONS", "EXPERT_SESSIONS"], notIncluded: [] };
+  const TWO_CHILDREN = () => overviewOf(offerOf(ID.child, 5_000, 50_000, LEAVES_THE_ASSISTANT), offerOf(ID.child2, 9_900, 99_900, LEAVES_NOTHING));
+  const group = () => (screen.queryByTestId("plan-features-not-included") ? "drawn" : "absent");
+
+  it("the lock draws what the pupil's offer says the plan gives at the pupil's school, the rest named as not included now", async () => {
+    await renderFamily(<FamilyPractice />, ME_STUDENT, {
+      "/api/v1/family/student/practice": locked("STUDENT", "QUESTION_BANK"),
+      "/api/v1/account/pass": () => overviewOf(offerOf(null, 5_000, 50_000, LEAVES_THE_ASSISTANT)),
+    });
+    expect(await screen.findByText(/₹50 a month/)).toBeTruthy();
+    expect(`the group: ${group()}`).toBe("the group: drawn");
+    expect(within(screen.getByTestId("plan-features-not-included")).getByText("Vidura (assistant)")).toBeTruthy();
+    expect(screen.getByText("Included now")).toBeTruthy();
+    expect(screen.getByText("Not included now")).toBeTruthy();
+    expect(screen.getByText("Question bank practice")).toBeTruthy();
+    expect(screen.queryByText("What the plan includes")).toBeNull();
+  });
+
+  it("an older server's offer, which says nothing of what the plan gives, draws the plan's own features as before", async () => {
+    await renderFamily(<FamilyPractice />, ME_STUDENT, {
+      "/api/v1/family/student/practice": locked("STUDENT", "QUESTION_BANK"),
+      "/api/v1/account/pass": () => overviewOf(offerOf(null, 9_900, 99_900)),
+    });
+    expect(await screen.findByText(/₹99 a month/)).toBeTruthy();
+    expect(`the plan's features: ${screen.queryByText("Question bank practice") ? "drawn" : "absent"}`).toBe("the plan's features: drawn");
+    expect(screen.getByText("What the plan includes")).toBeTruthy();
+    expect(screen.getByText("Vidura (assistant)")).toBeTruthy();
+    expect(`the group: ${group()}`).toBe("the group: absent");
+  });
+
+  it("a guardian of two children at two schools: each child's lock draws what the plan gives at that child's school, and that child's price", async () => {
+    const answers = { "/api/v1/family/practice": locked("STUDENT", "QUESTION_BANK"), "/api/v1/account/pass": TWO_CHILDREN };
+    try {
+      mockRouter.params = { child: ID.child };
+      const first = await renderFamily(<FamilyPractice />, ME_PARENT, answers);
+      expect(await screen.findByText(/₹50 a month/)).toBeTruthy();
+      expect(`the first child's group: ${group()}`).toBe("the first child's group: drawn");
+      expect(within(screen.getByTestId("plan-features-not-included")).getByText("Vidura (assistant)")).toBeTruthy();
+      await first.unmount();
+      mockRouter.params = { child: ID.child2 };
+      await renderFamily(<FamilyPractice />, ME_PARENT, answers);
+      expect(await screen.findByText(/₹99 a month/)).toBeTruthy();
+      expect(`the second child's group: ${group()}`).toBe("the second child's group: absent");
+      expect(screen.getByText("What the plan includes")).toBeTruthy();
+    } finally {
+      mockRouter.params = {};
+    }
+  });
+
+  it("a guardian's lock about a child whose place carries no offer draws the plan's own features, nothing named as not included, and no price line", async () => {
+    try {
+      mockRouter.params = { child: "czz0000000000000000child3" };
+      const { fetch } = await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": locked("STUDENT", "QUESTION_BANK"), "/api/v1/account/pass": TWO_CHILDREN });
+      expect(await screen.findByText("Question bank practice needs a plan")).toBeTruthy();
+      await waitFor(() => expect(calls(fetch, "/api/v1/account/pass").length).toBeGreaterThan(0));
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 0));
+      });
+      expect(`the plan's own features: ${screen.queryByText("Question bank practice") ? "drawn" : "absent"}`).toBe("the plan's own features: drawn");
+      expect(`the group: ${group()}`).toBe("the group: absent");
+      expect(screen.queryByText(/a month/)).toBeNull();
+    } finally {
+      mockRouter.params = {};
+    }
+  });
+
+  it("an offer whose reading includes nothing draws what is not included alone", async () => {
+    const none = { included: [], notIncluded: ["ASSISTANT", "QUESTION_BANK", "COMPETITIONS", "EXPERT_SESSIONS"] };
+    await renderFamily(<FamilyPractice />, ME_STUDENT, {
+      "/api/v1/family/student/practice": locked("STUDENT", "QUESTION_BANK"),
+      "/api/v1/account/pass": () => overviewOf(offerOf(null, 9_900, 99_900, none)),
+    });
+    expect(await screen.findByText(/₹99 a month/)).toBeTruthy();
+    expect(`the group: ${group()}`).toBe("the group: drawn");
+    expect(`the heading of what is included: ${screen.queryByText("Included now") ? "drawn" : "none"}`).toBe("the heading of what is included: none");
+    expect(screen.queryByText("What the plan includes")).toBeNull();
   });
 });
