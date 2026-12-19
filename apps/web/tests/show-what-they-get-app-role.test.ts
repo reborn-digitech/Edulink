@@ -183,7 +183,7 @@ async function checkout(account: string, place: At | null, role: string, body: u
     const res = await checkoutPost(new Request("http://localhost/api/v1/account/pass/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
     const json = (await res.json().catch(() => null)) as { order?: { id?: string }; error?: string; issues?: unknown } | null;
     const said = json?.error === t("passes.refuseIncludedChanged");
-    const word = res.status === 200 ? "an order opened" : res.status === 422 && said ? "what it includes" : res.status === 422 && json?.issues ? "the form" : String(res.status);
+    const word = res.status === 200 ? "an order opened" : res.status === 422 && said ? "what it includes" : res.status === 422 && json?.error === t("passes.refuseNotOnSale") ? "not on sale" : res.status === 422 && json?.issues ? "the form" : String(res.status);
     return { word, order: json?.order?.id ?? null };
   });
 }
@@ -319,12 +319,10 @@ describe.skipIf(!ENV.appUser)("what a plan gives its holder there, as the applic
   it("the Expert plan's offer says nothing of what the plan gives, and its order records nothing of it, as before", async () => {
     const expert = await person("Expert");
     await owner.expertProfile.create({ data: { userId: expert, headline: `${PREFIX} expert` } });
-    await switchedOff(["EXPERT_SESSIONS"], async () => {
-      expect(out(ownOffer(await offersAt(expert, null, "EXPERT"), "EXPERT")), "the offer").toBe("none");
-      const bought = await checkout(expert, null, "EXPERT", { plan: "EXPERT", period: "MONTH" });
-      expect(bought.word, "the Expert plan's checkout").toBe("an order opened");
-      expect(asSets(await recordOf(bought.order)), "its record").toBe("none");
-    });
+    expect(out(ownOffer(await offersAt(expert, null, "EXPERT"), "EXPERT")), "the offer").toBe("none");
+    const bought = await checkout(expert, null, "EXPERT", { plan: "EXPERT", period: "MONTH" });
+    expect(bought.word, "the Expert plan's checkout").toBe("an order opened");
+    expect(asSets(await recordOf(bought.order)), "its record").toBe("none");
   });
 
   it("an order records what its checkout showed as included and not included, as the overview gave it", async () => {
@@ -445,5 +443,52 @@ describe.skipIf(!ENV.appUser)("what a plan gives its holder there, as the applic
     const page = await pageOf(adult, "noAssistant", "STUDENT");
     expect(drawn(page, "plan-STUDENT-features-not-included"), "the plan's own card").toBe("drawn");
     expect(groupOf(page, "plan-STUDENT-features-not-included"), "what that card leaves out").toBe(nameOf("ASSISTANT"));
+  });
+
+  it("a pupil's plan that gives nothing at the pupil's school is not on sale: the Plans page says so, the offer says so and its checkout is refused, with no order written", async () => {
+    const adult = await adultAt("noAssistant");
+    const row = await rowOf(adult, "noAssistant", "STUDENT", "STUDENT");
+    // The school has no assistant module, and every other feature of the plan is switched off for everyone.
+    await switchedOff(row.filter((f) => f !== "ASSISTANT"), async () => {
+      expect(ownOffer(await offersAt(adult, "noAssistant", "STUDENT"), "STUDENT")?.buy, "the pupil's offer").toBe("NOT_ON_SALE");
+      const page = await pageOf(adult, "noAssistant", "STUDENT");
+      expect(page.includes(t("passes.notOnSale")) ? "said" : "not said", "the Plans page").toBe("said");
+      const before = await orders(adult);
+      expect((await checkout(adult, "noAssistant", "STUDENT", { plan: "STUDENT", period: "MONTH" })).word, "its checkout").toBe("not on sale");
+      expect(await orders(adult), "the pupil's orders after it").toBe(before);
+    });
+  });
+
+  it("the Expert plan is not on sale while expert sessions are switched off for everyone, and its checkout is refused", async () => {
+    const expert = await person("Expert");
+    await owner.expertProfile.create({ data: { userId: expert, headline: `${PREFIX} expert` } });
+    const row = (await as(expert, null, "EXPERT", () => planForCard("EXPERT"))).features;
+    const before = await orders(expert);
+    await switchedOff(row, async () => {
+      expect(ownOffer(await offersAt(expert, null, "EXPERT"), "EXPERT")?.buy, "the Expert plan's offer").toBe("NOT_ON_SALE");
+      expect((await checkout(expert, null, "EXPERT", { plan: "EXPERT", period: "MONTH" })).word, "the Expert checkout").toBe("not on sale");
+    });
+    expect(await orders(expert), "the expert's orders after it").toBe(before);
+  });
+
+  it("a plan that gives one thing at the pupil's school is still sold", async () => {
+    const adult = await adultAt("noAssistant");
+    const row = await rowOf(adult, "noAssistant", "STUDENT", "STUDENT");
+    // The school has no assistant module; every other feature of the plan but its last is switched off for everyone.
+    await switchedOff(row.filter((f) => f !== "ASSISTANT").slice(0, -1), async () => {
+      expect(ownOffer(await offersAt(adult, "noAssistant", "STUDENT"), "STUDENT")?.buy, "one thing given: the offer").toBe("PAY");
+      expect((await checkout(adult, "noAssistant", "STUDENT", { plan: "STUDENT", period: "MONTH" })).word, "one thing given: the checkout").toBe("an order opened");
+    });
+  });
+
+  it("a plan card whose offer is not on sale says so in place of Subscribe, its price line kept", async () => {
+    const adult = await adultAt("noAssistant");
+    const row = await rowOf(adult, "noAssistant", "STUDENT", "STUDENT");
+    await switchedOff(row.filter((f) => f !== "ASSISTANT"), async () => {
+      const html = await card(adult, "noAssistant", "STUDENT");
+      expect(drawn(html, "plan-card-not-on-sale"), "the card's sentence").toBe("drawn");
+      expect(drawn(html, "plan-card-subscribe"), "the card's Subscribe").toBe("absent");
+      expect(priceOn(html, "a month"), "the card's month").toBe("₹50 a month");
+    });
   });
 });

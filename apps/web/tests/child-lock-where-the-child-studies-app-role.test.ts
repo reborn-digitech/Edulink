@@ -64,6 +64,9 @@ import { db } from "@/lib/db";
 import { createSession } from "@/lib/session";
 import { childLockState } from "@/lib/platform-features";
 import { setActivePlansForTests } from "@/lib/person-plans";
+import { setPassSaleForTests } from "@/lib/pass-orders";
+import { setPlanSaleDaysForTests } from "@/lib/plan-sale-days";
+import type { CompanyDetails } from "@/lib/gig-payments";
 import { translator } from "@/lib/i18n/dictionary";
 import { I18nProvider } from "@/lib/i18n/provider";
 import { dictionaryAsset } from "@/lib/i18n/asset";
@@ -78,6 +81,10 @@ const owner = new PrismaClient(ENV.admin ? { datasourceUrl: ENV.admin } : undefi
 const STAMP = Date.now();
 const TAIL = String(STAMP).slice(-9);
 const PREFIX = `ZZ Child Lock ${STAMP.toString(36)}`;
+// The sale as the guard of Subscribe opens it in its own body: a company, our prices and the sale for a child open.
+const COMPANY: CompanyDetails = { legalName: "ZZ Shalaghar Child Lock Private Limited", gstin: "27AAACZ1234A1Z5", address: "ZZ 5 Test Road, Pune", stateCode: "27", sacCode: "998431", invoicePrefix: "ZK", gstPercent: 18, missing: [] };
+const PRICES = { STUDENT: { monthly: 9_900, yearly: 99_900 }, TEACHER: { monthly: 19_900, yearly: 199_900 }, EXPERT: { monthly: 49_900, yearly: 499_900 } };
+const OPEN = { firstOnSale: null, minorSaleOpened: new Date("2026-12-01T00:00:00.000Z") };
 const MAIL = (who: string) => `zz-child-lock-${who}-${STAMP}@test.invalid`;
 const DAY = 86_400_000;
 
@@ -328,7 +335,16 @@ describe.skipIf(!ENV.appUser)("a child's lock through a place the child has left
 
   it("a guardian linked to the place of study too keeps Subscribe through the place left (a guard)", async () => {
     setActivePlansForTests(["STUDENT"]);
-    const met = await signedIn(ids.familyGuardian!, async () => button((await pageThrough(ids.familyLeft!)).card));
-    expect(met.button, "the card's button").toBe("Subscribe");
+    // The child counts as under eighteen: the plan is on sale to the child only with a company, our prices and the sale
+    // for a child open, which this case alone opens and puts back.
+    setPassSaleForTests({ company: COMPANY, prices: PRICES });
+    setPlanSaleDaysForTests(OPEN);
+    try {
+      const met = await signedIn(ids.familyGuardian!, async () => button((await pageThrough(ids.familyLeft!)).card));
+      expect(met.button, "the card's button").toBe("Subscribe");
+    } finally {
+      setPassSaleForTests(null);
+      setPlanSaleDaysForTests(null);
+    }
   });
 });

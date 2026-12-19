@@ -22,7 +22,8 @@ import { getLocale, getT } from "@/lib/i18n/server";
  * marks no offer for that child), a sentence says why in place of Subscribe, in a college's words where `college`.
  * Since decision 0012 (decision 9 and point 21) the card of a Student or Teacher plan reads the offer the Plans page
  * marks for this person, or on a guardian's card for the child (pass-orders.ts cardOffer), for its price at the
- * holder's school and what the plan gives there, each feature included or not.
+ * holder's school and what the plan gives there, each feature included or not. Where that offer is not on sale, the
+ * card says so (passes.notOnSale) in place of Subscribe, its price line kept.
  */
 export async function PlanCard({
   plan,
@@ -102,6 +103,10 @@ export async function PlanCard({
           {childId && child && !offered ? (
             <p className="text-sm text-fg-muted" data-testid="plan-card-not-here">
               {t(college ? "plans.cardChildLeftCollege" : "plans.cardChildLeft", { name: child })}
+            </p>
+          ) : offer?.buy === "NOT_ON_SALE" ? (
+            <p className="text-sm text-fg-muted" data-testid="plan-card-not-on-sale">
+              {t("passes.notOnSale")}
             </p>
           ) : (
             <Button asChild>

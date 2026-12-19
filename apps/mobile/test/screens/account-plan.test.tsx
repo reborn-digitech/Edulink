@@ -102,4 +102,11 @@ describe("your plan on the account screen", () => {
     expect(await screen.findByText("Your plan")).toBeTruthy();
     expect(`the account card: ${screen.queryByTestId("plan-card-own") ? "drawn" : "absent"}`).toBe("the account card: absent");
   });
+
+  it("the account card says that the person's own plan is not on sale", async () => {
+    await mount({ [PASS]: () => json(passOverviewSchema.parse({ held: [], gstPercent: 18, offers: [{ ...priced(READING), buy: "NOT_ON_SALE" }] })) });
+    expect(await screen.findByText("Your plan")).toBeTruthy();
+    expect(`the account card's sentence: ${screen.queryByText("This plan cannot be bought here yet.") ? "drawn" : "absent"}`).toBe("the account card's sentence: drawn");
+    expect(screen.queryByText("Buy a pass")).toBeNull();
+  });
 });

@@ -263,16 +263,18 @@ async function holdersFor(ctx: ActiveContext, now: Date, at: SaleAt | null = nul
 /**
  * What the person may do about one offer, or null where there is none: the Student and Teacher plans are offered only
  * at a school enabled for the holder's role (decision 0012, decision 3), and to a holder who counts as under eighteen
- * only once the sale for a child under eighteen has been opened (point 32).
+ * only once the sale for a child under eighteen has been opened (point 32). A plan of which nothing it gives is
+ * switched on for the holder (each of its features off for everyone, or off at the holder's school) is not on sale to
+ * them (`gives`); a plan already held is not touched by it.
  */
-async function buyState(input: { plan: PlanCode; asked: boolean; covered: boolean; enabled: boolean; open: boolean; priced: boolean; holder: Holder; minorSaleOpen: () => Promise<boolean> }): Promise<PassBuyState | null> {
+async function buyState(input: { plan: PlanCode; asked: boolean; covered: boolean; enabled: boolean; open: boolean; priced: boolean; gives: boolean; holder: Holder; minorSaleOpen: () => Promise<boolean> }): Promise<PassBuyState | null> {
   const atSchool = input.plan !== "EXPERT";
   if (!input.asked) return "NOT_ASKED";
   // A covered holder is offered no Pay (decision 0010 decision 12): their school's premium already opens the plan.
   if (input.covered) return "INCLUDED";
   if (atSchool && !input.enabled) return null;
   if (input.holder.adultChild) return "ADULT_BUYS_OWN";
-  if (!input.open || !input.priced) return "NOT_ON_SALE";
+  if (!input.open || !input.priced || !input.gives) return "NOT_ON_SALE";
   if (atSchool && input.holder.minor && !(await input.minorSaleOpen())) return "NOT_ON_SALE";
   if (input.holder.self && input.holder.minor) return "ASK_GUARDIAN";
   return "PAY";
@@ -295,6 +297,9 @@ function featuresAt(listed: readonly FeatureCode[], on: readonly FeatureCode[], 
   const off = (f: FeatureCode): boolean => !on.includes(f) || (f === "ASSISTANT" && !school.assistantOn) || (f === "TEACHER_SESSIONS" && !school.guidanceOn);
   return { included: listed.filter((f) => !off(f)), notIncluded: listed.filter(off) };
 }
+
+/** What a school decides of the Expert plan: nothing, so the plan is judged by the platform's switches alone. */
+const EVERY_SCHOOL_SWITCH: { assistantOn: boolean; guidanceOn: boolean } = { assistantOn: true, guidanceOn: true };
 
 /** Whether two readings of what a plan gives name the same features in each group, whatever their order. */
 const sameFeatures = (a: PassFeatures, b: PassFeatures): boolean => [...a.included].sort().join() === [...b.included].sort().join() && [...a.notIncluded].sort().join() === [...b.notIncluded].sort().join();
@@ -328,24 +333,35 @@ async function saleReading() {
     ours.set(plan, read);
     return read;
   };
+  const listed = new Map<PlanCode, Promise<FeatureCode[]>>();
+  let on: Promise<FeatureCode[]> | null = null;
+  /**
+   * What a plan gives a holder at a school with these two switches; the plan's row and the platform's switches are
+   * read once in a call.
+   */
+  const givenAt = async (plan: PlanCode, school: { assistantOn: boolean; guidanceOn: boolean }): Promise<PassFeatures> => {
+    const features = listed.get(plan) ?? planForCard(plan).then((row) => row.features);
+    listed.set(plan, features);
+    return featuresAt(await features, await (on ??= featuresOn()), school);
+  };
   const judge = async (plan: PlanCode, holder: Holder): Promise<Judged> => {
     const sale = asked.has(plan) && plan !== "EXPERT" && holder.schoolId ? await schoolOf(holder.schoolId) : null;
     const priced = await pricesAt(plan, sale, rate, oursOf);
     const enabled = sale !== null && (plan === "STUDENT" ? sale.open.students : sale.open.teachers);
-    const state = await buyState({ plan, asked: asked.has(plan), covered: sale?.cover.has(plan) ?? false, enabled, open, priced: priced.prices.length > 0, holder, minorSaleOpen });
+    // Whether the plan gives the holder anything: a Student or Teacher plan at the school read for the holder,
+    // the Expert plan by the platform's switches alone.
+    const school = plan === "EXPERT" ? EVERY_SCHOOL_SWITCH : sale;
+    const gives = !asked.has(plan) || !school || (await givenAt(plan, school)).included.length > 0;
+    const state = await buyState({ plan, asked: asked.has(plan), covered: sale?.cover.has(plan) ?? false, enabled, open, priced: priced.prices.length > 0, gives, holder, minorSaleOpen });
     return { ...priced, state, sale };
   };
-  const listed = new Map<PlanCode, Promise<FeatureCode[]>>();
-  let on: Promise<FeatureCode[]> | null = null;
   /**
    * What a plan gives the holder at the school their offer was judged at (decision 0012, decision 9), on an offer that
    * says it; else null.
    */
   const readingOf = async (plan: PlanCode, judged: Judged): Promise<PassFeatures | null> => {
     if (!showsFeatures(plan, judged.state) || !judged.sale) return null;
-    const features = listed.get(plan) ?? planForCard(plan).then((row) => row.features);
-    listed.set(plan, features);
-    return featuresAt(await features, await (on ??= featuresOn()), judged.sale);
+    return givenAt(plan, judged.sale);
   };
   return { rate, judge, schoolOf, oursOf, asked, readingOf };
 }

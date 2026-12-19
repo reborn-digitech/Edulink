@@ -18,7 +18,8 @@ import { PlanFeatureList } from "@/components/plan-lock";
  * web's Plans page in the system browser. No payment happens in the app: the gateway's own page takes the card or
  * UPI on the web (policy 0002). Draws nothing when the read fails (an older server without the door). Since decision
  * 0012 (decision 9), where the person's own offer says what the plan gives at their school, the card also shows the
- * plan's name, its price there and what is included and not included.
+ * plan's name, its price there and what is included and not included. Where nothing is there to buy and the person's
+ * own offer is not on sale, the card says so (passes.notOnSale) where the button would stand.
  */
 const NAME_KEY = { STUDENT: "plans.nameStudent", TEACHER: "plans.nameTeacher", EXPERT: "plans.nameExpert" } as const satisfies Record<PlanCode, string>;
 
@@ -38,6 +39,8 @@ export function PlanCard() {
   const canBuy = d.offers.some((o) => o.buy === "PAY" || o.buy === "ASK_GUARDIAN");
   // Covered by the school's premium (decision 0010 decision 12): said so, with nothing to buy.
   const included = d.offers.some((o) => o.holder.self && o.buy === "INCLUDED");
+  // The person's own offer not on sale: said where the button would stand, while there is nothing to buy.
+  const notOnSale = d.offers.some((o) => o.holder.self && o.buy === "NOT_ON_SALE");
   // decision 0012 (decision 9): the person's own offer, where the server says what the plan gives at their school.
   const own = d.offers.find((o) => o.holder.self && o.features);
   const ownPrice = (period: "MONTH" | "YEAR") => own?.prices.find((p) => p.period === period)?.amountPaise ?? 0;
@@ -89,6 +92,10 @@ export function PlanCard() {
             {t("passes.buyOnWebNote")}
           </Text>
         </>
+      ) : notOnSale ? (
+        <Text variant="sm" tone="muted">
+          {t("passes.notOnSale")}
+        </Text>
       ) : null}
     </Card>
   );

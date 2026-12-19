@@ -218,4 +218,15 @@ describe("a plan-locked screen on the phone (QA-18)", () => {
     expect(`the heading of what is included: ${screen.queryByText("Included now") ? "drawn" : "none"}`).toBe("the heading of what is included: none");
     expect(screen.queryByText("What the plan includes")).toBeNull();
   });
+
+  it("a lock whose offer is not on sale says so in place of Subscribe", async () => {
+    await renderFamily(<FamilyPractice />, ME_STUDENT, {
+      "/api/v1/family/student/practice": locked("STUDENT", "QUESTION_BANK"),
+      "/api/v1/account/pass": () => overviewOf({ ...offerOf(null, 9_900, 99_900), buy: "NOT_ON_SALE" }),
+    });
+    expect(await screen.findByText(/₹99 a month/)).toBeTruthy();
+    expect(`the sentence: ${screen.queryByText("This plan cannot be bought here yet.") ? "drawn" : "absent"}`).toBe("the sentence: drawn");
+    expect(screen.queryByText("Subscribe")).toBeNull();
+    expect(screen.queryByText("Payment opens in your browser, on the web.")).toBeNull();
+  });
 });

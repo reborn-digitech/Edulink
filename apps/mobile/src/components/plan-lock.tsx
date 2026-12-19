@@ -25,6 +25,8 @@ import { BirthdateNotOnRecordLine } from "./birthdate-not-on-record";
  * or unread, the price line is left out. Since decision 0012 (decision 9) what the plan includes is the reading on the
  * offer of the holder this lock is about (the child it names, else the person's own): what the plan gives that holder
  * at their school, included and not included; the plan's own features where that offer carries none, or there is none.
+ * Where that offer is not on sale, the lock says so (passes.notOnSale) in place of Subscribe and its note, its price
+ * line kept.
  */
 const NAME_KEY = { STUDENT: "plans.nameStudent", TEACHER: "plans.nameTeacher", EXPERT: "plans.nameExpert" } as const satisfies Record<PlanCode, string>;
 const WHO_KEY = { STUDENT: "plans.whoStudent", TEACHER: "plans.whoTeacher", EXPERT: "plans.whoExpert" } as const satisfies Record<PlanCode, string>;
@@ -147,10 +149,18 @@ export function PlanLock({ plan, feature, studentMembershipId, message }: PlanLo
               </Text>
             ) : null}
             {offer?.holder.self ? <BirthdateNotOnRecordLine note={offer.birthdateNotOnRecord} /> : null}
-            <Button label={t("plans.subscribe")} onPress={() => void Linking.openURL(`${API_BASE}/account/plan?plan=${plan}${where}`)} />
-            <Text variant="xs" tone="muted">
-              {t("passes.buyOnWebNote")}
-            </Text>
+            {offer?.buy === "NOT_ON_SALE" ? (
+              <Text variant="sm" tone="muted">
+                {t("passes.notOnSale")}
+              </Text>
+            ) : (
+              <>
+                <Button label={t("plans.subscribe")} onPress={() => void Linking.openURL(`${API_BASE}/account/plan?plan=${plan}${where}`)} />
+                <Text variant="xs" tone="muted">
+                  {t("passes.buyOnWebNote")}
+                </Text>
+              </>
+            )}
           </>
         )}
       </Card>

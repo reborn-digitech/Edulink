@@ -27,7 +27,8 @@ export const PASS_REFUND_DAYS = 7;
  * What the person may do about one offer: PAY; ASK_GUARDIAN (a pupil under eighteen); ADULT_BUYS_OWN (a guardian's
  * child who is eighteen or over buys their own); NOT_ASKED (the plan is not asked for, so everything it includes is
  * open); NOT_ON_SALE (the price, the company's invoice details or the gateway are not ready, or, for a Student or
- * Teacher plan whose holder counts as under eighteen, the sale for a child under eighteen is not open).
+ * Teacher plan whose holder counts as under eighteen, the sale for a child under eighteen is not open, or nothing the
+ * plan gives is switched on for the holder).
  */
 /** INCLUDED (decision 0010 decision 12): the holder's school covers the plan with its premium, so nothing is offered to buy. */
 export const PASS_BUY_STATES = ["PAY", "ASK_GUARDIAN", "ADULT_BUYS_OWN", "NOT_ASKED", "NOT_ON_SALE", "INCLUDED"] as const;
