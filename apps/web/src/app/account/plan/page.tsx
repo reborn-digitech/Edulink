@@ -3,16 +3,18 @@ import { CheckCircleIcon, ReceiptIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise } from "@edulink/i18n";
 import { PERSON_PLANS, personPlanSchema, type PassOffer, type PassPrice } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireUser } from "@/lib/tenancy";
 import { FEATURE_META } from "@/lib/feature-meta";
 import { planForCard, PLAN_NAME_KEY, PLAN_WHO_KEY, PLAN_ZONE, planLastDay } from "@/lib/person-plans";
-import { myPassOrders, plansPageView } from "@/lib/pass-orders";
+import { childOfferElsewhere, myPassOrders, plansPageView } from "@/lib/pass-orders";
 import { formatInZone } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { AskGuardian, BuyPass } from "./buy";
+import { toGuardiansEntry } from "./actions";
 
 const STATUS_KEY = { CREATED: "passes.statusCREATED", PAID: "passes.statusPAID", FAILED: "passes.statusFAILED", REFUNDED: "passes.statusREFUNDED" } as const;
 
@@ -37,6 +39,7 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const asked = personPlanSchema.safeParse(params.plan);
   const view = await plansPageView(ctx, { child: params.child, school: params.school, role: params.role });
+  const elsewhere = params.child ? await childOfferElsewhere(ctx, params.child) : null;
   const overview = view.overview;
   const orders = await myPassOrders(ctx);
   const cards = await Promise.all(PERSON_PLANS.map((code) => planForCard(code)));
@@ -86,6 +89,17 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
           {t("passes.buyTitle")}
         </h2>
         <p className="text-sm text-fg-muted">{t("passes.buyIntro")}</p>
+        {elsewhere && params.child ? (
+          <Card data-testid="child-offer-elsewhere">
+            <CardBody className="space-y-3 pt-5">
+              <p className="text-sm text-fg">{t("passes.childOfferElsewhere", { name: elsewhere })}</p>
+              <form action={toGuardiansEntry}>
+                <input type="hidden" name="child" value={params.child} />
+                <Button type="submit">{t("passes.childOfferSwitch")}</Button>
+              </form>
+            </CardBody>
+          </Card>
+        ) : null}
         {overview.offers.length === 0 ? (
           <p className="text-sm text-fg-muted">{t("passes.noOffers")}</p>
         ) : (

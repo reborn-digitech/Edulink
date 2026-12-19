@@ -71,9 +71,11 @@ export const FAMILY_PAGE_GRANT = {
  * Whether a child counts as under eighteen is asked of the rule (under-eighteen.ts) for a child at a college, where the
  * grants turn on it. At a school or a junior college no family page reads an age, and the read across schools is made
  * there only for a caller that says it reads every child's age (`everyAge`: the plans' offers, pass-orders.ts).
+ * `only`: a caller about one child's place names it, and the list holds that place alone.
  */
-export async function familyChildren(parentUserId: string, opts: { everyAge?: boolean } = {}): Promise<FamilyChild[]> {
-  const { children } = await listContexts(parentUserId);
+export async function familyChildren(parentUserId: string, opts: { everyAge?: boolean; only?: string } = {}): Promise<FamilyChild[]> {
+  const listed = (await listContexts(parentUserId)).children;
+  const children = opts.only === undefined ? listed : listed.filter((c) => c.studentMembershipId === opts.only);
   if (children.length === 0) return [];
   const rows = await db.membership.findMany({
     where: { id: { in: children.map((c) => c.studentMembershipId) } },

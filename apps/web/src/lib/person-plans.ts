@@ -798,6 +798,15 @@ export async function planHeldUntil(userId: string, plan: PlanCode, now: Date = 
   return latest._max.validTo && latest._max.validTo > now ? latest._max.validTo : null;
 }
 
+/** planHeldUntil for many accounts in one read: where each one's latest unrevoked window of the plan ends, or null. */
+export async function planHeldUntilMany(userIds: readonly string[], plan: PlanCode, now: Date = new Date()): Promise<Map<string, Date | null>> {
+  const ends = new Map<string, Date | null>(userIds.map((id) => [id, null]));
+  if (ends.size === 0) return ends;
+  const rows = await db.entitlement.groupBy({ by: ["userId"], where: { userId: { in: [...ends.keys()] }, planCode: plan, revokedAt: null, validTo: { gt: now } }, _max: { validTo: true } });
+  for (const row of rows) if (row._max.validTo && row._max.validTo > now) ends.set(row.userId, row._max.validTo);
+  return ends;
+}
+
 export const PASS_MONTHS = { MONTH: 1, YEAR: 12 } as const;
 
 /**

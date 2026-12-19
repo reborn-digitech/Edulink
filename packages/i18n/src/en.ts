@@ -20499,6 +20499,8 @@ export const en = {
     includedChild: "Included by {name}'s school.",
     adultBuysOwn: "{name} is eighteen or over and buys their own plan.",
     noOffers: "There is no plan to buy on this account.",
+    childOfferElsewhere: "{name}'s plan is shown to you as {name}'s guardian. Switch to that role to see it.",
+    childOfferSwitch: "Switch to guardian",
     cardNote: "Card and UPI details are entered on the payment page of the company's gateway and never reach Shalaghar.",
     ordersTitle: "Your passes",
     ordersNone: "No pass bought yet.",
