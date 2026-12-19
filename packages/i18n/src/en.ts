@@ -19965,6 +19965,8 @@ export const en = {
     priceYearly: "{amount} a year",
     priceNotSet: "The price has not been set yet.",
     subscribe: "Subscribe",
+    cardChildLeft: "Your link to {name} is through a school they have left, so their plan cannot be bought here.",
+    cardChildLeftCollege: "Your link to {name} is through a college they have left, so their plan cannot be bought here.",
     saved: "{name} saved.",
     unchanged: "Nothing changed.",
     revoked: "Entitlement revoked.",

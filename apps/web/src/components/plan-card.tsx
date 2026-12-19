@@ -15,18 +15,23 @@ import { getLocale, getT } from "@/lib/i18n/server";
  * includes, its monthly and yearly price in rupees, and Subscribe, which leads to /account/plan where the pass is
  * bought through the company's gateway (plans-pay, 17 Oct 2026; src/lib/pass-orders.ts) — or, for a pupil under
  * eighteen, asked of a guardian. `child` (the name) and `childId` (the membership) are set on a guardian's page about
- * a pupil, whose plan it is; Subscribe then opens on that child.
+ * a pupil, whose plan it is; Subscribe then opens on that child. Where `offered` is false there (the guardian's entry
+ * marks no offer for that child), a sentence says why in place of Subscribe, in a college's words where `college`.
  */
 export async function PlanCard({
   plan,
   feature,
   child,
   childId,
+  offered = true,
+  college = false,
 }: {
   plan: PlanCode;
   feature: FeatureCode;
   child?: string;
   childId?: string;
+  offered?: boolean;
+  college?: boolean;
 }) {
   const t = await getT();
   const locale = await getLocale();
@@ -95,14 +100,20 @@ export async function PlanCard({
               {t("plans.priceNotSet")}
             </p>
           )}
-          <Button asChild>
-            <Link
-              href={`/account/plan?plan=${plan}${childId ? `&child=${encodeURIComponent(childId)}` : ""}`}
-              data-testid="plan-card-subscribe"
-            >
-              {t("plans.subscribe")}
-            </Link>
-          </Button>
+          {childId && child && !offered ? (
+            <p className="text-sm text-fg-muted" data-testid="plan-card-not-here">
+              {t(college ? "plans.cardChildLeftCollege" : "plans.cardChildLeft", { name: child })}
+            </p>
+          ) : (
+            <Button asChild>
+              <Link
+                href={`/account/plan?plan=${plan}${childId ? `&child=${encodeURIComponent(childId)}` : ""}`}
+                data-testid="plan-card-subscribe"
+              >
+                {t("plans.subscribe")}
+              </Link>
+            </Button>
+          )}
         </CardBody>
       </Card>
     </div>

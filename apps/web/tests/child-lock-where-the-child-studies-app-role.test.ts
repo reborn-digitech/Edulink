@@ -8,6 +8,11 @@
  * own binding; and a child who studies nowhere is judged at no school, so that no school's premium covers the child
  * and nothing is hidden.
  *
+ * THE CARD'S SENTENCE (decision 0012, point 22). Through a place the child has left, where the guardian's entry marks
+ * no offer for the child (a guardian linked to no place where the child studies now, and a child who studies nowhere),
+ * the card draws a sentence in place of Subscribe; a guardian linked to the place of study too keeps Subscribe. The
+ * card is drawn as the browser receives it, under the guardian's session.
+ *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts). The lock, the
  * two doors and the page are asked under a guardian's session cookie, as that guardian's request would ask them.
  * Set-up, clean-up and every read-back go through a second, owner client. Skipped where the configuration has one
@@ -52,12 +57,16 @@ const ENV = await vi.hoisted(async () => {
 vi.mock("next/cache", () => ({ revalidatePath: () => undefined, revalidateTag: () => undefined }));
 
 import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { PrismaClient } from "@prisma/client";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { db } from "@/lib/db";
 import { createSession } from "@/lib/session";
 import { childLockState } from "@/lib/platform-features";
 import { setActivePlansForTests } from "@/lib/person-plans";
+import { translator } from "@/lib/i18n/dictionary";
+import { I18nProvider } from "@/lib/i18n/provider";
+import { dictionaryAsset } from "@/lib/i18n/asset";
 import { PlanCard } from "@/components/plan-card";
 import { ChildOnceSetsCard } from "@/components/practice/child-once-sets";
 import ParentPracticePage from "@/app/(app)/parent/practice/page";
@@ -158,6 +167,19 @@ const pageThrough = async (through: string) => {
   const sets = parts.find((part) => part.type === ChildOnceSetsCard) ?? null;
   return { drawn: card ? "card" : sets?.props.hidden === true ? "sets" : "practice", card, sets };
 };
+const t = translator("en");
+/** What the card holds in Subscribe's place, drawn as the browser receives it, with its words. */
+async function button(card: Part | null): Promise<{ button: string; html: string }> {
+  if (!card) return { button: "no card", html: "" };
+  const drawn = await PlanCard(card.props as unknown as Parameters<typeof PlanCard>[0]);
+  const html = renderToStaticMarkup(React.createElement(I18nProvider, { locale: "en", href: dictionaryAsset("en").href } as Parameters<typeof I18nProvider>[0], drawn));
+  const subscribe = html.includes('data-testid="plan-card-subscribe"');
+  const sentence = html.includes('data-testid="plan-card-not-here"');
+  return { button: subscribe ? (sentence ? "both" : "Subscribe") : sentence ? "the sentence" : "neither", html };
+}
+/** Which of the card's two sentences its words hold for the child named. */
+const form = (html: string, name: string) =>
+  html.includes(t("plans.cardChildLeft", { name })) ? "school form" : html.includes(t("plans.cardChildLeftCollege", { name })) ? "college form" : "neither";
 /** …and the answer of the enter door of the suite's competition for it. */
 const enterThrough = async (through: string) =>
   answered(
@@ -288,5 +310,25 @@ describe.skipIf(!ENV.appUser)("a child's lock through a place the child has left
     const met = await signedIn(ids.familyGuardian!, () => practiceThrough(ids.familyLeft!));
     expect([word(met.lock), met.practice.status], "linked to both places: the lock and the practice door").toEqual(["card", 402]);
     expect([met.lock, met.practice.code], "the lock whole, and the door's code").toEqual([{ plan: "STUDENT", hidden: false }, "PLAN_REQUIRED"]);
+  });
+
+  it("through a place the child has left, a guardian linked to no place where the child studies now meets a sentence in place of Subscribe", async () => {
+    setActivePlansForTests(["STUDENT"]);
+    const met = await signedIn(ids.toOpenGuardian!, async () => button((await pageThrough(ids.toOpenLeft!)).card));
+    expect(met.button, "the card's button").toBe("the sentence");
+    expect(form(met.html, `${PREFIX} toOpen`), "the sentence").toBe("school form");
+  });
+
+  it("a child who studies nowhere: the card's sentence in place of Subscribe", async () => {
+    setActivePlansForTests(["STUDENT"]);
+    const met = await signedIn(ids.nowhereGuardian!, async () => button((await pageThrough(ids.nowhereLeft!)).card));
+    expect(met.button, "the card's button").toBe("the sentence");
+    expect(form(met.html, `${PREFIX} nowhere`), "the sentence").toBe("school form");
+  });
+
+  it("a guardian linked to the place of study too keeps Subscribe through the place left (a guard)", async () => {
+    setActivePlansForTests(["STUDENT"]);
+    const met = await signedIn(ids.familyGuardian!, async () => button((await pageThrough(ids.familyLeft!)).card));
+    expect(met.button, "the card's button").toBe("Subscribe");
   });
 });

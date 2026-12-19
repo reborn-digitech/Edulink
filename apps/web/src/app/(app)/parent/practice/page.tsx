@@ -15,6 +15,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { PlanCard } from "@/components/plan-card";
 import { ChildOnceSetsCard } from "@/components/practice/child-once-sets";
 import { childLockState } from "@/lib/platform-features";
+import { markedOffer } from "@/lib/pass-orders";
 import { quizBoardChoice, topicOnBoard, type QuizBoardChoice } from "@edulink/contracts";
 import { classLevelLabel, QUIZ_BOARD_KEY, quizBoardKey, quizBoardOptions } from "@/lib/quiz-board";
 import { PracticeBoardSwitch } from "@/components/practice-board-switch";
@@ -81,10 +82,13 @@ export default async function ParentPracticePage({
     );
   }
   if (childPlan) {
+    // Where the guardian's entry marks no offer for the child (through a place the child has left), the card says why
+    // in place of Subscribe (decision 0012, point 22).
+    const offered = (await markedOffer(session, chosen.studentMembershipId)) !== null;
     return (
       <div className="space-y-5">
         {children.length > 1 && <ChildSwitcher pupils={children} selectedId={selectedId} basePath="/parent/practice" />}
-        <PlanCard plan={childPlan.plan} feature="QUESTION_BANK" child={chosen.name} childId={chosen.studentMembershipId} />
+        <PlanCard plan={childPlan.plan} feature="QUESTION_BANK" child={chosen.name} childId={chosen.studentMembershipId} offered={offered} college={chosen.college} />
         <ChildOnceSetsCard parentUserId={session.user.id} studentMembershipId={selectedId} name={chosen.name} locale={session.user.prefs.locale} />
       </div>
     );

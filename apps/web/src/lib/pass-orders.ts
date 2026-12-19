@@ -394,9 +394,10 @@ export async function plansPageView(ctx: ActiveContext, link: { child?: string; 
 /**
  * The offer a child= link marks for a guardian: that place, where this account is linked to it; where the child has
  * left it, the same child's place at the school where the child studies now, where this account is linked to that
- * place too; otherwise none.
+ * place too; otherwise none. The guardian's Practice page asks it too: where it answers none, the plan card says why
+ * in place of Subscribe.
  */
-async function markedOffer(ctx: ActiveContext, child: string | undefined): Promise<string | null> {
+export async function markedOffer(ctx: ActiveContext, child: string | undefined): Promise<string | null> {
   if (!child || ctx.role !== "PARENT") return null;
   const kids = await familyChildren(ctx.user.id);
   const named = kids.find((k) => k.studentMembershipId === child);
