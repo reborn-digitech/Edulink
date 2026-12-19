@@ -6,8 +6,9 @@
  * at that school in that role: the person is then offered and charged that school's price, and a school and a role
  * that do not count are ignored on the page and refused at the checkout. Where their own plan, the Student or the
  * Teacher plan, is asked for and their school neither covers it nor is enabled for their role, a person reads no card
- * of the Student or Teacher plan; at an enabled school their own plan's card names the price there. A guardian's link
- * to a place the child has left marks that child's offer where the child studies now.
+ * of the Student or Teacher plan; at an enabled school, where their own plan is asked for, their own plan's card names
+ * the price there. A guardian's link to a place the child has left marks that child's offer where the child studies
+ * now.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts). Each product
  * call runs under a session's cookie, as its request would, a door and a page under its route's own stamp; set-up,
@@ -502,6 +503,7 @@ describe.skipIf(!ENV.appUser)("the sale's sign and link, as the application role
     expect(groups.size === 2 ? "two" : groups.size === 1 ? "one" : String(groups.size), "the choices").toBe("two");
     const keys = async () => buyKeys(await childSaleOpen(() => treeOf(parent, null, "PARENT"))).join(" | ");
     const before = await keys();
+    expect(before, "the forms read").toBe("null | null");
     await owner.school.update({ where: { id: where("cheap") }, data: { studentPlanDiscountBps: 2_500 } });
     try {
       expect(before === (await keys()) ? "the same" : "changes", "the key").toBe("the same");
