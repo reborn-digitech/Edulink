@@ -66,7 +66,7 @@ describe("the console's grant form", () => {
         previewedAt: PREVIEWED,
         lines: [
           { n: 1, found: person("given"), refused: null, granted: null },
-          { n: 2, found: person("failed"), refused: null, granted: null },
+          { n: 2, found: { ...person("failed"), places: [{ role: "PARENT", school: "S", left: false, state: "WAITING" }] }, refused: null, granted: null },
           { n: 3, found: null, refused: "nobody", granted: null },
           { n: 4, found: person("given"), refused: "the same person", granted: null },
           { n: 5, found: person("moved"), refused: null, granted: null },
@@ -90,6 +90,7 @@ describe("the console's grant form", () => {
     );
     const press = (id: string) => React.act(async () => (host.querySelector(`[data-testid="${id}"]`) as HTMLButtonElement).click());
     await press("grant-preview");
+    expect(host.textContent, "the place").toContain("plans.grantPlaceWaiting");
     await press("grant-give");
     const kept = box.value.split("\n").filter(Boolean);
     expect(`${kept.length} lines`, "the box").toBe("3 lines");

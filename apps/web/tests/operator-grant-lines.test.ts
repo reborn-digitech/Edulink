@@ -2,11 +2,11 @@
  * The operator gives a plan by phone number as well as by email address, and to a list of people at once (decision
  * 0012, point 12): a preview names whom each line finds, with their roles and schools and each place's state, before
  * anything is given; a grant sends back the account each line's preview found and the preview's time, gives a line
- * only where it still finds that account, and gives nothing to a person given the plan by the operator since that
- * preview; each person found is then given the plan as the email grant gives it, the window and an audit row of its
- * own written together, the row saying how they were found and never the address or the number; each line has its
- * own outcome; a phone number is looked up through a body, never an address, and the lookup by phone number answers the
- * person's passes too.
+ * only where it still finds that account, and gives nothing to a person whom the operator making the grant has given
+ * the plan since that preview; each person found is then given the plan as the email grant gives it, the window and
+ * an audit row of its own written together, the row saying how they were found and never the address or the number;
+ * each line has its own outcome; a phone number is looked up through a body, never an address, and the lookup by phone
+ * number answers the person's passes too.
  *
  * Three ZZ schools of this suite's own, its people stamped, removed in afterAll with what the grants wrote. A stand-in
  * at the log's writer, armed for one person, once, fails that person's next log row.
