@@ -313,14 +313,16 @@ describe("one-time practice for a pupil without the plan", () => {
   });
 
   // Before the child's name is read (here the family's children never answer), the sets' card, which names the child,
-  // is not drawn and its door is not asked: where the read is hidden, the read's own answer stands in the card's place.
-  it("a guardian of a child from whom practice is hidden, before the child's name is read: no sets' card and its door not asked, the read's own answer in the card's place", async () => {
+  // is not drawn and its door is not asked: where the read is hidden, a progress mark stands in the card's place.
+  it("a guardian of a child from whom practice is hidden, before the child's name is read: no sets' card and its door not asked, a progress mark in the card's place", async () => {
     const hidden = () => new Response(JSON.stringify({ error: "This is not open yet.", code: "FEATURE_OFF" }), { status: 404 });
     const { fetch } = await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": hidden, "/api/v1/family/practice/once": () => sets, "/api/v1/family/children": pending });
-    await waitFor(() => expect(screen.queryByRole("progressbar")).toBeNull());
-    const label = "the sets' card before the name";
-    expect(`${label}: ${screen.queryByText(/teacher assigned/) ? "drawn" : "absent"}`).toBe(`${label}: absent`);
-    expect(screen.getByRole("alert")).toHaveTextContent("This is not open yet.");
+    await waitFor(() => expect(calls(fetch, "/api/v1/family/children")).toHaveLength(1));
+    const label = "the card's place before the name";
+    const place = () => (screen.queryByRole("progressbar") ? "a progress mark" : screen.queryByRole("alert") ? "the read's answer" : "empty");
+    await waitFor(() => expect(`${label}: ${place()}`).toBe(`${label}: a progress mark`));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByText(/teacher assigned/)).toBeNull();
     expect(calls(fetch, "/api/v1/family/practice/once")).toHaveLength(0);
   });
 

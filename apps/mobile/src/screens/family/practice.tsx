@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useQuery } from "@tanstack/react-query";
+import { useIsFetching, useQuery } from "@tanstack/react-query";
 import { collegeTermParts, familyParentPracticeSchema, familyStudentPracticeSchema, isCollegeClassLevel, practiceOnceListSchema, quizBoardOrder, QUIZ_BOARD_BOTH, sortCollegeTerms, STREAMS, topicOnBoard, type CollegeTerm, type PracticeSection, type QuizBoard, type QuizBoardChoice } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Icon, Loading, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
@@ -160,8 +160,10 @@ function ChildPractice() {
   const chosenId = childId ?? firstChild(pupils)?.studentMembershipId ?? null;
   const chosenName = pupils.find((p) => p.studentMembershipId === chosenId)?.name ?? name;
   // The sets' card names the child in its title and its sentence, so it is drawn only once the name is read (where the
-  // read was refused, from the family's children); until then, where the read is hidden, the read's own answer stands.
+  // read was refused, from the family's children); where the read is hidden, a progress mark stands in its place while
+  // the family's children are read.
   const named = chosenName !== "";
+  const naming = useIsFetching({ queryKey: ["family", "children"] }) > 0;
   const readAnswer = <Failed error={query.error} onRetry={() => void query.refetch()} child={chosenId} />;
   const childBoard = d?.schoolBoard ?? null;
   // college-content (12 Oct 2026): at a college no board chips; each card names its section (and a stream bank its programme).
@@ -188,7 +190,7 @@ function ChildPractice() {
       {query.isError && !offAnswer ? <Failed error={query.error} onRetry={() => void query.refetch()} child={chosenId} /> : null}
       {/* Under the plan's lock, the child's sets as the web draws them beside the card, once the name is read. */}
       {query.isError && planLockOf(query.error) && named ? <ChildOnceSets childId={chosenId} name={chosenName} hidden={false} /> : null}
-      {offAnswer ? (named ? <ChildOnceSets childId={chosenId} name={chosenName} hidden fallback={readAnswer} /> : readAnswer) : null}
+      {offAnswer ? (named ? <ChildOnceSets childId={chosenId} name={chosenName} hidden fallback={readAnswer} /> : naming ? <Loading /> : readAnswer) : null}
       {d ? (
         d.topics.length === 0 ? (
           <Empty title={t("feature.practice")} body={t("practice.parentPracticeEmpty", { name })} action={<Button label={t("nav.assignments")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/assignments", params: { child: childId ?? firstChild(d.children)?.studentMembershipId ?? "" } } as never)} />} />
