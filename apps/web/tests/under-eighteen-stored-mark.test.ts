@@ -176,7 +176,7 @@ describe("the mark stored on an account: the daily check, the data audit's check
     "lib/student-consent.ts": [2, "selects the mark to hand it to the rule, and decides nothing by it"],
     "lib/tenancy.ts": [1, "selects the mark to hand it to the rule, and decides nothing by it"],
     "lib/family-child.ts": [1, "selects the mark to hand it to the rule, and decides nothing by it"],
-    "lib/pass-orders.ts": [4, "selects the mark to hand it to the rule, and decides nothing by it"],
+    "lib/pass-orders.ts": [5, "selects the mark to hand it to the rule, and decides nothing by it"],
     "lib/permission-slips.ts": [2, "selects the mark to hand it to the rule, and decides nothing by it"],
     "lib/placement.ts": [1, "selects the mark to hand it to the rule, and decides nothing by it"],
     "lib/notify.ts": [2, "what a phone notification carries rests on the stored mark, which its writer keeps as the rule has it"],
