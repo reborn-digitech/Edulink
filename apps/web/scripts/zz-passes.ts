@@ -9,11 +9,13 @@ import { PLAN_FEATURES } from "@edulink/contracts";
  * pass and an invoice to the guardian, the operator's /root/features a pass in the month's revenue with a Refund, and
  * the invoice door a PDF. Idempotent by the order's fixed gateway id: a second run writes nothing.
  *
- * As the library would write it: the price and the GST frozen from the plan and the company's rate, the window
- * starting where the pupil's current window of the plan ends (zz-plans.ts gives them a year's grant), one ORDER row
- * per feature. The invoice is numbered in its own series "ZZ-PASS/<year>", never the company's real one, so a fixture
- * takes no number from the real series; its seller block is GigSettings as it stands, the name marked as the fixture's
- * when the company's legal name is not set (no detail is invented). No audit row and no notice: fixture rows.
+ * Close to how the library writes an order: the price and the GST frozen from the plan and the company's rate, the
+ * window starting where the pupil's current window of the plan ends (zz-plans.ts gives them a year's grant), one ORDER
+ * row per feature; but the order records none of the four figures of how it was priced, which the database allows
+ * (PassOrder_legacy_check). The invoice is numbered in its own series "ZZ-PASS/<year>", never the company's real one,
+ * so a fixture takes no number from the real series; its seller block is GigSettings as it stands, the name marked as
+ * the fixture's when the company's legal name is not set (no detail is invented). No audit row and no notice: fixture
+ * rows.
  * Removed by --teardown with the ZZ people (removeZzPasses, before their entitlements).
  */
 const ORDER_ID = "order_zzfixturepupil01pass";

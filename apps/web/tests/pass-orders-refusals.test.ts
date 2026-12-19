@@ -17,6 +17,7 @@ import { PLAN_FEATURES, PLATFORM_FEATURES } from "@edulink/contracts";
 import { setFeaturesForTests } from "@/lib/platform-features";
 import { setActivePlansForTests } from "@/lib/person-plans";
 import { confirmPassCheckout, openPassCheckout, passInvoiceView, passOrderStatus, refundPassOrder, setPassSaleForTests } from "@/lib/pass-orders";
+import { setPlanSaleDaysForTests } from "@/lib/plan-sale-days";
 import { type CompanyDetails } from "@/lib/gig-payments";
 import { signSeatCheckout } from "@/lib/gig-gateway";
 import type { ActiveContext } from "@/lib/session";
@@ -53,8 +54,11 @@ async function paid(who: ActiveContext, input: Parameters<typeof openPassCheckou
 beforeAll(async () => {
   process.env.FEES_SECRET_KEY ??= randomBytes(32).toString("base64");
   setPassSaleForTests({ company: COMPANY, prices: PRICES });
+  // The sale for a child under eighteen open, as its guardian pays (decision 0012, point 32).
+  setPlanSaleDaysForTests({ firstOnSale: null, minorSaleOpened: new Date("2026-12-01T00:00:00.000Z") });
   setActivePlansForTests(["STUDENT", "TEACHER", "EXPERT"]);
-  schoolId = (await db.school.create({ data: { name: `ZZ PassQ School ${STAMP}`, slug: `zz-passq-${STAMP}`, code: `ZPQ${String(STAMP).slice(-6)}`, contactEmail: `zz-passq-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
+  // Enabled for its students and teachers, as the sale asks (decision 0012, decision 3).
+  schoolId = (await db.school.create({ data: { name: `ZZ PassQ School ${STAMP}`, slug: `zz-passq-${STAMP}`, code: `ZPQ${String(STAMP).slice(-6)}`, contactEmail: `zz-passq-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true, studentPlanOpen: true, teacherPlanOpen: true }, select: { id: true } })).id;
   const person = async (key: string, role: string | null, flags: Record<string, unknown> = {}) => {
     id[key] = (await db.user.create({ data: { name: `ZZ PassQ ${key} ${STAMP}`, email: `zz-passq-${key}-${STAMP}@test.invalid`, isTestFixture: true, ...flags }, select: { id: true } })).id;
     if (role) member[key] = (await db.membership.create({ data: { userId: id[key]!, schoolId, role, status: "ACTIVE", ...(role === "STUDENT" ? { studentCode: `ZPQ${key}${STAMP}`, gradeLevel: "8" } : {}) }, select: { id: true } })).id;
@@ -72,10 +76,13 @@ afterEach(() => {
   setFeaturesForTests([...PLATFORM_FEATURES]);
   setActivePlansForTests(["STUDENT", "TEACHER", "EXPERT"]);
   setPassSaleForTests({ company: COMPANY, prices: PRICES });
+  // The sale for a child under eighteen open, as its guardian pays (decision 0012, point 32).
+  setPlanSaleDaysForTests({ firstOnSale: null, minorSaleOpened: new Date("2026-12-01T00:00:00.000Z") });
 });
 
 afterAll(async () => {
   setPassSaleForTests(null);
+  setPlanSaleDaysForTests(null);
   setActivePlansForTests([]);
   const people = Object.values(id);
   const orders = (await db.passOrder.findMany({ where: { OR: [{ userId: { in: people } }, { payerUserId: { in: people } }] }, select: { id: true } })).map((o) => o.id);

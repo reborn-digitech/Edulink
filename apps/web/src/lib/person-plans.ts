@@ -27,7 +27,7 @@ import { lockPlanPrices } from "./plan-price-lock";
 import { audit, type AuditTx } from "./audit";
 import { notify } from "./notify";
 import { AccessError } from "./access-error";
-import { forUser } from "./tenant-context";
+import { forSchool, forUser, isInTenantTransaction } from "./tenant-context";
 import { identifierKind, normalisePhone } from "./phone";
 import type { Role } from "./constants";
 import type { ActiveContext } from "./session";
@@ -166,6 +166,11 @@ export const entitledFeatures = cache(async (userId: string): Promise<ReadonlySe
   });
 });
 
+/** A school's cover from its row: the one rule (contracts liveCover), for schoolCover and schoolForSale. */
+function coverOfRow(s: { kind: string | null; premiumStudents: boolean; premiumTeachers: boolean; subscriptionStatus: string | null; removedAt: Date | null }): ReadonlySet<PlanCode> {
+  return new Set(liveCover({ kind: s.kind, premiumStudents: s.premiumStudents, premiumTeachers: s.premiumTeachers, status: s.subscriptionStatus, removed: s.removedAt !== null }));
+}
+
 /**
  * The plans a school's premium covers now (decision 0010 decisions 8 and 9; the brief's rules 1 and 4): its switch for the
  * role on, its status neither SUSPENDED nor ENDED, not removed, terms set or not (contracts `liveCover`). Read once per
@@ -174,7 +179,7 @@ export const entitledFeatures = cache(async (userId: string): Promise<ReadonlySe
 export const schoolCover = cache(async (schoolId: string): Promise<ReadonlySet<PlanCode>> => {
   const s = await db.school.findUnique({ where: { id: schoolId }, select: { kind: true, premiumStudents: true, premiumTeachers: true, subscriptionStatus: true, removedAt: true } });
   if (!s) return new Set();
-  return new Set(liveCover({ kind: s.kind, premiumStudents: s.premiumStudents, premiumTeachers: s.premiumTeachers, status: s.subscriptionStatus, removed: s.removedAt !== null }));
+  return coverOfRow(s);
 });
 
 /**
@@ -194,6 +199,11 @@ export async function planLockFor(code: FeatureCode, who: { userId: string | nul
   return (await entitledFeatures(who.userId)).has(code) ? null : plan;
 }
 
+/** Who may enroll at a school, from its row: the two switches, a college's Teachers off (plansOpenAt and the sale). */
+function plansOpenOfRow(s: { kind: string | null; studentPlanOpen: boolean; teacherPlanOpen: boolean }): { students: boolean; teachers: boolean } {
+  return { students: s.studentPlanOpen, teachers: s.teacherPlanOpen && !isCollegeKind(s.kind) };
+}
+
 /**
  * WHO MAY ENROLL AT A SCHOOL, as its people's plans read it (decision 0012, decision 3 and point 22): the school's two
  * enrolment switches, a college's Teachers off, since college teachers hold no plan. Read once per request, on read,
@@ -203,8 +213,32 @@ export async function planLockFor(code: FeatureCode, who: { userId: string | nul
 export const plansOpenAt = cache(async (schoolId: string): Promise<{ students: boolean; teachers: boolean }> => {
   const s = await db.school.findUnique({ where: { id: schoolId }, select: { kind: true, studentPlanOpen: true, teacherPlanOpen: true } });
   if (!s) return { students: false, teachers: false };
-  return { students: s.studentPlanOpen, teachers: s.teacherPlanOpen && !isCollegeKind(s.kind) };
+  return plansOpenOfRow(s);
 });
+
+const SALE_SELECT = { kind: true, premiumStudents: true, premiumTeachers: true, subscriptionStatus: true, removedAt: true, studentPlanOpen: true, teacherPlanOpen: true, studentPlanDiscountBps: true, studentPlanMonthPaise: true, studentPlanYearPaise: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true } as const;
+export type SchoolForSale = { id: string; removed: boolean; cover: ReadonlySet<PlanCode>; open: { students: boolean; teachers: boolean }; price: Record<"STUDENT" | "TEACHER", PlanPrice> };
+
+/**
+ * A SCHOOL, READ ONCE FOR THE SALE (decision 0012, points 15, 17 and 18): its cover, its two switches and its price for
+ * each plan, in one read under that school's own binding. Asked once for a school in a call and handed on, before any
+ * transaction the sale opens; it refuses to be asked from inside a tenant transaction's work.
+ */
+export async function schoolForSale(schoolId: string): Promise<SchoolForSale> {
+  if (isInTenantTransaction()) throw new Error("schoolForSale: asked from inside a tenant transaction's work");
+  const s = await forSchool(schoolId, () => db.school.findUnique({ where: { id: schoolId }, select: SALE_SELECT }));
+  if (!s) throw new Error(`schoolForSale: ${schoolId}`);
+  return {
+    id: schoolId,
+    removed: s.removedAt !== null,
+    cover: coverOfRow(s),
+    open: plansOpenOfRow(s),
+    price: {
+      STUDENT: { discountBps: s.studentPlanDiscountBps, monthPaise: s.studentPlanMonthPaise, yearPaise: s.studentPlanYearPaise },
+      TEACHER: { discountBps: s.teacherPlanDiscountBps, monthPaise: s.teacherPlanMonthPaise, yearPaise: s.teacherPlanYearPaise },
+    },
+  };
+}
 
 /**
  * A plan this person lacks for a feature, and whether the feature is HIDDEN from them there (decision 0012, decision 3):

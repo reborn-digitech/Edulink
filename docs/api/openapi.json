@@ -260719,7 +260719,7 @@
     },
     "/api/v1/account/pass/checkout": {
       "post": {
-        "summary": "Open a pass's order at the company's gateway ({ plan, period, studentMembershipId? }): the plan's own price today with its GST; the same order handed back when reopened within half an hour; refused with the reason when the pass is not mine to pay for or not on sale; audited",
+        "summary": "Open a pass's order at the company's gateway ({ plan, period, studentMembershipId? }): the price at the holder's school today with its GST; the same order handed back when reopened within half an hour, priced alike at the same school; refused with the reason when the pass is not mine to pay for or not on sale; audited",
         "description": "Roles: STUDENT, PARENT, TEACHER, EXPERT.",
         "security": [
           {

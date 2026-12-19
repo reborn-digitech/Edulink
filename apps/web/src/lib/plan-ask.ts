@@ -74,8 +74,11 @@ export async function changePersonPlan(ctx: ActiveContext, body: OperatorPersonP
  * The confirmation the console shows before a plan's switch moves (C4 point 4; rule 12: the server's sentence), in the
  * operator's language. Set to "Asked for": who keeps the features (a school's premium), who loses them (named, those
  * switched on), how many hold the plan, the bills that will now carry premium and who is told, how many of those have no
- * bill yet, and whether the plan can be bought ("Nobody can buy this plan yet: payment is not set up.", C3a, or its price
- * and, for the Student plan, that a pupil under eighteen is told to ask a guardian). Set back: the features open to
+ * bill yet, and whether the plan can be bought ("Nobody can buy this plan yet: payment is not set up.", or where it
+ * is sold and at what price: the Student and the Teacher plans each in a sentence of its own, sold only at a school
+ * where its holders may enroll, with that school's discount or at its own price where it has one, else at ours, and
+ * for the Student plan a pupil under eighteen asking a guardian once the sale to pupils under eighteen is opened; the
+ * Expert plan at ours). Set back: the features open to
  * everyone in that role, the plan off sale with a plan held running to its end, and the bills that no longer carry premium.
  * The Expert plan: the lock and the sale alone.
  */
@@ -109,7 +112,7 @@ export async function askConfirmation(t: Translate, plan: PlanCode, active: bool
     if (!sale?.onSale || !sale.price) lines.push(t("plans.askNotOnSale"));
     else {
       const prices = { monthly: formatPaise(sale.price.monthlyPaise, locale), yearly: formatPaise(sale.price.yearlyPaise, locale) };
-      lines.push(t(plan === "STUDENT" ? "plans.askOnSaleStudent" : "plans.askOnSale", prices));
+      lines.push(t(plan === "STUDENT" ? "plans.askOnSaleStudent" : plan === "TEACHER" ? "plans.askOnSaleTeacher" : "plans.askOnSale", prices));
     }
   } else {
     lines.push(none ? t("plans.ceaseOpenNone") : t(plan === "STUDENT" ? "plans.ceaseOpenStudent" : plan === "TEACHER" ? "plans.ceaseOpenTeacher" : "plans.ceaseOpenExpert", { features }));

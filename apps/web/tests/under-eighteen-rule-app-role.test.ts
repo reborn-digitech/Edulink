@@ -63,6 +63,7 @@ import { forTenant } from "@/lib/tenant-context";
 import * as consent from "@/lib/student-consent";
 import { childAccess, familyChildren } from "@/lib/family-child";
 import { askGuardianForPass, passOverview, setPassSaleForTests } from "@/lib/pass-orders";
+import { setPlanSaleDaysForTests } from "@/lib/plan-sale-days";
 import { setActivePlansForTests } from "@/lib/person-plans";
 import type { CompanyDetails } from "@/lib/gig-payments";
 import { bookSeat, familySessions, seatCheckout } from "@/lib/gig-sessions";
@@ -131,7 +132,8 @@ async function school(at: At): Promise<string> {
   const id = (
     await owner.school.create({
       data: {
-        isTestFixture: true, name: schoolName(at), slug: `zz-under-eighteen-${at.toLowerCase()}-${STAMP}`, code: `ZUE${at}${TAIL}`, contactEmail: MAIL(`school-${at.toLowerCase()}`), timezone: "Asia/Kolkata",
+        // Enabled for its students, as the sale asks (decision 0012, decision 3).
+        isTestFixture: true, name: schoolName(at), slug: `zz-under-eighteen-${at.toLowerCase()}-${STAMP}`, code: `ZUE${at}${TAIL}`, contactEmail: MAIL(`school-${at.toLowerCase()}`), timezone: "Asia/Kolkata", studentPlanOpen: true,
         ...(KIND[at].checked ? { verifiedAt: new Date() } : {}),
         ...(KIND[at].college ? { kind: "COLLEGE" } : {}),
         ...(at === "S" ? { teacherGuidanceOn: true } : {}),
@@ -410,6 +412,8 @@ beforeAll(async () => {
   if (!settings) throw new Error("GigSettings has no row: run any gig door once first");
   seatKind = settings.pupilFreeOneToOnes >= 1 ? "ONE_TO_ONE" : "WORKSHOP";
   setPassSaleForTests({ company: COMPANY, prices: PRICES });
+  // The sale for a child under eighteen open, as its guardian pays (decision 0012, point 32).
+  setPlanSaleDaysForTests({ firstOnSale: null, minorSaleOpened: new Date("2026-12-01T00:00:00.000Z") });
   setActivePlansForTests([]);
   for (const at of ["S", "K", "N", "M", "W", "C"] as const) ids[at] = await school(at);
   await owner.schoolModule.createMany({ data: [{ schoolId: ids.S!, module: "HOSTEL" }, { schoolId: ids.S!, module: "ALUMNI" }, { schoolId: ids.K!, module: "PLACEMENT" }, { schoolId: ids.K!, module: "ASSISTANT" }] });
@@ -444,6 +448,7 @@ afterAll(async () => {
   UNREADABLE.accounts.clear();
   if (ENV.appUser) {
     setPassSaleForTests(null);
+    setPlanSaleDaysForTests(null);
     setActivePlansForTests([]);
     if (assistantSwitch === undefined) delete process.env.ASSISTANT_ENABLED;
     else process.env.ASSISTANT_ENABLED = assistantSwitch;

@@ -20002,7 +20002,8 @@ export const en = {
     askToldNone: "No office or head is told.",
     askNotOnSale: "Nobody can buy this plan yet: payment is not set up.",
     askOnSale: "A person can buy it here for {monthly} a month or {yearly} a year.",
-    askOnSaleStudent: "A person can buy it here for {monthly} a month or {yearly} a year; a pupil under eighteen is told to ask a guardian.",
+    askOnSaleStudent: "It is sold only at a school where students may enroll: with that school's discount or at its own price where it has one, else for {monthly} a month or {yearly} a year. A pupil under eighteen asks a guardian to buy it, once the sale to pupils under eighteen is opened.",
+    askOnSaleTeacher: "It is sold only at a school where teachers may enroll: with that school's discount or at its own price where it has one, else for {monthly} a month or {yearly} a year.",
     ceaseOpenStudent: "Its features open to every student wherever they are switched on: {features}.",
     ceaseOpenTeacher: "Its features open to every teacher wherever they are switched on: {features}.",
     ceaseOpenExpert: "Its features open to every expert wherever they are switched on: {features}.",
@@ -20434,6 +20435,7 @@ export const en = {
     // end fix-lows-B2
     refuseNotAsked: "This plan is not asked for at the moment: everything it includes is open, and there is nothing to buy.",
     refuseNotOnSale: "This plan cannot be bought here yet.",
+    refusePriceChanged: "The price of this plan has just changed. It is now {amount} before GST, {total} in all. Check the new price, then press Pay again.",
     refuseIncluded: "This plan is included by the school's premium add-on, so there is nothing to buy.",
     refuseAskGuardian: "A plan for a pupil under eighteen is bought by a guardian. Ask yours from the Plans page.",
     refuseAdultBuysOwn: "This child is eighteen or over and buys their own plan.",

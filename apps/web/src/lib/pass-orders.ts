@@ -4,6 +4,8 @@ import { normaliseLocale } from "@edulink/i18n";
 import {
   PASS_PERIODS,
   PASS_REFUND_DAYS,
+  planPriceProblem,
+  schoolPlanPrices,
   type OperatorPassOrder,
   type OperatorPassOrders,
   type PassBuyState,
@@ -15,6 +17,7 @@ import {
   type PassPeriod,
   type PassPrice,
   type PlanCode,
+  type PlanPriceRefusal,
 } from "@edulink/contracts";
 import { translator, type TranslationKey } from "@/lib/i18n/dictionary";
 import { db } from "./db";
@@ -28,22 +31,28 @@ import { noticeDate } from "./notice-dates";
 import { countsUnderEighteen } from "./under-eighteen";
 import { BIRTHDAY_ZONE } from "./adulthood";
 import { familyChildren } from "./family-child";
+import { planSaleDays } from "./plan-sale-days";
 import { companyDetails, invoiceNumberOf, invoiceSeriesOf, type CompanyDetails, type InvoiceParty } from "./gig-payments";
 import { createPassOrderAtGateway, GigGatewayError, paymentRefundedAtGateway, platformAccount, refundSeat, transport, verifySeatCheckout } from "./gig-gateway";
-import { activePlans, grantPassFromOrder, lockHolderPlan, moveUpAfterRefund, myPlans, PLAN_NAME_KEY, PLAN_TABLE, planForCard, planHeldUntil, planLastDay, passWindows, putBackPassEntitlements, revokePassEntitlements, windowsEndingBetween, schoolCover } from "./person-plans";
+import { activePlans, grantPassFromOrder, lockHolderPlan, moveUpAfterRefund, myPlans, PLAN_NAME_KEY, PLAN_TABLE, planForCard, planHeldUntil, planLastDay, passWindows, putBackPassEntitlements, revokePassEntitlements, windowsEndingBetween, schoolCover, schoolForSale, type SchoolForSale } from "./person-plans";
 import type { ActiveContext } from "./session";
 
 /**
  * PASSES BOUGHT THROUGH RAZORPAY (17 October 2026; decision 0006 and its collection rule).
  *
- * WHAT A PASS IS. A month or a year of one plan sold per person (person-plans.ts): STUDENT, TEACHER or EXPERT. The
- * plan's price (PersonPlan, frozen on the order when it is made) is the taxable value; GST at the company's rate
- * (GigSettings.gstPercent) is added and the gateway charges the total.
+ * WHAT A PASS IS. A month or a year of one plan sold per person (person-plans.ts): STUDENT, TEACHER or EXPERT. What the
+ * person pays is the taxable value, frozen on the order when it is made: for the Student and Teacher plans the price at
+ * the holder's school (ours, ours less the school's discount, or the school's own: contracts schoolPlanPrices, decision
+ * 0012 point 18), for the Expert plan ours. The order records how it was priced (point 19): the school, our price for
+ * the period bought, and the school's discount or own price. GST at the pass's rate (GigSettings.passGstPercent, else
+ * the company's rate) is added and the gateway charges the total.
  *
- * WHO PAYS. A college student, a teacher and an expert buy their own plan, on a session of that role (PLAN_TABLE).
- * A guardian buys the STUDENT plan for a child under eighteen, picked from their own children; a child who is
- * eighteen or over buys their own. A pupil under eighteen never pays: they ask, and their guardians are told in
- * the app (once a day at most). Policy 0002: no card detail ever touches the platform — the gateway's page takes it.
+ * WHO PAYS. A student who is eighteen or over, a teacher and an expert buy their own plan, on a session of that role
+ * (PLAN_TABLE). A guardian buys the STUDENT plan for a child under eighteen, picked from their own children, the
+ * school's stand-in for a pupil with no family on the app among them (decision 0012's amendment to point 32, clause
+ * (c)); a child who is eighteen or over buys their own. A pupil under eighteen never pays: they ask, and their
+ * guardians receive a notice in the app (once a day at most). Who counts as under eighteen is the rule's answer
+ * (under-eighteen.ts). Policy 0002: no card detail ever touches the platform — the gateway's page takes it.
  *
  * WHERE THE MONEY GOES. The company's own gateway account (gig-gateway.ts, the same transport, key and devbox as
  * paid seats), as the company's own revenue: a plain order, no transfer, no Route, no split. Decision 0003 is
@@ -56,9 +65,15 @@ import type { ActiveContext } from "./session";
  * Entitlement; a renewal extends from the current end) and issues the tax invoice in the company's "PASS" series
  * under the GigSettings row lock. The amount is compared with the order the server itself made.
  *
- * WHEN A PASS IS ON SALE. The plan is asked for (active), its price is set (at least ₹1), the gateway is there
- * (transport not "off") and the company's invoice details are complete (legal name, GSTIN, state code — what a tax
- * invoice cannot be issued without; the payouts' rule). Otherwise the person is told it is not on sale yet.
+ * WHEN A PASS IS ON SALE. The plan is asked for (active); the holder's school is enabled for the holder's role (the
+ * Student and Teacher plans alone: at a school that is not enabled there is no offer, and a checkout or an ask is
+ * refused as a plan not on sale is; decision 0012, decision 3 and point 22); a period is offered only where our price
+ * and the price at the school are each at least ₹1, and the school's is not above ours (points 18 and 20); the gateway
+ * is there (transport not "off"); the company's invoice details are complete (legal name, GSTIN, state code); and, for
+ * a Student or Teacher plan whose holder counts as under eighteen, the sale for a child under eighteen has been opened
+ * (GigSettings.minorSaleOpenedAt, point 32). Otherwise the offer reads not on sale, and a checkout is refused with that
+ * reason. Each holder is judged at the holder's own school, the child's for a guardian's child (points 15 and 17),
+ * read once for a call under that school's own binding.
  *
  * REFUNDS. The operator's alone: the whole total, within PASS_REFUND_DAYS of payment, revoking the entitlements the
  * pass opened. A Student or Teacher plan of the holder's that waits behind the refunded pass moves up by the time that
@@ -72,7 +87,9 @@ import type { ActiveContext } from "./session";
 const SETTINGS_ID = "gigs";
 const ZONE = "Asia/Kolkata";
 const DAY_MS = 86_400_000;
-/** A checkout reopened within this long, for the same pass at the same price, is handed the same order. */
+/**
+ * A checkout reopened within this long, for the same pass priced alike at the same school, is handed the same order.
+ */
 const REUSE_ORDER_MS = 30 * 60_000;
 const MONTHS_OF: Record<PassPeriod, number> = { MONTH: 1, YEAR: 12 };
 
@@ -131,6 +148,43 @@ async function pricesFor(plan: PlanCode, gstPercent: number): Promise<PassPrice[
   return PASS_PERIODS.map((period) => passFigures(period, period === "MONTH" ? p.monthly : p.yearly, gstPercent)).filter((x) => x.amountPaise >= 100);
 }
 
+/** How one period was priced (decision 0012, point 19): the school, our price, the school's discount or own price. */
+type PriceRecord = { pricedAtSchoolId: string | null; listPricePaise: number; schoolDiscountBps: number | null; schoolOwnPricePaise: number | null };
+/** A plan's periods for one holder, each with how it was priced; `problem` where the school's setting cannot stand. */
+type PricedAt = { prices: PassPrice[]; records: Map<PassPeriod, PriceRecord>; problem: PlanPriceRefusal | null };
+
+/**
+ * A plan's price for one holder (decision 0012, points 18 and 20): the Student and Teacher plans at the price at the
+ * holder's school (contracts schoolPlanPrices), the Expert plan and a plan read with no school at ours. A period is
+ * offered only where our price and the price at the school are each at least ₹1, and the school's is not above ours; a
+ * setting that cannot stand against our price offers none.
+ */
+async function pricesAt(plan: PlanCode, sale: SchoolForSale | null, rate: number): Promise<PricedAt> {
+  const ours = await pricesOf(plan);
+  const ourPrices = { monthPaise: ours.monthly, yearPaise: ours.yearly };
+  const oursFor = (period: PassPeriod) => (period === "MONTH" ? ours.monthly : ours.yearly);
+  const records = new Map<PassPeriod, PriceRecord>();
+  const setting = sale && plan !== "EXPERT" ? sale.price[plan] : null;
+  if (!sale || !setting) {
+    const prices = PASS_PERIODS.filter((period) => oursFor(period) >= 100).map((period) => passFigures(period, oursFor(period), rate));
+    for (const p of prices) records.set(p.period, { pricedAtSchoolId: null, listPricePaise: p.amountPaise, schoolDiscountBps: null, schoolOwnPricePaise: null });
+    return { prices, records, problem: null };
+  }
+  const problem = planPriceProblem(ourPrices, setting);
+  if (problem) return { prices: [], records, problem };
+  const at = schoolPlanPrices(ourPrices, setting);
+  const own = setting.monthPaise !== null && setting.yearPaise !== null;
+  const prices: PassPrice[] = [];
+  for (const period of PASS_PERIODS) {
+    const list = oursFor(period);
+    const pays = period === "MONTH" ? at.monthPaise : at.yearPaise;
+    if (list < 100 || pays < 100 || pays > list) continue;
+    prices.push(passFigures(period, pays, rate));
+    records.set(period, { pricedAtSchoolId: sale.id, listPricePaise: list, schoolDiscountBps: setting.discountBps, schoolOwnPricePaise: own ? (period === "MONTH" ? setting.monthPaise : setting.yearPaise) : null });
+  }
+  return { prices, records, problem: null };
+}
+
 /**
  * Whether a person can buy this plan here now, and at what: the company can sell (a gateway, a seller a tax invoice can
  * name) and the plan is priced. The operator's confirmation when a plan is asked for says so, or "Nobody can buy this plan
@@ -149,6 +203,10 @@ async function saleOpen(): Promise<{ open: boolean; company: CompanyDetails }> {
   return { open: transport() !== "off" && company.missing.length === 0, company };
 }
 
+/** The pass's GST rate and the invoice's service code: GigSettings' own for passes where set, else the company's. */
+const passRate = (company: CompanyDetails): number => company.passGstPercent ?? company.gstPercent;
+const passSac = (company: CompanyDetails): string => company.passSacCode ?? company.sacCode;
+
 /* -------------------------------------------------------------------------- */
 /* Who may buy what                                                            */
 /* -------------------------------------------------------------------------- */
@@ -161,7 +219,10 @@ async function isMinorNow(userId: string, now: Date): Promise<boolean> {
   return u ? countsUnderEighteen(u, BIRTHDAY_ZONE, now) : false;
 }
 
-/** `schoolId`: where the holder's cover is judged, the session's school for oneself and the child's for a guardian's child (decision 0010). */
+/**
+ * `schoolId`: where the holder is judged (the cover, the switch and the price): the session's school for oneself, the
+ * child's place's school for a guardian's child (decision 0012, points 15 and 17).
+ */
 type Holder = { userId: string; name: string; studentMembershipId: string | null; self: boolean; minor: boolean; adultChild: boolean; schoolId: string | null };
 
 /** The holders this session may buy for, each with the one plan it buys: oneself by the session's role, or a guardian's children. */
@@ -182,39 +243,72 @@ async function holdersFor(ctx: ActiveContext, now: Date): Promise<{ plan: PlanCo
   return out;
 }
 
-/** Whether the holder's school covers this plan with its premium now (decision 0010 decisions 8, 9 and 12). */
-async function coveredFor(plan: PlanCode, holder: Holder): Promise<boolean> {
-  return holder.schoolId !== null && (await schoolCover(holder.schoolId)).has(plan);
-}
-
-function buyState(input: { asked: boolean; covered: boolean; open: boolean; priced: boolean; holder: Holder }): PassBuyState {
+/**
+ * What the person may do about one offer, or null where there is none: the Student and Teacher plans are offered only
+ * at a school enabled for the holder's role (decision 0012, decision 3), and to a holder who counts as under eighteen
+ * only once the sale for a child under eighteen has been opened (point 32).
+ */
+async function buyState(input: { plan: PlanCode; asked: boolean; covered: boolean; enabled: boolean; open: boolean; priced: boolean; holder: Holder; minorSaleOpen: () => Promise<boolean> }): Promise<PassBuyState | null> {
+  const atSchool = input.plan !== "EXPERT";
   if (!input.asked) return "NOT_ASKED";
   // A covered holder is offered no Pay (decision 0010 decision 12): their school's premium already opens the plan.
   if (input.covered) return "INCLUDED";
+  if (atSchool && !input.enabled) return null;
   if (input.holder.adultChild) return "ADULT_BUYS_OWN";
   if (!input.open || !input.priced) return "NOT_ON_SALE";
+  if (atSchool && input.holder.minor && !(await input.minorSaleOpen())) return "NOT_ON_SALE";
   if (input.holder.self && input.holder.minor) return "ASK_GUARDIAN";
   return "PAY";
 }
 
+/** One holder's offer as the sale judges it: its state (null: no offer), its periods and how each was priced. */
+type Judged = PricedAt & { state: PassBuyState | null };
+
+/**
+ * THE SALE AS ONE CALL READS IT, for the overview and the checkout alike: the company, the plans asked for, each
+ * holder's school (schoolForSale, handed on within the call) and the day the sale for a child under eighteen opened,
+ * where a holder meets that step. A call made afresh reads them afresh.
+ */
+async function saleReading() {
+  const { open, company } = await saleOpen();
+  const rate = passRate(company);
+  const asked = await activePlans();
+  const schools = new Map<string, Promise<SchoolForSale>>();
+  let minorDay: Promise<boolean> | null = null;
+  const minorSaleOpen = () => (minorDay ??= planSaleDays().then((days) => days.minorSaleOpened !== null));
+  const schoolOf = (schoolId: string): Promise<SchoolForSale> => {
+    const read = schools.get(schoolId) ?? schoolForSale(schoolId);
+    schools.set(schoolId, read);
+    return read;
+  };
+  const judge = async (plan: PlanCode, holder: Holder): Promise<Judged> => {
+    const sale = asked.has(plan) && plan !== "EXPERT" && holder.schoolId ? await schoolOf(holder.schoolId) : null;
+    const priced = await pricesAt(plan, sale, rate);
+    const enabled = sale !== null && (plan === "STUDENT" ? sale.open.students : sale.open.teachers);
+    const state = await buyState({ plan, asked: asked.has(plan), covered: sale?.cover.has(plan) ?? false, enabled, open, priced: priced.prices.length > 0, holder, minorSaleOpen });
+    return { ...priced, state };
+  };
+  return { rate, judge };
+}
+
 /** GET /api/v1/account/pass and /account/plan: the plans I hold, and each pass I may buy, for whom, at what price. */
 export async function passOverview(ctx: ActiveContext, now: Date = new Date()): Promise<PassOverview> {
-  const { open, company } = await saleOpen();
-  const asked = await activePlans();
+  const reading = await saleReading();
   const held = await myPlans(ctx.user.id, now);
   const offers: PassOffer[] = [];
   for (const { plan, holder } of await holdersFor(ctx, now)) {
-    const prices = await pricesFor(plan, company.gstPercent);
+    const judged = await reading.judge(plan, holder);
+    if (judged.state === null) continue;
     const until = await planHeldUntil(holder.userId, plan, now);
     offers.push({
       plan,
       holder: { userId: holder.userId, name: holder.name, studentMembershipId: holder.studentMembershipId, self: holder.self },
       holdsUntil: until ? until.toISOString() : null,
-      prices,
-      buy: buyState({ asked: asked.has(plan), covered: await coveredFor(plan, holder), open, priced: prices.length > 0, holder }),
+      prices: judged.prices,
+      buy: judged.state,
     });
   }
-  return { held: held.map((h) => ({ plan: h.plan, validTo: h.validTo.toISOString() })), gstPercent: company.gstPercent, offers };
+  return { held: held.map((h) => ({ plan: h.plan, validTo: h.validTo.toISOString() })), gstPercent: reading.rate, offers };
 }
 
 const REFUSAL_OF: Record<Exclude<PassBuyState, "PAY">, TranslationKey> = {
@@ -331,11 +425,35 @@ async function localeOf(userId: string): Promise<string> {
 /* Checkout                                                                    */
 /* -------------------------------------------------------------------------- */
 
+const PRICING_CHECK = "PassOrder_pricing_check";
+
+/**
+ * The database's refusal of an order's figures (PassOrder_pricing_check), read by the constraint's name in the error's
+ * message, which stands in both of Prisma's error formats: the name as read, SQLSTATE 23514 where the message names no
+ * constraint, or null for any other error.
+ */
+export function orderCheckRefusal(error: unknown): string | null {
+  const message = error instanceof Error ? error.message : typeof error === "string" ? error : "";
+  const named = /check constraint\W+([A-Za-z_]\w*)/.exec(message)?.[1];
+  if (named) return named === PRICING_CHECK ? named : null;
+  return /\b23514\b/.test(message) ? "23514" : null;
+}
+
+/** A price that moved: the period's price as it now is, before GST and with it, in paise (the door writes them out). */
+function priceNow(judged: Judged, period: PassPeriod): PassResult<never> {
+  const price = judged.prices.find((p) => p.period === period);
+  if (!price) return { ok: false, errorKey: "passes.refusePeriod" };
+  return { ok: false, errorKey: "passes.refusePriceChanged", vars: { amount: price.amountPaise, total: price.totalPaise } };
+}
+
 /**
  * THE CHECKOUT: a plan and a period, for oneself or (a guardian) for one child. Refused, with the reason, unless the
- * offer is PAY. The price is the plan's own today, never the client's; the order is made at the company's gateway
- * with our row's id as its receipt. A checkout reopened within half an hour for the same pass at the same price is
- * handed the same order. Audited "pass.order.start".
+ * offer is PAY. The price is the price at the holder's school as read now (decision 0012, point 18), never the
+ * client's, and the order records how it was priced (point 19). Where that reading names a setting that cannot stand
+ * against our price, both are read once more: a price that then stands is refused with the price as it now is, so that
+ * the person checks it before paying; one that does not is not on sale. The order is made at the company's gateway with
+ * our row's id as its receipt. A checkout reopened within half an hour for the same pass, priced alike at the same
+ * school, is handed the same order. Audited "pass.order.start".
  */
 export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCode; period: PassPeriod; studentMembershipId?: string | null }, now: Date = new Date()): Promise<PassResult<{ order: PassOrderView; checkout: PassCheckout }>> {
   const candidates = await holdersFor(ctx, now);
@@ -345,19 +463,26 @@ export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCo
     if (input.studentMembershipId) throw new AccessError("access.notYourChild", "NOT_FOUND");
     throw new AccessError("passes.refuseWrongPlan");
   }
-  const { open, company } = await saleOpen();
-  const prices = await pricesFor(input.plan, company.gstPercent);
-  const state = buyState({ asked: (await activePlans()).has(input.plan), covered: await coveredFor(input.plan, match.holder), open, priced: prices.length > 0, holder: match.holder });
-  if (state !== "PAY") return { ok: false, errorKey: REFUSAL_OF[state] };
-  const price = prices.find((p) => p.period === input.period);
-  if (!price) return { ok: false, errorKey: "passes.refusePeriod" };
+  let reading = await saleReading();
+  let judged = await reading.judge(input.plan, match.holder);
+  // A setting that cannot stand against our price as read: the school and our price are read again, and a price
+  // that then stands is refused with the price as it now is, so that the person checks it before paying (point 19).
+  if (judged.problem) {
+    reading = await saleReading();
+    judged = await reading.judge(input.plan, match.holder);
+    if (judged.state === "PAY") return priceNow(judged, input.period);
+  }
+  if (judged.state !== "PAY") return { ok: false, errorKey: judged.state ? REFUSAL_OF[judged.state] : "passes.refuseNotOnSale" };
+  const price = judged.prices.find((p) => p.period === input.period);
+  const record = judged.records.get(input.period);
+  if (!price || !record) return { ok: false, errorKey: "passes.refusePeriod" };
 
   const payer = await db.user.findUniqueOrThrow({ where: { id: ctx.user.id }, select: { name: true, email: true, prefs: true } });
   const locale = normaliseLocale(readJson<{ locale?: string }>(payer.prefs, {}).locale);
   const title = await planTitle(input.plan, input.period, locale);
 
   const waiting = await db.passOrder.findFirst({
-    where: { payerUserId: ctx.user.id, userId: match.holder.userId, planCode: input.plan, period: input.period, status: "CREATED", totalPaise: price.totalPaise, createdAt: { gt: new Date(now.getTime() - REUSE_ORDER_MS) }, gatewayOrderId: { not: { startsWith: "pending_" } } },
+    where: { payerUserId: ctx.user.id, userId: match.holder.userId, planCode: input.plan, period: input.period, status: "CREATED", totalPaise: price.totalPaise, pricedAtSchoolId: record.pricedAtSchoolId, listPricePaise: record.listPricePaise, schoolDiscountBps: record.schoolDiscountBps, schoolOwnPricePaise: record.schoolOwnPricePaise, createdAt: { gt: new Date(now.getTime() - REUSE_ORDER_MS) }, gatewayOrderId: { not: { startsWith: "pending_" } } },
     orderBy: { createdAt: "desc" },
     select: ORDER_SELECT,
   });
@@ -366,11 +491,24 @@ export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCo
     return { ok: true, order: view!, checkout: await checkoutOf(waiting, payer, match.holder.name, { planName: title }) };
   }
 
-  // The row first, so the gateway's order carries our id; the order id is written once the gateway answers.
-  const row = await db.passOrder.create({
-    data: { userId: match.holder.userId, payerUserId: ctx.user.id, planCode: input.plan, period: input.period, amountPaise: price.amountPaise, gstPaise: price.gstPaise, totalPaise: price.totalPaise, gstPercent: company.gstPercent, gatewayOrderId: `pending_${randomUUID()}`, status: "CREATED" },
-    select: ORDER_SELECT,
-  });
+  // The row first, so the gateway's order carries our id; the order id is written once the gateway answers. The order
+  // records how it was priced (decision 0012, point 19); the database checks the figures (PassOrder_pricing_check).
+  let row: OrderRow;
+  try {
+    row = await db.passOrder.create({
+      data: { userId: match.holder.userId, payerUserId: ctx.user.id, planCode: input.plan, period: input.period, amountPaise: price.amountPaise, gstPaise: price.gstPaise, totalPaise: price.totalPaise, gstPercent: reading.rate, ...record, gatewayOrderId: `pending_${randomUUID()}`, status: "CREATED" },
+      select: ORDER_SELECT,
+    });
+  } catch (error) {
+    const refusedBy = orderCheckRefusal(error);
+    if (!refusedBy) throw error;
+    console.error(`[pass-orders] the database refused an order's figures: ${refusedBy}`);
+    // Answered by a fresh reading: the price as it now is where it differs from the refused row's, else not on sale.
+    const fresh = await (await saleReading()).judge(input.plan, match.holder);
+    const asNow = fresh.state === "PAY" ? fresh.prices.find((p) => p.period === input.period) : undefined;
+    if (asNow && (asNow.amountPaise !== price.amountPaise || asNow.totalPaise !== price.totalPaise)) return { ok: false, errorKey: "passes.refusePriceChanged", vars: { amount: asNow.amountPaise, total: asNow.totalPaise } };
+    return { ok: false, errorKey: "passes.refuseNotOnSale" };
+  }
   let gatewayOrderId: string;
   try {
     gatewayOrderId = (await createPassOrderAtGateway({ amountPaise: price.totalPaise, receipt: row.id, notes: { shalaghar_pass_order: row.id, plan: input.plan, period: input.period } })).orderId;
@@ -424,7 +562,7 @@ async function writePassInvoice(tx: InvoiceTx, company: CompanyDetails, order: O
   const n = await nextPassNumber(tx, series);
   const lines = [{ passOrderId: order.id, plan: order.planCode, period: order.period, holderName: holder.name, validFrom: window.validFrom.toISOString(), validTo: window.validTo.toISOString(), amountPaise: order.amountPaise, gstPaise: order.gstPaise }];
   const made = await tx.passInvoice.create({
-    data: { number: n.number, series, serial: n.serial, passOrderId: order.id, payerUserId: order.payerUserId, issuedAt, locale, taxableValuePaise: order.amountPaise, cgstPaise, sgstPaise, igstPaise: 0, totalPaise: order.totalPaise, sacCode: company.sacCode, sellerJson: JSON.stringify(sellerParty), buyerJson: JSON.stringify(buyer), linesJson: JSON.stringify(lines) },
+    data: { number: n.number, series, serial: n.serial, passOrderId: order.id, payerUserId: order.payerUserId, issuedAt, locale, taxableValuePaise: order.amountPaise, cgstPaise, sgstPaise, igstPaise: 0, totalPaise: order.totalPaise, sacCode: passSac(company), sellerJson: JSON.stringify(sellerParty), buyerJson: JSON.stringify(buyer), linesJson: JSON.stringify(lines) },
     select: { id: true, number: true },
   });
   await tx.passOrder.update({ where: { id: order.id }, data: { invoiceId: made.id } });
@@ -726,12 +864,18 @@ const ASK_AGAIN_MS = DAY_MS;
 export async function askGuardianForPass(ctx: ActiveContext, plan: PlanCode, now: Date = new Date()): Promise<{ told: number; already: boolean }> {
   if (ctx.role !== "STUDENT" || !ctx.membershipId) throw new AccessError("access.wrongRoleForThisAction");
   if (plan !== "STUDENT") throw new AccessError("passes.refuseWrongPlan");
-  // This ask goes through no buyState, so it is refused here as the checkout refuses it, in buyState's order (C4 (iii); the
-  // coordinating session's review, B1): a plan not asked for first, then a pupil their school's premium covers, who has
-  // nothing to ask a guardian for (decision 0010 decision 12).
+  // This ask goes through no buyState, so it is refused here as the checkout refuses it, in buyState's order: a plan
+  // not asked for; a pupil their school's premium covers, who has nothing to ask a guardian for (decision 0010 decision
+  // 12); a plan that cannot be bought there (a school not enabled for its students, a sale that is not open, no price);
+  // a pupil who is eighteen or over, who buys their own; and the sale for a child under eighteen while it is shut.
   if (!(await activePlans()).has("STUDENT")) throw new AccessError("passes.refuseNotAsked");
-  if (ctx.schoolId && (await schoolCover(ctx.schoolId)).has("STUDENT")) throw new AccessError("passes.refuseIncluded");
+  const school = ctx.schoolId ? await schoolForSale(ctx.schoolId) : null;
+  if (school?.cover.has("STUDENT")) throw new AccessError("passes.refuseIncluded");
+  const { open, company } = await saleOpen();
+  if (!school?.open.students) throw new AccessError("passes.refuseNotOnSale");
+  if (!open || (await pricesAt("STUDENT", school, passRate(company))).prices.length === 0) throw new AccessError("passes.refuseNotOnSale");
   if (!(await isMinorNow(ctx.user.id, now))) throw new AccessError("passes.refuseAskAdult");
+  if (!(await planSaleDays()).minorSaleOpened) throw new AccessError("passes.refuseNotOnSale");
   const guardians = await db.guardianship.findMany({ where: { studentMembershipId: ctx.membershipId, status: "ACTIVE" }, select: { parentUserId: true } });
   const name = ctx.user.preferredName ?? ctx.user.name;
   let told = 0;

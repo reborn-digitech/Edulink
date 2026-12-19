@@ -123,7 +123,8 @@ beforeAll(async () => {
   delete process.env.FEES_GATEWAY_TRANSPORT;
   setPassSaleForTests({ company: COMPANY, prices: PRICES });
   setActivePlansForTests(["STUDENT", "TEACHER", "EXPERT"]);
-  schoolId = (await db.school.create({ data: { name: `ZZ FixA Hooks ${STAMP}`, slug: `zz-fixa-hooks-${STAMP}`, code: `ZFH${String(STAMP).slice(-6)}`, contactEmail: mail("school"), timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
+  // Enabled for its students, as the sale asks (decision 0012, decision 3).
+  schoolId = (await db.school.create({ data: { name: `ZZ FixA Hooks ${STAMP}`, slug: `zz-fixa-hooks-${STAMP}`, code: `ZFH${String(STAMP).slice(-6)}`, contactEmail: mail("school"), timezone: "Asia/Kolkata", isTestFixture: true, studentPlanOpen: true }, select: { id: true } })).id;
   yearId = (await db.academicYear.create({ data: { schoolId, name: "2026–27", startDate: new Date("2026-06-01T00:00:00Z"), endDate: new Date("2027-04-30T00:00:00Z"), isCurrent: true }, select: { id: true } })).id;
   for (const key of ["admin", "parent", "pupil", "adult"]) {
     id[key] = (await db.user.create({ data: { name: `ZZ FixA Hook ${key}`, email: mail(key), isTestFixture: true, ...(key === "adult" ? { birthdate: new Date("2004-05-01T00:00:00Z") } : {}) }, select: { id: true } })).id;

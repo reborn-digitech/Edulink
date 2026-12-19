@@ -99,18 +99,18 @@ const GST_STATE_CODE = /^(0[1-9]|[12]\d|3[0-8]|97)$/;
 /* Settings, the company and the kill switch                                   */
 /* -------------------------------------------------------------------------- */
 
-export type CompanyDetails = { legalName: string | null; gstin: string | null; address: string | null; stateCode: string | null; sacCode: string; invoicePrefix: string; gstPercent: number; /** What a payout cannot be recorded without, by name; empty when complete. */ missing: ("legalName" | "gstin" | "stateCode")[] };
+export type CompanyDetails = { legalName: string | null; gstin: string | null; address: string | null; stateCode: string | null; sacCode: string; invoicePrefix: string; gstPercent: number; /** The pass's own GST rate and service code, where GigSettings holds them. */ passGstPercent?: number | null; passSacCode?: string | null; /** What a payout cannot be recorded without, by name; empty when complete. */ missing: ("legalName" | "gstin" | "stateCode")[] };
 export type PaymentSettings = { paymentsEnabled: boolean; seatPriceMinPaise: number; seatPriceMaxPaise: number; commissionPercent: number; gstPercent: number; transport: GigGatewayTransport };
 
-const COMPANY_SELECT = { companyLegalName: true, companyGstin: true, companyAddress: true, companyStateCode: true, invoiceSacCode: true, invoicePrefix: true, gstPercent: true } as const;
-type CompanyRow = { companyLegalName: string | null; companyGstin: string | null; companyAddress: string | null; companyStateCode: string | null; invoiceSacCode: string; invoicePrefix: string; gstPercent: number };
+const COMPANY_SELECT = { companyLegalName: true, companyGstin: true, companyAddress: true, companyStateCode: true, invoiceSacCode: true, invoicePrefix: true, gstPercent: true, passGstPercent: true, passSacCode: true } as const;
+type CompanyRow = { companyLegalName: string | null; companyGstin: string | null; companyAddress: string | null; companyStateCode: string | null; invoiceSacCode: string; invoicePrefix: string; gstPercent: number; passGstPercent: number | null; passSacCode: string | null };
 
 function companyOf(row: CompanyRow): CompanyDetails {
   const missing: CompanyDetails["missing"] = [];
   if (!row.companyLegalName?.trim()) missing.push("legalName");
   if (!row.companyGstin?.trim()) missing.push("gstin");
   if (!row.companyStateCode?.trim()) missing.push("stateCode");
-  return { legalName: row.companyLegalName, gstin: row.companyGstin, address: row.companyAddress, stateCode: row.companyStateCode, sacCode: row.invoiceSacCode, invoicePrefix: row.invoicePrefix, gstPercent: row.gstPercent, missing };
+  return { legalName: row.companyLegalName, gstin: row.companyGstin, address: row.companyAddress, stateCode: row.companyStateCode, sacCode: row.invoiceSacCode, invoicePrefix: row.invoicePrefix, gstPercent: row.gstPercent, passGstPercent: row.passGstPercent, passSacCode: row.passSacCode, missing };
 }
 
 export async function paymentSettings(): Promise<PaymentSettings> {

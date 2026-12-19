@@ -1760,12 +1760,14 @@ async function paidSurfaces(riversideAdmin: Actor, riversideTeacher: Actor, devS
     results.push({ role: zzTeacher.label, path: "/account/plan", status: plan.status, expected: 200, ok: plan.status === 200 && plan.body.includes('data-testid="pass-offers"') && plan.body.includes('data-testid="your-plan-now"'), note: "the plan page: payment opens soon, and the plan held now" });
   }
 
-  // plans-pay (17 Oct 2026): the plan page offers zz.teacher1 the Teacher plan's pass (or says why not), and the guardian
-  // who bought zz.pupil01's month (zz-passes.ts) reads it with its invoice; the invoice is a PDF to that guardian and
-  // "not found" to anybody else.
+  // plans-pay (17 Oct 2026): the plan page offers zz.teacher1 the Teacher plan's pass (or says why not) wherever the
+  // sale lists one, the plan not asked for or ZZ Northgate covering or enabled for its teachers (decision 0012,
+  // decision 3), and no Teacher offer elsewhere; the guardian who bought zz.pupil01's month (zz-passes.ts) reads it
+  // with its invoice; the invoice is a PDF to that guardian and "not found" to anybody else.
   if (zzTeacher) {
     const offers = await hit(zzTeacher, "/account/plan");
-    results.push({ role: zzTeacher.label, path: "/account/plan (passes)", status: offers.status, expected: 200, ok: offers.status === 200 && offers.body.includes('data-testid="pass-offers"') && offers.body.includes('data-testid="pass-offer-TEACHER"'), note: "the plan page offers the Teacher plan's pass, or says why it cannot be bought" });
+    const teacherOffer = !gate.activePlans.has("TEACHER") || (gate.covered?.get(northgate.id)?.has("TEACHER") ?? false) || (gate.plansOpen?.get(northgate.id)?.has("TEACHER") ?? false);
+    results.push({ role: zzTeacher.label, path: "/account/plan (passes)", status: offers.status, expected: 200, ok: offers.status === 200 && offers.body.includes('data-testid="pass-offers"') && offers.body.includes('data-testid="pass-offer-TEACHER"') === teacherOffer, note: teacherOffer ? "the plan page offers the Teacher plan's pass, or says why it cannot be bought" : "the plan page offers no Teacher plan's pass where the sale lists none" });
   }
   const fixturePass = await db.passOrder.findUnique({ where: { gatewayOrderId: "order_zzfixturepupil01pass" }, select: { id: true } });
   if (fixturePass) {

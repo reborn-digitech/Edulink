@@ -22,10 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * YOUR PLAN (16 October 2026; payment since 17 October, src/lib/pass-orders.ts, decision 0006): the plans this account
  * holds and until when; each pass it may buy — for oneself by the session's role, or a guardian for each child under
- * eighteen — with the period, the plan's price, the GST on it and the total, and Pay, which opens the company's
- * gateway in the seat flow's panel; "Ask your parent" in place of Pay for a pupil under eighteen; the passes bought
- * with their invoices; and what each plan includes. The plan card's Subscribe leads here (?plan=, and ?child= for a
- * guardian's child).
+ * eighteen — with the period, the price at the holder's school, the GST on it and the total, and Pay, which opens the
+ * company's gateway in the seat flow's panel; "Ask your parent" in place of Pay for a pupil under eighteen; the passes
+ * bought with their invoices; and what each plan includes. The plan card's Subscribe leads here (?plan=, and ?child=
+ * for a guardian's child).
  */
 export default async function YourPlanPage({ searchParams }: { searchParams: Promise<{ plan?: string; child?: string }> }) {
   const ctx = await requireUser();

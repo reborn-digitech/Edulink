@@ -36,6 +36,7 @@ import {
   refundPassOrder,
   setPassSaleForTests,
 } from "@/lib/pass-orders";
+import { setPlanSaleDaysForTests } from "@/lib/plan-sale-days";
 import { financialYearOf, type CompanyDetails } from "@/lib/gig-payments";
 import { renderPassInvoicePdf } from "@/lib/gig-invoice-pdf";
 import { signSeatCheckout, signSessionsWebhook } from "@/lib/gig-gateway";
@@ -72,7 +73,10 @@ const rowsOf = (orderId: string) => db.entitlement.findMany({ where: { orderId }
 beforeAll(async () => {
   process.env.FEES_SECRET_KEY ??= randomBytes(32).toString("base64");
   setPassSaleForTests({ company: COMPANY, prices: PRICES });
-  const s = await db.school.create({ data: { name: `ZZ Pass School ${STAMP}`, slug: `zz-pass-${STAMP}`, code: `ZPS${String(STAMP).slice(-6)}`, contactEmail: `zz-pass-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } });
+  // The sale for a child under eighteen open, as its guardian pays (decision 0012, point 32).
+  setPlanSaleDaysForTests({ firstOnSale: null, minorSaleOpened: new Date("2026-12-01T00:00:00.000Z") });
+  // Enabled for its students and teachers, as the sale asks (decision 0012, decision 3).
+  const s = await db.school.create({ data: { name: `ZZ Pass School ${STAMP}`, slug: `zz-pass-${STAMP}`, code: `ZPS${String(STAMP).slice(-6)}`, contactEmail: `zz-pass-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true, studentPlanOpen: true, teacherPlanOpen: true }, select: { id: true } });
   schoolId = s.id;
   const person = async (key: string, role: string | null, flags: Record<string, unknown> = {}) => {
     const user = await db.user.create({ data: { name: `ZZ ${key} ${STAMP}`, email: `zz-pass-${key}-${STAMP}@test.invalid`, isTestFixture: true, ...flags }, select: { id: true } });
@@ -92,10 +96,13 @@ afterEach(() => {
   setFeaturesForTests([...PLATFORM_FEATURES]);
   setActivePlansForTests(["STUDENT", "TEACHER", "EXPERT"]);
   setPassSaleForTests({ company: COMPANY, prices: PRICES });
+  // The sale for a child under eighteen open, as its guardian pays (decision 0012, point 32).
+  setPlanSaleDaysForTests({ firstOnSale: null, minorSaleOpened: new Date("2026-12-01T00:00:00.000Z") });
 });
 
 afterAll(async () => {
   setPassSaleForTests(null);
+  setPlanSaleDaysForTests(null);
   setActivePlansForTests([]);
   const people = Object.values(id);
   const orders = (await db.passOrder.findMany({ where: { OR: [{ userId: { in: people } }, { payerUserId: { in: people } }] }, select: { id: true } })).map((o) => o.id);

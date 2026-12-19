@@ -167,7 +167,8 @@ beforeAll(async () => {
   process.env.FEES_SECRET_KEY ??= randomBytes(32).toString("base64");
   setPassSaleForTests({ company: COMPANY, prices: PRICES });
   setActivePlansForTests(["STUDENT", "TEACHER", "EXPERT"]);
-  schoolId = (await db.school.create({ data: { name: `ZZ PassM School ${STAMP}`, slug: `zz-passm-${STAMP}`, code: `ZPM${String(STAMP).slice(-6)}`, contactEmail: `zz-passm-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
+  // Enabled for its teachers, as the sale asks (decision 0012, decision 3).
+  schoolId = (await db.school.create({ data: { name: `ZZ PassM School ${STAMP}`, slug: `zz-passm-${STAMP}`, code: `ZPM${String(STAMP).slice(-6)}`, contactEmail: `zz-passm-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true, teacherPlanOpen: true }, select: { id: true } })).id;
   const person = async (key: string, role: string | null, flags: Record<string, unknown> = {}) => {
     id[key] = (await db.user.create({ data: { name: `ZZ PassM ${key} ${STAMP}`, email: email(key), isTestFixture: true, ...flags }, select: { id: true } })).id;
     if (role) member[key] = (await db.membership.create({ data: { userId: id[key]!, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
