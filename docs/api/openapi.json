@@ -43728,7 +43728,7 @@
         ]
       },
       "put": {
-        "summary": "Change who may enroll at one school and its setting for each plan, against what the form read; tied to nothing else, so a school whose terms are not set, or that is Suspended or Ended, takes it as any other; each price refused by name; preview writes nothing and answers in the caller's language what the save would leave; audited in the operator's log alone, and nobody is told",
+        "summary": "Change who may enroll at one school and its setting for each plan, against what the form read and, where the save sends it back, what its preview showed a person pays there for each plan open once saved; tied to nothing else, so a school whose terms are not set, or that is Suspended or Ended, takes it as any other; each price refused by name; preview writes nothing and answers in the caller's language what the save would leave; audited in the operator's log alone, and nobody is told",
         "description": "The server operator.",
         "security": [
           {
@@ -43962,6 +43962,41 @@
                       "teachers",
                       "studentPrice",
                       "teacherPrice"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "shown": {
+                    "type": "object",
+                    "properties": {
+                      "student": {
+                        "type": "object",
+                        "properties": {
+                          "monthPaise": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "yearPaise": {
+                            "$ref": "#/properties/shown/properties/student/properties/monthPaise"
+                          }
+                        },
+                        "required": [
+                          "monthPaise",
+                          "yearPaise"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "teacher": {
+                        "allOf": [
+                          {
+                            "$ref": "#/properties/shown/properties/student"
+                          }
+                        ],
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "student",
+                      "teacher"
                     ],
                     "additionalProperties": false
                   },

@@ -952,8 +952,10 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(screen.queryByText(/may have been saved/)).toBeNull();
   });
 
-  it("who may enroll (decision 0012, decision 6): beside premium's switches, each asks first with the server's sentence and sends the enrolment door's body against the enrolment as read; Keep writes nothing, Confirm writes it, and no price goes from the phone", async () => {
+  it("who may enroll (decision 0012, decision 6): beside premium's switches, each asks first with the server's sentence and sends the enrolment door's body against the enrolment as read; Keep writes nothing, Confirm writes it with what its preview showed a person pays there, and the phone sets no price", async () => {
     const SAID = "At ZZ Northgate, students and teachers may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. The Teacher plan there costs ₹99 a month or ₹999 a year, before GST. Nobody is told.";
+    // What the preview showed a person pays there: the door's stand-in answers the enrolment's own figures.
+    const SHOWN = { student: { monthPaise: 5000, yearPaise: 50000 }, teacher: { monthPaise: 9900, yearPaise: 99900 } };
     let current = PLANS_OPEN;
     const { calls } = await mount({
       "GET /api/v1/operator/schools/s1/plans-open": () => json(current),
@@ -991,11 +993,12 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
 
     await fireEvent.press(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
     await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
-    await waitFor(() => expect(sent().at(-1)).toEqual({ students: true, expect: asRead, preview: false }));
+    await waitFor(() => expect(Object.keys(sent().at(-1) as object).join(" ")).toBe("students expect shown preview"));
+    await waitFor(() => expect(sent().at(-1)).toEqual({ students: true, expect: asRead, shown: SHOWN, preview: false }));
     expect(await screen.findByText("Who may enroll: saved")).toBeTruthy();
     await waitFor(() => expect(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }).props.accessibilityState.checked).toBe(true));
     await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1/plans-open").length).toBe(2));
-    // Premium's door was never asked, and no body carried a price.
+    // Premium's door was never asked, and no body carried a price setting.
     expect(calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms")).toHaveLength(0);
     expect(sent().filter((b) => Object.keys(b as object).some((key) => key.endsWith("Price")))).toEqual([]);
   });

@@ -784,11 +784,24 @@ export const schoolPlansOpenExpectSchema = z
   })
   .strict();
 
+/** What a person pays for one plan, a month and a year, in paise, before GST. */
+const planPaidSchema = z.object({ monthPaise: count, yearPaise: count }).strict();
+
+/**
+ * What a preview of a school's enrolment showed a person pays there for each plan, the Teacher plan's null at a
+ * college: read from the preview's answer by plansOpenShown. The save it was asked for sends it back as `shown`, and is
+ * refused as changed meanwhile where what a person would pay there for a plan open once saved is not what was shown, as
+ * after a change of our price for a plan.
+ */
+export const plansOpenShownSchema = z.object({ student: planPaidSchema, teacher: planPaidSchema.nullable() }).strict();
+export type PlansOpenShown = z.infer<typeof plansOpenShownSchema>;
+
 /**
  * PUT /api/v1/operator/schools/{schoolId}/plans-open: who may enroll there (Students, Teachers) and the school's setting
  * for each plan, with what the form read. Tied to nothing else: a school whose terms are not set, or that is Suspended
  * or Ended, takes it as any other. A college has no Teachers switch and no Teacher price. A switch is written to the
  * operator's log with the reason when one is typed; nothing goes to the school's own log, and nobody is told.
+ * A save may send back what its preview showed a person pays there (`shown`); a preview does not read it.
  */
 export const schoolPlansOpenBodySchema = z
   .object({
@@ -798,6 +811,7 @@ export const schoolPlansOpenBodySchema = z
     teacherPrice: planPriceSchema.optional(),
     reason: z.string().trim().max(500).optional(),
     expect: schoolPlansOpenExpectSchema,
+    shown: plansOpenShownSchema.optional(),
     preview: z.boolean().optional(),
   })
   .strict();
@@ -817,6 +831,12 @@ export const schoolPlansOpenSchema = z.object({
   teacherPrice: schoolPlanPriceViewSchema.nullable(),
 });
 export type SchoolPlansOpen = z.infer<typeof schoolPlansOpenSchema>;
+
+/** What a person pays at a school for each plan, read from its enrolment as answered (plansOpenShownSchema). */
+export function plansOpenShown(view: SchoolPlansOpen): PlansOpenShown {
+  const paid = (p: { monthPaise: number; yearPaise: number }) => ({ monthPaise: p.monthPaise, yearPaise: p.yearPaise });
+  return { student: paid(view.studentPrice), teacher: view.teacherPrice ? paid(view.teacherPrice) : null };
+}
 
 /** The door's answer: the enrolment, whether the save changes anything, and, for a preview, the sentence that says what it would do. */
 export const schoolPlansOpenAnswerSchema = z.object({

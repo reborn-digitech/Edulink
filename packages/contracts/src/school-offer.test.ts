@@ -44,6 +44,7 @@ import {
   tierMonthPaise,
   wholeRupeesPaise,
 } from "./index";
+import * as contracts from "./index";
 
 /**
  * The school's Shalaghar subscription and the premium add-on (decision 0010 parts 1 to 3, the brief's version 3 of 21
@@ -632,5 +633,18 @@ describe("live cover (decision 9, rule 4; phase 4)", () => {
     expect(live({ kind: "COLLEGE" })).toEqual(["STUDENT"]);
     expect(live({ kind: "AUTONOMOUS_COLLEGE" })).toEqual(["STUDENT"]);
     expect(live({ kind: "JUNIOR_COLLEGE" })).toEqual(["STUDENT", "TEACHER"]);
+  });
+});
+
+describe("what a preview of a school's enrolment showed a person pays there (decision 0012, decision 2)", () => {
+  it("a save's body takes back what its preview showed a person pays there for each plan, the Teacher plan's null at a college, and refuses it shaped otherwise; it is read from the enrolment as answered", () => {
+    // A form's read of a school's enrolment, both plans at our price.
+    const asRead = { students: false, teachers: true, studentPrice: contracts.OUR_PLAN_PRICE, teacherPrice: contracts.OUR_PLAN_PRICE };
+    const paid = { monthPaise: 9_900, yearPaise: 99_900 };
+    const takes = (shown: unknown) => contracts.schoolPlansOpenBodySchema.safeParse({ students: true, expect: asRead, shown }).success;
+    const taken = [takes({ student: paid, teacher: null }), takes({ student: paid, teacher: { monthPaise: 19_900 } }), takes({ student: paid, teacher: null, plan: "STUDENT" })].join(" ");
+    expect(taken, "taken, a period missing, a key of its own").toBe("true false false");
+    const college = { schoolId: "zz-college", name: "ZZ College", college: true, students: true, teachers: false, studentPrice: { setting: contracts.OUR_PLAN_PRICE, ...paid }, teacherPrice: null };
+    expect(contracts.plansOpenShown(college)).toEqual({ student: paid, teacher: null });
   });
 });

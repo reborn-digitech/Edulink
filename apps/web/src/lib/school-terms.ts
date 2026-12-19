@@ -11,6 +11,7 @@ import {
   isCollegeKind,
   offerChangeEntrySchema,
   planPriceProblem,
+  plansOpenShown,
   premiumBilling,
   premiumTerms,
   renewalReached,
@@ -453,6 +454,8 @@ type OpenPlan = "STUDENT" | "TEACHER";
 const studentPriceOf = (r: PlansOpenRow): PlanPrice => ({ discountBps: r.studentPlanDiscountBps, monthPaise: r.studentPlanMonthPaise, yearPaise: r.studentPlanYearPaise });
 const teacherPriceOf = (r: PlansOpenRow): PlanPrice => ({ discountBps: r.teacherPlanDiscountBps, monthPaise: r.teacherPlanMonthPaise, yearPaise: r.teacherPlanYearPaise });
 const samePrice = (a: PlanPrice, b: PlanPrice): boolean => a.discountBps === b.discountBps && a.monthPaise === b.monthPaise && a.yearPaise === b.yearPaise;
+const samePaid = (a: { monthPaise: number; yearPaise: number } | null, b: { monthPaise: number; yearPaise: number } | null): boolean =>
+  a === null || b === null ? a === b : a.monthPaise === b.monthPaise && a.yearPaise === b.yearPaise;
 
 /** Each price refusal's sentence, by name: the writer answers it, so the database's CHECK never does (a 500). */
 export const PLAN_PRICE_REFUSAL_KEY: Record<PlanPriceRefusal, TranslationKey> = {
@@ -526,9 +529,11 @@ export async function plansOpenForSchools(session: ActiveContext, schoolIds: str
  * takeOffPlanPricesAtRestore takes off a setting that no longer stands against our price. The operator's alone. Tied to nothing else (invariant 4): it reads the
  * school's kind and nothing of its status, its recording, its terms or its renewal, so a school whose terms are not
  * set, or that is Suspended or Ended, takes it as any other. A college has no Teachers switch and no Teacher price.
- * Each price refusal is named before the database's CHECK could answer. Compared and set against what the form read; a
- * preview writes nothing. A switch is written to the operator's log with the reason when one is typed, and so is a
- * price setting; in this release nothing goes to the school's own log and nobody is told.
+ * Each price refusal is named before the database's CHECK could answer. Compared and set against what the form read,
+ * and, where a save sends back what its preview showed a person pays there, against that for each plan it leaves open,
+ * judged under the plans' lock; a preview writes nothing. A switch is written to the operator's log with the reason
+ * when one is typed, and so is a price setting; in this release nothing goes to the school's own log and nobody is
+ * told.
  */
 export async function setSchoolPlansOpen(session: ActiveContext, schoolId: string, body: SchoolPlansOpenBody): Promise<{ preview: boolean; changed: boolean; plansOpen: SchoolPlansOpen } | Refusal> {
   assertSuperuser(session);
@@ -575,7 +580,8 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
   if (!changed) return { preview: Boolean(body.preview), changed: false, plansOpen: plansOpenView(row, ours) };
   if (body.preview) return { preview: true, changed: true, plansOpen: plansOpenView({ ...row, ...(data as Partial<PlansOpenRow>) }, ours) };
 
-  // The answer is drawn with our price as the save judged it: read again under the plans' lock, where a price is saved.
+  // The answer is drawn with our price as the save judged it: read again under the plans' lock, where a price is saved
+  // or what a preview showed is sent back.
   let oursAsSaved = ours;
   try {
     await db.$tenantTransaction(async (tx: unknown) => {
@@ -584,14 +590,23 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
       // change of ours committed since the read above is seen, and this school's price is not left above ours
       // (lockPlanPrices); a removed school's settings are judged at its restore (takeOffPlanPricesAtRestore).
       const pricedPlans = Object.keys(priced) as OpenPlan[];
-      if (pricedPlans.length > 0) {
-        await lockPlanPrices(t, pricedPlans);
+      // A save that sends back what its preview showed takes both plans' locks, STUDENT first, as a restore does.
+      const locked: OpenPlan[] = body.shown ? ["STUDENT", "TEACHER"] : pricedPlans;
+      if (locked.length > 0) {
+        await lockPlanPrices(t, locked);
         const oursNow = await ourPlanPrices(t);
         oursAsSaved = oursNow;
         for (const plan of pricedPlans) {
           const problem = planPriceProblem(oursNow[plan], priced[plan]!.after);
           if (problem) throw new ChangedMeanwhile(PLAN_PRICE_REFUSAL_KEY[problem]);
         }
+      }
+      // For each plan open once saved, what a person pays there must be what its preview showed: what its sentence
+      // named.
+      const after = plansOpenView({ ...row, ...(data as Partial<PlansOpenRow>) }, oursAsSaved);
+      const now = plansOpenShown(after);
+      if (body.shown && ((after.students && !samePaid(body.shown.student, now.student)) || (after.teachers && after.teacherPrice !== null && !samePaid(body.shown.teacher, now.teacher)))) {
+        throw new ChangedMeanwhile("root.plansOpenChangedMeanwhile");
       }
       const moved = await t.school.updateMany({
         where: {

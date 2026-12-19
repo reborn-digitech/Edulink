@@ -149,7 +149,7 @@ export function TermsControls(props: TermsControlsProps) {
   const plansOpen = props.plansOpen ?? PLANS_UNREAD;
   const ourPlans = props.ourPlans ?? OURS_UNREAD;
   const [movedPlan, setMovedPlan] = useState<({ role: Role } & HeldSwitch) | null>(null);
-  const [offPlan, setOffPlan] = useState<{ role: Role; sentence: string } | null>(null);
+  const [offPlan, setOffPlan] = useState<{ role: Role; sentence: string; saveBody: Record<string, unknown> } | null>(null);
   const drawnPlans = useRef(plansOpen);
   useEffect(() => {
     drawnPlans.current = plansOpen;
@@ -570,10 +570,13 @@ export function TermsControls(props: TermsControlsProps) {
     startTransition(async () => {
       const preview = await plansOpenAction(props.schoolId, { ...body, preview: true });
       if (!preview.ok) return refused(preview, failed);
+      // The save sends back what the preview showed a person pays there, so that our price moved since for a plan the
+      // save leaves open is refused by name.
+      const saveBody = { ...body, shown: preview.shown };
       if (!on) {
         setError(null);
         setStale(false);
-        setOffPlan({ role, sentence: preview.sentence });
+        setOffPlan({ role, sentence: preview.sentence, saveBody });
         return;
       }
       setMovedPlan({ role, on: true });
@@ -582,7 +585,7 @@ export function TermsControls(props: TermsControlsProps) {
       const write = hold(
         () =>
           whenAnswered(
-            plansOpenAction(props.schoolId, body),
+            plansOpenAction(props.schoolId, saveBody),
             (answer) => {
               setWaiting(false);
               if (!answer.ok) {
@@ -599,7 +602,7 @@ export function TermsControls(props: TermsControlsProps) {
               router.refresh();
             },
           ),
-        () => ({ url: `/api/v1/operator/schools/${props.schoolId}/plans-open`, method: "PUT", body }),
+        () => ({ url: `/api/v1/operator/schools/${props.schoolId}/plans-open`, method: "PUT", body: saveBody }),
         {
           onSending: () => dismiss(toastId),
           onSent: (answer: DoorAnswer) => {
@@ -632,10 +635,13 @@ export function TermsControls(props: TermsControlsProps) {
   function confirmPlanOff() {
     if (!offPlan) return;
     startTransition(async () => {
-      const saved = await plansOpenAction(props.schoolId, { [offPlan.role]: false, expect: plansOpen });
+      // The body its preview was asked with, and what that preview showed: not the card as it may since be drawn.
+      const saved = await plansOpenAction(props.schoolId, offPlan.saveBody);
       if (!saved.ok) {
         setStale(false);
-        return refused(saved);
+        // Refused as changed meanwhile: the sheet closes and the card is drawn again, so that a press asks anew.
+        if (saved.stale) setOffPlan(null);
+        return refused(saved, saved.stale ? failed : setError);
       }
       setOffPlan(null);
       toast({ tone: "ok", title: saved.sentence });

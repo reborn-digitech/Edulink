@@ -9,6 +9,8 @@
  * too; a school's price is judged again under the plan's lock (src/lib/plan-price-lock.ts), against our price as it
  * then stands, and the save's answer is drawn with that price; so is a removed school's at its restore (its other
  * cases are in tests/restore-plan-price.test.ts).
+ * A save that sends back what its preview showed a person pays there is judged against it, for each plan open once
+ * saved, under both plans' locks.
  * Our Student and Teacher prices are the platform's own rows: no suite saves them. The writer
  * reads ours from the suite's seam (setOurPlanPricesForTests), and setPersonPlan is asked through its preview alone,
  * which writes nothing, its schools limited to the suite's own by a scope.
@@ -117,6 +119,15 @@ async function holdStudentLock(first: () => Promise<void> = async () => undefine
   };
 }
 
+/** What a person pays there for each plan, read from an enrolment as answered: what a switch's save sends back. */
+function shownOf(view: { studentPrice: { monthPaise: number; yearPaise: number }; teacherPrice: { monthPaise: number; yearPaise: number } | null }) {
+  const paid = (p: { monthPaise: number; yearPaise: number }) => ({ monthPaise: p.monthPaise, yearPaise: p.yearPaise });
+  return { student: paid(view.studentPrice), teacher: view.teacherPrice ? paid(view.teacherPrice) : null };
+}
+
+/** A save's answer in a word: the refusal's key, or "written". */
+const outcome = (answer: unknown): string => (answer !== null && typeof answer === "object" && "errorKey" in answer ? String(answer.errorKey) : "written");
+
 async function school(tag: string, data: Record<string, unknown> = {}): Promise<string> {
   const suffix = `${STAMP}`.slice(-6) + tag.slice(0, 2).toUpperCase();
   const row = await db.school.create({ data: { name: `${PREFIX} ${tag}`, slug: `zz-plopen-${tag.toLowerCase()}-${STAMP}`, code: `ZE${suffix}`, contactEmail: `zz-plopen-${tag.toLowerCase()}-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true, ...data }, select: { id: true } });
@@ -136,6 +147,10 @@ beforeAll(async () => {
   ids.drawn = await school("Drawn");
   ids.restored = await school("Restored");
   ids.overtaken = await school("Overtaken");
+  ids.shown = await school("Shown", { studentPlanDiscountBps: 5_000 });
+  ids.kept = await school("Kept", { studentPlanMonthPaise: 9_000, studentPlanYearPaise: 90_000 });
+  ids.queued = await school("Queued", { studentPlanDiscountBps: 5_000 });
+  ids.closed = await school("Closed", { studentPlanOpen: true });
   ids.teacher = (await db.user.create({ data: { name: `${PREFIX} Teacher`, email: `zz-plopen-teacher-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: ids.teacher, schoolId: ids.plain, role: "TEACHER", status: "ACTIVE" } });
   for (const role of ["ADMIN", "PRINCIPAL"] as const) {
@@ -152,7 +167,7 @@ beforeEach(() => setOurPlanPricesForTests(OURS));
 afterAll(async () => {
   try {
     __resetCookies();
-    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.waited, ids.drawn, ids.restored, ids.overtaken].filter(Boolean) as string[];
+    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.waited, ids.drawn, ids.restored, ids.overtaken, ids.shown, ids.kept, ids.queued, ids.closed].filter(Boolean) as string[];
     const people = [ids.operator, ids.teacher, ...office].filter(Boolean) as string[];
     await db.auditLog.deleteMany({ where: { OR: [{ actorUserId: { in: people } }, { targetId: { in: schools } }, { schoolId: { in: schools } }] } });
     await db.notification.deleteMany({ where: { userId: { in: people } } });
@@ -437,5 +452,73 @@ describe("what the read door answers is what a save is compared with", () => {
       teacherPlanMonthPaise: null,
       teacherPlanYearPaise: null,
     });
+  });
+});
+
+describe("a switch's save, against what its preview showed a person pays there", () => {
+  it("a switch's save that sends back what its preview showed a person pays there is refused as changed meanwhile once our price for the plan has moved it, and writes nothing", async () => {
+    const op = await asOperator();
+    const drawn = await expectOf(ids.shown!);
+    // Half of ours, ₹99 a month and ₹999 a year: ₹50 and ₹500, each rounded to the whole rupee.
+    const preview = await setSchoolPlansOpen(op, ids.shown!, { students: true, expect: drawn, preview: true });
+    if ("ok" in preview) throw new Error(`the preview was refused: ${preview.errorKey}`);
+    // Another operator's save leaves our Student price at ₹199 a month and ₹1,999 a year: half is then ₹100 and ₹1,000.
+    setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 19_900, yearPaise: 199_900 } });
+    const saved = await setSchoolPlansOpen(op, ids.shown!, { students: true, expect: drawn, shown: shownOf(preview.plansOpen) });
+    expect(outcome(saved), "the save sent with what its preview showed").toBe("root.plansOpenChangedMeanwhile");
+    expect(await expectOf(ids.shown!)).toEqual(drawn);
+    expect(await db.auditLog.count({ where: { targetId: ids.shown, action: "superuser.school.plansOpen" } })).toBe(0);
+  });
+
+  it("the door takes back what a preview showed a person pays there, and a save whose figures still stand is written though our price moved: a school's own prices do not follow ours", async () => {
+    await asOperator();
+    const drawn = await expectOf(ids.kept!);
+    const asked = await plansOpenPut(send("PUT", `/operator/schools/${ids.kept}/plans-open`, { students: true, expect: drawn, preview: true }), params(ids.kept!));
+    const { plansOpen } = (await asked.json()) as { plansOpen: Parameters<typeof shownOf>[0] };
+    // Our Student price moves to ₹120 a month and ₹1,200 a year; the school's own ₹90 and ₹900 do not follow it.
+    setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 12_000, yearPaise: 120_000 } });
+    const res = await plansOpenPut(send("PUT", `/operator/schools/${ids.kept}/plans-open`, { students: true, expect: drawn, shown: shownOf(plansOpen) }), params(ids.kept!));
+    expect(res.status, "the door, sent what its preview showed").toBe(200);
+    expect((await expectOf(ids.kept!)).students).toBe(true);
+  });
+
+  it("a switch's save that sends back what its preview showed waits for the plan's lock, then is judged against our price as it then stands: refused, writing nothing", async () => {
+    const op = await asOperator();
+    const drawn = await expectOf(ids.queued!);
+    const preview = await setSchoolPlansOpen(op, ids.queued!, { students: true, expect: drawn, preview: true });
+    if ("ok" in preview) throw new Error(`the preview was refused: ${preview.errorKey}`);
+    // A second operator's save of our Student price, holding the plan's lock until the case lets it commit.
+    const lock = await holdStudentLock();
+    let saving: Promise<unknown> = Promise.resolve("not sent");
+    try {
+      saving = setSchoolPlansOpen(op, ids.queued!, { students: true, expect: drawn, shown: shownOf(preview.plansOpen) });
+      saving.catch(() => undefined);
+      expect((await waitersOnPlanLock("STUDENT")) > 0 ? "waits" : "goes on", "the switch's save at the plan's lock").toBe("waits");
+      // The holder's save leaves our Student price at ₹199 a month and ₹1,999 a year, and commits: half is then
+      // ₹100 and ₹1,000.
+      setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 19_900, yearPaise: 199_900 } });
+    } finally {
+      lock.release();
+      await lock.settled();
+      // The save is settled whatever it answers, so that no write of it outlives the case.
+      await saving.then(
+        () => undefined,
+        () => undefined,
+      );
+    }
+    expect(outcome(await saving), "the switch's save once our price moved").toBe("root.plansOpenChangedMeanwhile");
+    expect(await expectOf(ids.queued!)).toEqual(drawn);
+  }, 30_000);
+
+  it("a switch's save that leaves no plan open is written though our price moved since its preview: its sentence named no price", async () => {
+    const op = await asOperator();
+    const drawn = await expectOf(ids.closed!);
+    const preview = await setSchoolPlansOpen(op, ids.closed!, { students: false, expect: drawn, preview: true });
+    if ("ok" in preview) throw new Error(`the preview was refused: ${preview.errorKey}`);
+    setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 19_900, yearPaise: 199_900 } });
+    const saved = await setSchoolPlansOpen(op, ids.closed!, { students: false, expect: drawn, shown: shownOf(preview.plansOpen) });
+    expect(outcome(saved), "the off save after our price moved").toBe("written");
+    expect((await expectOf(ids.closed!)).students).toBe(false);
+    expect(await db.auditLog.count({ where: { targetId: ids.closed, action: "superuser.school.plansOpen" } })).toBe(1);
   });
 });

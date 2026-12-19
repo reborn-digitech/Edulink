@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { AccessibilityInfo, Platform, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { COLLEGE_TIERS, isCollegeKind, OUR_PLAN_PRICE, schoolPlansOpenAnswerSchema, schoolPlansOpenSchema, schoolTermsAnswerSchema, termsChangeAnswerSchema, type PartFigure, type PlanPrice, type SchoolPlansOpen, type SchoolPlansOpenAnswer, type SchoolTerms, type TermsChangeAnswer } from "@edulink/contracts";
+import { COLLEGE_TIERS, isCollegeKind, OUR_PLAN_PRICE, plansOpenShown, schoolPlansOpenAnswerSchema, schoolPlansOpenSchema, schoolTermsAnswerSchema, termsChangeAnswerSchema, type PartFigure, type PlanPrice, type PlansOpenShown, type SchoolPlansOpen, type SchoolPlansOpenAnswer, type SchoolTerms, type TermsChangeAnswer } from "@edulink/contracts";
 import { formatPaise, type TranslationKey } from "@edulink/i18n";
 import { Button, Card, Failed, Loading, Text, useToast } from "@/components";
 import { SwitchRow } from "@/components/switch-row";
@@ -19,11 +19,13 @@ type PlansAsRead = { students: boolean; teachers: boolean; studentPrice: PlanPri
 /**
  * The question open: the switch (premium's, or who may enroll), what it was asked against, which Confirm sends back (E2), and
  * the server's sentence of what it will do, where the door answers one (C7 point 7c): the phone composes nothing of price, bill
- * or who is told. One question at a time: while it is open every switch waits.
+ * or who is told. For who may enroll, what the preview showed a person pays there for each plan goes back with Confirm
+ * too, so that a save after our price has moved it for a plan the save leaves open is refused by name. One question at
+ * a time: while it is open every switch waits.
  */
 type Asking =
   | { kind: "premium"; role: Role; on: boolean; expect: ReturnType<typeof termsAsRead>; sentence: string | null }
-  | { kind: "plans"; role: Role; on: boolean; expect: PlansAsRead; sentence: string | null };
+  | { kind: "plans"; role: Role; on: boolean; expect: PlansAsRead; shown: PlansOpenShown; sentence: string | null };
 type Ask = { kind: Asking["kind"]; role: Role; on: boolean };
 
 /** The terms as read, sent back with a switch so that a school changed meanwhile is refused by name (the review's B-3). */
@@ -108,9 +110,12 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
       const answer = termsChangeAnswerSchema.safeParse(data);
       return answer.success ? answer.data : null;
     });
-  /** Who may enroll, through the enrolment door: one switch, against the enrolment as read; never a price from the phone. */
-  const changePlans = (role: Role, on: boolean, preview: boolean, expect: PlansAsRead): Promise<SchoolPlansOpenAnswer> =>
-    put(`/api/v1/operator/schools/${schoolId}/plans-open`, { [role]: on, expect, preview }, preview, (data) => {
+  /**
+   * Who may enroll, through the enrolment door: one switch, against the enrolment as read; never a price setting from
+   * the phone. A save sends back what its preview showed a person pays there (`shown`).
+   */
+  const changePlans = (role: Role, on: boolean, preview: boolean, expect: PlansAsRead, shown?: PlansOpenShown): Promise<SchoolPlansOpenAnswer> =>
+    put(`/api/v1/operator/schools/${schoolId}/plans-open`, { [role]: on, expect, ...(shown ? { shown } : {}), preview }, preview, (data) => {
       const answer = schoolPlansOpenAnswerSchema.safeParse(data);
       return answer.success ? answer.data : null;
     });
@@ -130,7 +135,8 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
     mutationFn: async ({ kind, role, on }: Ask): Promise<Asking> => {
       if (kind === "plans") {
         const expect = plansAsRead(plans.data!);
-        return { kind, role, on, expect, sentence: (await changePlans(role, on, true, expect)).sentence };
+        const answer = await changePlans(role, on, true, expect);
+        return { kind, role, on, expect, shown: plansOpenShown(answer.plansOpen), sentence: answer.sentence };
       }
       const expect = termsAsRead(terms.data!);
       return { kind, role, on, expect, sentence: (await change(role, on, true, expect)).sentence ?? null };
@@ -162,7 +168,7 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
     // not let another's change pass unseen (the second review of phase 8, E2).
     mutationFn: async (asked: Asking): Promise<{ kind: "premium"; terms: TermsChangeAnswer["terms"] } | { kind: "plans"; plansOpen: SchoolPlansOpen }> =>
       asked.kind === "plans"
-        ? { kind: "plans", plansOpen: (await changePlans(asked.role, asked.on, false, asked.expect)).plansOpen }
+        ? { kind: "plans", plansOpen: (await changePlans(asked.role, asked.on, false, asked.expect, asked.shown)).plansOpen }
         : { kind: "premium", terms: (await change(asked.role, asked.on, false, asked.expect)).terms },
     onSettled: () => {
       confirming.current = false;

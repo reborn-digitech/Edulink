@@ -69,9 +69,9 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
   const [bulk, setBulk] = useState<{ action: "OFF" | "OUR_PRICES"; role: Role; sentence: string | null; reason: string; schoolIds: string[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   // WHO MAY ENROLL (decision 0012, decision 6): a plan switch moved while its write is held, drawn as a premium switch is; a row's
-  // plan off sheet; and the bar's plan off sheet, with the schools its preview named.
+  // plan off sheet, with the body its Confirm sends; and the bar's plan off sheet, with the schools its preview named.
   const [movedPlan, setMovedPlan] = useState<Record<string, HeldSwitch>>({});
-  const [offPlan, setOffPlan] = useState<{ row: SchoolRow; role: Role; sentence: string } | null>(null);
+  const [offPlan, setOffPlan] = useState<{ row: SchoolRow; role: Role; sentence: string; saveBody: Record<string, unknown> } | null>(null);
   const [bulkPlans, setBulkPlans] = useState<{ role: Role; sentence: string | null; schoolIds: string[] } | null>(null);
   // Rows whose toast is still on the screen: their switches wait, so a second press cannot cross the first's commit.
   const [waiting, setWaiting] = useState<Set<string>>(new Set());
@@ -223,9 +223,12 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
     startTransition(async () => {
       const preview = await plansOpenSwitchAction(row.id, { role, on, seen: plansOf(row), preview: true });
       if (!preview.ok) return refused(preview);
+      // The save sends back what the preview was reckoned against and what it showed a person pays there, so that a
+      // price set since the preview, or our price moved since for a plan the save leaves open, is refused by name.
+      const saveBody = { role, on, seen: plansOf(row), expect: preview.plansExpect, shown: preview.shown, preview: false };
       if (!on) {
         setError(null);
-        setOffPlan({ row, role, sentence: preview.sentence });
+        setOffPlan({ row, role, sentence: preview.sentence, saveBody });
         return;
       }
       showPlan([row.id], role, true);
@@ -239,7 +242,7 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
       const write = hold(
         () =>
           whenAnswered(
-            plansOpenSwitchAction(row.id, { role, on: true, seen: plansOf(row), preview: false }),
+            plansOpenSwitchAction(row.id, saveBody),
             (saved) => {
               wait([row.id], false);
               if (!saved.ok) {
@@ -255,8 +258,9 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
             },
           ),
         // The page hidden or left before the toast goes: the same switch to the plans door, with the plans the preview was
-        // reckoned against, the prices included (a row shows none), as the action itself would send them.
-        () => ({ url: `/api/v1/operator/schools/${row.id}/plans-open`, method: "PUT", body: { [role]: true, expect: preview.plansExpect } }),
+        // reckoned against, the prices included (a row shows none), as the action itself would send them, with what the
+        // preview showed a person pays there.
+        () => ({ url: `/api/v1/operator/schools/${row.id}/plans-open`, method: "PUT", body: { [role]: true, expect: preview.plansExpect, shown: preview.shown } }),
         {
           onSending: () => dismiss(toastId),
           onSent: (answer: DoorAnswer) => {
@@ -287,9 +291,9 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
 
   function confirmPlanOff() {
     if (!offPlan) return;
-    const { row, role } = offPlan;
+    const { row, saveBody } = offPlan;
     startTransition(async () => {
-      const saved = await plansOpenSwitchAction(row.id, { role, on: false, seen: plansOf(row), preview: false });
+      const saved = await plansOpenSwitchAction(row.id, saveBody);
       if (!saved.ok) return refused(saved, setError);
       setOffPlan(null);
       toast({ tone: "ok", title: saved.sentence });

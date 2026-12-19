@@ -81,6 +81,8 @@ afterAll(() => {
 const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
 /** The enrolment as the card reads it: teachers may enroll, students may not, both plans at our price. */
 const PLANS = { students: false, teachers: true, studentPrice: OURS, teacherPrice: OURS };
+/** What a preview showed a person pays there, as the stand-in answers it. */
+const SHOWN = { student: { monthPaise: 5_000, yearPaise: 50_000 }, teacher: { monthPaise: 19_900, yearPaise: 199_900 } };
 type Opened = { college?: boolean };
 const props = (opened: Opened = {}): Props => ({
   schoolId: "s1",
@@ -107,7 +109,7 @@ async function mount(opened: Opened = {}): Promise<HTMLElement> {
 
 /** The enrolment door as the server answers it: a preview's sentence and a save's, both taken. */
 function answering(): void {
-  plansOpenAction.mockImplementation(async (_schoolId: string, body: Body) => ({ ok: true, changed: true, sentence: body.preview ? "ZZ what it would do" : "ZZ what it did" }));
+  plansOpenAction.mockImplementation(async (_schoolId: string, body: Body) => ({ ok: true, changed: true, sentence: body.preview ? "ZZ what it would do" : "ZZ what it did", ...(body.preview ? { shown: SHOWN } : {}) }));
 }
 
 const byTestId = <T extends HTMLElement = HTMLButtonElement>(host: HTMLElement, id: string) => host.querySelector<T>(`[data-testid="${id}"]`);
@@ -116,6 +118,8 @@ const button = (scope: ParentNode, text: string) => [...scope.querySelectorAll("
 const bodies = () => plansOpenAction.mock.calls.map((c) => c[1] as Body);
 const previews = () => bodies().filter((b) => b.preview);
 const saves = () => bodies().filter((b) => !b.preview);
+/** A body's keys in order, a key whose value is undefined left out, as JSON leaves it out. */
+const keysOf = (body: object) => Object.entries(body).filter(([, value]) => value !== undefined).map(([key]) => key).join(" ");
 /** The last toast that holds a write: its sentence, its Undo and its commit. */
 const held = () => toast.mock.calls.map((c) => c[0] as Held).filter((options) => options.onCommit).at(-1);
 
@@ -191,19 +195,20 @@ describe("who may enroll, on the school's card (decision 0012, decision 6)", () 
     expect(doorFetch).not.toHaveBeenCalled();
   });
 
-  it("a switch turned on and let go with its toast is written once, with the switch and the enrolment as the card read it, and stays drawn on", async () => {
+  it("a switch turned on and let go with its toast is written once, with the switch, the enrolment as the card read it and what its preview showed a person pays there, and stays drawn on", async () => {
     answering();
     const host = await mount();
     await press(planSwitch(host, "students"));
     await React.act(async () => held()!.onCommit!());
-    await vi.waitFor(() => expect(saves()).toEqual([{ students: true, expect: PLANS }]));
+    await vi.waitFor(() => expect(saves().map(keysOf), "the commit's body").toEqual(["students expect shown"]));
+    expect(saves()).toEqual([{ students: true, expect: PLANS, shown: SHOWN }]);
     await answered();
     expect(refresh).toHaveBeenCalled();
     expect(planSwitch(host, "students").getAttribute("aria-checked")).toBe("true");
     expect(saves()).toHaveLength(1);
   });
 
-  it("a switch turned off asks first, in its own sheet with the server's sentence, and is written only on Confirm; Cancel writes nothing", async () => {
+  it("a switch turned off asks first, in its own sheet with the server's sentence, and is written only on Confirm, with what its preview was asked with and showed; Cancel writes nothing", async () => {
     answering();
     const host = await mount();
     await press(planSwitch(host, "teachers"));
@@ -219,9 +224,25 @@ describe("who may enroll, on the school's card (decision 0012, decision 6)", () 
 
     await press(planSwitch(host, "teachers"));
     await click(button(byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!, "common.confirm")!);
-    await vi.waitFor(() => expect(saves()).toEqual([{ teachers: false, expect: PLANS }]));
+    await vi.waitFor(() => expect(saves().map(keysOf), "the Confirm's body").toEqual(["teachers expect shown"]));
+    expect(saves()).toEqual([{ teachers: false, expect: PLANS, shown: SHOWN }]);
     await answered();
     expect(byTestId(host, "card-plans-open-off-sheet")).toBeNull();
+  });
+
+  it("a switch turned off whose Confirm is refused as changed meanwhile closes its sheet, says why and draws the card again, so that a press asks anew", async () => {
+    plansOpenAction.mockImplementation(async (_schoolId: string, body: Body) =>
+      body.preview ? { ok: true, changed: true, sentence: "ZZ what it would do", shown: SHOWN } : { ok: false, error: "ZZ changed meanwhile", stale: true },
+    );
+    const host = await mount();
+    await press(planSwitch(host, "teachers"));
+    await click(button(byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toHaveLength(1));
+    await answered();
+    expect(byTestId(host, "card-plans-open-off-sheet") ? "open" : "closed", "the off sheet after a refusal as changed meanwhile").toBe("closed");
+    const said = toast.mock.calls.map((c) => (c[0] as { description?: string }).description);
+    expect(said, "what the toast says").toContain("ZZ changed meanwhile");
+    expect(refresh).toHaveBeenCalled();
   });
 
   it("while a switch is held the card's other controls wait, premium's switches and the other enrolment switch among them, and its Undo lets them go", async () => {
@@ -243,7 +264,8 @@ describe("who may enroll, on the school's card (decision 0012, decision 6)", () 
     const [url, init] = doorFetch.mock.calls[0]!;
     expect(url).toBe("/api/v1/operator/schools/s1/plans-open");
     expect(init?.method).toBe("PUT");
-    expect(JSON.parse(String(init?.body))).toEqual({ students: true, expect: PLANS });
+    expect(Object.keys(JSON.parse(String(init?.body))).join(" "), "the early send's body").toBe("students expect shown");
+    expect(JSON.parse(String(init?.body))).toEqual({ students: true, expect: PLANS, shown: SHOWN });
     // Sent as the page went, not again by the action.
     expect(saves()).toEqual([]);
   });

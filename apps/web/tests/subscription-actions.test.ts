@@ -367,12 +367,18 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
   const t = translator("en");
   const nameOf = (key: string) => `ZZ Sub Actions ${key} ${STAMP}`;
   const openOf = (key: string) => db.school.findUniqueOrThrow({ where: { id: school[key]! }, select: { studentPlanOpen: true, teacherPlanOpen: true, studentPlanDiscountBps: true } });
+  /** Our Student and Teacher prices, from the seam the writer reads under the test runner. */
+  const OUR_PLANS = { STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 19_900, yearPaise: 199_900 } };
+  /** An action's answer in a word: written, refused as changed meanwhile, or refused. */
+  const word = (said: { ok: boolean; stale?: boolean }) => (said.ok ? "written" : said.stale ? "changed meanwhile" : "refused");
 
   beforeAll(async () => {
     // Our prices from the seam the writer reads under the test runner: no suite saves our Student or Teacher price.
-    setOurPlanPricesForTests({ STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 19_900, yearPaise: 199_900 } });
+    setOurPlanPricesForTests(OUR_PLANS);
     await makeSchool("Enrol", { studentPlanDiscountBps: 5_000 }, null);
     await makeSchool("EnrolCollege", { kind: "COLLEGE" }, null);
+    await makeSchool("PlansRow", { studentPlanDiscountBps: 5_000 }, null);
+    await makeSchool("PlansOurs", { studentPlanDiscountBps: 5_000 }, null);
   });
   afterAll(() => setOurPlanPricesForTests(null));
 
@@ -385,12 +391,15 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
     expect(await openOf("Enrol")).toEqual({ studentPlanOpen: false, teacherPlanOpen: false, studentPlanDiscountBps: 5_000 });
   });
 
-  it("the card's switch: its preview says who may then enroll, what the plan costs there and that nobody is told, and writes nothing; its save writes against the enrolment as read, and one drawn before it is refused by name, marked stale; a price alone is worded with each plan's price there", async () => {
+  it("the card's switch: its preview says who may then enroll, what the plan costs there and that nobody is told, writes nothing and answers what it showed a person pays there; its save writes against the enrolment as read, and one drawn before it is refused by name, marked stale; a price alone is worded with each plan's price there", async () => {
     await as(operator);
-    expect(await plansOpenAction(school.Enrol!, { students: true, expect: asRead, preview: true })).toEqual({
+    const asked = await plansOpenAction(school.Enrol!, { students: true, expect: asRead, preview: true });
+    expect(Object.keys(asked).join(" "), "the card's preview answers").toBe("ok changed sentence shown");
+    expect(asked).toEqual({
       ok: true,
       changed: true,
       sentence: `At ${nameOf("Enrol")}, students may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. Nobody is told.`,
+      shown: { student: { monthPaise: 5_000, yearPaise: 50_000 }, teacher: { monthPaise: 19_900, yearPaise: 199_900 } },
     });
     expect((await openOf("Enrol")).studentPlanOpen).toBe(false);
     expect(await plansOpenAction(school.Enrol!, { students: true, expect: asRead })).toMatchObject({ ok: true, changed: true });
@@ -401,17 +410,47 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
       ok: true,
       changed: true,
       sentence: "The Student plan there costs ₹79 a month or ₹799 a year, before GST. The Teacher plan there costs ₹199 a month or ₹1,999 a year, before GST. Nobody is told.",
+      shown: { student: { monthPaise: 7_900, yearPaise: 79_900 }, teacher: { monthPaise: 19_900, yearPaise: 199_900 } },
     });
     expect(await openOf("Enrol")).toEqual({ studentPlanOpen: true, teacherPlanOpen: false, studentPlanDiscountBps: 5_000 });
     expect(await plansOpenAction(school.Enrol!, { students: false, expect: now })).toMatchObject({ ok: true, changed: true });
   });
 
-  it("the Schools tab's switch compares and sets on the switches the row showed, with the prices as they stand: a row gone stale is refused by name and marked stale; a preview answers what it was reckoned against; Teachers at a college is refused by name", async () => {
+  it("the Schools tab's switch is previewed against the switches the row showed and the prices as they then stand: a row gone stale is refused by name and marked stale; a preview answers what it was reckoned against; Teachers at a college is refused by name", async () => {
     await as(operator);
     expect(await plansOpenSwitchAction(school.Enrol!, { role: "teachers", on: true, seen: { students: false, teachers: false }, preview: true })).toMatchObject({ ok: true, changed: true, plansExpect: asRead });
     expect(await plansOpenSwitchAction(school.Enrol!, { role: "teachers", on: true, seen: { students: true, teachers: false }, preview: true })).toEqual({ ok: false, error: t("root.plansOpenChangedMeanwhile"), stale: true });
     expect(await plansOpenSwitchAction(school.EnrolCollege!, { role: "teachers", on: true, seen: { students: false, teachers: false }, preview: true })).toEqual({ ok: false, error: t("root.teacherPlanOpenAtCollege") });
     expect(await openOf("Enrol")).toEqual({ studentPlanOpen: false, teacherPlanOpen: false, studentPlanDiscountBps: 5_000 });
+  });
+
+  it("the Schools tab's switch, given what its preview was reckoned against, saves against it and not against a read made at the save: a Student price set since the preview is refused as changed meanwhile, writing nothing", async () => {
+    await as(operator);
+    const seen = { students: false, teachers: false };
+    const preview = await plansOpenSwitchAction(school.PlansRow!, { role: "students", on: true, seen, preview: true });
+    if (!preview.ok) throw new Error(`the preview was refused: ${preview.error}`);
+    // Another operator's save of the school's Student price, 20 % off ours, after the preview.
+    await db.school.update({ where: { id: school.PlansRow! }, data: { studentPlanDiscountBps: 2_000 } });
+    const saved = await plansOpenSwitchAction(school.PlansRow!, { role: "students", on: true, seen, expect: preview.plansExpect, preview: false });
+    expect(word(saved), "the save given what its preview was reckoned against").toBe("changed meanwhile");
+    expect(await openOf("PlansRow")).toEqual({ studentPlanOpen: false, teacherPlanOpen: false, studentPlanDiscountBps: 2_000 });
+  });
+
+  it("the Schools tab's switch hands the writer what its preview showed a person pays there: our Student price moved since the preview is refused as changed meanwhile, writing nothing", async () => {
+    await as(operator);
+    const seen = { students: false, teachers: false };
+    const preview = await plansOpenSwitchAction(school.PlansOurs!, { role: "students", on: true, seen, preview: true });
+    if (!preview.ok) throw new Error(`the preview was refused: ${preview.error}`);
+    try {
+      // Another operator's save of our Student price: ₹199 a month and ₹1,999 a year, of which the school takes half
+      // off.
+      setOurPlanPricesForTests({ ...OUR_PLANS, STUDENT: { monthPaise: 19_900, yearPaise: 199_900 } });
+      const saved = await plansOpenSwitchAction(school.PlansOurs!, { role: "students", on: true, seen, expect: preview.plansExpect, shown: preview.shown, preview: false });
+      expect(word(saved), "the save given what its preview showed a person pays").toBe("changed meanwhile");
+    } finally {
+      setOurPlanPricesForTests(OUR_PLANS);
+    }
+    expect((await openOf("PlansOurs")).studentPlanOpen).toBe(false);
   });
 
   it("a bulk act over a school and a college: its preview counts the school, skips the college for Teachers and writes nothing; its save changes the school", async () => {

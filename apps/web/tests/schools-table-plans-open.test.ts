@@ -99,6 +99,8 @@ const ROW: Row = {
 const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
 /** What a row's preview answers it was reckoned against: the switches the row showed, with the prices as they stand. */
 const PLANS_EXPECT = { students: false, teachers: true, studentPrice: { discountBps: 5_000, monthPaise: null, yearPaise: null }, teacherPrice: OURS };
+/** What a preview showed a person pays there, as the stand-in answers it. */
+const SHOWN = { student: { monthPaise: 5_000, yearPaise: 50_000 }, teacher: { monthPaise: 19_900, yearPaise: 199_900 } };
 
 async function mount(rows: Row[] = [ROW]): Promise<HTMLElement> {
   const host = dom.window.document.createElement("div");
@@ -111,7 +113,7 @@ async function mount(rows: Row[] = [ROW]): Promise<HTMLElement> {
 
 /** The row's switch door and the bulk door as the server answers them: every preview and save taken. */
 function answering(): void {
-  plansOpenSwitchAction.mockImplementation(async (_schoolId: string, body: { preview: boolean }) => ({ ok: true, changed: true, sentence: body.preview ? "ZZ what it would do" : "ZZ what it did", ...(body.preview ? { plansExpect: PLANS_EXPECT } : {}) }));
+  plansOpenSwitchAction.mockImplementation(async (_schoolId: string, body: { preview: boolean }) => ({ ok: true, changed: true, sentence: body.preview ? "ZZ what it would do" : "ZZ what it did", ...(body.preview ? { plansExpect: PLANS_EXPECT, shown: SHOWN } : {}) }));
   plansOpenBulkAction.mockImplementation(async (body: { preview?: boolean }) => ({ ok: true, changed: true, sentence: body.preview ? "ZZ what the act would do" : "ZZ what the act did" }));
 }
 
@@ -119,6 +121,8 @@ const byTestId = <T extends HTMLElement = HTMLButtonElement>(host: HTMLElement, 
 const planSwitch = (host: HTMLElement, role: "students" | "teachers", id = "s1") => byTestId(host, `plans-open-${role}-${id}`);
 const button = (scope: ParentNode, text: string) => [...scope.querySelectorAll("button")].find((b) => (b.textContent ?? "").includes(text)) ?? null;
 const switchBodies = () => plansOpenSwitchAction.mock.calls.map((c) => c[1] as { preview: boolean });
+/** A body's keys in order, a key whose value is undefined left out, as JSON leaves it out. */
+const keysOf = (body: object) => Object.entries(body).filter(([, value]) => value !== undefined).map(([key]) => key).join(" ");
 const bulkBodies = () => plansOpenBulkAction.mock.calls.map((c) => c[0] as { preview?: boolean });
 const held = () => toast.mock.calls.map((c) => c[0] as Held).filter((options) => options.onCommit).at(-1);
 
@@ -155,7 +159,7 @@ async function hidePage(): Promise<void> {
 const BAR = ["bulk-plans-students-on", "bulk-plans-teachers-on", "bulk-plans-off"] as const;
 
 describe("who may enroll, on the Schools tab (decision 0012, decision 6)", () => {
-  it("a row's switch turned on is asked with the switches the row showed, held behind the toast and drawn on; Undo writes nothing; let go, it is written once", async () => {
+  it("a row's switch turned on is asked with the switches the row showed, held behind the toast and drawn on; Undo writes nothing; let go, it is written once, with what its preview was reckoned against and what it showed a person pays there", async () => {
     answering();
     const host = await mount();
     expect(planSwitch(host, "students")!.getAttribute("aria-checked")).toBe("false");
@@ -172,13 +176,14 @@ describe("who may enroll, on the Schools tab (decision 0012, decision 6)", () =>
     await vi.waitFor(() => expect(switchBodies().filter((b) => b.preview)).toHaveLength(2));
     await answered();
     await React.act(async () => held()!.onCommit!());
-    await vi.waitFor(() => expect(switchBodies().filter((b) => !b.preview)).toEqual([{ role: "students", on: true, seen: { students: false, teachers: true }, preview: false }]));
+    await vi.waitFor(() => expect(switchBodies().filter((b) => !b.preview).map(keysOf), "the commit's body").toEqual(["role on seen expect shown preview"]));
+    expect(switchBodies().filter((b) => !b.preview)).toEqual([{ role: "students", on: true, seen: { students: false, teachers: true }, expect: PLANS_EXPECT, shown: SHOWN, preview: false }]);
     await answered();
     expect(refresh).toHaveBeenCalled();
     expect(doorFetch).not.toHaveBeenCalled();
   });
 
-  it("a row's switch held when the page is hidden goes to the enrolment door with what its preview was reckoned against", async () => {
+  it("a row's switch held when the page is hidden goes to the enrolment door with what its preview was reckoned against and what it showed a person pays there", async () => {
     answering();
     const host = await mount();
     await click(planSwitch(host, "students")!);
@@ -188,10 +193,11 @@ describe("who may enroll, on the Schools tab (decision 0012, decision 6)", () =>
     const [url, init] = doorFetch.mock.calls[0]!;
     expect(url).toBe("/api/v1/operator/schools/s1/plans-open");
     expect(init?.method).toBe("PUT");
-    expect(JSON.parse(String(init?.body))).toEqual({ students: true, expect: PLANS_EXPECT });
+    expect(Object.keys(JSON.parse(String(init?.body))).join(" "), "the early send's body").toBe("students expect shown");
+    expect(JSON.parse(String(init?.body))).toEqual({ students: true, expect: PLANS_EXPECT, shown: SHOWN });
   });
 
-  it("a row's switch turned off asks first, in a sheet with the server's sentence, and is written only on Confirm", async () => {
+  it("a row's switch turned off asks first, in a sheet with the server's sentence, and is written only on Confirm, with what its preview was reckoned against and what it showed a person pays there", async () => {
     answering();
     const host = await mount();
     await click(planSwitch(host, "teachers")!);
@@ -203,7 +209,8 @@ describe("who may enroll, on the Schools tab (decision 0012, decision 6)", () =>
     expect(held()).toBeUndefined();
     expect(switchBodies()).toEqual([{ role: "teachers", on: false, seen: { students: false, teachers: true }, preview: true }]);
     await click(button(sheet, "common.confirm")!);
-    await vi.waitFor(() => expect(switchBodies().filter((b) => !b.preview)).toEqual([{ role: "teachers", on: false, seen: { students: false, teachers: true }, preview: false }]));
+    await vi.waitFor(() => expect(switchBodies().filter((b) => !b.preview).map(keysOf), "the Confirm's body").toEqual(["role on seen expect shown preview"]));
+    expect(switchBodies().filter((b) => !b.preview)).toEqual([{ role: "teachers", on: false, seen: { students: false, teachers: true }, expect: PLANS_EXPECT, shown: SHOWN, preview: false }]);
   });
 
   it("while a row's switch is held, that school's switches and the bar wait, and its Undo lets them go", async () => {
