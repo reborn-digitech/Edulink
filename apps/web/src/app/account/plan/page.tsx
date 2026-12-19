@@ -32,14 +32,16 @@ export async function generateMetadata(): Promise<Metadata> {
  * not offered at their school. The plan card's Subscribe leads here (?plan=, ?school= and ?role= from the phone, and
  * ?child= for a guardian's child).
  */
-export default async function YourPlanPage({ searchParams }: { searchParams: Promise<{ plan?: string; child?: string; school?: string; role?: string }> }) {
+export default async function YourPlanPage({ searchParams }: { searchParams: Promise<{ plan?: string; child?: string | string[]; school?: string; role?: string }> }) {
   const ctx = await requireUser();
   const t = await getT();
   const locale = await getLocale();
   const params = await searchParams;
+  // A link that names its child more than once names none.
+  const child = typeof params.child === "string" ? params.child : undefined;
   const asked = personPlanSchema.safeParse(params.plan);
-  const view = await plansPageView(ctx, { child: params.child, school: params.school, role: params.role });
-  const elsewhere = params.child ? await childOfferElsewhere(ctx, params.child) : null;
+  const view = await plansPageView(ctx, { child, school: params.school, role: params.role });
+  const elsewhere = child ? await childOfferElsewhere(ctx, child) : null;
   const overview = view.overview;
   const orders = await myPassOrders(ctx);
   const cards = await Promise.all(PERSON_PLANS.map((code) => planForCard(code)));
@@ -47,7 +49,7 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
   // A window's end is an instant; the last day held is the day before it when it ends at midnight (the account page's reading too).
   const lastDay = (iso: string) => day(planLastDay(iso));
   const money = (paise: number) => formatPaise(paise, locale, { always: true });
-  const highlighted = (o: PassOffer) => (params.child ? view.marked !== null && o.holder.studentMembershipId === view.marked : asked.success && asked.data === o.plan);
+  const highlighted = (o: PassOffer) => (child ? view.marked !== null && o.holder.studentMembershipId === view.marked : asked.success && asked.data === o.plan);
   const askHere = !view.at || view.at.membershipId === ctx.membershipId || (view.at.schoolId === ctx.schoolId && view.at.role === ctx.role);
   // The person's own plan at the price at their school, the periods offered there alone; every other plan at ours.
   const priceOf = (c: (typeof cards)[number]): string => {
@@ -89,12 +91,12 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
           {t("passes.buyTitle")}
         </h2>
         <p className="text-sm text-fg-muted">{t("passes.buyIntro")}</p>
-        {elsewhere && params.child ? (
+        {elsewhere && child ? (
           <Card data-testid="child-offer-elsewhere">
             <CardBody className="space-y-3 pt-5">
               <p className="text-sm text-fg">{t("passes.childOfferElsewhere", { name: elsewhere })}</p>
               <form action={toGuardiansEntry}>
-                <input type="hidden" name="child" value={params.child} />
+                <input type="hidden" name="child" value={child} />
                 <Button type="submit">{t("passes.childOfferSwitch")}</Button>
               </form>
             </CardBody>

@@ -12,8 +12,8 @@
  * read-back go through a second, owner client. Skipped where the configuration has one role. ZZ schools marked as test
  * fixtures and ZZ-named accounts of this suite's own, removed afterwards with their entitlements, sessions, notices and
  * log rows. The sale's company and our prices come from the sale's own seam, the plans asked for and the day the sale
- * for a child under eighteen opened from theirs; no platform row is written. The switch's action, a file of this
- * change, is taken by its path where it stands, and the read for many by its name.
+ * for a child under eighteen opened from theirs; no platform row is written. The switch's action is taken by its path,
+ * and the read for many by its name, so that the suite loads where either is absent.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -57,11 +57,11 @@ import YourPlanPage from "@/app/account/plan/page";
 
 (globalThis as { React?: typeof React }).React = React;
 
-/** The switch's action, a file of this change, taken by its path where it stands. */
+/** The switch's action, taken by its path, so that the suite loads where the file is absent. */
 const ACTION = fileURLToPath(new URL("../src/app/account/plan/actions.ts", import.meta.url));
 type Action = { toGuardiansEntry?: (form: FormData) => Promise<void> };
 const action = async (): Promise<Action | null> => (existsSync(ACTION) ? ((await import(/* @vite-ignore */ ACTION)) as Action) : null);
-/** The read for many, a function of this change, taken by its name where it stands. */
+/** The read for many, taken by its name, so that the suite loads where it is absent. */
 type ReadForMany = (userIds: readonly string[], plan: "STUDENT", now: Date) => Promise<Map<string, Date | null>>;
 const readForMany = (plans as unknown as { planHeldUntilMany?: ReadForMany }).planHeldUntilMany;
 
@@ -352,5 +352,13 @@ describe.skipIf(!ENV.appUser)("a child's plan from another role's session, as th
       [held, revoked, none].map(async (account) => ((many.get(account)?.toISOString() ?? "none") === ((await plans.planHeldUntil(account, "STUDENT", now))?.toISOString() ?? "none") ? "same" : "differs")),
     );
     expect(each.join(", "), "the reads").toBe("same, same, same");
+  });
+  it("a link that names its child twice draws the Plans page with nothing of that child", async () => {
+    const { place } = await pupilAt("home");
+    const teacher = await person("Teacher");
+    await seat(teacher, "home", "TEACHER");
+    await linked(teacher, "home", place, "SCHOOL");
+    const page = await childSaleOpen(() => as(teacher, "home", "TEACHER", () => drawn({ plan: "STUDENT", child: [place, place] } as unknown as Record<string, string>).catch(() => "thrown")));
+    expect(page === "thrown" ? "thrown" : card(page), "the page").toBe("absent");
   });
 });

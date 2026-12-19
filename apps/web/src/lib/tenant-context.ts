@@ -228,9 +228,9 @@ export function forSchool<T>(schoolId: string, work: () => Promise<T>): Promise<
 }
 
 /**
- * Runs `work` for every school this person has a foot in — the "who am I,
+ * Runs `work` with the schools it is handed — the "who am I,
  * everywhere?" query: the role switcher's, and that of the few readers that
- * answer for each of those schools at once.
+ * answer for one school, or for several at once.
  *
  * THIS IS THE ONE WIDENING IN THE CODEBASE, so it is worth being exact about
  * what it does and does not open up. The request is normally scoped to the ONE
