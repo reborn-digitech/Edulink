@@ -5,7 +5,9 @@
  * ASSISTANT module is off, and teacher sessions where the school does not let its teachers offer guidance are not
  * included. The plan card and the Plans page say the same, the card at the price at the holder's school, and the order
  * of a checkout records what the plan gives there; a checkout that sends back a reading the plan no longer gives there
- * is refused with nothing written, and a waiting order is handed back only where it records the same.
+ * is refused with nothing written, and a waiting order is handed back only where it records the same. A plan of which
+ * nothing it gives is switched on for the holder is not on sale to them, the Expert plan judged by the platform's
+ * switches alone, and the plan card says so in place of Subscribe.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts). Each product
  * call runs under a session's cookie, as its request would, a door and a page under its route's own stamp; set-up,
@@ -419,7 +421,7 @@ describe.skipIf(!ENV.appUser)("what a plan gives its holder there, as the applic
     expect(drawn(page, "pass-offer-STUDENT-features-not-included"), "what that school leaves out").toBe("absent");
   });
 
-  it("a reading that includes nothing is drawn as what is not included alone", async () => {
+  it("a reading that includes nothing is drawn as what is not included alone, and that teacher's plan is not on sale", async () => {
     const teacher = await person("Teacher");
     await seat(teacher, "open", "TEACHER");
     const row = await rowOf(teacher, "open", "TEACHER", "TEACHER");
@@ -429,6 +431,7 @@ describe.skipIf(!ENV.appUser)("what a plan gives its holder there, as the applic
       expect(all ? "all" : out(offer), "the offer").toBe("all");
       const page = await pageOf(teacher, "open", "TEACHER");
       expect(`${drawn(page, "pass-offer-TEACHER-features")} ${drawn(page, "pass-offer-TEACHER-features-not-included")}`, "the groups drawn").toBe("absent drawn");
+      expect(offer?.buy, "the teacher's offer, nothing given").toBe("NOT_ON_SALE");
     });
   });
 
