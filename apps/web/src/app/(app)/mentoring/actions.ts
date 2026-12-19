@@ -11,8 +11,8 @@ type Result = { ok: boolean; error?: string };
 
 async function run(work: () => Promise<unknown>, gate: () => Promise<void> = () => assertFeatureForAction("EXPERT_SESSIONS")): Promise<Result> {
   try {
-    // Mentoring is an expert's (15 Oct 2026): closed while the platform has expert sessions off. Setting one up asks
-    // the plan too; a message in a mentorship already paired asks the switch alone, as its door does (18 Dec 2026).
+    // Mentoring is an expert's (15 Oct 2026): closed while the platform has expert sessions off. Every act here asks
+    // the plan too but a message in a mentorship already paired, which asks the switch alone, as its door does (18 Dec 2026).
     await gate();
     await work();
     revalidatePath("/mentoring");

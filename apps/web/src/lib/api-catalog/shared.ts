@@ -19,13 +19,12 @@ const FEED_ROLES: c.LimitedRoleCode[] = ["ALUMNUS", ...c.COLLEGE_ROLES];
 const GLOBAL_FEED_ROLES: c.RoleCode[] = ["ADMIN", "PRINCIPAL", "TEACHER", "STUDENT", "PARENT", "DRIVER", "LIBRARIAN", "WARDEN", "ALUMNUS", ...c.COLLEGE_ROLES];
 
 /**
- * A MENTORSHIP ALREADY PAIRED (18 Dec 2026): its three doors below ask the platform's switch alone, so it is read
- * by its pupil, its mentor, its guardians and its school, and written in by its pupil and its mentor, whatever the
- * plan and the school's enrolment; lib/mentoring.ts answers each person for their own, and the first door answers a
- * person with none of their own as the plan does (api-reads/shared.ts readMentoring). Asking for a mentor, and whom
- * to ask, stay behind the plan (community.ts).
+ * A MENTORSHIP ALREADY PAIRED (18 Dec 2026): its three doors below ask the platform's switch alone, so the plan and
+ * the school's enrolment do not decide who reads it or writes in it; lib/mentoring.ts answers each person for their own,
+ * and the first door answers a person with none of their own as the plan does (api-reads/shared.ts readMentoring).
+ * Asking for a mentor, and whom to ask, stay behind the plan (community.ts).
  */
-const PAIRED = "a mentorship of their own is read by its pupil, its mentor, its guardians and its school, and written in by its pupil and its mentor, whatever the plan and the school's enrolment; asking for a mentor stays behind the plan (mentoring, 18 Dec 2026)";
+const PAIRED = "the plan and the school's enrolment do not decide who reads a mentorship or writes in it: each person reads and writes as the mentorship's own rules allow; asking for a mentor stays behind the plan (mentoring, 18 Dec 2026)";
 
 /**
  * shared: the pages every role reads, and the expert's own. Access says who
