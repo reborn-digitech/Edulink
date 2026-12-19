@@ -15,6 +15,7 @@ import { conversationSchools, listConversations, peopleToMessage } from "@/lib/c
 import { listThreads } from "@/lib/remarks";
 import { getCompetition, leaderboard, listCompetitions, pendingConsents } from "@/lib/competitions";
 import { listMentorRequests, listMentorships } from "@/lib/mentoring";
+import { assertFeatureOn } from "@/lib/platform-features";
 import {
   closedYearsForPupil,
   listClosedYears,
@@ -386,6 +387,10 @@ export async function readCompetition(ctx: ActiveContext, competitionId: string)
 export async function readMentoring(ctx: ActiveContext, opts: { status?: string }) {
   const reviews = ctx.role === "ADMIN" || ctx.role === "PRINCIPAL";
   const [threads, requests] = await Promise.all([listMentorships(ctx), reviews ? listMentorRequests(ctx) : Promise.resolve([])]);
+  // The door asks the platform's switch alone (its planFree), so the mentorships a person has are read whatever their
+  // plan (18 Dec 2026); a person with none is answered as the plan answers them: the plan they lack, or not found where
+  // the feature is hidden from them at their school (decision 0012, decision 3).
+  if (threads.length === 0) await assertFeatureOn("EXPERT_SESSIONS", ctx);
   const statusFilter = opts.status === "ACTIVE" || opts.status === "CLOSED" || opts.status === "REQUESTED" ? opts.status : null;
   return {
     threads: statusFilter ? threads.filter((t) => t.status === statusFilter) : threads,

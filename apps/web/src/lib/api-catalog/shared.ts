@@ -19,6 +19,15 @@ const FEED_ROLES: c.LimitedRoleCode[] = ["ALUMNUS", ...c.COLLEGE_ROLES];
 const GLOBAL_FEED_ROLES: c.RoleCode[] = ["ADMIN", "PRINCIPAL", "TEACHER", "STUDENT", "PARENT", "DRIVER", "LIBRARIAN", "WARDEN", "ALUMNUS", ...c.COLLEGE_ROLES];
 
 /**
+ * A MENTORSHIP ALREADY PAIRED (18 Dec 2026): its three doors below ask the platform's switch alone, so it is read
+ * by its pupil, its mentor, its guardians and its school, and written in by its pupil and its mentor, whatever the
+ * plan and the school's enrolment; lib/mentoring.ts answers each person for their own, and the first door answers a
+ * person with none of their own as the plan does (api-reads/shared.ts readMentoring). Asking for a mentor, and whom
+ * to ask, stay behind the plan (community.ts).
+ */
+const PAIRED = "a mentorship of their own is read by its pupil, its mentor, its guardians and its school, and written in by its pupil and its mentor, whatever the plan and the school's enrolment; asking for a mentor stays behind the plan (mentoring, 18 Dec 2026)";
+
+/**
  * shared: the pages every role reads, and the expert's own. Access says who
  * answers 2xx; where it is "signed-in" the lib function behind the handler
  * still refuses what a role may not see (a guardian cannot post, a pupil's
@@ -67,10 +76,10 @@ export const SHARED: Endpoint[] = [
   { method: "POST", path: "/api/v1/shared/enquiries", feature: "JOB_BOARD", featureInHandler: "an enquiry about a vacancy is refused 404 FEATURE_OFF while the JOB_BOARD feature is off; an admission enquiry is always open (src/lib/enquiries.ts)", summary: "Ask a school about admission or a vacancy", access: "signed-in", request: c.enquiryOpenBodySchema, response: c.enquiryOpenedSchema, emptyBodyStatus: 422 },
   { method: "POST", path: "/api/v1/shared/enquiries/{enquiryId}/reply", summary: "Reply in an enquiry thread", access: "signed-in", request: c.enquiryReplyBodySchema, reach: { ADMIN: "ownSchool", PRINCIPAL: "ownSchool", TEACHER: "self", STUDENT: "self", PARENT: "self", EXPERT: "self" }, response: c.enquiryOpenedSchema, emptyBodyStatus: 422, sample: (f) => (f.enquiryId ? `/api/v1/shared/enquiries/${f.enquiryId}/reply` : null) },
   // ---- mentoring ------------------------------------------------------------
-  { method: "GET", path: "/api/v1/shared/mentoring", feature: "EXPERT_SESSIONS", summary: "My mentorships, and the requests waiting on the office", access: "signed-in", response: c.mentoringPageSchema },
+  { method: "GET", path: "/api/v1/shared/mentoring", feature: "EXPERT_SESSIONS", planFree: PAIRED, summary: "My mentorships, and the requests waiting on the office; a person with none of their own is answered as the plan answers them, 402 PLAN_REQUIRED or 404 FEATURE_OFF", access: "signed-in", response: c.mentoringPageSchema },
   // Pupil 01's active mentorship (scripts/sweep-doors.ts): read by the office, the pupil's teacher, the pupil and their parent; another expert's is a 404. The write carries no sampleBody: a message is a row in a child's conversation with an outside adult.
-  { method: "GET", path: "/api/v1/shared/mentoring/{threadId}", feature: "EXPERT_SESSIONS", summary: "One mentorship and its messages", access: "signed-in", reach: { ADMIN: "ownSchool", PRINCIPAL: "ownSchool", TEACHER: "teachesClass", STUDENT: "ownChild", PARENT: "ownChild", EXPERT: "self" }, response: c.mentoringThreadDetailSchema, sample: (f) => (f.mentorThreadId ? `/api/v1/shared/mentoring/${f.mentorThreadId}` : null) },
-  { method: "POST", path: "/api/v1/shared/mentoring/{threadId}/messages", feature: "EXPERT_SESSIONS", summary: "The mentor or the pupil writes", access: "signed-in", request: c.mentoringMessageBodySchema, reach: { ADMIN: "ownSchool", PRINCIPAL: "ownSchool", TEACHER: "teachesClass", STUDENT: "ownChild", PARENT: "ownChild", EXPERT: "self" }, response: c.okSchema, emptyBodyStatus: 422, sample: (f) => (f.mentorThreadId ? `/api/v1/shared/mentoring/${f.mentorThreadId}/messages` : null) },
+  { method: "GET", path: "/api/v1/shared/mentoring/{threadId}", feature: "EXPERT_SESSIONS", planFree: PAIRED, summary: "One mentorship and its messages", access: "signed-in", reach: { ADMIN: "ownSchool", PRINCIPAL: "ownSchool", TEACHER: "teachesClass", STUDENT: "ownChild", PARENT: "ownChild", EXPERT: "self" }, response: c.mentoringThreadDetailSchema, sample: (f) => (f.mentorThreadId ? `/api/v1/shared/mentoring/${f.mentorThreadId}` : null) },
+  { method: "POST", path: "/api/v1/shared/mentoring/{threadId}/messages", feature: "EXPERT_SESSIONS", planFree: PAIRED, summary: "The mentor or the pupil writes", access: "signed-in", request: c.mentoringMessageBodySchema, reach: { ADMIN: "ownSchool", PRINCIPAL: "ownSchool", TEACHER: "teachesClass", STUDENT: "ownChild", PARENT: "ownChild", EXPERT: "self" }, response: c.okSchema, emptyBodyStatus: 422, sample: (f) => (f.mentorThreadId ? `/api/v1/shared/mentoring/${f.mentorThreadId}/messages` : null) },
   // ---- the year archive, the vacancies board ----------------------------------
   { method: "GET", path: "/api/v1/shared/archive", summary: "The closed years, one opened as this role sees it", access: SCHOOL_ROLES, reach: { ADMIN: "ownSchool", PRINCIPAL: "ownSchool", TEACHER: "self", STUDENT: "ownChild", PARENT: "ownChild" }, reachRefusal: "filters", response: c.archivePageSchema },
   { method: "GET", path: "/api/v1/shared/vacancies", feature: "JOB_BOARD", summary: "The platform-wide board of open vacancies", access: ["TEACHER", "ADMIN", "PRINCIPAL"], response: c.vacanciesBoardSchema },

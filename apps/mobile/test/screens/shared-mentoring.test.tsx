@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
-import { mentoringPageSchema } from "@edulink/contracts";
+import { PLATFORM_FEATURES, mentoringPageSchema } from "@edulink/contracts";
 import { Mentoring } from "@/screens/shared/mentoring";
-import { gated, json, mountStaff, refused } from "./staff-harness";
+import { gated, json, me as staffMe, mountStaff, refused } from "./staff-harness";
 
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
 jest.mock("expo-router", () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => mockRouter.params }));
@@ -17,6 +17,7 @@ const PAGE = mentoringPageSchema.parse({
   ],
   requests: [{ threadId: "mt4", studentName: "ZZ Kiran", studentMembershipId: "p4", expertName: "ZZ Guide", expertHeadline: "Robotics", expertVerified: true, purpose: "ZZ Robotics help", askedAt: hourAgo }],
 });
+const OWN = mentoringPageSchema.parse({ threads: [PAGE.threads[0]], requests: [] });
 
 beforeEach(() => {
   mockRouter.push.mockReset();
@@ -97,5 +98,23 @@ describe("mentoring", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("ZZ not now.");
     await fireEvent.press(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(calls().filter((c) => c.line === `GET ${PATH}`).length).toBe(2));
+  });
+
+  it("a pupil from whom signing up with an expert is hidden at their school reads the mentorships of their own, with nothing that offers a new ask and no plan card", async () => {
+    await mountStaff(<Mentoring />, "STUDENT", { [`GET ${PATH}`]: () => json(OWN) }, { me: { ...staffMe("STUDENT"), features: [...PLATFORM_FEATURES], hidden: { features: ["EXPERT_SESSIONS"], onceSets: false, mentorships: true } } });
+    await screen.findByText("ZZ Asha & ZZ Mentor");
+    expect(`the card, the asks: ${screen.queryAllByTestId("plan-lock").length} ${screen.queryAllByRole("button", { name: "Ask for a mentor" }).length}`).toBe("the card, the asks: 0 0");
+  });
+
+  it("a pupil without the Student plan where their school is enabled for it meets the plan card for asking in place of the ask, with the mentorships of their own", async () => {
+    await mountStaff(<Mentoring />, "STUDENT", { [`GET ${PATH}`]: () => json(OWN) }, { me: { ...staffMe("STUDENT"), features: [...PLATFORM_FEATURES], locked: ["EXPERT_SESSIONS"] } });
+    await screen.findByText("ZZ Asha & ZZ Mentor");
+    expect(`the card, the asks: ${screen.queryAllByTestId("plan-lock").length} ${screen.queryAllByRole("button", { name: "Ask for a mentor" }).length}`).toBe("the card, the asks: 1 0");
+  });
+
+  it("an expert without the Expert plan reads the mentorships paired with them, with no plan card", async () => {
+    await mountStaff(<Mentoring />, "EXPERT", { [`GET ${PATH}`]: () => json(OWN) }, { me: { ...staffMe("EXPERT"), features: [...PLATFORM_FEATURES], locked: ["EXPERT_SESSIONS"] } });
+    await screen.findByText("ZZ Asha & ZZ Mentor");
+    expect(`the card: ${screen.queryAllByTestId("plan-lock").length}`).toBe("the card: 0");
   });
 });

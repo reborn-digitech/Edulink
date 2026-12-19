@@ -64,6 +64,16 @@ export function tabFeaturesOf(me: { features?: readonly FeatureCode[]; hidden?: 
   return keep ? [...shown, "QUESTION_BANK"] : shown;
 }
 
+/**
+ * The More menu's screens a pupil keeps for what is already theirs where its feature is hidden from them at their
+ * school (decision 0012, decision 3; /me's `hidden.mentorships`, 18 Dec 2026): Mentoring, while a mentorship their
+ * school paired for them has not ended, read and carried on there with no card and no ask; no other entry of the
+ * feature comes back with it. An older server sends no `mentorships`, and nothing is kept.
+ */
+export function menuScreensKeptOf(me: { hidden?: { features: readonly FeatureCode[]; mentorships?: boolean } } | null | undefined): readonly string[] {
+  return me?.hidden?.mentorships === true && me.hidden.features.includes("EXPERT_SESSIONS") ? ["/(app)/mentoring"] : [];
+}
+
 /** Whether an entry's feature (any of a list) is among `on`; an entry with none always is. */
 export function featureShown(item: { feature?: FeatureField }, on: readonly string[]): boolean {
   if (!item.feature) return true;
@@ -910,10 +920,11 @@ export const HIDDEN_SCREENS = [
 /**
  * The More sheet's entries for a role, grouped in the web's order with the person's own pages (`me`) first; an entry
  * whose module the school has off, or whose duty the person does not hold (5 Oct 2026), is left out; so is a school-only
- * entry while the active place is a college (TA-269).
+ * entry while the active place is a college (TA-269). `kept` (18 Dec 2026): screens kept beside their feature, for what
+ * is already the person's (menuScreensKeptOf).
  */
-export function menuFor(role: RoleCode, modules?: readonly string[], duties: readonly string[] = [], streams: readonly string[] = [], features: readonly string[] = FEATURES_BEFORE_SWITCHES, college = false): { group: MenuGroup; items: MenuItem[] }[] {
-  const shown = MENU[role].filter((item) => (!item.module || !modules || modules.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && (!item.streams || streams.length === 0 || item.streams.some((s) => streams.includes(s))) && featureShown(item, features) && !(college && item.schoolOnly));
+export function menuFor(role: RoleCode, modules?: readonly string[], duties: readonly string[] = [], streams: readonly string[] = [], features: readonly string[] = FEATURES_BEFORE_SWITCHES, college = false, kept: readonly string[] = []): { group: MenuGroup; items: MenuItem[] }[] {
+  const shown = MENU[role].filter((item) => (!item.module || !modules || modules.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && (!item.streams || streams.length === 0 || item.streams.some((s) => streams.includes(s))) && (featureShown(item, features) || (item.screen !== undefined && kept.includes(item.screen))) && !(college && item.schoolOnly));
   return [ME_MENU_GROUP, ...menuGroupsFor(role)].map((group) => ({ group, items: shown.filter((item) => item.group === group) })).filter((g) => g.items.length > 0);
 }
 

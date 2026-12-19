@@ -5,13 +5,15 @@ import { requireApiUser, requireApiRole, AccessError } from "@/lib/tenancy";
 import { createMentorship, consentToMentorship, closeMentorship, postMentorMessage, requestMentor, decideMentorRequest } from "@/lib/mentoring";
 import { getT } from "@/lib/i18n/server";
 import { assertFeatureForAction } from "@/lib/feature-page";
+import { assertFeatureSwitchOn } from "@/lib/platform-features";
 
 type Result = { ok: boolean; error?: string };
 
-async function run(work: () => Promise<unknown>): Promise<Result> {
+async function run(work: () => Promise<unknown>, gate: () => Promise<void> = () => assertFeatureForAction("EXPERT_SESSIONS")): Promise<Result> {
   try {
-    // Mentoring is an expert's (15 Oct 2026): closed while the platform has expert sessions off.
-    await assertFeatureForAction("EXPERT_SESSIONS");
+    // Mentoring is an expert's (15 Oct 2026): closed while the platform has expert sessions off. Setting one up asks
+    // the plan too; a message in a mentorship already paired asks the switch alone, as its door does (18 Dec 2026).
+    await gate();
     await work();
     revalidatePath("/mentoring");
     return { ok: true };
@@ -42,7 +44,7 @@ export async function close(threadId: string) {
 }
 
 export async function say(threadId: string, body: string) {
-  return run(async () => postMentorMessage(await requireApiUser(), threadId, body));
+  return run(async () => postMentorMessage(await requireApiUser(), threadId, body), () => assertFeatureSwitchOn(["EXPERT_SESSIONS"]));
 }
 
 /**

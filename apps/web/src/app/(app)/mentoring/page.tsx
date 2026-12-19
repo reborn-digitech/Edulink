@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HandshakeIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { requireUser } from "@/lib/tenancy";
+import { notFound } from "next/navigation";
+import { accessTo } from "@/lib/platform-features";
+import { PlanCard } from "@/components/plan-card";
 import {
   MAX_OPEN_REQUESTS,
   listMentorRequests,
@@ -52,18 +55,29 @@ export default async function MentoringPage({
   const { status: rawStatus } = await searchParams;
   const t = await getT();
   const ctx = await requireUser();
-  const isStaff = ctx.role === "ADMIN" || ctx.role === "TEACHER";
+  // Signing up with an expert, for this person (decision 0012, decision 3 and point 21): open; behind a plan they do
+  // not hold, a pupil's plan card under the ask's own heading, where the ask would be; or hidden from them at their
+  // school, nothing of it. The mentorships already theirs are drawn whatever the plan, as their doors answer them
+  // (18 Dec 2026); with none, the card alone, or a page that is not found where the feature is hidden.
+  const access = await accessTo(["EXPERT_SESSIONS"], ctx);
+  if (access.state === "off") notFound();
+  const signUp = access.state === "open";
+  const isStaff = signUp && (ctx.role === "ADMIN" || ctx.role === "TEACHER");
   // Reviewing requests is the ADMIN's and the PRINCIPAL's, not every teacher's
   // — a pupil asking an outside adult into their life is a school-level
   // decision. `listMentorRequests` enforces it; this only decides what to fetch.
-  const reviews = ctx.role === "ADMIN" || ctx.role === "PRINCIPAL";
+  const reviews = signUp && (ctx.role === "ADMIN" || ctx.role === "PRINCIPAL");
 
   const [threads, options, askable, requests] = await Promise.all([
     listMentorships(ctx),
     isStaff ? pairingOptions(ctx) : Promise.resolve({ experts: [], pupils: [] }),
-    requestableExperts(ctx),
+    signUp ? requestableExperts(ctx) : Promise.resolve([]),
     reviews ? listMentorRequests(ctx) : Promise.resolve([]),
   ]);
+  if (!signUp && threads.length === 0) {
+    if (access.state === "plan") return <PlanCard plan={access.plan} feature={access.feature} />;
+    notFound();
+  }
   const waiting = threads.filter((t) => t.awaitingConsent);
   const myOpenRequests = threads.filter((t) => t.status === "REQUESTED").length;
   const statusFilter = rawStatus === "ACTIVE" || rawStatus === "CLOSED" || rawStatus === "REQUESTED" ? rawStatus : null;
@@ -73,11 +87,20 @@ export default async function MentoringPage({
     <div className="space-y-5">
       <PageHeader title={t("feature.mentoring")} description={t("mentoring.intro")} />
 
+      {access.state === "plan" && ctx.role === "STUDENT" && (
+        <section aria-labelledby="mentoring-ask-locked" className="space-y-2.5">
+          <h2 id="mentoring-ask-locked" className="text-sm font-semibold text-fg">
+            {t("mentoring.askTitle")}
+          </h2>
+          <PlanCard plan={access.plan} feature={access.feature} />
+        </section>
+      )}
+
       {isStaff && <PairForm experts={options.experts} pupils={options.pupils} />}
 
       {reviews && <RequestQueue requests={requests} />}
 
-      {ctx.role === "STUDENT" && (
+      {signUp && ctx.role === "STUDENT" && (
         <AskForm experts={askable} openRequests={myOpenRequests} max={MAX_OPEN_REQUESTS} />
       )}
 

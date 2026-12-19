@@ -5,11 +5,12 @@ import { useQuery } from "@tanstack/react-query";
 import { mentoringPageSchema } from "@edulink/contracts";
 import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/components";
+import { PlanLock } from "@/components/plan-lock";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
-import { useRole } from "@/lib/session";
+import { useRole, useSession } from "@/lib/session";
 import { Chips } from "../staff/shared";
 import { Note, Pill, relativeTime } from "../family/shared";
 
@@ -30,6 +31,15 @@ export function Mentoring() {
   const { locale } = useLocale();
   const router = useRouter();
   const role = useRole();
+  const session = useSession();
+  // Signing up with an expert, for this person (decision 0012, decision 3 and point 21; /me's `locked` and
+  // `hidden`): behind a plan they do not hold, a pupil's plan card under the ask's heading, where the ask would be,
+  // as the web's page draws it; hidden at their school, nothing of it. The mentorships already theirs are drawn
+  // below either way, as their door answers them (18 Dec 2026).
+  const locked = session.status === "signed-in" && (session.me.locked ?? []).includes("EXPERT_SESSIONS");
+  const lockedPlan = locked && role === "STUDENT" ? "STUDENT" : null;
+  const hiddenHere = session.status === "signed-in" && (session.me.hidden?.features ?? []).includes("EXPERT_SESSIONS");
+  const mayAsk = role === "STUDENT" && lockedPlan === null && !hiddenHere;
   const [status, setStatus] = useState<Status>("");
   const query = useQuery({
     queryKey: ["shared", "mentoring"],
@@ -45,7 +55,7 @@ export function Mentoring() {
   const setUp = () => router.push("/(app)/mentoring-setup" as never);
 
   const door = () => {
-    if (role === "STUDENT") return <Button label={t("mentoring.askTitle")} variant="secondary" onPress={setUp} />;
+    if (role === "STUDENT") return mayAsk ? <Button label={t("mentoring.askTitle")} variant="secondary" onPress={setUp} /> : null;
     if (isStaff) return <Button label={t("mentoring.setUp")} variant="secondary" onPress={setUp} />;
     if (role === "PARENT") return <Button label={t("nav.experts")} variant="secondary" onPress={() => router.push("/(app)/experts" as never)} />;
     return <Button label={t("nav.messages")} variant="secondary" onPress={() => router.push("/(app)/messages" as never)} />;
@@ -57,8 +67,16 @@ export function Mentoring() {
       {query.isError ? <Failed message={query.error.message} planFrom={query.error} onRetry={() => void query.refetch()} /> : null}
       {data ? (
         <>
+          {lockedPlan ? (
+            <>
+              <Text variant="lg" bold accessibilityRole="header">
+                {t("mentoring.askTitle")}
+              </Text>
+              <PlanLock plan={lockedPlan} feature="EXPERT_SESSIONS" />
+            </>
+          ) : null}
           {isStaff ? <Button label={t("mentoring.setUp")} variant="secondary" onPress={setUp} /> : null}
-          {role === "STUDENT" ? <Button label={t("mentoring.askTitle")} variant="secondary" onPress={setUp} /> : null}
+          {mayAsk ? <Button label={t("mentoring.askTitle")} variant="secondary" onPress={setUp} /> : null}
           {requests.length > 0 ? (
             <Card title={requests.length === 1 ? t("mentoring.askingOne") : t("mentoring.askingMany", { count: requests.length })}>
               <Text variant="xs" tone="muted">

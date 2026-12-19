@@ -85,4 +85,19 @@ describe("the phone's menus follow the platform's features", () => {
     expect(featuresOf(withSets)).not.toContain("QUESTION_BANK");
     expect(tabFeaturesOf(withSets)).not.toContain("ASSISTANT");
   });
+
+  it("keeps a pupil's Mentoring in More while /me says a mentorship their school paired for them lasts, where signing up with an expert is hidden, and nothing else with it; an older server's /me keeps nothing", () => {
+    const user = { id: "u", name: "A", preferredName: null, email: null, avatarKey: null, isMinor: false, locale: "en" };
+    const pupil = meSchema.parse({ user, active: { schoolId: "s1", role: "STUDENT", membershipId: "m1" }, contexts: [], features: PLATFORM_FEATURES.filter((code) => code !== "TEACHER_SESSIONS") });
+    const keptOf = (jest.requireActual("@/lib/nav") as Partial<typeof import("@/lib/nav")>).menuScreensKeptOf;
+    const more = (me: typeof pupil) => menuFor("STUDENT", [], [], [], featuresOf(me), false, keptOf?.(me) ?? []).flatMap((g) => g.items.map((item) => item.screen));
+    const word = (me: typeof pupil) => (more(me).includes("/(app)/mentoring") ? "kept" : "gone");
+    const held = meSchema.parse({ ...pupil, hidden: { features: ["EXPERT_SESSIONS"], onceSets: false, mentorships: true } });
+    const none = meSchema.parse({ ...pupil, hidden: { features: ["EXPERT_SESSIONS"], onceSets: false, mentorships: false } });
+    expect(`Mentoring in More, held then not: ${word(held)} ${word(none)}`).toBe("Mentoring in More, held then not: kept gone");
+    // Nothing else of the feature comes back with it.
+    expect(more(held)).not.toContain("/(app)/sessions");
+    // An older server's /me says nothing of a mentorship, and nothing is kept.
+    expect(word(meSchema.parse({ ...pupil, hidden: { features: ["EXPERT_SESSIONS"], onceSets: false } }))).toBe("gone");
+  });
 });

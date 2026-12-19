@@ -152,7 +152,9 @@ export const FEATURE_PAGES: readonly { prefix: string; features: readonly Featur
   { prefix: "/teacher/contributions", features: ["QUESTION_GIG"] },
   { prefix: "/teacher/guidance", features: ["TEACHER_SESSIONS"] },
   { prefix: "/experts", features: ["EXPERT_SESSIONS"] },
-  { prefix: "/mentoring", features: ["EXPERT_SESSIONS"] },
+  // Mentoring asks the switch alone, as its doors of reading and writing do; for a person with no mentorship of their
+  // own the page draws the plan card, or is not found, as the plan answers them (src/app/(app)/mentoring/page.tsx).
+  { prefix: "/mentoring", features: ["EXPERT_SESSIONS"], planFree: true },
   { prefix: "/expert/availability", features: ["EXPERT_SESSIONS"] },
   { prefix: "/expert/sessions", features: ["EXPERT_SESSIONS"] },
   { prefix: "/expert/bookings", features: ["EXPERT_SESSIONS"], planFree: true },

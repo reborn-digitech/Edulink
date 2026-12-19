@@ -248,11 +248,15 @@ describe("the gate and the envelope", () => {
         "GET /api/v1/gigs/sessions/{bookingId}/join",
         "GET /api/v1/practice/once",
         "GET /api/v1/shared/expert/bookings",
+        // a mentorship already paired is read and carried on whatever the plan (18 Dec 2026).
+        "GET /api/v1/shared/mentoring",
+        "GET /api/v1/shared/mentoring/{threadId}",
         "POST /api/v1/expert/calendar/token",
         "POST /api/v1/expert/payout",
         "POST /api/v1/expert/payout/link",
         "POST /api/v1/practice/once",
         "POST /api/v1/practice/once/answer",
+        "POST /api/v1/shared/mentoring/{threadId}/messages",
       ].sort(),
     );
     expect(await gateRequest("GET /api/v1/expert/earnings", { role: "EXPERT", schoolId: null, userId: ids.expert })).toBe("pass");

@@ -1347,6 +1347,9 @@
                         },
                         "onceSets": {
                           "type": "boolean"
+                        },
+                        "mentorships": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -1688,6 +1691,9 @@
                           }
                         },
                         "onceSets": {
+                          "type": "boolean"
+                        },
+                        "mentorships": {
                           "type": "boolean"
                         }
                       },
@@ -33045,7 +33051,7 @@
     },
     "/api/v1/shared/mentoring": {
       "get": {
-        "summary": "My mentorships, and the requests waiting on the office",
+        "summary": "My mentorships, and the requests waiting on the office; a person with none of their own is answered as the plan answers them, 402 PLAN_REQUIRED or 404 FEATURE_OFF",
         "description": "Any signed-in session but a limited role's (the module roles DRIVER, LIBRARIAN, WARDEN, ALUMNUS; the college's FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS; RECRUITER; and SUPPORT, the support staff).",
         "security": [
           {
@@ -33054,10 +33060,7 @@
         ],
         "x-access": "signed-in",
         "x-feature": "EXPERT_SESSIONS",
-        "x-plans": [
-          "STUDENT",
-          "EXPERT"
-        ],
+        "x-plan-free": "a mentorship of their own is read by its pupil, its mentor, its guardians and its school, and written in by its pupil and its mentor, whatever the plan and the school's enrolment; asking for a mentor stays behind the plan (mentoring, 18 Dec 2026)",
         "responses": {
           "200": {
             "description": "OK",
@@ -33178,16 +33181,6 @@
               }
             }
           },
-          "402": {
-            "description": "PLAN_REQUIRED: the feature is on and this person's role needs a plan they do not hold; `plan` names it",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
           "403": {
             "description": "This role may not",
             "content": {
@@ -33232,10 +33225,7 @@
         ],
         "x-access": "signed-in",
         "x-feature": "EXPERT_SESSIONS",
-        "x-plans": [
-          "STUDENT",
-          "EXPERT"
-        ],
+        "x-plan-free": "a mentorship of their own is read by its pupil, its mentor, its guardians and its school, and written in by its pupil and its mentor, whatever the plan and the school's enrolment; asking for a mentor stays behind the plan (mentoring, 18 Dec 2026)",
         "x-reach": {
           "ADMIN": "ownSchool",
           "PRINCIPAL": "ownSchool",
@@ -33347,16 +33337,6 @@
               }
             }
           },
-          "402": {
-            "description": "PLAN_REQUIRED: the feature is on and this person's role needs a plan they do not hold; `plan` names it",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
           "403": {
             "description": "This role may not",
             "content": {
@@ -33411,10 +33391,7 @@
         ],
         "x-access": "signed-in",
         "x-feature": "EXPERT_SESSIONS",
-        "x-plans": [
-          "STUDENT",
-          "EXPERT"
-        ],
+        "x-plan-free": "a mentorship of their own is read by its pupil, its mentor, its guardians and its school, and written in by its pupil and its mentor, whatever the plan and the school's enrolment; asking for a mentor stays behind the plan (mentoring, 18 Dec 2026)",
         "x-reach": {
           "ADMIN": "ownSchool",
           "PRINCIPAL": "ownSchool",
@@ -33448,16 +33425,6 @@
           },
           "401": {
             "description": "No or invalid session",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "PLAN_REQUIRED: the feature is on and this person's role needs a plan they do not hold; `plan` names it",
             "content": {
               "application/json": {
                 "schema": {

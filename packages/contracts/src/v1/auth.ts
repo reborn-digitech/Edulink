@@ -145,10 +145,12 @@ export const meSchema = z.object({
    * the plan, and their school is not enabled for it. Their tabs, entries and search hits go, and their doors answer 404
    * FEATURE_OFF, as a feature switched off for everyone does; none of them is ever in `locked`, so no priced card is drawn
    * for them. `onceSets`: whether a pupil from whom practice is hidden has a set a teacher assigned, which keeps the
-   * pupil's Practice entry for those sets alone (decision 0012, decision 8). Optional: an older server says nothing
-   * (nothing hidden), and an older phone ignores it.
+   * pupil's Practice entry for those sets alone (decision 0012, decision 8). `mentorships` (18 Dec 2026): whether a
+   * pupil from whom signing up with an expert is hidden has a mentorship their school paired for them that has not
+   * ended, which keeps the pupil's Mentoring entry; absent from an older server, which keeps nothing. Optional: an
+   * older server says nothing (nothing hidden), and an older phone ignores it.
    */
-  hidden: z.object({ features: z.array(platformFeatureSchema), onceSets: z.boolean() }).optional(),
+  hidden: z.object({ features: z.array(platformFeatureSchema), onceSets: z.boolean(), mentorships: z.boolean().optional() }).optional(),
 });
 export type Me = z.infer<typeof meSchema>;
 

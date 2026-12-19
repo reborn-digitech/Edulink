@@ -1,6 +1,7 @@
 import { Linking } from "react-native";
 import { fireEvent, screen } from "@testing-library/react-native";
 import { More } from "@/screens/shared/more";
+import { PLATFORM_FEATURES } from "@edulink/contracts";
 import { json, me, mountStaff } from "./staff-harness";
 import { __setOutboxStore, enqueue, memoryOutbox, setOutboxOwner } from "@/lib/outbox";
 import { keyStore } from "@/lib/storage";
@@ -146,5 +147,11 @@ describe("the More sheet in the office's seven groups (27 Oct 2026, item 3)", ()
     expect(screen.getByRole("button", { name: "Me" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Day to day" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Teaching" })).toBeNull();
+  });
+
+  it("a pupil from whom signing up with an expert is hidden keeps Mentoring here while a mentorship their school paired for them lasts", async () => {
+    await mountStaff(<More />, "STUDENT", {}, { me: { ...me("STUDENT"), features: [...PLATFORM_FEATURES], hidden: { features: ["EXPERT_SESSIONS"], onceSets: false, mentorships: true } } });
+    await screen.findByText("School life");
+    expect(`Mentoring: ${screen.queryAllByRole("button", { name: "Mentoring" }).length}`).toBe("Mentoring: 1");
   });
 });

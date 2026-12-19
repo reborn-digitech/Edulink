@@ -28,7 +28,7 @@ import { isLimitedRole, ROLE_HOME, type Role } from "@/lib/constants";
 import { dutiesForRole, MODULE_OF_ROLE } from "@edulink/contracts";
 import { todayKey } from "@/lib/dates";
 import { warmPlan, warmUp } from "./sweep-warm";
-import { describeGateState, featurePageOf, gateFlags, pageGate, readGateState, runSwitches, type GateState } from "./sweep-features";
+import { accessFor, describeGateState, featurePageOf, gateFlags, pageGate, readGateState, runSwitches, type GateState } from "./sweep-features";
 import { navWalkPlan } from "./sweep-nav";
 import { request as httpRequest } from "node:http";
 
@@ -200,6 +200,10 @@ async function check(actor: Actor | null, path: string, expected = 200, note = "
   // decision 8): a 200 that is no plan card. The sweep does not read who has sets, so it takes that answer as well.
   const setsAlone = g?.state === "hidden" && featurePageOf(path)?.prefix === "/student/practice";
   if (setsAlone) alsoOk.push(200);
+  // A pupil from whom signing up with an expert is hidden at their school reads Mentoring where they have a mentorship
+  // or an ask of their own, and meets the app's not-found where they have none (decision 0012, decision 3). The sweep
+  // does not read who has one, so it takes the not-found as well.
+  if (actor !== null && path.split("?")[0] === "/mentoring" && accessFor(["EXPERT_SESSIONS"], { role: actor.role, userId: actor.userId, schoolId: actor.schoolId }, gate).state === "hidden") alsoOk.push(404);
   const { status, loc, body } = await hit(actor, path);
   // A locked page is the layout's plan card in place of its children: a plain 200 that carries the card. The pages under
   // a plan return nothing while the person lacks it (website-two, 16 Oct 2026), so no not-found marker rides along.

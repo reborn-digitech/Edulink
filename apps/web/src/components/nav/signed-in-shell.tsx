@@ -18,6 +18,7 @@ import { streamsOf } from "@/lib/streams";
 import { hiddenByFeature, hiddenByKind, PHONE_BAR } from "@/lib/nav";
 import { accessTo } from "@/lib/platform-features";
 import { menuFeaturesFor } from "@/lib/practice-once";
+import { mentoringKept } from "@/lib/mentorship-held";
 import { ASSISTANT_NOT_FOR } from "@/lib/nav";
 import { institutionKindsForFamily } from "@/lib/family-child";
 import { isCollegeKind, streamLabel } from "@/lib/institution";
@@ -115,10 +116,12 @@ export async function SignedInShell({
   }
   // A platform feature's entries (15 Oct 2026) exist while the platform has it on (platform-features.ts `featuresFor`,
   // the switch alone: a feature behind a plan the person lacks keeps its entry, which leads to the card), for every role,
-  // and not where it is hidden from this person at their school (decision 0012, decision 3; `hiddenFor`).
+  // and not where it is hidden from this person at their school (decision 0012, decision 3; `hiddenFor`), but for a
+  // pupil's Mentoring while a mentorship their school paired for them lasts (mentorship-held.ts, 18 Dec 2026).
   const shownFeatures = NAV[role].some((item) => item.feature) || PHONE_BAR[role].some((item) => item.feature) ? await menuFeaturesFor(session) : [];
   if (NAV[role].some((item) => item.feature)) {
-    for (const href of hiddenByFeature(NAV[role], shownFeatures)) if (!hiddenHrefs.includes(href)) hiddenHrefs.push(href);
+    const kept = await mentoringKept(session, shownFeatures);
+    for (const href of hiddenByFeature(NAV[role], shownFeatures)) if (!hiddenHrefs.includes(href) && !kept.includes(href)) hiddenHrefs.push(href);
   }
   // A duty's entries (5 Oct 2026) exist only for a FACULTY or HOD who holds the duty (lib/duties.ts); the head's pages
   // only for an ADMIN the head has given them, or at a school with no head (owner-batch-item9).

@@ -514,7 +514,11 @@ export async function closeMentorship(session: ActiveContext, threadId: string):
   }
 }
 
-/** The statuses in which a mentorship holds one of the expert's mentee places (TA-532): approved, or agreed to. */
+/**
+ * The statuses in which a mentorship holds one of the expert's mentee places (TA-532): approved, or agreed to. Where
+ * signing up is hidden from a pupil, their Mentoring entry is kept for a mentorship in either (holdsMentorship,
+ * mentorship-held.ts, whose comment names these statuses): a change to one meets the other.
+ */
 const HOLDS_A_PLACE = ["PENDING_CONSENT", "ACTIVE"];
 
 /**

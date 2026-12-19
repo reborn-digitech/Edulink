@@ -10,6 +10,7 @@ import { streamsOf } from "@/lib/streams";
 import { myAdminDuties, myDuties } from "@/lib/duties";
 import { featuresFor, hiddenFor, lockedFor } from "@/lib/platform-features";
 import { hasOnceSets } from "@/lib/practice-once";
+import { holdsMentorship } from "@/lib/mentorship-held";
 import type { ActiveContext } from "@/lib/session";
 import { createApiSession, listContexts, bearerToken, getSession } from "@/lib/session";
 import { resolveContext } from "@/lib/resolve-context";
@@ -303,12 +304,15 @@ export async function meBody(ctx: ActiveContext) {
 /**
  * What /api/v1/me's `hidden` says (decision 0012, decisions 3 and 8): the features hidden from this person at their
  * school, and, for a pupil from whom practice is hidden, whether a teacher has assigned them a set, which the pupil
- * still opens and which keeps their Practice entry. The sets are read only for such a pupil.
+ * still opens and which keeps their Practice entry; for a pupil from whom signing up with an expert is hidden, whether
+ * a mentorship their school paired for them lasts, which keeps their Mentoring entry (18 Dec 2026). Each is read for
+ * such a pupil alone.
  */
-async function hiddenOf(ctx: ActiveContext): Promise<{ features: FeatureCode[]; onceSets: boolean }> {
+async function hiddenOf(ctx: ActiveContext): Promise<{ features: FeatureCode[]; onceSets: boolean; mentorships: boolean }> {
   const features = await hiddenFor(ctx);
   const practiceHidden = ctx.role === "STUDENT" && features.includes("QUESTION_BANK");
-  return { features, onceSets: practiceHidden ? await hasOnceSets(ctx) : false };
+  const mentoringHidden = ctx.role === "STUDENT" && features.includes("EXPERT_SESSIONS");
+  return { features, onceSets: practiceHidden ? await hasOnceSets(ctx) : false, mentorships: mentoringHidden ? await holdsMentorship(ctx) : false };
 }
 
 /** The session row behind this request, for logout and device listing. */
