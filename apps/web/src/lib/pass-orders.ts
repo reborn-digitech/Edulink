@@ -457,9 +457,9 @@ export async function plansPageView(ctx: ActiveContext, link: { child?: string; 
 }
 
 /**
- * THE OFFER A PLAN CARD IS ABOUT (decision 0012, decision 9 and point 21): the one the Plans page marks for this plan
- * and, on a guardian's card, for the child's place named, as the overview gives it. The card shows its price and what
- * the plan gives there for a Student or Teacher plan, so that the card and the Plans page say the same.
+ * THE OFFER A PLAN CARD IS ABOUT (decision 0012, decision 9 and point 21): the person's own offer of this plan, or, on a
+ * guardian's card, the offer the Plans page marks for the child's place named, as the overview gives it. The card shows
+ * its price and what the plan gives there for a Student or Teacher plan, so that the card and the Plans page say the same.
  */
 export async function cardOffer(ctx: ActiveContext, plan: PlanCode, studentMembershipId: string | null, now: Date = new Date()): Promise<PassOffer | null> {
   const view = await plansPageView(ctx, studentMembershipId ? { child: studentMembershipId } : {}, now);

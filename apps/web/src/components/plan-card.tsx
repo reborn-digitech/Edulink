@@ -20,10 +20,10 @@ import { getLocale, getT } from "@/lib/i18n/server";
  * eighteen, asked of a guardian. `child` (the name) and `childId` (the membership) are set on a guardian's page about
  * a pupil, whose plan it is; Subscribe then opens on that child. Where `offered` is false there (the guardian's entry
  * marks no offer for that child), a sentence says why in place of Subscribe, in a college's words where `college`.
- * Since decision 0012 (decision 9 and point 21) the card of a Student or Teacher plan reads the offer the Plans page
- * marks for this person, or on a guardian's card for the child (pass-orders.ts cardOffer), for its price at the
- * holder's school and what the plan gives there, each feature included or not. Where that offer is not on sale, the
- * card says so (passes.notOnSale) in place of Subscribe, its price line kept.
+ * Since decision 0012 (decision 9 and point 21) the card of a Student or Teacher plan reads the person's own offer of
+ * the plan, or on a guardian's card the offer the Plans page marks for the child (pass-orders.ts cardOffer), for its
+ * price at the holder's school and what the plan gives there, each feature included or not. Where that offer is not on
+ * sale, the card says so (passes.notOnSale) in place of Subscribe, its price line kept.
  */
 export async function PlanCard({
   plan,
