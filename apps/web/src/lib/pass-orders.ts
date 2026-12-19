@@ -4,6 +4,7 @@ import { normaliseLocale } from "@edulink/i18n";
 import {
   PASS_PERIODS,
   PASS_REFUND_DAYS,
+  passSaleAtSchema,
   planPriceProblem,
   schoolPlanPrices,
   type OperatorPassOrder,
@@ -16,6 +17,7 @@ import {
   type PassOverview,
   type PassPeriod,
   type PassPrice,
+  type PassSaleAt,
   type PlanCode,
   type PlanPriceRefusal,
 } from "@edulink/contracts";
@@ -31,6 +33,8 @@ import { noticeDate } from "./notice-dates";
 import { countsUnderEighteen } from "./under-eighteen";
 import { BIRTHDAY_ZONE } from "./adulthood";
 import { familyChildren } from "./family-child";
+import { schoolOfStudy } from "./student-place";
+import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import { planSaleDays } from "./plan-sale-days";
 import { companyDetails, invoiceNumberOf, invoiceSeriesOf, type CompanyDetails, type InvoiceParty } from "./gig-payments";
 import { createPassOrderAtGateway, GigGatewayError, paymentRefundedAtGateway, platformAccount, refundSeat, transport, verifySeatCheckout } from "./gig-gateway";
@@ -48,7 +52,8 @@ import type { ActiveContext } from "./session";
  * the company's rate) is added and the gateway charges the total.
  *
  * WHO PAYS. A student who is eighteen or over, a teacher and an expert buy their own plan, on a session of that role
- * (PLAN_TABLE). A guardian buys the STUDENT plan for a child under eighteen, picked from their own children, the
+ * (PLAN_TABLE), or at a school and a role that the request names and the account holds a place in (the phone's link,
+ * point 17). A guardian buys the STUDENT plan for a child under eighteen, picked from their own children, the
  * school's stand-in for a pupil with no family on the app among them (decision 0012's amendment to point 32, clause
  * (c)); a child who is eighteen or over buys their own. A pupil under eighteen never pays: they ask, and their
  * guardians receive a notice in the app (once a day at most). Who counts as under eighteen is the rule's answer
@@ -226,8 +231,10 @@ async function isMinorNow(userId: string, now: Date): Promise<boolean> {
 type Holder = { userId: string; name: string; studentMembershipId: string | null; self: boolean; minor: boolean; adultChild: boolean; schoolId: string | null };
 
 /** The holders this session may buy for, each with the one plan it buys: oneself by the session's role, or a guardian's children. */
-async function holdersFor(ctx: ActiveContext, now: Date): Promise<{ plan: PlanCode; holder: Holder }[]> {
+async function holdersFor(ctx: ActiveContext, now: Date, at: SaleAt | null = null): Promise<{ plan: PlanCode; holder: Holder }[]> {
   const out: { plan: PlanCode; holder: Holder }[] = [];
+  // A school and a role named by a link or a body that count (judgedAt): oneself alone, judged as that role there.
+  if (at) return [{ plan: at.plan, holder: { userId: ctx.user.id, name: ctx.user.preferredName ?? ctx.user.name, studentMembershipId: null, self: true, minor: await isMinorNow(ctx.user.id, now), adultChild: false, schoolId: at.schoolId } }];
   const own = ctx.role ? PLAN_TABLE[ctx.role] : undefined;
   if (own) {
     out.push({ plan: own.plan, holder: { userId: ctx.user.id, name: ctx.user.preferredName ?? ctx.user.name, studentMembershipId: null, self: true, minor: await isMinorNow(ctx.user.id, now), adultChild: false, schoolId: ctx.schoolId } });
@@ -288,27 +295,99 @@ async function saleReading() {
     const state = await buyState({ plan, asked: asked.has(plan), covered: sale?.cover.has(plan) ?? false, enabled, open, priced: priced.prices.length > 0, holder, minorSaleOpen });
     return { ...priced, state };
   };
-  return { rate, judge };
+  return { rate, judge, schoolOf, asked };
 }
 
-/** GET /api/v1/account/pass and /account/plan: the plans I hold, and each pass I may buy, for whom, at what price. */
-export async function passOverview(ctx: ActiveContext, now: Date = new Date()): Promise<PassOverview> {
-  const reading = await saleReading();
+type Reading = Awaited<ReturnType<typeof saleReading>>;
+
+/** The plans I hold, and each pass I may buy, for whom, at what price: judged at `at` where a named school counts. */
+async function offersFor(ctx: ActiveContext, now: Date, reading: Reading, at: SaleAt | null): Promise<PassOverview> {
   const held = await myPlans(ctx.user.id, now);
   const offers: PassOffer[] = [];
-  for (const { plan, holder } of await holdersFor(ctx, now)) {
+  for (const { plan, holder } of await holdersFor(ctx, now, at)) {
     const judged = await reading.judge(plan, holder);
     if (judged.state === null) continue;
     const until = await planHeldUntil(holder.userId, plan, now);
+    // A person's own Student offer that waits or is refused because they count as under eighteen says whether their
+    // date of birth is on record (decision 0012's amendment to point 32, clause (e)), at the school they are judged at.
+    const waits = judged.state === "NOT_ON_SALE" || judged.state === "ASK_GUARDIAN";
+    const sign = plan === "STUDENT" && holder.self && holder.minor && waits && holder.schoolId ? await birthdateNotOnRecord("a plan's offer", holder.userId, holder.schoolId) : null;
     offers.push({
       plan,
       holder: { userId: holder.userId, name: holder.name, studentMembershipId: holder.studentMembershipId, self: holder.self },
       holdsUntil: until ? until.toISOString() : null,
       prices: judged.prices,
       buy: judged.state,
+      ...(sign ? { birthdateNotOnRecord: sign } : {}),
     });
   }
   return { held: held.map((h) => ({ plan: h.plan, validTo: h.validTo.toISOString() })), gstPercent: reading.rate, offers };
+}
+
+/** GET /api/v1/account/pass and /account/plan: the plans I hold, and each pass I may buy, for whom, at what price. */
+export async function passOverview(ctx: ActiveContext, now: Date = new Date()): Promise<PassOverview> {
+  return offersFor(ctx, now, await saleReading(), null);
+}
+
+/**
+ * A SCHOOL AND A ROLE NAMED BY A LINK OR A BODY (decision 0012, point 17): they count where the plan of that role is
+ * asked for and the account holds the account's own place at that school in that role, on the roll and active; the
+ * person is then judged as that role at that school, the session itself not switched. A pair that does not count is
+ * ignored on the Plans page and refused at the checkout.
+ */
+type SaleAt = { plan: PlanCode; role: "STUDENT" | "TEACHER"; schoolId: string; membershipId: string };
+async function judgedAt(ctx: ActiveContext, named: PassSaleAt, reading: Reading): Promise<SaleAt | null> {
+  const plan = PLAN_TABLE[named.role]?.plan;
+  if (!plan || !reading.asked.has(plan)) return null;
+  const place = await forUser(ctx.user.id, () => db.membership.findFirst({ where: { userId: ctx.user.id, schoolId: named.schoolId, role: named.role, status: "ACTIVE", leftAt: null }, select: { id: true, schoolId: true } }));
+  if (!place) return null;
+  if ((await reading.schoolOf(place.schoolId)).removed) return null;
+  return { plan, role: named.role, schoolId: place.schoolId, membershipId: place.id };
+}
+
+/** What the Plans page draws, from one reading of the sale (account/plan/page.tsx). */
+export type PlansPageView = { overview: PassOverview; at: SaleAt | null; hideSchoolPlans: boolean; own: { plan: PlanCode; prices: PassPrice[] } | null; marked: string | null };
+
+/**
+ * THE PLANS PAGE (account/plan/page.tsx): the overview, judged at the school and role the link names where they count;
+ * whether the Student and Teacher plans' cards are left out (the person's own plan asked for, their school neither
+ * covering it nor enabled for it); their own plan's two prices at their school; and the offer the link marks: the
+ * place a child= names, or, where the child has left that place, the same child's offer at the school where the child
+ * studies now, where this account is linked to the child there.
+ */
+export async function plansPageView(ctx: ActiveContext, link: { child?: string; school?: string; role?: string }, now: Date = new Date()): Promise<PlansPageView> {
+  const reading = await saleReading();
+  const named = passSaleAtSchema.safeParse({ schoolId: link.school, role: link.role });
+  const at = named.success ? await judgedAt(ctx, named.data, reading) : null;
+  const overview = await offersFor(ctx, now, reading, at);
+  const role = at?.role ?? ctx.role;
+  const plan = role ? PLAN_TABLE[role]?.plan : undefined;
+  const schoolId = at?.schoolId ?? ctx.schoolId;
+  let hideSchoolPlans = false;
+  let own: PlansPageView["own"] = null;
+  if ((plan === "STUDENT" || plan === "TEACHER") && reading.asked.has(plan)) {
+    const sale = schoolId ? await reading.schoolOf(schoolId) : null;
+    const enabled = sale !== null && (plan === "STUDENT" ? sale.open.students : sale.open.teachers);
+    hideSchoolPlans = !enabled && !(sale?.cover.has(plan) ?? false);
+    // Their own plan at the price at their school: the periods offered there alone.
+    if (sale && enabled) own = { plan, prices: (await pricesAt(plan, sale, reading.rate)).prices };
+  }
+  return { overview, at, hideSchoolPlans, own, marked: await markedOffer(ctx, link.child) };
+}
+
+/**
+ * The offer a child= link marks for a guardian: that place, where this account is linked to it; where the child has
+ * left it, the same child's place at the school where the child studies now, where this account is linked to that
+ * place too; otherwise none.
+ */
+async function markedOffer(ctx: ActiveContext, child: string | undefined): Promise<string | null> {
+  if (!child || ctx.role !== "PARENT") return null;
+  const kids = await familyChildren(ctx.user.id);
+  const named = kids.find((k) => k.studentMembershipId === child);
+  if (!named) return null;
+  if (!named.leftAt) return named.studentMembershipId;
+  const studies = await schoolOfStudy(named.studentUserId);
+  return kids.find((k) => k.studentUserId === named.studentUserId && k.schoolId === studies && !k.leftAt)?.studentMembershipId ?? null;
 }
 
 const REFUSAL_OF: Record<Exclude<PassBuyState, "PAY">, TranslationKey> = {
@@ -455,15 +534,18 @@ function priceNow(judged: Judged, period: PassPeriod): PassResult<never> {
  * our row's id as its receipt. A checkout reopened within half an hour for the same pass, priced alike at the same
  * school, is handed the same order. Audited "pass.order.start".
  */
-export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCode; period: PassPeriod; studentMembershipId?: string | null }, now: Date = new Date()): Promise<PassResult<{ order: PassOrderView; checkout: PassCheckout }>> {
-  const candidates = await holdersFor(ctx, now);
+export async function openPassCheckout(ctx: ActiveContext, input: { plan: PlanCode; period: PassPeriod; studentMembershipId?: string | null; at?: PassSaleAt }, now: Date = new Date()): Promise<PassResult<{ order: PassOrderView; checkout: PassCheckout }>> {
+  let reading = await saleReading();
+  // A school and a role named in the body count, or the checkout is refused with nothing written (point 17).
+  const at = input.at ? await judgedAt(ctx, input.at, reading) : null;
+  if (input.at && !at) throw new AccessError("access.wrongRoleForThisAction");
+  const candidates = await holdersFor(ctx, now, at);
   const match = candidates.find((c) => c.plan === input.plan && (input.studentMembershipId ? c.holder.studentMembershipId === input.studentMembershipId : c.holder.self));
   if (!match) {
     // A child who is not this guardian's is "not found", as every family door says; a plan the role does not buy is a refusal.
     if (input.studentMembershipId) throw new AccessError("access.notYourChild", "NOT_FOUND");
     throw new AccessError("passes.refuseWrongPlan");
   }
-  let reading = await saleReading();
   let judged = await reading.judge(input.plan, match.holder);
   // A setting that cannot stand against our price as read: the school and our price are read again, and a price
   // that then stands is refused with the price as it now is, so that the person checks it before paying (point 19).

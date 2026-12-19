@@ -162,7 +162,7 @@ function ChildPractice() {
   // The sets' card names the child in its title and its sentence, so it is drawn only once the name is read (where the
   // read was refused, from the family's children); until then, where the read is hidden, the read's own answer stands.
   const named = chosenName !== "";
-  const readAnswer = <Failed error={query.error} onRetry={() => void query.refetch()} />;
+  const readAnswer = <Failed error={query.error} onRetry={() => void query.refetch()} child={chosenId} />;
   const childBoard = d?.schoolBoard ?? null;
   // college-content (12 Oct 2026): at a college no board chips; each card names its section (and a stream bank its programme).
   const college = d?.practiceKind === "COLLEGE";
@@ -185,7 +185,7 @@ function ChildPractice() {
         </Note>
       ) : null}
       {query.isPending ? <Loading /> : null}
-      {query.isError && !offAnswer ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
+      {query.isError && !offAnswer ? <Failed error={query.error} onRetry={() => void query.refetch()} child={chosenId} /> : null}
       {/* Under the plan's lock, the child's sets as the web draws them beside the card, once the name is read. */}
       {query.isError && planLockOf(query.error) && named ? <ChildOnceSets childId={chosenId} name={chosenName} hidden={false} /> : null}
       {offAnswer ? (named ? <ChildOnceSets childId={chosenId} name={chosenName} hidden fallback={readAnswer} /> : readAnswer) : null}

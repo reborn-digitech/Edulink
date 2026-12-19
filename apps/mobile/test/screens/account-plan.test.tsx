@@ -49,7 +49,7 @@ describe("your plan on the account screen", () => {
     expect(await screen.findByText("Your plan")).toBeTruthy();
     expect(screen.getByText(/^Teacher plan, active until /)).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Buy a pass" }));
-    expect(open).toHaveBeenCalledWith(expect.stringMatching(/\/account\/plan$/));
+    expect(open).toHaveBeenCalledWith(expect.stringMatching(/\/account\/plan\?school=s1&role=TEACHER$/));
     expect(screen.getByText("Payment opens in your browser, on the web.")).toBeTruthy();
   });
 

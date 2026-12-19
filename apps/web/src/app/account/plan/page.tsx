@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { CheckCircleIcon, ReceiptIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise } from "@edulink/i18n";
-import { PERSON_PLANS, personPlanSchema, type PassOffer } from "@edulink/contracts";
+import { PERSON_PLANS, personPlanSchema, type PassOffer, type PassPrice } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireUser } from "@/lib/tenancy";
 import { FEATURE_META } from "@/lib/feature-meta";
 import { planForCard, PLAN_NAME_KEY, PLAN_WHO_KEY, PLAN_ZONE, planLastDay } from "@/lib/person-plans";
-import { myPassOrders, passOverview } from "@/lib/pass-orders";
+import { myPassOrders, plansPageView } from "@/lib/pass-orders";
 import { formatInZone } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { AskGuardian, BuyPass } from "./buy";
 
 const STATUS_KEY = { CREATED: "passes.statusCREATED", PAID: "passes.statusPAID", FAILED: "passes.statusFAILED", REFUNDED: "passes.statusREFUNDED" } as const;
@@ -21,26 +22,43 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * YOUR PLAN (16 October 2026; payment since 17 October, src/lib/pass-orders.ts, decision 0006): the plans this account
- * holds and until when; each pass it may buy — for oneself by the session's role, or a guardian for each child under
- * eighteen — with the period, the price at the holder's school, the GST on it and the total, and Pay, which opens the
- * company's gateway in the seat flow's panel; "Ask your parent" in place of Pay for a pupil under eighteen; the passes
- * bought with their invoices; and what each plan includes. The plan card's Subscribe leads here (?plan=, and ?child=
- * for a guardian's child).
+ * holds and until when; each pass it may buy — for oneself by the session's role, or at the school and role the link
+ * names where the account holds a place there (decision 0012, point 17), or a guardian for each child under eighteen —
+ * with the period, the price at the holder's school, the GST on it and the total, and Pay, which opens the company's
+ * gateway in the seat flow's panel; "Ask your parent" in place of Pay for a pupil under eighteen; the passes bought
+ * with their invoices; and what each plan includes, the Student and Teacher plans left out where the person's own is
+ * not offered at their school. The plan card's Subscribe leads here (?plan=, ?school= and ?role= from the phone, and
+ * ?child= for a guardian's child).
  */
-export default async function YourPlanPage({ searchParams }: { searchParams: Promise<{ plan?: string; child?: string }> }) {
+export default async function YourPlanPage({ searchParams }: { searchParams: Promise<{ plan?: string; child?: string; school?: string; role?: string }> }) {
   const ctx = await requireUser();
   const t = await getT();
   const locale = await getLocale();
   const params = await searchParams;
   const asked = personPlanSchema.safeParse(params.plan);
-  const overview = await passOverview(ctx);
+  const view = await plansPageView(ctx, { child: params.child, school: params.school, role: params.role });
+  const overview = view.overview;
   const orders = await myPassOrders(ctx);
   const cards = await Promise.all(PERSON_PLANS.map((code) => planForCard(code)));
   const day = (iso: string | Date) => formatInZone(new Date(iso), PLAN_ZONE, { dateStyle: "medium" }, locale);
   // A window's end is an instant; the last day held is the day before it when it ends at midnight (the account page's reading too).
   const lastDay = (iso: string) => day(planLastDay(iso));
   const money = (paise: number) => formatPaise(paise, locale, { always: true });
-  const highlighted = (o: PassOffer) => (params.child ? o.holder.studentMembershipId === params.child : asked.success && asked.data === o.plan);
+  const highlighted = (o: PassOffer) => (params.child ? view.marked !== null && o.holder.studentMembershipId === view.marked : asked.success && asked.data === o.plan);
+  const askHere = !view.at || view.at.membershipId === ctx.membershipId || (view.at.schoolId === ctx.schoolId && view.at.role === ctx.role);
+  // The person's own plan at the price at their school, the periods offered there alone; every other plan at ours.
+  const priceOf = (c: (typeof cards)[number]): string => {
+    const own: PassPrice[] | null = view.own?.plan === c.code ? view.own.prices : null;
+    if (own) {
+      const month = own.find((p) => p.period === "MONTH");
+      const year = own.find((p) => p.period === "YEAR");
+      if (month && year) return t("plans.pricesNow", { monthly: formatPaise(month.amountPaise, locale), yearly: formatPaise(year.amountPaise, locale) });
+      if (month) return t("plans.priceMonthly", { amount: formatPaise(month.amountPaise, locale) });
+      if (year) return t("plans.priceYearly", { amount: formatPaise(year.amountPaise, locale) });
+      return t("plans.priceNotSet");
+    }
+    return c.pricePaise > 0 || c.yearlyPricePaise > 0 ? t("plans.pricesNow", { monthly: formatPaise(c.pricePaise, locale), yearly: formatPaise(c.yearlyPricePaise, locale) }) : t("plans.priceNotSet");
+  };
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
@@ -73,7 +91,7 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
         ) : (
           <ul className="space-y-3">
             {overview.offers.map((o) => (
-              <li key={`${o.plan}-${o.holder.userId}`}>
+              <li key={`${o.plan}-${o.holder.userId}-${o.holder.studentMembershipId ?? "self"}`}>
                 <Card data-testid={`pass-offer-${o.plan}`} data-buy={o.buy} className={highlighted(o) ? "border-accent" : undefined}>
                   <CardHeader title={t(PLAN_NAME_KEY[o.plan])} description={o.holder.self ? t("passes.forYou") : t("passes.forChild", { name: o.holder.name })} />
                   <CardBody className="space-y-3">
@@ -81,19 +99,21 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
                     {o.buy === "PAY" && (
                       <>
                         <p className="text-xs text-fg-subtle">{t("passes.gstNote", { percent: overview.gstPercent })}</p>
-                        <BuyPass offer={o} />
+                        {/* Keyed on its periods and prices: its choice of period starts again when they change. */}
+                        <BuyPass key={o.prices.map((p) => `${p.period}:${p.amountPaise}:${p.totalPaise}`).join(" ")} offer={o} at={o.holder.self && view.at ? { schoolId: view.at.schoolId, role: view.at.role } : undefined} />
                       </>
                     )}
                     {o.buy === "ASK_GUARDIAN" && (
                       <div className="space-y-1">
                         <p className="text-sm font-semibold text-fg">{t("passes.askTitle")}</p>
-                        <AskGuardian />
+                        {askHere && <AskGuardian />}
                       </div>
                     )}
                     {o.buy === "ADULT_BUYS_OWN" && <p className="text-sm text-fg-muted">{t("passes.adultBuysOwn", { name: o.holder.name })}</p>}
                     {o.buy === "NOT_ASKED" && <p className="text-sm text-fg-muted">{t("passes.notAsked")}</p>}
                     {o.buy === "NOT_ON_SALE" && <p className="text-sm text-fg-muted">{t("passes.notOnSale")}</p>}
                     {o.buy === "INCLUDED" && <p className="text-sm text-fg-muted">{o.holder.self ? t("passes.included") : t("passes.includedChild", { name: o.holder.name })}</p>}
+                    <BirthdateNotOnRecordLine note={o.birthdateNotOnRecord} t={t} />
                   </CardBody>
                 </Card>
               </li>
@@ -137,9 +157,9 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
       </Card>
 
       <ul className="space-y-3">
-        {cards.map((c) => {
-          const priced = c.pricePaise > 0 || c.yearlyPricePaise > 0;
-          return (
+        {cards
+          .filter((c) => !view.hideSchoolPlans || c.code === "EXPERT")
+          .map((c) => (
             <li key={c.code}>
               <Card data-testid={`plan-${c.code}`} className={asked.success && asked.data === c.code ? "border-accent" : undefined}>
                 <CardBody className="space-y-3 pt-5">
@@ -160,16 +180,11 @@ export default async function YourPlanPage({ searchParams }: { searchParams: Pro
                       </li>
                     ))}
                   </ul>
-                  <p className="text-sm text-fg">
-                    {priced
-                      ? t("plans.pricesNow", { monthly: formatPaise(c.pricePaise, locale), yearly: formatPaise(c.yearlyPricePaise, locale) })
-                      : t("plans.priceNotSet")}
-                  </p>
+                  <p className="text-sm text-fg">{priceOf(c)}</p>
                 </CardBody>
               </Card>
             </li>
-          );
-        })}
+          ))}
       </ul>
       <p className="text-xs text-fg-subtle">{t("plans.sessionsNote")}</p>
     </div>

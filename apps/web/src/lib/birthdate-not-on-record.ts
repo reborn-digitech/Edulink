@@ -9,10 +9,10 @@ import type { TranslationKey } from "./i18n/dictionary";
  * THAT A PERSON'S DATE OF BIRTH IS NOT ON RECORD, told to the person where the app makes them wait for a guardian, or
  * refuses them, because they count as under eighteen (decision 0012's amendment to point 32, clauses (e) and (h)).
  *
- * One helper for seven such places: a seat at a session, a permission slip, hostel leave, a placement, the end of
- * a guardian's link, a competition entry and joining the alumni directory; and for the profile of a person who reads
- * there that nobody at their school can enter the date until the school has been checked. Each place asks it for the
- * person's own session alone, with the person and the school the page is of.
+ * One helper for eight such places: a seat at a session, a permission slip, hostel leave, a placement, the end of
+ * a guardian's link, a competition entry, joining the alumni directory and a plan's offer; and for the profile of a
+ * person who reads there that nobody at their school can enter the date until the school has been checked. Each place
+ * asks it for the person's own session alone, with the person and the school the page is of.
  *
  * It answers only for a person with no date of birth on the account who counts as under eighteen for that reason: one
  * who holds a student's place or is a former pupil, and whom no staff post that counts makes an adult (the rule's third
@@ -37,7 +37,8 @@ export type NotOnRecordPlace =
   | "the end of a guardian's link"
   | "a competition entry"
   | "the alumni directory"
-  | "a profile";
+  | "a profile"
+  | "a plan's offer";
 
 export async function birthdateNotOnRecord(place: NotOnRecordPlace, userId: string, pageSchoolId: string, opts: { collegeOnly?: boolean } = {}): Promise<BirthdateNotOnRecord | null> {
   try {

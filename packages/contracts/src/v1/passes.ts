@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { personPlanSchema } from "./person-plans";
+import { birthdateNotOnRecordSchema } from "./own-birthdate";
 
 /**
  * PASSES BOUGHT THROUGH THE COMPANY'S GATEWAY (17 October 2026; decision 0006, apps/web src/lib/pass-orders.ts).
@@ -54,6 +55,11 @@ export const passOfferSchema = z.object({
   holdsUntil: iso.nullable(),
   prices: z.array(passPriceSchema),
   buy: passBuyStateSchema,
+  /**
+   * On a person's own Student offer that waits or is refused because they count as under eighteen with no date of birth
+   * on record (decision 0012's amendment to point 32, clause (e)).
+   */
+  birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
 });
 export type PassOffer = z.infer<typeof passOfferSchema>;
 
@@ -109,10 +115,20 @@ export const passCheckoutSchema = z.object({
 });
 export type PassCheckout = z.infer<typeof passCheckoutSchema>;
 
-/** POST /api/v1/account/pass/checkout — a plan, a period, and (a guardian) the child. */
+/**
+ * A school and a role a link names, for the checkout's body (decision 0012, point 17): never a school without its role.
+ */
+export const passSaleAtSchema = z.object({ schoolId: id, role: z.enum(["STUDENT", "TEACHER"]) }).strict();
+export type PassSaleAt = z.infer<typeof passSaleAtSchema>;
+
+/**
+ * POST /api/v1/account/pass/checkout — a plan, a period, and (a guardian) the child, or a school and a role the account
+ * holds a place in; never both.
+ */
 export const passCheckoutBodySchema = z
-  .object({ plan: personPlanSchema, period: passPeriodSchema, studentMembershipId: id.optional() })
-  .strict();
+  .object({ plan: personPlanSchema, period: passPeriodSchema, studentMembershipId: id.optional(), at: passSaleAtSchema.optional() })
+  .strict()
+  .refine((body) => !(body.at && body.studentMembershipId), { message: "a child, or a school and a role: never both", path: ["at"] });
 export const passCheckoutMadeSchema = z.object({ order: passOrderSchema, checkout: passCheckoutSchema });
 
 /** GET /api/v1/account/pass/orders/{id} — one order, with its checkout while it waits (the panel polls this). */

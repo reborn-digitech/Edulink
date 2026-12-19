@@ -82,8 +82,11 @@ export function makeQueryClient(): QueryClient {
   });
 }
 
-/** What a 402 PLAN_REQUIRED names: the plan that opens the door and the feature it belongs to (QA-18). */
-export type PlanLockInfo = { plan: PlanCode; feature?: FeatureCode };
+/**
+ * What a 402 PLAN_REQUIRED names: the plan that opens the door and the feature it belongs to (QA-18); and the child the
+ * lock is about, where a guardian's screen hands one to `Failed`.
+ */
+export type PlanLockInfo = { plan: PlanCode; feature?: FeatureCode; studentMembershipId?: string | null };
 
 /** Thrown by query functions so screens can show the envelope's sentence. */
 export class ApiRefused extends Error {

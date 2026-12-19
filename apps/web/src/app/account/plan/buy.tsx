@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "@/lib/navigation";
 import { formatPaise } from "@edulink/i18n";
-import type { GigCheckout, PassCheckout, PassOffer, PassPeriod } from "@edulink/contracts";
+import type { GigCheckout, PassCheckout, PassOffer, PassPeriod, PassSaleAt } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
 import { SeatCheckout, type CheckoutDoors } from "@/components/gigs/seat-checkout";
 import { useLocale, useT } from "@/lib/i18n";
@@ -24,7 +24,7 @@ async function post<T>(path: string, body: unknown): Promise<{ ok: true; data: T
 /** A pass's checkout in the shape the seat panel opens. */
 const asPanelOrder = (c: PassCheckout): GigCheckout => ({ paymentId: c.paymentId, bookingId: c.paymentId, orderId: c.orderId, keyId: c.keyId, amountPaise: c.amountPaise, currency: c.currency, transport: c.transport, title: c.title, pupilName: c.holderName, payerName: c.payerName, payerEmail: c.payerEmail });
 
-export function BuyPass({ offer }: { offer: PassOffer }) {
+export function BuyPass({ offer, at }: { offer: PassOffer; at?: PassSaleAt }) {
   const t = useT();
   const locale = useLocale();
   const router = useRouter();
@@ -62,7 +62,7 @@ export function BuyPass({ offer }: { offer: PassOffer }) {
         <div className="flex flex-wrap gap-2">
           {offer.prices.map((p) => (
             <label key={p.period} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-border px-3 py-2 text-sm text-fg has-[:checked]:border-accent">
-              <input type="radio" name={`period-${offer.plan}-${offer.holder.userId}`} value={p.period} checked={period === p.period} onChange={() => setPeriod(p.period)} />
+              <input type="radio" name={`period-${offer.plan}-${offer.holder.userId}-${offer.holder.studentMembershipId ?? "self"}`} value={p.period} checked={period === p.period} onChange={() => setPeriod(p.period)} />
               <span>{p.period === "MONTH" ? t("passes.periodMonth") : t("passes.periodYear")}</span>
               <span className="tabular-nums text-fg-muted">{money(p.totalPaise)}</span>
             </label>
@@ -84,7 +84,7 @@ export function BuyPass({ offer }: { offer: PassOffer }) {
         onClick={async () => {
           setPending(true);
           setError(null);
-          const result = await post<{ checkout: PassCheckout }>("/api/v1/account/pass/checkout", { plan: offer.plan, period, ...(offer.holder.studentMembershipId ? { studentMembershipId: offer.holder.studentMembershipId } : {}) });
+          const result = await post<{ checkout: PassCheckout }>("/api/v1/account/pass/checkout", { plan: offer.plan, period, ...(offer.holder.studentMembershipId ? { studentMembershipId: offer.holder.studentMembershipId } : at ? { at } : {}) });
           setPending(false);
           if (!result.ok) {
             setError(result.error);

@@ -260651,6 +260651,22 @@
                               "NOT_ON_SALE",
                               "INCLUDED"
                             ]
+                          },
+                          "birthdateNotOnRecord": {
+                            "type": "object",
+                            "properties": {
+                              "college": {
+                                "type": "boolean"
+                              },
+                              "afterCheck": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "college",
+                              "afterCheck"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -260719,18 +260735,27 @@
     },
     "/api/v1/account/pass/checkout": {
       "post": {
-        "summary": "Open a pass's order at the company's gateway ({ plan, period, studentMembershipId? }): the price at the holder's school today with its GST; the same order handed back when reopened within half an hour, priced alike at the same school; refused with the reason when the pass is not mine to pay for or not on sale; audited",
-        "description": "Roles: STUDENT, PARENT, TEACHER, EXPERT.",
+        "summary": "Open a pass's order at the company's gateway ({ plan, period, studentMembershipId? }, or { plan, period, at: { schoolId, role } }): for myself by my role, a guardian for a child, or for myself at a school and a role I hold a place in; the price at the holder's school today with its GST; the same order handed back when reopened within half an hour, priced alike at the same school; refused with the reason when the pass is not mine to pay for or not on sale; a body naming no school from a role that buys no plan is refused before it is judged; audited",
+        "description": "Any signed-in session but a limited role's; of those, DRIVER, LIBRARIAN, WARDEN, ALUMNUS, FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, RECRUITER, SUPPORT.",
         "security": [
           {
             "bearer": []
           }
         ],
-        "x-access": [
-          "STUDENT",
-          "PARENT",
-          "TEACHER",
-          "EXPERT"
+        "x-access": "signed-in",
+        "x-limited-roles": [
+          "DRIVER",
+          "LIBRARIAN",
+          "WARDEN",
+          "ALUMNUS",
+          "FACULTY",
+          "HOD",
+          "EXAM_CONTROLLER",
+          "IQAC",
+          "TPO",
+          "ACCOUNTS",
+          "RECRUITER",
+          "SUPPORT"
         ],
         "x-reach": {
           "STUDENT": "self",
@@ -261001,6 +261026,26 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 64
+                  },
+                  "at": {
+                    "type": "object",
+                    "properties": {
+                      "schoolId": {
+                        "$ref": "#/properties/studentMembershipId"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "STUDENT",
+                          "TEACHER"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "schoolId",
+                      "role"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [

@@ -74,12 +74,13 @@ export function Empty({ title, body, action, icon = "tray" }: { title: string; b
  * or in `planFrom` for a screen that says its own message) draws the plan card
  * in its place (QA-18).
  */
-export function Failed({ message, error, onRetry, planFrom }: { message?: string; error?: unknown; onRetry?: () => void; planFrom?: unknown }) {
+export function Failed({ message, error, onRetry, planFrom, child }: { message?: string; error?: unknown; onRetry?: () => void; planFrom?: unknown; child?: string | null }) {
   // `planFrom`: the error a plan lock may come from, on a screen that keeps its own retry rule (it passes a message, not `error`).
   const source = error ?? planFrom;
   const lock = planLockOf(source);
   // A door behind a plan this person does not hold (402 PLAN_REQUIRED): the plan card, as the web shows, not an error (QA-18).
-  if (lock) return <PlanLock {...lock} message={source instanceof Error ? source.message : undefined} />;
+  // `child`: the child a guardian's screen is about, so that the plan card prices that child and its link names it.
+  if (lock) return <PlanLock {...lock} studentMembershipId={child ?? null} message={source instanceof Error ? source.message : undefined} />;
   return <FailedCard message={message} error={error} onRetry={onRetry} />;
 }
 
