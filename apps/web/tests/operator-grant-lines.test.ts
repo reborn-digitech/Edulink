@@ -89,7 +89,7 @@ beforeAll(async () => {
   ids.pupil = await user("ZZ Grant Pupil", { phone: E164(NATIONAL.pupil), phoneVerifiedAt: new Date() });
   ids.teacher = await user("ZZ Grant Teacher", { email: email("teacher") });
   ids.parent = await user("ZZ Grant Parent", { phone: E164(NATIONAL.parent), phoneVerifiedAt: new Date() });
-  // An account turned off: its number and its address find nobody.
+  // An account turned off: a grant by its number or by its address finds nobody.
   ids.off = await user("ZZ Grant Off", { email: email("off"), phone: E164(NATIONAL.off), phoneVerifiedAt: new Date(), disabledAt: new Date() });
   ids.pupilM = (await db.membership.create({ data: { userId: ids.pupil, schoolId: ids.school, role: "STUDENT", status: "ACTIVE", studentCode: `ZGL${STAMP}` }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: ids.teacher, schoolId: ids.school, role: "TEACHER", status: "ACTIVE" } });
