@@ -1337,7 +1337,7 @@ export async function cancelBooking(ctx: ActiveContext, bookingId: string, reaso
 /** After it should have ended, the family says the provider did not hold it. It stops counting against the pupil. */
 export async function reportUnheld(ctx: ActiveContext, bookingId: string, now: Date = new Date()): Promise<GigResult<{ status: BookingStatus }>> {
   const { b, c } = await familyBooking(ctx, bookingId);
-    await assertSeatKindOn(b.slot.providerKind);
+  await assertSeatKindOn(b.slot.providerKind);
   if (b.status === "UNHELD") return { ok: true, status: "UNHELD" };
   if (b.status === "DISPUTED") return { ok: true, status: "DISPUTED" };
   if (MARKS.includes(b.status as BookingStatus)) return disputeMark(ctx, b, c, now);
@@ -1398,7 +1398,7 @@ async function disputeMark(ctx: ActiveContext, b: Loaded, c: Child, now: Date): 
 /** After a session was held, the family rates it, once. */
 export async function rateBooking(ctx: ActiveContext, bookingId: string, input: { rating: number; feedback?: string }, now: Date = new Date()): Promise<GigResult> {
   const { b } = await familyBooking(ctx, bookingId);
-    await assertSeatKindOn(b.slot.providerKind);
+  await assertSeatKindOn(b.slot.providerKind);
   if (!Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5) return { ok: false, errorKey: "gigs.refuseRating" };
   if (b.status !== "DELIVERED") return { ok: false, errorKey: "gigs.refuseNotDelivered" };
   const changed = await db.gigBooking.updateMany({ where: { id: b.id, schoolId: b.schoolId, status: "DELIVERED", rating: null }, data: { rating: input.rating, feedback: (input.feedback ?? "").trim().slice(0, 500) || null, ratedAt: now } });
