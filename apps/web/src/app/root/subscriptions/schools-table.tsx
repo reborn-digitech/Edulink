@@ -223,7 +223,11 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
     });
   }
 
-  /** A row's plan switch, exactly as its premium switch: on, the server's sentence in a toast with Undo; off, a sheet first. */
+  /**
+   * A row's plan switch, asked and held as its premium switch is: on, the server's sentence in a toast with Undo; off,
+   * a sheet first, whose Confirm sends the body its preview was asked with and what that preview showed, and which
+   * closes on a refusal as changed meanwhile.
+   */
   function flipPlan(row: SchoolRow, role: Role) {
     const on = !isPlanOn(row, role);
     startTransition(async () => {

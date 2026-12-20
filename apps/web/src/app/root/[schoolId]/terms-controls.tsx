@@ -587,7 +587,11 @@ export function TermsControls(props: TermsControlsProps) {
   /** The plan switch's write answered as saved: drawn as set until the first redraw after this answer (drawnOn). */
   const markPlanSaved = (role: Role) => setMovedPlan((m) => (m && m.role === role ? { ...m, savedOn: drawnPlans.current } : m));
 
-  /** A plan switch, exactly as the premium switch: on, its sentence in a toast with Undo, written when the toast goes; off, a sheet first. */
+  /**
+   * A plan switch, asked and held as the premium switch is: on, its sentence in a toast with Undo, written when the
+   * toast goes; off, a sheet first, whose Confirm sends the body its preview was asked with and what that preview
+   * showed, and which closes on a refusal as changed meanwhile.
+   */
   function flipPlan(role: Role) {
     const on = !isPlanOn(role);
     const body = { [role]: on, expect: plansOpen };

@@ -254,6 +254,8 @@ describe("who may enroll, on the school's card (decision 0012, decision 6)", () 
     const said = toast.mock.calls.map((c) => (c[0] as { description?: string }).description);
     expect(said, "what the toast says").toContain("ZZ changed meanwhile");
     expect(refresh).toHaveBeenCalled();
+    await press(planSwitch(host, "teachers"));
+    await vi.waitFor(() => expect(previews(), "the press after the refusal").toHaveLength(2));
   });
 
   it("while a switch is held the card's other controls wait, premium's switches and the other enrolment switch among them, and its Undo lets them go", async () => {
