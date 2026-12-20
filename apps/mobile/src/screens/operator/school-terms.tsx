@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Platform, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { COLLEGE_TIERS, isCollegeKind, OUR_PLAN_PRICE, plansOpenShown, schoolPlansOpenAnswerSchema, schoolPlansOpenSchema, schoolTermsAnswerSchema, termsChangeAnswerSchema, type PartFigure, type PlanPrice, type PlansOpenShown, type SchoolPlansOpen, type SchoolPlansOpenAnswer, type SchoolTerms, type TermsChangeAnswer } from "@edulink/contracts";
@@ -92,6 +92,11 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
   const plans = useQuery({ queryKey: plansKey, queryFn: async () => schoolPlansOpenSchema.parse(unwrap(await api().get(`/api/v1/operator/schools/${schoolId}/plans-open`))) });
   const [asking, setAsking] = useState<Asking | null>(null);
   const [said, setSaid] = useState<Said | null>(null);
+  // A failure is announced off Android each time it is set, the same sentence again too; on Android the line carries
+  // a live region and nothing is announced beside it (as components/field.tsx does for a field's error).
+  useEffect(() => {
+    if (said && Platform.OS !== "android") AccessibilityInfo.announceForAccessibility?.(said.text);
+  }, [said]);
 
   /** A switch door's PUT, its failure kept with its status (C7 point 7g); `read` parses the answer, null where the phone cannot. */
   const put = async <T,>(path: string, body: Record<string, unknown>, preview: boolean, read: (data: unknown) => T | null): Promise<T> => {
@@ -273,7 +278,7 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
             {t("subs.partPremium")}: {premiumLine(view)}
           </Text>
           {said ? (
-            <Text variant="sm" tone={said.unanswered ? "warn" : "danger"} accessibilityRole="alert">
+            <Text variant="sm" tone={said.unanswered ? "warn" : "danger"} accessibilityRole="alert" accessibilityLiveRegion="assertive">
               {said.text}
             </Text>
           ) : null}

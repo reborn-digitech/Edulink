@@ -1068,6 +1068,101 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     await waitFor(() => expect(reads()).toBe(3));
   });
 
+  it("the subscription and premium card announces each failure off Android when it is set, the same sentence again too: a preview that got no answer, twice, then a Confirm refused and one that got no answer", async () => {
+    const NOT_REACHED = "The server could not be reached.";
+    const CHANGED = "This school's terms were changed while this was open. Look at them again, then save.";
+    const MAY = "The server could not be reached or did not answer, so the switch may have been saved. Check it before switching again.";
+    const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+    // The preset's mock keeps the earlier cases' calls: only this case's are read.
+    announce.mockClear();
+    let preview: () => Response = () => {
+      throw new TypeError("Network request failed");
+    };
+    let save: () => Response = () => json({ error: CHANGED, code: "CONFLICT" }, 409);
+    let reads = 0;
+    try {
+      await mount({
+        "GET /api/v1/operator/schools/s1/terms": () => {
+          reads += 1;
+          return json(TERMS);
+        },
+        "PUT /api/v1/operator/schools/s1/terms": ({ init }) => ((JSON.parse(String(init.body)) as { preview?: boolean }).preview ? preview() : save()),
+      });
+      const teachers = () => screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" });
+      await teachers();
+      // A question whose preview got no answer, twice: the same sentence, said each time.
+      const first = reads;
+      await fireEvent.press(await teachers());
+      expect(await screen.findByText(NOT_REACHED)).toBeTruthy();
+      await waitFor(() => expect(reads).toBeGreaterThan(first));
+      const second = reads;
+      await fireEvent.press(await teachers());
+      await waitFor(() => expect(reads).toBeGreaterThan(second));
+      // A Confirm the server refuses, then a Confirm that got no answer.
+      preview = () => json({ preview: true, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 });
+      await fireEvent.press(await teachers());
+      await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
+      expect(await screen.findByText(CHANGED)).toBeTruthy();
+      save = () => {
+        throw new TypeError("Network request failed");
+      };
+      await fireEvent.press(await teachers());
+      await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
+      expect(await screen.findByText(MAY)).toBeTruthy();
+      const said = announce.mock.calls.map((call) => String(call[0])).filter((text) => [NOT_REACHED, CHANGED, MAY].includes(text));
+      expect(said.length).toBe(4);
+      expect(said).toEqual([NOT_REACHED, NOT_REACHED, CHANGED, MAY]);
+    } finally {
+      announce.mockRestore();
+    }
+  });
+
+  it("on Android the phone makes no announcement of its own for a failure on the subscription and premium card: its line, an alert, carries an assertive live region", async () => {
+    const MAY = "The server could not be reached or did not answer, so the switch may have been saved. Check it before switching again.";
+    const os = Platform.OS;
+    Platform.OS = "android";
+    const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+    announce.mockClear();
+    try {
+      await mount({
+        "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
+          if ((JSON.parse(String(init.body)) as { preview?: boolean }).preview) return json({ preview: true, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 });
+          throw new TypeError("Network request failed");
+        },
+      });
+      await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
+      await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
+      const line = await screen.findByText(MAY);
+      expect(line.props.accessibilityLiveRegion).toBe("assertive");
+      expect(line.props.accessibilityRole).toBe("alert");
+      expect(announce.mock.calls.filter((call) => String(call[0]) === MAY).length).toBe(0);
+    } finally {
+      Platform.OS = os;
+      announce.mockRestore();
+    }
+  });
+
+  it("who may enroll: a Confirm the server refuses is announced off Android in the server's words, as a failure of premium's switches is", async () => {
+    const CHANGED = "Who may enroll at this school, or its plan prices, were changed while this was open. Look at them again, then save.";
+    const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+    announce.mockClear();
+    try {
+      await mount({
+        "GET /api/v1/operator/schools/s1/plans-open": () => json(PLANS_OPEN),
+        "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => {
+          if ((JSON.parse(String(init.body)) as { preview?: boolean }).preview) return json({ preview: true, changed: true, plansOpen: { ...PLANS_OPEN, students: true }, sentence: "ZZ said" });
+          return json({ error: CHANGED, code: "CONFLICT" }, 409);
+        },
+      });
+      await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+      await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
+      expect(await screen.findByText(CHANGED)).toBeTruthy();
+      expect(announce.mock.calls.filter((call) => String(call[0]) === CHANGED).length).toBe(1);
+    } finally {
+      announce.mockRestore();
+    }
+  });
+
   /** The page's pull to refresh, as a person pulls it: the Screen's RefreshControl. */
   const pull = async () => {
     const refreshOf = (node: unknown): (() => void) | null => {
