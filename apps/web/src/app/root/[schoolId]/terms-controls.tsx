@@ -8,7 +8,7 @@ import { Chip } from "@/components/ui/chip";
 import { DateField, TextField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { useRouter } from "@/lib/navigation";
-import { useLocale, useT } from "@/lib/i18n";
+import { useLocale, useT, type TranslationKey } from "@/lib/i18n";
 import { paymentAction, plansOpenAction, termsAction } from "../subscriptions/actions";
 import { setSchoolModuleAction } from "../colleges/actions";
 import { Said, Sheet } from "../subscriptions/sheet";
@@ -86,6 +86,16 @@ function planPriceOf(f: PlanFields): PlanPrice | null {
   const month = parseRupees(f.month);
   const year = parseRupees(f.year);
   return month === null || year === null ? null : { discountBps: null, monthPaise: month, yearPaise: year };
+}
+/**
+ * Why planPriceOf reads no setting from a plan's fields, in the writer's own sentence for that figure's rule
+ * (PLAN_PRICE_REFUSAL_KEY, src/lib/school-terms.ts): a discount it cannot read; own prices short of a month or a year;
+ * an own price it cannot read. Null where it reads one: the server then judges the setting, and a refusal is its own.
+ */
+function planUnreadOf(f: PlanFields): TranslationKey | null {
+  if (planPriceOf(f)) return null;
+  if (f.mode === "DISCOUNT") return "root.planPriceDiscountWholePercent";
+  return f.month.trim() && f.year.trim() ? "root.planPriceOwnWholeRupees" : "root.planPriceOwnNeedsBoth";
 }
 const premOf = (expect: Expect) => ({ ...chipFields(expect.premium), students: expect.premiumStudents, teachers: expect.premiumTeachers });
 
@@ -301,6 +311,16 @@ export function TermsControls(props: TermsControlsProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [planKey]);
   const planSentence = planSaid && planSaid.key === planKey ? planSaid.sentence : null;
+  // A figure the sheet cannot read asks the server nothing (planBody), so its Save waits: the sheet's alert says
+  // why, the Student plan's first; at a college, as in planBody, the Student plan's alone.
+  const planUnread = planUnreadOf(planFields.STUDENT) ?? (props.college ? null : planUnreadOf(planFields.TEACHER));
+  // A figure the sheet cannot read: a refusal worded for the figures before it is let go, so that it is not drawn, nor
+  // said, again once a figure can be read and before that figure's own answer.
+  const [planUnreadSeen, setPlanUnreadSeen] = useState<TranslationKey | null>(null);
+  if (planSheet && planUnread !== planUnreadSeen) {
+    setPlanUnreadSeen(planUnread);
+    if (planUnread) setError(null);
+  }
   function openPlanSheet() {
     setError(null);
     setPlanSaid(null);
@@ -809,6 +829,14 @@ export function TermsControls(props: TermsControlsProps) {
       {error}
     </p>
   );
+  // The plan prices sheet's alert: why its Save waits where a figure cannot be read, else the server's refusal.
+  const planAlert = planUnread ? (
+    <p role="alert" className="text-sm font-medium text-danger">
+      {t(planUnread)}
+    </p>
+  ) : (
+    alert
+  );
   // Record payment's alert: the server's sentence, and under it, while the sheet's last answer was stale, a line of its own
   // saying that the sheet stays on the standing it was opened on.
   const paymentAlert = error && (
@@ -987,7 +1015,7 @@ export function TermsControls(props: TermsControlsProps) {
         {planChips("STUDENT")}
         {!props.college && planChips("TEACHER")}
         <Said sentence={planSentence} />
-        {alert}
+        {planAlert}
       </Sheet>
     </div>
   );

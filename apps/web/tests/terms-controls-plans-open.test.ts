@@ -8,6 +8,9 @@
  * card's other controls wait. A held switch the page sends as it is hidden goes to the enrolment door with the same
  * body. A college has no Teachers switch. The plan prices sheet asks the server's sentence for the setting chosen and
  * saves that setting against the enrolment as read.
+ * The plan prices sheet asks the server nothing for a figure it cannot read, and its alert says why its Save waits, in
+ * the writer's own sentence for that figure's rule, letting go of a refusal of earlier figures; a figure it can read is
+ * the server's to judge, its refusal drawn there.
  * The off sheet takes an optional reason, with a hint of its own, which Confirm sends, trimmed, where it is not blank;
  * a reason typed there that a refusal as changed meanwhile closes is drawn again in that switch's next off sheet, once.
  *
@@ -348,5 +351,77 @@ describe("who may enroll, on the school's card (decision 0012, decision 6)", () 
     await click(button(sheet, "common.cancel")!);
     await press(planSwitch(host, "teachers"));
     expect(field(byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!, "subs.reasonOptional").value, "drawn once").toBe("");
+  });
+});
+
+describe("the plan prices sheet, where a figure cannot be read", () => {
+  // The sheet, a plan's fieldset in it, and the words of the sheet's alert, or no alert where it draws none.
+  const pricesSheet = (host: HTMLElement) => byTestId<HTMLElement>(host, "plan-prices-sheet")!;
+  const fieldsetOf = (sheet: HTMLElement, plan: "STUDENT" | "TEACHER") => sheet.querySelector<HTMLElement>(`[data-testid="plan-price-${plan}"]`)!;
+  const alertIn = (sheet: HTMLElement) => sheet.querySelector('[role="alert"]')?.textContent ?? "no alert";
+  const bpsAsked = (body: Body) => (body.studentPrice as { discountBps?: number | null } | undefined)?.discountBps;
+
+  it("a figure the plan prices sheet cannot read asks the server nothing, and the sheet's alert says why Save waits, in the writer's own sentence for that figure's rule", async () => {
+    answering();
+    const host = await mount();
+    await click(byTestId(host, "change-plan-prices")!);
+    const sheet = pricesSheet(host);
+    const student = fieldsetOf(sheet, "STUDENT");
+    await click(button(student, "subs.planChipOwn")!);
+    const asked = previews().length;
+    expect(alertIn(sheet), "own prices, none typed").toBe("root.planPriceOwnNeedsBoth");
+    await type(field(student, "subs.planMonthField"), "50");
+    expect(alertIn(sheet), "a month alone").toBe("root.planPriceOwnNeedsBoth");
+    await type(field(student, "subs.planYearField"), "abc");
+    expect(alertIn(sheet), "a year not a figure").toBe("root.planPriceOwnWholeRupees");
+    await click(button(student, "subs.planChipDiscount")!);
+    await type(field(student, "subs.planDiscountField"), "12,5");
+    expect(alertIn(sheet), "a discount not a figure").toBe("root.planPriceDiscountWholePercent");
+    // Longer than the preview's wait of 300 ms: nothing was asked for figures the sheet cannot read.
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(previews().length === asked, "nothing asked").toBe(true);
+    expect(byTestId(host, "save-plan-prices")!.disabled, "Save is off").toBe(true);
+  });
+
+  it("at a school the Teacher plan's figure the sheet cannot read is said too, and where both plans hold one, the Student plan's first", async () => {
+    answering();
+    const host = await mount();
+    await click(byTestId(host, "change-plan-prices")!);
+    const sheet = pricesSheet(host);
+    const teacher = fieldsetOf(sheet, "TEACHER");
+    await click(button(teacher, "subs.planChipDiscount")!);
+    await type(field(teacher, "subs.planDiscountField"), "12,5");
+    expect(alertIn(sheet), "the Teacher plan's").toBe("root.planPriceDiscountWholePercent");
+    await click(button(fieldsetOf(sheet, "STUDENT"), "subs.planChipOwn")!);
+    expect(alertIn(sheet), "the Student plan's first").toBe("root.planPriceOwnNeedsBoth");
+  });
+
+  it("a figure the sheet can read is the server's to judge: its refusal is drawn in the sheet's alert, and no sentence of the sheet's own", async () => {
+    plansOpenAction.mockImplementation(async (_schoolId: string, body: Body) => ({ ok: false, error: bpsAsked(body) === 1_250 ? "ZZ refused 1250" : "ZZ refused another" }));
+    const host = await mount();
+    await click(byTestId(host, "change-plan-prices")!);
+    const sheet = pricesSheet(host);
+    const student = fieldsetOf(sheet, "STUDENT");
+    await click(button(student, "subs.planChipDiscount")!);
+    await type(field(student, "subs.planDiscountField"), "12.5");
+    const twelveAndAHalf = { studentPrice: { discountBps: 1_250, monthPaise: null, yearPaise: null }, teacherPrice: OURS, expect: PLANS, preview: true };
+    await vi.waitFor(() => expect(previews().at(-1)).toEqual(twelveAndAHalf), { timeout: 3_000 });
+    await answered();
+    expect(alertIn(sheet), "the server's refusal").toBe("ZZ refused 1250");
+    expect(byTestId(host, "save-plan-prices")!.disabled, "Save waits for the server").toBe(true);
+  });
+
+  it("a figure the sheet cannot read lets go of a refusal of earlier figures, which is not drawn again once a figure can be read", async () => {
+    plansOpenAction.mockImplementation(async (_schoolId: string, body: Body) => (bpsAsked(body) === 1_250 ? { ok: false, error: "ZZ refused 1250" } : new Promise(() => {})));
+    const host = await mount();
+    await click(byTestId(host, "change-plan-prices")!);
+    const sheet = pricesSheet(host);
+    const student = fieldsetOf(sheet, "STUDENT");
+    await click(button(student, "subs.planChipDiscount")!);
+    await type(field(student, "subs.planDiscountField"), "12.5");
+    await vi.waitFor(() => expect(alertIn(sheet), "the refusal drawn").toBe("ZZ refused 1250"), { timeout: 3_000 });
+    await type(field(student, "subs.planDiscountField"), "");
+    await type(field(student, "subs.planDiscountField"), "10");
+    expect(alertIn(sheet), "a refusal of earlier figures").toBe("no alert");
   });
 });
