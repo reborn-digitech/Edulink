@@ -435,8 +435,8 @@ describe("the plan prices sheet, where a figure cannot be read", () => {
  * A SCHOOL'S PLAN PRICES CHANGED WHILE THE SHEET WAS OPEN. The door below answers as the server does on one point: a
  * body sent against an enrolment other than the one it holds is refused as changed meanwhile (setSchoolPlansOpen,
  * src/lib/school-terms.ts) and marked stale (plansOpenAction, src/app/root/subscriptions/actions.ts); any other body
- * passes, with a sentence that names the prices it asks for. The router's refresh is stood in for, so a case draws the
- * card again itself, with the enrolment as the server then holds it.
+ * passes, a preview's answer naming the prices it asks for and a save's naming none. The router's refresh is stood
+ * in for, so a case draws the card again itself, with the enrolment as the server then holds it.
  */
 describe("a school's plan prices on its card, when they changed while the sheet was open (decision 0012, decision 2)", () => {
   type Plans = NonNullable<Props["plansOpen"]>;
