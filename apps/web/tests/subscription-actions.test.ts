@@ -371,6 +371,17 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
   const OUR_PLANS = { STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 19_900, yearPaise: 199_900 } };
   /** An action's answer in a word: written, refused as changed meanwhile, or refused. */
   const word = (said: { ok: boolean; stale?: boolean }) => (said.ok ? "written" : said.stale ? "changed meanwhile" : "refused");
+  /** An action's answer in one word: saved, invalid for the figures' sentence, else the refusal's own sentence. */
+  const answerOf = (said: { ok: boolean; error?: string }) => (said.ok ? "saved" : said.error === t("subs.invalid") ? "invalid" : (said.error ?? ""));
+  /**
+   * Each Students switch in the operator's log at one of the suite's schools, as "on:<reason>" or "off:<reason>",
+   * sorted.
+   */
+  const switchLog = async (key: string) =>
+    (await db.auditLog.findMany({ where: { schoolId: null, action: "superuser.school.plansOpen", targetId: school[key]! }, select: { meta: true } }))
+      .map((row) => JSON.parse(row.meta) as { studentPlanOpen?: boolean; reason?: string | null })
+      .map((meta) => `${meta.studentPlanOpen ? "on" : "off"}:${meta.reason ?? "none"}`)
+      .sort();
 
   beforeAll(async () => {
     // Our prices from the seam the writer reads under the test runner: no suite saves our Student or Teacher price.
@@ -379,6 +390,9 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
     await makeSchool("EnrolCollege", { kind: "COLLEGE" }, null);
     await makeSchool("PlansRow", { studentPlanDiscountBps: 5_000 }, null);
     await makeSchool("PlansOurs", { studentPlanDiscountBps: 5_000 }, null);
+    // A school of its own for each case of a reason, so that each reads its own rows of the operator's log.
+    await makeSchool("RowReason", {}, null);
+    await makeSchool("SheetReasons", {}, null);
   });
   afterAll(() => setOurPlanPricesForTests(null));
 
@@ -466,5 +480,31 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
     expect((await openOf("Enrol")).teacherPlanOpen).toBe(true);
     expect((await openOf("EnrolCollege")).teacherPlanOpen).toBe(false);
     expect(await plansOpenBulkAction({ schoolIds: [school.Enrol!], action: "TEACHERS_OFF" })).toMatchObject({ ok: true, changed: true });
+  });
+
+  it("the Schools tab's switch takes an optional reason: it goes, trimmed, with the switch to the operator's log, and the school's own log gains nothing", async () => {
+    await as(operator);
+    const on = await plansOpenSwitchAction(school.RowReason!, { role: "students", on: true, seen: { students: false, teachers: false }, preview: false });
+    expect(answerOf(on), "switched on").toBe("saved");
+    const off = await plansOpenSwitchAction(school.RowReason!, { role: "students", on: false, seen: { students: true, teachers: false }, reason: "  ZZ pilot over  ", preview: false });
+    expect(answerOf(off), "the save").toBe("saved");
+    expect(await switchLog("RowReason"), "the log").toEqual(["off:ZZ pilot over", "on:none"]);
+    expect(await db.auditLog.count({ where: { schoolId: school.RowReason! } }), "the school's log after the row's switch").toBe(0);
+  });
+
+  it("the card's switch and the bar's act each take an optional reason: it goes, trimmed, with the switch to the operator's log, and the school's own log gains nothing", async () => {
+    await as(operator);
+    const cardOn = await plansOpenAction(school.SheetReasons!, { students: true, expect: { students: false, teachers: false, studentPrice: OURS, teacherPrice: OURS } });
+    expect(answerOf(cardOn), "card on").toBe("saved");
+    const cardOff = await plansOpenAction(school.SheetReasons!, { students: false, reason: "  ZZ card  ", expect: { students: true, teachers: false, studentPrice: OURS, teacherPrice: OURS } });
+    expect(answerOf(cardOff), "card off").toBe("saved");
+    const barOn = await plansOpenBulkAction({ schoolIds: [school.SheetReasons!], action: "STUDENTS_ON" });
+    expect(answerOf(barOn), "bar on").toBe("saved");
+    const barOff = await plansOpenBulkAction({ schoolIds: [school.SheetReasons!], action: "STUDENTS_OFF", reason: "  ZZ bar  " });
+    expect(answerOf(barOff), "bar off").toBe("saved");
+    const log = await switchLog("SheetReasons");
+    expect(log.filter((row) => row.startsWith("off:")), "the offs").toEqual(["off:ZZ bar", "off:ZZ card"]);
+    expect(log.length, "the rows").toBe(4);
+    expect(await db.auditLog.count({ where: { schoolId: school.SheetReasons! } }), "the school's log after the card's and the bar's").toBe(0);
   });
 });

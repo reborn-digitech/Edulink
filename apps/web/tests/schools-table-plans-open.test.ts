@@ -7,6 +7,8 @@
  * "on" acts are held the same way, and its "off" asks first, for the role chosen in its sheet. While a row's switch is
  * held, that school's controls and the bar wait. A college draws no Teachers switch. A list read without the enrolment
  * draws none of this.
+ * The row's off sheet and the bar's take an optional reason, with a hint of their own, which Confirm sends, trimmed,
+ * where it is not blank.
  *
  * WHAT RUNS HERE IS THE REAL COMPONENT in a real DOM, drawn as tests/schools-table-late-undo.test.ts draws it: jsdom borrowed
  * from the phone app's jest, this app's own react-dom. The action module, the router, the toast and next/link are stood in
@@ -138,6 +140,36 @@ async function answered(): Promise<void> {
   await React.act(async () => {
     await Promise.all([...plansOpenSwitchAction.mock.results, ...plansOpenBulkAction.mock.results].map((r) => Promise.resolve(r.value).catch(() => undefined)));
   });
+}
+
+async function type(input: HTMLInputElement, value: string): Promise<void> {
+  const setter = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value")!.set!;
+  await React.act(async () => {
+    setter.call(input, value);
+    input.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    input.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  });
+}
+
+/** The text field of a sheet whose label begins with the key (no dictionary: a label reads as its key). */
+function field(scope: HTMLElement, key: string): HTMLInputElement {
+  const label = [...scope.querySelectorAll("label")].find((l) => (l.textContent ?? "").startsWith(key));
+  if (!label) throw new Error(`no field labelled ${key}`);
+  return dom.window.document.getElementById(label.htmlFor) as HTMLInputElement;
+}
+
+/** The hint of each text field of a sheet, read through the field's aria-describedby. */
+const hintsOf = (scope: HTMLElement) => [...scope.querySelectorAll("input")].map((input) => dom.window.document.getElementById(input.getAttribute("aria-describedby") ?? "")?.textContent ?? "");
+/** A save's reason as its body carries it, "none" where it carries none. */
+const reasonOf = (body: { reason?: string }) => body.reason ?? "none";
+
+/** The row's Teachers switch turned off: pressed once enabled, its sheet drawn and its preview answered. */
+async function openRowSheet(host: HTMLElement): Promise<HTMLElement> {
+  await vi.waitFor(() => expect(planSwitch(host, "teachers")!.disabled).toBe(false));
+  await click(planSwitch(host, "teachers")!);
+  await vi.waitFor(() => expect(byTestId(host, "plans-open-off-sheet")).not.toBeNull());
+  await answered();
+  return byTestId<HTMLElement>(host, "plans-open-off-sheet")!;
 }
 
 /** The page hidden: every write still held goes to its door. */
@@ -278,5 +310,56 @@ describe("who may enroll, on the Schools tab (decision 0012, decision 6)", () =>
     expect(planSwitch(bare, "students", "s2")).toBeNull();
     await click(bare.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
     for (const id of BAR) expect(byTestId(bare, id), id).toBeNull();
+  });
+
+  it("a row's switch turned off takes an optional reason in its sheet, with a hint of its own: Confirm sends it trimmed, and a reason of spaces alone is not sent", async () => {
+    answering();
+    const host = await mount();
+    const saves = () => plansOpenSwitchAction.mock.calls.map((c) => c[1] as { preview: boolean; reason?: string }).filter((b) => !b.preview);
+    let sheet = await openRowSheet(host);
+    expect(hintsOf(sheet), "the row's hint").toEqual(["subs.plansOpenReasonHint"]);
+    await type(field(sheet, "subs.reasonOptional"), "   ");
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toHaveLength(1));
+    await answered();
+    expect(byTestId(host, "plans-open-off-sheet"), "the row's sheet").toBeNull();
+    sheet = await openRowSheet(host);
+    await type(field(sheet, "subs.reasonOptional"), "  ZZ the pilot ended  ");
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toHaveLength(2));
+    expect(saves().map(reasonOf), "the row's reasons").toEqual(["none", "ZZ the pilot ended"]);
+  });
+
+  it("the bar's sheet that switches enrolling off takes an optional reason with the same hint, kept while the role is changed in it: Confirm sends it trimmed, and a reason of spaces alone is not sent", async () => {
+    answering();
+    const host = await mount();
+    const saves = () => plansOpenBulkAction.mock.calls.map((c) => c[0] as { preview?: boolean; reason?: string; action?: string }).filter((b) => !b.preview);
+    await click(host.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
+    await vi.waitFor(() => expect(byTestId(host, "bulk-plans-off")!.disabled).toBe(false));
+    await click(byTestId(host, "bulk-plans-off")!);
+    await vi.waitFor(() => expect(byTestId(host, "bulk-plans-sheet")).not.toBeNull());
+    await answered();
+    let sheet = byTestId<HTMLElement>(host, "bulk-plans-sheet")!;
+    expect(hintsOf(sheet), "the bar's hint").toEqual(["subs.plansOpenReasonHint"]);
+    await type(field(sheet, "subs.reasonOptional"), "   ");
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toHaveLength(1));
+    await answered();
+    expect(byTestId(host, "bulk-plans-sheet"), "the bar's sheet").toBeNull();
+    await click(host.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
+    await vi.waitFor(() => expect(byTestId(host, "bulk-plans-off")!.disabled).toBe(false));
+    await click(byTestId(host, "bulk-plans-off")!);
+    await vi.waitFor(() => expect(byTestId(host, "bulk-plans-sheet")).not.toBeNull());
+    await answered();
+    sheet = byTestId<HTMLElement>(host, "bulk-plans-sheet")!;
+    await type(field(sheet, "subs.reasonOptional"), "  ZZ the term is over  ");
+    await click(button(sheet, "subs.colPlansOpenTeachers")!);
+    await vi.waitFor(() => expect(bulkBodies().at(-1)).toEqual({ schoolIds: ["s1"], action: "TEACHERS_OFF", preview: true }));
+    await answered();
+    expect(field(sheet, "subs.reasonOptional").value, "kept").toBe("  ZZ the term is over  ");
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toHaveLength(2));
+    expect(saves().map(reasonOf), "the bar's reasons").toEqual(["none", "ZZ the term is over"]);
+    expect(saves().map((b) => b.action), "acts").toEqual(["STUDENTS_OFF", "TEACHERS_OFF"]);
   });
 });

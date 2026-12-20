@@ -158,9 +158,10 @@ export async function plansOpenAction(schoolId: string, input: unknown): Promise
 
 /**
  * A plan switch from a Schools tab row: the role, on or off, and the switches the row showed; at its save, what its
- * preview was reckoned against (`expect`) and what it showed a person pays there (`shown`).
+ * preview was reckoned against (`expect`) and what it showed a person pays there (`shown`), and the reason its off
+ * sheet sends where one is typed.
  */
-const plansSwitchInputSchema = z.object({ role: z.enum(["students", "teachers"]), on: z.boolean(), seen: z.object({ students: z.boolean(), teachers: z.boolean() }).strict(), expect: schoolPlansOpenExpectSchema.optional(), shown: plansOpenShownSchema.optional(), preview: z.boolean() }).strict();
+const plansSwitchInputSchema = z.object({ role: z.enum(["students", "teachers"]), on: z.boolean(), seen: z.object({ students: z.boolean(), teachers: z.boolean() }).strict(), expect: schoolPlansOpenExpectSchema.optional(), shown: plansOpenShownSchema.optional(), reason: schoolPlansOpenBodySchema.shape.reason, preview: z.boolean() }).strict();
 
 /**
  * A plan switch from the Schools tab, whose row shows the switches but not the plan prices. Its preview is reckoned
@@ -169,6 +170,7 @@ const plansSwitchInputSchema = z.object({ role: z.enum(["students", "teachers"])
  * and the early send gives them to the door, so the save is compared and set against what the preview read and showed:
  * a row gone stale or a price set since is refused by name, and so is our price moved since for a plan the save leaves
  * open.
+ * A reason typed in the row's off sheet goes with the switch to the operator's log (decision 0012, point 26).
  */
 export async function plansOpenSwitchAction(schoolId: string, input: unknown): Promise<Said> {
   const f = await words();
@@ -181,7 +183,7 @@ export async function plansOpenSwitchAction(schoolId: string, input: unknown): P
     const now = given ? null : await readSchoolPlansOpen(session, schoolId);
     if (now && "ok" in now) return refusal(f, now.errorKey);
     const expect = given ?? { students: seen.students, teachers: seen.teachers, studentPrice: now!.studentPrice.setting, teacherPrice: now!.teacherPrice?.setting ?? OUR_PLAN_PRICE };
-    const said = await plansOpenAction(schoolId, { [role]: on, expect, ...(parsed.data.shown ? { shown: parsed.data.shown } : {}), preview });
+    const said = await plansOpenAction(schoolId, { [role]: on, expect, ...(parsed.data.shown ? { shown: parsed.data.shown } : {}), preview, ...(parsed.data.reason ? { reason: parsed.data.reason } : {}) });
     return said.ok && preview ? { ...said, plansExpect: expect } : said;
   } catch (error) {
     return failure(f, error);

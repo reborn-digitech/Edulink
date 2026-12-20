@@ -8,6 +8,8 @@
  * card's other controls wait. A held switch the page sends as it is hidden goes to the enrolment door with the same
  * body. A college has no Teachers switch. The plan prices sheet asks the server's sentence for the setting chosen and
  * saves that setting against the enrolment as read.
+ * The off sheet takes an optional reason, with a hint of its own, which Confirm sends, trimmed, where it is not blank;
+ * a reason typed there that a refusal as changed meanwhile closes is drawn again in that switch's next off sheet, once.
  *
  * WHAT RUNS HERE IS THE REAL COMPONENT in a real DOM, drawn as tests/terms-controls-held-payment.test.ts draws it: jsdom
  * borrowed from the phone app's jest, this app's own react-dom. The two action modules the card imports, the router and the
@@ -120,6 +122,10 @@ const button = (scope: ParentNode, text: string) => [...scope.querySelectorAll("
 const bodies = () => plansOpenAction.mock.calls.map((c) => c[1] as Body);
 const previews = () => bodies().filter((b) => b.preview);
 const saves = () => bodies().filter((b) => !b.preview);
+/** The hint of each text field of a sheet, read through the field's aria-describedby. */
+const hintsOf = (scope: HTMLElement) => [...scope.querySelectorAll("input")].map((input) => dom.window.document.getElementById(input.getAttribute("aria-describedby") ?? "")?.textContent ?? "");
+/** A save's reason as its body carries it, "none" where it carries none. */
+const reasonOf = (body: Body) => (typeof body.reason === "string" ? body.reason : "none");
 /** A body's keys in order, a key whose value is undefined left out, as JSON leaves it out. */
 const keysOf = (body: object) => Object.entries(body).filter(([, value]) => value !== undefined).map(([key]) => key).join(" ");
 /** The last toast that holds a write: its sentence, its Undo and its commit. */
@@ -301,5 +307,46 @@ describe("who may enroll, on the school's card (decision 0012, decision 6)", () 
     await answered();
     expect(byTestId(host, "plan-prices-sheet")).toBeNull();
     expect(toast.mock.calls.map((c) => (c[0] as Held).title)).toContain("ZZ what it did");
+  });
+
+  it("the card's switch turned off takes an optional reason in its sheet, with a hint of its own: Confirm sends it trimmed, and a reason of spaces alone is not sent", async () => {
+    answering();
+    const host = await mount();
+    await vi.waitFor(() => expect(planSwitch(host, "teachers").disabled).toBe(false));
+    await press(planSwitch(host, "teachers"));
+    let sheet = byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!;
+    expect(hintsOf(sheet), "the card's hint").toEqual(["subs.plansOpenReasonHint"]);
+    await type(field(sheet, "subs.reasonOptional"), "   ");
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toHaveLength(1));
+    await answered();
+    expect(byTestId(host, "card-plans-open-off-sheet"), "the card's sheet").toBeNull();
+    await press(planSwitch(host, "teachers"));
+    sheet = byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!;
+    await type(field(sheet, "subs.reasonOptional"), "  ZZ the pilot ended  ");
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toHaveLength(2));
+    expect(saves().map(reasonOf), "the card's reasons").toEqual(["none", "ZZ the pilot ended"]);
+  });
+
+  it("a reason typed in the card's off sheet that a refusal as changed meanwhile closes is drawn again in that switch's next off sheet, once", async () => {
+    plansOpenAction.mockImplementation(async (_schoolId: string, body: Body) =>
+      body.preview ? { ok: true, changed: true, sentence: "ZZ what it would do", shown: SHOWN } : { ok: false, error: "ZZ changed meanwhile", stale: true },
+    );
+    const host = await mount();
+    await press(planSwitch(host, "teachers"));
+    let sheet = byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!;
+    expect(sheet.querySelectorAll("input").length, "the card's fields").toBe(1);
+    await type(field(sheet, "subs.reasonOptional"), "  ZZ kept for the next sheet  ");
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toHaveLength(1));
+    await answered();
+    expect(byTestId(host, "card-plans-open-off-sheet"), "closed by the refusal").toBeNull();
+    await press(planSwitch(host, "teachers"));
+    sheet = byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!;
+    expect(field(sheet, "subs.reasonOptional").value, "the card's kept reason").toBe("  ZZ kept for the next sheet  ");
+    await click(button(sheet, "common.cancel")!);
+    await press(planSwitch(host, "teachers"));
+    expect(field(byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!, "subs.reasonOptional").value, "drawn once").toBe("");
   });
 });

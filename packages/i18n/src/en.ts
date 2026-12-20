@@ -21359,6 +21359,7 @@ export const en = {
     plansOpenSwitchTeachers: "Teachers may enroll at {school}",
     plansOpenOffTitleStudents: "Students may no longer enroll at {school}",
     plansOpenOffTitleTeachers: "Teachers may no longer enroll at {school}",
+    plansOpenReasonHint: "Kept in your own log; no school or college sees it.",
     planPrices: "Plan prices",
     sheetPlanPrices: "Plan prices: {school}",
     planStudent: "Student plan",

@@ -70,9 +70,11 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
   const [error, setError] = useState<string | null>(null);
   // WHO MAY ENROLL (decision 0012, decision 6): a plan switch moved while its write is held, drawn as a premium switch is; a row's
   // plan off sheet, with the body its Confirm sends; and the bar's plan off sheet, with the schools its preview named.
+  // Each off sheet holds its reason as typed, sent with its Confirm, trimmed, where it is not blank, for the operator's
+  // log alone.
   const [movedPlan, setMovedPlan] = useState<Record<string, HeldSwitch>>({});
-  const [offPlan, setOffPlan] = useState<{ row: SchoolRow; role: Role; sentence: string; saveBody: Record<string, unknown> } | null>(null);
-  const [bulkPlans, setBulkPlans] = useState<{ role: Role; sentence: string | null; schoolIds: string[] } | null>(null);
+  const [offPlan, setOffPlan] = useState<{ row: SchoolRow; role: Role; sentence: string; saveBody: Record<string, unknown>; reason: string } | null>(null);
+  const [bulkPlans, setBulkPlans] = useState<{ role: Role; sentence: string | null; reason: string; schoolIds: string[] } | null>(null);
   // Rows whose toast is still on the screen: their switches wait, so a second press cannot cross the first's commit.
   const [waiting, setWaiting] = useState<Set<string>>(new Set());
   const wait = (ids: string[], on: boolean) =>
@@ -228,7 +230,7 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
       const saveBody = { role, on, seen: plansOf(row), expect: preview.plansExpect, shown: preview.shown, preview: false };
       if (!on) {
         setError(null);
-        setOffPlan({ row, role, sentence: preview.sentence, saveBody });
+        setOffPlan({ row, role, sentence: preview.sentence, saveBody, reason: "" });
         return;
       }
       showPlan([row.id], role, true);
@@ -292,8 +294,9 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
   function confirmPlanOff() {
     if (!offPlan) return;
     const { row, saveBody } = offPlan;
+    const reason = offPlan.reason.trim();
     startTransition(async () => {
-      const saved = await plansOpenSwitchAction(row.id, saveBody);
+      const saved = await plansOpenSwitchAction(row.id, { ...saveBody, ...(reason ? { reason } : {}) });
       if (!saved.ok) return refused(saved, setError);
       setOffPlan(null);
       toast({ tone: "ok", title: saved.sentence });
@@ -461,7 +464,8 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
   function previewPlansOff(role: Role) {
     setError(null);
     const schoolIds = ids;
-    setBulkPlans({ role, sentence: null, schoolIds });
+    // The reason as typed is kept when the role is changed in the sheet: only the sentence is the new preview's.
+    setBulkPlans((b) => ({ role, sentence: null, reason: b?.reason ?? "", schoolIds }));
     startTransition(async () => {
       const preview = await plansOpenBulkAction({ schoolIds, action: role === "students" ? "STUDENTS_OFF" : "TEACHERS_OFF", preview: true });
       if (!preview.ok) return refused(preview, setError);
@@ -471,8 +475,9 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
 
   function confirmPlansOff() {
     if (!bulkPlans) return;
+    const reason = bulkPlans.reason.trim();
     startTransition(async () => {
-      const saved = await plansOpenBulkAction({ schoolIds: bulkPlans.schoolIds, action: bulkPlans.role === "students" ? "STUDENTS_OFF" : "TEACHERS_OFF" });
+      const saved = await plansOpenBulkAction({ schoolIds: bulkPlans.schoolIds, action: bulkPlans.role === "students" ? "STUDENTS_OFF" : "TEACHERS_OFF", ...(reason ? { reason } : {}) });
       if (!saved.ok) return refused(saved, setError);
       setBulkPlans(null);
       setChosen(new Set());
@@ -545,6 +550,10 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
       />
     );
   }
+
+  /** A plan off sheet's reason as typed, set on the sheet as it then stands. */
+  const typeOffReason = (reason: string) => setOffPlan((o) => (o ? { ...o, reason } : o));
+  const typeBulkReason = (reason: string) => setBulkPlans((b) => (b ? { ...b, reason } : b));
 
   const cancel = () => {
     setOff(null);
@@ -774,6 +783,7 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
         }
       >
         <Said sentence={offPlan?.sentence ?? null} />
+        {offPlan && <TextField label={t("subs.reasonOptional")} hint={t("subs.plansOpenReasonHint")} value={offPlan.reason} maxLength={500} onChange={(e) => typeOffReason(e.target.value)} />}
         {error && (
           <p role="alert" className="text-sm font-medium text-danger">
             {error}
@@ -808,6 +818,7 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
           </fieldset>
         )}
         <Said sentence={bulkPlans?.sentence ?? null} />
+        {bulkPlans && <TextField label={t("subs.reasonOptional")} hint={t("subs.plansOpenReasonHint")} value={bulkPlans.reason} maxLength={500} onChange={(e) => typeBulkReason(e.target.value)} />}
         {error && (
           <p role="alert" className="text-sm font-medium text-danger">
             {error}

@@ -144,12 +144,16 @@ export function TermsControls(props: TermsControlsProps) {
     drawn.current = props.expect;
   });
   // WHO MAY ENROLL HERE (decision 0012, decision 6): a plan switch moved while its write is held, drawn as the premium switch is;
-  // its off sheet; the plans as last drawn; and the plan prices sheet with its fields and the sentence worded for them.
+  // its off sheet, with its reason as typed, sent with its Confirm, trimmed, where it is not blank, for the operator's
+  // log alone; the plans as last drawn; and the plan prices sheet with its fields and the sentence worded for them.
   const showPlans = props.plansOpen !== undefined;
   const plansOpen = props.plansOpen ?? PLANS_UNREAD;
   const ourPlans = props.ourPlans ?? OURS_UNREAD;
   const [movedPlan, setMovedPlan] = useState<({ role: Role } & HeldSwitch) | null>(null);
-  const [offPlan, setOffPlan] = useState<{ role: Role; sentence: string; saveBody: Record<string, unknown> } | null>(null);
+  const [offPlan, setOffPlan] = useState<{ role: Role; sentence: string; saveBody: Record<string, unknown>; reason: string } | null>(null);
+  // For each switch, a reason typed in its off sheet that a refusal as changed meanwhile closed: drawn again in that
+  // switch's next off sheet, once.
+  const keptOffReason = useRef<Record<Role, string>>({ students: "", teachers: "" });
   const drawnPlans = useRef(plansOpen);
   useEffect(() => {
     drawnPlans.current = plansOpen;
@@ -576,7 +580,10 @@ export function TermsControls(props: TermsControlsProps) {
       if (!on) {
         setError(null);
         setStale(false);
-        setOffPlan({ role, sentence: preview.sentence, saveBody });
+        // A reason this switch's off sheet held when a refusal as changed meanwhile closed it is drawn again, once.
+        const kept = keptOffReason.current[role];
+        keptOffReason.current[role] = "";
+        setOffPlan({ role, sentence: preview.sentence, saveBody, reason: kept });
         return;
       }
       setMovedPlan({ role, on: true });
@@ -634,13 +641,18 @@ export function TermsControls(props: TermsControlsProps) {
 
   function confirmPlanOff() {
     if (!offPlan) return;
+    const offReason = offPlan.reason.trim();
     startTransition(async () => {
       // The body its preview was asked with, and what that preview showed: not the card as it may since be drawn.
-      const saved = await plansOpenAction(props.schoolId, offPlan.saveBody);
+      const saved = await plansOpenAction(props.schoolId, { ...offPlan.saveBody, ...(offReason ? { reason: offReason } : {}) });
       if (!saved.ok) {
         setStale(false);
-        // Refused as changed meanwhile: the sheet closes and the card is drawn again, so that a press asks anew.
-        if (saved.stale) setOffPlan(null);
+        // Refused as changed meanwhile: the sheet closes and the card is drawn again, so that a press asks anew; the
+        // reason as typed is kept for this switch's next off sheet.
+        if (saved.stale) {
+          keptOffReason.current[offPlan.role] = offPlan.reason;
+          setOffPlan(null);
+        }
         return refused(saved, saved.stale ? failed : setError);
       }
       setOffPlan(null);
@@ -648,6 +660,9 @@ export function TermsControls(props: TermsControlsProps) {
       router.refresh();
     });
   }
+
+  /** The off sheet's reason as typed, set on the sheet as it then stands. */
+  const typeOffReason = (typed: string) => setOffPlan((o) => (o ? { ...o, reason: typed } : o));
 
   function switchVidura() {
     startTransition(async () => {
@@ -949,6 +964,7 @@ export function TermsControls(props: TermsControlsProps) {
         }
       >
         <Said sentence={offPlan?.sentence ?? null} />
+        {offPlan && <TextField label={t("subs.reasonOptional")} hint={t("subs.plansOpenReasonHint")} value={offPlan.reason} maxLength={500} onChange={(e) => typeOffReason(e.target.value)} />}
         {alert}
       </Sheet>
 

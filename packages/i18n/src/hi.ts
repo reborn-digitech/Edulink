@@ -20865,6 +20865,7 @@ export const hi: Dictionary = {
     plansOpenSwitchTeachers: "{school} में शिक्षक नामांकन कर सकते हैं",
     plansOpenOffTitleStudents: "{school} में विद्यार्थी अब नामांकन नहीं कर सकेंगे",
     plansOpenOffTitleTeachers: "{school} में शिक्षक अब नामांकन नहीं कर सकेंगे",
+    plansOpenReasonHint: "आपके अपने लॉग में रखा जाता है; यह किसी भी स्कूल या महाविद्यालय को नहीं दिखता।",
     planPrices: "योजना के मूल्य",
     sheetPlanPrices: "योजना के मूल्य: {school}",
     planStudent: "विद्यार्थी योजना",
