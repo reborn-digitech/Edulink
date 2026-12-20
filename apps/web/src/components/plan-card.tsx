@@ -44,8 +44,8 @@ export async function PlanCard({
   const locale = await getLocale();
   const card = await planForCard(plan);
   const session = await getSession();
-  // decision 0012 (decision 9): the offer the Plans page marks for this card gives the card its price and what the
-  // plan gives there.
+  // decision 0012 (decision 9): the person's own offer of the plan, or on a guardian's card the offer the Plans page
+  // marks for the child (cardOffer), gives the card its price and what the plan gives there.
   const offer = session ? await cardOffer(session, plan, childId ?? null) : null;
   const shown = offer?.features ? offer : null;
   const features = shown?.features ?? { included: card.features, notIncluded: [] };
