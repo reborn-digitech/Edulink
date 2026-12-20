@@ -20,6 +20,34 @@ type OfferValues = { subscription: { pricePaise: number; discountBps: number }; 
 const rupees = (paise: number) => String(Math.round(paise / 100));
 const percent = (bps: number) => (bps % 100 === 0 ? String(bps / 100) : (bps / 100).toFixed(2));
 
+/** The fields as the form shows an offer: whole rupees and a percent for each part, the free months, the two ticks. */
+function fieldsOf(values: OfferValues) {
+  return {
+    subPrice: rupees(values.subscription.pricePaise),
+    subDiscount: percent(values.subscription.discountBps),
+    premPrice: rupees(values.premium.pricePaise),
+    premDiscount: percent(values.premium.discountBps),
+    freeMonths: values.freeMonths,
+    studentsByDefault: values.studentsByDefault,
+    teachersByDefault: values.teachersByDefault,
+  };
+}
+type Fields = ReturnType<typeof fieldsOf>;
+
+/** The fields once our prices have moved under the form: each takes the new value unless the operator changed it. */
+function carried(form: Fields, filled: Fields, fresh: Fields): Fields {
+  const pick = <K extends keyof Fields>(key: K): Fields[K] => (form[key] === filled[key] ? fresh[key] : form[key]);
+  return {
+    subPrice: pick("subPrice"),
+    subDiscount: pick("subDiscount"),
+    premPrice: pick("premPrice"),
+    premDiscount: pick("premDiscount"),
+    freeMonths: pick("freeMonths"),
+    studentsByDefault: pick("studentsByDefault"),
+    teachersByDefault: pick("teachersByDefault"),
+  };
+}
+
 /**
  * THE PRICES TAB'S FORM (§2.2): our price and our discount for each part (whole rupees, ₹1 to ₹10,000; 0 to 100 %), the free
  * months for a new school, and the onboarding ticks. Review change asks the server what the change does (rule 9: who moves
@@ -47,19 +75,26 @@ export function PricesForm({
   const router = useRouter();
   const { toast } = useToast();
   const [pending, startTransition] = useTransition();
-  const [form, setForm] = useState(() => ({
-    subPrice: rupees(offer.subscription.pricePaise),
-    subDiscount: percent(offer.subscription.discountBps),
-    premPrice: rupees(offer.premium.pricePaise),
-    premDiscount: percent(offer.premium.discountBps),
-    freeMonths: offer.freeMonths,
-    studentsByDefault: offer.studentsByDefault,
-    teachersByDefault: offer.teachersByDefault,
-  }));
+  const [form, setForm] = useState(() => fieldsOf(offer));
   const [reason, setReason] = useState("");
   const [sentence, setSentence] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+
+  // Our prices as the form was filled from them. Whenever the page is drawn again with prices saved since (after a
+  // refusal because they were changed meanwhile, after this form's own save, or on any other drawing), a field that
+  // still holds what it was filled with takes the new value and a field that holds anything else keeps it; the
+  // sentence goes, so that Save waits for a new Review, as review and save already take it away at such a refusal;
+  // and the note of a Put back goes too. The refusal's sentence and the reason typed are left as they are. Adjusted
+  // during render rather than in an effect, so the old values never paint.
+  const [filled, setFilled] = useState(() => ({ updatedAt, fields: fieldsOf(offer) }));
+  if (updatedAt !== filled.updatedAt) {
+    const fresh = fieldsOf(offer);
+    setFilled({ updatedAt, fields: fresh });
+    setForm(carried(form, filled.fields, fresh));
+    setSentence(null);
+    setNote(null);
+  }
 
   const edit = (patch: Partial<typeof form>) => {
     setForm((f) => ({ ...f, ...patch }));
@@ -93,7 +128,10 @@ export function PricesForm({
       const said = await offerAction(b);
       if (!said.ok) {
         setError(said.error);
-        if (said.stale) router.refresh();
+        if (said.stale) {
+          setSentence(null);
+          router.refresh();
+        }
         return;
       }
       setSentence(said.sentence);
@@ -110,7 +148,10 @@ export function PricesForm({
       const said = await offerAction({ ...b, reason: reason.trim() });
       if (!said.ok) {
         setError(said.error);
-        if (said.stale) router.refresh();
+        if (said.stale) {
+          setSentence(null);
+          router.refresh();
+        }
         return;
       }
       toast({ tone: "ok", title: said.sentence });
@@ -122,15 +163,7 @@ export function PricesForm({
   }
 
   function putBack(before: OfferValues) {
-    setForm({
-      subPrice: rupees(before.subscription.pricePaise),
-      subDiscount: percent(before.subscription.discountBps),
-      premPrice: rupees(before.premium.pricePaise),
-      premDiscount: percent(before.premium.discountBps),
-      freeMonths: before.freeMonths,
-      studentsByDefault: before.studentsByDefault,
-      teachersByDefault: before.teachersByDefault,
-    });
+    setForm(fieldsOf(before));
     setSentence(null);
     setNote(t("subs.putBackDone"));
   }
