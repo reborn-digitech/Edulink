@@ -516,8 +516,15 @@ export async function admitPupils(
     const isMinor = markOfNewAccount(birthdate, "STUDENT");
     const code = studentCode();
     const handle = handleFor(row.name, code);
-    // A number another account holds cannot go onto the new account: it stays on the school's own record, and the row says so.
-    const penHeld = mark.checked && row.pen ? (await db.user.findUnique({ where: { penNumber: row.pen }, select: { id: true } })) !== null : false;
+    // A number another account holds, open or not, cannot go onto the new account. At a checked school it stays on the
+    // school's own record, and the row says so; at a school the operator has not checked the row is refused before
+    // anything is written, as the record's save refuses such a number (decision 0013, rule 1).
+    const anyHolds = row.pen ? (await db.user.findUnique({ where: { penNumber: row.pen }, select: { id: true } })) !== null : false;
+    if (anyHolds && !mark.checked) {
+      outcomes.push({ line: row.line, name: row.name, status: "skipped", reasonKey: "intake.identityRefused" });
+      continue;
+    }
+    const penHeld = mark.checked && anyHolds;
 
     let membershipId: string;
     try {

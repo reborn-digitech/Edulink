@@ -2,13 +2,18 @@
  * A LOOK-UP BY PEN FINDS ONLY AN ACCOUNT THAT IS OPEN (src/lib/pen.ts holderOf, and through it lookupPen and matchPen;
  * src/lib/intake.ts admitPupils; src/lib/admissions.ts admit). An account that has been joined into another, or is
  * disabled, is not found by its PEN: the office's look-up answers as for a number nobody holds, the match by PEN and date
- * of birth names nobody, and an intake row or an admission that carries the number admits the pupil on a new account. A
- * number another account holds does not go onto that new account: it stays on the school's own record, and the row says
- * so.
+ * of birth names nobody, and at a school the operator has checked an intake row or an admission that carries the number
+ * admits the pupil on a new account. A number another account holds does not go onto that new account: it stays on the
+ * school's own record, and the row says so. At a school the operator has not checked (decision 0013, rule 1), an intake
+ * row with no code of the school's, or an admission, that carries a number an account holds, open or not, and names no
+ * pupil the school may take back, is refused before anything is written; a pupil of that school's own who has left is
+ * still taken back by the number their open account holds, or by the number on the school's own record of them, with
+ * their date of birth.
  *
  * As the database's owner (tests/setup.ts). A ZZ school marked as a test fixture and checked by the operator, with a class,
- * a year and an admission cycle of its own; a second ZZ school, where the open pupil once was; and ZZ-named @test.invalid
- * accounts of this suite's own, removed afterwards.
+ * a year and an admission cycle of its own; a second ZZ school, where the open pupil once was; a third, not checked,
+ * with a class, a year and a cycle of its own; and ZZ-named @test.invalid accounts of this suite's own, removed
+ * afterwards.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PrismaClient } from "@prisma/client";
@@ -132,5 +137,73 @@ describe("a look-up by PEN finds only an account that is open", () => {
     const outcome = (await admitPupils(office(), [row("Open", 64)])).outcomes[0]!;
     expect(outcome.status).toBe("admitted");
     expect((await placed(outcome.studentCode!)).userId).toBe(ids.Open);
+  });
+});
+
+/**
+ * The school not checked: its office, a class, a year and an open cycle; two accounts joined into another and two
+ * disabled, each holding a number of this run; and two open accounts holding a number, each with a place there that has
+ * ended. Its rows go with the suite's afterAll (the school is pushed onto `schools`, the people onto `people`).
+ */
+describe("at a school the operator has not checked, a number that an account holds, open or not", () => {
+  const at: Record<string, string> = {};
+  const officeHere = (): ActiveContext =>
+    ({
+      sessionId: "test-session", membershipId: at.officeSeat!, schoolId: at.school!, role: "ADMIN",
+      user: { id: ids.OfficeHere!, name: `${PREFIX} OfficeHere`, preferredName: null, email: null, avatarKey: null, isMinor: false, isSuperuser: false, isAppAdmin: false,
+        prefs: { theme: "system", contrast: "normal", font: "default", motion: "full", locale: "en", channels: { push: false, email: false }, quietHours: null } },
+    }) as ActiveContext;
+  const rowHere = (tag: string, n: number, line = 2): IntakeRow => ({ ...row(tag, n), line, className: `${PREFIX} 8B` });
+  const acceptedHere = async (tag: string, n: number) =>
+    (await db.application.create({ data: { schoolId: at.school!, cycleId: at.cycle!, number: n, serial: `ZOH-${TAIL}-U${n}`, applicantUserId: null, applicantName: `${PREFIX} Family`, childName: `${PREFIX} ${tag}`, childBirthdate: day(BORN), gradeApplied: "8", penNumber: PEN(n), status: "ACCEPTED", relation: "PARENT" }, select: { id: true } })).id;
+  /** What stands: the suite's accounts by name, and the places and the records of the school not checked. */
+  const census = async () => [await db.user.count({ where: { name: { startsWith: `${PREFIX} ` } } }), await db.membership.count({ where: { schoolId: at.school! } }), await db.pupilRecord.count({ where: { schoolId: at.school! } })];
+  const madeSince = async (before: number[]) => (await census()).map((n, k) => n - before[k]!).join(" ");
+  /** A row's answer in a word: "refused" for the refusal that names no pupil the school may bring over. */
+  const said = (o: { status: string; reasonKey?: string }) => (o.status === "skipped" && o.reasonKey === "intake.identityRefused" ? "refused" : o.status);
+  /** An admission's answer in a word, the same way. */
+  const admitted = (p: Promise<unknown>) => p.then(() => "admitted", (e: { key?: string }) => (e.key === "intake.identityRefused" ? "refused" : String(e.key ?? e)));
+  /** Whether the place a code names at the school not checked is that account's. */
+  const backOn = async (code: string | undefined, who: string) => (code && (await db.membership.findFirst({ where: { schoolId: at.school!, role: "STUDENT", studentCode: code }, select: { userId: true } }))?.userId === who ? "back" : "not back");
+
+  beforeAll(async () => {
+    at.school = (await db.school.create({ data: { isTestFixture: true, name: `${PREFIX} unchecked`, slug: `zz-open-holder-unchecked-${STAMP}`, code: `ZOH${TAIL.slice(-6)}u`, contactEmail: MAIL("school-unchecked"), timezone: TZ, verifiedAt: null }, select: { id: true } })).id;
+    schools.push(at.school);
+    await person("OfficeHere");
+    at.officeSeat = (await db.membership.create({ data: { userId: ids.OfficeHere!, schoolId: at.school, role: "ADMIN", status: "ACTIVE" }, select: { id: true } })).id;
+    at.class = (await db.class.create({ data: { schoolId: at.school, name: `${PREFIX} 8B`, gradeLevel: "8", joinCode: `ZOU-${TAIL.slice(-6)}` }, select: { id: true } })).id;
+    at.year = (await db.academicYear.create({ data: { schoolId: at.school, name: `${PREFIX} year here`, startDate: day(addDaysToKey(TODAY, -120)), endDate: day(addDaysToKey(TODAY, 210)), isCurrent: true }, select: { id: true } })).id;
+    at.cycle = (await db.admissionCycle.create({ data: { schoolId: at.school, academicYearId: at.year, name: `${PREFIX} cycle here`, gradesJson: JSON.stringify([{ grade: "8", seats: 20 }]), testRequired: false, status: "OPEN" }, select: { id: true } })).id;
+    await person("JoinedHere", { birthdate: day(BORN), penNumber: PEN(65), mergedIntoUserId: ids.Kept! });
+    await person("DisabledHere", { birthdate: day(BORN), penNumber: PEN(66), disabledAt: new Date() });
+    await person("JoinedHereSeat", { birthdate: day(BORN), penNumber: PEN(67), mergedIntoUserId: ids.Kept! });
+    await person("DisabledHereSeat", { birthdate: day(BORN), penNumber: PEN(68), disabledAt: new Date() });
+    for (const [tag, n] of [["Back", 69], ["BackSeat", 70]] as const) {
+      await person(tag, { birthdate: day(BORN), penNumber: PEN(n) });
+      await db.membership.create({ data: { userId: ids[tag]!, schoolId: at.school, role: "STUDENT", status: "ACTIVE", studentCode: `ZOU-${tag.toUpperCase()}-${TAIL}`, leftAt: day(addDaysToKey(TODAY, -40)) } });
+    }
+  });
+
+  it("an intake row that carries a number an account joined into another holds, or one a disabled account holds, is refused, and nothing is written: no account, no place, no record", async () => {
+    const before = await census();
+    const outcomes = (await admitPupils(officeHere(), [rowHere("Row Joined", 65), rowHere("Row Disabled", 66, 3)])).outcomes;
+    expect(outcomes.map(said).join(" "), "the rows").toBe("refused refused");
+    expect(await madeSince(before), "made by the rows").toBe("0 0 0");
+  });
+
+  it("an admission that carries a number an account joined into another holds, or one a disabled account holds, is refused, and nothing is written: the application stays accepted, and there is no account, no place and no record", async () => {
+    const before = await census();
+    const applications = [await acceptedHere("Seat Joined", 67), await acceptedHere("Seat Disabled", 68)];
+    const answers: string[] = [];
+    for (const id of applications) answers.push(await admitted(admit(officeHere(), id, { classId: at.class! })));
+    expect(answers.join(" "), "the admissions").toBe("refused refused");
+    expect(await madeSince(before), "made by the admissions").toBe("0 0 0");
+    expect((await db.application.findMany({ where: { id: { in: applications } }, select: { status: true } })).map((a) => a.status).join(" "), "the applications").toBe("ACCEPTED ACCEPTED");
+  });
+
+  it("guard: a pupil of the school's own who has left, named by the number their open account holds and their date of birth, is taken back, by a row and by an admission, as before", async () => {
+    const byRow = (await admitPupils(officeHere(), [rowHere("Back", 69)])).outcomes[0]!;
+    const bySeat = await admit(officeHere(), await acceptedHere("BackSeat", 70), { classId: at.class! }).then((a) => a.studentCode, (e: { key?: string }) => e.key ?? "thrown");
+    expect(`${byRow.status} ${await backOn(byRow.studentCode, ids.Back!)} | ${await backOn(bySeat, ids.BackSeat!)}`, "taken back").toBe("admitted back | back");
   });
 });

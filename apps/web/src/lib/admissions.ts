@@ -1063,8 +1063,12 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   const priorGuardian = applicantUser && existingUserId ? await db.guardianship.findFirst({ where: { parentUserId: applicantUser.id, status: "ACTIVE", student: { userId: existingUserId, role: "STUDENT" } }, select: { id: true } }) : null;
   const guardianLinked = Boolean(applicantUser) && (!existingUserId || priorGuardian !== null);
   const checked = mark.checked;
-  // A number another account holds cannot go onto the account the admission makes: it stays on the school's own record.
-  const penHeld = checked && a.penNumber && !existingUserId ? (await db.user.findUnique({ where: { penNumber: a.penNumber }, select: { id: true } })) !== null : false;
+  // A number another account holds, open or not, cannot go onto the account the admission makes. At a checked school it
+  // stays on the school's own record; at a school the operator has not checked the admission is refused before anything
+  // is written, as the record's save refuses such a number (decision 0013, rule 1).
+  const anyHolds = a.penNumber && !existingUserId ? (await db.user.findUnique({ where: { penNumber: a.penNumber }, select: { id: true } })) !== null : false;
+  if (anyHolds && !checked) throw new AccessError("intake.identityRefused");
+  const penHeld = checked && anyHolds;
   const minted = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     // ⚠ LOCK, THEN READ AGAIN (QA-04, QA campaign of 24 October 2026). The office and the head pressing Admit on one
