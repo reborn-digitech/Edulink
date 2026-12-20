@@ -1,10 +1,10 @@
 /**
- * WHO MAY ENROLL AND AT WHAT PRICE HAS ONE WRITER (decision 0012, invariant 7). The School row is writable by its own
- * tenant's session at database level (prisma/rls.sql, the School policy), and the house's School writers build their
- * `data` apart from the call (setSchoolTerms, bulkTerms), so a scan of the call's parentheses alone would miss a write.
- * So the rule is wider: no file under src that makes a School write (a create, update, updateMany or upsert through the
- * client, or an INSERT or UPDATE of "School" in SQL) names a switch of who may enroll or a plan-price column, but the operator's
- * writer of these columns, src/lib/school-terms.ts. A source walk, src only (the fixture scripts set ZZ schools apart).
+ * WHO MAY ENROLL AND AT WHAT PRICE HAS ONE WRITER (decision 0012, invariant 7): the operator's writer of the two
+ * switches and the six plan-price columns, src/lib/school-terms.ts. The house's School writers build their `data`
+ * apart from the call (setSchoolTerms, bulkTerms), so a scan of the call's parentheses alone would miss a write. So
+ * the rule is wider: no file under src that makes a School write (a create, update, updateMany or upsert through the
+ * client, or an INSERT or UPDATE of "School" in SQL) names a switch of who may enroll or a plan-price column, but
+ * that writer. A source walk, src only (the fixture scripts set ZZ schools apart).
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
