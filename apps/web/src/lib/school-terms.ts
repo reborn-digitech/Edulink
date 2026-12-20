@@ -552,8 +552,10 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
   if (college && body.teachers === true) return refusal("root.teacherPlanOpenAtCollege");
   if (college && body.teacherPrice && !samePrice(body.teacherPrice, OUR_PLAN_PRICE)) return refusal("root.planPriceTeacherAtCollege");
   const ours = await ourPlanPrices();
+  // Only a setting that changes the row is judged, here as under the plans' lock below: a setting sent as the row
+  // holds it (the card's plan prices sheet sends each plan's setting with every preview and save) is not judged again.
   for (const [plan, setting] of [["STUDENT", body.studentPrice], ["TEACHER", body.teacherPrice]] as const) {
-    if (!setting) continue;
+    if (!setting || samePrice(setting, plan === "STUDENT" ? studentPriceOf(row) : teacherPriceOf(row))) continue;
     const problem = planPriceProblem(ours[plan], setting);
     if (problem) return refusal(PLAN_PRICE_REFUSAL_KEY[problem]);
   }

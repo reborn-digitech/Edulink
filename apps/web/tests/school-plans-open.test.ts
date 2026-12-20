@@ -14,6 +14,8 @@
  * Our Student and Teacher prices are the platform's own rows: no suite saves them. The writer
  * reads ours from the suite's seam (setOurPlanPricesForTests), and setPersonPlan is asked through its preview alone,
  * which writes nothing, its schools limited to the suite's own by a scope.
+ * A price setting sent as it stands is not judged again, and the refusal of a period of ours at ₹0 is worded for one
+ * school and for more.
  *
  * As the database's owner (tests/setup.ts), signed in through minted sessions as the subscriptions suite does. ZZ
  * schools and people of the suite's own, removed after.
@@ -151,6 +153,10 @@ beforeAll(async () => {
   ids.kept = await school("Kept", { studentPlanMonthPaise: 9_000, studentPlanYearPaise: 90_000 });
   ids.queued = await school("Queued", { studentPlanDiscountBps: 5_000 });
   ids.closed = await school("Closed", { studentPlanOpen: true });
+  ids.untouched = await school("Untouched");
+  ids.single = await school("Single");
+  ids.elm = await school("Elm");
+  ids.fir = await school("Fir");
   ids.teacher = (await db.user.create({ data: { name: `${PREFIX} Teacher`, email: `zz-plopen-teacher-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: ids.teacher, schoolId: ids.plain, role: "TEACHER", status: "ACTIVE" } });
   for (const role of ["ADMIN", "PRINCIPAL"] as const) {
@@ -167,7 +173,7 @@ beforeEach(() => setOurPlanPricesForTests(OURS));
 afterAll(async () => {
   try {
     __resetCookies();
-    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.waited, ids.drawn, ids.restored, ids.overtaken, ids.shown, ids.kept, ids.queued, ids.closed].filter(Boolean) as string[];
+    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.waited, ids.drawn, ids.restored, ids.overtaken, ids.shown, ids.kept, ids.queued, ids.closed, ids.untouched, ids.single, ids.elm, ids.fir].filter(Boolean) as string[];
     const people = [ids.operator, ids.teacher, ...office].filter(Boolean) as string[];
     await db.auditLog.deleteMany({ where: { OR: [{ actorUserId: { in: people } }, { targetId: { in: schools } }, { schoolId: { in: schools } }] } });
     await db.notification.deleteMany({ where: { userId: { in: people } } });
@@ -281,6 +287,30 @@ describe("a school's price for each plan, each refusal by name", () => {
     expect(await db.auditLog.count({ where: { schoolId: ids.priced } })).toBe(0);
     expect(await setSchoolPlansOpen(op, ids.priced!, { studentPrice: OUR_PLAN_PRICE, expect: await expectOf(ids.priced!) })).toMatchObject({ changed: true });
   });
+
+  it("a price setting sent as it stands is not judged again: where the school's own Student price no longer stands against ours, a Teacher price and a switch sent beside it are taken, and a Student price that changes is still refused", async () => {
+    const op = await asOperator();
+    // The school's own Student price, ₹90 a month and ₹900 a year, which stands against ours as read, ₹99 and ₹999.
+    expect(await setSchoolPlansOpen(op, ids.untouched!, { studentPrice: own(9_000, 90_000), expect: await expectOf(ids.untouched!) })).toMatchObject({ changed: true });
+    // Our Student price then ₹80 and ₹800, by the suite's seam: the school's own price no longer stands against it.
+    setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 8_000, yearPaise: 80_000 } });
+    const drawn = await expectOf(ids.untouched!);
+    const answerOf = (r: Awaited<ReturnType<typeof setSchoolPlansOpen>>) => ("ok" in r ? (r.errorKey === "root.planPriceOwnAboveOurs" ? "above ours" : r.errorKey) : r.preview ? "previewed" : "saved");
+    // A save with both plans' settings, as the card's plan prices sheet sends one: the Teacher price changed, the
+    // Student setting as the row holds it.
+    const sheet = { studentPrice: drawn.studentPrice, teacherPrice: discount(1_000), expect: drawn };
+    const previewed = answerOf(await setSchoolPlansOpen(op, ids.untouched!, { ...sheet, preview: true }));
+    const priced = answerOf(await setSchoolPlansOpen(op, ids.untouched!, sheet));
+    // Students switched on, the Student setting sent beside the switch as it stands.
+    const switched = answerOf(await setSchoolPlansOpen(op, ids.untouched!, { students: true, studentPrice: drawn.studentPrice, expect: await expectOf(ids.untouched!) }));
+    expect(`${previewed} ${priced} ${switched}`, "the preview, the price and the switch").toBe("previewed saved saved");
+    expect(await expectOf(ids.untouched!)).toEqual({ ...drawn, students: true, teacherPrice: discount(1_000) });
+    // The operator's log: the first save's price row names the Student plan, the sheet's the Teacher plan alone.
+    const rows = await db.auditLog.findMany({ where: { schoolId: null, action: "superuser.school.planPrice", targetId: ids.untouched }, select: { meta: true } });
+    expect(rows.map((r) => Object.keys(JSON.parse(r.meta) as Record<string, unknown>).filter((k) => k === "STUDENT" || k === "TEACHER").join(" ")).sort()).toEqual(["STUDENT", "TEACHER"]);
+    // A Student price that changes is judged as before, in a preview too: ₹85 and ₹850 are above ours, ₹80 and ₹800.
+    expect(answerOf(await setSchoolPlansOpen(op, ids.untouched!, { studentPrice: own(8_500, 85_000), expect: await expectOf(ids.untouched!), preview: true })), "a Student price that changes").toBe("above ours");
+  });
 });
 
 describe("our price may not break a school's setting (setPersonPlan, through its preview)", () => {
@@ -308,7 +338,7 @@ describe("our price may not break a school's setting (setPersonPlan, through its
     expect(await setSchoolPlansOpen(op, ids.another!, { teacherPrice: discount(9900), expect: await expectOf(ids.another!) })).toMatchObject({ changed: true });
     const scope = { schoolIds: [ids.another!] };
     expect(await refusal(setPersonPlan(op, { code: "TEACHER", pricePaise: 4_900, yearlyPricePaise: 49_900 }, { preview: true, scope }))).toBe(`plans.priceSchoolDiscountUnderOne ${PREFIX} Another`);
-    expect(await refusal(setPersonPlan(op, { code: "TEACHER", pricePaise: 0, yearlyPricePaise: 199_900 }, { preview: true, scope }))).toBe(`plans.priceZeroWithSchoolSetting ${PREFIX} Another`);
+    expect(await refusal(setPersonPlan(op, { code: "TEACHER", pricePaise: 0, yearlyPricePaise: 199_900 }, { preview: true, scope }))).toBe(`plans.priceZeroWithSchoolSettingOne ${PREFIX} Another`);
   });
 
   it("the door's refusal carries the school's name in the caller's words (changePersonPlan, its schools limited to the suite's own, and operatorRefused)", async () => {
@@ -320,6 +350,22 @@ describe("our price may not break a school's setting (setPersonPlan, through its
     const res = await operatorRefused(refused as PlanAskRefusal);
     expect(res.status).toBe(422);
     expect(((await res.json()) as { error: string }).error).toContain(`${PREFIX} Another`);
+  });
+
+  it("a period of ours at ₹0 is refused in a sentence that agrees with how many schools it names: one school in the sentence for one, two in the sentence for more, each with the schools' names at its end", async () => {
+    const op = await asOperator();
+    // Each school's Teacher plan at 10 % off ours, which stands against ours as read, ₹199 and ₹1,999.
+    for (const id of [ids.single!, ids.elm!, ids.fir!]) expect(await setSchoolPlansOpen(op, id, { teacherPrice: discount(1_000), expect: await expectOf(id) })).toMatchObject({ changed: true });
+    const zero = { code: "TEACHER" as const, pricePaise: 0, yearlyPricePaise: 199_900, preview: true };
+    const one = (await changePersonPlan(op, zero, { schoolIds: [ids.single!] })) as PlanAskRefusal;
+    const more = (await changePersonPlan(op, zero, { schoolIds: [ids.elm!, ids.fir!] })) as PlanAskRefusal;
+    const form = (r: PlanAskRefusal) => (r.errorKey === "plans.priceZeroWithSchoolSettingOne" ? "one" : r.errorKey === "plans.priceZeroWithSchoolSetting" ? "many" : String(r.errorKey));
+    expect(`${form(one)} ${form(more)}`, "the forms").toBe("one many");
+    // The door's sentence for each, in the operator's language, English (the suite's operator sets none), the suite's
+    // prefix taken out of the names.
+    const said = async (r: PlanAskRefusal) => ((await (await operatorRefused(r)).json()) as { error: string }).error.replaceAll(`${PREFIX} `, "");
+    expect(await said(one)).toBe("This school has a price setting for this plan, so neither of its prices can be ₹0: Single.");
+    expect(await said(more)).toBe("These schools have a price setting for this plan, so neither of its prices can be ₹0: Elm, Fir.");
   });
 });
 

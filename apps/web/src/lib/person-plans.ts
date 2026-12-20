@@ -434,8 +434,11 @@ export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts
   return { plan, changed, activeMoved };
 }
 
-/** The refusals of our price that name the schools whose setting it would break (decision 0012, point 18). */
-export const SCHOOL_PRICE_REFUSALS = ["plans.priceZeroWithSchoolSetting", "plans.priceBelowSchoolOwn", "plans.priceSchoolDiscountUnderOne"] as const;
+/**
+ * The refusals of our price that name the schools whose setting it would break (decision 0012, point 18). A period of
+ * ours at ₹0 that breaks one school's setting is answered in its sentence for one school.
+ */
+export const SCHOOL_PRICE_REFUSALS = ["plans.priceZeroWithSchoolSetting", "plans.priceZeroWithSchoolSettingOne", "plans.priceBelowSchoolOwn", "plans.priceSchoolDiscountUnderOne"] as const;
 
 /**
  * Our new Student or Teacher price against every school's setting for that plan (decision 0012 point 18): a period of
@@ -451,7 +454,7 @@ async function refuseBreakingSchoolPrices(plan: "STUDENT" | "TEACHER", ours: Our
     select: { name: true, studentPlanDiscountBps: true, studentPlanMonthPaise: true, studentPlanYearPaise: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true },
     orderBy: { name: "asc" },
   });
-  const named: Record<(typeof SCHOOL_PRICE_REFUSALS)[number], string[]> = { "plans.priceZeroWithSchoolSetting": [], "plans.priceBelowSchoolOwn": [], "plans.priceSchoolDiscountUnderOne": [] };
+  const named: Record<"plans.priceZeroWithSchoolSetting" | "plans.priceBelowSchoolOwn" | "plans.priceSchoolDiscountUnderOne", string[]> = { "plans.priceZeroWithSchoolSetting": [], "plans.priceBelowSchoolOwn": [], "plans.priceSchoolDiscountUnderOne": [] };
   for (const s of schools) {
     const setting: PlanPrice = { discountBps: s[columns.d], monthPaise: s[columns.m], yearPaise: s[columns.y] };
     const problem = planPriceProblem(ours, setting);
@@ -459,7 +462,11 @@ async function refuseBreakingSchoolPrices(plan: "STUDENT" | "TEACHER", ours: Our
     else if (problem === "ownAboveOurs") named["plans.priceBelowSchoolOwn"].push(s.name);
     else if (problem === "underOneRupee") named["plans.priceSchoolDiscountUnderOne"].push(s.name);
   }
-  for (const key of SCHOOL_PRICE_REFUSALS) if (named[key].length > 0) throw new AccessError(key, "FORBIDDEN", { schools: named[key].join(", ") });
+  for (const key of ["plans.priceZeroWithSchoolSetting", "plans.priceBelowSchoolOwn", "plans.priceSchoolDiscountUnderOne"] as const) {
+    if (named[key].length === 0) continue;
+    const answered = key === "plans.priceZeroWithSchoolSetting" && named[key].length === 1 ? "plans.priceZeroWithSchoolSettingOne" : key;
+    throw new AccessError(answered, "FORBIDDEN", { schools: named[key].join(", ") });
+  }
 }
 
 function personByEmail(email: string) {
