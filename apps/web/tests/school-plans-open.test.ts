@@ -9,6 +9,7 @@
  * too; a school's price is judged again under the plan's lock (src/lib/plan-price-lock.ts), against our price as it
  * then stands, and the save's answer is drawn with that price; so is a removed school's at its restore (its other
  * cases are in tests/restore-plan-price.test.ts).
+ * A school removed from the server is left out of the refusal of a change to our price, and is not named in it.
  * A save that sends back what its preview showed a person pays there is judged against it, for each plan open once
  * saved, under both plans' locks.
  * Our Student and Teacher prices are the platform's own rows: no suite saves them. The writer
@@ -25,7 +26,7 @@ import { PrismaClient } from "@prisma/client";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies } from "../tests/stubs/next-headers";
 import { bulkPlansOpen, setOurPlanPricesForTests, setSchoolPlansOpen } from "@/lib/school-terms";
-import { setPersonPlan } from "@/lib/person-plans";
+import { plansOpenAt, schoolForSale, setPersonPlan } from "@/lib/person-plans";
 import { removeSchool, restoreSchool } from "@/lib/superuser";
 import { changePersonPlan, type PlanAskRefusal } from "@/lib/plan-ask";
 import { operatorRefused } from "@/lib/api-reads/operator-school";
@@ -40,6 +41,7 @@ const PREFIX = `ZZ PlansOpen ${STAMP}`;
 const OURS = { STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 19_900, yearPaise: 199_900 } };
 const ids: Record<string, string> = {};
 const office: string[] = [];
+const bulkOffice: string[] = [];
 
 const P = "http://localhost/api/v1";
 const send = (method: "POST" | "PUT", path: string, body: unknown) => new Request(`${P}${path}`, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -157,12 +159,23 @@ beforeAll(async () => {
   ids.single = await school("Single");
   ids.elm = await school("Elm");
   ids.fir = await school("Fir");
+  // Suspended, its recording paused a day ago and its renewal day passed (the recording's CHECK asks a status that
+  // closes it): the switches are tied to neither.
+  ids.halted = await school("Halted", { subscriptionStatus: "SUSPENDED", recordingClosedAt: new Date(STAMP - 86_400_000), subscriptionDueAt: new Date(STAMP - 86_400_000) });
+  ids.gone = await school("Gone");
+  ids.stays = await school("Stays");
+  ids.bulk = await school("Bulk");
   ids.teacher = (await db.user.create({ data: { name: `${PREFIX} Teacher`, email: `zz-plopen-teacher-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: ids.teacher, schoolId: ids.plain, role: "TEACHER", status: "ACTIVE" } });
   for (const role of ["ADMIN", "PRINCIPAL"] as const) {
     const user = await db.user.create({ data: { name: `${PREFIX} Plain ${role}`, email: `zz-plopen-plain-${role.toLowerCase()}-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } });
     await db.membership.create({ data: { userId: user.id, schoolId: ids.plain, role, status: "ACTIVE" } });
     office.push(user.id);
+  }
+  for (const role of ["ADMIN", "PRINCIPAL"] as const) {
+    const user = await db.user.create({ data: { name: `${PREFIX} Bulk ${role}`, email: `zz-plopen-bulk-${role.toLowerCase()}-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } });
+    await db.membership.create({ data: { userId: user.id, schoolId: ids.bulk, role, status: "ACTIVE" } });
+    bulkOffice.push(user.id);
   }
 });
 
@@ -173,8 +186,8 @@ beforeEach(() => setOurPlanPricesForTests(OURS));
 afterAll(async () => {
   try {
     __resetCookies();
-    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.waited, ids.drawn, ids.restored, ids.overtaken, ids.shown, ids.kept, ids.queued, ids.closed, ids.untouched, ids.single, ids.elm, ids.fir].filter(Boolean) as string[];
-    const people = [ids.operator, ids.teacher, ...office].filter(Boolean) as string[];
+    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.waited, ids.drawn, ids.restored, ids.overtaken, ids.shown, ids.kept, ids.queued, ids.closed, ids.untouched, ids.single, ids.elm, ids.fir, ids.halted, ids.gone, ids.stays, ids.bulk].filter(Boolean) as string[];
+    const people = [ids.operator, ids.teacher, ...office, ...bulkOffice].filter(Boolean) as string[];
     await db.auditLog.deleteMany({ where: { OR: [{ actorUserId: { in: people } }, { targetId: { in: schools } }, { schoolId: { in: schools } }] } });
     await db.notification.deleteMany({ where: { userId: { in: people } } });
     await db.session.deleteMany({ where: { userId: { in: people } } });
@@ -256,6 +269,30 @@ describe("the switches", () => {
     const after = await expectOf(ids.priced!);
     expect(await setSchoolPlansOpen(op, ids.priced!, { studentPrice: discount(1000), expect: drawn })).toEqual({ ok: false, errorKey: "root.plansOpenChangedMeanwhile" });
     expect(await expectOf(ids.priced!)).toEqual(after);
+  });
+
+  it("Students is switched on and off at a school whose recording is paused and whose renewal day has passed, as at any school, and the sale and the lock read the switch there as anywhere", async () => {
+    const op = await asOperator();
+    const read = async () => `${(await plansOpenAt(ids.halted!)).students} ${(await schoolForSale(ids.halted!)).open.students}`;
+    const on = outcome(await setSchoolPlansOpen(op, ids.halted!, { students: true, expect: await expectOf(ids.halted!) }));
+    const whenOn = await read();
+    const off = outcome(await setSchoolPlansOpen(op, ids.halted!, { students: false, expect: await expectOf(ids.halted!) }));
+    const whenOff = await read();
+    expect(on, "the writer, on").toBe("written");
+    expect(off, "the writer, off").toBe("written");
+    expect(`${whenOn} | ${whenOff}`, "the readers").toBe("true true | false false");
+    const bulk = async (action: "STUDENTS_ON" | "STUDENTS_OFF") => (await bulkPlansOpen(op, { schoolIds: [ids.halted!], action, reason: "ZZ halted" })).changed;
+    expect(`${await bulk("STUDENTS_ON")} ${await bulk("STUDENTS_OFF")}`, "the bulk switch").toBe("1 1");
+  });
+
+  it("the bulk switch over a school with an office and a head tells neither, and writes nothing to that school's own log: its one row is in the operator's", async () => {
+    const op = await asOperator();
+    const told = () => db.notification.count({ where: { userId: { in: bulkOffice } } });
+    const before = await told();
+    expect(await bulkPlansOpen(op, { schoolIds: [ids.bulk!], action: "STUDENTS_ON", reason: "ZZ bulk with an office" })).toMatchObject({ preview: false, changed: 1 });
+    const own = await db.auditLog.count({ where: { schoolId: ids.bulk } });
+    const operator = await db.auditLog.count({ where: { schoolId: null, action: "superuser.school.plansOpen", targetId: ids.bulk } });
+    expect(`${(await told()) - before} ${own} ${operator}`, "told, its log, the operator's").toBe("0 0 1");
   });
 });
 
@@ -366,6 +403,18 @@ describe("our price may not break a school's setting (setPersonPlan, through its
     const said = async (r: PlanAskRefusal) => ((await (await operatorRefused(r)).json()) as { error: string }).error.replaceAll(`${PREFIX} `, "");
     expect(await said(one)).toBe("This school has a price setting for this plan, so neither of its prices can be ₹0: Single.");
     expect(await said(more)).toBe("These schools have a price setting for this plan, so neither of its prices can be ₹0: Elm, Fir.");
+  });
+
+  it("a school removed from the server is left out of the refusal of a change to our price that its setting would break, and is not named in it, while the same setting at a school not removed refuses it, naming that school", async () => {
+    const op = await asOperator();
+    for (const id of [ids.gone!, ids.stays!]) {
+      expect(await setSchoolPlansOpen(op, id, { teacherPrice: own(15_000, 150_000), expect: await expectOf(id) })).toMatchObject({ changed: true });
+    }
+    expect(await removeSchool(op, ids.gone!)).toEqual({ ok: true });
+    const lower = { code: "TEACHER", pricePaise: 14_000, yearlyPricePaise: 140_000 } as const;
+    const named = async (schoolIds: string[]) => (await refusal(setPersonPlan(op, lower, { preview: true, scope: { schoolIds } }))).replaceAll(`${PREFIX} `, "");
+    expect(await named([ids.gone!, ids.stays!]), "the removed school beside one that stands").toBe("plans.priceBelowSchoolOwn Stays");
+    expect(await named([ids.gone!]), "the removed school alone").toBe("taken");
   });
 });
 

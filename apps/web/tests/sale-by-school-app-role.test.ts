@@ -5,6 +5,8 @@
  * Expert plan at ours. Each order records how it was priced; a waiting order is handed back only where it was priced
  * alike at the same school; a price that moved while the checkout ran is refused with the price as it now is; the
  * pass's GST rate and service code are the order's and the invoice's where the company has them.
+ * An order is paid at its own amount after our price and the school's own price have moved; a purchase writes no row
+ * to the school's own log.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts). Each product
  * call runs under a session's cookie, as its request would; set-up, clean-up and every read-back go through a second,
@@ -652,6 +654,37 @@ describe.skipIf(!ENV.appUser)("the sale by school, as the application role", () 
     } finally {
       await owner.school.update({ where: { id: where("checked") }, data: { teacherPlanOpen: true } });
     }
+  });
+
+  it("an order opened at Pay is paid at its own amount after our price and the school's own price have both moved, and the plan opens", async () => {
+    const student = await person("Adult", { birthdate: born(TWENTY) });
+    await seat(student, "own", "STUDENT");
+    const opened = await as(student, "own", "STUDENT", (ctx) => sale.openPassCheckout(ctx, { plan: "STUDENT", period: "MONTH" }));
+    if (!opened.ok) throw new Error(`the checkout: ${opened.errorKey}`);
+    await owner.school.update({ where: { id: where("own") }, data: { studentPlanMonthPaise: 6_000, studentPlanYearPaise: 60_000 } });
+    setPassSaleForTests(COMPANY, { ...PRICES, STUDENT: { monthly: 8_900, yearly: 89_900 } });
+    try {
+      const paid = await as(student, "own", "STUDENT", () => sale.markPassPaid({ orderId: opened.checkout.orderId, gatewayPaymentId: `pay_zzsalebyschool${STAMP}t`, amountPaise: opened.checkout.amountPaise }));
+      const order = await owner.passOrder.findUniqueOrThrow({ where: { id: opened.order.id }, select: { status: true, amountPaise: true } });
+      const held = (await as(student, "own", "STUDENT", (ctx) => sale.passOverview(ctx))).held.map((h) => h.plan).join(" ");
+      expect(`${paid.outcome} ${order.status} ${order.amountPaise} ${held || "none"}`, "paid after the prices moved").toBe("settled PAID 7000 STUDENT");
+    } finally {
+      setPassSaleForTests();
+      await owner.school.update({ where: { id: where("own") }, data: { studentPlanMonthPaise: 7_000, studentPlanYearPaise: 70_000 } });
+    }
+  });
+
+  it("a purchase writes no row to the school's own log: the order's two rows are in no school's", async () => {
+    const teacher = await person("Teacher");
+    await seat(teacher, "plain", "TEACHER");
+    const schoolRows = () => owner.auditLog.count({ where: { schoolId: where("plain") } });
+    const rowsBefore = await schoolRows();
+    const opened = await as(teacher, "plain", "TEACHER", (ctx) => sale.openPassCheckout(ctx, { plan: "TEACHER", period: "MONTH" }));
+    if (!opened.ok) throw new Error(`the checkout: ${opened.errorKey}`);
+    const paid = await as(teacher, "plain", "TEACHER", () => sale.markPassPaid({ orderId: opened.checkout.orderId, gatewayPaymentId: `pay_zzsalebyschool${STAMP}u`, amountPaise: opened.checkout.amountPaise }));
+    const rowsAdded = (await schoolRows()) - rowsBefore;
+    const ofNoSchool = await owner.auditLog.count({ where: { schoolId: null, targetId: opened.order.id } });
+    expect(`${paid.outcome} ${rowsAdded} ${ofNoSchool}`, "the school's log, no school's").toBe("settled 0 2");
   });
 
   it("with no plan asked for, every state, price and field of the overview is as before, at the school with a discount and at the school not enabled alike", async () => {
