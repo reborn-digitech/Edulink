@@ -11,6 +11,9 @@
  * The plan prices sheet asks the server nothing for a figure it cannot read, and its alert says why its Save waits, in
  * the writer's own sentence for that figure's rule, letting go of a refusal of earlier figures; a figure it can read is
  * the server's to judge, its refusal drawn there.
+ * Where a save or a preview of the plan prices sheet is refused because the enrolment changed meanwhile, its sentence
+ * goes and Save waits; the card drawn again, a plan not changed in the sheet shows its price as it now stands, and a
+ * plan changed in it keeps what was typed.
  * The off sheet takes an optional reason, with a hint of its own, which Confirm sends, trimmed, where it is not blank;
  * a reason typed there that a refusal as changed meanwhile closes is drawn again in that switch's next off sheet, once.
  *
@@ -425,5 +428,182 @@ describe("the plan prices sheet, where a figure cannot be read", () => {
     await type(field(student, "subs.planDiscountField"), "");
     await type(field(student, "subs.planDiscountField"), "10");
     expect(alertIn(sheet), "a refusal of earlier figures").toBe("no alert");
+  });
+});
+
+/**
+ * A SCHOOL'S PLAN PRICES CHANGED WHILE THE SHEET WAS OPEN. The door below answers as the server does on one point: a
+ * body sent against an enrolment other than the one it holds is refused as changed meanwhile (setSchoolPlansOpen,
+ * src/lib/school-terms.ts) and marked stale (plansOpenAction, src/app/root/subscriptions/actions.ts); any other body
+ * passes, with a sentence that names the prices it asks for. The router's refresh is stood in for, so a case draws the
+ * card again itself, with the enrolment as the server then holds it.
+ */
+describe("a school's plan prices on its card, when they changed while the sheet was open (decision 0012, decision 2)", () => {
+  type Plans = NonNullable<Props["plansOpen"]>;
+  type Price = import("@edulink/contracts").PlanPrice;
+  /** Half off the Student plan, as a case types it. */
+  const STUDENT_HALF: Price = { discountBps: 5_000, monthPaise: null, yearPaise: null };
+  /** Ten off the Teacher plan, as a case types it. */
+  const TEACHER_TEN: Price = { discountBps: 1_000, monthPaise: null, yearPaise: null };
+  /** The enrolment once another save gave the Teacher plan its own prices, ₹150 a month and ₹1,500 a year. */
+  const TEACHER_MOVED: Plans = { ...PLANS, teacherPrice: { discountBps: null, monthPaise: 15_000, yearPaise: 150_000 } };
+  /** The enrolment once another save gave the Student plan its own prices, ₹50 a month and ₹500 a year. */
+  const STUDENT_MOVED: Plans = { ...PLANS, studentPrice: { discountBps: null, monthPaise: 5_000, yearPaise: 50_000 } };
+  /** The enrolment as the server holds it; a case moves it as another save would. */
+  const onServer: { plans: Plans } = { plans: PLANS };
+  /**
+   * A plan's price in a short word: "ours", "50 off" (a discount, in percent) or "15000/150000" (its own, in paise).
+   */
+  function priceWord(price: unknown): string {
+    const p = price as Price;
+    return p.discountBps !== null ? `${p.discountBps / 100} off` : p.monthPaise === null ? "ours" : `${p.monthPaise}/${p.yearPaise}`;
+  }
+  /** The prices a body asks for, the Student plan's first. */
+  const askedIn = (body: Body) => [priceWord(body.studentPrice), priceWord(body.teacherPrice)];
+
+  /** The enrolment door judging each body against the enrolment the server holds. */
+  function judgedAsTheServerJudges(): void {
+    onServer.plans = PLANS;
+    plansOpenAction.mockImplementation(async (_schoolId: string, body: Body) => {
+      if (JSON.stringify(body.expect) !== JSON.stringify(onServer.plans)) return { ok: false, error: "ZZ changed meanwhile", stale: true };
+      return { ok: true, changed: true, sentence: body.preview ? `ZZ would leave ${askedIn(body).join(" and ")}` : "ZZ what it did" };
+    });
+  }
+
+  /** The card drawn again by its page, with the enrolment as the server now holds it. */
+  async function drawnAgain(plans: Plans): Promise<void> {
+    const { root } = mounted.at(-1)!;
+    await React.act(async () => root.render(React.createElement(TermsControls, { ...props(), plansOpen: plans })));
+  }
+
+  /** The card drawn again with `plans`, and the body of the next sentence its sheet asks. */
+  async function nextAskedAfter(plans: Plans): Promise<Body> {
+    const before = previews().length;
+    await drawnAgain(plans);
+    await vi.waitFor(() => expect(previews().length).toBeGreaterThan(before), { timeout: 3_000 });
+    return previews().at(-1)!;
+  }
+
+  /** The sheet opened and half off the Student plan typed, its sentence asked and answered: the sheet, and its Save. */
+  async function halfOffTyped(): Promise<{ sheet: HTMLElement; save: HTMLButtonElement }> {
+    const host = await mount();
+    await click(byTestId(host, "change-plan-prices")!);
+    const sheet = byTestId<HTMLElement>(host, "plan-prices-sheet")!;
+    await click(button(sheet.querySelector<HTMLElement>('[data-testid="plan-price-STUDENT"]')!, "subs.planChipDiscount")!);
+    await type(field(sheet, "subs.planDiscountField"), "50");
+    await vi.waitFor(() => expect(previews().at(-1)).toEqual({ studentPrice: STUDENT_HALF, teacherPrice: OURS, expect: PLANS, preview: true }), { timeout: 3_000 });
+    await answered();
+    return { sheet, save: byTestId(host, "save-plan-prices")! };
+  }
+
+  /** The sheet opened and ten off the Teacher plan typed, its sentence asked and answered: the sheet, and its Save. */
+  async function tenOffTeacherTyped(): Promise<{ sheet: HTMLElement; save: HTMLButtonElement }> {
+    const host = await mount();
+    await click(byTestId(host, "change-plan-prices")!);
+    const sheet = byTestId<HTMLElement>(host, "plan-prices-sheet")!;
+    const teacher = sheet.querySelector<HTMLElement>('[data-testid="plan-price-TEACHER"]')!;
+    await click(button(teacher, "subs.planChipDiscount")!);
+    await type(field(teacher, "subs.planDiscountField"), "10");
+    await vi.waitFor(() => expect(previews().at(-1)).toEqual({ studentPrice: OURS, teacherPrice: TEACHER_TEN, expect: PLANS, preview: true }), { timeout: 3_000 });
+    await answered();
+    return { sheet, save: byTestId(host, "save-plan-prices")! };
+  }
+
+  /**
+   * Half off the Student plan typed; then the Teacher plan's discount chip, 10 in its field, and its ours chip again.
+   */
+  async function movedAndBackTyped(): Promise<{ sheet: HTMLElement; save: HTMLButtonElement }> {
+    const typed = await halfOffTyped();
+    const teacher = typed.sheet.querySelector<HTMLElement>('[data-testid="plan-price-TEACHER"]')!;
+    await click(button(teacher, "subs.planChipDiscount")!);
+    await type(field(teacher, "subs.planDiscountField"), "10");
+    await press(button(teacher, "subs.planChipOurs")!);
+    expect(previews().at(-1)).toEqual({ studentPrice: STUDENT_HALF, teacherPrice: OURS, expect: PLANS, preview: true });
+    return typed;
+  }
+
+  /**
+   * The prices `typed` types (half off the Student plan where a case names none), their sentence shown; another save
+   * moves the enrolment to `moved`; Save refused.
+   */
+  async function refusedAfter(moved: Plans, typed = halfOffTyped): Promise<{ sheet: HTMLElement; save: HTMLButtonElement }> {
+    judgedAsTheServerJudges();
+    const { sheet, save } = await typed();
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    onServer.plans = moved;
+    await click(save);
+    await vi.waitFor(() => expect(saves()).toHaveLength(1));
+    await answered();
+    await vi.waitFor(() => expect([save.getAttribute("aria-busy"), sheet.textContent?.includes("ZZ changed meanwhile")]).toEqual([null, true]));
+    return { sheet, save };
+  }
+
+  it("a save refused because the plan prices changed meanwhile takes away the sentence worded before, and Save waits", async () => {
+    const { sheet, save } = await refusedAfter(TEACHER_MOVED);
+    expect([save.disabled, sheet.textContent?.includes("ZZ would leave 50 off and ours")], "after the refusal").toEqual([true, false]);
+    // What was typed stays, and the card asked to be drawn again from the server.
+    expect(field(sheet, "subs.planDiscountField").value).toBe("50");
+    expect(refresh).toHaveBeenCalled();
+  });
+
+  it("drawn again after a save refused as changed meanwhile, Save carries a plan not changed in the sheet at its price as it now stands", async () => {
+    const { save } = await refusedAfter(TEACHER_MOVED);
+    const next = await nextAskedAfter(TEACHER_MOVED);
+    await answered();
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    await click(save);
+    await vi.waitFor(() => expect(saves()).toHaveLength(2));
+    expect(askedIn(saves().at(-1)!), "what Save sent").toEqual(["50 off", "15000/150000"]);
+    expect(saves().at(-1)).toEqual({ studentPrice: STUDENT_HALF, teacherPrice: TEACHER_MOVED.teacherPrice, expect: TEACHER_MOVED });
+    expect(next).toEqual({ studentPrice: STUDENT_HALF, teacherPrice: TEACHER_MOVED.teacherPrice, expect: TEACHER_MOVED, preview: true });
+  });
+
+  it("drawn again after a preview refused as changed meanwhile, a plan not changed in the sheet shows its price as it now stands", async () => {
+    judgedAsTheServerJudges();
+    // Another save moves the Teacher plan's price before the sheet is opened, and the card is not drawn again.
+    onServer.plans = TEACHER_MOVED;
+    const { sheet, save } = await halfOffTyped();
+    await vi.waitFor(() => expect(sheet.textContent).toContain("ZZ changed meanwhile"));
+    const next = await nextAskedAfter(TEACHER_MOVED);
+    expect(askedIn(next), "the prices asked next").toEqual(["50 off", "15000/150000"]);
+    await answered();
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    expect(sheet.textContent).toContain("ZZ would leave 50 off and 15000/150000");
+    const teacher = sheet.querySelector<HTMLElement>('[data-testid="plan-price-TEACHER"]')!;
+    expect([field(teacher, "subs.planMonthField").value, field(teacher, "subs.planYearField").value]).toEqual(["150", "1500"]);
+    expect(next.expect).toEqual(TEACHER_MOVED);
+    expect(saves()).toEqual([]);
+  });
+
+  it("drawn again with a typed plan's price moved meanwhile, that plan keeps what was typed, and Save carries it", async () => {
+    const { sheet, save } = await refusedAfter(STUDENT_MOVED);
+    const next = await nextAskedAfter(STUDENT_MOVED);
+    expect(askedIn(next), "the prices asked next").toEqual(["50 off", "ours"]);
+    expect(next.expect).toEqual(STUDENT_MOVED);
+    expect(field(sheet, "subs.planDiscountField").value).toBe("50");
+    await answered();
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    await click(save);
+    await vi.waitFor(() => expect(saves()).toHaveLength(2));
+    expect(saves().at(-1)).toEqual({ studentPrice: STUDENT_HALF, teacherPrice: OURS, expect: STUDENT_MOVED });
+  });
+
+  it("drawn again after a save refused as changed meanwhile, a Student plan not changed in the sheet is asked at its price as it now stands beside a Teacher plan typed in it, and Save carries both", async () => {
+    const { save } = await refusedAfter(STUDENT_MOVED, tenOffTeacherTyped);
+    const next = await nextAskedAfter(STUDENT_MOVED);
+    expect(askedIn(next), "the prices asked next").toEqual(["5000/50000", "10 off"]);
+    expect(next.expect).toEqual(STUDENT_MOVED);
+    await answered();
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    await click(save);
+    await vi.waitFor(() => expect(saves()).toHaveLength(2));
+    expect(saves().at(-1)).toEqual({ studentPrice: STUDENT_MOVED.studentPrice, teacherPrice: TEACHER_TEN, expect: STUDENT_MOVED });
+  });
+
+  it("drawn again after a save refused as changed meanwhile, a plan moved to another chip, given a figure there and moved back is not changed, and is asked at its price as it now stands", async () => {
+    await refusedAfter(TEACHER_MOVED, movedAndBackTyped);
+    const next = await nextAskedAfter(TEACHER_MOVED);
+    expect(askedIn(next), "the prices asked next").toEqual(["50 off", "15000/150000"]);
+    expect(next).toEqual({ studentPrice: STUDENT_HALF, teacherPrice: TEACHER_MOVED.teacherPrice, expect: TEACHER_MOVED, preview: true });
   });
 });

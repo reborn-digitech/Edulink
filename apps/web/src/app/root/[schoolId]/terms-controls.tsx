@@ -97,6 +97,10 @@ function planUnreadOf(f: PlanFields): TranslationKey | null {
   if (f.mode === "DISCOUNT") return "root.planPriceDiscountWholePercent";
   return f.month.trim() && f.year.trim() ? "root.planPriceOwnWholeRupees" : "root.planPriceOwnNeedsBoth";
 }
+/** Each plan's fields as the sheet draws them from a school's plan prices as read. */
+const fieldsOfPlans = (p: { studentPrice: PlanPrice; teacherPrice: PlanPrice }): Record<PlanCode, PlanFields> => ({ STUDENT: planFieldsOf(p.studentPrice), TEACHER: planFieldsOf(p.teacherPrice) });
+/** Whether two plans' fields show one setting: the same chip, and the same figures under it (none under ours). */
+const sameFields = (a: PlanFields, b: PlanFields) => a.mode === b.mode && (a.mode === "OURS" || (a.mode === "DISCOUNT" ? a.discount === b.discount : a.month === b.month && a.year === b.year));
 const premOf = (expect: Expect) => ({ ...chipFields(expect.premium), students: expect.premiumStudents, teachers: expect.premiumTeachers });
 
 /**
@@ -170,6 +174,17 @@ export function TermsControls(props: TermsControlsProps) {
   });
   const [planSheet, setPlanSheet] = useState(false);
   const [planFields, setPlanFields] = useState<Record<PlanCode, PlanFields>>(() => ({ STUDENT: planFieldsOf(plansOpen.studentPrice), TEACHER: planFieldsOf(plansOpen.teacherPrice) }));
+  // The plan prices the sheet's fields were drawn from. Where the card is drawn again with other prices, as after a
+  // refusal because they changed meanwhile, a plan whose fields still show the price drawn takes the price as it now
+  // stands, and a plan the operator changed keeps what was typed; the sentence is asked anew before Save is enabled.
+  const [planDrawnFrom, setPlanDrawnFrom] = useState(plansOpen);
+  const drawnFields = fieldsOfPlans(planDrawnFrom);
+  const nowFields = fieldsOfPlans(plansOpen);
+  if (!sameFields(drawnFields.STUDENT, nowFields.STUDENT) || !sameFields(drawnFields.TEACHER, nowFields.TEACHER)) {
+    const follow = (plan: PlanCode) => (sameFields(planFields[plan], drawnFields[plan]) ? nowFields[plan] : planFields[plan]);
+    setPlanDrawnFrom(plansOpen);
+    setPlanFields({ STUDENT: follow("STUDENT"), TEACHER: follow("TEACHER") });
+  }
   const [planSaid, setPlanSaid] = useState<{ key: string; sentence: string } | null>(null);
   const money = (paise: number) => formatPaise(paise, locale);
   const failed = (message: string) => toast({ tone: "danger", title: t("root.didNotWork"), description: message, duration: null });
@@ -338,7 +353,12 @@ export function TermsControls(props: TermsControlsProps) {
     if (!body || !planSentence) return;
     startTransition(async () => {
       const saved = await plansOpenAction(props.schoolId, body);
-      if (!saved.ok) return refused(saved);
+      if (!saved.ok) {
+        // Refused because who may enroll or a plan price changed meanwhile: the sentence shown was asked against an
+        // enrolment that no longer stands, so it goes, and Save waits for a sentence asked again.
+        if (saved.stale) setPlanSaid(null);
+        return refused(saved);
+      }
       closePlanSheet();
       toast({ tone: "ok", title: saved.sentence });
       router.refresh();
