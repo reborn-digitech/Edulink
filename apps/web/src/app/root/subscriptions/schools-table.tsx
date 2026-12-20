@@ -75,6 +75,10 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
   const [movedPlan, setMovedPlan] = useState<Record<string, HeldSwitch>>({});
   const [offPlan, setOffPlan] = useState<{ row: SchoolRow; role: Role; sentence: string; saveBody: Record<string, unknown>; reason: string } | null>(null);
   const [bulkPlans, setBulkPlans] = useState<{ role: Role; sentence: string | null; reason: string; schoolIds: string[] } | null>(null);
+  // A reason typed into a row's plan off sheet that a refusal because what it was asked against changed meanwhile
+  // closed: the next plan off sheet a row opens takes it where it is the same school's same switch, and lets it go
+  // in either case.
+  const keptPlanReason = useRef<{ key: string; reason: string } | null>(null);
   // Rows whose toast is still on the screen: their switches wait, so a second press cannot cross the first's commit.
   const [waiting, setWaiting] = useState<Set<string>>(new Set());
   const wait = (ids: string[], on: boolean) =>
@@ -230,7 +234,9 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
       const saveBody = { role, on, seen: plansOf(row), expect: preview.plansExpect, shown: preview.shown, preview: false };
       if (!on) {
         setError(null);
-        setOffPlan({ row, role, sentence: preview.sentence, saveBody, reason: "" });
+        const kept = keptPlanReason.current;
+        keptPlanReason.current = null;
+        setOffPlan({ row, role, sentence: preview.sentence, saveBody, reason: kept?.key === key(row.id, role) ? kept.reason : "" });
         return;
       }
       showPlan([row.id], role, true);
@@ -293,10 +299,19 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
 
   function confirmPlanOff() {
     if (!offPlan) return;
-    const { row, saveBody } = offPlan;
+    const { row, role, saveBody } = offPlan;
     const reason = offPlan.reason.trim();
+    const typed = offPlan.reason;
     startTransition(async () => {
       const saved = await plansOpenSwitchAction(row.id, { ...saveBody, ...(reason ? { reason } : {}) });
+      if (!saved.ok && saved.stale) {
+        // Refused because what the sheet was asked against changed meanwhile: the sheet goes, its refusal is said in a
+        // toast, as a refusal of a row's switch is, and the rows are drawn again; the reason as typed is kept for the
+        // next plan off sheet a row opens, where it is this school's same switch.
+        keptPlanReason.current = { key: key(row.id, role), reason: typed };
+        setOffPlan(null);
+        return refused(saved);
+      }
       if (!saved.ok) return refused(saved, setError);
       setOffPlan(null);
       toast({ tone: "ok", title: saved.sentence });

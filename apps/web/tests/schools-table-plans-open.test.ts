@@ -1,14 +1,17 @@
 /**
- * Who may enroll, on the Schools tab (src/app/root/subscriptions/schools-table.tsx; decision 0012, decision 6): a row's two
- * switches, beside premium's in its column group, and the bar's three acts over the chosen schools, behave as premium's do. A
- * row's switch turned on is asked as a preview, then held behind the toast with Undo: an Undo writes nothing, the
- * toast's going writes it, and the page hidden sends it to the enrolment door, each with what the preview was reckoned
- * against and what it showed a person pays there. One turned off asks first, and its Confirm sends the same. The bar's
- * "on" acts are held the same way, and its "off" asks first, for the role chosen in its sheet. While a row's switch is
- * held, that school's controls and the bar wait. A college draws no Teachers switch. A list read without the enrolment
- * draws none of this.
- * The row's off sheet and the bar's take an optional reason, with a hint of their own, which Confirm sends, trimmed,
- * where it is not blank.
+ * Who may enroll, on the Schools tab (src/app/root/subscriptions/schools-table.tsx; decision 0012, decision 6): a row's
+ * two switches, beside premium's in its column group, and the bar's three acts over the chosen schools, are asked and
+ * held as premium's are. A row's switch turned on is asked as a preview, then held behind the toast with Undo: an Undo
+ * writes nothing, the toast's going writes it, and the page hidden sends it to the enrolment door, each with what the
+ * preview was reckoned against and what it showed a person pays there. One turned off asks first, and its Confirm sends
+ * the same. The bar's "on" acts are held the same way, and its "off" asks first, for the role chosen in its sheet.
+ * While a row's switch is held, that school's controls and the bar wait. A college draws no Teachers switch. A list
+ * read without the enrolment draws none of this. The row's off sheet and the bar's take an optional reason, with a hint
+ * of their own, which Confirm sends, trimmed, where it is not blank. A row's plan off sheet refused at Confirm because
+ * what it was asked against changed meanwhile goes, its refusal said in a toast, and a redraw is asked; the switch
+ * pressed once the rows are drawn again asks against its row as then drawn, with the reason as typed: the next plan off
+ * sheet a row opens takes a kept reason, or lets it go where it is another school's or switch's. A refusal on other
+ * grounds stays in the sheet.
  *
  * WHAT RUNS HERE IS THE REAL COMPONENT in a real DOM, drawn as tests/schools-table-late-undo.test.ts draws it: jsdom borrowed
  * from the phone app's jest, this app's own react-dom. The action module, the router, the toast and next/link are stood in
@@ -112,6 +115,12 @@ async function mount(rows: Row[] = [ROW]): Promise<HTMLElement> {
   mounted.push({ root, host });
   await React.act(async () => root.render(React.createElement(SchoolsTable, { rows })));
   return host;
+}
+
+/** The rows drawn again from the server, as the page's refresh draws them: the same table, given the rows anew. */
+async function redraw(rows: Row[]): Promise<void> {
+  const { root } = mounted.at(-1)!;
+  await React.act(async () => root.render(React.createElement(SchoolsTable, { rows })));
 }
 
 /** The row's switch door and the bulk door as the server answers them: every preview and save taken. */
@@ -361,5 +370,93 @@ describe("who may enroll, on the Schools tab (decision 0012, decision 6)", () =>
     await vi.waitFor(() => expect(saves()).toHaveLength(2));
     expect(saves().map(reasonOf), "the bar's reasons").toEqual(["none", "ZZ the term is over"]);
     expect(saves().map((b) => b.action), "acts").toEqual(["STUDENTS_OFF", "TEACHERS_OFF"]);
+  });
+
+  it("a row's plan off sheet refused at Confirm because what it was asked against changed meanwhile goes, its refusal said in a toast, and a redraw is asked; the switch pressed once the rows are drawn again asks and saves against its row as then drawn, with the reason as typed", async () => {
+    const shownNow = { ...SHOWN, teacher: { monthPaise: 24_900, yearPaise: 249_900 } };
+    plansOpenSwitchAction
+      .mockResolvedValueOnce({ ok: true, changed: true, sentence: "ZZ what it would do", plansExpect: PLANS_EXPECT, shown: SHOWN })
+      .mockResolvedValueOnce({ ok: false, error: "ZZ changed meanwhile", stale: true })
+      .mockResolvedValueOnce({ ok: true, changed: true, sentence: "ZZ what it would do now", plansExpect: { ...PLANS_EXPECT, students: true }, shown: shownNow })
+      .mockResolvedValueOnce({ ok: true, changed: true, sentence: "ZZ what it did" });
+    const host = await mount();
+    const sheet = () => byTestId<HTMLElement>(host, "plans-open-off-sheet");
+    await type(field(await openRowSheet(host), "subs.reasonOptional"), "  ZZ contract ended  ");
+    await click(button(sheet()!, "common.confirm")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(2));
+    await answered();
+    expect(sheet() ? "open" : "closed", "the sheet after the refusal").toBe("closed");
+    expect(toast.mock.calls.map((c) => c[0] as { tone: string; description?: string }).map((o) => `${o.tone}: ${o.description}`), "the toasts after the refusal").toEqual(["danger: ZZ changed meanwhile"]);
+    expect(refresh.mock.calls.length, "the redraws after the refusal").toBe(1);
+    await redraw([{ ...ROW, plans: { students: true, teachers: true } }]);
+    const next = await openRowSheet(host);
+    expect(next.textContent).toContain("ZZ what it would do now");
+    expect(field(next, "subs.reasonOptional").value, "the reason in the next sheet").toBe("  ZZ contract ended  ");
+    await click(button(next, "common.confirm")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(4));
+    await answered();
+    expect(switchBodies(), "the four bodies").toEqual([
+      { role: "teachers", on: false, seen: { students: false, teachers: true }, preview: true },
+      { role: "teachers", on: false, seen: { students: false, teachers: true }, expect: PLANS_EXPECT, shown: SHOWN, preview: false, reason: "ZZ contract ended" },
+      { role: "teachers", on: false, seen: { students: true, teachers: true }, preview: true },
+      { role: "teachers", on: false, seen: { students: true, teachers: true }, expect: { ...PLANS_EXPECT, students: true }, shown: shownNow, preview: false, reason: "ZZ contract ended" },
+    ]);
+    expect(sheet(), "the sheet after the second save").toBeNull();
+  });
+
+  it("a row's plan off sheet refused at Confirm on other grounds stays open with the refusal under the server's sentence, and its Confirm is sent again", async () => {
+    plansOpenSwitchAction
+      .mockResolvedValueOnce({ ok: true, changed: true, sentence: "ZZ what it would do", plansExpect: PLANS_EXPECT, shown: SHOWN })
+      .mockResolvedValueOnce({ ok: false, error: "ZZ not now" })
+      .mockResolvedValueOnce({ ok: true, changed: true, sentence: "ZZ what it did" });
+    const host = await mount();
+    const sheet = () => byTestId<HTMLElement>(host, "plans-open-off-sheet");
+    await click(button(await openRowSheet(host), "common.confirm")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(2));
+    await answered();
+    expect(sheet() ? "open" : "closed", "the sheet after a refusal on other grounds").toBe("open");
+    expect(sheet()!.querySelector('[role="alert"]')?.textContent, "the sheet's refusal").toBe("ZZ not now");
+    expect(toast, "the toasts after a refusal on other grounds").not.toHaveBeenCalled();
+    expect(refresh, "the redraws after a refusal on other grounds").not.toHaveBeenCalled();
+    await click(button(sheet()!, "common.confirm")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(3));
+    await answered();
+    expect(switchBodies()[2], "the Confirm sent again").toEqual(switchBodies()[1]);
+    expect(sheet(), "the sheet after its answer").toBeNull();
+  });
+
+  it("a reason kept from a row's plan off sheet closed by a refusal because what it was asked against changed meanwhile is let go when the next plan off sheet a row opens, whichever school's: the first school's, opened after another's, starts with none", async () => {
+    const preview = { ok: true, changed: true, sentence: "ZZ what it would do", plansExpect: PLANS_EXPECT, shown: SHOWN };
+    plansOpenSwitchAction.mockResolvedValue(preview).mockResolvedValueOnce(preview).mockResolvedValueOnce({ ok: false, error: "ZZ changed meanwhile", stale: true });
+    const host = await mount([ROW, { ...ROW, id: "s2", name: "ZZ Off Sheet Other" }]);
+    const sheet = () => byTestId<HTMLElement>(host, "plans-open-off-sheet");
+    await type(field(await openRowSheet(host), "subs.reasonOptional"), "ZZ contract ended");
+    await click(button(sheet()!, "common.confirm")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(2));
+    await answered();
+    await click(planSwitch(host, "teachers", "s2")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(3));
+    await answered();
+    expect(field(sheet()!, "subs.reasonOptional").value, "the reason in the other school's sheet").toBe("");
+    await click(button(sheet()!, "common.cancel")!);
+    await click(planSwitch(host, "teachers")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(4));
+    await answered();
+    expect(field(sheet()!, "subs.reasonOptional").value, "the reason in the first school's sheet").toBe("");
+  });
+
+  it("a reason kept from a row's plan off sheet closed by a refusal because what it was asked against changed meanwhile is let go when the same school's other switch's plan off sheet opens", async () => {
+    const preview = { ok: true, changed: true, sentence: "ZZ what it would do", plansExpect: PLANS_EXPECT, shown: SHOWN };
+    plansOpenSwitchAction.mockResolvedValue(preview).mockResolvedValueOnce(preview).mockResolvedValueOnce({ ok: false, error: "ZZ changed meanwhile", stale: true });
+    const host = await mount([{ ...ROW, plans: { students: true, teachers: true } }]);
+    const sheet = () => byTestId<HTMLElement>(host, "plans-open-off-sheet");
+    await type(field(await openRowSheet(host), "subs.reasonOptional"), "ZZ contract ended");
+    await click(button(sheet()!, "common.confirm")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(2));
+    await answered();
+    await click(planSwitch(host, "students")!);
+    await vi.waitFor(() => expect(switchBodies()).toHaveLength(3));
+    await answered();
+    expect(field(sheet()!, "subs.reasonOptional").value, "the reason in its other switch's sheet").toBe("");
   });
 });
