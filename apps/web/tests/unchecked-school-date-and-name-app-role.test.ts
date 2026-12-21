@@ -84,7 +84,7 @@ describe.skipIf(!ENV.appUser)("the date of birth and the legal name at a school 
 
   it("under the acting school's binding, the office's date of birth and legal name are refused for a person whose tie elsewhere is a place left there, and nothing is written", async () => {
     const tenant = { schoolIds: [ids.U!], userId: ids.Office!, joinCode: null, isSuperuser: false };
-    expect(await forTenant(tenant, () => setMemberBirthdate(office, ids.pupilSeat!, "2015-03-03"))).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedYet" });
+    expect(await forTenant(tenant, () => setMemberBirthdate(office, ids.pupilSeat!, "2015-03-03"))).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedNotHere" });
     expect(await forTenant(tenant, () => correctLegalName(office, ids.pupilSeat!, "ZZ Date And Name Role Corrected", "SPELLING"))).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedYet" });
     expect(await owner.user.findUniqueOrThrow({ where: { id: ids.Pupil! }, select: { birthdate: true, name: true } })).toEqual({ birthdate: new Date("2015-02-02T00:00:00.000Z"), name: "ZZ Date And Name Role Pupil" });
     expect(await owner.auditLog.count({ where: { targetId: ids.pupilSeat!, action: { in: ["user.birthdate.set", "user.legalname.set"] } } })).toBe(0);

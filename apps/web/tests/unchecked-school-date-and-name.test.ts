@@ -2,10 +2,11 @@
  * A SCHOOL THE OPERATOR HAS NOT CHECKED DOES NOT SET, CHANGE OR CLEAR THE DATE OF BIRTH, NOR CORRECT THE LEGAL NAME, OF A
  * PERSON WHO IS OR WAS AT ANOTHER SCHOOL OR COLLEGE HERE, OR WHO HAS A CHILD AT ONE (decision 0013, rule 1;
  * src/lib/birthdate.ts setMemberBirthdate, src/lib/legal-name.ts correctLegalName). Refused by the People page's actions
- * and at the doors in one sentence that says the school has not been checked yet, and for a college that the college has
- * not, and nothing is written: not the date, not the stored mark, no audit row and no notice. A save of what is already on
- * file answers as it always has. A checked school, and a person with no life elsewhere, are as before; once the operator
- * checks the school its office does both, and from the moment the check is withdrawn it is refused again.
+ * and at the doors each writer in a sentence that says the school has not been checked yet, and for a college that the
+ * college has not, and nothing is written: not the date, not the stored mark, no audit row and no notice. A save of
+ * what is already on file answers as it always has. A checked school, and a person with no life elsewhere, are as
+ * before; once the operator checks the school its office does both, and from the moment the check is withdrawn it is
+ * refused again.
  *
  * As the database's owner (tests/setup.ts), signed in through minted sessions as tests/api-v1-people-actions.test.ts
  * does: the reads under the application's role are held by tests/unchecked-school-date-and-name-app-role.test.ts. ZZ
@@ -29,7 +30,8 @@ const STAMP = Date.now();
 const TAIL = String(STAMP).slice(-6);
 const PREFIX = `ZZ Date And Name ${STAMP}`;
 const SCHOOL_SENTENCE = "Shalaghar has not checked this school yet, and this cannot be done here until it has.";
-const COLLEGE_SENTENCE = "Shalaghar has not checked this college yet, and this cannot be done here until it has.";
+const DATE_SENTENCE = "Shalaghar has not checked this school yet, and this cannot be done here.";
+const DATE_COLLEGE_SENTENCE = "Shalaghar has not checked this college yet, and this cannot be done here.";
 const BORN = new Date("2015-02-02T00:00:00.000Z");
 const ids: Record<string, string> = {};
 const who: Record<string, { userId: string; membershipId: string }> = {};
@@ -122,10 +124,10 @@ describe("a school the operator has not checked does not set, change or clear th
     const before = { placed: await trace("placed"), placedBare: await trace("placedBare") };
     await asOffice("officeU");
     for (const [tag, dateKey] of [["placedBare", "2015-03-03"], ["placed", "2015-03-03"], ["placed", ""]] as const) {
-      expect(await setBirthdateAction(who[tag]!.membershipId, dateKey), `the action, ${tag} to "${dateKey}"`).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedYet" });
+      expect(await setBirthdateAction(who[tag]!.membershipId, dateKey), `the action, ${tag} to "${dateKey}"`).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedNotHere" });
       const res = await birthdatePost(json({ dateKey: dateKey === "" ? null : dateKey }), p(who[tag]!.membershipId));
       expect(res.status, `the door, ${tag} to "${dateKey}"`).toBe(422);
-      expect(((await res.json()) as { error: string }).error).toBe(SCHOOL_SENTENCE);
+      expect(((await res.json()) as { error: string }).error).toBe(DATE_SENTENCE);
     }
     expect({ placed: await trace("placed"), placedBare: await trace("placedBare") }).toEqual(before);
   });
@@ -133,18 +135,18 @@ describe("a school the operator has not checked does not set, change or clear th
   it("the date's writer refuses the same for a person whose place at the other school has been left, and for one whose only tie there is a child", async () => {
     for (const tag of ["leftThere", "parentThere"]) {
       const before = await trace(tag);
-      expect(await setMemberBirthdate(ctxOf("officeU"), who[tag]!.membershipId, "1990-05-05"), tag).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedYet" });
+      expect(await setMemberBirthdate(ctxOf("officeU"), who[tag]!.membershipId, "1990-05-05"), tag).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedNotHere" });
       expect(await trace(tag), tag).toEqual(before);
     }
   });
 
   it("a college not checked answers in the college's own sentence", async () => {
-    expect(await setMemberBirthdate(ctxOf("officeK"), who.placedAtK!.membershipId, "2015-03-03")).toEqual({ ok: false, errorKey: "refusal.collegeNotCheckedYet" });
+    expect(await setMemberBirthdate(ctxOf("officeK"), who.placedAtK!.membershipId, "2015-03-03")).toEqual({ ok: false, errorKey: "refusal.collegeNotCheckedNotHere" });
     __resetCookies();
     await createSession(who.officeK!.userId, { schoolId: ids.K!, role: "ADMIN" });
     const res = await birthdatePost(json({ dateKey: "2015-03-03" }), p(who.placedAtK!.membershipId));
     expect(res.status).toBe(422);
-    expect(((await res.json()) as { error: string }).error).toBe(COLLEGE_SENTENCE);
+    expect(((await res.json()) as { error: string }).error).toBe(DATE_COLLEGE_SENTENCE);
   });
 
   it("a save of the date already on file answers as it always has and writes nothing (a guard)", async () => {
@@ -193,7 +195,7 @@ describe("the operator's check, given and withdrawn", () => {
     expect(await setMemberBirthdate(ctxOf("officeU"), who.placed!.membershipId, "2015-05-05")).toEqual({ ok: true });
     expect(await correctLegalName(ctxOf("officeU"), who.placed!.membershipId, "ZZ Date And Name Checked", "SPELLING")).toEqual({ ok: true, changed: true });
     expect(await setSchoolVerified(operator(), ids.U!, false)).toEqual({ ok: true });
-    expect(await setMemberBirthdate(ctxOf("officeU"), who.placed!.membershipId, "2015-06-06")).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedYet" });
+    expect(await setMemberBirthdate(ctxOf("officeU"), who.placed!.membershipId, "2015-06-06")).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedNotHere" });
     expect(await correctLegalName(ctxOf("officeU"), who.placed!.membershipId, "ZZ Date And Name Withdrawn", "SPELLING")).toEqual({ ok: false, errorKey: "refusal.schoolNotCheckedYet" });
   });
 });

@@ -181,7 +181,7 @@ function PersonFound({ row }: { row: PersonRow }) {
       {!left ? (
         <>
           <LegalName membershipId={membershipId} name={name} onDone={refreshed} />
-          {/* No card on a former pupil's row whose person is a student at another school or college now: the office where they study adds or changes their date of birth (decision 0012's amendment to point 32, clause (h)). */}
+          {/* No card, at a school Shalaghar has checked, on a former pupil's row whose person is a student at another school or college now: the office where they study adds or changes their date of birth (decision 0012's amendment to point 32, clause (h)). */}
           {row.birthdateElsewhere ? null : <Birthdate membershipId={membershipId} name={name} initial={row.birthdateKey ?? ""} onDone={refreshed} />}
           {teaches ? <Subjects membershipId={membershipId} name={name} initial={row.subjects.join(",")} onDone={refreshed} /> : null}
           <Pause membershipId={membershipId} name={name} paused={row.status === "SUSPENDED"} onDone={refreshed} />

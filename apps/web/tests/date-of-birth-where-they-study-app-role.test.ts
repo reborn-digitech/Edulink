@@ -3,11 +3,14 @@
  * to point 32, clause (h); decision 0013, rule 1). The office of a school a person has left does not add, change or
  * clear their date of birth while they are a student at another school or college: the office where they study now
  * does. Where they are a student nowhere, the office of a school they left adds it, unless rule 1's limit holds there.
- * The answer is a sentence of its own, in a school's words or a college's by the acting school's kind, given after the
- * answer to a save of the date on file and the answer for the acting member's own date, and before rule 1's limit;
- * nothing is written with it. The People list marks such a former pupil's row (birthdateElsewhere), at its door and on
- * the web's page, and the words for a person's own date of birth give the sentence on the check only where the limit
- * holds at every school whose office could otherwise add or change the date.
+ * At a school Shalaghar has checked, the answer is a sentence of its own, in a school's words or a college's by the
+ * acting school's kind, given after the answer to a save of the date on file, the answer for the acting member's own
+ * date and rule 1's limit, which does not hold there. At a school not checked the answer is rule 1's, the one sentence
+ * the writer gives there to every person rule 1 names, such a person among them, which says the school, or the
+ * college, has not been checked yet and that this cannot be done here. Nothing is written with either. At a checked
+ * school the People list marks such a former pupil's row (birthdateElsewhere), at its door and on the web's page, and
+ * at a school not checked it marks none; the words for a person's own date of birth give the sentence on the check
+ * only where the limit holds at every school whose office could otherwise add or change the date.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts): a person's places
  * at other schools, and a school's mark, are read only under the binding each read gives itself. The People page, its
@@ -82,17 +85,20 @@ const TAIL = String(STAMP).slice(-9);
 const PREFIX = `ZZ Where They Study ${STAMP.toString(36)}`;
 const MAIL = (who: string) => `zz-where-they-study-${who}-${STAMP}@test.invalid`;
 
-/** The suite's schools: A, B, O and P checked; U and V not checked; K a college, checked. P is the school whose People list is read whole. */
-type At = "A" | "B" | "O" | "P" | "U" | "V" | "K";
+/** The suite's schools: A, B, O and P checked; U and V not checked; K a college, checked; W a college, not checked. P is the school whose People list is read whole. */
+type At = "A" | "B" | "O" | "P" | "U" | "V" | "K" | "W";
 const KIND: Record<At, { checked: boolean; college: boolean }> = {
   A: { checked: true, college: false }, B: { checked: true, college: false }, O: { checked: true, college: false }, P: { checked: true, college: false },
   U: { checked: false, college: false }, V: { checked: false, college: false }, K: { checked: true, college: true },
+  W: { checked: false, college: true },
 };
 const schoolName = (at: At) => `${PREFIX} School ${at}`;
 
 const SCHOOL = "This person was a pupil of this school and is a student at another school or college now. The office where they study now adds or changes their date of birth.";
 const COLLEGE = "This person was a student of this college and is a student at another college or school now. The office where they study now adds or changes their date of birth.";
 const OWN = "You cannot enter or change your own date of birth, even as a member of the office.";
+const NOT_HERE = "Shalaghar has not checked this school yet, and this cannot be done here.";
+const NOT_HERE_COLLEGE = "Shalaghar has not checked this college yet, and this cannot be done here.";
 
 const ids: Record<string, string> = {};
 const people: string[] = [];
@@ -189,10 +195,12 @@ const answer = async (res: Response): Promise<Answer> => ({ status: res.status, 
 const officeSet = (officer: string, at: At, place: string, dateKey: string) => signedIn(officer, at, "ADMIN", () => setBirthdateAction(place, dateKey));
 const officeDoor = (officer: string, at: At, place: string, dateKey: string) =>
   signedIn(officer, at, "ADMIN", async () => answer(await officePost(json({ dateKey: dateKey === "" ? null : dateKey }), { params: Promise.resolve({ membershipId: place }) })));
-/** The People page's action's answer in a word: "saved", or the key of its refusal. The two keys of clause (h)'s answer, a school's and a college's; and at the door, the sentence itself. */
+/** The People page's action's answer in a word: "saved", or the key of its refusal. The two keys of clause (h)'s answer, a school's and a college's, and the two of rule 1's at a school not checked; and at the door, the sentence itself. */
 const said = (result: { ok: boolean; errorKey?: string }): string => (result.ok ? "saved" : (result.errorKey ?? "refused with no key"));
 const REFUSED = "refusal.birthdateWhereTheyStudy";
 const REFUSED_COLLEGE = "refusal.birthdateWhereTheyStudyCollege";
+const LIMIT = "refusal.schoolNotCheckedNotHere";
+const LIMIT_COLLEGE = "refusal.collegeNotCheckedNotHere";
 const refusedAtTheDoor = (sentence: string) => ({ status: 422, body: expect.objectContaining({ error: sentence }) });
 
 /** The People list at its door, as a member of the office of one of the suite's schools asks it: the status, the number of rows, and, for each place named, in the order named, what its row carries of birthdateElsewhere ("no key" where it carries none, "no row" where the page does not hold the place). */
@@ -213,9 +221,9 @@ const words = (college: boolean, afterCheck: boolean) => ({ college, afterCheck 
 
 beforeAll(async () => {
   if (!ENV.appUser) return;
-  for (const at of ["A", "B", "O", "P", "U", "V", "K"] as const) ids[at] = await school(at);
+  for (const at of ["A", "B", "O", "P", "U", "V", "K", "W"] as const) ids[at] = await school(at);
   // A member of the office at each school that acts, and at B, the school that is told when another school changes its pupil's date of birth.
-  for (const at of ["A", "B", "P", "U", "K"] as const) {
+  for (const at of ["A", "B", "P", "U", "K", "W"] as const) {
     ids[`office${at}`] = await person(`OfficeOf${at}`);
     ids[`office${at}Place`] = await seat(ids[`office${at}`]!, at, "ADMIN");
   }
@@ -302,14 +310,14 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
     expect(await dateOf(pupil.account), "after the clearing").toEqual({ birthdate: null, isMinor: true });
   }, 60_000);
 
-  it("where the person is a student nowhere, the office of a school they left adds the date, and at a school Shalaghar has not checked the limit answers as for any member (a guard)", async () => {
+  it("where the person is a student nowhere, the office of a school they left adds the date, and at a school Shalaghar has not checked the limit answers as for any member, in the sentence that the school has not been checked yet and that this cannot be done here", async () => {
     const nowhere = await formerPupil("StudiesNowhere", "A");
     expect(said(await officeSet(ids.officeA!, "A", nowhere.place, "2012-05-06")), "a former pupil of A who is a student nowhere").toBe("saved");
     expect(await dateOf(nowhere.account), "a former pupil of A who is a student nowhere: afterwards").toEqual({ birthdate: "2012-05-06", isMinor: true });
     const limited = await formerPupil("LeftAnother", "U");
     await seat(limited.account, "O", "STUDENT", { left: true });
     const before = await recordOf(limited.account);
-    expect(said(await officeSet(ids.officeU!, "U", limited.place, "2012-05-06")), "a former pupil of U who is a student nowhere and has a place left at O").toBe("refusal.schoolNotCheckedYet");
+    expect(said(await officeSet(ids.officeU!, "U", limited.place, "2012-05-06")), "a former pupil of U who is a student nowhere and has a place left at O").toBe(LIMIT);
     expect(await recordOf(limited.account), "a former pupil of U who is a student nowhere and has a place left at O: afterwards").toEqual(before);
     const teachesAtB = await formerPupil("TeachesAtB", "A");
     await seat(teachesAtB.account, "B", "TEACHER");
@@ -317,7 +325,28 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
     expect(await dateOf(teachesAtB.account), "one who teaches at B and is a student nowhere: afterwards").toEqual({ birthdate: "2001-05-07", isMinor: false });
   }, 60_000);
 
-  it("a save of the date on file is answered as saved and writes nothing; at a school Shalaghar has not checked, a former pupil's row is answered by this refusal and not by the limit's", async () => {
+  it("at a school Shalaghar has not checked, a former pupil who is a student at B, a former pupil with a place left at O and a teacher with a post left at O are each answered by rule 1's sentence, and nothing is written", async () => {
+    const studies = await formerPupil("SameStudiesAtB", "U");
+    await seat(studies.account, "B", "STUDENT");
+    const nowhere = await formerPupil("SameLeftAtO", "U");
+    await seat(nowhere.account, "O", "STUDENT", { left: true });
+    const teacher = await person("SameTeacherAtU");
+    const post = await seat(teacher, "U", "TEACHER");
+    await seat(teacher, "O", "TEACHER", { left: true });
+    const each: [string, string, string, string][] = [
+      ["a former pupil of U who is a student at B", studies.account, studies.place, "2012-11-01"],
+      ["a former pupil of U with a place left at O", nowhere.account, nowhere.place, "2012-11-02"],
+      ["a teacher at U with a post left at O", teacher, post, "1990-11-03"],
+    ];
+    for (const [what, account, place, dateKey] of each) {
+      const before = await recordOf(account);
+      expect(said(await officeSet(ids.officeU!, "U", place, dateKey)), `${what}, by the People page's action`).toBe(LIMIT);
+      expect(await officeDoor(ids.officeU!, "U", place, dateKey), `${what}, at the door`).toEqual(refusedAtTheDoor(NOT_HERE));
+      expect(await recordOf(account), `${what}: afterwards`).toEqual(before);
+    }
+  }, 60_000);
+
+  it("a save of the date on file is answered as saved and writes nothing; at a school Shalaghar has not checked, a former pupil's row is answered by rule 1's sentence that the school has not been checked yet and that this cannot be done here", async () => {
     const onFile = await formerPupil("DateOnFile", "A", { birthdate: born("2012-07-08") });
     await seat(onFile.account, "B", "STUDENT");
     const before = await recordOf(onFile.account);
@@ -328,9 +357,18 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
     const ofU = await formerPupil("OfU", "U");
     await seat(ofU.account, "B", "STUDENT");
     const beforeAtU = await recordOf(ofU.account);
-    expect(said(await officeSet(ids.officeU!, "U", ofU.place, "2012-07-09")), "at U, by the People page's action").toBe(REFUSED);
-    expect(await officeDoor(ids.officeU!, "U", ofU.place, "2012-07-09"), "at U, at the door").toEqual(refusedAtTheDoor(SCHOOL));
+    expect(said(await officeSet(ids.officeU!, "U", ofU.place, "2012-07-09")), "at U, by the People page's action").toBe(LIMIT);
+    expect(await officeDoor(ids.officeU!, "U", ofU.place, "2012-07-09"), "at U, at the door").toEqual(refusedAtTheDoor(NOT_HERE));
     expect(await recordOf(ofU.account), "at U: afterwards").toEqual(beforeAtU);
+  }, 60_000);
+
+  it("at a college Shalaghar has not checked, a former pupil's row is answered by rule 1's sentence in a college's words, that the college has not been checked yet and that this cannot be done here", async () => {
+    const ofW = await formerPupil("OfW", "W");
+    await seat(ofW.account, "B", "STUDENT");
+    const before = await recordOf(ofW.account);
+    expect(said(await officeSet(ids.officeW!, "W", ofW.place, "2012-07-10")), "at W, by the People page's action").toBe(LIMIT_COLLEGE);
+    expect(await officeDoor(ids.officeW!, "W", ofW.place, "2012-07-10"), "at W, at the door").toEqual(refusedAtTheDoor(NOT_HERE_COLLEGE));
+    expect(await recordOf(ofW.account), "at W: afterwards").toEqual(before);
   }, 60_000);
 
   it("the refusal answers a former pupil's row, whatever other place the person holds at the school", async () => {
@@ -436,6 +474,18 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
     const handed = new Map(MENUS.handed.map((props) => [String(props.membershipId), props.birthdateElsewhere]));
     expect([handed.size, handed.get(marked.place), handed.get(nowhere.place)], "the web's page of former pupils: the menus drawn, and what the two rows' menus are handed").toEqual([2, true, false]);
   }, 120_000);
+
+  it("at a school Shalaghar has not checked, the People list marks no former pupil's row, at its door and on the web's page", async () => {
+    const studies = await formerPupil("UListStudies", "U");
+    await seat(studies.account, "B", "STUDENT");
+    const nowhere = await formerPupil("UListNowhere", "U");
+    const query = `${PREFIX} UList`;
+    expect(await peopleAt(ids.officeU!, "U", `?role=ALUMNUS&q=${encodeURIComponent(query)}`, [studies.place, nowhere.place]), "the list at U").toEqual([200, 2, "no key", "no key"]);
+    MENUS.handed.length = 0;
+    await signedIn(ids.officeU!, "U", "ADMIN", async () => shell(await DirectoryPage({ searchParams: Promise.resolve({ role: "ALUMNUS", q: query }) })));
+    const handed = new Map(MENUS.handed.map((props) => [String(props.membershipId), props.birthdateElsewhere]));
+    expect([handed.size, handed.get(studies.place), handed.get(nowhere.place)], "the page at U").toEqual([2, false, false]);
+  }, 60_000);
 
   it("the sentence that the office can once the school is checked is given only where the limit holds at every school whose office could otherwise add or change the date", async () => {
     const holder = async (tag: string, places: [At, string][]) => {

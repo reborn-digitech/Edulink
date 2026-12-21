@@ -241,8 +241,9 @@ export async function adminPeople(
   const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
   classes.sort((a, b) => collator.compare(a.name, b.name));
 
-  // A former pupil's row whose person is a student at another school or college now: the office where they study adds or
-  // changes their date of birth (decision 0012's amendment to point 32, clause (h)), and the row carries birthdateElsewhere.
+  // A former pupil's row whose person is a student at another school or college now, at a school the operator has
+  // checked: the office where they study adds or changes their date of birth (decision 0012's amendment to point 32,
+  // clause (h)), and the row carries birthdateElsewhere. At a school not checked no row carries it.
   const elsewhere = await birthdateElsewhereRows(ctx.schoolId, members);
 
   return {

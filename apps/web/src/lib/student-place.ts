@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { forUser, isInTenantTransaction } from "./tenant-context";
+import { schoolMark } from "./unchecked-school";
 
 /**
  * A STUDENT ANYWHERE (decision 0012's amendment to point 32, clause (b): "a person who is a student anywhere"): true
@@ -57,15 +58,19 @@ export async function schoolOfStudy(userId: string): Promise<string | null> {
 /**
  * THE ROWS OF A PAGE OF A SCHOOL'S PEOPLE LIST ON WHICH ITS OFFICE DOES NOT ADD, CHANGE OR CLEAR A DATE OF BIRTH (clause
  * (h)): the ids of the former pupils' rows, not left and not removed, whose person is a student at another school or
- * college now. One read for each former pupil's row, not left and not removed, one after another, each under that
- * person's own binding; a row of any other role costs no read. Asked after the list's own reads and outside any
- * transaction. Where a row's read fails, a line is logged, the row is not among the ids, and the list answers its other
- * rows.
+ * college now, at a school the operator has checked. At a school not checked none is marked: there the office's writer
+ * answers such a row as rule 1 asks (decision 0013), and the row is drawn as any other row of a person rule 1 names.
+ * The school's mark is read once (schoolMark), where the page holds a former pupil's row, not left and not removed;
+ * then, at a checked school, one read for each such row, one after another, each under that person's own binding; a
+ * row of any other role costs no read. Asked after the list's own reads and outside any transaction. Where a row's
+ * read fails, a line is logged, the row is not among the ids, and the list answers its other rows; a school whose mark
+ * cannot be read throws, as schoolMark does.
  */
 export async function birthdateElsewhereRows(schoolId: string, rows: readonly { id: string; userId: string; role: string; status: string; leftAt: Date | null }[]): Promise<Set<string>> {
   const marked = new Set<string>();
-  for (const row of rows) {
-    if (row.role !== "ALUMNUS" || row.leftAt !== null || row.status === "REMOVED") continue;
+  const formerPupils = rows.filter((row) => row.role === "ALUMNUS" && row.leftAt === null && row.status !== "REMOVED");
+  if (formerPupils.length === 0 || !(await schoolMark(schoolId)).checked) return marked;
+  for (const row of formerPupils) {
     try {
       if (await studiesAtAnotherSchool({ userId: row.userId, schoolId })) marked.add(row.id);
     } catch (error) {

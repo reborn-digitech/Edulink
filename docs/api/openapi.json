@@ -3063,7 +3063,7 @@
     },
     "/api/v1/admin/people": {
       "get": {
-        "summary": "The directory, one page, with role, status, class and search filters; ?member= is that one member's row of the caller's school, whatever the other filters, the row a checked school's notice of a pupil's changed date of birth opens; a former pupil's row, not left and not removed, carries birthdateElsewhere where the person is a student at another school or college now, whose office adds or changes their date of birth",
+        "summary": "The directory, one page, with role, status, class and search filters; ?member= is that one member's row of the caller's school, whatever the other filters, the row a checked school's notice of a pupil's changed date of birth opens; at a school Shalaghar has checked, a former pupil's row, not left and not removed, carries birthdateElsewhere where the person is a student at another school or college now, whose office adds or changes their date of birth",
         "description": "Roles: ADMIN.",
         "security": [
           {

@@ -162,8 +162,9 @@ export default async function DirectoryPage({
   const classCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
   classes.sort((a, b) => classCollator.compare(a.name, b.name));
 
-  // A former pupil's row whose person is a student at another school or college now: the office where they study adds or
-  // changes their date of birth (decision 0012's amendment to point 32, clause (h)), and the row's menu offers no such item.
+  // A former pupil's row whose person is a student at another school or college now, at a school the operator has
+  // checked: the office where they study adds or changes their date of birth (decision 0012's amendment to point 32,
+  // clause (h)), and the row's menu offers no such item. At a school not checked no row is marked.
   const birthdateElsewhere = await birthdateElsewhereRows(ctx.schoolId, members);
 
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));

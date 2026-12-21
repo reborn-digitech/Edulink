@@ -1,8 +1,9 @@
 /**
  * THE ROW MENU OF THE OFFICE'S PEOPLE PAGE AND A DATE OF BIRTH (decision 0012's amendment to point 32, clause (h)). The
  * office of a school a person has left does not add, change or clear their date of birth while they are a student at
- * another school or college; the People page marks such a former pupil's row (birthdateElsewhere), and on a row that
- * carries it the menu offers no "Date of birth…". On a row that does not, and has not left, it offers it.
+ * another school or college; at a school Shalaghar has checked, the People page marks such a former pupil's row
+ * (birthdateElsewhere), and on a row that carries it the menu offers no "Date of birth…". On a row that does not, and
+ * has not left, it offers it.
  *
  * What runs here is the real component (src/app/(app)/admin/people/directory-menu.tsx), drawn by this app's own
  * react-dom into a DOM and opened by a click on its button. Its panels and the page's actions are stood in for, so that

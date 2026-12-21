@@ -57,8 +57,10 @@ export type UncheckedSchoolRefusalKey = "refusal.schoolNotCheckedYet" | "refusal
 /**
  * The limit, answered as the refusal its writers give (decision 0013, rule 1): null where it does not hold, and where it
  * holds the sentence that Shalaghar has not checked this school, or this college, yet, and that this cannot be done here
- * until it has, which says nothing of the person. The school's kind is read with its mark, in the one read. A writer that
- * has read the mark for the same write hands it in, and it is used in place of a read of its own: a mark names the school
+ * until it has, which says nothing of the person. The office's writer of a date of birth answers it in a sentence of
+ * its own, which does not say that the check opens it (setMemberBirthdate, birthdate.ts). The school's kind is read
+ * with its mark, in the one read. A writer that has read the mark for the same write hands it in, and it is used in
+ * place of a read of its own: a mark names the school
  * it was read for, and one handed in for another school is a fault, thrown.
  *
  * The school's mark is read first where none is handed in, under the school's own binding (forSchool), whatever binding

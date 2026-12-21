@@ -100,18 +100,23 @@ export async function setMemberBirthdate(
   // 32, clause (b)): this writer neither, where the place is the acting member's own, whichever place of theirs at the
   // school it is. Asked after the answer to a save of the date on file, and before the limit below.
   if (member.userId === ctx.user.id && (await isStudentAnywhere(member.userId))) return { ok: false, errorKey: "refusal.notYourOwnBirthdate" };
+  // A school the operator has not checked does not set, change or clear the date of birth of a person who is or was at
+  // another school or college here, or who has a child at one (decision 0013, rule 1). Asked after the answer to a save
+  // of the date on file and the answer for the acting member's own date, before clause (h)'s answer below and before
+  // anything is written. Every person it names is answered in one pair of sentences, a school's or a college's, that
+  // say the school, or the college, has not been checked yet and that this cannot be done here, and say nothing of the
+  // person.
+  const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, member.userId);
+  if (unchecked) return { ok: false, errorKey: unchecked === "refusal.collegeNotCheckedYet" ? "refusal.collegeNotCheckedNotHere" : "refusal.schoolNotCheckedNotHere" };
   // The office of a school a person has left does not add, change or clear their date of birth while they hold a
   // student's place at another school or college: the office where they study now does this (decision 0012's amendment
-  // to point 32, clause (h)). Asked of a former pupil's row, after the answer to a save of the date on file and the
-  // answer for the acting member's own date, and before the limit below.
+  // to point 32, clause (h)). Asked of a former pupil's row, after the answer to a save of the date on file, the answer
+  // for the acting member's own date and rule 1's limit above.
   if (member.role === "ALUMNUS" && (await studiesAtAnotherSchool({ userId: member.userId, schoolId: ctx.schoolId }))) {
-    return { ok: false, errorKey: (await collegeForm(ctx.schoolId)) ? "refusal.birthdateWhereTheyStudyCollege" : "refusal.birthdateWhereTheyStudy" };
+    const school = await schoolMark(ctx.schoolId);
+    if (!school.checked) return { ok: false, errorKey: school.college ? "refusal.collegeNotCheckedNotHere" : "refusal.schoolNotCheckedNotHere" };
+    return { ok: false, errorKey: school.college ? "refusal.birthdateWhereTheyStudyCollege" : "refusal.birthdateWhereTheyStudy" };
   }
-  // A school the operator has not checked does not set, change or clear the date of birth of a person who is or was at
-  // another school or college here, or who has a child at one (decision 0013, rule 1). Asked last, after every other
-  // answer of this writer, and before anything is written.
-  const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, member.userId);
-  if (unchecked) return { ok: false, errorKey: unchecked };
   // One member of the office changes one person's date of birth only so many times in a day (OFFICE_BIRTHDATE_SAVES,
   // rate-limit.ts). Counted here, after every answer above, so only for a save that is about to write: a save of the
   // date on file and a save refused above are not counted. Past the count nothing is written, logged or told, and the

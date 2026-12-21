@@ -96,7 +96,7 @@ export function DirectoryMenu({
   hasLeft: boolean;
   /** TA-046: a member of staff's row (SCHOOL_STAFF_ROLES), offered Record leaving; never a guardian's, an alumnus's or a pupil's. */
   staffLeaving?: boolean;
-  /** True on a former pupil's row where the person is a student at another school or college now: the office where they study adds or changes their date of birth (clause (h)), and this menu offers no "Date of birth…". */
+  /** True, at a school Shalaghar has checked, on a former pupil's row where the person is a student at another school or college now: the office where they study adds or changes their date of birth (clause (h)), and this menu offers no "Date of birth…". */
   birthdateElsewhere?: boolean;
 }) {
   const t = useT();
