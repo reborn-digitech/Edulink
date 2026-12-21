@@ -1,7 +1,7 @@
 # 0002 — Minors' data: what EduLink holds about a child, who sees it, and why
 
 Status: accepted (Phase 6). Fulfils decision 4 of [0001](0001-mobile-monorepo-and-production.md). Amended 14 November 2026 (texts, bus boardings, enquiries and expert applications kept one year, and a STOP never forgotten, [below](#amendment-of-14-november-2026--one-year-then-deleted-and-a-stop-never-forgotten)).
-Written from the code as it stands on 2026-09-08 — every row cites the file it was read from. Where the code does less than a policy should, the [Gaps](#gaps) section says so; nothing below is a promise the code does not keep.
+Written from the code as it stands on 2026-09-08 — every row cites the file it was read from. Where the code does less than a policy should, the [Gaps](#gaps) section says so; nothing below is a promise the code does not keep. See also decision 0012 (its points accepted 26 November 2026, its text 4 December 2026), "The amendment to point 32", which decides who counts as under eighteen where no date of birth is on record, and that only a school's office adds or changes a student's date of birth; row 2 of the inventory below is read with it. See also decision 0013 (accepted 5 December 2026), which says which school's office writes a person's date of birth, legal name and PEN where the person belongs to more than one school, how a school the operator has not checked keeps a pupil's PEN on its own record until the check, when two accounts are joined, and what another school is told; rows 2 and 28 of the inventory below and the section on rights and requests are read with it.
 
 ## Frame
 
