@@ -1,7 +1,6 @@
 import "server-only";
 import { cache } from "react";
 import {
-  liveCover,
   entitledFromRows,
   isCollegeKind,
   featuresOfPlanRow,
@@ -166,27 +165,11 @@ export const entitledFeatures = cache(async (userId: string): Promise<ReadonlySe
   });
 });
 
-/** A school's cover from its row: the one rule (contracts liveCover), for schoolCover and schoolForSale. */
-function coverOfRow(s: { kind: string | null; premiumStudents: boolean; premiumTeachers: boolean; subscriptionStatus: string | null; removedAt: Date | null }): ReadonlySet<PlanCode> {
-  return new Set(liveCover({ kind: s.kind, premiumStudents: s.premiumStudents, premiumTeachers: s.premiumTeachers, status: s.subscriptionStatus, removed: s.removedAt !== null }));
-}
-
-/**
- * The plans a school's premium covers now (decision 0010 decisions 8 and 9; the brief's rules 1 and 4): its switch for the
- * role on, its status neither SUSPENDED nor ENDED, not removed, terms set or not (contracts `liveCover`). Read once per
- * request, on read, never stored; nothing is written per person.
- */
-export const schoolCover = cache(async (schoolId: string): Promise<ReadonlySet<PlanCode>> => {
-  const s = await db.school.findUnique({ where: { id: schoolId }, select: { kind: true, premiumStudents: true, premiumTeachers: true, subscriptionStatus: true, removedAt: true } });
-  if (!s) return new Set();
-  return coverOfRow(s);
-});
-
 /**
  * THE PLAN THIS PERSON LACKS FOR THIS FEATURE, or null: null when the feature needs no plan for the role, when that
- * plan is not active, when the school the person is judged at covers that plan (premium, decision 0010: rule 1, a step
- * after the inactive-plan answer and before the signed-out one), or when the person holds an entitlement covering now.
- * `schoolId` is the session's school, or a child's for a guardian's reading. Does not read the platform switch — `mayUse`
+ * plan is not active, or when the person holds an entitlement covering now. Nothing about a school stands in for the
+ * person's own plan: no school's premium covers anyone (decision 0012, decision 1). `schoolId` is the session's school,
+ * or a child's for a guardian's reading, which planLockStateFor reads for the hidden step. Does not read the platform switch — `mayUse`
  * (platform-features.ts) does that first. The plan the person LACKS, hidden from them or not: what they meet for it, the
  * card or nothing at all, is planLockStateFor's answer.
  */
@@ -194,7 +177,6 @@ export async function planLockFor(code: FeatureCode, who: { userId: string | nul
   const plan = planNeeded(who.role, code);
   if (!plan) return null;
   if (!(await activePlans()).has(plan)) return null;
-  if (who.schoolId && (await schoolCover(who.schoolId)).has(plan)) return null;
   if (!who.userId) return plan;
   return (await entitledFeatures(who.userId)).has(code) ? null : plan;
 }
@@ -216,11 +198,11 @@ export const plansOpenAt = cache(async (schoolId: string): Promise<{ students: b
   return plansOpenOfRow(s);
 });
 
-const SALE_SELECT = { kind: true, premiumStudents: true, premiumTeachers: true, subscriptionStatus: true, removedAt: true, studentPlanOpen: true, teacherPlanOpen: true, studentPlanDiscountBps: true, studentPlanMonthPaise: true, studentPlanYearPaise: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true, teacherGuidanceOn: true, modules: { where: { module: "ASSISTANT" }, select: { id: true } } } as const;
-export type SchoolForSale = { id: string; removed: boolean; cover: ReadonlySet<PlanCode>; open: { students: boolean; teachers: boolean }; price: Record<"STUDENT" | "TEACHER", PlanPrice>; assistantOn: boolean; guidanceOn: boolean };
+const SALE_SELECT = { kind: true, removedAt: true, studentPlanOpen: true, teacherPlanOpen: true, studentPlanDiscountBps: true, studentPlanMonthPaise: true, studentPlanYearPaise: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true, teacherGuidanceOn: true, modules: { where: { module: "ASSISTANT" }, select: { id: true } } } as const;
+export type SchoolForSale = { id: string; removed: boolean; open: { students: boolean; teachers: boolean }; price: Record<"STUDENT" | "TEACHER", PlanPrice>; assistantOn: boolean; guidanceOn: boolean };
 
 /**
- * A SCHOOL, READ ONCE FOR THE SALE (decision 0012, points 15, 17 and 18): its cover, its two switches and its price for
+ * A SCHOOL, READ ONCE FOR THE SALE (decision 0012, points 15, 17 and 18): its two switches and its price for
  * each plan, in one read under that school's own binding. Asked once for a school in a call and handed on, before any
  * transaction the sale opens; it refuses to be asked from inside a tenant transaction's work. It also reads what the
  * school itself switches of a plan's features: whether its ASSISTANT module is on and whether it lets its teachers
@@ -233,7 +215,6 @@ export async function schoolForSale(schoolId: string): Promise<SchoolForSale> {
   return {
     id: schoolId,
     removed: s.removedAt !== null,
-    cover: coverOfRow(s),
     open: plansOpenOfRow(s),
     assistantOn: s.modules.length > 0,
     guidanceOn: s.teacherGuidanceOn,
@@ -254,8 +235,8 @@ export type PlanLock = { plan: PlanCode; hidden: boolean };
 
 /**
  * WHAT THIS PERSON MEETS FOR THIS FEATURE: planLockFor's steps, every one of them first, then the hidden step. So a
- * plan held works anywhere (decision 5), a school's premium cover still opens the feature while it lasts, and nothing is
- * hidden while the plan is not asked for: the hidden step is reached only by a person who would otherwise meet the card.
+ * plan held works anywhere (decision 5), and nothing is hidden while the plan is not asked for: the hidden step is
+ * reached only by a person who would otherwise meet the card.
  */
 export async function planLockStateFor(code: FeatureCode, who: { userId: string | null; role?: Role | null; schoolId?: string | null }): Promise<PlanLock | null> {
   const plan = await planLockFor(code, who);
@@ -445,7 +426,7 @@ export const SCHOOL_PRICE_REFUSALS = ["plans.priceZeroWithSchoolSetting", "plans
  * ours at ₹0 while a school has a setting, our price below a school's own price, and a school's discount that would
  * leave under ₹1 once rounded are each refused, naming the schools (in that order, the first that holds). A school
  * removed from the server is not read: its settings are judged when it is restored (takeOffPlanPricesAtRestore,
- * school-terms.ts). `scope` limits the schools read to a suite's own, as premiumAskEffect's does.
+ * school-terms.ts). `scope` limits the schools read to a suite's own, as the confirmation's count of schools does (plan-ask.ts).
  */
 async function refuseBreakingSchoolPrices(plan: "STUDENT" | "TEACHER", ours: OurPlanPrices, scope?: { schoolIds: string[] }, client: Pick<typeof db, "school"> = db): Promise<void> {
   const columns = plan === "STUDENT" ? ({ d: "studentPlanDiscountBps", m: "studentPlanMonthPaise", y: "studentPlanYearPaise" } as const) : ({ d: "teacherPlanDiscountBps", m: "teacherPlanMonthPaise", y: "teacherPlanYearPaise" } as const);

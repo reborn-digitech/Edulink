@@ -69,8 +69,7 @@ export async function previewPlanAction(input: { code: string; active: boolean; 
 /**
  * One plan's prices (paise) or its active switch; audited by the library, a no-op when nothing changes. A move of the switch
  * carries the switch as the page read it (`expect`, required by this page's action, C4a point 5): one that no longer stands is
- * refused by name. Through premium (decision 0010): a saved move of the Student or Teacher plan tells the offices whose bill
- * it moves (plan-ask.ts).
+ * refused by name. A saved move tells no office (plan-ask.ts; decision 0012).
  */
 export async function setPlanAction(input: PlanInput): Promise<Result> {
   const t = await getT();

@@ -96,7 +96,7 @@ export async function featureOn(code: FeatureCode): Promise<boolean> {
   return (await featuresOn()).includes(code);
 }
 
-/** The plan this person lacks for a feature that is on, or null (no plan needed, the plan inactive, covered by their school's premium, or entitled). */
+/** The plan this person lacks for a feature that is on, or null (no plan needed, the plan inactive, or entitled). */
 export async function lockOf(code: FeatureCode, who: WhoLike): Promise<PlanCode | null> {
   const w = whoOf(who);
   return planLockFor(code, { userId: w.userId, role: w.role, schoolId: w.schoolId });
@@ -234,11 +234,11 @@ export async function childLock(code: FeatureCode, studentMembershipId: string):
 export async function childLockState(code: FeatureCode, studentMembershipId: string): Promise<PlanLock | null> {
   const m = await db.membership.findUnique({ where: { id: studentMembershipId }, select: { userId: true, schoolId: true, leftAt: true } });
   if (!m) return null;
-  // A place that stands is judged at its own school, whose premium covers the child
-  // (decision 0010; 0006:27 as amended).
+  // A place that stands is judged at its own school, which decides whether the plan's features are hidden from the child
+  // there (decision 0012, decision 3); no school's premium covers the child (decision 1).
   if (m.leftAt === null) return planLockStateFor(code, { userId: m.userId, role: "STUDENT", schoolId: m.schoolId });
   // A place the child has left: the school where the child studies now decides, read under that school's own binding;
-  // a child who studies nowhere is judged at no school, so no school's premium covers them and nothing is hidden.
+  // a child who studies nowhere is judged at no school, so nothing is hidden.
   const now = await schoolOfStudy(m.userId);
   if (now === null) return planLockStateFor(code, { userId: m.userId, role: "STUDENT", schoolId: null });
   // The judging there runs with that school bound and no person.

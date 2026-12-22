@@ -111,11 +111,6 @@ export function PlanLock({ plan, feature, studentMembershipId, message }: PlanLo
   const reading = offer && (studentMembershipId ? offer.holder.studentMembershipId === studentMembershipId : offer.holder.self) ? offer.features : undefined;
   const price = (period: "MONTH" | "YEAR") => offer?.prices.find((p) => p.period === period)?.amountPaise ?? 0;
   const priced = offer ? price("MONTH") > 0 || price("YEAR") > 0 : null;
-  // Covered by the school's premium (decision 0010 decision 12): nothing to buy, so no price and no Subscribe; the lock
-  // is the answer of a moment before, and the feature opens on the next read. Read from the offer this lock is about:
-  // the child it names, else the person's own, as a guardian's first child's school covering that child says nothing
-  // of another.
-  const included = offer?.buy === "INCLUDED";
   // The web's Plans page names the child the lock is about, else the school and role the phone is working in.
   const active = session?.status === "signed-in" ? session.me.active : null;
   const where = studentMembershipId ? `&child=${encodeURIComponent(studentMembershipId)}` : active?.schoolId && (active.role === "STUDENT" || active.role === "TEACHER") ? `&school=${encodeURIComponent(active.schoolId)}&role=${active.role}` : "";
@@ -133,34 +128,26 @@ export function PlanLock({ plan, feature, studentMembershipId, message }: PlanLo
         <Text variant="sm" tone="muted">
           {t(INCLUDES_KEY[plan])}
         </Text>
-        {included ? (
+        {priced === true ? (
+          <Text variant="sm">
+            {t("plans.priceMonthly", { amount: formatPaise(price("MONTH"), locale) })} · {t("plans.priceYearly", { amount: formatPaise(price("YEAR"), locale) })}
+          </Text>
+        ) : priced === false ? (
           <Text variant="sm" tone="muted">
-            {t("passes.included")}
+            {t("plans.priceNotSet")}
+          </Text>
+        ) : null}
+        {offer?.holder.self ? <BirthdateNotOnRecordLine note={offer.birthdateNotOnRecord} /> : null}
+        {offer?.buy === "NOT_ON_SALE" ? (
+          <Text variant="sm" tone="muted">
+            {t("passes.notOnSale")}
           </Text>
         ) : (
           <>
-            {priced === true ? (
-              <Text variant="sm">
-                {t("plans.priceMonthly", { amount: formatPaise(price("MONTH"), locale) })} · {t("plans.priceYearly", { amount: formatPaise(price("YEAR"), locale) })}
-              </Text>
-            ) : priced === false ? (
-              <Text variant="sm" tone="muted">
-                {t("plans.priceNotSet")}
-              </Text>
-            ) : null}
-            {offer?.holder.self ? <BirthdateNotOnRecordLine note={offer.birthdateNotOnRecord} /> : null}
-            {offer?.buy === "NOT_ON_SALE" ? (
-              <Text variant="sm" tone="muted">
-                {t("passes.notOnSale")}
-              </Text>
-            ) : (
-              <>
-                <Button label={t("plans.subscribe")} onPress={() => void Linking.openURL(`${API_BASE}/account/plan?plan=${plan}${where}`)} />
-                <Text variant="xs" tone="muted">
-                  {t("passes.buyOnWebNote")}
-                </Text>
-              </>
-            )}
+            <Button label={t("plans.subscribe")} onPress={() => void Linking.openURL(`${API_BASE}/account/plan?plan=${plan}${where}`)} />
+            <Text variant="xs" tone="muted">
+              {t("passes.buyOnWebNote")}
+            </Text>
           </>
         )}
       </Card>

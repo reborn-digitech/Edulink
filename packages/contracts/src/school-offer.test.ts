@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   BULK_SCHOOLS_MAX,
-  COVER_STOPS_WHILE,
   END_KEEP_DAYS,
   FREE_MONTHS,
   OFFER_START,
@@ -15,7 +14,6 @@ import {
   STANDING_ACTIONS,
   SUBSCRIPTION_PRICE_CHIPS_PAISE,
   billFor,
-  liveCover,
   earliestPauseDay,
   freeMonthsImplied,
   mayPauseOn,
@@ -615,24 +613,13 @@ describe("the office's own card's answer (GET /api/v1/office/subscription)", () 
   });
 });
 
-describe("live cover (decision 9, rule 4; phase 4)", () => {
-  const live = (over: Partial<Parameters<typeof liveCover>[0]> = {}) => liveCover({ kind: "SCHOOL", premiumStudents: true, premiumTeachers: true, status: "ACTIVE", removed: false, ...over });
-  it("each switch covers its role's plan, terms set or not, at any status but the two that stop it", () => {
-    expect(live()).toEqual(["STUDENT", "TEACHER"]);
-    expect(live({ premiumTeachers: false })).toEqual(["STUDENT"]);
-    expect(live({ premiumStudents: false })).toEqual(["TEACHER"]);
-    expect(live({ premiumStudents: false, premiumTeachers: false })).toEqual([]);
-    for (const status of ["TRIAL", "ACTIVE", "DUE", null]) expect(live({ status })).toEqual(["STUDENT", "TEACHER"]);
-  });
-  it("SUSPENDED and ENDED stop cover (carried over from version 1 by the author, in one place); so does a removed school", () => {
-    expect(COVER_STOPS_WHILE).toEqual(["SUSPENDED", "ENDED"]);
-    for (const status of COVER_STOPS_WHILE) expect(live({ status })).toEqual([]);
-    expect(live({ removed: true })).toEqual([]);
-  });
-  it("a college's teachers are never covered; its pupils are; a junior college is a school", () => {
-    expect(live({ kind: "COLLEGE" })).toEqual(["STUDENT"]);
-    expect(live({ kind: "AUTONOMOUS_COLLEGE" })).toEqual(["STUDENT"]);
-    expect(live({ kind: "JUNIOR_COLLEGE" })).toEqual(["STUDENT", "TEACHER"]);
+describe("no school's premium covers a plan (decision 0012, decision 1)", () => {
+  it("the passes' contract holds no INCLUDED: an offer said to be included by a school is refused, and the contracts keep no rule of a school's cover", () => {
+    expect(contracts.PASS_BUY_STATES, "the buy states").toEqual(["PAY", "ASK_GUARDIAN", "ADULT_BUYS_OWN", "NOT_ASKED", "NOT_ON_SALE"]);
+    expect(contracts.passBuyStateSchema.safeParse("INCLUDED").success ? "taken" : "refused", "INCLUDED").toBe("refused");
+    const offer = { plan: "STUDENT", holder: { userId: "czz0000000000000000pupil1", name: "ZZ Pupil", studentMembershipId: null, self: true }, holdsUntil: null, prices: [], buy: "INCLUDED" };
+    expect(contracts.passOfferSchema.safeParse(offer).success ? "taken" : "refused", "an offer that says INCLUDED").toBe("refused");
+    expect(["liveCover", "COVER_STOPS_WHILE"].filter((name) => name in contracts), "the cover's rule and its statuses").toEqual([]);
   });
 });
 

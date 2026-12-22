@@ -5,8 +5,8 @@
  * child's lock of the place the guardian names (childLockState, src/lib/platform-features.ts). A place that stands is
  * judged at its own school. A place the child has left is judged at the school where the child studies now (the
  * child's place of role STUDENT, not left, on the roll or paused; of two, the one joined last), under that school's
- * own binding; and a child who studies nowhere is judged at no school, so that no school's premium covers the child
- * and nothing is hidden.
+ * own binding; and a child who studies nowhere is judged at no school, so that nothing is hidden. No school's premium
+ * covers the child anywhere (decision 0012, decision 1): Covered's premium opens nothing.
  *
  * THE CARD'S SENTENCE (decision 0012, point 22). Through a place the child has left, where the guardian's entry marks
  * no offer for the child (a guardian linked to no place where the child studies now, and a child who studies nowhere),

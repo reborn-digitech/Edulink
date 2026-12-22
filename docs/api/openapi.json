@@ -47852,7 +47852,7 @@
         }
       },
       "put": {
-        "summary": "Change one plan's prices or its active switch ({ code, pricePaise?, yearlyPricePaise?, active?, expect?, preview? }); a field left out stays; audited in the write's own transaction, compared and set, and a no-op when nothing changes; a switch no longer as `expect` read it is refused 422 (plans.changedMeanwhile). Moving a switch answers how many hold the plan and whether it can be bought; moving the Student or Teacher switch also what it does through premium (schools covered and the others, schools whose premium starts or stops being billed, how many of those have no bill yet, offices told), and, saved, tells those offices, never where the operator is a test fixture; preview writes nothing",
+        "summary": "Change one plan's prices or its active switch ({ code, pricePaise?, yearlyPricePaise?, active?, expect?, preview? }); a field left out stays; audited in the write's own transaction, compared and set, and a no-op when nothing changes; a switch no longer as `expect` read it is refused 422 (plans.changedMeanwhile). Moving a switch answers how many hold the plan and whether it can be bought; moving the Student or Teacher switch also at how many schools the plan can lock someone (`move.schools`: every school for the Student plan, every one but a college for the Teacher plan). It tells no office; preview writes nothing",
         "description": "The server operator.",
         "security": [
           {
@@ -47972,6 +47972,15 @@
                               ],
                               "additionalProperties": false,
                               "nullable": true
+                            },
+                            "schools": {
+                              "allOf": [
+                                {
+                                  "$ref": "#/anyOf/0/properties/plan/properties/entitledNow"
+                                }
+                              ],
+                              "nullable": true,
+                              "default": null
                             }
                           },
                           "required": [
@@ -47981,47 +47990,13 @@
                           ],
                           "additionalProperties": false,
                           "nullable": true
-                        },
-                        "premium": {
-                          "type": "object",
-                          "properties": {
-                            "covered": {
-                              "$ref": "#/anyOf/0/properties/plan/properties/entitledNow"
-                            },
-                            "others": {
-                              "$ref": "#/anyOf/0/properties/plan/properties/entitledNow"
-                            },
-                            "billed": {
-                              "$ref": "#/anyOf/0/properties/plan/properties/entitledNow"
-                            },
-                            "noBillYet": {
-                              "$ref": "#/anyOf/0/properties/plan/properties/entitledNow"
-                            },
-                            "toldSchools": {
-                              "$ref": "#/anyOf/0/properties/plan/properties/entitledNow"
-                            },
-                            "told": {
-                              "$ref": "#/anyOf/0/properties/plan/properties/entitledNow"
-                            }
-                          },
-                          "required": [
-                            "covered",
-                            "others",
-                            "billed",
-                            "noBillYet",
-                            "toldSchools",
-                            "told"
-                          ],
-                          "additionalProperties": false,
-                          "nullable": true
                         }
                       },
                       "required": [
                         "preview",
                         "plan",
                         "changed",
-                        "move",
-                        "premium"
+                        "move"
                       ],
                       "additionalProperties": false
                     },
@@ -48045,15 +48020,6 @@
                           "allOf": [
                             {
                               "$ref": "#/anyOf/0/properties/move"
-                            }
-                          ],
-                          "nullable": true,
-                          "default": null
-                        },
-                        "premium": {
-                          "allOf": [
-                            {
-                              "$ref": "#/anyOf/0/properties/premium"
                             }
                           ],
                           "nullable": true,
@@ -260650,8 +260616,7 @@
                               "ASK_GUARDIAN",
                               "ADULT_BUYS_OWN",
                               "NOT_ASKED",
-                              "NOT_ON_SALE",
-                              "INCLUDED"
+                              "NOT_ON_SALE"
                             ]
                           },
                           "birthdateNotOnRecord": {

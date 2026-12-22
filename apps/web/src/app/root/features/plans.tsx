@@ -68,8 +68,8 @@ export function PlanPrices({ code, pricePaise, yearlyPricePaise, active }: { cod
     }
     run(() => setPlanAction({ code, pricePaise: m, yearlyPricePaise: y }));
   }
-  // The server's sentence (decision 0010; C4 point 4): what the move does, through premium and the sale, asked for first and
-  // shown in the confirm; then the move, with the switch as this page read it.
+  // The server's sentence (C4 point 4): what the move does, through the lock and the sale, asked for first and shown in the
+  // confirm; then the move, with the switch as this page read it.
   function toggle() {
     run(async () => {
       const preview = await previewPlanAction({ code, active: !active, expect: { active } });

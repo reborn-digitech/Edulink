@@ -2342,10 +2342,10 @@ const PLANS_SHUT = {
 } as const;
 
 /**
- * ZZ Premium School: Students and Teachers premium both on, so that, while the Student or Teacher plan is asked for (the
- * features sweep's --plans=on, or a hand on /root/features), its pupil and its teacher pass the plan lock with no plan of
- * their own (person-plans.ts schoolCover), and its office and head have a card to read (phase 7). Its terms are not set:
- * cover does not wait for terms (rule 4), and it bills nobody. An office, a head, a teacher and a pupil.
+ * ZZ Premium School: Students and Teachers premium both on, and its office and head have a card to read (phase 7). No
+ * school's premium covers anyone (decision 0012, decision 1): while the Student or Teacher plan is asked for (the features
+ * sweep's --plans=on, or a hand on /root/features), its pupil and its teacher meet the plan lock as anyone does. Its terms
+ * are not set, and it bills nobody. An office, a head, a teacher and a pupil.
  */
 async function buildPremiumSchool(ctx: Ctx) {
   const school = await upsertSchool({

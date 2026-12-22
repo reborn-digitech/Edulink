@@ -2,7 +2,7 @@
  * The school's Shalaghar subscription and the premium add-on, phase 2 (decision 0010 parts 1 to 3; the brief of 21
  * November 2026, version 3): our offer, each school's terms and premium switches, the bulk change, a payment recorded,
  * and the office's read-only card, through their doors and their library (src/lib/school-terms.ts, recordPayment in
- * src/lib/subscriptions.ts). Nothing opens or closes here: premium's cover comes with the gate (phase 4).
+ * src/lib/subscriptions.ts). Nothing opens or closes here: no school's premium covers anyone (decision 0012, decision 1).
  *
  * This suite's own ZZ schools (named with its stamp), each with an office and a head and a newest count of pupils, and
  * a college; an operator and a teacher of its own. Our offer is one platform row: it is read before the suite and put
