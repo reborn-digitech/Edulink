@@ -183,6 +183,13 @@ jobs:
       # v3 array and set by patches/zod@3.25.76.patch, so the ignore stands while that
       # patch does; drop both when the contracts move to zod 4. GHSA-86w9-cpqp-85rv
       # (node-forge) left the list on 2 November 2026: node-forge 1.4.2 is out of its range.
+      # Since 22 December 2026, by the owner's choice, GHSA-rwwr-mcmf-whxp (plist below
+      # 5.0.1, a fault of its binary property-list parser): plist 3.1.1 comes only under
+      # Expo's build tooling (@expo/config-plugins > xcode > simple-plist), parses XML
+      # alone, and is used there for one file, a Core Data model's .xccurrentversion,
+      # which this repository does not hold. No upgrade clears it: the newest simple-plist,
+      # 1.3.1, asks plist ^3.0.5, and plist is an ES module since 4.0.0, which simple-plist
+      # loads with require. Drop it when simple-plist or Expo moves to plist 5.0.1 or later.
       # The pnpm.overrides beside them each lift a transitive package to its patched
       # release within its major (2 November 2026: shell-quote, compression, node-forge,
       # source-map-js under Expo's CLI and React Native; decode-uri-component under
