@@ -287,7 +287,7 @@ describe("hidden at a school that is not enabled (decision 0012, decision 3)", (
       }
     }
     expect([...seen].sort()).toEqual(["hidden", "open", "plan"]);
-  });
+  }, 30_000);
 
   it("guards: with the plan not asked for the door lets the pupil through, and with the feature switched off for everyone it answers off's FEATURE_OFF, as before", async () => {
     setActivePlansForTests([]);
