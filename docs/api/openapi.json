@@ -5523,7 +5523,7 @@
     },
     "/api/v1/admin/people/intake": {
       "post": {
-        "summary": "Admit pupils from a pasted CSV; at a school Shalaghar has not checked, a row's PEN is left off, and the row says so, for a returning pupil who is or was at another school or college here, or who has a child at one, and for any other pupil is kept on the school's record until the check, the row saying so",
+        "summary": "Admit pupils from a pasted CSV; at a school Shalaghar has not checked, a row's PEN is left off, and the row says so, for a returning pupil who is or was at another school or college here, or who has a child at one, and for any other pupil whose PEN no account holds is kept on the school's record until the check, the row saying so",
         "description": "Roles: ADMIN.",
         "security": [
           {
@@ -98181,7 +98181,7 @@
     },
     "/api/v1/office/admissions/applications/{applicationId}/admit": {
       "post": {
-        "summary": "Give the seat: pupil account, membership, enrolment, the applicant as guardian, the pupil record and the fee plan in one transaction; already admitted is answered as it stands; at a school Shalaghar has not checked, the application's PEN is kept on the school's record and not put on the account it makes",
+        "summary": "Give the seat: pupil account, membership, enrolment, the applicant as guardian, the pupil record and the fee plan in one transaction; already admitted is answered as it stands; at a school Shalaghar has not checked, the application's PEN, where no account holds it, is kept on the school's record and not put on the account it makes",
         "description": "Roles: ADMIN, PRINCIPAL. Only at an institution of kind SCHOOL or JUNIOR_COLLEGE; elsewhere 404.",
         "security": [
           {

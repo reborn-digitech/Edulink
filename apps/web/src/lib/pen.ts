@@ -139,11 +139,14 @@ export async function lookupPen(ctx: ActiveContext, raw: string): Promise<PenLoo
  * For intake and admissions: the account a PEN and a date of birth together
  * name, or a reason they do not. `null` means no open account holds the PEN
  * and, where `own` names a school, none of its records of a pupil whose account
- * is open holds it: a new account may carry it at a checked school, and at a
- * school the operator has not checked the school's record carries it (decision
- * 0013).
+ * is open holds it. The caller then asks whether any account holds it, open or
+ * not (admitPupils in intake.ts, admit in admissions.ts): where none does, a new
+ * account carries it at a checked school, and at a school the operator has not
+ * checked the school's record carries it (decision 0013); where one does, at a
+ * checked school it stays on the school's own record and not on the new account,
+ * and at a school not checked the row or the admission is refused.
  *
- * `own` names the school that asks, by its mark (`schoolMark`). Where no
+ * `own` names the school that asks, by its mark (`schoolMark`). Where no open
  * account holds the PEN, that school's own records are read as well, at a
  * school the operator has checked as at one it has not: the pupil of that
  * school whom the number on its record of them and the date of birth on their
