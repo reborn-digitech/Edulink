@@ -38,9 +38,9 @@ export const OWN_DISCOUNT_CHIPS_BPS = [1_000, 2_000, 2_500, 5_000] as const;
 
 /**
  * Our offer before the operator first saves one (no SchoolOffer row): the owner's starting values of 21 November 2026,
- * "Rs 100 + Rs 50 premium": ₹100 a student a year, ₹50 more for premium, no discounts, six months free; our defaults tick
- * premium for students and not for teachers, and the onboarding form starts a box ticked only once that role's plan is
- * asked for (onboardingTicks; C3).
+ * "Rs 100 + Rs 50 premium": ₹100 a student a year, ₹50 more for premium, no discounts, six months free; our defaults ticked
+ * premium for students and not for teachers; since decision 0012 (point 29) the onboarding form reads no default and
+ * starts both ticks unticked.
  */
 export const OFFER_START = {
   subscriptionPricePaise: 10_000,
@@ -215,7 +215,7 @@ export function billFor(input: { pupils: number | null; termsSet: boolean; renew
   return { pupils, lines, totalPaise: lines.reduce((sum, line) => sum + line.totalPaise, 0) };
 }
 
-/** The plan each premium switch names, the Student plan for Students and the Teacher plan for Teachers, as its bill and its onboarding tick read them; no switch opens a plan (decision 0012, decision 1). The Expert plan is no part of premium. */
+/** The plan each premium switch names, the Student plan for Students and the Teacher plan for Teachers, as its bill reads them; no switch opens a plan (decision 0012, decision 1). The Expert plan is no part of premium. */
 export const PREMIUM_PLAN_OF = { students: "STUDENT", teachers: "TEACHER" } as const;
 export const PREMIUM_PLANS = [PREMIUM_PLAN_OF.students, PREMIUM_PLAN_OF.teachers] as const;
 export type PremiumPlan = (typeof PREMIUM_PLANS)[number];
@@ -241,18 +241,6 @@ export function premiumBilling(school: { termsSet: boolean; students: boolean; t
   if (!school.termsSet) return { billed: false, notBilled: "TERMS_NOT_SET", waitsFor };
   if (waitsFor.length === 0) return { billed: true, notBilled: null, waitsFor: [] };
   return { billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor };
-}
-
-/**
- * Onboarding's premium boxes as they start (C3): ticked only where our offer's default is on AND that role's plan is asked
- * for; the operator may still tick either. A college has no teachers' premium (onboarding refuses it, §2.5 hides the box),
- * so its Teachers box never starts ticked.
- */
-export function onboardingTicks(offer: { studentsByDefault: boolean; teachersByDefault: boolean }, asked: ReadonlySet<string>, kind: string | null | undefined): { students: boolean; teachers: boolean } {
-  return {
-    students: offer.studentsByDefault && asked.has(PREMIUM_PLAN_OF.students),
-    teachers: !isCollegeKind(kind) && offer.teachersByDefault && asked.has(PREMIUM_PLAN_OF.teachers),
-  };
 }
 
 /** A month of the subscription, the figure a partner's share is taken of: round(pays × pupils ÷ 12); no figure or no count, none. Premium is never shared. */

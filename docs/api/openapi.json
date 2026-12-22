@@ -45144,7 +45144,7 @@
     },
     "/api/v1/operator/onboard": {
       "post": {
-        "summary": "Onboard a school in one call: its details and slug, its plan, a subscription starting today and due a year on (or a thirty-day trial), its point of contact, its commission partner (an existing one or one made inline) and its first administrator's invitation; everything is checked before the first write and the writes are one transaction, so a refused invitation leaves nothing behind and the invitation's mail goes after the commit; 201 with the id, join code and slug",
+        "summary": "Onboard a school in one call: its details and slug, its plan, a subscription starting today and due a year on (or a thirty-day trial), its point of contact, its commission partner (an existing one or one made inline), who may enroll there (`plansOpen`: Students, and at a school Teachers, each off unless sent; a Teachers tick at a college is refused by name) and its first administrator's invitation; a body that still sends `premium` is refused as invalid; everything is checked before the first write and the writes are one transaction, so a refused invitation leaves nothing behind and the invitation's mail goes after the commit; 201 with the id, join code and slug",
         "description": "The server operator.",
         "security": [
           {
@@ -45455,6 +45455,9 @@
                     ]
                   },
                   "premium": {
+                    "not": {}
+                  },
+                  "plansOpen": {
                     "type": "object",
                     "properties": {
                       "students": {
@@ -45462,9 +45465,6 @@
                       },
                       "teachers": {
                         "type": "boolean"
-                      },
-                      "terms": {
-                        "$ref": "#/properties/subscription"
                       }
                     },
                     "required": [

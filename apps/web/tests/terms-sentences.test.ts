@@ -442,12 +442,12 @@ describe("the review of phase 5 and C5 (22 November 2026)", () => {
   });
 });
 
-describe("phase 6: the onboarding summary (§2.5; C2; C6)", () => {
-  const base = { school: "ZZ School", subscription: OURS_SUB, premium: { students: true, teachers: false, figure: OURS_PREMIUM, billed: true, waitsFor: [] as string[] }, startsOn: "2026-11-21", renewsOn: "2027-05-21", status: "TRIAL" as const, impliedMonths: null };
+describe("phase 6: the onboarding summary (§2.5; C2; decision 0012, point 29)", () => {
+  const base = { school: "ZZ School", subscription: OURS_SUB, plansOpen: { students: true, teachers: false }, startsOn: "2026-11-21", renewsOn: "2027-05-21", status: "TRIAL" as const, impliedMonths: null };
 
-  it("the brief's summary: what it pays and how it moves, premium's price where it is billed, free until the renewal, before GST", () => {
+  it("the brief's summary: what it pays and how it moves, free until the renewal, who may enroll, before GST", () => {
     expect(onboardSentence(f, base)).toBe(
-      "ZZ School pays ₹100 a student a year for Shalaghar, our price: it moves when you change your price. Billed from 21 May 2027; free until then. Premium add-on for students: ₹50 more a student a year (ours; it moves with ours). Figures are before GST.",
+      "ZZ School pays ₹100 a student a year for Shalaghar, our price: it moves when you change your price. Billed from 21 May 2027; free until then. At ZZ School, students may then enroll. Figures are before GST.",
     );
   });
 
@@ -459,38 +459,33 @@ describe("phase 6: the onboarding summary (§2.5; C2; C6)", () => {
     // Our discount at nothing: the full tier price, with no word of a discount (the second review's W-4).
     expect(onboardSentence(f, { ...base, subscription: TIER })).toContain("ZZ School pays ₹199 a student a year for Shalaghar, on the Affiliated college tier: it moves when you change your discount.");
     expect(onboardSentence(f, { ...base, subscription: { ...TIER, discountBps: 1_000, paysPaise: 17_900, source: "OWN_DISCOUNT" } })).toContain("ZZ School pays ₹179 a student a year for Shalaghar, on the Affiliated college tier less its own 10 %: held whatever your discount does.");
-    // A college with no tier has no bill at all, premium or not (C2a): nothing is said to be billed (the review of phase 6, 4).
+    // A college with no tier has no bill at all (C2a): nothing is said to be billed (the review of phase 6, 4).
     expect(onboardSentence(f, { ...base, subscription: null })).toBe(
-      // C7a point 2b, in the one function: with no tier there is no bill, so premium is said with what still stands, never as billed.
-      "ZZ School has no tier chosen, so it has no Shalaghar price yet. Nothing is billed; its renewal date is 21 May 2027. Premium add-on for students: ₹50 more a student a year (ours; it moves with ours), billed once the college's tier is chosen. Figures are before GST.",
+      "ZZ School has no tier chosen, so it has no Shalaghar price yet. Nothing is billed; its renewal date is 21 May 2027. At ZZ School, students may then enroll.",
     );
-    expect(onboardSentence(f, { ...base, premium: { ...base.premium, figure: { ...OURS_PREMIUM, basePaise: 6_000, paysPaise: 6_000, source: "OWN_PRICE" } } })).toContain("Premium add-on for students: ₹60 more a student a year (its own price, fixed).");
   });
 
-  it("C6: a ticked premium names the price chosen, in the sheet's own sentence, billed once its plan is asked for; none ticked names no premium price", () => {
-    // The operator sets that price in this very step, so the server's sentence confirms it (C6, replacing C3 point 3).
-    expect(onboardSentence(f, { ...base, premium: { ...base.premium, billed: false, waitsFor: ["STUDENT"] } })).toContain("Premium add-on for students: ₹50 more a student a year (ours; it moves with ours), billed once the Student plan is asked for.");
-    expect(onboardSentence(f, { ...base, premium: { ...base.premium, students: false, teachers: true, billed: false, waitsFor: ["TEACHER"] } })).toContain("Premium add-on for teachers: ₹50 more a student a year (ours; it moves with ours), billed once the Teacher plan is asked for.");
-    expect(onboardSentence(f, { ...base, premium: { ...base.premium, teachers: true, billed: false, waitsFor: ["STUDENT", "TEACHER"] } })).toContain("Premium add-on for students and teachers: ₹50 more a student a year (ours; it moves with ours), billed once the Student or the Teacher plan is asked for.");
-    const off = onboardSentence(f, { ...base, premium: { ...base.premium, students: false } });
-    expect(off).toContain("Premium add-on: off.");
-    expect(off).not.toContain("₹50");
-    // C7.4: premium's own price or discount chosen with no box ticked is saved, so the sheet's off sentence names it.
-    expect(onboardSentence(f, { ...base, premium: { ...base.premium, students: false, figure: { ...OURS_PREMIUM, basePaise: 7_500, paysPaise: 7_500, source: "OWN_PRICE" } } })).toContain("Premium add-on: off; if switched on, ₹75 more a student a year (its own price, fixed).");
+  it("who may enroll is said as ticked, in the console's own words for the switch, and nothing of premium", () => {
+    const said = (plansOpen: { students: boolean; teachers: boolean }) => onboardSentence(f, { ...base, plansOpen });
+    expect(said({ students: true, teachers: false })).toContain("At ZZ School, students may then enroll.");
+    expect(said({ students: false, teachers: true })).toContain("At ZZ School, teachers may then enroll.");
+    expect(said({ students: true, teachers: true })).toContain("At ZZ School, students and teachers may then enroll.");
+    expect(said({ students: false, teachers: false })).toContain("At ZZ School, nobody may then enroll.");
+    for (const plansOpen of [{ students: true, teachers: true }, { students: false, teachers: false }]) expect(said(plansOpen)).not.toMatch(/premium/i);
   });
 
   it("the dates: owed from its first day, owed now, a typed renewal's free months said back, and nothing billed", () => {
     expect(onboardSentence(f, { ...base, status: "DUE", renewsOn: "2026-11-21" })).toContain("Owed from its first day, 21 Nov 2026: send the invoice now.");
     expect(onboardSentence(f, { ...base, status: "DUE", startsOn: "2026-11-01", renewsOn: "2026-11-21" })).toContain("Owed now: its renewal, 21 Nov 2026, is today or earlier.");
     expect(onboardSentence(f, { ...base, impliedMonths: 8 })).toContain("Billed from 21 May 2027; free until then. Free months by the date you typed: 8.");
-    const nothing = onboardSentence(f, { ...base, subscription: { ...OURS_SUB, discountBps: 10_000, paysPaise: 0, source: "OWN_DISCOUNT" }, premium: { ...base.premium, students: false }, status: "DUE", renewsOn: "2026-11-21" });
-    expect(nothing).toBe("ZZ School's Shalaghar subscription is free by agreement. Nothing is billed; its renewal date is 21 Nov 2026. Premium add-on: off.");
+    const nothing = onboardSentence(f, { ...base, subscription: { ...OURS_SUB, discountBps: 10_000, paysPaise: 0, source: "OWN_DISCOUNT" }, plansOpen: { students: false, teachers: false }, status: "DUE", renewsOn: "2026-11-21" });
+    expect(nothing).toBe("ZZ School's Shalaghar subscription is free by agreement. Nothing is billed; its renewal date is 21 Nov 2026. At ZZ School, nobody may then enroll.");
   });
 
   it("in Hindi and Marathi every piece is filled and ends as its language ends", () => {
     for (const [locale, end] of [["hi", "।"], ["mr", "."]] as const) {
       const g = fmtFor(locale);
-      for (const input of [base, { ...base, subscription: OWN_PRICE, impliedMonths: 8 }, { ...base, subscription: TIER, premium: { ...base.premium, billed: false, waitsFor: ["STUDENT"] } }, { ...base, status: "DUE" as const, renewsOn: "2026-11-21" }, { ...base, subscription: null }, { ...base, subscription: { ...OURS_SUB, discountBps: 10_000, paysPaise: 0, source: "OWN_DISCOUNT" as const }, premium: { ...base.premium, students: false } }]) {
+      for (const input of [base, { ...base, subscription: OWN_PRICE, impliedMonths: 8 }, { ...base, subscription: TIER, plansOpen: { students: true, teachers: true } }, { ...base, plansOpen: { students: false, teachers: true } }, { ...base, status: "DUE" as const, renewsOn: "2026-11-21" }, { ...base, subscription: null }, { ...base, subscription: { ...OURS_SUB, discountBps: 10_000, paysPaise: 0, source: "OWN_DISCOUNT" as const }, plansOpen: { students: false, teachers: false } }]) {
         const said = onboardSentence(g, input);
         expect(said).not.toMatch(/[{}]|subs\./);
         expect(said.endsWith(end)).toBe(true);

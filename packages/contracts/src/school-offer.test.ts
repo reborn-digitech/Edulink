@@ -23,7 +23,6 @@ import {
   operatorDashboardSchema,
   operatorPartnerSchema,
   paidFromOnPayment,
-  onboardingTicks,
   partnerMonth,
   partTermsSchema,
   paymentBodySchema,
@@ -194,15 +193,13 @@ describe("premium billed only while its plan is asked for (the owner's \"Not bil
     // A partner's base is the subscription's alone: subscriptionMonthPaise takes no premium, billed or not.
     expect(subscriptionMonthPaise(sub, 412)).toBe(Math.round((8_000 * 412) / 12));
   });
-  it("onboarding's premium boxes start ticked only where our default is on and that role's plan is asked for; a college's Teachers box never", () => {
-    expect(onboardingTicks(OFFER_START, asked(), "SCHOOL")).toEqual({ students: false, teachers: false });
-    expect(onboardingTicks(OFFER_START, asked("STUDENT"), "SCHOOL")).toEqual({ students: true, teachers: false });
-    expect(onboardingTicks(OFFER_START, asked("TEACHER"), null)).toEqual({ students: false, teachers: false });
-    const teachersToo = { studentsByDefault: false, teachersByDefault: true };
-    expect(onboardingTicks(teachersToo, asked("STUDENT", "TEACHER"), null)).toEqual({ students: false, teachers: true });
-    // A college has no teachers' premium: onboarding refuses it (root.termsTeachersAtCollege), so the box never starts ticked.
-    expect(onboardingTicks(teachersToo, asked("STUDENT", "TEACHER"), "COLLEGE")).toEqual({ students: false, teachers: false });
-    expect(onboardingTicks({ ...teachersToo, studentsByDefault: true }, asked("STUDENT", "TEACHER"), "AUTONOMOUS_COLLEGE")).toEqual({ students: true, teachers: false });
+  it("the onboarding body takes who may enroll as two ticks, or none, and refuses a premium as invalid (decision 0012, point 29)", () => {
+    const body = { name: "ZZ School", contactEmail: "office@zz.test", timezone: "Asia/Kolkata", adminEmail: "admin@zz.test" };
+    const read = (sent: Record<string, unknown>) => (contracts.operatorOnboardBodySchema.safeParse({ ...body, ...sent }).success ? "taken" : "refused");
+    expect(read({ plansOpen: { students: true, teachers: false } }), "the two ticks").toBe("taken");
+    expect(read({}), "no ticks").toBe("taken");
+    expect(read({ premium: { students: true, teachers: false } }), "a premium").toBe("refused");
+    expect(read({ plansOpen: { students: true, teachers: false, premium: true } }), "a tick that is no tick").toBe("refused");
   });
 });
 

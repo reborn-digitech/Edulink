@@ -1648,7 +1648,7 @@ async function paidSurfaces(riversideAdmin: Actor, riversideTeacher: Actor, devS
     const prices = await hit(op, "/root/subscriptions/prices");
     results.push({ role: op.label, path: "/root/subscriptions/prices", status: prices.status, expected: 200, ok: prices.status === 200 && prices.body.includes('data-testid="prices-form"'), note: "…and our prices on the Prices tab" });
     const onboard = await hit(op, "/root/onboard");
-    results.push({ role: op.label, path: "/root/onboard", status: onboard.status, expected: 200, ok: onboard.status === 200 && onboard.body.includes('data-testid="onboard-terms"'), note: "…and onboarding, with the school's subscription and premium (phase 6)" });
+    results.push({ role: op.label, path: "/root/onboard", status: onboard.status, expected: 200, ok: onboard.status === 200 && onboard.body.includes('data-testid="onboard-terms"'), note: "…and onboarding, with the school's subscription and who may enroll (phase 6)" });
     const experts = await hit(op, "/root/experts");
     results.push({ role: op.label, path: "/root/experts", status: experts.status, expected: 200, ok: experts.status === 200 && experts.body.includes('id="expert-applications"'), note: "…and the expert applications above the curation queue" });
   } else {

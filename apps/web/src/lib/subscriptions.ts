@@ -1,6 +1,6 @@
 import "server-only";
 import { Prisma } from "@prisma/client";
-import { collegeTierOf, freeMonthsImplied, isCollegeKind, isRealDateKey, nextRenewalOnPayment, paidFromOnPayment, partnerMonth, planSuitsKind, premiumBilling, premiumTerms, renewalFrom, renewalOverAYear, statusByRenewal, subscriptionTerms, tierMonthPaise, type InstitutionKind, type PartTerms, type PaymentAnswer, type PaymentBody, type PremiumPlan } from "@edulink/contracts";
+import { collegeTierOf, freeMonthsImplied, isCollegeKind, isRealDateKey, nextRenewalOnPayment, paidFromOnPayment, partnerMonth, planSuitsKind, renewalFrom, renewalOverAYear, statusByRenewal, subscriptionTerms, tierMonthPaise, type InstitutionKind, type PartTerms, type PaymentAnswer, type PaymentBody } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import {
   SUBSCRIPTION_STATUSES,
@@ -15,10 +15,9 @@ import {
 } from "@edulink/contracts";
 import { db } from "./db";
 import { audit, type AuditTx } from "./audit";
-import { billedYear, columnsOf, newestPupils, readOffer, readSchoolTerms } from "./school-terms";
+import { billedYear, columnsOf, newestPupils, readOffer, readSchoolTerms, writePlansOpenAtOnboarding } from "./school-terms";
 import { assertSuperuser, createSchool, inviteAdmin, sendAdminInviteMail, type AdminInviteMail, type SchoolDetails } from "./superuser";
 import { assignPlan, createPlan, monthKeyFor } from "./plans";
-import { activePlans } from "./person-plans";
 import { addDaysToKey, isValidTimeZone, safeTimeZone, todayKey } from "./dates";
 import { messageCapOf } from "./message-cap";
 import { notify } from "./notify";
@@ -851,22 +850,20 @@ export type OnboardingPreview = {
   impliedMonths: number | null;
   asks: { overAYear: boolean; dueNow: boolean };
   subscription: PartTerms | null;
-  premium: PartTerms;
-  premiumBilled: boolean;
-  premiumWaitsFor: PremiumPlan[];
+  /** Who may enroll at the school (decision 0012, point 29): the two ticks as sent, a college's Teachers never. */
+  plansOpen: { students: boolean; teachers: boolean };
 };
 /** The fields of the form a preview's refusal is shown under ("errors under their fields", §2.5). */
-export type OnboardingField = "startsAt" | "dueAt" | "subscription" | "premium" | "tier" | "timezone";
-export type OnboardingPreviewInput = Pick<OperatorOnboardBody, "kind" | "timezone" | "startsAt" | "dueAt" | "subscription" | "premium" | "freeMonths" | "tier">;
+export type OnboardingField = "startsAt" | "dueAt" | "subscription" | "plansOpen" | "tier" | "timezone";
+export type OnboardingPreviewInput = Pick<OperatorOnboardBody, "kind" | "timezone" | "startsAt" | "dueAt" | "subscription" | "plansOpen" | "freeMonths" | "tier">;
 
 /**
  * Onboarding's preview (§2.5; phase 6): what the new path will set for the terms of a school with these fields, reckoned as
  * onboardSchool reckons it and writing nothing (no row, no audit). The same refusals of the terms, each named with the field
- * it is shown under, and the same dates (onboardingDates), offer (readOffer), figures (subscriptionTerms and premiumTerms, a
- * college on its tier) and billing (premiumBilling with the plans asked for, the terms being set by this path: C3). Always the
- * new path: the form always sends its terms. The ticks are not refused here but named in `asks`, for the form to show. It
- * writes no school and no audit row; reading the plans asked for (activePlans) may create the plan rows that are missing, as
- * every reader of the plans does.
+ * it is shown under, and the same dates (onboardingDates), offer (readOffer) and figures (subscriptionTerms, a college on its
+ * tier), with who may enroll there as the two ticks say (decision 0012, point 29), a Teachers tick at a college refused.
+ * Always the new path: the form always sends its terms. The renewal's ticks are not refused here but named in `asks`, for
+ * the form to show. It writes no school and no audit row.
  */
 export async function previewOnboarding(session: ActiveContext, input: OnboardingPreviewInput, now: Date = new Date()): Promise<{ ok: true; preview: OnboardingPreview } | { ok: false; errorKey: TranslationKey; field: OnboardingField }> {
   assertSuperuser(session);
@@ -876,19 +873,15 @@ export async function previewOnboarding(session: ActiveContext, input: Onboardin
   if (input.startsAt && !isRealDateKey(input.startsAt)) return { ok: false, errorKey: "root.subscriptionDayNotReal", field: "startsAt" };
   if (input.dueAt && !isRealDateKey(input.dueAt)) return { ok: false, errorKey: "root.subscriptionDayNotReal", field: "dueAt" };
   if (college && input.subscription?.mode === "OWN_PRICE") return { ok: false, errorKey: "root.termsOwnPriceAtCollege", field: "subscription" };
-  if (college && input.premium?.teachers) return { ok: false, errorKey: "root.termsTeachersAtCollege", field: "premium" };
+  if (college && input.plansOpen?.teachers) return { ok: false, errorKey: "root.teacherPlanOpenAtCollege", field: "plansOpen" };
   // A timezone that is no zone is refused here, under its field, where createSchool would refuse it only at the save, and the
   // summary must not be reckoned on Asia/Kolkata meanwhile (C7.2; the second review's W-2).
   if (input.timezone && !isValidTimeZone(input.timezone)) return { ok: false, errorKey: "refusal.timezoneUnknown", field: "timezone" };
   const today = todayKey(safeTimeZone(input.timezone), now);
-  const [offer, asked] = await Promise.all([readOffer(), activePlans()]);
+  const offer = await readOffer();
   const dates = onboardingDates({ startsAt: input.startsAt ?? today, dueAt: input.dueAt, freeMonths: input.freeMonths ?? offer.freeMonths, today });
   if (!dates.ok) return { ok: false, errorKey: dates.errorKey, field: "dueAt" };
   const own = columnsOf(input.subscription ?? { mode: "OURS" });
-  const ownPremium = columnsOf(input.premium?.terms ?? { mode: "OURS" });
-  const students = input.premium?.students ?? false;
-  const teachers = input.premium?.teachers ?? false;
-  const billing = premiumBilling({ termsSet: true, students, teachers }, asked);
   return {
     ok: true,
     preview: {
@@ -898,9 +891,7 @@ export async function previewOnboarding(session: ActiveContext, input: Onboardin
       impliedMonths: dates.impliedMonths,
       asks: dates.asks,
       subscription: subscriptionTerms({ kind: input.kind, planCode: input.tier ?? null, own: { pricePaise: own.price, discountBps: own.discount } }, { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps }),
-      premium: premiumTerms({ pricePaise: ownPremium.price, discountBps: ownPremium.discount }, { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps }),
-      premiumBilled: billing.billed,
-      premiumWaitsFor: billing.waitsFor,
+      plansOpen: { students: input.plansOpen?.students ?? false, teachers: !college && (input.plansOpen?.teachers ?? false) },
     },
   };
 }
@@ -986,10 +977,15 @@ export async function onboardSchool(session: ActiveContext, input: OperatorOnboa
   }
   // TA-593: a typed day that is not on the calendar is refused by name, not thrown as a 500 by the date arithmetic.
   if ((input.startsAt && !isRealDateKey(input.startsAt)) || (input.dueAt && !isRealDateKey(input.dueAt))) return { ok: false, errorKey: "root.subscriptionDayNotReal" };
-  // The terms at onboarding (decision 0010, 21 November 2026): any of them makes this the new path, where the renewal is
+  // Who may enroll (decision 0012, point 29): a college has no Teachers switch, so a Teachers tick there is refused by name,
+  // on either path and before anything is written.
+  if (isCollegeKind(input.kind) && input.plansOpen?.teachers) return { ok: false, errorKey: "root.teacherPlanOpenAtCollege" };
+  const plansOpen = { students: input.plansOpen?.students ?? false, teachers: !isCollegeKind(input.kind) && (input.plansOpen?.teachers ?? false) };
+  // The terms at onboarding (decision 0010, 21 November 2026): either of them makes this the new path, where the renewal is
   // the start plus the free months (or the typed day), the school is DUE when that is the start day or on or before
-  // today and TRIAL otherwise, and its terms are set. With none of them, today's rule exactly: terms not set, premium off.
-  const withTerms = input.subscription !== undefined || input.premium !== undefined || input.freeMonths !== undefined;
+  // today and TRIAL otherwise, and its terms are set. With neither, today's rule exactly: terms not set. The ticks of who
+  // may enroll make neither path.
+  const withTerms = input.subscription !== undefined || input.freeMonths !== undefined;
   // C1b: the new path reckons the school's own day; the old one keeps the UTC day its callers and suites know.
   const today = withTerms ? todayKey(safeTimeZone(input.timezone), now) : todayKey("UTC", now);
   const startsAt = input.startsAt ?? today;
@@ -997,7 +993,6 @@ export async function onboardSchool(session: ActiveContext, input: OperatorOnboa
   let status: SubscriptionStatus;
   if (withTerms) {
     if (isCollegeKind(input.kind) && input.subscription?.mode === "OWN_PRICE") return { ok: false, errorKey: "root.termsOwnPriceAtCollege" };
-    if (isCollegeKind(input.kind) && input.premium?.teachers) return { ok: false, errorKey: "root.termsTeachersAtCollege" };
     const dates = onboardingDates({ startsAt, dueAt: input.dueAt, freeMonths: input.dueAt ? 0 : (input.freeMonths ?? (await readOffer()).freeMonths), today });
     if (!dates.ok) return { ok: false, errorKey: dates.errorKey };
     if (dates.asks.overAYear && !input.acceptOverAYear) return { ok: false, errorKey: "root.renewalOverAYear" };
@@ -1010,7 +1005,6 @@ export async function onboardSchool(session: ActiveContext, input: OperatorOnboa
     status = input.trial ? "TRIAL" : "ACTIVE";
   }
   const ownSubscription = columnsOf(input.subscription ?? { mode: "OURS" });
-  const ownPremium = columnsOf(input.premium?.terms ?? { mode: "OURS" });
   if (input.contact?.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.contact.email.trim())) return { ok: false, errorKey: "root.emailLooksWrong" };
   // A college's two references from the guided flow (4 Oct 2026): kept for a college only, the AISHE code as AISHE issues it.
   const college = isCollegeKind(input.kind);
@@ -1053,6 +1047,8 @@ export async function onboardSchool(session: ActiveContext, input: OperatorOnboa
         const created = await createSchool(session, details, tx, { slug: slug ?? undefined, attempt: nameAttempt });
         if (!created.ok) throw new Refused(created);
         const schoolId = created.schoolId;
+        // Who may enroll, through the one writer of those switches (decision 0012, invariant 7), in this transaction.
+        if (plansOpen.students || plansOpen.teachers) await writePlansOpenAtOnboarding(tx, schoolId, input.kind ?? null, plansOpen);
 
         let partnerId: string | null = null;
         if (input.commission && "partnerId" in input.commission) partnerId = input.commission.partnerId;
@@ -1078,10 +1074,6 @@ export async function onboardSchool(session: ActiveContext, input: OperatorOnboa
               ? {
                   subscriptionPricePaise: ownSubscription.price,
                   subscriptionDiscountBps: ownSubscription.discount,
-                  premiumStudents: input.premium?.students ?? false,
-                  premiumTeachers: input.premium?.teachers ?? false,
-                  premiumPricePaise: ownPremium.price,
-                  premiumDiscountBps: ownPremium.discount,
                   termsSetAt: now,
                 }
               : {}),
@@ -1116,7 +1108,7 @@ export async function onboardSchool(session: ActiveContext, input: OperatorOnboa
             action: "superuser.school.onboard",
             targetType: "School",
             targetId: schoolId,
-            meta: { schoolId, name: input.name.trim(), slug: row.slug, planId, tier: input.tier ?? null, status, startsAt, dueAt, partnerId, adminEmail, terms: withTerms ? { subscription: input.subscription ?? { mode: "OURS" }, premium: input.premium ?? null, freeMonths: input.freeMonths ?? null } : null },
+            meta: { schoolId, name: input.name.trim(), slug: row.slug, planId, tier: input.tier ?? null, status, startsAt, dueAt, partnerId, adminEmail, terms: withTerms ? { subscription: input.subscription ?? { mode: "OURS" }, freeMonths: input.freeMonths ?? null } : null, plansOpen },
           },
           tx,
         );

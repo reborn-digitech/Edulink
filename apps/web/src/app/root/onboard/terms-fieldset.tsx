@@ -5,12 +5,9 @@ import {
   COLLEGE_TIERS,
   freeMonthsImplied,
   isCollegeKind,
-  onboardingTicks,
   OWN_DISCOUNT_CHIPS_BPS,
   paysPaise,
   planSuitsKind,
-  PREMIUM_PRICE_CHIPS_PAISE,
-  premiumTerms,
   renewalFrom,
   SUBSCRIPTION_PRICE_CHIPS_PAISE,
   subscriptionTerms,
@@ -28,12 +25,12 @@ import { useLocale, useT } from "@/lib/i18n";
 import { onboardPreviewAction } from "../actions";
 
 type PlanOption = { id: string; code: string; name: string };
-/** Our offer as the onboarding form reads it: the chips' figures, the free months that start chosen, and the ticks' defaults. */
-export type OnboardOffer = { subscriptionPricePaise: number; subscriptionDiscountBps: number; premiumPricePaise: number; premiumDiscountBps: number; freeMonths: number; studentsByDefault: boolean; teachersByDefault: boolean };
+/** Our offer as the onboarding form reads it: the chips' figures and the free months that start chosen. */
+export type OnboardOffer = { subscriptionPricePaise: number; subscriptionDiscountBps: number; freeMonths: number };
 /** The terms' share of the onboard body (§2.5). */
-export type OnboardTermsBody = Pick<OperatorOnboardBody, "planId" | "tier" | "startsAt" | "dueAt" | "freeMonths" | "subscription" | "premium" | "acceptOverAYear" | "acceptDueNow">;
+export type OnboardTermsBody = Pick<OperatorOnboardBody, "planId" | "tier" | "startsAt" | "dueAt" | "freeMonths" | "subscription" | "plansOpen" | "acceptOverAYear" | "acceptDueNow">;
 /** The fields a refusal of the terms is shown under (the summary's, or the save's: the second review's C5). */
-export type OnboardField = "startsAt" | "dueAt" | "subscription" | "premium" | "tier" | "timezone";
+export type OnboardField = "startsAt" | "dueAt" | "subscription" | "plansOpen" | "tier" | "timezone";
 type Field = OnboardField;
 type Said = Awaited<ReturnType<typeof onboardPreviewAction>>;
 /** A part as the form holds it: the mode, the own price or discount as typed, and whether the price is the typed "Other". */
@@ -64,22 +61,21 @@ function ownOf(chip: PartTermsBody | null): { pricePaise: number | null; discoun
 /**
  * THE TERMS AT ONBOARDING, HELD BY THE FORM (§2.5; phase 6). One hook so the form's submit and the fieldset read the same state:
  * the Shalaghar subscription (ours, fixed at a price, or an own discount; a college on its tier, with no own price), the free
- * months and the dates (chips set the renewal; a typed renewal stops the working-out until "Work it out again"), the premium
- * ticks (they start as our offer's defaults where that role's plan is asked for, C3) and premium's own terms, the optional plan
- * (a school's), and the two ticks a renewal may need, shown when the preview asks for them and cleared whenever the dates move.
- * What changes with the kind is worked out as it renders, never set from an effect: a college has no teachers' premium, no own
- * price and no plan, and takes the first tier that suits it. The summary is the server's (onboardPreviewAction), asked 300 ms
- * after the last change once a name is typed (the sentence is worded with it), and asked again on `refresh()`, which the form
- * calls when a submit is refused (the school's day may have turned since, asking a tick); the form is ready only once the
- * summary answers for the terms as they stand and every tick it asks for is ticked.
+ * months and the dates (chips set the renewal; a typed renewal stops the working-out until "Work it out again"), the two ticks
+ * of who may enroll, each starting unticked (decision 0012, point 29), the optional plan (a school's), and the two ticks a
+ * renewal may need, shown when the preview asks for them and cleared whenever the dates move. What changes with the kind is
+ * worked out as it renders, never set from an effect: a college has no Teachers tick, no own price and no plan, and takes the
+ * first tier that suits it. The summary is the server's (onboardPreviewAction), asked 300 ms after the last change once a name
+ * is typed (the sentence is worded with it), and asked again on `refresh()`, which the form calls when a submit is refused
+ * (the school's day may have turned since, asking a tick); the form is ready only once the summary answers for the terms as
+ * they stand and every tick it asks for is ticked.
  */
-export function useOnboardTerms(input: { name: string; kind: string; timezone: string; offer: OnboardOffer; asked: readonly string[]; plans: PlanOption[] }) {
+export function useOnboardTerms(input: { name: string; kind: string; timezone: string; offer: OnboardOffer; plans: PlanOption[] }) {
   const { kind, offer, plans } = input;
   const college = isCollegeKind(kind);
-  const [open, setOpen] = useState({ subscription: false, premium: false });
+  const [open, setOpen] = useState({ subscription: false });
   const [sub, setSub] = useState<Part>(OURS);
-  const [prem, setPrem] = useState<Part>(OURS);
-  const [who, setWho] = useState(() => onboardingTicks(offer, new Set(input.asked), kind));
+  const [who, setWho] = useState({ students: false, teachers: false });
   const [tierChosen, setTier] = useState<CollegeTierCode | null>(null);
   const [planChosen, setPlanId] = useState("");
   const [months, setMonthsState] = useState(offer.freeMonths);
@@ -101,7 +97,6 @@ export function useOnboardTerms(input: { name: string; kind: string; timezone: s
   const subPart: Part = college && sub.mode === "OWN_PRICE" ? OURS : sub;
   const teachers = college ? false : who.teachers;
   const subChip = chipOf(subPart);
-  const premChip = chipOf(prem);
   // C7.2: while no start is typed, the start is the school's own today for the timezone typed (an unknown zone reads as
   // Asia/Kolkata here; the summary refuses it under its field), read again with each change and at the submit.
   const zoneToday = todayKey(safeTimeZone(input.timezone));
@@ -135,12 +130,12 @@ export function useOnboardTerms(input: { name: string; kind: string; timezone: s
   // The terms' share of the body, built once: the summary is asked for it and the submit sends it, so the two cannot drift
   // (C7: the body the click sends carries the terms the operator has just read in the server's sentence).
   const share =
-    subChip && premChip && startsAt && dueAt
+    subChip && startsAt && dueAt
       ? {
           startsAt,
           ...(typed ? { dueAt } : { freeMonths: months }),
           subscription: subChip,
-          premium: { students: who.students, teachers, terms: premChip },
+          plansOpen: { students: who.students, teachers },
           ...(tier ? { tier } : {}),
         }
       : null;
@@ -199,10 +194,7 @@ export function useOnboardTerms(input: { name: string; kind: string; timezone: s
     setOpen,
     sub: subPart,
     setSub,
-    prem,
-    setPrem,
     subChip,
-    premChip,
     who: { students: who.students, teachers },
     setWho,
     months,
@@ -246,9 +238,10 @@ export function useOnboardTerms(input: { name: string; kind: string; timezone: s
 export type OnboardTermsControl = ReturnType<typeof useOnboardTerms>;
 
 /**
- * Fieldset 2 of /root/onboard, "Subscription and premium" (§2.5), drawn from useOnboardTerms: each part's line with Change,
- * the chips under it, the premium ticks, the server's summary sentence, and the optional plan for a school. A refusal of the
- * preview is shown under the field it names, its section opened; the ticks a renewal needs open the subscription's too.
+ * Fieldset 2 of /root/onboard, "Subscription, and who may enroll" (§2.5; decision 0012, point 29), drawn from useOnboardTerms:
+ * the subscription's line with Change and the chips under it, the two ticks of who may enroll, the server's summary
+ * sentence, and the optional plan for a school. A refusal of the preview is shown under the field it names, its section
+ * opened; the ticks a renewal needs open the subscription's too.
  */
 /**
  * What the summary waits for while the terms are not complete (the walk's small point): the figures, the dates, or both where
@@ -273,18 +266,14 @@ export function TermsFieldset({ ctl, offer, plans, kind, refused }: { ctl: Onboa
   // A section is held open while a tick is asked, a refusal stands in it, or a figure or a date it needs is missing (C3).
   const datesMissing = !ctl.dates.startsAt || !ctl.dates.dueAt;
   const subHeld = askedTick || ctl.subChip === null || datesMissing || Boolean(errorOf("subscription") || errorOf("tier") || errorOf("startsAt") || errorOf("dueAt"));
-  const premHeld = ctl.premChip === null || Boolean(errorOf("premium"));
   const subOpen = ctl.open.subscription || subHeld;
-  const premOpen = ctl.open.premium || premHeld;
 
   // Our figure for the subscription's first chip: our price at a school, the tier less our discount at a college.
   const tierBase = COLLEGE_TIERS.find((x) => x.code === ctl.tier)?.perStudentYearPaise ?? null;
   const oursSub = ctl.college && tierBase !== null ? paysPaise(tierBase, offer.subscriptionDiscountBps) : paysPaise(offer.subscriptionPricePaise, offer.subscriptionDiscountBps);
-  const oursPremium = paysPaise(offer.premiumPricePaise, offer.premiumDiscountBps);
   const subFigure: PartTerms | null = ctl.subChip
     ? subscriptionTerms({ kind, planCode: ctl.tier, own: ownOf(ctl.subChip) }, { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps })
     : null;
-  const premFigure: PartTerms | null = ctl.premChip ? premiumTerms(ownOf(ctl.premChip), { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps }) : null;
 
   /** How a part is priced, short, for its line: ours, own price, own 20 % off ₹100, the tier's name. */
   const howOf = (figure: PartTerms) => {
@@ -305,10 +294,6 @@ export function TermsFieldset({ ctl, offer, plans, kind, refused }: { ctl: Onboa
   ]
     .filter(Boolean)
     .join(" · ");
-  // With no box ticked, what premium would be if switched on, never read as a charge (C7.5).
-  const premPaise = ctl.figures?.premiumPaise ?? premFigure?.paysPaise ?? null;
-  const premTicked = ctl.who.students || ctl.who.teachers;
-  const premLine = premFigure && premPaise !== null ? (premPaise === 0 ? t("root.freeByAgreement") : t(premTicked ? "root.obPremiumLine" : "subs.obPremiumIfOnLine", { price: money(premPaise), how: howOf(premFigure) })) : null;
 
   /** A part's chips (§2.5): our price, fixed at it, a few prices, another typed, or a discount; at a college, its tier and a discount. */
   const priceChips = (part: Part, set: (next: Part) => void, oursPaise: number, presets: readonly number[], tier: boolean, label: string) => {
@@ -450,28 +435,15 @@ export function TermsFieldset({ ctl, offer, plans, kind, refused }: { ctl: Onboa
         )}
       </div>
 
-      <div className="space-y-3 rounded-[var(--radius-md)] border border-border p-4">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <p className="text-sm font-semibold text-fg">{t("subs.partPremium")}</p>
-          {!premHeld && (
-            <Button type="button" size="sm" variant="ghost" aria-expanded={premOpen} aria-label={t("root.obChangePart", { part: t("subs.partPremium") })} onClick={() => ctl.setOpen((o) => ({ ...o, premium: !premOpen }))}>
-              {t("subs.change")}
-            </Button>
-          )}
-        </div>
+      <div className="space-y-3 rounded-[var(--radius-md)] border border-border p-4" data-testid="onboard-plans-open">
         <div className="grid gap-3 sm:grid-cols-2">
-          <CheckboxField label={t("root.obPremiumStudents")} checked={ctl.who.students} onChange={(e) => ctl.setWho((w) => ({ ...w, students: e.target.checked }))} />
-          {!ctl.college && <CheckboxField label={t("root.obPremiumTeachers")} checked={ctl.who.teachers} onChange={(e) => ctl.setWho((w) => ({ ...w, teachers: e.target.checked }))} />}
+          <CheckboxField label={t("subs.colPlansOpenStudents")} checked={ctl.who.students} onChange={(e) => ctl.setWho((w) => ({ ...w, students: e.target.checked }))} />
+          {!ctl.college && <CheckboxField label={t("subs.colPlansOpenTeachers")} checked={ctl.who.teachers} onChange={(e) => ctl.setWho((w) => ({ ...w, teachers: e.target.checked }))} />}
         </div>
-        {premLine && (
-          <p className="text-sm text-fg-muted" data-testid="onboard-premium-line">
-            {premLine}
-          </p>
-        )}
-        {premOpen && priceChips(ctl.prem, ctl.setPrem, oursPremium, PREMIUM_PRICE_CHIPS_PAISE, false, t("subs.partPremium"))}
-        {errorOf("premium") && (
-          <p id="onboard-premium-error" className="text-sm font-medium text-danger">
-            {errorOf("premium")}
+        <p className="text-sm text-fg-muted">{t("root.obPlansOpenHelp")}</p>
+        {errorOf("plansOpen") && (
+          <p id="onboard-plans-open-error" className="text-sm font-medium text-danger">
+            {errorOf("plansOpen")}
           </p>
         )}
       </div>
@@ -487,7 +459,7 @@ export function TermsFieldset({ ctl, offer, plans, kind, refused }: { ctl: Onboa
       ) : !ctl.complete ? (
         // A figure or a date is missing: no sentence of other terms is left to be read as these (C3), and it says which.
         <p className="text-sm text-fg-muted" data-testid="onboard-summary-waits">
-          {t(summaryWaitsKey({ figures: ctl.subChip === null || ctl.premChip === null, dates: datesMissing }))}
+          {t(summaryWaitsKey({ figures: ctl.subChip === null, dates: datesMissing }))}
         </p>
       ) : sentence ? (
         <div className="space-y-2">

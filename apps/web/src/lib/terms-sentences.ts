@@ -198,7 +198,8 @@ function onboardHow(f: Fmt, figure: PartFigure): string {
 export type OnboardSummary = {
   school: string;
   subscription: PartFigure | null;
-  premium: { students: boolean; teachers: boolean; figure: PartFigure; billed: boolean; waitsFor: readonly string[] };
+  /** Who may enroll at the school onboarding makes (decision 0012, point 29): its two ticks, a college's Teachers never. */
+  plansOpen: { students: boolean; teachers: boolean };
   startsOn: string;
   renewsOn: string;
   status: "TRIAL" | "DUE";
@@ -207,12 +208,12 @@ export type OnboardSummary = {
 };
 
 /**
- * Onboarding's summary sentence (§2.5; phase 6), under the form's "Subscription and premium": what the school will pay for
- * its subscription and how it moves (C2: "it moves when you change your price", "held at ₹… whatever your price does"), a
- * ticked premium in the sheet's own sentence, the price chosen and, while its plan is not asked for, "billed once the Student
- * plan is asked for" (C6), and when billing starts:
- * free until the renewal (TRIAL), owed from its first day (no free months) or owed now (a renewal on or before today, which
- * the tick confirms). Nothing billed at all (no tier, or free by agreement), the renewal alone. Each piece a whole sentence.
+ * Onboarding's summary sentence (§2.5; phase 6), under the form's "Subscription, and who may enroll": what the school will
+ * pay for its subscription and how it moves (C2: "it moves when you change your price", "held at ₹… whatever your price
+ * does"); when billing starts: free until the renewal (TRIAL), owed from its first day (no free months) or owed now (a
+ * renewal on or before today, which the tick confirms), and with nothing billed at all (no tier, or free by agreement) the
+ * renewal alone; and who may enroll there, in the console's own words for the switch (decision 0012, point 29). Each
+ * piece a whole sentence.
  */
 export function onboardSentence(f: Fmt, input: OnboardSummary): string {
   const lines: string[] = [];
@@ -220,43 +221,17 @@ export function onboardSentence(f: Fmt, input: OnboardSummary): string {
   if (!sub) lines.push(f.t("subs.sNoTier", { school: input.school }));
   else if (sub.paysPaise === 0) lines.push(f.t("subs.sSubscriptionFree", { school: input.school }));
   else lines.push(f.t("subs.obSubscription", { school: input.school, price: f.money(sub.paysPaise), how: onboardHow(f, sub) }));
-  const premium = input.premium;
-  const on = premium.students || premium.teachers;
-  const premiumCharged = on && premium.billed && premium.figure.paysPaise > 0;
-  // No subscription figure (a college with no tier), no bill at all, premium or not (billFor; C2a).
-  const charged = sub !== null && (sub.paysPaise > 0 || premiumCharged);
-  // When billing starts, next to the subscription it concerns, so it never stands beside premium's own "billed once …".
+  // No subscription figure (a college with no tier), or one free by agreement: no bill at all (billFor; C2a).
+  const charged = sub !== null && sub.paysPaise > 0;
   const date = f.day(input.renewsOn);
   if (!charged) lines.push(f.t("subs.obRenewsOn", { date }));
   else if (input.status === "TRIAL") lines.push(f.t("subs.obFreeUntil", { date }));
   else if (input.renewsOn === input.startsOn) lines.push(f.t("subs.obOwedFirstDay", { date }));
   else lines.push(f.t("subs.obOwedNow", { date }));
   if (input.impliedMonths !== null) lines.push(f.t("subs.obTypedMonths", { count: input.impliedMonths }));
-  // A ticked premium is named as the sheet names it, the price chosen and how it moves, with "billed once the Student plan is
-  // asked for" while its plan is not (C6, replacing C3 point 3: the operator sets that price in this very step); none
-  // ticked, no premium price, unless premium's own price or discount was chosen in this step, which the save writes: then the
-  // sheet's off sentence names it (C7.4). The terms are set by this onboarding, so the plan is the only reason premium waits.
-  const ownPremium = premium.figure.source !== "OURS";
-  if (!on && !ownPremium) lines.push(f.t("subs.obPremiumOff"));
-  else
-    lines.push(
-      premiumSentence(f, {
-        premiumStudents: premium.students,
-        premiumTeachers: premium.teachers,
-        premiumBilled: premium.billed,
-        premiumNotBilled: !on || premium.billed ? null : "PLAN_NOT_ASKED",
-        premiumWaitsFor: premium.waitsFor.filter((plan): plan is "STUDENT" | "TEACHER" => plan === "STUDENT" || plan === "TEACHER"),
-        premiumFigure: premium.figure,
-        // A college onboarded with no tier has no subscription figure, and no bill until one is chosen.
-        kind: null,
-        planCode: null,
-        noTierChosen: sub === null,
-        subscriptionFigure: sub,
-      }),
-    );
+  lines.push(f.t(plansOpenWhoKey(input.plansOpen), { school: input.school }));
   // Whenever a figure in rupees is named (C7.6).
-  const namesRupees = (sub !== null && sub.paysPaise > 0) || ((on || ownPremium) && premium.figure.paysPaise > 0);
-  if (namesRupees) lines.push(f.t("subs.sBeforeGst"));
+  if (charged) lines.push(f.t("subs.sBeforeGst"));
   return lines.join(" ");
 }
 
@@ -564,6 +539,11 @@ export function notCountedLine(f: Fmt, totals: { notCounted: { notSet: number; n
   return parts.length ? f.t("subs.notCounted", { list: parts.join("; ") }) : null;
 }
 
+/** Who may then enroll at a school, in the console's own words for the switch: both, students, teachers or nobody. */
+function plansOpenWhoKey(open: { students: boolean; teachers: boolean }): TranslationKey {
+  return open.students && open.teachers ? "root.plansOpenWhoBoth" : open.students ? "root.plansOpenWhoStudents" : open.teachers ? "root.plansOpenWhoTeachers" : "root.plansOpenWhoNobody";
+}
+
 /**
  * What a save of a school's enrolment would leave, in plain words (decision 0012, decisions 2 and 6): the school and who may then enroll there,
  * what each plan open to them costs a person there for a month and for a year before GST, and that nobody is told. In
@@ -571,8 +551,7 @@ export function notCountedLine(f: Fmt, totals: { notCounted: { notSet: number; n
  */
 export function plansOpenSentence(f: Fmt, e: SchoolPlansOpen): string {
   const school = e.name;
-  const who: TranslationKey = e.students && e.teachers ? "root.plansOpenWhoBoth" : e.students ? "root.plansOpenWhoStudents" : e.teachers ? "root.plansOpenWhoTeachers" : "root.plansOpenWhoNobody";
-  const lines = [f.t(who, { school })];
+  const lines = [f.t(plansOpenWhoKey(e), { school })];
   if (e.students) lines.push(f.t("root.plansOpenStudentPays", { month: f.money(e.studentPrice.monthPaise), year: f.money(e.studentPrice.yearPaise) }));
   if (e.teachers && e.teacherPrice) lines.push(f.t("root.plansOpenTeacherPays", { month: f.money(e.teacherPrice.monthPaise), year: f.money(e.teacherPrice.yearPaise) }));
   lines.push(f.t("root.plansOpenNobodyTold"));

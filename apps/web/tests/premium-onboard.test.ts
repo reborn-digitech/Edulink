@@ -1,9 +1,11 @@
 /**
- * Onboarding with the school's terms (decision 0010, the brief of 21 November 2026, version 3, rule 5): any of the new
- * fields (subscription, premium, freeMonths) takes the new path, where the renewal is the start plus the free months
- * (calendar months, the day held to the month's end) or a typed day, the school is DUE when that is the start day or on
- * or before today and TRIAL otherwise, and its terms are set; a renewal more than a year on needs one tick and one before
- * today another. With none of them, today's rule exactly: a year, or a thirty-day trial, terms not set, premium off.
+ * Onboarding with the school's terms (decision 0010, the brief of 21 November 2026, version 3, rule 5): either of the new
+ * fields (subscription, freeMonths) takes the new path, where the renewal is the start plus the free months (calendar
+ * months, the day held to the month's end) or a typed day, the school is DUE when that is the start day or on or before
+ * today and TRIAL otherwise, and its terms are set; a renewal more than a year on needs one tick and one before today
+ * another. With neither, today's rule exactly: a year, or a thirty-day trial, terms not set. Who may enroll (decision
+ * 0012, point 29) is two ticks of their own, each off unless sent, a college's Teachers refused by name; they make neither
+ * path, and a body that still sends `premium` is refused as invalid.
  *
  * This suite's own operator; every school it onboards is named with its stamp and removed afterwards with its rows.
  */
@@ -21,6 +23,7 @@ import { setActivePlansForTests } from "@/lib/person-plans";
 import { addDaysToKey, todayKey } from "@/lib/dates";
 import { onboardLookAction, onboardPreviewAction, onboardSchoolAction } from "@/app/root/actions";
 import { lookForOnboarded } from "@/lib/subscriptions";
+import { POST as onboardPost } from "@/app/api/v1/operator/onboard/route";
 import { translator } from "@/lib/i18n/dictionary";
 
 vi.mock("next/cache", () => ({ revalidatePath: () => undefined, revalidateTag: () => undefined }));
@@ -68,7 +71,7 @@ async function made(result: Awaited<ReturnType<typeof onboardSchool>>) {
   if (!("schoolId" in result)) throw new Error(`refused: ${JSON.stringify(result)}`);
   return db.school.findUniqueOrThrow({
     where: { id: result.schoolId },
-    select: { subscriptionStatus: true, subscriptionStartsAt: true, subscriptionDueAt: true, termsSetAt: true, premiumStudents: true, premiumTeachers: true, subscriptionPricePaise: true, subscriptionDiscountBps: true, premiumPricePaise: true, premiumDiscountBps: true },
+    select: { subscriptionStatus: true, subscriptionStartsAt: true, subscriptionDueAt: true, termsSetAt: true, studentPlanOpen: true, teacherPlanOpen: true, subscriptionPricePaise: true, subscriptionDiscountBps: true },
   });
 }
 const keyOf = (d: Date | null) => d?.toISOString().slice(0, 10) ?? null;
@@ -109,9 +112,9 @@ describe("D2 (the second review of phase 6)", () => {
 });
 
 describe("onboarding with the school's terms", () => {
-  it("six free months: Trial, renewing six calendar months on, terms set, premium for students as ticked", async () => {
-    const row = await made(await onboardSchool(await operator(), body({ freeMonths: 6, premium: { students: true, teachers: false } }), NOW));
-    expect({ status: row.subscriptionStatus, starts: keyOf(row.subscriptionStartsAt), due: keyOf(row.subscriptionDueAt), set: row.termsSetAt !== null, students: row.premiumStudents, teachers: row.premiumTeachers }).toEqual({
+  it("six free months: Trial, renewing six calendar months on, terms set, and a school made with Students ticked has that switch on and Teachers off", async () => {
+    const row = await made(await onboardSchool(await operator(), body({ freeMonths: 6, plansOpen: { students: true, teachers: false } }), NOW));
+    expect({ status: row.subscriptionStatus, starts: keyOf(row.subscriptionStartsAt), due: keyOf(row.subscriptionDueAt), set: row.termsSetAt !== null, students: row.studentPlanOpen, teachers: row.teacherPlanOpen }).toEqual({
       status: "TRIAL",
       starts: today,
       due: renewalFrom(today, 6),
@@ -119,7 +122,7 @@ describe("onboarding with the school's terms", () => {
       students: true,
       teachers: false,
     });
-    expect([row.subscriptionPricePaise, row.subscriptionDiscountBps, row.premiumPricePaise, row.premiumDiscountBps]).toEqual([null, null, null, null]);
+    expect([row.subscriptionPricePaise, row.subscriptionDiscountBps]).toEqual([null, null]);
   });
   it("no free months: Due, renewing on its first day", async () => {
     const row = await made(await onboardSchool(await operator(), body({ freeMonths: 0 }), NOW));
@@ -136,18 +139,25 @@ describe("onboarding with the school's terms", () => {
     // The new path allows the renewal on the start day, so its refusal says "before the start" (the review of phase 6, 6).
     expect(await onboardSchool(ctx, body({ freeMonths: 6, startsAt: day(10), dueAt: day(5) }), NOW)).toEqual({ ok: false, errorKey: "root.renewalBeforeStart" });
   });
-  it("an own discount at onboarding is kept as the school's own; a college has no own price and no teachers' premium", async () => {
+  it("an own discount at onboarding is kept as the school's own; a college has no own price, and a Teachers tick there is refused by name", async () => {
     const ctx = await operator();
     const row = await made(await onboardSchool(ctx, body({ subscription: { mode: "OWN_DISCOUNT", discountBps: 2_000 } }), NOW));
     // No free months sent: our offer's, as the platform has saved it or as it starts (the review's D-5: not six assumed).
     const months = (await readOffer()).freeMonths;
     expect({ discount: row.subscriptionDiscountBps, price: row.subscriptionPricePaise, set: row.termsSetAt !== null, due: keyOf(row.subscriptionDueAt) }).toEqual({ discount: 2_000, price: null, set: true, due: renewalFrom(today, months) });
     expect(await onboardSchool(ctx, body({ kind: "COLLEGE", subscription: { mode: "OWN_PRICE", pricePaise: 15_000 } }), NOW)).toEqual({ ok: false, errorKey: "root.termsOwnPriceAtCollege" });
-    expect(await onboardSchool(ctx, body({ kind: "COLLEGE", premium: { students: true, teachers: true } }), NOW)).toEqual({ ok: false, errorKey: "root.termsTeachersAtCollege" });
+    expect(await onboardSchool(ctx, body({ kind: "COLLEGE", plansOpen: { students: true, teachers: true } }), NOW)).toEqual({ ok: false, errorKey: "root.teacherPlanOpenAtCollege" });
+    expect(await onboardSchool(ctx, body({ kind: "COLLEGE", trial: true, plansOpen: { students: false, teachers: true } }), NOW)).toEqual({ ok: false, errorKey: "root.teacherPlanOpenAtCollege" });
   });
-  it("without the new fields, today's rule exactly: a thirty-day trial, terms not set, premium off", async () => {
+  it("without the new fields, today's rule exactly: a thirty-day trial, terms not set, and nobody may enroll, each tick off unless sent", async () => {
     const row = await made(await onboardSchool(await operator(), body({ trial: true }), NOW));
-    expect({ status: row.subscriptionStatus, due: keyOf(row.subscriptionDueAt), set: row.termsSetAt, students: row.premiumStudents }).toEqual({ status: "TRIAL", due: addDaysToKey(utcToday, 30), set: null, students: false });
+    expect({ status: row.subscriptionStatus, due: keyOf(row.subscriptionDueAt), set: row.termsSetAt, students: row.studentPlanOpen, teachers: row.teacherPlanOpen }).toEqual({ status: "TRIAL", due: addDaysToKey(utcToday, 30), set: null, students: false, teachers: false });
+  });
+  it("the ticks of who may enroll make neither path: sent alone, the school is made by today's rule, terms not set, with each switch as ticked", async () => {
+    const teachersOnly = await made(await onboardSchool(await operator(), body({ trial: true, plansOpen: { students: false, teachers: true } }), NOW));
+    expect({ status: teachersOnly.subscriptionStatus, due: keyOf(teachersOnly.subscriptionDueAt), set: teachersOnly.termsSetAt, students: teachersOnly.studentPlanOpen, teachers: teachersOnly.teacherPlanOpen }).toEqual({ status: "TRIAL", due: addDaysToKey(utcToday, 30), set: null, students: false, teachers: true });
+    const both = await made(await onboardSchool(await operator(), body({ trial: true, plansOpen: { students: true, teachers: true } }), NOW));
+    expect({ students: both.studentPlanOpen, teachers: both.teacherPlanOpen }).toEqual({ students: true, teachers: true });
   });
   it("a renewal typed as today, with the start before it, needs the Due now tick too (§2.5: on or before today)", async () => {
     const ctx = await operator();
@@ -207,10 +217,10 @@ describe("phase 6: the onboarding preview (§2.5's summary) writes nothing and r
     const ctx = await operator();
     setActivePlansForTests(["STUDENT"]);
     const cases: Partial<OperatorOnboardBody>[] = [
-      { freeMonths: 6, premium: { students: true, teachers: false } },
+      { freeMonths: 6, plansOpen: { students: true, teachers: false } },
       { freeMonths: 0, subscription: { mode: "OWN_PRICE", pricePaise: 12_000 } },
       { freeMonths: 0, startsAt: day(-30), dueAt: day(-5), acceptDueNow: true },
-      { dueAt: day(240), subscription: { mode: "OWN_DISCOUNT", discountBps: 2_000 }, premium: { students: true, teachers: true, terms: { mode: "OWN_PRICE", pricePaise: 6_000 } } },
+      { dueAt: day(240), subscription: { mode: "OWN_DISCOUNT", discountBps: 2_000 }, plansOpen: { students: true, teachers: true } },
       { kind: "COLLEGE", streams: ["ARTS"], tier: "college-affiliated", freeMonths: 3, subscription: { mode: "OWN_DISCOUNT", discountBps: 1_000 } },
     ];
     for (const extra of cases) {
@@ -227,14 +237,12 @@ describe("phase 6: the onboarding preview (§2.5's summary) writes nothing and r
       const terms = await readSchoolTerms(ctx, result.schoolId, NOW);
       if (!("schoolId" in terms)) throw new Error("no terms");
       const p = said.preview;
-      expect({ status: p.status, starts: p.startsOn, due: p.renewsOn, subscription: p.subscription, premium: p.premium, billed: p.premiumBilled, waits: p.premiumWaitsFor }).toEqual({
+      expect({ status: p.status, starts: p.startsOn, due: p.renewsOn, subscription: p.subscription, plansOpen: p.plansOpen }).toEqual({
         status: row.subscriptionStatus,
         starts: keyOf(row.subscriptionStartsAt),
         due: keyOf(row.subscriptionDueAt),
         subscription: terms.subscriptionFigure,
-        premium: terms.premiumFigure,
-        billed: terms.premiumBilled,
-        waits: terms.premiumWaitsFor,
+        plansOpen: { students: row.studentPlanOpen, teachers: row.teacherPlanOpen },
       });
     }
   });
@@ -252,36 +260,39 @@ describe("phase 6: the onboarding preview (§2.5's summary) writes nothing and r
     expect(await previewOnboarding(ctx, body({ startsAt: day(10), dueAt: day(5) }), NOW)).toEqual({ ok: false, errorKey: "root.renewalBeforeStart", field: "dueAt" });
     expect(await previewOnboarding(ctx, body({ startsAt: "2026-02-30" }), NOW)).toEqual({ ok: false, errorKey: "root.subscriptionDayNotReal", field: "startsAt" });
     expect(await previewOnboarding(ctx, body({ kind: "COLLEGE", subscription: { mode: "OWN_PRICE", pricePaise: 15_000 } }), NOW)).toEqual({ ok: false, errorKey: "root.termsOwnPriceAtCollege", field: "subscription" });
-    expect(await previewOnboarding(ctx, body({ kind: "COLLEGE", premium: { students: true, teachers: true } }), NOW)).toEqual({ ok: false, errorKey: "root.termsTeachersAtCollege", field: "premium" });
+    expect(await previewOnboarding(ctx, body({ kind: "COLLEGE", plansOpen: { students: true, teachers: true } }), NOW)).toEqual({ ok: false, errorKey: "root.teacherPlanOpenAtCollege", field: "plansOpen" });
     expect(await previewOnboarding(ctx, body({ kind: "SCHOOL", tier: "college-affiliated" }), NOW)).toEqual({ ok: false, errorKey: "operatorCollege.refuseTierNotCollege", field: "tier" });
     expect(await previewOnboarding(ctx, body({ kind: "AUTONOMOUS_COLLEGE", tier: "college-affiliated" }), NOW)).toEqual({ ok: false, errorKey: "operatorCollege.refuseTierKind", field: "tier" });
   });
 
-  it("premium is billed in the preview only while its plan is asked for (C3)", async () => {
+  it("the preview says who may enroll as the two ticks say, each off unless sent, whatever plans are asked for", async () => {
     const ctx = await operator();
-    setActivePlansForTests([]);
-    const waits = await previewOnboarding(ctx, body({ premium: { students: true, teachers: false } }), NOW);
-    expect(waits.ok && { billed: waits.preview.premiumBilled, waits: waits.preview.premiumWaitsFor }).toEqual({ billed: false, waits: ["STUDENT"] });
-    setActivePlansForTests(["STUDENT"]);
-    const billed = await previewOnboarding(ctx, body({ premium: { students: true, teachers: false } }), NOW);
-    expect(billed.ok && { billed: billed.preview.premiumBilled, waits: billed.preview.premiumWaitsFor }).toEqual({ billed: true, waits: [] });
+    setActivePlansForTests(["STUDENT", "TEACHER"]);
+    const none = await previewOnboarding(ctx, body({ freeMonths: 6 }), NOW);
+    expect(none.ok && none.preview.plansOpen, "no ticks sent").toEqual({ students: false, teachers: false });
+    const students = await previewOnboarding(ctx, body({ freeMonths: 6, plansOpen: { students: true, teachers: false } }), NOW);
+    expect(students.ok && students.preview.plansOpen, "Students ticked").toEqual({ students: true, teachers: false });
+    const teachers = await previewOnboarding(ctx, body({ freeMonths: 6, plansOpen: { students: false, teachers: true } }), NOW);
+    expect(teachers.ok && teachers.preview.plansOpen, "Teachers ticked").toEqual({ students: false, teachers: true });
   });
 
   it("the action words the summary from the preview, with the school's name (asked only once one is typed), and refuses by field", async () => {
     await operator();
     const t = translator("en");
-    const said = await onboardPreviewAction({ name: "ZZ Sunrise", kind: "SCHOOL", timezone: "Asia/Kolkata", freeMonths: 6, subscription: { mode: "OWN_PRICE", pricePaise: 12_000 }, premium: { students: false, teachers: false } });
+    const said = await onboardPreviewAction({ name: "ZZ Sunrise", kind: "SCHOOL", timezone: "Asia/Kolkata", freeMonths: 6, subscription: { mode: "OWN_PRICE", pricePaise: 12_000 }, plansOpen: { students: false, teachers: false } });
     // Today as the action reckons it, read when the case runs, not when the file loaded (the second review's D4).
     expect(said).toMatchObject({ ok: true, status: "TRIAL", renewsOn: renewalFrom(todayKey("Asia/Kolkata", new Date()), 6), asks: { overAYear: false, dueNow: false } });
     expect(said.ok && said.sentence).toContain("ZZ Sunrise pays ₹120 a student a year for Shalaghar, held at ₹120 whatever your price does.");
-    expect(said.ok && said.sentence).toContain("Premium add-on: off.");
+    expect(said.ok && said.sentence).toContain("At ZZ Sunrise, nobody may then enroll.");
+    expect(said.ok && said.sentence).not.toMatch(/premium/i);
     // No name, no summary: a stand-in name would break the Hindi and Marathi sentences it sits in (the review of phase 6, 5).
     expect(await onboardPreviewAction({ kind: "SCHOOL", timezone: "Asia/Kolkata", freeMonths: 6, subscription: { mode: "OWN_PRICE", pricePaise: 12_000 } })).toEqual({ ok: false, error: t("root.onboardInvalid") });
     expect(await onboardPreviewAction({ name: "ZZ Sunrise", kind: "SCHOOL", timezone: "Asia/Kolkata", startsAt: day(10), dueAt: day(5) })).toEqual({ ok: false, error: t("root.renewalBeforeStart"), field: "dueAt" });
     expect(await onboardPreviewAction({ kind: 5 })).toEqual({ ok: false, error: t("root.onboardInvalid") });
     // A figure the contract refuses (over ₹10,000 a student a year) is shown under its part, in the figures' own sentence.
     expect(await onboardPreviewAction({ name: "ZZ Sunrise", kind: "SCHOOL", timezone: "Asia/Kolkata", subscription: { mode: "OWN_PRICE", pricePaise: 2_000_000 } })).toEqual({ ok: false, error: t("subs.invalid"), field: "subscription" });
-    expect(await onboardPreviewAction({ name: "ZZ Sunrise", kind: "SCHOOL", timezone: "Asia/Kolkata", premium: { students: true, teachers: false, terms: { mode: "OWN_DISCOUNT", discountBps: 20_000 } } })).toEqual({ ok: false, error: t("subs.invalid"), field: "premium" });
+    // An older body's premium is no field of the form now: refused as invalid, in the form's own sentence (decision 0012, point 29).
+    expect(await onboardPreviewAction({ name: "ZZ Sunrise", kind: "SCHOOL", timezone: "Asia/Kolkata", premium: { students: true, teachers: false } })).toEqual({ ok: false, error: t("root.onboardInvalid") });
   });
 });
 
@@ -306,7 +317,7 @@ describe("C7: the three forms the browser case presses, saved through the action
         startsAt: body.startsAt,
         ...(body.dueAt ? { dueAt: body.dueAt } : { freeMonths: body.freeMonths }),
         subscription: body.subscription,
-        premium: body.premium,
+        ...(body.plansOpen ? { plansOpen: body.plansOpen } : {}),
         ...(body.tier ? { tier: body.tier } : {}),
       });
       if (!said.ok) throw new Error(`refused: ${said.error}`);
@@ -316,10 +327,11 @@ describe("C7: the three forms the browser case presses, saved through the action
       const terms = await readSchoolTerms(ctx, saved.schoolId, new Date());
       if (!("schoolId" in terms)) throw new Error("no terms");
       expect({ status: terms.status, renewsOn: terms.renewsOn }).toEqual({ status: said.status, renewsOn: said.renewsOn });
+      const open = await db.school.findUniqueOrThrow({ where: { id: saved.schoolId }, select: { studentPlanOpen: true, teacherPlanOpen: true } });
       const worded = onboardSentence(await consoleFmt(), {
         school: body.name,
         subscription: terms.subscriptionFigure,
-        premium: { students: terms.premiumStudents, teachers: terms.premiumTeachers, figure: terms.premiumFigure, billed: terms.premiumBilled, waitsFor: terms.premiumWaitsFor },
+        plansOpen: { students: open.studentPlanOpen, teachers: open.teacherPlanOpen },
         startsOn: terms.startsOn!,
         renewsOn: terms.renewsOn!,
         status: terms.status === "DUE" ? "DUE" : "TRIAL",
@@ -350,7 +362,16 @@ describe("the second review of phase 6 (review-phases-6-8-2026-11-22.md)", () =>
     const share = { newPartner: { name: "ZZ Partner", percentTenths: Number.NaN, phone: null, email: null, notes: "" } };
     expect(await onboardSchoolAction(body({ commission: share } as Partial<OperatorOnboardBody>))).toEqual({ ok: false, error: t("root.partnerPercentInvalid") });
     expect(await onboardSchoolAction(body({ freeMonths: 6, dueAt: day(400) }))).toEqual({ ok: false, error: t("root.renewalOverAYear"), field: "dueAt" });
-    expect(await onboardSchoolAction(body({ kind: "COLLEGE", streams: ["ARTS"], premium: { students: true, teachers: true } }))).toEqual({ ok: false, error: t("root.termsTeachersAtCollege"), field: "premium" });
+    expect(await onboardSchoolAction(body({ kind: "COLLEGE", streams: ["ARTS"], plansOpen: { students: true, teachers: true } }))).toEqual({ ok: false, error: t("root.teacherPlanOpenAtCollege"), field: "plansOpen" });
+  });
+
+  it("the onboarding door refuses a body that still sends premium as an invalid body, naming the field, and makes no school (decision 0012, point 29)", async () => {
+    await operator();
+    const sent = body({ premium: { students: true, teachers: false } } as unknown as Partial<OperatorOnboardBody>);
+    const res = await onboardPost(new Request("http://localhost/api/v1/operator/onboard", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(sent) }));
+    const answer = (await res.json()) as { code?: string; issues?: Record<string, string> };
+    expect({ status: res.status, code: answer.code, field: Object.keys(answer.issues ?? {}) }).toEqual({ status: 422, code: "BAD_REQUEST", field: ["premium"] });
+    expect(await db.school.count({ where: { name: sent.name } })).toBe(0);
   });
 
 });

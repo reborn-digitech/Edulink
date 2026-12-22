@@ -225,7 +225,7 @@ describe("the dashboard (§2.6)", () => {
 
 describe("onboarding's terms (§2.5; phase 6)", () => {
   afterEach(() => setActivePlansForTests([]));
-  /** The checked boxes in the page: onboarding's form has no other box than the premium ticks once the trial box is gone. */
+  /** The checked boxes in the page: onboarding's form has no other box than the two ticks of who may enroll once the trial box is gone. */
   const checked = (html: string) => (html.match(/<input(?=[^>]*type="checkbox")(?=[^>]*\schecked="")[^>]*>/g) ?? []).length;
   /** Whether the box labelled so is ticked: its input stands just before its label's text in the same label element. */
   const ticked = (html: string, label: string) => {
@@ -235,7 +235,7 @@ describe("onboarding's terms (§2.5; phase 6)", () => {
     return /\schecked=""/.test(input);
   };
 
-  it("fieldset 2 is \"Subscription and premium\": the subscription's line from our offer, the premium ticks as C3 starts them, the optional plan, and no trial box", async () => {
+  it("fieldset 2 is \"Subscription, and who may enroll\": the subscription's line from our offer, the two ticks of who may enroll each starting unticked whatever plans are asked for, the optional plan, and no trial box", async () => {
     const offer = await readOffer();
     setActivePlansForTests([]);
     const html = text(await shell(await OnboardPage()));
@@ -244,26 +244,21 @@ describe("onboarding's terms (§2.5; phase 6)", () => {
     const months = offer.freeMonths === 0 ? t("root.obMonthsFreeNone") : offer.freeMonths === 1 ? t("root.obMonthsFreeOne") : t("root.obMonthsFree", { count: offer.freeMonths });
     const renews = formatDateKey(renewalFrom(todayKey("Asia/Kolkata"), offer.freeMonths), { day: "numeric", month: "short", year: "numeric" }, "en");
     expect(html).toContain(`${ours} a student a year + GST (ours) · ${months} · renews on ${renews}`);
-    expect(html).toContain(t("root.obPremiumStudents"));
-    expect(html).toContain(t("root.obPremiumTeachers"));
+    expect(html).toContain(t("root.obPlansOpenHelp"));
     expect(html).toContain(t("root.obPlanOptional"));
     expect(html).not.toContain("30-day trial");
-    // C7.5: with no box ticked, premium's line reads as what it would be if switched on, not as a charge.
-    expect(html).toMatch(/\+ ₹[\d,]+ more a student a year \+ GST if switched on \(ours\)/);
+    expect(html).not.toContain("more a student a year + GST if switched on");
     // The button names what it still waits for (the second review's C3, W-5 and the streams).
     expect(html).toContain("Still needed before onboarding: Name, Contact email, First administrator");
-    // C3: no plan asked for, so neither premium box starts ticked whatever our offer's defaults say.
+    // Each tick read on its own, so that one started ticked is seen for Teachers as for Students: unticked with no plan asked
+    // for, and unticked with both asked for (decision 0012, point 29).
+    const ticks = (page: string) => ({ students: ticked(page, t("subs.colPlansOpenStudents")), teachers: ticked(page, t("subs.colPlansOpenTeachers")) });
+    expect(ticks(html), "no plan asked for").toEqual({ students: false, teachers: false });
     expect(checked(html)).toBe(0);
-    // Both plans asked for: each box starts as our offer's default for it.
     setActivePlansForTests(["STUDENT", "TEACHER"]);
     const asked = text(await shell(await OnboardPage()));
-    expect(checked(asked)).toBe(Number(offer.studentsByDefault) + Number(offer.teachersByDefault));
-    // Each box as our offer's default for it, read box by box (the review of phase 6, 8), and only the Student plan asked for
-    // leaves Teachers unticked whatever its default.
-    expect({ students: ticked(asked, t("root.obPremiumStudents")), teachers: ticked(asked, t("root.obPremiumTeachers")) }).toEqual({ students: offer.studentsByDefault, teachers: offer.teachersByDefault });
-    setActivePlansForTests(["STUDENT"]);
-    const studentOnly = text(await shell(await OnboardPage()));
-    expect({ students: ticked(studentOnly, t("root.obPremiumStudents")), teachers: ticked(studentOnly, t("root.obPremiumTeachers")) }).toEqual({ students: offer.studentsByDefault, teachers: false });
+    expect(ticks(asked), "both plans asked for").toEqual({ students: false, teachers: false });
+    expect(checked(asked)).toBe(0);
     // No name typed yet: the summary says it waits for one, and no stand-in is worded.
     expect(html).toContain(t("root.obSummaryWaitsName"));
   });
@@ -285,13 +280,8 @@ describe("onboarding's partner", () => {
       offer: {
         subscriptionPricePaise: offer.subscriptionPricePaise,
         subscriptionDiscountBps: offer.subscriptionDiscountBps,
-        premiumPricePaise: offer.premiumPricePaise,
-        premiumDiscountBps: offer.premiumDiscountBps,
         freeMonths: offer.freeMonths,
-        studentsByDefault: offer.studentsByDefault,
-        teachersByDefault: offer.teachersByDefault,
       },
-      asked: [],
       servedAt: new Date().toISOString(),
     })));
   }

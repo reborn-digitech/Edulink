@@ -604,6 +604,17 @@ export class RemovalMovedOn extends Error {
 }
 
 /**
+ * WHO MAY ENROLL AT A SCHOOL ONBOARDING MAKES (decision 0012, point 29): its two switches, written by this file, the one
+ * writer of these columns (decision 0012, invariant 7), inside onboarding's own transaction. A college has no Teachers
+ * switch: a Teachers tick there was refused before the transaction began. It writes no entry in the school's log and tells
+ * nobody (point 26); onboarding's operator row names the ticks.
+ */
+export async function writePlansOpenAtOnboarding(tx: unknown, schoolId: string, kind: string | null, ticks: { students: boolean; teachers: boolean }): Promise<void> {
+  const t = tx as typeof db;
+  await t.school.update({ where: { id: schoolId }, data: { studentPlanOpen: ticks.students, teacherPlanOpen: ticks.teachers && !isCollegeKind(kind) }, select: { id: true } });
+}
+
+/**
  * A SCHOOL'S PLAN PRICES AT ITS RESTORE (decision 0012, point 18 and invariant 5; the owner's ruling of 5 December 2026,
  * "Give it our price"). The writer of our price judges every school's setting against it but reads no removed school
  * (refuseBreakingSchoolPrices, person-plans.ts), so a school removed may come back with a setting that no longer stands.

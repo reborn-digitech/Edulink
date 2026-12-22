@@ -455,7 +455,7 @@ function onboardIssueKey(issues: { message: string; path: PropertyKey[] }[], inp
   if (top === "aisheCode") return "college.profileCheck";
   if (top === "slug") return "root.slugHint";
   if (top === "startsAt" || top === "dueAt") return "root.subscriptionDayNotReal";
-  if (top === "subscription" || top === "premium") return "subs.invalid";
+  if (top === "subscription") return "subs.invalid";
   if (top === "adminEmail" || top === "contactEmail" || (top === "contact" && second === "email")) return "root.emailLooksWrong";
   return "root.onboardInvalid";
 }
@@ -467,7 +467,7 @@ const ONBOARD_FIELD_OF: Partial<Record<TranslationKey, OnboardingField>> = {
   "root.renewalBeforeStart": "dueAt",
   "root.subscriptionDayNotReal": "dueAt",
   "root.termsOwnPriceAtCollege": "subscription",
-  "root.termsTeachersAtCollege": "premium",
+  "root.teacherPlanOpenAtCollege": "plansOpen",
   "operatorCollege.refuseTierNotCollege": "tier",
   "operatorCollege.refuseTierKind": "tier",
   "root.tierOrPlan": "tier",
@@ -530,18 +530,19 @@ export async function onboardLookAction(input: unknown): Promise<{ ok: true; fou
 /**
  * The fields onboarding's summary reads (§2.5): the onboard body's own, the zone optional while the form is filled in, and the
  * school's name, which the summary is worded with: the form asks only once one is typed, since a stand-in name would break the
- * Hindi and Marathi sentences it sits in (the review of phase 6, point 5).
+ * Hindi and Marathi sentences it sits in (the review of phase 6, point 5). `premium` is read only to be refused: gone since
+ * decision 0012 (point 29), a form that still sends it is refused as invalid, as the door refuses it.
  */
 const onboardPreviewSchema = operatorOnboardBodySchema
-  .pick({ kind: true, startsAt: true, dueAt: true, subscription: true, premium: true, freeMonths: true, tier: true })
+  .pick({ kind: true, startsAt: true, dueAt: true, subscription: true, premium: true, plansOpen: true, freeMonths: true, tier: true })
   .extend({ name: z.string().trim().min(2).max(200), timezone: z.string().trim().max(64).optional() });
 
 type OnboardPreviewSaid =
-  | { ok: true; sentence: string; status: "TRIAL" | "DUE"; renewsOn: string; impliedMonths: number | null; asks: { overAYear: boolean; dueNow: boolean }; figures: { subscriptionPaise: number | null; premiumPaise: number } }
+  | { ok: true; sentence: string; status: "TRIAL" | "DUE"; renewsOn: string; impliedMonths: number | null; asks: { overAYear: boolean; dueNow: boolean }; figures: { subscriptionPaise: number | null } }
   | { ok: false; error: string; field?: OnboardingField };
 
 /**
- * Onboarding's summary (§2.5; phase 6): the sentence the form shows under "Subscription and premium", asked as its fields
+ * Onboarding's summary (§2.5; phase 6): the sentence the form shows under "Subscription, and who may enroll", asked as its fields
  * change, from previewOnboarding, which writes nothing (rule 12: every sentence is the server's); with it the renewal and
  * the status onboarding will set and the ticks the renewal needs. A refusal names the field it is shown under.
  */
@@ -554,9 +555,9 @@ export async function onboardPreviewAction(input: unknown): Promise<OnboardPrevi
     if (!parsed.success) {
       // A figure or a day the contract refuses is shown under its own field (§2.5), a figure in the figures' own sentence.
       const top = parsed.error.issues[0]?.path[0];
-      const field = (["subscription", "premium", "startsAt", "dueAt", "tier", "timezone"] as const).find((name) => name === top);
+      const field = (["subscription", "plansOpen", "startsAt", "dueAt", "tier", "timezone"] as const).find((name) => name === top);
       const key = parsed.error.issues.map((i) => i.message).find((m) => /^(root|subs)\.[A-Za-z]+$/.test(m));
-      const error = f.t((key ?? (field === "subscription" || field === "premium" ? "subs.invalid" : "root.onboardInvalid")) as Parameters<typeof f.t>[0]);
+      const error = f.t((key ?? (field === "subscription" ? "subs.invalid" : "root.onboardInvalid")) as Parameters<typeof f.t>[0]);
       return field ? { ok: false, error, field } : { ok: false, error };
     }
     const result = await previewOnboarding(session, { ...parsed.data, timezone: parsed.data.timezone || "Asia/Kolkata" });
@@ -565,13 +566,13 @@ export async function onboardPreviewAction(input: unknown): Promise<OnboardPrevi
     const sentence = onboardSentence(f, {
       school: parsed.data.name,
       subscription: p.subscription,
-      premium: { students: parsed.data.premium?.students ?? false, teachers: parsed.data.premium?.teachers ?? false, figure: p.premium, billed: p.premiumBilled, waitsFor: p.premiumWaitsFor },
+      plansOpen: p.plansOpen,
       startsOn: p.startsOn,
       renewsOn: p.renewsOn,
       status: p.status,
       impliedMonths: p.impliedMonths,
     });
-    return { ok: true, sentence, status: p.status, renewsOn: p.renewsOn, impliedMonths: p.impliedMonths, asks: p.asks, figures: { subscriptionPaise: p.subscription?.paysPaise ?? null, premiumPaise: p.premium.paysPaise } };
+    return { ok: true, sentence, status: p.status, renewsOn: p.renewsOn, impliedMonths: p.impliedMonths, asks: p.asks, figures: { subscriptionPaise: p.subscription?.paysPaise ?? null } };
   } catch (error) {
     return { ok: false, error: (await failure(error)).error ?? "" };
   }
