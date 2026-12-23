@@ -10,14 +10,14 @@
  * marked in one tenant transaction, so that it is both or neither: its lock waits at most ten seconds, the transaction
  * lasts at most thirty, and a connection gone quiet inside it is let go after thirty; the school's row is locked
  * FOR NO KEY UPDATE, which holds a second run back without holding back the server's writes that check the school; the
- * operator's row of the telling is read again under the lock, from the first day this code could write one; each of its
+ * operator's row of the telling is read under the lock, from the first day this code could write one; each of its
  * office and head whose account is open is given the in-app row alone (writeNotificationRow, with no push, text or
  * realtime publish from the checkout that runs it); and the row of the telling is written last, naming how many were
- * told. That lock and read again are a stated departure from the compare-and-set of a write that follows a read, as an
- * insert has nothing to compare and no column was approved. A school whose telling fails is undone whole and answered
- * so, and a later run tells it; one with nobody to tell is answered so, and not marked. This file prints nothing: its
- * answers are its caller's to print. It is the one reader of the premium switches' columns, which nothing else reads or
- * writes since the second release of decision 0012 (decision 1).
+ * told. That lock and the read under it are a stated departure from the compare-and-set of a write that follows a read,
+ * as an insert has nothing to compare and no column was approved. A school whose telling fails is undone whole and
+ * answered so, and a later run tells it; one with nobody to tell is answered so, and not marked. This file prints
+ * nothing: its answers are its caller's to print. It is the one reader of the premium switches' columns, which nothing
+ * else reads or writes since the second release of decision 0012 (decision 1).
  */
 import "server-only";
 import type { Prisma } from "@prisma/client";
