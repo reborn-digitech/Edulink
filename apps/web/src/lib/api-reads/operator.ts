@@ -57,7 +57,6 @@ export async function operatorOverview(ctx: ActiveContext, query: OperatorOvervi
       verifiedAt: isoOrNull(s.verifiedAt),
       pendingAdminInvites: s.pendingAdminInvites,
       isTestFixture: s.isTestFixture,
-      premium: { students: s.premiumStudents, teachers: s.premiumTeachers },
     })),
     jobs: jobs.map((j) => ({
       name: j.name,

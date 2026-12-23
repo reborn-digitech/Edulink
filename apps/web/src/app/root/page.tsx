@@ -259,17 +259,6 @@ function SchoolRow({ row, t, relativeTime, percent }: { row: DashboardRow; t: Tr
                   {t("root.stateUnverified")}
                 </Badge>
               )}
-              {/* Its premium add-on (decision 0010; §2.6). */}
-              {row.premium.students && (
-                <Badge tone="accent" size="sm">
-                  {t("subs.badgeStudents")}
-                </Badge>
-              )}
-              {row.premium.teachers && (
-                <Badge tone="accent" size="sm">
-                  {t("subs.badgeTeachers")}
-                </Badge>
-              )}
               {row.pendingAdminInvites > 0 && (
                 <Badge tone="warn" size="sm">
                   {row.pendingAdminInvites === 1 ? t("root.invitesPendingOne") : t("root.invitesPendingMany", { count: row.pendingAdminInvites })}

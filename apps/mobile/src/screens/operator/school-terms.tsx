@@ -130,11 +130,6 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
       : t(role === "students" ? (on ? "subs.phonePlansOnAskStudents" : "subs.phonePlansOffAskStudents") : on ? "subs.phonePlansOnAskTeachers" : "subs.phonePlansOffAskTeachers", { school: name });
   /** The read a question's door answers for: the terms for premium's switches, the enrolment for who may enroll. */
   const reread = (kind: Asking["kind"]) => void (kind === "premium" ? terms.refetch() : plans.refetch());
-  /** The lists that badge this school read again: the dashboard's, and the overview's rows (C7 point 7a). */
-  const badgesMoved = () => {
-    void qc.invalidateQueries({ queryKey: ["operator", "dashboard"] });
-    void qc.invalidateQueries({ queryKey: ["operator", "overview"] });
-  };
   const ask = useMutation({
     mutationFn: async ({ kind, role, on }: Ask): Promise<Asking> => {
       if (kind === "plans") {
@@ -184,7 +179,6 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
         // The terms the door answered, with their lines, shown at once, before any re-read lands (E4; C7 point 7f).
         qc.setQueryData(queryKey, answer.terms);
         toast.show(t("subs.premiumSwitchSaved"));
-        badgesMoved();
       } else {
         // Who may enroll as the door answered it, shown at once; it badges nothing in the lists.
         qc.setQueryData(plansKey, answer.plansOpen);
@@ -201,7 +195,6 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
         // read the page again, these terms with it, and the badges (C7 point 7g; the review of bace327b, P1 and P2).
         const key = failure?.kind === "unanswered" ? "subs.phoneSwitchMayBeSaved" : failure?.kind === "erred" ? "subs.phoneSwitchServerError" : "subs.phoneSwitchUnreadable";
         setSaid({ text: t(key), status: failure?.status ?? 0, unanswered: true });
-        if (kind === "premium") badgesMoved();
         onDone();
       } else {
         // Refused, in the server's words: what it was asked against is read again and the next press is asked against it (C5 point 2).

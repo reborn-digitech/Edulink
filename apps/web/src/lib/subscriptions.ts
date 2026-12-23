@@ -672,8 +672,6 @@ export async function operatorDashboard(session: ActiveContext, opts: DashboardO
         verifiedAt: true,
         isTestFixture: true,
         msgMonthlyCap: true,
-        premiumStudents: true,
-        premiumTeachers: true,
         plan: { select: { id: true, code: true, name: true, priceMonthlyPaise: true, messageCap: true, storageCapMb: true } },
       },
     }),
@@ -709,7 +707,6 @@ export async function operatorDashboard(session: ActiveContext, opts: DashboardO
       commission: views.commission,
       contact: views.contact,
       lastActivityAt: seenOf.get(s.id)?.toISOString() ?? null,
-      premium: { students: s.premiumStudents, teachers: s.premiumTeachers },
     };
   });
 

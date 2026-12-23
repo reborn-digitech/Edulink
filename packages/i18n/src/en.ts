@@ -21452,8 +21452,6 @@ export const en = {
     statusDuePair: "Due (owed from the renewal date)",
     correctionHint: "While nothing is recorded as paid, Trial needs a renewal after today and Due a renewal today or before: set the status and the date together.",
     tileBilled: "Billed a year (estimate)",
-    badgeStudents: "Premium: students",
-    badgeTeachers: "Premium: teachers",
     numbered: "{n} · {name}",
     sOwedFrom: "Owed from {date}.",
     earlyNotSaved: "This was sent as the page was hidden or left, and was not saved. Look at it again, then save.",

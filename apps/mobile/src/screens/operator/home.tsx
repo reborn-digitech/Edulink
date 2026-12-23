@@ -244,9 +244,8 @@ function Dashboard({ d, onOpen }: { d: OperatorDashboard; onOpen: (schoolId: str
 }
 
 /**
- * The schools, each with what needs the operator's eye: removed, not yet checked, an invitation waiting (beside the name); and
- * the premium add-on where it is on, for students or teachers, read from the list's own row, so that a school shown by search,
- * by state or as a test school is badged too (decision 0010; the brief's §7; C7 point 7a), on a line under the caption (W1).
+ * The schools, each with what needs the operator's eye: removed, not yet checked, an invitation waiting (beside the name). No
+ * school is badged for premium, as no bill carries it (decision 0012, point 27).
  */
 function Schools({ d, narrowed, onOpen, onAdd, onClear }: { d: OperatorOverview; narrowed: boolean; onOpen: (schoolId: string) => void; onAdd: () => void; onClear: () => void }) {
   const t = useT();
@@ -269,7 +268,6 @@ function Schools({ d, narrowed, onOpen, onAdd, onClear }: { d: OperatorOverview;
             ]
               .filter(Boolean)
               .join(" · ");
-            const badges = s.removedAt ? [] : [s.premium.students ? t("subs.badgeStudents") : null, s.premium.teachers ? t("subs.badgeTeachers") : null].filter((badge): badge is string => badge !== null);
             return (
               <Row
                 key={s.id}
@@ -289,18 +287,6 @@ function Schools({ d, narrowed, onOpen, onAdd, onClear }: { d: OperatorOverview;
                     </View>
                   ) : null
                 }
-                // The premium badges, on ordinary live schools too, stand on a line under the caption, so the name keeps the
-                // row's width less the status pills (the coordinator's walk of 06ce1ebf, W1), and are heard with the row.
-                below={
-                  badges.length > 0 ? (
-                    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[1], marginTop: th.space[1] }}>
-                      {badges.map((badge) => (
-                        <Pill key={badge} label={badge} tone="accent" />
-                      ))}
-                    </View>
-                  ) : null
-                }
-                label={badges.length > 0 ? [s.name, caption, ...badges].join(", ") : undefined}
                 onPress={() => onOpen(s.id)}
               />
             );

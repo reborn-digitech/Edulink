@@ -213,14 +213,15 @@ describe("what the operator's check decides, on a school's card (decision 0013, 
 });
 
 describe("the dashboard (§2.6)", () => {
-  it("a school's premium badges, and the year billed as the Schools tab totals it", async () => {
+  it("no school's premium is badged, as no bill carries it (decision 0012, point 27), and the year billed as the Schools tab totals it", async () => {
     const html = text(await shell(await RootPage({ searchParams: Promise.resolve({ q: NAME, state: "test" }) })));
-    expect(html).toContain(t("subs.badgeStudents"));
+    // Banyan's premium is on for students: neither the list nor its row names it.
+    expect(html).not.toContain("Premium: students");
+    expect(html).not.toContain("Premium: teachers");
     expect(html).toContain(t("subs.tileBilled"));
     const ctx = (await getSession()) as ActiveContext;
     const d = await operatorDashboard(ctx, { q: NAME, state: "test" });
-    expect(d.rows.find((r) => r.id === school.Banyan)?.premium).toEqual({ students: true, teachers: false });
-    expect(d.rows.find((r) => r.id === school.College)?.premium).toEqual({ students: false, teachers: false });
+    for (const id of [school.Banyan, school.College]) expect(Object.keys(d.rows.find((r) => r.id === id)!)).not.toContain("premium");
     expect(d.tiles.billedYearPaise).toBe((await billedYear(ctx)).billedYearPaise);
     // The tile's figure is the Schools tab's year billed, drawn as such (the review, D5).
     const { totals } = await listSubscriptions(ctx, {});

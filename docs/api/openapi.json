@@ -36385,26 +36385,6 @@
                           "isTestFixture": {
                             "type": "boolean",
                             "default": false
-                          },
-                          "premium": {
-                            "type": "object",
-                            "properties": {
-                              "students": {
-                                "type": "boolean"
-                              },
-                              "teachers": {
-                                "type": "boolean"
-                              }
-                            },
-                            "required": [
-                              "students",
-                              "teachers"
-                            ],
-                            "additionalProperties": false,
-                            "default": {
-                              "students": false,
-                              "teachers": false
-                            }
                           }
                         },
                         "required": [
@@ -41345,26 +41325,6 @@
                               }
                             ],
                             "nullable": true
-                          },
-                          "premium": {
-                            "type": "object",
-                            "properties": {
-                              "students": {
-                                "type": "boolean"
-                              },
-                              "teachers": {
-                                "type": "boolean"
-                              }
-                            },
-                            "required": [
-                              "students",
-                              "teachers"
-                            ],
-                            "additionalProperties": false,
-                            "default": {
-                              "students": false,
-                              "teachers": false
-                            }
                           }
                         },
                         "required": [
