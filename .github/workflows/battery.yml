@@ -197,7 +197,18 @@ jobs:
       # the ES-module-only 0.5 line; 21 November 2026: effect, which Prisma's config
       # loader, @prisma/config 6.19.3, pins at 3.21.0, held exactly at 3.22.4 for
       # GHSA-7589-6fvf-x4pw, fixed in 3.22.1; drop it when Prisma moves past effect
-      # 3.22.0). Review both lists when Expo or Prisma ships a fix.
+      # 3.22.0), but for css-select's, which crosses two majors: since 23 December 2026
+      # css-select under react-native-svg goes from 5 to 7, and so domutils under it from
+      # 3 to 4, for GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr. No 3.x release of
+      # domutils is patched (4.1.0 is the first that is), domutils 4 no longer exports
+      # isTag, which css-select 5 calls, and css-select 7 is written for domutils 4.
+      # react-native-svg loads css-select in its css part alone (react-native-svg/css):
+      # that part gives ten small documents the same styles with css-select 7 as with 5,
+      # and none of it is in the phone's iOS and Android bundles, as nothing imports it.
+      # css-select 7 and the packages under it are ES modules, so a phone suite that
+      # loads that part must let them through jest's transformIgnorePatterns. Drop the
+      # override when react-native-svg asks for css-select 7 or later. Review both lists
+      # when Expo, Prisma or react-native-svg ships a fix.
       - name: Dependency audit
         run: pnpm audit --prod --audit-level high
       # The build script sets the heap (8 GB since 18 October 2026, when the
