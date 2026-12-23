@@ -79,7 +79,7 @@ export const operatorPartnerSchema = z.object({
       notStarted: z.boolean().default(false),
     }),
   ),
-  /** What the partner is owed this month: their percent of the month of each school that earns (decision 6; premium never shared). Recorded only; nothing is paid here. */
+  /** What the partner is owed this month: their percent of the month of each school that earns (decision 6). Recorded only; nothing is paid here. */
   owedThisMonthPaise: count,
   /**
    * The partner's ACTIVE schools with no price to take a share of (C4c point 2): terms not set, as today (no plan, a plan with no

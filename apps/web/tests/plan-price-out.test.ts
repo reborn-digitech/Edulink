@@ -140,11 +140,13 @@ describe("an old price is shown only where something reads it (the coordinating 
 });
 
 describe("the partners door says the rule it answers (the coordinating session's review, D6)", () => {
-  it("decision 6: a share of each school's subscription month over schools paid up to date, premium never shared; not the plan's recorded price", () => {
+  it("decision 6: a share of each school's subscription month over schools paid up to date; not the plan's recorded price", () => {
     const entry = ENDPOINTS.find((e) => e.method === "GET" && e.path === "/api/v1/operator/partners")!;
     expect(entry.summary).not.toMatch(/plan's recorded price/);
     expect(entry.summary).toMatch(/Shalaghar subscription/);
-    expect(entry.summary).toMatch(/premium is never shared/i);
+    expect(entry.summary).toMatch(/\. A school free by agreement earns nothing and is in no list\./);
+    // No school's premium is shared or billed, so the rule names none (decision 0012, decision 1).
+    expect(entry.summary).not.toMatch(/premium/i);
     // The two readings and the lists said apart (the coordinating session's check of the review fixes, point 4); since the
     // share covers only the year paid for, a third list, and the day a paid period starts named in the rule.
     expect(entry.summary).toMatch(/Only Active schools are counted or listed/);

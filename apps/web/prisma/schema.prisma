@@ -629,7 +629,7 @@ model School {
 /// and from the day its paid period starts (School.subscriptionPaidFromAt: the
 /// share covers only the year paid for, the owner's ruling of 26 November 2026;
 /// none on record, as before); for one whose terms are not set, of its plan's
-/// old monthly price while ACTIVE; premium is never shared. Nothing here moves
+/// old monthly price while ACTIVE. Nothing here moves
 /// money (decision 0003).
 model CommissionPartner {
   id            String   @id @default(cuid())

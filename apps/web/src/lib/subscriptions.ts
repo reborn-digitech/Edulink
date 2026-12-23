@@ -527,7 +527,7 @@ export type PartnerRow = {
  * percent of its subscription month, what it pays a student a year after any discount × its newest count ÷ 12, every
  * kind, while ACTIVE and before its renewal day on its own day, and from the day its paid period starts (the share covers
  * only the year paid for: the owner's ruling of 26 November 2026, "Yes, the paid year only"; with no such day on record, as
- * for a school set ACTIVE by hand, as before); premium is never shared; a school in its free months, with a year owed,
+ * for a school set ACTIVE by hand, as before); a school in its free months, with a year owed,
  * paused or ended gives nothing. A school whose terms are not set keeps today's reading: the plan's old
  * monthly price, or a college tier's twelfth of this month's count, while ACTIVE whatever the date; that branch is the only
  * place a plan's old price is still read for money (rule 16). The day is the school's own (C1b, C1c); `now` for the suites.

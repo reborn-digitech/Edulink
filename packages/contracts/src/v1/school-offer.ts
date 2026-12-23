@@ -206,7 +206,7 @@ export const PREMIUM_PLAN_OF = { students: "STUDENT", teachers: "TEACHER" } as c
 export const PREMIUM_PLANS = [PREMIUM_PLAN_OF.students, PREMIUM_PLAN_OF.teachers] as const;
 export type PremiumPlan = (typeof PREMIUM_PLANS)[number];
 
-/** A month of the subscription, the figure a partner's share is taken of: round(pays × pupils ÷ 12); no figure or no count, none. Premium is never shared. */
+/** A month of the subscription, the figure a partner's share is taken of: round(pays × pupils ÷ 12); no figure or no count, none. */
 export function subscriptionMonthPaise(terms: PartTerms | null, pupils: number | null): number | null {
   if (!terms || pupils === null) return null;
   return Math.round((terms.paysPaise * Math.max(0, Math.trunc(pupils))) / 12);
@@ -220,7 +220,7 @@ export function subscriptionMonthPaise(terms: PartTerms | null, pupils: number |
  * SUSPENDED, ENDED or no status earns nothing and is in no list.
  *
  * Terms set: the subscription month (subscriptionMonthPaise: what the school pays a student a year after any discount, × its
- * newest count, ÷ 12), every kind, premium never; it earns while its renewal day has not come on its own day (renewalReached:
+ * newest count, ÷ 12), every kind; it earns while its renewal day has not come on its own day (renewalReached:
  * on the day itself nothing is owed; with none on record it never comes) and its paid period has started: the share covers
  * only the year paid for (the owner's ruling of 26 November 2026, "Yes, the paid year only"), from `paidFromDay`, the day the
  * paid period starts, which recordPayment writes; on that day itself it earns, and with none on record (a school set ACTIVE

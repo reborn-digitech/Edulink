@@ -3364,7 +3364,7 @@ export const en = {
     commissionNoneOption: "None",
     partners: "Partners",
     partnersMeta: "Partners · Shalaghar server",
-    partnersIntro: "Who brings schools in and what each is owed this month: their share of each school's Shalaghar subscription, a twelfth of its year, over schools paid up to date. A school in its free months or with a year owed earns nothing; for a school whose terms are not set, the share is of what it was on before. Premium is not shared. Computed here, settled elsewhere; nothing moves through the app.",
+    partnersIntro: "Who brings schools in and what each is owed this month: their share of each school's Shalaghar subscription, a twelfth of its year, over schools paid up to date. A school in its free months or with a year owed earns nothing; for a school whose terms are not set, the share is of what it was on before. Computed here, settled elsewhere; nothing moves through the app.",
     partnerAdd: "Add a partner",
     partnerSave: "Save partner",
     partnerCreated: "Partner added",
