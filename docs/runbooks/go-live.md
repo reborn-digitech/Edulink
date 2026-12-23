@@ -791,7 +791,7 @@ Nothing in this phase writes test data. Which scripts are safe here:
 
 - [ ] **4.3 Grant the superuser flag** — engineer
 
-  **What.** In the production terminal (2.1). The image has no `tsx` and no scripts, so this runs from a checkout.
+  **What.** In the production terminal (2.1). The image has no `tsx`, and of the scripts directory only the six `.mjs` scripts the release step and the jobs runner need (`apps/web/Dockerfile`), so this runs from a checkout.
 
   ```bash
   DATABASE_ADMIN_URL="$PROD_OWNER_URL" npm run superuser -- <owner's email>

@@ -364,8 +364,8 @@ model School {
   /// before, with no notice, bill or estimate. Prices are paise a student a year in whole rupees before GST; discounts
   /// basis points. What a school pays is worked out on read (packages/contracts v1/school-offer.ts), never stored. The
   /// premium add-on's four columns below are no longer written (decision 0012, decision 1: no school pays for premium);
-  /// they keep what they held until their removal is approved, the switches' two read only by the release's one notice
-  /// that the add-on has ended (src/lib/premium-ended.ts).
+  /// they keep what they held until their removal is approved; of them only the two switches are read, by the second
+  /// release's one notice that the add-on has ended (decision 0012, point 24; src/lib/premium-ended.ts).
   subscriptionPricePaise  Int?
   subscriptionDiscountBps Int?
   premiumStudents         Boolean   @default(false)
