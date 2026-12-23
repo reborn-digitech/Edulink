@@ -73,9 +73,9 @@ export const institutionKindOf = cache(async (schoolId: string | null | undefine
  * and every other caller meet the refusal the door's own catalog `kinds` gives. The school's admissions (TA-269), and
  * since the owner's word of 15 November 2026 ("Yes, close it") a school's exam series (exams.ts createSeries).
  */
-export async function refuseAtACollege(schoolId: string): Promise<void> {
+export async function refuseAtACollege(schoolId: string, key: TranslationKey = "schoolCampus.refuseNotThisKind"): Promise<void> {
   const kind = await institutionKindOf(schoolId);
-  if (isCollegeKind(kind)) throw new NotForThisKindError(kind ?? "COLLEGE", "schoolCampus.refuseNotThisKind");
+  if (isCollegeKind(kind)) throw new NotForThisKindError(kind ?? "COLLEGE", key);
 }
 
 /**

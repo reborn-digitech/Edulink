@@ -55,6 +55,7 @@ export function DirectoryMenu({
   membershipId,
   name,
   isStudent,
+  college = false,
   isSupport = false,
   isTeacher,
   subjects,
@@ -68,11 +69,14 @@ export function DirectoryMenu({
   suspended,
   hasLeft,
   staffLeaving = false,
+  government = false,
   birthdateElsewhere = false,
 }: {
   membershipId: string;
   name: string;
   isStudent: boolean;
+  /** A college's row: a leaving is said in a college's words. */
+  college?: boolean;
   /** owner-batch-item2a: a support worker, who may be given a first sign-in as a pupil on a handle may. */
   isSupport?: boolean;
   /** Teacher rows, and the head's, also carry the subjects editor. */
@@ -96,6 +100,8 @@ export function DirectoryMenu({
   hasLeft: boolean;
   /** TA-046: a member of staff's row (SCHOOL_STAFF_ROLES), offered Record leaving; never a guardian's, an alumnus's or a pupil's. */
   staffLeaving?: boolean;
+  /** The institution's management is the Government's: the rule on paying a leaver within two working days is not its. */
+  government?: boolean;
   /** True, at a school Shalaghar has checked, on a former pupil's row where the person is a student at another school or college now: the office where they study adds or changes their date of birth (clause (h)), and this menu offers no "Date of birth…". */
   birthdateElsewhere?: boolean;
 }) {
@@ -330,10 +336,10 @@ export function DirectoryMenu({
         <PausePanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />
       )}
       {panel === "left" && (
-        <LeavingPanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />
+        <LeavingPanel membershipId={membershipId} name={name} college={college} onClose={() => setPanel(null)} />
       )}
       {panel === "staffLeaving" && (
-        <StaffLeavingPanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />
+        <StaffLeavingPanel membershipId={membershipId} name={name} government={government} onClose={() => setPanel(null)} />
       )}
       {panel === "remove" && (
         <RemovePanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />

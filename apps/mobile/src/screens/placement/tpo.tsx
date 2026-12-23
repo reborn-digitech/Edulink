@@ -39,7 +39,7 @@ export function TpoHome() {
           </View>
           {/* B-29: a season whose batch has nobody finishing reads as broken beside a drive's eligible count; say why. */}
           <Text variant="sm" tone="subtle">
-            {s.table.finalYear === 0 ? t("placement.tileFinalYearNone", { batch: s.batchYear }) : t("placement.tileFinalYearHint", { batch: s.batchYear })}
+            {s.table.finalYear === 0 ? t("deskParity.seasonNoneBody", { batch: s.batchYear }) : t("placement.tileFinalYearHint", { batch: s.batchYear })}
           </Text>
           <Card title={t("placement.waitingTitle")}>
             <Row title={t("placement.waitingRequirements", { count: s.requirementsWaiting })} />

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Linking, Pressable, View } from "react-native";
 import type { TranslationKey } from "@edulink/i18n";
 import type { ApiResult } from "@edulink/contracts";
@@ -44,6 +45,12 @@ export function pct(n: number | null | undefined): string {
 }
 
 const LEAVE_STATUSES = ["pending", "approved", "declined", "cancelled"];
+/** A college's figure over working days beside its councils' minimum: danger when below it even with every unmarked day counted in, a warning when only the unmarked days leave it below. */
+export function overWorkingDaysTone(over: { daysIn: number; workingDays: number; unmarked: number; percent: number | null }, minimum: number | undefined): "fg" | "warn" | "danger" {
+  if (over.percent === null || !minimum || over.percent >= minimum) return "fg";
+  return ((over.daysIn + over.unmarked) / over.workingDays) * 100 < minimum ? "danger" : "warn";
+}
+
 export function leaveStatusKey(status: string): TranslationKey {
   const s = status.toLowerCase();
   return (LEAVE_STATUSES.includes(s) ? `leaveStatus.${s}` : "leaveStatus.pending") as TranslationKey;
@@ -71,12 +78,15 @@ export function Chips<T extends string>({
   options,
   onChange,
   disabled,
+  note,
 }: {
   label: string;
   value: T;
   options: ChipOption<T>[];
   onChange: (next: T) => void;
   disabled?: boolean;
+  /** Under the label, before the choices. */
+  note?: ReactNode;
 }) {
   const th = useTheme();
   return (
@@ -84,6 +94,7 @@ export function Chips<T extends string>({
       <Text variant="xs" tone="subtle" bold>
         {label}
       </Text>
+      {note}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
         {options.map((o) => {
           const on = o.value === value;
@@ -122,13 +133,14 @@ export function Chips<T extends string>({
 }
 
 /** The same chips as checkboxes: many may be on. */
-export function MultiChips<T extends string>({ label, values, options, onToggle }: { label: string; values: T[]; options: ChipOption<T>[]; onToggle: (value: T) => void }) {
+export function MultiChips<T extends string>({ label, values, options, onToggle, note }: { label: string; values: T[]; options: ChipOption<T>[]; onToggle: (value: T) => void; /** Under the label, before the choices. */ note?: ReactNode }) {
   const th = useTheme();
   return (
     <View accessibilityLabel={label} style={{ gap: th.space[1] }}>
       <Text variant="xs" tone="subtle" bold>
         {label}
       </Text>
+      {note}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
         {options.map((o) => {
           const on = values.includes(o.value);
@@ -142,7 +154,10 @@ export function MultiChips<T extends string>({ label, values, options, onToggle 
               onPress={() => onToggle(o.value)}
               style={({ pressed }) => ({
                 minHeight: th.tap,
+                // As above: a long name wraps inside its box.
+                maxWidth: "100%",
                 paddingHorizontal: th.space[4],
+                paddingVertical: th.space[2],
                 borderRadius: th.radius.md,
                 justifyContent: "center",
                 backgroundColor: on ? th.accentSoft : th.surfaceMuted,
@@ -151,7 +166,7 @@ export function MultiChips<T extends string>({ label, values, options, onToggle 
                 opacity: pressed ? 0.7 : 1,
               })}
             >
-              <Text variant="sm" bold={on} tone={on ? "accent" : "fg"}>
+              <Text variant="sm" bold={on} tone={on ? "accent" : "fg"} style={{ flexShrink: 1 }}>
                 {o.label}
               </Text>
             </Pressable>

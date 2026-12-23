@@ -1,6 +1,6 @@
 # 0009 — The company's team can open any school at any time, and the school sees every visit
 
-Status: accepted by the owner (14 November 2026). Puts on record a decision the code has carried since 9 August 2026 (commit 5c15a317, "the operator's key stops asking") and that no record held. Governs `withSchoolAccess`, `recordVisit` and `accessHistory` in `apps/web/src/lib/superuser.ts`, `apps/web/src/lib/operator-oversight.ts`, `apps/web/src/lib/operator-college.ts`, the `OperatorAccess` model, and every published sentence about what the company's team can see: the privacy page, the school's sign-up note, the home page, the store listings and the Safety Centre ([0002](0002-minors-data-policy.md), amendment of 14 November 2026). No migration.
+Status: accepted by the owner (14 November 2026). Puts on record a decision the code has carried since 9 August 2026 (commit 5c15a317, "the operator's key stops asking") and that no record held. Governs `withSchoolAccess`, `recordVisit` and `accessHistory` in `apps/web/src/lib/superuser.ts`, `apps/web/src/lib/operator-oversight.ts`, `apps/web/src/lib/operator-college.ts`, the `OperatorAccess` model, and every published sentence about what the company's team can see: the privacy page, the school's sign-up note, the home page, the store listings and the Safety Centre ([0002](0002-minors-data-policy.md), amendment of 14 November 2026). No migration. Amended 23 December 2026 (what those pages show of a college's cases, letters and dates, at the end).
 
 ## Context
 
@@ -40,3 +40,11 @@ The model's description in `schema.prisma` is corrected to say the same (a comme
 ## What this does not change
 
 Row-level security is as it was: the operator flag by itself opens `School`, `Invite` and `SchoolModule` only (`SUPERUSER_TABLES` in `apps/web/scripts/gen-rls.ts`), and a school's other rows are reached by binding that one school, so one school's rows never show in another's queries (`npm run rls:verify`). Removing, restoring and erasing a school, and the support doors for a locked-out administrator, are as they were. Nothing is added to what the team's pages can see or do.
+
+## Amendment of 23 December 2026 — what the team's pages show of a college's cases, letters and dates
+
+This says how the code stands; the decision above is as it was.
+
+- **The team opens no case.** The case desk ([0015](0015-case-desk.md)) knows an operator as nobody (`casePersonOf`, `apps/web/src/lib/cases/access.ts`), and the database answers for a case only inside the desk. The operator's list of colleges shows how many complaints wait past their days, one number for all kinds together (`apps/web/src/lib/cases/totals.ts`). The jobs page shows how many cases a run emptied or reminded of, and names no college.
+- **Letters.** The seats in the list of colleges are read from the register of approvals ([0014](0014-approvals-register-and-points.md)); the letters and the councils' points are not shown there.
+- **Added to what the team can do:** the operator enters the moved dates of a council, once for all colleges (`saveRegulatorNotice`, `apps/web/src/lib/operator-college.ts`). They are no college's data; the entry stands in the platform's own log.

@@ -25,7 +25,7 @@
  * by the sweep; without one the sweep skips the endpoint and says so.
  */
 import type { ZodTypeAny } from "zod";
-import { dutyHolderRoles, LIMITED_ROLES, type AnyDutyCode, type FeatureCode, type InstitutionKind, type LimitedRoleCode, type RoleCode, type SchoolModuleCode } from "@edulink/contracts";
+import { dutyHolderRoles, LIMITED_ROLES, type AnyDutyCode, type FeatureCode, type InstitutionKind, type LimitedRoleCode, type RoleCode, type SchoolModuleCode, type StreamCode } from "@edulink/contracts";
 
 /** The /api doors outside /api/v1 that the catalog lists (api-catalog/unversioned.ts). */
 export type UnversionedPath = "/api/attendance" | "/api/practice/answer";
@@ -164,6 +164,14 @@ export type Endpoint = {
    * (scripts/demo-school-check.ts) walks only the doors whose kinds include the school's.
    */
   kinds?: readonly InstitutionKind[];
+  /**
+   * THE STREAMS WHOSE COLLEGES THIS DOOR IS FOR (23 December 2026): a council's return, for a college that teaches what
+   * the council approves. Here the handler decides and not the gate: at a college that teaches none of them it answers
+   * 404 NOT_FOUND to whoever `access` lets in, and a role `access` leaves out is refused (403) as everywhere. Left out,
+   * the door is every stream's. Published as `x-streams`; the phone's contract matrix expects the 404 by the `streams`
+   * of the actor's /api/v1/me.
+   */
+  streams?: readonly StreamCode[];
   /**
    * THE PLATFORM FEATURE THIS DOOR BELONGS TO (15 October 2026; src/lib/platform-features.ts). While the
    * operator has it off, the door answers 404 with code FEATURE_OFF, for every role, before the handler

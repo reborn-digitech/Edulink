@@ -194,8 +194,10 @@ describe("the mark stored on an account: the daily check, the data audit's check
     "lib/self-read.ts": [3, "a recorded date of birth alone, and the school's own age for a pupil's reading of their record, which is not eighteen"],
     "lib/birthdate-rules.ts": [2, "a grade's band of ages and a college's lowest age, which are not eighteen"],
     "lib/certificates.ts": [1, "an age printed on a paper"],
-    "lib/fees-family.ts": [1, "the age from which a pupil sees their own fees, which the school sets"],
+    "lib/own-fees.ts": [3, "the age from which a pupil sees their own fees, which the school sets; a college student pays their own from eighteen by a date of birth on record alone, so an account with none waits"],
     "lib/filings.ts": [1, "a filing's bands of ages"],
+    "lib/cases/access.ts": [1, "selects the mark to hand it to the rule, and decides nothing by it"],
+    "lib/cases/work.ts": [1, "selects the mark to hand it to the rule, and decides nothing by it"],
   };
   const SOURCE = resolve(__dirname, "../src");
   const sourceFiles = (dir: string): string[] =>

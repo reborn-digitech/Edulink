@@ -13,13 +13,14 @@ import { getThread, listThreads } from "./remarks";
 import { getConversation, listConversations } from "./conversations";
 import { healthCardFor } from "./health";
 import { familyIncidents } from "./incidents";
-import { pupilRecordFor } from "./pupil-records";
+import { collegePlace, pupilRecordFor } from "./pupil-records";
 import { familySessions } from "./gig-sessions";
 import { fileToken } from "./marks-export";
 import { maySelfRead } from "./self-read";
 import { pupilFees } from "./fees-family";
 import { familyCertificates } from "./certificates";
 import { familyRequests } from "./certificate-requests";
+import { casesExport } from "./cases/export";
 
 /**
  * A person's own data as one document — the DPDP Act's section 11, the
@@ -96,6 +97,23 @@ export async function personExport(ctx: Reader, studentMembershipId?: string | n
   // ---- what both a pupil and a guardian read ------------------------------
   put("profile", subject.profile);
   put("record", await section(() => pupilRecordFor(ctx, id)));
+  // At a college, the programmes the student is enrolled in and the seat held in each; a school's export is as it was.
+  const enrolments = await forSchool(subject.schoolId, async () =>
+    (await collegePlace(subject.schoolId))
+      ? db.programmeEnrolment.findMany({
+          where: { schoolId: subject.schoolId, studentMembershipId: id },
+          orderBy: { createdAt: "asc" },
+          select: { programmeId: true, yearOfEntry: true, category: true, quota: true, seatKind: true, seatShare: true, status: true },
+        })
+      : null,
+  );
+  if (enrolments) {
+    const programmes = new Map((await forSchool(subject.schoolId, () => db.programme.findMany({ where: { schoolId: subject.schoolId, id: { in: enrolments.map((e) => e.programmeId) } }, select: { id: true, code: true, name: true } }))).map((p) => [p.id, p]));
+    put("enrolments", enrolments.map(({ programmeId, category, ...e }) => ({ programme: programmes.get(programmeId)?.name ?? programmes.get(programmeId)?.code ?? null, ...e, feeGroup: category })));
+  }
+  // The academic seat, whether or not an enrolment stands beside it (a student from before the platform has none).
+  const seat = enrolments && (await forSchool(subject.schoolId, () => db.studentProgramme.findFirst({ where: { schoolId: subject.schoolId, studentMembershipId: id }, select: { entryYear: true, yearOfStudy: true, entryKind: true, entryYearOfStudy: true, programme: { select: { name: true } } } })));
+  if (seat) put("academicSeat", { programme: seat.programme.name, entryYear: seat.entryYear, yearOfStudy: seat.yearOfStudy, entryKind: seat.entryKind, entryYearOfStudy: seat.entryYearOfStudy });
   put("memberships", (await listContexts(subject.userId)).memberships);
   put("attendance", (await getAttendanceSummary(subject.schoolId, id, "0000-01-01", "9999-12-31")).days);
   put("marks", (await examMarksFor(ctx)).filter((m) => m.studentMembershipId === id));
@@ -141,6 +159,9 @@ export async function personExport(ctx: Reader, studentMembershipId?: string | n
   // ---- the papers issued and the papers asked for, for either reader (an adult's guardian is refused the export).
   put("certificates", (await familyCertificates(ctx)).items.filter((c) => c.studentMembershipId === id));
   put("certificateRequests", await section(async () => (await familyRequests(ctx, ctx.role === "PARENT" ? id : undefined)).items));
+  // ---- their own complaint or order at a college's case desk (24 Dec 2026): no section at all while there is none.
+  const cases = await casesExport({ schoolId: subject.schoolId, studentMembershipId: id, role: ctx.role });
+  if (cases) put("cases", cases);
 
   await audit({
     schoolId: subject.schoolId,
@@ -148,7 +169,8 @@ export async function personExport(ctx: Reader, studentMembershipId?: string | n
     action: "family.export",
     targetType: "Membership",
     targetId: id,
-    meta: { role: ctx.role, sections: document.sections },
+    // The office reads this row beside the person's name: that they are in a case of the case desk is not for it to say.
+    meta: { role: ctx.role, sections: document.sections.filter((name) => name !== "cases") },
   });
 
   const date = document.exportedAt.slice(0, 10);

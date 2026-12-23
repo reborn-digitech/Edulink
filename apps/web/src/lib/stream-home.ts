@@ -1,8 +1,10 @@
 import "server-only";
-import { REGULATOR_DEADLINES, deadlineApplies, deadlineWindows, streamOffersDuty, type HomeTileCode, type SchoolModuleCode, type StreamCode } from "@edulink/contracts";
+import { REGULATOR_DEADLINES, deadlineApplies, deadlineWindows, streamOffersDuty, windowFiled, withNotices, type HomeTileCode, type RegulatorNoticeDates, type SchoolModuleCode, type StreamCode } from "@edulink/contracts";
 import { db } from "./db";
 import { todayKey } from "./dates";
 import type { TranslationKey } from "./i18n/dictionary";
+import { nbaTile } from "./nba-pages";
+import { enteredNotices } from "./regulator-calendar";
 import { currentRecordsYear, labStreams } from "./stream-records";
 import { corpsSummary, lawInternshipSummary, practicalRecordSummary, teachingPracticeSummary } from "./stream-summaries";
 
@@ -10,8 +12,8 @@ import { corpsSummary, lawInternshipSummary, practicalRecordSummary, teachingPra
  * THE FIGURES ON THE REGISTRAR'S AND THE PRINCIPAL'S TILES (5 Oct 2026): one
  * line of live numbers under each tile the college's streams put on the home
  * — students and faculty, programmes and divisions, exam sessions running,
- * applications and claims waiting, the filings whose window falls in this
- * quarter, books out, lab batches and the practical record signed, drives
+ * applications and claims waiting, the returns whose window is open and that
+ * are not filed yet, books out, lab batches and the practical record signed, drives
  * open, internships under way, the NBA report's state, the year's moot courts,
  * teaching-practice postings and lessons observed — and the NSS unit's year
  * where a stream offers NSS. Every figure is counted on read (nothing stored),
@@ -33,19 +35,9 @@ const FILING_STATUS_KEY: Record<string, TranslationKey> = {
   FILED: "iqac.filingStatus.FILED",
 };
 
-/** The last day of the calendar quarter a day key falls in. */
-export function quarterEnd(dayKey: string): string {
-  const year = Number(dayKey.slice(0, 4));
-  const month = Number(dayKey.slice(5, 7));
-  const endMonth = Math.ceil(month / 3) * 3;
-  const last = new Date(Date.UTC(year, endMonth, 0)).getUTCDate();
-  return `${year}-${String(endMonth).padStart(2, "0")}-${String(last).padStart(2, "0")}`;
-}
-
-/** How many of the regulators' rows that apply to the college have a window touching today … the quarter's end. */
-export function filingsDueThisQuarter(college: Parameters<typeof deadlineApplies>[1], today: string): number {
-  const until = quarterEnd(today);
-  return REGULATOR_DEADLINES.filter((row) => deadlineApplies(row, college) && deadlineWindows(row, today, until).some((w) => w.to >= today)).length;
+/** The returns whose window is open today and that are not marked filed: an examination season, the CAP and AICTE's application are no returns kept here. */
+export function returnsOpen(college: Parameters<typeof deadlineApplies>[1], today: string, filings: readonly { kind: string; year: number; status: string }[], notices: readonly RegulatorNoticeDates[] = []): number {
+  return REGULATOR_DEADLINES.filter((row) => row.filing !== null && deadlineApplies(row, college) && deadlineWindows(withNotices(row, notices), today, today).some((w) => !windowFiled(row.filing, w, filings))).length;
 }
 
 export async function homeFigures(schoolId: string, input: { tiles: readonly HomeTileCode[]; modulesOn: readonly SchoolModuleCode[]; streams: readonly StreamCode[] }): Promise<HomeFigures> {
@@ -87,10 +79,12 @@ export async function homeFigures(schoolId: string, input: { tiles: readonly Hom
       const count = await db.scholarshipClaim.count({ where: { schoolId, status: "APPLIED" } });
       out.scholarships = { key: "streams.figure.scholarships", values: { count } };
     });
-  if (has("iqac") && on("IQAC")) {
-    const count = filingsDueThisQuarter({ kind: school.kind, aicteApprovalRef: school.aicteApprovalRef, naacGrade: school.naacGrade, iqacOn: true, streams }, today);
-    out.iqac = { key: "streams.figure.iqac", values: { count } };
-  }
+  if (has("iqac") && on("IQAC"))
+    job(async () => {
+      const [filings, notices] = await Promise.all([db.collegeFiling.findMany({ where: { schoolId, status: "FILED" }, select: { kind: true, year: true, status: true } }), enteredNotices()]);
+      const count = returnsOpen({ kind: school.kind, aicteApprovalRef: school.aicteApprovalRef, naacGrade: school.naacGrade, streams }, today, filings, notices);
+      out.iqac = { key: "streams.figure.iqac", values: { count } };
+    });
   if (has("library") && on("LIBRARY"))
     job(async () => {
       const count = await db.libraryIssue.count({ where: { schoolId, returnedAt: null } });
@@ -99,7 +93,7 @@ export async function homeFigures(schoolId: string, input: { tiles: readonly Hom
   if (has("labs") && labStreams(streams))
     job(async () => {
       const p = await practicalRecordSummary(schoolId, year);
-      out.labs = { key: "streams.figure.labs", values: { batches: p.batches, signed: p.signed, records: p.records } };
+      out.labs = p.records === 0 ? { key: "streams.figure.labsNone", values: { batches: p.batches } } : { key: "streams.figure.labs", values: { batches: p.batches, signed: p.signed, records: p.records } };
     });
   if (has("placement") && on("PLACEMENT"))
     job(async () => {
@@ -113,18 +107,17 @@ export async function homeFigures(schoolId: string, input: { tiles: readonly Hom
     });
   if (has("nba") && on("IQAC"))
     job(async () => {
-      // An NBA SAR is one per engineering department and year (TA-479): with two or more departments' reports in the
-      // latest year, the tile counts how many of them are signed off rather than showing whichever was generated last.
-      const sars = await db.collegeFiling.findMany({ where: { schoolId, kind: "NBA_SAR" }, orderBy: [{ year: "desc" }, { generatedAt: "desc" }], take: 200, select: { status: true, year: true, departmentId: true } });
-      const sar = sars[0];
-      const latest = new Map<string, string>();
-      for (const r of sars) if (sar && r.year === sar.year && !latest.has(r.departmentId ?? "")) latest.set(r.departmentId ?? "", r.status);
-      const yearLabel = sar ? `${sar.year}–${String((sar.year + 1) % 100).padStart(2, "0")}` : "";
-      out.nba = !sar
+      // With two or more reports in the latest year the tile counts how many are signed off, rather than showing whichever was generated last (TA-479).
+      const n = await nbaTile(schoolId);
+      const year = n ? `${n.year}–${String((n.year + 1) % 100).padStart(2, "0")}` : "";
+      const words = { state: FILING_STATUS_KEY[n?.status ?? ""] ?? ("iqac.filingStatus.DRAFT" as const) };
+      out.nba = !n
         ? { key: "streams.figure.nbaNone", values: {} }
-        : latest.size > 1
-          ? { key: "streams.figure.nbaDepartments", values: { year: yearLabel, done: [...latest.values()].filter((s) => s === "SIGNED_OFF" || s === "FILED").length, count: latest.size } }
-          : { key: "streams.figure.nba", values: { year: yearLabel }, words: { state: FILING_STATUS_KEY[sar.status] ?? "iqac.filingStatus.DRAFT" } };
+        : n.papers > 1
+          ? { key: n.byCourse ? "nbaReport.page.tileReports" : "streams.figure.nbaDepartments", values: { year, done: n.signedOff, count: n.papers } }
+          : n.openItems !== null
+            ? { key: "nbaReport.page.tileReport", values: { year, open: n.openItems }, words }
+            : { key: "streams.figure.nba", values: { year }, words };
     });
   if (has("mootCourt") && streams.includes("LAW"))
     job(async () => {
@@ -134,7 +127,7 @@ export async function homeFigures(schoolId: string, input: { tiles: readonly Hom
   if (has("teachingPractice") && streams.includes("EDUCATION"))
     job(async () => {
       const tp = await teachingPracticeSummary(schoolId, year);
-      out.teachingPractice = { key: "streams.figure.teachingPractice", values: { postings: tp.postings, observed: tp.lessonsObserved, planned: tp.lessonsPlanned } };
+      out.teachingPractice = tp.lessonsPlanned === 0 ? { key: "streams.figure.teachingPracticeNone", values: { postings: tp.postings } } : { key: "streams.figure.teachingPractice", values: { postings: tp.postings, observed: tp.lessonsObserved, planned: tp.lessonsPlanned } };
     });
   let nss: HomeFigures["nss"] = null;
   if (streams.some((s) => streamOffersDuty(s, "NSS_OFFICER")))

@@ -19,7 +19,7 @@ const TOKEN = /\[\[\s*([a-z]+\.[A-Za-z]+)\s*\]\]/g;
 export function TemplatePreview({ palette, locale, title, intro, rows, outro, layout }: { palette: PaletteEntry[]; locale: "en" | "hi" | "mr"; title: string; intro: string; rows: { key: string; label: string; value: string }[]; outro: string; layout: CertificateLayout }) {
   const t = useT();
   const sample = new Map(palette.map((p) => [p.key, p.samples[locale]]));
-  const fill = (text: string) => text.replace(TOKEN, (_whole, key: string) => sample.get(key) ?? "—");
+  const fill = (text: string) => text.replace(TOKEN, (_whole, key: string) => sample.get(key) ?? "—").replaceAll("— (—)", "—");
   const shownRows = rows.filter((r) => r.label.trim() || r.value.trim());
   const muted = "text-fg-muted";
 

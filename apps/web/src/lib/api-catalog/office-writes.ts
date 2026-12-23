@@ -1,6 +1,8 @@
 import * as c from "@edulink/contracts";
 import type { Endpoint } from "./types";
 
+const SCHOOL_KINDS = c.INSTITUTION_KINDS.filter((kind) => !c.isCollegeKind(kind));
+
 /**
  * The rest of the web-only writes a phone user needs (A3-inventory-7, R-3,
  * R-50; risks batch of 5 October 2026), after the ten of OFFICE_YEAR: reopen a
@@ -36,7 +38,7 @@ export const OFFICE_WRITES: Endpoint[] = [
   // ---- the feed (bulletin/actions.ts pin) -----------------------------------
   { method: "POST", path: "/api/v1/shared/bulletin/{postId}/pin", summary: "Pin an approved post to the top of the school's feed ({ pinned: true }) or unpin it ({ pinned: false }); the state already asked for is a no-op; answers the post's state after the call", access: ["ADMIN"], request: c.postPinBodySchema, response: c.postPinnedSchema, emptyBodyStatus: 422, sample: `/api/v1/shared/bulletin/${NONE("post")}/pin`, probe: { body: () => ({ pinned: true }) } },
   // ---- review rounds (admin/reviews/actions.ts closeRound) ------------------
-  { method: "POST", path: "/api/v1/admin/reviews/{roundId}/close", summary: "Close an open review round before its date; a round already closed is a no-op", access: ["ADMIN", "PRINCIPAL"], duties: ["HEAD_PAGES"], response: c.okSchema, emptyBodyStatus: 404, sample: `/api/v1/admin/reviews/${NONE("round")}/close` },
+  { method: "POST", path: "/api/v1/admin/reviews/{roundId}/close", summary: "Close an open review round before its date; a round already closed is a no-op", access: ["ADMIN", "PRINCIPAL"], kinds: SCHOOL_KINDS, duties: ["HEAD_PAGES"], response: c.okSchema, emptyBodyStatus: 404, sample: `/api/v1/admin/reviews/${NONE("round")}/close` },
   // ---- a class's teachers and its register (admin/classes/[classId]/actions.ts) ----
   { method: "POST", path: "/api/v1/admin/classes/{classId}/teachers", summary: "Put a teacher on a class as its lead, a co-teacher or a subject teacher, or change which; a lead marks the register unless told otherwise, a co-teacher does not, a subject teacher never", access: ["ADMIN"], request: c.classTeacherAddBodySchema, reach: "ownSchool", response: c.okSchema, emptyBodyStatus: 422, sample: (f) => (f.classId ? `/api/v1/admin/classes/${f.classId}/teachers` : null), probe: { body: (f) => (f.teacherMembershipId ? { teacherMembershipId: f.teacherMembershipId, role: "CO" } : null) } },
   { method: "POST", path: "/api/v1/admin/classes/{classId}/teachers/remove", summary: "Take one teacher off a class; the stand-in guardianships of its unclaimed pupils pass to whoever remains", access: ["ADMIN"], request: c.classTeacherRemoveBodySchema, reach: "ownSchool", response: c.okSchema, emptyBodyStatus: 422, sample: (f) => (f.classId ? `/api/v1/admin/classes/${f.classId}/teachers/remove` : null), probe: { body: (f) => (f.teacherMembershipId ? { teacherMembershipId: f.teacherMembershipId } : null) } },

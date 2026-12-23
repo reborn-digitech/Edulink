@@ -357,7 +357,6 @@ export async function alumniDirectory(ctx: ActiveContext) {
         mentor: true,
         membership: { select: { joinedAt: true, user: { select: { name: true, preferredName: true, avatarKey: true, email: true } } } },
       },
-      take: 1000,
     }),
     me ? db.alumniProfile.findUnique({ where: { membershipId: me.id } }) : Promise.resolve(null),
   ]);
@@ -421,23 +420,52 @@ export async function leaveAlumniDirectory(ctx: ActiveContext): Promise<Director
 /* The office                                                                  */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * The school's whole register by the year they left: how many, how many are listed, how many are mentors. The one count
+ * behind the office's page and the college's alumni page (placement-alumni.ts), so the two cannot disagree. No limit on
+ * the rows read: a limit is a wrong count once the register passes it.
+ */
+export async function alumniByBatch(schoolId: string): Promise<{ year: number; count: number; listed: number; mentors: number }[]> {
+  const rows = await db.membership.findMany({
+    where: { schoolId, role: "ALUMNUS", status: "ACTIVE", leftAt: null },
+    select: { joinedAt: true, alumniProfile: { select: { listed: true, mentor: true } } },
+  });
+  const byYear = new Map<number, { year: number; count: number; listed: number; mentors: number }>();
+  for (const a of rows) {
+    const year = batchYearOf(a.joinedAt);
+    const b = byYear.get(year) ?? { year, count: 0, listed: 0, mentors: 0 };
+    b.count += 1;
+    if (a.alumniProfile?.listed) b.listed += 1;
+    if (a.alumniProfile?.mentor) b.mentors += 1;
+    byYear.set(year, b);
+  }
+  return [...byYear.values()].sort((a, b) => b.year - a.year);
+}
+
+/** How many of the people found the office's page draws; the counts and the search read everybody. */
+const OFFICE_ROWS = 500;
+
 export async function alumniForOffice(ctx: ActiveContext, q = "") {
   const schoolId = await requireOffice(ctx, false);
   const needle = q.trim();
-  const [feedMode, rows, notes] = await Promise.all([
+  const [feedMode, batches, everyone, notes] = await Promise.all([
     alumniFeedMode(schoolId),
+    alumniByBatch(schoolId),
     db.membership.findMany({
       where: { schoolId, role: "ALUMNUS", status: "ACTIVE", leftAt: null },
       select: { id: true, userId: true, joinedAt: true, user: { select: { name: true, preferredName: true, isMinor: true } }, alumniProfile: true },
-      take: 5000,
     }),
     db.alumniNote.findMany({ where: { schoolId }, orderBy: { createdAt: "desc" }, take: 30, select: { id: true, batchYear: true, title: true, body: true, createdAt: true, recipientCount: true } }),
   ]);
+  const lower = needle.toLowerCase();
+  const nameOf = (r: (typeof everyone)[number]) => r.user.preferredName ?? r.user.name;
+  const found = everyone.filter((r) => !lower || nameOf(r).toLowerCase().includes(lower)).sort((a, b) => batchYearOf(b.joinedAt) - batchYearOf(a.joinedAt) || nameOf(a).localeCompare(nameOf(b)));
+  const rows = found.slice(0, OFFICE_ROWS);
   const classes = await lastClassesOf(schoolId, rows.map((r) => r.userId));
-  const all = rows.map((r) => ({
+  const alumni = rows.map((r) => ({
     membershipId: r.id,
     userId: r.userId,
-    name: r.user.preferredName ?? r.user.name,
+    name: nameOf(r),
     batchYear: batchYearOf(r.joinedAt),
     lastClass: classes.get(r.userId) ?? null,
     isMinor: r.user.isMinor,
@@ -446,21 +474,14 @@ export async function alumniForOffice(ctx: ActiveContext, q = "") {
     muted: r.alumniProfile?.mutedAt != null,
     muteReason: r.alumniProfile?.mutedAt ? r.alumniProfile.muteReason : null,
   }));
-  const byYear = new Map<number, { year: number; count: number; listed: number }>();
-  for (const a of all) {
-    const b = byYear.get(a.batchYear) ?? { year: a.batchYear, count: 0, listed: 0 };
-    b.count += 1;
-    if (a.listed) b.listed += 1;
-    byYear.set(a.batchYear, b);
-  }
-  const lower = needle.toLowerCase();
   return {
     feedMode,
-    batches: [...byYear.values()].sort((a, b) => b.year - a.year),
-    alumni: all
-      .filter((a) => !lower || a.name.toLowerCase().includes(lower))
-      .sort((a, b) => b.batchYear - a.batchYear || a.name.localeCompare(b.name))
-      .slice(0, 500),
+    batches: batches.map((b) => ({ year: b.year, count: b.count, listed: b.listed })),
+    alumni,
+    found: found.length,
+    // Of everybody, not of the rows drawn: the phone prints these two beside the batches.
+    mentors: everyone.filter((r) => r.alumniProfile?.mentor).length,
+    muted: everyone.filter((r) => r.alumniProfile?.mutedAt != null).length,
     notes,
   };
 }

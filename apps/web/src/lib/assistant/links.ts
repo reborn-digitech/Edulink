@@ -46,8 +46,8 @@ export function mayOfferCompose(role: Role): boolean {
  * The cited rows as LINK citations, in the answer's language: only rows whose page the role opens, each once.
  * `cited` is the set of numbers the answer cites. Pure.
  */
-export function linkCitations(links: readonly RowLink[], cited: ReadonlySet<number>, role: Role, language: AssistantLanguage): AssistantCitation[] {
-  const t = translator(language);
+export function linkCitations(links: readonly RowLink[], cited: ReadonlySet<number>, role: Role, language: AssistantLanguage, kind?: string | null): AssistantCitation[] {
+  const t = translator(language, kind);
   const out: AssistantCitation[] = [];
   for (const l of links) {
     if (!cited.has(l.n)) continue;

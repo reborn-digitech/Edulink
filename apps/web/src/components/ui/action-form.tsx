@@ -31,6 +31,7 @@ import { useToast } from "./toast";
  * about no kit field sits by the button at the form's end. Done: a toast with
  * the sentence, the form starts clean (it is re-keyed on the count of times
  * it was done), and `reveal`, when the action gives one, is scrolled into view.
+ * A form that is gone from the page with its own success still says it.
  *
  * Before the script loads the form still posts: React's action state carries
  * the refusal and the typed values into the page drawn afresh.
@@ -102,7 +103,20 @@ export function ActionForm({
 }) {
   const t = useT();
   const { toast } = useToast();
-  const [state, dispatch, pending] = useActionState(action, FORM_IDLE);
+  /** The answer that is in and not drawn yet, kept in the browser; on the server the bare action stands, which is what lets the form post before its script loads. */
+  const undrawn = useRef<FormState | null>(null);
+  const heard = useMemo(
+    () =>
+      typeof window === "undefined"
+        ? action
+        : async (previous: FormState, form: FormData): Promise<FormState> => {
+            const next = await action(previous, form);
+            undrawn.current = next;
+            return next;
+          },
+    [action],
+  );
+  const [state, dispatch, pending] = useActionState(heard, FORM_IDLE);
   const [registry] = useState(createRegistry);
   const claimed = useSyncExternalStore(registry.subscribe, registry.snapshot, () => "");
   const formRef = useRef<HTMLFormElement>(null);
@@ -111,6 +125,7 @@ export function ActionForm({
   // After each answer: a refusal takes the person to the control it is about; a done says so.
   useEffect(() => {
     if (state.idle) return;
+    undrawn.current = null;
     if (state.ok) {
       if (state.message) toast({ tone: "ok", title: state.message });
       if (state.reveal) {
@@ -136,6 +151,18 @@ export function ActionForm({
     }
   }, [state, toast]);
 
+  // A form that goes away with its own success (the page drawn afresh no longer has the row it stood in) is never drawn
+  // with its answer, so it says it on leaving, a note with it, which stays until it is closed.
+  useEffect(
+    () => () => {
+      const last = undrawn.current;
+      undrawn.current = null;
+      if (!last?.ok || !(last.message || last.note)) return;
+      toast(last.note ? { tone: "warn", title: last.message ?? last.note, description: last.message ? last.note : undefined, duration: null } : { tone: "ok", title: last.message! });
+    },
+    [toast],
+  );
+
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -159,6 +186,11 @@ export function ActionForm({
           <p role="alert" className="col-span-full basis-full flex items-start gap-2 rounded-[var(--radius-md)] border border-danger/30 bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
             <WarningCircleIcon weight="fill" className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {state.message}
+          </p>
+        ) : state.ok && state.note ? (
+          <p role="status" className="col-span-full basis-full flex items-start gap-2 rounded-[var(--radius-md)] border border-warn/30 bg-warn-soft px-3 py-2 text-sm font-medium text-warn">
+            <WarningCircleIcon weight="fill" className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span className="whitespace-pre-line">{state.note}</span>
           </p>
         ) : null}
       </form>

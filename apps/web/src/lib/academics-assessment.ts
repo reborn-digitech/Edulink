@@ -1,5 +1,5 @@
 import "server-only";
-import type { InternalSheet } from "@edulink/contracts";
+import { partsGivenBy, type InternalSheet, type LockTotals, type MarksPart, type MarksPlan } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
@@ -8,6 +8,8 @@ import { notify } from "./notify";
 import { readJson, writeJson } from "./json";
 import { academicsCaller, departmentOfMember, headsDepartment, nameOf, namesOf, passingRulesSaved, readCodes, readOutcomes, readPassingRules, registeredStudying, type Caller } from "./academics";
 import { internalTotalHundredths, parseMarks, sumWeights } from "./academics-rules";
+import { coursesOf } from "./exam-cell-academics";
+import { readMarksPlan } from "./marks-plan";
 import type { ActiveContext } from "./session";
 
 /**
@@ -28,10 +30,17 @@ import type { ActiveContext } from "./session";
  * colleague signed for other numbers); a released component's marks are
  * fixed.
  *
+ * A COURSE WITH ITS OWN TABLE OF MARKS (Course.marksPlan, 24 December 2026):
+ * each component counts to one of the parts the college gives, the weights
+ * must fill each part, and the lock keeps every student's figure by part
+ * beside the sum. A course without a table goes by the scheme's internal
+ * total, as it did.
+ *
  * FOR THE EXAMS MODULE: InternalLock, one row per offering, read through
  * `internalTotalsFor(offeringId)` — { outOf, lockedAt, totals: [{
  * studentMembershipId, total }] } with `total` in marks to two decimals out
- * of `outOf` (the scheme's internalMax). Stored once by `lockInternal`, the
+ * of `outOf` (the scheme's internalMax, or the sum of the table's college
+ * parts). Stored once by `lockInternal`, the
  * one writer, and recomputed by data:audit "academics-internal-lock".
  */
 
@@ -41,7 +50,8 @@ const OFFERING = {
   id: true,
   termId: true,
   facultyMembershipId: true,
-  course: { select: { code: true, name: true, outcomes: true, scheme: { select: { name: true, passingRules: true, programme: { select: { departmentId: true } } } } } },
+  courseId: true,
+  course: { select: { code: true, name: true, outcomes: true, marksPlan: true, scheme: { select: { name: true, passingRules: true, programme: { select: { departmentId: true } } } } } },
 } as const;
 
 async function offeringOf(c: Caller, offeringId: string) {
@@ -51,8 +61,26 @@ async function offeringOf(c: Caller, offeringId: string) {
   const isFaculty = o.facultyMembershipId === c.membershipId;
   const isHod = c.role === "HOD" && (await headsDepartment(c, departmentId));
   const sameDepartment = c.role === "FACULTY" || c.role === "HOD" ? (await departmentOfMember(c.schoolId, c.membershipId)) === departmentId : false;
-  return { o, departmentId, isFaculty, isHod, sameDepartment, internalMax: readPassingRules(o.course.scheme.passingRules).internalMax, rulesSaved: passingRulesSaved(o.course.scheme.passingRules) };
+  const rules = o.course.scheme.passingRules;
+  // The course's own table, where the office gave it one, says the maximum; the scheme's stands for every other course.
+  const own = o.course.marksPlan ? (await coursesOf(c.schoolId, [o.courseId])).get(o.courseId) : undefined;
+  const plan = own?.plan ?? null;
+  return { o, departmentId, isFaculty, isHod, sameDepartment, plan, internalMax: plan ? own!.rules.internalMax : readPassingRules(rules).internalMax, rulesSaved: own ? own.rulesSaved : passingRulesSaved(rules) };
 }
+
+/** The part of the table a component counts to: the one there is, else the one it names; null where it names none that the college gives. */
+function placeOf(plan: MarksPlan, partKey: string | null): MarksPart | null {
+  const parts = partsGivenBy(plan, "COLLEGE");
+  return parts.length === 1 ? parts[0]! : (parts.find((p) => p.key === partKey) ?? null);
+}
+
+/** The components that count to one part. */
+const placedIn = <K extends { partKey: string | null }>(plan: MarksPlan, key: string, components: readonly K[]): K[] => components.filter((k) => placeOf(plan, k.partKey)?.key === key);
+
+/** A student's marks by college part, in hundredths. Each is rounded by itself, and the course's internal mark is their sum. */
+const byPart = (plan: MarksPlan, components: readonly { id: string; maxMarks: number; weight: number; partKey: string | null }[], marks: ReadonlyMap<string, number | null>): Record<string, number> =>
+  Object.fromEntries(partsGivenBy(plan, "COLLEGE").map((p) => [p.key, internalTotalHundredths(placedIn(plan, p.key, components), marks)]));
+const sumOf = (parts: Record<string, number>) => Object.values(parts).reduce((a, x) => a + x, 0);
 
 const isLocked = async (offeringId: string) => Boolean(await db.internalLock.findUnique({ where: { offeringId }, select: { id: true } }));
 
@@ -71,25 +99,29 @@ async function registeredOn(offeringId: string) {
 /** The marks sheet: the faculty member, a colleague of the department (to countersign), the HOD, and the office and head to read. */
 export async function internalSheet(ctx: ActiveContext, offeringId: string): Promise<InternalSheet> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD", "ADMIN", "PRINCIPAL"]);
-  const { o, isFaculty, isHod, sameDepartment, internalMax } = await offeringOf(c, offeringId);
+  const { o, isFaculty, isHod, sameDepartment, internalMax, plan } = await offeringOf(c, offeringId);
   const office = c.role === "ADMIN" || c.role === "PRINCIPAL";
   if (!isFaculty && !isHod && !sameDepartment && !office) throw new AccessError("academics.refuseNotYours");
   const [components, students, lock] = await Promise.all([
-    db.internalComponent.findMany({ where: { offeringId }, orderBy: [{ position: "asc" }, { createdAt: "asc" }], select: { id: true, name: true, kind: true, maxMarks: true, weight: true, coCodes: true, moderatedByUserId: true, moderatedAt: true, releasedAt: true, marks: { select: { studentMembershipId: true, marksTenths: true, enteredByUserId: true } } } }),
+    db.internalComponent.findMany({ where: { offeringId }, orderBy: [{ position: "asc" }, { createdAt: "asc" }], select: { id: true, name: true, kind: true, maxMarks: true, weight: true, coCodes: true, partKey: true, moderatedByUserId: true, moderatedAt: true, releasedAt: true, marks: { select: { studentMembershipId: true, marksTenths: true, enteredByUserId: true, moderatedAt: true } } } }),
     registeredOn(offeringId),
     db.internalLock.findUnique({ where: { offeringId }, select: { lockedAt: true, lockedByUserId: true } }),
   ]);
   const userNames = await db.user.findMany({ where: { id: { in: [...components.map((k) => k.moderatedByUserId), lock?.lockedByUserId].filter((x): x is string => Boolean(x)) } }, select: { id: true, name: true, preferredName: true } });
   const userName = new Map(userNames.map((u) => [u.id, nameOf(u)]));
   const rules = components.map((k) => ({ id: k.id, maxMarks: k.maxMarks, weight: k.weight }));
-  const enteredByMe = components.some((k) => k.marks.some((m) => m.enteredByUserId === c.userId));
+  const enteredByMe = components.some((k) => enteredBy(k, c.userId));
+  const parts = plan ? partsGivenBy(plan, "COLLEGE").map((p) => ({ key: p.key, name: p.name, short: p.short, kind: p.kind, max: p.max, placed: sumWeights(placedIn(plan, p.key, components)) })) : undefined;
+  // A course marked in the examination alone has nothing to enter or lock here.
+  const given = !parts || parts.length > 0;
   return {
     offeringId,
     courseCode: o.course.code,
     courseName: o.course.name,
     internalMax,
     weightTotal: sumWeights(components),
-    components: components.map((k) => ({ id: k.id, name: k.name, kind: k.kind as "UNIT_TEST", maxMarks: k.maxMarks, weight: k.weight, coCodes: readCodes(k.coCodes), enteredCount: k.marks.length, moderated: Boolean(k.moderatedAt), moderatedByName: k.moderatedByUserId ? (userName.get(k.moderatedByUserId) ?? null) : null, released: Boolean(k.releasedAt) })),
+    components: components.map((k) => ({ id: k.id, name: k.name, kind: k.kind as "UNIT_TEST", maxMarks: k.maxMarks, weight: k.weight, coCodes: readCodes(k.coCodes), enteredCount: k.marks.length, moderated: Boolean(k.moderatedAt), moderatedByName: k.moderatedByUserId ? (userName.get(k.moderatedByUserId) ?? null) : null, released: Boolean(k.releasedAt), ...(plan ? { partKey: placeOf(plan, k.partKey)?.key ?? null } : {}) })),
+    ...(parts ? { parts } : {}),
     students: students.map((s) => {
       const marks: Record<string, number | null> = {};
       const byComponent = new Map<string, number | null>();
@@ -101,43 +133,79 @@ export async function internalSheet(ctx: ActiveContext, offeringId: string): Pro
         }
       }
       const any = byComponent.size > 0;
-      return { studentMembershipId: s.studentMembershipId, name: s.name, rollNumber: s.rollNumber, marks, total: any ? internalTotalHundredths(rules, byComponent) / 100 : null };
+      const figures = plan && any ? byPart(plan, components, byComponent) : null;
+      return { studentMembershipId: s.studentMembershipId, name: s.name, rollNumber: s.rollNumber, marks, total: any ? (figures ? sumOf(figures) : internalTotalHundredths(rules, byComponent)) / 100 : null, ...(figures ? { parts: Object.fromEntries(Object.entries(figures).map(([key, v]) => [key, v / 100])) } : {}) };
     }),
     locked: lock ? { at: lock.lockedAt.toISOString(), byName: userName.get(lock.lockedByUserId) ?? null } : null,
-    canEnter: !lock && (isFaculty || isHod),
+    canEnter: !lock && given && (isFaculty || isHod),
     canModerate: !lock && sameDepartment && !isFaculty && !enteredByMe,
     canRelease: !lock && isHod,
-    canLock: !lock && isHod,
+    canLock: !lock && given && isHod,
   };
 }
 
-/** A component added or changed by the faculty member or the HOD; refused once locked or released, or when the weights would pass the scheme's internal total. */
-export async function saveComponent(ctx: ActiveContext, offeringId: string, input: { id?: string; name: string; kind: string; maxMarks: number; weight: number; coCodes: string[] }): Promise<{ id: string }> {
+/**
+ * What a saved component keeps as its part. A key the college gives no part by is refused, in a course without a table
+ * too; with several parts and no key the part is asked for, by name. With one part no key is needed or made up.
+ */
+async function partKeyFor(tx: Tx, plan: MarksPlan | null, offeringId: string, input: { id?: string; weight: number; partKey?: string | null }): Promise<string | null> {
+  const sent = input.partKey || null;
+  const parts = plan ? partsGivenBy(plan, "COLLEGE") : [];
+  if (plan && !parts.length) throw new RuleRefusal("academics.refuseNoCollegePart", 422);
+  if (sent && !parts.some((p) => p.key === sent)) throw new RuleRefusal("academics.refuseUnknownPart", 422, undefined, "partKey");
+  // A save that says nothing of the part, as an installed phone's or an older page's, leaves the component where it is.
+  const key = input.id && input.partKey === undefined ? ((await tx.internalComponent.findFirst({ where: { id: input.id, offeringId }, select: { partKey: true } }))?.partKey ?? null) : sent;
+  if (!plan) return key;
+  const part = placeOf(plan, key);
+  if (!part) throw new RuleRefusal("academics.refusePartNeeded", 422, { parts: parts.map((p) => p.name).join(", ") }, "partKey");
+  const others = await tx.internalComponent.findMany({ where: { offeringId, ...(input.id ? { NOT: { id: input.id } } : {}) }, select: { weight: true, partKey: true } });
+  const total = sumWeights(placedIn(plan, part.key, others)) + input.weight;
+  if (total > part.max) throw new RuleRefusal("academics.refuseWeightsOverPart", 422, { part: part.name, max: part.max, total }, "weight");
+  return parts.some((p) => p.key === key) ? key : null;
+}
+
+/**
+ * A component added or changed by the faculty member or the HOD; refused once locked or released, or when the weights
+ * would pass the scheme's internal total, or the table's part it counts to. Placing a component that stood in no part,
+ * as after the office gave the course its table, changes no mark: a released one may be placed, and a countersign stands.
+ */
+export async function saveComponent(ctx: ActiveContext, offeringId: string, input: { id?: string; name: string; kind: string; maxMarks: number; weight: number; coCodes: string[]; partKey?: string | null }): Promise<{ id: string }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
-  const { o, isFaculty, isHod, internalMax } = await offeringOf(c, offeringId);
+  const { o, isFaculty, isHod, internalMax, plan } = await offeringOf(c, offeringId);
   if (!isFaculty && !isHod) throw new AccessError("academics.refuseNotYours");
   if (await isLocked(offeringId)) throw new RuleRefusal("academics.refuseLocked", 409);
   const cos = new Set(readOutcomes(o.course.outcomes).map((x) => x.code));
   const stray = input.coCodes.find((code) => !cos.has(code));
   if (stray) throw new RuleRefusal("academics.refuseUnknownOutcome", 422, { code: stray }, "coCodes");
-  const others = await db.internalComponent.findMany({ where: { offeringId, ...(input.id ? { NOT: { id: input.id } } : {}) }, select: { weight: true } });
-  if (sumWeights(others) + input.weight > internalMax) throw new RuleRefusal("academics.refuseWeightsOver", 422, { max: internalMax }, "weight");
-  const data = { name: input.name, kind: input.kind, maxMarks: input.maxMarks, weight: input.weight, coCodes: writeJson(input.coCodes) };
-  let id: string;
-  try {
+  // Under the offering's lock, as a mark is: two saves at once cannot overfill a part, and none lands after the HOD's lock.
+  const write = async (tx: Tx): Promise<{ id: string; partKey: string | null }> => {
+    await lockOffering(tx, offeringId);
+    if (await tx.internalLock.findUnique({ where: { offeringId }, select: { id: true } })) throw new RuleRefusal("academics.refuseLocked", 409);
+    const partKey = await partKeyFor(tx, plan, offeringId, input);
+    const others = await tx.internalComponent.findMany({ where: { offeringId, ...(input.id ? { NOT: { id: input.id } } : {}) }, select: { weight: true } });
+    if (!plan && sumWeights(others) + input.weight > internalMax) throw new RuleRefusal("academics.refuseWeightsOver", 422, { max: internalMax }, "weight");
+    const data = { name: input.name, kind: input.kind, maxMarks: input.maxMarks, weight: input.weight, coCodes: writeJson(input.coCodes), partKey };
     if (input.id) {
-      const k = await db.internalComponent.findFirst({ where: { id: input.id, offeringId }, select: { id: true, releasedAt: true, marks: { select: { marksTenths: true } } } });
+      const k = await tx.internalComponent.findFirst({ where: { id: input.id, offeringId }, select: { id: true, name: true, kind: true, maxMarks: true, weight: true, coCodes: true, partKey: true, releasedAt: true, marks: { select: { marksTenths: true } } } });
       if (!k) throw new AccessError("access.entryNotFound", "NOT_FOUND");
-      if (k.releasedAt) throw new RuleRefusal("academics.refuseReleased", 409);
+      const placing = plan !== null && placeOf(plan, k.partKey) === null && k.name === input.name && k.kind === input.kind && k.maxMarks === input.maxMarks && k.weight === input.weight && writeJson(readCodes(k.coCodes)) === data.coCodes;
+      if (k.releasedAt && !placing) throw new RuleRefusal("academics.refuseReleased", 409);
       if (k.marks.some((m) => (m.marksTenths ?? 0) > input.maxMarks * 10)) throw new RuleRefusal("academics.refuseOverMax", 422, { max: input.maxMarks }, "maxMarks");
-      await db.internalComponent.update({ where: { id: k.id }, data: { ...data, moderatedAt: null, moderatedByUserId: null } });
-      id = k.id;
-    } else id = (await db.internalComponent.create({ data: { schoolId: c.schoolId, offeringId, position: others.length, ...data }, select: { id: true } })).id;
+      if (placing) await tx.internalComponent.update({ where: { id: k.id }, data: { partKey } });
+      else await tx.internalComponent.update({ where: { id: k.id }, data: { ...data, moderatedAt: null, moderatedByUserId: null, marks: { updateMany: { where: {}, data: { moderatedAt: null, moderatedByUserId: null } } } } });
+      return { id: k.id, partKey };
+    }
+    return { id: (await tx.internalComponent.create({ data: { schoolId: c.schoolId, offeringId, position: others.length, ...data }, select: { id: true } })).id, partKey };
+  };
+  let saved: { id: string; partKey: string | null };
+  try {
+    saved = await db.$tenantTransaction((raw) => write(raw as Tx));
   } catch (e) {
     if (typeof e === "object" && e !== null && (e as { code?: string }).code === "P2002") throw new RuleRefusal("academics.refuseCodeTaken", 409, undefined, "name");
     throw e;
   }
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.internal.component", targetType: "InternalComponent", targetId: id, meta: { offeringId, name: input.name, maxMarks: input.maxMarks, weight: input.weight } });
+  const { id, partKey } = saved;
+  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.internal.component", targetType: "InternalComponent", targetId: id, meta: { offeringId, name: input.name, maxMarks: input.maxMarks, weight: input.weight, ...(partKey ? { part: partKey } : {}) } });
   return { id };
 }
 
@@ -148,7 +216,7 @@ export async function saveComponent(ctx: ActiveContext, offeringId: string, inpu
  * number, or more than the maximum, are skipped and said. A change after the
  * countersign takes it away; a released component is fixed.
  */
-export async function saveInternalMarks(ctx: ActiveContext, offeringId: string, input: { componentId: string; entries?: { studentMembershipId: string; marks: number | null }[]; sheet?: string }): Promise<{ saved: number; skipped: { line: number; reason: "UNKNOWN_STUDENT" | "AMBIGUOUS_STUDENT" | "BAD_MARKS" | "OVER_MAX" }[] }> {
+export async function saveInternalMarks(ctx: ActiveContext, offeringId: string, input: { componentId: string; entries?: { studentMembershipId: string; marks: number | null; typed?: string }[]; sheet?: string }): Promise<{ saved: number; skipped: { line: number; reason: "UNKNOWN_STUDENT" | "AMBIGUOUS_STUDENT" | "BAD_MARKS" | "OVER_MAX" }[] }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
   const { isFaculty, isHod } = await offeringOf(c, offeringId);
   if (!isFaculty && !isHod) throw new AccessError("academics.refuseNotYours");
@@ -157,14 +225,16 @@ export async function saveInternalMarks(ctx: ActiveContext, offeringId: string, 
   if (!k) throw new RuleRefusal("academics.refuseUnknownComponent", 422, undefined, "componentId");
   if (k.releasedAt) throw new RuleRefusal("academics.refuseReleased", 409);
   const students = await registeredOn(offeringId);
-  const ids = new Set(students.map((s) => s.studentMembershipId));
+  const names = new Map(students.map((s) => [s.studentMembershipId, s.name]));
   const skipped: { line: number; reason: "UNKNOWN_STUDENT" | "AMBIGUOUS_STUDENT" | "BAD_MARKS" | "OVER_MAX" }[] = [];
   const rows: { studentMembershipId: string; tenths: number | null }[] = [];
   if (input.entries) {
-    for (const e of input.entries) {
-      if (!ids.has(e.studentMembershipId)) throw new RuleRefusal("academics.refuseNotRegistered", 422, undefined, "entries");
+    for (const [i, e] of input.entries.entries()) {
+      if (!names.has(e.studentMembershipId)) throw new RuleRefusal("academics.refuseNotRegistered", 422, undefined, "entries");
+      // What was typed in the box where it is no number and not AB: refused, and never the null of an absent student.
+      if (e.typed !== undefined) throw new RuleRefusal("academics.refuseBadMarks", 422, { name: names.get(e.studentMembershipId)!, value: e.typed }, `entries.${i}.marks`);
       const tenths = e.marks === null ? null : Math.round(e.marks * 10);
-      if (tenths !== null && tenths > k.maxMarks * 10) throw new RuleRefusal("academics.refuseOverMax", 422, { max: k.maxMarks }, "entries");
+      if (tenths !== null && tenths > k.maxMarks * 10) throw new RuleRefusal("academics.refuseOverMaxOf", 422, { name: names.get(e.studentMembershipId)!, max: k.maxMarks }, `entries.${i}.marks`);
       rows.push({ studentMembershipId: e.studentMembershipId, tenths });
     }
   } else if (input.sheet) {
@@ -226,6 +296,59 @@ export async function saveInternalMarks(ctx: ActiveContext, offeringId: string, 
   return { saved: rows.length, skipped };
 }
 
+/** Whether this person entered a mark of the test. One brought from another division (carryMarks) comes with its countersign while the test has none, and does not keep that division's teacher from countersigning here. */
+const enteredBy = (k: { moderatedAt: Date | null; marks: { enteredByUserId: string; moderatedAt: Date | null }[] }, userId: string) => k.marks.some((m) => m.enteredByUserId === userId && (m.moderatedAt === null || k.moderatedAt !== null));
+
+/** One test of two classes of a course: the same name, whatever its letters' case, the same kind and the same maximum. */
+const testKey = (k: { name: string; kind: string; maxMarks: number }) => `${k.name.trim().toLowerCase()}|${k.kind}|${k.maxMarks}`;
+
+/**
+ * A student's test marks brought along to the classes they are now registered on, from any other class of the same
+ * course and term (a change of division; the owner, 22 December 2026). A mark is copied where the class has the same
+ * test and no mark stands, never into locked marks; the old class keeps its own row. A mark countersigned there stays
+ * countersigned. One that is not takes the test's countersign away, as any later mark does, and does not enter a
+ * released test, whose marks are fixed. In a course with its own table of marks, a test that counts to another part in
+ * the new class is another test. The tests whose marks stay behind are answered, for the office to be told.
+ */
+export async function carryMarks(tx: Tx, schoolId: string, studentMembershipId: string, offeringIds: readonly string[]): Promise<{ offeringId: string; courseCode: string; courseName: string; test: string }[]> {
+  if (!offeringIds.length) return [];
+  const component = { id: true, name: true, kind: true, maxMarks: true, partKey: true, moderatedAt: true, releasedAt: true } as const;
+  const mine = await tx.internalMark.findMany({ where: { schoolId, studentMembershipId }, orderBy: { enteredAt: "desc" }, select: { marksTenths: true, enteredByUserId: true, enteredAt: true, moderatedByUserId: true, moderatedAt: true, component: { select: { ...component, offeringId: true, offering: { select: { termId: true, courseId: true, lock: { select: { id: true } } } } } } } });
+  if (!mine.length) return [];
+  const offerings = await tx.courseOffering.findMany({ where: { schoolId, id: { in: [...offeringIds] } }, orderBy: { id: "asc" }, select: { id: true, termId: true, courseId: true, course: { select: { code: true, name: true, marksPlan: true } } } });
+  const left: { offeringId: string; courseCode: string; courseName: string; test: string }[] = [];
+  for (const o of offerings) {
+    const brought = mine.filter((m) => m.component.offeringId !== o.id && m.component.offering.termId === o.termId && m.component.offering.courseId === o.courseId);
+    if (!brought.length) continue;
+    await lockOffering(tx, o.id);
+    const locked = await tx.internalLock.findUnique({ where: { offeringId: o.id }, select: { id: true } });
+    const tests = new Map((await tx.internalComponent.findMany({ where: { offeringId: o.id }, select: component })).map((k) => [testKey(k), k]));
+    const stands = new Set((await tx.internalMark.findMany({ where: { studentMembershipId, component: { offeringId: o.id } }, select: { componentId: true } })).map((m) => m.componentId));
+    const seen = new Set<string>();
+    const plan = readMarksPlan(o.course.marksPlan);
+    for (const m of brought) {
+      const key = testKey(m.component);
+      const named = tests.get(key);
+      const [there, here] = plan && named ? [placeOf(plan, m.component.partKey), placeOf(plan, named.partKey)] : [null, null];
+      const to = there && here && there.key !== here.key ? undefined : named;
+      if (seen.has(key) || (to && stands.has(to.id))) continue;
+      seen.add(key);
+      const signed = m.moderatedAt !== null;
+      if (locked || !to || (to.releasedAt && !signed)) {
+        // The old class's own lock already holds the student's total.
+        if (!(locked && m.component.offering.lock)) left.push({ offeringId: o.id, courseCode: o.course.code, courseName: o.course.name, test: m.component.name });
+        continue;
+      }
+      await tx.internalMark.create({ data: { schoolId, componentId: to.id, studentMembershipId, marksTenths: m.marksTenths, enteredByUserId: m.enteredByUserId, enteredAt: m.enteredAt, moderatedByUserId: m.moderatedByUserId, moderatedAt: m.moderatedAt } });
+      if (to.moderatedAt && !signed) {
+        await tx.internalComponent.update({ where: { id: to.id }, data: { moderatedAt: null, moderatedByUserId: null } });
+        await tx.internalMark.updateMany({ where: { componentId: to.id }, data: { moderatedAt: null, moderatedByUserId: null } });
+      }
+    }
+  }
+  return left;
+}
+
 /** The offering's row, held to the end of the transaction: the one lock a save, a countersign, a release and the HOD's lock of its internal marks queue on (TA-238). */
 async function lockOffering(tx: Tx, offeringId: string): Promise<void> {
   await tx.$queryRaw`SELECT 1 FROM "CourseOffering" WHERE "id" = ${offeringId} FOR UPDATE`;
@@ -234,11 +357,11 @@ async function lockOffering(tx: Tx, offeringId: string): Promise<void> {
 /** A second member of the department countersigns a component: not its teacher, not anyone who entered its marks; every registered student must have an entry. */
 export async function moderateComponent(ctx: ActiveContext, componentId: string): Promise<{ changed: boolean }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
-  const k = await db.internalComponent.findFirst({ where: { id: componentId, schoolId: c.schoolId }, select: { id: true, offeringId: true, moderatedAt: true, marks: { select: { studentMembershipId: true, enteredByUserId: true } } } });
+  const k = await db.internalComponent.findFirst({ where: { id: componentId, schoolId: c.schoolId }, select: { id: true, offeringId: true, moderatedAt: true, marks: { select: { studentMembershipId: true, enteredByUserId: true, moderatedAt: true } } } });
   if (!k) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const { isFaculty, sameDepartment } = await offeringOf(c, k.offeringId);
   if (!sameDepartment) throw new AccessError("academics.refuseOtherDepartment");
-  if (isFaculty || k.marks.some((m) => m.enteredByUserId === c.userId)) throw new RuleRefusal("academics.refuseOwnModeration", 409);
+  if (isFaculty || enteredBy(k, c.userId)) throw new RuleRefusal("academics.refuseOwnModeration", 409);
   if (await isLocked(k.offeringId)) throw new RuleRefusal("academics.refuseLocked", 409);
   if (k.moderatedAt) return { changed: false };
   const students = await registeredOn(k.offeringId);
@@ -249,9 +372,9 @@ export async function moderateComponent(ctx: ActiveContext, componentId: string)
     const tx = raw as Tx;
     await lockOffering(tx, k.offeringId);
     if (await tx.internalLock.findUnique({ where: { offeringId: k.offeringId }, select: { id: true } })) throw new RuleRefusal("academics.refuseLocked", 409);
-    const fresh = await tx.internalComponent.findUniqueOrThrow({ where: { id: k.id }, select: { moderatedAt: true, marks: { select: { studentMembershipId: true, enteredByUserId: true } } } });
+    const fresh = await tx.internalComponent.findUniqueOrThrow({ where: { id: k.id }, select: { moderatedAt: true, marks: { select: { studentMembershipId: true, enteredByUserId: true, moderatedAt: true } } } });
     if (fresh.moderatedAt) return false;
-    if (fresh.marks.some((m) => m.enteredByUserId === c.userId)) throw new RuleRefusal("academics.refuseOwnModeration", 409);
+    if (enteredBy(fresh, c.userId)) throw new RuleRefusal("academics.refuseOwnModeration", 409);
     const entered = new Set(fresh.marks.map((m) => m.studentMembershipId));
     if (!students.length || students.some((s) => !entered.has(s.studentMembershipId))) throw new RuleRefusal("academics.refuseIncomplete", 409);
     const moved = await tx.internalComponent.updateMany({ where: { id: k.id, moderatedAt: null }, data: { moderatedAt: now, moderatedByUserId: c.userId } });
@@ -291,55 +414,76 @@ export async function releaseComponent(ctx: ActiveContext, componentId: string):
   return { changed: true };
 }
 
+/** A table's lock: every component in a part of it, and every part full to its maximum. */
+function checkPartsFull(plan: MarksPlan, components: readonly { name: string; weight: number; partKey: string | null }[]): void {
+  const stray = components.filter((k) => !placeOf(plan, k.partKey));
+  if (stray.length) throw new RuleRefusal("academics.refuseNotPlaced", 409, { tests: stray.map((k) => k.name).join(", ") });
+  for (const p of partsGivenBy(plan, "COLLEGE")) {
+    const placed = sumWeights(placedIn(plan, p.key, components));
+    if (placed !== p.max) throw new RuleRefusal("academics.refusePartNotFull", 409, { part: p.name, placed, max: p.max });
+  }
+}
+
 /**
  * The HOD locks an offering's internal marks: the weights add to the
- * scheme's internal total, every component is countersigned, every
+ * scheme's internal total, or fill each college part of the course's own
+ * table, every component is countersigned, every
  * registered student has an entry in each. The totals are frozen into
  * InternalLock (the exams module's to read); from here every change is 409.
  */
 export async function lockInternal(ctx: ActiveContext, offeringId: string): Promise<{ changed: boolean }> {
   const c = await academicsCaller(ctx, ["HOD"]);
-  const { o, isHod, internalMax, rulesSaved } = await offeringOf(c, offeringId);
+  const { o, isHod, internalMax, rulesSaved, plan } = await offeringOf(c, offeringId);
   if (!isHod) throw new AccessError("academics.refuseOtherDepartment");
   if (await isLocked(offeringId)) return { changed: false };
   // No lock on a guessed maximum (the owner's choice on TA-070): the totals would be frozen out of a figure nobody saved.
   if (!rulesSaved) throw new RuleRefusal("academics.refuseRulesUnsaved", 409, { schemes: o.course.scheme.name });
+  if (plan && !partsGivenBy(plan, "COLLEGE").length) throw new RuleRefusal("academics.refuseNoCollegePart", 409);
   const students = await registeredOn(offeringId);
   // The marks are read and the totals frozen under the offering's lock (TA-238), so a save that passed its own
   // lock check either wrote before (and is in the totals, or took a countersign away) or waits and is refused.
-  const totals = await db.$tenantTransaction(async (raw) => {
+  const locked = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     await lockOffering(tx, offeringId);
     if (await tx.internalLock.findUnique({ where: { offeringId }, select: { id: true } })) return null;
-    const components = await tx.internalComponent.findMany({ where: { offeringId }, select: { id: true, maxMarks: true, weight: true, moderatedAt: true, marks: { select: { studentMembershipId: true, marksTenths: true } } } });
-    if (!components.length || sumWeights(components) !== internalMax) throw new RuleRefusal("academics.refuseWeightsNotTotal", 409, { max: internalMax, total: sumWeights(components) });
+    // The course's table stands still from here on: the office's save takes the same row, and refuses once a lock is there.
+    const [table] = await tx.$queryRaw<{ marksPlan: string | null }[]>`SELECT "marksPlan" FROM "Course" WHERE "id" = ${o.courseId} FOR SHARE`;
+    if ((table?.marksPlan ?? null) !== o.course.marksPlan) throw new RuleRefusal("academics.refuseTableChanged", 409);
+    // So does the scheme, whose save takes its courses' rows: its maximum is read again here, and a new one is what the tests must add to.
+    const { scheme } = await tx.course.findUniqueOrThrow({ where: { id: o.courseId }, select: { scheme: { select: { passingRules: true } } } });
+    const outOf = plan ? internalMax : readPassingRules(scheme.passingRules).internalMax;
+    const components = await tx.internalComponent.findMany({ where: { offeringId }, orderBy: [{ position: "asc" }, { createdAt: "asc" }], select: { id: true, name: true, maxMarks: true, weight: true, partKey: true, moderatedAt: true, marks: { select: { studentMembershipId: true, marksTenths: true } } } });
+    if (plan) checkPartsFull(plan, components);
+    else if (!components.length || sumWeights(components) !== outOf) throw new RuleRefusal("academics.refuseWeightsNotTotal", 409, { max: outOf, total: sumWeights(components) });
     if (components.some((k) => !k.moderatedAt)) throw new RuleRefusal("academics.refuseNotModerated", 409);
     if (components.some((k) => students.some((s) => !k.marks.some((m) => m.studentMembershipId === s.studentMembershipId)))) throw new RuleRefusal("academics.refuseIncomplete", 409);
-    const frozen = lockTotals(components, students.map((s) => s.studentMembershipId));
-    await tx.internalLock.create({ data: { schoolId: c.schoolId, offeringId, termId: o.termId, outOf: internalMax, totalsJson: writeJson(frozen), lockedByUserId: c.userId } });
-    return frozen;
+    const frozen = lockTotals(components, students.map((s) => s.studentMembershipId), plan);
+    await tx.internalLock.create({ data: { schoolId: c.schoolId, offeringId, termId: o.termId, outOf, totalsJson: writeJson(frozen), lockedByUserId: c.userId } });
+    return { students: frozen.length, outOf };
   });
-  if (!totals) return { changed: false };
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.internal.lock", targetType: "CourseOffering", targetId: offeringId, meta: { students: totals.length, outOf: internalMax } });
+  if (!locked) return { changed: false };
+  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.internal.lock", targetType: "CourseOffering", targetId: offeringId, meta: locked });
   return { changed: true };
 }
 
-/** The frozen totals, in the order of the students: the one computation the lock and the audit share. */
-export function lockTotals(components: { id: string; maxMarks: number; weight: number; marks: { studentMembershipId: string; marksTenths: number | null }[] }[], studentIds: string[]): { studentMembershipId: string; totalHundredths: number }[] {
+/** The frozen totals, in the order of the students: the one computation the lock and the audit share. By the course's own table, each student's figure by part is beside their sum. */
+export function lockTotals(components: { id: string; maxMarks: number; weight: number; partKey?: string | null; marks: { studentMembershipId: string; marksTenths: number | null }[] }[], studentIds: string[], plan: MarksPlan | null = null): LockTotals {
   return studentIds.map((sid) => {
     const marks = new Map<string, number | null>();
     for (const k of components) {
       const m = k.marks.find((x) => x.studentMembershipId === sid);
       if (m) marks.set(k.id, m.marksTenths);
     }
-    return { studentMembershipId: sid, totalHundredths: internalTotalHundredths(components, marks) };
+    if (!plan) return { studentMembershipId: sid, totalHundredths: internalTotalHundredths(components, marks) };
+    const parts = byPart(plan, components.map((k) => ({ ...k, partKey: k.partKey ?? null })), marks);
+    return { studentMembershipId: sid, totalHundredths: sumOf(parts), parts };
   });
 }
 
 /**
  * THE EXAMS MODULE'S READ: an offering's locked internal totals, or null
  * while it is not locked. `total` is in marks to two decimals, out of
- * `outOf` (the scheme's internalMax).
+ * `outOf`.
  */
 export async function internalTotalsFor(offeringId: string): Promise<{ offeringId: string; termId: string; outOf: number; lockedAt: string; totals: { studentMembershipId: string; total: number }[] } | null> {
   const lock = await db.internalLock.findUnique({ where: { offeringId }, select: { offeringId: true, termId: true, outOf: true, lockedAt: true, totalsJson: true } });
@@ -348,12 +492,19 @@ export async function internalTotalsFor(offeringId: string): Promise<{ offeringI
   return { offeringId: lock.offeringId, termId: lock.termId, outOf: lock.outOf, lockedAt: lock.lockedAt.toISOString(), totals: totals.map((t) => ({ studentMembershipId: t.studentMembershipId, total: t.totalHundredths / 100 })) };
 }
 
-/** What a student sees: the components released to them, with their marks. */
+/** What a student sees: the components released to them, with their marks, and the part each counts to where the course's own table has several. */
 export async function releasedMarksFor(studentMembershipId: string, termId: string) {
-  const regs = await db.courseRegistration.findMany({ where: { studentMembershipId, termId, status: "REGISTERED" }, select: { offeringId: true, offering: { select: { course: { select: { code: true, name: true } }, components: { where: { releasedAt: { not: null } }, orderBy: { position: "asc" }, select: { name: true, kind: true, maxMarks: true, weight: true, marks: { where: { studentMembershipId }, select: { marksTenths: true } } } } } } } });
+  const regs = await db.courseRegistration.findMany({ where: { studentMembershipId, termId, status: "REGISTERED" }, select: { offeringId: true, schoolId: true, offering: { select: { courseId: true, course: { select: { code: true, name: true, marksPlan: true } }, components: { where: { releasedAt: { not: null } }, orderBy: { position: "asc" }, select: { name: true, kind: true, maxMarks: true, weight: true, partKey: true, marks: { where: { studentMembershipId }, select: { marksTenths: true } } } } } } } });
+  const own = regs.filter((r) => r.offering.course.marksPlan);
+  const facts = own.length ? await coursesOf(own[0]!.schoolId, own.map((r) => r.offering.courseId)) : new Map<string, never>();
+  const partOf = (courseId: string, partKey: string | null) => {
+    const plan = facts.get(courseId)?.plan;
+    const part = plan && partsGivenBy(plan, "COLLEGE").length > 1 ? placeOf(plan, partKey) : null;
+    return part ? { part: part.name } : {};
+  };
   return regs
     .filter((r) => r.offering.components.length)
-    .map((r) => ({ offeringId: r.offeringId, courseCode: r.offering.course.code, courseName: r.offering.course.name, components: r.offering.components.map((k) => ({ name: k.name, kind: k.kind as "UNIT_TEST", maxMarks: k.maxMarks, weight: k.weight, marks: k.marks[0]?.marksTenths === null || k.marks[0] === undefined ? null : k.marks[0].marksTenths / 10 })) }));
+    .map((r) => ({ offeringId: r.offeringId, courseCode: r.offering.course.code, courseName: r.offering.course.name, components: r.offering.components.map((k) => ({ name: k.name, kind: k.kind as "UNIT_TEST", maxMarks: k.maxMarks, weight: k.weight, marks: k.marks[0]?.marksTenths === null || k.marks[0] === undefined ? null : k.marks[0].marksTenths / 10, ...partOf(r.offering.courseId, k.partKey) })) }));
 }
 
 /** The components of the department's offerings this member may countersign (for their home). */
@@ -361,7 +512,7 @@ export async function toModerateFor(c: Caller): Promise<{ componentId: string; o
   const dept = await departmentOfMember(c.schoolId, c.membershipId);
   if (!dept) return [];
   const rows = await db.internalComponent.findMany({
-    where: { schoolId: c.schoolId, moderatedAt: null, offering: { lock: null, course: { scheme: { programme: { departmentId: dept } } }, NOT: { facultyMembershipId: c.membershipId } }, marks: { some: {}, none: { enteredByUserId: c.userId } } },
+    where: { schoolId: c.schoolId, moderatedAt: null, offering: { lock: null, course: { scheme: { programme: { departmentId: dept } } }, NOT: { facultyMembershipId: c.membershipId } }, marks: { some: {}, none: { enteredByUserId: c.userId, moderatedAt: null } } },
     select: { id: true, name: true, offeringId: true, offering: { select: { facultyMembershipId: true, course: { select: { code: true } } } } },
     take: 50,
   });

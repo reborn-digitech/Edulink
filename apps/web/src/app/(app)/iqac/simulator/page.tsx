@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { NaacFrameworkCode, ScenarioCompare } from "@edulink/contracts";
+import type { NaacListCode, ScenarioCompare } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { benchmarkStatus } from "@/lib/iqac-benchmarks";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
-import { DeskNav, IqacFlash, NotAScore } from "@/components/iqac/parts";
+import { day, DeskNav, IqacFlash, NotAScore } from "@/components/iqac/parts";
 import { NaacInsightsSection } from "@/components/iqac/insights";
 import { NaacSimulator } from "@/components/iqac/simulator";
 import { ScenarioPanel } from "@/components/iqac/scenarios";
@@ -88,6 +88,14 @@ export default async function SimulatorPage({ searchParams }: { searchParams: Pr
     );
   }
   const cycle = cycles.items.find((c) => c.id === cycleId)!;
+  if (cycle.ownManual) {
+    return (
+      <div className="space-y-5">
+        {header}
+        <EmptyState title={t("iqac.refuseOwnManual")} description={cycle.ownManual} />
+      </div>
+    );
+  }
   const base = `cycle=${cycleId}`;
   const back = `/iqac/simulator?${base}`;
   const [today, loaded, list, compare, shown] = await Promise.all([
@@ -98,7 +106,13 @@ export default async function SimulatorPage({ searchParams }: { searchParams: Pr
     query.insights ? orRefusal(t, () => naacInsights(ctx, { scenarioId: query.insights })) : Promise.resolve(null),
   ]);
   const refusal = loaded?.refusal ?? compare?.refusal ?? shown?.refusal ?? null;
-  const initial = loaded?.value?.inputs ?? today.inputs;
+  // A scenario made before the cycle moved to another list: of its figures only those the present list reads too are
+  // taken, and the scores of today, as one number is another question there.
+  const otherList = loaded?.value ? (loaded.value.list ?? loaded.value.framework) !== (today.list ?? today.framework) : false;
+  const kept = Object.entries(loaded?.value?.inputs.facts ?? {}).filter(([k]) => today.inputs.facts[k] !== undefined);
+  // One saved without the ranking's figures takes today's for them, on any list.
+  const nirf = loaded?.value?.inputs.nirf ?? today.inputs.nirf;
+  const initial = !loaded?.value ? today.inputs : otherList ? { ...today.inputs, facts: { ...today.inputs.facts, ...Object.fromEntries(kept) }, nirf } : { ...loaded.value.inputs, nirf };
   return (
     <div className="space-y-5" id="top">
       {header}
@@ -111,7 +125,7 @@ export default async function SimulatorPage({ searchParams }: { searchParams: Pr
               <SelectField name="cycle" label={t("iqac.cycleTitle")} defaultValue={cycleId}>
                 {cycles.items.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.windowFrom} – {c.windowTo}
+                    {day(c.windowFrom, locale)} – {day(c.windowTo, locale)}
                   </option>
                 ))}
               </SelectField>
@@ -122,9 +136,9 @@ export default async function SimulatorPage({ searchParams }: { searchParams: Pr
           </CardBody>
         </Card>
       ) : null}
-      {loaded?.value ? <p className="text-sm font-medium">{t("insights.scenarioBanner", { name: list.items.find((s) => s.id === query.load)?.name ?? "" })}</p> : null}
+      {loaded?.value ? <p className="text-sm font-medium">{t("insights.scenarioBanner", { name: list.items.find((s) => s.id === query.load)?.name ?? "" }) + (otherList ? ` ${t("insights.scenarioOtherList")}` : "")}</p> : null}
       {/* `key`: a loaded scenario starts the simulator afresh. */}
-      <NaacSimulator key={query.load ?? "today"} framework={today.framework as NaacFrameworkCode} baseline={today.inputs} initial={initial} cycleId={cycleId} back={back} canSave={(ctx.role === "IQAC" || ctx.role === "PRINCIPAL") && cycle.status !== "CLOSED"} />
+      <NaacSimulator key={query.load ?? "today"} framework={(today.list ?? today.framework) as NaacListCode} baseline={today.inputs} initial={initial} ranking={today.nirfBasis} cycleId={cycleId} back={back} canSave={(ctx.role === "IQAC" || ctx.role === "PRINCIPAL") && cycle.status !== "CLOSED"} />
       <ScenarioPanel t={t} locale={locale} list={list} base={base} back={back} compare={compare?.value ?? null} />
       {shown?.value ? <NaacInsightsSection t={t} insights={shown.value} role={ctx.role} locale={locale} back={back} simulatorHref={null} /> : null}
     </div>

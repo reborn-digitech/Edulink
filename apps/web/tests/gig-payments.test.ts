@@ -397,10 +397,11 @@ describe("a paid seat, from the order to Razorpay's release", () => {
     expect(await familyPayment(g2(), p.id)).toMatchObject({ status: "HELD", bookingStatus: "CONFIRMED", checkout: null, receiptNumber: p.receiptNumber });
     await expect(familyPayment(g1(), p.id)).rejects.toBeInstanceOf(AccessError);
     const receipt = await familyReceipt(g2(), p.id);
-    expect(receipt).toMatchObject({ receiptNumber: p.receiptNumber, amountPaise: 10000, expertName: `ZZ expert ${STAMP}`, pupilName: `ZZ p2 ${STAMP}`, payerName: `ZZ g2 ${STAMP}`, collectedBy: "ZZ Shalaghar Test Private Limited", refundedAt: null });
+    expect(receipt).toMatchObject({ receiptNumber: p.receiptNumber, amountPaise: 10000, expertName: `ZZ expert ${STAMP}`, pupilName: `ZZ p2 ${STAMP}`, payerName: `ZZ g2 ${STAMP}`, collectedBy: "ZZ Shalaghar Test Private Limited", refundedAt: null, atCollege: false });
     expect(JSON.stringify(receipt)).not.toContain("7640");
     await expect(familyReceipt(g1(), p.id)).rejects.toBeInstanceOf(AccessError);
     expect((await renderReceiptPdf(receipt, "mr")).subarray(0, 5).toString()).toBe("%PDF-");
+    expect((await renderReceiptPdf({ ...receipt, atCollege: true }, "mr")).subarray(0, 5).toString()).toBe("%PDF-");
     const other = await heldSeat();
     expect(await paymentOf(other.bookingId)).toMatchObject({ receiptSerial: 2, receiptNumber: `${PREFIX}R/${financialYearOf(new Date()).slice(2)}/000002` });
   });

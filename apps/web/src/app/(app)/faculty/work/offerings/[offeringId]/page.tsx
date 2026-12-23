@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
+import { ActionForm } from "@/components/ui/action-form";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { DateTimeField } from "@/components/ui/date-time-field";
 import { FileField } from "@/components/ui/file-field";
@@ -52,7 +53,7 @@ export default async function OfferingWorkPage({ params, searchParams }: { param
       <Card>
         <CardHeader icon={<PlusIcon weight="duotone" className="size-5" />} title={t("collegeWork.setTitle")} description={t("collegeWork.setBody")} />
         <CardBody>
-          <form action={setWorkAction} className="grid gap-4 sm:grid-cols-2">
+          <ActionForm action={setWorkAction} className="grid gap-4 sm:grid-cols-2">
             <input type="hidden" name="offeringId" value={view.offeringId} />
             <TextField label={t("collegeWork.fieldTitle")} name="title" required minLength={2} maxLength={200} className="sm:col-span-2" />
             <TextAreaField label={t("collegeWork.fieldBody")} name="body" rows={4} maxLength={20000} className="sm:col-span-2" />
@@ -68,7 +69,7 @@ export default async function OfferingWorkPage({ params, searchParams }: { param
               <Button type="submit" name="publish" value="true">{t("collegeWork.publishNow")}</Button>
               <Button type="submit" name="publish" value="false" variant="secondary">{t("collegeWork.saveDraft")}</Button>
             </div>
-          </form>
+          </ActionForm>
         </CardBody>
       </Card>
       <Card>

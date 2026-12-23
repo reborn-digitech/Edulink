@@ -12,3 +12,11 @@ export function roleLabel(t: (key: TranslationKey) => string, role: string, plur
   if (!["admin", "principal", "teacher", "student", "parent", "expert", "driver", "librarian", "warden", "alumnus", "faculty", "hod", "examController", "iqac", "tpo", "accounts", "recruiter", "support"].includes(r)) return role;
   return t(`role.${r}${plural ? "Plural" : ""}` as TranslationKey);
 }
+
+const RANKS = ["PRINCIPAL", "PROFESSOR", "ASSOCIATE_PROFESSOR", "ASSISTANT_PROFESSOR", "LECTURER", "VISITING_FACULTY"];
+
+/** A staff record's designation as the web's lib/said.ts reads it: the rank's name where its code was stored, else what the office typed. */
+export function designationText(t: (key: TranslationKey) => string, designation: string | null | undefined): string | null {
+  if (!designation) return null;
+  return RANKS.includes(designation) ? t(`iqac.designation.${designation}` as TranslationKey) : designation;
+}

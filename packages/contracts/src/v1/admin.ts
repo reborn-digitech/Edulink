@@ -63,6 +63,8 @@ export const adminOverviewSchema = z.object({
   }),
   counts: z.object({
     teachers: z.number().int(),
+    /** At a college alone, which has no teachers by that role: its faculty and heads of department. */
+    faculty: z.number().int().optional(),
     students: z.number().int(),
     classes: z.number().int(),
     pendingInvites: z.number().int(),
@@ -137,6 +139,8 @@ export const adminPeopleSchema = z.object({
   roleCounts: z.array(z.object({ role: z.string(), count: z.number().int() })),
   suspendedCount: z.number().int(),
   leftCount: z.number().int(),
+  /** The institution's management is the Government's, as the office says under Filings: the law on paying somebody who leaves within two working days is not its. */
+  government: z.boolean().optional(),
   filters: z.object({
     q: z.string(),
     role: schoolRoleSchema.nullable(),
@@ -543,6 +547,8 @@ const leaveRowSchema = z.object({
   applicantName: z.string(),
   applicantMembershipId: id,
   nominatedName: z.string().nullable(),
+  /** The colleague suggested to cover, by id: two colleagues may share a name. Absent from an older server. */
+  nominatedMembershipId: id.nullable().optional(),
   decidedByName: z.string().nullable(),
   decidedAt: isoOrNull,
 });
@@ -861,6 +867,9 @@ export const adminLeaveSchema = z.object({
       suggestions: z.object({
         lessonCount: z.number().int(),
         candidates: z.array(coverCandidateSchema),
+        /** A college lecturer's lectures on the leave days, all counted, and the first of them. The office or the head of department names who takes each on the lecture substitution board. */
+        lectureCount: z.number().int().optional(),
+        lectures: z.array(z.object({ dateKey, startMinute: z.number().int(), endMinute: z.number().int(), courseCode: z.string(), courseName: z.string(), divisionName: z.string().nullable() })).optional(),
         groups: z.array(
           z.object({
             classId: id,
@@ -955,6 +964,10 @@ export type LegalNameReason = z.infer<typeof legalNameReasonSchema>;
 export const STAFF_APPOINTED_SUBJECTS = ["MATHEMATICS", "EVS", "MUSIC", "SCIENCE", "SOCIAL_SCIENCE", "ACCOUNTANCY", "BIOLOGY", "BUSINESS_STUDIES", "CHEMISTRY", "COMPUTER_SCIENCE", "ECONOMICS", "GEOGRAPHY", "HISTORY", "PHYSICS", "POLITICAL_SCIENCE", "PSYCHOLOGY", "HINDI", "SANSKRIT", "URDU", "ENGLISH", "REGIONAL_LANGUAGE", "SOCIOLOGY", "STATISTICS", "ART", "PHYSICAL_EDUCATION", "WORK_EDUCATION"] as const;
 export const staffAppointedSubjectSchema = z.enum(STAFF_APPOINTED_SUBJECTS);
 export type StaffAppointedSubject = z.infer<typeof staffAppointedSubjectSchema>;
+/** What a college of education also appoints a teacher for (the NCTE's return); a second list, as the government's own above is not ours to lengthen. */
+export const COLLEGE_APPOINTED_SUBJECTS = ["FOUNDATIONS_OF_EDUCATION", "HEALTH_PHYSICAL_EDUCATION", "PERFORMING_FINE_ARTS"] as const;
+export const collegeAppointedSubjectSchema = z.enum(COLLEGE_APPOINTED_SUBJECTS);
+export type CollegeAppointedSubject = z.infer<typeof collegeAppointedSubjectSchema>;
 
 /* -------------------------------------------------------------------------- */
 /* The staff record, and a pupil's leaving, from the phone                     */
@@ -981,6 +994,8 @@ export const staffRecordSaveSchema = z.object({
   professionalQualification: recordText(4),
   appointmentType: recordText(16),
   appointedSubject: recordText(32),
+  /** The person's own starting time at a college, minutes from midnight; null reads the college's. The one key that may be left out: it then stays as it stands. */
+  checkInMinute: z.number().int().min(0).max(1439).nullable().optional(),
 });
 export type StaffRecordSave = z.infer<typeof staffRecordSaveSchema>;
 
@@ -991,6 +1006,8 @@ export const staffRecordViewSchema = z.object({
   role: z.string(),
   canEdit: z.boolean(),
   record: staffRecordSaveSchema,
+  /** What the returns read of a college teacher (the faculty record); absent where there is none. */
+  facultyRecord: z.object({ designation: z.string(), joinedOn: dateKey.nullable() }).optional(),
 });
 export type StaffRecordPage = z.infer<typeof staffRecordViewSchema>;
 

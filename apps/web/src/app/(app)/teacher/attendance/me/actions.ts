@@ -11,7 +11,7 @@ import { checkIn } from "@/lib/staff-attendance";
  * why not, as a key. Only async functions and types may be exported from a
  * "use server" file — see tests/use-server-exports.test.ts.
  */
-export type CheckInActionResult = { ok: boolean; late?: boolean; checkedInAt?: string; errorKey?: TranslationKey; errorVars?: Record<string, string | number> };
+export type CheckInActionResult = { ok: boolean; late?: boolean; duty?: boolean; checkedInAt?: string; errorKey?: TranslationKey; errorVars?: Record<string, string | number> };
 
 export async function checkInAction(): Promise<CheckInActionResult> {
   try {
@@ -20,7 +20,7 @@ export async function checkInAction(): Promise<CheckInActionResult> {
     revalidatePath("/teacher/attendance/me");
     revalidatePath("/account/attendance");
     revalidatePath("/admin/staff-attendance");
-    return { ok: true, late: result.late, checkedInAt: result.checkedInAt.toISOString() };
+    return { ok: true, late: result.late, duty: result.duty, checkedInAt: result.checkedInAt.toISOString() };
   } catch (error) {
     if (error instanceof AccessError) return { ok: false, errorKey: error.key, errorVars: error.vars };
     console.error("[staff check-in]", error);

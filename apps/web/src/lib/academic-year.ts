@@ -7,9 +7,6 @@ import type { Prisma } from "@prisma/client";
 import type { ActiveContext } from "./session";
 import { translator } from "@/lib/i18n/dictionary";
 
-/** Stored badge copies are written once — in English, the stored-text precedent. */
-const tEn = translator("en");
-
 /**
  * The academic year, and what survives the end of one.
  *
@@ -199,8 +196,10 @@ export async function closeAcademicYear(
 
   const school = await db.school.findUniqueOrThrow({
     where: { id: schoolId },
-    select: { timezone: true },
+    select: { timezone: true, kind: true },
   });
+  // Stored badge copies are written once — in English, the stored-text precedent, in the words of the institution.
+  const tEn = translator("en", school.kind);
 
   const students = await db.membership.findMany({
     where: { schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null },

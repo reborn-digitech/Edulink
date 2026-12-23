@@ -46,9 +46,10 @@ async function staffOf(ctx: ActiveContext) {
 export async function listProjects(ctx: ActiveContext) {
   const me = await staffOf(ctx);
   const department = await hodStudents(me);
-  const rows = await db.project.findMany({ where: { schoolId: me.schoolId, ...(me.role === "FACULTY" ? { guideMembershipId: me.membershipId } : {}) }, orderBy: { createdAt: "desc" }, take: 300 });
+  const rows = await db.project.findMany({ where: { schoolId: me.schoolId, ...(me.role === "FACULTY" ? { guideMembershipId: me.membershipId } : {}) }, orderBy: { createdAt: "desc" } });
   // An HOD who heads a department reads its students' projects and the ones they guide themselves.
-  const mine = department ? rows.filter((r) => r.guideMembershipId === me.membershipId || readJson<string[]>(r.studentMembershipIds, []).some((id) => department.has(id))) : rows;
+  // The newest 300 of THEIRS: cut before this filter, a small department's older projects went behind the college's newer ones.
+  const mine = (department ? rows.filter((r) => r.guideMembershipId === me.membershipId || readJson<string[]>(r.studentMembershipIds, []).some((id) => department.has(id))) : rows).slice(0, 300);
   return { projects: await viewsOf(mine), canCreate: true };
 }
 

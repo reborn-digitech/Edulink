@@ -52,6 +52,8 @@ export function ExpulsionsScreen() {
     setNote("");
     setNotice({ tone: "ok", text });
     void qc.invalidateQueries({ queryKey: ["hostel"] });
+    // The head's home counts what waits, and a row there opens this screen.
+    void qc.invalidateQueries({ queryKey: ["principal"] });
   };
   const decide = useMutation({
     mutationFn: async (v: { id: string; approve: boolean }) => unwrap(await api().post(`/api/v1/hostel/expulsions/${v.id}/decide`, { approve: v.approve, note: note.trim() })),

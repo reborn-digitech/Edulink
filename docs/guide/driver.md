@@ -2,7 +2,7 @@ Roles: DRIVER
 
 # The driver's guide (school and college)
 
-This guide is for a bus driver on the staff of a school or college on Shalaghar. You start at `/driver`, the "Transport" page, which is the only page in the bar. The "More" menu holds "Global feed" under "Day to day", and "Account", "Leave" and "Staff attendance" under "Running things". The trips themselves are only there when the school has the Transport module on; otherwise `/driver` says the module is switched off.
+This guide is for a bus driver on the staff of a school or college on Shalaghar. You start at `/driver`, the "Transport" page, which is the only page in the bar. The "More" menu holds "Global feed" under "Day to day", and "Account", "Leave" and "Staff attendance" under "Running things". The trips themselves are only there when the school has the Transport module on; otherwise `/driver` says the module is switched off. At a college the pages say "college" and "student" where this guide, quoting a school's pages, says "school" and "pupil".
 
 ## What do I see on the Transport page?
 
@@ -25,7 +25,7 @@ Open `/account/attendance` ("Staff attendance"). The header reads "My attendance
 1. Under "Today", press "I'm in".
 2. Read the toast: "Checked in. Have a good day." or "Checked in — after {time}, so it is marked late."
 
-You can check in once a day. On a closed day the page says "The school is closed today; there is nothing to check in to." Below, the month's tiles and list show each marked day; "Previous month" and "Next month" move the view, and approved leave shows itself without a check-in.
+You can check in once a day. On a closed day the page says "The school is closed today; there is nothing to check in to." At a college the page offers "I'm in" on a closed day too: it is kept as "On duty" and is never late. Below, the month's tiles and list show each marked day; "Previous month" and "Next month" move the view, and approved leave shows itself without a check-in.
 
 ## How do I apply for leave?
 
@@ -36,6 +36,38 @@ Open `/account/leave` ("Leave"). The header reads "Ask to be away. The office an
 3. Write "Why" and press "Send to the office".
 
 Each request lists as waiting, approved or declined with the office's note; "Withdraw this request" takes back a waiting one. The office, not the principal, decides a driver's leave.
+
+## How do I answer a point the office has named me on?
+
+At a college, a council, the university or a visiting team asks things of the college, and the office may name you to answer one. You get a notice, and the point stands at `/staff/points` ("Points I answer"), in the menu under your name. You see the point, its last day and the letter it stands under, and no other letter.
+
+1. Press "Open the letter" to read it.
+2. Write under "Your reply" and, if a paper goes with it, choose one PDF or picture under "Paper with your reply".
+3. Press "Save my reply". You can change it until the office has sent it.
+
+The office sends your reply and marks the day; you send nothing to the council yourself. When the office names another person, or the point is closed, it leaves your page. In the Shalaghar app on your phone the same points are under "More", "Points I answer"; there "Attach" takes a PDF, or a photograph you have already taken.
+
+## What does a seat on the Internal Complaints Committee or the anti-ragging committee open?
+
+The office adds a member with a last day and the principal confirms them; you are then told by a notice. "Cases" at `/cases` is in your menu while you are a confirmed member of the Internal Complaints Committee or the anti-ragging committee. It lists your own committee's cases by a reference of eight letters and digits, with the state, the next legal day ("Due by {date}" or "Late: it was due by {date}") and "Waits for you" where you decide a proposal. No name stands in the list. Press the reference to open a case: the page says "Your opening is recorded", since the head of the college and the presiding officer read "Who has looked in". A case that names you is not on your list, and a case opens to you no more from the minute you leave the committee. Papers open one at a time, and each opening is recorded too. On a case you "Enter a step" with its day, "Enter a hearing" with who of the committee was there, members entered by name among them, "Enter the finding" after the inquiry has ended, "Propose an action", and enter an appeal and its result; a wrong step is struck out with the reason and stays to be read. If you are too close to a case, open "Step aside from this case": it closes to you at once, and this is not taken back.
+
+"Papers to print" on a case lists what can be printed now, each in English, Hindi and Marathi: the copy of the complaint for the other side (in a case of ragging the committee's own words in its place, without the name of whoever reported it), the notice of a hearing, the cover of the committee's report, the show-cause notice, an order and, where ragging was not upheld, the reply to whoever complained. A paper appears once what it says is entered. Each print is recorded with your name, like any opening. The witnesses' names are left out; a name spelt another way, or half a name in small letters, is not found, so read a paper before you hand it over. "Figures of the year" on "Cases" (`/cases/report`) shows your own committee's numbers for a year: received, decided, pending for more than 90 days, awareness programmes, and the actions ordered. "Print the sheet" gives them on paper, with numbers and no person. A case that names you is in none of them, and the page always says so.
+
+In the Shalaghar app on your phone, "More", "Cases" opens the same cases with a connection. There you read a case, enter a step or a hearing with a photograph from the camera, take off a person entered by mistake, let a member in, step aside and, where it is yours, decide. Nothing of a case stays on the phone, a step without a signal is refused, and the phone blocks a picture of the screen where it can. A photograph opens in the app and any other paper on the web; the finding, a proposal, an appeal, adding a person, striking out a step and printing are on the web too.
+
+## How do I complain of harassment or ragging?
+
+At a college, open `/staff/voice` ("Raise a complaint"), in the menu under your name. A new complaint needs the IQAC module; a case already open stays on the page without it.
+
+1. Choose "What it is about". Under "When did it happen?" give the day if you know it, and write "What happened, and what you would like done". Add a document if you have one.
+2. Under "Is it about one of these people?" tick everybody it is about, or "None of these". The list holds the principal, the members of that committee and the office. Whoever you tick cannot open the case and is not told of it. Type anybody else's name, one on each line.
+3. Press "Send to the committee".
+
+For harassment, the person you complain about is later given a copy of your words and learns who wrote them. The rules ask for this, so your name cannot be hidden. For ragging it is the other way: the college must protect the identity of whoever reports it. Only those at the college who read the complaint see who you are, and the person you complain about is told what they are said to have done, in the committee's own words and without your name. If you tick everybody who could read the complaint, nobody at the college reads it, and the page says whom to go to outside. It says the same where nobody else at the college could open it yet.
+
+"My cases" on the same page shows each step with its date, the days to know, what the committee found, what the college decided and, while it is open, a box to appeal. It shows no witness, and what others wrote only where it is for you: what an order about you means, the result of your own appeal and, where you are complained of for ragging, what the committee says you are said to have done. If a complaint is about you, its case appears there once your copy has been sent, and a notice tells you to look; write "Your answer" there, once. If the page asks you to "Say whom it is about", the committee does not see your complaint until you have answered.
+
+In the Shalaghar app on your phone the same page is under "More", "Raise a complaint", with a photograph or a file. What you write is not kept on the phone, and without a signal it is not sent.
 
 ## Where are the feed, my account and Vidura?
 

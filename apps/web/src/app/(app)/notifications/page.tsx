@@ -11,6 +11,7 @@ import { BulkActions } from "./bulk-actions";
 import { NOTIFICATION_KINDS, NOTIFICATION_KIND_KEY, type NotificationKind } from "@/lib/constants";
 import { getLocale, getT, getRelativeTime } from "@/lib/i18n/server";
 import { localiseVars } from "@/lib/notice-dates";
+import { wordsOfNotices } from "@/lib/notice-words";
 import { effectiveThresholds } from "@/lib/notification-housekeeping";
 import { DataToolbar } from "@/components/ui/data-toolbar";
 import { PageHeader } from "@/components/ui/page-header";
@@ -59,6 +60,7 @@ export default async function NotificationsPage({
     db.notification.count({ where: { userId: session.user.id, readAt: null } }),
     db.notification.count({ where: { userId: session.user.id } }),
   ]);
+  const words = await wordsOfNotices(rows, locale, t);
 
   return (
     <div className="space-y-5">
@@ -145,8 +147,8 @@ export default async function NotificationsPage({
               kind: row.kind as NotificationKind,
               // Said again in the reader's language of today when the key
               // was kept; the stored sentence otherwise.
-              title: sayAgain(t, row.titleKey, row.titleVars, row.title, locale),
-              body: sayAgain(t, row.bodyKey, row.bodyVars, row.body, locale),
+              title: sayAgain(words(row), row.titleKey, row.titleVars, row.title, locale),
+              body: sayAgain(words(row), row.bodyKey, row.bodyVars, row.body, locale),
               url: row.url,
               read: row.readAt !== null,
               when: relativeTime(row.createdAt),

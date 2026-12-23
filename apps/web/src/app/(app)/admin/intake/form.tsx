@@ -34,6 +34,12 @@ const EXAMPLE =
   // links the child's existing account instead of minting a second one.
   "Gita Kale,13/03/2013,Class 8,,,,STU-7K2M-9QDX";
 
+/** A college's list: the student's own address in the plain column, and a parent's only in a column that says so. */
+const COLLEGE_EXAMPLE =
+  "name,date of birth,class,email,parent email,parent name,relation\n" +
+  "Aarav Patel,14/06/2008,FY B.Com. A,aarav.patel@example.com,,,\n" +
+  "Meera Joshi,02/11/2007,FY B.Com. A,meera.joshi@example.com,sunil.joshi@example.com,Sunil Joshi,parent";
+
 /**
  * The admission list, previewed by the same parser the server runs, so what
  * the office sees before pressing Admit is what happens. The result is a
@@ -44,10 +50,13 @@ const EXAMPLE =
 export function IntakeForm({
   classNames,
   today,
+  college = false,
   className,
 }: {
   classNames: string[];
   today: string;
+  /** A college's list is read with a plain "email" column as the student's own (lib/csv.ts parseIntakeCsv). */
+  college?: boolean;
   className?: string;
 }) {
   const t = useT();
@@ -59,7 +68,8 @@ export function IntakeForm({
   const [error, setError] = useState<string | null>(null);
   const [state, setState] = useState<IntakeState | null>(null);
 
-  const preview = useMemo(() => (text.trim() ? parseIntakeCsv(text, today) : null), [text, today]);
+  const preview = useMemo(() => (text.trim() ? parseIntakeCsv(text, today, college) : null), [text, today, college]);
+  const example = college ? COLLEGE_EXAMPLE : EXAMPLE;
   const known = useMemo(() => new Set(classNames.map((n) => n.trim().toLowerCase())), [classNames]);
 
   async function readFile(file: File) {
@@ -78,7 +88,7 @@ export function IntakeForm({
 
   /** The example rows as a workbook: the office fills it in Excel and uploads it back. */
   function downloadTemplate() {
-    const [head, ...rows] = EXAMPLE.split("\n").map((line) => line.split(","));
+    const [head, ...rows] = example.split("\n").map((line) => line.split(","));
     void saveXlsx("admissions-template.xlsx", [{ name: t("intake.title"), headers: head ?? [], rows }]);
   }
 
@@ -275,6 +285,9 @@ export function IntakeForm({
   const unknownClasses = preview
     ? preview.valid.filter((r) => r.className && !known.has(r.className.toLowerCase()))
     : [];
+  // The server leaves out a row whose class it does not find: it needs a look, and is not one of those the button admits.
+  const ready = preview ? preview.valid.filter((r) => !unknownClasses.includes(r)) : [];
+  const needLook = (preview?.problems.length ?? 0) + unknownClasses.length;
 
   return (
     <form onSubmit={submit} className={cn("space-y-5", className)} noValidate>
@@ -319,19 +332,19 @@ export function IntakeForm({
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={10}
-          placeholder={EXAMPLE}
+          placeholder={example}
           className={fieldClass("mt-1.5 font-mono leading-relaxed text-sm")}
         />
-        <p className="mt-1 text-xs text-fg-muted">{t("intake.columnsHelp")}</p>
+        <p className="mt-1 text-xs text-fg-muted">{t(college ? "intake.columnsHelpCollege" : "intake.columnsHelp")}</p>
         <p className="mt-1 text-xs text-fg-muted">{t("intake.penColumn")}</p>
       </div>
 
       {preview && (
         <div className="rounded-[var(--radius-md)] border border-border bg-surface-muted p-3.5" data-testid="intake-preview">
           <p className="text-sm font-semibold text-fg">
-            {t("intake.readyToAdmit", { count: preview.valid.length })}
-            {preview.problems.length > 0 && (
-              <span className="text-warn"> · {t("invites.needALook", { count: preview.problems.length })}</span>
+            {t("intake.readyToAdmit", { count: ready.length })}
+            {needLook > 0 && (
+              <span className="text-warn"> · {t("invites.needALook", { count: needLook })}</span>
             )}
           </p>
           {preview.valid.length > 0 && (
@@ -346,24 +359,24 @@ export function IntakeForm({
                 ].filter(Boolean).join(", "),
               })}
               {" · "}
-              {t("intake.withGuardian", { count: preview.valid.filter((r) => r.guardianEmail).length })}
+              {t("intake.withGuardian", { count: ready.filter((r) => r.guardianEmail).length })}
               {" · "}
-              {t("intake.withoutDob", { count: preview.valid.filter((r) => !r.birthdateKey).length })}
+              {t("intake.withoutDob", { count: ready.filter((r) => !r.birthdateKey).length })}
               {" · "}
-              {t("intake.withoutClass", { count: preview.valid.filter((r) => !r.className).length })}
+              {t("intake.withoutClass", { count: ready.filter((r) => !r.className).length })}
             </p>
           )}
 
-          {preview.valid.length > 0 && (
+          {ready.length > 0 && (
             <ul className="mt-2 flex flex-wrap gap-1.5">
-              {preview.valid.slice(0, 8).map((row) => (
+              {ready.slice(0, 8).map((row) => (
                 <li key={row.line} className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-fg">
                   {row.name}
                   {row.birthdateKey ? <span className="text-fg-muted"> · {formatDateKey(row.birthdateKey, { dateStyle: "medium" })}</span> : null}
                 </li>
               ))}
-              {preview.valid.length > 8 && (
-                <li className="px-2.5 py-1 text-xs text-fg-muted">{t("invites.andMore", { count: preview.valid.length - 8 })}</li>
+              {ready.length > 8 && (
+                <li className="px-2.5 py-1 text-xs text-fg-muted">{t("invites.andMore", { count: ready.length - 8 })}</li>
               )}
             </ul>
           )}
@@ -378,6 +391,9 @@ export function IntakeForm({
                   <span className="ml-auto shrink-0 text-fg-muted">{t("intake.unknownClass")}</span>
                 </li>
               ))}
+              {unknownClasses.length > 5 && (
+                <li className="text-xs text-fg-muted">{t("invites.andMore", { count: unknownClasses.length - 5 })}</li>
+              )}
             </ul>
           )}
 
@@ -405,14 +421,14 @@ export function IntakeForm({
         size="lg"
         loading={pending}
         data-testid="intake-admit"
-        disabled={!preview || preview.valid.length === 0}
+        disabled={ready.length === 0}
         icon={<UserPlusIcon weight="bold" />}
       >
         {pending
           ? t("intake.admitting")
-          : preview?.valid.length === 1
+          : ready.length === 1
             ? t("intake.admitOne")
-            : t("intake.admitMany", { count: preview?.valid.length ?? 0 })}
+            : t("intake.admitMany", { count: ready.length })}
       </Button>
     </form>
   );

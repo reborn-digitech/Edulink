@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { GearIcon, ScalesIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise } from "@edulink/i18n";
-import { ESI_RATES, PF_RATES, PT_SLABS, PT_STATES } from "@edulink/contracts";
+import { ESI_DISABILITY_LIMIT_PAISE, ESI_RATES, PF_RATES, PT_SLABS, PT_STATES } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { SelectField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
 import { settingsOf } from "@/lib/payroll";
+import { formatDateKey } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { payrollGate, PayrollTop } from "../shared";
 import { saveSettingsAction } from "../actions";
@@ -28,6 +29,7 @@ export default async function PayrollSettingsPage({ searchParams }: { searchPara
   const pf = PF_RATES[PF_RATES.length - 1]!;
   const esi = ESI_RATES[ESI_RATES.length - 1]!;
   const mh = PT_SLABS.find((p) => p.state === "MH")!;
+  const day = (key: string) => formatDateKey(key, { day: "numeric", month: "short", year: "numeric" }, locale);
   const pct = (bp: number) => `${(bp / 100).toFixed(2).replace(/\.00$/, "")}%`;
   return (
     <div className="space-y-6">
@@ -57,9 +59,12 @@ export default async function PayrollSettingsPage({ searchParams }: { searchPara
         <CardHeader icon={<ScalesIcon weight="duotone" className="size-5" />} title={t("payroll.ratesTitle")} description={t("payroll.ratesBody")} />
         <CardBody>
           <ul className="space-y-2 text-sm">
-            <li>{t("payroll.ratePf", { employee: pct(pf.employeeBp), employer: pct(pf.employerBp), eps: pct(pf.epsBp), ceiling: formatPaise(pf.wageCeilingPaise, locale), from: pf.effectiveFrom })}</li>
-            <li>{t("payroll.rateEsi", { employee: pct(esi.employeeBp), employer: pct(esi.employerBp), limit: formatPaise(esi.wageLimitPaise, locale), from: esi.effectiveFrom })}</li>
-            <li>{t("payroll.ratePtMh", { from: mh.effectiveFrom, men: mh.men.map((x) => `${x.upToPaise === null ? "∞" : formatPaise(x.upToPaise, locale)}: ${formatPaise(x.monthlyPaise, locale)}`).join(", "), women: mh.women.map((x) => `${x.upToPaise === null ? "∞" : formatPaise(x.upToPaise, locale)}: ${formatPaise(x.monthlyPaise, locale)}`).join(", ") })}</li>
+            <li>{t("payroll.ratePf", { employee: pct(pf.employeeBp), employer: pct(pf.employerBp), eps: pct(pf.epsBp), ceiling: formatPaise(pf.wageCeilingPaise, locale), from: day(pf.effectiveFrom) })}</li>
+            <li>{t("payroll.ratePfWages")}</li>
+            <li>{t("payroll.rateEsi", { employee: pct(esi.employeeBp), employer: pct(esi.employerBp), limit: formatPaise(esi.wageLimitPaise, locale), from: day(esi.effectiveFrom) })}</li>
+            <li>{t("payroll.rateEsiDisability", { limit: formatPaise(ESI_DISABILITY_LIMIT_PAISE, locale) })}</li>
+            <li>{t("payroll.ratePtMh", { from: day(mh.effectiveFrom), men: mh.men.map((x) => `${x.upToPaise === null ? "∞" : formatPaise(x.upToPaise, locale)}: ${formatPaise(x.monthlyPaise, locale)}`).join(", "), women: mh.women.map((x) => `${x.upToPaise === null ? "∞" : formatPaise(x.upToPaise, locale)}: ${formatPaise(x.monthlyPaise, locale)}`).join(", ") })}</li>
+            <li>{t("payroll.rateHalf")}</li>
           </ul>
         </CardBody>
       </Card>

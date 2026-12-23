@@ -6,7 +6,8 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
-import { KIND_KEY, LOAD_KEY, OfficeTop } from "@/components/academics/parts";
+import { KIND_KEY, OfficeTop } from "@/components/academics/parts";
+import { LoadWords, TeachersNeeded, TeachersNotes } from "@/components/academics/load";
 import { OfferingForm } from "@/components/academics/offering-form";
 import { TermPicker } from "@/components/academics/term-picker";
 import { academicsStructure, listOfferings } from "@/lib/academics";
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("academics.tabOfferings") };
 }
 
-/** The term's offerings with faculty and weekly load, each faculty member's hours against the band, and students per faculty member by department. */
+/** The term's offerings with faculty and weekly load, each faculty member's hours against what is asked of them, and by department the teachers needed. */
 export default async function OfferingsPage({ searchParams }: { searchParams: SearchParams }) {
   const { ctx, t, on, college, canEdit } = await academicsGate();
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={college} />;
@@ -63,7 +64,7 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Se
               </table>
             </TableScroll>
           )}
-          {canEdit && o.termId ? <OfferingForm t={t} s={s} termId={o.termId} back="/admin/academics/offerings" /> : null}
+          {canEdit && o.termId ? <OfferingForm t={t} s={s} termId={o.termId} /> : null}
         </CardBody>
       </Card>
       <Card>
@@ -73,24 +74,21 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Se
             {o.load.map((l) => (
               <li key={l.membershipId} className="flex items-center justify-between gap-2 py-2">
                 <span className="text-fg">{l.name}</span>
-                <span className="flex items-center gap-2">
-                  <span className="tabular-nums text-fg-muted">{t("academics.hoursWeek", { n: l.hours })}</span>
-                  <Badge tone={l.state === "WITHIN" ? "ok" : l.state === "OVER" ? "danger" : "warn"}>{t(LOAD_KEY[l.state]!)}</Badge>
-                </span>
+                <LoadWords t={t} load={l} />
               </li>
             ))}
           </ul>
-          <ul className="divide-y divide-border text-sm">
-            {o.ratios.map((r) => (
-              <li key={r.departmentId} className="flex items-center justify-between gap-2 py-2">
-                <span className="text-fg">{r.name}</span>
-                <span className="flex items-center gap-2">
-                  <span className="tabular-nums text-fg-muted">{t("academics.ratioLine", { students: r.students, faculty: r.faculty, per: r.perFaculty ?? "—" })}</span>
-                  <Badge tone={r.withinNorm ? "ok" : "warn"}>{t(r.withinNorm ? "academics.ratioWithin" : "academics.ratioOver", { norm: r.norm })}</Badge>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-3 text-sm">
+            <ul className="divide-y divide-border">
+              {o.ratios.map((r) => (
+                <li key={r.departmentId} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                  <span className="text-fg">{r.name}</span>
+                  <TeachersNeeded t={t} ratio={r} />
+                </li>
+              ))}
+            </ul>
+            <TeachersNotes t={t} ratios={o.ratios} />
+          </div>
         </CardBody>
       </Card>
     </div>

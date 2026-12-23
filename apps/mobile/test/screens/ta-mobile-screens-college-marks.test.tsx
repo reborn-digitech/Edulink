@@ -212,7 +212,7 @@ describe("the jury sheet", () => {
     await waitFor(() => expect(calls().some((c) => c.line === `POST ${FAC}/juries/${JURY}/marks`)).toBe(true));
     const body = calls().find((c) => c.line === `POST ${FAC}/juries/${JURY}/marks`)!.body as { entries: { studentMembershipId: string; marks: number | null; remark: string }[] };
     // Before the fix: three entries, every marks null (the card's first drawing), the colleague's 74, 61 and 80 erased.
-    expect(body.entries).toEqual([{ studentMembershipId: S2, marks: 61, remark: "ZZ strong section" }]);
+    expect(body.entries).toEqual([{ studentMembershipId: S2, marks: 61, remark: "ZZ strong section", was: { marks: 61, remark: "" } }]);
   });
 
   it("TA-151: a student who was absent is recorded with the row's Absent switch, and a row left empty is never sent as absent", async () => {
@@ -244,7 +244,7 @@ describe("the jury sheet", () => {
     await waitFor(() => expect(calls().some((c) => c.line === `POST ${FAC}/juries/${JURY}/marks`)).toBe(true));
     const body = calls().find((c) => c.line === `POST ${FAC}/juries/${JURY}/marks`)!.body as { entries: { studentMembershipId: string; marks: number | null; remark: string }[] };
     // Before the repair there was no Absent switch, and a cleared row was sent with no marks, as absent.
-    expect(body.entries).toEqual([{ studentMembershipId: S1, marks: null, remark: "" }]);
+    expect(body.entries).toEqual([{ studentMembershipId: S1, marks: null, remark: "", was: null }]);
   });
 });
 

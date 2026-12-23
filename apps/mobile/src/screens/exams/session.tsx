@@ -14,6 +14,7 @@ import { useTheme } from "@/lib/theme";
 import { Notice, formatDateKey } from "../staff/shared";
 import { Confirm, Pill } from "../family/shared";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
+import { MarksCard } from "./marks-card";
 import { FORM_STATUS_KEY, SESSION_STATUS_KEY } from "./words";
 
 /** The step after each status (the web's examSessionStatusSetSchema): DRAFT → FORMS → CONDUCT → ASSESSMENT; PUBLISHED → CLOSED. */
@@ -28,8 +29,9 @@ const NEXT: Partial<Record<ExamSessionView["status"], "FORMS" | "CONDUCT" | "ASS
  * the draft one to publish, and the step that moves the session on. Every
  * write is the web's door (POST .../forms/{id}/decide, .../results/publish,
  * .../status); each is a decision, sent live and never queued, and a step
- * asks once since a session only moves forward. The date sheet, halls,
- * marks and grace stay on the web.
+ * asks once since a session only moves forward. Where a course has its own
+ * table of marks, the marks are typed here too, part by part (MarksCard).
+ * The date sheet, halls, the marks of other sessions and grace stay on the web.
  */
 export function ExamSessionScreen() {
   // No screenshots while it is up (A3-S-12): students' forms and results.
@@ -67,6 +69,8 @@ export function ExamSessionScreen() {
   const s = query.data;
   const next = s ? NEXT[s.status] : undefined;
   const waiting = s?.forms.filter((f) => f.status === "SUBMITTED") ?? [];
+  // Approved, but without a subject barred for attendance: sent back while forms are taken, that subject is judged afresh.
+  const without = s?.canWrite && s.status === "FORMS" ? s.forms.filter((f) => f.status === "APPROVED" && !f.lockedAt && (f.paperMarks ?? []).some((p) => p.mark === "BARRED")) : [];
   const issued = s?.forms.filter((f) => f.hallTicket !== null).length ?? 0;
   const approved = s?.forms.filter((f) => f.status === "APPROVED").length ?? 0;
   const published = s?.runs.some((r) => r.status === "PUBLISHED" || r.status === "SUPERSEDED") ?? false;
@@ -103,6 +107,15 @@ export function ExamSessionScreen() {
             ) : null}
             <ShowMore items={waiting}>{(page) => page.map((f) => <FormRow key={f.id} form={f} canWrite={s.canWrite} onDone={done} onError={(text) => setNotice({ tone: "danger", text })} />)}</ShowMore>
           </Card>
+          {without.length > 0 ? (
+            <Card title={t("examCell.formsApprovedWithout", { count: without.length })}>
+              <Text variant="sm" tone="muted">
+                {t("examCell.sendBackHint")}
+              </Text>
+              <ShowMore items={without}>{(page) => page.map((f) => <FormRow key={f.id} form={f} canWrite={s.canWrite} onDone={done} onError={(text) => setNotice({ tone: "danger", text })} />)}</ShowMore>
+            </Card>
+          ) : null}
+          {s.marks.some((m) => m.parts !== undefined) ? <MarksCard session={s} onDone={done} onError={(text) => setNotice({ tone: "danger", text })} /> : null}
           <Card title={t("examCell.runsTitle")}>
             {s.runs.length === 0 ? (
               <Text variant="sm" tone="muted">
@@ -117,7 +130,7 @@ export function ExamSessionScreen() {
                 <View key={r.id} style={{ gap: th.space[1] }}>
                   <Row
                     title={t("examCell.runNumber", { number: r.number })}
-                    caption={[t("examCell.runSummary", { students: r.students, passed: r.passed, atkt: r.atkt, failed: r.failed, rate: r.passRatePercent }), r.reason].filter(Boolean).join(" · ")}
+                    caption={[t(r.appeared === undefined ? "examCell.runSummary" : "examCell.runSummarySat", { appeared: r.appeared ?? 0, students: r.students, passed: r.passed, atkt: r.atkt, failed: r.failed, rate: r.passRatePercent }), r.reason].filter(Boolean).join(" · ")}
                     right={<Pill label={t(`examCell.run${r.status}` as TranslationKey)} tone={r.status === "PUBLISHED" ? "ok" : r.status === "DRAFT" ? "warn" : "muted"} />}
                   />
                   {mayPublish ? <Button label={t("examCell.publish")} accessibilityLabel={`${t("examCell.publish")}: ${t("examCell.runNumber", { number: r.number })}`} disabled={publish.isPending} busy={publish.isPending} onPress={() => publish.mutate(r.id)} /> : null}
@@ -142,12 +155,14 @@ export function ExamSessionScreen() {
   );
 }
 
-/** One submitted form: the student, the courses, eligibility and no-dues, the fee; approve (the fee waived with a reason) or refuse with one. */
+/** One submitted form: the student, the courses, eligibility and no-dues, the fee; approve (the fee waived with a reason) or refuse with one. One already approved is only sent back. */
 function FormRow({ form, canWrite, onDone, onError }: { form: ExamFormRow; canWrite: boolean; onDone: (text: string) => void; onError: (text: string) => void }) {
   const t = useT();
   const th = useTheme();
   const { locale } = useLocale();
   const [mode, setMode] = useState<"none" | "approve" | "refuse">("none");
+  const waiting = form.status === "SUBMITTED";
+  const refuse = t(waiting ? "examCell.refuse" : "examCell.sendBack");
   const [waive, setWaive] = useState(false);
   const [reason, setReason] = useState("");
   const decide = useMutation({
@@ -156,13 +171,17 @@ function FormRow({ form, canWrite, onDone, onError }: { form: ExamFormRow; canWr
       setMode("none");
       setReason("");
       setWaive(false);
-      onDone(t(approve ? "examCell.formApproved" : "examCell.formRefused"));
+      onDone(t(approve ? "examCell.formApproved" : waiting ? "examCell.formRefused" : "examCell.formSentBack"));
     },
     onError: (e: Error) => onError(e.message),
   });
   const caption = [
     form.code,
     form.courses.map((c) => c.code + (c.kind === "BACKLOG" ? ` (${t("examCell.backlogShort")})` : "")).join(", "),
+    ...(["BARRED", "LEFT"] as const).map((mark) => {
+      const codes = (form.paperMarks ?? []).filter((p) => p.mark === mark).map((p) => p.code).join(", ");
+      return codes ? t(mark === "BARRED" ? "examCell.barredLine" : "examCell.leftLine", { courses: codes }) : null;
+    }),
     form.eligible ? null : t("deskParity.formNotEligible"),
     form.noDues ? null : t("deskParity.formNoDuesOpen"),
     `${t("deskParity.formFee")} ${(form.feePaise / 100).toLocaleString(locale)}${form.lateFeePaise > 0 ? ` + ${(form.lateFeePaise / 100).toLocaleString(locale)}` : ""}`,
@@ -173,11 +192,11 @@ function FormRow({ form, canWrite, onDone, onError }: { form: ExamFormRow; canWr
   const needsReason = mode === "refuse" || (mode === "approve" && waive);
   return (
     <View style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderColor: th.border }}>
-      <Row title={form.name} caption={caption} right={<Pill label={t(FORM_STATUS_KEY[form.status]!)} tone="warn" />} />
+      <Row title={form.name} caption={caption} right={<Pill label={t(FORM_STATUS_KEY[form.status]!)} tone={waiting ? "warn" : "ok"} />} />
       {canWrite && mode === "none" ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
-          <Button label={t("examCell.approve")} accessibilityLabel={`${t("examCell.approve")}: ${form.name}`} onPress={() => setMode("approve")} />
-          <Button label={t("examCell.refuse")} accessibilityLabel={`${t("examCell.refuse")}: ${form.name}`} variant="secondary" onPress={() => setMode("refuse")} />
+          {waiting ? <Button label={t("examCell.approve")} accessibilityLabel={`${t("examCell.approve")}: ${form.name}`} onPress={() => setMode("approve")} /> : null}
+          <Button label={refuse} accessibilityLabel={`${refuse}: ${form.name}`} variant="secondary" onPress={() => setMode("refuse")} />
         </View>
       ) : null}
       {mode === "approve" ? <SwitchRow label={t("examCell.waiveFee")} value={waive} onChange={setWaive} /> : null}
@@ -185,7 +204,7 @@ function FormRow({ form, canWrite, onDone, onError }: { form: ExamFormRow; canWr
       {mode !== "none" ? (
         <>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
-            <Button label={t(mode === "approve" ? "examCell.approve" : "examCell.refuse")} variant={mode === "approve" ? "primary" : "danger"} disabled={decide.isPending || (needsReason && reason.trim().length < 3)} busy={decide.isPending} onPress={() => decide.mutate(mode === "approve")} />
+            <Button label={mode === "approve" ? t("examCell.approve") : refuse} variant={mode === "approve" ? "primary" : "danger"} disabled={decide.isPending || (needsReason && reason.trim().length < 3)} busy={decide.isPending} onPress={() => decide.mutate(mode === "approve")} />
             <Button label={t("common.cancel")} variant="secondary" disabled={decide.isPending} onPress={() => setMode("none")} />
           </View>
           <OfflineDecisionNote />

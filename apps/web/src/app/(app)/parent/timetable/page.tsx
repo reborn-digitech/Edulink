@@ -14,7 +14,7 @@ import { Card, CardHeader, CardBody } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { WeekGridView } from "@/components/timetable/week-grid";
 import { ChildSwitcher } from "../child-switcher";
-import { getT } from "@/lib/i18n/server";
+import { getT, readerAtCollege } from "@/lib/i18n/server";
 import { getLocale } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -81,7 +81,9 @@ export default async function ParentTimetablePage({
         </Link>
         {children.length > 1 && <ChildSwitcher pupils={children} selectedId={selectedId} basePath="/parent/timetable" />}
         <PageHeader title={t("familyGaps.collegeWeekTitle", { name: childName })} description={[student.school.name, week.termName ? t("familyGaps.termLabel", { term: week.termName }) : null].filter(Boolean).join(" · ")} />
-        {week.termId === null ? (
+        {week.periods.length === 0 ? (
+          <EmptyState icon={<CalendarBlankIcon weight="duotone" className="size-8" />} title={t("parent.noTimetableYet")} description={t("timetable.noTimetableYetCollege")} />
+        ) : week.termId === null ? (
           <EmptyState icon={<CalendarBlankIcon weight="duotone" className="size-8" />} title={t("parent.nothingTimetabled")} description={t("familyGaps.noTermYet")} />
         ) : (
           <Card data-testid="family-college-week">
@@ -176,7 +178,7 @@ export default async function ParentTimetablePage({
             description={t("parent.coverNote")}
           />
           <CardBody>
-            <WeekGridView {...grid} showTeacher showClass={spansClasses} emptyLabel={t("timetable.free")} locale={locale} />
+            <WeekGridView {...grid} showTeacher showClass={spansClasses} emptyLabel={t("timetable.free")} locale={locale} college={await readerAtCollege()} />
           </CardBody>
         </Card>
       )}

@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
-import { apiErrorSchema } from "@edulink/contracts";
+import { apiErrorSchema, isCollegeKind } from "@edulink/contracts";
 import { db } from "@/lib/db";
 import type { ActiveContext } from "@/lib/session";
 import { AccessError } from "@/lib/tenancy";
@@ -34,6 +34,7 @@ import { AUTO_READ_AFTER_DAYS, EXPIRE_READ_AFTER_DAYS } from "@/lib/notification
 import { listOurPostings } from "@/lib/vacancies";
 import { leaveBalancesFor, leaveDayCounterFor, SCHOOL_STAFF_ROLES } from "@/lib/staff-records";
 import { SCHOOL_ROLES, type SchoolRole } from "@/lib/constants";
+import { isGovernmentInstitution } from "@/lib/staff-leaving";
 
 /**
  * The admin pages' reads, as functions.
@@ -83,7 +84,7 @@ export async function apiRefused(
 
 export async function adminOverview(ctx: Scoped, now: Date = new Date()) {
   const [school, jobStory] = await Promise.all([
-    db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { name: true, code: true, timezone: true } }),
+    db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { name: true, code: true, timezone: true, kind: true } }),
     schoolJobStory(ctx),
   ]);
   const dateKey = todayKey(school.timezone, now);
@@ -93,6 +94,7 @@ export async function adminOverview(ctx: Scoped, now: Date = new Date()) {
     reportCardsPublished,
     checklist,
     teacherCount,
+    facultyCount,
     studentCount,
     classCount,
     pendingInvites,
@@ -106,6 +108,8 @@ export async function adminOverview(ctx: Scoped, now: Date = new Date()) {
     getChecklist(ctx.schoolId),
     // On roll / on staff, not "ever": a leaver keeps status ACTIVE and gets a leftAt.
     db.membership.count({ where: { schoolId: ctx.schoolId, role: "TEACHER", status: "ACTIVE", leftAt: null } }),
+    // A college has no TEACHER: its faculty and the heads of its departments teach there.
+    isCollegeKind(school.kind) ? db.membership.count({ where: { schoolId: ctx.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null } }) : null,
     db.membership.count({ where: { schoolId: ctx.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null } }),
     db.class.count({ where: { schoolId: ctx.schoolId, archivedAt: null } }),
     db.invite.count({ where: { schoolId: ctx.schoolId, status: "PENDING", expiresAt: { gt: new Date() } } }),
@@ -143,6 +147,7 @@ export async function adminOverview(ctx: Scoped, now: Date = new Date()) {
     },
     counts: {
       teachers: teacherCount,
+      ...(facultyCount === null ? {} : { faculty: facultyCount }),
       students: studentCount,
       classes: classCount,
       pendingInvites,
@@ -215,7 +220,7 @@ export async function adminPeople(
     ],
   };
 
-  const [parentInvites, members, total, classes, roleCounts, suspendedCount, leftCount] = await Promise.all([
+  const [parentInvites, members, total, classes, roleCounts, suspendedCount, leftCount, managed] = await Promise.all([
     pendingParentInvites(ctx),
     db.membership.findMany({
       where,
@@ -237,6 +242,7 @@ export async function adminPeople(
     db.membership.groupBy({ by: ["role"], where: { schoolId: ctx.schoolId, status: "ACTIVE", leftAt: null }, _count: true }),
     db.membership.count({ where: { schoolId: ctx.schoolId, status: "SUSPENDED", leftAt: null } }),
     db.membership.count({ where: { schoolId: ctx.schoolId, leftAt: { not: null } } }),
+    db.school.findUnique({ where: { id: ctx.schoolId }, select: { managementType: true } }),
   ]);
   const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
   classes.sort((a, b) => collator.compare(a.name, b.name));
@@ -281,6 +287,7 @@ export async function adminPeople(
     roleCounts: roleCounts.map((c) => ({ role: c.role, count: c._count })),
     suspendedCount,
     leftCount,
+    government: isGovernmentInstitution(managed?.managementType),
     filters: { q: query, role: roleFilter, status: filters.status, classId: classFilter?.id ?? null, sort: filters.sort },
   };
 }

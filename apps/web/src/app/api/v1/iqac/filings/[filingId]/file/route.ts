@@ -3,10 +3,10 @@ import { budget, PDF_BUDGET } from "@/lib/api-v1";
 import { filingFile } from "@/lib/iqac-filings";
 import { moduleFailure } from "@/lib/rule-refusal";
 
-/** GET /api/v1/iqac/filings/{filingId}/file — The filing itself: its CSV as generated, or its PDF drawn from the frozen record (audited). */
+/** GET /api/v1/iqac/filings/{filingId}/file — The filing itself: its CSV as generated, or its PDF drawn from the frozen record (audited). A head of department opens the engineering report of their own programmes and nothing else. */
 export async function GET(_request: Request, { params }: { params: Promise<{ filingId: string }> }) {
   try {
-    const ctx = await requireApiRoles("IQAC", "ADMIN", "PRINCIPAL");
+    const ctx = await requireApiRoles("IQAC", "ADMIN", "PRINCIPAL", "HOD");
     const refused = await budget(`pdf:${ctx.user.id}`, PDF_BUDGET.limit, PDF_BUDGET.windowMs);
     if (refused) return refused;
     const { filingId } = await params;

@@ -5,9 +5,10 @@ import { requireApiSession } from "@/lib/api-reads/shared";
 
 /**
  * POST /api/v1/community/mentoring/{threadId}/consent — the web's `consent`:
- * a guardian of this child says yes, and only then may anybody write. A
- * guardian has no membership, so the role is checked by consentToMentorship
- * (403 for anyone else, 404 for a child who is not theirs).
+ * a guardian of this child says yes, or an adult at a college says it for
+ * themself (22 Dec 2026), and only then may anybody write. Whose yes it is is
+ * checked by consentToMentorship (403 for anyone else, 404 for a mentorship
+ * that is not theirs).
  */
 export async function POST(_request: Request, { params }: { params: Promise<{ threadId: string }> }) {
   try {

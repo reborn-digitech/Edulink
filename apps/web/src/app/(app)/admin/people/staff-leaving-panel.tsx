@@ -28,19 +28,21 @@ export const STAFF_REASON_KEY: Record<StaffLeavingReason, TranslationKey> = {
  * is kept, they keep access through it, and it is recorded the morning after. Payroll pays them up to that day. Staff
  * get no certificate, so the form asks for nothing a paper would print.
  */
-export function StaffLeavingPanel({ membershipId, name, onClose }: { membershipId: string; name: string; onClose: () => void }) {
+export function StaffLeavingPanel({ membershipId, name, government, onClose }: { membershipId: string; name: string; government: boolean; onClose: () => void }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [pending, startTransition] = useTransition();
   const [reason, setReason] = useState<StaffLeavingReason>("RESIGNED");
   const [lastDay, setLastDay] = useState("");
+  const [halfTyped, setHalfTyped] = useState(false);
+  const [missing, setMissing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   return (
     <div className="w-full rounded-[var(--radius-md)] border border-border bg-surface-muted p-3">
       <p className="text-sm font-semibold text-fg">{t("people.staffLeavingTitle", { name })}</p>
-      <p className="mt-1 text-xs leading-relaxed text-fg-muted">{t("people.staffLeavingBody")}</p>
+      <p className="mt-1 text-xs leading-relaxed text-fg-muted">{t("people.staffLeavingBody")}{government ? "" : ` ${t("people.staffLeavingFullPay")}`}</p>
 
       <div className="mt-3 flex flex-wrap gap-2">
         <label className="min-w-[10rem] flex-1">
@@ -54,7 +56,7 @@ export function StaffLeavingPanel({ membershipId, name, onClose }: { membershipI
           </select>
         </label>
         <div className="min-w-[11rem]">
-          <DateField label={t("people.staffLastDay")} hint={t("people.staffLastDayHint")} value={lastDay} required onChange={(event) => setLastDay(event.target.value)} />
+          <DateField label={t("people.staffLastDay")} hint={t("people.staffLastDayHint")} value={lastDay} required error={missing && !lastDay && !halfTyped ? t("people.staffLastDayMissing") : undefined} onInvalidChange={setHalfTyped} onChange={(event) => setLastDay(event.target.value)} />
         </div>
       </div>
 
@@ -71,6 +73,8 @@ export function StaffLeavingPanel({ membershipId, name, onClose }: { membershipI
           loading={pending}
           onClick={() => {
             setError(null);
+            setMissing(!lastDay);
+            if (!lastDay) return;
             startTransition(async () => {
               const result = await recordStaffLeavingAction(membershipId, { lastDay, reason });
               if (!result.ok) {

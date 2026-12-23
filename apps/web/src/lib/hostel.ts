@@ -30,7 +30,9 @@ import { countsUnderEighteenById } from "./under-eighteen";
 import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import { addDaysToKey, todayKey, weekdayOfKey, zonedStartOfDay } from "./dates";
 import { readContacts } from "./health";
-import { curfewRuleFor, returnIsLate } from "./hostel-night";
+import { curfewRuleFor, dueBack, returnIsLate, stillOutWhere } from "./hostel-night";
+import { isCollegeKind } from "./institution";
+import { getT } from "./i18n/server";
 import { staffOnlyKind, staffOnlyWhere } from "./incidents";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
@@ -129,6 +131,30 @@ export async function settleExpulsions(tx: Tx, schoolId: string, today: string, 
   return due.length;
 }
 
+/**
+ * WHETHER A BED FITS THE STUDENT'S RECORD (EXTRA-P09), at a college. The gender in the student's record and who the
+ * hostel is for are put side by side before a bed is given. A man in a hostel for men and a woman in one for women
+ * need no word. A recorded man or woman in a hostel for the other is refused. In every other case - the hostel takes
+ * both, no gender is on record, a transgender student in a hostel for one - the software does not decide: both facts
+ * are shown and a person says yes. Nothing is guessed and nothing new is kept about the student.
+ * Answers whether a yes was needed. A school's beds are given as before.
+ */
+export async function bedFits(schoolId: string, membershipId: string, hostel: { kind: string }, confirmed: boolean): Promise<boolean> {
+  const school = await db.school.findUnique({ where: { id: schoolId }, select: { kind: true } });
+  if (!isCollegeKind(school?.kind ?? "SCHOOL")) return false;
+  const gender = (await db.pupilRecord.findUnique({ where: { studentMembershipId: membershipId }, select: { gender: true } }))?.gender ?? null;
+  if ((gender === "M" && hostel.kind === "BOYS") || (gender === "F" && hostel.kind === "GIRLS")) return false;
+  const opposite = (gender === "M" && hostel.kind === "GIRLS") || (gender === "F" && hostel.kind === "BOYS");
+  if (confirmed && !opposite) return true;
+  const t = await getT();
+  const facts = {
+    gender: t(gender === "M" ? "pupilRecord.genderM" : gender === "F" ? "pupilRecord.genderF" : gender === "T" ? "pupilRecord.genderT" : "hostel.genderNotRecorded"),
+    hostel: t(hostel.kind === "BOYS" ? "hostel.hostelBOYS" : hostel.kind === "GIRLS" ? "hostel.hostelGIRLS" : "hostel.hostelMIXED"),
+  };
+  if (opposite) throw new RuleRefusal("hostel.refuseBedDoesNotFit", 409, facts, "bed");
+  throw new RuleRefusal("hostel.askBedFits", 409, facts, "confirmed");
+}
+
 /** Who is out of the hostel on approved leave right now. */
 async function outNowSet(allotmentIds: string[]): Promise<Set<string>> {
   if (allotmentIds.length === 0) return new Set();
@@ -136,7 +162,36 @@ async function outNowSet(allotmentIds: string[]): Promise<Set<string>> {
   return new Set(out.map((l) => l.allotmentId));
 }
 
-function boarderOf(a: AllotmentRow, out: Set<string>): HostelBoarder {
+/**
+ * Who of a college's hostel is out with the time to be back gone by at `asOf`, and since when (EXTRA-C02). Somebody
+ * out on a second leave that still runs is not among them.
+ */
+async function overdueSince(hostelId: string, allotmentIds: string[], asOf: Date): Promise<Map<string, Date>> {
+  const since = new Map<string, Date>();
+  if (allotmentIds.length === 0) return since;
+  const rule = await curfewRuleFor(hostelId);
+  if (!rule.college) return since;
+  const out = await db.hostelLeave.findMany({ where: { allotmentId: { in: allotmentIds }, status: "APPROVED", outAt: { not: null }, inAt: null }, select: { allotmentId: true, kind: true, fromAt: true, toAt: true } });
+  for (const l of out) {
+    const due = dueBack(l, rule).at;
+    const known = since.get(l.allotmentId);
+    if (!known || due > known) since.set(l.allotmentId, due);
+  }
+  for (const [id, due] of since) if (due >= asOf) since.delete(id);
+  return since;
+}
+
+/** The same for boarders of several hostels, each by its own hostel's rule, right now. */
+async function overdueNow(rows: AllotmentRow[], out: Set<string>): Promise<Map<string, Date>> {
+  const since = new Map<string, Date>();
+  const away = rows.filter((a) => out.has(a.id));
+  for (const hostelId of new Set(away.map((a) => a.room.hostelId))) {
+    for (const [id, due] of await overdueSince(hostelId, away.filter((a) => a.room.hostelId === hostelId).map((a) => a.id), new Date())) since.set(id, due);
+  }
+  return since;
+}
+
+function boarderOf(a: AllotmentRow, out: Set<string>, overdue: Map<string, Date> = new Map()): HostelBoarder {
   return {
     allotmentId: a.id,
     membershipId: a.membershipId,
@@ -149,7 +204,8 @@ function boarderOf(a: AllotmentRow, out: Set<string>): HostelBoarder {
     bed: a.bed,
     fromDate: a.fromDate,
     toDate: a.toDate,
-    onLeave: out.has(a.id),
+    onLeave: out.has(a.id) && !overdue.has(a.id),
+    ...(overdue.has(a.id) ? { overdueSince: overdue.get(a.id)!.toISOString() } : {}),
     feeDemandId: a.feeDemandId,
   };
 }
@@ -166,11 +222,12 @@ export async function hostelsView(ctx: ActiveContext): Promise<HostelsView> {
     db.membership.findMany({ where: { schoolId: staff.schoolId, role: "WARDEN", status: "ACTIVE" }, select: { id: true, user: { select: { name: true, preferredName: true } } }, orderBy: { user: { name: "asc" } } }),
   ]);
   const out = await outNowSet(active.map((a) => a.id));
+  const overdue = await overdueNow(active, out);
   const wardenName = new Map(wardens.map((w) => [w.id, nameOf(w)]));
   return {
     hostels: hostels.map((h) => {
       const rooms = h.rooms.map((r) => {
-        const boarders = active.filter((a) => a.roomId === r.id).map((a) => boarderOf(a, out));
+        const boarders = active.filter((a) => a.roomId === r.id).map((a) => boarderOf(a, out, overdue));
         return { id: r.id, number: r.number, floor: r.floor, beds: r.beds, kind: r.kind as HostelsView["hostels"][number]["rooms"][number]["kind"], occupied: boarders.length, boarders };
       });
       return {
@@ -236,7 +293,8 @@ export async function listBoarders(ctx: ActiveContext, hostelId?: string): Promi
   const staff = await staffOf(ctx, READERS);
   const rows = await db.hostelAllotment.findMany({ where: { schoolId: staff.schoolId, ...liveAllotmentWhere(todayKey(staff.timeZone)), ...(hostelId ? { room: { hostelId } } : {}) }, include: ALLOTMENT_INCLUDE });
   const out = await outNowSet(rows.map((r) => r.id));
-  const items = rows.map((r) => boarderOf(r, out)).sort((a, b) => a.hostelName.localeCompare(b.hostelName) || a.roomNumber.localeCompare(b.roomNumber, undefined, { numeric: true }) || a.bed - b.bed);
+  const overdue = await overdueNow(rows, out);
+  const items = rows.map((r) => boarderOf(r, out, overdue)).sort((a, b) => a.hostelName.localeCompare(b.hostelName) || a.roomNumber.localeCompare(b.roomNumber, undefined, { numeric: true }) || a.bed - b.bed);
   return { items };
 }
 
@@ -245,7 +303,7 @@ export async function allotBed(ctx: ActiveContext, input: HostelAllot): Promise<
   const staff = await staffOf(ctx, WRITERS);
   const pupil = await db.membership.findFirst({ where: { id: input.membershipId, schoolId: staff.schoolId }, select: PUPIL_SELECT });
   if (!pupil || pupil.role !== "STUDENT" || pupil.status !== "ACTIVE") throw new AccessError("hostel.refuseNotPupil", "NOT_FOUND");
-  const room = await db.hostelRoom.findFirst({ where: { id: input.roomId, schoolId: staff.schoolId }, select: { id: true, beds: true } });
+  const room = await db.hostelRoom.findFirst({ where: { id: input.roomId, schoolId: staff.schoolId }, select: { id: true, beds: true, hostel: { select: { kind: true } } } });
   if (!room) throw new AccessError("hostel.refuseNoRoom", "NOT_FOUND");
   if (input.bed > room.beds) throw new AccessError("hostel.refuseNoSuchBed", "FORBIDDEN", { beds: room.beds });
   // A place is live from the moment it is written (liveAllotmentWhere reads no date), so a first day ahead would
@@ -260,6 +318,8 @@ export async function allotBed(ctx: ActiveContext, input: HostelAllot): Promise<
   if (await db.hostelAllotment.findUnique({ where: { activePupilKey: pupil.id }, select: { id: true } })) throw new AccessError("hostel.refuseAlreadyBoarding");
   const bedKey = `${room.id}:${input.bed}`;
   if (await db.hostelAllotment.findUnique({ where: { activeBedKey: bedKey }, select: { id: true } })) throw new AccessError("hostel.refuseBedTaken");
+  // Asked last, so that a yes is only ever asked for a bed that can be given.
+  const fitConfirmed = await bedFits(staff.schoolId, pupil.id, room.hostel, input.confirmed === true);
   let id: string;
   let carried = 0;
   try {
@@ -276,7 +336,7 @@ export async function allotBed(ctx: ActiveContext, input: HostelAllot): Promise<
     if (await db.hostelAllotment.findUnique({ where: { activePupilKey: pupil.id }, select: { id: true } })) throw new AccessError("hostel.refuseAlreadyBoarding");
     throw new AccessError("hostel.refuseBedTaken");
   }
-  await audit({ schoolId: staff.schoolId, actorUserId: staff.userId, action: "hostel.allot", targetType: "HostelAllotment", targetId: id, meta: { membershipId: pupil.id, roomId: room.id, bed: input.bed, fromDate: input.fromDate, ...(carried ? { expulsionsCarried: carried } : {}) } });
+  await audit({ schoolId: staff.schoolId, actorUserId: staff.userId, action: "hostel.allot", targetType: "HostelAllotment", targetId: id, meta: { membershipId: pupil.id, roomId: room.id, bed: input.bed, fromDate: input.fromDate, ...(fitConfirmed ? { fitConfirmed: true } : {}), ...(carried ? { expulsionsCarried: carried } : {}) } });
   const row = await db.hostelAllotment.findUniqueOrThrow({ where: { id }, include: ALLOTMENT_INCLUDE });
   return boarderOf(row, new Set());
 }
@@ -301,11 +361,11 @@ export async function endAllotment(ctx: ActiveContext, allotmentId: string, toDa
 /* Roll call                                                                   */
 /* -------------------------------------------------------------------------- */
 
-export async function rollCallSheet(ctx: ActiveContext, hostelId: string, slot: HostelRollSlot, date?: string): Promise<HostelRollCallSheet> {
+export async function rollCallSheet(ctx: ActiveContext, hostelId: string, slot: HostelRollSlot, date?: string, now: Date = new Date()): Promise<HostelRollCallSheet> {
   const staff = await staffOf(ctx, READERS);
   const hostel = await db.hostel.findFirst({ where: { id: hostelId, schoolId: staff.schoolId }, select: { id: true, name: true } });
   if (!hostel) throw new AccessError("hostel.refuseNoHostel", "NOT_FOUND");
-  const dateKey = date ?? todayKey(staff.timeZone);
+  const dateKey = date ?? todayKey(staff.timeZone, now);
   const [call, live] = await Promise.all([
     db.hostelRollCall.findUnique({ where: { hostelId_dateKey_slot: { hostelId, dateKey, slot } }, include: { entries: { include: { allotment: { include: ALLOTMENT_INCLUDE } } } } }),
     db.hostelAllotment.findMany({ where: { schoolId: staff.schoolId, ...liveAllotmentWhere(dateKey), room: { hostelId } }, include: ALLOTMENT_INCLUDE }),
@@ -315,6 +375,10 @@ export async function rollCallSheet(ctx: ActiveContext, hostelId: string, slot: 
   const active = call ? call.entries.map((e) => e.allotment) : live;
   const out = await outNowSet(active.map((a) => a.id));
   const recorded = new Map((call?.entries ?? []).map((e) => [e.allotmentId, e.status]));
+  // A boarder still out with the time gone by is not on leave (EXTRA-C02): the sheet of that day opens with them absent.
+  // An earlier day's sheet is judged at that day's end, not by the time now.
+  const dayEnd = zonedStartOfDay(addDaysToKey(dateKey, 1), staff.timeZone);
+  const overdue = await overdueSince(hostelId, active.map((a) => a.id), now < dayEnd ? now : dayEnd);
   const names = await namesOf([call?.takenByUserId]);
   return {
     hostelId,
@@ -331,8 +395,9 @@ export async function rollCallSheet(ctx: ActiveContext, hostelId: string, slot: 
         name: nameOf(a.student),
         roomNumber: a.room.number,
         bed: a.bed,
-        status: (recorded.get(a.id) ?? (out.has(a.id) ? "ON_LEAVE" : "PRESENT")) as HostelRollCallSheet["entries"][number]["status"],
-        onLeave: out.has(a.id),
+        status: (recorded.get(a.id) ?? (overdue.has(a.id) ? "ABSENT" : out.has(a.id) ? "ON_LEAVE" : "PRESENT")) as HostelRollCallSheet["entries"][number]["status"],
+        onLeave: out.has(a.id) && !overdue.has(a.id),
+        ...(overdue.has(a.id) ? { overdueSince: overdue.get(a.id)!.toISOString() } : {}),
       }))
       .sort((x, y) => x.roomNumber.localeCompare(y.roomNumber, undefined, { numeric: true }) || x.bed - y.bed),
   };
@@ -505,19 +570,38 @@ async function leaveRow(id: string): Promise<HostelLeaveRow> {
   return (await leaveRows([row]))[0]!;
 }
 
-export async function listLeave(ctx: ActiveContext, status: "OPEN" | "TODAY" | "ALL", now: Date = new Date()): Promise<{ items: HostelLeaveRow[]; timeZone: string }> {
+/** How many leaves of all time one page holds, and how many still-open or today's ones are listed at most. */
+export const LEAVE_PAGE = 100;
+const LEAVE_MOST = 500;
+
+/**
+ * The leave list. At a college (EXTRA-C03) it is cut from the newest end's far side, never the near one: all leave
+ * comes newest first, a page at a time, and the still-open list keeps the latest asks; `total` says how many there
+ * are, so a list that is cut says so. Approved leave that nobody went out on is over once its time is.
+ */
+export async function listLeave(ctx: ActiveContext, status: "OPEN" | "TODAY" | "ALL", now: Date = new Date(), page = 1): Promise<{ items: HostelLeaveRow[]; timeZone: string; total?: number; page?: number }> {
   const staff = await staffOf(ctx, READERS);
   const today = todayKey(staff.timeZone, now);
   const start = zonedStartOfDay(today, staff.timeZone);
   const end = zonedStartOfDay(addDaysToKey(today, 1), staff.timeZone);
+  const college = isCollegeKind((await db.school.findUnique({ where: { id: staff.schoolId }, select: { kind: true } }))?.kind ?? "SCHOOL");
   const where =
     status === "OPEN"
-      ? { schoolId: staff.schoolId, OR: [{ status: { in: ["AWAITING_CONSENT", "PENDING"] } }, { status: "APPROVED", inAt: null }] }
+      ? { schoolId: staff.schoolId, OR: [{ status: { in: ["AWAITING_CONSENT", "PENDING"] } }, { status: "APPROVED", inAt: null, ...(college ? { OR: [{ outAt: { not: null } }, { toAt: { gte: start } }] } : {}) }] }
       : status === "TODAY"
-        ? { schoolId: staff.schoolId, status: "APPROVED", fromAt: { lt: end }, toAt: { gte: start } }
+        ? { schoolId: staff.schoolId, status: "APPROVED", OR: [{ fromAt: { lt: end }, toAt: { gte: start } }, ...(college ? [stillOutWhere(today, start, end)] : [])] }
         : { schoolId: staff.schoolId };
-  const rows = await db.hostelLeave.findMany({ where, include: LEAVE_INCLUDE, orderBy: [{ fromAt: "asc" }, { id: "asc" }], take: status === "ALL" ? 100 : 500 });
-  return { items: await leaveRows(rows), timeZone: staff.timeZone };
+  if (!college) {
+    const rows = await db.hostelLeave.findMany({ where, include: LEAVE_INCLUDE, orderBy: [{ fromAt: "asc" }, { id: "asc" }], take: status === "ALL" ? 100 : 500 });
+    return { items: await leaveRows(rows), timeZone: staff.timeZone };
+  }
+  const [total, rows] = await Promise.all([
+    db.hostelLeave.count({ where }),
+    db.hostelLeave.findMany({ where, include: LEAVE_INCLUDE, orderBy: [{ fromAt: "desc" }, { id: "desc" }], ...(status === "ALL" ? { skip: (page - 1) * LEAVE_PAGE, take: LEAVE_PAGE } : { take: LEAVE_MOST }) }),
+  ]);
+  // What is still open or today's is worked through from the earliest, as before; only what is left out changed.
+  if (status !== "ALL") rows.reverse();
+  return { items: await leaveRows(rows), timeZone: staff.timeZone, total, page: status === "ALL" ? page : 1 };
 }
 
 async function leaveAt(schoolId: string, leaveId: string) {
@@ -534,7 +618,7 @@ async function tellFamily(schoolId: string, l: { id: string; membershipId: strin
 
 /** The wardens of the school (the house's own first) and, for a late return, the office. */
 async function tellStaff(schoolId: string, roles: Role[], titleKey: "hostel.notifLeaveAsk" | "hostel.notifLateTitle", name: string): Promise<void> {
-  const people = await db.membership.findMany({ where: { schoolId, role: { in: roles }, status: "ACTIVE" }, select: { userId: true, role: true } });
+  const people = await db.membership.findMany({ where: { schoolId, role: { in: roles }, status: "ACTIVE", leftAt: null }, select: { userId: true, role: true } });
   for (const p of people) await notify({ userId: p.userId, schoolId, kind: "SYSTEM", titleKey, titleVars: { name }, url: p.role === "WARDEN" ? "/hostel/leave" : "/admin/hostel" }).catch((error) => console.error("[hostel] staff notice failed", error));
 }
 
@@ -962,16 +1046,30 @@ export async function cancelLeave(ctx: ActiveContext, leaveId: string): Promise<
   return forSchool(l.schoolId, () => leaveRow(l.id));
 }
 
-/** The school's pupils with no bed, to allot one: name and class, for the office's and the warden's picker. */
-export async function pupilsWithoutBed(ctx: ActiveContext): Promise<{ membershipId: string; name: string; className: string | null }[]> {
+/** The most names the picker of `pupilsWithoutBed` holds; a list this long says so and is searched by name (EXTRA-P09). */
+export const PICKER_MOST = 2000;
+
+/**
+ * The school's pupils with no bed, to allot one: name and class, for the office's and the warden's picker. At a
+ * college also the gender in the student's record, null when none is recorded; a school's picker carries none.
+ */
+export async function pupilsWithoutBed(ctx: ActiveContext, find = ""): Promise<{ membershipId: string; name: string; className: string | null; gender?: string | null }[]> {
   const staff = await staffOf(ctx, WRITERS);
+  const college = isCollegeKind((await db.school.findUnique({ where: { id: staff.schoolId }, select: { kind: true } }))?.kind ?? "SCHOOL");
   const rows = await db.membership.findMany({
-    where: { schoolId: staff.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null, hostelAllotments: { none: liveAllotmentWhere(todayKey(staff.timeZone)) } },
-    select: PUPIL_SELECT,
+    where: {
+      schoolId: staff.schoolId,
+      role: "STUDENT",
+      status: "ACTIVE",
+      leftAt: null,
+      hostelAllotments: { none: liveAllotmentWhere(todayKey(staff.timeZone)) },
+      ...(find ? { user: { OR: [{ name: { contains: find, mode: "insensitive" as const } }, { preferredName: { contains: find, mode: "insensitive" as const } }] } } : {}),
+    },
+    select: { ...PUPIL_SELECT, pupilRecord: { select: { gender: true } } },
     orderBy: { user: { name: "asc" } },
-    take: 2000,
+    take: PICKER_MOST,
   });
-  return rows.map((p) => ({ membershipId: p.id, name: nameOf(p), className: p.enrollments[0]?.class.name ?? null }));
+  return rows.map((p) => ({ membershipId: p.id, name: nameOf(p), className: p.enrollments[0]?.class.name ?? null, ...(college ? { gender: p.pupilRecord?.gender ?? null } : {}) }));
 }
 
 /** Who was marked at one meal of a day, for the warden's mess sheet: every boarder of the house with their mark, or null when not yet marked. */

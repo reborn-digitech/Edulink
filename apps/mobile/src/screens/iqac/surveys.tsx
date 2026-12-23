@@ -89,6 +89,11 @@ function SurveyCard({ survey, canEdit, onDone }: { survey: Survey; canEdit: bool
         right={<Pill label={t(`iqac.surveyStatus.${survey.status}` as TranslationKey)} tone={survey.status === "OPEN" ? "ok" : survey.status === "UPCOMING" ? "accent" : "muted"} />}
         onPress={() => setOpen((v) => !v)}
       />
+      {survey.leftOut ? (
+        <Text variant="sm" tone="muted">
+          {t(survey.status === "CLOSED" ? "iqac.leftOutClosed" : "iqac.leftOutOpen", { n: survey.leftOut })}
+        </Text>
+      ) : null}
       {error ? (
         <Text variant="sm" tone="danger" accessibilityLiveRegion="polite">
           {error}

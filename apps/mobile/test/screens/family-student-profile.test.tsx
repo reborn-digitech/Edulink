@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import * as Sharing from "expo-sharing";
 import { bodyOf, calls, ME_STUDENT, mockRouter, pending, refused, renderFamily, press } from "./family-helpers";
+import { WordsPlace } from "@/lib/i18n";
 import { StudentProfile } from "@/screens/family/student-profile";
 
 const PROFILE = {
@@ -61,6 +62,11 @@ describe("the pupil's profile", () => {
     await press(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls(fetch, PATH).filter((c) => c.init?.method === "POST")).toHaveLength(1));
     expect(bodyOf(calls(fetch, PATH).find((c) => c.init?.method === "POST")!)).toEqual({ preferredName: "Pip", bio: "", avatarKey: "preset:cat-mint" });
+  });
+
+  it("the grade left in at an earlier place is a school's, for a reader at a college too (a guard: a college calls a year of study a year)", async () => {
+    await renderFamily(<WordsPlace college><StudentProfile /></WordsPlace>, ME_STUDENT, { [PATH]: () => PROFILE });
+    expect(await screen.findByText(/^Grade 4 · /)).toBeTruthy();
   });
 
   it("an answer that gives no reason draws no sentence and no field (a guard)", async () => {

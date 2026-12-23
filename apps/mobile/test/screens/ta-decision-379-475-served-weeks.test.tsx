@@ -21,7 +21,7 @@ describe("TA-379, TA-475: the phone's teaching-practice figure", () => {
     await mountStaff(<TeachingPracticeScreen />, "FACULTY", { "GET /api/v1/duties/teaching-practice": () => json({ offered: true, canManage: true, canObserve: true, schools: [], postings: [], students: [], summary: tp }) }, { me: atCollege("FACULTY", ["ACADEMICS"], { streams: ["EDUCATION"], duties: ["PRACTICE_TEACHING_COORDINATOR"] }) });
     expect(await screen.findByText(LABEL)).toBeTruthy();
     expect(screen.getByText("3 / 8")).toBeTruthy();
-    expect(screen.getByText(/final-year student teachers have served their weeks of school internship \(the bar counted here is 20\)/)).toBeTruthy();
+    expect(screen.getByText(/final-year student teachers have served their weeks of school internship\. Each course is asked its own number/)).toBeTruthy();
     expect(screen.queryByText(/NCTE/)).toBeNull();
   });
 

@@ -33,6 +33,11 @@ import { getT, getLocale, getRelativeTime } from "@/lib/i18n/server";
 import { periodLabel } from "@/lib/coded-defaults";
 import { PersonLink } from "@/components/person-link";
 import { PAGE_TITLE } from "@/components/ui/page-header";
+import { isCollegeKind } from "@edulink/contracts";
+import { CollegeDayCards, CollegeDayTiles } from "@/components/academics/college-day";
+import { collegeDay } from "@/lib/family-college";
+import { mustSignConduct } from "@/lib/conduct";
+import { streamsOf } from "@/lib/streams";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -51,7 +56,7 @@ export default async function StudentHome() {
     where: { id: ctx.membershipId },
     include: {
       user: { select: { name: true, preferredName: true, avatarKey: true } },
-      school: { select: { name: true, timezone: true } },
+      school: { select: { name: true, timezone: true, kind: true } },
       enrollments: { where: { status: "ACTIVE" }, include: { class: { select: { name: true } } } },
     },
   });
@@ -59,6 +64,10 @@ export default async function StudentHome() {
   const name = membership.user.preferredName ?? membership.user.name;
   const timezone = membership.school.timezone;
   const today = todayKey(timezone);
+  // A college keeps no day register and no school grid: its home says the lectures, attendance by course and the next examination (22 Dec 2026).
+  const [college, streams, askConduct] = isCollegeKind(membership.school.kind)
+    ? await Promise.all([collegeDay({ schoolId: ctx.schoolId, userId: ctx.user.id, membershipId: ctx.membershipId, timeZone: timezone }).then((d) => d.college), streamsOf(ctx.schoolId), mustSignConduct(ctx.schoolId, ctx.membershipId, today)])
+    : [null, [], false];
 
   const [attendance, streak, todayMark, upcoming, examMarks, week, recordMissing] = await Promise.all([
     getAttendanceSummary(ctx.schoolId, ctx.membershipId, addDaysToKey(today, -28), today),
@@ -122,6 +131,21 @@ export default async function StudentHome() {
 
       <CompleteRecordCard missing={recordMissing} href="/student/record" />
 
+      {/* A college's own ask, gone once they have signed (24 Dec 2026). */}
+      {askConduct ? (
+        <Card>
+          <CardHeader
+            title={t("conduct.title")}
+            description={t("conduct.homeBody")}
+            action={
+              <Link href="/student/conduct" className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">
+                {t("conduct.homeOpen")}
+              </Link>
+            }
+          />
+        </Card>
+      ) : null}
+
       <div className="flex items-center gap-4">
         <Avatar avatarKey={membership.user.avatarKey} name={membership.user.name} size="lg" ring />
         <div className="min-w-0">
@@ -137,6 +161,15 @@ export default async function StudentHome() {
         </div>
       </div>
 
+      {college ? (
+        <>
+          <div className="grid grid-cols-2 gap-3">
+            <CollegeDayTiles t={t} locale={locale} day={college} />
+          </div>
+          <CollegeDayCards t={t} day={college} streams={streams} closedSentence={closedToday ? (holidayName ? t("academics.closedTodayFor", { name: holidayName }) : t("collegeHub.closedToday")) : null} lecturesBody={t("student.todayLecturesBody")} weekHref="/timetable" attendanceTitle={t("academics.myAttendance")} attendanceBody={t("academics.myAttendanceBody")} attendanceHref="/student/academics" />
+        </>
+      ) : (
+      <>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile
           label={t("student.today")}
@@ -234,6 +267,8 @@ export default async function StudentHome() {
           )}
         </CardBody>
       </Card>
+      </>
+      )}
 
       <Card>
         <CardHeader

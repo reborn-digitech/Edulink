@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { BankIcon, QrCodeIcon } from "@phosphor-icons/react/ssr";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
+import { institutionKindOf } from "@/lib/modules";
 import { db } from "@/lib/db";
 import { listClaims } from "@/lib/fees-payments";
 import { FEE_CLAIM_STALE_DAYS } from "@/lib/constants";
@@ -25,12 +27,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ClaimsPage() {
   const t = await getT();
   const ctx = await requireRole("ADMIN", "ACCOUNTS");
+  const college = isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL");
   const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } });
   const { claims, waitingForUtr } = await listClaims(ctx, todayKey(school.timezone));
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("fees.claimsTitle")} description={t("fees.claimsIntro")} back={{ href: "/admin/fees", label: t("fees.title") }} />
+      <PageHeader title={t("fees.claimsTitle")} description={t(college ? "fees.claimsIntroCollege" : "fees.claimsIntro")} back={{ href: "/admin/fees", label: t("fees.title") }} />
 
       {waitingForUtr > 0 && <p className="text-sm text-fg-muted">{t("fees.claimsWaitingUtr", { count: waitingForUtr })}</p>}
 
@@ -44,7 +47,7 @@ export default async function ClaimsPage() {
           <table className="w-full text-sm">
             <thead className="text-left text-xs uppercase tracking-wide text-fg-muted">
               <tr>
-                <th className="px-4 py-3 font-medium">{t("fees.claimColPupil")}</th>
+                <th className="px-4 py-3 font-medium">{t(college ? "fees.colStudent" : "fees.claimColPupil")}</th>
                 <th className="px-4 py-3 text-right font-medium">{t("fees.claimColAmount")}</th>
                 <th className="px-4 py-3 font-medium">{t("fees.claimColUtr")}</th>
                 <th className="px-4 py-3 font-medium">{t("fees.claimColRef")}</th>

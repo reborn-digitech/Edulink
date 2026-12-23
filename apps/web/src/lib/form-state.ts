@@ -26,6 +26,8 @@ export type FormState = {
   field?: string;
   /** What the person typed, so a form drawn afresh (before its script loads) keeps it. */
   values?: Record<string, string>;
+  /** What a save that was done left out and why (a mark somebody else changed meanwhile): stays by the button until the next save. */
+  note?: string;
   /** An element id to bring into view once done (the exam series just made). */
   reveal?: string;
   /** How many times this form has been done; the form starts clean after each. */

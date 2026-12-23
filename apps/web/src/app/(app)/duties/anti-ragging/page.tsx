@@ -9,12 +9,12 @@ import { ModuleOff } from "@/components/module-off";
 import { TD, TH } from "@/components/module-flash";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { requireRole } from "@/lib/tenancy";
-import { db } from "@/lib/db";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { antiRaggingRegister } from "@/lib/anti-ragging";
 import { hasDuty } from "@/lib/duties";
 import { formatDateKey } from "@/lib/dates";
+import { momentFormatter } from "@/lib/school-zone";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
@@ -43,8 +43,9 @@ export default async function AntiRaggingPage() {
   if (!isCollegeKind(await institutionKindOf(ctx.schoolId))) notFound();
   if ((ctx.role === "FACULTY" || ctx.role === "HOD") && !(await hasDuty(ctx, "ANTI_RAGGING_SQUAD"))) notFound();
   if (!(await isModuleOn(ctx.schoolId, "IQAC"))) return <ModuleOff page module="IQAC" t={t} college />;
-  const [r, school] = await Promise.all([antiRaggingRegister(ctx), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } })]);
-  const when = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: school.timezone }).format(new Date(iso));
+  const r = await antiRaggingRegister(ctx);
+  // As the warden's own page writes the same round.
+  const when = await momentFormatter(ctx.schoolId);
   return (
     <div className="space-y-6">
       <PageHeader title={t("duties.antiRagging.title")} description={t("duties.antiRagging.intro")} />
@@ -63,6 +64,8 @@ export default async function AntiRaggingPage() {
           ) : r.rounds.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t("duties.antiRagging.roundsNone")} description={t("duties.antiRagging.roundsNoneBody")} />
           ) : (
+            <>
+            {r.summary.rounds30 > r.rounds.length ? <p className="mb-3 text-sm text-fg-muted">{t("duties.antiRagging.roundsShown", { shown: r.rounds.length })}</p> : null}
             <TableScroll>
               <table className="w-full text-sm">
                 <thead>
@@ -85,6 +88,7 @@ export default async function AntiRaggingPage() {
                 </tbody>
               </table>
             </TableScroll>
+            </>
           )}
         </CardBody>
       </Card>

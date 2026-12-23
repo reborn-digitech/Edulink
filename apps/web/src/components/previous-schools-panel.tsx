@@ -44,7 +44,7 @@ export async function PreviousSchoolsPanel({ view }: { view: PreviousSchoolsView
                   {s.serial ? <span className="ml-2 font-mono text-fg-muted">{s.serial}</span> : null}
                 </p>
                 <p className="mt-1 text-fg-muted">
-                  {[s.className ?? s.gradeLevel, t("ownerDecisions.attendanceLine", { present: s.attendancePresent, marked: s.attendanceMarked })].filter(Boolean).join(" · ")}
+                  {[s.className ?? s.gradeLevel, s.college && s.attendanceMarked === 0 ? null : t(s.college ? "ownerDecisions.lecturesLine" : "ownerDecisions.attendanceLine", { present: s.attendancePresent, marked: s.attendanceMarked })].filter(Boolean).join(" · ")}
                 </p>
                 <Link href={`/certificate/${s.recordId}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-2 hover:underline">
                   {t("ownerDecisions.openCertificate")}
@@ -53,7 +53,7 @@ export async function PreviousSchoolsPanel({ view }: { view: PreviousSchoolsView
               <div>
                 <p className="text-sm font-medium text-fg">{t("ownerDecisions.publishedCards")}</p>
                 {s.cards.length === 0 ? (
-                  <p className="mt-1 text-sm text-fg-muted">{t("ownerDecisions.noPublishedCards", { name: view.studentName })}</p>
+                  <p className="mt-1 text-sm text-fg-muted">{s.withheld?.results ? t("consent.refuseNotGranted") : t("ownerDecisions.noPublishedCards", { name: view.studentName })}</p>
                 ) : (
                   <ul className="mt-2 divide-y divide-border rounded-[var(--radius-md)] border border-border">
                     {s.cards.map((c) => (
@@ -66,7 +66,7 @@ export async function PreviousSchoolsPanel({ view }: { view: PreviousSchoolsView
                             </span>
                             <span className="flex flex-wrap items-center gap-2 text-fg-muted">
                               <span>{t("ownerDecisions.cardOverall")}: <strong className="text-fg">{c.overallLetter ?? pct(c.overallPercent)}</strong></span>
-                              <span>{t("ownerDecisions.cardAttendance", { present: c.attendancePresent, total: c.attendanceTotal })}</span>
+                              {s.withheld?.attendance ? null : <span>{t("ownerDecisions.cardAttendance", { present: c.attendancePresent, total: c.attendanceTotal })}</span>}
                             </span>
                           </summary>
                           <div className="space-y-3 border-t border-border px-3 py-3">

@@ -81,6 +81,7 @@ export function MootCourtsScreen() {
               />
               {/* R-59 (risks batch, 5 Oct 2026): "Correct" only where this reader may correct this moot (its author, the office or the law HOD; never once filed); an older server's row without the flag keeps the screen's own. */}
               {d.canEdit && m.canEdit !== false ? <Button label={t("streamRecords.moots.correctThis", { name: m.name })} variant="ghost" onPress={() => setEditing(m)} /> : null}
+              {d.canEdit && m.canEdit === true ? <RemoveMoot moot={m} onDone={() => { setEditing(null); return query.refetch(); }} /> : null}
             </View>
           ))}
         </Card>
@@ -99,6 +100,29 @@ export function MootCourtsScreen() {
         />
       ) : null}
     </Screen>
+  );
+}
+
+/** A moot entered twice or never held: asked once more, then taken off the record. */
+function RemoveMoot({ moot, onDone }: { moot: Moot; onDone: () => unknown }) {
+  const t = useT();
+  const toast = useToast();
+  const [asking, setAsking] = useState(false);
+  const remove = useMutation({
+    mutationFn: async () => streamRecordsIdSchema.parse(unwrap(await api().post(`${PATH}/${moot.id}/remove`, {}))),
+    onSuccess: () => {
+      toast.show(t("streamRecords.mootRemoved"), "ok");
+      void onDone();
+    },
+    onError: (e: Error) => toast.show(e.message, "danger"),
+  });
+  if (!asking) return <Button label={t("streamRecords.moots.removeThis", { name: moot.name })} variant="ghost" onPress={() => setAsking(true)} />;
+  return (
+    <View>
+      <Text tone="warn">{t("streamRecords.moots.removeConfirm", { name: moot.name })}</Text>
+      <Button label={t("common.remove")} variant="danger" busy={remove.isPending} onPress={() => remove.mutate()} />
+      <Button label={t("common.cancel")} variant="ghost" onPress={() => setAsking(false)} />
+    </View>
   );
 }
 

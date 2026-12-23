@@ -2,7 +2,7 @@ import { z } from "zod";
 import { clockHHMM } from "./calendar-keys";
 import { ownBirthdateLockSchema } from "./own-birthdate";
 import { cardExtrasSchema } from "./report-cards";
-import { courseAttendanceSchema } from "./academics";
+import { courseAttendanceSchema, LECTURE_MARKS, timetableCellSchema } from "./academics";
 import { quizBoardSchema } from "./quiz-board"; // quiz-board (11 Oct 2026)
 import { collegeTermSchema, practiceKindSchema, practiceSectionSchema, quizAudienceSchema } from "./college-practice"; // college-content (12 Oct 2026)
 import { streamSchema } from "./streams"; // college-content (12 Oct 2026)
@@ -70,6 +70,20 @@ const lessonSchema = z.object({
   uncovered: z.boolean(),
 });
 
+/**
+ * A college student's own day (22 Dec 2026): a college keeps no day register and no school grid, so its home says
+ * today's lectures, with the student's own mark once one is taken, attendance by course and the next examination.
+ */
+export const collegeDaySchema = z.object({
+  /** The term today falls in; null between terms. */
+  termName: z.string().nullable(),
+  lectures: z.array(timetableCellSchema.extend({ mark: z.enum(LECTURE_MARKS).nullable() })),
+  attendance: z.array(courseAttendanceSchema),
+  /** The student's next paper once they may read the timetable (a hall ticket or a seat, or the session has begun); the day and time are the college's. */
+  nextExam: z.object({ courseCode: z.string(), courseName: z.string(), sessionName: z.string(), dateKey, startMinute: z.number().int(), roomName: z.string().nullable() }).nullable(),
+});
+export type CollegeDay = z.infer<typeof collegeDaySchema>;
+
 const weekGridSchema = z.object({
   periods: z.array(
     z.object({
@@ -105,6 +119,9 @@ const weekGridSchema = z.object({
       coveringName: z.string().nullable(),
       uncovered: z.boolean(),
       borrowed: z.boolean(),
+      /** At a college: LECTURE, LAB or TUTORIAL, and the batch a practical is for. */
+      lectureKind: z.string().optional(),
+      batchName: z.string().nullable().optional(),
     }),
   ),
 });
@@ -170,6 +187,8 @@ export const familyStudentOverviewSchema = z.object({
   lessonsToday: z.array(lessonSchema),
   upcoming: z.array(dueItemSchema),
   examMarks: z.array(examMarksSchema),
+  /** At a college; absent at a school. */
+  college: collegeDaySchema.optional(),
 });
 
 const studentWorkItemSchema = z.object({
@@ -353,6 +372,8 @@ const childHeaderSchema = z.object({
   schoolId: z.string(),
   schoolName: z.string(),
   gradeLevel: z.string().nullable(),
+  /** The division of a student at a college, which has no grades. */
+  className: z.string().nullable().optional(),
   leftAt: iso.nullable(),
 });
 
@@ -402,6 +423,10 @@ export const familyParentOverviewSchema = z.object({
     }),
   ),
   examMarks: z.array(examMarksSchema),
+  /** At a college; absent at a school. For an adult student, only what they share: absent while attendance is not shared. */
+  college: collegeDaySchema.optional(),
+  /** An adult student at a college: what they share with this guardian (STUDENT_CONSENT_GRANTS), empty for nothing. Absent where no consent is asked. */
+  shares: z.array(z.string()).optional(),
 });
 
 /** GET /api/v1/family/attendance?childId=&month= — one month, any month up to this one. */
@@ -554,6 +579,8 @@ export const familyTimetableSchema = z.object({
   isThisWeek: z.boolean(),
   /** Name the class on each lesson only when the week spans more than one. */
   spansClasses: z.boolean(),
+  /** At a college: the term whose lectures the grid holds, null in a week outside every term. Absent at a school. */
+  termName: z.string().nullable().optional(),
   grid: weekGridSchema,
 });
 
@@ -577,9 +604,11 @@ const dateSheetSchema = z.object({
 
 const reportCardGroupSchema = z.object({
   studentMembershipId: z.string(),
-  /** Named per child only when a guardian has more than one. */
+  /** Named per child only when a guardian has more than one, or when the child has not shared their results. */
   name: z.string().nullable(),
   rows: z.array(reportCardRowSchema),
+  /** An adult college student who has not let this guardian see their results: no rows, and the reader is told so. */
+  notShared: z.boolean().optional(),
 });
 
 /** GET /api/v1/family/exams — marks as they come in, the sittings still ahead, the report cards. */

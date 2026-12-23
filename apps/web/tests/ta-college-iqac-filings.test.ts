@@ -16,7 +16,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PrismaClient } from "@prisma/client";
 import type { ActiveContext } from "@/lib/session";
-import { buildFiling, generateFilingAs, publishedDisclosure, setDisclosure } from "@/lib/iqac-filings";
+import { buildFiling, disclosureApplies, generateFilingAs, publishedDisclosure, setDisclosure } from "@/lib/iqac-filings";
 import { openCycle } from "@/lib/iqac";
 
 const db = new PrismaClient();
@@ -73,9 +73,12 @@ describe("TA-265: taking the disclosure down after the streams change", () => {
     await setDisclosure(c, true);
     expect(await publishedDisclosure(SLUG)).not.toBeNull();
     await db.school.update({ where: { id: ids.mgmt }, data: { streamsJson: JSON.stringify(["ARTS"]) } });
+    // While the MBA is under AICTE the disclosure stays the college's, whatever its streams (ADMIT-05, 24 December 2026).
+    expect(await disclosureApplies(ids.mgmt)).toBe(true);
+    await db.programme.updateMany({ where: { schoolId: ids.mgmt }, data: { regulator: "UGC" } });
     await expect(setDisclosure(c, false)).resolves.toMatchObject({ publishedAt: null });
     expect(await publishedDisclosure(SLUG)).toBeNull();
-    // Publishing again is still refused: the streams no longer bring the filing.
+    // Publishing again is still refused: neither the streams nor a course under AICTE bring the filing.
     await expect(setDisclosure(c, true)).rejects.toMatchObject({ key: "councilFilings.refuseNotApplicable" });
   }, 60_000);
 });

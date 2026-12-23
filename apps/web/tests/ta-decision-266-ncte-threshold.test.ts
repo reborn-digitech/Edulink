@@ -123,7 +123,7 @@ describe("TA-266: the form's sentence for NCTE", () => {
     const component = read("src/components/academics/programme-regulator-fields.tsx");
     expect(component).toContain('hint={t("academics.fieldThresholdHintTeacherEd")}');
     expect(component).toContain('t("streams.thresholdNcte"');
-    expect(en("academics.fieldThresholdHintTeacherEd")).toBe("Left blank: the regulator's — 75; pharmacy, nursing and teacher education 80; law 70.");
+    expect(en("academics.fieldThresholdHintTeacherEd")).toBe("Left blank: the regulator's — 75; pharmacy degrees, nursing, teacher education and postgraduate dentistry 80; law, and an agriculture degree in Maharashtra, 70.");
   });
 
   it("TA-266: the NCTE sentence names only the B.Ed. and the four-year integrated B.Ed., dated 2014, and claims nothing for the D.El.Ed., the M.Ed. or ITEP", () => {

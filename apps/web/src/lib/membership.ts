@@ -6,7 +6,7 @@ import { refreshStanding } from "./competitions";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { AccessError } from "./tenancy";
-import { forOwnSchools } from "./tenant-context";
+import { forOwnSchools, inCaseDesk } from "./tenant-context";
 import { syncStandinsHeldBy, syncStandinsForTeacherClasses } from "./standin-guardian";
 import { takeDownProfileOf } from "./faculty-profile";
 import { blankTextsOfLeavers, familyGuardiansOfPupil } from "./text-retention";
@@ -402,11 +402,17 @@ export function removalRecordProbes(): RecordProbe[] {
 /**
  * How many rows of record the removal of this membership would cascade away, counted on the transaction in hand —
  * so under the same tenant and row security as the delete — in one round trip rather than a hundred.
+ *
+ * A pupil named in a case (CaseParty) is a record too, and the case tables answer only with the case desk's flag up
+ * (forCaseDesk in tenant-context.ts): without it the count reads nought there and the delete takes the row. The flag is
+ * raised for this one count and lowered again, so nothing after it in the transaction reads a case.
  */
-async function countRecords(rawTx: unknown, membershipId: string): Promise<number> {
-  const tx = rawTx as { $queryRaw<T>(query: Prisma.Sql): Promise<T> };
+export async function countRecords(rawTx: unknown, membershipId: string): Promise<number> {
+  const tx = rawTx as { $queryRaw<T>(query: Prisma.Sql): Promise<T>; $executeRaw(query: Prisma.Sql): Promise<number> };
   const counts = removalRecordProbes().map((probe) => probe.count(membershipId));
+  await tx.$executeRaw(Prisma.sql`SELECT set_config('app.case_desk', '1', true)`);
   const [row] = await tx.$queryRaw<{ records: number }[]>(Prisma.sql`SELECT (${Prisma.join(counts, " + ")})::int AS "records"`);
+  await tx.$executeRaw(Prisma.sql`SELECT set_config('app.case_desk', ${inCaseDesk() ? "1" : "0"}, true)`);
   return row?.records ?? 0;
 }
 

@@ -47,12 +47,12 @@ describe("E2: the nav walk drops what the shell drops for the institution's kind
     }
   });
 
-  it("E2: at a college every page hidden by kind is asked typed in for the app's 404, the admissions (TA-269) and the school's seven (the owner, 15 Nov); at a school nothing", () => {
+  it("E2: at a college every page hidden by kind is asked typed in for the app's 404, the admissions (TA-269), the school's seven (the owner, 15 Nov) and the review rounds (EXTRA-P12); at a school nothing", () => {
     const notFound: Partial<Record<Role, string[]>> = {
-      ADMIN: ["/admin/admissions", "/admin/exams", "/admin/substitutions", "/admin/syllabus"],
-      PRINCIPAL: ["/admin/admissions", "/admin/substitutions", "/admin/syllabus", "/exams"],
-      STUDENT: ["/exams"],
-      PARENT: ["/exams"],
+      ADMIN: ["/admin/admissions", "/admin/exams", "/admin/reviews", "/admin/substitutions", "/admin/syllabus"],
+      PRINCIPAL: ["/admin/admissions", "/admin/reviews", "/admin/substitutions", "/admin/syllabus", "/exams"],
+      STUDENT: ["/exams", "/reviews"],
+      PARENT: ["/exams", "/reviews"],
     };
     for (const [role, hrefs] of Object.entries(notFound) as [Role, string[]][]) {
       for (const kind of COLLEGE_KINDS) expect([...navWalkPlan(role, open(role, [kind])).kindNotFound].sort(), `${role} at a ${kind}`).toEqual(hrefs);
@@ -121,7 +121,7 @@ describe("E2: the nav walk drops what the shell drops for the institution's kind
     expect([...plan.shown, ...plan.featureOff]).not.toContain("/exams");
     // ...and it is asked typed in for the app's 404, which its layout gives at a college since the owner's word of 15 November 2026.
     expect(plan.typedIn).toEqual([]);
-    expect(plan.kindNotFound).toEqual(["/exams"]);
+    expect([...plan.kindNotFound].sort()).toEqual(["/exams", "/reviews"]);
   });
 
   it("E2: sweep.ts walks the plan with each walker's kinds, asks the typed-in pages at 200 and 404, and decides nothing about the menu itself", () => {

@@ -73,6 +73,16 @@ describe("the fortnight agenda", () => {
     expect(JSON.parse(String(calls(second.fetch, ENTER)[0]!.init?.body))).toEqual({});
   });
 
+  it("a guardian of an adult at a college reads that the dates are the shared ones, and a paper opens the results on that child", async () => {
+    const rows = [ROW("paper:1", "EXAM", "2027-01-04", "ZGS10A ZZ Paper A", { at: "2027-01-04T05:00:00.000Z", detail: "ZZ Hall 3 · ZZ Winter 2026", href: `/parent/results?child=${ID.child}` })];
+    await renderFamily(<FamilyAgenda />, ME_PARENT, { [PATH]: () => ({ ...AGENDA("PARENT", rows), sharedOnly: true }) });
+    expect(await screen.findByText("The dates ahead that ZZ Asha shares with you.")).toBeTruthy();
+    expect(screen.getByText(/ZZ Hall 3/)).toBeTruthy();
+    await press(screen.getByRole("button", { name: /ZZ Paper A/ }));
+    expect(mockRouter.push).toHaveBeenCalledWith({ pathname: "/(app)/college-exams", params: { child: ID.child } });
+    expect(agendaTarget("/student/exams")).toEqual({ pathname: "/(app)/college-exams" });
+  });
+
   it("a pupil sees their own days; a longer window is asked for; nothing in the window says so", async () => {
     const { fetch } = await renderFamily(<FamilyAgenda />, ME_STUDENT, { [PATH]: (_init, url) => (url.searchParams.get("days") === "30" ? AGENDA("STUDENT", []) : AGENDA("STUDENT")) });
     expect(await screen.findByText(/Your next 14 days/)).toBeTruthy();

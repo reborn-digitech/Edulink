@@ -8,13 +8,20 @@
  *     - "ZZ Student Council": zz.cstudent01 (President) and zz.cstudent02 (Secretary), kept on /bulletin/council;
  *       the council's notice published by the registrar, and zz.cstudent01's waiting for review;
  *     - the appointment letter templates in English, Hindi and Marathi (prefix AL), and zz.faculty02's letter
- *       from the English one — /admin/certificates/appointments, /account/letters.
+ *       from the English one — /admin/certificates/appointments, /account/letters;
+ *     - the letters of the approvals register, with the seats of every course, and the points raised, under a letter,
+ *       last year's AQAR and the peer team's visit — /admin/approvals. Here and not with the IQAC's rows, as the course
+ *       of architecture and the visit are made after those;
+ *     - the college's code of conduct, signed by zz.cstudent02 in the app and by zz.cstudent03 on paper, and still
+ *       to be signed by zz.cstudent01 — /student/conduct, /cases/conduct.
  *
  * Every id is fixed (src/lib/api-catalog/plan-items-fixture.ts). Re-run safe: rows are written by their id; the
  * register's times move with today; the letter keeps its serial.
  */
 import type { PrismaClient } from "@prisma/client";
 import { PLAN_ITEMS_FIXTURE as F } from "../src/lib/api-catalog/plan-items-fixture";
+import { buildSampleLetters, buildSamplePoints } from "./zz-approvals"; // the approvals register (24 Dec 2026)
+import { sampleConduct } from "./zz-cases"; // the code of conduct (24 Dec 2026)
 import { allAppointmentPresets, fill, fillRows, staffDataFor, wordsFor } from "../src/lib/certificate-rules";
 
 const DOMAIN = "zz.test";
@@ -27,8 +34,8 @@ export async function buildPlanItems(db: PrismaClient): Promise<{ visits: number
   if (!vidya) return null;
   const v = vidya.id;
   const at = (email: string, role: string) => db.membership.findFirst({ where: { schoolId: v, role, status: "ACTIVE", user: { email } }, select: { id: true, userId: true, title: true, joinedAt: true, user: { select: { name: true } } } });
-  const [admin, f1, f2, s1, s2] = await Promise.all([at(`zz.cadmin@${DOMAIN}`, "ADMIN"), at(`zz.faculty01@${DOMAIN}`, "FACULTY"), at(`zz.faculty02@${DOMAIN}`, "FACULTY"), at(`zz.cstudent01@${DOMAIN}`, "STUDENT"), at(`zz.cstudent02@${DOMAIN}`, "STUDENT")]);
-  if (!admin || !f1 || !f2 || !s1 || !s2) return null;
+  const [admin, f1, f2, s1, s2, principal, s3, hod, iqac] = await Promise.all([at(`zz.cadmin@${DOMAIN}`, "ADMIN"), at(`zz.faculty01@${DOMAIN}`, "FACULTY"), at(`zz.faculty02@${DOMAIN}`, "FACULTY"), at(`zz.cstudent01@${DOMAIN}`, "STUDENT"), at(`zz.cstudent02@${DOMAIN}`, "STUDENT"), at(`zz.cprincipal@${DOMAIN}`, "PRINCIPAL"), at(`zz.cstudent03@${DOMAIN}`, "STUDENT"), at(`zz.hod01@${DOMAIN}`, "HOD"), at(`zz.iqac@${DOMAIN}`, "IQAC")]);
+  if (!admin || !f1 || !f2 || !s1 || !s2 || !principal || !s3 || !hod || !iqac) return null;
 
   /* --------------------------------------------- the reading-room register */
   const now = Date.now();
@@ -61,6 +68,13 @@ export async function buildPlanItems(db: PrismaClient): Promise<{ visits: number
     const post = { schoolId: v, authorUserId, authorMembershipId, scope: "SCHOOL", category: "COUNCIL", authorCommitteeId: F.council, title, body, audience: "ALL", status, reviewedAt: status === "APPROVED" ? new Date() : null, reviewedByMembershipId: status === "APPROVED" ? admin.id : null };
     await db.post.upsert({ where: { id: F.councilNotice(n) }, create: { id: F.councilNotice(n), ...post }, update: { title, body, status, category: "COUNCIL", authorCommitteeId: F.council } });
   }
+
+  /* ------------------------ the approvals register and the code of conduct */
+  const thisMonth = istKey(new Date());
+  const college = { schoolId: v, year: Number(thisMonth.slice(0, 4)) - (Number(thisMonth.slice(5, 7)) < 6 ? 1 : 0), mark: "ZZ ", office: admin.id, principal: principal.id };
+  await buildSampleLetters(db, college);
+  await buildSamplePoints(db, { ...college, library: hod.id, staffing: hod.id, iqac: iqac.id });
+  await sampleConduct(db, college, { inTheApp: [s2.id], onPaper: [s3.id] });
 
   /* ------------------------------------------- appointment letter templates */
   const presets = allAppointmentPresets();

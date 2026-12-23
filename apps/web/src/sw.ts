@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 import { Serwist, NetworkFirst, NetworkOnly, StaleWhileRevalidate, CacheFirst, ExpirationPlugin } from "serwist";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
-import { OUTBOX_LOCK, appPath, cacheablePage, drainOutbox as drainRows, pickWindow } from "./lib/sw-helpers";
+import { OUTBOX_LOCK, appPath, cacheablePage, drainOutbox as drainRows, keepsNoCopy, pickWindow } from "./lib/sw-helpers";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -97,6 +97,11 @@ const serwist = new Serwist({
     {
       matcher: ({ request }) => request.destination === "font" || request.destination === "style",
       handler: new StaleWhileRevalidate({ cacheName: "edulink-static" }),
+    },
+    {
+      // Before the rule below, which would keep a case on the device for a week.
+      matcher: ({ request, url }) => request.mode === "navigate" && keepsNoCopy(url.pathname),
+      handler: new NetworkOnly(),
     },
     {
       /**

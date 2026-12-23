@@ -1,4 +1,4 @@
-// Metro for the EduLink app: Expo's defaults, with six changes.
+// Metro for the EduLink app: Expo's defaults, with seven changes.
 //
 // 1. The minifier writes Devanagari as itself.
 //
@@ -76,17 +76,36 @@ if (process.env.EDULINK_I18N_FULL !== "1" && (release || process.env.EDULINK_I18
 // import as before. Release only, as the dictionaries' share is, so a name a
 // screen imports for the first time while a development server runs is never
 // missing; EDULINK_CONTRACTS_FULL=1 turns it off.
+//
+// The files that stay lose the statements nothing the phone imports needs
+// (scripts/contracts-cut.cjs, 23 Dec 2026), in the transform of change 4 below.
+// The key says which cut it is: it stands in config.transformer, whose settings
+// Metro's cache key reads, so a file cut for another list of names is never
+// taken from the cache.
+const { contractsCut } = require("./scripts/contracts-cut.cjs");
 const { contractsSubset } = require("./scripts/contracts-subset.cjs");
 
 if (process.env.EDULINK_CONTRACTS_FULL !== "1" && (release || process.env.EDULINK_I18N_SUBSET === "1")) {
   const { dropped, index } = contractsSubset();
   const left = new Set(dropped);
+  config.transformer.edulinkContractsCut = contractsCut().key;
   const upstream = config.resolver.resolveRequest;
   config.resolver.resolveRequest = (context, moduleName, platform) => {
     const resolved = upstream ? upstream(context, moduleName, platform) : context.resolveRequest(context, moduleName, platform);
     return context.originModulePath === index && resolved.type === "sourceFile" && left.has(resolved.filePath) ? { type: "empty" } : resolved;
   };
 }
+
+// 2c. Two parts of the libraries no screen can use are left out.
+//
+// expo-router's Compose toolbar, with @expo/ui and react-native-worklets
+// behind it (Android), and the devtools client expo-sqlite asks for in
+// development alone; scripts/library-parts.cjs tells why neither can be reached.
+const { leaveOut } = require("./scripts/library-parts.cjs");
+
+const resolveUpstream = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) =>
+  leaveOut(resolveUpstream ? resolveUpstream(context, moduleName, platform) : context.resolveRequest(context, moduleName, platform), context);
 
 // 3. The icons carry the four weights the phone draws.
 //

@@ -89,6 +89,20 @@ describe("the library desk on the phone (3 Oct 2026)", () => {
     expect(calls().filter((c) => c.line === "POST /api/v1/library/overdue/notices")).toHaveLength(1);
   });
 
+  it("counts every overdue loan of a long list, says it is cut, and says who is left to tell (EXTRA-L07)", async () => {
+    await mountStaff(
+      <LibraryDesk />,
+      "LIBRARIAN",
+      { "GET /api/v1/library/overdue": () => json({ todayKey: "2026-10-04", items: [loan()], total: 800 }), "POST /api/v1/library/overdue/notices": () => json({ sent: 500, already: 0, left: 300 }) },
+      { me: meWith(["LIBRARY"]) },
+    );
+    await userEvent.setup().press(await screen.findByRole("radio", { name: "Overdue" }));
+    expect(await screen.findByText("800 overdue")).toBeTruthy();
+    expect(screen.getByText("The 1 longest overdue of 800 are listed here. The website lists all of them.")).toBeTruthy();
+    await press("Send the notices");
+    expect(await screen.findByText("500 told now; 0 already told today; 300 not told yet. Press the button again to tell the next ones.")).toBeTruthy();
+  });
+
   it("shows the queue, ready ones with their copy", async () => {
     await mountStaff(
       <LibraryDesk />,

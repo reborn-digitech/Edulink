@@ -11,7 +11,8 @@ import { todayKey } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
 import { HealthCardEditor, HealthCheckForm, HealthChecksList } from "@/components/health-card";
 import { isStaffRole, mayConverse, standingAt } from "@/lib/conversations";
-import { getBadges } from "@/lib/badges";
+import { ATTENDANCE_BADGE_IDS, getBadges } from "@/lib/badges";
+import { parentMaySee } from "@/lib/student-consent";
 import { readJsonArray } from "@/lib/json";
 import { formatInZone } from "@/lib/dates";
 import { Avatar } from "@/components/ui/avatar";
@@ -162,7 +163,11 @@ export default async function PersonPage({
   // shows none of it, since a teacher may open the portrait too; the office
   // gets the door.
   const recordHref = role === "STUDENT" && (me === "ADMIN" || me === "PRINCIPAL") ? `/admin/records/${member.id}` : null;
-  const badges = role === "STUDENT" ? (await getBadges(member.schoolId, member.id, member.school.timezone)).filter((b) => b.earned) : [];
+  // A guardian of an adult at a college reads the badges as the progress report shows them: under RESULTS, and those for
+  // coming in under ATTENDANCE.
+  const asGuardian = role === "STUDENT" && !self && !isStaffRole(me);
+  const [seesResults, seesAttendance] = asGuardian ? await Promise.all([parentMaySee(member.id, "RESULTS", session.user.id), parentMaySee(member.id, "ATTENDANCE", session.user.id)]) : [true, true];
+  const badges = role === "STUDENT" ? (await getBadges(member.schoolId, member.id, member.school.timezone)).filter((b) => b.earned && (ATTENDANCE_BADGE_IDS.includes(b.id) ? seesAttendance : seesResults)) : [];
 
   // The health card, for the staff who may read it and the child's own
   // guardians. `healthCardFor` is the gate: a teacher who does not teach the
@@ -340,7 +345,7 @@ export default async function PersonPage({
             <CardHeader
               icon={<MedalIcon weight="duotone" className="size-5" />}
               title={t("person.badges")}
-              description={badges.length === 0 ? t("person.noBadgesYet") : t("person.badgesEarned", { count: badges.length })}
+              description={badges.length === 0 ? (seesResults && seesAttendance ? t("person.noBadgesYet") : t("consent.refuseNotGranted")) : t("person.badgesEarned", { count: badges.length })}
             />
             {badges.length > 0 && (
               <CardBody>

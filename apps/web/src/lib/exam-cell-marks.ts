@@ -1,17 +1,26 @@
 import "server-only";
-import type { ExamActionResult, ExamAnalytics, ExamMarksSheet, ExamResults, PassRateRow, TermResultView } from "@edulink/contracts";
+import { createHash } from "node:crypto";
+import { partsGivenBy, proceeded, type CourseFigures, type ExamActionResult, type ExamAnalytics, type ExamMarksSheet, type ExamResults, type MarksPart, type MarksPlan, type PartMarks, type PartRate, type PassRateRow, type TermResultView } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { assertModuleOn } from "./modules";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { getT } from "./i18n/server";
+import { readJson, writeJson } from "./json";
 import { RuleRefusal } from "./rule-refusal";
 import type { ActiveContext } from "./session";
 import type { Translate } from "./i18n/dictionary";
-import { cellOf, formCourses, runView, sessionOf, statusAtLeast, type Cell } from "./exam-cell";
-import { coursesOf, internalsFor, lockedInternalsFor, offeringsOfTerm, seatsOf, studentIdsOf, termsOf, type CourseFacts } from "./exam-cell-academics";
-import { classFor, courseOutcome, csvFileName, csvLine, entriesAgree, milliText, parseResultFile, sgpaHundredths, sgpaNumber, tenths, termStatusOf, toMilli } from "./exam-cell-rules";
+import { fromAnEarlierSemester, withoutEarlierClass } from "./attendance-bars";
+import { barredCourses, cellOf, formCourses, papersToSit, runPassRates, runView, sessionOf, statusAtLeast, takePassedPapersOff, tellPapersOff, type Cell } from "./exam-cell";
+import { sessionsFirstPublished, sessionsFirstWorkedOut } from "./exam-first-published";
+import { coursesOf, lockedInternalsFor, offeringsOfTerm, studentIdsOf, termsOf, type CourseFacts } from "./exam-cell-academics";
+import { classFor, csvFileName, csvLine, entriesAgree, failGradeOf, examRulesSaved, gradedBy, gradingTableOf, milliText, parseResultFile, passMarkMilli, rulesOf, sgpaHundredths, sgpaNumber, tenths, termStatusOf, toMilli, type ResultFileRow } from "./exam-cell-rules";
+import { carriedParts, failedBefore, waitsForCollegeMarks, type Carry } from "./marks-carry";
+import { examParts, partNames, partsCounted, rowOf, typedParts, typePart } from "./marks-entry";
+import { classByMarks, courseVerdict, marksByPart, MARKS_PLAN_OPEN, partsWithoutMark, readMarksPlan, readPartMarks, readResultParts, sittingKey, type CarriedMark, type LockedMarks, type MarkRow, type MarkSources, type Sitting, type SittingKey } from "./marks-plan";
+import { performanceIndex } from "./nba-rules";
+import { SURVEY_MIN_RESPONSES } from "./iqac-rules";
 import { internshipCreditsForTerm } from "./placement-internships";
 
 /**
@@ -59,9 +68,10 @@ export function correctableRows<R extends { version: number }>(sheet: { publishe
   return status === "CONDUCT" || status === "ASSESSMENT" ? sheet.rows.filter((r) => r.version > 1) : [];
 }
 
-/** The latest version of each (course, student) mark in a session. */
+/** The latest version of each (course, student) mark in a session, with its marks by part where the course has a table of its own. */
 async function latestMarks(sessionId: string, courseId?: string) {
-  const rows = await db.examMark.findMany({ where: { sessionId, ...(courseId ? { courseId } : {}) }, orderBy: { version: "asc" } });
+  const found = await db.examMark.findMany({ where: { sessionId, ...(courseId ? { courseId } : {}) }, orderBy: { version: "asc" } });
+  const rows = found.map((r) => ({ ...r, parts: readPartMarks(r.partsJson) }));
   const latest = new Map<string, (typeof rows)[number]>();
   const first = new Map<string, (typeof rows)[number]>();
   for (const r of rows) {
@@ -83,10 +93,74 @@ async function marksStamp(client: Tx, sessionId: string): Promise<string> {
   return `${m._count._all}|${m._max.updatedAt?.getTime() ?? 0}|${d._count.decision}|${d._max.decidedAt?.getTime() ?? 0}`;
 }
 
+type SchemeFacts = Pick<CourseFacts, "schemeId" | "schemeName" | "rules" | "table" | "rulesSaved">;
+/**
+ * EACH STUDENT'S OWN SCHEME, the one of their programme and year. How many failed papers go up (ATKT) and what makes a
+ * class are its limits, whichever course stands first on the form: an old paper may be another scheme's.
+ */
+export async function ownSchemesOf(schoolId: string, studentIds: readonly string[], client: Tx = db): Promise<Map<string, SchemeFacts>> {
+  if (studentIds.length === 0) return new Map();
+  const seats = await client.studentProgramme.findMany({ where: { schoolId, studentMembershipId: { in: [...new Set(studentIds)] } }, select: { studentMembershipId: true, schemeId: true, scheme: { select: { name: true, passingRules: true, gradingTable: true } } } });
+  const facts = new Map<string, SchemeFacts>();
+  for (const s of seats) if (!facts.has(s.schemeId)) facts.set(s.schemeId, { schemeId: s.schemeId, schemeName: s.scheme.name, rules: rulesOf(s.scheme.passingRules), table: gradingTableOf(s.scheme.gradingTable), rulesSaved: examRulesSaved(s.scheme.passingRules) });
+  return new Map(seats.map((s) => [s.studentMembershipId, facts.get(s.schemeId)!]));
+}
+
+/** What a run grades by, beside the marks: the courses with their tables, the students' own schemes, what each student carries from an earlier result into a course with a table, and, where a class goes by the percentage of marks, who failed what before. */
+type Ground = { courses: ReadonlyMap<string, CourseFacts>; own: ReadonlyMap<string, SchemeFacts>; carry: ReadonlyMap<string, Carry>; failed: ReadonlySet<SittingKey> };
+type Sat = Sitting & { kind: string };
+async function groundOf(client: Tx, schoolId: string, sessionId: string, sat: readonly Sat[], studentIds: readonly string[]): Promise<Ground> {
+  const courses = await coursesOf(schoolId, sat.map((x) => x.courseId), client);
+  const own = await ownSchemesOf(schoolId, studentIds, client);
+  const byTable = [...courses.values()].some((k) => k.plan);
+  const byPercent = [...courses.values(), ...own.values()].some((k) => k.rules.classBy === "PERCENT");
+  return {
+    courses,
+    own,
+    carry: byTable ? await carriedParts(schoolId, sessionId, sat, client) : new Map(),
+    failed: byPercent ? await failedBefore(schoolId, sessionId, sat.filter((x) => x.kind === "REGULAR"), client) : new Set(),
+  };
+}
+
+/**
+ * The ground of these results as a short stamp a run keeps, since each of it can change until a result is published:
+ * the figures of the schemes (EXAM-02), the table of each course that has one, and the earlier results that marks were
+ * carried from or a class was refused for. Where there is none of the last three the stamp is of the schemes alone,
+ * letter for letter as before them, so that a draft made before them still publishes.
+ */
+function groundStamp(g: Ground, sat: readonly Sat[], studentIds: readonly string[]): string {
+  const byKey = (a: readonly [string, ...unknown[]], b: readonly [string, ...unknown[]]) => (a[0] < b[0] ? -1 : 1);
+  const courses = [...new Set(sat.map((x) => x.courseId))].flatMap((id) => g.courses.get(id) ?? []);
+  // The scheme's own figures, not a course's: one with its own table reads its own maximums in `rules`.
+  const graded = [...courses.map((k) => ({ ...k, rules: k.schemeRules })), ...studentIds.flatMap((id) => g.own.get(id) ?? [])];
+  const schemes = [...new Map(graded.map((k) => [k.schemeId, gradedBy(k.rules, k.table)]))].sort(byKey);
+  const tables = courses.flatMap((k) => (k.plan ? [[k.id, k.plan] as const] : [])).sort(byKey);
+  const carried = sat.flatMap((x) => {
+    const c = g.carry.get(sittingKey(x));
+    return c?.last ? [[sittingKey(x), c.last.runId, Object.entries(c.carried).map(([part, m]) => [part, m.from.runId] as const).sort(byKey)] as const] : [];
+  }).sort(byKey);
+  const failed = graded.some((k) => k.rules.classBy === "PERCENT") ? sat.filter((x) => x.kind === "REGULAR").map(sittingKey).filter((k) => g.failed.has(k)).sort() : [];
+  const more = [tables, carried, failed];
+  return createHash("sha256").update(JSON.stringify(more.some((x) => x.length > 0) ? [schemes, ...more] : schemes)).digest("hex").slice(0, 16);
+}
+
+/**
+ * The papers these students had already PASSED, by `${studentMembershipId}|${courseId}`, in a session whose result came
+ * out before this one's. A paper passed on revaluation after the repeat session's forms were locked is one: the
+ * student need not sit it again, and staying away must not fail it.
+ */
+async function passedBefore(schoolId: string, sessionId: string, studentIds: string[], courseIds: string[]): Promise<Set<string>> {
+  if (studentIds.length === 0 || courseIds.length === 0) return new Set();
+  const rows = await db.courseResult.findMany({ where: { schoolId, status: "PASS", studentMembershipId: { in: studentIds }, courseId: { in: courseIds }, run: { status: "PUBLISHED", sessionId: { not: sessionId } } }, select: { studentMembershipId: true, courseId: true, run: { select: { sessionId: true } } } });
+  const first = await sessionsFirstPublished([sessionId, ...rows.map((r) => r.run.sessionId)]);
+  const own = first.get(sessionId) ?? Infinity;
+  return new Set(rows.filter((r) => (first.get(r.run.sessionId) ?? 0) < own).map((r) => `${r.studentMembershipId}|${r.courseId}`));
+}
+
 /** The approved forms of a session that carry a course, by student. */
-async function sittingFor(sessionId: string, courseId: string) {
-  const forms = await db.examForm.findMany({ where: { sessionId, status: "APPROVED" }, select: { id: true, studentMembershipId: true, coursesJson: true, student: { select: { studentCode: true, user: { select: { name: true } } } }, ticket: { select: { number: true } } } });
-  return forms.filter((f) => formCourses(f.coursesJson).some((c) => c.courseId === courseId)).sort((a, b) => (a.student.studentCode ?? a.student.user.name).localeCompare(b.student.studentCode ?? b.student.user.name));
+async function sittingFor(sessionId: string, courseId: string, client: Tx = db) {
+  const forms = await client.examForm.findMany({ where: { sessionId, status: "APPROVED" }, select: { id: true, studentMembershipId: true, coursesJson: true, student: { select: { studentCode: true, user: { select: { name: true } } } }, ticket: { select: { number: true } } } });
+  return forms.filter((f) => papersToSit(f.coursesJson).some((c) => c.courseId === courseId)).sort((a, b) => (a.student.studentCode ?? a.student.user.name).localeCompare(b.student.studentCode ?? b.student.user.name));
 }
 
 async function courseIn(cell: Pick<Cell, "schoolId">, courseId: string): Promise<CourseFacts> {
@@ -103,9 +177,12 @@ export async function marksSheet(ctx: ActiveContext, sessionId: string, courseId
   const cell = await cellOf(ctx, "read");
   const s = await sessionOf(cell, sessionId);
   const course = await courseIn(cell, courseId);
-  const [sitting, marks, internals, published] = await Promise.all([sittingFor(s.id, course.id), latestMarks(s.id, course.id), internalsFor(cell.schoolId, [course.id]), everPublished(s.id)]);
-  const users = [...new Set([...marks.first.values()].flatMap((m) => [m.entry1ByUserId, m.entry2ByUserId]).filter((x): x is string => Boolean(x)))];
+  const [sitting, marks, locks, published] = await Promise.all([sittingFor(s.id, course.id), latestMarks(s.id, course.id), lockedInternalsFor(cell.schoolId, [course.id]).then((all) => withoutEarlierClass(cell.schoolId, s.termId, all)), everPublished(s.id)]);
+  const internals = new Map([...locks].map(([k, v]) => [k, v.milli]));
+  const users = [...new Set([...marks.first.values()].flatMap((m) => [m.entry1ByUserId, m.entry2ByUserId, ...Object.values(m.parts ?? {}).flatMap((p) => [p.entry1?.byUserId, p.entry2?.byUserId])]).filter((x): x is string => Boolean(x)))];
   const names = new Map((users.length ? await db.user.findMany({ where: { id: { in: users } }, select: { id: true, name: true } }) : []).map((u) => [u.id, u.name]));
+  const { plan } = course;
+  const carries = plan ? await carriedParts(cell.schoolId, s.id, sitting.map((f) => ({ studentMembershipId: f.studentMembershipId, courseId: course.id }))) : null;
   let mismatches = 0;
   const rows = sitting.map((f) => {
     const k = `${course.id}|${f.studentMembershipId}`;
@@ -113,10 +190,15 @@ export async function marksSheet(ctx: ActiveContext, sessionId: string, courseId
     const first = marks.first.get(k);
     const both = Boolean(first?.entry1ByUserId && first?.entry2ByUserId);
     if (latest && !latest.matched && both) mismatches += 1;
-    // ⚠ THE LOCK'S OWN KEY (QA-09, 24 Oct 2026): `internalsFor` keys a lock `<student>|<course>`, the reverse of the
+    // ⚠ THE LOCK'S OWN KEY (QA-09, 24 Oct 2026): `lockedInternalsFor` keys a lock `<student>|<course>`, the reverse of the
     // marks' key above. Looked up under `k`, every locked internal read null and unlocked, so the sheet disagreed with
     // the run and the controller could not see which courses had no internals (how QA-05 went unseen).
     const locked = internals.get(`${f.studentMembershipId}|${course.id}`);
+    if (plan) {
+      const byPart = partsOfRow(plan, carries!.get(sittingKey({ studentMembershipId: f.studentMembershipId, courseId: course.id }))!, { first, latest }, ctx.user.id, names);
+      mismatches += byPart.mismatched;
+      return { studentMembershipId: f.studentMembershipId, name: f.student.user.name, code: f.student.studentCode, ticket: f.ticket?.number ?? null, internalMilli: latest?.internalMilli ?? locked ?? null, internalLocked: locked !== undefined, ...byPart.row, version: latest?.version ?? 0, source: (latest?.source as ExamMarksSheet["rows"][number]["source"]) ?? null };
+    }
     return {
       studentMembershipId: f.studentMembershipId,
       name: f.student.user.name,
@@ -137,8 +219,36 @@ export async function marksSheet(ctx: ActiveContext, sessionId: string, courseId
       source: (latest?.source as ExamMarksSheet["rows"][number]["source"]) ?? null,
     };
   });
-  const canEnter = (ENTRY_ROLES as readonly string[]).includes(ctx.role ?? "") && !published && (s.status === "CONDUCT" || s.status === "ASSESSMENT");
-  return { courseId: course.id, code: course.code, name: course.name, externalMaxMilli: course.rules.externalMax * 1000, internalMaxMilli: course.rules.internalMax * 1000, published, canEnter, rows, mismatches };
+  const canEnter = (ENTRY_ROLES as readonly string[]).includes(ctx.role ?? "") && !published && (s.status === "CONDUCT" || s.status === "ASSESSMENT") && (!plan || examParts(plan).length > 0);
+  return { ...(plan ? { parts: examParts(plan).map((p) => ({ key: p.key, name: p.name, short: p.short, kind: p.kind, head: p.head, maxMilli: p.max * 1000, minPercent: p.minPercent })) } : {}), courseId: course.id, code: course.code, name: course.name, externalMaxMilli: course.rules.externalMax * 1000, internalMaxMilli: course.rules.internalMax * 1000, published, canEnter, rows, mismatches };
+}
+
+type SheetRow = ExamMarksSheet["rows"][number];
+type StoredMark = Awaited<ReturnType<typeof latestMarks>>["latest"] extends Map<string, infer M> ? M : never;
+/**
+ * A student's row on the sheet of a course with its own table: each examination part with its two entries, or the mark
+ * carried from an earlier session. The external is every part's, the carried ones with it, and is shown once all stand.
+ * The row's own two entries are filled only where there is one part, for a phone that knows no parts.
+ */
+function partsOfRow(plan: MarksPlan, carry: Carry, m: { first: StoredMark | undefined; latest: StoredMark | undefined }, me: string, names: ReadonlyMap<string, string>): { mismatched: number; row: Pick<SheetRow, "entry1" | "entry2" | "externalMilli" | "absent" | "matched" | "graceMilli" | "parts"> } {
+  const [typed, now] = [typedParts(plan, m.first), typedParts(plan, m.latest)];
+  const parts = examParts(plan).map((p): NonNullable<SheetRow["parts"]>[number] => {
+    const won = carry.carried[p.key];
+    if (won) return { key: p.key, entry1: null, entry2: null, milli: won.milli, absent: false, matched: true, graceMilli: won.graceMilli, carried: { milli: won.milli, sessionName: won.from.sessionName } };
+    const { entry1 = null, entry2 = null } = typed[p.key] ?? {};
+    // Blind part by part, as the whole sheet is (campaign S-23): until both have typed it, a figure is its own author's.
+    const shown = (e: typeof entry1) => e && { ...((entry1 && entry2) || e.byUserId === me ? { milli: e.milli, absent: e.absent } : { milli: null, absent: false }), by: names.get(e.byUserId) ?? "—" };
+    const mark = now[p.key];
+    return { key: p.key, entry1: shown(entry1), entry2: shown(entry2), milli: mark?.matched ? mark.milli : null, absent: Boolean(mark?.matched && mark.absent), matched: Boolean(mark?.matched), graceMilli: mark?.graceMilli ?? 0, carried: null };
+  });
+  const row = rowOf(now, carry.sit);
+  const won = Object.values(carry.carried).reduce((a, w) => a + w.milli, 0);
+  const matched = parts.length > 0 && row.matched;
+  const one = parts.length === 1 ? parts[0]! : null;
+  return {
+    mismatched: partsCounted(now, carry.sit).mismatched,
+    row: { entry1: one?.entry1 ?? null, entry2: one?.entry2 ?? null, externalMilli: matched && !row.absent ? (row.externalMilli ?? 0) + won : null, absent: matched && row.absent, matched, graceMilli: parts.reduce((a, p) => a + p.graceMilli, 0), parts },
+  };
 }
 
 /**
@@ -146,9 +256,10 @@ export async function marksSheet(ctx: ActiveContext, sessionId: string, courseId
  * enter a student's mark writes entry one; anyone else, entry two; either
  * may correct their own; a third person is refused while both stand. The
  * mark stands (matched) only when the two agree. Before publication only:
- * after it, a change is a correction with a reason.
+ * after it, a change is a correction with a reason. A course with its own
+ * table of marks is typed part by part (`enterParts`).
  */
-export async function enterMarks(ctx: ActiveContext, sessionId: string, input: { courseId: string; entries: { studentMembershipId: string; marks: number | null; absent: boolean }[] }): Promise<{ matched: number; mismatched: number; pending: number }> {
+export async function enterMarks(ctx: ActiveContext, sessionId: string, input: { courseId: string; entries: MarkEntry[] }): Promise<{ matched: number; mismatched: number; pending: number }> {
   if (!ctx.schoolId || !ctx.membershipId || !ctx.role || !(ENTRY_ROLES as readonly string[]).includes(ctx.role)) throw new AccessError("access.wrongRoleForThisAction");
   await assertModuleOn(ctx.schoolId, "EXAMS");
   const cell = { schoolId: ctx.schoolId };
@@ -156,13 +267,17 @@ export async function enterMarks(ctx: ActiveContext, sessionId: string, input: {
   if (s.status !== "CONDUCT" && s.status !== "ASSESSMENT") throw new RuleRefusal("examCell.refuseMarksNow", 409);
   if (await everPublished(s.id)) throw new RuleRefusal("examCell.refusePublishedUseCorrection", 409);
   const course = await courseIn(cell, input.courseId);
-  const sitting = new Set((await sittingFor(s.id, course.id)).map((f) => f.studentMembershipId));
+  const sat = await sittingFor(s.id, course.id);
+  const sitting = new Set(sat.map((f) => f.studentMembershipId));
+  const names = new Map(sat.map((f) => [f.studentMembershipId, f.student.user.name]));
   const me = ctx.user.id;
-  const parsed = input.entries.map((e) => {
+  if (course.plan) return enterParts(s, course, course.plan, names, me, input.entries);
+  const parsed = input.entries.map((e, i) => {
     if (!sitting.has(e.studentMembershipId)) throw new RuleRefusal("examCell.refuseNotSitting", 422, undefined, "entries");
+    if (e.partKey) throw new RuleRefusal("examCell.refusePartUnknown", 422, { part: e.partKey }, "entries");
     if (e.absent) return { studentMembershipId: e.studentMembershipId, milli: null as number | null, absent: true };
     const milli = e.marks === null ? null : toMilli(e.marks, course.rules.externalMax);
-    if (milli === null) throw new RuleRefusal("examCell.refuseMarksRange", 422, { max: course.rules.externalMax }, "entries");
+    if (milli === null) throw new RuleRefusal("examCell.refuseMarksRangeOf", 422, { name: names.get(e.studentMembershipId) ?? "—", max: course.rules.externalMax }, `entries.${i}.marks`);
     return { studentMembershipId: e.studentMembershipId, milli, absent: false };
   });
   await db.$tenantTransaction(async (raw) => {
@@ -175,6 +290,8 @@ export async function enterMarks(ctx: ActiveContext, sessionId: string, input: {
     const locked = await tx.examSession.findUnique({ where: { id: s.id }, select: { status: true } });
     if (locked?.status !== "CONDUCT" && locked?.status !== "ASSESSMENT") throw new RuleRefusal("examCell.refuseMarksNow", 409);
     if ((await tx.resultRun.count({ where: { sessionId: s.id, status: { in: ["PUBLISHED", "SUPERSEDED"] } } })) > 0) throw new RuleRefusal("examCell.refusePublishedUseCorrection", 409);
+    await holdTables(tx, s.schoolId, [course]);
+    await refuseTakenOff(tx, s.id, course.id, parsed.map((e) => e.studentMembershipId));
     for (const e of parsed) {
       const rows = await tx.examMark.findMany({ where: { sessionId: s.id, courseId: course.id, studentMembershipId: e.studentMembershipId }, orderBy: { version: "asc" } });
       const v1 = rows[0];
@@ -211,12 +328,99 @@ export async function enterMarks(ctx: ActiveContext, sessionId: string, input: {
   return { matched, mismatched, pending: Math.max(0, sitting.size - matched - mismatched) };
 }
 
+type MarkEntry = { studentMembershipId: string; marks: number | null; absent: boolean; partKey?: string | null };
+
+/** Read again under the session's lock: a paper taken off its form a moment ago (takeLatePaperBack) gets no mark, which would stand for a paper nobody sits. */
+async function refuseTakenOff(tx: Tx, sessionId: string, courseId: string, students: Iterable<string>): Promise<void> {
+  const sitting = new Set((await sittingFor(sessionId, courseId, tx)).map((f) => f.studentMembershipId));
+  for (const id of students) if (!sitting.has(id)) throw new RuleRefusal("examCell.refuseNotSitting", 422, undefined, "entries");
+}
+
+/**
+ * The courses' rows, taken after the session's as a publication takes them, and their tables read again: one the office
+ * saved since they were read is not filled with marks of the old. From here the save waits, and then sees the marks.
+ */
+async function holdTables(tx: Tx, schoolId: string, courses: readonly CourseFacts[]): Promise<void> {
+  if (courses.length === 0) return;
+  const rows = await tx.$queryRaw<{ id: string; marksPlan: string | null }[]>`SELECT "id", "marksPlan" FROM "Course" WHERE "schoolId" = ${schoolId} AND "id" = ANY(${courses.map((k) => k.id)}) ORDER BY "id" FOR SHARE`;
+  const now = new Map(rows.map((r) => [r.id, readMarksPlan(r.marksPlan)]));
+  const changed = courses.find((k) => JSON.stringify(now.get(k.id) ?? null) !== JSON.stringify(k.plan));
+  if (changed) throw new RuleRefusal("examCell.refuseTableChanged", 409, { course: changed.code });
+}
+
+/**
+ * The same entry for a course with its own table: each mark is one examination part's, typed by two people on their
+ * own days, and a slip in one part leaves the others standing. The row stands, with its sum, once every part sat now
+ * does. A part carried from an earlier session is refused by name. The answer counts parts.
+ */
+async function enterParts(s: { id: string; schoolId: string }, course: CourseFacts, plan: MarksPlan, names: ReadonlyMap<string, string>, me: string, entries: readonly MarkEntry[]): Promise<{ matched: number; mismatched: number; pending: number }> {
+  const exam = examParts(plan);
+  if (exam.length === 0) throw new RuleRefusal("examCell.refuseNoExamPart", 409);
+  const keyed = [...names.keys()].map((studentMembershipId) => ({ studentMembershipId, courseId: course.id }));
+  const carries = await carriedParts(s.schoolId, s.id, keyed);
+  const carryOf = (studentMembershipId: string): Carry => carries.get(sittingKey({ studentMembershipId, courseId: course.id }))!;
+  const typed = new Map<string, { key: string; milli: number | null; absent: boolean }[]>();
+  for (const [i, e] of entries.entries()) {
+    if (!names.has(e.studentMembershipId)) throw new RuleRefusal("examCell.refuseNotSitting", 422, undefined, "entries");
+    // An older phone names no part: that is the one part, and with several nobody can say which.
+    if (!e.partKey && exam.length > 1) throw new RuleRefusal("examCell.refusePartNeeded", 422, { parts: partNames(exam) }, "entries");
+    const part = e.partKey ? exam.find((p) => p.key === e.partKey) : exam[0];
+    if (!part) throw new RuleRefusal("examCell.refusePartUnknown", 422, { part: plan.parts.find((p) => p.key === e.partKey)?.name ?? e.partKey! }, "entries");
+    const won = carryOf(e.studentMembershipId).carried[part.key];
+    if (won) throw new RuleRefusal("examCell.refusePartCarried", 409, { part: part.name, session: won.from.sessionName }, "entries");
+    const milli = e.absent || e.marks === null ? null : toMilli(e.marks, part.max);
+    if (!e.absent && milli === null) throw new RuleRefusal("examCell.refusePartRange", 422, { name: names.get(e.studentMembershipId)!, part: part.name, max: part.max }, `entries.${i}.marks`);
+    typed.set(e.studentMembershipId, [...(typed.get(e.studentMembershipId) ?? []), { key: part.key, milli, absent: e.absent }]);
+  }
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as Tx;
+    // The session first, as enterMarks takes it, then the marks' own rows: partsJson is read, changed and written
+    // whole, so two people on two parts of one student take turns and neither loses the other's entry.
+    await tx.$queryRaw`SELECT "id" FROM "ExamSession" WHERE "id" = ${s.id} FOR UPDATE`;
+    const locked = await tx.examSession.findUnique({ where: { id: s.id }, select: { status: true } });
+    if (locked?.status !== "CONDUCT" && locked?.status !== "ASSESSMENT") throw new RuleRefusal("examCell.refuseMarksNow", 409);
+    if ((await tx.resultRun.count({ where: { sessionId: s.id, status: { in: ["PUBLISHED", "SUPERSEDED"] } } })) > 0) throw new RuleRefusal("examCell.refusePublishedUseCorrection", 409);
+    await holdTables(tx, s.schoolId, [course]);
+    await refuseTakenOff(tx, s.id, course.id, typed.keys());
+    await tx.$queryRaw`SELECT "id" FROM "ExamMark" WHERE "sessionId" = ${s.id} AND "courseId" = ${course.id} ORDER BY "id" FOR UPDATE`;
+    const at = new Date();
+    for (const [studentMembershipId, marks] of typed) {
+      const rows = await tx.examMark.findMany({ where: { sessionId: s.id, courseId: course.id, studentMembershipId }, orderBy: { version: "asc" } });
+      const v1 = rows[0];
+      if (v1?.source === "IMPORT") throw new RuleRefusal("examCell.refuseImported", 409);
+      if (rows.length > 1) throw new RuleRefusal("examCell.refuseLaterVersion", 409);
+      const parts: PartMarks = { ...typedParts(plan, v1 && { ...v1, parts: readPartMarks(v1.partsJson) }) };
+      for (const m of marks) {
+        const part = typePart(parts[m.key], m, me, at);
+        if (!part) throw new RuleRefusal("examCell.refuseThirdEntrant", 409);
+        parts[m.key] = part;
+      }
+      const data = { partsJson: JSON.stringify(parts), ...rowOf(parts, carryOf(studentMembershipId).sit) };
+      if (v1) await tx.examMark.update({ where: { id: v1.id }, data });
+      else await tx.examMark.create({ data: { schoolId: s.schoolId, sessionId: s.id, courseId: course.id, studentMembershipId, source: "DOUBLE_ENTRY", enteredByUserId: me, ...data } });
+    }
+  });
+  await audit({ schoolId: s.schoolId, actorUserId: me, action: "exam.marks.enter", targetType: "ExamSession", targetId: s.id, meta: { courseId: course.id, entries: entries.length } });
+  const { latest } = await latestMarks(s.id, course.id);
+  let [expected, matched, mismatched] = [0, 0, 0];
+  for (const studentMembershipId of names.keys()) {
+    const { sit } = carryOf(studentMembershipId);
+    const counted = partsCounted(typedParts(plan, latest.get(`${course.id}|${studentMembershipId}`)), sit);
+    expected += sit.length;
+    matched += counted.matched;
+    mismatched += counted.mismatched;
+  }
+  return { matched, mismatched, pending: expected - matched - mismatched };
+}
+
 /**
  * THE UNIVERSITY'S RESULT FILE (exam-cell-rules.ts `parseResultFile`),
  * reconciled student by student — the PRN, else the hall ticket's number,
  * else the roll — and course by code among the session's papers. Before
  * publication an imported row is written or rewritten in place; after it, a
- * differing row is a new version. Rows that match nobody are listed.
+ * differing row is a new version. Rows that match nobody are listed. The
+ * lines of a course with its own table are put together student by student
+ * (`gatherParts`, `importParts`).
  */
 export async function importMarks(ctx: ActiveContext, sessionId: string, textIn: string): Promise<{ created: number; updated: number; unchanged: number; unmatched: { line: number; key: string; reason: string }[] }> {
   const cell = await cellOf(ctx);
@@ -242,27 +446,45 @@ export async function importMarks(ctx: ActiveContext, sessionId: string, textIn:
     if (f.student.studentCode) byKey.set(`S:${f.student.studentCode.toUpperCase()}`, f);
   }
   for (const k of twice) byKey.delete(k);
-  const courses = await coursesOf(cell.schoolId, forms.flatMap((f) => formCourses(f.coursesJson).map((c) => c.courseId)));
+  const courses = await coursesOf(cell.schoolId, forms.flatMap((f) => papersToSit(f.coursesJson).map((c) => c.courseId)));
   const byCode = new Map([...courses.values()].map((c) => [c.code.toUpperCase(), c]));
   const published = await everPublished(s.id);
   const unmatched: { line: number; key: string; reason: string }[] = file.bad.map((b) => ({ line: b.line, key: b.key, reason: t(b.reason === "columns" ? "examCell.importBadColumns" : "examCell.importBadMarks") }));
   let created = 0;
   let updated = 0;
   let unchanged = 0;
+  const inParts = forms.flatMap((f) => papersToSit(f.coursesJson).filter((c) => courses.get(c.courseId)?.plan).map((c) => ({ studentMembershipId: f.studentMembershipId, courseId: c.courseId })));
+  const carries = inParts.length ? await carriedParts(cell.schoolId, s.id, inParts) : new Map<string, Carry>();
+  // Whether grace still makes a pass is asked of the whole course, so the college's own marks are read with the file's.
+  const locks = inParts.length ? await locksForRun(cell.schoolId, s.id, [...courses.values()].filter((k) => k.plan)) : new Map<string, LockedMarks>();
+  const byStudent = new Map<string, PartLine[]>();
   await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     // The same session lock as enterMarks (QA-10), so an import and a first entry never both write version 1.
     await tx.$queryRaw`SELECT "id" FROM "ExamSession" WHERE "id" = ${s.id} FOR UPDATE`;
+    await holdTables(tx, s.schoolId, [...courses.values()]);
+    // The papers as they stand now: one taken off its form since they were read is listed as unmatched.
+    const papersNow = new Map((await tx.examForm.findMany({ where: { sessionId: s.id }, select: { studentMembershipId: true, coursesJson: true } })).map((f) => [f.studentMembershipId, f.coursesJson]));
+    for (const f of forms) f.coursesJson = papersNow.get(f.studentMembershipId) ?? f.coursesJson;
     for (const r of file.rows) {
-      const key = `${r.prn || r.seatNo}/${r.courseCode}`;
+      const key = [r.prn || r.seatNo, r.courseCode, ...(r.part ? [r.part.name] : [])].join("/");
       const form = (r.prn ? byKey.get(`P:${r.prn.toUpperCase()}`) : undefined) ?? (r.seatNo ? byKey.get(`S:${r.seatNo.toUpperCase()}`) : undefined);
       if (!form) {
         unmatched.push({ line: r.line, key, reason: t("examCell.importNoStudent") });
         continue;
       }
       const course = byCode.get(r.courseCode.toUpperCase());
-      if (!course || !formCourses(form.coursesJson).some((c) => c.courseId === course.id)) {
+      if (!course || !papersToSit(form.coursesJson).some((c) => c.courseId === course.id)) {
         unmatched.push({ line: r.line, key, reason: t("examCell.importNoCourse") });
+        continue;
+      }
+      if (course.plan) {
+        const k = sittingKey({ studentMembershipId: form.studentMembershipId, courseId: course.id });
+        byStudent.set(k, [...(byStudent.get(k) ?? []), { ...r, key }]);
+        continue;
+      }
+      if (r.part && r.external === null && !r.absent) {
+        unmatched.push({ line: r.line, key, reason: t("examCell.importNotInParts") });
         continue;
       }
       const internal = r.internal === null ? null : toMilli(r.internal, course.rules.internalMax);
@@ -305,9 +527,112 @@ export async function importMarks(ctx: ActiveContext, sessionId: string, textIn:
         created += 1;
       }
     }
+    for (const [k, lines] of byStudent) {
+      const [studentMembershipId, courseId] = k.split("|") as [string, string];
+      const course = courses.get(courseId)!;
+      const carry = carries.get(k)!;
+      const { refused, got } = gatherParts(t, course.plan!, carry, lines);
+      unmatched.push(...refused);
+      if (!got) continue;
+      const done = await importParts(tx, t, { schoolId: s.schoolId, sessionId: s.id, studentMembershipId, userId: cell.userId, published }, course, course.plan!, carry, locks.get(k) ?? null, got);
+      if (done === "created") created += 1;
+      else if (done === "updated") updated += 1;
+      else if (done === "unchanged") unchanged += 1;
+      else unmatched.push({ line: lines[0]!.line, key: lines[0]!.key, reason: t("examCell.importAlreadyEntered") });
+    }
   });
   await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.marks.import", targetType: "ExamSession", targetId: s.id, meta: { created, updated, unchanged, unmatched: unmatched.length } });
   return { created, updated, unchanged, unmatched };
+}
+
+type PartLine = ResultFileRow & { key: string };
+type FromFile = { internalMilli: number | null; marks: Map<string, { milli: number | null; absent: boolean }> };
+/**
+ * One student's lines of a course with its own table, put together. A line is the part it names or, in a file without
+ * the columns PART and MARKS, the one internal and the one examination part. Each line that cannot be used is refused
+ * with its reason, a carried part by name. With a part sat now missing, or a college figure refused, nothing is stored:
+ * half a course would otherwise look like all of it.
+ */
+function gatherParts(t: Translate, plan: MarksPlan, carry: Carry, lines: readonly PartLine[]): { refused: { line: number; key: string; reason: string }[]; got: FromFile | null } {
+  const [exam, college] = [examParts(plan), partsGivenBy(plan, "COLLEGE")];
+  const refused: { line: number; key: string; reason: string }[] = [];
+  const marks: FromFile["marks"] = new Map();
+  const out = new Set<string>();
+  const used: PartLine[] = [];
+  // By what the office wrote, never by the part's own key, which no page shows and which another part may be called.
+  const named = (name: string) => plan.parts.filter((p) => [p.short, p.name].some((x) => x.toUpperCase() === name.toUpperCase()));
+  /** The reason a mark is not taken, or null where it is. */
+  const take = (part: MarksPart, mark: number | null, absent: boolean): string | null => {
+    const won = carry.carried[part.key];
+    if (won) return t("examCell.refusePartCarried", { part: part.name, session: won.from.sessionName });
+    if (part.givenBy === "COLLEGE" && college.length > 1) return t("examCell.importPartCollege", { part: part.name });
+    const away = absent && part.givenBy === "EXAMINATION";
+    const milli = mark === null ? null : toMilli(mark, part.max);
+    if (!away && milli === null) return mark !== null && mark > part.max ? t("examCell.importPartOver", { part: part.name, max: part.max }) : t("examCell.importBadMarks");
+    const before = marks.get(part.key);
+    if (before && (before.absent !== away || before.milli !== milli)) return t("examCell.importPartTwice", { part: part.name });
+    marks.set(part.key, { milli, absent: away });
+    return null;
+  };
+  for (const r of lines) {
+    const refuse = (reason: string, ...of: MarksPart[]) => {
+      refused.push({ line: r.line, key: r.key, reason });
+      for (const p of of) out.add(p.key);
+    };
+    if (r.part) {
+      const called = named(r.part.name);
+      const part = called[0];
+      if (called.length > 1) refuse(t("examCell.importPartSame", { part: r.part.name }), ...called);
+      else if (!part) refuse(t("examCell.importNoPart", { part: r.part.name, parts: partNames(plan.parts) }));
+      else if (r.internal !== null || r.external !== null || r.absent) refuse(t("examCell.importPartAlone"), part);
+      else {
+        const no = take(part, r.part.marks, r.part.absent);
+        if (no) refuse(no, part);
+        else used.push(r);
+      }
+    } else if (exam.length === 0) refuse(t("examCell.refuseNoExamPart"));
+    else if (exam.length > 1 || college.length > 1) refuse(t("examCell.importPartsNeeded", { parts: partNames(exam) }));
+    else {
+      const no = (r.internal === null ? null : college[0] ? take(college[0], r.internal, false) : t("examCell.importOverInternal", { max: 0 })) ?? take(exam[0]!, r.external, r.absent);
+      if (no) refuse(no, exam[0]!);
+      else used.push(r);
+    }
+  }
+  // A carried part's line is refused and nothing is lost by it; any other refused part is a part without its mark.
+  const missing = plan.parts.filter((p) => !carry.carried[p.key] && (out.has(p.key) || (carry.sit.includes(p.key) && !marks.has(p.key))));
+  if (missing.length > 0 || used.length === 0) {
+    if (used[0]) refused.push({ line: used[0].line, key: used[0].key, reason: t("examCell.importPartMissing", { parts: partNames(missing) }) });
+    return { refused, got: null };
+  }
+  return { refused, got: { internalMilli: college[0] ? (marks.get(college[0].key)?.milli ?? null) : null, marks: new Map(carry.sit.map((k) => [k, marks.get(k)!])) } };
+}
+
+/** One student's marks of the file, by part, written as importMarks writes a whole mark: new, rewritten before publication, or a new version. Null where the marks were typed by hand. */
+async function importParts(tx: Tx, t: Translate, at: { schoolId: string; sessionId: string; studentMembershipId: string; userId: string; published: boolean }, course: CourseFacts, plan: MarksPlan, carry: Carry, lock: LockedMarks | null, got: FromFile): Promise<"created" | "updated" | "unchanged" | null> {
+  const mark = { sessionId: at.sessionId, courseId: course.id, studentMembershipId: at.studentMembershipId };
+  await tx.$queryRaw`SELECT "id" FROM "ExamMark" WHERE "sessionId" = ${mark.sessionId} AND "courseId" = ${mark.courseId} AND "studentMembershipId" = ${mark.studentMembershipId} ORDER BY "id" FOR UPDATE`;
+  const latest = (await tx.examMark.findMany({ where: mark, orderBy: { version: "desc" }, take: 1 }))[0];
+  const before = typedParts(plan, latest && { ...latest, parts: readPartMarks(latest.partsJson) });
+  const partsWith = (grace: (key: string) => number): PartMarks => Object.fromEntries([...got.marks].map(([key, m]) => [key, { entry1: null, entry2: null, ...m, matched: true, graceMilli: grace(key) }]));
+  const row = rowOf(partsWith(() => 0), carry.sit);
+  const values = { internalMilli: got.internalMilli, externalMilli: row.externalMilli, absent: row.absent };
+  const base = { schoolId: at.schoolId, ...mark, ...values, matched: true, source: "IMPORT", enteredByUserId: at.userId };
+  if (!latest) {
+    await tx.examMark.create({ data: { ...base, partsJson: JSON.stringify(partsWith(() => 0)) } });
+    return "created";
+  }
+  if (latest.matched && latest.internalMilli === values.internalMilli && carry.sit.every((k) => before[k]?.matched && before[k].absent === got.marks.get(k)!.absent && before[k].milli === got.marks.get(k)!.milli)) return "unchanged";
+  if (latest.source === "DOUBLE_ENTRY" && latest.version === 1 && !at.published) return null;
+  if (!at.published && latest.version === 1 && latest.source === "IMPORT") {
+    await tx.examMark.update({ where: { id: latest.id }, data: { ...values, partsJson: JSON.stringify(partsWith(() => 0)) } });
+    return "updated";
+  }
+  // The grace is one part's: whether it still makes the pass is asked of the course by its table, the carried marks with it, and it comes off that part alone.
+  const marks = partsWith((k) => before[k]?.graceMilli ?? 0);
+  const kept = await carriedGrace(tx, { ...latest, internalMilli: values.internalMilli ?? latest.internalMilli }, { ...values, parts: marks }, { course, lockMilli: lock?.milli ?? null, lockParts: lock?.parts, note: t("examCell.graceDroppedNote"), carried: carry.carried });
+  if (kept.dropped && kept.key && marks[kept.key]) marks[kept.key] = { ...marks[kept.key]!, graceMilli: kept.graceMilli };
+  await tx.examMark.create({ data: { ...base, graceMilli: Object.values(marks).reduce((sum, m) => sum + m.graceMilli, 0), partsJson: JSON.stringify(marks), version: latest.version + 1, reason: kept.dropped ? `${t("examCell.importReason")} ${t("examCell.graceDroppedNote")}` : t("examCell.importReason") } });
+  return "created";
 }
 
 /**
@@ -326,8 +651,9 @@ export function importReport(t: Translate, r: { created: number; updated: number
  * publication a mark is changed by entering it again, except where a later version (an approved grace) stands over
  * the double entry, which then refuses re-entry (TA-560): there the correction is the way too, under the session's
  * lock, and the run carrying it is the principal's to publish (publishRun).
+ * A course with its own table is corrected one examination part at a time.
  */
-export async function correctMark(ctx: ActiveContext, sessionId: string, input: { courseId: string; studentMembershipId: string; marks: number | null; absent: boolean; reason: string }): Promise<ExamActionResult> {
+export async function correctMark(ctx: ActiveContext, sessionId: string, input: { courseId: string; studentMembershipId: string; marks: number | null; absent: boolean; reason: string; partKey?: string | null }): Promise<ExamActionResult> {
   const cell = await cellOf(ctx);
   const s = await sessionOf(cell, sessionId);
   const published = await everPublished(s.id);
@@ -336,66 +662,151 @@ export async function correctMark(ctx: ActiveContext, sessionId: string, input: 
     if ((await db.examMark.count({ where: { sessionId: s.id, courseId: input.courseId, studentMembershipId: input.studentMembershipId } })) < 2) throw new RuleRefusal("examCell.refuseCorrectBeforePublish", 409);
   }
   const course = await courseIn(cell, input.courseId);
-  const external = input.absent ? null : input.marks === null ? null : toMilli(input.marks, course.rules.externalMax);
-  if (!input.absent && external === null) throw new RuleRefusal("examCell.refuseMarksRange", 422, { max: course.rules.externalMax }, "marks");
-  const carry = await graceCarry(cell.schoolId, course, input.studentMembershipId);
+  const carry = await graceCarry(cell.schoolId, course, input.studentMembershipId, s.id);
+  const part = examPart(course, input.partKey, carry.carried);
+  const max = part?.max ?? course.rules.externalMax;
+  const external = input.absent ? null : input.marks === null ? null : toMilli(input.marks, max);
+  if (!input.absent && external === null) throw new RuleRefusal("examCell.refuseMarksRange", 422, { max }, "marks");
   const id = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     await tx.$queryRaw`SELECT "id" FROM "ExamSession" WHERE "id" = ${s.id} FOR UPDATE`;
-    return newVersion(s.schoolId, s.id, course.id, input.studentMembershipId, cell.userId, { source: "CORRECTION", reason: input.reason, externalMilli: external, absent: input.absent, carry }, tx);
+    // Before a result is out the office may still change the table: a correction by the old one is not written.
+    await holdTables(tx, s.schoolId, [course]);
+    return newVersion(s.schoolId, s.id, course.id, input.studentMembershipId, cell.userId, { source: "CORRECTION", reason: input.reason, ...(part ? { parts: { [part.key]: { milli: external } } } : { externalMilli: external, absent: input.absent }), carry }, tx);
   });
   // The reason is on the mark's row; the log says only that one was given (TA-409, decision 0002).
-  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.marks.correct", targetType: "ExamMark", targetId: id, meta: { courseId: course.id, studentMembershipId: input.studentMembershipId, reasonGiven: true, beforePublication: !published } });
+  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.marks.correct", targetType: "ExamMark", targetId: id, meta: { courseId: course.id, studentMembershipId: input.studentMembershipId, ...(part ? { partKey: part.key } : {}), reasonGiven: true, beforePublication: !published } });
   return { ok: true, id, count: null };
 }
 
-/** What a new version needs to judge whether an approved grace to pass still applies (TA-069). */
-export type GraceCarry = { course: Pick<CourseFacts, "rules" | "table">; lockMilli: number | null; note: string };
-
-/** The course's rules and the student's locked internal, read before a transaction that writes a changed mark. */
-export async function graceCarry(schoolId: string, course: CourseFacts, studentMembershipId: string): Promise<GraceCarry> {
-  const t = await getT();
-  return { course, lockMilli: (await internalsFor(schoolId, [course.id])).get(`${studentMembershipId}|${course.id}`) ?? null, note: t("examCell.graceDroppedNote") };
+/**
+ * The examination part a correction, a grace or a revaluation is for: the one named, or the only one the course has.
+ * Refused where the college gives the marks, and where the mark was carried from an earlier session: it is corrected
+ * where it was won. Null for a course without its own table, whose external mark is one figure.
+ */
+export function examPart(course: Pick<CourseFacts, "code" | "plan">, partKey: string | null | undefined, carried: Readonly<Record<string, CarriedMark>> = {}): MarksPart | null {
+  if (!course.plan && !partKey) return null;
+  const exam = course.plan ? partsGivenBy(course.plan, "EXAMINATION") : [];
+  if (!partKey && exam.length > 1) throw new RuleRefusal("examCell.refuseFixPartNeeded", 422, { parts: exam.map((p) => p.name).join(", ") }, "partKey");
+  const part = partKey ? course.plan?.parts.find((p) => p.key === partKey) : (exam[0] ?? course.plan!.parts[0]);
+  if (!part) throw new RuleRefusal("examCell.refuseFixPartUnknown", 422, { course: course.code }, "partKey");
+  if (part.givenBy === "COLLEGE") throw new RuleRefusal("examCell.refusePartCollege", 422, { part: part.name }, "partKey");
+  const from = carried[part.key]?.from;
+  if (from) throw new RuleRefusal("examCell.refuseFixPartCarried", 409, { part: part.name, session: from.sessionName }, "partKey");
+  return part;
 }
+
+/** What a new version needs to judge whether an approved grace to pass still applies (TA-069). The last two are for a course with its own table. */
+export type GraceCarry = { course: Pick<CourseFacts, "plan" | "rules" | "table">; lockMilli: number | null; note: string; lockParts?: Record<string, number> | null; carried?: Record<string, CarriedMark> };
+
+/**
+ * The college's locked marks as this session's next run reads them. A course with its own table may have been taught and
+ * locked again since the session's first result: a corrected run keeps to the marks of that result, and so does a grace.
+ */
+async function locksForRun(schoolId: string, sessionId: string, courses: readonly Pick<CourseFacts, "id" | "plan">[]): Promise<Map<string, LockedMarks>> {
+  const { termId } = await db.examSession.findFirstOrThrow({ where: { id: sessionId, schoolId }, select: { termId: true } });
+  // Without those of a class before a bar, for whoever attends the subject again in this term (attendance-bars.ts).
+  const read = async (ids: string[], until?: Date) => withoutEarlierClass(schoolId, termId, await lockedInternalsFor(schoolId, ids, until));
+  const locks = await read(courses.map((k) => k.id));
+  const planned = courses.filter((k) => k.plan).map((k) => k.id);
+  const first = planned.length > 0 && (await everPublished(sessionId)) ? (await sessionsFirstWorkedOut([sessionId])).get(sessionId) : undefined;
+  return first ? new Map([...locks, ...(await read(planned, first))]) : locks;
+}
+
+/** The course's rules, the student's locked internal and what is carried into the session, read before a transaction that writes a changed mark. */
+export async function graceCarry(schoolId: string, course: CourseFacts, studentMembershipId: string, sessionId: string): Promise<GraceCarry> {
+  const t = await getT();
+  const sitting = { studentMembershipId, courseId: course.id };
+  const lock = (await locksForRun(schoolId, sessionId, [course])).get(sittingKey(sitting));
+  const carried = course.plan ? (await carriedParts(schoolId, sessionId, [sitting])).get(sittingKey(sitting))?.carried : undefined;
+  return { course, lockMilli: lock?.milli ?? null, note: t("examCell.graceDroppedNote"), lockParts: lock?.parts, carried };
+}
+
+const lockOf = (carry: GraceCarry): MarkSources["lock"] => (carry.lockMilli === null ? null : { milli: carry.lockMilli, parts: carry.lockParts ?? null });
+/** Whether a mark the college gives is missing: whether grace makes the course pass cannot be judged then (QA-05). */
+const collegeMarkMissing = (course: GraceCarry["course"], from: MarkSources): boolean =>
+  course.plan ? partsWithoutMark(course.plan, marksByPart(course.plan, from)).some((p) => p.givenBy === "COLLEGE") : (from.row?.internalMilli ?? from.lock?.milli ?? null) === null && course.rules.internalMax > 0;
+/** The row with this grace on the part, or on the whole mark where it has no parts. */
+const graced = (row: MarkRow, key: string | null, graceMilli: number): MarkRow => (key && row.parts?.[key] ? { ...row, parts: { ...row.parts, [key]: { ...row.parts[key], graceMilli } } } : { ...row, graceMilli });
 
 /**
  * GRACE TO PASS IS ONLY WHERE IT MAKES THE COURSE PASS (TA-069). A version that changes the external mark (a
  * revaluation, a correction, a re-import) carried the approved grace whatever the new mark was, so a mark raised
  * past the pass kept marks nobody earned. An APPROVED TO_PASS grace is carried only while the new mark still fails
  * without it and passes with it; otherwise it comes off. TO_CLASS grace, and a mark whose internal cannot be read,
- * keep what they had.
+ * keep what they had. In a course with its own table the grace is its part's (`key`), and whichever part changed, it is
+ * the course by its table that passes or fails. `from` holds the marks as changed, with the grace as it was.
  */
-export function graceAfterChange(m: { internalMilli: number | null; graceMilli: number }, grace: { graceMilli: number; rule: string; status: string } | null, next: { externalMilli: number | null; absent: boolean }, course: Pick<CourseFacts, "rules" | "table">): { graceMilli: number; dropped: boolean } {
-  const keep = { graceMilli: m.graceMilli, dropped: false };
-  if (!grace || grace.status !== "APPROVED" || grace.rule !== "TO_PASS" || m.graceMilli < grace.graceMilli) return keep;
+export function graceAfterChange(from: MarkSources & { row: MarkRow }, key: string | null, grace: { graceMilli: number; rule: string; status: string } | null, course: GraceCarry["course"]): { graceMilli: number; dropped: boolean } {
+  const m = key ? from.row.parts?.[key] : { ...from.row, milli: from.row.externalMilli };
+  const keep = { graceMilli: m?.graceMilli ?? 0, dropped: false };
+  if (!m || !grace || grace.status !== "APPROVED" || grace.rule !== "TO_PASS" || m.graceMilli < grace.graceMilli) return keep;
   const rest = m.graceMilli - grace.graceMilli;
-  if (next.absent || next.externalMilli === null) return { graceMilli: rest, dropped: true };
-  if (m.internalMilli === null && course.rules.internalMax > 0) return keep;
-  const base = { internalMilli: m.internalMilli, externalMilli: next.externalMilli, absent: false };
-  const without = courseOutcome({ ...base, graceMilli: rest }, course.rules, course.table);
-  const withGrace = courseOutcome({ ...base, graceMilli: m.graceMilli }, course.rules, course.table);
-  return without.passed || !withGrace.passed ? { graceMilli: rest, dropped: true } : keep;
+  if (m.absent || m.milli === null) return { graceMilli: rest, dropped: true };
+  if (collegeMarkMissing(course, from)) return keep;
+  const passes = (graceMilli: number) => courseVerdict(course, { ...from, row: graced(from.row, key, graceMilli) }).passed;
+  return passes(rest) || !passes(m.graceMilli) ? { graceMilli: rest, dropped: true } : keep;
 }
 
-/** The grace a changed mark carries, read on the transaction's client (TA-069). */
-async function carriedGrace(client: Tx, latest: { sessionId: string; courseId: string; studentMembershipId: string; internalMilli: number | null; graceMilli: number }, next: { externalMilli: number | null; absent: boolean }, carry: GraceCarry): Promise<{ graceMilli: number; dropped: boolean }> {
-  if (latest.graceMilli === 0) return { graceMilli: 0, dropped: false };
-  const grace = await client.examGrace.findUnique({ where: { sessionId_courseId_studentMembershipId: { sessionId: latest.sessionId, courseId: latest.courseId, studentMembershipId: latest.studentMembershipId } }, select: { graceMilli: true, rule: true, status: true } });
-  return graceAfterChange({ internalMilli: latest.internalMilli ?? carry.lockMilli, graceMilli: latest.graceMilli }, grace, next, carry.course);
+/** The grace a changed mark carries, read on the transaction's client (TA-069): the whole mark's, or that of the part `key` names where `next` has parts. */
+async function carriedGrace(client: Tx, latest: { sessionId: string; courseId: string; studentMembershipId: string; internalMilli: number | null; graceMilli: number }, next: { externalMilli: number | null; absent: boolean; parts?: PartMarks }, carry: GraceCarry): Promise<{ graceMilli: number; dropped: boolean; key: string | null }> {
+  if (latest.graceMilli === 0) return { graceMilli: 0, dropped: false, key: null };
+  const grace = await client.examGrace.findUnique({ where: { sessionId_courseId_studentMembershipId: { sessionId: latest.sessionId, courseId: latest.courseId, studentMembershipId: latest.studentMembershipId } }, select: { graceMilli: true, rule: true, status: true, partKey: true } });
+  // A grace approved before the course had its table named no part: it stands on the only one there is.
+  const key = next.parts ? (grace?.partKey ?? Object.keys(next.parts)[0] ?? null) : null;
+  const row = { internalMilli: latest.internalMilli, externalMilli: next.externalMilli, absent: next.absent, matched: true, graceMilli: latest.graceMilli, parts: next.parts ?? null };
+  return { ...graceAfterChange({ row, lock: lockOf(carry), carried: carry.carried }, key, grace, carry.course), key };
 }
 
-/** A new version of a mark from the latest, with what changes; refused when there is no standing mark to change. */
-export async function newVersion(schoolId: string, sessionId: string, courseId: string, studentMembershipId: string, userId: string, change: { source: string; reason: string; externalMilli?: number | null; absent?: boolean; graceMilli?: number; carry?: GraceCarry }, client: Tx = db): Promise<string> {
+/** The marks by part of the version that stands. One typed before the course had its table holds a single figure, its one examination part's. */
+function partsStanding(m: { partsJson: string | null; externalMilli: number | null; absent: boolean; graceMilli: number }, plan: MarksPlan | null): PartMarks {
+  const parts = readPartMarks(m.partsJson);
+  if (parts) return parts;
+  const exam = plan ? partsGivenBy(plan, "EXAMINATION") : [];
+  // Never written over from the sum: the other parts' marks would be lost without a word.
+  if (m.partsJson || exam.length !== 1) throw new RuleRefusal("examCell.refuseNoMark", 409);
+  return { [exam[0]!.key]: { entry1: null, entry2: null, milli: m.externalMilli, absent: m.absent, matched: true, graceMilli: m.graceMilli } };
+}
+
+/** What a new version changes of one examination part: its mark (null: absent), its grace, or both. What is left out stands. */
+export type PartChange = { milli?: number | null; graceMilli?: number };
+
+/**
+ * A new version of a mark from the latest, with what changes; refused when there is no standing mark to change.
+ * A course with its own table is changed through `parts`, by the key of each examination part, and needs `carry`
+ * (graceCarry): every other part goes over whole, and the sums are worked out from all of them. A whole mark
+ * (`externalMilli`) is taken for it only where the table has one examination part.
+ */
+export async function newVersion(schoolId: string, sessionId: string, courseId: string, studentMembershipId: string, userId: string, change: { source: string; reason: string; externalMilli?: number | null; absent?: boolean; graceMilli?: number; carry?: GraceCarry; parts?: Record<string, PartChange> }, client: Tx = db): Promise<string> {
   const latest = (await client.examMark.findMany({ where: { sessionId, courseId, studentMembershipId }, orderBy: { version: "desc" }, take: 1 }))[0];
   if (!latest || !latest.matched) throw new RuleRefusal("examCell.refuseNoMark", 409);
-  const externalMilli = change.externalMilli !== undefined ? change.externalMilli : latest.externalMilli;
-  const absent = change.absent ?? latest.absent;
+  let externalMilli = change.externalMilli !== undefined ? change.externalMilli : latest.externalMilli;
+  let absent = change.absent ?? latest.absent;
   let graceMilli = change.graceMilli ?? latest.graceMilli;
   let reason = change.reason;
-  if (change.graceMilli === undefined && change.carry) {
-    const kept = await carriedGrace(client, latest, { externalMilli, absent }, change.carry);
+  let parts: PartMarks | undefined;
+  const plan = change.carry?.course.plan ?? null;
+  if (plan || latest.partsJson || change.parts) {
+    parts = { ...partsStanding(latest, plan) };
+    const exam = plan ? partsGivenBy(plan, "EXAMINATION") : [];
+    if (!change.parts && exam.length !== 1) throw new RuleRefusal("examCell.refuseFixPartNeeded", 422, { parts: exam.map((p) => p.name).join(", ") || Object.keys(parts).join(", ") });
+    const changed: Record<string, PartChange> = change.parts ?? { [exam[0]!.key]: { milli: absent ? null : externalMilli, graceMilli: change.graceMilli } };
+    for (const [key, c] of Object.entries(changed)) {
+      const was = parts[key];
+      if (!was) throw new RuleRefusal("examCell.refuseNoMark", 409);
+      const milli = c.milli === undefined ? was.milli : c.milli;
+      parts[key] = { ...was, milli, absent: milli === null, graceMilli: c.graceMilli ?? was.graceMilli };
+    }
+    const marks = Object.values(parts);
+    absent = marks.every((p) => p.absent);
+    externalMilli = absent ? null : marks.reduce((a, p) => a + (p.milli ?? 0), 0);
+    graceMilli = marks.reduce((a, p) => a + p.graceMilli, 0);
+  }
+  if (change.graceMilli === undefined && change.carry && !Object.values(change.parts ?? {}).some((c) => c.graceMilli !== undefined)) {
+    const kept = await carriedGrace(client, latest, { externalMilli, absent, parts }, change.carry);
     if (kept.dropped) {
-      graceMilli = kept.graceMilli;
+      if (parts && kept.key) parts[kept.key] = { ...parts[kept.key]!, graceMilli: kept.graceMilli };
+      graceMilli = parts ? Object.values(parts).reduce((a, p) => a + p.graceMilli, 0) : kept.graceMilli;
       reason = `${reason} ${change.carry.note}`;
     }
   }
@@ -409,6 +820,7 @@ export async function newVersion(schoolId: string, sessionId: string, courseId: 
       externalMilli,
       absent,
       graceMilli,
+      ...(parts ? { partsJson: JSON.stringify(parts) } : {}),
       matched: true,
       source: change.source,
       version: latest.version + 1,
@@ -425,28 +837,45 @@ export async function newVersion(schoolId: string, sessionId: string, courseId: 
 /* -------------------------------------------------------------------------- */
 
 /**
+ * GRACE TO PASS IS FOR A COURSE THAT FAILS WITHOUT IT AND PASSES WITH IT, asked when it is proposed and again when it is
+ * approved: a correction in between may have raised the mark past the pass, or made it an absence. Grace goes to no
+ * absent mark, whatever its rule. `part` is the examination part it is for, in a course with its own table.
+ */
+function assertGraceFits(course: CourseFacts, carry: GraceCarry, latest: Omit<MarkRow, "parts"> & { partsJson: string | null }, part: MarksPart | null, grace: { graceMilli: number; rule: string }): { heldMilli: number } {
+  const mark: MarkRow = { ...latest, parts: part ? partsStanding(latest, course.plan) : null };
+  const held = part ? mark.parts![part.key] : mark;
+  if (!held || held.absent) throw new RuleRefusal("examCell.refuseNoMark", 409);
+  if (grace.rule === "TO_PASS") {
+    const from = { row: mark, lock: lockOf(carry), carried: carry.carried };
+    // Whether grace makes a course pass cannot be judged on an internal taken as nought (QA-05).
+    if (collegeMarkMissing(course, from)) throw new RuleRefusal("examCell.refuseInternalsMissing", 409, { count: 1, courses: course.code });
+    const passes = (milli: number) => courseVerdict(course, { ...from, row: graced(mark, part?.key ?? null, milli) }).passed;
+    if (passes(held.graceMilli) || !passes(held.graceMilli + grace.graceMilli)) throw new RuleRefusal("examCell.refuseGraceNotNeeded", 422, undefined, "marks");
+  }
+  return { heldMilli: held.graceMilli };
+}
+
+/**
  * A grace proposal under the scheme's rule (at most `graceMaxPerCourse` marks
  * a course and `graceMaxPerSession` a session for one student; TO_PASS only
- * where the grace is what makes the course pass). Nothing changes until the
- * principal approves it.
+ * where the grace is what makes the course pass). In a course with its own table
+ * it goes to one examination part, and the limits count every part together.
+ * Nothing changes until the principal approves it.
  */
-export async function proposeGrace(ctx: ActiveContext, sessionId: string, input: { courseId: string; studentMembershipId: string; marks: number; rule: "TO_PASS" | "TO_CLASS"; reason: string }): Promise<ExamActionResult> {
+export async function proposeGrace(ctx: ActiveContext, sessionId: string, input: { courseId: string; studentMembershipId: string; marks: number; rule: "TO_PASS" | "TO_CLASS"; reason: string; partKey?: string | null }): Promise<ExamActionResult> {
   const cell = await cellOf(ctx);
   const s = await sessionOf(cell, sessionId);
   const course = await courseIn(cell, input.courseId);
+  const carry = await graceCarry(cell.schoolId, course, input.studentMembershipId, s.id);
+  const part = examPart(course, input.partKey, carry.carried);
+  const key = part?.key ?? null;
   const graceMilli = Math.round(input.marks * 1000);
-  if (graceMilli > course.rules.graceMaxPerCourse * 1000) throw new RuleRefusal("examCell.refuseGraceCap", 422, { max: course.rules.graceMaxPerCourse }, "marks");
+  // Grace that came with a mark carried from an earlier session is in this course's result too.
+  const before = Object.values(carry.carried ?? {}).reduce((a, m) => a + m.graceMilli, 0);
+  if (before + graceMilli > course.rules.graceMaxPerCourse * 1000) throw new RuleRefusal("examCell.refuseGraceCap", 422, { max: course.rules.graceMaxPerCourse }, "marks");
   const latest = (await db.examMark.findMany({ where: { sessionId: s.id, courseId: course.id, studentMembershipId: input.studentMembershipId }, orderBy: { version: "desc" }, take: 1 }))[0];
   if (!latest || !latest.matched || latest.absent) throw new RuleRefusal("examCell.refuseNoMark", 409);
-  if (input.rule === "TO_PASS") {
-    const internal = latest.internalMilli ?? (await internalsFor(cell.schoolId, [course.id])).get(`${input.studentMembershipId}|${course.id}`) ?? null;
-    // Whether grace makes a course pass cannot be judged on an internal taken as nought (QA-05).
-    if (internal === null && course.rules.internalMax > 0) throw new RuleRefusal("examCell.refuseInternalsMissing", 409, { count: 1, courses: course.code });
-    const base = { internalMilli: internal, externalMilli: latest.externalMilli, absent: false };
-    const without = courseOutcome({ ...base, graceMilli: latest.graceMilli }, course.rules, course.table);
-    const withGrace = courseOutcome({ ...base, graceMilli: latest.graceMilli + graceMilli }, course.rules, course.table);
-    if (without.passed || !withGrace.passed) throw new RuleRefusal("examCell.refuseGraceNotNeeded", 422, undefined, "marks");
-  }
+  assertGraceFits(course, carry, latest, part, { graceMilli, rule: input.rule });
   // The session's cap is added up and the proposal written under the session's lock (TA-530), so two proposals for
   // one student in two courses at once cannot both pass it; an edit claims the row only while it is still PROPOSED,
   // so it never lands under the principal's approval.
@@ -457,13 +886,13 @@ export async function proposeGrace(ctx: ActiveContext, sessionId: string, input:
     if (others.reduce((a, g) => a + g.graceMilli, 0) + graceMilli > course.rules.graceMaxPerSession * 1000) throw new RuleRefusal("examCell.refuseGraceCap", 422, { max: course.rules.graceMaxPerSession }, "marks");
     const existing = await tx.examGrace.findUnique({ where: { sessionId_courseId_studentMembershipId: { sessionId: s.id, courseId: course.id, studentMembershipId: input.studentMembershipId } } });
     if (existing && existing.status !== "PROPOSED") throw new RuleRefusal("examCell.refuseDecided", 409);
-    if (!existing) return tx.examGrace.create({ data: { schoolId: cell.schoolId, sessionId: s.id, courseId: course.id, studentMembershipId: input.studentMembershipId, graceMilli, rule: input.rule, reason: input.reason, proposedByUserId: cell.userId }, select: { id: true } });
-    const edited = await tx.examGrace.updateMany({ where: { id: existing.id, status: "PROPOSED" }, data: { graceMilli, rule: input.rule, reason: input.reason, proposedByUserId: cell.userId } });
+    if (!existing) return tx.examGrace.create({ data: { schoolId: cell.schoolId, sessionId: s.id, courseId: course.id, studentMembershipId: input.studentMembershipId, partKey: key, graceMilli, rule: input.rule, reason: input.reason, proposedByUserId: cell.userId }, select: { id: true } });
+    const edited = await tx.examGrace.updateMany({ where: { id: existing.id, status: "PROPOSED" }, data: { partKey: key, graceMilli, rule: input.rule, reason: input.reason, proposedByUserId: cell.userId } });
     if (edited.count !== 1) throw new RuleRefusal("examCell.refuseDecided", 409);
     return { id: existing.id };
   });
-  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.grace.propose", targetType: "ExamGrace", targetId: row.id, meta: { courseId: course.id, studentMembershipId: input.studentMembershipId, graceMilli, rule: input.rule } });
-  const heads = await db.membership.findMany({ where: { schoolId: cell.schoolId, role: "PRINCIPAL", status: "ACTIVE" }, select: { userId: true } });
+  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.grace.propose", targetType: "ExamGrace", targetId: row.id, meta: { courseId: course.id, studentMembershipId: input.studentMembershipId, ...(key ? { partKey: key } : {}), graceMilli, rule: input.rule } });
+  const heads = await db.membership.findMany({ where: { schoolId: cell.schoolId, role: "PRINCIPAL", status: "ACTIVE", leftAt: null }, select: { userId: true } });
   await Promise.all(heads.map((h) => notify({ userId: h.userId, schoolId: cell.schoolId, kind: "SYSTEM", titleKey: "examCell.notifyGrace", titleVars: { session: s.name }, bodyKey: "examCell.notifyGraceBody", bodyVars: { course: course.code }, url: "/exam-cell" })));
   return { ok: true, id: row.id, count: null };
 }
@@ -482,7 +911,9 @@ export async function decideGrace(ctx: ActiveContext, graceId: string, input: { 
     throw new RuleRefusal("examCell.refuseDecided", 409);
   }
   const t = await getT();
-  const cap = (await coursesOf(schoolId, [g.courseId])).get(g.courseId)?.rules.graceMaxPerSession ?? null;
+  const course = (await coursesOf(schoolId, [g.courseId])).get(g.courseId);
+  const cap = course?.rules.graceMaxPerSession ?? null;
+  const carry = input.approve && course ? await graceCarry(schoolId, course, g.studentMembershipId, g.sessionId) : undefined;
   let graceMilli = g.graceMilli;
   const decided = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
@@ -490,7 +921,7 @@ export async function decideGrace(ctx: ActiveContext, graceId: string, input: { 
     // stands now, not as read before, so the approved row and the mark's version agree; and the session's cap is
     // added up again with the approval in it.
     await tx.$queryRaw`SELECT "id" FROM "ExamSession" WHERE "id" = ${g.sessionId} FOR UPDATE`;
-    const now = await tx.examGrace.findUnique({ where: { id: g.id }, select: { graceMilli: true, status: true, proposedByUserId: true } });
+    const now = await tx.examGrace.findUnique({ where: { id: g.id }, select: { graceMilli: true, rule: true, status: true, proposedByUserId: true, partKey: true } });
     if (!now || now.status !== "PROPOSED") return now?.status ?? null;
     if (now.proposedByUserId === ctx.user.id) throw new AccessError("collegeDesks.refuseOwnAsk");
     graceMilli = now.graceMilli;
@@ -501,7 +932,12 @@ export async function decideGrace(ctx: ActiveContext, graceId: string, input: { 
     const flipped = await tx.examGrace.updateMany({ where: { id: g.id, status: "PROPOSED" }, data: { status: input.approve ? "APPROVED" : "REFUSED", decidedByUserId: ctx.user.id, decidedAt: new Date(), decisionNote: input.note?.trim() || null } });
     if (flipped.count !== 1 || !input.approve) return "DECIDED";
     const latest = (await tx.examMark.findMany({ where: { sessionId: g.sessionId, courseId: g.courseId, studentMembershipId: g.studentMembershipId }, orderBy: { version: "desc" }, take: 1 }))[0];
-    await newVersion(schoolId, g.sessionId, g.courseId, g.studentMembershipId, ctx.user.id, { source: "GRACE", reason: t("examCell.graceReason", { reason: g.reason }), graceMilli: (latest?.graceMilli ?? 0) + now.graceMilli }, tx);
+    if (!course || !carry || !latest || !latest.matched) throw new RuleRefusal("examCell.refuseNoMark", 409);
+    // The marks were made an absence since: said as what it is for the one deciding, that grace makes no pass here.
+    if (latest.absent && now.rule === "TO_PASS") throw new RuleRefusal("examCell.refuseGraceNotNeeded", 422);
+    const part = examPart(course, now.partKey, carry.carried);
+    const to = assertGraceFits(course, carry, latest, part, now).heldMilli + now.graceMilli;
+    await newVersion(schoolId, g.sessionId, g.courseId, g.studentMembershipId, ctx.user.id, { source: "GRACE", reason: t("examCell.graceReason", { reason: g.reason }), ...(part ? { parts: { [part.key]: { graceMilli: to } }, carry } : { graceMilli: to }) }, tx);
     return "DECIDED";
   });
   // Decided by someone else meanwhile: answered as the first check above answers it.
@@ -538,7 +974,10 @@ export function termClass(status: string, sessionKind: string, sgpa: number | nu
   return status === "PASS" && sessionKind !== "SUPPLEMENTARY" ? classFor(sgpa, bands) : null;
 }
 
-type ComputedCourse = { studentMembershipId: string; courseId: string; kind: "REGULAR" | "BACKLOG"; creditsTenths: number; internalMilli: number | null; externalMilli: number | null; graceMilli: number; totalMilli: number; maxMilli: number; grade: string; pointsTenths: number; status: "PASS" | "FAIL" | "ATKT" | "ABSENT" };
+/** The parts a refusal names, by course: "CS101 (Theory, Viva), CS102 (Practical)". */
+const partsNamed = (by: ReadonlyMap<string, ReadonlySet<string>>): string => [...by].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([code, names]) => `${code} (${[...names].join(", ")})`).join(", ");
+
+type ComputedCourse = { studentMembershipId: string; courseId: string; kind: "REGULAR" | "BACKLOG"; creditsTenths: number; internalMilli: number | null; externalMilli: number | null; graceMilli: number; totalMilli: number; maxMilli: number; grade: string; pointsTenths: number; partsJson: string | null; status: "PASS" | "FAIL" | "ATKT" | "ABSENT" };
 type ComputedTerm = { studentMembershipId: string; sgpaHundredths: number | null; creditsAttemptedTenths: number; creditsEarnedTenths: number; status: "PASS" | "ATKT" | "FAIL"; cls: string | null };
 
 /** The courses a term's SGPA is over: the regular ones, or every one when the session examined only backlogs. */
@@ -550,10 +989,16 @@ export const sgpaCourses = <T extends { kind: string }>(rows: readonly T[]): T[]
 /**
  * THE RUN: every approved form's courses graded under each course's scheme —
  * internal (locked, or the university's imported figure) + external + grace
- * — then the term's SGPA over its courses, ATKT by the scheme's limit and the
- * class by its bands. A paper cancelled for malpractice fails that course; a
+ * — then the term's SGPA over its courses, ATKT by the limit and the class by
+ * the bands of the student's own scheme. A subject barred for attendance was
+ * not sat and has no mark, but it is not passed either: it counts towards ATKT
+ * and leaves the term no class. A paper cancelled for malpractice fails that course; a
  * session cancelled fails every course. Refused while any mark is still
  * unmatched. After a publication it needs a reason, and it is a new run.
+ *
+ * A COURSE WITH ITS OWN TABLE is judged by its parts (marks-plan.ts): those the student sat now, those carried from an
+ * earlier result, and the college's by part. Its result keeps a copy of them, written here and nowhere else, beside the
+ * sums every other reader goes on reading. A class by the percentage of marks takes the place of the one by average.
  */
 export async function runResults(ctx: ActiveContext, sessionId: string, reason?: string): Promise<ExamActionResult> {
   const cell = await cellOf(ctx);
@@ -566,27 +1011,76 @@ export async function runResults(ctx: ActiveContext, sessionId: string, reason?:
   // What the marks were when they were read (TA-063): taken again under the session's lock below, and a run is refused
   // if a mark or a decision changed in between, rather than stored as a draft that misses it.
   const readStamp = await marksStamp(db, s.id);
-  const forms = await db.examForm.findMany({ where: { sessionId: s.id, status: "APPROVED" }, select: { studentMembershipId: true, coursesJson: true } });
-  if (forms.length === 0) throw new RuleRefusal("examCell.refuseNoForms", 409);
+  const approved = (await db.examForm.findMany({ where: { sessionId: s.id, status: "APPROVED" }, select: { studentMembershipId: true, coursesJson: true } })).map((f) => ({ studentMembershipId: f.studentMembershipId, courses: papersToSit(f.coursesJson), barred: formCourses(f.coursesJson).filter((c) => c.mark === "BARRED").length }));
+  if (approved.length === 0) throw new RuleRefusal("examCell.refuseNoForms", 409);
   // An unfair-means case not yet decided holds the result (TA-303): a cancelled paper decided after publication would
   // need a corrected run and the principal, and the student's result would have gone out meanwhile.
   const undecided = await db.malpractice.count({ where: { sessionId: s.id, decision: null } });
   if (undecided > 0) throw new RuleRefusal("examCell.refuseMalpracticeUndecided", 409, { count: undecided });
-  const allCourses = [...new Set(forms.flatMap((f) => formCourses(f.coursesJson).map((c) => c.courseId)))];
-  const [courses, locks, marks, malpractice] = await Promise.all([
-    coursesOf(cell.schoolId, allCourses),
-    lockedInternalsFor(cell.schoolId, allCourses),
+  const asked = approved.flatMap((f) => f.courses.map((c) => ({ studentMembershipId: f.studentMembershipId, courseId: c.courseId, kind: c.kind })));
+  const carried = approved.flatMap((f) => f.courses.filter((c) => c.kind === "BACKLOG").map((c) => ({ student: f.studentMembershipId, courseId: c.courseId })));
+  const [ground, marks, malpractice, passed] = await Promise.all([
+    groundOf(db, cell.schoolId, s.id, asked, approved.map((f) => f.studentMembershipId)),
+
     latestMarks(s.id),
     db.malpractice.findMany({ where: { sessionId: s.id, decision: { in: ["CANCEL_PAPER", "CANCEL_SESSION"] } }, select: { studentMembershipId: true, decision: true, schedule: { select: { courseId: true } } } }),
+    passedBefore(cell.schoolId, s.id, [...new Set(carried.map((c) => c.student))], [...new Set(carried.map((c) => c.courseId))]),
   ]);
-  // NO RESULT ON GUESSED RULES (the owner's choice on TA-070, 14 November 2026): a course whose scheme has no saved
+  const { courses, own, carry } = ground;
+  // A corrected run reads the college marks its first result was made of.
+  const locks = await locksForRun(cell.schoolId, s.id, [...courses.values()]);
+  /** Where the marks of a course with a table stand. */
+  const sourcesOf = (student: string, courseId: string): MarkSources & { lock: LockedMarks | null } => {
+    const k = sittingKey({ studentMembershipId: student, courseId });
+    return { row: marks.latest.get(`${courseId}|${student}`) ?? null, lock: locks.get(k) ?? null, carried: carry.get(k)?.carried };
+  };
+  const collegeParts = (course: CourseFacts) => (course.plan ? partsGivenBy(course.plan, "COLLEGE") : []);
+  /** The university's imported figure stands for the one college part. */
+  const imported = (course: CourseFacts, from: MarkSources) => from.row !== null && from.row.internalMilli !== null && collegeParts(course).length === 1;
+  /** Failed only inside and not taught again since: there is nothing to sit and nothing new to judge. */
+  const waits = (student: string, courseId: string): boolean => {
+    const course = courses.get(courseId);
+    const from = sourcesOf(student, courseId);
+    return Boolean(course?.plan) && !imported(course!, from) && waitsForCollegeMarks(carry.get(sittingKey({ studentMembershipId: student, courseId })), from.lock);
+  };
+  const satHere = (student: string, courseId: string): boolean => {
+    const plan = courses.get(courseId)?.plan;
+    const from = sourcesOf(student, courseId);
+    if (!plan) return Boolean(from.row?.matched && !from.row.absent);
+    const by = marksByPart(plan, from);
+    const exam = partsGivenBy(plan, "EXAMINATION").map((p) => by[p.key]!);
+    return exam.every((m) => m.absent || m.milli !== null) && exam.some((m) => m.milli !== null);
+  };
+  const cancelledFor = (student: string, courseId: string) => malpractice.some((x) => x.studentMembershipId === student && (x.decision === "CANCEL_SESSION" || x.schedule.courseId === courseId));
+  // A paper passed since the form was locked and not sat here is no part of this result (passedBefore), nor is an old
+  // paper that waits for new college marks.
+  const forms = approved.map((f) => ({
+    ...f,
+    courses: f.courses.filter((c) => {
+      if (c.kind !== "BACKLOG" || cancelledFor(f.studentMembershipId, c.courseId)) return true;
+      if (waits(f.studentMembershipId, c.courseId)) return false;
+      return !passed.has(`${f.studentMembershipId}|${c.courseId}`) || satHere(f.studentMembershipId, c.courseId);
+    }),
+  }));
+  // NO RESULT ON GUESSED RULES (the owner's choice on TA-070, 14 November 2026): a course, or a student, whose scheme has no saved
   // pass rules would be graded on a fallback nobody chose, so the run is refused, naming the schemes, until the office
   // saves their rules.
-  const unsaved = [...new Set([...courses.values()].filter((k) => !k.rulesSaved).map((k) => k.schemeName))].sort();
+  const unsaved = [...new Set([...courses.values(), ...own.values()].filter((k) => !k.rulesSaved).map((k) => k.schemeName))].sort();
   if (unsaved.length > 0) throw new RuleRefusal("academics.refuseRulesUnsaved", 409, { schemes: unsaved.join(", ") });
   const internals = new Map([...locks].map(([k, v]) => [k, v.milli]));
   let pending = 0;
-  for (const f of forms) for (const c of formCourses(f.coursesJson)) if (!marks.latest.get(`${c.courseId}|${f.studentMembershipId}`)?.matched) pending += 1;
+  const openParts = new Map<string, Set<string>>();
+  for (const f of forms) {
+    for (const c of f.courses) {
+      const course = courses.get(c.courseId);
+      if (course?.plan) {
+        const open = partsWithoutMark(course.plan, marksByPart(course.plan, sourcesOf(f.studentMembershipId, c.courseId))).filter((p) => p.givenBy === "EXAMINATION");
+        pending += open.length;
+        for (const p of open) openParts.set(course.code, (openParts.get(course.code) ?? new Set()).add(p.name));
+      } else if (!marks.latest.get(`${c.courseId}|${f.studentMembershipId}`)?.matched) pending += 1;
+    }
+  }
+  if (openParts.size > 0) throw new RuleRefusal("examCell.refusePartsPending", 409, { count: pending, parts: partsNamed(openParts) });
   if (pending > 0) throw new RuleRefusal("examCell.refuseMarksPending", 409, { count: pending });
   // A LOCK READ ON ITS OWN MAXIMUM (TA-070): the HOD's totals are out of the lock's `outOf`, the scheme's internal
   // maximum when it was locked. Where the scheme now reads another maximum (changed after the lock, or a scheme whose
@@ -594,8 +1088,13 @@ export async function runResults(ctx: ActiveContext, sessionId: string, reason?:
   // run is refused naming the courses, as a missing internal is.
   const offScale = new Set<string>();
   for (const f of forms) {
-    for (const c of formCourses(f.coursesJson)) {
+    for (const c of f.courses) {
       const course = courses.get(c.courseId);
+      if (course?.plan) {
+        const from = sourcesOf(f.studentMembershipId, c.courseId);
+        if (collegeParts(course).length > 0 && !imported(course, from) && from.lock && from.lock.outOf !== course.rules.internalMax) offScale.add(course.code);
+        continue;
+      }
       const m = marks.latest.get(`${c.courseId}|${f.studentMembershipId}`)!;
       const lock = locks.get(`${f.studentMembershipId}|${c.courseId}`);
       if (course && m.internalMilli === null && lock && lock.outOf !== course.rules.internalMax) offScale.add(course.code);
@@ -608,11 +1107,24 @@ export async function runResults(ctx: ActiveContext, sessionId: string, reason?:
   // nine backlogs and told the families. Refused like an unmatched external, naming the courses; not needed where the
   // scheme has no internal part, or where the result is AB or cancelled for malpractice whatever the internal is.
   const missingIn = new Set<string>();
+  const missingParts = new Map<string, Set<string>>();
   let missing = 0;
   for (const f of forms) {
-    for (const c of formCourses(f.coursesJson)) {
+    for (const c of f.courses) {
       const course = courses.get(c.courseId);
       if (!course || course.rules.internalMax === 0) continue;
+      if (course.plan) {
+        // The same of a course with a table, by part. A term's own course that was failed only inside needs new marks,
+        // unless the term's own lock is there: a lock is final, so there is nothing further to wait for.
+        const from = sourcesOf(f.studentMembershipId, c.courseId);
+        const by = marksByPart(course.plan, from);
+        const sat = partsGivenBy(course.plan, "EXAMINATION").filter((p) => !by[p.key]!.carriedFrom);
+        if ((sat.length > 0 && sat.every((p) => by[p.key]!.absent)) || cancelledFor(f.studentMembershipId, c.courseId)) continue;
+        const none = waits(f.studentMembershipId, c.courseId) && from.lock?.termId !== s.termId ? collegeParts(course) : partsWithoutMark(course.plan, by).filter((p) => p.givenBy === "COLLEGE");
+        if (none.length > 0) missing += 1;
+        for (const p of none) missingParts.set(course.code, (missingParts.get(course.code) ?? new Set()).add(p.name));
+        continue;
+      }
       const m = marks.latest.get(`${c.courseId}|${f.studentMembershipId}`)!;
       if (m.absent || m.externalMilli === null) continue;
       if (malpractice.some((x) => x.studentMembershipId === f.studentMembershipId && (x.decision === "CANCEL_SESSION" || x.schedule.courseId === c.courseId))) continue;
@@ -621,38 +1133,40 @@ export async function runResults(ctx: ActiveContext, sessionId: string, reason?:
       missingIn.add(course.code);
     }
   }
-  if (missing > 0) throw new RuleRefusal("examCell.refuseInternalsMissing", 409, { count: missing, courses: [...missingIn].sort().join(", ") });
+  if (missing > 0) throw new RuleRefusal("examCell.refuseInternalsMissing", 409, { count: missing, courses: [...missingIn].sort().concat(missingParts.size > 0 ? [partsNamed(missingParts)] : []).join(", ") });
   const computedCourses: ComputedCourse[] = [];
   const computedTerms: ComputedTerm[] = [];
   for (const f of forms) {
     const mine: ComputedCourse[] = [];
     const cancelledAll = malpractice.some((m) => m.studentMembershipId === f.studentMembershipId && m.decision === "CANCEL_SESSION");
-    let rules = null as CourseFacts["rules"] | null;
-    for (const c of formCourses(f.coursesJson)) {
+    // A student with no seat in a programme is judged by a course of the term's own, before an old paper's.
+    const rules = (own.get(f.studentMembershipId) ?? courses.get((f.courses.find((c) => c.kind === "REGULAR") ?? f.courses[0])?.courseId ?? ""))?.rules;
+    for (const c of f.courses) {
       const course = courses.get(c.courseId);
       if (!course) continue;
-      rules ??= course.rules;
-      const m = marks.latest.get(`${c.courseId}|${f.studentMembershipId}`)!;
-      const internal = m.internalMilli ?? internals.get(`${f.studentMembershipId}|${c.courseId}`) ?? null;
-      const out = courseOutcome({ internalMilli: internal, externalMilli: m.externalMilli, absent: m.absent, graceMilli: m.graceMilli }, course.rules, course.table);
+      const out = courseVerdict(course, sourcesOf(f.studentMembershipId, c.courseId));
       const cancelled = cancelledAll || malpractice.some((x) => x.studentMembershipId === f.studentMembershipId && x.decision === "CANCEL_PAPER" && x.schedule.courseId === c.courseId);
-      const passed = out.passed && !cancelled;
+      const ok = out.passed && !cancelled;
+      // Sat again though already passed: a failure here does not take the pass away.
+      if (!ok && !cancelled && c.kind === "BACKLOG" && passed.has(`${f.studentMembershipId}|${c.courseId}`)) continue;
       mine.push({
         studentMembershipId: f.studentMembershipId,
         courseId: c.courseId,
         kind: c.kind,
         creditsTenths: course.creditsTenths,
-        internalMilli: internal,
-        externalMilli: m.absent ? null : m.externalMilli,
-        graceMilli: m.graceMilli,
+        internalMilli: out.internalMilli,
+        externalMilli: out.externalMilli,
+        graceMilli: out.graceMilli,
         totalMilli: out.totalMilli,
         maxMilli: out.maxMilli,
-        grade: passed ? out.grade : out.absent ? "AB" : "F",
-        pointsTenths: passed ? out.pointsTenths : 0,
-        status: passed ? "PASS" : out.absent ? "ABSENT" : "FAIL",
+        grade: ok ? out.grade : out.absent ? "AB" : failGradeOf(course.table),
+        pointsTenths: ok ? out.pointsTenths : 0,
+        partsJson: out.parts ? writeJson(cancelled ? { ...out.parts, cancelled: true } : out.parts) : null,
+        status: ok ? "PASS" : out.absent ? "ABSENT" : "FAIL",
       });
     }
-    const failed = mine.filter((x) => x.status !== "PASS").length;
+    if (mine.length === 0) continue;
+    const failed = mine.filter((x) => x.status !== "PASS").length + f.barred;
     const status = termStatusOf(failed, rules?.atktLimit ?? 0);
     for (const x of mine) if (x.status === "FAIL" && status === "ATKT") x.status = "ATKT";
     const over = sgpaCourses(mine);
@@ -664,7 +1178,7 @@ export async function runResults(ctx: ActiveContext, sessionId: string, reason?:
       creditsAttemptedTenths: over.reduce((a, x) => a + x.creditsTenths, 0),
       creditsEarnedTenths: over.filter((x) => x.status === "PASS").reduce((a, x) => a + x.creditsTenths, 0),
       status,
-      cls: termClass(status, s.kind, sgpa, rules?.classBands ?? []),
+      cls: rules?.classBy === "PERCENT" ? classByMarks(mine, { sessionKind: s.kind, status, failedBefore: ground.failed }, rules).cls : termClass(status, s.kind, sgpa, rules?.classBands ?? []),
     });
   }
   const summary = { students: computedTerms.length, passed: computedTerms.filter((x) => x.status === "PASS").length, atkt: computedTerms.filter((x) => x.status === "ATKT").length, failed: computedTerms.filter((x) => x.status === "FAIL").length };
@@ -674,7 +1188,7 @@ export async function runResults(ctx: ActiveContext, sessionId: string, reason?:
     if (readStamp !== (await marksStamp(tx, s.id))) throw new RuleRefusal("examCell.refuseRunStale", 409);
     await tx.resultRun.deleteMany({ where: { sessionId: s.id, status: "DRAFT" } });
     const last = await tx.resultRun.findFirst({ where: { sessionId: s.id }, orderBy: { number: "desc" }, select: { number: true } });
-    const run = await tx.resultRun.create({ data: { schoolId: s.schoolId, sessionId: s.id, number: (last?.number ?? 0) + 1, reason: reason?.trim() || null, computedByUserId: cell.userId, summaryJson: JSON.stringify(summary) }, select: { id: true } });
+    const run = await tx.resultRun.create({ data: { schoolId: s.schoolId, sessionId: s.id, number: (last?.number ?? 0) + 1, reason: reason?.trim() || null, computedByUserId: cell.userId, summaryJson: JSON.stringify({ ...summary, gradedBy: groundStamp(ground, computedCourses, computedTerms.map((x) => x.studentMembershipId)) }) }, select: { id: true } });
     await tx.courseResult.createMany({ data: computedCourses.map((x) => ({ schoolId: s.schoolId, runId: run.id, ...x })) });
     await tx.termResult.createMany({ data: computedTerms.map((x) => ({ schoolId: s.schoolId, runId: run.id, termId: s.termId, ...x })) });
     if (s.status === "CONDUCT") await tx.examSession.update({ where: { id: s.id }, data: { status: "ASSESSMENT" } });
@@ -694,7 +1208,7 @@ export async function runResults(ctx: ActiveContext, sessionId: string, reason?:
  * Publish a run: the one published before is SUPERSEDED (and kept), the
  * session is PUBLISHED, backlogs open for what failed and close for what
  * passed (a failure this same session reversed — by revaluation — is no
- * backlog at all), each student's earned credits wait for the Academic Bank,
+ * backlog at all) and for each subject barred for attendance, each student's earned credits wait for the Academic Bank,
  * and the students are told.
  */
 /**
@@ -704,13 +1218,16 @@ export async function runResults(ctx: ActiveContext, sessionId: string, reason?:
  * published run tells the guardians as `publishRun` already told the students. The links open the student's exams
  * and the family's results; the phone maps them to its screens.
  */
-async function tellGrace(schoolId: string, g: { sessionId: string; courseId: string; studentMembershipId: string; graceMilli: number }): Promise<void> {
-  const [session, course, student] = await Promise.all([
+async function tellGrace(schoolId: string, g: { sessionId: string; courseId: string; studentMembershipId: string; graceMilli: number; partKey?: string | null }): Promise<void> {
+  const [session, courses, student] = await Promise.all([
     db.examSession.findUnique({ where: { id: g.sessionId }, select: { name: true } }),
-    db.course.findUnique({ where: { id: g.courseId }, select: { code: true } }),
+    coursesOf(schoolId, [g.courseId]),
     db.membership.findUnique({ where: { id: g.studentMembershipId }, select: { userId: true } }),
   ]);
-  const vars = { course: course?.code ?? "", session: session?.name ?? "", marks: milliText(g.graceMilli) };
+  const course = courses.get(g.courseId);
+  // Where the course has a table of its own, the part the marks went to is named beside it.
+  const part = g.partKey ? course?.plan?.parts.find((p) => p.key === g.partKey)?.name : undefined;
+  const vars = { course: part ? `${course!.code} (${part})` : (course?.code ?? ""), session: session?.name ?? "", marks: milliText(g.graceMilli) };
   if (student) await notify({ userId: student.userId, schoolId, kind: "GRADE", titleKey: "riskDecisions.notifGraceStudent", titleVars: { course: vars.course }, bodyKey: "riskDecisions.notifGraceStudentBody", bodyVars: vars, url: "/student/exams" });
   await notifyGuardians(g.studentMembershipId, (name) => ({ schoolId, kind: "GRADE", titleKey: "riskDecisions.notifGraceFamily", titleVars: { name, course: vars.course }, bodyKey: "riskDecisions.notifGraceStudentBody", bodyVars: vars, url: "/parent/results" }), "RESULTS");
 }
@@ -739,12 +1256,14 @@ export async function publishRun(ctx: ActiveContext, sessionId: string, runId: s
   } else if (!cell.canWrite) throw new AccessError("access.wrongRoleForThisAction");
   if (run.status !== "DRAFT") throw new RuleRefusal("examCell.refuseRunSuperseded", 409);
   const [courseRows, termRows] = await Promise.all([db.courseResult.findMany({ where: { runId: run.id } }), db.termResult.findMany({ where: { runId: run.id } })]);
+  const stamp = readJson<{ gradedBy?: string }>(run.summaryJson, {}).gradedBy;
   const ids = await studentIdsOf(cell.schoolId, termRows.map((r) => r.studentMembershipId));
   // Internship credits CREDITED within the term's dates (a B.Tech's AICTE internship, a management summer
   // internship, a law student's court internship — placement-internships.ts, 5 Oct 2026) go to the Academic
   // Bank with the term's course credits: the credit push carries both.
   const internshipTenths = new Map(await Promise.all(termRows.map(async (r) => [`${r.studentMembershipId}|${r.termId}`, (await internshipCreditsForTerm(r.studentMembershipId, r.termId)) * 10] as const)));
   const now = new Date();
+  let papersOff: Awaited<ReturnType<typeof takePassedPapersOff>> = [];
   // A double press of Publish (QA-29): both presses read DRAFT above, the second waited on the session lock and then
   // re-ran the publication, so every student and guardian was told twice. The run's status is read again under the
   // lock: one already published is answered as it stands, with no notice and no audit row; one superseded meanwhile
@@ -755,21 +1274,36 @@ export async function publishRun(ctx: ActiveContext, sessionId: string, runId: s
     const current = await tx.resultRun.findUnique({ where: { id: run.id }, select: { status: true } });
     if (current?.status === "PUBLISHED") return false;
     if (current?.status !== "DRAFT") throw new RuleRefusal("examCell.refuseRunSuperseded", 409);
+    // The courses' rows next, by id, as whoever saves a course's table and any other session's publication take them: a
+    // table saved, or an earlier result corrected, at this very moment is either seen here or waits until this is out.
+    await tx.$queryRaw`SELECT "id" FROM "Course" WHERE "schoolId" = ${s.schoolId} AND "id" = ANY(${[...new Set(courseRows.map((r) => r.courseId))]}) ORDER BY "id" FOR UPDATE`;
+    // A run computed before a scheme's figures, a course's table or an earlier result changed would go out by the old
+    // ones, and the publication then holds them to the new. A run without the stamp is older than all three, so it
+    // was worked out without any table.
+    const students = termRows.map((r) => r.studentMembershipId);
+    const ground = await groundOf(tx, s.schoolId, s.id, courseRows, students);
+    if (stamp ? stamp !== groundStamp(ground, courseRows, students) : [...ground.courses.values()].some((k) => k.plan)) throw new RuleRefusal("examCell.refuseRunStale", 409);
     // A DRAFT stands for the marks as the run read them (TA-063): a grace approved, an entry changed, a correction or
     // a revaluation written, or an unfair-means case decided after it was computed is left out of it, so it is
     // refused and computed again. Both stamps of a mark are compared, the database's and the client's.
     const after = { gt: run.computedAt };
     const stale = (await tx.examMark.count({ where: { sessionId: s.id, OR: [{ createdAt: after }, { updatedAt: after }] } })) + (await tx.malpractice.count({ where: { sessionId: s.id, decidedAt: after } }));
-    if (stale > 0) throw new RuleRefusal("examCell.refuseRunStale", 409);
+    // So does a paper this run fails that another session's result passed meanwhile: computed again, the run leaves it out.
+    const failing = courseRows.filter((r) => r.kind === "BACKLOG" && r.status !== "PASS");
+    const passedSince = failing.length ? await tx.courseResult.findMany({ where: { schoolId: s.schoolId, status: "PASS", studentMembershipId: { in: failing.map((r) => r.studentMembershipId) }, courseId: { in: failing.map((r) => r.courseId) }, run: { status: "PUBLISHED", sessionId: { not: s.id }, publishedAt: after } }, select: { studentMembershipId: true, courseId: true } }) : [];
+    const overtaken = !wasPublished && passedSince.some((p) => failing.some((r) => r.studentMembershipId === p.studentMembershipId && r.courseId === p.courseId));
+    if (stale > 0 || overtaken) throw new RuleRefusal("examCell.refuseRunStale", 409);
     await tx.resultRun.updateMany({ where: { sessionId: s.id, status: "PUBLISHED" }, data: { status: "SUPERSEDED" } });
     await tx.resultRun.update({ where: { id: run.id }, data: { status: "PUBLISHED", publishedAt: now, publishedByUserId: cell.userId } });
     // A corrected run of a CLOSED session (TA-064) publishes without opening the session again.
     await tx.examSession.updateMany({ where: { id: s.id, status: { not: "CLOSED" } }, data: { status: "PUBLISHED" } });
+    const closedFor = new Set<string>();
     for (const r of courseRows) {
       const b = await tx.backlog.findUnique({ where: { studentMembershipId_courseId: { studentMembershipId: r.studentMembershipId, courseId: r.courseId } } });
       const counted = b && b.lastSessionId !== s.id ? 1 : 0;
       if (r.status === "PASS") {
         if (!b || b.status !== "OPEN") continue;
+        closedFor.add(r.studentMembershipId);
         if (b.firstFailedSessionId === s.id) await tx.backlog.delete({ where: { id: b.id } });
         else await tx.backlog.update({ where: { id: b.id }, data: { status: "CLEARED", clearedSessionId: s.id, clearedAt: now, attempts: b.attempts + counted, lastSessionId: s.id } });
       } else if (!b) {
@@ -780,6 +1314,16 @@ export async function publishRun(ctx: ActiveContext, sessionId: string, runId: s
         await tx.backlog.update({ where: { id: b.id }, data: { status: "OPEN", clearedSessionId: null, clearedAt: null } });
       }
     }
+    // A subject barred for attendance is an old paper from now on, no attempt used, and its first day of failing stays
+    // where it was if it was one before. Its classes are attended again before it is sat (attendance-bars.ts). A form
+    // with nothing left to sit was never sent, so it is read whatever its status.
+    for (const f of await tx.examForm.findMany({ where: { sessionId: s.id, coursesJson: { contains: "BARRED" } }, select: { status: true, studentMembershipId: true, coursesJson: true } })) {
+      if (f.status !== "APPROVED" && papersToSit(f.coursesJson).length > 0) continue;
+      for (const c of formCourses(f.coursesJson).filter((x) => x.mark === "BARRED"))
+        await tx.backlog.upsert({ where: { studentMembershipId_courseId: { studentMembershipId: f.studentMembershipId, courseId: c.courseId } }, create: { schoolId: s.schoolId, studentMembershipId: f.studentMembershipId, courseId: c.courseId, firstFailedSessionId: s.id, firstFailedAt: now, attempts: 0, lastSessionId: null }, update: {} });
+    }
+    // A paper just closed comes off the forms it is still waiting on.
+    if (closedFor.size > 0) papersOff = await takePassedPapersOff(tx, s.schoolId, { studentIds: [...closedFor] });
     // THE TERM'S CREDITS FOR THE ACADEMIC BANK (TA-066): the row is one per student and term, so it is the credits of
     // every course passed in a PUBLISHED run of ANY of the term's sessions (this one now among them), each course once
     // — not this run's alone, which a supplementary session of the same term overwrote with its re-sat course, and
@@ -803,6 +1347,7 @@ export async function publishRun(ctx: ActiveContext, sessionId: string, runId: s
   await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.result.publish", targetType: "ResultRun", targetId: run.id, meta: { number: run.number } });
   const people = await db.membership.findMany({ where: { id: { in: termRows.map((r) => r.studentMembershipId) } }, select: { userId: true } });
   await Promise.all(people.map((p) => notify({ userId: p.userId, schoolId: cell.schoolId, kind: "GRADE", titleKey: "examCell.notifyResult", titleVars: { session: s.name }, bodyKey: "examCell.notifyResultBody", url: "/student/exams" })));
+  await tellPapersOff(cell.schoolId, papersOff).catch((error) => console.error("[exam-cell] paper-off notice failed", error));
   // The families too (G4-13): once per student, under the RESULTS grant; a notice that fails does not undo the publication.
   for (const studentMembershipId of new Set(termRows.map((r) => r.studentMembershipId))) {
     await notifyGuardians(studentMembershipId, (name) => ({ schoolId: cell.schoolId, kind: "GRADE", titleKey: "riskDecisions.notifResultFamily", titleVars: { name, session: s.name }, bodyKey: "riskDecisions.notifResultFamilyBody", url: "/parent/results" }), "RESULTS").catch((error) => console.error("[exam-cell] result notice failed", error));
@@ -814,8 +1359,40 @@ export async function publishRun(ctx: ActiveContext, sessionId: string, runId: s
 /* Reading results                                                              */
 /* -------------------------------------------------------------------------- */
 
-type CourseRow = { courseId: string; creditsTenths: number; internalMilli: number | null; externalMilli: number | null; graceMilli: number; totalMilli: number; maxMilli: number; grade: string; pointsTenths: number; status: string };
-export function termResultView(term: { studentMembershipId: string; sgpaHundredths: number | null; creditsAttemptedTenths: number; creditsEarnedTenths: number; status: string; cls: string | null }, rows: readonly CourseRow[], courses: Map<string, CourseFacts>, who: { name: string; code: string | null }): TermResultView {
+/** What a programme that gives its classes by the percentage of marks shows beside a term's result. */
+export type ResultByMarks = { percentMilli: number | null; distinctions: readonly string[] };
+/** That, for each student of a run whose own scheme goes by marks; nobody else is in the answer. Added up as it is shown, and kept nowhere. */
+export async function resultsByMarks(schoolId: string, session: { id: string; kind: string }, terms: readonly { studentMembershipId: string; status: string }[], rows: readonly { studentMembershipId: string; courseId: string; kind: string; totalMilli: number; maxMilli: number }[]): Promise<Map<string, ResultByMarks>> {
+  if (!MARKS_PLAN_OPEN) return new Map();
+  const own = await ownSchemesOf(schoolId, terms.map((x) => x.studentMembershipId));
+  const byMarks = terms.filter((x) => own.get(x.studentMembershipId)?.rules.classBy === "PERCENT");
+  if (byMarks.length === 0) return new Map();
+  const asked = new Set(byMarks.map((x) => x.studentMembershipId));
+  const failed = await failedBefore(schoolId, session.id, rows.filter((r) => asked.has(r.studentMembershipId)));
+  return new Map(
+    byMarks.map((x) => {
+      const mine = rows.filter((r) => r.studentMembershipId === x.studentMembershipId);
+      return [x.studentMembershipId, classByMarks(mine, { sessionKind: session.kind, status: x.status, failedBefore: failed }, own.get(x.studentMembershipId)!.rules)];
+    }),
+  );
+}
+
+type CourseRow = { courseId: string; kind: string; creditsTenths: number; internalMilli: number | null; externalMilli: number | null; graceMilli: number; totalMilli: number; maxMilli: number; grade: string; pointsTenths: number; status: string; partsJson?: string | null };
+/** The parts and heads of a course judged by its own table, as the run copied them; nothing for a course without one. Of a cancelled paper only that it was: its marks count for nothing, and are not shown as passed. */
+function resultPartsOf(r: { partsJson?: string | null }): Pick<TermResultView["courses"][number], "parts" | "heads" | "total" | "cancelled"> {
+  const own = readResultParts(r.partsJson);
+  if (own?.cancelled) return { cancelled: true };
+  return own ? { parts: own.parts, heads: own.heads, total: { minPercent: own.minPercent, met: own.met } } : {};
+}
+/** The credits of old papers passed beside a term's own courses, which its credits do not count (`sgpaCourses`); null where one kind alone was sat. */
+export function oldPaperCreditsTenths(rows: readonly { kind: string; status: string; creditsTenths: number }[]): number | null {
+  const old = rows.filter((r) => r.kind === "BACKLOG");
+  return old.length > 0 && old.length < rows.length ? old.filter((r) => r.status === "PASS").reduce((a, r) => a + r.creditsTenths, 0) : null;
+}
+/** Courses by code and name, in the order of their codes. */
+export const namedCourses = (ids: readonly string[], courses: ReadonlyMap<string, { code: string; name: string }>) => ids.map((id) => ({ code: courses.get(id)?.code ?? "—", name: courses.get(id)?.name ?? "—" })).sort((a, b) => a.code.localeCompare(b.code));
+export function termResultView(term: { studentMembershipId: string; sgpaHundredths: number | null; creditsAttemptedTenths: number; creditsEarnedTenths: number; status: string; cls: string | null }, rows: readonly CourseRow[], courses: Map<string, CourseFacts>, who: { name: string; code: string | null }, byMarks?: ResultByMarks, barred: readonly string[] = []): TermResultView {
+  const old = oldPaperCreditsTenths(rows);
   return {
     studentMembershipId: term.studentMembershipId,
     name: who.name,
@@ -825,10 +1402,45 @@ export function termResultView(term: { studentMembershipId: string; sgpaHundredt
     creditsEarned: tenths(term.creditsEarnedTenths),
     status: term.status as TermResultView["status"],
     cls: (term.cls as TermResultView["cls"]) ?? null,
+    ...(byMarks && byMarks.percentMilli !== null ? { percentMilli: byMarks.percentMilli } : {}),
+    ...(old === null ? {} : { oldPaperCredits: tenths(old) }),
+    ...(barred.length ? { barred: namedCourses(barred, courses) } : {}),
     courses: rows
-      .map((r) => ({ courseId: r.courseId, code: courses.get(r.courseId)?.code ?? "—", name: courses.get(r.courseId)?.name ?? "—", credits: tenths(r.creditsTenths), internalMilli: r.internalMilli, externalMilli: r.externalMilli, graceMilli: r.graceMilli, totalMilli: r.totalMilli, maxMilli: r.maxMilli, grade: r.grade, points: r.pointsTenths / 10, status: r.status as TermResultView["courses"][number]["status"] }))
+      .map((r) => ({ courseId: r.courseId, code: courses.get(r.courseId)?.code ?? "—", name: courses.get(r.courseId)?.name ?? "—", credits: tenths(r.creditsTenths), internalMilli: r.internalMilli, externalMilli: r.externalMilli, graceMilli: r.graceMilli, totalMilli: r.totalMilli, maxMilli: r.maxMilli, grade: r.grade, points: r.pointsTenths / 10, status: r.status as TermResultView["courses"][number]["status"], ...resultPartsOf(r), ...(byMarks?.distinctions.includes(r.courseId) ? { distinction: true } : {}) }))
       .sort((a, b) => a.code.localeCompare(b.code)),
   };
+}
+
+/**
+ * THE FIGURES A FIRST PUBLICATION FIXES: every course of the draft with its maximum and its pass marks, read as the run
+ * read them (one worked by other figures is refused as it is published). Null where there is nothing to confirm: the run
+ * is no draft, the session has published before and its figures stand already, or none of its courses has a table of its
+ * own: such a run is published as it always was.
+ */
+async function figuresToConfirm(schoolId: string, run: { id: string; sessionId: string; status: string }): Promise<CourseFigures[] | null> {
+  if (!MARKS_PLAN_OPEN || run.status !== "DRAFT" || (await everPublished(run.sessionId))) return null;
+  const sat = await db.courseResult.findMany({ where: { runId: run.id }, distinct: ["courseId"], select: { courseId: true } });
+  const courses = [...(await coursesOf(schoolId, sat.map((r) => r.courseId))).values()];
+  if (!courses.some((k) => k.plan)) return null;
+  const figures = courses.map(({ id, code, name, plan, rules }): CourseFigures => {
+    const course = { courseId: id, code, name, ownTable: plan !== null, max: rules.internalMax + rules.externalMax, minPercent: plan?.minPercent ?? rules.minTotalPercent };
+    if (plan) return { ...course, parts: plan.parts.map((p) => ({ key: p.key, name: p.name, givenBy: p.givenBy, max: p.max, minPercent: p.minPercent })), heads: plan.heads.map((h) => ({ key: h.key, name: h.name, max: plan.parts.filter((p) => p.head === h.key).reduce((a, p) => a + p.max, 0), minPercent: h.minPercent })) };
+    const half = (key: string, givenBy: string, max: number, min: number) => (max > 0 ? [{ key, name: null, givenBy, max, minPercent: min > 0 ? min : null }] : []);
+    return { ...course, parts: [...half("INTERNAL", "COLLEGE", rules.internalMax, rules.minInternalPercent), ...half("EXTERNAL", "EXAMINATION", rules.externalMax, rules.minExternalPercent)], heads: [] };
+  });
+  return figures.sort((a, b) => a.code.localeCompare(b.code));
+}
+
+/**
+ * A publication sent without the tick that the figures are the ordinance's: asked, by the page and the door alike, of a
+ * first publication with a course that has its own table. An installed phone sends no tick and goes on publishing the rest.
+ */
+export async function refuseUnconfirmed(ctx: ActiveContext, sessionId: string, runId: string): Promise<void> {
+  if (!MARKS_PLAN_OPEN) return;
+  const cell = await cellOf(ctx, "read");
+  const s = await sessionOf(cell, sessionId);
+  const run = await db.resultRun.findFirst({ where: { id: runId, sessionId: s.id }, select: { id: true, sessionId: true, status: true } });
+  if (run && (await figuresToConfirm(cell.schoolId, run))) throw new RuleRefusal("examCell.refuseUnconfirmed", 409, undefined, "confirmed");
 }
 
 export async function resultsView(ctx: ActiveContext, sessionId: string, runId?: string): Promise<ExamResults> {
@@ -837,15 +1449,19 @@ export async function resultsView(ctx: ActiveContext, sessionId: string, runId?:
   const run = runId ? await db.resultRun.findFirst({ where: { id: runId, sessionId: s.id } }) : await db.resultRun.findFirst({ where: { sessionId: s.id }, orderBy: { number: "desc" } });
   if (runId && !run) throw new AccessError("access.thatContentNoLongerExists", "NOT_FOUND");
   if (!run) return { run: null, rows: [] };
-  const [terms, rows] = await Promise.all([
+  const [terms, rows, held] = await Promise.all([
     db.termResult.findMany({ where: { runId: run.id }, include: { student: { select: { studentCode: true, user: { select: { name: true } } } } } }),
     db.courseResult.findMany({ where: { runId: run.id } }),
+    // A result keeps no row of a subject not sat, so what attendance barred is read from the forms, for every result there is.
+    db.examForm.findMany({ where: { sessionId: s.id, coursesJson: { contains: '"BARRED"' } }, select: { studentMembershipId: true, coursesJson: true } }),
   ]);
-  const courses = await coursesOf(cell.schoolId, rows.map((r) => r.courseId));
+  const barred = new Map(held.map((f) => [f.studentMembershipId, barredCourses(f.coursesJson)]));
+  const [courses, byMarks, toConfirm, rates] = await Promise.all([coursesOf(cell.schoolId, [...rows.map((r) => r.courseId), ...[...barred.values()].flat()]), resultsByMarks(cell.schoolId, s, terms, rows), figuresToConfirm(cell.schoolId, run), runPassRates([{ id: run.id, kind: s.kind }])]);
   return {
-    run: runView(run),
+    run: runView(run, rates.get(run.id)!),
+    ...(toConfirm ? { toConfirm } : {}),
     rows: terms
-      .map((t) => termResultView(t, rows.filter((r) => r.studentMembershipId === t.studentMembershipId), courses, { name: t.student.user.name, code: t.student.studentCode }))
+      .map((t) => termResultView(t, rows.filter((r) => r.studentMembershipId === t.studentMembershipId), courses, { name: t.student.user.name, code: t.student.studentCode }, byMarks.get(t.studentMembershipId), barred.get(t.studentMembershipId)))
       .sort((a, b) => (a.code ?? a.name).localeCompare(b.code ?? b.name)),
   };
 }
@@ -872,18 +1488,125 @@ export async function resultsCsv(ctx: ActiveContext, sessionId: string, runId?: 
   return { name: csvFileName("results", s.name), csv: lines.join("\n") + "\n" };
 }
 
+/**
+ * THE SAME RESULTS BY PART, in a file of its own, as the university's columns stay as they are: one line for each part
+ * of a course that has its own table. A course without one has no parts and is in the first file alone. PASS_MARK is in
+ * marks; HEAD_RESULT says whether the part's head reached its own pass mark, where it has one. A paper cancelled for
+ * unfair means has no line here: its marks count for nothing, and the first file gives its grade.
+ */
+export const PARTS_EXPORT_COLUMNS = ["PRN", "SEAT_NO", "NAME", "COURSE_CODE", "HEAD", "PART", "PART_NAME", "GIVEN_BY", "MARKS", "GRACE", "MAX", "PASS_MARK", "PART_RESULT", "HEAD_RESULT", "CARRIED_FROM", "COURSE_RESULT"] as const;
+export async function resultPartsCsv(ctx: ActiveContext, sessionId: string, runId?: string): Promise<{ name: string; csv: string }> {
+  const cell = await cellOf(ctx, "read");
+  const s = await sessionOf(cell, sessionId);
+  const view = await resultsView(ctx, sessionId, runId);
+  const ids = await studentIdsOf(cell.schoolId, view.rows.map((r) => r.studentMembershipId));
+  const tickets = new Map((await db.hallTicket.findMany({ where: { sessionId: s.id }, select: { studentMembershipId: true, number: true } })).map((t) => [t.studentMembershipId, t.number]));
+  const said = (met: boolean | null | undefined) => (met === null || met === undefined ? "" : met ? "PASS" : "FAIL");
+  const lines = [csvLine([...PARTS_EXPORT_COLUMNS])];
+  for (const r of view.rows)
+    for (const c of r.courses)
+      for (const p of c.parts ?? []) {
+        const head = c.heads?.find((h) => h.key === p.head);
+        lines.push(csvLine([ids.get(r.studentMembershipId)?.prn ?? "", tickets.get(r.studentMembershipId) ?? r.code ?? "", r.name, c.code, head?.name ?? "", p.short, p.name, p.givenBy, p.absent ? "AB" : milliText(p.milli), milliText(p.graceMilli), milliText(p.maxMilli), p.minPercent === null ? "" : milliText(passMarkMilli(p.maxMilli, p.minPercent)), said(p.met), said(head?.met), p.carriedFrom?.sessionName ?? "", c.status]));
+      }
+  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.result.export", targetType: "ExamSession", targetId: s.id, meta: { runId: view.run?.id ?? null, rows: view.rows.length, file: "PARTS" } });
+  return { name: csvFileName("results-by-part", s.name), csv: lines.join("\n") + "\n" };
+}
+
 /* -------------------------------------------------------------------------- */
 /* Analytics, and what the HOD's and the principal's pages read                 */
 /* -------------------------------------------------------------------------- */
 
 const rate = (key: string, label: string, appeared: number, passed: number): PassRateRow => ({ key, label, appeared, passed, passRatePercent: appeared > 0 ? Math.round((passed / appeared) * 1000) / 10 : 0 });
 
+/** For a course judged by its own table: of the rows given, how many reached each pass mark set on a head or a part. Nothing where no such mark is set; the pass rate beside it counts the course once. */
+function partRates(rows: readonly { partsJson: string | null }[]): { parts?: PartRate[] } {
+  const by = new Map<string, PartRate>();
+  for (const r of rows) {
+    const own = readResultParts(r.partsJson);
+    for (const x of own ? [...own.heads.map((h) => ({ ...h, key: `HEAD:${h.key}` })), ...own.parts] : []) {
+      if (x.met === null) continue;
+      const had = by.get(x.key);
+      by.set(x.key, { key: x.key, name: x.name, appeared: (had?.appeared ?? 0) + 1, passed: (had?.passed ?? 0) + (x.met && !own?.cancelled ? 1 : 0) });
+    }
+  }
+  return by.size > 0 ? { parts: [...by.values()] } : {};
+}
+
+const publishedRuns = (schoolId: string, termId?: string) => db.resultRun.findMany({ where: { schoolId, status: "PUBLISHED", ...(termId ? { session: { termId } } : {}) }, select: { id: true, publishedAt: true, session: { select: { id: true, name: true, termId: true, kind: true } } }, orderBy: { publishedAt: "asc" } });
+
 /** The course rows of every PUBLISHED run of the term's sessions (or of every session), with the term of each. */
-async function publishedRows(schoolId: string, termId?: string) {
-  const runs = await db.resultRun.findMany({ where: { schoolId, status: "PUBLISHED", ...(termId ? { session: { termId } } : {}) }, select: { id: true, publishedAt: true, session: { select: { id: true, name: true, termId: true } } }, orderBy: { publishedAt: "asc" } });
+export async function publishedRows(schoolId: string, termId?: string) {
+  const runs = await publishedRuns(schoolId, termId);
   const runIds = runs.map((r) => r.id);
   const [courseRows, termRows] = runIds.length ? await Promise.all([db.courseResult.findMany({ where: { runId: { in: runIds } } }), db.termResult.findMany({ where: { runId: { in: runIds } } })]) : [[], []];
-  return { runs, courseRows, termRows };
+  // A PASS RATE IS OF THE STUDENTS WHO SAT THE PAPER, AT THEIR FIRST ATTEMPT (NBA-09, 22 December 2026): an absent student has
+  // not appeared, and an old paper, on a regular form or in a supplementary session, is not a first attempt.
+  const regularRuns = new Set(runs.filter((r) => r.session.kind !== "SUPPLEMENTARY").map((r) => r.id));
+  const firstRows = courseRows.filter((r) => regularRuns.has(r.runId) && r.kind === "REGULAR");
+  const satRows = firstRows.filter((r) => r.status !== "ABSENT");
+  // The students of a regular session who sat at least one of the term's own papers in it.
+  const sat = new Set(satRows.map((r) => `${r.runId}|${r.studentMembershipId}`));
+  const firstTerms = termRows.filter((t) => sat.has(`${t.runId}|${t.studentMembershipId}`));
+  return { runs, courseRows, termRows, firstRows, satRows, firstTerms };
+}
+
+/** One year of study in one academic year. `wentOn` is null until its last semester has a published result, in every programme asked of, and `mean` where nobody who went on has a grade point. */
+export type YearOfStudy = { appeared: number; wentOn: number | null; passedAll: number; mean: number | null };
+
+/**
+ * THE STUDENTS BY THE YEAR OF STUDY WHOSE OWN PAPERS THEY SAT in the main examinations of these terms, by
+ * `${academic year}|${year of study}`: how many appeared, how many went on (`proceeded`, asked of the year's last
+ * semester), how many of those passed everything, and the mean grade point of those who went on. The accreditation
+ * report's figures and the first-year index of the exam cell are both read here, so that they are one number.
+ *
+ * The year is the TERM's, never the day of publication (May's result comes out in July), and the year of study is the
+ * papers', so that a student who joined later or repeats the year stands where they sat. A subject of an earlier
+ * semester whose classes a student attends again after a bar is sat as one of the term's own, and moves nobody.
+ *
+ * `programmeOf`, by course, where the figures are of several programmes: each of them whose students appeared has its
+ * last semester's results out before anybody is said to have gone on, or those still waiting would count as left behind.
+ */
+export async function yearsOfStudy(schoolId: string, terms: readonly { id: string; academicYear: string }[], semesterOf: ReadonlyMap<string, number>, among?: ReadonlySet<string>, programmeOf?: ReadonlyMap<string, string>): Promise<Map<string, YearOfStudy>> {
+  type Sat = { points: Map<string, number[]>; last: Map<string, string>; behind: Set<string>; begun: Set<string>; out: Set<string> };
+  const by = new Map<string, Sat>();
+  // One term at a time: a college's rows of three years are never held together.
+  for (const term of terms) {
+    const { satRows, firstTerms } = await publishedRows(schoolId, term.id);
+    const papers = new Map<string, { semester: number; courseId: string }[]>();
+    const asked = satRows.flatMap((r) => {
+      const semester = semesterOf.get(r.courseId);
+      return semester !== undefined && (!among || among.has(r.studentMembershipId)) ? [{ runId: r.runId, studentMembershipId: r.studentMembershipId, courseId: r.courseId, semester }] : [];
+    });
+    const earlier = await fromAnEarlierSemester(schoolId, term.id, asked);
+    for (const { semester, ...r } of asked) {
+      if (!earlier.has(sittingKey(r))) papers.set(`${r.runId}|${r.studentMembershipId}`, [...(papers.get(`${r.runId}|${r.studentMembershipId}`) ?? []), { semester, courseId: r.courseId }]);
+    }
+    for (const t of firstTerms) {
+      const theirs = papers.get(`${t.runId}|${t.studentMembershipId}`);
+      if (!theirs) continue;
+      const semesters = theirs.map((x) => x.semester);
+      // The semester most of the papers are of: one course taken ahead moves nobody a year up.
+      const times = (n: number) => semesters.filter((x) => x === n).length;
+      const semester = [...semesters].sort((a, b) => times(b) - times(a) || a - b)[0]!;
+      const key = `${term.academicYear.slice(0, 4)}|${Math.ceil(semester / 2)}`;
+      const sat = by.get(key) ?? { points: new Map(), last: new Map(), behind: new Set(), begun: new Set(), out: new Set() };
+      sat.points.set(t.studentMembershipId, [...(sat.points.get(t.studentMembershipId) ?? []), ...(t.sgpaHundredths === null ? [] : [t.sgpaHundredths / 100])]);
+      if (semester % 2 === 0) sat.last.set(t.studentMembershipId, t.status);
+      if (t.status !== "PASS") sat.behind.add(t.studentMembershipId);
+      const programme = programmeOf?.get(theirs.find((x) => x.semester === semester)!.courseId);
+      if (programme) (semester % 2 === 0 ? sat.out : sat.begun).add(programme);
+      by.set(key, sat);
+    }
+  }
+  const mean = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  return new Map(
+    [...by].map(([key, { points, last, behind, begun, out }]): [string, YearOfStudy] => {
+      const wentOn = [...last].filter(([, status]) => proceeded(status)).map(([student]) => student);
+      const means = wentOn.map((s) => points.get(s)!).filter((xs) => xs.length > 0).map(mean);
+      return [key, { appeared: points.size, wentOn: last.size > 0 && [...begun].every((p) => out.has(p)) ? wentOn.length : null, passedAll: wentOn.filter((s) => !behind.has(s)).length, mean: means.length ? mean(means) : null }];
+    }),
+  );
 }
 
 /**
@@ -893,10 +1616,10 @@ async function publishedRows(schoolId: string, termId?: string) {
  * the caller has already bound the person and the college.
  */
 export async function passRateByOffering(schoolId: string, termId: string): Promise<{ offeringId: string; courseId: string; code: string; facultyName: string | null; divisionName: string | null; appeared: number; passed: number; passRatePercent: number }[]> {
-  const [{ courseRows }, offerings] = await Promise.all([publishedRows(schoolId, termId), offeringsOfTerm(schoolId, termId)]);
+  const [{ satRows }, offerings] = await Promise.all([publishedRows(schoolId, termId), offeringsOfTerm(schoolId, termId)]);
   const courses = await coursesOf(schoolId, offerings.map((o) => o.courseId));
   return offerings.map((o) => {
-    const rows = courseRows.filter((r) => r.courseId === o.courseId && o.students.includes(r.studentMembershipId));
+    const rows = satRows.filter((r) => r.courseId === o.courseId && o.students.includes(r.studentMembershipId));
     const r = rate(o.offeringId, courses.get(o.courseId)?.code ?? "—", rows.length, rows.filter((x) => x.status === "PASS").length);
     return { offeringId: o.offeringId, courseId: o.courseId, code: r.label, facultyName: o.facultyName, divisionName: o.divisionName, appeared: r.appeared, passed: r.passed, passRatePercent: r.passRatePercent };
   });
@@ -904,11 +1627,14 @@ export async function passRateByOffering(schoolId: string, termId: string): Prom
 
 /**
  * A DEPARTMENT'S RESULTS for a term (the HOD's "results and outcomes"):
- * pass rate overall and by course, the toppers by SGPA, and the backlogs its
- * students carry. Plain client; the caller binds the HOD to the department.
+ * pass rate overall and by course, the toppers by SGPA (of a regular session,
+ * and only those who passed everything in it), and the backlogs its students
+ * carry. Plain client; the caller binds the HOD to the department.
+ * The figures are the main examination's; the papers sat again in a repeat
+ * session of the term are counted apart in `repeat` (null when none was sat).
  */
-export async function resultsForDepartment(schoolId: string, departmentId: string, termId: string): Promise<{ appeared: number; passed: number; passRatePercent: number; byCourse: PassRateRow[]; toppers: { studentMembershipId: string; name: string; sgpa: number }[]; openBacklogs: number }> {
-  const [{ courseRows, termRows }, offerings, deptCourses] = await Promise.all([
+export async function resultsForDepartment(schoolId: string, departmentId: string, termId: string): Promise<{ appeared: number; passed: number; passRatePercent: number; byCourse: PassRateRow[]; toppers: { studentMembershipId: string; name: string; sgpa: number }[]; openBacklogs: number; repeat: { appeared: number; passed: number } | null }> {
+  const [{ runs, courseRows, satRows, firstTerms }, offerings, deptCourses] = await Promise.all([
     publishedRows(schoolId, termId),
     offeringsOfTerm(schoolId, termId, departmentId),
     // The department's own courses (its programmes' schemes): an affiliated college's imported results name courses the
@@ -917,18 +1643,21 @@ export async function resultsForDepartment(schoolId: string, departmentId: strin
   ]);
   const ownCourses = new Set(deptCourses.map((c) => c.id));
   const students = new Set([...offerings.flatMap((o) => o.students), ...courseRows.filter((r) => ownCourses.has(r.courseId)).map((r) => r.studentMembershipId)]);
-  const courseIds = new Set([...offerings.map((o) => o.courseId), ...courseRows.filter((r) => ownCourses.has(r.courseId)).map((r) => r.courseId)]);
-  const rows = courseRows.filter((r) => courseIds.has(r.courseId) && students.has(r.studentMembershipId));
+  const courseIds = new Set([...offerings.map((o) => o.courseId), ...satRows.filter((r) => ownCourses.has(r.courseId)).map((r) => r.courseId)]);
+  const rows = satRows.filter((r) => courseIds.has(r.courseId) && students.has(r.studentMembershipId));
+  const repeatRuns = new Set(runs.filter((r) => r.session.kind === "SUPPLEMENTARY").map((r) => r.id));
+  const again = courseRows.filter((r) => repeatRuns.has(r.runId) && r.status !== "ABSENT" && students.has(r.studentMembershipId) && (courseIds.has(r.courseId) || ownCourses.has(r.courseId)));
   const courses = await coursesOf(schoolId, [...courseIds]);
   const byCourse = [...courseIds].map((id) => {
     const mine = rows.filter((r) => r.courseId === id);
-    return rate(id, courses.get(id)?.code ?? "—", mine.length, mine.filter((r) => r.status === "PASS").length);
+    return { ...rate(id, courses.get(id)?.code ?? "—", mine.length, mine.filter((r) => r.status === "PASS").length), ...partRates(mine) };
   });
-  const terms = termRows.filter((t) => students.has(t.studentMembershipId) && t.sgpaHundredths !== null).sort((a, b) => (b.sgpaHundredths ?? 0) - (a.sgpaHundredths ?? 0)).slice(0, 5);
+  const best = firstTerms.filter((t) => students.has(t.studentMembershipId) && t.status === "PASS" && t.sgpaHundredths !== null).sort((a, b) => (b.sgpaHundredths ?? 0) - (a.sgpaHundredths ?? 0));
+  const terms = best.filter((t, i) => best.findIndex((x) => x.studentMembershipId === t.studentMembershipId) === i).slice(0, 5);
   const names = new Map((terms.length ? await db.membership.findMany({ where: { id: { in: terms.map((t) => t.studentMembershipId) } }, select: { id: true, user: { select: { name: true } } } }) : []).map((m) => [m.id, m.user.name]));
   const openBacklogs = students.size ? await db.backlog.count({ where: { schoolId, status: "OPEN", studentMembershipId: { in: [...students] } } }) : 0;
   const all = rate("all", "all", rows.length, rows.filter((r) => r.status === "PASS").length);
-  return { appeared: all.appeared, passed: all.passed, passRatePercent: all.passRatePercent, byCourse, toppers: terms.map((t) => ({ studentMembershipId: t.studentMembershipId, name: names.get(t.studentMembershipId) ?? "—", sgpa: sgpaNumber(t.sgpaHundredths)! })), openBacklogs };
+  return { appeared: all.appeared, passed: all.passed, passRatePercent: all.passRatePercent, byCourse, toppers: terms.map((t) => ({ studentMembershipId: t.studentMembershipId, name: names.get(t.studentMembershipId) ?? "—", sgpa: sgpaNumber(t.sgpaHundredths)! })), openBacklogs, repeat: again.length ? { appeared: again.length, passed: again.filter((r) => r.status === "PASS").length } : null };
 }
 
 /** GET /api/v1/exam-cell/analytics — pass rate by course, faculty and division, the trend over sessions, the first-year figures. */
@@ -936,11 +1665,13 @@ export async function examAnalytics(ctx: ActiveContext, termId?: string): Promis
   const cell = await cellOf(ctx, "read");
   const terms = await termsOf(cell.schoolId);
   const chosen = termId ?? terms[0]?.id ?? null;
-  const [scoped, all] = await Promise.all([chosen ? publishedRows(cell.schoolId, chosen) : Promise.resolve({ runs: [], courseRows: [], termRows: [] }), publishedRows(cell.schoolId)]);
-  const courses = await coursesOf(cell.schoolId, scoped.courseRows.map((r) => r.courseId));
-  const byCourse = [...new Set(scoped.courseRows.map((r) => r.courseId))].map((id) => {
-    const rows = scoped.courseRows.filter((r) => r.courseId === id);
-    return rate(id, courses.get(id)?.code ?? "—", rows.length, rows.filter((r) => r.status === "PASS").length);
+  const [scoped, all] = await Promise.all([chosen ? publishedRows(cell.schoolId, chosen) : Promise.resolve(null), publishedRuns(cell.schoolId)]);
+  const satRows = scoped?.satRows ?? [];
+  const firstRows = scoped?.firstRows ?? [];
+  const courses = await coursesOf(cell.schoolId, firstRows.map((r) => r.courseId));
+  const byCourse = [...new Set(satRows.map((r) => r.courseId))].map((id) => {
+    const rows = satRows.filter((r) => r.courseId === id);
+    return { ...rate(id, courses.get(id)?.code ?? "—", rows.length, rows.filter((r) => r.status === "PASS").length), ...partRates(rows) };
   });
   const offerings = chosen ? await offeringsOfTerm(cell.schoolId, chosen) : [];
   const group = (keyOf: (o: (typeof offerings)[number]) => string | null, labelOf: (o: (typeof offerings)[number]) => string | null) => {
@@ -948,7 +1679,7 @@ export async function examAnalytics(ctx: ActiveContext, termId?: string): Promis
     for (const o of offerings) {
       const key = keyOf(o);
       if (!key) continue;
-      const rows = scoped.courseRows.filter((r) => r.courseId === o.courseId && o.students.includes(r.studentMembershipId));
+      const rows = satRows.filter((r) => r.courseId === o.courseId && o.students.includes(r.studentMembershipId));
       const had = by.get(key) ?? { label: labelOf(o) ?? "—", appeared: 0, passed: 0 };
       had.appeared += rows.length;
       had.passed += rows.filter((r) => r.status === "PASS").length;
@@ -956,17 +1687,26 @@ export async function examAnalytics(ctx: ActiveContext, termId?: string): Promis
     }
     return [...by.entries()].map(([k, v]) => rate(k, v.label, v.appeared, v.passed));
   };
-  const trend = all.runs.map((r) => {
-    const rows = all.termRows.filter((t) => t.runId === r.id);
-    const passed = rows.filter((t) => t.status === "PASS").length;
-    return { sessionId: r.session.id, sessionName: r.session.name, publishedAt: r.publishedAt?.toISOString() ?? null, passRatePercent: rows.length ? Math.round((passed / rows.length) * 1000) / 10 : 0, appeared: rows.length };
-  });
-  // NBA's first-year figures: the students in their first year of study among this term's published results.
-  const seats = await seatsOf(cell.schoolId, scoped.termRows.map((t) => t.studentMembershipId));
-  const firsts = scoped.termRows.filter((t) => (seats.get(t.studentMembershipId)?.semester ?? 99) <= 2);
-  const withSgpa = firsts.filter((t) => t.sgpaHundredths !== null);
-  const meanSgpa = withSgpa.length ? Math.round(withSgpa.reduce((a, t) => a + (t.sgpaHundredths ?? 0), 0) / withSgpa.length) / 100 : null;
-  const passedFirst = firsts.filter((t) => t.status === "PASS").length;
+  // A supplementary session is a point of its own under its own name: those who sat it. A regular session's is its first-time students.
+  const rates = await runPassRates(all.map((r) => ({ id: r.id, kind: r.session.kind })));
+  const trend = all.map((r) => ({ sessionId: r.session.id, sessionName: r.session.name, publishedAt: r.publishedAt?.toISOString() ?? null, ...rates.get(r.id)! }));
+  // NBA's first-year figures are the academic year's and not the term's: whether a student went on is said by the year's
+  // last semester alone. Of the whole college, by the accreditation report's own sums.
+  const year = terms.find((x) => x.id === chosen)?.academicYear.slice(0, 4);
+  const inYear = terms.filter((x) => year !== undefined && x.academicYear.slice(0, 4) === year).reverse();
+  const courseRows = inYear.length ? await db.course.findMany({ where: { schoolId: cell.schoolId }, select: { id: true, semester: true, scheme: { select: { programmeId: true, programme: { select: { durationYears: true } } } } } }) : [];
+  // A course of study of one semester has no second one to go on to: its students are in no first-year figure, and the
+  // page says so. A longer one whose second semester is not entered yet waits like any other.
+  const twoSemesters = new Set(courseRows.filter((x) => x.semester >= 2 || x.scheme.programme.durationYears > 1).map((x) => x.scheme.programmeId));
+  const [semesters, single] = [courseRows.filter((x) => twoSemesters.has(x.scheme.programmeId)), courseRows.filter((x) => !twoSemesters.has(x.scheme.programmeId))];
+  const programmeOf = new Map(semesters.map((x) => [x.id, x.scheme.programmeId]));
+  const first = (await yearsOfStudy(cell.schoolId, inYear, new Map(semesters.map((x) => [x.id, x.semester])), undefined, programmeOf)).get(`${year}|1`) ?? { appeared: 0, wentOn: null, passedAll: 0, mean: null };
+  const oneSemester = single.length ? await db.courseResult.count({ where: { schoolId: cell.schoolId, courseId: { in: single.map((x) => x.id) }, kind: "REGULAR", status: { not: "ABSENT" }, run: { status: "PUBLISHED", session: { termId: { in: inYear.map((x) => x.id) }, kind: { not: "SUPPLEMENTARY" } } } }, take: 1 }) : 0;
+  const { appeared, wentOn, mean } = first;
+  // Nobody went on: the index is a real nought. One to four did: a mean of so few is their own.
+  const shown = mean !== null && wentOn !== null && wentOn >= SURVEY_MIN_RESPONSES;
+  const hundredths = (n: number) => Math.round((n + 1e-9) * 100) / 100;
+  const firstYear = { appeared, wentOn, meanSgpa: shown ? hundredths(mean) : null, api: wentOn === 0 ? 0 : shown ? hundredths(performanceIndex({ APPEARED: appeared, WENT_ON: wentOn, MEAN_GRADE_POINT: mean })) : null, successRatePercent: wentOn === null ? null : Math.round((first.passedAll / appeared) * 1000) / 10, ...(oneSemester ? { oneSemesterLeftOut: true } : {}) };
   return {
     termId: chosen,
     terms: terms.map((t) => ({ id: t.id, name: t.name })),
@@ -974,6 +1714,6 @@ export async function examAnalytics(ctx: ActiveContext, termId?: string): Promis
     byFaculty: group((o) => o.facultyMembershipId, (o) => o.facultyName),
     byDivision: group((o) => o.divisionId, (o) => o.divisionName),
     trend,
-    firstYear: { appeared: firsts.length, meanSgpa, api: meanSgpa !== null && firsts.length ? Math.round(meanSgpa * (passedFirst / firsts.length) * 100) / 100 : null, successRatePercent: firsts.length ? Math.round((passedFirst / firsts.length) * 1000) / 10 : null },
+    firstYear,
   };
 }

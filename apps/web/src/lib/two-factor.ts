@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "./db";
+import { kindForPerson } from "./notice-words";
 import { audit } from "./audit";
 import { generateToken, hashToken, verifyPassword } from "./crypto";
 import { open, seal, sealingAvailable } from "./secret-box";
@@ -370,7 +371,7 @@ async function lockSecondStep(userId: string, via: string): Promise<void> {
     const holder = await db.user.findUnique({ where: { id: userId }, select: { email: true } });
     if (!holder?.email || !isDeliverableEmail(holder.email)) return;
     const locale = await localeForUser(userId);
-    const t = translator(locale);
+    const t = translator(locale, await kindForPerson(userId));
     await sendAccountNotice({
       to: holder.email,
       purpose: "ACCOUNT_SECURITY",

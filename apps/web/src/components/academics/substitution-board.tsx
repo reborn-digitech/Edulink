@@ -9,6 +9,13 @@ import { clock } from "./parts";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { isoToDisplayDate } from "@/lib/dates";
 
+type Board = z.infer<typeof lectureSubstitutionsSchema>;
+/** Who could take one lecture: the colleague suggested on the leave first, those teaching at that hour last, the board's own order between. */
+function candidatesFor(board: Board, l: Board["lectures"][number]): Board["candidates"] {
+  const place = (id: string) => (l.busyMembershipIds?.includes(id) ? 2 : id === l.suggestedMembershipId ? 0 : 1);
+  return [...board.candidates].sort((a, b) => place(a.membershipId) - place(b.membershipId));
+}
+
 /** The day's lectures whose faculty member is away, and who stands in: the office for any, an HOD for their department's. */
 export function SubstitutionBoard({ t, board, canAssign, back }: { t: Translate; board: z.infer<typeof lectureSubstitutionsSchema>; canAssign: boolean; back: string }) {
   if (board.lectures.length === 0) return <EmptyState className="border-0 bg-transparent py-4" title={t("academics.boardEmpty")} description={t("academics.boardEmptyBody", { date: isoToDisplayDate(board.dateKey) })} />;
@@ -19,6 +26,7 @@ export function SubstitutionBoard({ t, board, canAssign, back }: { t: Translate;
           <span>
             <span className="tabular-nums text-fg-muted">{clock(l.startMinute, l.endMinute)}</span> <span className="font-medium text-fg">{l.courseCode}</span> <span className="text-fg-muted">{[l.divisionName, l.facultyName].filter(Boolean).join(" · ")}</span>{" "}
             <Badge tone="warn">{t(l.reason === "ON_LEAVE" ? "academics.awayLeave" : "academics.awayAbsent")}</Badge>
+            {l.suggestedName ? <span className="block text-xs text-fg-muted">{t("academics.suggestedOnLeave", { name: l.suggestedName })}</span> : null}
           </span>
           {canAssign ? (
             <form action={setSubstituteAction} className="flex items-center gap-2">
@@ -26,7 +34,7 @@ export function SubstitutionBoard({ t, board, canAssign, back }: { t: Translate;
               <input type="hidden" name="back" value={back} />
               <select aria-label={t("academics.fieldSubstitute")} className={fieldClass()} name="substituteMembershipId" defaultValue={l.substituteMembershipId ?? ""}>
                 <option value="">{t("academics.noSubstitute")}</option>
-                {board.candidates.map((c) => <option key={c.membershipId} value={c.membershipId}>{c.name}</option>)}
+                {candidatesFor(board, l).map((c) => <option key={c.membershipId} value={c.membershipId}>{[c.name, c.membershipId === l.suggestedMembershipId ? t("academics.suggestedMark") : null, l.busyMembershipIds?.includes(c.membershipId) ? t("academics.busyThen") : null].filter(Boolean).join(" · ")}</option>)}
               </select>
               <Button type="submit" size="sm" variant="secondary">{t("common.save")}</Button>
             </form>

@@ -13,9 +13,10 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { randomBytes } from "node:crypto";
+import { feeStructureBodySchema } from "@edulink/contracts";
 import { PrismaClient } from "@prisma/client";
 import type { ActiveContext } from "@/lib/session";
-import { todayKey, addDaysToKey } from "@/lib/dates";
+import { todayKey, addDaysToKey, formatDateKey } from "@/lib/dates";
 import {
   archiveStructure,
   assignPlans,
@@ -153,6 +154,9 @@ describe("heads and structures", () => {
     await expect(createStructure(admin(), { ...input, instalments: [] })).rejects.toThrow("fees.refuseInstalments");
     await expect(createStructure(admin(), { ...input, instalments: [{ ...input.instalments[0]!, lines: [{ headId: "nope", amountPaise: 1 }] }] })).rejects.toThrow("fees.refuseUnknownHead");
     await expect(createStructure(admin(), { ...input, instalments: [{ ...input.instalments[0]!, lines: [{ headId: tuitionId, amountPaise: 1 }, { headId: tuitionId, amountPaise: 2 }] }] })).rejects.toThrow("fees.refuseDuplicateHead");
+    // An instalment is one sum in the database, which keeps ₹2 crore and a little more: two heads of ₹1.5 crore were a crash.
+    await expect(createStructure(admin(), { ...input, instalments: [{ ...input.instalments[0]!, lines: [tuitionId, transportId].map((headId) => ({ headId, amountPaise: 1_500_000_000 })) }] })).rejects.toThrow("collegeOffice.refuseAmountOver");
+    expect(feeStructureBodySchema.safeParse({ ...input, instalments: [{ ...input.instalments[0]!, lines: [{ headId: tuitionId, amountPaise: 2_000_000_001 }] }] }).error?.issues[0]?.message).toBe("collegeOffice.refuseAmountOver");
     structureId = await createStructure(admin(), input);
     await updateStructure(admin(), structureId, { ...input, name: "Grade 3 fees 2026–27" });
     const detail = await getStructure(admin(), structureId);
@@ -631,7 +635,7 @@ describe("one definition of outstanding", () => {
     expect(await db.notification.count({ where: { userId: leaverParentId, kind: "FEES" } })).toBe(0);
     const manual = await db.notification.findMany({ where: { userId: behindParentId, kind: "FEES" } });
     expect(manual).toHaveLength(2);
-    expect(manual.map((n) => n.body.includes("₹400") && n.body.includes(addDaysToKey(TODAY, -20))).filter(Boolean)).toHaveLength(1);
+    expect(manual.map((n) => n.body.includes("₹400") && n.body.includes(formatDateKey(addDaysToKey(TODAY, -20), { day: "numeric", month: "short", year: "numeric" }))).filter(Boolean)).toHaveLength(1);
   });
 
   it("a payment at 01:00 IST on the 2nd prints the 2nd and falls in a range that starts on the 2nd", async () => {

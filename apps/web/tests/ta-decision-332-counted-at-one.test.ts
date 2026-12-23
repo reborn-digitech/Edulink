@@ -75,8 +75,7 @@ const CALLERS: [file: string, keys: string[]][] = [
   ["apps/web/src/app/switch/page.tsx", ["switch.standinCount"]],
   ["apps/web/src/app/(app)/reports/[studentMembershipId]/page.tsx", ["reportView.longestRun"]],
   ["apps/web/src/app/(app)/exam-cell/sessions/[sessionId]/conduct/page.tsx", ["examCell.opens"]],
-  ["apps/web/src/app/(app)/library/college/page.tsx", ["collegeOffice.ltOpens"]],
-  ["apps/web/src/app/(app)/admin/college-campus/page.tsx", ["collegeOffice.ltOpens"]],
+  ["apps/web/src/components/college-office/year-tables.tsx", ["collegeOffice.ltOpens"]], // the tiles of library/college and admin/college-campus
   ["apps/web/src/app/(app)/library/e-resources/page.tsx", ["schoolForms.eresOpenedTimes"]],
   ["apps/web/src/app/(app)/bulletin/[postId]/reach-report.tsx", ["circulars.reminded"]],
   ["apps/web/src/components/vidura-ops/answers-desk.tsx", ["viduraOps.hits"]],

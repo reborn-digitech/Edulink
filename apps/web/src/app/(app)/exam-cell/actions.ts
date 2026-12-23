@@ -4,6 +4,7 @@ import {
   allocationSaveSchema,
   convocationBuildSchema,
   examDocumentIssueSchema,
+  gradeCardsClassSchema,
   examDocumentRevokeSchema,
   examFormDecideSchema,
   examMarkCorrectSchema,
@@ -15,6 +16,8 @@ import {
   graceProposeSchema,
   invigilationAssignSchema,
   invigilationSwapSchema,
+  latePaperAddSchema,
+  latePaperBackSchema,
   malpracticeDecideSchema,
   malpracticeReportSchema,
   moderationNoteSchema,
@@ -29,12 +32,13 @@ import { parseRupees } from "@edulink/i18n";
 import { requireApiUser } from "@/lib/tenancy";
 import { getT } from "@/lib/i18n/server";
 import { answerForm } from "@/lib/form-action";
+import { RuleRefusal } from "@/lib/rule-refusal";
 import type { FieldMap, FormState } from "@/lib/form-state";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import type { ActiveContext } from "@/lib/session";
 import { assignInvigilator, buildSeating, createSession, decideForm, decideMalpractice, generateForms, issueHallTickets, markDutyDone, reportMalpractice, saveRemuneration, saveRoom, saveSchedule, setSessionStatus, submitForm, swapInvigilator, updateSession } from "@/lib/exam-cell";
-import { addModerationNote, correctMark, decideGrace, enterMarks, importMarks, importReport, proposeGrace, publishRun, runResults } from "@/lib/exam-cell-marks";
-import { addBacklog, askRevaluation, assignPaper, buildConvocation, buildPrintingLists, decideRevaluation, issueDocument, moderatePaper, pushCredits, returnAllocation, revokeDocument, saveAllocation, saveControllerSignature, submitPaper } from "@/lib/exam-cell-after";
+import { addModerationNote, correctMark, decideGrace, enterMarks, importMarks, importReport, proposeGrace, publishRun, refuseUnconfirmed, runResults } from "@/lib/exam-cell-marks";
+import { addBacklog, addLatePaper, askRevaluation, assignPaper, buildConvocation, buildPrintingLists, decideRevaluation, gradeCardsForPdf, issueDocument, issueGradeCards, moderatePaper, pushCredits, returnAllocation, revokeDocument, saveAllocation, saveControllerSignature, submitPaper, takeLatePaperBack } from "@/lib/exam-cell-after";
 
 /**
  * The exam cell's forms (module EXAMS, 4 Oct 2026): every one posts here with
@@ -178,17 +182,42 @@ export async function generateFormsAction(previous: FormState, formData: FormDat
 
 export async function submitFormAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await submitForm(ctx, str(formData, "formId"));
-    return "examCell.formSubmitted";
+    const r = await submitForm(ctx, str(formData, "formId"));
+    return r.count ? "examCell.formSubmittedWithout" : "examCell.formSubmitted";
   });
 }
 
 export async function decideFormAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     const approve = str(formData, "approve") === "1";
-    const input = parsed(examFormDecideSchema.safeParse({ approve, waiveFee: str(formData, "waiveFee") === "1", reason: str(formData, "reason") || undefined }));
+    const read = examFormDecideSchema.safeParse({ approve, waiveFee: str(formData, "waiveFee") === "1", reason: str(formData, "reason") || undefined });
+    // The schema's one rule of its own: a refusal and a waiver each need a reason. Its bare "not valid" did not say so.
+    if (read.error?.issues[0]?.message === "reason") throw new RuleRefusal(approve ? "examCell.refuseWaiveNeedsReason" : "examCell.refuseNeedsReason", 422, undefined, "reason");
+    const input = parsed(read);
     await decideForm(ctx, str(formData, "formId"), input);
-    return approve ? "examCell.formApproved" : "examCell.formRefused";
+    return approve ? "examCell.formApproved" : str(formData, "sendBack") ? "examCell.formSentBack" : "examCell.formRefused";
+  });
+}
+
+/** An old paper past its last day, by the university's order: the student and the paper are one choice, "student|course". */
+export async function addLatePaperAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(
+    previous,
+    formData,
+    async (ctx) => {
+      const [studentMembershipId, courseId] = str(formData, "paper").split("|");
+      const r = await addLatePaper(ctx, str(formData, "sessionId"), parsed(latePaperAddSchema.safeParse({ studentMembershipId, courseId, order: { number: str(formData, "orderNumber"), day: str(formData, "orderDay") } })));
+      return r.count ? "examCell.lateAddedBack" : "examCell.lateAdded";
+    },
+    { studentMembershipId: "paper", courseId: "paper", "order.number": "orderNumber", "order.day": "orderDay" },
+  );
+}
+
+/** An order put on the wrong student's form, taken back. */
+export async function takeLatePaperBackAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const r = await takeLatePaperBack(ctx, str(formData, "sessionId"), parsed(latePaperBackSchema.safeParse({ studentMembershipId: str(formData, "studentMembershipId"), courseId: str(formData, "courseId") })));
+    return r.count ? "examCell.lateBackDoneAgain" : "examCell.lateBackDone";
   });
 }
 
@@ -269,20 +298,27 @@ export async function saveRemunerationAction(previous: FormState, formData: Form
 /* ------------------------------------------------------------------ marks */
 
 export async function enterMarksAction(previous: FormState, formData: FormData): Promise<FormState> {
+  // A mark refused is the box it was typed in: the library names the entry by its place in the list sent.
+  const boxOf: FieldMap = {};
   return run(previous, formData, async (ctx) => {
     const ids = formData.getAll("studentMembershipId").map(String);
-    const entries = ids
-      .map((id) => {
-        const raw = str(formData, `marks_${id}`).toUpperCase();
+    // A course with its own table has one box for each examination part, named by the part's key.
+    const parts = formData.getAll("partKey").map(String);
+    const boxes = parts.length ? ids.flatMap((id) => parts.map((partKey) => ({ id, name: `marks_${id}_${partKey}`, partKey }))) : ids.map((id) => ({ id, name: `marks_${id}`, partKey: undefined }));
+    const entries = boxes
+      .map(({ id, name, partKey }) => {
+        const raw = str(formData, name).toUpperCase();
         if (raw === "") return null;
-        if (raw === "AB") return { studentMembershipId: id, marks: null, absent: true };
-        return { studentMembershipId: id, marks: Number(raw), absent: false };
+        const of = { studentMembershipId: id, ...(partKey ? { partKey } : {}) };
+        if (raw === "AB") return { ...of, marks: null, absent: true };
+        return { ...of, marks: Number(raw), absent: false };
       })
-      .filter((e): e is { studentMembershipId: string; marks: number | null; absent: boolean } => e !== null);
+      .filter((e): e is { studentMembershipId: string; partKey?: string; marks: number | null; absent: boolean } => e !== null);
     if (entries.length === 0) throw new FormError();
+    entries.forEach((e, i) => (boxOf[`entries.${i}.marks`] = `marks_${e.studentMembershipId}${e.partKey ? `_${e.partKey}` : ""}`));
     const r = await enterMarks(ctx, str(formData, "sessionId"), { courseId: str(formData, "courseId"), entries: entries.map((e) => ({ ...e, marks: e.marks !== null && Number.isNaN(e.marks) ? -1 : e.marks })) });
     return { key: "examCell.marksEntered", vars: { matched: r.matched, mismatched: r.mismatched, pending: r.pending } };
-  });
+  }, boxOf);
 }
 
 export async function importMarksAction(previous: FormState, formData: FormData): Promise<FormState> {
@@ -297,14 +333,14 @@ export async function importMarksAction(previous: FormState, formData: FormData)
 export async function correctMarkAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     const raw = str(formData, "marks").toUpperCase();
-    await correctMark(ctx, str(formData, "sessionId"), parsed(examMarkCorrectSchema.safeParse({ courseId: str(formData, "courseId"), studentMembershipId: str(formData, "studentMembershipId"), marks: raw === "AB" ? null : Number(raw), absent: raw === "AB", reason: str(formData, "reason") })));
+    await correctMark(ctx, str(formData, "sessionId"), parsed(examMarkCorrectSchema.safeParse({ courseId: str(formData, "courseId"), studentMembershipId: str(formData, "studentMembershipId"), marks: raw === "AB" ? null : Number(raw), absent: raw === "AB", reason: str(formData, "reason"), partKey: str(formData, "partKey") || undefined })));
     return "examCell.markCorrected";
   });
 }
 
 export async function proposeGraceAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await proposeGrace(ctx, str(formData, "sessionId"), parsed(graceProposeSchema.safeParse({ courseId: str(formData, "courseId"), studentMembershipId: str(formData, "studentMembershipId"), marks: num(formData, "marks"), rule: str(formData, "rule") || "TO_PASS", reason: str(formData, "reason") })));
+    await proposeGrace(ctx, str(formData, "sessionId"), parsed(graceProposeSchema.safeParse({ courseId: str(formData, "courseId"), studentMembershipId: str(formData, "studentMembershipId"), marks: num(formData, "marks"), rule: str(formData, "rule") || "TO_PASS", reason: str(formData, "reason"), partKey: str(formData, "partKey") || undefined })));
     return "examCell.graceProposed";
   });
 }
@@ -333,6 +369,7 @@ export async function runResultsAction(previous: FormState, formData: FormData):
 
 export async function publishRunAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
+    if (str(formData, "confirmed") !== "1") await refuseUnconfirmed(ctx, str(formData, "sessionId"), str(formData, "runId"));
     await publishRun(ctx, str(formData, "sessionId"), str(formData, "runId"));
     return "examCell.runPublished";
   });
@@ -341,17 +378,36 @@ export async function publishRunAction(previous: FormState, formData: FormData):
 /* ---------------------------------------------------------- after results */
 
 export async function decideRevaluationAction(previous: FormState, formData: FormData): Promise<FormState> {
+  // One box for each written paper of a course with its own table: one left empty stands as it is.
+  const boxes = [...formData.keys()].filter((k) => k.startsWith("paper."));
+  const typed = boxes.filter((k) => str(formData, k));
+  const papers = typed.map((k) => ({ partKey: k.slice("paper.".length), marks: Number(str(formData, k)) }));
   return run(previous, formData, async (ctx) => {
     const marks = str(formData, "marks");
-    await decideRevaluation(ctx, str(formData, "revaluationId"), parsed(revaluationDecideSchema.safeParse({ outcome: str(formData, "outcome"), marks: marks ? Number(marks) : null, note: str(formData, "note") || undefined })));
+    await decideRevaluation(ctx, str(formData, "revaluationId"), parsed(revaluationDecideSchema.safeParse({ outcome: str(formData, "outcome"), marks: marks ? Number(marks) : null, note: str(formData, "note") || undefined, ...(boxes.length ? { papers } : {}) })));
     return "examCell.revalDecided";
-  });
+  }, Object.fromEntries(typed.map((k, i) => [`papers.${i}.marks`, k])));
 }
 
 export async function issueDocumentAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await issueDocument(ctx, parsed(examDocumentIssueSchema.safeParse({ kind: str(formData, "kind"), studentMembershipId: str(formData, "studentMembershipId") })));
+    await issueDocument(ctx, parsed(examDocumentIssueSchema.safeParse({ kind: str(formData, "kind"), studentMembershipId: str(formData, "studentMembershipId"), sessionId: str(formData, "sessionId") || undefined })));
     return "examCell.documentIssued";
+  });
+}
+
+export async function issueGradeCardsAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const r = await issueGradeCards(ctx, parsed(gradeCardsClassSchema.safeParse({ sessionId: str(formData, "sessionId"), divisionId: str(formData, "divisionId") })));
+    return { key: "examCell.cardsIssued", vars: { count: r.count ?? 0 } };
+  });
+}
+
+/** Whether a class has cards to print, asked before its file is opened: the refusal then stands by the button, where the file's own door answers in raw text. */
+export async function classCardsReadyAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return answerForm(previous, formData, async () => {
+    await gradeCardsForPdf(await requireApiUser(), parsed(gradeCardsClassSchema.safeParse({ sessionId: str(formData, "sessionId"), divisionId: str(formData, "divisionId") })));
+    return null;
   });
 }
 
@@ -451,7 +507,8 @@ export async function askRevaluationAction(previous: FormState, formData: FormDa
 
 export async function addBacklogAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await addBacklog(ctx, parsed(myBacklogAddSchema.safeParse({ sessionId: str(formData, "sessionId"), courseId: str(formData, "courseId") })));
-    return "examCell.backlogAdded";
+    const leave = str(formData, "leave") === "1";
+    await addBacklog(ctx, parsed(myBacklogAddSchema.safeParse({ sessionId: str(formData, "sessionId"), courseId: str(formData, "courseId"), leave, confirm: str(formData, "confirm") === "1" })));
+    return leave ? "examCell.backlogLeft" : "examCell.backlogAdded";
   });
 }

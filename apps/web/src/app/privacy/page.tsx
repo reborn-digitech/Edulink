@@ -39,7 +39,7 @@ export default async function PrivacyPage() {
   // The outside companies, each named, and what each receives.
   const goes = ["s5a", "s5b", "s5c", "s5d", "s5e", "s5meta", "s5maps", "s5pay"] as const;
   // What the service deletes by itself, and when: the defaults of RETENTION_DEFAULTS.
-  const kept = ["s7c", "s7d", "s7e", "s7f"] as const;
+  const kept = ["s7c", "s7d", "s7e", "s7f", "s7g"] as const;
 
   return (
     <div className="min-h-safe bg-bg">

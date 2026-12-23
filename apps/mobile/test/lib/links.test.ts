@@ -12,6 +12,11 @@ describe("notification URLs map to screens", () => {
     expect(screenFor("/teacher/classes/c2")).toEqual({ pathname: "/(app)/classes/detail", params: { classId: "c2" } });
     expect(screenFor("https://app.example/parent")).toEqual({ pathname: "/(app)" });
   });
+  it("a college's staff's own leave and account, and a head's internships (EXTRA-P13)", () => {
+    expect(screenFor("/account/leave")).toEqual({ pathname: "/(app)/leave" });
+    expect(screenFor("/account")).toEqual({ pathname: "/(app)/account" });
+    expect(screenFor("/hod/projects")).toEqual({ pathname: "/(app)/supervision" });
+  });
   it("every section the More sheet lists, for every role", () => {
     expect(screenFor("/bulletin/global")).toEqual({ pathname: "/(app)/bulletin" });
     expect(screenFor("/mentoring")).toEqual({ pathname: "/(app)/mentoring" });

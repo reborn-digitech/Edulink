@@ -2,7 +2,7 @@ import { isoToDisplayDate } from "@/lib/dates";
 import type { Metadata } from "next";
 import { randomBytes } from "node:crypto";
 import { CheckSquareIcon } from "@phosphor-icons/react/ssr";
-import { LECTURE_MARKS } from "@edulink/contracts";
+import { LECTURE_MARKS, type AbsenceReason } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -16,7 +16,17 @@ import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
 import { lectureSheet } from "@/lib/academics-attendance";
 import { getT } from "@/lib/i18n/server";
+import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { markLectureAction } from "../../actions";
+
+/** As on the school's day register, whose own list sits in a browser-only file this page cannot read. */
+const REASON_KEY: Record<AbsenceReason, TranslationKey> = {
+  ILLNESS: "familyCare.reasonILLNESS",
+  FAMILY: "familyCare.reasonFAMILY",
+  RELIGIOUS: "familyCare.reasonRELIGIOUS",
+  TRAVEL: "familyCare.reasonTRAVEL",
+  OTHER: "familyCare.reasonOTHER",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("academics.markLecture") };
@@ -38,7 +48,7 @@ export default async function LecturePage({ params, searchParams }: { params: Pr
   const clientId = `web-${randomBytes(9).toString("hex")}`;
   return (
     <div className="space-y-6">
-      <PageHeader title={[l.courseCode, l.courseName].join(" · ")} description={[isoToDisplayDate(l.dateKey), clock(l.startMinute, l.endMinute), lectureKindLabel(l.kind, t, await streamsOf(ctx.schoolId)), l.divisionName, l.roomName].filter(Boolean).join(" · ")} />
+      <PageHeader title={[l.courseCode, l.courseName].join(" · ")} description={[isoToDisplayDate(l.dateKey), clock(l.startMinute, l.endMinute), lectureKindLabel(l.classKind ?? l.kind, t, await streamsOf(ctx.schoolId)), l.divisionName, l.roomName].filter(Boolean).join(" · ")} />
       <ModuleFlash t={t} params={await searchParams} />
       <Card>
         <CardHeader icon={<CheckSquareIcon weight="duotone" className="size-5" />} title={t("academics.registerTitle", { n: sheet.entries.length })} description={t("academics.registerBody", { threshold: sheet.threshold })} />
@@ -52,11 +62,22 @@ export default async function LecturePage({ params, searchParams }: { params: Pr
               <ul className="divide-y divide-border text-sm">
                 {sheet.entries.map((e) => (
                   <li key={e.studentMembershipId} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                    <input type="hidden" name="student" value={e.studentMembershipId} />
+                    {e.closed ? null : <input type="hidden" name="student" value={e.studentMembershipId} />}
                     <span>
                       <span className="tabular-nums text-fg-muted">{e.rollNumber ?? "—"}</span> <span className="font-medium text-fg">{e.name}</span>{" "}
                       {e.percent !== null ? <Badge tone={e.percent >= sheet.threshold ? "ok" : "danger"}>{`${e.percent}%`}</Badge> : null}
+                      {e.absenceNote ? (
+                        <span className="block text-xs font-medium text-warn" data-testid="absence-note-line">
+                          {t(e.absenceNote.byFamily ? "familyCare.registerLine" : "familyCare.registerLineStudent", { reason: t(REASON_KEY[e.absenceNote.reason]) })}
+                          {e.absenceNote.text ? ` · “${e.absenceNote.text}”` : ""}
+                        </span>
+                      ) : null}
                     </span>
+                    {e.closed ? (
+                      <span className="text-fg-muted">
+                        {t(e.status ? MARK_KEY[e.status]! : "academics.markNone")} · {e.closed.sentOn ? t("academics.closedByForm", { date: isoToDisplayDate(e.closed.sentOn) }) : t("academics.closedByFormNoDay")}
+                      </span>
+                    ) : (
                     <fieldset className="flex gap-1" disabled={!sheet.canMark}>
                       <legend className="sr-only">{e.name}</legend>
                       {LECTURE_MARKS.map((m) => (
@@ -66,6 +87,7 @@ export default async function LecturePage({ params, searchParams }: { params: Pr
                         </label>
                       ))}
                     </fieldset>
+                    )}
                   </li>
                 ))}
               </ul>

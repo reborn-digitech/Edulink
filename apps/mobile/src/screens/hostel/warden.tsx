@@ -122,14 +122,16 @@ function RollCall({ hostelId, marks, setMarks }: { hostelId: string; marks: Reco
           </Text>
           {s.entries.length === 0 ? <Text tone="muted">{t("hostel.noBoarders")}</Text> : null}
           {s.entries.map((e) => (
-            <Chips
-              key={e.allotmentId}
-              label={`${e.name} · ${t("hostel.roomBed", { room: e.roomNumber, bed: e.bed })}`}
-              value={markOf(s.dateKey, e.allotmentId) ?? e.status}
-              disabled={Boolean(s.taken)}
-              onChange={(next) => setMarks((m) => ({ ...m, [`${hostelId}:${slot}:${s.dateKey}:${e.allotmentId}`]: next }))}
-              options={(["PRESENT", "ON_LEAVE", "ABSENT"] as const).map((v) => ({ value: v, label: t(ROLL_KEY[v]) }))}
-            />
+            <View key={e.allotmentId} style={{ gap: th.space[1] }}>
+              <Chips
+                label={`${e.name} · ${t("hostel.roomBed", { room: e.roomNumber, bed: e.bed })}`}
+                value={markOf(s.dateKey, e.allotmentId) ?? e.status}
+                disabled={Boolean(s.taken)}
+                onChange={(next) => setMarks((m) => ({ ...m, [`${hostelId}:${slot}:${s.dateKey}:${e.allotmentId}`]: next }))}
+                options={(["PRESENT", "ON_LEAVE", "ABSENT"] as const).map((v) => ({ value: v, label: t(ROLL_KEY[v]) }))}
+              />
+              {e.overdueSince ? <Text variant="sm" tone="danger">{t("hostel.rollOverdue", { at: whenOf(e.overdueSince, locale) })}</Text> : null}
+            </View>
           ))}
           {!s.taken && s.entries.length > 0 ? <Button label={t("hostel.saveRollCall")} busy={save.isPending} onPress={() => save.mutate(s)} /> : null}
         </Card>
@@ -163,6 +165,7 @@ function Leave() {
     <>
       {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
       {list.data.items.length === 0 ? <Empty icon="calendar" title={t("hostel.noLeave")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void list.refetch()} />} /> : null}
+      {list.data.total !== undefined && list.data.total > list.data.items.length ? <Text variant="sm" tone="muted">{t("hostel.leaveNewest", { count: list.data.items.length, total: list.data.total })}</Text> : null}
       {list.data.items.map((l) => (
         <Card key={l.id} title={`${l.name} · ${t(LEAVE_KIND_KEY[l.kind])}`}>
           <Text variant="sm" tone="muted">

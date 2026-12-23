@@ -4,7 +4,7 @@ import { addBacklog } from "@/lib/exam-cell-after";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
-/** POST /api/v1/exam-cell/mine/backlogs — Put an open backlog on one's form; refused after the seven-year limit. */
+/** POST /api/v1/exam-cell/mine/backlogs — Put an open backlog on one's form, or leave it for a later examination; refused after its last day, and where there is no paper to sit. */
 export async function POST(request: Request) {
   try {
     const ctx = await requireApiRoles("STUDENT");

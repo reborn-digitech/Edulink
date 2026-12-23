@@ -3,6 +3,7 @@ import { SITE_LANGUAGES, type SiteLanguage } from "@edulink/contracts";
 import { getSession } from "./session";
 import { AccessError } from "./access-error";
 import { forSchool } from "./tenant-context";
+import { institutionKindOf } from "./modules";
 import { translator } from "./i18n/dictionary";
 import { draftConfigFor } from "./site-publish";
 import { draftPage, draftPagePaths, logoSwatchFor, previewHtml, publishedPreviewSchool } from "./site-admin";
@@ -47,11 +48,11 @@ export async function reviewSitePage(request: Request, token: string, path: stri
     const schoolId = PATH.test(path) ? await schoolForReviewToken(token) : null;
     if (!schoolId) return siteNotFoundResponse(lang);
     return await forSchool(schoolId, async () => {
-      const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { logoPath: true } });
+      const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { logoPath: true, kind: true } });
       const { config } = await draftConfigFor(schoolId, await logoSwatchFor(school.logoPath));
       if (path && !(await draftPagePaths(schoolId, config)).includes(path)) return siteNotFoundResponse(lang);
       const language = languageOf(lang, config.language);
-      const html = await draftPage(schoolId, config, language, path, { fileQuery: `review=${encodeURIComponent(token)}`, draftNote: translator(language)("siteWeb.reviewNote") });
+      const html = await draftPage(schoolId, config, language, path, { fileQuery: `review=${encodeURIComponent(token)}`, draftNote: translator(language, school.kind)("siteWeb.reviewNote") });
       return draftResponse(html, { base: `/sites/review/${token}`, origin: appUrl() });
     });
   } catch (error) {
@@ -71,7 +72,7 @@ export async function previewSitePage(request: Request, path: string, unsaved?: 
     const ctx = await getSession();
     if (!ctx || !PATH.test(path)) return notHere();
     const asked = lang === "en" || lang === "hi" || lang === "mr" ? lang : null;
-    const note = translator(asked ?? "en")("siteWeb.previewNote");
+    const note = translator(asked ?? "en", await institutionKindOf(ctx.schoolId))("siteWeb.previewNote");
     const html = await previewHtml(ctx, asked, path, unsaved, { draftNote: note });
     return draftResponse(html, { base: "/admin/website/preview", origin: appUrl() });
   } catch (error) {

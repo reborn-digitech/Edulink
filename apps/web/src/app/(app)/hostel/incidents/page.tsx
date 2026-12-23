@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { FirstAidKitIcon } from "@phosphor-icons/react/ssr";
-import { INCIDENT_KINDS, INCIDENT_SEVERITIES } from "@edulink/contracts";
+import { INCIDENT_KINDS, INCIDENT_SEVERITIES, isCollegeKind } from "@edulink/contracts";
 import { getT } from "@/lib/i18n/server";
 import { hostelIncidents, listBoarders } from "@/lib/hostel";
+import { institutionKindOf } from "@/lib/modules";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { WardenFrame, wardenContext, when } from "@/components/hostel/parts";
@@ -25,7 +26,8 @@ export default async function HostelIncidentsPage({ searchParams }: { searchPara
   const { ctx, t, locale, on, canWrite, timeZone } = await wardenContext();
   const { ok, error } = await searchParams;
   if (!on) return <WardenFrame t={t} on={false} current="incidents" title={t("hostel.tabIncidents")}>{null}</WardenFrame>;
-  const [list, boarders] = await Promise.all([hostelIncidents(ctx), canWrite ? listBoarders(ctx) : Promise.resolve({ items: [] })]);
+  const [list, boarders, kind] = await Promise.all([hostelIncidents(ctx), canWrite ? listBoarders(ctx) : Promise.resolve({ items: [] }), institutionKindOf(ctx.schoolId)]);
+  const college = isCollegeKind(kind ?? "SCHOOL");
   return (
     <WardenFrame t={t} on current="incidents" title={t("hostel.tabIncidents")} description={t("hostel.incidentsIntro")} ok={ok} error={error}>
       {canWrite && boarders.items.length > 0 ? (
@@ -35,7 +37,7 @@ export default async function HostelIncidentsPage({ searchParams }: { searchPara
             <ActionForm action={hostelIncidentAction} className="group grid gap-3 sm:grid-cols-2">
               <input type="hidden" name="back" value="/hostel/incidents" />
               <label className="text-sm font-medium text-fg">
-                {t("hostel.pupil")}
+                {t(college ? "hostel.pupilCollege" : "hostel.pupil")}
                 <select name="allotmentId" required className={fieldClass("mt-1.5 block")}>
                   {boarders.items.map((b) => (
                     <option key={b.allotmentId} value={b.allotmentId}>

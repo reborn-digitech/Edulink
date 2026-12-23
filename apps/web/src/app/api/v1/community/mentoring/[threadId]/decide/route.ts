@@ -7,7 +7,7 @@ import { apiRefused } from "@/lib/api-reads/admin";
 /**
  * POST /api/v1/community/mentoring/{threadId}/decide — the web's
  * `decideRequest`: the admin or the head agrees (the expert's place is
- * claimed and the guardians are asked) or declines with a reason the pupil
+ * claimed and the guardians, or an adult college student, are asked) or declines with a reason the pupil
  * reads. A request already decided, or another school's, is "no longer
  * waiting" — the same sentence either way.
  */

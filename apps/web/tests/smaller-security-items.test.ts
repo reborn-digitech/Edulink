@@ -136,7 +136,7 @@ describe("an approved expulsion ends the place on its day, read at the time (A3-
     expect((await pupilsWithoutBed(warden)).map((p) => p.membershipId)).toContain(id.S1);
     expect((await db.hostelAllotment.findUniqueOrThrow({ where: { id: id.allotment! }, select: { status: true } })).status).toBe("ACTIVE");
     // The bed given to another: the one writer ends the old place on its day, by its decider.
-    await allotBed(warden, { membershipId: id.S2!, roomId: id.room!, bed: 1, fromDate: TODAY, feeDemandId: null });
+    await allotBed(warden, { membershipId: id.S2!, roomId: id.room!, bed: 1, fromDate: TODAY, feeDemandId: null, confirmed: true });
     expect(await db.hostelAllotment.findUniqueOrThrow({ where: { id: id.allotment! }, select: { status: true, toDate: true, endedByUserId: true, activeBedKey: true } })).toEqual({ status: "ENDED", toDate: yesterday, endedByUserId: users.Principal, activeBedKey: null });
   });
 });

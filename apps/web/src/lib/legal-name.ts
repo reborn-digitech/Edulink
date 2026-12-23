@@ -6,6 +6,8 @@ import { audit } from "./audit";
 import { notify } from "./notify";
 import { uncheckedSchoolRefusal } from "./unchecked-school";
 import { accountsJoinedInto, writeUnlessJoinedSince } from "./joined-since";
+import { ownRecordPage } from "./own-pages";
+import { SCHOOL_STAFF_ROLES } from "./staff-records";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -64,7 +66,7 @@ export async function correctLegalName(ctx: ActiveContext, membershipId: string,
 
   const member = await db.membership.findFirst({
     // leftAt null (TA-175, TA-204): the name is on the shared account; a school the person has left renames nobody, and a pupil who has left is the new school's to correct.
-    where: { id: membershipId, schoolId: ctx.schoolId, status: { not: "REMOVED" }, leftAt: null, role: { in: ["STUDENT", "TEACHER", "PRINCIPAL", "ADMIN"] } },
+    where: { id: membershipId, schoolId: ctx.schoolId, status: { not: "REMOVED" }, leftAt: null, role: { in: ["STUDENT", ...SCHOOL_STAFF_ROLES] } },
     select: { id: true, role: true, userId: true, user: { select: { name: true } } },
   });
   if (!member) return { ok: false, errorKey: "refusal.notAMemberHere" };
@@ -94,7 +96,7 @@ export async function correctLegalName(ctx: ActiveContext, membershipId: string,
     member.role === "STUDENT"
       ? await db.guardianship.findMany({ where: { studentMembershipId: member.id, status: "ACTIVE", relation: { not: "SCHOOL" } }, select: { parentUserId: true } })
       : [];
-  const told = new Map<string, string>([[member.userId, member.role === "STUDENT" ? "/student/profile" : "/teacher/profile"]]);
+  const told = new Map<string, string>([[member.userId, ownRecordPage(member.role)]]);
   for (const g of guardians) if (!told.has(g.parentUserId)) told.set(g.parentUserId, "/parent");
   await Promise.all(
     [...told].map(([userId, url]) =>

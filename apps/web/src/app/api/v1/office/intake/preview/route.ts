@@ -1,4 +1,4 @@
-import { officeCsvBodySchema, officeIntakePreviewSchema } from "@edulink/contracts";
+import { isCollegeKind, officeCsvBodySchema, officeIntakePreviewSchema } from "@edulink/contracts";
 import { requireApiRole } from "@/lib/tenancy";
 import { parseIntakeCsv } from "@/lib/csv";
 import { todayKey } from "@/lib/dates";
@@ -18,11 +18,11 @@ export async function POST(request: Request) {
     const parsed = officeCsvBodySchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
     const [school, classes] = await Promise.all([
-      db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } }),
+      db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, kind: true } }),
       db.class.findMany({ where: { schoolId: ctx.schoolId, archivedAt: null }, select: { name: true } }),
     ]);
     const known = new Set(classes.map((k) => k.name.trim().toLowerCase()));
-    const { valid, problems, recognised } = parseIntakeCsv(parsed.data.csv.trim(), todayKey(school.timezone));
+    const { valid, problems, recognised } = parseIntakeCsv(parsed.data.csv.trim(), todayKey(school.timezone), isCollegeKind(school.kind));
     return ok(
       officeIntakePreviewSchema.parse({
         valid: valid.map((r) => ({

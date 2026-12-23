@@ -74,7 +74,7 @@ export const collegeHealthSchema = z.object({
   resultsPublishedThisTerm: count.nullable(),
   termName: z.string().nullable(),
   /** The open (or submitted) NAAC cycle's stored CGPA and its band, as the college's own IQAC desk reads it. */
-  naac: z.object({ cgpa: z.number().nullable(), grade: z.string().nullable() }).nullable(),
+  naac: z.object({ cgpa: z.number().nullable(), grade: z.string().nullable(), /** NAAC grades the college by a manual that is not in the platform, so no figure ever comes. */ ownManual: z.boolean().optional() }).nullable(),
   /** placementSummary (placement-analytics.ts). */
   placement: z.object({ on: z.boolean(), batchYear: z.number().int().nullable(), drivesOpen: count, drivesClosed: count, offers: count, placed: count, finalYear: count, placedPct: z.number().nullable() }),
   /** Scholarship claims APPLIED or SANCTIONED and not yet disbursed. */
@@ -95,7 +95,8 @@ export const operatorCollegeRowSchema = z.object({
   affiliatingUniversity: z.string().nullable(),
   aisheCode: z.string().nullable(),
   regulators: z.object({ aicte: z.string().nullable(), ugc: z.string().nullable(), naacGrade: z.string().nullable(), naacValidUntil: z.string().nullable() }),
-  programmes: z.array(z.object({ code: z.string(), name: z.string(), intake: count })),
+  /** `seatsFrom`: whether the seats are those of an approval letter or the number typed. */
+  programmes: z.array(z.object({ code: z.string(), name: z.string(), intake: count, seatsFrom: z.enum(["letter", "typed"]).optional() })),
   intake: count,
   students: count,
   modulesOn: z.array(schoolModuleSchema),

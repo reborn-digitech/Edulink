@@ -496,7 +496,7 @@ describe("the regulators' calendar by stream", () => {
   it("does not remind a law college of AICTE's extension, even with an approval reference; the streams decide where they are known", () => {
     const eoa = REGULATOR_DEADLINES.find((r) => r.code === "AICTE_EOA")!;
     const cap = REGULATOR_DEADLINES.find((r) => r.code === "CET_CAP")!;
-    const law = { kind: "COLLEGE", aicteApprovalRef: "ZZ/AICTE/1", naacGrade: null, iqacOn: true, streams: ["LAW"] };
+    const law = { kind: "COLLEGE", aicteApprovalRef: "ZZ/AICTE/1", naacGrade: null, streams: ["LAW"] };
     expect(deadlineApplies(eoa, law)).toBe(false);
     expect(deadlineApplies(cap, law)).toBe(true);
     expect(deadlineApplies(eoa, { ...law, aicteApprovalRef: null, streams: ["ENGINEERING"] })).toBe(true);
@@ -507,7 +507,7 @@ describe("the regulators' calendar by stream", () => {
 
   it("puts the AICTE extension before the engineering college alone and the affiliation return before both on the operator's calendar, and on each IQAC's", async () => {
     const operator = { user: { id: ids.operator, isSuperuser: true, email: `zz-cf-operator-${STAMP}@test.invalid` } } as unknown as Parameters<typeof regulatorCalendar>[0];
-    const calendar = await regulatorCalendar(operator, { schoolIds: [ids.law, ids.tech], now: new Date("2027-01-20T06:00:00.000Z") });
+    const calendar = await regulatorCalendar(operator, { schoolIds: [ids.law, ids.tech], now: new Date("2027-01-10T06:00:00.000Z") });
     const colleges = (code: string) => calendar.items.filter((i) => i.code === code).flatMap((i) => i.colleges.map((c) => c.schoolId));
     expect(colleges("AICTE_EOA")).toEqual([ids.tech]);
     expect(colleges("AFFILIATION").sort()).toEqual([ids.law, ids.tech].sort());

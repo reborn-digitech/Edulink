@@ -2,10 +2,13 @@ import { welcomeFor } from "@/lib/student-welcome";
 import "server-only";
 import { db } from "@/lib/db";
 import { AccessError, assertAssignmentAccess, assertGuardianAccess } from "@/lib/tenancy";
-import type { StudentConsentGrant } from "@edulink/contracts";
+import type { CollegeDay, StudentConsentGrant } from "@edulink/contracts";
 import { getSession, listContexts, DEFAULT_PREFS, type ActiveContext, type UserPrefs } from "@/lib/session";
-import { familyChildren, pickChild } from "@/lib/family-child";
-import { familyLectureAttendance } from "@/lib/family-college";
+import { NotForThisKindError } from "@/lib/access-error";
+import { studentsGuardianMaySee } from "@/lib/student-consent";
+import { assertPaysOwnFees } from "@/lib/own-fees";
+import { familyChildren, institutionKindsForFamily, pickChild } from "@/lib/family-child";
+import { collegeDay, collegeWeekGrid, divisionNameOf, familyLectureAttendance, lectureTitle } from "@/lib/family-college";
 import { isCollegeKind } from "@edulink/contracts";
 import { getAttendanceSummary, currentStreakFor } from "@/lib/attendance";
 import { examMarksFor, dateSheetsFor } from "@/lib/exams";
@@ -104,6 +107,13 @@ export async function requireApiReader(): Promise<ActiveContext & { role: "STUDE
 
 export type FamilyChildRow = Awaited<ReturnType<typeof listContexts>>["children"][number];
 
+/** Whoever pays fees from home: a guardian, or a college student who may pay their own (own-fees.ts); any other pupil is refused 403. */
+export async function requireApiFeePayer(): Promise<ActiveContext & { role: "STUDENT" | "PARENT" }> {
+  const ctx = await requireApiReader();
+  if (ctx.role === "STUDENT") await assertPaysOwnFees(ctx);
+  return ctx;
+}
+
 /**
  * Which child a guardian page is about. The pages fall back to the first
  * child when the requested one is not theirs; an API says so instead — an id
@@ -176,6 +186,14 @@ function lessonsOn(week: WeekGrid, today: string) {
   };
 }
 
+/** A college's day (22 Dec 2026): the lectures again as the lessons, which is all a phone from before `college` reads. */
+function collegeOut(day: { closedToday: boolean; closedName: string | null; college: CollegeDay }) {
+  return {
+    ...day,
+    lessonsToday: day.college.lectures.map((l) => ({ id: l.slotId, periodId: l.periodId, periodName: null, startMinute: l.startMinute, endMinute: l.endMinute, subject: lectureTitle(l), room: l.roomName, teacherMembershipId: null, teacherName: l.facultyName, coveringMembershipId: null, coveringName: null, uncovered: false })),
+  };
+}
+
 /**
  * The same "to do" rule as the Assignments page: published homework not
  * handed in and not marked, exam sittings excluded, undated ones last.
@@ -227,11 +245,12 @@ export async function studentOverview(ctx: StudentCtx) {
     where: { id: ctx.membershipId },
     include: {
       user: { select: { name: true, preferredName: true, avatarKey: true } },
-      school: { select: { name: true, timezone: true } },
+      school: { select: { name: true, timezone: true, kind: true } },
       enrollments: { where: { status: "ACTIVE" }, include: { class: { select: { name: true } } } },
     },
   });
   const today = todayKey(membership.school.timezone);
+  const college = isCollegeKind(membership.school.kind) ? await collegeDay({ schoolId: ctx.schoolId, userId: ctx.user.id, membershipId: ctx.membershipId, timeZone: membership.school.timezone }) : null;
   const [welcome, attendance, streak, todayRecord, upcoming, examMarks, week] = await Promise.all([
     welcomeFor(ctx),
     getAttendanceSummary(ctx.schoolId, ctx.membershipId, addDaysToKey(today, -28), today),
@@ -253,7 +272,7 @@ export async function studentOverview(ctx: StudentCtx) {
     todayStatus: (todayRecord?.status as AttendanceStatus | undefined) ?? null,
     streak: streak,
     attendance: summaryOut(attendance),
-    ...lessonsOn(week, today),
+    ...(college ? collegeOut(college) : lessonsOn(week, today)),
     upcoming,
     examMarks,
   };
@@ -547,6 +566,8 @@ export async function studentPractice(ctx: StudentCtx) {
 
 /** /parent — the guardian's dashboard for one child. A child who has left gets the header and nothing else. */
 export async function parentOverview(ctx: ActiveContext, childId?: string | null) {
+  const adult = await adultChildOverview(ctx, childId);
+  if (adult) return adult;
   const { children, selectedId, link } = await selectChild(ctx, childId);
   const student = link.student;
   const child = childHeader(selectedId, link);
@@ -573,6 +594,8 @@ export async function parentOverview(ctx: ActiveContext, childId?: string | null
   if (student.leftAt) return empty;
 
   const week = await childWeek(ctx, selectedId, { weekOf: today, todayKey: today });
+  const college = isCollegeKind(student.school.kind) ? await collegeDay({ schoolId: student.schoolId, userId: student.user.id, membershipId: selectedId, timeZone: student.school.timezone }) : null;
+  const className = college ? { child: { ...child, className: await divisionNameOf({ schoolId: student.schoolId, membershipId: selectedId }) } } : {};
   const [attendance, streak, todayRecord, grades, homework, upcoming, threads, awaitingConsent] = await Promise.all([
     getAttendanceSummary(student.schoolId, selectedId, addDaysToKey(today, -28), today),
     currentStreakFor(student.schoolId, selectedId, today),
@@ -610,6 +633,7 @@ export async function parentOverview(ctx: ActiveContext, childId?: string | null
 
   return {
     ...empty,
+    ...className,
     left: false,
     todayRecord: todayRecord ? { status: todayRecord.status as AttendanceStatus, note: todayRecord.note } : null,
     attendance: summaryOut(attendance),
@@ -623,7 +647,7 @@ export async function parentOverview(ctx: ActiveContext, childId?: string | null
       pointsMilli: g.assignment.pointsMilli,
       gradedAt: g.gradedAt.toISOString(),
     })),
-    ...lessonsOn(week, today),
+    ...(college ? collegeOut(college) : lessonsOn(week, today)),
     upcoming,
     threads: threads.map((t) => ({
       id: t.id,
@@ -634,6 +658,40 @@ export async function parentOverview(ctx: ActiveContext, childId?: string | null
     })),
     awaitingConsent: awaitingConsent.map((c) => ({ ...c, closesAt: c.closesAt?.toISOString() ?? null })),
     examMarks,
+  };
+}
+
+/**
+ * An adult student at a college (22 Dec 2026): the home says what they share with this guardian, as the web's
+ * adult-child.tsx does, where it used to refuse whatever they had shared. Nothing else of theirs is in the answer.
+ * Null when the child is not one whose consent is asked; an id that is not this guardian's goes on to selectChild's 404.
+ */
+async function adultChildOverview(ctx: ActiveContext, childId?: string | null) {
+  const children = await familyChildren(ctx.user.id);
+  const child = childId ? children.find((c) => c.studentMembershipId === childId) : pickChild(children);
+  if (!child?.guarded) return null;
+  const timeZone = (await db.school.findUniqueOrThrow({ where: { id: child.schoolId }, select: { timezone: true } })).timezone;
+  const day = child.grants.includes("ATTENDANCE") ? await collegeDay({ schoolId: child.schoolId, userId: child.studentUserId, membershipId: child.studentMembershipId, timeZone }, child.grants) : null;
+  return {
+    children: childRows(children),
+    child: { studentMembershipId: child.studentMembershipId, studentUserId: child.studentUserId, name: child.name, avatarKey: null, schoolId: child.schoolId, schoolName: child.schoolName, gradeLevel: null, leftAt: child.leftAt?.toISOString() ?? null },
+    left: false,
+    today: todayKey(timeZone),
+    todayRecord: null,
+    attendance: null,
+    streak: 0,
+    averagePercent: null,
+    scoredCount: 0,
+    recentGrades: [],
+    closedToday: false,
+    closedName: null,
+    lessonsToday: [],
+    ...(day ? collegeOut(day) : {}),
+    upcoming: [],
+    threads: [],
+    awaitingConsent: [],
+    examMarks: [],
+    shares: child.grants,
   };
 }
 
@@ -766,6 +824,8 @@ export async function familyTimetable(ctx: ActiveContext & { role: "STUDENT" | "
   let timezone: string;
   let grid: WeekGrid;
   let today: string;
+  // At a college the week is the lectures of the courses registered on (22 Dec 2026); the school's grid is never filled there.
+  let termName: string | null | undefined;
   if (ctx.role === "PARENT") {
     const selected = await selectChild(ctx, childId, "ATTENDANCE");
     children = selected.children;
@@ -773,13 +833,16 @@ export async function familyTimetable(ctx: ActiveContext & { role: "STUDENT" | "
     timezone = selected.link.student.school.timezone;
     today = todayKey(timezone);
     const anchor = week && isDateKey(week) ? week : today;
-    grid = await childWeek(ctx, selected.selectedId, { weekOf: weekStartKey(anchor), todayKey: today });
+    const student = selected.link.student;
+    if (isCollegeKind(student.school.kind)) ({ grid, termName } = await collegeWeekGrid({ schoolId: student.schoolId, userId: student.user.id, membershipId: selected.selectedId, timeZone: timezone }, { weekOf: weekStartKey(anchor), todayKey: today }));
+    else grid = await childWeek(ctx, selected.selectedId, { weekOf: weekStartKey(anchor), todayKey: today });
   } else {
     if (!ctx.schoolId || !ctx.membershipId) throw new AccessError("access.noActiveSchoolSelected");
-    const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } });
+    const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, kind: true } });
     today = todayKey(school.timezone);
     const anchor = week && isDateKey(week) ? week : today;
-    grid = await studentWeek(ctx, ctx.membershipId, { weekOf: weekStartKey(anchor), todayKey: today });
+    if (isCollegeKind(school.kind)) ({ grid, termName } = await collegeWeekGrid({ schoolId: ctx.schoolId, userId: ctx.user.id, membershipId: ctx.membershipId, timeZone: school.timezone }, { weekOf: weekStartKey(anchor), todayKey: today }));
+    else grid = await studentWeek(ctx, ctx.membershipId, { weekOf: weekStartKey(anchor), todayKey: today });
   }
   const monday = weekStartKey(week && isDateKey(week) ? week : today);
   return {
@@ -790,7 +853,9 @@ export async function familyTimetable(ctx: ActiveContext & { role: "STUDENT" | "
     previous: addDaysToKey(monday, -7),
     next: addDaysToKey(monday, 7),
     isThisWeek: monday === weekStartKey(today),
-    spansClasses: new Set(grid.slots.map((slot) => slot.classId)).size > 1,
+    // A college's lecture names its course, never a class.
+    spansClasses: termName === undefined && new Set(grid.slots.map((slot) => slot.classId)).size > 1,
+    ...(termName === undefined ? {} : { termName }),
     grid: weekOut(grid),
   };
 }
@@ -808,12 +873,17 @@ export async function familyReportCards(ctx: ActiveContext & { role: "STUDENT" |
     return { groups: [{ studentMembershipId: ctx.membershipId!, name: null, rows: (await myCards(ctx)).map(cardRow) }] };
   }
   const { children } = await listContexts(ctx.user.id);
+  const open = new Set(await studentsGuardianMaySee(children.map((c) => c.studentMembershipId), "RESULTS", ctx.user.id));
   const groups = await Promise.all(
-    children.map(async (child) => ({
-      studentMembershipId: child.studentMembershipId,
-      name: children.length > 1 ? child.name : null,
-      rows: (await cardsForChild(ctx, child.studentMembershipId)).filter((c) => c.status === "PUBLISHED").map(cardRow),
-    })),
+    children.map(async (child) =>
+      open.has(child.studentMembershipId)
+        ? {
+            studentMembershipId: child.studentMembershipId,
+            name: children.length > 1 ? child.name : null,
+            rows: (await cardsForChild(ctx, child.studentMembershipId)).filter((c) => c.status === "PUBLISHED").map(cardRow),
+          }
+        : { studentMembershipId: child.studentMembershipId, name: child.name, rows: [], notShared: true },
+    ),
   );
   return { groups };
 }
@@ -881,6 +951,9 @@ export async function familyReviews(ctx: ActiveContext & { role: "STUDENT" | "PA
       select: { studentSchoolId: true },
       distinct: ["studentSchoolId"],
     });
+    // Every child at a college: the door is not here, as the page is not (school-only-page.ts). The gate cannot tell, as a guardian's session names no school.
+    const kinds = await institutionKindsForFamily(ctx.user.id);
+    if (kinds.length > 0 && kinds.every((kind) => isCollegeKind(kind))) throw new NotForThisKindError(kinds[0]!, "schoolCampus.refuseNotThisKind");
     for (const child of children) waiting = waiting.concat(await pendingReviews(ctx, child.studentSchoolId));
   }
   return { pending: waiting };

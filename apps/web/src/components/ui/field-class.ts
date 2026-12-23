@@ -25,6 +25,8 @@ export function fieldClass(extra?: string, invalid = false): string {
       ? // A field in error still shows where the focus is (TA-401): its ring deepens and widens.
         "border-danger ring-2 ring-danger/25 focus:ring-4 focus:ring-danger/50"
       : "border-border hover:border-border-strong focus:border-accent focus:ring-2 focus:ring-accent-ring/40",
+    // A raw control is told of its error after the answer: ActionForm sets aria-invalid on the box a refusal names.
+    "aria-invalid:border-danger aria-invalid:ring-2 aria-invalid:ring-danger/25 aria-invalid:focus:ring-4 aria-invalid:focus:ring-danger/50",
     extra,
   );
 }

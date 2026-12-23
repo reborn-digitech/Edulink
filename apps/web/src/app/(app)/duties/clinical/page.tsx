@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { StethoscopeIcon } from "@phosphor-icons/react/ssr";
-import { CLINICAL_CONTACT_ROLES, CLINICAL_SITE_KINDS } from "@edulink/contracts";
+import { clinicalDeskQuerySchema, CLINICAL_CONTACT_ROLES, CLINICAL_SITE_KINDS } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
@@ -34,7 +35,9 @@ export default async function ClinicalDeskPage({ searchParams }: { searchParams:
   const locale = await getLocale();
   if (!moduleOn) return <ModuleOff page module="ACADEMICS" t={t} college />;
   const params = await searchParams;
-  const d = await clinicalDesk(ctx);
+  // A day asked for (from the box above the postings) lists that day's; anything else in the address is not a day.
+  const on = clinicalDeskQuerySchema.safeParse({ on: params.on }).data?.on;
+  const d = await clinicalDesk(ctx, { on });
   // The site and the ward in one line, as the posting form names a department (data, not a sentence: the i18n audit reads `label`).
   const departments = d.sites.flatMap((s) => s.departments.map((dep) => ({ id: dep.id, text: [s.name, dep.name].join(" › ") })));
   return (
@@ -151,7 +154,15 @@ export default async function ClinicalDeskPage({ searchParams }: { searchParams:
       <Card>
         <CardHeader icon={<StethoscopeIcon weight="duotone" className="size-5" />} title={t("duties.clinical.postingsTitle")} description={t("duties.clinical.postingsBody")} />
         <CardBody className="space-y-4">
-          <PostingsList postings={d.postings} t={t} locale={locale} empty={{ title: t("duties.clinical.noPostings"), body: t(d.canPost ? "duties.clinical.noPostingsBody" : "duties.clinical.noPostingsRead") }} />
+          {on || d.summary.postings > d.postings.length ? (
+            <form method="get" className="flex flex-wrap items-end gap-3">
+              <p className="basis-full text-sm text-fg-muted">{on ? t("duties.clinical.postingsOnDay", { day: day(on, locale) }) : t("duties.clinical.postingsShown", { shown: d.postings.length, total: d.summary.postings })}</p>
+              <DateField name="on" label={t("duties.clinical.fieldOnDay")} required defaultValue={on ?? d.today} />
+              <Button type="submit" variant="secondary">{t("duties.clinical.showDay")}</Button>
+              {on ? <Button asChild variant="ghost"><Link href="/duties/clinical">{t("duties.clinical.showNearest")}</Link></Button> : null}
+            </form>
+          ) : null}
+          <PostingsList postings={d.postings} t={t} locale={locale} empty={on ? { title: t("duties.clinical.noPostingsOnDay"), body: t("duties.clinical.noPostingsOnDayBody") } : { title: t("duties.clinical.noPostings"), body: t(d.canPost ? "duties.clinical.noPostingsBody" : "duties.clinical.noPostingsRead") }} />
           {d.canPost && departments.length > 0 && d.divisions.length > 0 && d.supervisors.length > 0 ? (
             <form id="posting-form" action={clinicalPostingAction} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-6">
               <SelectField name="division" label={t("duties.clinical.fieldDivision")} required className="lg:col-span-2">
@@ -222,7 +233,11 @@ export default async function ClinicalDeskPage({ searchParams }: { searchParams:
         <CardHeader title={t("duties.clinical.requirementsTitle")} />
         <CardBody className="text-sm text-fg-muted">
           {d.requirements.length === 0 ? (
-            <p>{t("duties.clinical.requirementsNone")}</p>
+            <div className="space-y-2">
+              <p>{t("duties.clinical.requirementsNone")}</p>
+              <p>{t("duties.clinical.requirementsNursing")}</p>
+              <p>{t("duties.clinical.requirementsDental")}</p>
+            </div>
           ) : (
             <ul>
               {d.requirements.map((r, i) => (

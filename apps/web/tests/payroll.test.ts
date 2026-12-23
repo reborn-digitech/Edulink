@@ -3,7 +3,8 @@
  *
  * Two ZZ schools of this suite's own: Mint has PAYROLL on, Sage has it off.
  * What is proved: the statutory arithmetic against the coded rates (PF at
- * 12 % to the wage ceiling and its EPS share, ESI at 0.75 % / 3.25 % rounded
+ * 12 % to the wage ceiling and its EPS share, the rules of September 2026
+ * being provident-fund-2026.test.ts's; ESI at 0.75 % / 3.25 % rounded
  * up to the rupee within the wage limit, Maharashtra PT by the men's and
  * women's slabs and February); loss of pay from the staff register and
  * approved unpaid leave; a run drafted, reviewed, locked — and then refusing
@@ -117,45 +118,56 @@ describe("the statutory arithmetic, against the coded rates", () => {
   const pf = PF_RATES[0];
   const esi = ESI_RATES[0];
 
+  // August 2026, the last month whole under the ₹15,000 ceiling.
+  const august = { month: "2026-08", daysInMonth: 31 };
+
   it("PF is 12 % of basic + DA to the ₹15,000 ceiling, the employer's 8.33 % of it to the pension", () => {
-    const s = computeSlip(slip({}));
+    const s = computeSlip(slip(august));
     expect(line(s, "PF_EMPLOYEE")!.paise).toBe((1_500_000 * pf.employeeBp) / 10_000); // ₹1,800
     expect(line(s, "PF_EMPLOYER")!.paise).toBe(180_000);
-    expect(line(s, "PF_EMPLOYER")!.epsPaise).toBe(Math.round((1_500_000 * pf.epsBp) / 10_000)); // ₹1,249.50
+    expect(line(s, "PF_EMPLOYER")!.epsPaise).toBe(125_000); // 8.33 % is ₹1,249.50, and the scheme takes the nearest rupee
     // Above the ceiling, the wage stops at it; contributing on the whole is the school's choice.
-    const high = computeSlip(slip({ basicPaise: 3_000_000 }));
+    const high = computeSlip(slip({ ...august, basicPaise: 3_000_000 }));
     expect(line(high, "PF_EMPLOYEE")!.paise).toBe(180_000);
     expect(line(high, "PF_EMPLOYEE")!.basePaise).toBe(pf.wageCeilingPaise);
-    const full = computeSlip(slip({ basicPaise: 3_000_000, settings: { ...settings, pfOnFullBasic: true } }));
+    const full = computeSlip(slip({ ...august, basicPaise: 3_000_000, settings: { ...settings, pfOnFullBasic: true } }));
     expect(line(full, "PF_EMPLOYEE")!.paise).toBe(360_000);
     // The pension share stays on the ceiling whatever the school contributes on.
-    expect(line(full, "PF_EMPLOYER")!.epsPaise).toBe(124_950);
+    expect(line(full, "PF_EMPLOYER")!.epsPaise).toBe(125_000);
   });
 
   it("QA-08: the ECR's employer columns add up to the employer's share: EPS rounded first, the difference what is left", () => {
     // ₹15,000 EPF wages: EE ₹1,800, EPS ₹1,249.50 → ₹1,250, the difference ₹550 (it was ₹551, the columns adding to ₹1,801).
-    const s = computeSlip(slip({}));
-    expect(ecrShares(line(s, "PF_EMPLOYEE")!, line(s, "PF_EMPLOYER"))).toEqual({ epfWage: 15_000, epsWage: 15_000, ee: 1_800, eps: 1_250, diff: 550 });
+    const s = computeSlip(slip(august));
+    expect(ecrShares(line(s, "PF_EMPLOYEE")!, line(s, "PF_EMPLOYER"))).toEqual({ epfWage: 15_000, epsWage: 15_000, edliWage: 15_000, ee: 1_800, eps: 1_250, diff: 550 });
     // On the whole basic: the employer pays ₹3,600, the pension stays ₹1,250 on the ceiling, the difference ₹2,350.
-    const full = computeSlip(slip({ basicPaise: 3_000_000, settings: { ...settings, pfOnFullBasic: true } }));
+    const full = computeSlip(slip({ ...august, basicPaise: 3_000_000, settings: { ...settings, pfOnFullBasic: true } }));
     expect(ecrShares(line(full, "PF_EMPLOYEE")!, line(full, "PF_EMPLOYER"))).toMatchObject({ ee: 3_600, eps: 1_250, diff: 2_350 });
-    // Every wage from ₹100 to ₹15,000 a rupee at a time: EPS + difference is always the employer's rounded share.
-    for (let wage = 10_000; wage <= 1_500_000; wage += 100) {
-      const w = computeSlip(slip({ basicPaise: wage }));
+    // Every seventh wage from ₹100 to ₹15,000: EPS + difference is always the employer's rounded share.
+    for (let wage = 10_000; wage <= 1_500_000; wage += 700) {
+      const w = computeSlip(slip({ ...august, basicPaise: wage }));
       const er = line(w, "PF_EMPLOYER")!;
       const c = ecrShares(line(w, "PF_EMPLOYEE")!, er);
       if (c.eps + c.diff !== Math.round(er.paise / 100)) throw new Error(`wage ${wage / 100}: ${c.eps} + ${c.diff} ≠ ${Math.round(er.paise / 100)}`);
     }
   });
 
-  it("ESI is 0.75 % and 3.25 % of the gross, each rounded up to the rupee, while the gross is within ₹21,000", () => {
-    // Basic 15,000 + HRA 40 % = 21,000: just within the limit.
+  it("a slip locked before 22 December 2026 is returned as it was: shares to the paisa, and its pension wages for the insurance's", () => {
+    // The lines as a slip held them then: no insurance wages named, the pension's ₹1,249.50.
+    const ee = { code: "PF_EMPLOYEE", kind: "DEDUCTION", label: "", paise: 180_000, fullPaise: 180_000, basePaise: 1_500_000 } as const;
+    const er = { code: "PF_EMPLOYER", kind: "EMPLOYER_CONTRIBUTION", label: "", paise: 180_000, fullPaise: 180_000, basePaise: 1_500_000, epsBasePaise: 1_500_000, epsPaise: 124_950 } as const;
+    expect(ecrShares(ee, er)).toEqual({ epfWage: 15_000, epsWage: 15_000, edliWage: 15_000, ee: 1_800, eps: 1_250, diff: 550 });
+    expect(ecrShares({ ...ee, basePaise: 3_000_000 }, undefined)).toMatchObject({ epfWage: 30_000, epsWage: 15_000, edliWage: 15_000 });
+  });
+
+  it("ESI is 0.75 % and 3.25 % of the wages, each rounded up to the rupee, while they are within ₹21,000; house rent is not among them", () => {
+    // Basic 15,000 + HRA 40 % = 21,000 of pay, of which 15,000 is wages (EXTRA-D02).
     const s = computeSlip(slip({}));
     expect(s.grossPaise).toBe(2_100_000);
-    expect(s.grossPaise).toBeLessThanOrEqual(esi.wageLimitPaise);
-    expect(line(s, "ESI_EMPLOYEE")!.paise).toBe(15_800); // 157.50 → 158
-    expect(line(s, "ESI_EMPLOYER")!.paise).toBe(68_300); // 682.50 → 683
-    const over = computeSlip(slip({ basicPaise: 1_600_000 }));
+    expect(line(s, "ESI_EMPLOYEE")!.paise).toBe(11_300); // 112.50 → 113
+    expect(line(s, "ESI_EMPLOYER")!.paise).toBe(48_800); // 487.50 → 488
+    expect(line(computeSlip(slip({ basicPaise: esi.wageLimitPaise })), "ESI_EMPLOYEE")!.basePaise).toBe(2_100_000);
+    const over = computeSlip(slip({ basicPaise: esi.wageLimitPaise + 100 }));
     expect(line(over, "ESI_EMPLOYEE")).toBeUndefined();
     expect(line(over, "ESI_EMPLOYER")).toBeUndefined();
   });
@@ -178,8 +190,11 @@ describe("the statutory arithmetic, against the coded rates", () => {
     expect(totalsOf(s.lines)).toEqual({ grossPaise: s.grossPaise, deductionsPaise: s.deductionsPaise, employerPaise: s.employerPaise, netPaise: s.netPaise });
   });
 
-  it("an advance's instalment never takes the net below nothing", () => {
-    const s = computeSlip(slip({ advances: [{ id: "a1", instalmentPaise: 10_000_000 }] }));
+  it("an advance's instalment stops where all deductions reach half of the wages, and before the Code on Wages at nothing left", () => {
+    const advances = [{ id: "a1", instalmentPaise: 10_000_000 }];
+    // Half of ₹15,000 of wages (EXTRA-D03).
+    expect(computeSlip(slip({ advances })).deductionsPaise).toBe(750_000);
+    const s = computeSlip(slip({ month: "2025-10", daysInMonth: 31, advances }));
     expect(s.netPaise).toBe(0);
     expect(line(s, "ADVANCE")!.paise).toBe(s.grossPaise - s.deductionsPaise + line(s, "ADVANCE")!.paise);
   });

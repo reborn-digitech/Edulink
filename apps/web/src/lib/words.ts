@@ -39,6 +39,9 @@ const MR = [
 
 const HUNDRED = { en: "hundred", hi: "सौ", mr: "शे" } as const;
 const THOUSAND = { en: "thousand", hi: "हज़ार", mr: "हजार" } as const;
+const LAKH = { en: "lakh", hi: "लाख", mr: "लाख" } as const;
+const CRORE = { en: "crore", hi: "करोड़", mr: "कोटी" } as const;
+const ABOVE_HUNDREDS = [[10_000_000, CRORE], [100_000, LAKH], [1000, THOUSAND]] as const;
 
 function below100(n: number, locale: WordsLocale): string {
   if (locale === "hi") return HI[n]!;
@@ -58,16 +61,18 @@ function below1000(n: number, locale: WordsLocale): string {
   return locale === "en" ? `${hundreds} and ${below100(rest, locale)}` : `${hundreds} ${below100(rest, locale)}`;
 }
 
-/** 0 to 99,999 in words. Enough for a year, a day and an admission number. */
+/** 0 to 99,99,99,999 in words, in lakh and crore: a year, a day, an admission number, and what a payslip or an invoice pays. */
 export function numberToWords(n: number, locale: WordsLocale = "en"): string {
-  if (!Number.isInteger(n) || n < 0 || n > 99_999) return String(n);
-  if (n < 1000) return below1000(n, locale);
-  const th = Math.floor(n / 1000);
-  const rest = n % 1000;
-  const thousands = `${below100(th, locale)} ${THOUSAND[locale]}`;
-  if (rest === 0) return thousands;
-  const tail = below1000(rest, locale);
-  return locale === "en" && rest < 100 ? `${thousands} and ${tail}` : `${thousands} ${tail}`;
+  if (!Number.isInteger(n) || n < 0 || n > 999_999_999) return String(n);
+  let rest = n;
+  const high: string[] = [];
+  for (const [size, word] of ABOVE_HUNDREDS) {
+    if (rest >= size) high.push(`${below100(Math.floor(rest / size), locale)} ${word[locale]}`);
+    rest %= size;
+  }
+  if (high.length === 0) return below1000(rest, locale);
+  if (rest === 0) return high.join(" ");
+  return `${high.join(" ")} ${locale === "en" && rest < 100 ? "and " : ""}${below1000(rest, locale)}`;
 }
 
 /** Title case for an English certificate: "Two Thousand and Sixteen". */

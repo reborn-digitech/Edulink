@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChartBarIcon, ClipboardTextIcon, ExamIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
+import { ArrowCounterClockwiseIcon, ChartBarIcon, ClipboardTextIcon, ExamIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { attendAgainShown } from "@/lib/academics-registration";
 import { examCellHome } from "@/lib/exam-cell";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -35,7 +36,7 @@ export default async function ExamCellPage({ searchParams }: { searchParams: Pro
   const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
   const { ok, error } = await searchParams;
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
-  const home = await examCellHome(ctx);
+  const [home, again] = await Promise.all([examCellHome(ctx), attendAgainShown(ctx.schoolId)]);
   return (
     <div className="space-y-5">
       <PageHeader
@@ -46,6 +47,11 @@ export default async function ExamCellPage({ searchParams }: { searchParams: Pro
             <Button asChild variant="secondary" icon={<SealCheckIcon weight="duotone" className="size-5" />}>
               <Link href="/exam-cell/after">{t("examCell.afterTitle")}</Link>
             </Button>
+            {again ? (
+              <Button asChild variant="secondary" icon={<ArrowCounterClockwiseIcon weight="duotone" className="size-5" />}>
+                <Link href="/admin/academics/registration">{t("academics.againListTitle")}</Link>
+              </Button>
+            ) : null}
             <Button asChild variant="secondary" icon={<ChartBarIcon weight="duotone" className="size-5" />}>
               <Link href="/exam-cell/analytics">{t("examCell.analyticsTitle")}</Link>
             </Button>
@@ -62,7 +68,7 @@ export default async function ExamCellPage({ searchParams }: { searchParams: Pro
               {home.graceWaiting.map((g) => (
                 <li key={g.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
                   <div className="min-w-0 text-sm">
-                    <p className="font-medium text-fg">{t("examCell.graceLine", { student: g.studentName, marks: g.marks, course: g.courseCode })}</p>
+                    <p className="font-medium text-fg">{t("examCell.graceLine", { student: g.studentName, marks: g.marks, course: g.partName ? `${g.courseCode} (${g.partName})` : g.courseCode })}</p>
                     <p className="text-fg-muted">
                       {g.sessionName} · {t(g.rule === "TO_PASS" ? "examCell.ruleTO_PASS" : "examCell.ruleTO_CLASS")} · {g.reason}
                     </p>

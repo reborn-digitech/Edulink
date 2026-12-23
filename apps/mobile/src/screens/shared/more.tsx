@@ -70,7 +70,7 @@ export function More() {
         <Icon name="caretRight" size={18} color={th.fgSubtle} weight="bold" />
       </Pressable>
       {role
-        ? menuFor(role, me.modules ?? [], dutiesOfMe(me), me.streams ?? [], featuresOf(me), isCollegeKind(me.institutionKind), menuScreensKeptOf(me)).map(({ group, items }) =>
+        ? menuFor(role, me.modules ?? [], dutiesOfMe(me), me.streams ?? [], featuresOf(me), isCollegeKind(me.institutionKind) || me.childrenAtCollegesOnly === true, menuScreensKeptOf(me), me.committeeSeats).map(({ group, items }) =>
             group === ME_MENU_GROUP ? (
               <Card key={group} title={t(MENU_GROUP_KEY[group])}>
                 {items.map((item) => (

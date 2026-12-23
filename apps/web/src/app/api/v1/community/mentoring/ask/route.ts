@@ -7,7 +7,7 @@ import { apiRefused } from "@/lib/api-reads/admin";
 /**
  * POST /api/v1/community/mentoring/ask — the web's `askForMentor`: a pupil
  * asks their own school. It grants nothing; the office decides, then a
- * guardian. The library's refusals ("say a bit more", "already asked",
+ * guardian, or an adult college student for themself. The library's refusals ("say a bit more", "already asked",
  * "three waiting") come back as 422 in the pupil's language.
  */
 export async function POST(request: Request) {

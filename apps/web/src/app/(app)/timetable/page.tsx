@@ -8,7 +8,7 @@ import { todayKey, addDaysToKey, formatDateKey, isDateKey } from "@/lib/dates";
 import { Card, CardBody } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { WeekGridView } from "@/components/timetable/week-grid";
-import { getLocale, getT } from "@/lib/i18n/server";
+import { getLocale, getT, readerAtCollege } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
 import { isCollegeKind } from "@edulink/contracts";
 import { myCollegeWeek } from "@/lib/family-college";
@@ -62,7 +62,9 @@ export default async function MyTimetablePage({
     return (
       <div className="space-y-6">
         <PageHeader title={t("timetable.myTitle")} description={[t("familyGaps.myCollegeWeekBody"), week.termName ? t("familyGaps.termLabel", { term: week.termName }) : null].filter(Boolean).join(" ")} />
-        {week.termId === null ? (
+        {week.periods.length === 0 ? (
+          <EmptyState icon={<CalendarBlankIcon weight="duotone" className="size-8" />} title={t("timetable.noTimetableYet")} description={t("timetable.noTimetableYetCollege")} />
+        ) : week.termId === null ? (
           <EmptyState icon={<CalendarBlankIcon weight="duotone" className="size-8" />} title={t("timetable.nothingYet")} description={t("familyGaps.noTermYet")} />
         ) : (
           <Card data-testid="my-college-week">
@@ -161,6 +163,7 @@ export default async function MyTimetablePage({
             </p>
             <WeekGridView
               locale={locale}
+              college={await readerAtCollege()}
               {...grid}
               showClass={ctx.role === "TEACHER" || spansClasses}
               showTeacher={ctx.role === "STUDENT"}

@@ -1,6 +1,6 @@
 import { enquiriesPageSchema, enquiryOpenedSchema, enquiryOpenBodySchema } from "@edulink/contracts";
 import { AccessError } from "@/lib/tenancy";
-import { listEnquiries, openEnquiry } from "@/lib/enquiries";
+import { listEnquiries, openEnquiry, websiteQuestionCounts } from "@/lib/enquiries";
 import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { requireApiSession } from "@/lib/api-reads/shared";
 import { refused } from "../helpers";
@@ -10,9 +10,9 @@ export async function GET() {
   try {
     const ctx = await requireApiSession();
     if (!ctx.role) throw new AccessError("access.wrongRoleForThisAction");
-    const { sent, inbox } = await listEnquiries(ctx);
+    const [{ sent, inbox }, website] = await Promise.all([listEnquiries(ctx), websiteQuestionCounts(ctx)]);
     const out = (rows: typeof sent) => rows.map((e) => ({ ...e, lastMessageAt: e.lastMessageAt.toISOString() }));
-    return ok(enquiriesPageSchema.parse({ sent: out(sent), inbox: out(inbox) }));
+    return ok(enquiriesPageSchema.parse({ sent: out(sent), inbox: out(inbox), ...(website ? { website } : {}) }));
   } catch (error) {
     return apiFailure(error, "api/v1/shared/enquiries");
   }

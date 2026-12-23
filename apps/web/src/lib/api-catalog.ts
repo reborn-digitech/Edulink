@@ -89,3 +89,10 @@ ENDPOINTS.push(...SOCIAL);
 import { PASSES } from "./api-catalog/passes";
 ENDPOINTS.push(...PASSES);
 // end plans-pay
+// approvals-cases (24 Dec 2026): the approvals register with its points, the case desk, the code of conduct.
+import { APPROVALS } from "./api-catalog/approvals";
+import { APPROVAL_POINTS } from "./api-catalog/approval-points";
+import { CASES } from "./api-catalog/cases";
+import { CONDUCT } from "./api-catalog/conduct";
+ENDPOINTS.push(...APPROVALS, ...APPROVAL_POINTS, ...CASES, ...CONDUCT);
+// end approvals-cases

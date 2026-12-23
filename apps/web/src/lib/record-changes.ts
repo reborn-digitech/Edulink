@@ -6,7 +6,7 @@ import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { readJsonArray, writeJson } from "./json";
-import { codedValues, EMPTY_RECORD, recordView, recordViewer, savePupilRecord } from "./pupil-records";
+import { categoryToSave, codedValues, collegePlace, EMPTY_RECORD, recordView, recordViewer, savePupilRecord } from "./pupil-records";
 import type { ActiveContext } from "./session";
 
 /**
@@ -97,11 +97,18 @@ export async function fileRecordChange(ctx: ActiveContext, studentMembershipId: 
   const pupil = await db.membership.findUnique({ where: { id: studentMembershipId }, select: { status: true, leftAt: true } });
   if (!pupil || pupil.status !== "ACTIVE" || pupil.leftAt) throw new AccessError("recordChanges.pupilHasLeft");
 
+  // The college's list of categories is asked for as `category`, the field the office reads and applies. The rest of what
+  // only a college's record holds is refused by its name, and never left out without a word: the student's own phone and
+  // email are the office's to enter, and a school's record has none of the three.
+  const place = await collegePlace(viewer.schoolId);
+  const notAsked = (["studentPhone", "studentEmail", ...(place ? [] : (["socialCategory"] as const))] as const).find((f) => input.changes[f] !== undefined);
+  if (notAsked) throw new RuleRefusal(place ? "recordChanges.refuseOwnContact" : "recordChanges.refuseCollegeField", 422, undefined, `changes.${notAsked}`);
+  const { category } = await categoryToSave(place, studentMembershipId, input.changes);
   const coded = await codedValues(studentMembershipId, input.changes);
   const present = await presentValues(studentMembershipId);
   const changes: Change[] = [];
   for (const field of RECORD_CHANGE_FIELDS) {
-    const typed = (input.changes as Record<string, string | null | undefined>)[field];
+    const typed = field === "category" ? category : (input.changes as Record<string, string | null | undefined>)[field];
     if (typed === undefined) continue;
     let to: string | null = typeof typed === "string" ? typed.trim() || null : null;
     if (field === "motherTongue") to = coded.motherTongue ?? null;

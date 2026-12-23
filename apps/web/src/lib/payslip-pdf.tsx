@@ -6,6 +6,7 @@ import { dictionaryFor, translatorFor, type Locale, type TranslationKey } from "
 import type { PayslipLine } from "@edulink/contracts";
 import type { PayslipDocument } from "./payroll";
 import { CODE_LABEL_KEY } from "./payroll-rules";
+import { payNotes } from "./payslip-notes";
 import { formatDateKey } from "./dates";
 import { numberToWords } from "./words";
 
@@ -43,6 +44,7 @@ const styles = StyleSheet.create({
   head: { flexDirection: "row", backgroundColor: "#f1f4f8", paddingVertical: 3, paddingHorizontal: 4, fontSize: 8.5, color: MUTED },
   row: { flexDirection: "row", borderBottomWidth: 0.5, borderBottomColor: LINE, paddingVertical: 3, paddingHorizontal: 4 },
   name: { flex: 3 },
+  lineNote: { fontSize: 7.5, color: MUTED },
   num: { flex: 2, textAlign: "right" },
   total: { flexDirection: "row", paddingVertical: 4, paddingHorizontal: 4, fontWeight: 700, borderTopWidth: 0.75, borderTopColor: INK },
   net: { marginTop: 14, padding: 10, borderWidth: 0.75, borderColor: INK, flexDirection: "row", justifyContent: "space-between", fontSize: 12, fontWeight: 700 },
@@ -60,6 +62,7 @@ function money(paise: number, locale: Locale): string {
 const labelOf = (l: PayslipLine, t: T) => l.label || t(CODE_LABEL_KEY[l.code] as TranslationKey);
 
 function Table({ title, lines, total, t, locale, showFull }: { title: string; lines: PayslipLine[]; total: number; t: T; locale: Locale; showFull: boolean }) {
+  const say = { money: (p: number) => money(p, locale), day: (k: string) => formatDateKey(k, { day: "numeric", month: "short" }, locale), month: (m: string) => formatDateKey(`${m}-01`, { month: "long", year: "numeric" }, locale) };
   return (
     <View style={styles.column}>
       <View style={styles.head}>
@@ -69,7 +72,12 @@ function Table({ title, lines, total, t, locale, showFull }: { title: string; li
       </View>
       {lines.map((l, i) => (
         <View key={`${l.code}-${i}`} style={styles.row}>
-          <Text style={styles.name}>{labelOf(l, t)}</Text>
+          <View style={styles.name}>
+            <Text>{labelOf(l, t)}</Text>
+            {payNotes(t, l, say).map((note) => (
+              <Text key={note} style={styles.lineNote}>{note}</Text>
+            ))}
+          </View>
           {showFull ? <Text style={styles.num}>{money(l.fullPaise, locale)}</Text> : null}
           <Text style={styles.num}>{money(l.paise, locale)}</Text>
         </View>
@@ -103,6 +111,9 @@ function SlipPage({ d }: { d: PayslipDocument }) {
     [t("payroll.pdfEsi"), d.esiNumber ?? "—"],
   ];
   const rupees = Math.floor(Math.max(0, s.netPaise) / 100);
+  const paise = Math.max(0, s.netPaise) % 100;
+  const words = numberToWords(rupees, d.locale);
+  const netWords = paise === 0 ? t("payroll.pdfNetWords", { words }) : paise === 1 ? t("payroll.pdfNetWordsPaisa", { words }) : t("payroll.pdfNetWordsPaise", { words, paise: numberToWords(paise, d.locale) });
   return (
     <Page size="A4" style={styles.page}>
       <Text style={styles.title}>{d.employerName}</Text>
@@ -127,9 +138,10 @@ function SlipPage({ d }: { d: PayslipDocument }) {
         <Text>{t("payroll.pdfNet")}</Text>
         <Text>{money(s.netPaise, d.locale)}</Text>
       </View>
-      {rupees <= 99_999_999 ? <Text style={styles.words}>{t("payroll.pdfNetWords", { words: numberToWords(rupees, d.locale) })}</Text> : null}
+      {rupees <= 99_999_999 ? <Text style={styles.words}>{netWords}</Text> : null}
       {employer.length ? (
-        <View style={{ marginTop: 12 }}>
+        // A row, as for the two tables above: a Table takes its share of the WIDTH, and in a plain box took it of the height.
+        <View style={{ marginTop: 12, flexDirection: "row" }}>
           <Table title={t("payroll.pdfEmployer")} lines={employer} total={s.employerPaise} t={t} locale={d.locale} showFull={false} />
         </View>
       ) : null}

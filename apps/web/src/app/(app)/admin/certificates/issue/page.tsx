@@ -3,7 +3,12 @@ import Link from "next/link";
 import { EnvelopeOpenIcon, MagnifyingGlassIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { requireRole } from "@/lib/tenancy";
 import { db } from "@/lib/db";
+import { isCollegeKind } from "@edulink/contracts";
+import { institutionKindOf } from "@/lib/modules";
+import { raggingOrderStands } from "@/lib/cases/ragging-order";
 import { templatesView } from "@/lib/certificates";
+import { RAGGING_CERTIFICATE_KINDS } from "@/lib/certificate-rules";
+import { completionState } from "@/lib/college-records";
 import { officeRequest, officeRequests } from "@/lib/certificate-requests";
 import { pupilRecordFor } from "@/lib/pupil-records";
 import { signerReadiness } from "@/lib/signatures";
@@ -86,9 +91,12 @@ export default async function IssueCertificatePage({ searchParams }: { searchPar
   const missingLabels = record ? record.missing.map((f) => t(`pupilRecord.${f}` as TranslationKey)) : [];
   // Will the chosen template's lines print? A signer with no picture on file prints a bare line (10 Oct 2026).
   const chosenTemplate = view.templates.find((x) => x.id === templateId) ?? null;
+  const college = isCollegeKind(await institutionKindOf(ctx.schoolId));
+  const completion = college && record && chosenTemplate ? await completionState(ctx.schoolId, record.studentMembershipId, chosenTemplate.kind) : null;
+  const asksRagging = college && chosenTemplate !== null && RAGGING_CERTIFICATE_KINDS.includes(chosenTemplate.kind);
   const readiness = chosenTemplate ? await signerReadiness(ctx, chosenTemplate.layout) : { lines: [], sealMissing: false };
   const side = (slot: "LEFT" | "RIGHT") => t(slot === "LEFT" ? "certificates.sideLeft" : "certificates.sideRight");
-  const roleWord = (role: string) => t(role === "ADMIN" ? "role.admin" : "role.principal");
+  const roleWord = (role: string) => t(role === "ADMIN" ? (college ? "role.collegeAdmin" : "role.admin") : college ? "iqac.designation.PRINCIPAL" : "role.principal");
   const signatureWarnings = [
     ...readiness.lines.filter((l) => !l.onFile).map((l) => (l.mine ? t("certificates.signatureMine", { side: side(l.slot) }) : t("certificates.signatureOther", { side: side(l.slot), role: roleWord(l.role) }))),
     ...(readiness.sealMissing ? [t("certificates.sealMissing")] : []),
@@ -173,6 +181,9 @@ export default async function IssueCertificatePage({ searchParams }: { searchPar
               templates={templates.map((x) => ({ id: x.id, name: x.name, kind: x.kind }))}
               selectedId={record?.studentMembershipId ?? selectedId}
               templateId={templateId}
+              asksRagging={asksRagging}
+              raggingOrder={asksRagging && record !== null && (await raggingOrderStands(ctx.schoolId, record.studentMembershipId))}
+              earlierTerms={completion?.state === "EARLIER_TERMS" ? { earned: completion.earned, needed: completion.needed, courses: completion.courses } : null}
               query={q}
               requestId={request?.id}
               purpose={request?.purpose ?? ""}

@@ -19,7 +19,7 @@ const facultyFor = cache(async (slug: string): Promise<{ limited: boolean; list:
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const t = await getT();
+  const t = await getT("COLLEGE");
   const { slug } = await params;
   const { list } = await facultyFor(slug);
   return { title: list.collegeName ? t("collegeDesks.publicTitle", { college: list.collegeName }) : t("collegeDesks.publicTitleNone") };

@@ -57,7 +57,9 @@ export type BankImportLine = {
 };
 export type BankImportPreview = { lines: BankImportLine[]; counts: Record<BankImportOutcome, number> };
 
+/** What one check reads. A longer statement is refused whole: read in part, the office believed all of it was in the books. */
 const MAX_LINES = 2000;
+const MAX_TEXT = 500_000;
 const CODE_MIN = 6;
 
 function pickColumn(headers: string[], ...patterns: RegExp[]): string | null {
@@ -154,7 +156,9 @@ export function referenceFromLine(reference: string, description: string): strin
  */
 export async function previewBankImport(ctx: ActiveContext, csv: string): Promise<BankImportPreview> {
   const caller = requireFeesOffice(ctx);
-  const parsed = parseCsv(csv.slice(0, 500_000));
+  if (csv.length > MAX_TEXT) throw new AccessError("officeBulk.bankTextTooLong");
+  const parsed = parseCsv(csv);
+  if (parsed.rows.length > MAX_LINES) throw new AccessError("officeBulk.bankTooManyLines", "FORBIDDEN", { lines: parsed.rows.length, max: MAX_LINES });
   const headers = parsed.headers;
   const dateCol = pickColumn(headers, /^(txn |value |transaction |posting )?date$/, /date/);
   const descCol = pickColumn(headers, /^(description|narration|particulars|details|remarks)$/, /descr|narrat|particular|detail|remark/);
@@ -175,7 +179,7 @@ export async function previewBankImport(ctx: ActiveContext, csv: string): Promis
       where: { schoolId: caller.schoolId, OR: [{ reference: { not: null } }, { method: "UPI", status: { in: ["INITIATED", "CLAIMED"] } }] },
       select: { id: true, reference: true, note: true, method: true, status: true, amountPaise: true, studentMembershipId: true, student: { select: { user: { select: { name: true, preferredName: true } } } } },
     }),
-    db.membership.findMany({ where: { schoolId: caller.schoolId, role: "STUDENT", status: { in: ["ACTIVE", "PENDING"] }, studentCode: { not: null } }, select: { id: true, studentCode: true, user: { select: { name: true, preferredName: true } } }, take: 10_000 }),
+    db.membership.findMany({ where: { schoolId: caller.schoolId, role: "STUDENT", status: { in: ["ACTIVE", "PENDING"] }, studentCode: { not: null } }, select: { id: true, studentCode: true, user: { select: { name: true, preferredName: true } } } }),
   ]);
   const nameOf = (u: { name: string; preferredName: string | null }) => u.preferredName ?? u.name;
   // Several payments can carry one reference (a FAILED claim and the counter row keyed after it; a cheque number two
@@ -194,7 +198,7 @@ export async function previewBankImport(ctx: ActiveContext, csv: string): Promis
   const codes = pupils.map((p) => ({ code: squash(p.studentCode!), id: p.id, name: nameOf(p.user) })).filter((p) => p.code.length >= CODE_MIN);
 
   const seen = new Set<string>();
-  const lines: BankImportLine[] = parsed.rows.slice(0, MAX_LINES).map((cells, index) => {
+  const lines: BankImportLine[] = parsed.rows.map((cells, index) => {
     const line = parsed.lineNumbers[index] ?? index + 2;
     const description = (descCol ? cells[descCol] : "") ?? "";
     const rawRef = (refCol ? cells[refCol] : "") ?? "";

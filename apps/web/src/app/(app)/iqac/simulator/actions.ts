@@ -82,7 +82,7 @@ export async function saveNaacScenarioAction(previous: FormState, formData: Form
 export async function saveNbaScenarioAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async () => {
     const ctx = await requireApiUser();
-    const list = await saveScenario(ctx, parsedSave({ kind: "NBA", year: Number(str(formData, "year")), departmentId: str(formData, "departmentId"), name: str(formData, "name"), inputs: JSON.parse(str(formData, "inputs") || "{}") }));
+    const list = await saveScenario(ctx, parsedSave({ kind: "NBA", year: Number(str(formData, "year")), departmentId: str(formData, "departmentId"), programmeId: str(formData, "programmeId") || undefined, name: str(formData, "name"), inputs: JSON.parse(str(formData, "inputs") || "{}") }));
     return { done: "insights.simSaved", load: list.items[0]?.id };
   });
 }

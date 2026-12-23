@@ -5,6 +5,7 @@ import { notify } from "./notify";
 import { audit } from "./audit";
 import { KEPT_SETTINGS_KEY } from "./modules";
 import { AccessError } from "./tenancy";
+import { confidentialComplaintRows } from "./iqac-confidential";
 import { getT } from "./i18n/server";
 import type { ActiveContext } from "./session";
 import { URGENT_REASONS, type AuditEntry, type ReportGroup, type ReportTarget } from "./safety-labels";
@@ -329,16 +330,28 @@ export async function listAudit(
    * rows are kept for two years. `before` is the last row of the page already read (its id, in this school): the next
    * page is what comes after it in (createdAt, id) order, so rows written while the reader pages do not shift it.
    */
-  const cursor = opts.before ? await db.auditLog.findFirst({ where: { id: opts.before, schoolId: session.schoolId }, select: { id: true, createdAt: true } }) : null;
-  const rows = await db.auditLog.findMany({
-    where: {
-      schoolId: session.schoolId,
-      ...(opts.action ? { action: { startsWith: opts.action } } : {}),
-      ...(cursor ? { OR: [{ createdAt: { lt: cursor.createdAt } }, { createdAt: cursor.createdAt, id: { lt: cursor.id } }] } : {}),
-    },
-    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-    take: Math.min(opts.take ?? 200, 500),
-  });
+  let cursor = opts.before ? await db.auditLog.findFirst({ where: { id: opts.before, schoolId: session.schoolId }, select: { id: true, createdAt: true } }) : null;
+  const take = Math.min(opts.take ?? 200, 500);
+  const page = async () =>
+    db.auditLog.findMany({
+      where: {
+        schoolId: session.schoolId,
+        ...(opts.action ? { action: { startsWith: opts.action } } : {}),
+        ...(cursor ? { OR: [{ createdAt: { lt: cursor.createdAt } }, { createdAt: cursor.createdAt, id: { lt: cursor.id } }] } : {}),
+      },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      take,
+    });
+  // The rows about a harassment or a ragging complaint stay in the table and off this page (iqac-confidential.ts). The
+  // page is filled up from the older rows: a short one would show that something was left out, and end the paging.
+  const rows: Awaited<ReturnType<typeof page>> = [];
+  for (;;) {
+    const read = await page();
+    const hidden = await confidentialComplaintRows(session.schoolId, read);
+    rows.push(...read.filter((r) => !hidden.has(r.id)).slice(0, take - rows.length));
+    if (rows.length >= take || read.length < take) break;
+    cursor = read[read.length - 1]!;
+  }
 
   // actorUserId has no relation (an actor may have left the school), so names
   // are looked up in one batch rather than per row.
@@ -368,9 +381,12 @@ export async function listAudit(
 /**
  * A row's meta as the trail shows it (the web's audit table prints each value as JSON, and GET /api/v1/admin/safety
  * hands the phone the same): all of it, but for the settings a switch-off keeps for the switch back on (modules.ts),
- * which are the module's own state and not a record of who did what.
+ * which are the module's own state and not a record of who did what; and but for the count of complaints that the
+ * operator's reads of the college were written with before 24 December 2026, as whoever is named in a case could find it
+ * there. A row of the operator's read says no such number now (operator-college.ts).
  */
 function shownMeta(action: string, meta: Record<string, unknown>): Record<string, unknown> {
+  if (action === "operator.read.college") return Object.fromEntries(Object.entries(meta).filter(([key]) => key !== "grievancesPastDue"));
   if (action !== "school.module.off") return meta;
   return Object.fromEntries(Object.entries(meta).filter(([key]) => key !== KEPT_SETTINGS_KEY));
 }

@@ -1,4 +1,4 @@
-import { BACKLOG_LIMIT_YEARS, DEFAULT_GRADING_TABLE, DEFAULT_PASSING_RULES, RESULT_CLASSES, type ExamLateFeeSlab } from "@edulink/contracts";
+import { academicYearOf, BACKLOG_LIMIT_YEARS, DEFAULT_GRADING_TABLE, DEFAULT_PASSING_RULES, GRADE_LETTERS, RESULT_CLASSES, type ExamLateFeeSlab } from "@edulink/contracts";
 import { parseCsvRecords, toCsvValue } from "./csv";
 
 /**
@@ -14,8 +14,13 @@ import { parseCsvRecords, toCsvValue } from "./csv";
  * float drifted.
  */
 
+/** A form not yet sent, or refused: it may be corrected and sent, by the student while the window is open, by the controller while the session takes forms. */
+export const NOT_SENT: readonly string[] = ["DRAFT", "REFUSED"];
+
 export type GradeRow = { grade: string; points: number; minPercent: number };
 export type ClassBand = { cls: (typeof RESULT_CLASSES)[number]; minSgpa: number };
+/** A class and the lowest percentage of marks that earns it. */
+export type PercentBand = { cls: ClassBand["cls"]; minPercent: number };
 export type ExamRules = {
   internalMax: number;
   externalMax: number;
@@ -26,6 +31,11 @@ export type ExamRules = {
   graceMaxPerCourse: number;
   graceMaxPerSession: number;
   classBands: ClassBand[];
+  /** Present only where the class goes by the percentage of marks, or the programme is finished by its courses: a key added for a scheme that says neither would change `gradedBy` and make every draft stale. */
+  classBy?: "PERCENT";
+  percentBands?: PercentBand[];
+  subjectDistinctionPercent?: number;
+  finishBy?: "COURSES";
 };
 
 function parseJson(raw: string | null | undefined): unknown {
@@ -38,7 +48,7 @@ function parseJson(raw: string | null | undefined): unknown {
 }
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
-/** A scheme's grading table, highest first; the UGC's ten-point table when it carries none. */
+/** A scheme's grading table, highest first; the UGC's ten-point table when it carries none. An AB of nought points is the absent mark; one worth points is a grade (AA, AB, BB). */
 export function gradingTableOf(raw: string | null | undefined): GradeRow[] {
   const parsed = parseJson(raw);
   const rows = Array.isArray(parsed)
@@ -46,7 +56,7 @@ export function gradingTableOf(raw: string | null | undefined): GradeRow[] {
         .map((r) => (r && typeof r === "object" ? (r as Record<string, unknown>) : null))
         .filter((r): r is Record<string, unknown> => r !== null)
         .map((r) => ({ grade: String(r.grade ?? ""), points: num(r.points), minPercent: num(r.minPercent) ?? num(r.min) }))
-        .filter((r): r is GradeRow => r.grade !== "" && r.grade !== "AB" && r.points !== null && r.minPercent !== null)
+        .filter((r): r is GradeRow => r.grade !== "" && !(r.grade === "AB" && r.points === 0) && r.points !== null && r.minPercent !== null)
     : [];
   const table = rows.length >= 2 ? rows : [...DEFAULT_GRADING_TABLE];
   return [...table].sort((a, b) => b.minPercent - a.minPercent);
@@ -56,8 +66,9 @@ export function gradingTableOf(raw: string | null | undefined): GradeRow[] {
  * A scheme's passing rules as the exam cell reads them. The academics
  * module's scheme names one lowest percentage a course passes at
  * (`minPercentPerCourse`), the ATKT limit and the internal and external
- * maxima; the per-head minima, grace caps and class bands fall back to
- * DEFAULT_PASSING_RULES unless the scheme carries its own.
+ * maxima; the grace caps and class bands fall back to DEFAULT_PASSING_RULES
+ * and each part's minimum to the course's percentage, unless the scheme
+ * carries its own (EXAM-02). A part's minimum of 0 is a saved "none".
  */
 export function rulesOf(raw: string | null | undefined): ExamRules {
   const p = (parseJson(raw) ?? {}) as Record<string, unknown>;
@@ -79,7 +90,20 @@ export function rulesOf(raw: string | null | undefined): ExamRules {
     graceMaxPerCourse: num(p.graceMaxPerCourse) ?? d.graceMaxPerCourse,
     graceMaxPerSession: num(p.graceMaxPerSession) ?? d.graceMaxPerSession,
     classBands: (bands.length > 0 ? bands : [...d.classBands]).sort((a, b) => b.minSgpa - a.minSgpa),
+    ...(p.classBy === "PERCENT" ? percentRulesOf(p) : {}),
+    ...(p.finishBy === "COURSES" ? { finishBy: "COURSES" as const } : {}),
   };
+}
+
+/** What a class by the percentage of marks is worked out from; read only where the scheme chose it. */
+function percentRulesOf(p: Record<string, unknown>): Pick<ExamRules, "classBy" | "percentBands" | "subjectDistinctionPercent"> {
+  const percentBands = (Array.isArray(p.percentBands) ? (p.percentBands as unknown[]) : [])
+    .map((b) => (b && typeof b === "object" ? (b as Record<string, unknown>) : {}))
+    .filter((b) => (RESULT_CLASSES as readonly string[]).includes(String(b.cls)) && num(b.minPercent) !== null)
+    .map((b) => ({ cls: b.cls as PercentBand["cls"], minPercent: num(b.minPercent)! }))
+    .sort((a, b) => b.minPercent - a.minPercent);
+  const distinction = num(p.subjectDistinctionPercent);
+  return { classBy: "PERCENT", percentBands, ...(distinction === null ? {} : { subjectDistinctionPercent: distinction }) };
 }
 
 /**
@@ -94,11 +118,20 @@ export function examRulesSaved(raw: string | null | undefined): boolean {
   return num(p.internalMax) !== null && num(p.externalMax) !== null && num(p.atktLimit) !== null && (num(p.minPercentPerCourse) ?? num(p.minTotalPercent)) !== null;
 }
 
+/** What a result is worked out from, as one comparable string: every figure of a scheme but its grace limits. */
+export const gradedBy = (rules: ExamRules, table: readonly GradeRow[]): string => JSON.stringify([{ ...rules, graceMaxPerCourse: 0, graceMaxPerSession: 0 }, table.map((g) => [g.grade, g.points, g.minPercent])]);
+
 /** The grade and points (tenths) for a percentage (in thousandths of a percent, so 39.999 % is not 40 %). */
 export function gradeFor(percentMilli: number, table: readonly GradeRow[]): { grade: string; pointsTenths: number } {
   for (const row of table) if (percentMilli >= row.minPercent * 1000) return { grade: row.grade, pointsTenths: Math.round(row.points * 10) };
   const last = table[table.length - 1];
   return { grade: last?.grade ?? "F", pointsTenths: 0 };
+}
+
+/** The letter a failed course carries: the scheme's own nought-point letter where the college typed one the UGC's table does not have, else F. */
+export function failGradeOf(table: readonly GradeRow[]): string {
+  const last = table[table.length - 1];
+  return last && last.points === 0 && !(GRADE_LETTERS as readonly string[]).includes(last.grade) ? last.grade : "F";
 }
 
 export type CourseMarks = {
@@ -174,6 +207,16 @@ export function classFor(sgpaHundredthsValue: number | null, bands: readonly Cla
   return null;
 }
 
+/**
+ * THE RESULTS THAT COUNT towards a student's standing. A course passed and no longer owed stands on its pass: where a
+ * corrected result passed it only after a repeat session had marked the student absent, the absence is left out. `owed`
+ * is the courses of the student's backlogs not cleared; one owed again counts at its latest result, as before.
+ */
+export function countingRows<T extends { courseId: string; passed: boolean }>(rows: readonly T[], owed: ReadonlySet<string>): T[] {
+  const passed = new Set(rows.filter((r) => r.passed).map((r) => r.courseId));
+  return rows.filter((r) => r.passed || owed.has(r.courseId) || !passed.has(r.courseId));
+}
+
 /** A term's standing: every course passed; failures within the ATKT limit (allowed to keep terms); or more. */
 export function termStatusOf(failed: number, atktLimit: number): "PASS" | "ATKT" | "FAIL" {
   if (failed === 0) return "PASS";
@@ -200,9 +243,21 @@ export function parseSlabs(raw: string | null | undefined): ExamLateFeeSlab[] {
     .map((r) => ({ fromDateKey: r.fromDateKey as string, paise: Math.max(0, Math.round(num(r.paise)!)) }));
 }
 
-/** A form's fee: each regular course at the course rate, each backlog at the backlog rate. */
-export function formFee(courses: readonly { kind: "REGULAR" | "BACKLOG" }[], rates: { feePerCoursePaise: number; feePerBacklogPaise: number }): number {
-  return courses.reduce((a, c) => a + (c.kind === "BACKLOG" ? rates.feePerBacklogPaise : rates.feePerCoursePaise), 0);
+type PaperRates = { feePerCoursePaise: number; feePerBacklogPaise: number };
+/** One paper's fee at the session's rates: a regular course at the course rate, a backlog at the backlog rate. */
+export const paperFee = (kind: "REGULAR" | "BACKLOG", rates: PaperRates): number => (kind === "BACKLOG" ? rates.feePerBacklogPaise : rates.feePerCoursePaise);
+/** A form's fee, over the papers to sit: each at what it was charged (`paise`) where a charge for it stands, else at the session's rate. */
+export function formFee(courses: readonly { kind: "REGULAR" | "BACKLOG"; paise?: number }[], rates: PaperRates): number {
+  return courses.reduce((a, c) => a + (c.paise ?? paperFee(c.kind, rates)), 0);
+}
+
+/** How a form's charges stand taken together: paid only when every one is. A cancelled charge asks nothing, so it speaks only when there is no other. */
+export function chargesStatus(charges: readonly { status: string; paidPaise: number }[]): string | null {
+  const standing = charges.filter((c) => c.status !== "CANCELLED");
+  const states = new Set(standing.map((c) => c.status));
+  if (states.size <= 1) return standing[0]?.status ?? charges[0]?.status ?? null;
+  if (states.has("OPEN") || states.has("PART")) return standing.some((c) => c.paidPaise > 0) ? "PART" : "OPEN";
+  return states.has("PAID") ? "PAID" : standing[0]!.status;
 }
 
 /**
@@ -232,14 +287,36 @@ export function toMilli(marks: number, maxMarks: number): number | null {
   return Math.abs(milli - marks * 1000) < 1e-6 ? milli : null;
 }
 
+const yearsOn = (day: Date, years: number): string => {
+  const d = new Date(day);
+  d.setUTCFullYear(d.getUTCFullYear() + years);
+  return d.toISOString().slice(0, 10);
+};
 /** The last day a backlog may be sat: BACKLOG_LIMIT_YEARS after the first failure, as a date key. */
 export function backlogLastDay(firstFailedAt: Date): string {
-  const d = new Date(firstFailedAt);
-  d.setUTCFullYear(d.getUTCFullYear() + BACKLOG_LIMIT_YEARS);
-  return d.toISOString().slice(0, 10);
+  return yearsOn(firstFailedAt, BACKLOG_LIMIT_YEARS);
 }
-export function backlogLapsed(firstFailedAt: Date, today: string): boolean {
-  return today > backlogLastDay(firstFailedAt);
+/** What limits a student's old papers by the programme: its most years, the day of admission on record (a date key) and the entry year of the present seat. */
+export type PaperLimit = { maxYears: number | null; admittedOn: string | null; entryYear: number };
+/**
+ * THE LAST DAY AN OLD PAPER MAY BE SAT, as a date key: the day of admission and the programme's most years, whenever the
+ * paper was failed. Where either is missing the rule is `backlogLastDay`. So it is where the day of admission falls in
+ * neither the calendar year nor the college year of entry: the record then holds an earlier admission here, to another
+ * programme, and its years are not this one's.
+ */
+export function lastDayOf(firstFailedAt: Date, limit?: PaperLimit): string {
+  if (!limit?.maxYears || !limit.admittedOn) return backlogLastDay(firstFailedAt);
+  if (Number(limit.admittedOn.slice(0, 4)) !== limit.entryYear && academicYearOf(limit.admittedOn) !== limit.entryYear) return backlogLastDay(firstFailedAt);
+  return yearsOn(new Date(`${limit.admittedOn}T00:00:00Z`), limit.maxYears);
+}
+export function backlogLapsed(firstFailedAt: Date, today: string, limit?: PaperLimit): boolean {
+  return today > lastDayOf(firstFailedAt, limit);
+}
+/** Whether a backlog left out of this examination may find no later one inside its limit: its last day is less than a year away, as some colleges examine a paper once a year. */
+export function mayLapseIfLeft(firstFailedAt: Date, today: string, limit?: PaperLimit): boolean {
+  const inAYear = new Date(`${today}T00:00:00Z`);
+  inAYear.setUTCFullYear(inAYear.getUTCFullYear() + 1);
+  return lastDayOf(firstFailedAt, limit) < inAYear.toISOString().slice(0, 10);
 }
 
 /**
@@ -250,17 +327,22 @@ export function backlogLapsed(firstFailedAt: Date, today: string): boolean {
  * owner described it (PRN first, then the seat number and the course); the
  * header is read by name, so a file in another order still reads. "AB" in
  * EXTERNAL is absent. UNTESTED against a real university file.
+ *
+ * A file with both the columns PART and MARKS has one line a part for a course with its own table: the line's `part`
+ * holds them. A line that leaves PART empty reads as before. A figure there that is no number is kept as null, so that
+ * the import can leave out the whole student and not only the line.
  */
 export const RESULT_FILE_COLUMNS = ["PRN", "SEAT_NO", "COURSE_CODE", "INTERNAL", "EXTERNAL", "TOTAL", "GRADE"] as const;
-export type ResultFileRow = { line: number; prn: string; seatNo: string; courseCode: string; internal: number | null; external: number | null; absent: boolean };
+export type ResultFileRow = { line: number; prn: string; seatNo: string; courseCode: string; internal: number | null; external: number | null; absent: boolean; /** The part named on the line and its mark, where the file has the columns PART and MARKS. */ part?: { name: string; marks: number | null; absent: boolean } };
 export function parseResultFile(textIn: string): { rows: ResultFileRow[]; bad: { line: number; key: string; reason: "columns" | "marks" }[] } {
   const { records, lineNumbers } = parseCsvRecords(textIn.trim());
   const [header, ...body] = records;
   const at = (name: string) => (header ?? []).findIndex((h) => h.trim().toUpperCase().replace(/[\s-]+/g, "_") === name);
-  const ix = { prn: at("PRN"), seat: at("SEAT_NO"), course: at("COURSE_CODE"), internal: at("INTERNAL"), external: at("EXTERNAL") };
+  const ix = { prn: at("PRN"), seat: at("SEAT_NO"), course: at("COURSE_CODE"), internal: at("INTERNAL"), external: at("EXTERNAL"), part: at("PART"), marks: at("MARKS") };
+  const byPart = ix.part >= 0 && ix.marks >= 0;
   const rows: ResultFileRow[] = [];
   const bad: { line: number; key: string; reason: "columns" | "marks" }[] = [];
-  if (ix.course < 0 || ix.external < 0 || (ix.prn < 0 && ix.seat < 0)) return { rows, bad: [{ line: 1, key: (header ?? []).join(","), reason: "columns" }] };
+  if (ix.course < 0 || (ix.external < 0 && !byPart) || (ix.prn < 0 && ix.seat < 0)) return { rows, bad: [{ line: 1, key: (header ?? []).join(","), reason: "columns" }] };
   body.forEach((cells, i) => {
     const line = lineNumbers[i + 1] ?? i + 2;
     if (cells.every((c) => c.trim() === "")) return;
@@ -271,11 +353,15 @@ export function parseResultFile(textIn: string): { rows: ResultFileRow[]; bad: {
     const ext = get(ix.external).toUpperCase();
     const int = get(ix.internal);
     const absent = ext === "AB" || ext === "ABS";
-    const external = absent ? null : ext === "" ? NaN : Number(ext);
+    const partName = byPart ? get(ix.part) : "";
+    const external = absent ? null : ext === "" ? (partName ? null : NaN) : Number(ext);
     const internal = int === "" ? null : Number(int);
     if (!courseCode || (!prn && !seatNo)) return bad.push({ line, key: `${prn || seatNo}/${courseCode}`, reason: "columns" }) && undefined;
     if ((external !== null && !Number.isFinite(external)) || (internal !== null && !Number.isFinite(internal))) return bad.push({ line, key: `${prn || seatNo}/${courseCode}`, reason: "marks" }) && undefined;
-    rows.push({ line, prn, seatNo, courseCode, internal, external, absent });
+    if (!partName) return rows.push({ line, prn, seatNo, courseCode, internal, external, absent }) && undefined;
+    const typed = get(ix.marks).toUpperCase();
+    const away = typed === "AB" || typed === "ABS";
+    rows.push({ line, prn, seatNo, courseCode, internal, external, absent, part: { name: partName, marks: away || typed === "" || !Number.isFinite(Number(typed)) ? null : Number(typed), absent: away } });
   });
   return { rows, bad };
 }
@@ -291,6 +377,9 @@ export function milliText(milli: number | null | undefined): string {
   if (milli === null || milli === undefined) return "";
   return (milli / 1000).toFixed(3).replace(/\.?0+$/, "");
 }
+
+/** A pass mark in marks, in thousandths: 40 % of 25 is 10, and 35 % of 50 is 17.5. */
+export const passMarkMilli = (maxMilli: number, minPercent: number): number => (maxMilli * minPercent) / 100;
 
 /** Hundredths as an SGPA: 825 → 8.25. */
 export const sgpaNumber = (h: number | null | undefined): number | null => (h === null || h === undefined ? null : Math.round(h) / 100);

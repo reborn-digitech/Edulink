@@ -97,8 +97,11 @@ export const industryGradeSchema = z.enum(INDUSTRY_GRADES);
 /**
  * THE AICTE INTERNSHIP RULE for a four-year B.Tech (AICTE Internship Policy:
  * Guidelines & Procedures, 2019, https://aicte.gov.in/sites/default/files/AICTE%20Internship%20Policy.pdf):
- * 14 to 20 credits of internship over the programme, 600 to 700 hours in all,
- * done in the summer windows after the second, fourth and sixth semesters.
+ * 14 to 20 credits over the programme, 600 to 700 hours in all, done in the
+ * vacations; its table names those after semesters 2 to 6. THE SCHEDULE IS A
+ * SUGGESTION the policy lets a college vary, so it is said on the pages and
+ * refuses nothing (RESEARCH-09, 22 December 2026); `windows` are the three
+ * summers of it, kept for the readers of this figure.
  * The credits of one internship are decided by the cell or the HOD when it
  * is evaluated — never computed from the hours here — and the programme's
  * running total may not pass the maximum.
@@ -122,22 +125,27 @@ export const INTERNSHIP_MAX_SEMESTER = 12;
 export const internshipWindowSchema = z.number().int().min(1).max(INTERNSHIP_MAX_SEMESTER);
 /**
  * WHICH RULE A STUDENT'S INTERNSHIPS ARE HELD TO (the owner's decision on TA-469 and TA-495, 14 November 2026), read
- * from the stored regulator of the student's programme. AICTE: the policy above (after semesters 2, 4 and 6, at most
- * 20 credits over the programme), for a programme whose regulator is AICTE, and for a student with no seat yet, whose
+ * from the stored regulator of the student's programme. AICTE: the policy above (at most
+ * 20 credits over the programme, after any semester of it since 22 December 2026), for a programme whose regulator is AICTE, and for a student with no seat yet, whose
  * programme is not known, as every student was held before. SCHEME: every other regulator (UGC, ICAR, BCI, PCI and
  * the rest): after any semester of the programme, the only ceiling the programme's total credits as its scheme sets
  * them, which is what the staff page already told those colleges (the ceiling is the assistant's reading, not the
  * owner's). A law internship keeps its own windows whichever rule holds.
+ * AICTE's credits are written for engineering and for a diploma alone (RESEARCH-09, 23 December 2026): a programme of
+ * another stream under AICTE, an MBA or an MCA, follows its scheme and no ceiling is checked (`uncapped`). One whose
+ * stream is not known is held to the 20, as before.
  */
 export const INTERNSHIP_RULE_KINDS = ["AICTE", "SCHEME"] as const;
 export const internshipRuleKindSchema = z.enum(INTERNSHIP_RULE_KINDS);
 export type InternshipRuleKind = z.infer<typeof internshipRuleKindSchema>;
-export const internshipRuleOfSchema = z.object({ kind: internshipRuleKindSchema, windows: z.array(z.number().int()), creditsMax: z.number().int() });
+export const internshipRuleOfSchema = z.object({ kind: internshipRuleKindSchema, windows: z.array(z.number().int()), creditsMax: z.number().int(), /** No ceiling is checked: `creditsMax` is then the programme's total, for a reader that knows no other. */ uncapped: z.boolean().optional() });
 export type InternshipRuleOf = z.infer<typeof internshipRuleOfSchema>;
-export function internshipRuleFor(programme: { regulator: string; durationYears: number; totalCredits: number } | null): InternshipRuleOf {
-  if (!programme || programme.regulator === "AICTE") return { kind: "AICTE", windows: [...AICTE_INTERNSHIP_BTECH.windows], creditsMax: AICTE_INTERNSHIP_BTECH.creditsMax };
-  const semesters = Math.max(1, Math.min(INTERNSHIP_MAX_SEMESTER, programme.durationYears * 2));
-  return { kind: "SCHEME", windows: Array.from({ length: semesters }, (_, n) => n + 1), creditsMax: programme.totalCredits };
+export function internshipRuleFor(programme: { regulator: string; durationYears: number; totalCredits: number; stream?: string | null; level?: string } | null): InternshipRuleOf {
+  const semesters = programme ? Math.max(1, Math.min(INTERNSHIP_MAX_SEMESTER, programme.durationYears * 2)) : INTERNSHIP_MAX_SEMESTER;
+  const windows = Array.from({ length: semesters }, (_, n) => n + 1);
+  if (programme?.regulator === "AICTE" && programme.stream && programme.stream !== "ENGINEERING" && programme.level !== "DIPLOMA") return { kind: "SCHEME", windows, creditsMax: programme.totalCredits, uncapped: true };
+  if (!programme || programme.regulator === "AICTE") return { kind: "AICTE", windows, creditsMax: AICTE_INTERNSHIP_BTECH.creditsMax };
+  return { kind: "SCHEME", windows, creditsMax: programme.totalCredits };
 }
 
 export const ALUMNI_GIFT_KINDS = ["DONATION", "ENDOWMENT", "SCHOLARSHIP", "IN_KIND"] as const;
@@ -328,6 +336,10 @@ export type DriveUpdate = z.infer<typeof driveUpdateSchema>;
 
 export const roundResultViewSchema = z.object({ round: z.number().int(), outcome: roundOutcomeSchema, feedback: z.string().nullable(), feedbackShared: z.boolean(), at: iso });
 
+/** What an offer is for. An internship is not a placement and stands on its own line; one that leads to a job counts as a job. */
+export const OFFER_KINDS = ["JOB", "INTERNSHIP", "INTERNSHIP_TO_JOB"] as const;
+export const offerKindSchema = z.enum(OFFER_KINDS);
+export type OfferKind = z.infer<typeof offerKindSchema>;
 export const offerViewSchema = z.object({
   id: z.string(),
   driveId: z.string(),
@@ -344,6 +356,8 @@ export const offerViewSchema = z.object({
   joinedAt: isoOrNull,
   dreamException: z.boolean(),
   createdAt: iso,
+  /** Null on an offer nobody has marked, which counts as before. */
+  kind: offerKindSchema.nullable().optional(),
 });
 export type OfferView = z.infer<typeof offerViewSchema>;
 
@@ -384,6 +398,8 @@ export const driveSummarySchema = z.object({
   nextAt: isoOrNull,
   applicants: z.number().int(),
   offers: z.number().int(),
+  /** The reader's own drive's standing offers nobody has marked as a job or an internship. */
+  unmarkedOffers: z.number().int().optional(),
   createdAt: iso,
 });
 export type DriveSummary = z.infer<typeof driveSummarySchema>;
@@ -430,11 +446,23 @@ export const offerSaveSchema = z.object({
    * answered 409 `placement.confirmHighOffer` unless this is true.
    */
   confirmedHigh: z.boolean().optional(),
+  /** Left out by a phone in use: the offer stays unmarked. */
+  kind: offerKindSchema.optional(),
 });
 export type OfferSave = z.infer<typeof offerSaveSchema>;
 
 /** POST /api/v1/placement/offers/{offerId}/joined */
 export const offerJoinedSchema = z.object({ joinedOn: dateKey });
+
+/** POST /api/v1/placement/offers/{offerId}/kind — the cell's own, also on a closed drive and an answered offer. */
+export const offerKindSaveSchema = z.object({
+  kind: offerKindSchema,
+  /** The job's yearly pay, 0 where it is not known yet: asked for when the pay on record is an internship's, or none. */
+  packageRupees: z.number().int().min(0).max(1_000_000_000).optional(),
+  /** As on an offer: the recorder has seen the warning about a figure far above the drive's highest package. */
+  confirmedHigh: z.boolean().optional(),
+});
+export type OfferKindSave = z.infer<typeof offerKindSaveSchema>;
 
 export const inviteResultSchema = z.object({ told: z.number().int(), eligible: z.number().int() });
 
@@ -485,6 +513,25 @@ export const placementTableSchema = z.object({
   bands: z.array(z.object({ band: salaryBandSchema, count: z.number().int() })),
   bySector: z.array(z.object({ sector: placementSectorSchema, companies: z.number().int(), offers: z.number().int() })),
   offersPerStudent: z.number().nullable(),
+  /** Offers nobody has marked as a job or an internship: counted as placements, and said. */
+  unmarkedOffers: z.number().int().optional(),
+  /** The internship offers made and not declined, which are in no other figure here: not in `placed`, `offers` or the salary. */
+  internships: z.object({ offers: z.number().int(), students: z.number().int() }).optional(),
+  /** The same students by level and length of course, as the national ranking asks: one salary for a degree and a master's is true of neither. A student with no programme on record stands under an empty level. */
+  byLevel: z
+    .array(
+      z.object({
+        level: z.string(),
+        durationYears: z.number().int(),
+        finalYear: z.number().int(),
+        placed: z.number().int(),
+        higherStudies: z.number().int(),
+        medianSalaryRupees: z.number().int().nullable(),
+        internshipOffers: z.number().int(),
+        unmarkedOffers: z.number().int(),
+      }),
+    )
+    .optional(),
 });
 export type PlacementTable = z.infer<typeof placementTableSchema>;
 
@@ -569,10 +616,13 @@ export const internshipViewSchema = z.object({
   /** The rule the student's programme holds this internship to, and the credits that rule lets the student's internships reach in all (TA-469, TA-495). Defaulted so an older server's answer still parses. */
   rule: internshipRuleKindSchema.default("AICTE"),
   creditsMax: z.number().int().default(AICTE_INTERNSHIP_BTECH.creditsMax),
+  uncapped: z.boolean().optional(),
 });
 export type InternshipView = z.infer<typeof internshipViewSchema>;
-/** `rule` is the AICTE policy's figures; `ruleKinds` the rules the college's programmes and these internships follow, AICTE first (TA-469, TA-495). */
-export const internshipListSchema = z.object({ internships: z.array(internshipViewSchema), creditsTotal: z.number().int().nullable(), rule: z.object({ creditsMin: z.number().int(), creditsMax: z.number().int(), hoursMin: z.number().int(), hoursMax: z.number().int(), windows: z.array(z.number().int()) }), ruleKinds: z.array(internshipRuleKindSchema).default(["AICTE"]), canDecide: z.boolean() });
+/** GET /api/v1/placement/internships?page= — 500 to a page, what waits for a decision first. */
+export const internshipListQuerySchema = z.object({ page: z.coerce.number().int().min(1).max(10_000).default(1) });
+/** `total`, `page` and `pages`: how many there are in all and which 500 these are (absent from an older server). `rule` is the AICTE policy's figures; `ruleKinds` the rules the college's programmes and these internships follow, AICTE first (TA-469, TA-495). */
+export const internshipListSchema = z.object({ internships: z.array(internshipViewSchema), total: z.number().int().optional(), page: z.number().int().optional(), pages: z.number().int().optional(), creditsTotal: z.number().int().nullable(), rule: z.object({ creditsMin: z.number().int(), creditsMax: z.number().int(), hoursMin: z.number().int(), hoursMax: z.number().int(), windows: z.array(z.number().int()) }), ruleKinds: z.array(internshipRuleKindSchema).default(["AICTE"]), /** Some of these programmes or internships have no ceiling checked. */ uncapped: z.boolean().optional(), canDecide: z.boolean() });
 
 /** POST /api/v1/student/internships — the student proposes one. */
 export const internshipProposeSchema = z.object({
@@ -598,7 +648,7 @@ export const internshipEvaluateSchema = z.object({
   industryGrade: industryGradeSchema.nullable().optional(),
   facultyVisitOn: dateKey.nullable().optional(),
   vivaMarks: z.number().int().min(0).max(100).nullable().optional(),
-  /** One internship's credits: the library holds the running total to the student's rule (20 under AICTE, the programme's total credits under its scheme, TA-469). */
+  /** One internship's credits: the library holds the running total to the student's rule (20 for engineering and a diploma under AICTE, none for another programme under it, the programme's total credits under its scheme, TA-469). */
   credits: z.number().int().min(1).max(400).nullable().optional(),
 });
 

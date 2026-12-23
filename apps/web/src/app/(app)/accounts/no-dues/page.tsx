@@ -57,7 +57,10 @@ export default async function NoDuesPage({ searchParams }: { searchParams: Promi
               {one.lines.map((l) => (
                 <tr key={l.desk}>
                   <td className="py-2 pr-3">{t(DESK_KEY(l.desk))}</td>
-                  <td className="py-2 pr-3 tabular-nums">{money(l.owedPaise, locale)}</td>
+                  <td className="py-2 pr-3 tabular-nums">
+                    {money(l.owedPaise, locale)}
+                    {l.awaitedPaise ? <span className="block text-xs text-fg-muted">{t("fees.scholarshipAwaited", { amount: money(l.awaitedPaise, locale) })}</span> : null}
+                  </td>
                   <td className="py-2 pr-3 tabular-nums">{l.itemsOut}</td>
                   <td className="py-2 pr-3">
                     <Badge tone={l.cleared ? "ok" : "warn"}>{l.cleared ? t("collegeOffice.cleared") : t("collegeOffice.notCleared")}</Badge>

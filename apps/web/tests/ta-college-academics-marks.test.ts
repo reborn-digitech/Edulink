@@ -42,6 +42,8 @@ import { saveCoursePlan } from "@/lib/academics-coursefile";
 import { askLateRegistration, decideLateRegistration } from "@/lib/academics-registration";
 import { importMarks } from "@/lib/exam-cell-marks";
 import { savePlanAction } from "@/app/(app)/faculty/actions";
+import { FORM_IDLE } from "@/lib/form-state";
+import { translator } from "@/lib/i18n/dictionary";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -253,12 +255,10 @@ describe("the course plan (TA-062)", () => {
       f.set("plan", plan);
       return f;
     };
-    const saved = await savePlanAction(form("1 | ZZ Units | CO1 | 15/07/2026")).catch((e: { url?: string }) => e.url);
-    expect(saved).toContain("done=academics.planSaved");
+    expect(await savePlanAction(FORM_IDLE, form("1 | ZZ Units | CO1 | 15/07/2026"))).toMatchObject({ ok: true, message: translator("en")("academics.planSaved") });
     const plan = JSON.parse((await db.courseFile.findUniqueOrThrow({ where: { offeringId: ids.oShared! }, select: { planJson: true } })).planJson) as { week: number; taughtOn: string | null }[];
     expect(plan).toEqual([{ week: 1, topic: "ZZ Units", coCodes: ["CO1"], taughtOn: "2026-07-15" }]);
-    const refused = await savePlanAction(form("31 | ZZ Too late | CO1 |")).catch((e: { url?: string }) => e.url);
-    expect(refused).toContain("error=academics.refusePlanWeek");
+    expect(await savePlanAction(FORM_IDLE, form("31 | ZZ Too late | CO1 |"))).toMatchObject({ ok: false, field: "plan", message: translator("en")("academics.refusePlanWeek", { week: "31" }) });
   });
 });
 

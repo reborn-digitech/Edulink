@@ -11,7 +11,7 @@
  * the live division zz-stream-records.ts makes):
  *   - entry 2022, the batch that completed LAST YEAR (final year 2025-26):
  *     zz.nba.grad01 graduated on 20 May 2026 (COMPLETED, in the window),
- *     zz.nba.late01 completed a year late (COMPLETED, left 10 Aug 2026: admitted,
+ *     zz.nba.late01 completed a semester late (COMPLETED, left 10 Dec 2026: admitted,
  *     not graduated in the stipulated period), zz.nba.exit01 left in the second
  *     year (LEFT, 10 Jan 2024: exited). Admitted 3, graduated 1.
  *   - entry 2023, still running (its final year is 2026-27, the SAR's own):
@@ -23,6 +23,7 @@
  */
 import type { PrismaClient } from "@prisma/client";
 import { STREAM_RECORDS_FIXTURE as F } from "../src/lib/api-catalog/stream-records-fixture";
+import { sayWayOfEntry } from "./zz-nba-report";
 
 const DOMAIN = "zz.test";
 
@@ -30,7 +31,7 @@ type Row = { email: string; name: string; entryYear: number; prn: string; enrolm
 
 const ROWS: Row[] = [
   { email: `zz.nba.grad01@${DOMAIN}`, name: "ZZ Rohan Deshpande", entryYear: 2022, prn: "ZZS2022001", enrolment: "COMPLETED", leftAt: new Date("2026-05-20T12:00:00Z"), yearOfStudy: 4 },
-  { email: `zz.nba.late01@${DOMAIN}`, name: "ZZ Aditi Kulkarni", entryYear: 2022, prn: "ZZS2022002", enrolment: "COMPLETED", leftAt: new Date("2026-08-10T12:00:00Z"), yearOfStudy: 4 },
+  { email: `zz.nba.late01@${DOMAIN}`, name: "ZZ Aditi Kulkarni", entryYear: 2022, prn: "ZZS2022002", enrolment: "COMPLETED", leftAt: new Date("2026-12-10T12:00:00Z"), yearOfStudy: 4 },
   { email: `zz.nba.exit01@${DOMAIN}`, name: "ZZ Kiran Bhosale", entryYear: 2022, prn: "ZZS2022003", enrolment: "LEFT", leftAt: new Date("2024-01-10T12:00:00Z"), yearOfStudy: 2 },
   { email: `zz.nba.run01@${DOMAIN}`, name: "ZZ Sayali Patil", entryYear: 2023, prn: "ZZS2023001", enrolment: "ACTIVE", leftAt: null, yearOfStudy: 4 },
 ];
@@ -67,5 +68,6 @@ export async function buildNbaBatches(db: PrismaClient): Promise<{ batches: numb
     });
     await db.pupilRecord.upsert({ where: { studentMembershipId: membership.id }, create: { schoolId: t, studentMembershipId: membership.id, prn: row.prn, yearOfEntry: row.entryYear }, update: { prn: row.prn, yearOfEntry: row.entryYear } });
   }
+  await sayWayOfEntry(db, t);
   return { batches: new Set(ROWS.map((r) => r.entryYear)).size, students: ROWS.length };
 }

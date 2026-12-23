@@ -1,6 +1,6 @@
 import { examActionResultSchema, examResultPublishSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
-import { publishRun } from "@/lib/exam-cell-marks";
+import { publishRun, refuseUnconfirmed } from "@/lib/exam-cell-marks";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
@@ -15,6 +15,7 @@ export async function POST(request: Request, { params }: Params) {
     const parsed = examResultPublishSchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
     const b = parsed.data;
+    if (!b.confirmed) await refuseUnconfirmed(ctx, p.sessionId, b.runId);
     return ok(examActionResultSchema.parse(await publishRun(ctx, p.sessionId, b.runId)));
   } catch (error) {
     return moduleFailure(error, "api/v1/exam-cell/sessions/[sessionId]/results/publish");

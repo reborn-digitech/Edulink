@@ -48,7 +48,7 @@ describe("the college's streams on the phone (5 Oct 2026)", () => {
     const drawn = within(card).getAllByText(/./).map((n) => String(n.props.children)).filter((text) => titles.includes(text));
     expect(drawn).toEqual(titles);
     for (const other of ["Labs and equipment", "NBA accreditation", "Practice teaching", "Library"]) expect(within(card).queryByText(other)).toBeNull();
-    expect(within(card).getByText("NSS this year: enrolled 3 · hours 12")).toBeTruthy();
+    expect(within(card).getByText("NSS this year: in the unit at any time 3 · hours 12")).toBeTruthy();
     expect(screen.queryByTestId("streams-coming")).toBeNull();
   });
 
@@ -85,5 +85,19 @@ describe("the phone's menu follows the streams (5 Oct 2026)", () => {
     expect(labels(["SCIENCE"])).toContain("streamRecords.practicals.title");
     expect(labels(["LAW"])).not.toContain("streamRecords.practicals.title");
     expect(labels([])).toContain("streamRecords.practicals.title");
+  });
+
+  const report = { year: 2025, papers: 1, signedOff: 0, status: "DRAFT", openItems: 31, byCourse: true };
+  it.each([
+    ["one report, with what is open in it", { nba: report }, "SAR 2025–26: Draft. Items open: 31"],
+    ["two courses' reports", { nba: { ...report, papers: 2, signedOff: 1, status: null, openItems: null } }, "SARs 2025–26: signed off 1 of 2"],
+    ["the departments' former reports", { nba: { ...report, papers: 2, signedOff: 1, status: null, openItems: null, byCourse: false } }, "SARs 2025–26: 1 of 2 departments signed off"],
+    ["none made", { nba: null }, "No SAR generated yet"],
+    ["an older server, which does not say", {}, null],
+  ])("the NBA tile says what the web's home says: %s (24 Dec 2026)", async (_, nba, said) => {
+    await mountStaff(ui("PRINCIPAL"), "PRINCIPAL", { "GET /api/v1/stream-records/summary": () => json(summary({ streams: ["ENGINEERING"], law: false, labs: true, ...nba })) }, { me: atCollege("PRINCIPAL", ["ENGINEERING"], ["ACADEMICS", "IQAC"]) });
+    expect(await screen.findByText("NBA accreditation")).toBeTruthy();
+    if (said) expect(await screen.findByText(said)).toBeTruthy();
+    else expect(screen.queryByText(/^SARs? |^No SAR/)).toBeNull();
   });
 });

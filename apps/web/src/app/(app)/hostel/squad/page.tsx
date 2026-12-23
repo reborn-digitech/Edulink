@@ -4,18 +4,21 @@ import { ShieldCheckIcon } from "@phosphor-icons/react/ssr";
 import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
-import { hostelTable, listSquadRounds } from "@/lib/college-campus";
-import { getT } from "@/lib/i18n/server";
+import { hostelTable, listSquadRounds, tableYears } from "@/lib/college-campus";
+import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
 import { liveAllotmentWhere } from "@/lib/hostel";
 import { safeTimeZone, todayKey } from "@/lib/dates";
 import { PageHeader } from "@/components/ui/page-header";
-import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
+import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckboxField, SelectField, TextField } from "@/components/ui/field";
+import { DateTimeField } from "@/components/ui/date-time-field";
 import { ModuleOff } from "@/components/module-off";
 import { Flash, Hidden, NotCollege, Table } from "@/components/college-office/parts";
+import { HostelTiles, YearChips } from "@/components/college-office/year-tables";
+import { BedConfirm } from "@/components/hostel/bed-confirm";
 import { roomChangeAction, squadRoundAction } from "../../accounts/actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -29,19 +32,20 @@ export async function generateMetadata(): Promise<Metadata> {
  * anti-ragging squad's rounds, a boarder's move to another bed, and the
  * year's occupancy and discipline for criterion 5.
  */
-export default async function HostelSquadPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function HostelSquadPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; year?: string }> }) {
   const ctx = await requireRole("WARDEN", "ADMIN", "PRINCIPAL");
   const moment = await momentFormatter(ctx.schoolId);
-  const [t, kind] = await Promise.all([getT(), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, kind] = await Promise.all([getT(), getLocale(), institutionKindOf(ctx.schoolId)]);
   const sp = await searchParams;
   if (!isCollegeKind(kind ?? "SCHOOL")) return <NotCollege t={t} />;
   if (!(await isModuleOn(ctx.schoolId, "HOSTEL"))) return <ModuleOff page module="HOSTEL" t={t} college />;
   // The boarders on the room-change picker are the live ones: an approved expulsion's place ends on its day (liveAllotmentWhere).
   const school = await db.school.findUnique({ where: { id: ctx.schoolId }, select: { timezone: true } });
   const today = todayKey(safeTimeZone(school?.timezone));
+  const years = await tableYears(ctx.schoolId);
   const [rounds, ht, hostels, boarders, rooms] = await Promise.all([
     listSquadRounds(ctx),
-    hostelTable(ctx.schoolId),
+    hostelTable(ctx.schoolId, years.find((y) => y === sp.year)),
     db.hostel.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { name: "asc" }, select: { id: true, name: true } }),
     db.hostelAllotment.findMany({ where: { schoolId: ctx.schoolId, ...liveAllotmentWhere(today) }, select: { id: true, bed: true, room: { select: { number: true } }, student: { select: { user: { select: { name: true } } } } }, take: 500 }),
     db.hostelRoom.findMany({ where: { schoolId: ctx.schoolId }, orderBy: [{ hostelId: "asc" }, { number: "asc" }], select: { id: true, number: true, beds: true, hostel: { select: { name: true } } } }),
@@ -52,15 +56,10 @@ export default async function HostelSquadPage({ searchParams }: { searchParams: 
     <div className="space-y-6">
       <PageHeader title={t("collegeOffice.squadTitle")} description={t("collegeOffice.squadIntro")} />
       <Flash ok={sp.ok} error={sp.error} />
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <StatTile label={t("collegeOffice.htOccupancy")} value={`${ht.occupancyPercent} %`} hint={t("collegeOffice.htBeds", { occupied: ht.occupied, beds: ht.beds })} />
-        <StatTile label={t("collegeOffice.htBoarders", { year: ht.academicYear })} value={ht.boarders} />
-        <StatTile label={t("collegeOffice.htIncidents")} value={ht.incidents} />
-        <StatTile label={t("collegeOffice.htRounds")} value={ht.squadRounds} hint={t("collegeOffice.htFlagged", { n: ht.flaggedRounds })} />
-        <StatTile label={t("collegeOffice.htLate")} value={ht.lateReturns} />
-      </div>
+      <YearChips years={years} current={ht.academicYear} base={back} t={t} />
+      <HostelTiles ht={ht} t={t} locale={locale} />
       <Card>
-        <CardHeader icon={<ShieldCheckIcon weight="duotone" className="size-5" />} title={t("collegeOffice.squadRoundsTitle")} />
+        <CardHeader icon={<ShieldCheckIcon weight="duotone" className="size-5" />} title={t("collegeOffice.squadRoundsTitle")} description={years.length > 1 ? t("collegeOffice.squadRoundsEveryYear") : undefined} />
         <CardBody className="space-y-4">
           {rounds.items.length === 0 ? (
             <p className="text-sm text-fg-muted">{t("collegeOffice.squadNone")}</p>
@@ -88,7 +87,7 @@ export default async function HostelSquadPage({ searchParams }: { searchParams: 
                   </option>
                 ))}
               </SelectField>
-              <TextField name="at" type="datetime-local" required label={t("collegeOffice.colWhen")} />
+              <DateTimeField name="at" required label={t("collegeOffice.colWhen")} defaultTime="" />
               <TextField name="members" required minLength={3} label={t("collegeOffice.colMembers")} />
               <TextField name="note" label={t("collegeOffice.note")} />
               <CheckboxField name="flagged" label={t("collegeOffice.flagRound")} />
@@ -115,11 +114,13 @@ export default async function HostelSquadPage({ searchParams }: { searchParams: 
               <SelectField name="roomId" required label={t("collegeOffice.room")}>
                 {rooms.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.hostel.name} · {r.number}
+                    {/* The number first: a narrow box cuts the end of the line off. */}
+                    {r.number} · {r.hostel.name}
                   </option>
                 ))}
               </SelectField>
               <TextField name="bed" type="number" min={1} max={100} required label={t("collegeOffice.bed")} />
+              <BedConfirm about={["allotmentId", "roomId", "bed"]} />
               <div className="flex items-end">
                 <Button type="submit" variant="secondary">{t("collegeOffice.move")}</Button>
               </div>

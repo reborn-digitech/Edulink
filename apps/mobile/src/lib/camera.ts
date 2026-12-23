@@ -1,6 +1,6 @@
 import { Linking, Platform } from "react-native";
 import * as ImagePicker from "expo-image-picker";
-import { PickError, uploadPicked, type Picked } from "./pick-file";
+import { PickError, uploadPicked, type Picked, type UploadOptions } from "./pick-file";
 
 /**
  * Photograph the work and upload it: the one place the app touches the
@@ -26,14 +26,14 @@ export type CameraOutcome = { picked: Picked } | { denied: true } | null;
 export const CAMERA_AVAILABLE = Platform.OS !== "web";
 
 /** Resolves to the uploaded photo, `denied` when the camera permission is refused, or null when the pupil backed out. */
-export async function takePhotoAndUpload(fallbackError: string): Promise<CameraOutcome> {
+export async function takePhotoAndUpload(fallbackError: string, options?: UploadOptions): Promise<CameraOutcome> {
   const permission = await ImagePicker.requestCameraPermissionsAsync();
   if (!permission.granted) return { denied: true };
   const shot = await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.7, allowsEditing: false, exif: false });
   if (shot.canceled || !shot.assets?.length) return null;
   const asset = shot.assets[0]!;
   const name = asset.fileName ?? `photo-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.jpg`;
-  const picked = await uploadPicked({ uri: asset.uri, name, mime: asset.mimeType ?? "image/jpeg", file: asset.file ?? undefined }, fallbackError);
+  const picked = await uploadPicked({ uri: asset.uri, name, mime: asset.mimeType ?? "image/jpeg", file: asset.file ?? undefined }, fallbackError, options);
   return { picked };
 }
 

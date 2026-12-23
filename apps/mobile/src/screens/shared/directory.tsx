@@ -4,11 +4,12 @@ import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { inboxConversationOpenedSchema, inboxPeopleSchema } from "@edulink/contracts";
 import type { z } from "zod";
 import type { TranslationKey } from "@edulink/i18n";
-import { Button, Card, Empty, Failed, Field, Icon, Loading, Row, Screen } from "@/components";
+import { Button, Card, Empty, Failed, Field, Icon, Loading, Row, Screen, Text } from "@/components";
 import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
-import { useRole } from "@/lib/session";
+import { useCollege } from "@/lib/institution";
+import { useRole, useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { Chips, roleLabel } from "../staff/shared";
 
@@ -44,6 +45,12 @@ export function Directory() {
   const t = useT();
   const th = useTheme();
   const role = useRole();
+  // The web's people page speaks of the college and its students at a college; a guardian's session names no place, so theirs follow the children's.
+  const session = useSession();
+  const atCollege = useCollege();
+  const college = atCollege || (session.status === "signed-in" && session.me.childrenAtCollegesOnly === true);
+  const groupLabel = (key: Exclude<Group, "">) => t(college && key === "pupils" ? "role.studentPlural" : GROUP_KEY[key]);
+  const rule = t(college ? "convo.ruleCollege" : "convo.rule");
   const router = useRouter();
   const [typed, setTyped] = useState("");
   const [q, setQ] = useState("");
@@ -77,16 +84,17 @@ export function Directory() {
   };
   const canWriteAboutPupil = role === "TEACHER" || role === "STUDENT" || role === "PARENT";
   return (
-    <Screen title={t("convo.pickPerson")} description={t("convo.rule")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("convo.pickPerson")} description={rule} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {error ? <Failed message={error} /> : null}
       {canWriteAboutPupil ? (
         <Card>
-          <Row title={t("convo.writeAboutPupil")} caption={t("convo.writeAboutPupilHint")} right={<Icon name="caretRight" size={18} color={th.fgSubtle} />} onPress={() => router.push({ pathname: "/(app)/remark-new", params: {} } as never)} />
+          <Row title={t(college ? "convo.aboutStudent" : "convo.writeAboutPupil")} caption={t(college ? "convo.aboutStudentHint" : "convo.writeAboutPupilHint")} right={<Icon name="caretRight" size={18} color={th.fgSubtle} />} onPress={() => router.push({ pathname: "/(app)/remark-new", params: {} } as never)} />
         </Card>
       ) : null}
       {d && d.schools.length > 1 ? <Chips label={t("convo.chooseSchool")} value={schoolId ?? d.schoolId} options={d.schools.map((s) => ({ value: s.id, label: s.name }))} onChange={setSchoolId} /> : null}
       <Field label={t("convo.searchPeople")} placeholder={t("convo.searchPeople")} value={typed} onChangeText={setTyped} onSubmitEditing={() => setQ(typed.trim())} returnKeyType="search" autoCapitalize="none" />
-      <Chips label={t("staff.roleFilter")} value={group} options={[{ value: "" as Group, label: t("vacancies.filterAll") }, ...GROUPS.map((g) => ({ value: g as Group, label: t(GROUP_KEY[g]) }))]} onChange={setGroup} />
+      <Chips label={t("staff.roleFilter")} value={group} options={[{ value: "" as Group, label: t("vacancies.filterAll") }, ...GROUPS.map((g) => ({ value: g as Group, label: groupLabel(g) }))]} onChange={setGroup} />
+      {d?.more ? <Text variant="sm" tone="muted">{t("convo.moreBySearch")}</Text> : null}
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {d ? (
@@ -94,16 +102,16 @@ export function Directory() {
           narrowed ? (
             <Empty title={q ? t("convo.nothingMatches", { query: q }) : t("common.noResultsTitle")} body={t("common.noResultsBody")} action={<Button label={t("people.clearFilters")} variant="secondary" onPress={clear} />} />
           ) : (
-            <Empty title={t("convo.emptyPeople")} body={t("convo.rule")} action={<Button label={t("nav.messages")} variant="secondary" onPress={() => router.push("/(app)/messages" as never)} />} />
+            <Empty title={t("convo.emptyPeople")} body={rule} action={<Button label={t("nav.messages")} variant="secondary" onPress={() => router.push("/(app)/messages" as never)} />} />
           )
         ) : (
           groups.map((g) => (
-            <Card key={g.key} title={`${t(GROUP_KEY[g.key])} · ${g.people.length}`}>
+            <Card key={g.key} title={`${groupLabel(g.key)} · ${g.people.length}`}>
               {g.people.map((person) => (
                 <Row
                   key={person.userId}
                   title={person.name}
-                  caption={[roleLabel(t, person.role), person.detail].filter(Boolean).join(" · ")}
+                  caption={[college && person.role === "ADMIN" ? t("role.collegeAdmin") : roleLabel(t, person.role), person.detail].filter(Boolean).join(" · ")}
                   right={<Icon name="paperPlane" size={18} color={open.isPending && open.variables?.userId === person.userId ? th.fgSubtle : th.accentStrong} />}
                   onPress={() => {
                     if (!open.isPending) open.mutate({ schoolId: d.schoolId, userId: person.userId });

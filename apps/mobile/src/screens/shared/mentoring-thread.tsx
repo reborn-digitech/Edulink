@@ -8,6 +8,7 @@ import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { Note, param, Pill, relativeTime } from "../family/shared";
 
 /**
@@ -15,7 +16,9 @@ import { Note, param, Pill, relativeTime } from "../family/shared";
  * writing to each other, read by the guardians and the school — said to
  * every reader before the first message. Who may write arrives as a flag
  * from the server. So are the guardian's consent (only then may anybody
- * write) and ending it — the school's or a guardian's — after a confirm.
+ * write) and ending it — the school's or a guardian's — after a confirm. An
+ * adult at a college gives both in the guardian's place, and reads here which
+ * guardians can read it (22 Dec 2026).
  */
 export function MentoringThread() {
   const params = useLocalSearchParams<{ threadId?: string }>();
@@ -58,7 +61,7 @@ export function MentoringThread() {
     },
     onSuccess: (_data, what) => {
       setConfirming(false);
-      toast.show(what === "consent" ? t("mentoring.agreedToast") : t("mentoring.ended"));
+      toast.show(what === "consent" ? t(data?.studentDecides ? "mentoring.agreedOwnToast" : "mentoring.agreedToast") : t("mentoring.ended"));
       void qc.invalidateQueries({ queryKey: ["shared", "mentoring"] });
       void qc.invalidateQueries({ queryKey: ["community", "mentoring"] });
     },
@@ -84,7 +87,9 @@ export function MentoringThread() {
       </Screen>
     );
   }
-  const canClose = Boolean(data && (data.isGuardian || data.isStaff));
+  // An older server sends neither flag: the guardian agrees, and the school or a guardian ends it, as before.
+  const canClose = Boolean(data && (data.canEnd ?? (data.isGuardian || data.isStaff)));
+  const canAgree = Boolean(data && (data.canAgree ?? (data.isGuardian && data.awaitingConsent)));
   /** Ending is for good: said first, then a red button beside a cancel. */
   const endConfirm = (
     <Note tone="danger">
@@ -105,18 +110,22 @@ export function MentoringThread() {
         <>
           <Note tone="accent">
             <Text variant="xs" tone="muted">
-              {t("mentoring.notPrivateNote", { name: data.studentName, school: data.schoolName })}
+              {data.sharedWith
+                ? `${t("mentoring.ownNote", { school: data.schoolName })} ${data.sharedWith.length > 0 ? t("mentoring.ownSharedWith", { names: data.sharedWith.join(", ") }) : t("mentoring.ownSharedNone")}`
+                : t(data.studentDecides ? "mentoring.notPrivateAdult" : "mentoring.notPrivateNote", { name: data.studentName, school: data.schoolName })}
             </Text>
+            {data.sharedWith ? <Button label={t("consent.title")} variant="ghost" onPress={() => router.push("/(app)/consent" as never)} /> : null}
           </Note>
-          {data.awaitingConsent ? <Pill tone="warn" label={t("mentoring.awaitingGuardian")} /> : null}
+          {data.awaitingConsent ? <Pill tone="warn" label={t(data.studentDecides ? (canAgree ? "mentoring.awaitingYou" : "mentoring.awaitingStudent") : "mentoring.awaitingGuardian")} /> : null}
+          <BirthdateNotOnRecordLine note={data.birthdateNotOnRecord} />
           {data.status === "CLOSED" ? <Pill label={t("mentoring.ended")} /> : null}
-          {data.isGuardian && data.awaitingConsent ? (
+          {canAgree ? (
             <Note tone="warn">
               <Text variant="sm" bold>
                 {t("mentoring.doYouAgree")}
               </Text>
               <Text variant="xs" tone="muted">
-                {t("mentoring.canReadAndEnd")}
+                {t(data.studentDecides ? "mentoring.ownAgreeNote" : "mentoring.canReadAndEnd")}
               </Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
                 <Button label={t("mentoring.yesGoAhead")} busy={act.isPending && act.variables === "consent"} disabled={act.isPending} onPress={() => act.mutate("consent")} />
@@ -127,7 +136,7 @@ export function MentoringThread() {
           ) : null}
           {data.messages.length === 0 ? (
             <Empty
-              title={t("expert.noMessages")}
+              title={t(data.status === "CLOSED" ? "mentoring.endedNoMessages" : "expert.noMessages")}
               action={
                 data.canPost ? (
                   <Button label={t("mobile.writeFirstMessage")} variant="secondary" onPress={() => box.current?.focus()} />

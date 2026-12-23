@@ -12,11 +12,12 @@ import { apiFailure, ok } from "@/lib/api-v1";
  * enquiries it has drawn and those enquiries themselves — read through the
  * same listEnquiries the web's /enquiries desk uses, so a teacher who is not
  * the hiring contact sees the count and no threads, exactly as their desk
- * would show them. Another school's closed posting is a 404.
+ * would show them. Another school's closed posting is a 404, and so is, for a
+ * lecturer or a head of department, any posting they are not the contact of.
  */
 export async function GET(_request: Request, { params }: { params: Promise<{ postingId: string }> }) {
   try {
-    const ctx = await requireApiRole("TEACHER", "ADMIN", "PRINCIPAL");
+    const ctx = await requireApiRole("TEACHER", "ADMIN", "PRINCIPAL", "FACULTY", "HOD");
     const { postingId } = await params;
     const posting = await readPosting(ctx, postingId);
     if (!posting) throw new AccessError("access.entryNotFound", "NOT_FOUND");

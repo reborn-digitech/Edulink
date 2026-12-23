@@ -7,6 +7,8 @@ import { AccessError } from "./tenancy";
 import { readJson, writeJson } from "./json";
 import { todayKey } from "./dates";
 import { holdsHeadPages } from "./duties";
+import { isCollegeKind } from "./institution";
+import { refuseAtACollege } from "./modules";
 import {
   REVIEW_QUESTIONS,
   REVIEW_SCALE_MIN,
@@ -38,6 +40,9 @@ import type { TranslationKey } from "./i18n/dictionary";
  * rates the teachers timetabled for their class (or its class teachers); a
  * parent rates through their children's classes. An admin cannot widen this —
  * a rating from somebody who never sat in the room is noise wearing a number.
+ *
+ * A SCHOOL'S ALONE. A round names holders of the TEACHER role, which no college has; a college asks for feedback on a
+ * course through the quality cell's surveys (iqac.ts), so the pages, the doors and these writes are not there.
  */
 
 export type ReviewResult = { ok: true } | { ok: false; errorKey: TranslationKey };
@@ -60,6 +65,7 @@ export async function openReviewRound(
   input: { teacherMembershipIds: string[]; audience: ReviewAudience; closesDateKey: string },
 ): Promise<ReviewResult & { roundId?: string }> {
   const schoolId = requireAdmin(ctx);
+  await refuseAtACollege(schoolId);
 
   if (!REVIEW_AUDIENCES.includes(input.audience)) return { ok: false, errorKey: "reviews.badAudience" };
   if (!DATE_KEY.test(input.closesDateKey)) return { ok: false, errorKey: "reviews.badCloseDate" };
@@ -111,6 +117,7 @@ export async function openReviewRound(
 
 export async function closeReviewRound(ctx: ActiveContext, roundId: string): Promise<ReviewResult> {
   const schoolId = requireAdmin(ctx);
+  await refuseAtACollege(schoolId);
   const updated = await db.reviewRound.updateMany({
     where: { id: roundId, schoolId, status: "OPEN" },
     data: { status: "CLOSED" },
@@ -317,8 +324,8 @@ export type PendingReview = {
 export async function pendingReviews(ctx: ActiveContext, schoolId: string): Promise<PendingReview[]> {
   if (ctx.role !== "STUDENT" && ctx.role !== "PARENT") return [];
 
-  const school = await db.school.findUnique({ where: { id: schoolId }, select: { timezone: true } });
-  if (!school) return [];
+  const school = await db.school.findUnique({ where: { id: schoolId }, select: { timezone: true, kind: true } });
+  if (!school || isCollegeKind(school.kind)) return [];
   const today = todayKey(school.timezone);
 
   const rounds = await db.reviewRound.findMany({
@@ -385,6 +392,7 @@ export async function submitReview(
     },
   });
   if (!round) return { ok: false, errorKey: "reviews.roundGone" };
+  await refuseAtACollege(round.schoolId);
   if (round.status !== "OPEN") return { ok: false, errorKey: "reviews.roundClosed" };
   if (round.closesDateKey < todayKey(round.school.timezone)) {
     return { ok: false, errorKey: "reviews.roundClosed" };

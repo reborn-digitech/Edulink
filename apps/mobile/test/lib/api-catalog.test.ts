@@ -43,6 +43,8 @@ export function callsInSource(): Call[] {
     // The outbox's writes, postOrQueue / writeOrQueue / enqueue({ url }): a POST unless the item says otherwise — and the
     // register's, POST /api/attendance, sits outside /api/v1 and is in the document since A3-inventory-9 (5 Oct 2026).
     for (const m of text.matchAll(/\burl:\s*[`"](\/api\/[^"`?]*)[`"](?:[^}]{0,200}?method:\s*"(GET|POST|PUT|PATCH|DELETE)")?/gs)) calls.push({ method: m[2] ?? "POST", path: m[1]!, where });
+    // A case's writes (24 Dec 2026), which go at once or not at all: writeCase(t, "/api/v1/...", body), or the form that is handed its path.
+    for (const m of text.matchAll(/(?:\bwriteCase\(t, |\bpath=\{)[`"](\/api\/v1\/[^"`?]*)/g)) calls.push({ method: "POST", path: m[1]!, where });
   }
   return calls.map((c) => ({ ...c, path: literalPath(c.path) }));
 }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
-import { listFines } from "@/lib/library";
+import { LIBRARY_PAGE, listFines } from "@/lib/library";
 import { DeskFrame, deskContext } from "@/components/library/desk";
+import { Pager } from "@/components/ui/pager";
 import { FineList, money } from "@/components/library/parts";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,11 +16,13 @@ export async function generateMetadata(): Promise<Metadata> {
  * paid there with the fees; a counter due is settled at the office's counter
  * and recorded here by the office. Waiving needs a reason and is audited.
  */
-export default async function LibraryFinesPage({ searchParams }: { searchParams: Promise<{ all?: string; ok?: string; error?: string }> }) {
+export default async function LibraryFinesPage({ searchParams }: { searchParams: Promise<{ all?: string; ok?: string; error?: string; page?: string }> }) {
   const { ctx, t, locale, on, canWrite } = await deskContext();
-  const { all, ok, error } = await searchParams;
+  const params = await searchParams;
+  const { all, ok, error } = params;
+  const page = Math.max(1, Math.min(10_000, Number.parseInt(typeof params.page === "string" ? params.page : "1", 10) || 1));
   if (!on) return <DeskFrame t={t} on={false} current="fines" title={t("library.tabFines")}>{null}</DeskFrame>;
-  const fines = await listFines(ctx, all ? "ALL" : "DUE");
+  const fines = await listFines(ctx, all ? "ALL" : "DUE", page);
   const back = all ? "/library/fines?all=1" : "/library/fines";
   return (
     <DeskFrame t={t} on current="fines" title={t("library.tabFines")} description={t("library.finesIntro", { amount: money(fines.duePaise, locale) })} ok={ok} error={error}>
@@ -29,6 +32,15 @@ export default async function LibraryFinesPage({ searchParams }: { searchParams:
         </Link>
       </p>
       <FineList fines={fines.items} t={t} locale={locale} back={back} desk={canWrite} canSettle={ctx.role === "ADMIN"} showMember title={all ? t("library.allFines") : t("library.dueFines")} />
+      <Pager
+        page={page}
+        pages={Math.ceil(fines.total / LIBRARY_PAGE)}
+        from={(page - 1) * LIBRARY_PAGE + 1}
+        to={(page - 1) * LIBRARY_PAGE + fines.items.length}
+        total={fines.total}
+        hrefFor={(p) => `/library/fines?${all ? "all=1&" : ""}page=${p}`}
+        labels={{ previous: t("people.previous"), next: t("people.next"), range: t("people.showingRange", { from: (page - 1) * LIBRARY_PAGE + 1, to: (page - 1) * LIBRARY_PAGE + fines.items.length, total: fines.total }), pageOf: t("people.pageOf", { page, pages: Math.ceil(fines.total / LIBRARY_PAGE) }) }}
+      />
     </DeskFrame>
   );
 }

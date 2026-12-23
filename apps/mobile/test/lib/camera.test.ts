@@ -1,4 +1,5 @@
 import { Linking } from "react-native";
+import { File } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";
 import { createApiClient } from "@edulink/api-client";
 import { __setApiClient } from "@/lib/api";
@@ -55,6 +56,22 @@ describe("photographing work for a hand-in", () => {
     camera.mockResolvedValue({ canceled: false, assets: [{ uri: "file:///cache/x.jpg", fileName: null, mimeType: null }] });
     clientAnswering(() => new Response(JSON.stringify({ error: "Check the form.", code: "BAD_REQUEST", issues: { file: "That picture is too big." } }), { status: 422 }));
     await expect(takePhotoAndUpload("Could not upload")).rejects.toEqual(new PickError("That picture is too big."));
+  });
+
+  it("a photograph of a case leaves no copy on the phone, sent or refused; any other stays until the session ends", async () => {
+    const cache = (globalThis as unknown as { __cacheFiles: Map<string, unknown> }).__cacheFiles;
+    const uri = "file:///cache/ImagePicker/zz-case.jpg";
+    permission.mockResolvedValue({ granted: true, status: "granted" });
+    camera.mockResolvedValue({ canceled: false, assets: [{ uri, fileName: "zz-case.jpg", mimeType: "image/jpeg" }] });
+    const accept = () => new Response(JSON.stringify({ fileId: "file_9", mime: "image/jpeg", size: 88 }), { status: 201 });
+    for (const [answer, keepNoCopy, left] of [[accept, false, true], [accept, true, false], [() => new Response(JSON.stringify({ error: "No", code: "SERVER" }), { status: 500 }), true, false]] as const) {
+      new File(uri).write("zz");
+      clientAnswering(answer);
+      const outcome = await takePhotoAndUpload("Could not upload", { keepNoCopy }).catch(() => null);
+      expect([keepNoCopy, cache.has(uri)]).toEqual([keepNoCopy, left]);
+      // Nor is a path to it handed on.
+      if (outcome && "picked" in outcome) expect("localUri" in outcome.picked).toBe(!keepNoCopy);
+    }
   });
 
   it("opens the phone's settings for a refused permission and swallows a platform that cannot", async () => {

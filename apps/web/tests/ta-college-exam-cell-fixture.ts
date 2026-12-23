@@ -9,6 +9,7 @@
  * Every row is the suite's own; `drop()` removes the college (its rows cascade)
  * and the stamped users.
  */
+import { randomUUID } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 import type { ActiveContext } from "@/lib/session";
 
@@ -38,7 +39,8 @@ export type College = {
 
 export async function makeCollege(tag: string, opts: { autonomous?: boolean; students?: number; totalCredits?: number; graceMaxPerSession?: number; withSeats?: boolean } = {}): Promise<College> {
   const stamp = Date.now() + Math.floor(Math.random() * 1000);
-  const suffix = String(stamp).slice(-6);
+  // Not the clock: suites running side by side made two colleges of one code within one second.
+  const suffix = randomUUID().slice(0, 8).toUpperCase();
   const mail = (who: string) => `zz-tacec-${tag.toLowerCase()}-${who.toLowerCase()}-${stamp}@test.invalid`;
   const id = (
     await db.school.create({

@@ -8,7 +8,7 @@ import { notify } from "./notify";
 import { assertCollege, assertModuleOn, isModuleOn } from "./modules";
 import { requireDuty } from "./duties";
 import { labDivisions, withChangesFrom } from "./stream-records";
-import { writeOffBreakage } from "./inventory";
+import { placesByRoom, writeOffBreakage } from "./inventory";
 import { readJson } from "./json";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
@@ -63,12 +63,15 @@ const nameOf = (u: { name: string; preferredName: string | null }) => u.preferre
 export async function labDesk(ctx: ActiveContext): Promise<LabDesk> {
   const c = await deskCaller(ctx, "LAB_INCHARGE", "ACADEMICS");
   const [inventoryOn, rooms] = await Promise.all([isModuleOn(c.schoolId, "INVENTORY"), db.room.findMany({ where: { schoolId: c.schoolId, kind: "LAB" }, orderBy: { name: "asc" }, select: { id: true, name: true, capacity: true } })]);
-  const places = rooms.map((r) => r.name);
+  // What is kept in a lab is found by the room, however its place was typed (place-key.ts).
+  const { roomOf, placesOf } = await placesByRoom(c.schoolId);
+  const places = placesOf(rooms.map((r) => r.id));
   const [stock, assets, breakages] = await Promise.all([
     inventoryOn && places.length ? db.inventoryStock.findMany({ where: { schoolId: c.schoolId, location: { in: places }, quantity: { not: 0 } }, select: { location: true, quantity: true, item: { select: { code: true, name: true, unit: true } } }, orderBy: { item: { code: "asc" } } }) : Promise.resolve([]),
     inventoryOn && places.length ? db.asset.findMany({ where: { schoolId: c.schoolId, location: { in: places }, status: { not: "DISPOSED" } }, select: { location: true, tagNumber: true, name: true, status: true, condition: true }, orderBy: { tagNumber: "asc" } }) : Promise.resolve([]),
     inventoryOn ? db.stockMovement.findMany({ where: { schoolId: c.schoolId, kind: "WRITE_OFF", reference: "BREAKAGE" }, orderBy: { at: "desc" }, take: 50, select: { id: true, at: true, delta: true, location: true, note: true, byUserId: true, item: { select: { code: true, name: true } } } }) : Promise.resolve([]),
   ]);
+  const toSignTotal = await db.practicalRecord.count({ where: { schoolId: c.schoolId, signedAt: null } });
   const toSign = await db.practicalRecord.findMany({ where: { schoolId: c.schoolId, signedAt: null }, orderBy: [{ performedOn: "desc" }, { experimentNo: "asc" }], take: 200, select: { id: true, offeringId: true, studentMembershipId: true, experimentNo: true, title: true, performedOn: true, marks: true, offering: { select: { course: { select: { code: true } } } }, student: { select: { user: { select: { name: true, preferredName: true } } } } } });
   const users = breakages.length ? await db.user.findMany({ where: { id: { in: [...new Set(breakages.map((b) => b.byUserId).filter((x): x is string => Boolean(x)))] } }, select: { id: true, name: true, preferredName: true } }) : [];
   const userName = new Map(users.map((u) => [u.id, nameOf(u)]));
@@ -80,11 +83,15 @@ export async function labDesk(ctx: ActiveContext): Promise<LabDesk> {
       roomId: r.id,
       name: r.name,
       capacity: r.capacity,
-      stock: stock.filter((s) => s.location === r.name).map((s) => ({ itemCode: s.item.code, itemName: s.item.name, unit: s.item.unit, quantity: s.quantity })),
-      assets: assets.filter((a) => a.location === r.name).map((a) => ({ tagNumber: a.tagNumber, name: a.name, status: a.status, condition: a.condition })),
+      stock: [...new Set(stock.filter((s) => roomOf(s.location)?.id === r.id).map((s) => s.item.code))].map((code) => {
+        const lines = stock.filter((s) => s.item.code === code && roomOf(s.location)?.id === r.id);
+        return { itemCode: code, itemName: lines[0]!.item.name, unit: lines[0]!.item.unit, quantity: lines.reduce((a, s) => a + s.quantity, 0) };
+      }),
+      assets: assets.filter((a) => roomOf(a.location)?.id === r.id).map((a) => ({ tagNumber: a.tagNumber, name: a.name, status: a.status, condition: a.condition })),
     })),
     divisions,
     toSign: toSign.map((r) => ({ id: r.id, offeringId: r.offeringId, courseCode: r.offering.course.code, studentMembershipId: r.studentMembershipId, studentName: nameOf(r.student.user), experimentNo: r.experimentNo, title: r.title, performedOn: r.performedOn, marks: r.marks, signed: false, signedByName: null, signedAt: null })),
+    toSignTotal,
     breakages: breakages.map((b) => ({ id: b.id, at: b.at.toISOString(), itemCode: b.item.code, itemName: b.item.name, quantity: Math.abs(b.delta), location: b.location, note: b.note, byName: b.byUserId ? (userName.get(b.byUserId) ?? "") : "" })),
   };
 }
@@ -106,11 +113,13 @@ const apiInputsOf = (raw: string | null | undefined) => {
   return { teaching: Number(v.teaching ?? 0) || 0, research: Number(v.research ?? 0) || 0, service: Number(v.service ?? 0) || 0 };
 };
 const round2 = (n: number) => Math.round(n * 100) / 100;
+/** The money an item brought in. Seed money is the college's own, paid out to its teacher, so it is not money received. */
+const received = (i: { kind: string; amountLakhs: number | null }) => (i.kind === "SEED_MONEY" ? 0 : (i.amountLakhs ?? 0));
 
-export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk> {
+export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk & Required<Pick<ResearchDesk, "totals">>> {
   const c = await deskCaller(ctx, "RESEARCH_DEAN", "IQAC");
   const [items, teachers, records] = await Promise.all([
-    db.researchItem.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ year: "desc" }, { createdAt: "desc" }], take: 1000, select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, faculty: { select: { user: { select: { name: true, preferredName: true } } } } } }),
+    db.researchItem.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ year: "desc" }, { createdAt: "desc" }], select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, faculty: { select: { user: { select: { name: true, preferredName: true } } } } } }),
     db.membership.findMany({ where: { schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true, user: { select: { name: true, preferredName: true } } } }),
     db.facultyRecord.findMany({ where: { schoolId: c.schoolId }, select: { membershipId: true, apiScoreJson: true } }),
   ]);
@@ -127,8 +136,8 @@ export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk> {
         name: nameOf(t.user),
         publications: mine.filter((i) => i.kind === "PUBLICATION").length,
         books: mine.filter((i) => i.kind === "BOOK" || i.kind === "CONFERENCE").length,
-        projects: mine.filter((i) => i.kind === "PROJECT" || i.kind === "CONSULTANCY" || i.kind === "SEED_MONEY").length,
-        amountLakhs: round2(mine.reduce((a, i) => a + (i.amountLakhs ?? 0), 0)),
+        projects: mine.filter((i) => i.kind === "PROJECT" || i.kind === "CONSULTANCY").length,
+        amountLakhs: round2(mine.reduce((a, i) => a + received(i), 0)),
         apiScoreInputs: detail ? inputs : null,
         apiScore: detail ? round2(inputs.teaching + inputs.research + inputs.service) : null,
       };
@@ -136,13 +145,24 @@ export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk> {
     // With no API score for the dean, the list sorts by publications plus projects (R-55, decided 5 Oct 2026: keep).
     .sort((a, b) => (b.apiScore ?? 0) - (a.apiScore ?? 0) || b.publications + b.projects - (a.publications + a.projects) || a.name.localeCompare(b.name));
   const years = [...new Set(items.map((i) => i.year))].sort((a, b) => b - a);
+  const byYear = years.map((y) => {
+    const of = items.filter((i) => i.year === y);
+    return { year: y, publications: of.filter((i) => i.kind === "PUBLICATION").length, projects: of.filter((i) => i.kind === "PROJECT" || i.kind === "CONSULTANCY").length, amountLakhs: round2(of.reduce((a, i) => a + received(i), 0)) };
+  });
   return {
     items: items.map((i) => ({ id: i.id, kind: i.kind, title: i.title, indexing: i.indexing, year: i.year, amountLakhs: i.amountLakhs, facultyName: i.faculty ? nameOf(i.faculty.user) : null })),
     perFaculty,
-    byYear: years.map((y) => {
-      const of = items.filter((i) => i.year === y);
-      return { year: y, publications: of.filter((i) => i.kind === "PUBLICATION").length, projects: of.filter((i) => i.kind === "PROJECT" || i.kind === "CONSULTANCY" || i.kind === "SEED_MONEY").length, amountLakhs: round2(of.reduce((a, i) => a + (i.amountLakhs ?? 0), 0)) };
-    }),
+    byYear,
+    // Added up from the years, never from `perFaculty`: a teacher who left keeps their work in the college's totals.
+    totals: {
+      items: items.length,
+      publications: byYear.reduce((a, y) => a + y.publications, 0),
+      projects: byYear.reduce((a, y) => a + y.projects, 0),
+      amountLakhs: round2(byYear.reduce((a, y) => a + y.amountLakhs, 0)),
+      fromYear: years.at(-1) ?? null,
+      toYear: years[0] ?? null,
+      seedGrants: items.filter((i) => i.kind === "SEED_MONEY").length,
+    },
   };
 }
 

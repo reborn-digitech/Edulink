@@ -314,11 +314,11 @@ describe("the doors", () => {
     expect(modulePagePermitted("STUDENT", "/student/clinical", on, [])).toBe(true);
     // Through the handlers, with the session's gate stamped.
     await as("coord", "FACULTY", ids.H!, "GET /api/v1/duties/clinical");
-    expect((await deskGet()).status).toBe(200);
+    expect((await deskGet(new Request("http://localhost/api/v1/duties/clinical"))).status).toBe(200);
     await as("super", "FACULTY", ids.H!, "GET /api/v1/duties/clinical");
-    expect((await deskGet()).status).toBe(403);
+    expect((await deskGet(new Request("http://localhost/api/v1/duties/clinical"))).status).toBe(403);
     await as("principal", "PRINCIPAL", ids.H!, "GET /api/v1/duties/clinical");
-    expect((await deskGet()).status).toBe(200);
+    expect((await deskGet(new Request("http://localhost/api/v1/duties/clinical"))).status).toBe(200);
     await as("s1", "STUDENT", ids.H!, "GET /api/v1/family/clinical");
     expect((await familyGet()).status).toBe(200);
     await as("coord", "FACULTY", ids.H!, "GET /api/v1/family/clinical");

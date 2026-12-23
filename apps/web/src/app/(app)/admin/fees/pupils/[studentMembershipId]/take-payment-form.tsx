@@ -84,8 +84,8 @@ export function TakePaymentForm({ studentMembershipId, openDemands, todayKey }: 
             </option>
           ))}
         </SelectField>
-        <TextField label={t("fees.takeReference")} data-testid="fee-take-reference" required={needsReference} hint={t("fees.takeReferenceHint")} maxLength={60} value={reference} onChange={(e) => setReference(e.target.value)} />
-        <DateField label={t("fees.takeDate")} value={paidAtKey} max={todayKey} onChange={(e) => setPaidAtKey(e.target.value)} />
+        <TextField className="sm:col-span-2" label={t("fees.takeReference")} data-testid="fee-take-reference" required={needsReference} hint={t("fees.takeReferenceHint")} maxLength={60} value={reference} onChange={(e) => setReference(e.target.value)} />
+        <DateField className="sm:col-span-2" label={t("fees.takeDate")} value={paidAtKey} max={todayKey} onChange={(e) => setPaidAtKey(e.target.value)} />
       </div>
       <TextAreaField label={t("fees.takeNote")} rows={2} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("common.optional")} />
 

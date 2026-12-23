@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AppState } from "react-native";
 import { QueryClientContext } from "@tanstack/react-query";
-import type { Me, RoleCode, SessionResponse } from "@edulink/contracts";
+import { isCollegeKind, type Me, type RoleCode, type SessionResponse } from "@edulink/contracts";
 import { api, onSessionEndedOnServer } from "./api";
 import { KEYS, keyStore } from "./storage";
 import { clearQueue, setOutboxOwner } from "./outbox";
@@ -11,7 +11,7 @@ import { unwrap } from "./query";
 import { clearDeliveredNotices, forgetPushOnDevice, unregisterPush } from "./push";
 import { runSessionEnd } from "./session-end";
 import { claimFreshInstall } from "./install-platform";
-import { useAdoptAccountLocale } from "./i18n";
+import { useAdoptAccountLocale, WordsPlace } from "./i18n";
 
 /**
  * Who is signed in, from the phone's point of view.
@@ -92,6 +92,11 @@ async function forgetPerson(): Promise<void> {
     }
   }
   for (const key of PERSON_KEYS) await keyStore().remove(key).catch(() => undefined);
+}
+
+/** Whether the person's place is a college: the active one, or for a guardian, whose session names none, every child's. */
+function atCollege(me: Me): boolean {
+  return me.active.role === "PARENT" ? me.childrenAtCollegesOnly === true : isCollegeKind(me.institutionKind);
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -216,7 +221,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }),
     [state, loadMe, queryClient],
   );
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={value}>
+      <WordsPlace college={state.status === "signed-in" && atCollege(state.me)}>{children}</WordsPlace>
+    </Ctx.Provider>
+  );
 }
 
 export function useSession(): Session {

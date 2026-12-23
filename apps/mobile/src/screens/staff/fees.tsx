@@ -10,6 +10,7 @@ import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { useRole, useSession } from "@/lib/session";
+import { useCollege } from "@/lib/institution";
 import { formatInstant } from "../family/shared";
 import { methodLabel, money, payStatusLabel, receiptPath } from "../shared/fees";
 import { formatDateKey, openWeb } from "./shared";
@@ -32,6 +33,7 @@ export function StaffFees() {
   const router = useRouter();
   // The accounts desk collects as the office does (the parity batch, 10 Oct 2026): every fee door names ACCOUNTS beside ADMIN.
   const office = role === "ADMIN" || role === "ACCOUNTS";
+  const college = useCollege();
   const query = useQuery({
     queryKey: ["fees", "overview"],
     queryFn: async () => feeOverviewSchema.parse(unwrap(await api().get("/api/v1/fees/overview"))),
@@ -51,6 +53,7 @@ export function StaffFees() {
             <Stat label={t("fees.cardOutstanding")} value={money(d.totals.outstandingPaise, locale)} tone={d.totals.outstandingPaise > 0 ? "warn" : "fg"} />
             <Stat label={t("fees.cardOverdue")} value={money(d.totals.overduePaise, locale)} tone={d.totals.overduePaise > 0 ? "danger" : "fg"} />
           </View>
+          {d.awaitedPaise ? <Text variant="sm" tone="muted">{t("fees.scholarshipAwaitedNote", { amount: money(d.awaitedPaise, locale) })}</Text> : null}
           <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
             <Stat label={t("fees.cardPupilsOnPlan")} value={d.pupils.onPlan} />
             <Stat label={t("fees.cardPupilsWithout")} value={d.pupils.withoutPlan} tone={d.pupils.withoutPlan > 0 ? "warn" : "fg"} />
@@ -75,8 +78,8 @@ export function StaffFees() {
               {d.byGrade.map((g) => (
                 <Row
                   key={g.gradeLevel}
-                  title={`${t("fees.structureGrade")} ${g.gradeLevel}`}
-                  caption={[t("principal.pupilsMany", { count: g.pupils }), `${t("fees.cardCollected")} ${money(g.collectedPaise, locale)}`, g.overduePaise > 0 ? `${t("fees.cardOverdue")} ${money(g.overduePaise, locale)}` : null].filter(Boolean).join(" · ")}
+                  title={college ? t("deskParity.structureYearOf", { year: g.gradeLevel }) : `${t("fees.structureGrade")} ${g.gradeLevel}`}
+                  caption={[g.pupils === 1 ? t("principal.pupilsOne") : t("principal.pupilsMany", { count: g.pupils }), `${t("fees.cardCollected")} ${money(g.collectedPaise, locale)}`, g.overduePaise > 0 ? `${t("fees.cardOverdue")} ${money(g.overduePaise, locale)}` : null].filter(Boolean).join(" · ")}
                   right={
                     <Text variant="sm" bold tone={g.outstandingPaise > 0 ? "warn" : "ok"} style={{ fontVariant: ["tabular-nums"] }}>
                       {money(g.outstandingPaise, locale)}
@@ -151,6 +154,7 @@ export function StaffFees() {
  */
 function OpenPlans() {
   const t = useT();
+  const college = useCollege();
   const { locale } = useLocale();
   const qc = useQueryClient();
   const [notice, setNotice] = useState<string | null>(null);
@@ -191,7 +195,7 @@ function OpenPlans() {
           <SwitchRow
             key={s.id}
             label={s.name}
-            hint={[s.gradeLevel ? `${t("fees.structureGrade")} ${s.gradeLevel}` : t("fees.structureAllGrades"), money(s.totalPaise, locale), s.selfEnrol ? t("fees.selfEnrolOn") : t("fees.selfEnrolOff")].join(" · ")}
+            hint={[...(college ? [s.programmeCode, s.yearOfStudy ? t("deskParity.structureYearOf", { year: s.yearOfStudy }) : null] : [s.gradeLevel ? `${t("fees.structureGrade")} ${s.gradeLevel}` : t("fees.structureAllGrades")]), money(s.totalPaise, locale), s.selfEnrol ? t("fees.selfEnrolOn") : t("fees.selfEnrolOff")].filter(Boolean).join(" · ")}
             value={s.selfEnrol}
             disabled={flip.isPending}
             onChange={(next) => flip.mutate({ id: s.id, open: next })}
@@ -203,11 +207,12 @@ function OpenPlans() {
 }
 
 /**
- * From what age a pupil may read their own dues (never pay). The save sends
+ * From what age a pupil may read their own dues (never pay; at a college, a student of 18 does both whatever is set). The save sends
  * the age alone; the server leaves the other settings as they are.
  */
 function PupilViewAge() {
   const t = useT();
+  const college = useCollege();
   const qc = useQueryClient();
   const session = useSession();
   // The school's own copy (TA-156): after a switch of school the card no longer shows the first school's age.
@@ -249,6 +254,11 @@ function PupilViewAge() {
       <Text variant="sm" tone="muted">
         {clean === "" ? t("fees.pupilViewOff") : t("fees.pupilViewFrom", { age: clean })}
       </Text>
+      {college ? (
+        <Text variant="sm" tone="muted">
+          {t("fees.pupilViewCollege")}
+        </Text>
+      ) : null}
       {notice ? (
         <Text variant="sm" bold tone={notice.tone} accessibilityLiveRegion="polite">
           {notice.text}

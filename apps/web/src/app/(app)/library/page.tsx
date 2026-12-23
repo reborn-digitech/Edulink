@@ -39,7 +39,7 @@ export default async function LibraryDeskPage({ searchParams }: { searchParams: 
   return (
     <DeskFrame t={t} on current="desk" title={t("modules.libraryName")} description={t("library.deskIntro")} ok={ok} error={error}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatTile label={t("library.statOverdue")} value={overdue.items.length} tone={overdue.items.length ? "danger" : "neutral"} icon={<WarningCircleIcon weight="duotone" className="size-5" />} />
+        <StatTile label={t("library.statOverdue")} value={overdue.total} tone={overdue.total ? "danger" : "neutral"} icon={<WarningCircleIcon weight="duotone" className="size-5" />} />
         <StatTile label={t("library.statReady")} value={ready} tone={ready ? "accent" : "neutral"} icon={<ClockCountdownIcon weight="duotone" className="size-5" />} />
         <StatTile label={t("library.statWaiting")} value={queue.items.length - ready} icon={<BookOpenIcon weight="duotone" className="size-5" />} />
         <StatTile label={t("library.statDue")} value={money(fines.duePaise, locale)} icon={<ReceiptIcon weight="duotone" className="size-5" />} />

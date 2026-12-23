@@ -1,6 +1,6 @@
 import type { TranslationKey } from "@edulink/i18n";
 import type { HostelLeaveRow } from "@edulink/contracts";
-import { formatDateTime, instantFromTyped } from "@/lib/dates";
+import { formatDate, formatDateTime, instantFromTyped } from "@/lib/dates";
 
 /** The hostel's coded words on the phone, as the web's components/hostel/parts.tsx has them. */
 export const LEAVE_KIND_KEY: Record<HostelLeaveRow["kind"], TranslationKey> = { HOME: "hostel.kindHOME", LOCAL: "hostel.kindLOCAL", MEDICAL: "hostel.kindMEDICAL", NIGHT_OUT: "collegeOffice.kindNIGHT_OUT" };
@@ -26,5 +26,7 @@ export function instantOf(typed: string, timeZone?: string): string | null {
   return instantFromTyped(typed, timeZone);
 }
 
-/** The example under a leave's from and to fields, in the shape the app prints and reads: dd/mm/yyyy HH:mm. */
-export const WHEN_HINT = "25/10/2026 16:00";
+/** The example under a leave's from and to fields, `days` after `now`, in the shape the field reads: dd/mm/yyyy HH:mm. */
+export function whenExample(now: number, days: number, timeZone?: string): string {
+  return `${formatDate(new Date(now + days * 86_400_000), timeZone)} 16:00`;
+}

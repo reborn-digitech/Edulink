@@ -9,7 +9,7 @@ import { todayKey, addDaysToKey, formatDateKey, isDateKey } from "@/lib/dates";
 import { Card, CardHeader, CardBody } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { WeekGridView } from "@/components/timetable/week-grid";
-import { getLocale, getT } from "@/lib/i18n/server";
+import { getLocale, getT, readerAtCollege } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -159,7 +159,7 @@ export default async function ClassTimetablesPage({
                 }
               />
               <CardBody>
-                <WeekGridView {...grid} showTeacher emptyLabel={t("timetable.free")} locale={locale} />
+                <WeekGridView {...grid} showTeacher emptyLabel={t("timetable.free")} locale={locale} college={await readerAtCollege()} />
               </CardBody>
             </Card>
           )}

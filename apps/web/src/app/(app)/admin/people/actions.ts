@@ -286,11 +286,11 @@ export async function issueOfficeResetAction(
   }
 }
 
-export async function setStaffRecordAction(membershipId: string, input: StaffRecordInput): Promise<Result> {
+export async function setStaffRecordAction(membershipId: string, input: StaffRecordInput): Promise<Result & { field?: keyof StaffRecordInput }> {
   try {
     const ctx = await requireApiRole("ADMIN");
     const result = await setStaffRecord(ctx, membershipId, input);
-    if (!result.ok) return { ok: false, errorKey: result.errorKey };
+    if (!result.ok) return { ok: false, errorKey: result.errorKey, field: result.field };
     revalidatePath("/admin/people");
     revalidatePath("/teacher/profile");
     return { ok: true };

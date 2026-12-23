@@ -1,5 +1,6 @@
 import "server-only";
 import {
+  APPOINTED_SUBJECT_TEXT,
   BCI_ITEM_TEXT,
   FACULTY_DESIGNATIONS,
   FACULTY_QUALIFICATIONS,
@@ -7,34 +8,45 @@ import {
   FILING_TEXT as L,
   FILING_TITLE,
   COLLEGE_FILING_KINDS,
+  NBA_FORMATS,
   NBA_SAR_CRITERIA,
   NBA_SAR_ITEMS,
   NCTE_ITEM_TEXT,
   STREAM_PRESETS,
   UNBUILT_COUNCIL_STREAMS,
+  WORKSHEET_KINDS,
   applicableFilings,
-  filingApplies,
+  nbaReportOpen,
   streamsBringing,
   worksheetItems,
+  type Attainment,
   type CollegeFilingKind,
   type CouncilOverview,
   type CouncilView,
   type StreamCode,
+  type TeachingPracticeCourse,
   type WorksheetAnswer,
   type WorksheetKind,
   type worksheetSaveSchema,
 } from "@edulink/contracts";
 import type { z } from "zod";
 import { db } from "./db";
+import { yearsOfStudy } from "./exam-cell-marks";
+import { runsFirstPublishedBetween } from "./exam-first-published";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
+import { approvedSeats } from "./approval-seats";
+import { academicYearAt } from "./iqac-facts/context";
 import { readJson } from "./json";
-import { streamsOf } from "./streams";
+import { collegesWithAicteProgramme, streamsOf } from "./streams";
 import { iqacActor, type Desk } from "./iqac";
 import { attainmentForOffering } from "./academics-coursefile";
-import { batchStudents } from "./placement-record";
-import { SEATED_NOW } from "./academics";
+import { BATCH_SEAT, batchEntryYear, batchStudents, divisionsOf } from "./placement-record";
+import { isInternshipOffer, offerKindOf } from "./placement-rules";
+import { collegeZone, isFullTime, lastDayStudied, onRolls, onStaff, rollOf, sessionsOf, staffOf, yearOfStudyIn, yearSpan, type Span, type StaffPerson } from "./on-the-rolls";
+import { dateKeyInZone, todayKey } from "./dates";
+import { HELD_TITLE } from "./library";
 import { lawInternshipSummary, practicalRecordSummary, teachingPracticeSummary } from "./stream-summaries";
 import {
   academicPerformance,
@@ -51,9 +63,11 @@ import {
   successMarks,
   type NbaFigures,
 } from "./council-rules";
-import { profileRows, schoolProfile, windowOf, yearLabel, type FilingDocument, type FilingSection } from "./iqac-filings";
+import { placesByRoom } from "./inventory";
+import { countedLines, offersNotCounted, profileRows, said, schoolProfile, windowOf, yearLabel, type FilingDocument, type FilingSection } from "./iqac-filings";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
+import type { NbaKept } from "./nba-paper";
 
 /**
  * THE FILINGS BY STREAM AND THE COUNCILS' RETURNS (5 October 2026).
@@ -78,11 +92,12 @@ import type { Role } from "./constants";
  *     asset register places in each and the stock lines kept there, and the
  *     practical record (stream-summaries.ts `practicalRecordSummary`).
  *   BCI_RETURN (law) — the law teachers, the students, the library's
- *     holdings by category, the moot court exercises and the court, firm and
+ *     holdings by category (at a college of several streams named as the
+ *     whole college's, as no title is marked as a law book), the moot court exercises and the court, firm and
  *     legal-aid internships (`lawInternshipSummary`), and the office's
  *     answers to the BCI's compliance items.
- *   NCTE_RETURN (teacher education) — the teachers by subject (their
- *     department), the students, the practice-teaching schools, postings and
+ *   NCTE_RETURN (teacher education) — the teachers by the subject each
+ *     was appointed for (the staff record's), the students, the practice-teaching schools, postings and
  *     observed lessons (`teachingPracticeSummary`), and the office's answers
  *     to NCTE's infrastructure items.
  *   NBA_SAR (one per engineering department and year) — the SAR's
@@ -102,6 +117,9 @@ import type { Role } from "./constants";
  * data each asks for, not an upload template.
  */
 
+/** The last instant of an academic year: a programme closed after it was running in it. */
+const yearEnd = (year: number) => new Date(`${year + 1}-05-31T23:59:59.999Z`);
+
 type Item = { answer: WorksheetAnswer | null; score: number | null; note: string };
 type Items = Record<string, Item>;
 
@@ -114,40 +132,62 @@ type Items = Record<string, Item>;
  * later build of that year — the council's page, the data audit's regeneration — reads the stored values
  * (`Snap.frozen`) and falls back to the live row only for what the snapshot does not hold (a filing made before
  * 5 October, or a teacher who was not on it). A year with no generated filing reads the rows as they stand.
+ * `offers` (23 December 2026) is what each placement offer was marked as, which the cell may say later than the offer; a
+ * filing without it was made when no offer had a mark and every one counted, and is read so.
+ * `goneOnCounted` (23 December 2026): the NBA SAR reads its results by year of study, and a graduate by the last day
+ * studied, as the exam cell's page and the other returns do. A SAR filed before has no such mark and keeps its figures.
+ * `diplomaLeftOut` (24 December 2026), in the same way: the diploma programmes of the department, their students and the
+ * teachers who teach them alone are not in the undergraduate SAR.
  */
 export type FilingSnapshot = {
-  teachers: Record<string, { departmentId: string | null; departmentName: string; designation: string | null; qualification: string | null; appointment: string | null }>;
+  teachers: Record<string, { departmentId: string | null; departmentName: string; designation: string | null; qualification: string | null; appointment: string | null; /** The subject appointed for; absent from a return made before 23 December 2026, which reads the record. */ subject?: string | null }>;
   intake: Record<string, number>;
   placement: Record<string, { higherStudies: boolean; entrepreneur: boolean }>;
+  offers?: Record<string, string | null>;
+  goneOnCounted?: true;
+  diplomaLeftOut?: true;
+  /** All that a paper of the engineering report in the Board's present formats was made from (nba-paper.ts); no other return has it. */
+  nba?: NbaKept;
 };
 type Snap = { frozen: FilingSnapshot | null; record: FilingSnapshot };
-const emptySnapshot = (): FilingSnapshot => ({ teachers: {}, intake: {}, placement: {} });
+const emptySnapshot = (): FilingSnapshot => ({ teachers: {}, intake: {}, placement: {}, offers: {} });
 const liveSnap = (): Snap => ({ frozen: null, record: emptySnapshot() });
 
-function readSnapshot(raw: string | null | undefined): FilingSnapshot | null {
+export function readSnapshot(raw: string | null | undefined): FilingSnapshot | null {
   const v = readJson<Partial<FilingSnapshot> | null>(raw ?? "", null);
   if (!v || typeof v !== "object") return null;
-  const snap = { teachers: v.teachers ?? {}, intake: v.intake ?? {}, placement: v.placement ?? {} };
-  return Object.keys(snap.teachers).length + Object.keys(snap.intake).length + Object.keys(snap.placement).length ? snap : null;
+  const snap = {
+    teachers: v.teachers ?? {}, intake: v.intake ?? {}, placement: v.placement ?? {}, ...(v.offers ? { offers: v.offers } : {}), ...(v.goneOnCounted ? { goneOnCounted: true as const } : {}), ...(v.diplomaLeftOut ? { diplomaLeftOut: true as const } : {}),
+    ...(v.nba?.reading?.programme && v.nba.reading.format ? { nba: v.nba } : {}),
+  };
+  return snap.nba || Object.keys(snap.teachers).length + Object.keys(snap.intake).length + Object.keys(snap.placement).length ? snap : null;
 }
 
-/** The snapshot stored with the year's latest filing of this kind (an NBA SAR: of this department), or null. */
+/** The snapshot stored with the year's latest filing of this kind, or null. An NBA SAR's is the department's in the former format: one in a present format is a programme's (`storedNba`). */
 export async function storedSnapshot(schoolId: string, kind: CollegeFilingKind, year: number, departmentId: string | null): Promise<FilingSnapshot | null> {
-  const row = await db.collegeFiling.findFirst({ where: { schoolId, kind, year, ...(kind === "NBA_SAR" ? { departmentId } : {}) }, orderBy: { generatedAt: "desc" }, select: { snapshotJson: true } });
+  const row = await db.collegeFiling.findFirst({ where: { schoolId, kind, year, ...(kind === "NBA_SAR" ? { departmentId, nbaReportId: null } : {}) }, orderBy: { generatedAt: "desc" }, select: { snapshotJson: true } });
   return readSnapshot(row?.snapshotJson);
+}
+/** What the paper of a programme's report of the year keeps, or null where none was made. */
+async function storedNba(schoolId: string, programmeId: string, year: number): Promise<NbaKept | null> {
+  const row = await db.collegeFiling.findFirst({ where: { schoolId, kind: "NBA_SAR", year, nbaReport: { schoolId, year, scopeKey: programmeId } }, orderBy: { generatedAt: "desc" }, select: { snapshotJson: true } });
+  return readSnapshot(row?.snapshotJson)?.nba ?? null;
 }
 
 /* -------------------------------------------------------------------------- */
 /* The gate                                                                    */
 /* -------------------------------------------------------------------------- */
 
+/** The filings the college's streams bring, and AICTE's disclosure wherever one of its courses is under AICTE, as the reminder of AICTE's approval reads it (ADMIT-05). */
 export async function filingsOf(schoolId: string): Promise<CollegeFilingKind[]> {
-  return applicableFilings(await streamsOf(schoolId));
+  const brought = applicableFilings(await streamsOf(schoolId));
+  if (brought.includes("AICTE_DISCLOSURE") || !(await collegesWithAicteProgramme([schoolId])).has(schoolId)) return brought;
+  return COLLEGE_FILING_KINDS.filter((k) => k === "AICTE_DISCLOSURE" || brought.includes(k));
 }
 
-/** 404 with a sentence unless this college's streams bring the filing. */
+/** 404 with a sentence unless the filing is this college's (filingsOf). */
 export async function assertFilingApplies(schoolId: string, kind: CollegeFilingKind): Promise<void> {
-  if (!filingApplies(kind, await streamsOf(schoolId))) throw new AccessError("councilFilings.refuseNotApplicable", "NOT_FOUND");
+  if (!(await filingsOf(schoolId)).includes(kind)) throw new AccessError("councilFilings.refuseNotApplicable", "NOT_FOUND");
 }
 
 /* -------------------------------------------------------------------------- */
@@ -160,10 +200,11 @@ type ProgrammeRow = { id: string; code: string; name: string; level: string; dur
 export async function streamProgrammes(schoolId: string, stream: StreamCode, asOf?: Date, snap?: Snap): Promise<{ programmes: ProgrammeRow[]; wholeCollege: boolean }> {
   // With `asOf` (a past year's NBA SAR), a programme archived after that instant still counts: it was running then.
   const live = asOf ? { OR: [{ archivedAt: null }, { archivedAt: { gt: asOf } }] } : { archivedAt: null };
-  const [streams, rows] = await Promise.all([streamsOf(schoolId), db.programme.findMany({ where: { schoolId, ...live }, orderBy: { code: "asc" }, select: PROGRAMME_SELECT })]);
-  // The intake as the filing read it (R-21): frozen where the snapshot holds it, recorded as read otherwise.
+  const [streams, rows, seatsIn] = await Promise.all([streamsOf(schoolId), db.programme.findMany({ where: { schoolId, ...live }, orderBy: { code: "asc" }, select: PROGRAMME_SELECT }), approvedSeats(schoolId)]);
+  const year = academicYearAt(asOf ?? new Date());
+  // The seats of the return's own year, as the filing read them (R-21): frozen where the snapshot holds them, recorded as read otherwise.
   const programmes = rows.map((p) => {
-    const intake = snap?.frozen?.intake[p.id] ?? p.intake;
+    const intake = snap?.frozen?.intake[p.id] ?? seatsIn(p, year).seats;
     if (snap) snap.record.intake[p.id] = intake;
     return { ...p, intake };
   });
@@ -173,63 +214,77 @@ export async function streamProgrammes(schoolId: string, stream: StreamCode, asO
   return { programmes: only ? programmes : [], wholeCollege: only };
 }
 
-/** The engineering departments an NBA SAR may be made for. */
-export async function nbaDepartments(schoolId: string, asOf?: Date): Promise<{ id: string; code: string; name: string }[]> {
+/**
+ * The engineering departments an NBA SAR may be made for. One that teaches diplomas alone is not among them (NBA-06): the
+ * Board has a format of its own for diplomas, which is not held here. `which`: "DIPLOMA" those alone, "ALL" with them.
+ */
+export async function nbaDepartments(schoolId: string, asOf?: Date, which: "REPORT" | "DIPLOMA" | "ALL" = "REPORT"): Promise<{ id: string; code: string; name: string }[]> {
   const { programmes } = await streamProgrammes(schoolId, "ENGINEERING", asOf);
-  const ids = [...new Set(programmes.map((p) => p.departmentId))];
+  const reported = new Set(programmes.filter((p) => p.level !== "DIPLOMA").map((p) => p.departmentId));
+  const ids = [...new Set(programmes.map((p) => p.departmentId))].filter((d) => which === "ALL" || reported.has(d) === (which === "REPORT"));
   if (!ids.length) return [];
   return db.department.findMany({ where: { schoolId, id: { in: ids } }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true } });
 }
 
-type Teacher = { membershipId: string; name: string; departmentId: string | null; departmentName: string; designation: string | null; qualification: string | null; appointment: string | null };
+type Teacher = { membershipId: string; name: string; departmentId: string | null; departmentName: string; designation: string | null; qualification: string | null; appointment: string | null; subject: string | null; person: StaffPerson };
 
 /**
- * FACULTY and HOD on the roll, with their department (the one they head, else the one they belong to) and their record.
- * With `during` (an academic year's window, for a past year's NBA SAR): those on the staff at some point of that year —
- * not left before it began (a leaver stays in the years they taught) and not joined after it ended (FacultyRecord.joinedOn;
- * a teacher with no joining date recorded counts, as before, because an onboarded college's accounts are all made the
- * day it moved in; R-22, decided 5 Oct 2026: keep). The department link and the designation have no history and are read as they stand.
+ * FACULTY and HOD on the staff during the year (on-the-rolls.ts: a leaver stays in the years they taught, somebody who
+ * joined after it is not in it, and one with no joining date recorded counts; R-22, decided 5 Oct 2026: keep), each
+ * person once, with their department (the one they head, else the one they belong to) and their record. The department
+ * link and the designation have no history and are read as they stand.
  */
-async function teachers(schoolId: string, departmentIds: readonly string[] | null, during?: { from: string; to: string }, snap?: Snap): Promise<Teacher[]> {
-  const onRoll = during ? { OR: [{ status: "ACTIVE", leftAt: null }, { leftAt: { gte: new Date(`${during.from}T00:00:00.000Z`) } }] } : { status: "ACTIVE", leftAt: null };
-  const [members, links, departments, records] = await Promise.all([
-    db.membership.findMany({ where: { schoolId, role: { in: ["FACULTY", "HOD"] }, ...onRoll }, orderBy: { user: { name: "asc" } }, select: { id: true, user: { select: { name: true } } } }),
+async function teachers(schoolId: string, departmentIds: readonly string[] | null, during: Span, snap?: Snap): Promise<Teacher[]> {
+  const [people, subjects, links, departments] = await Promise.all([
+    staffOf(schoolId, ["FACULTY", "HOD"], await collegeZone(schoolId)),
+    db.staffRecord.findMany({ where: { schoolId, appointedSubject: { not: null } }, select: { membershipId: true, appointedSubject: true } }),
     db.departmentFaculty.findMany({ where: { schoolId }, select: { membershipId: true, departmentId: true } }),
     db.department.findMany({ where: { schoolId }, select: { id: true, name: true, hodMembershipId: true } }),
-    db.facultyRecord.findMany({ where: { schoolId }, select: { membershipId: true, designation: true, highestQualification: true, appointment: true, departmentId: true, joinedOn: true } }),
   ]);
+  const subjectOf = new Map(subjects.map((r) => [r.membershipId, r.appointedSubject]));
   const link = new Map(links.map((l) => [l.membershipId, l.departmentId]));
   const head = new Map(departments.filter((d) => d.hodMembershipId).map((d) => [d.hodMembershipId!, d.id]));
   const deptName = new Map(departments.map((d) => [d.id, d.name]));
-  const rec = new Map(records.map((r) => [r.membershipId, r]));
-  return members
-    .filter((m) => !during || !rec.get(m.id)?.joinedOn || rec.get(m.id)!.joinedOn! <= during.to)
-    .map((m) => {
-      const r = rec.get(m.id);
-      const departmentId = head.get(m.id) ?? link.get(m.id) ?? r?.departmentId ?? null;
-      const live = { departmentId, departmentName: departmentId ? (deptName.get(departmentId) ?? "") : "", designation: r?.designation ?? null, qualification: r?.highestQualification ?? null, appointment: r?.appointment ?? null };
-      // The department, designation, qualification and appointment as the filing read them (R-21).
-      const held = snap?.frozen?.teachers[m.id] ?? live;
-      if (snap) snap.record.teachers[m.id] = held;
-      return { membershipId: m.id, name: m.user.name, ...held };
+  const first = <T>(ids: readonly string[], of: (id: string) => T | undefined) => ids.map(of).find((x) => x !== undefined);
+  return people
+    .filter((p) => onStaff(p, during))
+    .map((p) => {
+      const departmentId = first(p.ids, (i) => head.get(i)) ?? first(p.ids, (i) => link.get(i)) ?? p.departmentId;
+      const live = { departmentId, departmentName: departmentId ? (deptName.get(departmentId) ?? "") : "", designation: p.designation, qualification: p.qualification, appointment: p.appointment, subject: first(p.ids, (i) => subjectOf.get(i)) ?? null };
+      // The department, designation, qualification, appointment and subject as the filing read them (R-21).
+      const held = { ...live, ...first(p.ids, (i) => snap?.frozen?.teachers[i]) };
+      if (snap) snap.record.teachers[p.id] = held;
+      return { membershipId: p.id, name: p.name, ...held, person: p };
     })
     .filter((t) => departmentIds === null || (t.departmentId !== null && departmentIds.includes(t.departmentId)));
 }
 
-/** The teachers of a stream's departments; at a college whose only stream it is, every teacher. */
-async function streamTeachers(schoolId: string, scope: { programmes: ProgrammeRow[]; wholeCollege: boolean }, snap?: Snap): Promise<Teacher[]> {
-  if (scope.wholeCollege) return teachers(schoolId, null, undefined, snap);
-  return teachers(schoolId, [...new Set(scope.programmes.map((p) => p.departmentId))], undefined, snap);
+/** The teachers of a stream's departments during the year; at a college whose only stream it is, every teacher. */
+async function streamTeachers(schoolId: string, scope: { programmes: ProgrammeRow[]; wholeCollege: boolean }, year: number, snap?: Snap): Promise<Teacher[]> {
+  if (scope.wholeCollege) return teachers(schoolId, null, yearSpan(year), snap);
+  return teachers(schoolId, [...new Set(scope.programmes.map((p) => p.departmentId))], yearSpan(year), snap);
 }
 
-/** Students on each programme by year of study, as the seats stand. */
-async function studentsByProgramme(schoolId: string, programmes: ProgrammeRow[]) {
-  const seats = programmes.length ? await db.studentProgramme.findMany({ where: { schoolId, ...SEATED_NOW, programmeId: { in: programmes.map((p) => p.id) } }, select: { programmeId: true, yearOfStudy: true } }) : [];
-  return programmes.map((p) => {
-    const on = seats.filter((s) => s.programmeId === p.id);
-    const byYear = Array.from({ length: Math.max(1, p.durationYears) }, (_, i) => on.filter((s) => s.yearOfStudy === i + 1).length);
+/** Students on each programme by the year of study they were in, on the rolls during that year's session. */
+async function studentsByProgramme(schoolId: string, programmes: ProgrammeRow[], year: number) {
+  const zone = await collegeZone(schoolId);
+  const session = (await sessionsOf(schoolId, [year])).get(year)!.session;
+  const ids = new Set(programmes.map((p) => p.id));
+  const seated = programmes.length ? (await rollOf(schoolId, zone)).filter((s) => s.seat && ids.has(s.seat.programmeId) && s.seat.entryYear <= year) : [];
+  const today = todayKey(zone);
+  const then = seated.filter((s) => onRolls(s, session)).map((s) => ({ programmeId: s.seat!.programmeId, ...yearOfStudyIn(s, year, today) }));
+  const list = programmes.map((p) => {
+    const on = then.filter((s) => s.programmeId === p.id);
+    const byYear = Array.from({ length: Math.max(1, p.durationYears) }, (_, i) => on.filter((s) => s.year === i + 1).length);
     return { ...p, enrolled: on.length, byYear };
   });
+  return { list, closedNoDay: seated.filter((s) => s.closedWithNoDay).length, yearFromEntry: then.filter((s) => !s.sure).length };
+}
+
+/** What a return says of its own count: whom it counts, and how many the record cannot place. */
+function countedSection(year: number, students: { closedNoDay: number; yearFromEntry: number }, staff: Teacher[]): FilingSection {
+  const rows = countedLines([[L.countedStudentsYear, yearLabel(year)], [L.countedTeachersYear, yearLabel(year)]], { studentsClosedNoDay: students.closedNoDay, teachersNoJoiningDay: staff.filter((t) => t.person.joined === null).length });
+  return { heading: L.whoIsCounted, rows: students.yearFromEntry ? [...rows, [L.studentsYearFromEntry, String(students.yearFromEntry)]] : rows };
 }
 
 const designationOrder = (d: string | null) => {
@@ -244,15 +299,15 @@ function cadreTable(list: Teacher[]): FilingSection["table"] {
   const cols = [...FACULTY_QUALIFICATIONS, ""];
   const rows = cadres.map((c) => {
     const mine = list.filter((t) => (t.designation ?? "") === c);
-    return [c || L.notRecorded, ...cols.map((x) => mine.filter((t) => q(t) === x).length), mine.length];
+    return [said("iqac.designation", c) || L.notRecorded, ...cols.map((x) => mine.filter((t) => q(t) === x).length), mine.length];
   });
   rows.push([L.total, ...cols.map((x) => list.filter((t) => q(t) === x).length), list.length]);
-  return { head: [L.cadre, ...FACULTY_QUALIFICATIONS, L.notRecorded, L.total], rows };
+  return { head: [L.cadre, ...FACULTY_QUALIFICATIONS.map((x) => said("iqac.qualification", x)), L.notRecorded, L.total], rows };
 }
 
-const teacherTable = (list: Teacher[]): FilingSection["table"] => ({ head: [L.facultyName, L.designation, L.qualification, L.appointment], rows: list.map((t) => [t.name, t.designation ?? L.notRecorded, t.qualification ?? L.notRecorded, t.appointment ?? L.notRecorded]), wide: 0 });
+const teacherTable = (list: Teacher[]): FilingSection["table"] => ({ head: [L.facultyName, L.designation, L.qualification, L.appointment], rows: list.map((t) => [t.name, said("iqac.designation", t.designation) || L.notRecorded, said("iqac.qualification", t.qualification) || L.notRecorded, said("iqac.appointment", t.appointment) || L.notRecorded]), wide: 0 });
 
-function programmeSection(list: Awaited<ReturnType<typeof studentsByProgramme>>): FilingSection {
+function programmeSection(list: Awaited<ReturnType<typeof studentsByProgramme>>["list"]): FilingSection {
   const years = Math.max(1, ...list.map((p) => p.byYear.length));
   return {
     heading: L.studentsByProgramme,
@@ -297,14 +352,23 @@ function checklistSection(kind: "BCI_RETURN" | "NCTE_RETURN", items: Items): { s
 /* The four returns                                                            */
 /* -------------------------------------------------------------------------- */
 
-export type CouncilBuilt = { document: FilingDocument; figures: Record<string, number>; marks?: Record<string, number>; /** The no-history values this build read (R-21), for the generator to store. */ snapshot?: FilingSnapshot };
+export type CouncilBuilt = { document: FilingDocument; figures: Record<string, number>; marks?: Record<string, number>; /** The no-history values this build read (R-21), for the generator to store. */ snapshot?: FilingSnapshot; /** The report a paper in the Board's present formats was made from. */ nbaReportId?: string };
+/** `programmeId`: the engineering report in the Board's present formats, which is a programme's; without it the former one, a department's. */
+export type CouncilBuild = { snapshot?: "stored" | "live"; programmeId?: string | null };
 
 /**
  * Each return as a document and its headline figures: the one function the generator, the council doors and the
  * data audit share. `snapshot: "stored"` (the default) reads the no-history fields as the year's generated filing
  * froze them (R-21); `"live"` (the generator) reads the rows as they stand and hands back what it read.
  */
-export async function councilDocument(schoolId: string, kind: CollegeFilingKind, year: number, departmentId: string | null, opts: { snapshot?: "stored" | "live" } = {}): Promise<CouncilBuilt> {
+export async function councilDocument(schoolId: string, kind: CollegeFilingKind, year: number, departmentId: string | null, opts: CouncilBuild = {}): Promise<CouncilBuilt> {
+  // The engineering report in the Board's present formats: a programme's, made from what its report reads now, or again from what its paper keeps.
+  if (kind === "NBA_SAR" && opts.programmeId) {
+    const { keepNba, nbaPaperOf } = await import("./nba-paper");
+    const stored = opts.snapshot === "live" ? null : await storedNba(schoolId, opts.programmeId, year);
+    const { kept, reportId } = stored ? { kept: stored, reportId: undefined } : await keepNba(schoolId, opts.programmeId, year);
+    return { ...nbaPaperOf(kept), snapshot: { ...emptySnapshot(), nba: kept }, nbaReportId: reportId };
+  }
   const snap: Snap = { frozen: opts.snapshot === "live" ? null : await storedSnapshot(schoolId, kind, year, departmentId), record: emptySnapshot() };
   const built = await councilDocumentWith(schoolId, kind, year, departmentId, snap);
   return { ...built, snapshot: snap.record };
@@ -321,16 +385,17 @@ async function councilDocumentWith(schoolId: string, kind: CollegeFilingKind, ye
   throw new Error(`councilDocument: ${kind} is not a council's return`);
 }
 
-function frame(p: Awaited<ReturnType<typeof schoolProfile>>, kind: CollegeFilingKind, year: number, sections: FilingSection[], subtitleExtra = ""): FilingDocument {
-  return { title: FILING_TITLE[kind as keyof typeof FILING_TITLE], subtitle: `${p.name}${subtitleExtra ? ` · ${subtitleExtra}` : ""} · ${yearLabel(year)}`, school: p.name, footer: `${p.name} · ${L.generatedFrom}`, sections: [{ heading: L.institution, rows: [...profileRows(p), [L.year, yearLabel(year)]] }, ...sections] };
+function frame(p: Awaited<ReturnType<typeof schoolProfile>>, kind: CollegeFilingKind, year: number, sections: FilingSection[], subtitleExtra = "", said: string[] = []): FilingDocument {
+  return { title: FILING_TITLE[kind as keyof typeof FILING_TITLE], subtitle: `${p.name}${subtitleExtra ? ` · ${subtitleExtra}` : ""} · ${yearLabel(year)}`, school: p.name, footer: `${p.name} · ${L.generatedFrom}`, sections: [{ heading: L.institution, rows: [...profileRows(p), [L.year, yearLabel(year)]], ...(said.length ? { paragraphs: said } : {}) }, ...sections] };
 }
 
 async function pciDocument(schoolId: string, year: number, snap: Snap): Promise<CouncilBuilt> {
   const p = await schoolProfile(schoolId);
-  const scope = await streamProgrammes(schoolId, "PHARMACY", undefined, snap);
+  const scope = await streamProgrammes(schoolId, "PHARMACY", yearEnd(year), snap);
   // The pharmacy programmes' practicals only, unless pharmacy is the whole college (TA-273).
   const inScope = scope.wholeCollege ? undefined : scope.programmes.map((x) => x.id);
-  const [staff, programmes, allLabs, practical] = await Promise.all([streamTeachers(schoolId, scope, snap), studentsByProgramme(schoolId, scope.programmes), db.room.findMany({ where: { schoolId, kind: "LAB" }, orderBy: { name: "asc" }, select: { id: true, name: true, capacity: true } }), practicalRecordSummary(schoolId, year, inScope)]);
+  const [staff, students, allLabs, practical] = await Promise.all([streamTeachers(schoolId, scope, year, snap), studentsByProgramme(schoolId, scope.programmes, year), db.room.findMany({ where: { schoolId, kind: "LAB" }, orderBy: { name: "asc" }, select: { id: true, name: true, capacity: true } }), practicalRecordSummary(schoolId, year, inScope)]);
+  const programmes = students.list;
   // A lab is left out when the offerings that name it (as their room or a timetable slot's) are all another
   // stream's (TA-273); a lab no offering names stays, since Room carries no stream to read.
   const others = new Set<string>();
@@ -348,13 +413,15 @@ async function pciDocument(schoolId: string, year: number, snap: Snap): Promise<
     }
   }
   const rooms = allLabs.filter((r) => !others.has(r.id));
-  const labNames = rooms.map((r) => r.name);
-  const [assets, stock] = labNames.length
-    ? await Promise.all([
-        db.asset.findMany({ where: { schoolId, location: { in: labNames }, disposedAt: null, status: { not: "DISPOSED" } }, select: { location: true } }),
-        db.inventoryStock.findMany({ where: { schoolId, location: { in: labNames }, quantity: { gt: 0 } }, select: { location: true } }),
-      ])
-    : [[], []];
+  // By the room, however the place was typed; what stands at a place that is no room is said beneath the table, never left out in silence.
+  const { roomOf, placesOf, unplaced } = await placesByRoom(schoolId);
+  const places = placesOf(rooms.map((r) => r.id));
+  const live = { schoolId, disposedAt: null, status: { not: "DISPOSED" } };
+  const [assets, stock, elsewhere] = await Promise.all([
+    db.asset.findMany({ where: { ...live, location: { in: places } }, select: { location: true } }),
+    db.inventoryStock.findMany({ where: { schoolId, location: { in: places }, quantity: { gt: 0 } }, select: { location: true, itemId: true } }),
+    db.asset.count({ where: { ...live, location: { in: unplaced } } }),
+  ]);
   const equipment = assets.length;
   const figures = {
     programmes: programmes.length,
@@ -372,19 +439,20 @@ async function pciDocument(schoolId: string, year: number, snap: Snap): Promise<
     { heading: L.cadreByQualification, table: cadreTable(staff) },
     { heading: L.faculty, table: teacherTable(staff) },
     programmeSection(programmes),
-    { heading: L.labs, table: { head: [L.lab, L.seats, L.equipment, L.consumables], rows: rooms.map((r) => [r.name, r.capacity, assets.filter((a) => a.location === r.name).length, stock.filter((s) => s.location === r.name).length]), wide: 0 } },
+    { heading: L.labs, table: { head: [L.lab, L.seats, L.equipment, L.consumables], rows: rooms.map((r) => [r.name, r.capacity, assets.filter((a) => roomOf(a.location)?.id === r.id).length, new Set(stock.filter((s) => roomOf(s.location)?.id === r.id).map((s) => s.itemId)).size]), wide: 0 }, ...(elsewhere ? { paragraphs: [L.equipmentNoRoom.replace("{n}", String(elsewhere))] } : {}) },
     {
       heading: L.practicals,
       rows: [[L.practicalRecords, String(practical.records)], [L.practicalSigned, String(practical.signed)], [L.practicalStudents, String(practical.students)]],
       table: { head: [L.course, L.programmeName, L.practicalRecords, L.practicalSigned, L.practicalStudents], rows: practical.byCourse.map((c) => [c.courseCode, c.courseName, c.records, c.signed, c.students]), wide: 1 },
     },
+    countedSection(year, students, staff),
   ];
   return { document: frame(p, "PCI_INSPECTION", year, sections), figures };
 }
 
 async function libraryHoldings(schoolId: string) {
   const [titles, copies] = await Promise.all([
-    db.libraryTitle.findMany({ where: { schoolId }, select: { id: true, category: true } }),
+    db.libraryTitle.findMany({ where: { schoolId, ...HELD_TITLE }, select: { id: true, category: true } }),
     db.libraryCopy.findMany({ where: { schoolId, status: { notIn: ["LOST", "WITHDRAWN"] } }, select: { titleId: true } }),
   ]);
   const catOf = new Map(titles.map((t) => [t.id, t.category]));
@@ -393,17 +461,24 @@ async function libraryHoldings(schoolId: string) {
   return { titles: titles.length, volumes: copies.length, rows };
 }
 
+/** Whether a college teaches law and nothing else: only then is its library the law library. */
+async function lawAlone(schoolId: string, year: number): Promise<boolean> {
+  if ((await streamsOf(schoolId)).some((s) => s !== "LAW")) return false;
+  const others = await db.programme.count({ where: { schoolId, stream: { notIn: ["LAW"] }, OR: [{ archivedAt: null }, { archivedAt: { gt: yearEnd(year) } }] } });
+  return others === 0;
+}
+
 async function bciDocument(schoolId: string, year: number, snap: Snap): Promise<CouncilBuilt> {
   const p = await schoolProfile(schoolId);
-  const scope = await streamProgrammes(schoolId, "LAW", undefined, snap);
-  const [staff, programmes, library, law, sheet] = await Promise.all([streamTeachers(schoolId, scope, snap), studentsByProgramme(schoolId, scope.programmes), libraryHoldings(schoolId), lawInternshipSummary(schoolId, year), readWorksheet(schoolId, "BCI_RETURN", year)]);
+  const scope = await streamProgrammes(schoolId, "LAW", yearEnd(year), snap);
+  const [staff, students, library, law, sheet, alone] = await Promise.all([streamTeachers(schoolId, scope, year, snap), studentsByProgramme(schoolId, scope.programmes, year), libraryHoldings(schoolId), lawInternshipSummary(schoolId, year), readWorksheet(schoolId, "BCI_RETURN", year), lawAlone(schoolId, year)]);
+  const programmes = students.list;
   const check = checklistSection("BCI_RETURN", sheet.items);
   const m = law.mootCourts;
   const figures = {
     faculty: staff.length,
     students: programmes.reduce((a, x) => a + x.enrolled, 0),
-    titles: library.titles,
-    volumes: library.volumes,
+    ...(alone ? { titles: library.titles, volumes: library.volumes } : { collegeTitles: library.titles, collegeVolumes: library.volumes }),
     mootCourts: m.total,
     mootParticipants: m.participants,
     internships: law.internships,
@@ -414,7 +489,12 @@ async function bciDocument(schoolId: string, year: number, snap: Snap): Promise<
   const sections: FilingSection[] = [
     { heading: L.faculty, table: teacherTable(staff) },
     programmeSection(programmes),
-    { heading: L.library, rows: [[L.titles, String(library.titles)], [L.volumes, String(library.volumes)]], table: { head: [L.libraryCategory, L.titles, L.volumes], rows: library.rows } },
+    {
+      heading: alone ? L.library : L.libraryWhole,
+      rows: [[L.titles, String(library.titles)], [L.volumes, String(library.volumes)], ...(alone ? [] : ([[BCI_ITEM_TEXT.LAW_LIBRARY, answerText(sheet.items.LAW_LIBRARY?.answer ?? null)], [L.lawLibraryNote, sheet.items.LAW_LIBRARY?.note || L.notRecorded]] satisfies [string, string][]))],
+      table: { head: [L.libraryCategory, L.titles, L.volumes], rows: library.rows },
+      ...(alone ? {} : { paragraphs: [L.libraryWholeNote] }),
+    },
     { heading: L.mootCourt, table: { head: [L.total, L.intra, L.inter, L.national, L.participants], rows: [[m.total, m.INTRA, m.INTER, m.NATIONAL, m.participants]] } },
     {
       heading: L.internships,
@@ -422,16 +502,27 @@ async function bciDocument(schoolId: string, year: number, snap: Snap): Promise<
       rows: [[L.meetingMinimum, `${law.meetingMinimum} / ${law.students}`]],
     },
     check.section,
+    countedSection(year, students, staff),
   ];
   return { document: frame(p, "BCI_RETURN", year, sections), figures };
 }
 
+/** What the course asks of each student, as the return prints it. */
+function practiceAsked(x: TeachingPracticeCourse): string {
+  if (x.minimumWeeks !== null) return (x.fieldWorkWeeks ? L.practiceWeeksAndField.replace("{field}", String(x.fieldWorkWeeks)) : L.practiceWeeksN).replace("{weeks}", String(x.minimumWeeks));
+  if (x.lessonsInSchools !== null && x.lessonsInCoaching !== null) return L.practiceLessonsN.replace("{total}", String(x.lessonsInSchools + x.lessonsInCoaching)).replace("{schools}", String(x.lessonsInSchools)).replace("{coaching}", String(x.lessonsInCoaching));
+  return L.practiceNotKnown;
+}
+
 async function ncteDocument(schoolId: string, year: number, snap: Snap): Promise<CouncilBuilt> {
   const p = await schoolProfile(schoolId);
-  const scope = await streamProgrammes(schoolId, "EDUCATION", undefined, snap);
-  const [staff, programmes, tp, sheet] = await Promise.all([streamTeachers(schoolId, scope, snap), studentsByProgramme(schoolId, scope.programmes), teachingPracticeSummary(schoolId, year), readWorksheet(schoolId, "NCTE_RETURN", year)]);
+  const scope = await streamProgrammes(schoolId, "EDUCATION", yearEnd(year), snap);
+  const [staff, students, tp, sheet] = await Promise.all([streamTeachers(schoolId, scope, year, snap), studentsByProgramme(schoolId, scope.programmes, year), teachingPracticeSummary(schoolId, year), readWorksheet(schoolId, "NCTE_RETURN", year)]);
+  const programmes = students.list;
   const check = checklistSection("NCTE_RETURN", sheet.items);
-  const bySubject = [...staff].sort((a, b) => a.departmentName.localeCompare(b.departmentName) || a.name.localeCompare(b.name));
+  // The subject the teacher was appointed for, never the department's name; those with none on record stand last.
+  const subjectText = (t: Teacher) => (APPOINTED_SUBJECT_TEXT as Record<string, string>)[t.subject ?? ""] ?? "";
+  const bySubject = [...staff].sort((a, b) => Number(!subjectText(a)) - Number(!subjectText(b)) || subjectText(a).localeCompare(subjectText(b)) || a.name.localeCompare(b.name));
   const figures = {
     faculty: staff.length,
     students: programmes.reduce((a, x) => a + x.enrolled, 0),
@@ -444,37 +535,50 @@ async function ncteDocument(schoolId: string, year: number, snap: Snap): Promise
     checklistItems: check.total,
   };
   const sections: FilingSection[] = [
-    { heading: L.facultyBySubject, table: { head: [L.subject, L.facultyName, L.designation, L.qualification], rows: bySubject.map((t) => [t.departmentName || L.notRecorded, t.name, t.designation ?? L.notRecorded, t.qualification ?? L.notRecorded]), wide: 0 } },
+    { heading: L.facultyBySubject, table: { head: [L.subject, L.facultyName, L.designation, L.qualification], rows: bySubject.map((t) => [subjectText(t) || L.notRecorded, t.name, said("iqac.designation", t.designation) || L.notRecorded, said("iqac.qualification", t.qualification) || L.notRecorded]), wide: 0 } },
     programmeSection(programmes),
     {
       heading: L.practiceTeaching,
-      rows: [[L.practiceSchools, String(tp.practiceSchools)], [L.postings, String(tp.postings)], [L.lessonsPlanned, String(tp.lessonsPlanned)], [L.lessonsObserved, String(tp.lessonsObserved)], [`${L.practiceServedFinalYear} (${tp.minimumWeeks})`, `${tp.meetingMinimum} / ${tp.students}`]],
+      rows: [[L.practiceSchools, String(tp.practiceSchools)], [L.postings, String(tp.postings)], [L.lessonsPlanned, String(tp.lessonsPlanned)], [L.lessonsObserved, String(tp.lessonsObserved)], [L.practiceServedFinalYear, `${tp.meetingMinimum} / ${tp.studentsJudged ?? tp.students}`]],
       table: { head: [L.practiceSchools, "UDISE", L.postings, L.students], rows: tp.bySchool.map((s) => [s.name, s.udise ?? L.notRecorded, s.postings, s.students]), wide: 0 },
     },
+    {
+      heading: L.practiceByCourse,
+      table: { head: [L.programmeName, L.practiceFinalYear, L.practiceAsked, L.practiceServed, L.practiceLessonsOnRecord, L.practiceSource], rows: (tp.courses ?? []).map((x) => [`${x.programmeCode} ${x.programmeName}`, x.students, practiceAsked(x), x.meeting === null ? L.notApplicable : `${x.meeting} / ${x.students}`, x.lessonsOnRecord, x.source ?? L.notRecorded]), wide: 0 },
+    },
     check.section,
+    countedSection(year, students, staff),
   ];
   return { document: frame(p, "NCTE_RETURN", year, sections), figures };
 }
 
 /* ---------------------------------------------------------------- NBA SAR */
 
-/** The latest published run of every session whose result came out in the window (or ever, with no window). */
-async function termRows(schoolId: string, studentIds: string[], window: { from: string; to: string } | null) {
+/** The latest published run of every session whose result first came out in the window. */
+async function termRows(schoolId: string, studentIds: string[], window: { from: string; to: string }) {
   if (!studentIds.length) return new Map<string, { status: string; sgpa: number | null }[]>();
-  const runs = await db.resultRun.findMany({
-    where: { schoolId, status: "PUBLISHED", ...(window ? { publishedAt: { gte: new Date(`${window.from}T00:00:00Z`), lte: new Date(`${window.to}T23:59:59Z`) } } : {}) },
-    orderBy: [{ sessionId: "asc" }, { number: "desc" }],
-    select: { id: true, sessionId: true },
-  });
-  const latest = new Map<string, string>();
-  for (const r of runs) if (!latest.has(r.sessionId)) latest.set(r.sessionId, r.id);
-  const rows = latest.size ? await db.termResult.findMany({ where: { runId: { in: [...latest.values()] }, studentMembershipId: { in: studentIds } }, select: { studentMembershipId: true, status: true, sgpaHundredths: true } }) : [];
+  const runs = await runsFirstPublishedBetween(schoolId, new Date(`${window.from}T00:00:00Z`), new Date(`${window.to}T23:59:59Z`));
+  const rows = runs.length ? await db.termResult.findMany({ where: { runId: { in: runs.map((r) => r.id) }, studentMembershipId: { in: studentIds } }, select: { studentMembershipId: true, status: true, sgpaHundredths: true } }) : [];
   const out = new Map<string, { status: string; sgpa: number | null }[]>();
   for (const r of rows) out.set(r.studentMembershipId, [...(out.get(r.studentMembershipId) ?? []), { status: r.status, sgpa: r.sgpaHundredths === null ? null : r.sgpaHundredths / 100 }]);
   return out;
 }
 
-/** API of the students of one entry year, from the year's published results. */
+/** A year of study's index in the academic year `year`, by the sums of the exam cell's page (`yearsOfStudy`), so that the college has one first-year index. None while its last semester's results are to come. */
+async function performanceOf(schoolId: string, studentIds: readonly string[], year: number): Promise<(yearOfStudy: number) => { appeared: number; successful: number; api: number | null }> {
+  const [terms, courses] = await Promise.all([
+    db.academicTerm.findMany({ where: { schoolId, academicYear: { startsWith: String(year) } }, orderBy: [{ startsOn: "asc" }, { id: "asc" }], select: { id: true, academicYear: true } }),
+    db.course.findMany({ where: { schoolId }, select: { id: true, semester: true, scheme: { select: { programmeId: true } } } }),
+  ]);
+  const by = await yearsOfStudy(schoolId, terms, new Map(courses.map((c) => [c.id, c.semester])), new Set(studentIds), new Map(courses.map((c) => [c.id, c.scheme.programmeId])));
+  return (yearOfStudy) => {
+    const y = by.get(`${year}|${yearOfStudy}`);
+    if (!y || y.wentOn === null) return { appeared: y?.appeared ?? 0, successful: 0, api: null };
+    return { appeared: y.appeared, successful: y.wentOn, api: y.wentOn === 0 ? 0 : y.mean === null ? null : round2((y.mean * y.wentOn) / y.appeared) };
+  };
+}
+
+/** The same for the students of one entry year, as a SAR filed before 23 December 2026 has it: those who passed everything. */
 async function apiOf(schoolId: string, studentIds: string[], window: { from: string; to: string }) {
   const rows = await termRows(schoolId, studentIds, window);
   const gpas: number[] = [];
@@ -492,12 +596,17 @@ async function apiOf(schoolId: string, studentIds: string[], window: { from: str
  * data audit years later prints the same figures:
  *   - the students (S, the SFR's numerator) are the seats that had entered by
  *     that year (entryYear) and were on the roll during it — a student who left
- *     (graduated, transferred) counts in the years they studied and not after;
+ *     (graduated, transferred) counts in the years they studied and not after,
+ *     and a graduate whose leaving was written with the results, between June
+ *     and November, studied to the 31 May before (`lastDayStudied`);
  *     a seat that is not ACTIVE and has no leaving date is not counted, as before;
  *   - the first years are that year's entrants not exited by its end;
  *   - the teachers (F) were on the staff during it (`teachers` with `during`);
- *   - results are those published by its end, offers those made by its end and
- *     not declined by then, programmes those not archived by then.
+ *   - the results of 4.3, 4.4 and 8.3 are of the papers sat in its terms, for
+ *     each year of study once its last semester's are published
+ *     (`yearsOfStudy`, which the exam cell's page reads too: who passed or was
+ *     allowed to keep terms went on); offers are those made by its end and not
+ *     declined by then, programmes those not archived by then.
  * Before, S was every ACTIVE seat today — next year's entrants and every
  * graduate (nothing sets a seat COMPLETED; leaving sets the membership's leftAt)
  * — so a past SAR's students and SFR grew every year after it was filed.
@@ -514,12 +623,16 @@ async function apiOf(schoolId: string, studentIds: string[], window: { from: str
  *
  * The arithmetic, per batch (entry year e, programme duration d, final year
  * f = e + d − 1, counted when f < Y):
- *   admitted   = the seats with entryYear e in the department's programmes;
+ *   admitted   = the seats of that batch in the department's programmes, a
+ *                student who joined its second year included; e and f are
+ *                read through `batchEntryYear`, as the placement table's
+ *                batch is, never from the seat's own entry year;
  *   graduated  = of those, the seats whose ProgrammeEnrolment is COMPLETED
  *                (written by `leaveCollege` with reason GRADUATED, the one
  *                writer of that status) AND whose leaving date (the
  *                membership's leftAt, written by the same departure) falls in
- *                the final year's window [1 June f, 31 May f+1] — NBA's
+ *                the final year's window [1 June f, 31 May f+1], or in the
+ *                June to November after it, when the results come in — NBA's
  *                "graduated in the stipulated period"; a graduate who finished
  *                a year late is admitted but not graduated for 4.2;
  *   no backlog = of the graduated, those with no published term result other
@@ -534,21 +647,39 @@ async function apiOf(schoolId: string, studentIds: string[], window: { from: str
 export async function nbaFacts(schoolId: string, departmentId: string, year: number, snap: Snap = liveSnap()) {
   const w = windowOf(year);
   const asOf = new Date(`${w.to}T23:59:59.999Z`);
-  const yearStart = new Date(`${w.from}T00:00:00.000Z`);
   const department = await db.department.findFirst({ where: { id: departmentId, schoolId }, select: { id: true, code: true, name: true } });
-  const eligible = await nbaDepartments(schoolId, asOf);
+  // A paper filed before the diplomas were left out keeps its figures (FilingSnapshot.diplomaLeftOut).
+  const withDiplomas = snap.frozen !== null && !snap.frozen.diplomaLeftOut;
+  if (!withDiplomas) snap.record.diplomaLeftOut = true;
+  const eligible = await nbaDepartments(schoolId, asOf, withDiplomas ? "ALL" : "REPORT");
   if (!department || !eligible.some((d) => d.id === departmentId)) throw new RuleRefusal("councilFilings.refuseDepartment", 422, undefined, "departmentId");
   const { programmes: all } = await streamProgrammes(schoolId, "ENGINEERING", asOf, snap);
-  const programmes = all.filter((p) => p.departmentId === departmentId);
+  const programmes = all.filter((p) => p.departmentId === departmentId && (withDiplomas || p.level !== "DIPLOMA"));
+  const diplomas = all.filter((p) => p.departmentId === departmentId && !programmes.includes(p));
   const pids = programmes.map((p) => p.id);
-  const seats = await db.studentProgramme.findMany({ where: { schoolId, programmeId: { in: pids }, entryYear: { lte: year } }, select: { studentMembershipId: true, programmeId: true, entryYear: true, status: true, student: { select: { leftAt: true } } } });
-  const duration = new Map(programmes.map((p) => [p.id, p.durationYears]));
-  const onRoll = (s: (typeof seats)[number]) => (s.student.leftAt ? s.student.leftAt >= yearStart : s.status === "ACTIVE");
+  const seats = await db.studentProgramme.findMany({ where: { schoolId, programmeId: { in: pids }, entryYear: { lte: year } }, select: { studentMembershipId: true, programmeId: true, ...BATCH_SEAT, status: true, programme: { select: { durationYears: true } }, student: { select: { leftAt: true } } } });
+  const divisions = await divisionsOf(schoolId, seats);
+  /** The year the student's batch began: a student who joined the second year is of the batch a year before their own entry. */
+  const beganOf = (s: (typeof seats)[number]) => batchEntryYear(s, divisions);
+  const completed = new Set((await db.programmeEnrolment.findMany({ where: { schoolId, status: "COMPLETED", programmeId: { in: pids } }, select: { studentMembershipId: true, programmeId: true } })).map((e) => `${e.studentMembershipId}|${e.programmeId}`));
+  const isCompleted = (s: (typeof seats)[number]) => completed.has(`${s.studentMembershipId}|${s.programmeId}`);
+  // Papers filed before this was counted so keep their figures (FilingSnapshot.goneOnCounted).
+  const asBefore = snap.frozen !== null && !snap.frozen.goneOnCounted;
+  if (!asBefore) snap.record.goneOnCounted = true;
+  const zone = await collegeZone(schoolId);
+  /** The day a student who left stopped studying: the office writes a graduate's leaving when the results come in, and that is of the year before. */
+  const leftOn = (s: (typeof seats)[number]) => {
+    if (!s.student.leftAt) return null;
+    if (asBefore) return s.student.leftAt.toISOString().slice(0, 10);
+    const day = dateKeyInZone(s.student.leftAt, zone);
+    return isCompleted(s) ? lastDayStudied(day) : day;
+  };
+  const onRoll = (s: (typeof seats)[number]) => (s.student.leftAt ? leftOn(s)! >= w.from : s.status === "ACTIVE");
   const S = seats.filter(onRoll).length;
 
-  // 4.1 — first-year admissions this year against the sanctioned intake.
+  // 4.1 — first-year admissions this year against the sanctioned intake; who joined the second year took no first-year seat.
   const intake = programmes.reduce((a, p) => a + p.intake, 0);
-  const admitted = seats.filter((s) => s.entryYear === year).length;
+  const admitted = seats.filter((s) => beganOf(s) === year).length;
   const er = enrolmentMarks(admitted, intake);
 
   // 4.2 — the latest three batches whose stipulated period ended BEFORE this year (LYG, LYGm1, LYGm2; the docblock
@@ -559,33 +690,29 @@ export async function nbaFacts(schoolId: string, departmentId: string, year: num
   // period ended in one year — chosen by that final year, never by entry year across programmes of different length.
   const ugIds = new Set(programmes.filter((p) => p.level === "UG").map((p) => p.id));
   const sarSeats = ugIds.size ? seats.filter((s) => ugIds.has(s.programmeId)) : seats;
-  const finalYearOf = (s: { entryYear: number; programmeId: string }) => s.entryYear + (duration.get(s.programmeId) ?? 0) - 1;
+  const finalYearOf = (s: (typeof seats)[number]) => beganOf(s) + s.programme.durationYears - 1;
   const ended = sarSeats.filter((s) => finalYearOf(s) < year);
   const batchFinals = [...new Set(ended.map(finalYearOf))].sort((a, b) => b - a).slice(0, 3);
   const counted = ended.filter((s) => batchFinals.includes(finalYearOf(s)));
   const everRows = await termRows(schoolId, counted.map((s) => s.studentMembershipId), { from: "1970-01-01", to: w.to });
-  const completed = new Set(
-    counted.length
-      ? (await db.programmeEnrolment.findMany({ where: { schoolId, status: "COMPLETED", OR: counted.map((s) => ({ studentMembershipId: s.studentMembershipId, programmeId: s.programmeId })) }, select: { studentMembershipId: true } })).map((e) => e.studentMembershipId)
-      : [],
-  );
   const graduatedInTime = (s: (typeof seats)[number]) => {
-    if (!completed.has(s.studentMembershipId) || !s.student.leftAt) return false;
+    const left = isCompleted(s) ? leftOn(s) : null;
     const fw = windowOf(finalYearOf(s));
-    return s.student.leftAt >= new Date(`${fw.from}T00:00:00.000Z`) && s.student.leftAt <= new Date(`${fw.to}T23:59:59.999Z`);
+    return left !== null && left >= fw.from && left <= fw.to;
   };
   const batches = batchFinals.map((f) => {
     const cohort = ended.filter((s) => finalYearOf(s) === f);
     const graduated = cohort.filter(graduatedInTime);
     const clean = graduated.filter((s) => (everRows.get(s.studentMembershipId) ?? []).every((r) => r.status === "PASS"));
-    return { entryYear: Math.min(...cohort.map((s) => s.entryYear)), admitted: cohort.length, graduated: graduated.length, withoutBacklog: clean.length };
+    return { entryYear: Math.min(...cohort.map(beganOf)), admitted: cohort.length, graduated: graduated.length, withoutBacklog: clean.length };
   });
   const s421 = successMarks(batches.map((b) => successIndex(b.withoutBacklog, b.admitted)), 25);
   const s422 = successMarks(batches.map((b) => successIndex(b.graduated, b.admitted)), 15);
 
-  // 4.3, 4.4, 8.3 — the year's results of the third, second and first years.
-  const cohortOf = (k: number) => sarSeats.filter((s) => s.entryYear === year - (k - 1)).map((s) => s.studentMembershipId);
-  const [y1, y2, y3] = await Promise.all([apiOf(schoolId, cohortOf(1), w), apiOf(schoolId, cohortOf(2), w), apiOf(schoolId, cohortOf(3), w)]);
+  // 4.3, 4.4, 8.3 — the year's results of the third, second and first years of study, by the papers sat in its terms.
+  const cohortOf = (k: number) => sarSeats.filter((s) => beganOf(s) === year - (k - 1)).map((s) => s.studentMembershipId);
+  const indexOf = asBefore ? null : await performanceOf(schoolId, sarSeats.map((s) => s.studentMembershipId), year);
+  const [y1, y2, y3] = indexOf ? ([indexOf(1), indexOf(2), indexOf(3)] as const) : await Promise.all([apiOf(schoolId, cohortOf(1), w), apiOf(schoolId, cohortOf(2), w), apiOf(schoolId, cohortOf(3), w)]);
 
   // 4.5 — the placement index of the batches graduating around this year.
   const pidSet = new Set(pids);
@@ -593,9 +720,17 @@ export async function nbaFacts(schoolId: string, departmentId: string, year: num
     [year - 1, year, year + 1].map(async (b) => {
       const students = (await batchStudents(schoolId, b)).filter((s) => s.programmeId && pidSet.has(s.programmeId));
       const ids = students.map((s) => s.id);
-      const [offers, profiles] = ids.length
-        ? await Promise.all([db.offer.findMany({ where: { studentMembershipId: { in: ids }, createdAt: { lte: asOf }, OR: [{ declinedAt: null }, { declinedAt: { gt: asOf } }] }, select: { studentMembershipId: true } }), db.placementProfile.findMany({ where: { studentMembershipId: { in: ids } }, select: { studentMembershipId: true, higherStudies: true, entrepreneur: true } })])
+      const [standing, profiles] = ids.length
+        ? await Promise.all([db.offer.findMany({ where: { studentMembershipId: { in: ids }, createdAt: { lte: asOf }, OR: [{ declinedAt: null }, { declinedAt: { gt: asOf } }] }, select: { id: true, studentMembershipId: true, kind: true } }), db.placementProfile.findMany({ where: { studentMembershipId: { in: ids } }, select: { studentMembershipId: true, higherStudies: true, entrepreneur: true } })])
         : [[], []];
+      // What each offer was marked as when the paper was filed: the cell may mark one later.
+      const made = standing.map((o) => {
+        const held = snap.frozen ? (snap.frozen.offers ? snap.frozen.offers[o.id] : null) : undefined;
+        const kind = held === undefined ? offerKindOf(o.kind) : held;
+        (snap.record.offers ??= {})[o.id] = kind;
+        return { studentMembershipId: o.studentMembershipId, kind };
+      });
+      const offers = made.filter((o) => !isInternshipOffer(o));
       const placed = new Set(offers.map((o) => o.studentMembershipId));
       // The higher-studies and entrepreneur flags as the filing read them (R-21).
       const prof = new Map(profiles.map((p) => {
@@ -610,13 +745,20 @@ export async function nbaFacts(schoolId: string, departmentId: string, year: num
         if (prof.get(id)?.higherStudies) higher += 1;
         else if (prof.get(id)?.entrepreneur) entrepreneurs += 1;
       }
-      return { batchYear: b, finalYear: ids.length, placed: placed.size, higher, entrepreneurs, index: successIndex(placed.size + higher + entrepreneurs, ids.length) };
+      return { batchYear: b, finalYear: ids.length, placed: placed.size, higher, entrepreneurs, internshipOffers: made.length - offers.length, unmarkedOffers: offers.filter((o) => o.kind === null).length, index: successIndex(placed.size + higher + entrepreneurs, ids.length) };
     }),
   );
   const pl = placementMarks(placement.map((x) => x.index));
 
-  // 5.1–5.3 — the department's teachers (visiting faculty are not counted).
-  const staff = (await teachers(schoolId, [departmentId], w, snap)).filter((t) => t.appointment !== "VISITING");
+  // 5.1–5.3 — the department's teachers. NBA's notes to Table 5A: visiting and part-time teachers are not counted, and
+  // one on a contract (an ad hoc one too) only with both of the year's semesters on the staff.
+  const { odd, even } = (await sessionsOf(schoolId, [year])).get(year)!;
+  const taught = diplomas.length ? await db.courseOffering.findMany({ where: { schoolId, facultyMembershipId: { not: null }, term: { startsOn: { gte: w.from, lte: w.to } } }, select: { facultyMembershipId: true, course: { select: { scheme: { select: { programmeId: true } } } } } }) : [];
+  // Somebody whose classes of the year were all of the department's diplomas is a teacher of theirs; one with no class, or with one elsewhere, stays.
+  const diplomaAlone = (t: Teacher) => { const own = taught.filter((o) => t.person.ids.includes(o.facultyMembershipId!)); return own.length > 0 && own.every((o) => diplomas.some((p) => p.id === o.course.scheme.programmeId)); };
+  const ofDepartment = await teachers(schoolId, [departmentId], w, snap);
+  const diplomaTeachers = ofDepartment.filter((t) => isFullTime(t) && diplomaAlone(t)).length;
+  const staff = ofDepartment.filter((t) => !diplomaAlone(t) && isFullTime(t) && ((t.appointment !== "CONTRACT" && t.appointment !== "ADHOC") || (onStaff(t.person, odd) && onStaff(t.person, even))));
   const F = staff.length;
   const professors = staff.filter((t) => t.designation === "PROFESSOR").length;
   const associates = staff.filter((t) => t.designation === "ASSOCIATE_PROFESSOR").length;
@@ -632,14 +774,9 @@ export async function nbaFacts(schoolId: string, departmentId: string, year: num
     ? await db.courseOffering.findMany({ where: { schoolId, course: { scheme: { programmeId: { in: pids } } }, term: { startsOn: { gte: w.from, lte: w.to } } }, orderBy: [{ course: { semester: "asc" } }, { course: { code: "asc" } }], select: { id: true, facultyMembershipId: true, course: { select: { code: true, name: true, semester: true } } } })
     : [];
   const firstYearFaculty = new Set(offerings.filter((o) => o.course.semester <= 2 && o.facultyMembershipId).map((o) => o.facultyMembershipId!)).size;
-  const firstYearStudents = seats.filter((s) => s.entryYear === year && (s.status !== "EXITED" || (s.student.leftAt !== null && s.student.leftAt > asOf))).length;
+  const firstYearStudents = seats.filter((s) => beganOf(s) === year && (s.status !== "EXITED" || (s.student.leftAt !== null && s.student.leftAt > asOf))).length;
   const fysfr = firstYearSfrMarks(firstYearStudents, firstYearFaculty);
-  const attainment = [];
-  for (const o of offerings) {
-    const a = await attainmentForOffering(o.id);
-    const levels = a.cos.map((c) => c.level).filter((x): x is number => x !== null);
-    attainment.push({ code: o.course.code, name: o.course.name, cos: a.cos.length, coLevel: levels.length ? round2(levels.reduce((x, y) => x + y, 0) / levels.length) : null, pos: a.pos.filter((x) => x.attainment !== null).map((x) => `${x.code} ${x.attainment}`).join("; ") });
-  }
+  const attainment = await attainmentLines(offerings);
 
   // The figures the computed items read, and their marks through THE ONE function that puts them together
   // (council-rules.ts nbaMarks; 5 Oct 2026): the insights and the simulator call it on the same figures.
@@ -663,7 +800,25 @@ export async function nbaFacts(schoolId: string, departmentId: string, year: num
     firstYearFaculty,
   };
   const marks: Record<string, number> = nbaMarks(sarFigures);
-  return { department, programmes, S, F, intake, admitted, er, batches, s421, s422, y1, y2, y3, placement, pl, professors, associates, assistants, phd, masters, sfr, cadre, fq, firstYearStudents, firstYearFaculty, fysfr, attainment, staff, marks, sarFigures };
+  return { department, programmes, S, F, intake, admitted, er, batches, s421, s422, y1, y2, y3, placement, pl, professors, associates, assistants, phd, masters, sfr, cadre, fq, firstYearStudents, firstYearFaculty, fysfr, attainment, staff, marks, sarFigures, diplomas, diplomaTeachers };
+}
+
+/** The outcome attainment of each course held, a line a course, as both engineering reports print it. */
+export async function attainmentLines(offerings: readonly { id: string; course: { code: string; name: string } }[]) {
+  const lines = [];
+  for (const o of offerings) {
+    const a = await attainmentForOffering(o.id);
+    const levels = a.cos.map((c) => c.level).filter((x): x is number => x !== null);
+    lines.push({ code: o.course.code, name: o.course.name, madeOf: attainmentMadeOf(a), cos: a.cos.length, coLevel: levels.length ? round2(levels.reduce((x, y) => x + y, 0) / levels.length) : null, pos: a.pos.filter((x) => x.attainment !== null).map((x) => `${x.code} ${x.attainment}`).join("; ") });
+  }
+  return lines;
+}
+
+/** What a course's levels are made of (NBA-02), in the return's own English. */
+function attainmentMadeOf(a: Attainment): string {
+  const final = a.rules?.finalPercent ?? 0;
+  const marks = a.basis === "BOTH" ? `${L.internalMarks} ${100 - final}%, ${L.finalExamination} ${final}%` : a.basis === "WAITING" ? (final === 100 ? L.finalWaiting : L.internalWaiting) : a.basis === "INTERNAL" ? L.internalAlone : L.internalUnset;
+  return a.cos.some((c) => c.indirect !== null) && a.rules?.surveyPercent ? `${marks}; ${a.rules.surveyPercent}% ${L.exitSurvey}` : marks;
 }
 
 const nv = (v: number | null) => (v === null ? L.notRecorded : v);
@@ -710,20 +865,21 @@ async function nbaDocument(schoolId: string, departmentId: string, year: number,
     [L.fysfr, String(nv(f.fysfr.ratio))],
   ];
   const sections: FilingSection[] = [
-    { heading: L.department, rows: [[L.department, `${f.department.code} ${f.department.name}`]], table: { head: [L.programmeCode, L.programmeName, L.level, L.duration, L.intake], rows: f.programmes.map((x) => [x.code, x.name, x.level, x.durationYears, x.intake]), wide: 1 } },
+    { heading: L.department, rows: [[L.department, `${f.department.code} ${f.department.name}`]], table: { head: [L.programmeCode, L.programmeName, L.level, L.duration, L.intake], rows: f.programmes.map((x) => [x.code, x.name, x.level, x.durationYears, x.intake]), wide: 1 }, ...(f.diplomas.length ? { paragraphs: [`${L.diplomasLeftOut} ${f.diplomas.map((x) => x.code).join(", ")}. ${L.diplomaTeachers}: ${f.diplomaTeachers}.`] } : {}) },
     { heading: L.criterionMarks, table: { head: [L.criterion, L.metric, L.maxMarks, L.computedMarks, L.selfMarks], rows: NBA_SAR_ITEMS.map((i) => [i.code, i.text, i.marks, i.computed ? scoreOf(i.code, true, i.marks) : "", i.computed ? "" : (sheet.items[i.code]?.score ?? L.awaitingDepartment)]), wide: 1 } },
     { heading: L.computedFrom, rows: facts },
     { heading: L.batch, table: { head: [L.batch, L.admitted, L.outgoing, L.passed], rows: f.batches.map((b) => [b.entryYear, b.admitted, b.graduated, b.withoutBacklog]) } },
-    { heading: L.placement, table: { head: [L.batch, L.outgoing, L.placed, L.higher, L.placementIndex], rows: f.placement.map((x) => [x.batchYear, x.finalYear, x.placed, x.higher + x.entrepreneurs, x.index === null ? L.notRecorded : round2(x.index)]) } },
-    { heading: L.attainment, table: { head: [L.course, L.programmeName, L.coCount, L.coLevel, L.poLevels], rows: f.attainment.map((a) => [a.code, a.name, a.cos, a.coLevel ?? L.notRecorded, a.pos || L.notRecorded]), wide: 4 } },
-    { heading: L.facultyCadre, rows: [[L.required, String(round2(f.S / 20))], ["PROFESSOR", String(f.professors)], ["ASSOCIATE_PROFESSOR", String(f.associates)], ["ASSISTANT_PROFESSOR", String(f.assistants)], ["PHD", String(f.phd)], ["PG", String(f.masters)]], table: teacherTable(f.staff) },
+    { heading: L.placement, paragraphs: offersNotCounted(f.placement), table: { head: [L.batch, L.outgoing, L.placed, L.higher, L.placementIndex], rows: f.placement.map((x) => [x.batchYear, x.finalYear, x.placed, x.higher + x.entrepreneurs, x.index === null ? L.notRecorded : round2(x.index)]) } },
+    { heading: L.attainment, paragraphs: [L.attainmentNote], table: { head: [L.course, L.programmeName, L.coCount, L.coLevel, L.madeOf, L.poLevels], rows: f.attainment.map((a) => [a.code, a.name, a.cos, a.coLevel ?? L.notRecorded, a.madeOf, a.pos || L.notRecorded]), wide: 5 } },
+    { heading: L.facultyCadre, rows: [[L.required, String(round2(f.S / 20))], [said("iqac.designation", "PROFESSOR"), String(f.professors)], [said("iqac.designation", "ASSOCIATE_PROFESSOR"), String(f.associates)], [said("iqac.designation", "ASSISTANT_PROFESSOR"), String(f.assistants)], [said("iqac.qualification", "PHD"), String(f.phd)], [said("iqac.qualification", "PG"), String(f.masters)]], table: teacherTable(f.staff) },
     ...NBA_SAR_CRITERIA.map((c): FilingSection => ({
       heading: `${L.criterion} ${c.code}: ${c.text} (${c.marks})`,
       paragraphs: NBA_SAR_ITEMS.filter((i) => i.criterion === c.code && !i.computed).map((i) => `${i.code} ${i.text}: ${sheet.items[i.code]?.note || L.awaitingDepartment}`),
     })).filter((s) => (s.paragraphs ?? []).length > 0),
+    { heading: L.whoIsCounted, rows: countedLines([[L.countedTeachersYear, yearLabel(year)]], { teachersNoJoiningDay: f.staff.filter((t) => t.person.joined === null).length, teachersNoRecord: f.staff.filter((t) => !t.person.hasRecord).length }) },
     { heading: L.note, paragraphs: [L.notAScoreNba] },
   ];
-  return { document: frame(p, "NBA_SAR", year, sections, `${f.department.code} ${f.department.name}`), figures, marks: f.marks };
+  return { document: frame(p, "NBA_SAR", year, sections, `${f.department.code} ${f.department.name}`, [L.formerNba]), figures, marks: f.marks };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -744,13 +900,46 @@ export function defaultFilingYear(now = new Date()): number {
  * (an NBA SAR: this department's) has a report, else defaultFilingYear().
  */
 export async function councilDefaultYear(schoolId: string, kind: CollegeFilingKind, departmentId: string | null): Promise<number> {
-  const latest = await db.collegeFiling.findFirst({ where: { schoolId, kind, ...(kind === "NBA_SAR" ? { departmentId } : {}) }, orderBy: [{ year: "desc" }, { generatedAt: "desc" }], select: { year: true } });
+  const latest = await db.collegeFiling.findFirst({ where: { schoolId, kind, ...(kind === "NBA_SAR" ? { departmentId, nbaReportId: null } : {}) }, orderBy: [{ year: "desc" }, { generatedAt: "desc" }], select: { year: true } });
   return latest?.year ?? defaultFilingYear();
 }
 
-/** Whether the year's report is signed off by the principal or filed: its worksheet is then read-only (A3-S-15). */
-async function worksheetLocked(schoolId: string, kind: CollegeFilingKind, year: number, departmentId: string | null): Promise<boolean> {
-  return Boolean(await db.collegeFiling.findFirst({ where: { schoolId, kind, year, ...(kind === "NBA_SAR" ? { departmentId } : {}), status: { in: ["SIGNED_OFF", "FILED"] } }, select: { id: true } }));
+/** One year's return: an NBA SAR's is its department's; in the Board's present format (nba-report.ts) it is a programme's, `programmeId` being the report's scopeKey. */
+export type ReturnOfYear = { schoolId: string; kind: CollegeFilingKind; year: number; departmentId: string | null; programmeId?: string };
+
+/** What closes the year's answers: its report signed off or filed (A3-S-15), or waiting for the principal (EXTRA-Q02); null while they are open. */
+export async function worksheetLocked({ schoolId, kind, year, departmentId, programmeId }: ReturnOfYear, client: typeof db = db): Promise<"SIGNED_OFF" | "WITH_PRINCIPAL" | null> {
+  // A paper of the present format closes its own programme's report alone, and never the department's former worksheet.
+  const own = kind !== "NBA_SAR" ? {} : programmeId ? { nbaReport: { schoolId, year, scopeKey: programmeId } } : { departmentId, nbaReportId: null };
+  const taken = await client.collegeFiling.findMany({ where: { schoolId, kind, year, ...own, status: { in: ["AWAITING_SIGNOFF", "SIGNED_OFF", "FILED"] } }, select: { status: true } });
+  if (!taken.length) return null;
+  return taken.some((f) => f.status !== "AWAITING_SIGNOFF") ? "SIGNED_OFF" : "WITH_PRINCIPAL";
+}
+
+/** THE ONE LOCK OF A YEAR'S RETURN, held to the end of the transaction: making it, sending it and saving its answers take it in turn. */
+export async function lockReturn(tx: typeof db, r: ReturnOfYear): Promise<void> {
+  await tx.$queryRaw`SELECT 1 FROM PG_ADVISORY_XACT_LOCK(HASHTEXT(${`iqac-return:${r.schoolId}:${r.kind}:${r.kind === "NBA_SAR" ? (r.programmeId ?? r.departmentId ?? "") : ""}:${r.year}`}))`;
+}
+
+/**
+ * Write what a return is made from (its answers, and any table the college fills for it): under the return's lock, and
+ * refused once the report is with the principal, signed off or filed, so that what the page shows is what was sent.
+ */
+export async function withOpenReturn<T>(r: ReturnOfYear, write: (tx: typeof db) => Promise<T>): Promise<T> {
+  return db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    await lockReturn(tx, r);
+    const locked = await worksheetLocked(r, tx);
+    if (locked) throw new RuleRefusal(locked === "SIGNED_OFF" ? "councilFilings.refuseSignedOff" : "councilFilings.refuseWithPrincipal", 409);
+    return write(tx);
+  });
+}
+
+/** Whether a return's answers were saved after its paper was made (`generatedAt`, read before the paper was built). */
+export async function olderThanAnswers(tx: typeof db, r: ReturnOfYear, generatedAt: Date): Promise<boolean> {
+  if (!(WORKSHEET_KINDS as readonly string[]).includes(r.kind)) return false;
+  if (r.programmeId) return Boolean(await tx.nbaReport.findFirst({ where: { schoolId: r.schoolId, year: r.year, scopeKey: r.programmeId, updatedAt: { gt: generatedAt } }, select: { id: true } }));
+  return Boolean(await tx.filingWorksheet.findFirst({ where: { schoolId: r.schoolId, kind: r.kind, year: r.year, departmentId: r.kind === "NBA_SAR" ? (r.departmentId ?? "") : "", updatedAt: { gt: generatedAt } }, select: { id: true } }));
 }
 
 /** Every department an HOD heads (TA-480: one person may head two); empty for anyone else. */
@@ -766,43 +955,66 @@ export async function nbaDepartmentFor(desk: Desk, asked: string | null | undefi
     const own = await headsOf(desk);
     if (asked && !own.includes(asked)) throw new AccessError("councilFilings.refuseNotYourDepartment");
     const mine = list.find((d) => (asked ? d.id === asked : own.includes(d.id)));
+    if (!mine && (await nbaDepartments(desk.schoolId, undefined, "DIPLOMA")).some((d) => (asked ? d.id === asked : own.includes(d.id)))) throw new RuleRefusal("councilFilings.refuseDiploma", 422, undefined, "departmentId");
     if (!mine) throw new AccessError("councilFilings.refuseNotApplicable", "NOT_FOUND");
     return mine;
   }
   const found = asked ? list.find((d) => d.id === asked) : list[0];
-  if (!found) throw new RuleRefusal("councilFilings.refuseDepartment", 422, undefined, "departmentId");
+  if (!found) return refuseNbaDepartment(desk.schoolId, asked);
   return found;
+}
+
+/** Why no report is made for the department asked, or for any: it teaches diplomas alone, or is no engineering department. */
+export async function refuseNbaDepartment(schoolId: string, asked: string | null | undefined): Promise<never> {
+  const diploma = await nbaDepartments(schoolId, undefined, "DIPLOMA");
+  const only = asked ? diploma.some((d) => d.id === asked) : diploma.length > 0 && (await nbaDepartments(schoolId)).length === 0;
+  throw new RuleRefusal(only ? "councilFilings.refuseDiploma" : "councilFilings.refuseDepartment", 422, undefined, "departmentId");
 }
 
 const readersOf = (kind: CollegeFilingKind): readonly Role[] => (kind === "NBA_SAR" ? [...DESK, "HOD"] : DESK);
 const writersOf = (kind: CollegeFilingKind): readonly Role[] => (kind === "NBA_SAR" ? ["IQAC", "HOD"] : DESK_WRITE);
 
+/** The report in the Board's present format. Asked for when it is needed: its facts read this file. */
+const nbaReports = () => import("./nba-report");
+/** The former format is read and no longer written once the Board's present ones are open to every college. */
+export const formerClosed = (kind: CollegeFilingKind) => kind === "NBA_SAR" && NBA_FORMATS.every(nbaReportOpen);
+
 /** GET /api/v1/iqac/council — what the documents page draws: every kind, applying or greyed with the streams that would bring it, and the councils not built. */
 export async function councilOverview(ctx: ActiveContext): Promise<CouncilOverview> {
   const desk = await iqacActor(ctx, [...DESK, "HOD"]);
   const streams = await streamsOf(desk.schoolId);
-  const applies = applicableFilings(streams);
+  const applies = await filingsOf(desk.schoolId);
   let departments = applies.includes("NBA_SAR") ? await nbaDepartments(desk.schoolId) : [];
+  let diploma = applies.includes("NBA_SAR") ? await nbaDepartments(desk.schoolId, undefined, "DIPLOMA") : [];
+  let programmes = applies.includes("NBA_SAR") ? await (await nbaReports()).nbaProgrammeLines(desk.schoolId) : undefined;
   if (desk.role === "HOD") {
     const own = await headsOf(desk);
     departments = departments.filter((d) => own.includes(d.id));
+    diploma = diploma.filter((d) => own.includes(d.id));
+    programmes = programmes?.filter((p) => own.includes(p.departmentId));
   }
   return {
     streams,
     items: COLLEGE_FILING_KINDS.map((kind) => ({ kind, applies: applies.includes(kind), streams: streamsBringing(kind), body: FILING_BODY[kind] })),
     notBuilt: UNBUILT_COUNCIL_STREAMS.map((s) => ({ stream: s, councils: [...STREAM_PRESETS[s].regulators], items: [...STREAM_PRESETS[s].notBuilt], here: streams.includes(s) })),
     nbaDepartments: departments,
+    ...(diploma.length ? { nbaDiplomaDepartments: diploma } : {}),
+    ...(programmes ? { nbaProgrammes: programmes } : {}),
     canGenerate: DESK_WRITE.includes(desk.role),
   };
 }
 
-/** GET /api/v1/iqac/council/{pci|bci|ncte|nba}: the return's figures from the rows as they stand and its worksheet. */
-export async function councilView(ctx: ActiveContext, kind: CollegeFilingKind, query: { year?: number; departmentId?: string }): Promise<CouncilView> {
+/**
+ * GET /api/v1/iqac/council/{pci|bci|ncte|nba}: the return's figures from the rows as they stand and its worksheet. NBA's
+ * with a programme named is the report in the Board's present format; with a department, the former one.
+ */
+export async function councilView(ctx: ActiveContext, kind: CollegeFilingKind, query: { year?: number; departmentId?: string; programmeId?: string }): Promise<CouncilView> {
+  if (kind === "NBA_SAR" && query.programmeId) return (await nbaReports()).nbaReportView(ctx, { programmeId: query.programmeId, year: query.year });
   const desk = await iqacActor(ctx, readersOf(kind));
   await assertFilingApplies(desk.schoolId, kind);
   const dept = kind === "NBA_SAR" ? await nbaDepartmentFor(desk, query.departmentId) : null;
   const year = query.year ?? (await councilDefaultYear(desk.schoolId, kind, dept?.id ?? null));
-  const [built, sheet, signedOff] = await Promise.all([councilDocument(desk.schoolId, kind, year, dept?.id ?? null), readWorksheet(desk.schoolId, kind, year, dept?.id ?? null), worksheetLocked(desk.schoolId, kind, year, dept?.id ?? null)]);
+  const [built, sheet, locked] = await Promise.all([councilDocument(desk.schoolId, kind, year, dept?.id ?? null), readWorksheet(desk.schoolId, kind, year, dept?.id ?? null), worksheetLocked({ schoolId: desk.schoolId, kind, year, departmentId: dept?.id ?? null })]);
   const specs = worksheetItems(kind);
   const items = specs.map((s) => {
     const a = sheet.items[s.code];
@@ -818,8 +1030,9 @@ export async function councilView(ctx: ActiveContext, kind: CollegeFilingKind, q
     figures: built.figures,
     items,
     total,
-    canEdit: specs.length > 0 && writersOf(kind).includes(desk.role) && !signedOff,
-    signedOff,
+    canEdit: specs.length > 0 && writersOf(kind).includes(desk.role) && !locked && !formerClosed(kind),
+    signedOff: locked === "SIGNED_OFF",
+    withPrincipal: locked === "WITH_PRINCIPAL",
     updatedAt: sheet.updatedAt?.toISOString() ?? null,
   };
 }
@@ -832,9 +1045,11 @@ export async function councilView(ctx: ActiveContext, kind: CollegeFilingKind, q
  * item's or an answer on a SAR item is refused (422) and nothing is written.
  */
 export async function saveWorksheet(ctx: ActiveContext, kind: WorksheetKind, input: z.infer<typeof worksheetSaveSchema>): Promise<CouncilView> {
+  if (kind === "NBA_SAR" && input.programmeId) return (await nbaReports()).saveNbaAnswers(ctx, { ...input, programmeId: input.programmeId });
   const desk = await iqacActor(ctx, writersOf(kind));
   await assertFilingApplies(desk.schoolId, kind);
   const dept = kind === "NBA_SAR" ? await nbaDepartmentFor(desk, input.departmentId) : null;
+  if (formerClosed(kind)) throw new RuleRefusal("councilFilings.refuseFormer", 409);
   const specs = new Map(worksheetItems(kind).map((s) => [s.code, s]));
   for (const it of input.items) {
     const spec = specs.get(it.code);
@@ -844,13 +1059,18 @@ export async function saveWorksheet(ctx: ActiveContext, kind: WorksheetKind, inp
     if (kind !== "NBA_SAR" && it.score !== null) throw new RuleRefusal("councilFilings.refuseItem", 422, undefined, "items");
   }
   const departmentId = dept?.id ?? "";
-  if (await worksheetLocked(desk.schoolId, kind, input.year, dept?.id ?? null)) throw new RuleRefusal("councilFilings.refuseSignedOff", 409);
   const key = { schoolId: desk.schoolId, kind, year: input.year, departmentId };
-  const before = await db.filingWorksheet.findUnique({ where: { schoolId_kind_year_departmentId: key }, select: { itemsJson: true } });
-  const items = before ? cleanItems(before.itemsJson) : {};
-  for (const it of input.items) items[it.code] = { answer: it.answer, score: it.score, note: it.note };
-  const itemsJson = JSON.stringify(items);
-  await db.filingWorksheet.upsert({ where: { schoolId_kind_year_departmentId: key }, create: { ...key, itemsJson, updatedByUserId: desk.userId }, update: { itemsJson, updatedByUserId: desk.userId } });
+  await withOpenReturn({ ...key, departmentId: dept?.id ?? null }, async (tx) => {
+    const before = await tx.filingWorksheet.findUnique({ where: { schoolId_kind_year_departmentId: key }, select: { itemsJson: true } });
+    const items = before ? cleanItems(before.itemsJson) : {};
+    for (const it of input.items) items[it.code] = { answer: it.answer, score: it.score, note: it.note };
+    const itemsJson = JSON.stringify(items);
+    // Saved again with nothing changed, the answers keep their hour: a report made from them is not behind them.
+    if (before?.itemsJson === itemsJson) return;
+    // The hour is read here and not by the database client, by the same clock as the report's (olderThanAnswers).
+    const updatedAt = new Date();
+    await tx.filingWorksheet.upsert({ where: { schoolId_kind_year_departmentId: key }, create: { ...key, itemsJson, updatedAt, updatedByUserId: desk.userId }, update: { itemsJson, updatedAt, updatedByUserId: desk.userId } });
+  });
   await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.worksheet.save", targetType: "FilingWorksheet", targetId: `${kind}:${input.year}:${departmentId}`, meta: { kind, year: input.year, departmentId: departmentId || null, codes: input.items.map((i) => i.code) } });
   return councilView(ctx, kind, { year: input.year, departmentId: dept?.id });
 }

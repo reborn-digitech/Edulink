@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { getSession, listContexts } from "@/lib/session";
 import { suspendedSchoolsFor } from "@/lib/membership";
 import { getT } from "@/lib/i18n/server";
+import { kindOfPlaces } from "@/lib/notice-words";
 import { ROLE_HOME } from "@/lib/constants";
 import { SignOutForm } from "@/components/sign-out-form";
 
@@ -36,11 +37,12 @@ export default async function SuspendedPage() {
   const session = await getSession();
   if (!session) redirect("/login");
 
-  const t = await getT();
   const [suspended, contexts] = await Promise.all([
     suspendedSchoolsFor(session.user.id),
     listContexts(session.user.id),
   ]);
+  // No place is open to them here, so the page speaks as the places that are paused.
+  const t = await getT(await kindOfPlaces(suspended.map((s) => s.schoolId)));
 
   // Nothing is paused — they arrived here by URL, or it was just restored.
   // Send them where they should be rather than showing a worrying page.

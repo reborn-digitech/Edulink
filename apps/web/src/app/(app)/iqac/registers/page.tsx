@@ -5,6 +5,7 @@ import { isCollegeKind } from "@/lib/institution";
 import { listActivities, researchRegister } from "@/lib/iqac";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
+import { todayKey } from "@/lib/dates";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
 import { DeskNav, IqacFlash } from "@/components/iqac/parts";
@@ -29,10 +30,11 @@ export default async function RegistersPage({ searchParams }: { searchParams: Pr
       </div>
     );
   }
-  const [research, activities, people] = await Promise.all([
+  const [research, activities, people, { timezone }] = await Promise.all([
     researchRegister(ctx),
     listActivities(ctx),
     db.membership.findMany({ where: { schoolId: ctx.schoolId, role: { notIn: ["STUDENT", "ALUMNUS", "PARENT"] }, status: "ACTIVE", leftAt: null }, orderBy: { user: { name: "asc" } }, select: { id: true, role: true, user: { select: { name: true } } } }),
+    db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } }),
   ]);
   const back = "/iqac/registers";
   const desk = ctx.role !== "PRINCIPAL";
@@ -41,8 +43,8 @@ export default async function RegistersPage({ searchParams }: { searchParams: Pr
       <PageHeader title={t("iqac.registersTitle")} description={t("iqac.researchIntro")} />
       <DeskNav t={t} here={back} />
       <IqacFlash ok={ok} error={error} />
-      <ResearchRegister t={t} back={back} items={research.items} perTeacher={research.perTeacher} scope={research.scope} teachers={people.filter((p) => p.role === "FACULTY" || p.role === "HOD").map((p) => ({ id: p.id, name: p.user.name }))} canRemoveAll={desk} canAdd={desk} />
-      <ActivityRegister t={t} back={back} items={activities.items} canEdit={activities.canEdit} staff={people.map((p) => ({ id: p.id, name: p.user.name }))} locale={locale} />
+      <ResearchRegister t={t} back={back} items={research.items} perTeacher={research.perTeacher} scope={research.scope} teachers={people.filter((p) => p.role === "FACULTY" || p.role === "HOD").map((p) => ({ id: p.id, name: p.user.name }))} canRemoveAll={desk} canAdd={desk} agreementsNotCounted={research.agreementsNotCounted} locale={locale} today={todayKey(timezone)} />
+      <ActivityRegister t={t} back={back} items={activities.items} canEdit={activities.canEdit} staff={people.map((p) => ({ id: p.id, name: p.user.name }))} agreements={activities.agreements} coursesNotCounted={activities.coursesNotCounted} locale={locale} />
     </div>
   );
 }

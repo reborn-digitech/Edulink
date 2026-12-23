@@ -210,7 +210,7 @@ function Composer({ options }: { options: Options }) {
               <Text variant="sm" bold>
                 {t("bulletin.audienceGradeLabel")}
               </Text>
-              <Chips label={t("bulletin.audienceGradeLabel")} value={grade} onChange={setGrade} options={[{ value: "", label: t("bulletin.audienceGradeAny") }, ...options.grades.map((g) => ({ value: g, label: t("practice.classN", { n: g }) }))]} />
+              <Chips label={t("bulletin.audienceGradeLabel")} value={grade} onChange={setGrade} options={[{ value: "", label: t("bulletin.audienceGradeAny") }, ...options.grades.map((g) => ({ value: g, label: t("bulletin.audienceGradeN", { n: g }) }))]} />
             </>
           ) : null}
         </View>

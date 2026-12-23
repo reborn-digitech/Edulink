@@ -10,7 +10,8 @@ import type { Translate } from "@/lib/i18n/dictionary";
  * Condonation asks with their ground, the percentage they are about and the
  * department's floor; for the one who decides, the buttons: the HOD approves
  * (above the floor), forwards or refuses an ask, the principal approves or
- * refuses what was forwarded.
+ * refuses what was forwarded. A law student below the Bar Council's rule has no
+ * Approve, for either.
  */
 export function CondonationList({ t, items, decider, back }: { t: Translate; items: Condonation[]; decider: "HOD" | "PRINCIPAL" | null; back: string }) {
   if (items.length === 0) return <EmptyState className="border-0 bg-transparent py-4" title={t("academics.condonationsNone")} description={t("academics.condonationsNoneBody")} />;
@@ -26,6 +27,12 @@ export function CondonationList({ t, items, decider, back }: { t: Translate; ite
               <CondonationBadge t={t} c={c} />
             </p>
             <p className="text-fg-muted">{t("academics.condonationFacts", { percent: c.percent === null ? "—" : `${c.percent}%`, floor: c.floor })}</p>
+            {c.council ? (
+              <p className={c.council.met ? "text-fg-muted" : "font-medium text-warn"}>
+                {t("academics.councilFacts", { subject: c.council.subject, overall: c.council.overall, percent: c.council.overallPercent === null ? "—" : `${c.council.overallPercent}%` })}
+                {c.council.met ? null : ` ${t("academics.councilNotMet")}`}
+              </p>
+            ) : null}
             <p className="text-fg">{c.note}</p>
             {c.documentFileId ? (
               <p>
@@ -37,10 +44,11 @@ export function CondonationList({ t, items, decider, back }: { t: Translate; ite
             {c.decisionNote ? <p className="text-fg-muted">{t("academics.decisionNote", { note: c.decisionNote })}</p> : null}
             {mine ? (
               <form action={decideCondonationAction} className="flex flex-wrap items-center gap-2">
-                <input type="hidden" name="id" value={c.id} />
+                {/* Never "id": React reads form.id to send the pressed button's value along, and a field of that name stands in its place. */}
+                <input type="hidden" name="condonationId" value={c.id} />
                 <input type="hidden" name="back" value={back} />
                 <input aria-label={t("academics.fieldNote")} className={fieldClass("max-w-xs")} name="note" maxLength={400} placeholder={t("academics.fieldNote")} />
-                <Button type="submit" size="sm" name="decision" value="APPROVE">{t("academics.approve")}</Button>
+                {c.council?.met === false ? null : <Button type="submit" size="sm" name="decision" value="APPROVE">{t("academics.approve")}</Button>}
                 {decider === "HOD" ? <Button type="submit" size="sm" variant="secondary" name="decision" value="FORWARD">{t("academics.forward")}</Button> : null}
                 <Button type="submit" size="sm" variant="ghost" name="decision" value="REFUSE">{t("academics.refuse")}</Button>
               </form>

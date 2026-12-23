@@ -467,9 +467,9 @@ describe("a minor's drive application", () => {
 });
 
 describe("internships under the AICTE policy", () => {
-  it("are proposed in a window, approved with a supervisor, credited last and never past 20", async () => {
+  it("are proposed after a semester of the programme, approved with a supervisor, credited last and never past 20", async () => {
     await as("S2");
-    expect((await proposePost(json("/x", { companyName: "ZZ Co", kind: "INDUSTRY", from: "2026-05-01", to: "2026-06-30", hours: 300, windowSemester: 3, supervisorName: "ZZ Sup" }))).status).toBe(422);
+    expect((await proposePost(json("/x", { companyName: "ZZ Co", kind: "INDUSTRY", from: "2026-05-01", to: "2026-06-30", hours: 300, windowSemester: 9, supervisorName: "ZZ Sup" }))).status).toBe(422);
     const made = await body<{ id: string }>(await proposePost(json("/x", { companyName: "ZZ Co", kind: "INDUSTRY", from: "2026-05-01", to: "2026-06-30", hours: 300, windowSemester: 4, supervisorName: "ZZ Sup" })));
     await as("FACULTY");
     expect((await decidePost(json("/x", { approve: true, facultyMembershipId: ids.faculty }), params({ internshipId: made.id }))).status).toBe(403);

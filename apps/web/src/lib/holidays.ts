@@ -200,11 +200,12 @@ export function nextEntry<T extends HolidaySpan & { name?: string }>(
 export async function listHolidays(
   schoolId: string,
   window?: { fromKey?: string; toKey?: string },
+  client: Pick<typeof db, "holiday"> = db,
 ) {
   const from = window?.fromKey && isDateKey(window.fromKey) ? window.fromKey : null;
   const to = window?.toKey && isDateKey(window.toKey) ? window.toKey : null;
 
-  return db.holiday.findMany({
+  return client.holiday.findMany({
     where: {
       schoolId,
       ...(to ? { startDateKey: { lte: to } } : {}),

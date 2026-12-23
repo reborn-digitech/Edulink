@@ -2,6 +2,7 @@ import { Platform } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
 import { uploadResultSchema } from "@edulink/contracts";
 import { api, errorText } from "./api";
+import { forgetPickedFile } from "./download";
 
 /**
  * Choose one file from the phone and upload it: the one way the app takes a
@@ -43,15 +44,28 @@ export class PickError extends Error {}
  * A refusal from the server (too big, wrong type, rate limit) throws a
  * PickError carrying the server's own sentence, ready for a toast or a field.
  */
-export async function pickAndUpload(kind: PickKind, fallbackError: string): Promise<Picked | null> {
+export async function pickAndUpload(kind: PickKind, fallbackError: string, options?: UploadOptions): Promise<Picked | null> {
   const picked = await DocumentPicker.getDocumentAsync({ type: TYPES[kind], copyToCacheDirectory: true, multiple: false });
   if (picked.canceled || !picked.assets?.length) return null;
   const asset = picked.assets[0]!;
-  return uploadPicked({ uri: asset.uri, name: asset.name || "file", mime: asset.mimeType ?? "application/octet-stream", file: asset.file }, fallbackError);
+  return uploadPicked({ uri: asset.uri, name: asset.name || "file", mime: asset.mimeType ?? "application/octet-stream", file: asset.file }, fallbackError, options);
 }
 
+/** `keepNoCopy` (24 Dec 2026): the phone's own copy goes as soon as the upload has ended, sent or not: a paper of a case is not left on the phone. */
+export type UploadOptions = { keepNoCopy?: boolean };
+
 /** One local file — from the picker or the camera (lib/camera.ts) — posted to /api/v1/uploads. */
-export async function uploadPicked(asset: { uri: string; name: string; mime: string; file?: File }, fallbackError: string): Promise<Picked> {
+export async function uploadPicked(asset: { uri: string; name: string; mime: string; file?: File }, fallbackError: string, options?: UploadOptions): Promise<Picked> {
+  if (!options?.keepNoCopy) return send(asset, fallbackError);
+  try {
+    const { localUri: _gone, ...picked } = await send(asset, fallbackError);
+    return picked;
+  } finally {
+    forgetPickedFile(asset.uri);
+  }
+}
+
+async function send(asset: { uri: string; name: string; mime: string; file?: File }, fallbackError: string): Promise<Picked> {
   const { uri, name, mime } = asset;
   const form = new FormData();
   if (Platform.OS === "web" && asset.file) {

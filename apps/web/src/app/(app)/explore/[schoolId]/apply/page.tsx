@@ -10,6 +10,7 @@ import { Card, CardBody } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { getT, getLocale } from "@/lib/i18n/server";
+import { WordsOf } from "@/lib/i18n";
 import { ApplyForm } from "./apply-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,11 +39,13 @@ export default async function ApplyPage({
 }) {
   const ctx = await requireUser();
   if (ctx.role !== "PARENT") redirect("/switch");
-  const t = await getT();
   const locale = await getLocale();
   const { schoolId } = await params;
   const school = await readSchoolProfile(ctx, schoolId);
   if (!school) notFound();
+  // As the institution's own page does: only a college counts its programmes.
+  const college = school.metrics.programmes !== null;
+  const t = await getT(college ? "COLLEGE" : "SCHOOL");
   const { cycles, mine } = await schoolAdmissions(ctx, schoolId);
   const asked = (await searchParams).cycle;
   const open = cycles.find((c) => c.cycleId === (Array.isArray(asked) ? asked[0] : asked)) ?? cycles[0] ?? null;
@@ -116,6 +119,7 @@ export default async function ApplyPage({
               )}
               {open.testRequired && <li>{t("admissions.testAsked")}</li>}
             </ul>
+            <WordsOf college={college}>
             <ApplyForm
               key={open.cycleId}
               schoolId={schoolId}
@@ -123,6 +127,7 @@ export default async function ApplyPage({
               grades={open.grades.map((g) => g.grade)}
               existing={mine.map((m) => ({ id: m.id, childName: m.childName }))}
             />
+            </WordsOf>
           </CardBody>
         </Card>
       )}

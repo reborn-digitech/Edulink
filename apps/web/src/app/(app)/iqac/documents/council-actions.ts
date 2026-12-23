@@ -2,11 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { worksheetSaveSchema, WORKSHEET_KINDS, worksheetItems, type WorksheetKind } from "@edulink/contracts";
+import { teachersCountedSaveSchema, worksheetSaveSchema, WORKSHEET_KINDS, worksheetItems, type WorksheetKind } from "@edulink/contracts";
 import { AccessError, requireApiUser } from "@/lib/tenancy";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { getT } from "@/lib/i18n/server";
 import { saveWorksheet } from "@/lib/council-filings";
+import { saveTeachersCounted } from "@/lib/teachers-counted";
+import { answerForm } from "@/lib/form-action";
+import type { FormState } from "@/lib/form-state";
 
 /**
  * The councils' worksheets as forms (5 Oct 2026): the office's BCI and NCTE
@@ -55,4 +58,20 @@ export async function saveWorksheetAction(formData: FormData) {
   }
   revalidatePath(back.split("?")[0]!);
   redirect(withMessage(back, "ok", t("councilFilings.saved")));
+}
+
+/** The teachers counted in a year: `reason.<membershipId>` beside `was.<membershipId>`, so that only what the reader changed is saved and a page left open undoes nobody else's. */
+export async function saveTeachersCountedAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return answerForm(previous, formData, async () => {
+    const items = [...formData.keys()]
+      .filter((k) => k.startsWith("reason."))
+      .map((k) => k.slice("reason.".length))
+      .filter((id) => str(formData, `reason.${id}`) !== str(formData, `was.${id}`))
+      .map((id) => ({ membershipId: id, reason: str(formData, `reason.${id}`) || null }));
+    if (items.length === 0) throw new RuleRefusal("iqac.countedNoChange", 422);
+    const input = teachersCountedSaveSchema.safeParse({ year: Number(str(formData, "year")), items });
+    if (!input.success) throw new RuleRefusal("common.checkTheForm", 422);
+    await saveTeachersCounted(await requireApiUser(), input.data);
+    return "iqac.countedSaved";
+  }, { revalidate: ["/iqac/documents"] });
 }

@@ -21,7 +21,7 @@ vi.mock("@/lib/modules", async (importOriginal) => ({
   isModuleOn: async () => true,
 }));
 vi.mock("@/lib/accounts", () => ({
-  accountsOverview: async () => ({ year: { name: "2026-27" }, collection: [], defaulters: [], receivableAgeing: [], pendingConcessions: 0, incomeExpense: { feesCollectedPaise: 0, scholarshipsDisbursedPaise: 0, purchasesPaise: 0, payrollGrossPaise: 0 } }),
+  accountsOverview: async () => ({ year: { name: "2026-27" }, collection: [], defaulters: [], receivableAgeing: [], pendingConcessions: 0, depositsInFees: { demandedPaise: 0, collectedPaise: 0 }, incomeExpense: { feesCollectedPaise: 0, scholarshipsDisbursedPaise: 0, purchasesPaise: 0, payrollGrossPaise: 0 } }),
 }));
 vi.mock("@/lib/college-admissions", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/college-admissions")>()),

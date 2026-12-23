@@ -22,7 +22,7 @@ export async function answerByLinkAction(previous: FormState, formData: FormData
     if (!gate.allowed) throw new AccessError("common.tryAgainMoment", "FORBIDDEN");
     const answers: Record<string, number> = {};
     for (const [k, v] of formData.entries()) if (k.startsWith("q_") && typeof v === "string") answers[k.slice(2)] = Number(v);
-    await answerByLink(token, answers, await getT());
+    await answerByLink(token, answers, await getT("COLLEGE"));
     return null;
   });
   if (!answer.ok) return answer;

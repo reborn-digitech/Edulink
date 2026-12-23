@@ -40,6 +40,8 @@ export type NavWalkScope = {
   featuresOn: readonly string[];
   /** The institution kinds the shell reads for the walker; none keeps every entry, as the shell does. */
   kinds: readonly string[];
+  /** The case desk's lines this walker is shown (24 Dec 2026): they hang on who sits on a committee, which the sweep's walkers do not say, so by default they are not asked; tests/gap-casebook.test.ts asks them. */
+  caseLines?: readonly string[];
   /** Pages the walker asks for beside its menu. */
   also?: readonly string[];
 };
@@ -61,7 +63,7 @@ export type NavWalkPlan = {
 
 export function navWalkPlan(role: Role, scope: NavWalkScope): NavWalkPlan {
   const duties = scope.duties ?? [];
-  const inScope = NAV[role].filter((item) => (!item.module || scope.modulesOn.includes(item.module)) && (!item.duty || duties.includes(item.duty)));
+  const inScope = NAV[role].filter((item) => (!item.module || scope.modulesOn.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && (!item.caseDesk || (scope.caseLines ?? []).includes(item.href)));
   const featureOff = new Set(hiddenByFeature(inScope, scope.featuresOn));
   // As signed-in-shell.tsx asks it: over the role's whole menu, with the kinds in scope.
   const kindOff = new Set(hiddenByKind(NAV[role], scope.kinds));

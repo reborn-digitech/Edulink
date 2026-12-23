@@ -9,6 +9,8 @@ import { AcceptForm } from "./form";
 import { EmptyState } from "@/components/ui/states";
 import { Button } from "@/components/ui/button";
 import { getT } from "@/lib/i18n/server";
+import { WordsOf } from "@/lib/i18n";
+import { isCollegeKind } from "@/lib/institution";
 import { getSession } from "@/lib/session";
 import { isFuture } from "@/lib/dates";
 import { ROLE_META, type Role } from "@/lib/constants";
@@ -23,7 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function InvitePage({ params }: { params: Promise<{ token: string }> }) {
-  const t = await getT();
   const { token } = await params;
 
   // The token opens its own invitation and nothing else — not the school it
@@ -38,7 +39,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
     ? await forSchool(invite.schoolId, async () => ({
         school: await db.school.findUniqueOrThrow({
           where: { id: invite.schoolId },
-          select: { name: true, logoPath: true, brandPrimary: true },
+          select: { name: true, logoPath: true, brandPrimary: true, kind: true },
         }),
         createdBy: invite.createdByMembershipId
           ? await db.membership.findUnique({
@@ -55,6 +56,8 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
           : null,
       }))
     : null;
+  // Its reader has no place yet: the page speaks as the institution that invites them.
+  const t = await getT(context?.school.kind);
 
   // One message for every failure mode. Distinguishing "no such invite" from
   // "already used" would let someone probe for valid tokens.
@@ -219,6 +222,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
           </p>
         )}
 
+        <WordsOf college={isCollegeKind(context?.school.kind)}>
         <AcceptForm
           className="mt-7"
           token={token}
@@ -228,6 +232,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
           hasAccount={hasAccount}
           needsPassword={needsPassword}
         />
+        </WordsOf>
       </div>
     </Shell>
   );

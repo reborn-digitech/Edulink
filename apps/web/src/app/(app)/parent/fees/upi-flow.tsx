@@ -19,7 +19,7 @@ import { feesApi, feesErrorMessage, type UpiStart } from "./api";
  */
 type Phase = { kind: "starting" } | { kind: "ready" } | { kind: "claiming" } | { kind: "claimed" } | { kind: "error"; message: string };
 
-export function UpiFlow({ studentMembershipId, demandIds, onClose }: { studentMembershipId: string; demandIds: string[]; onClose: () => void }) {
+export function UpiFlow({ studentMembershipId, demandIds, college = false, onClose }: { studentMembershipId: string; demandIds: string[]; /** The words of a college. */ college?: boolean; onClose: () => void }) {
   const t = useT();
   const locale = useLocale();
   const router = useRouter();
@@ -41,7 +41,7 @@ export function UpiFlow({ studentMembershipId, demandIds, onClose }: { studentMe
     started.current = true;
     (async () => {
       try {
-        const s = await feesApi<UpiStart>("/api/v1/fees/family/upi", { method: "POST", body: { studentMembershipId, demandIds } });
+        const s = await feesApi<UpiStart>("/api/v1/fees/family/upi", { method: "POST", body: { studentMembershipId, demandIds, forReference: true } });
         setStart(s);
         setPhase({ kind: "ready" });
       } catch (error) {
@@ -85,13 +85,13 @@ export function UpiFlow({ studentMembershipId, demandIds, onClose }: { studentMe
     <div className="space-y-4 rounded-[var(--radius-md)] border border-border bg-surface-muted p-4" aria-live="polite" data-testid="fees-upi-flow">
       <div>
         <p className="text-sm font-semibold text-fg">{t("fees.upiFlowTitle")}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-fg-muted">{t("fees.upiFlowIntro")}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-fg-muted">{t(start?.referenceOnly ? "fees.upiReferenceOnly" : college ? "fees.upiFlowIntroCollege" : "fees.upiFlowIntro")}</p>
       </div>
 
       {phase.kind === "starting" && (
         <p className="flex items-center gap-2 text-sm text-fg-muted">
           <Spinner className="size-4" />
-          {t("fees.onlineOpening")}
+          {t(college ? "fees.onlineOpeningCollege" : "fees.onlineOpening")}
         </p>
       )}
       {phase.kind === "error" && (
@@ -115,7 +115,7 @@ export function UpiFlow({ studentMembershipId, demandIds, onClose }: { studentMe
             <dd className="font-mono text-fg">{start.reference}</dd>
           </dl>
 
-          {phase.kind !== "claimed" && (
+          {phase.kind !== "claimed" && !start.referenceOnly && (
             <div className="flex flex-wrap items-center gap-2">
               <Button asChild size="sm" icon={<DeviceMobileIcon weight="bold" />}>
                 <a href={start.link}>{t("fees.upiOpen")}</a>
@@ -125,7 +125,7 @@ export function UpiFlow({ studentMembershipId, demandIds, onClose }: { studentMe
               </Button>
             </div>
           )}
-          {phase.kind !== "claimed" && <p className="break-all font-mono text-[0.6875rem] leading-relaxed text-fg-subtle">{start.link}</p>}
+          {phase.kind !== "claimed" && !start.referenceOnly && <p className="break-all font-mono text-[0.6875rem] leading-relaxed text-fg-subtle">{start.link}</p>}
 
           {phase.kind === "claimed" ? (
             <p className="flex items-start gap-2 text-sm font-medium text-ok" data-testid="fees-upi-claimed">

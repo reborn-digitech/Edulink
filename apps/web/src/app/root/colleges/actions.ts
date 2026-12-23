@@ -1,13 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { COLLEGE_TIERS, operatorCompanyRecruiterInviteBodySchema, schoolModuleSchema } from "@edulink/contracts";
+import { COLLEGE_TIERS, noticeYears, operatorCompanyRecruiterInviteBodySchema, regulatorNoticeSaveSchema, schoolModuleSchema } from "@edulink/contracts";
 import { getT } from "@/lib/i18n/server";
 import { translator } from "@/lib/i18n/dictionary";
 import { requireApiUser, AccessError } from "@/lib/tenancy";
 import { assertSuperuser } from "@/lib/superuser";
 import { createPlan } from "@/lib/plans";
-import { setModuleAsOperator, setRecruiterStanding } from "@/lib/operator-college";
+import { removeRegulatorNotice, saveRegulatorNotice, setModuleAsOperator, setRecruiterStanding } from "@/lib/operator-college";
 import { operatorInviteCompanyRecruiter } from "@/lib/placement-recruiter";
 import { RuleRefusal } from "@/lib/rule-refusal";
 
@@ -17,7 +17,7 @@ import { RuleRefusal } from "@/lib/rule-refusal";
  * own entry point, layout or no layout.
  */
 
-type Result = { ok: boolean; error?: string; sessionsEnded?: number };
+type Result = { ok: boolean; error?: string; field?: string; sessionsEnded?: number };
 
 async function failure(error: unknown): Promise<Result> {
   if (error instanceof AccessError) return { ok: false, error: (await getT())(error.key, error.vars) };
@@ -72,6 +72,55 @@ export async function inviteCompanyRecruiterAction(input: { identifier: string; 
     return { ok: true };
   } catch (error) {
     if (error instanceof RuleRefusal) return { ok: false, error: (await getT())(error.key, error.vars) };
+    return failure(error);
+  }
+}
+
+/** What is wrong with a notice as typed, in words: the closing day, or a day that does not exist. */
+async function noticeRefused(issues: { path: (string | number)[]; message: string }[]): Promise<Result> {
+  return { ok: false, error: (await getT())(issues.some((i) => i.message === "range") ? "operatorCollege.noticeRange" : "operatorCollege.noticeCheck"), field: String(issues[0]?.path[0] ?? "") };
+}
+
+/** The windows a council's notice may move, the nearest first, for the operator to confirm before it is saved. Writes nothing. */
+export async function proposeRegulatorNoticeAction(input: unknown): Promise<Result & { proposed?: { year: number; from: string; to: string }[] }> {
+  try {
+    const session = await requireApiUser();
+    assertSuperuser(session);
+    const typed = regulatorNoticeSaveSchema.safeParse({ ...(input as object), year: 2026 });
+    if (!typed.success) return noticeRefused(typed.error.issues);
+    return { ok: true, proposed: noticeYears(typed.data.code, typed.data.opensOn) };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/** Enter a council's moved dates once for every college; the lib audits the dates before and after. */
+export async function saveRegulatorNoticeAction(input: unknown): Promise<Result> {
+  try {
+    const session = await requireApiUser();
+    assertSuperuser(session);
+    const body = regulatorNoticeSaveSchema.safeParse(input);
+    if (!body.success) return noticeRefused(body.error.issues);
+    const result = await saveRegulatorNotice(session, body.data);
+    if (!result.ok) return { ok: false, error: (await getT())(result.errorKey) };
+    revalidatePath("/root/colleges/calendar");
+    return { ok: true };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/** Take a council's notice away: the usual window stands again. */
+export async function removeRegulatorNoticeAction(id: string): Promise<Result> {
+  try {
+    const session = await requireApiUser();
+    assertSuperuser(session);
+    if (typeof id !== "string") return { ok: false, error: (await getT())("common.tryAgain") };
+    const result = await removeRegulatorNotice(session, id);
+    if (!result.ok) return { ok: false, error: (await getT())(result.errorKey) };
+    revalidatePath("/root/colleges/calendar");
+    return { ok: true };
+  } catch (error) {
     return failure(error);
   }
 }

@@ -92,9 +92,15 @@ export type RetentionConfig = {
   enquiryDays: number;
   /** Days a refused or withdrawn expert application is kept after the decision, its document with it. */
   expertApplicationDays: number;
+  /**
+   * YEARS, and not days, that a college's case of harassment, ragging or discipline is kept after it closed (24 Dec 2026),
+   * as five years hold one 29 February or two. No rule names a time: accreditation looks back five years, and somebody who
+   * was cleared may need the proof. The one figure to change for another answer (src/lib/cases/purge.ts).
+   */
+  caseYears: number;
 };
 
-export const RETENTION_DEFAULTS: RetentionConfig = { sessionDays: 7, tokenDays: 7, rateLimitDays: 1, uploadTicketDays: 30, outboxDays: 30, jobRunDays: 90, auditDays: 730, healthReadDays: 365, tripPositionDays: 30, assistantDays: 30, assistantUsageDays: 62, textMessageDays: 365, tripBoardingDays: 365, enquiryDays: 365, expertApplicationDays: 365 };
+export const RETENTION_DEFAULTS: RetentionConfig = { sessionDays: 7, tokenDays: 7, rateLimitDays: 1, uploadTicketDays: 30, outboxDays: 30, jobRunDays: 90, auditDays: 730, healthReadDays: 365, tripPositionDays: 30, assistantDays: 30, assistantUsageDays: 62, textMessageDays: 365, tripBoardingDays: 365, enquiryDays: 365, expertApplicationDays: 365, caseYears: 5 };
 
 const RETENTION_VARS: Record<keyof RetentionConfig, { name: string; min: number; max: number }> = {
   sessionDays: { name: "RETENTION_SESSION_DAYS", min: 1, max: 365 },
@@ -115,6 +121,8 @@ const RETENTION_VARS: Record<keyof RetentionConfig, { name: string; min: number;
   tripBoardingDays: { name: "RETENTION_TRIP_BOARDINGS_DAYS", min: 30, max: 3650 },
   enquiryDays: { name: "RETENTION_ENQUIRIES_DAYS", min: 30, max: 3650 },
   expertApplicationDays: { name: "RETENTION_EXPERT_APPLICATIONS_DAYS", min: 30, max: 3650 },
+  // Never under three: a lower number is a slip, and what is deleted cannot come back.
+  caseYears: { name: "RETENTION_CASES_YEARS", min: 3, max: 100 },
 };
 
 /**
@@ -132,7 +140,7 @@ export function readRetentionConfig(): { config: RetentionConfig; problems: { ke
     if (!raw) continue;
     const value = Number(raw);
     if (!Number.isInteger(value) || value < min || value > max) {
-      problems.push({ key: name, message: `${name} is "${raw}" — expected a whole number of days from ${min} to ${max}; using ${RETENTION_DEFAULTS[key]}.` });
+      problems.push({ key: name, message: `${name} is "${raw}" — expected a whole number of ${key === "caseYears" ? "years" : "days"} from ${min} to ${max}; using ${RETENTION_DEFAULTS[key]}.` });
       continue;
     }
     config[key] = value;

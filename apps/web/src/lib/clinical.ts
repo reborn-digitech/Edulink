@@ -3,6 +3,7 @@ import {
   CLINICAL_REQUIREMENTS,
   CLINICAL_STREAMS,
   isDutyRole,
+  LOGBOOK_KINDS,
   type ClinicalDesk,
   type ClinicalDepartmentSave,
   type ClinicalPosting,
@@ -19,6 +20,7 @@ import {
   type LogbookQueueRow,
   type LogbookState,
 } from "@edulink/contracts";
+import type { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
@@ -225,6 +227,21 @@ function orderPostings<P extends { fromKey: string; toKey: string; rotationOrder
   return [...rows].sort((a, b) => current(a) - current(b) || a.rotationOrder - b.rotationOrder || a.fromKey.localeCompare(b.fromKey));
 }
 
+/**
+ * The postings nearest today, at most `take`: every one running today, then half the room for those still to come,
+ * soonest first, and the rest for those over, latest first. A year entered ahead used to fill the list with its last
+ * months, and the postings running today were not on it.
+ */
+async function nearestPostings(where: Prisma.ClinicalPostingWhereInput, today: string, take: number): Promise<PostingRow[]> {
+  const read = (more: Prisma.ClinicalPostingWhereInput, order: "asc" | "desc", n: number) => db.clinicalPosting.findMany({ where: { AND: [where, more] }, orderBy: [{ fromKey: order }, { rotationOrder: "asc" }, { id: "asc" }], take: n, select: postingSelect });
+  const current = await read({ fromKey: { lte: today }, toKey: { gte: today } }, "asc", take);
+  const room = take - current.length;
+  if (room <= 0) return current;
+  const [ahead, over] = await Promise.all([read({ fromKey: { gt: today } }, "asc", room), read({ toKey: { lt: today } }, "desc", room)]);
+  const kept = Math.max(room - over.length, Math.min(ahead.length, Math.ceil(room / 2)));
+  return [...current, ...ahead.slice(0, kept), ...over.slice(0, room - Math.min(ahead.length, kept))];
+}
+
 type Counts = Map<string, Record<LogbookState, number>>;
 const zero = (): Record<LogbookState, number> => ({ DRAFT: 0, SUBMITTED: 0, SIGNED: 0, RETURNED: 0 });
 
@@ -242,8 +259,17 @@ async function countsOf(schoolId: string, postingIds: string[]): Promise<Counts>
   return out;
 }
 
+/** The numbers written in the signed entries, per posting, student and kind: "Procedure × 6" is six, though it is one entry. */
+async function signedWorkOf(schoolId: string, postingIds: string[]): Promise<Map<string, { kind: LogbookKind; count: number }[]>> {
+  const groups = postingIds.length ? await db.logbookEntry.groupBy({ by: ["postingId", "studentMembershipId", "kind"], where: { schoolId, postingId: { in: postingIds }, state: "SIGNED" }, _sum: { count: true } }) : [];
+  const out = new Map<string, { kind: LogbookKind; count: number }[]>();
+  for (const g of groups) out.set(`${g.postingId}:${g.studentMembershipId}`, [...(out.get(`${g.postingId}:${g.studentMembershipId}`) ?? []), { kind: g.kind as LogbookKind, count: g._sum.count ?? 0 }]);
+  for (const list of out.values()) list.sort((a, b) => LOGBOOK_KINDS.indexOf(a.kind) - LOGBOOK_KINDS.indexOf(b.kind));
+  return out;
+}
+
 async function postingsView(schoolId: string, rows: PostingRow[], today: string): Promise<ClinicalPosting[]> {
-  const counts = await countsOf(schoolId, rows.map((r) => r.id));
+  const [counts, work] = await Promise.all([countsOf(schoolId, rows.map((r) => r.id)), signedWorkOf(schoolId, rows.map((r) => r.id))]);
   const rosters = await rostersOf(schoolId, rows.map((r) => ({ id: r.id, classId: r.division.classId, labBatchId: r.labBatchId, fromKey: r.fromKey, toKey: r.toKey })), counts);
   const out: ClinicalPosting[] = [];
   for (const p of orderPostings(rows, today)) {
@@ -267,7 +293,7 @@ async function postingsView(schoolId: string, rows: PostingRow[], today: string)
       current: p.fromKey <= today && today <= p.toKey,
       students: roster.map((s) => {
         const c = counts.get(`${p.id}:${s.membershipId}`) ?? zero();
-        return { membershipId: s.membershipId, name: s.name, rollNumber: s.rollNumber, signed: c.SIGNED, waiting: c.SUBMITTED, returned: c.RETURNED, draft: c.DRAFT };
+        return { membershipId: s.membershipId, name: s.name, rollNumber: s.rollNumber, signed: c.SIGNED, waiting: c.SUBMITTED, returned: c.RETURNED, draft: c.DRAFT, signedWork: work.get(`${p.id}:${s.membershipId}`) ?? [] };
       }),
     });
   }
@@ -325,15 +351,31 @@ async function postableDivisions(schoolId: string) {
   return rows.map((d) => ({ id: d.id, name: d.class.name, programmeCode: d.programme.code, students: d.class._count.enrollments, batches: d.labBatches }));
 }
 
-export async function clinicalDesk(ctx: ActiveContext): Promise<ClinicalDesk> {
+/** Every posting's students together, for the tile: the list on the desk is only those nearest today. */
+async function studentsPosted(schoolId: string): Promise<number> {
+  const [rows, entered] = await Promise.all([
+    db.clinicalPosting.findMany({ where: { schoolId }, select: { id: true, labBatchId: true, fromKey: true, toKey: true, division: { select: { classId: true } } } }),
+    db.logbookEntry.groupBy({ by: ["postingId", "studentMembershipId"], where: { schoolId } }),
+  ]);
+  const holders: Counts = new Map(entered.map((e) => [`${e.postingId}:${e.studentMembershipId}`, zero()]));
+  const rosters = await rostersOf(schoolId, rows.map((r) => ({ id: r.id, classId: r.division.classId, labBatchId: r.labBatchId, fromKey: r.fromKey, toKey: r.toKey })), holders);
+  return new Set([...rosters.values()].flatMap((list) => list.map((s) => s.membershipId))).size;
+}
+
+/** The desk; with `on`, its list is the postings that hold that day, so one far from today can be reached and corrected. */
+export async function clinicalDesk(ctx: ActiveContext, query: { on?: string } = {}): Promise<ClinicalDesk> {
   const c = await deskCaller(ctx, DUTY, "ACADEMICS");
   const [today, offered] = await Promise.all([todayAt(c.schoolId), clinicalOffered(c.schoolId)]);
-  const [sites, postingRows, supervisors, divisions, entryCounts] = await Promise.all([
+  const running = (day: string) => ({ schoolId: c.schoolId, fromKey: { lte: day }, toKey: { gte: day } });
+  const [sites, postingRows, supervisors, divisions, entryCounts, posted, current, students] = await Promise.all([
     db.clinicalSite.findMany({ where: { schoolId: c.schoolId, archivedAt: null }, orderBy: { name: "asc" }, select: { id: true, name: true, kind: true, address: true, agreementFromKey: true, agreementToKey: true, contactRole: true, departments: { orderBy: { name: "asc" }, select: { id: true, name: true, beds: true, _count: { select: { postings: true } } } } } }),
-    db.clinicalPosting.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ fromKey: "desc" }], take: 300, select: postingSelect }),
+    query.on ? db.clinicalPosting.findMany({ where: running(query.on), orderBy: [{ rotationOrder: "asc" }, { id: "asc" }], take: 300, select: postingSelect }) : nearestPostings({ schoolId: c.schoolId }, today, 300),
     db.membership.findMany({ where: { schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true, user: { select: { name: true, preferredName: true } } } }),
     offered ? postableDivisions(c.schoolId) : Promise.resolve([]),
     db.logbookEntry.groupBy({ by: ["state"], where: { schoolId: c.schoolId }, _count: { _all: true } }),
+    db.clinicalPosting.count({ where: { schoolId: c.schoolId } }),
+    db.clinicalPosting.count({ where: running(today) }),
+    studentsPosted(c.schoolId),
   ]);
   const postings = await postingsView(c.schoolId, postingRows, today);
   const queue = await queueOf(c.schoolId, {}, (supervisor) => c.holder || supervisor === c.membershipId);
@@ -351,9 +393,9 @@ export async function clinicalDesk(ctx: ActiveContext): Promise<ClinicalDesk> {
     requirements: [...CLINICAL_REQUIREMENTS],
     summary: {
       sites: sites.length,
-      postings: postings.length,
-      current: postings.filter((p) => p.current).length,
-      students: new Set(postings.flatMap((p) => p.students.map((s) => s.membershipId))).size,
+      postings: posted,
+      current,
+      students,
       entries: count("DRAFT") + count("SUBMITTED") + count("SIGNED") + count("RETURNED"),
       signed: count("SIGNED"),
       waiting: count("SUBMITTED"),
@@ -368,7 +410,7 @@ export async function clinicalSupervision(ctx: ActiveContext): Promise<ClinicalS
   await assertCollege(ctx.schoolId);
   await assertModuleOn(ctx.schoolId, "ACADEMICS");
   const [today, offered] = await Promise.all([todayAt(ctx.schoolId), clinicalOffered(ctx.schoolId)]);
-  const rows = await db.clinicalPosting.findMany({ where: { schoolId: ctx.schoolId, supervisorMembershipId: ctx.membershipId }, orderBy: [{ fromKey: "desc" }], take: 100, select: postingSelect });
+  const rows = await nearestPostings({ schoolId: ctx.schoolId, supervisorMembershipId: ctx.membershipId }, today, 100);
   const postings = await postingsView(ctx.schoolId, rows, today);
   const queue = await queueOf(ctx.schoolId, { supervisorMembershipId: ctx.membershipId }, () => true);
   return { offered, today, postings, queue };
@@ -462,7 +504,7 @@ export async function saveClinicalPosting(ctx: ActiveContext, input: ClinicalPos
     if (was._count.entries > 0) {
       if (was.divisionId !== division.id || (was.labBatchId ?? null) !== (input.labBatchId ?? null)) throw new RuleRefusal("duties.clinical.refusePostingHasEntries", 409, { count: was._count.entries }, was.divisionId !== division.id ? "divisionId" : "labBatchId");
       const outside = await db.logbookEntry.count({ where: { postingId: id, OR: [{ onKey: { lt: input.from } }, { onKey: { gt: input.to } }] } });
-      if (outside) throw new RuleRefusal("duties.clinical.refusePostingHasEntries", 409, { count: outside }, "from");
+      if (outside) throw new RuleRefusal("duties.clinical.refusePostingHasEntries", 409, { count: was._count.entries }, "from");
     }
     const done = await db.clinicalPosting.updateMany({ where: { id, schoolId: c.schoolId }, data });
     if (!done.count) throw new AccessError("access.entryNotFound", "NOT_FOUND");
@@ -521,7 +563,7 @@ async function student(ctx: ActiveContext) {
  * The postings a student is among: their active enrolments' divisions, a batch posting where the batch held them on some
  * day of its span (TA-207: not only today's batch), and every posting they already keep entries under.
  */
-async function myPostingRows(schoolId: string, membershipId: string): Promise<PostingRow[]> {
+async function myPostingRows(schoolId: string, membershipId: string, today: string): Promise<PostingRow[]> {
   const [enrolments, batches, entered] = await Promise.all([
     db.enrollment.findMany({ where: { schoolId, studentMembershipId: membershipId, status: "ACTIVE" }, select: { classId: true } }),
     db.labBatchMember.findMany({ where: { schoolId, studentMembershipId: membershipId }, select: { batchId: true, fromKey: true, untilKey: true } }),
@@ -529,8 +571,9 @@ async function myPostingRows(schoolId: string, membershipId: string): Promise<Po
   ]);
   const kept = new Set(entered.map((e) => e.postingId));
   if (!enrolments.length && !kept.size) return [];
-  const rows = await db.clinicalPosting.findMany({ where: { schoolId, OR: [...(enrolments.length ? [{ division: { classId: { in: enrolments.map((e) => e.classId) } } }] : []), ...(kept.size ? [{ id: { in: [...kept] } }] : [])] }, orderBy: [{ fromKey: "desc" }], take: 100, select: postingSelect });
-  return rows.filter((p) => kept.has(p.id) || !p.labBatchId || batches.some((b) => b.batchId === p.labBatchId && heldDuring(b, p)));
+  // The other batches' postings are left out of the query, not after it, or they would take the list's room.
+  const own: Prisma.ClinicalPostingWhereInput[] = [{ labBatchId: null }, ...batches.map((b) => ({ labBatchId: b.batchId, toKey: { gte: b.fromKey }, ...(b.untilKey ? { fromKey: { lte: b.untilKey } } : {}) }))];
+  return nearestPostings({ schoolId, OR: [...(enrolments.length ? [{ division: { classId: { in: enrolments.map((e) => e.classId) } }, OR: own }] : []), ...(kept.size ? [{ id: { in: [...kept] } }] : [])] }, today, 100);
 }
 
 function entryView(e: { id: string; clientId: string; postingId: string; onKey: string; kind: string; count: number; note: string; state: string; submittedAt: Date | null; signedAt: Date | null; remark: string; posting: { site: { name: string }; department: { name: string } } }, signedByName: string | null): LogbookEntry {
@@ -539,10 +582,12 @@ function entryView(e: { id: string; clientId: string; postingId: string; onKey: 
 
 export async function myClinical(ctx: ActiveContext): Promise<FamilyClinical> {
   const c = await student(ctx);
-  const [today, offered, rows, entries] = await Promise.all([
-    todayAt(c.schoolId),
+  const today = await todayAt(c.schoolId);
+  const [offered, rows, states, entries] = await Promise.all([
     clinicalOffered(c.schoolId),
-    myPostingRows(c.schoolId, c.membershipId),
+    myPostingRows(c.schoolId, c.membershipId, today),
+    // The counts are of every entry; the list below is the latest five hundred.
+    db.logbookEntry.groupBy({ by: ["state"], where: { schoolId: c.schoolId, studentMembershipId: c.membershipId }, _count: { _all: true } }),
     db.logbookEntry.findMany({ where: { schoolId: c.schoolId, studentMembershipId: c.membershipId }, orderBy: [{ onKey: "desc" }, { createdAt: "desc" }], take: 500, select: { id: true, clientId: true, postingId: true, onKey: true, kind: true, count: true, note: true, state: true, submittedAt: true, signedAt: true, signedByMembershipId: true, remark: true, posting: { select: { site: { select: { name: true } }, department: { select: { name: true } } } } } }),
   ]);
   const signerIds = [...new Set(entries.map((e) => e.signedByMembershipId).filter((x): x is string => Boolean(x)))];
@@ -566,7 +611,7 @@ export async function myClinical(ctx: ActiveContext): Promise<FamilyClinical> {
     rotationOrder: p.rotationOrder,
     current: p.fromKey <= today && today <= p.toKey,
   }));
-  const by = (state: LogbookState) => entries.filter((e) => e.state === state).length;
+  const by = (state: LogbookState) => states.find((g) => g.state === state)?._count._all ?? 0;
   return { offered, today, postings, entries: entries.map((e) => entryView(e, e.signedByMembershipId ? (signerName.get(e.signedByMembershipId) ?? null) : null)), summary: { signed: by("SIGNED"), waiting: by("SUBMITTED"), returned: by("RETURNED"), draft: by("DRAFT") } };
 }
 

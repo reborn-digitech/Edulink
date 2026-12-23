@@ -18,6 +18,8 @@ const REASON_KEY: Record<string, TranslationKey> = {
   GRADUATED: "tc.reasonGraduated",
   LEFT: "tc.reasonLeft",
 };
+/** A college's paper speaks of a programme and a college. */
+const COLLEGE_REASON_KEY: Record<string, TranslationKey> = { ...REASON_KEY, TRANSFERRED: "tc.collegeReasonTransferred", GRADUATED: "tc.collegeReasonGraduated" };
 const CONDUCT_KEY: Record<string, TranslationKey> = {
   EXCELLENT: "tc.conductExcellent",
   GOOD: "tc.conductGood",
@@ -41,33 +43,35 @@ const CONDUCT_KEY: Record<string, TranslationKey> = {
  */
 export default async function CertificatePage({ params }: { params: Promise<{ recordId: string }> }) {
   const session = await requireUser();
-  const t = await getT();
   // Tracking splits Devanagari conjuncts ("स्था नां तरण"); it is a Latin flourish only.
   const latin = (await getLocale()) === "en";
   const { recordId } = await params;
   const tc = await certificateFor(session, recordId);
   if (!tc) notFound();
+  const t = await getT(tc.college ? "COLLEGE" : "SCHOOL");
 
   const dash = "—";
+  const reasonKey = (tc.college ? COLLEGE_REASON_KEY : REASON_KEY)[tc.reason];
   const rows: { label: string; value: string }[] = [
-    { label: t("tc.fieldName"), value: tc.studentName || dash },
+    { label: t(tc.college ? "tc.collegeFieldName" : "tc.fieldName"), value: tc.studentName || dash },
     // The school's register number. Not the student code: with the date of birth below it, that pair is what a claim asks for.
     { label: t("tc.fieldAdmissionNo"), value: tc.admissionNumber ?? dash },
     { label: t("tc.fieldBirthdate"), value: tc.birthdate ? formatDate(tc.birthdate) : dash },
     // Joining and leaving are instants: the day is the one in the school's zone. The birthday is a date-only value and stays as stored.
     { label: t("tc.fieldAdmitted"), value: formatDate(tc.joinedAt, tc.school.timezone) },
     { label: t("tc.fieldLeft"), value: formatDate(tc.leftAt, tc.school.timezone) },
-    { label: t("tc.fieldClass"), value: tc.className ?? (tc.gradeLevel ? t("tc.gradeOnly", { grade: tc.gradeLevel }) : dash) },
-    { label: t("tc.fieldReason"), value: REASON_KEY[tc.reason] ? t(REASON_KEY[tc.reason]!) : tc.reason },
+    { label: t(tc.college ? "tc.collegeFieldClass" : "tc.fieldClass"), value: tc.className ?? (!tc.gradeLevel ? dash : tc.college ? t("tc.collegeYearOnly", { year: tc.gradeLevel }) : t("tc.gradeOnly", { grade: tc.gradeLevel })) },
+    { label: t("tc.fieldReason"), value: reasonKey ? t(reasonKey) : tc.reason },
     { label: t("tc.fieldConduct"), value: tc.conduct && CONDUCT_KEY[tc.conduct] ? t(CONDUCT_KEY[tc.conduct]!) : dash },
-    {
+    // A college marks lectures and gives grade cards; a figure with nothing recorded behind it is left out (EXTRA-X13).
+    ...(tc.college && tc.attendancePercent === null ? [] : [{
       label: t("tc.fieldAttendance"),
       value:
         tc.attendancePercent === null
           ? t("tc.attendanceNone")
-          : t("tc.attendanceOf", { present: tc.attendancePresent, marked: tc.attendanceMarked, percent: tc.attendancePercent }),
-    },
-    { label: t("tc.fieldReportCards"), value: String(tc.reportCardCount) },
+          : t(tc.college ? "tc.lecturesOf" : "tc.attendanceOf", { present: tc.attendancePresent, marked: tc.attendanceMarked, percent: tc.attendancePercent }),
+    }]),
+    ...(tc.college && tc.reportCardCount === 0 ? [] : [{ label: t(tc.college ? "tc.fieldGradeCards" : "tc.fieldReportCards"), value: String(tc.reportCardCount) }]),
     { label: t("tc.fieldDestination"), value: tc.destination ?? dash },
     { label: t("tc.fieldRemarks"), value: tc.note ?? dash },
   ];
@@ -80,6 +84,7 @@ export default async function CertificatePage({ params }: { params: Promise<{ re
         </Link>
         <PrintButton label={t("tc.print")} />
       </div>
+      {tc.college && tc.issuedHere ? <p className="mx-auto mb-4 max-w-[210mm] text-sm text-fg-muted print:hidden">{t("tc.raggingNotHere")}</p> : null}
 
       <article
         data-testid="transfer-certificate"
@@ -103,14 +108,14 @@ export default async function CertificatePage({ params }: { params: Promise<{ re
 
         <h2 className={`mt-8 text-center text-xl font-bold uppercase ${latin ? "tracking-[0.2em]" : ""}`}>{t("tc.heading")}</h2>
         <p className="mx-auto mt-4 max-w-prose text-center text-sm leading-relaxed text-[#333]">
-          {t("tc.certify", { name: tc.studentName || dash, school: tc.school.name })}
+          {t(tc.college ? "tc.collegeCertify" : "tc.certify", { name: tc.studentName || dash, school: tc.school.name })}
         </p>
 
-        <dl className="mt-8 grid grid-cols-[minmax(12rem,auto)_1fr] border-t border-[#bbb] text-sm">
+        <dl className="mt-8 grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] sm:grid-cols-[minmax(12rem,auto)_1fr] border-t border-[#bbb] text-sm">
           {rows.map((row) => (
             <div key={row.label} className="contents">
               <dt className="border-b border-[#ddd] py-2 pr-4 text-[#444]">{row.label}</dt>
-              <dd className="border-b border-[#ddd] py-2 font-medium">{row.value}</dd>
+              <dd className="break-words border-b border-[#ddd] py-2 font-medium">{row.value}</dd>
             </div>
           ))}
         </dl>
@@ -122,11 +127,11 @@ export default async function CertificatePage({ params }: { params: Promise<{ re
             {tc.issuedBy && <p className="mt-1 text-xs text-[#444]">{t("tc.issuedBy", { name: tc.issuedBy })}</p>}
           </div>
           <div className="text-right">
-            <div className={`mt-8 border-t border-[#111] pt-1 text-xs uppercase text-[#444] ${latin ? "tracking-widest" : ""}`}>{t("tc.signature")}</div>
+            <div className={`mt-8 border-t border-[#111] pt-1 text-xs uppercase text-[#444] ${latin ? "tracking-widest" : ""}`}>{t(tc.college ? "iqac.designation.PRINCIPAL" : "tc.signature")}</div>
           </div>
         </div>
 
-        <p className="mt-8 text-[0.7rem] leading-relaxed text-[#666]">{t("tc.footer", { school: tc.school.name, serial: tc.serial ?? dash })}</p>
+        <p className="mt-8 text-[0.7rem] leading-relaxed text-[#666]">{t(tc.college ? "tc.collegeFooter" : "tc.footer", { school: tc.school.name, serial: tc.serial ?? dash })}</p>
       </article>
     </div>
   );

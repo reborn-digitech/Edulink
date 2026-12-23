@@ -378,7 +378,9 @@ d("attendance, fees and staff exports", () => {
       const demands = await db.feeDemand.findMany({ where: { schoolId: s.id, academicYearId: year.id, status: { in: ["OPEN", "PART"] } }, select: { studentMembershipId: true, netPaise: true, paidPaise: true } });
       const rawOutstanding = sum(demands.map((x) => Math.max(0, x.netPaise - x.paidPaise)));
       const csvOutstanding = Math.round(sum(out.map((r) => Number(r.outstanding))) * 100);
-      if (csvOutstanding !== rawOutstanding) note("fees-csv", "FAIL", s.name, `outstanding CSV totals ${csvOutstanding} paise vs raw ${rawOutstanding}`);
+      // At a college what the State still owes on a scholarship stands in a column of its own, off the student's (data-audit.test.ts works it out from the claims).
+      const csvAwaited = Math.round(sum(out.map((r) => Number(r.awaitedFromState || 0))) * 100);
+      if (csvOutstanding + csvAwaited !== rawOutstanding) note("fees-csv", "FAIL", s.name, `outstanding CSV totals ${csvOutstanding} paise and ${csvAwaited} awaited from the State vs raw ${rawOutstanding}`);
       const leaverRows = out.filter((r) => r.left === "yes").length;
       const leaverDemands = await db.feeDemand.count({ where: { schoolId: s.id, academicYearId: year.id, status: { in: ["OPEN", "PART"] }, student: { OR: [{ leftAt: { not: null } }, { status: { not: "ACTIVE" } }] } } });
       if (leaverDemands && !leaverRows) note("fees-csv", "FAIL", s.name, `${leaverDemands} open demand(s) belong to pupils off the roll but no CSV row is flagged left`);
@@ -398,9 +400,10 @@ d("attendance, fees and staff exports", () => {
       const short: Record<string, string> = { PRESENT: "P", LATE: "L", HALF_DAY: "H", ABSENT: "A", ON_LEAVE: "LV" };
       for (const m of marks) {
         const name = m.membership.user.preferredName ?? m.membership.user.name;
-        const row = rows.find((r) => r.name === name);
-        if (!row) { note("staff-csv", "FAIL", s.name, `${name} has no row in ${month}`); continue; }
-        if (row[m.dateKey] !== short[m.status]) note("staff-csv", "FAIL", s.name, `${name} ${m.dateKey}: CSV "${row[m.dateKey]}" vs row ${m.status}`);
+        // Two of the staff may bear one name (ZZ Northgate has such a pair): one of their rows holds the mark.
+        const own = rows.filter((r) => r.name === name);
+        if (!own.length) { note("staff-csv", "FAIL", s.name, `${name} has no row in ${month}`); continue; }
+        if (!own.some((r) => r[m.dateKey] === short[m.status])) note("staff-csv", "FAIL", s.name, `${name} ${m.dateKey}: CSV "${own.map((r) => r[m.dateKey]).join('" and "')}" vs row ${m.status}`);
       }
       // Leave balances.
       const year = await db.academicYear.findFirst({ where: { schoolId: s.id, isCurrent: true }, select: { startDate: true, endDate: true } });

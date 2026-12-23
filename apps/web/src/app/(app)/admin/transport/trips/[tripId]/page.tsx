@@ -7,7 +7,7 @@ import { isModuleOn } from "@/lib/modules";
 import { tripDetail } from "@/lib/transport";
 import { minuteLabel } from "@/lib/transport-geo";
 import { db } from "@/lib/db";
-import { formatInZone } from "@/lib/dates";
+import { formatDateKey, formatInZone } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -46,7 +46,7 @@ export default async function TripPage({ params }: { params: Promise<{ tripId: s
       </Link>
       <PageHeader
         title={t("transport.tripTitle", { bus: trip.busRegistration, direction: directionLabel(t, trip.direction) })}
-        description={[trip.dateKey, trip.routeName, trip.driverName].join(" · ")}
+        description={[formatDateKey(trip.dateKey, { day: "numeric", month: "short", year: "numeric" }, locale), trip.routeName, trip.driverName].join(" · ")}
         actions={<Badge tone={statusTone(trip.status)}>{statusLabel(t, trip.status)}</Badge>}
       />
       <p className="text-sm text-fg-muted">

@@ -633,7 +633,7 @@ export function pageKeyOfPath(path: string): string {
  * show renders the home page (the publisher renders only the pages `sitePagesShown` lists).
  */
 export function renderSite(config: SiteConfig, data: SiteData, locale: SiteLanguage, page = "HOME", opts: SiteRenderOptions = {}): string {
-  const t = translator(locale);
+  const t = translator(locale, data.college ? "COLLEGE" : null);
   const shown = sitePagesShown(config, data, t);
   const current = shown.find((p) => p.key === page) ?? shown[0]!;
   const ctx: Ctx = { config, data, locale, t, opts, shownPages: new Set(shown.map((p) => p.key)) };

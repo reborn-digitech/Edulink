@@ -4,14 +4,42 @@ import { GraduationCapIcon } from "@phosphor-icons/react/ssr";
 import { requireRole } from "@/lib/tenancy";
 import { promotionPlan } from "@/lib/promotion";
 import { currentAcademicYear } from "@/lib/academic-year";
+import { institutionKindOf } from "@/lib/modules";
+import { isCollegeKind } from "@/lib/institution";
 import { EmptyState } from "@/components/ui/states";
 import { PromotionPlanner } from "./planner";
 import { getT } from "@/lib/i18n/server";
+import type { Translate } from "@/lib/i18n/dictionary";
 import { PageHeader } from "@/components/ui/page-header";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return { title: t("promotion.metaTitle") };
+}
+
+/** At a college nothing moves here: where each part of closing a semester or a year is done, in the order it is done. */
+function CollegeYearEnd({ t }: { t: Translate }) {
+  const steps = [
+    { href: "/admin/academics/terms", label: t("academics.tabTerms"), body: t("promotion.collegeTerms") },
+    { href: "/admin/academics/students", label: t("academics.tabStudents"), body: t("promotion.collegeSeats") },
+    { href: "/accounts/students", label: t("promotion.collegeAccountLink"), body: t("promotion.collegeLeaving") },
+    { href: "/admin/calendar", label: t("promotion.calendarLink"), body: t("promotion.collegeCalendar") },
+  ];
+  return (
+    <div className="space-y-5">
+      <PageHeader title={t("promotion.collegeTitle")} description={t("promotion.collegeBody")} back={{ href: "/admin/classes", label: t("nav.classes") }} />
+      <ol className="max-w-prose list-decimal space-y-3 pl-5 text-sm text-fg-muted">
+        {steps.map((step) => (
+          <li key={step.href}>
+            {step.body}{" "}
+            <Link href={step.href} className="font-medium text-accent-strong hover:underline">
+              {step.label}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }
 
 /**
@@ -22,6 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PromotionPage() {
   const ctx = await requireRole("ADMIN");
   const t = await getT();
+  if (isCollegeKind(await institutionKindOf(ctx.schoolId))) return <CollegeYearEnd t={t} />;
   const plan = await promotionPlan(ctx);
   const year = ctx.schoolId ? await currentAcademicYear(ctx.schoolId) : null;
 

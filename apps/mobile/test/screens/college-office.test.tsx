@@ -54,33 +54,70 @@ describe("a college student's money (4 Oct 2026)", () => {
     expect(screen.getAllByText(/4,500/).length).toBeGreaterThan(0);
   });
 
+  it("shows a concession given after a payment under its term, with its day, and how much more was paid than is now asked", async () => {
+    const l = ledger([{ label: "ZZ Year fee", demand: 6_000_000, receivable: 0, paid: 1_000_000 }, { label: "ZZ Paid term", demand: 6_000_000, receivable: 0, paid: 6_000_000 }]);
+    const credits = [{ onKey: "2026-12-22", amountPaise: 2_000_000 }];
+    const [first, second] = [{ ...l.terms[0]!, credits }, { ...l.terms[1]!, paidPaise: 7_000_000, netDuePaise: 0, credits }];
+    await mountStaff(<StudentMoneyScreen />, "STUDENT", { "GET /api/v1/student/ledger": () => json({ ...l, terms: [first, second] }) }, { me: atCollege("STUDENT", ["ACADEMICS"]) });
+    expect(await screen.findByText(/Paid ₹10,000 · Concession of [^:]*2026: −₹20,000$/)).toBeTruthy();
+    expect(screen.getByText(/Paid ₹70,000 · Concession of [^:]*2026: −₹20,000 · ₹10,000 more has been paid than is now asked\.$/)).toBeTruthy();
+    expect(screen.getAllByText("₹50,000").length).toBeGreaterThan(0);
+  });
+
   it("says nothing is asked yet, and offers the fees page", async () => {
     await mountStaff(<StudentMoneyScreen />, "STUDENT", { "GET /api/v1/student/ledger": () => json(ledger([])) }, { me: atCollege("STUDENT", ["ACADEMICS"]) });
     expect(await screen.findByText("Nothing asked yet")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "My fees" }));
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/fees");
   });
+
+  // EXTRA-P05 (college gap review of 22 December 2026): the sentence names the fees page only to a student who can pay there.
+  it("says how this student pays: on the fees page when they may, and otherwise why not yet", async () => {
+    const mine = (over: object) => ({ allowed: true, fromAge: 18, reason: null, schoolName: "ZZ College", year: null, todayKey: "2026-10-04", demands: [], totals: { outstandingPaise: 0, overduePaise: 0, paidPaise: 0 }, nextDue: null, college: true, ...over });
+    const term = ledger([{ label: "ZZ Odd semester", demand: 1_200_000, receivable: 0, paid: 0 }]);
+    const open = (answer: object) => mountStaff(<StudentMoneyScreen />, "STUDENT", { "GET /api/v1/student/ledger": () => json(term), "GET /api/v1/family/fees/mine": () => json(answer) }, { me: atCollege("STUDENT", ["ACADEMICS"]) });
+    const { unmount } = await open(mine({ pay: { studentMembershipId: "m1", options: { online: true, upi: null, bankNote: null }, payments: [] } }));
+    expect(await screen.findByText(/^Pay through the college's own gateway or UPI on the fees page/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "My fees" }));
+    expect(mockRouter.push).toHaveBeenCalledWith("/(app)/fees");
+    await unmount();
+    await open(mine({ allowed: false, reason: "NO_BIRTHDATE" }));
+    expect(await screen.findByText(/a guardian can pay from their own login/)).toBeTruthy();
+    expect(screen.getByText(/Your date of birth is not on your college's record/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "My fees" })).toBeNull();
+  });
 });
 
 describe("a guardian's view of a college child's money (5 Oct 2026)", () => {
   const child = (n: string, name: string) => ({ guardianshipId: `g${n}`, studentMembershipId: `m${n}`, studentUserId: `u${n}`, name, schoolId: "s1", schoolName: "ZZ Vidya College", leftAt: null, relation: "PARENT" });
 
-  it("reads the first child's ledger, and the other child's refusal as the server says it", async () => {
+  it("reads the first child's ledger, and names the other child, who has not shared (FAM-1)", async () => {
     const { calls } = await mountStaff(<StudentMoneyScreen />, "PARENT", {
       "GET /api/v1/family/children": () => json({ children: [child("1", "ZZ Ishaan Pathak"), child("2", "ZZ Ananya Pathak")] }),
       "GET /api/v1/student/ledger": ({ url }) => (url.searchParams.get("childId") === "m2" ? json({ error: "ZZ Ananya has not shared her money with you.", code: "FORBIDDEN" }, 403) : json(ledger([{ label: "ZZ Odd semester", demand: 825_000, receivable: 0, paid: 400_000 }]))),
     }, { me: { ...me("PARENT"), active: { schoolId: null, role: "PARENT", membershipId: null }, modules: ["ACADEMICS"] } });
     expect(await screen.findByText("ZZ Odd semester")).toBeTruthy();
     await fireEvent.press(screen.getByText("ZZ Ananya Pathak"));
-    expect(await screen.findByText("ZZ Ananya has not shared her money with you.")).toBeTruthy();
+    expect(await screen.findByText(/^ZZ Ananya Pathak is an adult student and has not shared this with you\./)).toBeTruthy();
     expect(calls().some((c) => c.line === "GET /api/v1/student/ledger?childId=m2")).toBe(true);
   });
 });
 
 describe("a college student's scholarships (4 Oct 2026)", () => {
+  it("says the student's own category, what a scheme gives them, and what is not on record (MONEY-02)", async () => {
+    const schemes = [
+      { scheme: "OBC_POST_MATRIC", portal: "MAHADBT", categories: ["OBC"], incomeCeilingRupees: 800_000, coversPercent: 100, eligible: true, heads: ["TUITION", "EXAM"], missing: [] },
+      { scheme: "RSM_FEE_SCHOLARSHIP_50", portal: "MAHADBT", categories: ["EWS"], incomeCeilingRupees: 800_000, coversPercent: 50, eligible: true, heads: ["TUITION"], missing: ["gender", "stateSeat"] },
+    ];
+    await mountStaff(<StudentScholarshipsScreen />, "STUDENT", { "GET /api/v1/student/scholarships": () => json({ claims: [], schemes, category: "VJNT", socialCategory: "NT_B" }) }, { me: atCollege("STUDENT", ["ACADEMICS", "SCHOLARSHIPS"]) });
+    expect(await screen.findByText("Your category: Nomadic Tribe (B).")).toBeTruthy();
+    expect(screen.getByText(/₹8,00,000 · 100 % of tuition and examination fees$/)).toBeTruthy();
+    expect(screen.getByText(/₹8,00,000 · 50 % of tuition · Not on record: gender, whether the seat came from the State's rounds\. The lower share is used until the office records it\.$/)).toBeTruthy();
+  });
+
   beforeEach(() => mockRouter.push.mockClear());
 
-  it("lists the claims with their status, and the schemes open to the student", async () => {
+  it("lists the claims with their status, and the schemes, with the one open to the student marked", async () => {
     await mountStaff(
       <StudentScholarshipsScreen />,
       "STUDENT",
@@ -101,7 +138,8 @@ describe("a college student's scholarships (4 Oct 2026)", () => {
     expect(screen.getByText("Lapsed")).toBeTruthy();
     expect(screen.getByText("Your category: OBC.")).toBeTruthy();
     expect(screen.getByText("Open to you")).toBeTruthy();
-    expect(screen.queryByText("Post-matric scholarship (SC)")).toBeNull();
+    // Every scheme is listed, as on the web, and one alone is marked as open (FAM-5).
+    expect(screen.getByText("Post-matric scholarship (SC)")).toBeTruthy();
   });
 
   it("says there are no claims yet, and offers the money screen", async () => {
@@ -201,6 +239,22 @@ describe("the accounts desk's look-up on the phone (5 Oct 2026)", () => {
     expect(calls().map((c) => c.line)).toEqual(expect.arrayContaining(["GET /api/v1/accounts/lookup?q=ZZPRN01", "GET /api/v1/accounts/ledger/m1", "GET /api/v1/accounts/no-dues/m1?event=EXAM_FORM"]));
     // Nothing is written from here.
     expect(calls().some((c) => c.line.startsWith("POST"))).toBe(false);
+  });
+
+  it("opens the account under the student tapped, not below the last name of the list (DSK-5)", async () => {
+    const found = (n: number) => ({ studentMembershipId: `m${n}`, name: `ZZ Pathak ${n}`, prn: `ZZPRN${n}`, studentCode: null, programme: "ZZ BCom", yearOfStudy: 2 });
+    await mountStaff(<AccountsLookupScreen />, "ACCOUNTS", {
+      "GET /api/v1/accounts/lookup": () => json({ items: [found(1), found(2), found(3)] }),
+      "GET /api/v1/accounts/ledger/m1": () => json(ledger([{ label: "ZZ Odd semester", demand: 825_000, receivable: 0, paid: 400_000 }])),
+      "GET /api/v1/accounts/no-dues/m1": () => json({ studentMembershipId: "m1", studentName: "ZZ Pathak 1", event: "EXAM_FORM", completed: true, completedAt: null, lines: [] }),
+    }, { me: atCollege("ACCOUNTS", ["ACADEMICS"]) });
+    await fireEvent.changeText(screen.getByLabelText("PRN, college code or name"), "Pathak");
+    await fireEvent.press(screen.getByRole("button", { name: "Look up" }));
+    await fireEvent.press(await screen.findByText("ZZ Pathak 1"));
+    await screen.findByText("ZZ Odd semester");
+    const drawn = JSON.stringify(screen.toJSON());
+    expect(drawn.indexOf("ZZ Odd semester")).toBeGreaterThan(drawn.indexOf("ZZ Pathak 1"));
+    expect(drawn.indexOf("ZZ Odd semester")).toBeLessThan(drawn.indexOf("ZZ Pathak 2"));
   });
 
   it("says when nobody matches, and the accounts home leads to the look-up", async () => {

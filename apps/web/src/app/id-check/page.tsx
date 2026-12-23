@@ -8,7 +8,7 @@ import { idCheckView } from "@/lib/id-card";
 import { getT } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getT())("collegeDesks.idCheckTitle") };
+  return { title: (await getT("COLLEGE"))("collegeDesks.idCheckTitle") };
 }
 
 /**
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * the door (CODE_LOOKUPS).
  */
 export default async function IdCheckPage({ searchParams }: { searchParams: Promise<{ c?: string | string[] }> }) {
-  const t = await getT();
+  const t = await getT("COLLEGE");
   const { c } = await searchParams;
   const code = typeof c === "string" ? c.slice(0, 80) : "";
   const view = await idCheckView(await getSession(), code);

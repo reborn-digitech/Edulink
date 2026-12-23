@@ -17,7 +17,8 @@ export const principalCollegeSchema = z.object({
   term: z.object({ id: z.string(), name: z.string() }).nullable(),
   faculty: z.object({ total: z.number().int(), present: z.number().int(), onLeave: z.number().int(), absent: z.number().int(), unmarked: z.number().int(), closed: z.boolean() }).nullable(),
   fees: z.object({ year: z.string().nullable(), demandPaise: z.number().int(), collectedPaise: z.number().int(), outstandingPaise: z.number().int(), defaulters: z.number().int() }).nullable(),
-  scholarships: z.object({ applied: z.number().int(), sanctioned: z.number().int(), disbursed: z.number().int(), disbursedPaise: z.number().int() }).nullable(),
+  /** The current academic year's claims, `year` its name (since 22 Dec 2026; before it, every year's claims together). */
+  scholarships: z.object({ year: z.string().optional(), applied: z.number().int(), sanctioned: z.number().int(), disbursed: z.number().int(), disbursedPaise: z.number().int() }).nullable(),
   hostel: z.object({ occupancyPercent: z.number(), occupied: z.number().int(), beds: z.number().int() }).nullable(),
   grievances: z.object({ open: z.number().int(), overdue: z.number().int() }).nullable(),
   incidentsOpen: z.number().int().nullable(),

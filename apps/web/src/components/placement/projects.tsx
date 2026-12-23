@@ -1,4 +1,5 @@
 import { FolderSimpleIcon } from "@phosphor-icons/react/ssr";
+import { isoToDisplayDate } from "@/lib/dates";
 import type { ProjectView } from "@edulink/contracts";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -25,7 +26,7 @@ export function ProjectList({ projects, t, back, myMembershipId }: { projects: P
               <ul className="space-y-1 text-xs">
                 {p.reviews.map((r, i) => (
                   <li key={i}>
-                    <span className="font-medium">{r.on}</span> · {r.byName} · {r.note}
+                    <span className="font-medium">{isoToDisplayDate(r.on)}</span> · {r.byName} · {r.note}
                     {r.marks !== null ? ` · ${r.marks}` : ""}
                   </li>
                 ))}

@@ -50,7 +50,7 @@ export default async function TimetablePage({ searchParams }: { searchParams: Se
       <Card>
         <CardHeader icon={<CalendarDotsIcon weight="duotone" className="size-5" />} title={t("academics.timetableTitle")} description={t("academics.timetableBody")} />
         <CardBody className="space-y-5">
-          {s.periods.length === 0 ? <EmptyState className="border-0 bg-transparent py-4" title={t("academics.noBells")} description={t("academics.noBellsBody")} /> : <WeekList t={t} locale={locale} weekdays={grid.weekdays} cells={grid.cells} streams={streams} />}
+          {s.periods.length === 0 ? <EmptyState className="border-0 bg-transparent py-4" title={t("academics.noBells")} description={t("academics.noBellsBody")} /> : <WeekList t={t} locale={locale} weekdays={grid.weekdays} cells={grid.cells} streams={streams} desk />}
           {canEdit && o.termId && o.offerings.length && s.periods.length ? (
             <form action={saveSlotAction} className="grid gap-3 sm:grid-cols-5">
               <input type="hidden" name="termId" value={o.termId} />

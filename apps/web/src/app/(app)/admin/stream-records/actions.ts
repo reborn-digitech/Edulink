@@ -4,10 +4,11 @@ import { labBatchMoveSchema, labBatchSplitSchema, mootCourtSaveSchema, practical
 import { requireApiUser } from "@/lib/tenancy";
 import { field, intField } from "@/lib/module-actions";
 import { RuleRefusal } from "@/lib/rule-refusal";
-import { moveToLabBatch, saveMootCourt, savePracticals, signPracticals, splitLabBatches } from "@/lib/stream-records";
+import { moveToLabBatch, removeMootCourt, saveMootCourt, savePracticals, signPracticals, splitLabBatches } from "@/lib/stream-records";
 import { backPath } from "@/components/stream-records/flash";
 import { answerForm } from "@/lib/form-action";
 import { isoToDisplayDate } from "@/lib/dates";
+import { getT } from "@/lib/i18n/server";
 import type { FormState } from "@/lib/form-state";
 
 /**
@@ -48,7 +49,12 @@ export async function moveToLabBatchAction(previous: FormState, form: FormData):
 
 /**
  * One experiment from the record's form: "marks:<membershipId>" per student
- * ticked in "student"; a blank mark is none. Answers in place
+ * ticked in "student"; a blank mark is none. A student whose saved entry the
+ * form showed carries "saved:<membershipId>", the day it was recorded on: the
+ * entry is then corrected, on that day unless "moveDay" is ticked. A blank box
+ * with no such day leaves whatever is saved alone. "was:<membershipId>" is the
+ * entry as the form was opened with it: one changed since is left and named.
+ * Answers in place
  * (A3-journeys-27): a refused mark keeps the whole sheet as typed and is the
  * box marked and focused.
  */
@@ -66,10 +72,17 @@ export async function savePracticalsAction(previous: FormState, form: FormData):
       const entries = ids.map((id) => {
         const raw = field(form, `marks:${id}`);
         if (raw && !/^\d{1,3}$/.test(raw)) throw new RuleRefusal("streamRecords.refuseMarks", 422, undefined, `marks:${id}`);
-        return { studentMembershipId: id, marks: raw ? Number(raw) : null };
+        const saved = field(form, `saved:${id}`);
+        const was = field(form, `was:${id}`);
+        return { studentMembershipId: id, marks: raw ? Number(raw) : null, ...(saved ? { performedOn: form.get("moveDay") ? field(form, "performedOn") : saved } : {}), ...(was ? { was: JSON.parse(was) } : {}) };
       });
-      await savePracticals(await requireApiUser(), practicalSaveSchema.parse({ offeringId, experimentNo: intField(form, "experimentNo"), title: field(form, "title"), performedOn: field(form, "performedOn"), entries }));
-      return "streamRecords.practicalSaved";
+      const done = await savePracticals(await requireApiUser(), practicalSaveSchema.parse({ offeringId, experimentNo: intField(form, "experimentNo"), title: field(form, "title"), performedOn: field(form, "performedOn"), entries }));
+      const key = done.count ? ("streamRecords.practicalSaved" as const) : ("streamRecords.practicalUnchanged" as const);
+      if (!done.kept) return key;
+      const t = await getT();
+      // With nothing written because others changed it meanwhile, the note is the whole reason.
+      const note = { key: "streamRecords.keptMeanwhile" as const, vars: { list: done.kept.map((k) => `${k.name} (${k.marks ?? t("streamRecords.keptNoMark")}, ${isoToDisplayDate(k.performedOn)})`).join(", ") } };
+      return done.count ? { key, note } : { note };
     },
     { revalidate: [back], fields },
   );
@@ -111,5 +124,18 @@ export async function saveMootCourtAction(previous: FormState, form: FormData): 
     },
     // The schema's "teams.<i>.name" is the i-th team's box (teams with no name are dropped first, so i is the n-1 of a filled run).
     { revalidate: [backPath(field(form, "back"), "/admin/stream-records/moot-courts")], fields: { "teams.0.name": "team1Name", "teams.1.name": "team2Name", "teams.2.name": "team3Name", "teams.3.name": "team4Name" } },
+  );
+}
+
+/** A moot entered twice or never held, removed from the list. */
+export async function removeMootCourtAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(
+    previous,
+    form,
+    async () => {
+      await removeMootCourt(await requireApiUser(), field(form, "id"));
+      return "streamRecords.mootRemoved";
+    },
+    { revalidate: [backPath(field(form, "back"), "/admin/stream-records/moot-courts")] },
   );
 }

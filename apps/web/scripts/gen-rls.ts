@@ -181,6 +181,11 @@ const NO_SCHOOL_POLICY = new Set([
   // school, read when a school's figure is worked out and written by the operator alone, who belongs to no school.
   "SchoolOffer",
   // ---- end school-offer ----
+  // ---- regulator-notices (23 Dec 2026) ----
+  // A council's notice that moved one of its yearly windows: the same dates for every college, read by every
+  // signed-in person and written by the operator alone, who belongs to no school.
+  "RegulatorNotice",
+  // ---- end regulator-notices ----
   // ---- expert-registration (15 Oct 2026) ----
   // An expert's application from the login page (src/lib/expert-applications.ts): the applicant has no
   // session and no school, the reader and decider is the operator alone, who belongs to no school, and no
@@ -1090,7 +1095,20 @@ const PLACEMENT_READABLE: Record<string, string> = {
  * takes its audit rows with it through the foreign key's cascade, which
  * Postgres runs as the table owner and outside row security by definition.
  */
-const APPEND_ONLY = new Set(["AuditLog"]);
+const APPEND_ONLY = new Set(["AuditLog", "CaseRead"]);
+
+/**
+ * THE CASE DESK'S SECOND LOCK (24 Dec 2026, case-desk.md). The harassment, ragging and discipline cases: who they are
+ * about, their steps, their orders and who opened them. The school clause alone would hand them to any forgotten list,
+ * search or export of the college, so every clause of these five asks for `app.case_desk` as well, which only
+ * forCaseDesk (src/lib/tenant-context.ts) sets and only src/lib/cases calls. Unset is NULL, and NULL = '1' is not true.
+ *
+ * What it does not do: say WHICH member may read which case. That is caseAccess (src/lib/cases/access.ts).
+ *
+ * CaseRead is in APPEND_ONLY too, and its one read policy is this same pair of conditions: an opening is added and
+ * read, never changed or removed by the application. scripts/db-grants.mjs revokes UPDATE and DELETE on it as well.
+ */
+const CASE_DESK_TABLES = new Set(["CaseFile", "CaseOrder", "CaseParty", "CaseRead", "CaseStep"]);
 
 /**
  * Tables where the row matching an unguessable CODE may be read, by the named
@@ -1247,7 +1265,9 @@ function generate(): string {
     // clause: an unset variable is NULL, and NULL = '1' is not true.
     const scoped = SUPERUSER_TABLES.has(table)
       ? `(${tenantClause} OR current_setting('app.is_superuser', true) = '1')`
-      : tenantClause;
+      : CASE_DESK_TABLES.has(table)
+        ? `${tenantClause} AND current_setting('app.case_desk', true) = '1'`
+        : tenantClause;
     const selfColumn = SELF_READABLE[table];
     const codeColumn = CODE_READABLE[table];
     const globalClause = GLOBALLY_READABLE[table];
@@ -1417,7 +1437,9 @@ function generate(): string {
     // finds one write policy per tenant table; what changes is that no policy
     // anywhere on the table permits UPDATE or DELETE. See APPEND_ONLY.
     const appendOnly = APPEND_ONLY.has(table);
-    if (appendOnly && alsoReadable.length === 0) {
+    // CaseRead is read by the same two conditions it is written by, never by the school clause with something added.
+    const readBySameClause = appendOnly && CASE_DESK_TABLES.has(table);
+    if (appendOnly && !readBySameClause && alsoReadable.length === 0) {
       // Without a separate SELECT policy an INSERT-only table could be
       // written and never read. Every table in APPEND_ONLY has one today;
       // this fails generation rather than shipping a write-only log.
@@ -1430,6 +1452,12 @@ function generate(): string {
       `ALTER TABLE "${table}" FORCE ROW LEVEL SECURITY;`,
       `DROP POLICY IF EXISTS "${table}_tenant_isolation" ON "${table}";`,
       `DROP POLICY IF EXISTS "${table}_readable" ON "${table}";`,
+      ...(CASE_DESK_TABLES.has(table)
+        ? [
+            `-- THE CASE DESK: readable and writable only inside forCaseDesk (src/lib/tenant-context.ts), which src/lib/cases`,
+            `-- alone calls. Unset is NULL, and NULL = '1' is not true. See CASE_DESK_TABLES in scripts/gen-rls.ts.`,
+          ]
+        : []),
       ...(appendOnly
         ? [
             `-- APPEND-ONLY: this is the table's only write policy and it is FOR`,
@@ -1448,6 +1476,15 @@ function generate(): string {
             ...writeCheck,
           ]),
     );
+
+    if (readBySameClause) {
+      lines.push(
+        ``,
+        `CREATE POLICY "${table}_readable" ON "${table}"`,
+        `  FOR SELECT`,
+        `  USING (${scoped});`,
+      );
+    }
 
     if (alsoReadable.length > 0) {
       lines.push(

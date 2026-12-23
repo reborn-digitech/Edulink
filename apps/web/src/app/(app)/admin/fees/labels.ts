@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@/lib/i18n/dictionary";
+import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 
 /**
  * The words for the fees ledger's enumerations — methods, statuses, head
@@ -71,6 +71,12 @@ export const MATCH_PROBLEM_KEY: Record<string, TranslationKey> = {
   "no-claim": "fees.matchNoClaim",
   "amount-differs": "fees.matchAmountDiffers",
 };
+
+/** Whom a structure is for: a school's grade or every grade; at a college the programme and the year of study, "—" where neither was given. */
+export function structureFor(s: { gradeLevel: string | null; programmeCode?: string; yearOfStudy?: number }, college: boolean, t: Translate): string {
+  if (!college) return s.gradeLevel ?? t("fees.structureAllGrades");
+  return [s.programmeCode, s.yearOfStudy ? t("deskParity.structureYearOf", { year: s.yearOfStudy }) : null].filter(Boolean).join(" · ") || "—";
+}
 
 /** The receipt page the office and the family share. */
 export const receiptHref = (receiptId: string) => `/fees/receipts/${receiptId}`;

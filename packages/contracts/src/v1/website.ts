@@ -363,8 +363,9 @@ export const siteEnquiryRowSchema = z.object({
   replies: z.array(z.object({ text: z.string(), at: z.string().datetime(), byName: z.string().nullable() })).default([]),
 });
 export type SiteEnquiryRow = z.infer<typeof siteEnquiryRowSchema>;
-/** GET /api/v1/admin/site/enquiries?status= */
-export const siteEnquiriesQuerySchema = z.object({ status: z.enum(SITE_ENQUIRY_STATUSES).optional() });
+/** GET /api/v1/admin/site/enquiries?status=&before= */
+/** `before` is the id of the oldest one already read: the next hundred of the same state follow it. */
+export const siteEnquiriesQuerySchema = z.object({ status: z.enum(SITE_ENQUIRY_STATUSES).optional(), before: z.string().min(1).max(64).optional() }).refine((q) => !q.before || q.status, { path: ["status"] });
 export const siteEnquiriesSchema = z.object({ enquiries: z.array(siteEnquiryRowSchema), counts: z.object({ NEW: z.number().int(), REPLIED: z.number().int(), CLOSED: z.number().int() }) });
 /** POST …/enquiries/{enquiryId}/reply — sent by email in the enquirer's language. */
 export const siteEnquiryReplySchema = z.object({ text: z.string().trim().min(1).max(4000) });

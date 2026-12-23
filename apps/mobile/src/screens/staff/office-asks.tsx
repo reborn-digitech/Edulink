@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { inventoryRequestSchema, inventorySetupSchema, staffAdvanceSchema, staffAdvancesSchema, type InventoryRequestView, type StaffAdvanceView } from "@edulink/contracts";
-import { Button, Card, Empty, Failed, Field, Loading, Row, Text } from "@/components";
+import { Button, Card, Failed, Field, Loading, Row, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
@@ -55,7 +55,14 @@ export function AdvanceAsksCard() {
       {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
-      {query.data && waiting.length === 0 ? <Empty icon="receipt" title={t("deskParity.advancesNoneWaiting")} body={t("payroll.advancesNoneBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
+      {query.data && waiting.length === 0 ? (
+        <>
+          <Text variant="sm">{t("deskParity.advancesNoneWaiting")}</Text>
+          <Text variant="sm" tone="muted">
+            {t("payroll.advancesNoneBody")}
+          </Text>
+        </>
+      ) : null}
       {waiting.map((a) => (
         <View key={a.id} style={{ gap: th.space[2] }}>
           <Row title={a.name} caption={`${money(a.amountPaise, locale)} · ${a.reason}`} />

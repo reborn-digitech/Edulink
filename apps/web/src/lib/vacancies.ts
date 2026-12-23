@@ -4,7 +4,7 @@ import { audit } from "./audit";
 import { notify } from "./notify";
 import { AccessError } from "./tenancy";
 import { readJsonArray, writeJson } from "./json";
-import { EMPLOYMENT_TYPES, type EmploymentType } from "./constants";
+import { EMPLOYMENT_TYPES, NAMED_CONTACT_ROLES, type EmploymentType } from "./constants";
 import { contactableMembership } from "./school-profile";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
@@ -216,7 +216,8 @@ export async function readPosting(
   ctx: ActiveContext,
   postingId: string,
 ): Promise<PostingDetail | null> {
-  if (ctx.role !== "TEACHER" && ctx.role !== "ADMIN" && ctx.role !== "PRINCIPAL") {
+  const readsBoard = ctx.role === "TEACHER" || ctx.role === "ADMIN" || ctx.role === "PRINCIPAL";
+  if (!readsBoard && !NAMED_CONTACT_ROLES.includes(ctx.role ?? "")) {
     throw new AccessError("access.onlySchoolStaffReadTheBoard");
   }
   const posting = await db.jobPosting.findFirst({
@@ -245,6 +246,9 @@ export async function readPosting(
     },
   });
   if (!posting) return null;
+  // A lecturer or a head of department does not read the board; the one vacancy whose hiring contact they are is theirs to
+  // open, because the notice that names them, and every question about it, sends them here.
+  if (!readsBoard && (posting.schoolId !== ctx.schoolId || !ctx.membershipId || posting.hiringContactMembershipId !== ctx.membershipId)) return null;
   const school = await db.school.findFirst({
     where: { id: posting.schoolId },
     select: { name: true, city: true, region: true, logoPath: true },

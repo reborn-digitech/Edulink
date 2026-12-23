@@ -3,10 +3,11 @@ import { isModuleOn } from "@/lib/modules";
 import { listActivities, myFacultyProfile, myVoice, researchRegister, surveyResults } from "@/lib/iqac";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
+import { todayKey } from "@/lib/dates";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ModuleOff } from "@/components/module-off";
-import { IqacFlash, SurveyForms, keyed } from "./parts";
+import { IqacFlash, SurveyForms, keyed, masterWords } from "./parts";
 import { ActivityRegister, ResearchRegister } from "./registers";
 
 /**
@@ -30,6 +31,7 @@ export async function TeacherResearch({ role, back, ok, error }: { role: "FACULT
     );
   }
   const [profile, research, voice, activities] = await Promise.all([myFacultyProfile(ctx), researchRegister(ctx), myVoice(ctx), role === "HOD" ? listActivities(ctx) : Promise.resolve(null)]);
+  const { timezone } = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } });
   const offerings = await db.courseOffering.findMany({ where: { schoolId: ctx.schoolId, facultyMembershipId: ctx.membershipId }, select: { id: true } });
   const feedback = offerings.length ? await db.survey.findMany({ where: { schoolId: ctx.schoolId, kind: "COURSE_FEEDBACK", offeringId: { in: offerings.map((o) => o.id) } }, orderBy: { closesOn: "desc" }, take: 10, select: { id: true } }) : [];
   const results = await Promise.all(feedback.map((f) => surveyResults(ctx, f.id)));
@@ -44,14 +46,19 @@ export async function TeacherResearch({ role, back, ok, error }: { role: "FACULT
             <p>
               {profile.designation ? tt("iqac.designation." + profile.designation) : profile.role}
               {profile.highestQualification ? ` · ${tt("iqac.qualification." + profile.highestQualification)}` : ""} · {t("iqac.apiScore", { score: profile.apiScore })} · {t("iqac.countsLine", { fdps: profile.fdps, publications: profile.publications })}
+              {profile.designation ? (
+                <span className="mt-1 block text-fg-muted">
+                  {masterWords(t, profile.masterInEngineering)} · {t("iqac.loadReliefLine", { answer: t(profile.loadRelief ? "iqac.answerYes" : "iqac.answerNo") })}
+                </span>
+              ) : null}
             </p>
           ) : (
             <p className="text-fg-muted">{t("iqac.myProfileEmpty")}</p>
           )}
         </CardBody>
       </Card>
-      <ResearchRegister t={t} back={back} items={research.items} perTeacher={research.perTeacher} scope={research.scope} teachers={null} canRemoveAll={false} />
-      {activities ? <ActivityRegister t={t} back={back} items={activities.items} canEdit={activities.canEdit} staff={[]} locale={locale} /> : null}
+      <ResearchRegister t={t} back={back} items={research.items} perTeacher={research.perTeacher} scope={research.scope} teachers={null} canRemoveAll={false} agreementsNotCounted={research.agreementsNotCounted} locale={locale} today={todayKey(timezone)} />
+      {activities ? <ActivityRegister t={t} back={back} items={activities.items} canEdit={activities.canEdit} staff={activities.staff ?? []} agreements={activities.agreements} coursesNotCounted={activities.coursesNotCounted} locale={locale} /> : null}
       {results.map((r) => (
         <Card key={r.survey.id}>
           <CardHeader title={r.survey.title} description={[t("iqac.surveyKind.COURSE_FEEDBACK"), " · ", t("iqac.responsesLine", { n: r.survey.responses }), (r.overall !== null ? ` · ${t("iqac.overallLine", { mean: r.overall.toFixed(2) })}` : "")].join("")} />

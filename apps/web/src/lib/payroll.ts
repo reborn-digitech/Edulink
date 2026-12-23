@@ -6,6 +6,9 @@ import {
   COMPONENT_KIND,
   PAYROLL_EXPORT_SLUG,
   PAYROLL_FROZEN_STATUSES,
+  PF_RATES,
+  ratesOn,
+  WAGES_OFFICE_SAYS,
   type PayrollRunStatus,
   type SalaryPaymentView,
   type AdvanceStatus,
@@ -20,6 +23,7 @@ import {
   type PayslipEdit,
   type PayslipLine,
   type PayslipView,
+  type PfPension,
   type SalaryComponentCode,
   type SalaryFormula,
   type SalaryStructureSave,
@@ -44,25 +48,48 @@ import { safePaise } from "./safe-paise";
 import { FILE_HEADINGS, rowOf, salaryNarration } from "./module-file-headings";
 import { closedDayKeys, listHolidays } from "./holidays";
 import { dateKeyInZone, isTeachingDay, parseTeachingDays } from "./dates";
+import { dayKeyOf } from "./joining-day";
 import { SCHOOL_STAFF_ROLES } from "./staff-records";
 import { RuleRefusal } from "./rule-refusal";
 import { inSlipOrder, maskVpa, slipRefsOf, VPA_PATTERN } from "./salary-payment-rules";
 import {
   computeSlip,
+  dailyPayOf,
   dayKeysOf,
   daysInMonthOf,
+  deductionLimit,
   financialYearOf,
+  fullPayOf,
+  fundWages,
+  insurancePeriodOf,
   isStatutory,
   lopHalfDaysFor,
   monthlyGross,
   monthsOfFinancialYear,
+  monthsFromTo,
+  onPayRules,
+  paidWeights,
+  payBaseOf,
+  pensionEndsOn,
+  professionalTax,
+  providentFund,
   slipDigest,
+  splitOver,
   totalsOf,
+  wagePartsOf,
+  withinInsurance,
   type ComponentInput,
   type DayFacts,
+  type EarlierPay,
+  type PayBase,
+  type PfArrears,
+  type PfDay,
+  type PfStanding,
+  type WagePart,
 } from "./payroll-rules";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
+import { designationOnPaper } from "./said";
 
 /**
  * HR and payroll — the PAYROLL module (the owner's decision of 3 October
@@ -159,8 +186,8 @@ async function tellPayee(caller: Office, userId: string, bodyKey: TranslationKey
 }
 
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
-function assertMonth(month: string): void {
-  if (!MONTH.test(month)) throw new RuleRefusal("payroll.refuseMonth", 422, undefined, "month");
+function assertMonth(month: string, field = "month"): void {
+  if (!MONTH.test(month)) throw new RuleRefusal("payroll.refuseMonth", 422, undefined, field);
 }
 const nameOf = (u: { name: string; preferredName: string | null }) => u.preferredName ?? u.name;
 const bankBound = (schoolId: string, membershipId: string) => `payroll:${schoolId}:${membershipId}:bank`;
@@ -186,14 +213,14 @@ export async function savePayrollSettings(ctx: ActiveContext, input: PayrollSett
 
 /* ------------------------------------------------------------- structures */
 
-type StructureRow = { id: string; name: string; archivedAt: Date | null; components: { code: string; label: string; kind: string; formula: string; value: number; statutory: boolean; position: number }[]; _count: { salaries: number } };
-const STRUCTURE_SELECT = { id: true, name: true, archivedAt: true, components: { orderBy: { position: "asc" as const }, select: { code: true, label: true, kind: true, formula: true, value: true, statutory: true, position: true } }, _count: { select: { salaries: true } } } as const;
+type StructureRow = { id: string; name: string; archivedAt: Date | null; components: { code: string; label: string; kind: string; formula: string; value: number; statutory: boolean; notWages: boolean; position: number }[]; _count: { salaries: number } };
+const STRUCTURE_SELECT = { id: true, name: true, archivedAt: true, components: { orderBy: { position: "asc" as const }, select: { code: true, label: true, kind: true, formula: true, value: true, statutory: true, notWages: true, position: true } }, _count: { select: { salaries: true } } } as const;
 
 function structureView(r: StructureRow): SalaryStructureView {
   return {
     id: r.id,
     name: r.name,
-    components: r.components.map((c) => ({ code: c.code as SalaryComponentCode, label: c.label, kind: c.kind as SalaryStructureView["components"][number]["kind"], formula: c.formula as SalaryFormula, value: c.value, statutory: c.statutory })),
+    components: r.components.map((c) => ({ code: c.code as SalaryComponentCode, label: c.label, kind: c.kind as SalaryStructureView["components"][number]["kind"], formula: c.formula as SalaryFormula, value: c.value, statutory: c.statutory, notWages: c.notWages })),
     staffCount: r._count.salaries,
     archived: Boolean(r.archivedAt),
   };
@@ -231,6 +258,8 @@ async function structureGrossChanges(schoolId: string, structureId: string, afte
  * A structure whole. Each code once, BASIC among them; an earning's formula
  * is FIXED or a share of basic (a share of the gross it is part of has no
  * answer); the statutory codes, BASIC and ADVANCE take no value of their own.
+ * Whether an earning counts as wages for the provident fund is the office's to
+ * say for a special or another earning alone: the law settles the others.
  */
 export async function saveStructure(ctx: ActiveContext, input: SalaryStructureSave): Promise<SalaryStructureView> {
   const caller = await office(ctx, true);
@@ -243,10 +272,14 @@ export async function saveStructure(ctx: ActiveContext, input: SalaryStructureSa
   }
   const clash = await db.salaryStructure.findFirst({ where: { schoolId: caller.schoolId, name: input.name, ...(input.id ? { id: { not: input.id } } : {}) }, select: { id: true } });
   if (clash) throw new RuleRefusal("payroll.refuseStructureTaken", 409, undefined, "name");
+  // Whether an earning is wages, left out by a caller that rewrites a structure, stays as the structure has it.
+  const stored = input.id ? await db.salaryComponent.findMany({ where: { schoolId: caller.schoolId, structureId: input.id }, select: { code: true, notWages: true } }) : [];
   const rows = input.components.map((c, i) => {
     const fixedOnly = c.code === "BASIC" || c.code === "ADVANCE" || isStatutory(c.code);
-    return { schoolId: caller.schoolId, code: c.code, label: c.label, kind: COMPONENT_KIND[c.code], formula: fixedOnly ? "FIXED" : c.formula, value: fixedOnly ? 0 : c.value, statutory: isStatutory(c.code), position: i };
+    return { schoolId: caller.schoolId, code: c.code, label: c.label, kind: COMPONENT_KIND[c.code], formula: fixedOnly ? "FIXED" : c.formula, value: fixedOnly ? 0 : c.value, statutory: isStatutory(c.code), notWages: (c.notWages ?? stored.some((s) => s.code === c.code && s.notWages)) && (WAGES_OFFICE_SAYS as readonly string[]).includes(c.code), position: i };
   });
+  /** A component as the audit line keeps it; that the provident fund leaves an earning out is said only where it does. */
+  const amounts = (c: { code: string; formula: string; value: number; notWages: boolean }) => ({ code: c.code, formula: c.formula, value: c.value, ...(c.notWages ? { notWages: true } : {}) });
   // TA-407: a structure rewritten in place changes the pay of everyone on it. The caller's own pay among them is refused
   // while somebody else keeps payroll (alone, the head is told); each other member of staff whose gross moves is told.
   const changes = input.id ? await structureGrossChanges(caller.schoolId, input.id, rows.map((r) => ({ code: r.code, label: r.label, formula: r.formula as SalaryFormula, value: r.value }))) : [];
@@ -255,11 +288,11 @@ export async function saveStructure(ctx: ActiveContext, input: SalaryStructureSa
   const id = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     let structureId = input.id;
-    let before: { code: string; formula: string; value: number }[] | null = null;
+    let before: ReturnType<typeof amounts>[] | null = null;
     if (structureId) {
-      const found = await tx.salaryStructure.findFirst({ where: { id: structureId, schoolId: caller.schoolId }, select: { id: true, components: { orderBy: { position: "asc" }, select: { code: true, formula: true, value: true } } } });
+      const found = await tx.salaryStructure.findFirst({ where: { id: structureId, schoolId: caller.schoolId }, select: { id: true, components: { orderBy: { position: "asc" }, select: { code: true, formula: true, value: true, notWages: true } } } });
       if (!found) throw new AccessError("access.entryNotFound", "NOT_FOUND");
-      before = found.components;
+      before = found.components.map(amounts);
       await tx.salaryStructure.update({ where: { id: structureId }, data: { name: input.name, ...(input.archived === undefined ? {} : { archivedAt: input.archived ? new Date() : null }) } });
       await tx.salaryComponent.deleteMany({ where: { structureId } });
     } else {
@@ -267,7 +300,7 @@ export async function saveStructure(ctx: ActiveContext, input: SalaryStructureSa
     }
     await tx.salaryComponent.createMany({ data: rows.map((r) => ({ ...r, structureId: structureId! })) });
     // The amounts before and after (TA-407), in the same transaction as the rewrite.
-    await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "payroll.structure.save", targetType: "SalaryStructure", targetId: structureId, meta: { created: !input.id, codes, componentsBefore: before, componentsAfter: rows.map((r) => ({ code: r.code, formula: r.formula, value: r.value })), staffChanged: changes.length, ownPay: own } }, tx);
+    await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "payroll.structure.save", targetType: "SalaryStructure", targetId: structureId, meta: { created: !input.id, codes, componentsBefore: before, componentsAfter: rows.map(amounts), staffChanged: changes.length, ownPay: own } }, tx);
     return structureId;
   });
   for (const c of changes) await tellPayee(caller, c.userId, "payroll.notifyPayStructureBody", { structure: input.name, before: inr(c.before), after: inr(c.after) });
@@ -277,21 +310,67 @@ export async function saveStructure(ctx: ActiveContext, input: SalaryStructureSa
 
 /* --------------------------------------------------------------- salaries */
 
-const SALARY_SELECT = { id: true, membershipId: true, structureId: true, effectiveFromKey: true, basicPaise: true, overridesJson: true, pfUan: true, esiNumber: true, panSealed: true, panLast4: true, bankAccountSealed: true, bankLast4: true, bankIfsc: true, bankName: true, upiSealed: true, upiMasked: true, paymentMode: true, structure: { select: { name: true, components: { orderBy: { position: "asc" as const }, select: { code: true, label: true, formula: true, value: true } } } } } as const;
-type SalaryRow = { id: string; membershipId: string; structureId: string; effectiveFromKey: string; basicPaise: number; overridesJson: string; pfUan: string | null; esiNumber: string | null; panSealed: string | null; panLast4: string | null; bankAccountSealed: string | null; bankLast4: string | null; bankIfsc: string | null; bankName: string | null; upiSealed: string | null; upiMasked: string | null; paymentMode: string; structure: { name: string; components: { code: string; label: string; formula: string; value: number }[] } };
+const SALARY_SELECT = { id: true, membershipId: true, structureId: true, effectiveFromKey: true, basicPaise: true, overridesJson: true, pfUan: true, esiNumber: true, panSealed: true, panLast4: true, bankAccountSealed: true, bankLast4: true, bankIfsc: true, bankName: true, upiSealed: true, upiMasked: true, paymentMode: true, pfPension: true, ptNotDue: true, structure: { select: { name: true, components: { orderBy: { position: "asc" as const }, select: { code: true, label: true, formula: true, value: true, notWages: true } } } } } as const;
+type SalaryRow = { id: string; membershipId: string; structureId: string; effectiveFromKey: string; basicPaise: number; overridesJson: string; pfUan: string | null; esiNumber: string | null; panSealed: string | null; panLast4: string | null; bankAccountSealed: string | null; bankLast4: string | null; bankIfsc: string | null; bankName: string | null; upiSealed: string | null; upiMasked: string | null; paymentMode: string; pfPension: string | null; ptNotDue: boolean | null; structure: { name: string; components: { code: string; label: string; formula: string; value: number; notWages: boolean }[] } };
 
-const componentsOf = (s: SalaryRow): ComponentInput[] => s.structure.components.map((c) => ({ code: c.code as SalaryComponentCode, label: c.label, formula: c.formula as SalaryFormula, value: c.value }));
+const componentsOf = (s: SalaryRow): ComponentInput[] => s.structure.components.map((c) => ({ code: c.code as SalaryComponentCode, label: c.label, formula: c.formula as SalaryFormula, value: c.value, notWages: c.notWages }));
 const overridesOf = (s: SalaryRow) => readJson<Partial<Record<SalaryComponentCode, number>>>(s.overridesJson, {});
 
-/** The salary in force on the month's last day for each person: a revision dated inside the month pays the month. */
-export async function salariesFor(schoolId: string, membershipIds: string[], month: string): Promise<Map<string, SalaryRow>> {
+const lastDayOf = (month: string) => `${month}-${String(daysInMonthOf(month)).padStart(2, "0")}`;
+
+/** Each person's salaries that had begun by the month's last day, the latest first. */
+async function revisionsFor(schoolId: string, membershipIds: string[], month: string, client: Tx = db): Promise<Map<string, SalaryRow[]>> {
   if (!membershipIds.length) return new Map();
-  const last = `${month}-${String(daysInMonthOf(month)).padStart(2, "0")}`;
-  const rows = await db.staffSalary.findMany({ where: { schoolId, membershipId: { in: membershipIds }, effectiveFromKey: { lte: last } }, orderBy: { effectiveFromKey: "desc" }, select: SALARY_SELECT });
-  const out = new Map<string, SalaryRow>();
-  for (const r of rows) if (!out.has(r.membershipId)) out.set(r.membershipId, r);
+  const rows = await client.staffSalary.findMany({ where: { schoolId, membershipId: { in: membershipIds }, effectiveFromKey: { lte: lastDayOf(month) } }, orderBy: { effectiveFromKey: "desc" }, select: SALARY_SELECT });
+  const out = new Map<string, SalaryRow[]>();
+  for (const r of rows) out.set(r.membershipId, [...(out.get(r.membershipId) ?? []), r]);
   return out;
 }
+
+/** The salary in force on the month's last day for each person. One that began inside the month pays from its own day (`earlierPay`). */
+export async function salariesFor(schoolId: string, membershipIds: string[], month: string): Promise<Map<string, SalaryRow>> {
+  return new Map([...(await revisionsFor(schoolId, membershipIds, month))].map(([id, rows]) => [id, rows[0]!]));
+}
+
+const payOf = (s: SalaryRow) => ({ basicPaise: s.basicPaise, components: componentsOf(s), overrides: overridesOf(s) });
+/** The salaries that paid the days of the month before its last one began, oldest first. `salaries`: those begun by the month's end, the latest first. */
+const earlierPay = (salaries: SalaryRow[], month: string): EarlierPay[] =>
+  salaries.slice(1).flatMap((s, i) => (salaries[i]!.effectiveFromKey > `${month}-01` ? [{ ...payOf(s), until: salaries[i]!.effectiveFromKey }] : [])).reverse();
+
+/** The salaries that speak for a day of the month, the latest first, each with the last of those days. */
+const coveringOf = (salaries: SalaryRow[], month: string): { salary: SalaryRow; last: string }[] => {
+  const days = dayKeysOf(month);
+  return salaries.flatMap((salary, i) => {
+    const next = salaries[i - 1]?.effectiveFromKey;
+    const last = days.filter((d) => !next || d < next).at(-1);
+    return last ? [{ salary, last }] : [];
+  });
+};
+
+/** Whether somebody's pay was within State insurance's limit on any day of the contribution period before this month, from the day they joined. */
+function withinLimitEarlier(salaries: SalaryRow[], month: string, joined: string | null): boolean {
+  const { from } = insurancePeriodOf(month);
+  const first = joined && joined > `${from}-01` ? joined : `${from}-01`;
+  return salaries.some((s, i) => {
+    const began = s.effectiveFromKey.slice(0, 7);
+    const next = salaries[i - 1]?.effectiveFromKey ?? "9999-12-31";
+    return began < month && next > first && first.slice(0, 7) < month && withinInsurance(began > from ? began : from, fullPayOf(payOf(s)));
+  });
+}
+
+/** Who has a locked slip with State insurance on it earlier in the month's contribution period. */
+async function insuredOnSlips(schoolId: string, membershipIds: string[], month: string, client: Tx = db): Promise<Set<string>> {
+  const rows = await client.payslip.findMany({ where: { schoolId, membershipId: { in: membershipIds }, run: { status: { in: FROZEN }, month: { gte: insurancePeriodOf(month).from, lt: month } } }, select: { membershipId: true, linesJson: true } });
+  return new Set(rows.filter((r) => line(readJsonArray<PayslipLine>(r.linesJson), "ESI_EMPLOYEE")).map((r) => r.membershipId));
+}
+
+const inFund = (s: SalaryRow) => s.structure.components.some((c) => c.code === "PF_EMPLOYEE" || c.code === "PF_EMPLOYER");
+/**
+ * What a person's salaries say of the provident fund, oldest first: in it from the day a structure that carries it
+ * began, and in the pension scheme or out of it. The fund follows each day's own salary, as the pay does, so somebody
+ * brought in from 17 September 2026 pays from the 17th.
+ */
+const standingsOf = (revisions: SalaryRow[]): PfStanding[] => revisions.map((s) => ({ from: s.effectiveFromKey, inFund: inFund(s), pension: s.pfPension as PfPension | null, shares: (["PF_EMPLOYEE", "PF_EMPLOYER"] as const).filter((code) => s.structure.components.some((c) => c.code === code)) })).reverse();
 
 /**
  * The staff roll for a month: on the roll at some point in it. Today's roll when no month is given.
@@ -311,9 +390,39 @@ async function rollFor(schoolId: string, monthStart?: Date) {
         ? { OR: [{ status: "ACTIVE", leftAt: null }, { status: { in: ["ACTIVE", "SUSPENDED"] }, leftAt: { gte: monthStart } }, { status: "SUSPENDED", leftAt: null, scheduledDeparture: { is: { leaveOnKey: { gte: firstKey } } } }] }
         : { status: "ACTIVE", leftAt: null }),
     },
-    select: { id: true, role: true, leftAt: true, user: { select: { name: true, preferredName: true } }, staffRecord: { select: { designation: true, gender: true, joinedOn: true } }, scheduledDeparture: { select: { leaveOnKey: true } } },
+    select: { id: true, role: true, leftAt: true, user: { select: { name: true, preferredName: true, birthdate: true } }, staffRecord: { select: { designation: true, gender: true, joinedOn: true, birthdate: true } }, facultyRecord: { select: { joinedOn: true } }, scheduledDeparture: { select: { leaveOnKey: true } } },
     orderBy: [{ user: { name: "asc" } }],
   });
+}
+/** The day of birth the pension share ends by: the staff record's, or the account's own where the office has none. */
+const birthKeyOf = (m: { user: { birthdate: Date | null }; staffRecord: { birthdate: Date | null } | null }): string | null => (m.staffRecord?.birthdate ?? m.user.birthdate)?.toISOString().slice(0, 10) ?? null;
+
+/** The roles whose cost is their teaching department's; everybody else's is their desk's. */
+const TEACHES: readonly string[] = ["FACULTY", "HOD", "TEACHER"];
+/**
+ * What a slip keeps as its department: the role, and for a teacher who belongs to a college department that department's
+ * name behind it, under one role, so that a head of department stands with their teachers. A school has no such
+ * departments and its slips keep the role alone.
+ */
+async function departmentsOf(schoolId: string, people: { id: string; role: string }[]): Promise<Map<string, string>> {
+  const ids = people.filter((p) => TEACHES.includes(p.role)).map((p) => p.id);
+  const [links, heads] = await Promise.all([
+    db.departmentFaculty.findMany({ where: { schoolId, membershipId: { in: ids } }, select: { membershipId: true, department: { select: { name: true } } } }),
+    db.department.findMany({ where: { schoolId, hodMembershipId: { in: ids } }, orderBy: { code: "desc" }, select: { hodMembershipId: true, name: true } }),
+  ]);
+  const own = new Map([...heads.map((h) => [h.hodMembershipId!, h.name] as const), ...links.map((l) => [l.membershipId, l.department.name] as const)]);
+  return new Map(people.map((p) => [p.id, own.has(p.id) ? `FACULTY/${own.get(p.id)}` : p.role]));
+}
+/** The two halves of it, as the answers give them. */
+const departmentParts = (kept: string): { department: string; departmentName?: string } => {
+  const at = kept.indexOf("/");
+  return at < 0 ? { department: kept } : { department: kept.slice(0, at), departmentName: kept.slice(at + 1) };
+};
+
+/** Whether the law's limit on a month's deductions reaches the employer: not a Government establishment (Code on Wages 2019, s. 25), by the management type the office gives under Filings. */
+async function halfRuleAt(schoolId: string): Promise<boolean> {
+  const s = await db.school.findUnique({ where: { id: schoolId }, select: { managementType: true } });
+  return s?.managementType !== "GOVT" && s?.managementType !== "CENTRAL_GOVT";
 }
 
 /** TA-046: whether a slip carries figures the office typed by hand, which a redraw never drops silently. */
@@ -335,6 +444,8 @@ function salaryView(s: SalaryRow | undefined): StaffSalaryView["salary"] {
     bankName: s.bankName,
     upiMasked: s.upiMasked,
     paymentMode: s.paymentMode as PaymentMode,
+    pfPension: s.pfPension as PfPension | null,
+    ptNotDue: s.ptNotDue,
     monthlyGrossPaise: monthlyGross(s.basicPaise, componentsOf(s), overridesOf(s)),
   };
 }
@@ -360,9 +471,9 @@ export async function listSalaries(ctx: ActiveContext): Promise<{ staff: StaffSa
   const [roll, structures] = await Promise.all([rollFor(caller.schoolId), db.salaryStructure.findMany({ where: { schoolId: caller.schoolId, archivedAt: null }, orderBy: { name: "asc" }, select: { id: true, name: true } })]);
   // The salary in force today, or the next one when the first starts later.
   const now = await salariesFor(caller.schoolId, roll.map((r) => r.id), "9999-12");
-  const current = await salariesFor(caller.schoolId, roll.map((r) => r.id), thisMonth);
+  const begun = await revisionsFor(caller.schoolId, roll.map((r) => r.id), thisMonth);
   return {
-    staff: roll.map((m) => ({ membershipId: m.id, name: nameOf(m.user), role: m.role, designation: m.staffRecord?.designation ?? null, salary: salaryView(current.get(m.id) ?? now.get(m.id)) })),
+    staff: roll.map((m) => ({ membershipId: m.id, name: nameOf(m.user), role: m.role, designation: m.staffRecord?.designation ?? null, ...(begun.get(m.id)?.slice(1).some((s) => s.pfPension === null && inFund(s)) ? { pensionUnsaidEarlier: true } : {}), salary: salaryView(begun.get(m.id)?.[0] ?? now.get(m.id)) })),
     structures,
     sealingAvailable: sealingAvailable(),
     canEdit: true,
@@ -388,7 +499,12 @@ function sameOverrides(a: Partial<Record<SalaryComponentCode, number>>, b: Parti
  * One person's salary from a date: a new revision, or the same date
  * rewritten. A blank PAN or account keeps the sealed one already held (the
  * office never sees it again to type it back); the numbers are sealed
- * before they reach the row, and only their last four are kept beside.
+ * before they reach the row, and only their last four are kept beside. A
+ * place in the pension scheme left unsaid by the caller stays as the salary
+ * before it had it; null says that the office does not know. With
+ * `pfPensionEarlier` the answer also goes on the earlier salaries in the fund
+ * that have none (MON-12): each month is asked of its own salary, and typing
+ * an old one again to answer it would write today's basic over that month's.
  */
 export async function saveSalary(ctx: ActiveContext, input: Omit<StaffSalarySave, "upiId"> & { upiId?: string }): Promise<StaffSalaryView> {
   const caller = await office(ctx, true);
@@ -401,6 +517,7 @@ export async function saveSalary(ctx: ActiveContext, input: Omit<StaffSalarySave
   if (input.upiId && !VPA_PATTERN.test(input.upiId)) throw new RuleRefusal("salaryPay.refuseVpa", 422, undefined, "upiId");
   if ((input.pan || input.bankAccount || input.upiId) && !sealingAvailable()) throw new RuleRefusal("payroll.refuseNoSealing", 409);
   if (input.paymentMode === "BANK" && input.bankAccount && !input.bankIfsc) throw new RuleRefusal("payroll.refuseNoIfsc", 422, undefined, "bankIfsc");
+  if (input.pfPensionEarlier && !input.pfPension) throw new RuleRefusal("refusal.required", 422, undefined, "pfPension");
   // What the latest revision holds sealed, carried into a new one when the form left it blank.
   const previous = await db.staffSalary.findFirst({ where: { membershipId: member.id }, orderBy: { effectiveFromKey: "desc" }, select: { panSealed: true, panLast4: true, bankAccountSealed: true, bankLast4: true, bankIfsc: true, bankName: true, upiSealed: true, upiMasked: true } });
   // A new PAN is written below by the one writer (G4-14), to every revision and the faculty record; a blank keeps the held copy.
@@ -408,6 +525,9 @@ export async function saveSalary(ctx: ActiveContext, input: Omit<StaffSalarySave
   const bank = input.bankAccount ? { bankAccountSealed: seal(input.bankAccount, bankBound(caller.schoolId, member.id)), bankLast4: input.bankAccount.slice(-4) } : { bankAccountSealed: previous?.bankAccountSealed ?? null, bankLast4: previous?.bankLast4 ?? null };
   // The UPI id sealed as the bank account is (owner-batch-item2b); only its mask is kept in the clear.
   const upi = input.upiId ? { upiSealed: seal(input.upiId, upiBound(caller.schoolId, member.id)), upiMasked: maskVpa(input.upiId) } : { upiSealed: previous?.upiSealed ?? null, upiMasked: previous?.upiMasked ?? null };
+  // TA-407: the revision in force on the day this one starts (the one it rewrites, on the same day), for the amounts
+  // before; and whether the account or the UPI id the money goes to is really another (the same one typed again is not).
+  const replaced = await db.staffSalary.findFirst({ where: { schoolId: caller.schoolId, membershipId: member.id, effectiveFromKey: { lte: input.effectiveFrom } }, orderBy: { effectiveFromKey: "desc" }, select: SALARY_SELECT });
   const data = {
     structureId: structure.id,
     basicPaise: input.basicPaise,
@@ -420,11 +540,11 @@ export async function saveSalary(ctx: ActiveContext, input: Omit<StaffSalarySave
     bankIfsc: input.bankIfsc || previous?.bankIfsc || null,
     bankName: input.bankName || previous?.bankName || null,
     paymentMode: input.paymentMode,
+    pfPension: input.pfPension === undefined ? (replaced?.pfPension ?? null) : input.pfPension,
+    // As the pension is dated; kept out of the audit line below, which more people read than the pay desk.
+    ptNotDue: input.ptNotDue === undefined ? (replaced?.ptNotDue ?? null) : input.ptNotDue,
     updatedByUserId: caller.user.id,
   };
-  // TA-407: the revision in force on the day this one starts (the one it rewrites, on the same day), for the amounts
-  // before; and whether the account or the UPI id the money goes to is really another (the same one typed again is not).
-  const replaced = await db.staffSalary.findFirst({ where: { schoolId: caller.schoolId, membershipId: member.id, effectiveFromKey: { lte: input.effectiveFrom } }, orderBy: { effectiveFromKey: "desc" }, select: SALARY_SELECT });
   const grossAfter = monthlyGross(input.basicPaise, structure.components.map((c) => ({ code: c.code as SalaryComponentCode, label: c.label, formula: c.formula as SalaryFormula, value: c.value })), (input.overrides ?? {}) as Partial<Record<SalaryComponentCode, number>>);
   const grossBefore = replaced ? monthlyGross(replaced.basicPaise, componentsOf(replaced), overridesOf(replaced)) : null;
   const salaryChanged = !replaced || replaced.basicPaise !== input.basicPaise || replaced.structureId !== structure.id || grossBefore !== grossAfter || !sameOverrides(overridesOf(replaced), (input.overrides ?? {}) as Partial<Record<SalaryComponentCode, number>>);
@@ -434,7 +554,9 @@ export async function saveSalary(ctx: ActiveContext, input: Omit<StaffSalarySave
   let row = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     const saved = await tx.staffSalary.upsert({ where: { membershipId_effectiveFromKey: { membershipId: member.id, effectiveFromKey: input.effectiveFrom } }, create: { schoolId: caller.schoolId, membershipId: member.id, effectiveFromKey: input.effectiveFrom, ...data }, update: data, select: SALARY_SELECT });
-    await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "payroll.salary.save", targetType: "Membership", targetId: member.id, meta: { effectiveFrom: input.effectiveFrom, structureId: structure.id, panChanged: Boolean(input.pan), bankChanged: Boolean(input.bankAccount), upiChanged: Boolean(input.upiId), mode: input.paymentMode, basicBeforePaise: replaced?.basicPaise ?? null, basicAfterPaise: input.basicPaise, grossBeforePaise: grossBefore, grossAfterPaise: grossAfter, ownPay: own } }, tx);
+    const unsaid = input.pfPensionEarlier ? (await tx.staffSalary.findMany({ where: { schoolId: caller.schoolId, membershipId: member.id, pfPension: null, effectiveFromKey: { lt: input.effectiveFrom } }, orderBy: { effectiveFromKey: "asc" }, select: SALARY_SELECT })).filter(inFund) : [];
+    if (unsaid.length) await tx.staffSalary.updateMany({ where: { id: { in: unsaid.map((u) => u.id) }, pfPension: null }, data: { pfPension: input.pfPension, updatedByUserId: caller.user.id } });
+    await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "payroll.salary.save", targetType: "Membership", targetId: member.id, meta: { effectiveFrom: input.effectiveFrom, structureId: structure.id, panChanged: Boolean(input.pan), bankChanged: Boolean(input.bankAccount), upiChanged: Boolean(input.upiId), mode: input.paymentMode, basicBeforePaise: replaced?.basicPaise ?? null, basicAfterPaise: input.basicPaise, grossBeforePaise: grossBefore, grossAfterPaise: grossAfter, pensionBefore: replaced?.pfPension ?? null, pensionAfter: data.pfPension, ...(unsaid.length ? { pensionAlsoFrom: unsaid.map((u) => u.effectiveFromKey) } : {}), ownPay: own } }, tx);
     return saved;
   });
   if (input.pan) {
@@ -469,19 +591,22 @@ async function recoveredByAdvance(schoolId: string, membershipIds: string[], cli
   return out;
 }
 
-type DraftPerson = { membershipId: string; name: string; department: string; designation: string | null; gender: string | null; salary: SalaryRow; lopHalfDays: number };
+/** `salaries`: the month's own first, then the earlier ones; `days`: the month's days as the provident fund reads them; `roll`: what an earlier month's days are read by; `insured`: covered by State insurance on a locked slip of the same contribution period. */
+type DraftPerson = { roll: RollFacts; tz: string; membershipId: string; name: string; department: string; designation: string | null; gender: string | null; birthKey: string | null; salaries: SalaryRow[]; insured: boolean; lopHalfDays: number; days: PfDay[] };
 
-/** Each person's loss of pay for the month, from the register, approved leave, the calendar and the days they were on the roll. */
-async function lossOfPay(schoolId: string, month: string, people: { id: string; leftAt: Date | null; joinedOn: Date | null; leaveOnKey?: string | null }[], tz: string): Promise<Map<string, number>> {
+type RollFacts = { id: string; leftAt: Date | null; joinedOn: string | null; leaveOnKey?: string | null };
+
+/** Each person's loss of pay for the month, whole and day by day, from the register, approved leave, the calendar and the days they were on the roll. */
+async function lossOfPay(schoolId: string, month: string, people: RollFacts[], tz: string, client: Tx = db): Promise<Map<string, { halfDays: number; days: PfDay[] }>> {
   const days = dayKeysOf(month);
   const from = days[0]!;
   const to = days[days.length - 1]!;
   const ids = people.map((p) => p.id);
   const [school, spans, marks, leave] = await Promise.all([
-    db.school.findUnique({ where: { id: schoolId }, select: { teachingDays: true } }),
-    listHolidays(schoolId, { fromKey: from, toKey: to }),
-    db.staffAttendance.findMany({ where: { schoolId, membershipId: { in: ids }, dateKey: { gte: from, lte: to } }, select: { membershipId: true, dateKey: true, status: true } }),
-    db.leaveRequest.findMany({ where: { schoolId, teacherMembershipId: { in: ids }, status: "APPROVED", fromDateKey: { lte: to }, toDateKey: { gte: from } }, select: { teacherMembershipId: true, kind: true, fromDateKey: true, toDateKey: true } }),
+    client.school.findUnique({ where: { id: schoolId }, select: { teachingDays: true } }),
+    listHolidays(schoolId, { fromKey: from, toKey: to }, client),
+    client.staffAttendance.findMany({ where: { schoolId, membershipId: { in: ids }, dateKey: { gte: from, lte: to } }, select: { membershipId: true, dateKey: true, status: true } }),
+    client.leaveRequest.findMany({ where: { schoolId, teacherMembershipId: { in: ids }, status: "APPROVED", fromDateKey: { lte: to }, toDateKey: { gte: from } }, select: { teacherMembershipId: true, kind: true, fromDateKey: true, toDateKey: true } }),
   ]);
   const week = parseTeachingDays(school?.teachingDays);
   const closed = closedDayKeys(spans);
@@ -492,43 +617,210 @@ async function lossOfPay(schoolId: string, month: string, people: { id: string; 
     // Two approvals on one day: unpaid wins only if it is all there is.
     if (!leaveOn.has(k) || leaveOn.get(k) === "UNPAID") leaveOn.set(k, l.kind);
   }
-  const out = new Map<string, number>();
+  const out = new Map<string, { halfDays: number; days: PfDay[] }>();
   for (const p of people) {
-    const joined = p.joinedOn ? p.joinedOn.toISOString().slice(0, 10) : null;
+    const joined = p.joinedOn;
     // TA-046: the leaving day recorded, or the one kept for later (the night job writes it the morning after).
     const left = p.leftAt ? dateKeyInZone(p.leftAt, tz) : (p.leaveOnKey ?? null);
-    out.set(
-      p.id,
-      lopHalfDaysFor(
-        days.map((d) => ({
-          employed: (!joined || d >= joined) && (!left || d <= left),
-          working: isTeachingDay(d, week) && !closed.has(d),
-          status: status.get(`${p.id}|${d}`) ?? null,
-          leaveKind: leaveOn.get(`${p.id}|${d}`) ?? null,
-        })),
-      ),
-    );
+    const facts: DayFacts[] = days.map((d) => ({
+      employed: (!joined || d >= joined) && (!left || d <= left),
+      working: isTeachingDay(d, week) && !closed.has(d),
+      status: status.get(`${p.id}|${d}`) ?? null,
+      leaveKind: leaveOn.get(`${p.id}|${d}`) ?? null,
+    }));
+    out.set(p.id, { halfDays: lopHalfDaysFor(facts), days: facts.map((f) => ({ onRoll: f.employed, lostHalves: lopHalfDaysFor([f]) })) });
   }
   return out;
 }
 
-type SlipCarry = { arrearsPaise: number; tdsOverridePaise: number | null; lopOverrideHalfDays: number | null; notes: string };
+/** What the office sets on a slip by hand, kept when the run is drawn again. */
+type SlipCarry = { arrearsPaise: number; arrearsPfPaise: number | null; arrearsFromMonth: string | null; arrearsToMonth: string | null; tdsOverridePaise: number | null; lopOverrideHalfDays: number | null; notes: string };
+const NOTHING_CARRIED: SlipCarry = { arrearsPaise: 0, arrearsPfPaise: null, arrearsFromMonth: null, arrearsToMonth: null, tdsOverridePaise: null, lopOverrideHalfDays: null, notes: "" };
+const CARRY_SELECT = { arrearsPaise: true, arrearsPfPaise: true, arrearsFromMonth: true, arrearsToMonth: true, tdsOverridePaise: true, lopOverrideHalfDays: true, notes: true } as const;
+
+/** The salary that paid a month: the latest begun by its last day, or the first there is. */
+const salaryIn = (salaries: SalaryRow[], month: string): SalaryRow => salaries.find((r) => r.effectiveFromKey <= lastDayOf(month)) ?? salaries.at(-1)!;
+
+/** A month's pay with no day lost, as the provident fund reads it, on the salaries that paid that month (or the first there is). */
+function payOnRecord(salaries: SalaryRow[], month: string): PayBase {
+  const begun = salaries.filter((r) => r.effectiveFromKey <= lastDayOf(month));
+  return payBaseOf(computeSlip({ month, daysInMonth: daysInMonthOf(month), lopHalfDays: 0, ...payOf(begun[0] ?? salaries.at(-1)!), earlier: earlierPay(begun, month), settings: { ...DEFAULT_SETTINGS, pfEnabled: false }, gender: null, arrearsPaise: 0, tdsOverridePaise: null, advances: [] }).lines);
+}
+
+/** A full month's pay on each day's own salary, as `salaries` have it (the latest first); the first there is speaks for the days before it. */
+const dailyOnRecord = (salaries: SalaryRow[], month: string): PayBase[] => {
+  const full = salaries.map((s) => fullPayOf(payOf(s)));
+  return dayKeysOf(month).map((key) => full[salaries.findIndex((s) => s.effectiveFromKey <= key)] ?? full.at(-1)!);
+};
+
+const plus = (a: PayBase, b: PayBase): PayBase => ({ counted: a.counted + b.counted, total: a.total + b.total });
+const less = (a: PayBase, b: PayBase): PayBase => ({ counted: Math.max(0, a.counted - b.counted), total: Math.max(0, a.total - b.total) });
+
+/**
+ * The days a locked slip counted, as its own month's fund read them. The slip keeps their number, not which they
+ * were: the register says which, and where it has moved since, or the office set the number itself, the pay is spread
+ * evenly over the days on the roll.
+ */
+async function daysOfSlip(client: Tx, schoolId: string, p: DraftPerson, month: string, slip: { lopHalfDays: number; lopOverrideHalfDays: number | null }): Promise<PfDay[] | undefined> {
+  if (slip.lopOverrideHalfDays === null && slip.lopHalfDays === 0) return undefined;
+  const read = (await lossOfPay(schoolId, month, [p.roll], p.tz, client)).get(p.membershipId)!;
+  const asCounted = slip.lopOverrideHalfDays === null && read.halfDays === slip.lopHalfDays;
+  const days = asCounted ? read.days : read.days.map((d) => ({ ...d, lostHalves: 0 }));
+  return days.some((d) => d.onRoll) ? days : undefined;
+}
+
+/**
+ * THE MONTHS THE ARREARS BELONG TO, as the provident fund reads them: each month's pay as it was counted, and with its
+ * part of the arrears, after the arrears other locked slips have paid for it. Where the salary on record now pays more
+ * for every one of them than was paid, a month's part goes by how much more, over the days its slip paid and less what
+ * other slips have paid for it since: a raise that began inside the first month owes it less than the next. Where the
+ * record does not say so, the parts are even. A split that is not even is kept on the slip's arrears line, so that later
+ * slips read what this one paid.
+ *
+ * A month with a locked slip stood as the slip has it, on its own days and on the setting it was worked out with; one
+ * whose slip took no fund, because the school or the person was not in it then, takes none on its arrears either. A
+ * slip on the rules before 22 December 2026 paid the fund on basic and dearness allowance alone, so its month starts
+ * from the wages its own fund line names, and not from what today's rules would count in its earnings.
+ *
+ * The arrears are shared evenly over a month's days, but where the salary on record now pays only some of the days more
+ * than they were paid, as for a raise dated inside the month, they are those days' (`daily`), and so is their ceiling.
+ *
+ * For a month with no slip here the salary on record is read, and what was taken is said on the arrears line. The
+ * raise the arrears are for is the first one dated in their months or later: a month it covers is on record as it was
+ * due in the end, and the arrears are part of it; a month before it is on record as it was paid.
+ */
+async function arrearsOf(client: Tx, schoolId: string, p: DraftPerson, carry: SlipCarry, settings: PayrollSettings): Promise<PfArrears | null> {
+  const { arrearsPfPaise, arrearsFromMonth: from, arrearsToMonth: to } = carry;
+  if (carry.arrearsPaise <= 0 || arrearsPfPaise === null || !from || !to) return null;
+  const months = monthsFromTo(from, to);
+  const mine = { schoolId, membershipId: p.membershipId };
+  const [slips, since] = await Promise.all([
+    client.payslip.findMany({ where: { ...mine, run: { status: { in: FROZEN }, month: { in: months } } }, select: { linesJson: true, lopHalfDays: true, lopOverrideHalfDays: true, run: { select: { month: true } } } }),
+    client.payslip.findMany({ where: { ...mine, run: { status: { in: FROZEN } }, arrearsPfPaise: { not: null }, arrearsFromMonth: { lte: to }, arrearsToMonth: { gte: from } }, orderBy: { run: { month: "asc" } }, select: { ...CARRY_SELECT, linesJson: true } }),
+  ]);
+  const slipOf = new Map(slips.map((s) => [s.run.month, s]));
+  const paid = new Map<string, PayBase[]>();
+  for (const s of since) {
+    const paidFor = monthsFromTo(s.arrearsFromMonth!, s.arrearsToMonth!);
+    const kept = line(readJsonArray<PayslipLine>(s.linesJson), "ARREARS")?.months;
+    const part = kept ? kept.map((m) => ({ counted: m.basePaise, total: m.paise })) : splitOver({ counted: s.arrearsPfPaise!, total: s.arrearsPaise }, paidFor.length);
+    for (const [i, m] of paidFor.entries()) paid.set(m, [...(paid.get(m) ?? []), part[i]!]);
+  }
+  const standings = standingsOf(p.salaries);
+  const oldestFirst = [...p.salaries].reverse();
+  const raise = oldestFirst.find((s, i) => i > 0 && s.effectiveFromKey >= `${from}-01` && payOnRecord([s], from).total > payOnRecord([oldestFirst[i - 1]!], from).total);
+  // What each month was paid on each of its days, by its slip or by the salary before the raise, and what is on record now.
+  const known: { month: string; slip: (typeof slips)[number] | undefined; lines: PayslipLine[]; days: PfDay[] | undefined; now: PayBase[]; was: PayBase[]; settled: boolean; owed: number }[] = [];
+  for (const month of months) {
+    const slip = slipOf.get(month);
+    const days = slip ? await daysOfSlip(client, schoolId, p, month, slip) : undefined;
+    // A slip on the older rules does not say which earnings are not wages; the salary that paid the month does.
+    const notWages = new Set(salaryIn(p.salaries, month).structure.components.filter((c) => c.notWages).map((c) => c.code));
+    const has = readJsonArray<PayslipLine>(slip?.linesJson);
+    const lines = onOldFundRules(has) ? has.map((l) => (notWages.has(l.code) ? { ...l, notWages: true as const } : l)) : has;
+    const now = dailyOnRecord(p.salaries, month);
+    const was = slip
+      ? (dailyPayOf(month, lines) ?? now.map(() => payBaseOf(lines, "fullPaise")))
+      : raise && raise.effectiveFromKey <= lastDayOf(month)
+        ? dailyOnRecord(p.salaries.slice(p.salaries.indexOf(raise) + 1), month)
+        : now;
+    const paidHalves = 2 * now.length - (slip ? (slip.lopOverrideHalfDays ?? slip.lopHalfDays) : 0);
+    const weights = paidWeights(days, now.length, paidHalves);
+    const all = weights.reduce((a, w) => a + w, 0);
+    const raised = all ? Math.round(now.reduce((a, n, d) => a + Math.max(0, n.total - was[d]!.total) * weights[d]!, 0) * (paidHalves / all / (2 * now.length))) : 0;
+    // A month with no paid day is owed nothing, and one that was owed something may have been paid since; any other says that the record does not explain these arrears.
+    known.push({ month, slip, lines, days, now, was, settled: raised > 0 || paidHalves === 0, owed: Math.max(0, raised - (paid.get(month) ?? []).reduce((a, e) => a + e.total, 0)) });
+  }
+  const uneven = known.every((k) => k.settled) && known.some((k) => k.owed !== known[0]!.owed);
+  const parts = splitOver({ counted: arrearsPfPaise, total: carry.arrearsPaise }, months.length, uneven ? known.map((k) => k.owed) : undefined);
+  const out: PfArrears["months"] = [];
+  const taken: NonNullable<PfArrears["taken"]> = [];
+  for (const [i, { month, slip, lines, days, now, was }] of known.entries()) {
+    const part = parts[i]!;
+    const earlier = paid.get(month) ?? [];
+    const fundOn = (wagesPaise: WagePart[], onWhole: boolean) => providentFund({ month, wagesPaise, onWhole, days, standings, birthKey: p.birthKey }).epfWage;
+    const more = now.map((n, d) => Math.max(0, fundWages(month, n) - fundWages(month, was[d]!)));
+    let before: PayBase;
+    let after: PayBase;
+    let onWhole: boolean | undefined;
+    // The pay as it stood, by the days it was paid for.
+    let stood: WagePart[];
+    if (slip) {
+      const ee = line(lines, "PF_EMPLOYEE");
+      if (!ee && !line(lines, "PF_EMPLOYER")) continue;
+      if (onOldFundRules(lines)) {
+        let pay = payBaseOf(lines);
+        let wages = ee!.basePaise ?? 0;
+        const add = (more: PayBase) => {
+          const next = plus(pay, more);
+          wages += Math.max(more.counted, fundWages(month, next) - fundWages(month, pay));
+          pay = next;
+          return { counted: wages, total: wages };
+        };
+        before = { counted: wages, total: wages };
+        stood = [{ paise: wages }];
+        const earned = lines.reduce((a, l) => a + (l.code === "BASIC" || l.code === "DA" ? l.paise : 0), 0);
+        onWhole = wages > PF_RATES[0].wageCeilingPaise ? true : earned > wages ? false : undefined;
+        for (const e of earlier) before = add(e);
+        after = add(part);
+      } else {
+        const pay = payBaseOf(lines);
+        stood = wagePartsOf(month, pay, was);
+        if (ee?.basePaise !== undefined && fundOn(stood, true) !== fundOn(stood, false)) onWhole = ee.basePaise > fundOn(stood, false);
+        before = earlier.reduce(plus, pay);
+        after = plus(before, part);
+      }
+    } else {
+      const onRecord = payOnRecord(p.salaries, month);
+      const others = earlier.reduce(plus, { counted: 0, total: 0 });
+      if (raise && raise.effectiveFromKey > lastDayOf(month)) {
+        before = plus(onRecord, others);
+        after = plus(before, part);
+      } else {
+        const due = less(onRecord, others);
+        after = { counted: Math.max(due.counted, part.counted), total: Math.max(due.total, part.total) };
+        before = less(after, part);
+      }
+      stood = wagePartsOf(month, before, was);
+    }
+    // What other locked slips have paid for the month already lies on the same days as these arrears.
+    const paidLater = fundWages(month, before) - stood.reduce((a, w) => a + w.paise, 0);
+    const onDays = more.some((d) => d > 0) ? { daily: more } : {};
+    if (paidLater > 0) stood.push({ paise: paidLater, ...onDays });
+    out.push({ month, before, after, parts: stood, ...onDays, ...(days ? { days } : {}), ...(onWhole === undefined ? {} : { onWhole }) });
+    const withThem = [...stood, { paise: fundWages(month, after) - fundWages(month, before), ...onDays }];
+    const bySetting = onWhole === undefined && fundOn(withThem, true) !== fundOn(withThem, false);
+    if ((!slip && fundOn(withThem, true) > 0) || bySetting) taken.push({ month, ...(slip ? {} : { basePaise: fundWages(month, before) }), ...(bySetting ? { onWhole: settings.pfOnFullBasic } : {}) });
+  }
+  return { from, to, months: out, ...(taken.length ? { taken } : {}), ...(uneven ? { split: months.map((month, i) => ({ month, paise: parts[i]!.total, basePaise: parts[i]!.counted })) } : {}) };
+}
 
 /** The figures of one slip from its person, the month and what the office set by hand. */
-function figuresFor(p: DraftPerson, month: string, settings: PayrollSettings, carry: SlipCarry, advances: { id: string; instalmentPaise: number }[]) {
-  const lop = carry.lopOverrideHalfDays ?? p.lopHalfDays;
+async function figuresFor(client: Tx, schoolId: string, p: DraftPerson, month: string, settings: PayrollSettings, halfRule: boolean, carry: SlipCarry, advances: { id: string; instalmentPaise: number }[]) {
+  const salary = p.salaries[0]!;
+  // The office's own loss-of-pay figure names no days: the pay it leaves is spread evenly over the days on the roll, or
+  // over the whole month where the record has none, as for somebody paid before the joining day recorded for them.
+  const days = carry.lopOverrideHalfDays === null ? p.days : p.days.map((d) => ({ ...d, lostHalves: 0 }));
   return computeSlip({
     month,
     daysInMonth: daysInMonthOf(month),
-    lopHalfDays: lop,
-    basicPaise: p.salary.basicPaise,
-    components: componentsOf(p.salary),
-    overrides: overridesOf(p.salary),
-    settings,
+    lopHalfDays: carry.lopOverrideHalfDays ?? p.lopHalfDays,
+    ...payOf(salary),
+    earlier: earlierPay(p.salaries, month),
+    settings: salary.ptNotDue ? { ...settings, ptState: "NONE" } : settings,
     gender: p.gender,
     arrearsPaise: carry.arrearsPaise,
+    arrearsWagesPaise: carry.arrearsPfPaise,
+    insuredEarlier: p.insured || withinLimitEarlier(p.salaries, month, p.roll.joinedOn),
+    halfRule,
     tdsOverridePaise: carry.tdsOverridePaise,
     advances,
+    pf: {
+      days: days.some((d) => d.onRoll) ? days : undefined,
+      standings: standingsOf(p.salaries),
+      birthKey: p.birthKey,
+      arrears: settings.pfEnabled ? await arrearsOf(client, schoolId, p, carry, settings) : null,
+    },
   });
 }
 
@@ -546,6 +838,56 @@ async function instalmentsFor(schoolId: string, membershipIds: string[], month: 
     const list = out.get(a.membershipId) ?? [];
     list.push({ id: a.id, instalmentPaise: Math.min(a.monthlyRecoveryPaise ?? owed, owed) });
     out.set(a.membershipId, list);
+  }
+  return out;
+}
+
+/** Who was on the roll and from when: the staff record's joining day, or the faculty record's where that one is blank (joining-day.ts). */
+const rollFacts = (m: { id: string; leftAt: Date | null; staffRecord: { joinedOn: Date | null } | null; facultyRecord: { joinedOn: string | null } | null; scheduledDeparture: { leaveOnKey: string } | null }): RollFacts => ({ id: m.id, leftAt: m.leftAt, joinedOn: dayKeyOf(m.staffRecord?.joinedOn) ?? m.facultyRecord?.joinedOn ?? null, leaveOnKey: m.scheduledDeparture?.leaveOnKey ?? null });
+
+/** The people behind slips already drawn, on today's salaries and birth dates and on the days the slip has. Somebody with no salary is left out: nothing can be worked out for them. */
+async function personsOf(client: Tx, schoolId: string, month: string, tz: string, slips: SlipRow[]): Promise<{ slip: SlipRow; person: DraftPerson }[]> {
+  if (!slips.length) return [];
+  const ids = slips.map((s) => s.membershipId);
+  const members = await client.membership.findMany({ where: { schoolId, id: { in: ids } }, select: { id: true, role: true, leftAt: true, user: { select: { name: true, birthdate: true } }, staffRecord: { select: { designation: true, gender: true, joinedOn: true, birthdate: true } }, facultyRecord: { select: { joinedOn: true } }, scheduledDeparture: { select: { leaveOnKey: true } } } });
+  const salaries = await revisionsFor(schoolId, ids, month, client);
+  const lop = await lossOfPay(schoolId, month, members.map(rollFacts), tz, client);
+  const insured = await insuredOnSlips(schoolId, ids, month, client);
+  const byId = new Map(members.map((m) => [m.id, m]));
+  return slips.flatMap((slip) => {
+    const m = byId.get(slip.membershipId);
+    const own = salaries.get(slip.membershipId);
+    if (!m || !own) return [];
+    return [{ slip, person: { roll: rollFacts(m), tz, membershipId: m.id, name: m.user.name, department: slip.department, designation: designationOnPaper(m.staffRecord?.designation), gender: m.staffRecord?.gender ?? null, birthKey: birthKeyOf(m), salaries: own, insured: insured.has(m.id), lopHalfDays: slip.lopHalfDays, days: lop.get(m.id)!.days } }];
+  });
+}
+
+const ARREARS_CODES: PayslipLine["code"][] = ["ARREARS", "PF_EMPLOYEE_ARREARS", "PF_EMPLOYER_ARREARS"];
+const kindOf = (l: PayslipLine) => (l.code === "ADVANCE" ? "advances" : ARREARS_CODES.includes(l.code) ? "arrears" : "month");
+/** A slip's figures, whatever order its lines and their fields are in. */
+const figuresIn = (lines: PayslipLine[], kind: ReturnType<typeof kindOf>) =>
+  JSON.stringify(lines.filter((l) => kindOf(l) === kind).map((l) => JSON.stringify(Object.entries({ ...l, label: "" }).sort(([a], [b]) => (a < b ? -1 : 1)))).sort());
+
+/**
+ * THE SLIPS OF A DRAFT THAT NO LONGER SAY WHAT THEY SHOULD, each worked out again on the days it has: PAY_REDRAW where
+ * the salary, the structure, a setting, the place in the pension scheme or the date of birth has changed since the run
+ * was drawn, ARREARS_REDRAW where only the fund on the arrears has: another month was locked since, or a setting or a
+ * salary says something else of the earlier months. The run page
+ * marks them and the lock refuses them; to draw the run again puts both right. Its advances are asked for the
+ * instalments it has, so that only the limit on them is read again; whether an advance still owes them is
+ * refuseAdvanceOverTaken's to check. The number of days a slip counts is not
+ * asked again here: a register changed since is taken in by a redraw, and the office reviews the days itself.
+ */
+async function redrawsOf(client: Tx, schoolId: string, month: string, settings: PayrollSettings, halfRule: boolean, tz: string, slips: SlipRow[]): Promise<Map<string, "PAY_REDRAW" | "ARREARS_REDRAW">> {
+  const out = new Map<string, "PAY_REDRAW" | "ARREARS_REDRAW">();
+  for (const { slip, person } of await personsOf(client, schoolId, month, tz, slips)) {
+    const has = readJsonArray<PayslipLine>(slip.linesJson);
+    const instalments = has.flatMap((l) => (l.code === "ADVANCE" && l.advanceId ? [{ id: l.advanceId, instalmentPaise: l.fullPaise }] : []));
+    const now = (await figuresFor(client, schoolId, person, month, settings, halfRule, slip, instalments)).lines;
+    const moved = (kind: ReturnType<typeof kindOf>) => figuresIn(has, kind) !== figuresIn(now, kind);
+    if (moved("month")) out.set(slip.membershipId, "PAY_REDRAW");
+    else if (moved("arrears")) out.set(slip.membershipId, "ARREARS_REDRAW");
+    else if (moved("advances")) out.set(slip.membershipId, "PAY_REDRAW");
   }
   return out;
 }
@@ -577,31 +919,35 @@ export async function draftRun(ctx: ActiveContext, month: string): Promise<Payro
   const settings = await settingsOf(caller.schoolId);
   const monthStart = new Date(`${month}-01T00:00:00Z`);
   const roll = await rollFor(caller.schoolId, monthStart);
-  const salaries = await salariesFor(caller.schoolId, roll.map((r) => r.id), month);
+  const salaries = await revisionsFor(caller.schoolId, roll.map((r) => r.id), month);
   const paid = roll.filter((m) => salaries.has(m.id));
-  const [lop, instalments] = await Promise.all([
-    lossOfPay(caller.schoolId, month, paid.map((m) => ({ id: m.id, leftAt: m.leftAt, joinedOn: m.staffRecord?.joinedOn ?? null, leaveOnKey: m.scheduledDeparture?.leaveOnKey ?? null })), tz),
-    instalmentsFor(caller.schoolId, paid.map((m) => m.id), month),
+  const drawn = await db.payslip.findMany({ where: { schoolId: caller.schoolId, run: { month, status: "DRAFT" } }, select: { membershipId: true } });
+  const [insured, departments, halfRule, lop, instalments] = await Promise.all([
+    insuredOnSlips(caller.schoolId, paid.map((m) => m.id), month),
+    departmentsOf(caller.schoolId, paid),
+    halfRuleAt(caller.schoolId),
+    lossOfPay(caller.schoolId, month, paid.map(rollFacts), tz),
+    instalmentsFor(caller.schoolId, [...new Set([...paid, ...drawn.map((d) => ({ id: d.membershipId }))].map((m) => m.id))], month),
   ]);
   // TA-047: the slip freezes the account's own name (User.name), as every paper prints it (HANDOFF §5 item 4): the
   // ECR, the ESI sheet, the bank and UPI advice, the TDS summary and the PDF read it, never a name chosen for screens.
-  const people: DraftPerson[] = paid.map((m) => ({ membershipId: m.id, name: m.user.name, department: m.role, designation: m.staffRecord?.designation ?? null, gender: m.staffRecord?.gender ?? null, salary: salaries.get(m.id)!, lopHalfDays: lop.get(m.id) ?? 0 }));
+  const people: DraftPerson[] = paid.map((m) => ({ roll: rollFacts(m), tz, membershipId: m.id, name: m.user.name, department: departments.get(m.id)!, designation: designationOnPaper(m.staffRecord?.designation), gender: m.staffRecord?.gender ?? null, birthKey: birthKeyOf(m), salaries: salaries.get(m.id)!, insured: insured.has(m.id), lopHalfDays: lop.get(m.id)!.halfDays, days: lop.get(m.id)!.days }));
   const keptOffRoll = await db.$tenantTransaction(
     async (raw) => {
       const tx = raw as Tx;
       await tx.payrollRun.upsert({ where: { schoolId_month: { schoolId: caller.schoolId, month } }, create: { schoolId: caller.schoolId, month, createdByUserId: caller.user.id }, update: {}, select: { id: true } });
       const run = (await lockRunRow(tx, caller.schoolId, month))!;
       if (isFrozen(run.status)) throw new RuleRefusal("payroll.refuseLocked", 409, { month });
-      const existing = await tx.payslip.findMany({ where: { runId: run.id }, select: { membershipId: true, arrearsPaise: true, tdsOverridePaise: true, lopOverrideHalfDays: true, notes: true } });
+      const existing = await tx.payslip.findMany({ where: { runId: run.id }, select: { membershipId: true, ...CARRY_SELECT } });
       const carry = new Map(existing.map((e) => [e.membershipId, e]));
       const keep = new Set(people.map((p) => p.membershipId));
       // TA-046: a slip of somebody no longer on the month's roll is dropped, unless it carries figures typed by hand:
-      // that one is kept as it stands, and the run page marks it (OFF_ROLL_KEPT) so the office is told.
+      // that one is kept, and the run page marks it (OFF_ROLL_KEPT) so the office is told. Its days and what was
+      // typed stay as they are; the rest is worked out again, or what refuses the lock could never be put right.
       const kept = existing.filter((e) => !keep.has(e.membershipId) && handTyped(e)).map((e) => e.membershipId);
       await tx.payslip.deleteMany({ where: { runId: run.id, membershipId: { notIn: [...keep, ...kept] } } });
       for (const p of people) {
-        const c: SlipCarry = carry.get(p.membershipId) ?? { arrearsPaise: 0, tdsOverridePaise: null, lopOverrideHalfDays: null, notes: "" };
-        const f = figuresFor(p, month, settings, c, instalments.get(p.membershipId) ?? []);
+        const f = await figuresFor(tx, caller.schoolId, p, month, settings, halfRule, carry.get(p.membershipId) ?? NOTHING_CARRIED, instalments.get(p.membershipId) ?? []);
         const data = {
           staffName: p.name,
           department: p.department,
@@ -613,10 +959,14 @@ export async function draftRun(ctx: ActiveContext, month: string): Promise<Payro
           deductionsPaise: f.deductionsPaise,
           employerPaise: f.employerPaise,
           netPaise: f.netPaise,
-          paymentMode: p.salary.paymentMode,
-          bankLast4: p.salary.bankLast4,
+          paymentMode: p.salaries[0]!.paymentMode,
+          bankLast4: p.salaries[0]!.bankLast4,
         };
         await tx.payslip.upsert({ where: { runId_membershipId: { runId: run.id, membershipId: p.membershipId } }, create: { schoolId: caller.schoolId, runId: run.id, membershipId: p.membershipId, ...data }, update: data });
+      }
+      for (const { slip, person } of await personsOf(tx, caller.schoolId, month, tz, await tx.payslip.findMany({ where: { runId: run.id, membershipId: { in: kept } }, select: SLIP_SELECT }))) {
+        const f = await figuresFor(tx, caller.schoolId, person, month, settings, halfRule, slip, instalments.get(slip.membershipId) ?? []);
+        await tx.payslip.update({ where: { id: slip.id }, data: { linesJson: JSON.stringify(f.lines), grossPaise: f.grossPaise, deductionsPaise: f.deductionsPaise, employerPaise: f.employerPaise, netPaise: f.netPaise } });
       }
       await writeTotals(tx, run.id);
       return kept.length;
@@ -627,11 +977,83 @@ export async function draftRun(ctx: ActiveContext, month: string): Promise<Payro
   return runView(ctx, month);
 }
 
-const SLIP_SELECT = { id: true, membershipId: true, staffName: true, department: true, designation: true, daysInMonth: true, lopHalfDays: true, lopOverrideHalfDays: true, linesJson: true, grossPaise: true, deductionsPaise: true, employerPaise: true, netPaise: true, arrearsPaise: true, tdsOverridePaise: true, notes: true, paymentMode: true, bankLast4: true } as const;
-type SlipRow = { id: string; membershipId: string; staffName: string; department: string; designation: string | null; daysInMonth: number; lopHalfDays: number; lopOverrideHalfDays: number | null; linesJson: string; grossPaise: number; deductionsPaise: number; employerPaise: number; netPaise: number; arrearsPaise: number; tdsOverridePaise: number | null; notes: string; paymentMode: string; bankLast4: string | null };
+const SLIP_SELECT = { id: true, membershipId: true, staffName: true, department: true, designation: true, daysInMonth: true, lopHalfDays: true, lopOverrideHalfDays: true, linesJson: true, grossPaise: true, deductionsPaise: true, employerPaise: true, netPaise: true, arrearsPaise: true, arrearsPfPaise: true, arrearsFromMonth: true, arrearsToMonth: true, tdsOverridePaise: true, notes: true, paymentMode: true, bankLast4: true } as const;
+type SlipRow = { id: string; membershipId: string; staffName: string; department: string; designation: string | null; daysInMonth: number; lopHalfDays: number; lopOverrideHalfDays: number | null; linesJson: string; grossPaise: number; deductionsPaise: number; employerPaise: number; netPaise: number; arrearsPaise: number; arrearsPfPaise: number | null; arrearsFromMonth: string | null; arrearsToMonth: string | null; tdsOverridePaise: number | null; notes: string; paymentMode: string; bankLast4: string | null };
 
-/** What slipView needs beside the slip: its reference in the run and its live payment (owner-batch-item2b). */
-type SlipExtras = { slipRef: string; payment: SalaryPaymentView | null; offRoll?: boolean };
+/** What slipView needs beside the slip: its month, its reference in the run and its live payment (owner-batch-item2b); in a DRAFT, what its provident fund and its taxes are checked by, or null where the reader is not the one to put it right. */
+type DraftCheck = { enabled: boolean; birthKey: string | null; salaries: SalaryRow[]; redraw?: string; gender?: string | null; ptState: PtState; halfRule: boolean; insurance: { enabled: boolean; earlier: boolean; joinedOn: string | null } };
+type SlipExtras = { month: string; slipRef: string; payment: SalaryPaymentView | null; offRoll?: boolean; draftFund?: DraftCheck | null };
+
+/** A slip whose provident fund was worked out before 22 December 2026, on the old limit throughout and to the paisa: its line names no insurance wages. */
+const onOldFundRules = (lines: PayslipLine[]) => lines.some((l) => l.code === "PF_EMPLOYEE" && l.edliBasePaise === undefined);
+const ceilingAtEndOf = (month: string) => ratesOn(PF_RATES, lastDayOf(month))!.wageCeilingPaise;
+const ceilingAtStartOf = (month: string) => ratesOn(PF_RATES, `${month}-01`)!.wageCeilingPaise;
+
+/** The salaries in the fund that speak for a day of these months and leave the place in the pension scheme unsaid; given the latest first. */
+const placeUnsaid = (salaries: SalaryRow[], from: string, to: string) =>
+  salaries.filter((s, i) => s.pfPension === null && inFund(s) && (s.effectiveFromKey <= lastDayOf(to) || i === salaries.length - 1) && !(i > 0 && salaries[i - 1]!.effectiveFromKey <= `${from}-01`));
+
+/** What the office should look at in a slip's provident fund, a missing UAN aside. The salaries that lack the pension answer go into `pensionUnsaidFrom`, by their first day. */
+function fundWarnings(s: SlipRow, lines: PayslipLine[], { month, draftFund }: SlipExtras, pensionUnsaidFrom: string[]): string[] {
+  const ee = line(lines, "PF_EMPLOYEE");
+  const er = line(lines, "PF_EMPLOYER");
+  if (draftFund === null) return [];
+  if (!draftFund) {
+    // A frozen slip the old limit held down in a month of the new one: it stays as it is, and is marked.
+    const old = PF_RATES[0].wageCeilingPaise;
+    return onOldFundRules(lines) && ceilingAtEndOf(month) > old && Math.max(ee?.basePaise ?? 0, er?.epsBasePaise ?? 0) >= old ? ["PF_OLD_LIMIT"] : [];
+  }
+  if (onOldFundRules(lines)) return ["PF_REDRAW"];
+  if (!onPayRules(lines)) return ["RULES_REDRAW"];
+  if (draftFund.redraw) return [draftFund.redraw];
+  // Each salary of the month is asked by its own full pay and by the limit of its own days: a month of two of them is
+  // paid something between the two, which nobody's salary ever was.
+  const covering = coveringOf(draftFund.salaries, month).map((c) => ({ ...c, wages: fundWages(month, fullPayOf(payOf(c.salary))) }));
+  const withinLimit = (c: (typeof covering)[number]) => c.wages > 0 && c.wages <= ratesOn(PF_RATES, c.last)!.wageCeilingPaise;
+  const fullWages = Math.max(0, ...covering.map((c) => c.wages));
+  const out: string[] = [];
+  // Somebody brought in by the month's end has been put right; what is asked is whether they had to join on any day outside.
+  const outside = (c: (typeof covering)[number]) => !c.salary.structure.components.some((x) => x.code === "PF_EMPLOYEE");
+  if (draftFund.enabled && covering.slice(0, 1).some(outside) && covering.some((c) => outside(c) && withinLimit(c))) out.push("PF_MUST_JOIN");
+  const lateEr = line(lines, "PF_EMPLOYER_ARREARS");
+  if (line(lines, "ARREARS")?.pfTaken?.length) out.push("ARREARS_TAKEN");
+  const arrearsUnsaid = s.arrearsPaise > 0 && (s.arrearsPfPaise === null || !s.arrearsFromMonth);
+  // Somebody who has left the fund may still be paid arrears for a month they were in it.
+  if (!ee && !lateEr) return arrearsUnsaid && draftFund.enabled && draftFund.salaries.some(inFund) ? [...out, "ARREARS_PF_UNSAID"] : out;
+  const past58 = draftFund.birthKey !== null && pensionEndsOn(draftFund.birthKey) <= lastDayOf(month);
+  // By the ceiling of the first day the pension is taken for: in September 2026 it was the old one to the 16th.
+  const unsaidFor = (first: string, share: number | undefined) => Boolean(share) && fullWages > ceilingAtStartOf(first);
+  const late = lateEr?.months?.map((m) => m.month) ?? [];
+  const unsaid = [...(unsaidFor(month, er?.epsPaise) ? placeUnsaid(draftFund.salaries, month, month) : []), ...(late.length && unsaidFor(late[0]!, lateEr?.epsPaise) ? placeUnsaid(draftFund.salaries, late[0]!, late.at(-1)!) : [])];
+  if (unsaid.length) out.push("PENSION_UNSAID");
+  pensionUnsaidFrom.push(...[...new Set(unsaid.map((u) => u.effectiveFromKey))].sort());
+  const latest = covering.find((c) => inFund(c.salary)) ?? covering[0];
+  if (latest?.salary.pfPension === "OUT" && withinLimit(latest) && !past58) out.push("PENSION_WITHIN_LIMIT");
+  if (arrearsUnsaid) out.push("ARREARS_PF_UNSAID");
+  return out;
+}
+
+/** What the office should look at in a draft's other deductions. */
+function deductionWarnings(s: SlipRow, lines: PayslipLine[], salary: SalaryRow | undefined, { month, draftFund: check }: SlipExtras): string[] {
+  if (!check || !onPayRules(lines)) return [];
+  const out: string[] = [];
+  // Covered by the law, on any day of the month or from earlier in the period (computeSlip's own test), on a salary whose
+  // structure has no State insurance line: nothing is taken for them, so the office is told.
+  const { insurance } = check;
+  const covering = coveringOf(check.salaries, month).filter((c, i) => i === 0 || !insurance.joinedOn || c.last >= insurance.joinedOn);
+  const untaken = (c: SalaryRow | undefined) => Boolean(c) && !c!.structure.components.some((x) => x.code === "ESI_EMPLOYEE" || x.code === "ESI_EMPLOYER");
+  const within = (c: SalaryRow) => ((pay) => pay.total > 0 && withinInsurance(month, pay))(fullPayOf(payOf(c)));
+  if (insurance.enabled && s.grossPaise > 0 && untaken(covering[0]?.salary) && (insurance.earlier || covering.some((c) => within(c.salary)))) out.push("ESI_MUST_JOIN");
+  // "Not due" said or taken back since the draft was drawn: the slip still has the tax, or still lacks it.
+  const taken = (line(lines, "PT")?.paise ?? 0) > 0;
+  const due = !salary?.ptNotDue && Boolean(salary?.structure.components.some((c) => c.code === "PT")) && professionalTax(s.grossPaise, check.ptState, check.gender ?? null, month) > 0;
+  if (salary?.ptNotDue ? taken : !taken && due) out.push("PT_REDRAW");
+  // Nobody guesses a gender: the men's table stands until the record says, and the office is told where that costs money.
+  if (!salary?.ptNotDue && check.gender === null && (line(lines, "PT")?.paise ?? 0) > professionalTax(s.grossPaise, check.ptState, "F", month)) out.push("NO_GENDER");
+  const limit = check.halfRule ? deductionLimit(month, lines, s.arrearsPaise, s.arrearsPfPaise) : null;
+  if (limit !== null && line(lines, "OTHER_DEDUCTION") && s.deductionsPaise > limit) out.push("OVER_HALF");
+  return out;
+}
 
 function slipView(s: SlipRow, salary: SalaryRow | undefined, extras: SlipExtras): PayslipView {
   const lines = readJsonArray<PayslipLine>(s.linesJson);
@@ -642,11 +1064,13 @@ function slipView(s: SlipRow, salary: SalaryRow | undefined, extras: SlipExtras)
   if (s.paymentMode === "UPI" && !salary?.upiSealed) warnings.push("NO_UPI");
   if (lines.some((l) => l.code === "PF_EMPLOYEE") && !salary?.pfUan) warnings.push("NO_UAN");
   if (lines.some((l) => l.code === "ESI_EMPLOYEE") && !salary?.esiNumber) warnings.push("NO_ESI_NUMBER");
+  const pensionUnsaidFrom: string[] = [];
+  warnings.push(...fundWarnings(s, lines, extras, pensionUnsaidFrom), ...deductionWarnings(s, lines, salary, extras));
   if (extras.offRoll) warnings.push("OFF_ROLL_KEPT");
   return {
     membershipId: s.membershipId,
     name: s.staffName,
-    department: s.department,
+    ...departmentParts(s.department),
     designation: s.designation,
     daysInMonth: s.daysInMonth,
     lopDays: lop / 2,
@@ -657,6 +1081,9 @@ function slipView(s: SlipRow, salary: SalaryRow | undefined, extras: SlipExtras)
     employerPaise: s.employerPaise,
     netPaise: s.netPaise,
     arrearsPaise: s.arrearsPaise,
+    arrearsPfPaise: s.arrearsPfPaise,
+    arrearsFromMonth: s.arrearsFromMonth,
+    arrearsToMonth: s.arrearsToMonth,
     tdsOverridePaise: s.tdsOverridePaise,
     lopOverrideDays: s.lopOverrideHalfDays === null ? null : s.lopOverrideHalfDays / 2,
     notes: s.notes,
@@ -666,6 +1093,7 @@ function slipView(s: SlipRow, salary: SalaryRow | undefined, extras: SlipExtras)
     slipRef: extras.slipRef,
     payment: extras.payment,
     warnings,
+    ...(pensionUnsaidFrom.length ? { pensionUnsaidFrom } : {}),
   };
 }
 
@@ -732,6 +1160,17 @@ export async function runView(ctx: ActiveContext, month: string): Promise<Payrol
     ? (await db.membership.findMany({ where: { schoolId: caller.schoolId, role: { in: [...SCHOOL_STAFF_ROLES] }, status: "SUSPENDED", leftAt: null }, select: { id: true, user: { select: { name: true, preferredName: true } } }, orderBy: [{ user: { name: "asc" } }] })).filter((r) => !onRoll.has(r.id) && !inRun.has(r.id))
     : [];
   const pausedPaid = await salariesFor(caller.schoolId, pausedRows.map((r) => r.id), month);
+  const born = new Map(roll.map((r) => [r.id, birthKeyOf(r)]));
+  const genders = new Map(roll.map((r) => [r.id, r.staffRecord?.gender ?? null]));
+  const [settings, halfRule] = draftForOffice ? await Promise.all([settingsOf(caller.schoolId), halfRuleAt(caller.schoolId)]) : [null, true];
+  const redraws = settings ? await redrawsOf(db, caller.schoolId, month, settings, halfRule, await zoneOf(caller.schoolId), slips) : new Map<string, string>();
+  const revisions = settings ? await revisionsFor(caller.schoolId, slips.map((s) => s.membershipId), month) : new Map<string, SalaryRow[]>();
+  const insured = settings?.esiEnabled ? await insuredOnSlips(caller.schoolId, slips.map((s) => s.membershipId), month) : new Set<string>();
+  const joined = new Map(roll.map((r) => [r.id, rollFacts(r).joinedOn]));
+  const insuranceOf = (id: string, joinedOn: string | null) => ({ enabled: Boolean(settings?.esiEnabled), earlier: insured.has(id) || withinLimitEarlier(revisions.get(id) ?? [], month, joinedOn), joinedOn });
+  const views = slips.map((s) =>
+    slipView(s, salaries.get(s.membershipId), { month, slipRef: refs.get(s.membershipId) ?? "", payment: payments.get(s.id) ?? null, offRoll: draftForOffice && !paidOnRoll.has(s.membershipId), draftFund: settings ? { enabled: settings.pfEnabled, birthKey: born.get(s.membershipId) ?? null, salaries: revisions.get(s.membershipId) ?? [], redraw: redraws.get(s.membershipId), gender: genders.get(s.membershipId), ptState: settings.ptState, halfRule, insurance: insuranceOf(s.membershipId, joined.get(s.membershipId) ?? null) } : isFrozen(run.status) ? undefined : null }),
+  );
   return {
     month: run.month,
     status: run.status as PayrollRunView["status"],
@@ -742,10 +1181,11 @@ export async function runView(ctx: ActiveContext, month: string): Promise<Payrol
     payments: mayReadSlips ? { due: due.length, paid: due.filter((s) => payments.has(s.id)).length, paidPaise: [...payments.values()].reduce((a, p) => a + p.amountPaise, 0) } : null,
     sharedWithPrincipal: run.sharedWithPrincipal,
     totals: { headcount: run.headcount, grossPaise: run.grossPaise, deductionsPaise: run.deductionsPaise, employerPaise: run.employerPaise, netPaise: run.netPaise },
-    slips: mayReadSlips ? slips.map((s) => slipView(s, salaries.get(s.membershipId), { slipRef: refs.get(s.membershipId) ?? "", payment: payments.get(s.id) ?? null, offRoll: draftForOffice && !paidOnRoll.has(s.membershipId) })) : null,
+    slips: mayReadSlips ? views : null,
     exports: exports.map((e) => ({ kind: e.kind as PayrollExportKind, fileName: e.fileName, rows: e.rows, totalPaise: safePaise(e.totalPaise), createdAt: e.createdAt.toISOString(), byName: e.createdByUserId ? (exporters.get(e.createdByUserId) ?? "") : "" })),
     missingSalary: keeps(caller.role) && run.status === "DRAFT" ? roll.filter((r) => !withSalary.has(r.id) && !inRun.has(r.id)).map((r) => ({ membershipId: r.id, name: nameOf(r.user) })) : [],
     paused: pausedRows.filter((r) => pausedPaid.has(r.id)).map((r) => ({ membershipId: r.id, name: nameOf(r.user) })),
+    noBirthdate: draftForOffice ? views.filter((v) => onRoll.has(v.membershipId) && !born.get(v.membershipId) && line(v.lines, "PF_EMPLOYER")?.epsPaise).map((v) => ({ membershipId: v.membershipId, name: v.name })) : [],
     canEdit: keeps(caller.role) && run.status === "DRAFT",
   };
 }
@@ -755,7 +1195,22 @@ export async function slipViewOf(schoolId: string, month: string, membershipId: 
   const row = await db.payslip.findFirst({ where: { membershipId, run: { schoolId, month } }, select: { ...SLIP_SELECT, runId: true } });
   if (!row) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const [salary, extras] = await Promise.all([salariesFor(schoolId, [membershipId], month).then((m) => m.get(membershipId)), extrasFor(schoolId, row.runId, month)]);
-  return slipView(row, salary, { slipRef: extras.refs.get(membershipId) ?? "", payment: extras.payments.get(row.id) ?? null });
+  return slipView(row, salary, { month, slipRef: extras.refs.get(membershipId) ?? "", payment: extras.payments.get(row.id) ?? null });
+}
+
+/**
+ * The arrears as the office left them on a slip: with none, nothing about them is kept, and a part or months typed for
+ * none are refused. Once their part that is wages is said, 0 included, somebody in the fund needs their months too, all
+ * before this one: house rent alone can raise a month's PF wages by the half of the pay.
+ */
+function checkedArrears(carry: SlipCarry, month: string, before: SlipCarry, pfMember: boolean): SlipCarry {
+  if (carry.arrearsPaise === 0 && ((carry.arrearsPfPaise && carry.arrearsPfPaise !== before.arrearsPfPaise) || (carry.arrearsFromMonth && carry.arrearsFromMonth !== before.arrearsFromMonth) || (carry.arrearsToMonth && carry.arrearsToMonth !== before.arrearsToMonth))) throw new RuleRefusal("payroll.refuseArrearsNone", 422, undefined, "arrearsPaise");
+  if (carry.arrearsPaise === 0) return { ...carry, arrearsPfPaise: null, arrearsFromMonth: null, arrearsToMonth: null };
+  if (carry.arrearsPfPaise !== null && carry.arrearsPfPaise > carry.arrearsPaise) throw new RuleRefusal("payroll.refuseArrearsPart", 422, undefined, "arrearsPfPaise");
+  const { arrearsFromMonth: from, arrearsToMonth: to } = carry;
+  const none = from === null && to === null;
+  if (none ? Boolean(carry.arrearsPfPaise) || (pfMember && carry.arrearsPfPaise === 0) : !from || !to || !MONTH.test(from) || !MONTH.test(to) || from > to || to >= month || from < PF_RATES[0].effectiveFrom.slice(0, 7)) throw new RuleRefusal("payroll.refuseArrearsMonths", 422, undefined, "arrearsFromMonth");
+  return carry;
 }
 
 /** The office's review of one slip in a DRAFT run: the figures are worked out again with what it set. */
@@ -764,31 +1219,40 @@ export async function editSlip(ctx: ActiveContext, month: string, membershipId: 
   assertMonth(month);
   const settings = await settingsOf(caller.schoolId);
   const tz = await zoneOf(caller.schoolId);
-  const member = await db.membership.findFirst({ where: { id: membershipId, schoolId: caller.schoolId }, select: { id: true, role: true, leftAt: true, userId: true, user: { select: { name: true, preferredName: true } }, staffRecord: { select: { designation: true, gender: true, joinedOn: true } }, scheduledDeparture: { select: { leaveOnKey: true } } } });
+  const member = await db.membership.findFirst({ where: { id: membershipId, schoolId: caller.schoolId }, select: { id: true, role: true, leftAt: true, userId: true, user: { select: { name: true, preferredName: true, birthdate: true } }, staffRecord: { select: { designation: true, gender: true, joinedOn: true, birthdate: true } }, facultyRecord: { select: { joinedOn: true } }, scheduledDeparture: { select: { leaveOnKey: true } } } });
   if (!member) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const own = await ownPay(caller, member.userId);
-  const salary = (await salariesFor(caller.schoolId, [member.id], month)).get(member.id);
-  if (!salary) throw new RuleRefusal("payroll.refuseNoSalary", 409);
+  const salaries = (await revisionsFor(caller.schoolId, [member.id], month)).get(member.id);
+  if (!salaries) throw new RuleRefusal("payroll.refuseNoSalary", 409);
   if (edit.lopOverrideDays !== undefined && edit.lopOverrideDays !== null && edit.lopOverrideDays > daysInMonthOf(month)) throw new RuleRefusal("payroll.refuseLopDays", 422, undefined, "lopOverrideDays");
-  const [lop, instalments] = await Promise.all([lossOfPay(caller.schoolId, month, [{ id: member.id, leftAt: member.leftAt, joinedOn: member.staffRecord?.joinedOn ?? null, leaveOnKey: member.scheduledDeparture?.leaveOnKey ?? null }], tz), instalmentsFor(caller.schoolId, [member.id], month)]);
+  const [insured, departments, halfRule, lop, instalments] = await Promise.all([insuredOnSlips(caller.schoolId, [member.id], month), departmentsOf(caller.schoolId, [member]), halfRuleAt(caller.schoolId), lossOfPay(caller.schoolId, month, [rollFacts(member)], tz), instalmentsFor(caller.schoolId, [member.id], month)]);
   const nets = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     const run = await lockRunRow(tx, caller.schoolId, month);
     if (!run) throw new AccessError("access.entryNotFound", "NOT_FOUND");
     if (isFrozen(run.status)) throw new RuleRefusal("payroll.refuseLocked", 409, { month });
-    const slip = await tx.payslip.findUnique({ where: { runId_membershipId: { runId: run.id, membershipId } }, select: { arrearsPaise: true, tdsOverridePaise: true, lopOverrideHalfDays: true, notes: true, grossPaise: true, netPaise: true } });
+    const slip = await tx.payslip.findUnique({ where: { runId_membershipId: { runId: run.id, membershipId } }, select: { ...CARRY_SELECT, grossPaise: true, netPaise: true } });
     if (!slip) throw new AccessError("access.entryNotFound", "NOT_FOUND");
-    const carry: SlipCarry = {
-      arrearsPaise: edit.arrearsPaise ?? slip.arrearsPaise,
-      tdsOverridePaise: edit.tdsOverridePaise === undefined ? slip.tdsOverridePaise : edit.tdsOverridePaise,
-      lopOverrideHalfDays: edit.lopOverrideDays === undefined ? slip.lopOverrideHalfDays : edit.lopOverrideDays === null ? null : Math.round(edit.lopOverrideDays * 2),
-      notes: edit.notes ?? slip.notes,
-    };
-    const person: DraftPerson = { membershipId: member.id, name: member.user.name, department: member.role, designation: member.staffRecord?.designation ?? null, gender: member.staffRecord?.gender ?? null, salary, lopHalfDays: lop.get(member.id) ?? 0 };
-    const f = figuresFor(person, month, settings, carry, instalments.get(member.id) ?? []);
+    const carry = checkedArrears(
+      {
+        arrearsPaise: edit.arrearsPaise ?? slip.arrearsPaise,
+        // Another sum with no word on its PF part: the part said of the old one is not this one's.
+        arrearsPfPaise: edit.arrearsPfPaise !== undefined ? edit.arrearsPfPaise : edit.arrearsPaise === undefined || edit.arrearsPaise === slip.arrearsPaise ? slip.arrearsPfPaise : null,
+        arrearsFromMonth: edit.arrearsFromMonth === undefined ? slip.arrearsFromMonth : edit.arrearsFromMonth,
+        arrearsToMonth: edit.arrearsToMonth === undefined ? slip.arrearsToMonth : edit.arrearsToMonth,
+        tdsOverridePaise: edit.tdsOverridePaise === undefined ? slip.tdsOverridePaise : edit.tdsOverridePaise,
+        lopOverrideHalfDays: edit.lopOverrideDays === undefined ? slip.lopOverrideHalfDays : edit.lopOverrideDays === null ? null : Math.round(edit.lopOverrideDays * 2),
+        notes: edit.notes ?? slip.notes,
+      },
+      month,
+      slip,
+      settings.pfEnabled && salaries.some(inFund),
+    );
+    const person: DraftPerson = { roll: rollFacts(member), tz, membershipId: member.id, name: member.user.name, department: departments.get(member.id)!, designation: member.staffRecord?.designation ?? null, gender: member.staffRecord?.gender ?? null, birthKey: birthKeyOf(member), salaries, insured: insured.has(member.id), lopHalfDays: lop.get(member.id)!.halfDays, days: lop.get(member.id)!.days };
+    const f = await figuresFor(tx, caller.schoolId, person, month, settings, halfRule, carry, instalments.get(member.id) ?? []);
     await tx.payslip.update({
       where: { runId_membershipId: { runId: run.id, membershipId } },
-      data: { ...carry, lopHalfDays: person.lopHalfDays, linesJson: JSON.stringify(f.lines), grossPaise: f.grossPaise, deductionsPaise: f.deductionsPaise, employerPaise: f.employerPaise, netPaise: f.netPaise },
+      data: { ...carry, department: person.department, lopHalfDays: person.lopHalfDays, linesJson: JSON.stringify(f.lines), grossPaise: f.grossPaise, deductionsPaise: f.deductionsPaise, employerPaise: f.employerPaise, netPaise: f.netPaise },
     });
     await writeTotals(tx, run.id);
     // TA-407: the figures before and after, in the same transaction as the edit; never the note's words.
@@ -798,14 +1262,15 @@ export async function editSlip(ctx: ActiveContext, month: string, membershipId: 
       action: "payroll.slip.edit",
       targetType: "Membership",
       targetId: membershipId,
-      meta: { month, fields: Object.keys(edit), arrearsBeforePaise: slip.arrearsPaise, arrearsAfterPaise: carry.arrearsPaise, tdsOverrideBeforePaise: slip.tdsOverridePaise, tdsOverrideAfterPaise: carry.tdsOverridePaise, lopOverrideBeforeHalfDays: slip.lopOverrideHalfDays, lopOverrideAfterHalfDays: carry.lopOverrideHalfDays, grossBeforePaise: slip.grossPaise, grossAfterPaise: f.grossPaise, netBeforePaise: slip.netPaise, netAfterPaise: f.netPaise, ownPay: own },
+      meta: { month, fields: Object.keys(edit), arrearsBeforePaise: slip.arrearsPaise, arrearsAfterPaise: carry.arrearsPaise, arrearsPfBeforePaise: slip.arrearsPfPaise, arrearsPfAfterPaise: carry.arrearsPfPaise, arrearsFrom: carry.arrearsFromMonth, arrearsTo: carry.arrearsToMonth, tdsOverrideBeforePaise: slip.tdsOverridePaise, tdsOverrideAfterPaise: carry.tdsOverridePaise, lopOverrideBeforeHalfDays: slip.lopOverrideHalfDays, lopOverrideAfterHalfDays: carry.lopOverrideHalfDays, grossBeforePaise: slip.grossPaise, grossAfterPaise: f.grossPaise, netBeforePaise: slip.netPaise, netAfterPaise: f.netPaise, ownPay: own },
     }, tx);
     return { before: slip.netPaise, after: f.netPaise };
   });
   if (own) await tellHead(caller, "payroll.notifyOwnPayTitle", "payroll.notifyOwnSlipBody", { name: nameOf(caller.user), month: `${month.slice(5)}/${month.slice(0, 4)}`, before: inr(nets.before), after: inr(nets.after) }, `/admin/payroll/runs/${month}`);
   const row = await db.payslip.findFirstOrThrow({ where: { membershipId, run: { schoolId: caller.schoolId, month } }, select: { ...SLIP_SELECT, runId: true } });
   const extras = await extrasFor(caller.schoolId, row.runId, month);
-  return slipView(row, salary, { slipRef: extras.refs.get(membershipId) ?? "", payment: null });
+  const { joinedOn } = rollFacts(member);
+  return slipView(row, salaries[0], { month, slipRef: extras.refs.get(membershipId) ?? "", payment: null, draftFund: { enabled: settings.pfEnabled, birthKey: birthKeyOf(member), salaries, gender: member.staffRecord?.gender ?? null, ptState: settings.ptState, halfRule, insurance: { enabled: settings.esiEnabled, earlier: insured.has(member.id) || withinLimitEarlier(salaries, month, joinedOn), joinedOn } } });
 }
 
 /**
@@ -837,13 +1302,17 @@ async function refuseAdvanceOverTaken(tx: Tx, schoolId: string, slips: { members
 }
 
 /**
- * Locks the run. Refused while a slip's net is below nothing; afterwards
- * every write to the run or its slips is refused, the lock's digest is
- * stored, and each person is told their slip is ready.
+ * Locks the run. Refused while a slip's net is below nothing, while a slip is
+ * still on older rules, the provident fund's or the pay's (a run drawn before
+ * 22 December 2026 and not since), and while a slip is not what its person's
+ * salary, birth date or earlier months now make it (redrawsOf); afterwards every write to the run or its
+ * slips is refused, the lock's digest is stored, and each person is told
+ * their slip is ready.
  */
 export async function lockRun(ctx: ActiveContext, month: string): Promise<PayrollRunView> {
   const caller = await office(ctx, true);
   assertMonth(month);
+  const [settings, halfRule, tz] = await Promise.all([settingsOf(caller.schoolId), halfRuleAt(caller.schoolId), zoneOf(caller.schoolId)]);
   const people = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     const run = await lockRunRow(tx, caller.schoolId, month);
@@ -853,11 +1322,20 @@ export async function lockRun(ctx: ActiveContext, month: string): Promise<Payrol
     if (!slips.length) throw new RuleRefusal("payroll.refuseEmptyRun", 409);
     const negative = slips.find((s) => s.netPaise < 0);
     if (negative) throw new RuleRefusal("payroll.refuseNegativeNet", 409, { name: negative.staffName });
+    if (slips.some((s) => onOldFundRules(readJsonArray<PayslipLine>(s.linesJson)))) throw new RuleRefusal("payroll.refuseFundRedraw", 409);
+    const older = slips.find((s) => !onPayRules(readJsonArray<PayslipLine>(s.linesJson)));
+    if (older) throw new RuleRefusal("payroll.refuseRulesRedraw", 409, { name: older.staffName });
     await refuseAdvanceOverTaken(tx, caller.schoolId, slips);
+    // Two months locked at once take turns on their people, so that the second reads what the first took under an
+    // earlier month's ceiling (the fault TA-042 mended for advances).
+    await tx.$queryRaw`SELECT "id" FROM "Membership" WHERE "schoolId" = ${caller.schoolId} AND "id" IN (${Prisma.join(slips.map((s) => s.membershipId))}) ORDER BY "id" FOR NO KEY UPDATE`;
+    const redraws = await redrawsOf(tx, caller.schoolId, month, settings, halfRule, tz, slips);
+    const stale = slips.find((s) => redraws.has(s.membershipId));
+    if (stale) throw new RuleRefusal(redraws.get(stale.membershipId) === "PAY_REDRAW" ? "payroll.refusePayRedraw" : "payroll.refuseArrearsRedraw", 409, { name: stale.staffName });
     await writeTotals(tx, run.id);
     await tx.payrollRun.update({ where: { id: run.id }, data: { status: "LOCKED", lockedAt: new Date(), lockedByUserId: caller.user.id, lockDigest: slipDigest(slips) } });
     return slips.map((s) => s.membership.userId);
-  });
+  }, { timeout: 30_000 });
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "payroll.run.lock", targetType: "PayrollRun", targetId: month, meta: { month, slips: people.length } });
   const [y, m] = month.split("-");
   for (const userId of people) {
@@ -885,7 +1363,10 @@ export async function shareRun(ctx: ActiveContext, month: string, shared: boolea
 /* ---------------------------------------------------------------- exports */
 
 const rupees = (paise: number) => Math.round(paise / 100);
-const line = (lines: PayslipLine[], code: SalaryComponentCode) => lines.find((l) => l.code === code);
+const line = (lines: PayslipLine[], code: PayslipLine["code"]) => lines.find((l) => l.code === code);
+
+/** A provident fund line, or one month of an arrears line: what a return's columns are read from. */
+type FundPart = Pick<PayslipLine, "paise" | "basePaise" | "epsBasePaise" | "epsPaise" | "edliBasePaise">;
 
 /**
  * One member's money columns on the ECR, in whole rupees.
@@ -895,12 +1376,17 @@ const line = (lines: PayslipLine[], code: SalaryComponentCode) => lines.find((l)
  * employer columns added to ₹1,801 on a ₹1,800 share and the return remitted ₹1 a member more than its total.
  * EPFO checks that the difference equals the employer's share less EPS: EPS is rounded first and the difference
  * is what is left of the rounded share, so the columns always add up.
+ *
+ * Since 22 December 2026 the slip holds whole rupees already and names the insurance wages, which are not the pension's:
+ * somebody past 58, or never in the pension scheme, has the one and not the other. A slip drawn before that names none,
+ * and its return keeps the wages it was filed with, so that an old run cuts the same bytes.
  */
-export function ecrShares(ee: PayslipLine, er: PayslipLine | undefined): { epfWage: number; epsWage: number; ee: number; eps: number; diff: number } {
+export function ecrShares(ee: FundPart, er: FundPart | undefined): { epfWage: number; epsWage: number; edliWage: number; ee: number; eps: number; diff: number } {
   const epfWagePaise = ee.basePaise ?? 0;
   const erRupees = rupees(er?.paise ?? 0);
   const eps = rupees(er?.epsPaise ?? 0);
-  return { epfWage: rupees(epfWagePaise), epsWage: rupees(er?.epsBasePaise ?? Math.min(epfWagePaise, 1_500_000)), ee: rupees(ee.paise), eps, diff: erRupees - eps };
+  const epsWage = rupees(er?.epsBasePaise ?? (ee.edliBasePaise === undefined ? Math.min(epfWagePaise, PF_RATES[0].wageCeilingPaise) : 0));
+  return { epfWage: rupees(epfWagePaise), epsWage, edliWage: ee.edliBasePaise === undefined ? epsWage : rupees(ee.edliBasePaise), ee: rupees(ee.paise), eps, diff: erRupees - eps };
 }
 
 /**
@@ -912,13 +1398,22 @@ export function ecrShares(ee: PayslipLine, er: PayslipLine | undefined): { epfWa
  *   PF_ECR — EPFO's ECR 2.0 text: one member a line, eleven fields joined by
  *     "#~#" (UAN, name, gross, EPF/EPS/EDLI wages, EE share, EPS share, ER
  *     difference, NCP days, refunds), whole rupees, no header.
+ *   PF_ARREARS — EPFO's separate return for arrears: eight fields (UAN, name,
+ *     the EPF/EPS/EDLI wages the arrears add, EE share, ER difference, EPS
+ *     share), and ⚠ here the employer's difference comes BEFORE the pension,
+ *     the other way round from the monthly file ("File format of the ARREAR
+ *     ECR File", Introduction to ECR version II, page 3). Whether its screen
+ *     takes the payment whole or one earlier month at a time is published
+ *     nowhere, so `arrearsOf` cuts one month alone.
  *   ESI — the ESIC monthly contribution sheet's six columns.
  *   BANK_ADVICE — one credit a line: name, account, IFSC, amount, narration, and the slip's reference (QB-07).
  *   PT, TDS_SUMMARY — the accountant's sheets.
  */
-export async function payrollExport(ctx: ActiveContext, month: string, kind: PayrollExportKind): Promise<PayrollExportFile> {
+export async function payrollExport(ctx: ActiveContext, month: string, kind: PayrollExportKind, only: { arrearsOf?: string } = {}): Promise<PayrollExportFile> {
   const caller = await office(ctx, true);
   assertMonth(month);
+  const arrearsOf = kind === "PF_ARREARS" ? only.arrearsOf : undefined;
+  if (arrearsOf !== undefined) assertMonth(arrearsOf, "arrearsOf");
   const run = await runRow(caller.schoolId, month);
   if (!run) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   if (!isFrozen(run.status)) throw new RuleRefusal("payroll.refuseNotLocked", 409, { month });
@@ -929,6 +1424,8 @@ export async function payrollExport(ctx: ActiveContext, month: string, kind: Pay
   ]);
   const salaries = await salariesFor(caller.schoolId, slips.map((s) => s.membershipId), month);
   const linesOf = (s: SlipRow) => readJsonArray<PayslipLine>(s.linesJson);
+  // TA-428: one member a line — the separator and any control character (a line break) in the name become a space.
+  const memberName = (s: SlipRow) => s.staffName.toUpperCase().replace(/#~#|[\u0000-\u001f\u007f]/g, " ");
   let content = "";
   let mime = "text/csv";
   let rows = 0;
@@ -943,10 +1440,31 @@ export async function payrollExport(ctx: ActiveContext, month: string, kind: Pay
       const uan = salaries.get(s.membershipId)?.pfUan;
       if (!ee || !uan) continue;
       const c = ecrShares(ee, er);
-      const ncp = Math.round((s.lopOverrideHalfDays ?? s.lopHalfDays) / 2);
-      // TA-428: one member a line — the separator and any control character (a line break) in the name become a space.
-      out.push([uan, s.staffName.toUpperCase().replace(/#~#|[\u0000-\u001f\u007f]/g, " "), rupees(s.grossPaise), c.epfWage, c.epsWage, c.epsWage, c.ee, c.eps, c.diff, ncp, 0].join("#~#"));
+      // Whole days only, and never the whole month beside wages: the portal takes the two together for an error. The days
+      // before somebody joined and after they left are among them, as EPFO's own sample of 2012 has it for a joiner; it
+      // has not ruled on it since.
+      const ncp = Math.min(Math.round((s.lopOverrideHalfDays ?? s.lopHalfDays) / 2), c.epfWage ? s.daysInMonth - 1 : s.daysInMonth);
+      out.push([uan, memberName(s), rupees(s.grossPaise), c.epfWage, c.epsWage, c.edliWage, c.ee, c.eps, c.diff, ncp, 0].join("#~#"));
       // What the lines remit, in the rupees they print.
+      totalPaise += (c.ee + c.eps + c.diff) * 100;
+    }
+    content = out.length ? out.join("\n") + "\n" : "";
+    rows = out.length;
+    mime = "text/plain";
+    ext = "txt";
+  } else if (kind === "PF_ARREARS") {
+    const out: string[] = [];
+    for (const s of slips) {
+      const ls = linesOf(s);
+      const partOf = (code: "PF_EMPLOYEE_ARREARS" | "PF_EMPLOYER_ARREARS"): FundPart | undefined => {
+        const whole = line(ls, code);
+        return arrearsOf ? whole?.months?.find((m) => m.month === arrearsOf) : whole;
+      };
+      const ee = partOf("PF_EMPLOYEE_ARREARS");
+      const uan = salaries.get(s.membershipId)?.pfUan;
+      if (!ee || !uan) continue;
+      const c = ecrShares(ee, partOf("PF_EMPLOYER_ARREARS"));
+      out.push([uan, memberName(s), c.epfWage, c.epsWage, c.edliWage, c.ee, c.diff, c.eps].join("#~#"));
       totalPaise += (c.ee + c.eps + c.diff) * 100;
     }
     content = out.length ? out.join("\n") + "\n" : "";
@@ -1013,10 +1531,15 @@ export async function payrollExport(ctx: ActiveContext, month: string, kind: Pay
     content = toCsv(out, [...FILE_HEADINGS.TDS_SUMMARY]);
     rows = out.length;
   }
-  const filename = `${school.code}-${PAYROLL_EXPORT_SLUG[kind]}-${month}.${ext}`;
+  // The fund's portal takes a name of letters and digits alone (the notice on its upload page).
+  const plain = (text: string) => text.replace(/[^A-Za-z0-9]/g, "");
+  const filename =
+    kind === "PF_ECR" || kind === "PF_ARREARS"
+      ? `${plain(school.code)}${plain(PAYROLL_EXPORT_SLUG[kind]).toUpperCase()}${arrearsOf ? `${plain(arrearsOf)}PAID` : ""}${plain(month)}.${ext}`
+      : `${school.code}-${PAYROLL_EXPORT_SLUG[kind]}-${month}.${ext}`;
   const sha256 = createHash("sha256").update(content).digest("hex");
   await db.payrollExport.create({ data: { schoolId: caller.schoolId, runId: run.id, kind, fileName: filename, sha256, rows, totalPaise: safePaise(totalPaise), createdByUserId: caller.user.id } });
-  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: kind === "BANK_ADVICE" || kind === "TDS_SUMMARY" || kind === "UPI_ADVICE" ? "payroll.export.sealed" : "payroll.export", targetType: "PayrollRun", targetId: month, meta: { month, kind, rows, totalPaise, sha256: sha256.slice(0, 12) } });
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: kind === "BANK_ADVICE" || kind === "TDS_SUMMARY" || kind === "UPI_ADVICE" ? "payroll.export.sealed" : "payroll.export", targetType: "PayrollRun", targetId: month, meta: { month, kind, ...(arrearsOf ? { arrearsOf } : {}), rows, totalPaise, sha256: sha256.slice(0, 12) } });
   return { kind, filename, mime, content, rows, totalPaise };
 }
 
@@ -1070,7 +1593,7 @@ export async function payslipDocument(ctx: ActiveContext, month: string, members
     pfEstablishmentCode: settings.pfEstablishmentCode,
     esiEmployerCode: settings.esiEmployerCode,
     month,
-    slip: slipView(slip, salary, { slipRef: extras.refs.get(who) ?? "", payment: extras.payments.get(slip.id) ?? null }),
+    slip: slipView(slip, salary, { month, slipRef: extras.refs.get(who) ?? "", payment: extras.payments.get(slip.id) ?? null, draftFund: isFrozen(run.status) ? undefined : null }),
     pfUan: salary?.pfUan ?? null,
     esiNumber: salary?.esiNumber ?? null,
     panLast4: salary?.panLast4 ?? null,
@@ -1141,7 +1664,7 @@ export async function payrollSummary(ctx: ActiveContext): Promise<PayrollSummary
     structures,
     runs: runs.map((r) => ({ month: r.month, status: r.status as PayrollRunStatus, lockedAt: r.lockedAt?.toISOString() ?? null, headcount: r.headcount, grossPaise: r.grossPaise, deductionsPaise: r.deductionsPaise, employerPaise: r.employerPaise, netPaise: r.netPaise })),
     costByMonth: locked.slice(0, 12).reverse().map((r) => ({ month: r.month, grossPaise: r.grossPaise, employerPaise: r.employerPaise, netPaise: r.netPaise, headcount: r.headcount })),
-    costByDepartment: byDept.map((d) => ({ department: d.department, grossPaise: d._sum.grossPaise ?? 0, employerPaise: d._sum.employerPaise ?? 0, headcount: d._count._all })).sort((a, b) => b.grossPaise - a.grossPaise),
+    costByDepartment: byDept.map((d) => ({ ...departmentParts(d.department), grossPaise: d._sum.grossPaise ?? 0, employerPaise: d._sum.employerPaise ?? 0, headcount: d._count._all })).sort((a, b) => b.grossPaise - a.grossPaise),
     latestLockedMonth: latest?.month ?? null,
     advancesWaiting: keeps(caller.role) ? waiting : 0,
     canEdit: keeps(caller.role),

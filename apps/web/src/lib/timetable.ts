@@ -1223,7 +1223,7 @@ export async function teacherWeek(
  * context in would have meant one of the two synthesising a fake one, which is
  * how an authorisation check quietly becomes a formality.
  */
-async function weekForStudent(
+export async function weekForStudent(
   schoolId: string,
   studentMembershipId: string,
   opts: { weekOf: string; todayKey?: string | null },

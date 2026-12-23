@@ -448,6 +448,19 @@ describe("the pupil record for the pupil", () => {
     expect(calls(fetch, CHANGES).every((c) => c.url.searchParams.get("childId") === null)).toBe(true);
   });
 
+  it("at a college they read their own phone and email, and ask for a category of the college's list by its own name", async () => {
+    const { fetch } = await renderFamily(compose(), ME_STUDENT, { [PATH]: () => ({ ...MINE, record: { ...RECORD, category: "OBC", studentPhone: "+919876543210", studentEmail: "zz.own@test.invalid" }, collegeCategories: ["GENERAL", "OBC", "SEBC"] }), [CHANGES]: asks() });
+    expect((await screen.findByLabelText("Student's own phone")).props.editable).toBe(false);
+    expect(screen.getByLabelText("Student's own email").props.value).toBe("zz.own@test.invalid");
+    await press(screen.getByRole("button", { name: "Ask for a change" }));
+    expect(screen.getByLabelText("Student's own phone").props.editable).toBe(false);
+    await press(within(screen.getByLabelText("Category")).getByRole("radio", { name: "Socially and Educationally Backward Class" }));
+    await fireEvent.changeText(screen.getByLabelText("Why this should change"), "ZZ the certificate says so");
+    await press(screen.getByRole("button", { name: "Send to the office" }));
+    await waitFor(() => expect(posts(fetch)).toHaveLength(1));
+    expect(bodyOf(posts(fetch)[0]!)).toEqual({ changes: { socialCategory: "SEBC" }, reason: "ZZ the certificate says so" });
+  });
+
   it("takes back their own ask", async () => {
     const mine = { ...ASK, studentMembershipId: "m-pupil", studentName: "ZZ Pupil", byPupil: true, requestedByName: "ZZ Pupil" };
     const { fetch } = await renderFamily(compose(), ME_STUDENT, { [PATH]: () => ({ ...MINE, change: mine }), [CHANGES]: () => ({ items: [mine], pending: 1 }), [WITHDRAW]: () => ({ ...mine, status: "WITHDRAWN", can: { decide: false, withdraw: false } }) });

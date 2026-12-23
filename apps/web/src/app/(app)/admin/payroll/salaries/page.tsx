@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IdentificationCardIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise } from "@edulink/i18n";
-import { PAYMENT_MODES } from "@edulink/contracts";
+import { PAYMENT_MODES, PF_PENSION_PLACES } from "@edulink/contracts";
+import { ActionForm } from "@/components/ui/action-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
-import { SelectField, TextField } from "@/components/ui/field";
+import { CheckboxField, DateField, SelectField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
 import { LINK } from "@/components/module-flash";
 import { listSalaries } from "@/lib/payroll";
@@ -17,6 +18,7 @@ import { db } from "@/lib/db";
 import { getT } from "@/lib/i18n/server";
 import { payrollGate, PayrollTop } from "../shared";
 import { saveSalaryAction } from "../actions";
+import { designationText } from "@/lib/said";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("payroll.tabSalaries") };
@@ -61,7 +63,7 @@ export default async function PayrollSalaries({ searchParams }: { searchParams: 
                       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 text-sm [&::-webkit-details-marker]:hidden">
                         <span>
                           <span className="font-medium text-fg">{p.name}</span>
-                          <span className="text-fg-muted"> · {t(ROLE_META[p.role as Role]?.labelKey ?? "role.teacher")}{p.designation ? ` · ${p.designation}` : ""}</span>
+                          <span className="text-fg-muted"> · {t(ROLE_META[p.role as Role]?.labelKey ?? "role.teacher")}{p.designation ? ` · ${designationText(t, p.designation)}` : ""}</span>
                         </span>
                         {s ? (
                           <span className="text-fg-muted">
@@ -73,16 +75,27 @@ export default async function PayrollSalaries({ searchParams }: { searchParams: 
                           <Badge tone="warn" size="sm">{t("payroll.noSalary")}</Badge>
                         )}
                       </summary>
-                      <form action={saveSalaryAction} className="mt-3 grid gap-3 sm:grid-cols-3">
+                      <ActionForm action={saveSalaryAction} className="mt-3 grid gap-3 sm:grid-cols-3">
                         <input type="hidden" name="membershipId" value={p.membershipId} />
                         <SelectField label={t("payroll.fieldStructure")} name="structureId" required defaultValue={s?.structureId ?? list.structures[0]?.id ?? ""}>
                           {list.structures.map((st) => (
                             <option key={st.id} value={st.id}>{st.name}</option>
                           ))}
                         </SelectField>
-                        <TextField label={t("payroll.fieldEffectiveFrom")} name="effectiveFrom" type="date" required defaultValue={s?.effectiveFrom ?? firstOfMonth} hint={t("payroll.fieldEffectiveFromHint")} />
+                        <DateField label={t("payroll.fieldEffectiveFrom")} name="effectiveFrom" required defaultValue={s?.effectiveFrom ?? firstOfMonth} hint={t("payroll.fieldEffectiveFromHint")} />
                         <TextField label={t("payroll.fieldBasic")} name="basic" inputMode="decimal" required defaultValue={s ? (s.basicPaise / 100).toFixed(2) : ""} />
                         <TextField label={t("payroll.fieldUan")} name="pfUan" inputMode="numeric" maxLength={12} defaultValue={s?.pfUan ?? ""} />
+                        <SelectField label={t("payroll.fieldPension")} name="pfPension" defaultValue={s?.pfPension ?? ""} hint={t("payroll.fieldPensionHint")}>
+                          <option value="">{t("payroll.pensionUnsaid")}</option>
+                          {PF_PENSION_PLACES.map((p) => (
+                            <option key={p} value={p}>{t(`payroll.pension${p}`)}</option>
+                          ))}
+                        </SelectField>
+                        {p.pensionUnsaidEarlier ? <CheckboxField name="pfPensionEarlier" label={t("payroll.fieldPensionEarlier")} className="self-start" /> : null}
+                        <SelectField label={t("payroll.fieldPt")} name="ptNotDue" defaultValue={s?.ptNotDue ? "yes" : "no"} hint={t("payroll.fieldPtHint")}>
+                          <option value="no">{t("payroll.ptByTable")}</option>
+                          <option value="yes">{t("payroll.ptNotDue")}</option>
+                        </SelectField>
                         <TextField label={t("payroll.fieldEsi")} name="esiNumber" inputMode="numeric" maxLength={17} defaultValue={s?.esiNumber ?? ""} />
                         <TextField label={t("payroll.fieldPan")} name="pan" maxLength={10} autoComplete="off" placeholder={s?.panLast4 ? t("payroll.keepsEnding", { last4: s.panLast4 }) : ""} />
                         <SelectField label={t("payroll.fieldPaymentMode")} name="paymentMode" defaultValue={s?.paymentMode ?? "BANK"}>
@@ -98,7 +111,7 @@ export default async function PayrollSalaries({ searchParams }: { searchParams: 
                           <Button type="submit" size="sm">{t("payroll.saveSalary")}</Button>
                           {s ? <Link className={LINK} href={`/admin/payroll/statement/${p.membershipId}`}>{t("payroll.statement")}</Link> : null}
                         </div>
-                      </form>
+                      </ActionForm>
                     </details>
                   </li>
                 );

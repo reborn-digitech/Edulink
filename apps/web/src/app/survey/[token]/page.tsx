@@ -12,7 +12,7 @@ import { answerByLinkAction } from "./actions";
 import { ActionForm } from "@/components/ui/action-form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getT();
+  const t = await getT("COLLEGE");
   return { title: t("iqac.navParentVoice"), robots: { index: false, follow: false } };
 }
 
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * kept beyond the answers.
  */
 export default async function SurveyLinkPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ done?: string; error?: string }> }) {
-  const t = await getT();
+  const t = await getT("COLLEGE");
   const { token } = await params;
   const { done, error } = await searchParams;
   const gate = await consumeByCaller("survey-link", CODE_LOOKUPS);

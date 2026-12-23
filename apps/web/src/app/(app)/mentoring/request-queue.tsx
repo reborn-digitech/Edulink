@@ -7,9 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/toast";
-import { relativeTime as relativeTimeIn } from "@/lib/dates";
 import { decideRequest } from "./actions";
-import { useLocale, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import type { PendingRequest } from "@/lib/mentoring";
 
 /**
@@ -20,11 +19,8 @@ import type { PendingRequest } from "@/lib/mentoring";
  * worst version of this feature — worse than a no, which at least tells them
  * where they stand.
  */
-export function RequestQueue({ requests }: { requests: PendingRequest[] }) {
+export function RequestQueue({ requests, asked, college = false }: { requests: PendingRequest[]; /** How long ago each was asked, by thread, as the server worded it: worked out here too, the browser's second differs from the page's. */ asked: Record<string, string>; /** At a college a student of eighteen or more is asked, not a guardian. */ college?: boolean }) {
   const t = useT();
-  // "2 hours ago" in the reader's language (QA-20).
-  const locale = useLocale();
-  const relativeTime = (at: Date) => relativeTimeIn(at, new Date(), locale);
   const router = useRouter();
   const { toast } = useToast();
   const [pending, startTransition] = useTransition();
@@ -40,7 +36,7 @@ export function RequestQueue({ requests }: { requests: PendingRequest[] }) {
         setError(result.error ?? t("mentoring.didNotWork"));
         return;
       }
-      toast({ tone: "ok", title: approve ? t("mentoring.sentToFamily") : t("mentoring.pupilTold") });
+      toast({ tone: "ok", title: approve ? t(college ? "mentoring.sentToEither" : "mentoring.sentToFamily") : t(college ? "mentoring.studentTold" : "mentoring.pupilTold") });
       router.refresh();
     });
   }
@@ -50,10 +46,10 @@ export function RequestQueue({ requests }: { requests: PendingRequest[] }) {
       <CardHeader
         title={
           requests.length === 1
-            ? t("mentoring.askingOne")
-            : t("mentoring.askingMany", { count: requests.length })
+            ? t(college ? "mentoring.askingCollegeOne" : "mentoring.askingOne")
+            : t(college ? "mentoring.askingCollegeMany" : "mentoring.askingMany", { count: requests.length })
         }
-        description={t("mentoring.decisionFirst")}
+        description={t(college ? "mentoring.decisionFirstCollege" : "mentoring.decisionFirst")}
       />
       <CardBody className="space-y-3">
         {error && (
@@ -76,12 +72,12 @@ export function RequestQueue({ requests }: { requests: PendingRequest[] }) {
               )}
             </p>
             <p className="mt-0.5 text-xs text-fg-muted">
-              {request.expertHeadline} · {t("mentoring.askedAgo", { when: relativeTime(request.askedAt) })}
+              {request.expertHeadline} · {t("mentoring.askedAgo", { when: asked[request.threadId] ?? "" })}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-fg">“{request.purpose}”</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button size="sm" loading={pending} onClick={() => decide(request.threadId, true)}>
-                {t("mentoring.agreeAsk")}
+                {t(college ? "mentoring.agreeAskEither" : "mentoring.agreeAsk")}
               </Button>
               <Button
                 size="sm"

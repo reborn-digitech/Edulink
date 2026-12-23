@@ -136,7 +136,7 @@ export const TABS: Record<RoleCode, Tab[]> = {
   // 5 Oct 2026): the exam cell, the IQAC, placement and accounts desks have Messages too, the same inbox, rooms and
   // people picker, now that those doors name them (ADMIN and PRINCIPAL had it already).
   // A home tab's label is a word or two (B-14, campaign 2026-10-04): "Head of department" and "Training and placement
-  // officer" were cut off at 390 px; the department, the exam cell and placement name the desk instead.
+  // officer" were cut off at 390 px; the department, the exam cell, the IQAC and placement name the desk instead.
   FACULTY: [
     { name: "index", labelKey: "role.faculty", icon: "chalkboard" },
     { name: "academics-mentoring", labelKey: "academics.mentoringTitle", icon: "chat", module: "ACADEMICS" },
@@ -155,7 +155,7 @@ export const TABS: Record<RoleCode, Tab[]> = {
     { name: "messages", labelKey: "nav.messages", icon: "envelope" },
   ],
   IQAC: [
-    { name: "index", labelKey: "role.iqac", icon: "medal" },
+    { name: "index", labelKey: "iqac.navHome", icon: "medal" },
     { name: "bulletin", labelKey: "nav.bulletin", icon: "megaphone" },
     { name: "messages", labelKey: "nav.messages", icon: "envelope" },
   ],
@@ -197,9 +197,11 @@ export type MenuGroup = "daily" | "school" | "running" | "teaching" | "people" |
  * `schoolOnly` (TA-269, 14 Nov 2026): the school version's page, hidden while the active place is a college (the web's
  * `kinds: SCHOOL_KINDS`): the admissions, and since the owner's word of 15 November 2026 ("Yes, hide it") the office's and
  * the head's exams, syllabus and substitutions and the student's school exams, whose web pages answer not-found at a
- * college. A guardian's /me names no school, so a guardian's menu is never at a college here.
+ * college; and the teacher-review rounds with the Feedback page they fill. A guardian's /me names no school, so a
+ * guardian's menu is at a college only when /me says that every child of theirs is at one (`childrenAtCollegesOnly`).
+ * `caseDesk` (24 Dec 2026): Cases, for whoever holds a confirmed seat on a committee, and for the head (`casesShown`).
  */
-export type MenuItem = { labelKey: TranslationKey; icon: string; group: MenuGroup; module?: SchoolModuleCode; duty?: AnyDutyCode; streams?: readonly StreamCode[]; feature?: FeatureField; schoolOnly?: true } & ({ screen: string; web?: undefined } | { web: string; screen?: undefined });
+export type MenuItem = { labelKey: TranslationKey; icon: string; group: MenuGroup; module?: SchoolModuleCode; duty?: AnyDutyCode; streams?: readonly StreamCode[]; feature?: FeatureField; schoolOnly?: true; caseDesk?: true } & ({ screen: string; web?: undefined } | { web: string; screen?: undefined });
 
 /**
  * What every college staff role's More carries (4 Oct 2026): the account, and my own leave (GET/POST
@@ -223,11 +225,32 @@ const OWN_STAFF_ENTRIES: MenuItem[] = [
 const MY_LETTERS: MenuItem = { labelKey: "appointmentLetters.mineTitle", icon: "receipt", group: "me", web: "/account/letters" };
 const COUNCIL_NOTICES: MenuItem = { labelKey: "councilNotices.navTitle", icon: "megaphone", group: "school", web: "/bulletin/council" };
 
+/**
+ * The points of a council, the university or a visiting team that name the reader (December 2026, the web's
+ * /staff/points): any member of a college's staff may be named, the driver, the librarian and the warden too, so every
+ * staff role has the line and the door names each. ACADEMICS, which every college has and no school, keeps it off a
+ * school's menu, as on the web.
+ */
+const MY_POINTS: MenuItem = { labelKey: "approvalPoints.myTitle", icon: "clipboard", group: "me", screen: "/(app)/my-points", module: "ACADEMICS" };
+/**
+ * The cases (24 Dec 2026), the web's /cases, and "Raise a complaint" with one's own cases, the web's /staff/voice: for
+ * every staff role of a college, as anybody employed there may sit on a committee or complain. The first is shown by
+ * `casesShown`; the office, which may open a case only while a committee has nobody, comes by a notice.
+ */
+const CASES: MenuItem = { labelKey: "casePages.nav", icon: "gavel", group: "running", screen: "/(app)/cases", module: "ACADEMICS", caseDesk: true };
+const COMPLAIN: MenuItem = { labelKey: "voiceCase.navTitle", icon: "chat", group: "me", screen: "/(app)/complaint", module: "ACADEMICS" };
+// End of the cases.
+/** The college's approvals register, read: the office's, the head's and the quality coordinator's. Letters are entered on the web. */
+const APPROVALS = { labelKey: "approvals.nav", icon: "clipboard", screen: "/(app)/approvals", module: "ACADEMICS" } as const;
+
 const COLLEGE_STAFF_MENU: MenuItem[] = [
   { labelKey: "nav.account", icon: "user", group: "me", screen: "/(app)/account" },
   { labelKey: "nav.leave", icon: "calendar", group: "running", screen: "/(app)/leave" },
   ...OWN_STAFF_ENTRIES,
   MY_LETTERS,
+  MY_POINTS,
+  CASES,
+  COMPLAIN,
 ];
 
 export const MENU_GROUP_KEY: Record<MenuGroup, TranslationKey> = {
@@ -300,7 +323,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "fees.myFeesTitle", icon: "receipt", group: "daily", screen: "/(app)/fees" },
     { labelKey: "nav.certificates", icon: "fileText", group: "daily", screen: "/(app)/certificates" },
     { labelKey: "nav.timetable", icon: "clock", group: "daily", screen: "/(app)/timetable" },
-    { labelKey: "nav.feedback", icon: "star", group: "daily", screen: "/(app)/reviews" },
+    { labelKey: "nav.feedback", icon: "star", group: "daily", screen: "/(app)/reviews", schoolOnly: true },
     // The pupil's own health card and incident log, read-only from the age the school sets; below it, "ask a grown-up".
     { labelKey: "nav.health", icon: "heart", group: "daily", screen: "/(app)/health" },
     { labelKey: "nav.incidents", icon: "firstAid", group: "daily", screen: "/(app)/family-incidents" },
@@ -328,6 +351,8 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "collegeOffice.accountTitle", icon: "user", group: "running", screen: "/(app)/student-account", module: "ACADEMICS" },
     // The IQAC module (4 Oct 2026): course feedback, the satisfaction survey and a grievance.
     { labelKey: "iqac.navVoice", icon: "star", group: "school", screen: "/(app)/voice", module: "IQAC" },
+    // The code of conduct they sign, and a notice about themselves (24 Dec 2026).
+    { labelKey: "casePages.navConduct", icon: "bookOpen", group: "school", screen: "/(app)/conduct", module: "ACADEMICS" },
     // A college student's exams (the exam cell, 4 Oct 2026): the form, hall ticket, results, grade cards, backlogs, credits.
     { labelKey: "examCell.mineTitle", icon: "chartLine", group: "daily", screen: "/(app)/college-exams", module: "EXAMS" },
     // Placement (4 Oct 2026): drives, offers, internships, the aptitude bank.
@@ -340,7 +365,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     COUNCIL_NOTICES,
   ],
   PARENT: [
-    { labelKey: "nav.exams", icon: "chartLine", group: "daily", screen: "/(app)/exams" },
+    { labelKey: "nav.exams", icon: "chartLine", group: "daily", screen: "/(app)/exams", schoolOnly: true },
     { labelKey: "nav.practice", icon: "brain", group: "daily", screen: "/(app)/practice", feature: "QUESTION_BANK" },
     { labelKey: "nav.timetable", icon: "clock", group: "daily", screen: "/(app)/timetable" },
     { labelKey: "nav.meetings", icon: "calendar", group: "daily", screen: "/(app)/meetings" },
@@ -351,7 +376,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "nav.incidents", icon: "firstAid", group: "daily", screen: "/(app)/family-incidents" },
     // The child's bus (transport, 3 Oct 2026): route, stop, and the bus on a map during a trip; a family's module entries follow the children's schools (/me's modules, 4 Oct 2026).
     { labelKey: "transport.parentTitle", icon: "bus", group: "daily", screen: "/(app)/transport", module: "TRANSPORT" },
-    { labelKey: "nav.feedback", icon: "star", group: "daily", screen: "/(app)/reviews" },
+    { labelKey: "nav.feedback", icon: "star", group: "daily", screen: "/(app)/reviews", schoolOnly: true },
     { labelKey: "joinRequests.parentClaimsNav", icon: "userPlus", group: "daily", screen: "/(app)/joins" },
     { labelKey: "nav.bulletin", icon: "megaphone", group: "school", screen: "/(app)/bulletin" },
     { labelKey: "nav.explore", icon: "buildings", group: "school", screen: "/(app)/explore" },
@@ -374,7 +399,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     // The parent survey of a child's college (campaign 2026-10-04, G-5): the voice screen, with no grievance line for a guardian.
     { labelKey: "iqac.navParentVoice", icon: "star", group: "school", screen: "/(app)/voice", module: "IQAC" },
     // A college child's money net of the scholarship (5 Oct 2026, the web's /parent/money): a minor's always, an adult's under the MONEY grant.
-    { labelKey: "collegeOffice.moneyTitle", icon: "receipt", group: "school", screen: "/(app)/money", module: "ACADEMICS" },
+    { labelKey: "collegeOffice.childMoneyTitle", icon: "receipt", group: "school", screen: "/(app)/money", module: "ACADEMICS" },
   ],
   ADMIN: [
     { labelKey: "nav.classes", icon: "chalkboard", group: "teaching", screen: "/(app)/classes" },
@@ -436,9 +461,11 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "placement.navCell", icon: "briefcase", group: "modules", screen: "/(app)/placement-cell", module: "PLACEMENT" },
     { labelKey: "iqac.navHome", icon: "medal", group: "modules", screen: "/(app)/iqac-desk", module: "IQAC" },
     { labelKey: "iqac.navCommittees", icon: "users", group: "modules", web: "/admin/committees", module: "IQAC" },
+    { ...APPROVALS, group: "modules" },
     { labelKey: "nav.signatures", icon: "pencil", group: "setup", screen: "/(app)/signatures" },
     { labelKey: "nav.filings", icon: "fileText", group: "setup", screen: "/(app)/filings" },
-    { labelKey: "nav.reviews", icon: "star", group: "setup", screen: "/(app)/reviews", duty: "HEAD_PAGES" },
+    { labelKey: "nav.reviews", icon: "star", group: "setup", screen: "/(app)/reviews", duty: "HEAD_PAGES", schoolOnly: true },
+    { labelKey: "iqac.navSurveys", icon: "star", group: "setup", screen: "/(app)/iqac-surveys", module: "IQAC" },
     // The school across terms and years: the office reads what the head reads (the web's /principal/trends), holding the head's pages.
     { labelKey: "trends.title", icon: "chartLine", group: "setup", screen: "/(app)/trends", duty: "HEAD_PAGES" },
     { labelKey: "nav.directory", icon: "buildings", group: "setup", screen: "/(app)/directory-profile" },
@@ -448,6 +475,9 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     MY_LETTERS,
     // Things issued to me (the parity batch, 10 Oct 2026, R-4): the web's /account/items.
     { labelKey: "inventory.myTitle", icon: "archive", group: "me", screen: "/(app)/my-items", module: "INVENTORY" },
+    MY_POINTS,
+    { ...CASES, group: "modules" },
+    COMPLAIN,
   ],
   PRINCIPAL: [
     { labelKey: "nav.exams", icon: "clipboard", group: "teaching", screen: "/(app)/exams", schoolOnly: true },
@@ -501,9 +531,11 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "iqac.navDocuments", icon: "clipboard", group: "modules", screen: "/(app)/iqac-filings", module: "IQAC" },
     { labelKey: "insightsPhone.title", icon: "lightbulb", group: "modules", screen: "/(app)/iqac-insights", module: "IQAC" },
     { labelKey: "iqac.navCommittees", icon: "users", group: "modules", web: "/admin/committees", module: "IQAC" },
+    { ...APPROVALS, group: "modules" },
     { labelKey: "nav.signatures", icon: "pencil", group: "setup", screen: "/(app)/signatures" },
     { labelKey: "nav.filings", icon: "fileText", group: "setup", screen: "/(app)/filings" },
-    { labelKey: "nav.reviews", icon: "star", group: "setup", screen: "/(app)/reviews" },
+    { labelKey: "nav.reviews", icon: "star", group: "setup", screen: "/(app)/reviews", schoolOnly: true },
+    { labelKey: "iqac.navSurveys", icon: "star", group: "setup", screen: "/(app)/iqac-surveys", module: "IQAC" },
     // The head's own decisions as sentences, read from the audit log (the web's /principal/decisions).
     { labelKey: "decisions.title", icon: "clipboard", group: "setup", screen: "/(app)/decisions" },
     // The school across terms and years, recomputed on every read (the web's /principal/trends).
@@ -513,6 +545,9 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     MY_LETTERS,
     // Things issued to me (the parity batch, 10 Oct 2026, R-4): the web's /account/items.
     { labelKey: "inventory.myTitle", icon: "archive", group: "me", screen: "/(app)/my-items", module: "INVENTORY" },
+    MY_POINTS,
+    { ...CASES, group: "modules" },
+    COMPLAIN,
   ],
   EXPERT: [
     { labelKey: "nav.profile", icon: "user", group: "me", screen: "/(app)/profile" },
@@ -523,11 +558,17 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     // My own leave (4 Oct 2026): GET/POST /api/v1/staff/leave name the three module staff roles.
     { labelKey: "nav.leave", icon: "calendar", group: "running", screen: "/(app)/leave" },
     ...OWN_STAFF_ENTRIES,
+    MY_POINTS,
+    CASES,
+    COMPLAIN,
   ],
   LIBRARIAN: [
     { labelKey: "nav.account", icon: "user", group: "me", screen: "/(app)/account" },
     { labelKey: "nav.leave", icon: "calendar", group: "running", screen: "/(app)/leave" },
     ...OWN_STAFF_ENTRIES,
+    MY_POINTS,
+    CASES,
+    COMPLAIN,
     // The desk is the home tab; the catalogue, fines and reports are the web's (the library module, 3 Oct 2026).
     { labelKey: "library.tabCatalogue", icon: "bookOpen", group: "daily", web: "/library/catalogue", module: "LIBRARY" },
     { labelKey: "library.tabFines", icon: "receipt", group: "daily", web: "/library/fines", module: "LIBRARY" },
@@ -540,6 +581,9 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "nav.account", icon: "user", group: "me", screen: "/(app)/account" },
     { labelKey: "nav.leave", icon: "calendar", group: "running", screen: "/(app)/leave" },
     ...OWN_STAFF_ENTRIES,
+    MY_POINTS,
+    CASES,
+    COMPLAIN,
     // Roll call, leave and visitors are the home tab; rooms, the menu and incidents are the web's (the hostel module, 3 Oct 2026).
     { labelKey: "hostel.tabRooms", icon: "bed", group: "daily", web: "/hostel/rooms", module: "HOSTEL" },
     { labelKey: "hostel.tabMenu", icon: "clipboard", group: "running", web: "/hostel/menu", module: "HOSTEL" },
@@ -567,6 +611,8 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
   // The teachers' survey (the IQAC module, 4 Oct 2026).
   FACULTY: [
     ...COLLEGE_STAFF_MENU,
+    // The questions sent to me as the college's named contact for admissions or for a vacancy (the web's /enquiries).
+    { labelKey: "nav.enquiries", icon: "envelope", group: "school", screen: "/(app)/enquiries" },
     { labelKey: "iqac.navVoice", icon: "star", group: "running", screen: "/(app)/voice", module: "IQAC" },
     // What the head has shown me of my appraisals (A3-inventory-5, audit of 5 Oct 2026): the head may appraise a FACULTY or HOD member.
     { labelKey: "appraisal.myTitle", icon: "clipboard", group: "running", screen: "/(app)/my-appraisals" },
@@ -601,6 +647,8 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
   ],
   HOD: [
     ...COLLEGE_STAFF_MENU,
+    // The questions sent to me as the college's named contact for admissions or for a vacancy (the web's /enquiries).
+    { labelKey: "nav.enquiries", icon: "envelope", group: "school", screen: "/(app)/enquiries" },
     { labelKey: "iqac.navVoice", icon: "star", group: "running", screen: "/(app)/voice", module: "IQAC" },
     // What the head has shown me of my appraisals (A3-inventory-5, audit of 5 Oct 2026): the head may appraise a FACULTY or HOD member.
     { labelKey: "appraisal.myTitle", icon: "clipboard", group: "running", screen: "/(app)/my-appraisals" },
@@ -652,6 +700,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "insightsPhone.title", icon: "lightbulb", group: "daily", screen: "/(app)/iqac-insights", module: "IQAC" },
     { labelKey: "insightsPhone.scenariosTitle", icon: "chartLine", group: "daily", screen: "/(app)/iqac-scenarios", module: "IQAC" },
     { labelKey: "iqac.navDocuments", icon: "clipboard", group: "daily", screen: "/(app)/iqac-filings", module: "IQAC" },
+    { ...APPROVALS, group: "daily" },
     { labelKey: "iqac.navSurveys", icon: "star", group: "daily", screen: "/(app)/iqac-surveys", module: "IQAC" },
     { labelKey: "iqac.navRegisters", icon: "books", group: "running", screen: "/(app)/research", module: "IQAC" },
     { labelKey: "iqac.navGrievances", icon: "shield", group: "running", screen: "/(app)/iqac-grievances", module: "IQAC" },
@@ -901,6 +950,10 @@ export const HIDDEN_SCREENS = [
   "hostel-expulsions",
   "hostel-squad",
   "my-items",
+  // A college's approvals register, one letter of it, and the points that name the reader (December 2026).
+  "approvals",
+  "approval",
+  "my-points",
   "stream-records",
   "office-transport",
   "office-alumni",
@@ -915,17 +968,32 @@ export const HIDDEN_SCREENS = [
   // The studio desk (R-56, the studio half, 10 Oct 2026): a teacher's studios and juries, a student's studios.
   "studios",
   "student-studios",
+  // The cases (24 Dec 2026): the list, one case, a complaint of a member of staff, a student's code of conduct.
+  "cases",
+  "case",
+  "complaint",
+  "conduct",
 ] as const;
 
 /**
  * The More sheet's entries for a role, grouped in the web's order with the person's own pages (`me`) first; an entry
  * whose module the school has off, or whose duty the person does not hold (5 Oct 2026), is left out; so is a school-only
  * entry while the active place is a college (TA-269). `kept` (18 Dec 2026): screens kept beside their feature, for what
- * is already the person's (menuScreensKeptOf).
+ * is already the person's (menuScreensKeptOf). `seats` (24 Dec 2026): /me's `committeeSeats`, for the line of the cases.
  */
-export function menuFor(role: RoleCode, modules?: readonly string[], duties: readonly string[] = [], streams: readonly string[] = [], features: readonly string[] = FEATURES_BEFORE_SWITCHES, college = false, kept: readonly string[] = []): { group: MenuGroup; items: MenuItem[] }[] {
-  const shown = MENU[role].filter((item) => (!item.module || !modules || modules.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && (!item.streams || streams.length === 0 || item.streams.some((s) => streams.includes(s))) && (featureShown(item, features) || (item.screen !== undefined && kept.includes(item.screen))) && !(college && item.schoolOnly));
+export function menuFor(role: RoleCode, modules?: readonly string[], duties: readonly string[] = [], streams: readonly string[] = [], features: readonly string[] = FEATURES_BEFORE_SWITCHES, college = false, kept: readonly string[] = [], seats?: readonly string[]): { group: MenuGroup; items: MenuItem[] }[] {
+  const shown = MENU[role].filter((item) => (!item.module || !modules || modules.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && (!item.streams || streams.length === 0 || item.streams.some((s) => streams.includes(s))) && (featureShown(item, features) || (item.screen !== undefined && kept.includes(item.screen))) && !(college && item.schoolOnly) && (!item.caseDesk || casesShown(role, modules, seats)));
   return [ME_MENU_GROUP, ...menuGroupsFor(role)].map((group) => ({ group, items: shown.filter((item) => item.group === group) })).filter((g) => g.items.length > 0);
+}
+
+/**
+ * Whether Cases stands in the menu, as the web's lib/cases/desk.ts has it: whoever holds a confirmed seat, whatever is
+ * switched on, as a case goes on; and the head, while complaints are taken at all. A server older than the case desk sends
+ * no seats, and then nobody has the line.
+ */
+export function casesShown(role: RoleCode, modules: readonly string[] | undefined, seats: readonly string[] | undefined): boolean {
+  if (!seats) return false;
+  return seats.length > 0 || (role === "PRINCIPAL" && (!modules || modules.includes("IQAC")));
 }
 
 /** Every duty the person holds on the active membership: a college teacher's (`duties`) and the office's (`adminDuties`, owner-batch-item9). */
@@ -944,7 +1012,8 @@ export function tabShown(tab: Tab, modules: readonly string[], duties: readonly 
  * tiles under the day's numbers, each going straight to the screen that does
  * it. The hint is what a screen reader says after the label.
  */
-export type QuickAction = { labelKey: TranslationKey; hintKey: TranslationKey; icon: string; href: string };
+/** `collegeHref`: where the tile leads a person at a college, when the college's page is another one. */
+export type QuickAction = { labelKey: TranslationKey; hintKey: TranslationKey; icon: string; href: string; collegeHref?: string };
 
 export const QUICK: Partial<Record<RoleCode, QuickAction[]>> = {
   TEACHER: [
@@ -955,7 +1024,7 @@ export const QUICK: Partial<Record<RoleCode, QuickAction[]>> = {
   ],
   STUDENT: [
     { labelKey: "action.whatIsDue", hintKey: "action.whatIsDueHint", icon: "clipboard", href: "/(app)/assignments" },
-    { labelKey: "action.myExamMarks", hintKey: "action.myExamMarksHint", icon: "chartLine", href: "/(app)/exams" },
+    { labelKey: "action.myExamMarks", hintKey: "action.myExamMarksHint", icon: "chartLine", href: "/(app)/exams", collegeHref: "/(app)/college-exams" },
     { labelKey: "action.shareSomething", hintKey: "action.shareSomethingHint", icon: "megaphone", href: "/(app)/post-new" },
     { labelKey: "action.messageTeacher", hintKey: "action.messageTeacherHint", icon: "chat", href: "/(app)/messages" },
   ],
@@ -968,7 +1037,12 @@ export const QUICK: Partial<Record<RoleCode, QuickAction[]>> = {
   ],
   PARENT: [
     { labelKey: "action.messageTeacher", hintKey: "action.messageTeacherHint", icon: "chat", href: "/(app)/messages" },
-    { labelKey: "action.childExamMarks", hintKey: "action.childExamMarksHint", icon: "chartLine", href: "/(app)/exams" },
+    { labelKey: "action.childExamMarks", hintKey: "action.childExamMarksHint", icon: "chartLine", href: "/(app)/exams", collegeHref: "/(app)/college-exams" },
     { labelKey: "action.notificationSettings", hintKey: "action.notificationSettingsHint", icon: "bell", href: "/(app)/settings" },
   ],
 };
+
+/** A role's tiles, each leading a person at a college to the college's own page where it has one; `query` goes with that page alone. */
+export function quickFor(role: RoleCode, college: boolean, query = ""): QuickAction[] {
+  return (QUICK[role] ?? []).map((a) => (college && a.collegeHref ? { ...a, href: a.collegeHref + query } : a));
+}

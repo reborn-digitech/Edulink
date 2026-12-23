@@ -6,6 +6,7 @@ import { recomputeAsSystem, respondentHash, scoreQualitativeAs, iqacHash } from 
 import { buildFiling, disclosureDocument } from "../src/lib/iqac-filings";
 import { addWorkingDays } from "../src/lib/iqac-rules";
 import { naacBaseline, writeScenario } from "../src/lib/iqac-insights";
+import { sampleCases, sampleCommittee, type SampleMember } from "./zz-cases"; // the case desk (24 Dec 2026)
 
 /**
  * THE ZZ IQAC at ZZ Vidya College (the IQAC module, 4 October 2026), built by
@@ -18,8 +19,9 @@ import { naacBaseline, writeScenario } from "../src/lib/iqac-insights";
  *   contribution, 3.3.1 extension), and two figures entered (sanctioned
  *   posts, bandwidth). Faculty records for zz.faculty01, zz.faculty02 and
  *   zz.hod01 (no PAN: a fixture seals nothing). Six research items, five
- *   activities, three committees (grievance, anti-ragging, IQAC) with a
- *   meeting each. NAAC's SSS open now, answered by zz.cstudent02 and 03 and
+ *   activities, four committees (grievance, anti-ragging, internal, IQAC)
+ *   with a meeting each, the members of the two that work cases picked and
+ *   confirmed one at a time (scripts/zz-cases.ts), and a case of each kind. NAAC's SSS open now, answered by zz.cstudent02 and 03 and
  *   waiting for zz.cstudent01; PHY101's course feedback closed with three
  *   answers (below five, so its totals stay hidden). One grievance open
  *   (zz.cstudent02) and one resolved in time (zz.cstudent03). Last year's
@@ -41,7 +43,7 @@ export async function buildIqac(db: PrismaClient): Promise<IqacFixtures> {
   const school = await db.school.findUnique({ where: { slug: "zz-vidya-college" }, select: { id: true, slug: true } });
   if (!school) return null;
   const who = async (email: string, role: string) => db.membership.findFirst({ where: { schoolId: school.id, role, user: { email } }, select: { id: true, userId: true } });
-  const [iqac, admin, principal, f1, f2, hod, s1, s2, s3] = await Promise.all([
+  const [iqac, admin, principal, f1, f2, hod, s1, s2, s3, tpo, accounts, exams] = await Promise.all([
     who("zz.iqac@zz.test", "IQAC"),
     who("zz.cadmin@zz.test", "ADMIN"),
     who("zz.cprincipal@zz.test", "PRINCIPAL"),
@@ -51,8 +53,11 @@ export async function buildIqac(db: PrismaClient): Promise<IqacFixtures> {
     who("zz.cstudent01@zz.test", "STUDENT"),
     who("zz.cstudent02@zz.test", "STUDENT"),
     who("zz.cstudent03@zz.test", "STUDENT"),
+    who("zz.tpo@zz.test", "TPO"),
+    who("zz.accounts@zz.test", "ACCOUNTS"),
+    who("zz.examctrl@zz.test", "EXAM_CONTROLLER"),
   ]);
-  if (!iqac || !admin || !principal || !f1 || !f2 || !hod || !s1 || !s2 || !s3) return null;
+  if (!iqac || !admin || !principal || !f1 || !f2 || !hod || !s1 || !s2 || !s3 || !tpo || !accounts || !exams) return null;
   const year = new Date().getUTCMonth() >= 5 ? new Date().getUTCFullYear() : new Date().getUTCFullYear() - 1;
   const sid = school.id;
 
@@ -90,22 +95,37 @@ export async function buildIqac(db: PrismaClient): Promise<IqacFixtures> {
     [5, "AUDIT_GREEN", "ZZ Green audit of the campus", ist(-30), 0, [], null],
   ];
   for (const [n, kind, title, at, participants, ids, theme] of activities) {
-    const data = { schoolId: sid, kind, title, at, participants, participantIdsJson: JSON.stringify(ids), theme, departmentId: null, createdByUserId: iqac.userId };
+    // A value-added course counts from 30 hours on, and an agreement by the work done under it: the course is both.
+    const course = kind === "VALUE_ADDED_COURSE" ? { hours: 30, agreementId: F.research(5) } : {};
+    const data = { schoolId: sid, kind, title, at, participants, participantIdsJson: JSON.stringify(ids), theme, departmentId: null, createdByUserId: iqac.userId, ...course };
     await db.activity.upsert({ where: { id: F.activity(n) }, create: { id: F.activity(n), ...data }, update: data });
   }
 
-  // Three committees, a meeting each.
-  const committees: [number, string, string, { name: string; role: string; membershipId: string | null }[]][] = [
+  const college = { schoolId: sid, year, mark: "ZZ ", office: admin.id, principal: principal.id };
+  // Four committees, a meeting each. Of the internal one a member waits for the principal's word, so that the button is there to see.
+  const committees: [number | null, string, string, SampleMember[]][] = [
     [1, "GRIEVANCE", "ZZ Students' Grievance Redressal Committee", [{ name: "ZZ Principal", role: "Chair", membershipId: principal.id }, { name: "ZZ HOD Physics", role: "Member", membershipId: hod.id }, { name: "ZZ Student representative", role: "Special invitee", membershipId: null }]],
-    [2, "ANTI_RAGGING", "ZZ Anti-ragging Committee", [{ name: "ZZ Principal", role: "Chair", membershipId: principal.id }, { name: "ZZ Office", role: "Member", membershipId: admin.id }]],
+    [2, "ANTI_RAGGING", "ZZ Anti-ragging Committee", [
+      { name: "ZZ Dr Arvind Kelkar", role: "Chair", membershipId: principal.id, seat: "HEAD" }, { name: "ZZ Prof Samir Kadam", role: "Squad", membershipId: f2.id, seat: "TEACHER" }, { name: "ZZ Vaishali Gokhale", role: "Registrar", membershipId: admin.id, seat: "MEMBER" },
+      { name: "ZZ A parent of the first year", role: "", membershipId: null, seat: "PARENT" }, { name: "ZZ An officer of the police station", role: "", membershipId: null, seat: "POLICE" },
+    ]],
+    [null, "ICC", "ZZ Internal Committee", [
+      { name: "ZZ Dr Neha Apte", role: "", membershipId: f1.id, seat: "PRESIDING" }, { name: "ZZ Dr Swati Natu", role: "", membershipId: iqac.id, seat: "TEACHER" }, { name: "ZZ Prof Samir Kadam", role: "", membershipId: f2.id, seat: "TEACHER" },
+      { name: "ZZ Rekha Datar", role: "", membershipId: accounts.id, seat: "NON_TEACHING" }, { name: "ZZ Ajay Sathe", role: "", membershipId: tpo.id, seat: "NON_TEACHING", waits: true }, { name: "ZZ Adv Kamal Oak", role: "Of a women's association", membershipId: null, seat: "OUTSIDE" },
+    ]],
     [3, "IQAC", "ZZ Internal Quality Assurance Cell", [{ name: "ZZ Principal", role: "Chair", membershipId: principal.id }, { name: "ZZ IQAC coordinator", role: "Coordinator", membershipId: iqac.id }, { name: "ZZ Faculty 01", role: "Member", membershipId: f1.id }]],
   ];
   for (const [n, kind, name, members] of committees) {
-    const data = { schoolId: sid, kind, name, membersJson: JSON.stringify(members) };
-    await db.committee.upsert({ where: { id: F.committee(n) }, create: { id: F.committee(n), ...data }, update: data });
-    const m = { schoolId: sid, committeeId: F.committee(n), at: ist(-45 + n), actionTaken: n === 3 ? "ZZ Reviewed the AQAR draft and the feedback analysis." : "ZZ Met and reviewed the term's cases.", createdByUserId: admin.userId };
-    await db.committeeMeeting.upsert({ where: { id: pad("zziqacmeet", n) }, create: { id: pad("zziqacmeet", n), ...m }, update: m });
+    const committeeId = await sampleCommittee(db, college, { ...(n ? { id: F.committee(n) } : {}), kind, name, members });
+    const meeting = pad("zziqacmeet", n ?? 4);
+    const m = { schoolId: sid, committeeId, at: ist(-45 + (n ?? 4)), actionTaken: n === 3 ? "ZZ Reviewed the AQAR draft and the feedback analysis." : "ZZ Met and reviewed the term's cases.", createdByUserId: admin.userId };
+    await db.committeeMeeting.upsert({ where: { id: meeting }, create: { id: meeting, ...m }, update: m });
   }
+  await sampleCases(db, college, {
+    ragging: { by: f2.id, complainant: s2.id, about: s3.id, crime: false },
+    harassment: { by: f1.id, complainant: s2.id, about: exams.id, settled: false },
+    discipline: { student: s3.id },
+  });
 
   // The cycle: the last five academic years, two figures entered.
   const cycleData = { schoolId: sid, framework: "AFFILIATED_UG", institutionType: "COLLEGE", windowFrom: `${year - 4}-06-01`, windowTo: `${year + 1}-05-31`, status: "OPEN", enteredJson: JSON.stringify({ SANCTIONED_POSTS: { value: 6, byUserId: iqac.userId, at: new Date().toISOString(), fileIds: [] }, BANDWIDTH_MBPS: { value: 100, byUserId: iqac.userId, at: new Date().toISOString(), fileIds: [] } }), createdByUserId: iqac.userId };

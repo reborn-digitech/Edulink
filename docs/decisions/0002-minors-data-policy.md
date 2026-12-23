@@ -1,6 +1,6 @@
 # 0002 — Minors' data: what EduLink holds about a child, who sees it, and why
 
-Status: accepted (Phase 6). Fulfils decision 4 of [0001](0001-mobile-monorepo-and-production.md). Amended 14 November 2026 (texts, bus boardings, enquiries and expert applications kept one year, and a STOP never forgotten, [below](#amendment-of-14-november-2026--one-year-then-deleted-and-a-stop-never-forgotten)).
+Status: accepted (Phase 6). Fulfils decision 4 of [0001](0001-mobile-monorepo-and-production.md). Amended 14 November 2026 (texts, bus boardings, enquiries and expert applications kept one year, and a STOP never forgotten, [below](#amendment-of-14-november-2026--one-year-then-deleted-and-a-stop-never-forgotten)). Amended 23 December 2026 (whom a college seat was set aside for, and a college student's own phone and email, [at the end](#amendment-of-23-december-2026--whom-a-college-seat-was-set-aside-for-and-a-students-own-phone-and-email)); 22 December 2026 (an adult college student's mentor), 23 December 2026 (what of a person the assistant never reads) and 24 December 2026 (a college's case desk, its councils' letters, the code of conduct and four facts about teaching), each at the end.
 Written from the code as it stands on 2026-09-08 — every row cites the file it was read from. Where the code does less than a policy should, the [Gaps](#gaps) section says so; nothing below is a promise the code does not keep. See also decision 0012 (its points accepted 26 November 2026, its text 4 December 2026), "The amendment to point 32", which decides who counts as under eighteen where no date of birth is on record, and that only a school's office adds or changes a student's date of birth; row 2 of the inventory below is read with it. See also decision 0013 (accepted 5 December 2026), which says which school's office writes a person's date of birth, legal name and PEN where the person belongs to more than one school, how a school the operator has not checked keeps a pupil's PEN on its own record until the check, when two accounts are joined, and what another school is told; rows 2 and 28 of the inventory below and the section on rights and requests are read with it.
 
 ## Frame
@@ -34,7 +34,7 @@ Stored on the server means the Postgres database (`DATABASE_URL`); uploaded file
 | 13 | **Competition entries**: the child's name, score and rank against an organiser (`CompetitionEntry`) | Entering a competition | The child's school; the organiser; **never another school** — standings carry no children (`CompetitionStanding`, schema). Inert until a guardian consents (`competitions.ts`) | Server | Kept; a refused consent is not left as a row (`competitions.ts:425`) | **C** (s.9(1) for each entry) |
 | 14 | **Parent–teacher meetings** (`MeetingBooking`: child, parent, note) | Booking a slot | The teacher, the parent, the office | Server; phone in memory | Kept, cancelled rows kept with the reason | E |
 | 15 | **Teacher-review answers** by a pupil (`ReviewResponse`) | The school's review round | **Stored and never shown**: every read aggregates, the respondent is never traceable (schema comment) | Server | Kept | E |
-| 16 | **Mentoring / expert messages** with a child (`MentorThread`, `MentorMessage`) | A school-arranged mentor | Always the child's guardians and the school's admins as well as the child and the mentor; the expert has no tenant access until a guardian consents (`mentoring.ts`, `tenant-request.ts`) | Server | Kept; closing removes the expert's access on the next request | **C** |
+| 16 | **Mentoring / expert messages** with a child (`MentorThread`, `MentorMessage`) | A school-arranged mentor | Always the child's guardians and the school's admins as well as the child and the mentor; the expert has no tenant access until a guardian consents (`mentoring.ts`, `tenant-request.ts`). For a college student of 18 or more, see the [amendment of 22 December 2026](#amendment-of-22-december-2026--an-adult-college-students-mentor) | Server | Kept; closing removes the expert's access on the next request | **C** |
 | 17 | **Leaving certificate / portable record** (`SchoolRecord`: name, code, birthdate, class, conduct, counts; frozen at issue) | What a child carries to the next school | The child, active guardians, the issuing school's admin (`certificateFor`, `school-record.ts`); travels on `studentUserId` and survives even the school's removal (`School.removedAt` comment) | Server | Permanent; a mistaken departure can be undone (`undoDeparture`) | E |
 | 18 | **Notifications** about the child (e.g. "absent today" to a guardian) (`Notification`) | Telling people | The recipient only | Server; phone in memory (`(app)/notifications.tsx`). The **title and body also pass through Expo's push service and Apple/Google** to reach the phone (`apps/web/src/lib/expo-push.ts`) | **Auto-read after 90 days, read ones deleted after 365, unread never deleted by the tidy**; a school may set its own numbers (`School.notifAutoReadDays/notifExpireDays`, `apps/web/src/lib/notification-housekeeping.ts`; job `notifications:tidy` 03:30 daily, `jobs.ts`); the person can clear read ones (`apps/web/src/app/(app)/notifications/actions.ts`) | E, P |
 | 19 | **Push token and device model** (`DeviceToken`: Expo push token, platform, `Device.modelName`) | Delivering push | The server only; sent to Expo to route the message | Server. Registered after sign-in and on every start (`apps/mobile/src/lib/push.ts`) | **Deleted on sign-out** (`unregisterPush` → `DELETE /api/v1/me/devices`), retired when Expo says `DeviceNotRegistered` or after five failures (`expo-push.ts`) | S |
@@ -293,3 +293,176 @@ The first paragraph of the Frame now says it: access to every school is always o
 to the school, and the privacy page, the sign-up note, the home page, the store listings and the Safety Centre say
 so in the same words. What a visit row holds, how the school's screens word it, and the record of the decision are
 in [decision 0009](0009-operator-access-always-on.md).
+
+## Amendment of 22 December 2026 — an adult college student's mentor
+
+Asked who agrees to an outside mentor for a college student of 18 or more, and who may read the conversation, the owner answered on 22 December 2026 "Yes, the student". From 18 a college student alone agrees to a mentor, with no guardian's yes, and a pairing that waited for a guardian's yes waits for the student's own. A guardian reads the conversation, sees it in their list and is told of new messages only if the student has shared messages with them (the MESSAGES consent the other pages ask); this holds from the day the student turns 18, also for a conversation already running and what was written in it before. The office reads as before. Under 18 nothing changes, a college student with no date of birth on record counts as under 18, and schools stay as they are. (`apps/web/src/lib/mentoring.ts`; `apps/web/tests/gap-mentor.test.ts`.)
+
+## Amendment of 23 December 2026 — whom a college seat was set aside for, and a student's own phone and email
+
+This concerns colleges alone. A school's pupil record, its screens and its papers stay as they were.
+
+### The seat
+
+A college keeps, beside a student's enrolment in a programme, the kind of seat the student was admitted on and whom
+that seat was set aside for: women, other States, disability, defence families or orphans
+(`ProgrammeEnrolment.seatKind` and `seatShare`, and the same two on the `CollegeApplication` it came from). The
+owner was asked on 22 December 2026, "May a seat record that it was set aside for disability, a defence family or an
+orphan?", and answered "Yes, the kind only", after reading: "The seat is marked as set aside for one of these three
+groups, with no certificate number, percentage or type of disability."
+
+- **It says whom a seat was set aside for. It is never a fact about the student**, and nothing in the app may read it
+  as one: no list, paper or return says from it that a student has a disability, is an orphan or belongs to a defence
+  family. A return that asks for the student's own fact takes it from the student's record, or leaves it blank.
+- **Nothing beside the kind is kept or asked for**: no certificate number, no percentage and no type of disability, and
+  no field stands for any of them. The table "What the app deliberately does not hold" stands as it is.
+- **Who may see it is who may see the seat today**: the college's office and the desks that read a student's enrolment.
+  No teacher's list, no other student and no public page shows it.
+- **The assistant is not given it.**
+
+### The student's own phone and email
+
+A college student's record can hold the student's own phone and email (`PupilRecord.studentPhone` and `studentEmail`,
+and `CollegeApplication.studentPhone` before admission), beside the family's contact number of row 28. The accreditation
+council's student survey takes a list with each student's own email and phone, which the family's number is not.
+
+- **They are never a sign-in.** An account is not made, found or opened by them.
+- **They are never messaged.** No text, WhatsApp message or email goes to them.
+- **They are never shown to the assistant.**
+- The college's office writes and reads them. They go out only on a paper that asks for them, and with the person's own
+  copy of their data. They are kept and deleted with the pupil record they stand on (row 28).
+
+### Where it stands in the code
+
+The columns came with the migration `20261223100000_college_facts_ground`. It filled in the kind of seat where the old
+word was itself one (management, institute, NRI, minority or fee waiver), and left whom a seat was set aside for and the
+student's own phone and email empty for everybody. The office's page "Category and seat" (`/admin/academics/placing`) and
+the application for admission ask for them now, and are held to the points above.
+
+## Amendment of 23 December 2026 — what of a person the assistant never reads
+
+Asked whether the assistant may read private facts about a student or a member of staff, the owner answered on
+23 December 2026: "Close the private ones". It holds for schools and colleges alike. The pages themselves are as they
+were: whoever may open one still reads all of it there, and the assistant still names the page where it can.
+
+**Answers it does not read at all** (`apps/web/src/lib/assistant/doors.ts`, `NEVER_DOORS`), beside health, incidents and
+the pupil record, which were closed before:
+
+- a college mentor's notes on their students; what a student and an outside mentor wrote to each other;
+- the examination squad's desk, with its cases of unfair means; the anti-ragging desk, which says when each complaint came
+  and how it stands; a boarder's expulsion and what an anti-ragging round found;
+- complaints and the committees' meetings; the case desk, the code of conduct and the members of the two committees;
+- each student's social category and kind of seat; the year's teachers with why one is left out; the safety centre;
+- the register of the councils' letters, and a point put to a person by name.
+
+**What is taken out of an answer it otherwise reads** (`apps/web/src/lib/assistant/summary.ts`, `TAKEN_OUT`):
+
+- why somebody was away, on leave or excused a shortage of attendance, and why a teacher could not take a colleague's
+  lesson: the words, the kind ("sick" says it too), where a boarder went and what was answered. The days, the state and
+  the number of requests are still read;
+- cases of unfair means, on the page of a whole examination session, and why grace marks were asked for or refused;
+- a person's social category wherever another answer carries it, and on an application for admission the papers asked for,
+  the quota and the seat, which say it too;
+- why a person's access was paused, or an expert's pay;
+- the bank, UPI, PAN, provident-fund and ESI numbers a person is paid and taxed by, even their last digits, and an
+  expert's GSTIN, which has the PAN in it;
+- the words written to ask for, give or cancel something on account of a person's circumstances: a late registration, a
+  salary advance, a fee concession, a waived library fine, a cancelled seat or a seat over the intake, a refund beyond the
+  rules, a cancelled posting at a practice school, an outside mentor;
+- what stands under the title of a notice, which may be any of these: the words a leave was refused with, a mentor's
+  message, why messages were paused, the last digits of a new bank account, which pupil may be struggling. The title and
+  the day are still read, but for the titles that say such a thing themselves: unfair means, a case, a complaint under
+  appeal, an illness at school, a pupil who may need someone to talk to.
+
+**Still read**: a student's scholarships and concessions, their kind, their money and how they stand, because students ask
+about them. What people type for other ends is read as before, whatever they wrote: the first words of the last message in
+a conversation of their own, what a session with an expert was booked for, the note left for a substitute.
+
+A new page is held to the same: `apps/web/tests/gap-leaks.test.ts` makes an answer for every page the assistant may read
+from the page's own description, and fails if a field that bears the name of one of these facts reaches the model, or the
+reason or the kind of a leave. A fact under another name, or in words that somebody typed, it cannot know: whoever makes
+such a page adds it to `TAKEN_OUT` and to the list in that file.
+
+## Amendment of 24 December 2026 — a college's case desk, its councils' letters, the code of conduct and four facts about teaching
+
+This concerns colleges alone. A school's records, screens and papers stay as they were. The tables came with the
+migration `20261224100000_approvals_cases_marks_report`. The pages that ask for and show what follows are the case desk
+(`/cases`), the two sides' own page (`/staff/voice`, `/student/voice`), the register of approvals (`/admin/approvals`), a
+person's points (`/staff/points`) and the forms of a programme, a seat and a teacher. Each is held to the points below. The
+rules of the desk are decision [0015](0015-case-desk.md), those of the register decision
+[0014](0014-approvals-register-and-points.md).
+
+### A case of harassment, ragging or discipline
+
+Complaints were held before this and had no line here. A case holds the complaint, its people, its papers and its dated
+steps. "The committee" means the confirmed members who sit now on the internal committee (harassment) or on the
+anti-ragging committee (ragging), each only its own kind. "The head" is the principal, or, where the college has none, the
+office account that holds the head's pages. Whoever is named in a case has the party's page only, never the committee's or
+the head's.
+
+| Fact | Why it is needed | Who reads it | When it goes |
+|---|---|---|---|
+| The complaint, the day of the incident, the attachment | the inquiry; the three months' limit | the complainant, the committee, the head; in harassment the person complained of once the copy is sent, and in ragging never (0015, rule 4) | five years after the case closes |
+| The name of the complainant or of the person affected | relief and notices; to shut them out if they sit on the committee | the committee, the head; in harassment the person complained of, and in ragging never | the same |
+| The name of the person complained of | the copy, the answer, the order | the committee, the head, the complainant | the same; a ragging order also until the student has left |
+| The name of a witness | the hearing; to shut a member out | the committee only | the same |
+| Interim relief | the college must carry it out | the committee, the head, the complainant; the person complained of, what binds them | the same |
+| A hearing's note, a reply, terms of conciliation | fairness; proof on appeal | the committee; the head, for the settlement and the report | the same |
+| The police report: station, number, time | proof of the 24 hours | the committee, the head | the same |
+| Finding, order, reasons, period | to carry it out; the appeal | the committee, the head, both parties; in a matter of discipline the office, the head and the student | the same; a ragging order also until the student has left |
+| An appeal: to whom, its day, its result | the order may change | the same as the order | the same |
+| When and how it was received; the reason for a late complaint | every legal day runs from it; the rule asks for the reason in writing | as the complaint; the day also the office and the quality cell | the reason after five years; the day stays |
+| A random reference of eight letters and digits | to name a case in a notice without naming a person | whoever may know that the case exists | stays |
+| A hold (court, police, council) | it stops the deletion | the committee, the head | when it is lifted |
+| Who opened a case, when, in which seat | to show who looked | the head, the presiding member | with the case |
+| Somebody entered by mistake: the name and why it was taken off | so that the record of the case stays true | the committee, and whoever took it off | with the case |
+| A committee member's seat and term | the right to read; the public list | everybody (names and seats); the access rule (the account) | kept |
+| A student's signature under the code of conduct | the Act asks for it | the student, the office | with the student's record |
+
+After five years the words, the names, the papers, the steps and the openings are deleted. The kind, the days received,
+ended and closed, the finding and the action stay, with no person, for the yearly report. A hold stops the deletion.
+`retention:sweep` does it in the night after the day five years on, by the college's own calendar, counted from the last
+closing; `RETENTION_CASES_YEARS` holds the figure (5, from 3 to 100). The complaint's row is emptied and stays, as the old
+counts read it, and the lines of the college's log about it go too. A ragging order entered against a name without an
+account goes after five years, as nobody can say when its student leaves. Dumps hold the deleted words 14 days more.
+Caste, health and category are never asked, and no amount is recorded.
+
+Where a case of ragging names the principal and no member of the committee is free to take it, the office opens a narrow
+part of it alone: the police report and the letters to the district and the university, and the days they are due. It reads
+what it entered itself, and neither the complaint nor a name.
+
+**A person's own download** of their own data says what they already know: a complaint of theirs with its result, once they
+were told it, and an order against them, with nobody else's name (`apps/web/src/lib/cases/export.ts`). It never says that a
+case about them is open or that they are a witness. The college's log records the download and not that it held a case. The
+certificate desk is told one thing of a student, yes or no: whether an order for ragging stands
+(`apps/web/src/lib/cases/ragging-order.ts`).
+
+**Never** in a guardian's page, notice or download, the assistant, search, evidence for accreditation, a peer visit, a
+list to export, or the phone's offline store. The company's team opens no case
+([0009](0009-operator-access-always-on.md)). The college's log gets one line for a case, with its reference and no
+person. The database itself answers for these tables only inside the case desk (`app.case_desk`, set by `forCaseDesk` in
+`apps/web/src/lib/tenant-context.ts`), and an opening once written can be neither changed nor removed by the app.
+
+What existed before: each harassment and ragging complaint received a case with the same dates, its words left where they
+were. One that was decided is closed, with the finding "not recorded". An open one is not shown to the committee until the
+student has said whom it is about. The committees' members were copied as names alone, so nobody gained access.
+
+### A council's letter and its points
+
+The register of approvals holds the college's letters, not people. Two names stand in it: who typed a letter, and the one
+person of the staff who is asked to answer a council's point. That person reads the point and its letter while they are
+named on it, writes only the reply, and their name goes from it when they leave. The letters are read by the office, the
+quality cell's coordinator and the principal, are never evidence and are never shown to the assistant.
+**The trust that runs a college is not kept**: a lease or a registration can be kept as a paper with its last day,
+without the trustees' names.
+
+### Four facts about study and teaching
+
+- **How a student came into the programme** (first year, lateral, into a vacant place in the second year, multiple entry,
+  by transfer) and the year of study joined: the councils count first-year seats and direct entry apart. The office
+  writes it. Read where the seat is read. "Not said" stays "not said".
+- **A programme's most years from admission**: a fact of the programme, not of a student.
+- **Whether a teacher's master's degree is in engineering**: AICTE's rule on the teachers of an engineering programme
+  asks. Read by the teacher, the office and the quality cell.
+- **Whether other duties lower a teacher's hours**, yes or no. **Which duties, or why, is not asked and not kept**: the
+  reason could be one of health.

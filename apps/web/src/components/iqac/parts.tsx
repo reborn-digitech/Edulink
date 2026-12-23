@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CheckCircleIcon, InfoIcon, WarningIcon } from "@phosphor-icons/react/ssr";
-import { SURVEY_SCALE, type BenchmarkStatus, type SurveyKind } from "@edulink/contracts";
+import { SURVEY_SCALE, grievanceAppealTo, type BenchmarkStatus, type SurveyKind } from "@edulink/contracts";
 import { BenchmarkLabel } from "./benchmark-status";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,9 @@ import { ActionForm } from "@/components/ui/action-form";
 
 /** A translator for dictionary keys built from a coded value ("iqac.kind." + the code): the coded lists and the keys are kept in step by the i18n tests. */
 export const keyed = (t: Translate) => (key: string) => t(key as TranslationKey);
+
+/** Whether a teacher's master's degree is an M.E. or M.Tech; "not said" is read out as such, and never as a no. */
+export const masterWords = (t: Translate, is: boolean | null | undefined): string => t("iqac.masterLine", { answer: t(is == null ? "iqac.masterNotSaid" : is ? "iqac.answerYes" : "iqac.answerNo") });
 
 /** Every sentence of the three dictionaries, gathered once: what IqacFlash will print. */
 let SENTENCES: Set<string> | null = null;
@@ -96,9 +99,21 @@ export function DeskNav({ t, here }: { t: Translate; here: string }) {
   );
 }
 
+/** In words. Marathi's own digits are not used anywhere else on a page, so the Latin ones are asked for. */
 export const day = (key: string, locale: string) => {
   const [y, m, d] = key.split("-").map(Number) as [number, number, number];
-  return new Intl.DateTimeFormat(locale === "en" ? "en-IN" : `${locale}-IN`, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+  return new Intl.DateTimeFormat(locale === "en" ? "en-IN" : `${locale}-IN-u-nu-latn`, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+};
+
+/** A complaint's state, its due day and its appeal in words: ragging and harassment keep limits and an appeal of their own. */
+export const complaintWords = (t: Translate, g: { kind: string; status: string }) => {
+  const tt = keyed(t);
+  const to = grievanceAppealTo(g.kind);
+  return {
+    status: g.status === "ESCALATED" && to !== "OMBUDSPERSON" ? t("iqac.underAppeal") : tt("iqac.grievanceStatus." + g.status),
+    due: (date: string) => (to === "OMBUDSPERSON" ? t("iqac.dueLine", { date }) : t("iqac.inquiryDueLine", { date })),
+    appeal: (ordinary: string) => (to === "OMBUDSPERSON" ? ordinary : tt("iqac.appealTo." + to)),
+  };
 };
 
 export type VoiceSurvey = { id: string; kind: SurveyKind; title: string; closesOn: string; answered: boolean; questions: { code: string; label: string }[] };

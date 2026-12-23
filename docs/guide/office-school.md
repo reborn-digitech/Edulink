@@ -41,7 +41,7 @@ The "School calendar" at `/admin/calendar` holds the "Academic year", the "Terms
 
 1. Under "Academic year" press "Start the academic year" (later "Add next year"), fill "Year name" (for example 2026–27), "Starts" and "Ends", then "Add this year". The first year becomes the current one; a later one shows "Waiting" until you move into it.
 2. Under "Terms" fill "Term name", "Starts" and "Ends" and press "Add". Terms may not overlap. A term is closed with "Mark finished" and reopened with "Reopen".
-3. Under "Add to the calendar" fill "What is it", "Kind", "Starts", tick "It lasts more than a day" to set "Ends", add a "Note", and press "Add to calendar". The kind "Competition — the school is open; pupils may enrol" adds a competition the school runs: "One line about it", "Enrolment closes" (the event's last day when left empty), "Lowest year" and "Highest year", "Pupils may enrol" (off, the event is on every agenda for information only), "Internal board" ("No internal board", "Board for staff only", "Board for the whole school") and "A pupil's own enrolment waits for a guardian's yes". The competition and its calendar entry are made together; the entry's line shows "Enrol by {date}", the board and how many pupils are taking part, with "Open the competition" for its page, where entries and results are recorded. "Edit" changes both; "Remove" takes it off the calendar and keeps the competition, withdrawn, when pupils had entered. Only a holiday warns teachers off marking attendance.
+3. Under "Add to the calendar" fill "What is it", "Kind", "Starts", tick "It lasts more than a day" to set "Ends", add a "Note", and press "Add to calendar". The kind "Competition — the school is open; pupils may enrol" adds a competition the school runs: "One line about it", "Enrolment closes" (the event's last day when left empty), "Lowest year group" and "Highest year group", "Pupils may enrol" (off, the event is on every agenda for information only), "Internal board" ("No internal board", "Board for staff only", "Board for the whole school") and "A pupil's own enrolment waits for a guardian's yes". The competition and its calendar entry are made together; the entry's line shows "Enrol by {date}", the board and how many pupils are taking part, with "Open the competition" for its page, where entries and results are recorded. "Edit" changes both; "Remove" takes it off the calendar and keeps the competition, withdrawn, when pupils had entered. Only a holiday warns teachers off marking attendance.
 4. The list under "This school's calendar" shows "Coming up" or the "Whole year", with "Edit {name}" and "Remove {name}" on each entry; "Staff away" shows approved leave and "Birthdays" the staff birthdays.
 
 Exams report into a term and report cards are built from one; a school that reports once a year needs no terms. Fees and trends need the academic year set here.
@@ -102,7 +102,7 @@ Parents get a link to accept; the guardianship exists when they do. A pupil with
 
 ## How do I look after the directory?
 
-"People" at `/admin/people` lists everyone, with "Search the directory", "Filter by class", "Sort by", the tabs "In the school", "Paused ({count})", "Left ({count})" and "Everyone", and "Export CSV" and "Export Excel".
+"People" at `/admin/people` lists everyone, with "Search the directory", "Filter by class", "Sort by", the tabs "In the school", "Paused ({count})", "Left ({count})" and "Everyone", and "Export CSV" and "Export Excel" (a list of more than 5,000 people comes in parts, each with its own links).
 
 1. Open a row's menu ("Actions for {name}").
 2. For staff: "Staff record…" ("Staff number", "Designation", "Qualification", "Joined the school on", "Joined service on", "Date of birth", "Leave days a year", and the UDISE+ fields "Gender", "Social category", "Highest academic qualification", "Highest professional qualification", "Nature of appointment", "Subject appointed for"), "Subjects…" and, at a college, "Duties".
@@ -130,7 +130,7 @@ A pupil with "No guardian linked" cannot be told. The office may also mark a cla
 
 1. Pick the "Day" ("Previous day", "Today", "Next day"). A closed day says "Closed: {name}".
 2. Mark each person, or press "Mark everyone present", add a "Note" where needed, and press "Save the register". An approved leave shows itself as "On leave".
-3. Press "Change the check-in time" to set "Staff day starts" and "Grace" (minutes), then "Save". A person who checks in on their own phone after the grace is late.
+3. Press "Change the check-in time" to set "Staff day starts" and "Grace" (minutes), then "Save". A person who checks in on their own phone after the grace is late. At a college somebody may have an "Own starting time" on "Staff record…", and a check-in on a closed day is kept as "On duty": never late, and counted apart under "Duty on closed days".
 4. The month table ("Present", "Late", "Half", "Absent", "Leave", "Unmarked", "In") downloads with "Download the month (CSV)" or "Download the month (Excel)".
 
 A person marked absent or on leave has their lessons listed on the substitutions board. A locked payroll month reads unpaid leave and absence from this register.
@@ -247,10 +247,10 @@ A receipt is frozen as issued and the family reads it from their own pages.
 
 "UPI payments to confirm" at `/admin/fees/claims` lists the families who paid to the school's UPI id and gave a UTR; the fees overview links the other bulk tools.
 
-1. Check each claim's "UTR" against the bank statement and press "Confirm" (a receipt is issued) or "Reject" with "Tell the family why". "Match a bank statement" pastes a "Statement CSV", "Match", then "Confirm {count} matched".
+1. Check each claim's "UTR" against the bank statement and press "Confirm" (a receipt is issued) or "Reject" with "Tell the family why". "Match a bank statement" pastes a "Statement CSV", "Match", then "Confirm {count} matched"; it too takes 2,000 lines at most at one time.
 2. On "Dues", "Send reminders to everyone overdue" texts the overdue families.
 3. On `/admin/fees`, "Download collections (CSV)", "Download collections (Excel)", "Download outstanding (CSV)" and "Download outstanding (Excel)" cut the registers between "From" and "To".
-4. "Import a bank statement" matches pasted credits to pupils by UTR, cheque number or student code ("Check the statement", "Record the matched lines").
+4. "Import a bank statement" matches pasted credits to pupils by UTR, cheque number or student code ("Check the statement", "Record the matched lines"). A statement of more than 2,000 lines is refused: paste it in parts, each beginning with the heading line.
 5. "Carry forward to the new year" ("From", "To", "Carry forward") turns every pupil's outstanding into an opening balance in the new one.
 
 "Tally export" at `/admin/fees/tally` downloads "Receipts and refunds" between "From" and "To", and a locked payroll "Month", as "Tally XML" or "Day book (CSV)"; "Ledgers the vouchers name" lists the ledgers to create in Tally first.
@@ -347,7 +347,7 @@ Under each line already signed, the paper also prints who signed it and the offi
 "Filings" at `/admin/filings` cuts the returns from what the app already holds. Nothing is uploaded from here: download a sheet and paste or check it on the portal.
 
 1. Under "What the portals know the school as" fill "UDISE+ code", "Board", "Affiliation or index number", "Medium of instruction", "District", "Block" and "Management", then "Save".
-2. "Ready to file" says "{ready} of {total} pupils have every UDISE+ field" and "{ready} of {total} teachers have every profile field", with "Pupil records", "Staff records" and "Ask the families".
+2. "Ready to file" says "Pupils with every UDISE+ field: {ready} of {total}" and "Teachers with every profile field: {ready} of {total}", with "Pupil records", "Staff records" and "Ask the families".
 3. Under "Sheets" download, as "CSV" or "Excel", the UDISE+ student sheet, the enrolment tables, the teacher profile, and per "Grade" the CBSE candidates or the Maharashtra board's pre-list.
 
 Codes follow the UDISE+ bulk sheet; Aadhaar is always blank. Every download is recorded in the safety centre because each names children; only an admin can download them.
@@ -423,7 +423,7 @@ Only when the school has the Hostel module on. "Hostel" at `/admin/hostel` is th
 3. Add rooms with "Room number", "Floor", "Beds" and "Kind of room", then "Add the room".
 4. "Give a pupil a bed": "Pupil", "Bed", "From", then "Give the bed"; "Give up the bed" ends it with a "Last day".
 
-The warden takes the roll call, decides leave, keeps the visitor book and proposes an expulsion; the office may correct a roll call and propose one too. A hostel fee is charged through the fees module.
+The warden takes the roll call, decides leave, keeps the visitor book and proposes an expulsion; the office may correct a roll call and propose one too. The hostel fee is charged under Fees.
 
 ## How do I run the stores and the asset register?
 
@@ -431,9 +431,9 @@ Only when the school has the Inventory module on. "Inventory and assets" at `/ad
 
 1. "Categories and vendors": "Add category" with "Name" and "Rate a year (%)"; "Add vendor" with "Name", "Phone", "GSTIN", "Address".
 2. "Items": "Add or change an item" with "Code", "Name", "Category", "Unit", "Reorder at", "Kind", then "Save item".
-3. "Purchases": "Record a bill" with "Vendor", "Date of the bill", "Invoice number", "Place", "Scan of the bill" and its "Lines"; a line that names an item brings that many into stock. Nothing here pays anyone.
+3. "Purchases": "Record a bill" with "Vendor", "Date of the bill", "Invoice number", "Place", "Scan of the bill" and its "Lines"; a line that names an item brings that many into stock. A bill cannot be dated after today, and where the vendor already has a bill of the same number, the form shows the earlier one's day and amount and asks for a yes. Nothing here pays anyone.
 4. "Movements": "Record a movement" ("Item", "Kind", "Quantity", "Place", "Issued to", "Room", "Department", "Reference"), and "Stock-take" ("Count this place", "Save the count for {location}"). Stock is never negative.
-5. "Assets": "Add an asset" with "Tag number", "Name", "Category", "Vendor", "Bought on", "Cost", "Warranty until", "Place", "Custodian", "Condition", "Depreciation" and "Rate a year (%)". On an asset: "Change the custodian", "Move it", "Seen today", "Send for repair", "Back from repair", "Dispose of it" (final). "Print tags" prints QR tags.
+5. "Assets": "Add an asset" with "Tag number", "Name", "Category", "Vendor", "Bought on", "Cost", "Warranty until", "Place", "Custodian", "Condition", "Depreciation" and "Rate a year (%)". On an asset: "Change the custodian", "Move it", "Seen today", "Send for repair", "Back from repair", "Dispose of it" (final). "Print tags" prints QR tags, 400 to a file. A long register shows its first 2,000 assets and says so; "Look up" by "Tag number or name" finds the others, and the CSV has them all.
 6. "Asks": "Give it" (from a "Place") or "Decline" with "Why not".
 
 "Reports" offers "Stock on hand", "Used month by month", "Assets by place", "Assets by custodian", and "Stock on hand (CSV)" and "Fixed-asset register (CSV)" (or Excel). Your own things are at "Things issued to me" (`/account/items`).
@@ -442,18 +442,37 @@ Only when the school has the Inventory module on. "Inventory and assets" at `/ad
 
 Only when the school has the Payroll module on. "HR and payroll" at `/admin/payroll` has "Overview", "Salaries", "Structures", "Advances" and "Statutory settings". No money moves through the app: the bank file goes to your bank.
 
-1. "Statutory settings": "Provident fund (PF)", "PF on the whole basic, past the wage ceiling", "Employees' State Insurance (ESI)", "Professional tax", "Employer's name on the payslip", "PF establishment code", "ESI employer code", then "Save". "The rates in force" are the published ones; your accountant should confirm them.
-2. "Structures": "New structure" with "Name" and components ("What the slip calls it", "Worked out as", "Value"), then "Make the structure".
-3. "Salaries": for each person "Structure", "From", "Basic a month", "PF UAN", "ESI number", "PAN", "Paid by", "Bank account number", "IFSC", "Bank", then "Save the salary". The PAN and account are sealed and shown by their last four.
-A new "From" date on a salary is a revision; the earlier salary stays for the months before it.
+1. "Statutory settings": "Provident fund (PF)", "PF on the whole wages, past the wage ceiling", "Employees' State Insurance (ESI)", "Professional tax", "Employer's name on the payslip", "PF establishment code", "ESI employer code", then "Save". "The rates in force" are the published ones; your accountant should confirm them.
+2. "Structures": "New structure" with "Name" and components ("What the slip calls it", "Worked out as", "Value"), then "Make the structure". A special or another earning also has "Counts as wages for PF and ESI": leave it ticked unless your accountant says that it is not wages.
+3. "Salaries": for each person "Structure", "From", "Basic a month", "PF UAN", "Pension scheme (EPS)", "ESI number", "PAN", "Paid by", "Bank account number", "IFSC", "Bank", then "Save the salary". The PAN and account are sealed and shown by their last four. "Pension scheme (EPS)" says whether the person is a member; while it reads "Not said" the slip takes them for one.
+A new "From" date on a salary is a revision: where it falls inside a month, the days before it are paid on the earlier salary and the days from it on the new one, and the slip shows both. To bring somebody into provident fund from a day, save their salary with that day as "From" on a structure that carries PF: their share starts on that day. To take somebody out, save it on a structure without PF: the days before it still carry their share. The place in the pension scheme goes by the day too: for somebody who was outside the scheme until 17 September 2026 and is in it from that day, choose "Not a member" on the earlier salary, and save the salary again with that day as "From" and "A member". Where an earlier salary has no answer and the answer is the same for it, tick "Put the same answer on the earlier salaries that have none" when you save: nothing else of those salaries changes.
+
+## How is provident fund worked out on a slip?
+
+A slip takes 12% of the month's PF wages from the employee and 12% from the employer, on wages up to ₹25,000 a month since 17 September 2026 (₹15,000 before that day). Of the employer's share, 8.33% of those wages goes to the pension scheme until the day the person turns 58, and the rest to their own fund. A member who has put their pension off may go on to 60: choose "A member, pension put off past 58" on their salary, and mark them for deferred pension on the EPFO portal too, which refuses the share otherwise.
+
+1. PF wages are basic pay, dearness allowance and every other earning except house rent, conveyance and what a structure leaves out, and never less than half of the whole pay.
+2. "PF on the whole wages, past the wage ceiling" in "Statutory settings" takes both shares past the limit. The pension's part still stops at it. The fund asks that each person and the employer agree to this in writing.
+3. The run marks a slip the office should look at: "Within the PF limit, but no PF is taken" (everyone on wages up to the limit has to be in the fund), "Pension scheme: say on the salary from {from} whether they are a member" (it names the first day of the salary that has no answer), "Within the PF limit, but out of the pension scheme", "Arrears: say how much is PF wages, and for which months" and "Arrears: check what was taken for the earlier months". It also names anyone with no date of birth on their staff record, because the pension share stops by it.
+4. The slip does not work out an international worker's share (no limit applies to them), a pension on higher wages that EPFO has accepted, or an extra share somebody chooses to pay. Ask your accountant.
+5. A locked month stays as it was. Where its provident fund was wrong, it is put right on the EPFO portal with a Revised Return for that month; the app makes no file for one. A share missed in one month may not simply be taken from a later salary, so ask your accountant first.
+
+## How are ESI, professional tax and an advance worked out on a slip?
+
+1. ESI takes 0.75% from the employee and 3.25% from the employer, on the same wages as PF: house rent and conveyance are left out, and the wages are never less than half of the whole pay. It is taken where those wages, for a full month, are within ₹21,000.
+2. Somebody whose pay passes the limit stays covered until the end of September or of March, whichever comes first, and both shares are taken on the higher pay. The slip says how long the cover runs. The run marks a slip "Covered by ESI, but no ESI is taken" where the law covers the person and their salary's structure has no ESI line: save the salary on a structure with "ESI" and "ESI (employer)", then draw the run again. Nothing is taken until you do. For a person with a disability the limit is ₹25,000. The platform does not ask who that is, so a slip goes by the ₹21,000 for them too: where it takes no ESI and those wages are within ₹25,000, work out their two shares with your accountant and file them on the ESI portal yourself.
+3. Professional tax is taken as for a man where the staff record has no gender. The run marks the slip "No gender on the staff record: professional tax is taken as for a man" where that costs the person money: fill in "Gender" on "Staff record…", then press "Draw again from the register". For somebody from whom professional tax is not due, choose "Not due" under "Professional tax due" on "Salaries": no tax is taken from the day that salary takes effect. A draft drawn before says "Professional tax has changed: draw the run again"; a locked run keeps its figures.
+4. An advance is taken back only while all the deductions of a month together stay within half of its wages. The rest of its instalment waits for later months, and the slip says how much. PF, ESI, professional tax and income tax are never put off. A deduction you typed is not cut either: the run marks the slip "Deductions pass half of the wages", and you lower it. The limit does not reach an institution whose "Management" under "Filings" is the Government.
+5. A run drawn before these rules is marked "On older pay rules: draw the run again" and cannot be locked until it is. A locked month stays as it was.
 
 ## How do I run the month's payroll?
 
-"Monthly runs" on `/admin/payroll` drafts a month from the staff register, approved leave and the salaries; unpaid leave and unexcused absence lose pay.
+"Monthly runs" on `/admin/payroll` drafts a month from the staff register, approved leave and the salaries; unpaid leave and unexcused absence lose pay. Half a day's work on a day of approved paid leave loses none.
 
-1. Choose "Month" and press "Draft this month". On the run (`/admin/payroll/runs/{month}`) open a slip to set "Arrears", "TDS this month", "Loss-of-pay days" and "Note on the slip" ("Save the slip"); "Draw again from the register" takes in today's register; tick "I have checked every slip" and press "Lock the run".
-2. After locking, "Files for the portals and the bank" cuts the PF ECR, ESI, bank advice, PT and TDS files; "Share the payslips with the head" lets the principal read the slips.
-3. "Advances": "Record an advance" ("Who", "Amount", "Taken back each month", "What for"), or answer a member's ask with "Record it" or "Decline".
+1. Choose "Month" and press "Draft this month". On the run (`/admin/payroll/runs/{month}`) open a slip to set "Arrears", "TDS this month", "Loss-of-pay days" and "Note on the slip" ("Save the slip"); "Draw again from the register" takes in today's register and salaries. If a salary, a structure, a setting, a place in the pension scheme, a date of birth or the "Management" under "Filings" changes after the draft was drawn, the slip is marked "Salary or another fact changed: draw the run again" and the run does not lock until you do. Then tick "I have checked every slip" and press "Lock the run".
+2. For somebody in the provident fund, arrears carry it too: give "Of the arrears, wages for PF, ESI and the limit on deductions" (basic pay, dearness allowance and every other earning that counts as PF wages; the one figure sets all three), "Arrears from the month" and "Arrears to the month". Where none of it is PF wages, type 0 and give the months all the same: house rent alone can raise the PF wages of a month by the half of the pay. Save the raise under "Salaries" first, with the day it starts from: arrears for several months are then shared over them by what each was paid short, and where the raise starts inside a month they go to its days from that one. Where the salary on record does not say so, they are shared evenly. Each month is worked out on its own days, the limit of its own time and the setting it was paid on; a month whose payslip took no provident fund takes none on its arrears. For a month with no payslip here, the slip says under "Arrears" what was taken as already paid. If another month that paid arrears for the same months is locked first, the slip is marked "Arrears: their provident fund has changed, draw the run again", and the run does not lock until you do.
+3. After locking, "Files for the portals and the bank" cuts the PF ECR, ESI, bank advice, PT and TDS files, and "PF arrears return (EPFO)" where the run paid provident fund on arrears: it is filed apart from the monthly return. Each month's shares are rounded by themselves, so the pension in the whole file can differ by a few rupees from 8.33% of its wages. "Share the payslips with the head" lets the principal read the slips.
+4. "Advances": "Record an advance" ("Who", "Amount", "Taken back each month", "What for"), or answer a member's ask with "Record it" or "Decline".
 
 Each person is told their slip is ready when the run locks and reads it at "My payslips" (`/account/payslips`), where yours are too, with "Ask for an advance". "Yearly statement" gives a person's earnings statement.
 
@@ -475,7 +494,7 @@ Shalaghar's operator switches Vidura on for a school, under the student and teac
 1. Fill the "Helpline sentence" shown to a pupil whose question is about hurting themselves; left blank, the national helpline is named.
 2. Press "Save"; the toast reads "Vidura's settings are saved."
 
-When a pupil's question suggests they may be struggling, the school's counsellor (a staff record whose designation names a counsellor), else the head, else the office is told who, never their words.
+When a pupil's question suggests they may be struggling, the school's counsellor (a staff record whose designation names a counsellor; one for admissions, business or legal matters does not count), else the head, else the office is told who, never their words.
 
 ## How do I ask Vidura, and what will it answer?
 
@@ -517,7 +536,7 @@ Nobody here can see anything of the school until you let them in.
 
 "Messages" at `/remarks` holds every conversation between your staff, your pupils and their families. "New message" writes to anyone at the school or opens a thread about a pupil with the family in it.
 
-"Social Media" at `/bulletin` is the school's feed: "Share something" posts to everyone you choose ("Who is it for?"), and "Share with every school" puts a post on the global feed. "Student council" at `/bulletin/council`: "Name the council" ("Council name"), list "Members" by student code with a role each, and post "A notice from the council" ("Title", "Notice", "For"); a member's notice waits for the office's review, the office's is live. "Experts" at `/experts` books time with a curated expert; "Mentoring" at `/mentoring` pairs a pupil with an expert ("Set up mentoring"), and a guardian must agree before it starts. "Sessions" at `/admin/sessions` lists every session your pupils asked for or booked, which the office may cancel, with the switch "Let our teachers offer free one-to-one guidance to our pupils". A competition the school runs is added on the "School calendar" (above) and reaches every pupil's and guardian's agenda, where they enrol; `/competitions` lists them and, while the operator has the competition marketplace on, the platform's competitions for every school. The office records entries' results from a competition's page. "Enquiries" at `/enquiries` are conversations with families and teachers who asked about admission or a vacancy; the school's side may close one.
+"Social Media" at `/bulletin` is the school's feed: "Share something" posts to everyone you choose ("Who is it for?"), and "Share with every school" puts a post on the global feed. "Student council" at `/bulletin/council`: "Name the council" ("Council name"), list "Members" by student code with a role each, and post "A notice from the council" ("Title", "Notice", "For"); a member's notice waits for the office's review, the office's is live. "Experts" at `/experts` books time with a curated expert; "Mentoring" at `/mentoring` pairs a pupil with an expert ("Set up mentoring"), and a guardian must agree before it starts; at a college a student of 18 or older agrees in the guardian's place. "Sessions" at `/admin/sessions` lists every session your pupils asked for or booked, which the office may cancel, with the switch "Let our teachers offer free one-to-one guidance to our pupils". A competition the school runs is added on the "School calendar" (above) and reaches every pupil's and guardian's agenda, where they enrol; `/competitions` lists them and, while the operator has the competition marketplace on, the platform's competitions for every school. The office records entries' results from a competition's page. "Enquiries" at `/enquiries` are conversations with families and teachers who asked about admission or a vacancy; the school's side may close one.
 
 ## How do I post a vacancy?
 

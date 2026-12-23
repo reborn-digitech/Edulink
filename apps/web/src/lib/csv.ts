@@ -397,8 +397,11 @@ export function parseIntakeDate(raw: string): string | null {
  * column is the child's address and which the parent's is how a child gets
  * their parent's invitation. A file with no recognisable name column is
  * reported as such rather than read as names.
+ *
+ * `college`: whether the list is a college's, where a column headed only
+ * "email" is the student's own address (below).
  */
-export function parseIntakeCsv(input: string, today: string): IntakeCsvResult {
+export function parseIntakeCsv(input: string, today: string, college = false): IntakeCsvResult {
   const { headers, rows, lineNumbers } = parseCsv(input);
   const key = (aliases: readonly string[]) => headers.find((h) => aliases.includes(h));
   const col = {
@@ -407,7 +410,10 @@ export function parseIntakeCsv(input: string, today: string): IntakeCsvResult {
     className: key(INTAKE_HEADERS.className),
     // "email" alone means the pupil's only when a separate guardian column exists
     // to disambiguate it; a lone "email" column on an admission list is far more
-    // often the parent's. Ask for "pupil email" to mean the child.
+    // often the parent's. Ask for "pupil email" to mean the child. That is a
+    // SCHOOL's list: on a college's the plain column is the student's own, and
+    // read as a parent's it would invite each student as their own guardian, so
+    // at a college only a column that says parent or guardian invites one.
     pupilEmail: key(INTAKE_HEADERS.pupilEmail),
     guardianEmail: key(INTAKE_HEADERS.guardianEmail),
     guardianName: key(INTAKE_HEADERS.guardianName),
@@ -416,7 +422,7 @@ export function parseIntakeCsv(input: string, today: string): IntakeCsvResult {
     pen: key(INTAKE_HEADERS.pen),
     admissionDate: key(INTAKE_HEADERS.admissionDate),
   };
-  if (col.pupilEmail && ["email", "email address", "e-mail"].includes(col.pupilEmail) && !col.guardianEmail) {
+  if (col.pupilEmail && ["email", "email address", "e-mail"].includes(col.pupilEmail) && !col.guardianEmail && !college) {
     col.guardianEmail = col.pupilEmail;
     col.pupilEmail = undefined;
   }

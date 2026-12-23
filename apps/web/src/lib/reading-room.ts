@@ -5,7 +5,8 @@ import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { assertModuleOn } from "./modules";
-import { dateKeyInZone, isDateKey, todayKey, zonedStartOfDay } from "./dates";
+import { dateKeyInZone, formatDateKey, isDateKey, todayKey, zonedStartOfDay } from "./dates";
+import { isCollegeKind } from "./institution";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 
@@ -26,6 +27,12 @@ import type { Role } from "./constants";
  * inside is refused 409. A visit is filed under the school-zone day it began;
  * a visit never signed out stays open and the day report says so — nothing
  * closes it behind the desk's back.
+ *
+ * A VISIT LEFT OPEN ON AN EARLIER DAY, at a college (EXTRA-C07), does not
+ * stand in the way of the next one: signing in records today's visit and says
+ * which day is still open, and the desk closes that one with the time the
+ * reader left, on its own day. "Now" closes an earlier day's visit only for a
+ * reader who stayed past midnight (NIGHT_STAY_MS).
  */
 
 const DESK: readonly Role[] = ["LIBRARIAN", "ADMIN"];
@@ -33,14 +40,17 @@ const DESK_READ: readonly Role[] = ["LIBRARIAN", "ADMIN", "PRINCIPAL"];
 /** The library's borrowers (library.ts MEMBER_ROLES): the pupil and every member of staff. */
 const READER_ROLES: readonly Role[] = ["STUDENT", "TEACHER", "ADMIN", "PRINCIPAL", "LIBRARIAN", "WARDEN", "DRIVER", "FACULTY", "HOD", "EXAM_CONTROLLER", "IQAC", "TPO", "ACCOUNTS"];
 type Tx = typeof db;
-type Desk = { schoolId: string; userId: string; role: Role; timeZone: string };
+type Desk = { schoolId: string; userId: string; role: Role; timeZone: string; college: boolean };
+/** How long after coming in an earlier day's visit still reads as one stay past midnight; later, the sign-out was forgotten. */
+const NIGHT_STAY_MS = 12 * 60 * 60_000;
+const dayOf = (dayKey: string) => formatDateKey(dayKey, { day: "2-digit", month: "2-digit", year: "numeric" });
 
 async function deskOf(ctx: ActiveContext, mode: "write" | "read"): Promise<Desk> {
   const roles = mode === "write" ? DESK : DESK_READ;
   if (!ctx.schoolId || !ctx.membershipId || !ctx.role || !roles.includes(ctx.role)) throw new AccessError("access.wrongRoleForThisAction");
   await assertModuleOn(ctx.schoolId, "LIBRARY");
-  const zone = (await db.school.findUnique({ where: { id: ctx.schoolId }, select: { timezone: true } }))?.timezone ?? "Asia/Kolkata";
-  return { schoolId: ctx.schoolId, userId: ctx.user.id, role: ctx.role, timeZone: zone };
+  const school = await db.school.findUnique({ where: { id: ctx.schoolId }, select: { timezone: true, kind: true } });
+  return { schoolId: ctx.schoolId, userId: ctx.user.id, role: ctx.role, timeZone: school?.timezone ?? "Asia/Kolkata", college: isCollegeKind(school?.kind ?? "SCHOOL") };
 }
 
 const READER = { id: true, role: true, user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE" as const }, select: { class: { select: { name: true } } }, take: 1 } } as const;
@@ -75,28 +85,50 @@ function viewOf(v: { id: string; membershipId: string; dayKey: string; inAt: Dat
   };
 }
 
-/** Sign a reader in or out: the register's one writer. */
-export async function scanReader(ctx: ActiveContext, input: { action: "IN" | "OUT"; membershipId?: string; code?: string }, now: Date = new Date()): Promise<{ visit: ReadingRoomVisitView; changed: boolean }> {
+const VISIT = { id: true, membershipId: true, dayKey: true, inAt: true, outAt: true } as const;
+
+/** Sign a reader in or out: the register's one writer. `day` with `outTime` ("HH:MM", the school's clock) closes that day's forgotten visit. */
+export async function scanReader(
+  ctx: ActiveContext,
+  input: { action: "IN" | "OUT"; membershipId?: string; code?: string; day?: string; outTime?: string },
+  now: Date = new Date(),
+): Promise<{ visit: ReadingRoomVisitView; changed: boolean; earlierOpenDay?: string }> {
   const desk = await deskOf(ctx, "write");
   const reader = await readerOf(desk.schoolId, input);
+  const today = dateKeyInZone(now, desk.timeZone);
   const result = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     // One reader's visits are decided one press at a time.
     await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`reading-room:${reader.id}`}))`;
-    const open = await tx.readingRoomVisit.findFirst({ where: { schoolId: desk.schoolId, membershipId: reader.id, outAt: null }, orderBy: { inAt: "desc" }, select: { id: true, membershipId: true, dayKey: true, inAt: true, outAt: true } });
+    const allOpen = await tx.readingRoomVisit.findMany({ where: { schoolId: desk.schoolId, membershipId: reader.id, outAt: null }, orderBy: { inAt: "desc" }, take: 100, select: VISIT });
+    // The visit this press is about: at a college today's own, an earlier day's being another visit.
+    const open = desk.college ? allOpen.find((v) => v.dayKey === today) : allOpen[0];
+    const close = async (visitId: string, outAt: Date) => ({ row: await tx.readingRoomVisit.update({ where: { id: visitId }, data: { outAt, outByUserId: desk.userId }, select: VISIT }), changed: true, earlierOpenDay: undefined });
     if (input.action === "IN") {
-      if (open) return { row: open, changed: false };
-      const row = await tx.readingRoomVisit.create({ data: { schoolId: desk.schoolId, membershipId: reader.id, dayKey: dateKeyInZone(now, desk.timeZone), inAt: now, inByUserId: desk.userId }, select: { id: true, membershipId: true, dayKey: true, inAt: true, outAt: true } });
-      return { row, changed: true };
+      const earlierOpenDay = desk.college ? allOpen.find((v) => v.dayKey < today)?.dayKey : undefined;
+      if (open) return { row: open, changed: false, earlierOpenDay };
+      const row = await tx.readingRoomVisit.create({ data: { schoolId: desk.schoolId, membershipId: reader.id, dayKey: today, inAt: now, inByUserId: desk.userId }, select: VISIT });
+      return { row, changed: true, earlierOpenDay };
     }
-    if (!open) throw new RuleRefusal("readingRoom.refuseNotIn", 409, undefined, "code");
-    const row = await tx.readingRoomVisit.update({ where: { id: open.id }, data: { outAt: now, outByUserId: desk.userId }, select: { id: true, membershipId: true, dayKey: true, inAt: true, outAt: true } });
-    return { row, changed: true };
+    if (desk.college && input.day && input.outTime) {
+      const forgotten = allOpen.find((v) => v.dayKey === input.day);
+      if (!forgotten) throw new RuleRefusal("readingRoom.refuseNotIn", 409, undefined, "code");
+      const [hours, minutes] = input.outTime.split(":").map(Number);
+      const outAt = new Date(zonedStartOfDay(input.day, desk.timeZone).getTime() + (hours! * 60 + minutes!) * 60_000);
+      if (outAt < forgotten.inAt || outAt > now) throw new RuleRefusal("readingRoom.refuseOutTime", 422, undefined, "outTime");
+      return close(forgotten.id, outAt);
+    }
+    if (open) return close(open.id, now);
+    const earlier = desk.college ? allOpen[0] : undefined;
+    if (!earlier) throw new RuleRefusal("readingRoom.refuseNotIn", 409, undefined, "code");
+    const cameAgain = await tx.readingRoomVisit.count({ where: { schoolId: desk.schoolId, membershipId: reader.id, inAt: { gt: earlier.inAt } } });
+    if (cameAgain > 0 || now.getTime() - earlier.inAt.getTime() > NIGHT_STAY_MS) throw new RuleRefusal("readingRoom.refuseEarlierVisit", 409, { day: dayOf(earlier.dayKey) }, "code");
+    return close(earlier.id, now);
   });
   if (result.changed) {
-    await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: input.action === "IN" ? "library.readingRoom.in" : "library.readingRoom.out", targetType: "ReadingRoomVisit", targetId: result.row.id, meta: { membershipId: reader.id, dayKey: result.row.dayKey } });
+    await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: input.action === "IN" ? "library.readingRoom.in" : "library.readingRoom.out", targetType: "ReadingRoomVisit", targetId: result.row.id, meta: { membershipId: reader.id, dayKey: result.row.dayKey, ...(input.action === "OUT" && input.outTime ? { outTime: input.outTime } : {}) } });
   }
-  return { visit: viewOf(result.row, reader, now), changed: result.changed };
+  return { visit: viewOf(result.row, reader, now), changed: result.changed, ...(result.earlierOpenDay ? { earlierOpenDay: result.earlierOpenDay } : {}) };
 }
 
 /**
@@ -132,5 +164,6 @@ export async function readingRoomDay(ctx: ActiveContext, day?: string, now: Date
     averageMinutes: ended.length ? Math.round(ended.reduce((a, v) => a + v.minutes, 0) / ended.length) : null,
     busiestHour,
     canRecord: DESK.includes(desk.role),
+    ...(desk.college && dayKey !== today ? { askOutTime: true } : {}),
   };
 }

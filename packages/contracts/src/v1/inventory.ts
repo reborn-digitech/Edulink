@@ -63,6 +63,9 @@ export const assetTagSchema = z.string().trim().toUpperCase().regex(/^[A-Z0-9][A
 export const inventoryCategorySchema = z.object({ id: z.string(), name: z.string(), depreciationRateBp: count.nullable(), items: count, assets: count });
 export const vendorSchema = z.object({ id: z.string(), name: z.string(), phone: z.string().nullable(), gstin: z.string().nullable(), address: z.string().nullable() });
 export type VendorView = z.infer<typeof vendorSchema>;
+/** A place in use that is no room of the college, with the assets and the kinds of stock kept there. */
+export const inventoryUnplacedSchema = z.object({ place: z.string(), assets: count, items: count });
+export type InventoryUnplaced = z.infer<typeof inventoryUnplacedSchema>;
 export const inventorySetupSchema = z.object({
   categories: z.array(inventoryCategorySchema),
   vendors: z.array(vendorSchema),
@@ -70,6 +73,9 @@ export const inventorySetupSchema = z.object({
   locations: z.array(z.string()),
   /** Staff to issue to or name as an asset's custodian. */
   staff: z.array(z.object({ membershipId: z.string(), name: z.string(), role: z.string() })),
+  /** A college's rooms, and the places in use that are none of them; both empty where no rooms are kept. */
+  rooms: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
+  unplaced: z.array(inventoryUnplacedSchema).optional(),
   canEdit: z.boolean(),
 });
 export type InventorySetup = z.infer<typeof inventorySetupSchema>;
@@ -83,6 +89,10 @@ export const vendorSaveSchema = z.object({
   gstin: z.string().trim().toUpperCase().regex(/^([0-9]{2}[A-Z0-9]{13})?$/, "gstin").default(""),
   address: text(300).default(""),
 });
+
+/** POST /api/v1/admin/inventory/places — a place that is no room by its name is said to be one: all that is kept there moves to the room. */
+export const placeToRoomSchema = z.object({ place: z.string().min(1).max(60), roomId: cuid });
+export const placeToRoomResultSchema = z.object({ /** The room's name. */ place: z.string(), stockMoved: count, assetsMoved: count });
 
 /* ------------------------------------------------------------ items */
 
@@ -171,7 +181,12 @@ export const stockTakeResultSchema = z.object({ location: z.string(), checked: c
 
 /* -------------------------------------------------------- purchases */
 
-export const purchaseLineSchema = z.object({ itemCode: z.string().nullable(), description: z.string(), quantity: count, unitPaise: count, totalPaise: count });
+/** The head of spending a line of a bill falls under. BOOKS, JOURNALS and E_RESOURCES are the library's, wherever they are kept. */
+export const PURCHASE_HEADS = ["BOOKS", "JOURNALS", "E_RESOURCES", "EQUIPMENT", "FURNITURE", "MAINTENANCE", "CONSUMABLES", "OTHER"] as const;
+export const LIBRARY_PURCHASE_HEADS: readonly (typeof PURCHASE_HEADS)[number][] = ["BOOKS", "JOURNALS", "E_RESOURCES"];
+export const purchaseHeadSchema = z.enum(PURCHASE_HEADS);
+export type PurchaseHead = z.infer<typeof purchaseHeadSchema>;
+export const purchaseLineSchema = z.object({ itemCode: z.string().nullable(), description: z.string(), quantity: count, unitPaise: count, totalPaise: count, /** Null or absent on a line no head was given. */ head: purchaseHeadSchema.nullable().optional() });
 export const purchaseRecordSchema = z.object({
   id: z.string(),
   vendorId: z.string().nullable(),
@@ -188,7 +203,13 @@ export const purchaseRecordSchema = z.object({
   createdAt: iso,
 });
 export type PurchaseRecordView = z.infer<typeof purchaseRecordSchema>;
-export const purchaseRecordsSchema = z.object({ purchases: z.array(purchaseRecordSchema), canEdit: z.boolean() });
+/** `unheadedTotal` counts every bill with a line that carries no head. */
+export const purchaseRecordsSchema = z.object({ purchases: z.array(purchaseRecordSchema), unheadedTotal: count.optional(), canEdit: z.boolean() });
+/** `heads=missing`: only the bills with a line that carries no head. */
+export const purchaseRecordsQuerySchema = z.object({ heads: z.literal("missing").optional() });
+/** POST /api/v1/admin/inventory/purchases/{purchaseId}/heads — one head, or null, for each line of a recorded bill in its own order. */
+export const purchaseHeadsSaveSchema = z.object({ heads: z.array(purchaseHeadSchema.nullable()).min(1).max(100) });
+export type PurchaseHeadsSave = z.infer<typeof purchaseHeadsSaveSchema>;
 /**
  * POST /api/v1/admin/inventory/purchases — a bill the school paid. A line
  * naming an item code brings its quantity into stock at `location` (a
@@ -201,9 +222,11 @@ export const purchaseRecordSaveSchema = z.object({
   dateKey,
   invoiceRef: text(60).min(1),
   location: text(60).min(1),
-  lines: z.array(z.object({ itemCode: itemCodeSchema.nullable().default(null), description: text(120).default(""), quantity: z.number().int().min(1).max(1_000_000), unitPaise: paise })).min(1).max(100),
+  lines: z.array(z.object({ itemCode: itemCodeSchema.nullable().default(null), description: text(120).default(""), quantity: z.number().int().min(1).max(1_000_000), unitPaise: paise, head: purchaseHeadSchema.nullable().optional() })).min(1).max(100),
   billFileId: z.string().max(80).nullable().default(null),
   note: text(300).default(""),
+  /** The office's yes to a bill whose number is already recorded for the vendor (409 on `confirmed` until it is given). */
+  confirmed: z.boolean().optional(),
 });
 export type PurchaseRecordSave = z.infer<typeof purchaseRecordSaveSchema>;
 
@@ -235,9 +258,10 @@ export const assetSchema = z.object({
   disposedAt: iso.nullable(),
 });
 export type AssetView = z.infer<typeof assetSchema>;
-export const assetsSchema = z.object({ assets: z.array(assetSchema), asOf: dateKey, costPaise: count, bookValuePaise: count, canEdit: z.boolean() });
+/** `total` counts every asset the question matches; `assets` holds the first 2,000 of them by tag number, and the two amounts are over all. */
+export const assetsSchema = z.object({ assets: z.array(assetSchema), total: count.optional(), asOf: dateKey, costPaise: count, bookValuePaise: count, canEdit: z.boolean() });
 export const assetDetailSchema = z.object({ asset: assetSchema, events: z.array(assetEventSchema), canEdit: z.boolean() });
-export const assetsQuerySchema = z.object({ status: assetStatusSchema.optional(), location: z.string().max(60).optional() });
+export const assetsQuerySchema = z.object({ status: assetStatusSchema.optional(), location: z.string().max(60).optional(), q: z.string().trim().max(120).optional() });
 
 /** POST /api/v1/admin/inventory/assets — a new asset under a tag no other asset of the school carries. */
 export const assetSaveSchema = z.object({

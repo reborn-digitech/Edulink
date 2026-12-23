@@ -5,7 +5,8 @@ import { StudentScholarshipsScreen } from "@/screens/college-office/scholarships
 import { ChooseContext } from "@/components/choose-context";
 import { More } from "@/screens/shared/more";
 import LeaveRoute from "@/app/(app)/leave";
-import { json, me, mountStaff } from "./staff-harness";
+import ProfileRoute from "@/app/(app)/profile";
+import { json, me, mountStaff, refused } from "./staff-harness";
 
 /**
  * The integration's phone helper (4 Oct 2026): the HOD's results and
@@ -56,10 +57,18 @@ describe("the HOD's results and projects", () => {
     expect(screen.getByText("32 of 40 · 80 %")).toBeTruthy();
     expect(screen.getByText("Toppers: ZZ Ishaan (9.40), ZZ Omkar (9.13).")).toBeTruthy();
     expect(screen.getByText("Open backlogs among the department's students: 3.")).toBeTruthy();
+    expect(screen.queryByText(/counted apart/)).toBeNull();
     expect(screen.getByText("2 mentoring groups, 7 students mentored.")).toBeTruthy();
     expect(screen.getByText("Students' projects")).toBeTruthy();
     expect(screen.getByText("ZZ Solar tracker")).toBeTruthy();
     expect(screen.getByText("ZZ Medha")).toBeTruthy();
+  });
+
+  it("counts a repeat examination of the term on a line of its own", async () => {
+    const results = { termName: "ZZ Summer 2027", appeared: 200, passed: 180, passRatePercent: 90, byCourse: [], toppers: [], openBacklogs: 16, repeat: { appeared: 20, passed: 4 } };
+    await mountStaff(<HodHomeScreen />, "HOD", hodAnswers(hodHome({ results })), { me: atCollege("HOD", ["ACADEMICS"]) });
+    expect(await screen.findByText("ZZ Summer 2027: 180 of 200 passed (90 %).")).toBeTruthy();
+    expect(screen.getByText("Supplementary examination, counted apart. Papers passed: 4 of 20.")).toBeTruthy();
   });
 
   it("says no results are published yet and no projects are listed (results null, or absent from an older server)", async () => {
@@ -193,5 +202,13 @@ describe("my own leave for the college's and the modules' staff", () => {
     const { calls } = await mountStaff(<LeaveRoute />, role, { "GET /api/v1/staff/leave": () => json(LEAVE) }, { me: atCollege(role, ["ACADEMICS", "LIBRARY"]) });
     expect(await screen.findByText("3 of 12 days used · 9 left")).toBeTruthy();
     expect(calls().some((c) => c.line === "GET /api/v1/staff/leave")).toBe(true);
+  });
+});
+
+describe("a notice about a college staff member's own record (EXTRA-P13)", () => {
+  it.each(["FACULTY", "HOD", "ACCOUNTS"] as const)("%s opens their account, not \"coming soon\"", async (role) => {
+    const { calls } = await mountStaff(<ProfileRoute />, role, { "GET /api/v1/account": refused("ZZ account asked") }, { me: atCollege(role, ["ACADEMICS"]) });
+    await waitFor(() => expect(calls().some((c) => c.line === "GET /api/v1/account")).toBe(true));
+    expect(screen.queryByText("Coming soon")).toBeNull();
   });
 });

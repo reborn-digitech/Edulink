@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BuildingsIcon, GaugeIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
+import { ActionForm } from "@/components/ui/action-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
@@ -35,17 +36,23 @@ export default async function AcademicsSetupPage({ searchParams }: { searchParam
       <Card>
         <CardHeader icon={<GaugeIcon weight="duotone" className="size-5" />} title={t("academics.settingsTitle")} description={t("academics.settingsBody")} />
         <CardBody>
-          <form action={saveSettingsAction} className="grid gap-3 sm:grid-cols-4">
+          <ActionForm action={saveSettingsAction} className="grid gap-3 sm:grid-cols-4">
             <TextField label={t("academics.fieldLoadMin")} name="loadMinHours" type="number" min={0} max={60} defaultValue={s.settings.loadMinHours} disabled={!canEdit} />
             <TextField label={t("academics.fieldLoadMax")} name="loadMaxHours" type="number" min={1} max={60} defaultValue={s.settings.loadMaxHours} disabled={!canEdit} />
             <TextField label={t("academics.fieldRatio")} name="studentsPerFaculty" type="number" min={1} max={200} defaultValue={s.settings.studentsPerFaculty} disabled={!canEdit} hint={t("academics.fieldRatioHint")} />
             <TextField label={t("academics.fieldMentees")} name="menteesPerMentor" type="number" min={1} max={200} defaultValue={s.settings.menteesPerMentor} disabled={!canEdit} />
+            <div className="sm:col-span-2">
+              <SelectField label={t("academics.fieldShortageBars")} name="shortageBars" defaultValue={s.settings.shortageBars} disabled={!canEdit} hint={t("academics.fieldShortageBarsHint")}>
+                <option value="FORM">{t("academics.shortageBarsFORM")}</option>
+                <option value="SUBJECT">{t("academics.shortageBarsSUBJECT")}</option>
+              </SelectField>
+            </div>
             {canEdit ? (
               <div>
                 <Button type="submit">{t("common.save")}</Button>
               </div>
             ) : null}
-          </form>
+          </ActionForm>
         </CardBody>
       </Card>
 
@@ -76,7 +83,7 @@ export default async function AcademicsSetupPage({ searchParams }: { searchParam
                 <tbody className="divide-y divide-border">
                   {s.departments.map((d) => (
                     <tr key={d.id}>
-                      <td className={TD}>{canEdit ? <input form={`dept-${d.id}`} aria-label={t("academics.fieldCode")} className={fieldClass("min-w-24")} name="code" defaultValue={d.code} required /> : d.code}</td>
+                      <td className={TD}>{canEdit ? <input key={d.code} form={`dept-${d.id}`} aria-label={t("academics.fieldCode")} className={fieldClass("min-w-24")} name="code" defaultValue={d.code} required /> : d.code}</td>
                       <td className={TD}>{canEdit ? <input form={`dept-${d.id}`} aria-label={t("academics.fieldName")} className={fieldClass("min-w-44")} name="name" defaultValue={d.name} required /> : d.name}</td>
                       <td className={TD}>
                         {canEdit ? (
@@ -93,10 +100,10 @@ export default async function AcademicsSetupPage({ searchParams }: { searchParam
                       <td className={NUM}>{d.students}</td>
                       {canEdit ? (
                         <td className={TD}>
-                          <form id={`dept-${d.id}`} action={saveDepartmentAction}>
+                          <ActionForm id={`dept-${d.id}`} action={saveDepartmentAction}>
                             <input type="hidden" name="id" value={d.id} />
                             <Button type="submit" size="sm" variant="secondary">{t("common.save")}</Button>
-                          </form>
+                          </ActionForm>
                         </td>
                       ) : null}
                     </tr>
@@ -106,7 +113,7 @@ export default async function AcademicsSetupPage({ searchParams }: { searchParam
             </TableScroll>
           )}
           {canEdit ? (
-            <form id="new-department" action={saveDepartmentAction} className="grid scroll-mt-20 gap-3 sm:grid-cols-4">
+            <ActionForm id="new-department" action={saveDepartmentAction} className="grid scroll-mt-20 gap-3 sm:grid-cols-4">
 
               <TextField label={t("academics.fieldCode")} name="code" required maxLength={20} />
               <TextField label={t("academics.fieldName")} name="name" required maxLength={120} />
@@ -120,7 +127,7 @@ export default async function AcademicsSetupPage({ searchParams }: { searchParam
               <div>
                 <Button type="submit">{t("academics.addDepartment")}</Button>
               </div>
-            </form>
+            </ActionForm>
           ) : null}
         </CardBody>
       </Card>
@@ -138,7 +145,7 @@ export default async function AcademicsSetupPage({ searchParams }: { searchParam
                     <span className="font-medium text-fg">{f.name}</span> <span className="text-fg-muted">· {t(f.role === "HOD" ? "role.hod" : "role.faculty")}</span>
                   </span>
                   {canEdit ? (
-                    <form action={setFacultyDepartmentAction} className="flex items-center gap-2">
+                    <ActionForm action={setFacultyDepartmentAction} className="flex flex-wrap items-center gap-2">
                       <input type="hidden" name="membershipId" value={f.membershipId} />
                       <select aria-label={w("department")} className={fieldClass()} name="departmentId" defaultValue={f.departmentId ?? ""}>
                         <option value="">{t("academics.none")}</option>
@@ -147,7 +154,7 @@ export default async function AcademicsSetupPage({ searchParams }: { searchParam
                         ))}
                       </select>
                       <Button type="submit" size="sm" variant="secondary">{t("common.save")}</Button>
-                    </form>
+                    </ActionForm>
                   ) : (
                     <span className="text-fg-muted">{f.departmentId ? deptName.get(f.departmentId) : "—"}</span>
                   )}

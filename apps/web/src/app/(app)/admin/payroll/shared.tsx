@@ -2,7 +2,8 @@ import { PageHeader } from "@/components/ui/page-header";
 import { TabBar } from "@/components/ui/tabs";
 import { ModuleFlash } from "@/components/module-flash";
 import { requireRole } from "@/lib/tenancy";
-import { isModuleOn } from "@/lib/modules";
+import { isCollegeKind } from "@/lib/institution";
+import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 
@@ -15,9 +16,12 @@ import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
  */
 export async function payrollGate(adminOnly = false) {
   const ctx = adminOnly ? await requireRole("ADMIN", "ACCOUNTS") : await requireRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
-  const [t, locale, on] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "PAYROLL")]);
-  return { ctx, t, locale, on, canEdit: ctx.role === "ADMIN" || ctx.role === "ACCOUNTS" };
+  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "PAYROLL"), institutionKindOf(ctx.schoolId)]);
+  return { ctx, t, locale, on, college: isCollegeKind(kind ?? "SCHOOL"), canEdit: ctx.role === "ADMIN" || ctx.role === "ACCOUNTS" };
 }
+
+/** The post a pay line stands under where the person has no department; a school's head is the principal of a college. */
+export const payPostKey = (department: string, college: boolean) => (college && department === "PRINCIPAL" ? "iqac.designation.PRINCIPAL" : `payroll.dept${department}`) as TranslationKey;
 
 const TABS: { key: string; href: string; labelKey: TranslationKey; admin: boolean }[] = [
   { key: "overview", href: "/admin/payroll", labelKey: "payroll.tabOverview", admin: false },

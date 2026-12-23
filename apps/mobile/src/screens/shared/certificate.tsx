@@ -3,7 +3,7 @@ import { Share, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { issuedCertificateSchema, type IssuedCertificateView } from "@edulink/contracts";
-import type { Translate } from "@edulink/i18n";
+import type { Translate, TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Field, Icon, Loading, Row, Screen, Text, useToast } from "@/components";
 import { api, API_BASE } from "@/lib/api";
 import { bytesApi, shareBytes } from "@/lib/download";
@@ -105,7 +105,7 @@ export function CertificateView() {
           {office && c.missing.length > 0 ? (
             <Note tone="warn">
               <Text variant="sm" tone="warn">
-                {t("certificates.missingWarning", { fields: c.missing.join(", ") })}
+                {t("certificates.missingWarning", { fields: c.missing.map((key) => t(`certificatePlaceholders.${key.replace(".", "_")}` as TranslationKey)).join(", ") })}
               </Text>
             </Note>
           ) : null}

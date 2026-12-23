@@ -2,6 +2,7 @@
 
 import {
   SALARY_COMPONENT_CODES,
+  WAGES_OFFICE_SAYS,
   salaryPaymentRecordSchema,
   salaryPaymentVoidSchema,
   utrSheetSchema,
@@ -52,7 +53,8 @@ export async function saveSettingsAction(form: FormData): Promise<void> {
 
 /**
  * A structure from its form: one row per code, a box to include it, its
- * formula, and its value — rupees for FIXED, a percentage for the shares.
+ * formula, and its value — rupees for FIXED, a percentage for the shares. A
+ * special or another earning has a box more: whether it counts as wages.
  */
 export async function saveStructureAction(form: FormData): Promise<void> {
   await runAction("/admin/payroll/structures", async () => {
@@ -71,15 +73,17 @@ export async function saveStructureAction(form: FormData): Promise<void> {
           value = Math.round(pct * 100);
         }
       }
-      components.push({ code, label: field(form, `label:${code}`), formula, value });
+      const notWages = (WAGES_OFFICE_SAYS as readonly string[]).includes(code) && form.get(`wages:${code}`) !== "on";
+      components.push({ code, label: field(form, `label:${code}`), formula, value, notWages });
     }
     await saveStructure(ctx, salaryStructureSaveSchema.parse({ id: field(form, "id") || undefined, name: field(form, "name"), components, archived: form.get("archived") === "on" }));
     return "payroll.structureSaved";
   });
 }
 
-export async function saveSalaryAction(form: FormData): Promise<void> {
-  await runAction("/admin/payroll/salaries", async () => {
+/** The salary's form and the slip's answer in place (MON-7), as the payment forms below do. */
+export async function saveSalaryAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
     const ctx = await requireApiUser();
     await saveSalary(
       ctx,
@@ -89,6 +93,9 @@ export async function saveSalaryAction(form: FormData): Promise<void> {
         effectiveFrom: field(form, "effectiveFrom"),
         basicPaise: rupeesField(form, "basic") ?? 0,
         pfUan: field(form, "pfUan"),
+        pfPension: field(form, "pfPension") || null,
+        pfPensionEarlier: form.get("pfPensionEarlier") === "on",
+        ptNotDue: form.has("ptNotDue") ? field(form, "ptNotDue") === "yes" : undefined,
         esiNumber: field(form, "esiNumber"),
         pan: field(form, "pan"),
         bankAccount: field(form, "bankAccount").replace(/\s/g, ""),
@@ -99,7 +106,7 @@ export async function saveSalaryAction(form: FormData): Promise<void> {
       }),
     );
     return "payroll.salarySaved";
-  });
+  }, { revalidate: ["/admin/payroll/salaries"], fields: { basicPaise: "basic", membershipId: "" } });
 }
 
 export async function draftRunAction(form: FormData): Promise<void> {
@@ -112,25 +119,31 @@ export async function draftRunAction(form: FormData): Promise<void> {
   }, ["/admin/payroll"]);
 }
 
-export async function editSlipAction(form: FormData): Promise<void> {
+const SLIP_FIELDS = { arrearsPaise: "arrears", arrearsPfPaise: "arrearsPf", arrearsFromMonth: "arrearsFrom", arrearsToMonth: "arrearsTo", tdsOverridePaise: "tds", lopOverrideDays: "lopDays" };
+
+export async function editSlipAction(previous: FormState, form: FormData): Promise<FormState> {
   const month = field(form, "month");
-  await runAction(`/admin/payroll/runs/${encodeURIComponent(month)}`, async () => {
+  return answerForm(previous, form, async () => {
     const ctx = await requireApiUser();
     const lop = field(form, "lopDays");
     const tds = field(form, "tds");
+    const arrearsPf = field(form, "arrearsPf");
     await editSlip(
       ctx,
       month,
       field(form, "membershipId"),
       payslipEditSchema.parse({
         arrearsPaise: rupeesField(form, "arrears") ?? 0,
+        arrearsPfPaise: arrearsPf ? rupeesField(form, "arrearsPf") : null,
+        arrearsFromMonth: field(form, "arrearsFrom") || null,
+        arrearsToMonth: field(form, "arrearsTo") || null,
         tdsOverridePaise: tds ? rupeesField(form, "tds") : null,
         lopOverrideDays: lop ? Number(lop) : null,
         notes: field(form, "notes"),
       }),
     );
     return "payroll.slipSaved";
-  }, ["/admin/payroll"]);
+  }, { revalidate: [runPath(month), "/admin/payroll"], fields: SLIP_FIELDS });
 }
 
 export async function lockRunAction(form: FormData): Promise<void> {

@@ -54,7 +54,7 @@ type Phase =
   | { kind: "unallocated" }
   | { kind: "error"; message: string };
 
-export function OnlineFlow({ studentMembershipId, demandIds, resumePaymentId = null, onClose }: { studentMembershipId: string; demandIds: string[]; resumePaymentId?: string | null; onClose: () => void }) {
+export function OnlineFlow({ studentMembershipId, demandIds, resumePaymentId = null, college = false, onClose }: { studentMembershipId: string; demandIds: string[]; /** The words of a college. */ college?: boolean; resumePaymentId?: string | null; onClose: () => void }) {
   const t = useT();
   const locale = useLocale();
   const router = useRouter();
@@ -122,7 +122,7 @@ export function OnlineFlow({ studentMembershipId, demandIds, resumePaymentId = n
       try {
         await loadCheckoutScript();
       } catch {
-        setPhase({ kind: "error", message: t("fees.refuseGatewayDown") });
+        setPhase({ kind: "error", message: t(college ? "fees.refuseGatewayDownCollege" : "fees.refuseGatewayDown") });
         return;
       }
       if (abort.signal.aborted || !window.Razorpay) return;
@@ -182,20 +182,20 @@ export function OnlineFlow({ studentMembershipId, demandIds, resumePaymentId = n
       {(phase.kind === "starting" || phase.kind === "open") && (
         <p className="flex items-center gap-2 text-sm text-fg-muted">
           <Spinner className="size-4" />
-          {t("fees.onlineOpening")}
+          {t(college ? "fees.onlineOpeningCollege" : "fees.onlineOpening")}
         </p>
       )}
       {phase.kind === "checking" && (
         <p className="flex items-center gap-2 text-sm text-fg-muted">
           <Spinner className="size-4" />
-          {t("fees.onlineChecking")}
+          {t(college ? "fees.onlineCheckingCollege" : "fees.onlineChecking")}
         </p>
       )}
       {phase.kind === "devbox" && (
         <div className="space-y-2 text-sm text-fg-muted" data-testid="fees-online-devbox" data-payment-id={phase.paymentId}>
           <p className="flex items-center gap-2">
             <Spinner className="size-4" />
-            {t("fees.onlineChecking")}
+            {t(college ? "fees.onlineCheckingCollege" : "fees.onlineChecking")}
           </p>
           <p>
             {t("fees.onlineDevbox")}{" "}
@@ -230,7 +230,7 @@ export function OnlineFlow({ studentMembershipId, demandIds, resumePaymentId = n
       {phase.kind === "unallocated" && (
         <p className="flex items-center gap-2 text-sm text-warn" data-testid="fees-online-unallocated">
           <WarningIcon weight="fill" className="size-4 shrink-0" />
-          {t("fees.onlineUnallocated")}
+          {t(college ? "fees.onlineUnallocatedCollege" : "fees.onlineUnallocated")}
         </p>
       )}
       {phase.kind === "error" && (

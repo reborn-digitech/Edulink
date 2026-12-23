@@ -180,7 +180,8 @@ describe("a scheme's share of the fee", () => {
     // Term 1: TUI 40,000 − 4,000 + DEV 5,000 (LIB is not eligible); Term 2: TUI 40,000 − 4,000 + EXM 1,500.
     expect(await eligibleGrossPaise(school.college!, member.adult!, ids.year!)).toBe(36_000_00 + 5_000_00 + 36_000_00 + 1_500_00);
     expect(await expectedShare(school.college!, member.adult!, ids.year!, "OBC_POST_MATRIC")).toBe(78_500_00);
-    expect(await expectedShare(school.college!, member.adult!, ids.year!, "EBC")).toBe(39_250_00);
+    // An OBC student has no share of the open category's scheme, which is refused to them (it was half the fees, 23 December 2026).
+    expect(await expectedShare(school.college!, member.adult!, ids.year!, "EBC")).toBe(0);
     expect(await expectedShare(school.college!, member.adult!, ids.year!, "PM_USP")).toBe(0);
     expect(await expectedShare(school.college!, member.minor!, ids.year!, "GOI_POST_MATRIC_SC")).toBe(0);
   });

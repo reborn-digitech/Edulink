@@ -110,13 +110,16 @@ beforeAll(async () => {
   ids.llb = (await programme(A, ids.lawDept!, "LLB", "LAW", "BCI")).id;
   const lawScheme = (await db.scheme.create({ data: { schoolId: A, programmeId: ids.llb!, name: "ZZ SD SR LLB scheme", effectiveYear: 2025 }, select: { id: true } })).id;
   const sciScheme = (await db.scheme.create({ data: { schoolId: A, programmeId: ids.bscp!, name: "ZZ SD SR seats", effectiveYear: 2025 }, select: { id: true } })).id;
-  for (const n of [1, 2]) await db.studentProgramme.create({ data: { schoolId: A, studentMembershipId: ids[`s${n}M`]!, programmeId: ids.llb!, schemeId: lawScheme, entryYear: 2025 } });
+  for (const n of [1, 2]) await db.studentProgramme.create({ data: { schoolId: A, studentMembershipId: ids[`s${n}M`]!, programmeId: ids.llb!, schemeId: lawScheme, entryYear: 2024 } });
   for (const n of [3, 4]) await db.studentProgramme.create({ data: { schoolId: A, studentMembershipId: ids[`s${n}M`]!, programmeId: ids.bscp!, schemeId: sciScheme, entryYear: 2025 } });
   await offering(A, "oP", "bscp", "PHY101", { hours: 2, credits: 1 }, "f1", ["s3", "s4"]);
   await offering(A, "oC", "bscc", "CHE101", { hours: 2, credits: 1 }, "f1", ["s3", "s4"]);
   await offering(A, "oM", "bscp", "MAT101", { hours: 0, credits: 0 }, "f1", ["s3", "s4"]);
   ids.eDept = (await db.department.create({ data: { schoolId: E, code: "EDU", name: "ZZ SD SR Education" }, select: { id: true } })).id;
   ids.bed = (await programme(E, ids.eDept!, "BED", "EDUCATION", "NCTE")).id;
+  // A practice place goes to a student of a teacher-education programme alone (COUNCIL-17).
+  const bedScheme = (await db.scheme.create({ data: { schoolId: E, programmeId: ids.bed!, name: "ZZ SD SR BED scheme", effectiveYear: 2025 }, select: { id: true } })).id;
+  for (const n of [1, 2]) await db.studentProgramme.create({ data: { schoolId: E, studentMembershipId: ids[`t${n}M`]!, programmeId: ids.bed!, schemeId: bedScheme, entryYear: 2025 } });
   await offering(E, "oE", "bed", "ED101", { hours: 2, credits: 1 }, "eTeacher", ["t1"]);
   await setDuties(await as("admin", "ADMIN", A), ids.officerM!, ["NSS_OFFICER"]);
   await setDuties(await as("eAdmin", "ADMIN", E), ids.coordM!, ["PRACTICE_TEACHING_COORDINATOR"]);
@@ -243,7 +246,7 @@ describe("the councils' figures", () => {
     await addLessonObservation(coord, posting, { at: D(-10), grade: "A", note: "" });
     const base = { id: posting, studentMembershipId: ids.t1M!, practiceSchoolId: school, from: D(-20), to: D(20), lessonsPlanned: 10 };
     await expect(savePracticePosting(coord, { ...base, studentMembershipId: ids.t2M! })).rejects.toMatchObject({ key: "duties.teachingPractice.refusePostingObserved", status: 409, field: "studentMembershipId" });
-    await expect(savePracticePosting(coord, { ...base, from: D(-5) })).rejects.toMatchObject({ key: "duties.teachingPractice.refusePostingObserved", status: 409, field: "from" });
+    await expect(savePracticePosting(coord, { ...base, from: D(-5) })).rejects.toMatchObject({ key: "duties.teachingPractice.refuseLessonOutside", status: 409, field: "from" });
     expect(await db.teachingPracticePosting.findUniqueOrThrow({ where: { id: posting }, select: { studentMembershipId: true, fromKey: true } })).toEqual({ studentMembershipId: ids.t1M, fromKey: D(-20) });
     await savePracticePosting(coord, { ...base, lessonsPlanned: 12, to: D(30) });
     expect((await db.teachingPracticePosting.findUniqueOrThrow({ where: { id: posting }, select: { lessonsPlanned: true } })).lessonsPlanned).toBe(12);

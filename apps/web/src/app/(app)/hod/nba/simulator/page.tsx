@@ -19,6 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * department's figures for a year and the self-assessed marks, the SAR's
  * total recomputed in the browser by the SAR's own functions; scenarios saved,
  * compared and shown as insights. Another department's is not theirs to see.
+ * Where the Board's present format is open to the college it is by course,
+ * among those of the departments they head.
  */
 export default async function HodNbaSimulatorPage({ searchParams }: { searchParams: Promise<SimulatorQuery> }) {
   const ctx = await requireRole("HOD");
@@ -38,7 +40,7 @@ export default async function HodNbaSimulatorPage({ searchParams }: { searchPara
         description={t("insights.simNbaIntro")}
         actions={
           <Button asChild variant="secondary">
-            <Link href={`/hod/nba${query.year ? `?year=${encodeURIComponent(query.year)}` : ""}`}>{t("councilFilings.hodTitle")}</Link>
+            <Link href={{ pathname: "/hod/nba", query: { ...(query.year ? { year: query.year } : {}), ...(query.programmeId ? { programmeId: query.programmeId } : {}) } }}>{t("councilFilings.hodTitle")}</Link>
           </Button>
         }
       />

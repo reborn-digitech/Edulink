@@ -99,7 +99,7 @@ beforeAll(async () => {
   const lines = JSON.stringify([{ headId: ids.tui, code: "TUI", name: "ZZ Tuition", grossPaise: 31_500_00, concessionPaise: 0 }]);
   for (const s of [ids.s1, ids.s2]) await db.feeDemand.create({ data: { schoolId: ids.college, studentMembershipId: s, academicYearId: ids.year, label: "ZZ Odd semester", dueDate: new Date("2026-07-15T00:00:00Z"), grossPaise: 31_500_00, netPaise: 31_500_00, linesJson: lines, status: "OPEN" } });
   // A seat cancelled after its ₹10,000 admission fee was paid; the slab gave ₹9,000 back.
-  const round = (await db.admissionRound.create({ data: { schoolId: ids.college, intakeYear: 2026, kind: "MERIT", name: "ZZ Merit", opensAt: new Date(Date.now() - 86_400_000), closesAt: new Date(Date.now() + 86_400_000) }, select: { id: true } })).id;
+  const round = (await db.admissionRound.create({ data: { schoolId: ids.college, intakeYear: 2026, kind: "MERIT", name: "ZZ Merit", refundRulesJson: JSON.stringify({ rule: "UGC_2018", lastDateKey: "2026-08-31" }), opensAt: new Date(Date.now() - 86_400_000), closesAt: new Date(Date.now() + 86_400_000) }, select: { id: true } })).id;
   ids.application = (await db.collegeApplication.create({ data: { schoolId: ids.college, roundId: round, programmeId: ids.programme, number: 1, applicantName: "ZZ AccFix Applicant", category: "OPEN", quota: "CAP", status: "CANCELLED", admissionFeePaise: 10_000_00, admissionFeePaidAt: new Date(), refundPaise: 9_000_00, refundSlab: "BEFORE_LAST", cancelledAt: new Date() }, select: { id: true } })).id;
   ids.feeDue = (await db.collegeApplication.create({ data: { schoolId: ids.college, roundId: round, programmeId: ids.programme, number: 2, applicantName: "ZZ AccFix Fee Due", category: "OPEN", quota: "CAP", status: "FEE_DUE", admissionFeePaise: 10_000_00 }, select: { id: true } })).id;
 });
@@ -182,7 +182,6 @@ describe("the accounts desk reaches what its doors permit (A3-inventory-1, -2, -
       ["pupil", PupilFeesPage({ params: Promise.resolve({ studentMembershipId: ids.s1 }) })],
       ["structures", FeeStructuresPage({ searchParams: Promise.resolve({}) })],
       ["structure", StructurePage({ params: Promise.resolve({ structureId: ids.structure }), searchParams: Promise.resolve({}) })],
-      ["new structure", NewStructurePage()],
       ["heads", FeeHeadsPage()],
       ["settings", FeeSettingsPage()],
       ["claims", ClaimsPage()],
@@ -191,6 +190,9 @@ describe("the accounts desk reaches what its doors permit (A3-inventory-1, -2, -
       const out = await render(page);
       expect(`${name}: ${"threw" in out ? out.threw : "rendered"}`).toBe(`${name}: rendered`);
     }
+    // A college's structure names a programme, a year of study and a fee group: the school's form sends the desk to the college's.
+    const fresh = await render(NewStructurePage());
+    expect("threw" in fresh ? fresh.threw : "rendered").toMatch(/NEXT_REDIRECT;.*\/accounts\/structures/);
   }, 60_000);
 
   it("payroll and stores draw their forms for the desk, as payroll.ts and inventory.ts let it write", async () => {

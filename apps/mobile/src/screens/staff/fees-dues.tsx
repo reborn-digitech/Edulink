@@ -53,7 +53,7 @@ export function FeesDues() {
     mutationFn: async () => feeRemindResultSchema.parse(must(await api().post("/api/v1/fees/remind", {}), t("common.somethingWrong"))),
     onSuccess: (r) => {
       setAsking(false);
-      setNotice({ tone: "ok", text: t("fees.duesRemindSent", { count: r.families }) });
+      setNotice({ tone: "ok", text: r.people === undefined ? t("fees.duesRemindSent", { count: r.families }) : t("fees.duesRemindPeople", { count: r.people }) });
       void qc.invalidateQueries({ queryKey: ["fees"] });
     },
     onError: (e) => {
@@ -111,6 +111,7 @@ export function FeesDues() {
                 r.studentCode,
                 !r.hasPlan ? t("fees.pupilNoPlan") : r.overduePaise > 0 ? `${t("fees.duesColOverdue")} ${money(r.overduePaise, locale)}` : r.nextDueKey ? t("fees.parentDue", { date: formatDateKey(r.nextDueKey, locale) }) : null,
                 `${t("fees.duesColPaid")} ${money(r.paidPaise, locale)}`,
+                r.awaitedPaise ? t("fees.scholarshipAwaited", { amount: money(r.awaitedPaise, locale) }) : null,
               ]
                 .filter(Boolean)
                 .join(" · ");

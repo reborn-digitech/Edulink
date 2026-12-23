@@ -155,7 +155,7 @@ function Overdue({ onDesk }: { onDesk: () => void }) {
   const send = useMutation({
     mutationFn: async () => libraryNoticesResultSchema.parse(unwrap(await api().post("/api/v1/library/overdue/notices", {}))),
     onSuccess: (r) => {
-      setNotice(t("library.noticesSent", { sent: r.sent, already: r.already }));
+      setNotice(r.left ? t("library.noticesSentMore", { sent: r.sent, already: r.already, left: r.left }) : t("library.noticesSent", { sent: r.sent, already: r.already }));
       void qc.invalidateQueries({ queryKey: ["library", "overdue"] });
     },
   });
@@ -167,7 +167,8 @@ function Overdue({ onDesk }: { onDesk: () => void }) {
       {notice ? <Notice text={notice} /> : null}
       {send.isError ? <Notice text={send.error.message} tone="danger" /> : null}
       <Button label={t("library.sendNotices")} busy={send.isPending} onPress={() => send.mutate()} />
-      <Card title={t("library.overdueCount", { count: list.data.items.length })}>
+      <Card title={t("library.overdueCount", { count: list.data.total ?? list.data.items.length })}>
+        {(list.data.total ?? 0) > list.data.items.length ? <Text variant="sm" tone="muted">{t("library.overdueCut", { shown: list.data.items.length, total: list.data.total ?? 0 })}</Text> : null}
         {list.data.items.map((l) => (
           <Row key={l.id} title={`${l.title} · ${l.accession}`} caption={`${l.memberName}${l.className ? ` (${l.className})` : ""} · ${t("library.dueOn", { date: dayOf(l.dueOn, locale) })} · ${l.overdueDays === 1 ? t("library.daysLateOne", { days: 1 }) : t("library.daysLate", { days: l.overdueDays })}`} />
         ))}

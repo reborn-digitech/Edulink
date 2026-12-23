@@ -9,6 +9,7 @@ import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
+import { useRole } from "@/lib/session";
 import { param, Pill, relativeTime } from "../family/shared";
 
 const EMPLOYMENT_TYPE: Record<string, TranslationKey> = { FULL_TIME: "vacancies.typeFullTime", PART_TIME: "vacancies.typePartTime", TEMPORARY: "vacancies.typeTemporary" };
@@ -30,6 +31,7 @@ export function VacancyDetail() {
   const t = useT();
   const th = useTheme();
   const { locale } = useLocale();
+  const role = useRole();
   const router = useRouter();
   const qc = useQueryClient();
   const toast = useToast();
@@ -95,9 +97,12 @@ export function VacancyDetail() {
               </View>
             ) : null}
           </Card>
-          <Card>
-            <Row icon="buildings" title={t("vacancies.viewProfile")} caption={d.schoolName} onPress={() => router.push({ pathname: "/(app)/school", params: { schoolId: d.schoolId } } as never)} />
-          </Card>
+          {/* The directory is closed to a lecturer and a head of department, who reach only the vacancy they are the contact for (the web's page does the same). */}
+          {role === "FACULTY" || role === "HOD" ? null : (
+            <Card>
+              <Row icon="buildings" title={t("vacancies.viewProfile")} caption={d.schoolName} onPress={() => router.push({ pathname: "/(app)/school", params: { schoolId: d.schoolId } } as never)} />
+            </Card>
+          )}
           {d.ours && drew ? (
             <Card title={t("enquiries.title")}>
               <Text variant="sm" tone="muted">

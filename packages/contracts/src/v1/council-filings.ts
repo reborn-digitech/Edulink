@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { COLLEGE_FILING_KINDS, collegeFilingKindSchema, type CollegeFilingKind } from "./iqac";
+import { COLLEGE_FILING_KINDS, collegeFilingKindSchema, missingLineSchema, type CollegeFilingKind } from "./iqac";
+import { nbaProgrammeLineSchema, nbaReportSchema } from "./nba-report";
 import { NOT_BUILT, STREAMS, STREAM_PRESETS, presetUnion, streamSchema, type StreamCode } from "./streams";
 
 /**
@@ -248,12 +249,16 @@ export const worksheetItemSaveSchema = z.object({
 export const worksheetSaveSchema = z.object({
   year: z.number().int().min(2000).max(2100),
   departmentId: z.string().max(64).nullable().default(null),
-  items: z.array(worksheetItemSaveSchema).min(1).max(60),
+  /** The engineering report's programme (24 Dec 2026). */
+  programmeId: z.string().max(64).nullable().optional(),
+  /** An engineering report in the present format has up to 75 items a person marks. */
+  items: z.array(worksheetItemSaveSchema).min(1).max(100),
 });
 /** GET ?year=&departmentId= on the council doors. */
 export const councilQuerySchema = z.object({
   year: z.coerce.number().int().min(2000).max(2100).optional(),
   departmentId: z.string().max(64).optional(),
+  programmeId: z.string().max(64).optional(),
 });
 
 const departmentRef = z.object({ id: z.string(), code: z.string(), name: z.string() });
@@ -274,6 +279,8 @@ export const councilViewSchema = z.object({
       score: z.number().nullable(),
       answer: worksheetAnswerSchema.nullable(),
       note: z.string(),
+      /** One of ITEM_LABELS (./nba-formats.ts), as a plain string. */
+      itemLabel: z.string().optional(),
     }),
   ),
   /** NBA: the marks from the records plus the self-assessed, out of 1,000; null for a checklist. */
@@ -281,7 +288,15 @@ export const councilViewSchema = z.object({
   canEdit: z.boolean(),
   /** The year's report is signed off or filed: the worksheet is read-only (audit of 5 Oct 2026, A3-S-15). */
   signedOff: z.boolean().default(false),
+  /** The year's report waits for the principal: the worksheet is read-only until it is returned (EXTRA-Q02). */
+  withPrincipal: z.boolean().optional(),
   updatedAt: z.string().datetime().nullable(),
+  /** The engineering report: its programme, one of NBA_FORMATS as a plain string, and what is missing. With none of them the answer is the former report's. */
+  programmeId: z.string().nullable().optional(),
+  format: z.string().nullable().optional(),
+  missing: z.array(missingLineSchema).optional(),
+  /** The engineering report's whole working paper (./nba-report.ts). */
+  report: nbaReportSchema.optional(),
 });
 export type CouncilView = z.infer<typeof councilViewSchema>;
 
@@ -291,6 +306,10 @@ export const councilOverviewSchema = z.object({
   items: z.array(z.object({ kind: collegeFilingKindSchema, applies: z.boolean(), streams: z.array(streamSchema), body: z.string() })),
   notBuilt: z.array(z.object({ stream: streamSchema, councils: z.array(z.string()), items: z.array(z.enum(NOT_BUILT)), here: z.boolean() })),
   nbaDepartments: z.array(departmentRef),
+  /** The engineering departments that teach diplomas alone: the Board's format for those is not held, so no report is made for them. */
+  nbaDiplomaDepartments: z.array(departmentRef).optional(),
+  /** The courses of the engineering departments, with those no report is made for; left out while the Board's present format is not open to the college. */
+  nbaProgrammes: z.array(nbaProgrammeLineSchema).optional(),
   canGenerate: z.boolean(),
 });
 export type CouncilOverview = z.infer<typeof councilOverviewSchema>;

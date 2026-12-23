@@ -5,7 +5,7 @@
  *
  * What is proved: the framework's weights add to 1,000 for each institution
  * type and its bands read as NAAC's; a quantitative metric's value is the
- * hand computation over the college's rows (3.2.1 papers per teacher, 2.2.2
+ * hand computation over the college's rows (3.3.1 papers per teacher, 2.2.1
  * the student–teacher ratio), and the stored CGPA is the one recomputed from
  * the score rows; a qualitative score is refused without evidence; the SSS
  * keeps no name and takes one answer per person; a grievance is due fifteen
@@ -150,23 +150,25 @@ describe("the module switch and the fence", () => {
   it("refuses the wrong role before reading a body", async () => {
     await as(ids.s1, ids.quill, "STUDENT");
     expect((await cyclesPost(json("/api/v1/iqac/cycles", {}))).status).toBe(403);
-    await as(ids.f1, ids.quill, "FACULTY");
+    // Staff may complain of harassment and ragging since 24 Dec 2026; a graduate, whom the survey door admits, may not.
+    await as(ids.f1, ids.quill, "ALUMNUS");
     expect((await grievancePost(json("/api/v1/voice/grievances", {}))).status).toBe(403);
   });
 });
 
 describe("the predictor", () => {
-  it("computes 3.2.1 and 2.2.2 from the rows, and the stored CGPA is the one the score rows give", async () => {
+  it("computes 3.3.1 and 2.2.1 from the rows, and the stored CGPA is the one the score rows give", async () => {
     await as(ids.f1, ids.quill, "FACULTY");
-    const year = new Date().getUTCFullYear();
-    expect((await researchPost(json("/api/v1/iqac/research", { kind: "PUBLICATION", title: "ZZ A paper in a CARE journal", indexing: "UGC_CARE", year }))).status).toBe(200);
+    // A paper's calendar year belongs to the academic year it starts (iqac-facts/research.ts), so from January to May the paper is
+    // of last year: the year the cycle below ends with. One of the calendar year would stand after its window.
+    const now = new Date();
+    const y = now.getUTCMonth() >= 5 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+    expect((await researchPost(json("/api/v1/iqac/research", { kind: "PUBLICATION", title: "ZZ A paper in a CARE journal", indexing: "UGC_CARE", year: y }))).status).toBe(200);
     // A faculty member's item is always their own, whoever they name.
     const reg = await body<{ items: { facultyMembershipId: string }[]; scope: string }>(await researchGet());
     expect(reg.scope).toBe("MINE");
     expect(reg.items.every((i) => i.facultyMembershipId === ids.f1m)).toBe(true);
     await as(ids.iqac, ids.quill, "IQAC");
-    const now = new Date();
-    const y = now.getUTCMonth() >= 5 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
     const res = await cyclesPost(json("/api/v1/iqac/cycles", { windowFrom: `${y - 4}-06-01`, windowTo: `${y + 1}-05-31` }));
     expect(res.status).toBe(200);
     ids.cycle = (await body<{ items: { id: string }[] }>(res)).items[0]!.id;
@@ -174,15 +176,15 @@ describe("the predictor", () => {
     expect((await cyclesPost(json("/api/v1/iqac/cycles", { windowFrom: `${y - 4}-06-01`, windowTo: `${y + 1}-05-31` }))).status).toBe(409);
     const p = await body<{ cycle: { cgpa: number }; criteria: { kis: { metrics: { code: string; value: number | null; score: number | null; inputs: { key: string; value: number | null }[] }[] }[] }[] }>(await predictorGet(get(`/api/v1/iqac/cycles/${ids.cycle}`), params({ cycleId: ids.cycle })));
     const metric = (code: string) => p.criteria.flatMap((c) => c.kis.flatMap((k) => k.metrics)).find((m) => m.code === code)!;
-    // One CARE paper over two full-time teachers: 0.5 a teacher, 2 of 4.
-    expect(metric("3.2.1").value).toBe(0.5);
-    expect(metric("3.2.1").score).toBe(2);
+    // The cycle opens on NAAC's list of 2023. One CARE paper over two full-time teachers: 0.5 a teacher, 1 of 4.
+    expect(metric("3.3.1").value).toBe(0.5);
+    expect(metric("3.3.1").score).toBe(1);
     // Ten students to two teachers: 5:1, under 20:1 — the full 4.
-    expect(metric("2.2.2").value).toBe(5);
-    expect(metric("2.2.2").score).toBe(4);
-    // A fact no module holds reads 0 with its reason: no exam results.
+    expect(metric("2.2.1").value).toBe(5);
+    expect(metric("2.2.1").score).toBe(4);
+    // A fact no module holds has no score, with its reason: no exam results.
     expect(metric("2.6.3").value).toBeNull();
-    expect(metric("2.6.3").score).toBe(0);
+    expect(metric("2.6.3").score).toBeNull();
     const cycle = await db.accreditationCycle.findUniqueOrThrow({ where: { id: ids.cycle }, select: { cgpa: true, framework: true } });
     expect(cycle.cgpa).toBe(await cgpaFromRows(ids.cycle, cycle.framework));
     expect(p.cycle.cgpa).toBe(cycle.cgpa);
@@ -193,7 +195,7 @@ describe("the predictor", () => {
     const noEvidence = await scorePost(json("/x", { score: 3, note: "ZZ best practices" }), params({ cycleId: ids.cycle, metricCode: "7.2.1" }));
     expect(noEvidence.status).toBe(422);
     // A quantitative metric is not scored by hand.
-    expect((await scorePost(json("/x", { score: 3 }), params({ cycleId: ids.cycle, metricCode: "3.2.1" }))).status).toBe(422);
+    expect((await scorePost(json("/x", { score: 3 }), params({ cycleId: ids.cycle, metricCode: "3.3.1" }))).status).toBe(422);
     const act = await activitiesPost(json("/api/v1/iqac/activities", { kind: "NSS", title: "ZZ NSS camp", at: "2025-12-01", participants: 4 }));
     expect(act.status).toBe(200);
     const activityId = (await body<{ items: { id: string }[] }>(act)).items[0]!.id;
@@ -205,6 +207,19 @@ describe("the predictor", () => {
     expect(Math.abs(after.cgpa! - before - 0.09)).toBeLessThanOrEqual(0.011);
     expect(after.cgpa).toBe(await cgpaFromRows(ids.cycle, after.framework));
     expect(actionKey("iqac.metric.score")).toBe("audit.iqacMetricScore");
+  });
+
+  it("gives, for a cycle recomputed forty times over two earlier terms, what the last run of each term left", async () => {
+    await as(ids.iqac, ids.quill, "IQAC");
+    const data = Array.from({ length: 40 }, (_, i) => ({ schoolId: ids.quill, cycleId: ids.cycle, metricCode: i % 2 ? "3.3.1" : "2.2.1", kind: "QNM", score: i % 5, computedAt: new Date(Date.UTC(2020, i < 20 ? 8 : 14, 1 + (i % 20))), runId: `2023:zz-trend-${i}` }));
+    await db.metricScore.createMany({ data });
+    const { framework } = await db.accreditationCycle.findUniqueOrThrow({ where: { id: ids.cycle }, select: { framework: true } });
+    const { trend } = await body<{ trend: { term: string; cgpa: number; computedAt: string }[] }>(await predictorGet(get(`/api/v1/iqac/cycles/${ids.cycle}`), params({ cycleId: ids.cycle })));
+    // The twentieth run is the first term's last and the fortieth the second's; the runs of today come after them.
+    expect(trend.map((x) => x.computedAt).slice(0, 2)).toEqual(["2020-09-20T00:00:00.000Z", "2021-03-20T00:00:00.000Z"]);
+    expect(trend).toHaveLength(3);
+    for (const x of trend) expect(x.cgpa, x.term).toBe(await cgpaFromRows(ids.cycle, framework, new Date(x.computedAt)));
+    await db.metricScore.deleteMany({ where: { schoolId: ids.quill, cycleId: ids.cycle, runId: { startsWith: "2023:zz-trend-" } } });
   });
 });
 
@@ -249,11 +264,11 @@ describe("the student's voice", () => {
   it("dates a grievance fifteen working days on, and sends it to the Ombudsperson only after", async () => {
     expect(addWorkingDays("2026-10-03", 15)).toBe("2026-10-21"); // a Saturday start: the Sundays of the 4th, 11th and 18th are skipped
     await as(ids.s2, ids.quill, "STUDENT");
-    const res = await grievancePost(json("/api/v1/voice/grievances", { kind: "RAGGING", text: "ZZ Seniors stopped me in the corridor every evening." }));
+    const res = await grievancePost(json("/api/v1/voice/grievances", { kind: "EXAMINATION", text: "ZZ My marks were added wrong in two papers." }));
     expect(res.status).toBe(200);
     const g = (await body<{ grievances: { id: string; dueOn: string; status: string }[] }>(res)).grievances[0]!;
     const row = await db.grievance.findUniqueOrThrow({ where: { id: g.id }, select: { committeeKind: true, filedAt: true, dueOn: true } });
-    expect(row.committeeKind).toBe("ANTI_RAGGING");
+    expect(row.committeeKind).toBe("GRIEVANCE"); // ragging and harassment keep limits of their own: gap-committees.test.ts
     expect(row.dueOn).toBe(addWorkingDays(new Date(row.filedAt.getTime() + 5.5 * 3_600_000).toISOString().slice(0, 10), 15));
     expect((await escalatePost(json("/x", { note: "ZZ Nothing has happened" }), params({ grievanceId: g.id }))).status).toBe(409);
     await db.grievance.update({ where: { id: g.id }, data: { dueOn: "2020-01-01" } });
@@ -269,7 +284,7 @@ describe("the student's voice", () => {
     const evidence = await body<{ items: { fileId: string; title: string; by: string }[] }>(await evidenceGet());
     expect(evidence.items.map((i) => i.fileId)).not.toContain(fileId);
     expect(evidence.items.some((i) => i.by === "ZZ Iqac Student2" || i.title === "HARASSMENT")).toBe(false);
-    // The IQAC reads that a ragging grievance exists, not its words; the office acts.
+    // With the Ombudsperson, it is closed to the office.
     await as(ids.admin, ids.quill, "ADMIN");
     expect((await actPost(json("/x", { action: "RESOLVE", note: "ZZ done" }), params({ grievanceId: g.id }))).status).toBe(409);
   });
@@ -341,7 +356,7 @@ describe("the filings", () => {
     const { gatherFacts } = await import("@/lib/iqac-facts");
     const qa = async () => (await gatherFacts(ids.quill, "2020-06-01", "2021-05-31", {})).facts.qaOptions ?? 0;
     const before = await qa();
-    const filing = (year: number) => ({ schoolId: ids.quill, kind: "NIRF", year, format: "CSV", body: "", hash: `zz-ds10-${year}-${STAMP}` });
+    const filing = (year: number) => ({ schoolId: ids.quill, kind: "NIRF", year, format: "CSV", body: "", status: "FILED", hash: `zz-ds10-${year}-${STAMP}` });
     await db.collegeFiling.create({ data: filing(2026) });
     expect(await qa()).toBe(before);
     await db.collegeFiling.create({ data: filing(2020) });

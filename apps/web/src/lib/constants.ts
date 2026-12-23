@@ -44,6 +44,9 @@ export const SCHOOL_ROLES = [
 ] as const;
 export type SchoolRole = (typeof SCHOOL_ROLES)[number];
 
+/** How many people one file of the directory download holds; a longer list comes as several files. */
+export const DIRECTORY_FILE_MAX = 5000;
+
 /**
  * THE FOUR ROLES THAT CAME WITH THE MODULES (3 October 2026): a bus driver or
  * attendant, the library's desk, a hostel's warden, and a former pupil. Each
@@ -336,6 +339,9 @@ export type EnquiryKind = (typeof ENQUIRY_KINDS)[number];
 
 /** Who may be named as a school's admissions or hiring contact. */
 export const CONTACTABLE_ROLES = ["ADMIN", "PRINCIPAL", "TEACHER", "FACULTY", "HOD"] as const;
+
+/** Of those, the ones who read and answer an enquiry only while they are its named contact; the office and the head read every one. */
+export const NAMED_CONTACT_ROLES: readonly string[] = ["TEACHER", "FACULTY", "HOD"];
 
 /**
  * What an expert is offering, which is not one thing.

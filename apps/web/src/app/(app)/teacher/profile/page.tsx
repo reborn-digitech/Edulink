@@ -14,6 +14,7 @@ import { ProfileForm } from "../../student/profile/form";
 import { getT } from "@/lib/i18n/server";
 import { mayEditOwnBirthdate, ownBirthdateAnswer } from "@/lib/birthdate";
 import { PageHeader } from "@/components/ui/page-header";
+import { designationText } from "@/lib/said";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -63,7 +64,7 @@ export default async function TeacherProfilePage() {
   const recordRows = record
     ? [
         [t("staff.staffNumber"), record.staffNumber],
-        [t("staff.designation"), record.designation],
+        [t("staff.designation"), designationText(t, record.designation)],
         [t("staff.qualification"), record.qualification],
         [t("staff.joinedOn"), record.joinedOnKey ? formatDateKey(record.joinedOnKey, { dateStyle: "medium" }) : null],
         [t("staff.leaveDays"), record.leaveDaysPerYear === null ? null : String(record.leaveDaysPerYear)],

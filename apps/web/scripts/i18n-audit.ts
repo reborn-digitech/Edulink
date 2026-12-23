@@ -98,6 +98,10 @@ const SKIP_EXACT = new Set([
   // end seats
   // vidura pass 3 (18 Oct 2026): a job's name, a code the crontab and /root/jobs key on (its words are root.jobDescViduraGaps).
   "vidura:gaps",
+  // approvals (24 Dec 2026): a job's name, a code the crontab and /root/jobs key on (its words are root.jobDescApprovalsRemind).
+  "approvals:remind",
+  // The class on a college's sample certificate: a degree's short name, as every certificate prints it.
+  "FY B.Com. · A",
 ]);
 
 const PROPS = ["title", "description", "label", "placeholder", "hint", "alt", "aria-label", "empty", "cta"];
@@ -244,7 +248,11 @@ function userVisible(source: string): string[] {
     // A DOTTED KEY IS THE FIX, NOT THE PROBLEM. Once a lookup table holds
     // `labelKey: "classes.duplicateName"` the `name:`/`label:` rules above
     // match the KEY, and a finished file reports itself as unfinished.
-    .filter((s) => !/^[a-z][a-zA-Z0-9]*(\.[a-zA-Z0-9]+)+$/.test(s))
+    .filter((s) => !/^[a-z][a-zA-Z0-9]*(\.[a-zA-Z0-9_]+)+$/.test(s))
+    // A TEMPLATE THAT IS ONLY HOLES HOLDS NO WORD OF ITS OWN (23 Dec 2026): "${series} · ${subject}", and `title={`${t("…` ,
+    // which rule 2 cuts at the first quote inside the hole. Nor does a form field's name built in a loop, "part${i}name":
+    // no space, and small letters round the hole.
+    .filter((s) => !s.includes("${") || (/[A-Za-z]/.test(s.replace(/\$\{[^}]*(\}|$)/g, "")) && !/^[a-z_]*(\$\{[^}]*\}[A-Za-z_]*)+$/.test(s)))
     .filter((s) => !s.includes("t(\""))
     // ⚠ NOR A CONDITION THAT HAPPENS TO CONTAIN A `>`. Rule 1 reads a JSX text
     // node as "> words <", and `…getTime() > Date.now() && (` looks exactly

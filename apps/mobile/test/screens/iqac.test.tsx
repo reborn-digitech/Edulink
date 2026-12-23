@@ -6,7 +6,7 @@ import { en } from "@edulink/i18n/en";
 import { json, me, mountStaff, refused } from "./staff-harness";
 
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
-jest.mock("expo-router", () => ({ useRouter: () => mockRouter, usePathname: () => "/", useLocalSearchParams: () => mockRouter.params }));
+jest.mock("expo-router", () => ({ useRouter: () => mockRouter, usePathname: () => "/", useLocalSearchParams: () => mockRouter.params, useIsFocused: () => true }));
 
 /** /api/v1/me for a role at a college with these modules on. */
 const atCollege = (role: RoleCode, modules: string[]) => ({ ...me(role), contexts: [{ schoolId: "s1", schoolName: "ZZ Vidya College", role }], modules, institutionKind: "COLLEGE" });
@@ -38,7 +38,7 @@ describe("a student's voice on the phone (the IQAC module, 4 Oct 2026)", () => {
   });
 
   it("raises a grievance with the committee and names the UGC portal for ragging", async () => {
-    const filed = { id: "g1", kind: "RAGGING", text: "ZZ Seniors stopped me in the corridor every evening.", status: "OPEN", filedAt: "2026-10-04T05:00:00.000Z", dueOn: "2026-10-21", overdue: false, response: "", escalatedAt: null };
+    const filed = { id: "g1", kind: "RAGGING", text: "ZZ Seniors stopped me in the corridor every evening.", status: "OPEN", filedAt: "2026-10-04T05:00:00.000Z", dueOn: "2026-10-11", overdue: false, response: "", escalatedAt: null };
     const { calls } = await mountStaff(<VoiceScreen />, "STUDENT", {
       "GET /api/v1/voice": () => json(voice({ surveys: [] })),
       "POST /api/v1/voice/grievances": () => json(voice({ surveys: [], grievances: [filed] })),
@@ -46,13 +46,15 @@ describe("a student's voice on the phone (the IQAC module, 4 Oct 2026)", () => {
     expect(await screen.findByText("No survey is open for you now.")).toBeTruthy();
     expect(screen.getByText(/antiragging\.in/)).toBeTruthy();
     expect(screen.getByText("You have raised no grievance.")).toBeTruthy();
-    await fireEvent.press(screen.getByRole("button", { name: "Ragging" }));
+    await fireEvent.press(screen.getByRole("radio", { name: "Ragging" }));
     await fireEvent.changeText(screen.getByLabelText("What happened, and what you would like done"), filed.text);
-    await fireEvent.press(screen.getByRole("switch", { name: "Keep my name from everyone but the office and the principal" }));
+    // The committee reads who complains, so no switch is offered; the other side is not told who reported ragging (CAS-6, December 2026).
+    expect(screen.queryByRole("switch", { name: "Keep my name from everyone but the office and the principal" })).toBeNull();
+    expect(screen.getByText(/must protect the identity of whoever reports ragging/)).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Send to the committee" }));
-    expect(await screen.findByText("Sent to the committee.")).toBeTruthy();
-    expect(screen.getByText(/Due by 21\/10\/2026/)).toBeTruthy();
-    expect(calls().find((c) => c.line === "POST /api/v1/voice/grievances")?.body).toEqual({ kind: "RAGGING", text: filed.text, anonymousToStaff: true });
+    expect(await screen.findByText("Your complaint is with the college. Follow it on this page.")).toBeTruthy();
+    expect(screen.getByText(/Inquiry to end by 11\/10\/2026/)).toBeTruthy();
+    expect(calls().find((c) => c.line === "POST /api/v1/voice/grievances")?.body).toEqual({ kind: "RAGGING", text: filed.text, fileId: null, anonymousToStaff: false });
   });
 
   it("takes an overdue grievance to the Ombudsperson, and shows a refusal as it is said", async () => {
@@ -71,6 +73,19 @@ describe("a student's voice on the phone (the IQAC module, 4 Oct 2026)", () => {
     expect(await screen.findByText("The committee has until 2026-09-18.")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Take it to the Ombudsperson" }));
     expect(await screen.findByText(/With the Ombudsperson/)).toBeTruthy();
+  });
+
+  it("offers a harassment complaint its own appeal once it is decided, and none because its days ran out (22 Dec 2026)", async () => {
+    const h = { id: "g3", kind: "HARASSMENT", text: "ZZ late one", status: "OPEN", filedAt: "2026-07-01T05:00:00.000Z", dueOn: "2026-09-29", overdue: true, response: "", escalatedAt: null };
+    await mountStaff(<VoiceScreen />, "STUDENT", {
+      "GET /api/v1/voice": () => json(voice({ surveys: [], grievances: [h, { ...h, id: "g4", text: "ZZ decided one", status: "RESOLVED", overdue: false }, { ...h, id: "g5", text: "ZZ appealed one", status: "ESCALATED", overdue: false }] })),
+    }, { me: atCollege("STUDENT", ["ACADEMICS", "IQAC"]) });
+    expect(await screen.findByText("ZZ late one")).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Appeal to the college's executive authority" })).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "Take it to the Ombudsperson" })).toBeNull();
+    expect(screen.getByText(/^Under appeal/)).toBeTruthy();
+    expect(screen.queryByText(/With the Ombudsperson/)).toBeNull();
+    expect(screen.getByText(/must end within 90 days/)).toBeTruthy();
   });
 
   it("offers an alumnus the alumni survey and no grievance line", async () => {
@@ -131,6 +146,20 @@ describe("the IQAC coordinator's home on the phone (4 Oct 2026)", () => {
     disclosurePublishedAt: null,
   };
 
+  it("says where a window's dates are those of the regulator's own notice, with the note on it (COUNCIL-02)", async () => {
+    const calendar = [{ code: "AICTE_EOA", label: "AICTE extension of approval", from: "2025-11-28", to: "2025-12-20", filing: "AICTE_DISCLOSURE", filedThisYear: false, noticed: true, note: "ZZ late fee until 20 January." }, ...overview.calendar];
+    await mountStaff(<IqacHome />, "IQAC", { "GET /api/v1/iqac/overview": () => json({ ...overview, calendar }) }, { me: atCollege("IQAC", ["ACADEMICS", "IQAC"]) });
+    expect(await screen.findByText(/ · These dates are from the regulator's notice\. ZZ late fee until 20 January\.$/)).toBeTruthy();
+    expect(screen.getAllByText(/regulator's notice/)).toHaveLength(1);
+  });
+
+  it("says when the college applied, and nothing of it where it has not (24 Dec 2026)", async () => {
+    const calendar = [{ code: "AICTE_EOA", label: "AICTE extension of approval", from: "2026-11-28", to: "2027-01-17", filing: "AICTE_DISCLOSURE", filedThisYear: false, appliedOn: "2027-01-12" }, { ...overview.calendar[0], appliedOn: null }];
+    await mountStaff(<IqacHome />, "IQAC", { "GET /api/v1/iqac/overview": () => json({ ...overview, calendar }) }, { me: atCollege("IQAC", ["ACADEMICS", "IQAC"]) });
+    expect(await screen.findByText(/ · Applied on 12\/01\/2027$/)).toBeTruthy();
+    expect(screen.getAllByText(/Applied on/)).toHaveLength(1);
+  });
+
   it("shows the predicted CGPA, the band, the distance to the next and the cheapest metric, never as a promise", async () => {
     await mountStaff(<IqacHome />, "IQAC", { "GET /api/v1/iqac/overview": () => json(overview) }, { me: atCollege("IQAC", ["ACADEMICS", "IQAC"]) });
     expect(await screen.findByText("2.84")).toBeTruthy();
@@ -147,7 +176,7 @@ describe("the IQAC coordinator's home on the phone (4 Oct 2026)", () => {
       "GET /api/v1/iqac/overview": () => json(overview),
       "GET /api/v1/iqac/filings": () => json({ items: [filing("f1", "AQAR", "AWAITING_SIGNOFF"), filing("f2", "AISHE", "FILED"), filing("f3", "NBA_SAR", "DRAFT")], canGenerate: true, canSignOff: false }),
     }, { me: atCollege("IQAC", ["ACADEMICS", "IQAC"]) });
-    expect(await screen.findByText("AQAR (yearly, September) · 2025-26")).toBeTruthy();
+    expect(await screen.findByText("AQAR (yearly, by 31 December) · 2025-26")).toBeTruthy();
     expect(screen.getByText("With the principal")).toBeTruthy();
     expect(screen.getByText("AISHE data capture · 2025-26")).toBeTruthy();
     expect(screen.getByText("Filed")).toBeTruthy();

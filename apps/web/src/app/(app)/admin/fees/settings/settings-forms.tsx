@@ -17,7 +17,7 @@ type Values = { upiId: string; upiPayee: string; receiptPrefix: string; bankNote
  * but ONE row on the school, so one form saves all three: a UPI id typed
  * and a prefix changed in the same sitting go together.
  */
-export function SettingsForms({ initial, yearName }: { initial: Values; yearName: string }) {
+export function SettingsForms({ initial, yearName, college }: { initial: Values; yearName: string; college: boolean }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -70,9 +70,10 @@ export function SettingsForms({ initial, yearName }: { initial: Values; yearName
       </section>
 
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-fg">{t("fees.pupilViewTitle")}</h3>
-        <TextField label={t("fees.pupilViewAge")} type="number" inputMode="numeric" min={5} max={25} step={1} className="max-w-xs" hint={t("fees.pupilViewAgeHint")} value={values.pupilFeeViewAge} onChange={(e) => set("pupilFeeViewAge", e.target.value)} data-testid="fees-pupil-view-age" />
-        <p className="text-xs text-fg-muted">{values.pupilFeeViewAge.trim() === "" ? t("fees.pupilViewOff") : t("fees.pupilViewFrom", { age: values.pupilFeeViewAge.trim() })}</p>
+        <h3 className="text-sm font-semibold text-fg">{t(college ? "fees.pupilViewTitleCollege" : "fees.pupilViewTitle")}</h3>
+        <TextField label={t(college ? "fees.pupilViewAgeCollege" : "fees.pupilViewAge")} type="number" inputMode="numeric" min={5} max={25} step={1} className="max-w-xs" hint={t(college ? "fees.pupilViewAgeHintCollege" : "fees.pupilViewAgeHint")} value={values.pupilFeeViewAge} onChange={(e) => set("pupilFeeViewAge", e.target.value)} data-testid="fees-pupil-view-age" />
+        <p className="text-xs text-fg-muted">{values.pupilFeeViewAge.trim() === "" ? t(college ? "fees.pupilViewOffCollege" : "fees.pupilViewOff") : t("fees.pupilViewFrom", { age: values.pupilFeeViewAge.trim() })}</p>
+        {college ? <p className="text-xs text-fg-muted">{t("fees.pupilViewCollege")}</p> : null}
       </section>
 
       <Button type="submit" loading={pending} disabled={!dirty} icon={<FloppyDiskIcon weight="bold" />}>

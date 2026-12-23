@@ -4,7 +4,7 @@ import { apiFailure, ok } from "@/lib/api-v1";
 import { requireApiSession } from "@/lib/api-reads/shared";
 import { asNotFound } from "../../helpers";
 
-/** GET /api/v1/shared/mentoring/{threadId} — one mentorship, readable by the expert, the pupil, their guardians and their school. */
+/** GET /api/v1/shared/mentoring/{threadId} — one mentorship, readable by the expert, the pupil, their guardians (an adult college student's where the student shares messages) and their school. */
 export async function GET(_request: Request, { params }: { params: Promise<{ threadId: string }> }) {
   try {
     const ctx = await requireApiSession();

@@ -4,12 +4,12 @@ import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { createAsset, listAssets } from "@/lib/inventory";
 import { moduleFailure } from "@/lib/rule-refusal";
 
-/** GET /api/v1/admin/inventory/assets?status=&location= — the register, depreciation worked out to today. */
+/** GET /api/v1/admin/inventory/assets?status=&location=&q= — the register, depreciation worked out to today. */
 export async function GET(request: Request) {
   try {
     const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
     const params = new URL(request.url).searchParams;
-    const parsed = assetsQuerySchema.safeParse({ status: params.get("status") ?? undefined, location: params.get("location") ?? undefined });
+    const parsed = assetsQuerySchema.safeParse({ status: params.get("status") ?? undefined, location: params.get("location") ?? undefined, q: params.get("q") ?? undefined });
     if (!parsed.success) return apiInvalid(parsed);
     return ok(assetsSchema.parse(await listAssets(ctx, parsed.data)));
   } catch (error) {

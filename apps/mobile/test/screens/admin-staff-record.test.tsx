@@ -64,6 +64,14 @@ describe("a member of staff's record, for the office", () => {
     expect(await screen.findByText("Staff record saved")).toBeTruthy();
   });
 
+  it("a rank stored as its code is shown by its name and stays the code when the box is not changed", async () => {
+    const { calls } = await mount("ADMIN", { [`GET ${PATH}`]: () => json({ ...VIEW, record: { ...RECORD, designation: "ASSISTANT_PROFESSOR" } }), [`POST ${PATH}`]: () => json({ ok: true }) });
+    expect(await screen.findByLabelText("Designation")).toHaveDisplayValue("Assistant professor");
+    await fireEvent.press(screen.getByRole("radio", { name: "Physics" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(calls().find((c) => c.line === `POST ${PATH}`)?.body).toEqual({ ...RECORD, designation: "ASSISTANT_PROFESSOR", appointedSubject: "PHYSICS" }));
+  });
+
   it("a date that is not one, or more leave than a year holds, is caught before anything is sent", async () => {
     const { calls } = await mount("ADMIN", { [`GET ${PATH}`]: () => json(VIEW) });
     await fireEvent.changeText(await screen.findByLabelText("Joined the school on"), "01/06/2020");

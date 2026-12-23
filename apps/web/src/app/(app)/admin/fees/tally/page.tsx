@@ -26,7 +26,7 @@ export default async function TallyPage() {
   const t = await getT();
   const choices = await tallyChoices(ctx);
   const from = `${choices.today.slice(0, 7)}-01`;
-  const ledgers = Object.entries(TALLY_LEDGERS).filter(([k]) => k !== "feesPrefix").map(([, v]) => v);
+  const ledgers = Object.entries(TALLY_LEDGERS).filter(([k]) => k !== "feesPrefix" && (choices.college || k !== "heldForStudents")).map(([, v]) => v);
   const format = (
     <SelectField name="format" label={t("tally.fieldFormat")} defaultValue="XML">
       <option value="XML">{t("tally.formatXML")}</option>
@@ -37,7 +37,7 @@ export default async function TallyPage() {
     <div className="space-y-5">
       <PageHeader title={t("tally.title")} description={t("tally.intro")} back={{ href: "/admin/fees", label: t("collegeOffice.navFeeLedger") }} />
       <Card>
-        <CardHeader icon={<FileArrowDownIcon weight="duotone" className="size-5" />} title={t("tally.receiptsTitle")} description={t("tally.receiptsIntro", { days: TALLY_MAX_DAYS })} />
+        <CardHeader icon={<FileArrowDownIcon weight="duotone" className="size-5" />} title={t("tally.receiptsTitle")} description={t(choices.college ? "tally.receiptsIntroCollege" : "tally.receiptsIntro", { days: TALLY_MAX_DAYS })} />
         <CardBody>
           <form method="get" action="/api/v1/tally/receipts" className="grid gap-3 sm:grid-cols-4">
             <DateField name="from" label={t("tally.fieldFrom")} required defaultValue={from} max={choices.today} />

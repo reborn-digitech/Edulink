@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import {
+  inCaseDesk,
   inPlacementDirectory,
   isInTenantTransaction,
   markInTransaction,
@@ -139,6 +140,8 @@ function createClient() {
             // Only inside forPlacementDirectory: the one clause that reads it is
             // the School policy's placement-directory arm (campaign S-13).
             if (inPlacementDirectory()) await tx.$executeRaw`SELECT set_config('app.directory', '1', true)`;
+            // Only inside forCaseDesk: the second lock on the five case tables.
+            if (inCaseDesk()) await tx.$executeRaw`SELECT set_config('app.case_desk', '1', true)`;
             // Re-issued ON the transaction client, not merely alongside it.
             // `query(args)` here would already be in flight on whatever
             // connection the pool handed it — a different one — so the setting
@@ -178,6 +181,9 @@ function createClient() {
           }
           if (inPlacementDirectory()) {
             await tx.$executeRaw`SELECT set_config('app.directory', '1', true)`;
+          }
+          if (inCaseDesk()) {
+            await tx.$executeRaw`SELECT set_config('app.case_desk', '1', true)`;
           }
           return markInTransaction(() => work(tx));
         }, opts);

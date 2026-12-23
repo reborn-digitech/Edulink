@@ -20,7 +20,7 @@ import type { Role } from "./constants";
  *
  *   PROPOSED   the student names the company or institution, the kind
  *              (industry, research, the family's business), the dates, the
- *              hours and the window — after semester 2, 4 or 6
+ *              hours and the window — after which semester
  *   APPROVED   the cell (TPO) or the HOD approves it, naming the faculty
  *              member who supervises; or REFUSED with a reason
  *   SUBMITTED  the student has kept the diary and handed in the report
@@ -33,11 +33,12 @@ import type { Role } from "./constants";
  *
  * THE RULE IS THE STUDENT'S PROGRAMME'S (the owner's decision on TA-469 and
  * TA-495, 14 November 2026; internshipRuleFor in packages/contracts): the
- * windows after semesters 2, 4 and 6 and the 20 credits hold only where the
- * programme's stored regulator is AICTE (and for a student with no seat yet,
- * as before); under any other regulator an internship may follow any semester
- * of the programme and the running total stops at the programme's total
- * credits, as its scheme sets them. A law internship keeps its own windows.
+ * 20 credits hold only where the programme's stored regulator is AICTE (and
+ * for a student with no seat yet, as before); under any other regulator the
+ * running total stops at the programme's total credits, as its scheme sets
+ * them. Under either an internship may follow any semester of the programme:
+ * the AICTE policy only suggests its schedule, which the forms and the
+ * staff's pages say in words (RESEARCH-09, 22 December 2026). A law internship keeps its own windows.
  *
  * `credits` has ONE WRITER, `evaluateInternship`; the exam cell reads it
  * through `internshipCredits` / `internshipCreditsForTerm` below.
@@ -62,10 +63,20 @@ async function staffOf(ctx: ActiveContext, roles: readonly Role[]) {
  */
 export async function hodStudents(me: { schoolId: string; membershipId: string; role: Role }): Promise<Set<string> | null> {
   if (me.role !== "HOD") return null;
-  const dept = await db.department.findFirst({ where: { schoolId: me.schoolId, hodMembershipId: me.membershipId }, select: { id: true } });
-  if (!dept) return null;
-  const seats = await db.studentProgramme.findMany({ where: { schoolId: me.schoolId, programme: { departmentId: dept.id } }, select: { studentMembershipId: true } });
+  // Every department they head (one head may hold two, TA-275): the head told of a proposal finds it on this list.
+  const depts = await db.department.findMany({ where: { schoolId: me.schoolId, hodMembershipId: me.membershipId }, select: { id: true } });
+  if (depts.length === 0) return null;
+  const seats = await db.studentProgramme.findMany({ where: { schoolId: me.schoolId, programme: { departmentId: { in: depts.map((d) => d.id) } } }, select: { studentMembershipId: true } });
   return new Set(seats.map((x) => x.studentMembershipId));
+}
+
+/** The head told of a student's proposal: the student's own; where none is on record, the heads with no department, whose list is the whole college's (hodStudents). */
+async function headsWhoDecide(schoolId: string, studentMembershipId: string) {
+  const heads = await db.membership.findMany({ where: { schoolId, role: "HOD", status: "ACTIVE", leftAt: null }, select: { id: true, userId: true, role: true } });
+  const seat = await db.studentProgramme.findUnique({ where: { studentMembershipId }, select: { programme: { select: { departmentId: true } } } });
+  const depts = await db.department.findMany({ where: { schoolId, hodMembershipId: { not: null } }, select: { id: true, hodMembershipId: true } });
+  const own = heads.filter((h) => depts.some((d) => d.id === seat?.programme.departmentId && d.hodMembershipId === h.id));
+  return own.length > 0 ? own : heads.filter((h) => !depts.some((d) => d.hodMembershipId === h.id));
 }
 
 type Row = Awaited<ReturnType<typeof db.internship.findFirstOrThrow>>;
@@ -103,20 +114,24 @@ export async function internshipViews(rows: readonly Row[]): Promise<InternshipV
     creditedAt: r.creditedAt?.toISOString() ?? null,
     rule: rules.get(r.studentMembershipId)?.kind ?? "AICTE",
     creditsMax: rules.get(r.studentMembershipId)?.creditsMax ?? AICTE_INTERNSHIP_BTECH.creditsMax,
+    ...(rules.get(r.studentMembershipId)?.uncapped ? { uncapped: true } : {}),
   }));
 }
 
 /**
  * The rule each student's internships are held to, by the regulator of their seat's programme and its scheme's total
  * credits (TA-469, TA-495). The total is read as the exam cell reads it for a finished programme (readPassingRules, as
- * programmeFinished does). No seat: the AICTE rule, as before.
+ * programmeFinished does). No seat: the AICTE rule, as before. A programme with no stream is of the college's only one,
+ * where it has one, as the councils' norms read it (academics.ts).
  */
 export async function internshipRulesOf(studentMembershipIds: readonly string[]): Promise<Map<string, InternshipRuleOf>> {
   const ids = [...new Set(studentMembershipIds)];
-  const seats = ids.length ? await db.studentProgramme.findMany({ where: { studentMembershipId: { in: ids } }, select: { studentMembershipId: true, programme: { select: { regulator: true, durationYears: true } }, scheme: { select: { passingRules: true } } } }) : [];
-  const bySeat = new Map(seats.map((s) => [s.studentMembershipId, internshipRuleFor({ regulator: s.programme.regulator, durationYears: s.programme.durationYears, totalCredits: readPassingRules(s.scheme.passingRules).totalCredits })]));
+  const seats = ids.length ? await db.studentProgramme.findMany({ where: { studentMembershipId: { in: ids } }, select: { studentMembershipId: true, schoolId: true, programme: { select: { regulator: true, durationYears: true, stream: true, level: true } }, scheme: { select: { passingRules: true } } } }) : [];
+  const only = new Map(await Promise.all([...new Set(seats.map((s) => s.schoolId))].map(async (id) => [id, await onlyStreamOf(id)] as const)));
+  const bySeat = new Map(seats.map((s) => [s.studentMembershipId, internshipRuleFor({ regulator: s.programme.regulator, stream: s.programme.stream ?? only.get(s.schoolId), level: s.programme.level, durationYears: s.programme.durationYears, totalCredits: readPassingRules(s.scheme.passingRules).totalCredits })]));
   return new Map(ids.map((id) => [id, bySeat.get(id) ?? internshipRuleFor(null)]));
 }
+const onlyStreamOf = async (schoolId: string) => { const streams = await streamsOf(schoolId); return streams.length === 1 ? streams[0]! : null; };
 export async function internshipRuleOf(studentMembershipId: string): Promise<InternshipRuleOf> {
   return (await internshipRulesOf([studentMembershipId])).get(studentMembershipId) ?? internshipRuleFor(null);
 }
@@ -134,21 +149,36 @@ export async function myInternships(studentMembershipId: string) {
   return { internships: await internshipViews(rows), creditsTotal: await creditsSoFar(studentMembershipId), rule: await internshipRuleOf(studentMembershipId) };
 }
 
+/** The states in the order a desk works through them, and how many rows one page holds. */
+const DESK_ORDER: readonly string[] = ["PROPOSED", "SUBMITTED", "EVALUATED", "APPROVED", "CREDITED", "REFUSED"];
+const INTERNSHIP_PAGE = 500;
+
 /** The staff's list: the cell, the HOD, the office and the principal read the college's; a faculty member the internships they supervise. */
-export async function listInternships(ctx: ActiveContext) {
+export async function listInternships(ctx: ActiveContext, page = 1, supervisedOnly = false) {
   const me = await staffOf(ctx, READERS);
   const department = await hodStudents(me);
-  const rows = await db.internship.findMany({
-    where: { schoolId: me.schoolId, ...(me.role === "FACULTY" ? { facultyMembershipId: me.membershipId } : {}), ...(department ? { studentMembershipId: { in: [...department] } } : {}) },
-    orderBy: [{ status: "asc" }, { fromKey: "desc" }],
-    take: 500,
+  // What waits for this desk comes first: ordered by the state's name, five hundred approved and credited rows hid every
+  // new proposal and report. The order is worked out over every row, and one page of them is then read whole.
+  const all = await db.internship.findMany({
+    where: { schoolId: me.schoolId, ...(me.role === "FACULTY" || supervisedOnly ? { facultyMembershipId: me.membershipId } : {}), ...(department ? { studentMembershipId: { in: [...department] } } : {}) },
+    orderBy: [{ fromKey: "desc" }, { id: "asc" }],
+    select: { id: true, status: true },
   });
+  const rank = (status: string) => (DESK_ORDER.includes(status) ? DESK_ORDER.indexOf(status) : DESK_ORDER.length);
+  const ordered = all.map((r, at) => ({ ...r, at })).sort((a, b) => rank(a.status) - rank(b.status) || a.at - b.at);
+  const pages = Math.max(1, Math.ceil(ordered.length / INTERNSHIP_PAGE));
+  const current = Math.min(Math.max(1, Math.trunc(page) || 1), pages);
+  const ids = ordered.slice((current - 1) * INTERNSHIP_PAGE, current * INTERNSHIP_PAGE).map((r) => r.id);
+  const found = new Map((ids.length ? await db.internship.findMany({ where: { id: { in: ids } } }) : []).map((r) => [r.id, r]));
+  const rows = ids.map((id) => found.get(id)).filter((r): r is Row => Boolean(r));
   const internships = await internshipViews(rows);
   // The rules the college's programmes follow (an archived one's left out) and those of the internships listed (a student with no seat is held to AICTE's): the sentences the staff read (TA-469).
-  const programmes = await db.programme.findMany({ where: { schoolId: me.schoolId, archivedAt: null }, select: { regulator: true } });
-  const held = new Set<InternshipRuleKind>([...programmes.map((p) => internshipRuleFor({ regulator: p.regulator, durationYears: 1, totalCredits: 1 }).kind), ...internships.map((i) => i.rule)]);
+  const programmes = await db.programme.findMany({ where: { schoolId: me.schoolId, archivedAt: null }, select: { regulator: true, stream: true, level: true } });
+  const only = await onlyStreamOf(me.schoolId);
+  const followed = programmes.map((p) => internshipRuleFor({ regulator: p.regulator, stream: p.stream ?? only, level: p.level, durationYears: 1, totalCredits: 1 }));
+  const held = new Set<InternshipRuleKind>([...followed.map((r) => r.kind), ...internships.map((i) => i.rule)]);
   const ruleKinds = INTERNSHIP_RULE_KINDS.filter((k) => held.has(k));
-  return { internships, creditsTotal: null, rule: internshipRule, ruleKinds: ruleKinds.length ? ruleKinds : (["AICTE"] as InternshipRuleKind[]), canDecide: DECIDERS.includes(me.role) };
+  return { internships, total: ordered.length, page: current, pages, from: ids.length ? (current - 1) * INTERNSHIP_PAGE + 1 : 0, to: (current - 1) * INTERNSHIP_PAGE + ids.length, creditsTotal: null, rule: internshipRule, ruleKinds: ruleKinds.length ? ruleKinds : (["AICTE"] as InternshipRuleKind[]), uncapped: followed.some((r) => r.uncapped) || internships.some((i) => i.uncapped), canDecide: DECIDERS.includes(me.role) };
 }
 
 export async function proposeInternship(ctx: ActiveContext, input: InternshipPropose): Promise<InternshipView> {
@@ -158,20 +188,20 @@ export async function proposeInternship(ctx: ActiveContext, input: InternshipPro
   // The kinds a college offers follow its streams (stream records, 5 Oct 2026): a law college's COURT, FIRM and
   // LEGAL_AID, which may sit after semester 8 or 10 too; a management college's SUMMER.
   if (!internshipKindsFor(await streamsOf(ctx.schoolId)).includes(input.kind)) throw new RuleRefusal("streamRecords.refuseInternshipKind", 422, undefined, "kind");
-  // The windows follow the student's programme (TA-469, TA-495): AICTE's 2, 4 and 6 under an AICTE programme, any
-  // semester of the programme under another regulator; a law internship keeps its own.
+  // Any semester of the student's programme (TA-469, TA-495, and RESEARCH-09 for AICTE's, whose policy suggests a
+  // schedule and lets a college vary it); a law internship keeps its own.
   const rule = await internshipRuleOf(ctx.membershipId);
   if (isLawInternshipKind(input.kind)) {
     if (!(LAW_INTERNSHIP_WINDOWS as readonly number[]).includes(input.windowSemester)) throw new RuleRefusal("placement.refuseLawInternshipWindow", 422, undefined, "windowSemester");
   } else if (!rule.windows.includes(input.windowSemester)) {
-    throw rule.kind === "AICTE" ? new RuleRefusal("placement.refuseInternshipWindow", 422, undefined, "windowSemester") : new RuleRefusal("placement.refuseInternshipSemester", 422, { max: rule.windows.length }, "windowSemester");
+    throw new RuleRefusal("placement.refuseInternshipSemester", 422, { max: rule.windows.length }, "windowSemester");
   }
   const row = await db.internship.create({
     data: { schoolId: ctx.schoolId, studentMembershipId: ctx.membershipId, companyName: input.companyName, kind: input.kind, fromKey: input.from, toKey: input.to, hours: input.hours, windowSemester: input.windowSemester, supervisorName: input.supervisorName },
   });
   await audit({ schoolId: ctx.schoolId, actorUserId: ctx.user.id, action: "placement.internship.propose", targetType: "Internship", targetId: row.id, meta: { kind: input.kind, window: input.windowSemester, rule: rule.kind } });
-  const tpos = await db.membership.findMany({ where: { schoolId: ctx.schoolId, role: { in: ["TPO", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { userId: true } });
-  await Promise.all(tpos.map((p) => notify({ userId: p.userId, schoolId: ctx.schoolId, kind: "SYSTEM", titleKey: "placement.notifInternshipProposed", titleVars: { company: input.companyName }, url: "/placement/internships" }).catch(() => undefined)));
+  const told = [...(await db.membership.findMany({ where: { schoolId: ctx.schoolId, role: "TPO", status: "ACTIVE", leftAt: null }, select: { userId: true, role: true } })), ...(await headsWhoDecide(ctx.schoolId, ctx.membershipId))];
+  await Promise.all(told.map((p) => notify({ userId: p.userId, schoolId: ctx.schoolId, kind: "SYSTEM", titleKey: "placement.notifInternshipProposed", titleVars: { company: input.companyName }, url: p.role === "HOD" ? "/hod/projects" : "/placement/internships" }).catch(() => undefined)));
   return (await internshipViews([row]))[0]!;
 }
 
@@ -241,8 +271,9 @@ export async function decideInternship(ctx: ActiveContext, id: string, input: { 
  * HOD or the cell — and, last, the credits (the cell or the HOD alone): only
  * once the report is in, the grade and the viva are recorded and, for a
  * family business, the parent's declaration; and never past the maximum of
- * the rule the student's programme follows (20 under AICTE, the programme's
- * total credits under another regulator: TA-469, TA-495).
+ * the rule the student's programme follows (20 for an engineering programme or a
+ * diploma under AICTE, none for an MBA or an MCA under it, the programme's
+ * total credits under another regulator: TA-469, TA-495, RESEARCH-09).
  */
 export async function evaluateInternship(ctx: ActiveContext, id: string, input: { industryGrade?: string | null; facultyVisitOn?: string | null; vivaMarks?: number | null; credits?: number | null }): Promise<InternshipView> {
   const me = await staffOf(ctx, EVALUATORS);
@@ -267,7 +298,7 @@ export async function evaluateInternship(ctx: ActiveContext, id: string, input: 
     if (todayKey(await zoneOf(me.schoolId)) < row.toKey) throw new RuleRefusal("placement.refuseCreditBeforeEnd", 409, { date: row.toKey });
     const before = await creditsSoFar(row.studentMembershipId, row.id);
     const rule = await internshipRuleOf(row.studentMembershipId);
-    if (before + input.credits > rule.creditsMax) throw new RuleRefusal(rule.kind === "AICTE" ? "placement.refuseCreditsOverMax" : "placement.refuseCreditsOverTotal", 409, { max: rule.creditsMax, have: before });
+    if (!rule.uncapped && before + input.credits > rule.creditsMax) throw new RuleRefusal(rule.kind === "AICTE" ? "placement.refuseCreditsOverMax" : "placement.refuseCreditsOverTotal", 409, { max: rule.creditsMax, have: before });
     credited = { credits: input.credits };
   }
   const updated = await db.$tenantTransaction(async (raw) =>

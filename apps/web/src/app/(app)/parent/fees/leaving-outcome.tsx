@@ -7,14 +7,14 @@ import { formatDateKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 
 /** The family's read of the settlement on leaving (R-61 Q2, 10 Oct 2026): what the departure cancelled, what the office cancelled, what stays owed. */
-export async function LeavingOutcomeCard({ outcome }: { outcome: FamilyLeaving }) {
+export async function LeavingOutcomeCard({ outcome, college = false }: { outcome: FamilyLeaving; /** The words of a college. */ college?: boolean }) {
   const t = await getT();
   const locale = await getLocale();
   const money = (paise: number) => formatPaise(paise, locale);
   const day = (key: string) => formatDateKey(key, { day: "numeric", month: "short", year: "numeric" }, locale);
   return (
     <Card data-testid="family-leaving-outcome">
-      <CardHeader icon={<SignOutIcon weight="duotone" className="size-5" />} title={t("ownerDecisions.familyOutcomeTitle")} description={t("ownerDecisions.familyOutcomeBody", { name: outcome.studentName })} />
+      <CardHeader icon={<SignOutIcon weight="duotone" className="size-5" />} title={t("ownerDecisions.familyOutcomeTitle")} description={t(college ? "ownerDecisions.familyOutcomeBodyCollege" : "ownerDecisions.familyOutcomeBody", { name: outcome.studentName })} />
       <CardBody className="space-y-3">
         {outcome.leftOnKey && <p className="text-sm text-fg-muted">{t("ownerDecisions.leftOn", { date: day(outcome.leftOnKey) })}</p>}
         {outcome.cancelledByDeparture.length > 0 && (

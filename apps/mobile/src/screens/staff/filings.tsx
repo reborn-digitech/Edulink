@@ -194,10 +194,10 @@ function ReadinessCard({ d }: { d: FilingsView }) {
   return (
     <Card title={t("filings.readinessTitle")}>
       <Text variant="sm" tone={d.pupils.ready < d.pupils.total ? "warn" : "fg"}>
-        {t("filings.pupilsReady", { ready: d.pupils.ready, total: d.pupils.total })}
+        {d.pupils.total === 0 ? t("pupilRecord.noPupils") : t("filings.pupilsReady", { ready: d.pupils.ready, total: d.pupils.total })}
       </Text>
       <Text variant="sm" tone={d.staff.ready < d.staff.total ? "warn" : "fg"}>
-        {t("filings.staffReady", { ready: d.staff.ready, total: d.staff.total })}
+        {d.staff.total === 0 ? t("admin.noTeachersYet") : t("filings.staffReady", { ready: d.staff.ready, total: d.staff.total })}
       </Text>
       {d.pupils.withoutLocalName > 0 ? (
         <Text variant="xs" tone="subtle">
@@ -292,7 +292,7 @@ export function FilingsCard() {
   return (
     <Card title={t("filings.title")}>
       <Row
-        title={t("filings.pupilsReady", { ready: d.pupils.ready, total: d.pupils.total })}
+        title={d.pupils.total === 0 ? t("pupilRecord.noPupils") : t("filings.pupilsReady", { ready: d.pupils.ready, total: d.pupils.total })}
         caption={d.identityMissing.length > 0 ? t("filings.identityMissing", { fields: identityFieldList(t, d.identityMissing) }) : undefined}
         onPress={() => router.push("/(app)/filings" as never)}
       />

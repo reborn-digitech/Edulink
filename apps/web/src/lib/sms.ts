@@ -1,6 +1,7 @@
 import "server-only";
 import { wordsFor } from "./certificate-rules";
 import type { WordsLocale } from "./words";
+import type { InstitutionKind } from "@edulink/contracts";
 import { db } from "./db";
 import { formatPhone } from "./phone";
 import { readTwilioConfig } from "./env";
@@ -208,10 +209,10 @@ export async function sendPhoneCode(to: string, code: string, minutes: number): 
  * reset the password, and the old phone is the one place the real owner is
  * certain to hear about it.
  */
-export async function sendPhoneChangedNotice(to: string, newDigits: string, locale: WordsLocale = "en"): Promise<void> {
+export async function sendPhoneChangedNotice(to: string, newDigits: string, locale: WordsLocale = "en", kind?: InstitutionKind | null): Promise<void> {
   await sendSms({
     to,
-    text: wordsFor(locale)("sms.phoneChanged", { digits: newDigits }),
+    text: wordsFor(locale, kind)("sms.phoneChanged", { digits: newDigits }),
     purpose: "PHONE_CHANGE",
   });
 }

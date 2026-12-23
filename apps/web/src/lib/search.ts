@@ -12,8 +12,9 @@ import { mentoringKept } from "./mentorship-held";
 import { ROLE_META, type Role } from "./constants";
 import { getT } from "./i18n/server";
 import type { Translate } from "./i18n/dictionary";
-import { studentsGuardianMaySee } from "./student-consent";
+import { consentAppliesMany, studentsGuardianMaySee } from "./student-consent";
 import { kindHiddenHrefs } from "./school-only-page";
+import { caseLinesHidden } from "./cases/desk";
 
 /**
  * One search across what a person may already see.
@@ -236,6 +237,9 @@ async function searchPapers(ctx: ActiveContext, q: string, limit: number, t: Tra
   const staff = STAFF.includes(role);
   const children = role === "PARENT" ? await childrenOf(user.id) : [];
   if (role === "PARENT" && children.length === 0) return [];
+  // Of an adult at a college a guardian finds the report cards under RESULTS and no certificate, as each paper's own page
+  // reads them (certificates.ts familyCertificates): the title alone would tell.
+  const [shared, adults] = role === "PARENT" ? await Promise.all([studentsGuardianMaySee(children, "RESULTS", user.id), consentAppliesMany(children)]) : [[], new Set<string>()];
   if (role !== "PARENT" && (!schoolId || !membershipId)) return [];
 
   // Exams: the office every unarchived round, the rest the published ones;
@@ -261,7 +265,7 @@ async function searchPapers(ctx: ActiveContext, q: string, limit: number, t: Tra
         ? { schoolId: schoolId!, student: taughtBy }
         : role === "STUDENT"
           ? { studentMembershipId: membershipId! }
-          : { studentMembershipId: { in: children } };
+          : { studentMembershipId: { in: children.filter((id) => !adults.has(id)) } };
   const cardWhere: Prisma.ReportCardWhereInput =
     role === "ADMIN" || role === "PRINCIPAL"
       ? { schoolId: schoolId! }
@@ -269,7 +273,7 @@ async function searchPapers(ctx: ActiveContext, q: string, limit: number, t: Tra
         ? { schoolId: schoolId!, class: { teachers: { some: { teacherMembershipId: membershipId! } } } }
         : role === "STUDENT"
           ? { studentMembershipId: membershipId!, status: "PUBLISHED" }
-          : { studentMembershipId: { in: children }, status: "PUBLISHED" };
+          : { studentMembershipId: { in: shared }, status: "PUBLISHED" };
 
   const [exams, certificates, cards] = await Promise.all([
     examWhere
@@ -375,13 +379,14 @@ export async function searchEverything(ctx: ActiveContext, opts: { q: string; li
   const q = opts.q.trim();
   const limit = Math.max(1, Math.min(50, opts.limit));
   const t = await getT();
-  const [people, posts, messages, papers, hidden, featureHidden] = await Promise.all([
+  const [people, posts, messages, papers, hidden, featureHidden, caseHidden] = await Promise.all([
     searchPeople(ctx, q, limit, t),
     searchPosts(ctx, q, limit),
     searchMessages(ctx, q, limit, t),
     searchPapers(ctx, q, limit, t),
     kindHiddenHrefs(ctx),
     featureHiddenHrefs(ctx),
+    caseLinesHidden(ctx),
   ]);
-  return { q, people, posts, messages, papers, pages: searchPages(ctx, q, limit, t, [...hidden, ...featureHidden]) };
+  return { q, people, posts, messages, papers, pages: searchPages(ctx, q, limit, t, [...hidden, ...featureHidden, ...caseHidden]) };
 }

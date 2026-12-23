@@ -56,7 +56,7 @@ export default async function LabBatchesPage({ searchParams }: { searchParams: P
                     <p className="text-sm font-semibold text-fg">{t("streamRecords.batchN", { name: b.name })} <span className="font-normal text-fg-muted">· {t("streamRecords.batches.members", { count: b.members.length, capacity: b.capacity })}</span></p>
                     <ul className="mt-1 text-sm text-fg">
                       {b.members.map((m) => (
-                        <li key={m.studentMembershipId}>{m.rollNumber !== null ? `${m.rollNumber}. ` : ""}{m.name}</li>
+                        <li key={m.studentMembershipId}>{m.rollNumber !== null ? `${m.rollNumber}. ` : ""}{m.again ? t("streamRecords.attendsAgain", { name: m.name }) : m.name}</li>
                       ))}
                     </ul>
                   </div>

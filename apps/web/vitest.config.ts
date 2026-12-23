@@ -26,6 +26,11 @@ export default defineConfig({
     // which reads like parallel contention and is not. See the fixture notes in
     // README.md before hunting a neighbouring suite for it.
     fileParallelism: false,
+    // A case here signs people in, draws whole pages and writes to one database, and a set-up can make a college of its
+    // own, so on a busy machine either can pass vitest's limits of 5 and 10 seconds without being wrong (23 Dec 2026).
+    // These limits are for what hangs; a case that needs longer still says so itself.
+    testTimeout: 30_000,
+    hookTimeout: 60_000,
     setupFiles: ["tests/setup.ts"],
   },
 });

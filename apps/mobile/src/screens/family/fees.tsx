@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { Linking, Pressable, View } from "react-native";
 import * as WebBrowser from "expo-web-browser";
@@ -16,6 +16,7 @@ import { ChildSwitcher, childQuery, Confirm, formatDateKey, formatInstant, Note,
 import { demandStatusLabel, methodLabel, money, PAY_TONE, payable, payStatusLabel, receiptPath } from "../shared/fees";
 // Vidura pass 2 (17 Oct 2026): "Explain this to me" beside each fee demand.
 import { ExplainThis } from "../shared/vidura";
+import { creditCaption } from "@/screens/shared/desk";
 
 /**
  * Fees for the family — the web's /parent/fees: what the school asked for
@@ -25,7 +26,8 @@ import { ExplainThis } from "../shared/vidura";
  * checkout opens the school's payment page on the web (the gateway's own
  * script runs there), and the phone watches the payment until the receipt
  * appears; a UPI payment opens the UPI app with the school as payee and the
- * parent brings the UTR back.
+ * parent brings the UTR back. A college student of 18 pays their own the
+ * same way (PupilFees).
  */
 type Child = NonNullable<FamilyFeesData["child"]>;
 type UpiStart = z.infer<typeof familyUpiStartSchema>;
@@ -56,14 +58,9 @@ function ParentFees() {
   const t = useT();
   const th = useTheme();
   const { locale } = useLocale();
-  const qc = useQueryClient();
   const router = useRouter();
   const params = useLocalSearchParams() as Record<string, string | string[] | undefined>;
   const [childId, setChildId] = useState<string | null>(param(params.childId) ?? param(params.child) ?? null);
-  // null = every instalment that can be paid; a list once the parent has chosen.
-  const [chosen, setChosen] = useState<string[] | null>(null);
-  const [flow, setFlow] = useState<Flow | null>(null);
-  const [notice, setNotice] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
   const query = useQuery({
     queryKey: ["family", "fees", childId],
     queryFn: async () => familyFeesSchema.parse(unwrap(await api().get(`/api/v1/fees/family${childQuery(childId)}`))),
@@ -75,7 +72,59 @@ function ParentFees() {
     query.isError,
   );
   const child = d?.child ?? null;
-  const open = child ? child.demands.filter((row) => payable(row.status)) : [];
+  const notShared = d?.notShared ?? [];
+  return (
+    <Screen title={t("fees.parentTitle")} description={t("fees.parentIntro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+      {pupils.length > 1 ? (
+        <ChildSwitcher pupils={pupils} selectedId={child?.studentMembershipId ?? childId} onSelect={setChildId} />
+      ) : null}
+      {query.isPending ? <Loading /> : null}
+      {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
+      {/* An adult at a college who has not shared their fees is linked all the same: they are named, never "no child". */}
+      {notShared.map((c) => (child ? <Text key={c.studentMembershipId} variant="sm" tone="muted">{t("familyGaps.notSharedBody", { name: c.name })}</Text> : <Empty key={c.studentMembershipId} title={t("familyGaps.notSharedTitle")} body={t("familyGaps.notSharedBody", { name: c.name })} action={<Button label={t("nav.overview")} variant="secondary" onPress={() => router.push("/(app)" as never)} />} />))}
+      {d && !child && notShared.length === 0 ? <Empty title={t("fees.parentNoChild")} action={<Button label={t("meta.linkChild")} variant="secondary" onPress={() => router.push("/(app)/link-child" as never)} />} /> : null}
+      {child && !child.year ? <Empty title={t("fees.parentNoYear")} action={<Button label={t("nav.messages")} variant="secondary" onPress={() => router.push("/(app)/messages" as never)} />} /> : null}
+      {child && child.year ? (
+        <>
+          <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
+            <Stat label={t("fees.parentOutstanding")} value={money(child.totals.outstandingPaise, locale)} tone={child.totals.outstandingPaise > 0 ? "warn" : "ok"} />
+            <Stat label={t("fees.parentOverdue")} value={money(child.totals.overduePaise, locale)} tone={child.totals.overduePaise > 0 ? "danger" : "fg"} />
+            <Stat label={t("fees.parentPaidSoFar")} value={money(child.totals.paidPaise, locale)} tone="ok" />
+          </View>
+
+          <PayPanel
+            key={child.studentMembershipId}
+            payer="PARENT"
+            studentMembershipId={child.studentMembershipId}
+            schoolName={child.schoolName}
+            demands={child.demands}
+            options={child.options}
+            before={<PlanChooser studentMembershipId={child.studentMembershipId} childName={child.name} />}
+            after={<PaymentCalendar studentMembershipId={child.studentMembershipId} childName={child.name} />}
+          />
+
+          <History payments={child.payments} />
+        </>
+      ) : null}
+    </Screen>
+  );
+}
+
+/**
+ * What can be paid, the ways this school takes it and the payment once started: on a guardian's fees, and on those of a
+ * college student who pays their own.
+ */
+function PayPanel({ payer, studentMembershipId, schoolName, demands, options, before, after }: { payer: "PARENT" | "STUDENT"; studentMembershipId: string; schoolName: string; demands: Child["demands"]; options: Child["options"]; before?: ReactNode; after?: ReactNode }) {
+  const t = useT();
+  const th = useTheme();
+  const { locale } = useLocale();
+  const qc = useQueryClient();
+  // null = every instalment that can be paid; a list once the parent has chosen.
+  const [chosen, setChosen] = useState<string[] | null>(null);
+  const [flow, setFlow] = useState<Flow | null>(null);
+  const [notice, setNotice] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
+  // An instalment left wholly to the State's share asks nothing now, so it is not offered (as on the web).
+  const open = demands.filter((row) => payable(row.status) && row.outstandingPaise > 0);
   const selected = open.filter((row) => chosen === null || chosen.includes(row.id));
   const total = selected.reduce((sum, row) => sum + row.outstandingPaise, 0);
   const refresh = () => void qc.invalidateQueries({ queryKey: ["family", "fees"] });
@@ -98,15 +147,16 @@ function ParentFees() {
       setFlow({ kind: "online", paymentId: order.paymentId, devbox: order.transport === "devbox", startedAt: Date.now() });
       if (order.transport === "razorpay") {
         // The gateway's checkout runs on the school's own web page; the phone opens it signed in and watches the payment from here.
-        const url = `${API_BASE}/parent/fees?checkout=${encodeURIComponent(order.paymentId)}`;
-        WebBrowser.openBrowserAsync(url).catch(() => openWeb(`/parent/fees?checkout=${encodeURIComponent(order.paymentId)}`));
+        const page = `${payer === "PARENT" ? "/parent/fees" : "/student/fees"}?checkout=${encodeURIComponent(order.paymentId)}`;
+        WebBrowser.openBrowserAsync(`${API_BASE}${page}`).catch(() => openWeb(page));
       }
     },
     onError: (e) => setNotice({ tone: "danger", text: e.message }),
   });
   const upiStart = useMutation({
     mutationFn: async (body: { studentMembershipId: string; demandIds: string[] }) => {
-      const result = await api().post("/api/v1/fees/family/upi", body);
+      // This screen can show a payment opened earlier for its UTR alone, while another one holds the same dues.
+      const result = await api().post("/api/v1/fees/family/upi", { ...body, forReference: true });
       if (!result.ok) throw new Error(errorText(result, t("common.somethingWrong")));
       return familyUpiStartSchema.parse(result.data);
     },
@@ -118,24 +168,12 @@ function ParentFees() {
   });
 
   const pay = (start: (body: { studentMembershipId: string; demandIds: string[] }) => void) => {
-    if (child && selected.length > 0) start({ studentMembershipId: child.studentMembershipId, demandIds: selected.map((row) => row.id) });
+    if (selected.length > 0) start({ studentMembershipId, demandIds: selected.map((row) => row.id) });
   };
-  const options = child?.options;
-  const anyWay = Boolean(options && (options.online || options.upi || options.bankNote));
+  const anyWay = Boolean(options.online || options.upi || options.bankNote);
 
   return (
-    <Screen title={t("fees.parentTitle")} description={t("fees.parentIntro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
-      {pupils.length > 1 ? (
-        <ChildSwitcher
-          pupils={pupils}
-          selectedId={child?.studentMembershipId ?? childId}
-          onSelect={(id) => {
-            setChildId(id);
-            setChosen(null);
-            setFlow(null);
-          }}
-        />
-      ) : null}
+    <>
       {notice ? (
         <Note tone={notice.tone}>
           <Text variant="sm" bold tone={notice.tone} accessibilityLiveRegion="polite">
@@ -143,117 +181,101 @@ function ParentFees() {
           </Text>
         </Note>
       ) : null}
-      {query.isPending ? <Loading /> : null}
-      {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
-      {d && !child ? <Empty title={t("fees.parentNoChild")} action={<Button label={t("meta.linkChild")} variant="secondary" onPress={() => router.push("/(app)/link-child" as never)} />} /> : null}
-      {child && !child.year ? <Empty title={t("fees.parentNoYear")} action={<Button label={t("nav.messages")} variant="secondary" onPress={() => router.push("/(app)/messages" as never)} />} /> : null}
-      {child && child.year ? (
+      {flow?.kind === "online" ? (
+        <OnlineWatch flow={flow} onDone={refresh} onClose={() => setFlow(null)} />
+      ) : flow?.kind === "upi" ? (
+        <UpiFlow
+          flow={flow}
+          onNoApp={() => setFlow({ ...flow, noApp: true })}
+          onClaimed={() => {
+            setFlow(null);
+            setNotice({ tone: "ok", text: t("fees.upiClaimed") });
+            refresh();
+          }}
+          onClose={() => setFlow(null)}
+        />
+      ) : (
         <>
-          <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
-            <Stat label={t("fees.parentOutstanding")} value={money(child.totals.outstandingPaise, locale)} tone={child.totals.outstandingPaise > 0 ? "warn" : "ok"} />
-            <Stat label={t("fees.parentOverdue")} value={money(child.totals.overduePaise, locale)} tone={child.totals.overduePaise > 0 ? "danger" : "fg"} />
-            <Stat label={t("fees.parentPaidSoFar")} value={money(child.totals.paidPaise, locale)} tone="ok" />
-          </View>
-
-          {flow?.kind === "online" ? (
-            <OnlineWatch flow={flow} onDone={refresh} onClose={() => setFlow(null)} />
-          ) : flow?.kind === "upi" ? (
-            <UpiFlow
-              flow={flow}
-              onNoApp={() => setFlow({ ...flow, noApp: true })}
-              onClaimed={() => {
-                setFlow(null);
-                setNotice({ tone: "ok", text: t("fees.upiClaimed") });
-                refresh();
-              }}
-              onClose={() => setFlow(null)}
-            />
-          ) : (
-            <>
-            <PlanChooser studentMembershipId={child.studentMembershipId} childName={child.name} />
-            <Card title={t("fees.parentPickTitle")}>
-              {open.length === 0 ? (
-                <Text variant="sm" tone="ok" bold>
-                  {t("fees.parentNothingDue")}
-                </Text>
-              ) : (
-                <>
-                  {open.map((row) => {
-                    const on = selected.some((s) => s.id === row.id);
-                    const caption = [t("fees.parentDue", { date: formatDateKey(row.dueDateKey, locale) }), row.overdue ? t("fees.overdue") : demandStatusLabel(t, row.status)].join(" · ");
-                    return (
-                      <View key={row.id}>
-                      <Pressable
-                        accessibilityRole="checkbox"
-                        aria-checked={on}
-                        accessibilityState={{ checked: on }}
-                        accessibilityLabel={`${row.label}, ${money(row.outstandingPaise, locale)}, ${caption}`}
-                        onPress={() => toggle(row.id)}
-                        style={({ pressed }) => ({ minHeight: th.tap, flexDirection: "row", alignItems: "center", gap: th.space[3], paddingVertical: th.space[2], opacity: pressed ? 0.7 : 1 })}
-                      >
-                        <Icon name={on ? "checkCircle" : "circle"} size={24} color={on ? th.accent : th.fgSubtle} weight={on ? "fill" : "regular"} />
-                        <View style={{ flex: 1, gap: 2 }}>
-                          <Text variant="base" bold>
-                            {row.label}
-                          </Text>
-                          <Text variant="sm" tone={row.overdue ? "danger" : "muted"}>
-                            {caption}
-                          </Text>
-                        </View>
-                        <Text variant="base" bold style={{ fontVariant: ["tabular-nums"] }}>
-                          {money(row.outstandingPaise, locale)}
+          {before}
+          <Card title={t("fees.parentPickTitle")}>
+            {open.length === 0 ? (
+              <Text variant="sm" tone="ok" bold>
+                {t("fees.parentNothingDue")}
+              </Text>
+            ) : (
+              <>
+                {open.map((row) => {
+                  const on = selected.some((s) => s.id === row.id);
+                  const caption = [t("fees.parentDue", { date: formatDateKey(row.dueDateKey, locale) }), row.overdue ? t("fees.overdue") : demandStatusLabel(t, row.status), creditCaption(t, locale, row, row.netPaise, row.paidPaise), row.awaitedPaise ? t("fees.scholarshipAwaited", { amount: money(row.awaitedPaise, locale) }) : null].filter(Boolean).join(" · ");
+                  return (
+                    <View key={row.id}>
+                    <Pressable
+                      accessibilityRole="checkbox"
+                      aria-checked={on}
+                      accessibilityState={{ checked: on }}
+                      accessibilityLabel={`${row.label}, ${money(row.outstandingPaise, locale)}, ${caption}`}
+                      onPress={() => toggle(row.id)}
+                      style={({ pressed }) => ({ minHeight: th.tap, flexDirection: "row", alignItems: "center", gap: th.space[3], paddingVertical: th.space[2], opacity: pressed ? 0.7 : 1 })}
+                    >
+                      <Icon name={on ? "checkCircle" : "circle"} size={24} color={on ? th.accent : th.fgSubtle} weight={on ? "fill" : "regular"} />
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <Text variant="base" bold>
+                          {row.label}
                         </Text>
-                      </Pressable>
-                      <ExplainThis about={{ kind: "FEE_DEMAND", id: row.id, childId: child.studentMembershipId }} label={row.label} />
+                        <Text variant="sm" tone={row.overdue ? "danger" : "muted"}>
+                          {caption}
+                        </Text>
                       </View>
-                    );
-                  })}
-                  <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", borderTopWidth: 1, borderTopColor: th.border, paddingTop: th.space[2] }}>
-                    <Text variant="base" bold>
-                      {t("fees.parentTotal")}
-                    </Text>
-                    <Text variant="lg" bold accessibilityLiveRegion="polite" accessibilityLabel={`${t("fees.parentTotal")}: ${money(total, locale)}`} style={{ fontVariant: ["tabular-nums"] }}>
-                      {money(total, locale)}
-                    </Text>
-                  </View>
-                  {anyWay ? (
-                    <View style={{ flexDirection: "row", gap: th.space[2], flexWrap: "wrap" }}>
-                      {options?.online ? <Button label={t("fees.parentPayOnline")} disabled={selected.length === 0} busy={checkout.isPending} onPress={() => pay(checkout.mutate)} style={{ flexGrow: 1 }} /> : null}
-                      {options?.upi ? <Button label={t("fees.parentPayUpi")} variant={options.online ? "secondary" : "primary"} disabled={selected.length === 0} busy={upiStart.isPending} onPress={() => pay(upiStart.mutate)} style={{ flexGrow: 1 }} /> : null}
-                    </View>
-                  ) : (
-                    <Note tone="warn">
-                      <Text variant="sm" tone="warn">
-                        {t("fees.parentSchoolTakesNothing")}
+                      <Text variant="base" bold style={{ fontVariant: ["tabular-nums"] }}>
+                        {money(row.outstandingPaise, locale)}
                       </Text>
-                    </Note>
-                  )}
-                </>
-              )}
-            </Card>
-            <PaymentCalendar studentMembershipId={child.studentMembershipId} childName={child.name} />
-            </>
-          )}
-
-          {options?.bankNote ? (
-            <Card title={t("fees.parentPayBank")}>
-              <Text variant="sm" tone="muted">
-                {t("fees.parentPayBankHint")}
-              </Text>
-              <Text variant="base" selectable>
-                {options.bankNote}
-              </Text>
-            </Card>
-          ) : null}
-
-          <Text variant="xs" tone="subtle">
-            {t("fees.parentPayeeNote", { school: child.schoolName })}
-          </Text>
-
-          <History child={child} />
+                    </Pressable>
+                    {payer === "PARENT" ? <ExplainThis about={{ kind: "FEE_DEMAND", id: row.id, childId: studentMembershipId }} label={row.label} /> : null}
+                    </View>
+                  );
+                })}
+                <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", borderTopWidth: 1, borderTopColor: th.border, paddingTop: th.space[2] }}>
+                  <Text variant="base" bold>
+                    {t("fees.parentTotal")}
+                  </Text>
+                  <Text variant="lg" bold accessibilityLiveRegion="polite" accessibilityLabel={`${t("fees.parentTotal")}: ${money(total, locale)}`} style={{ fontVariant: ["tabular-nums"] }}>
+                    {money(total, locale)}
+                  </Text>
+                </View>
+                {anyWay ? (
+                  <View style={{ flexDirection: "row", gap: th.space[2], flexWrap: "wrap" }}>
+                    {options.online ? <Button label={t("fees.parentPayOnline")} disabled={selected.length === 0} busy={checkout.isPending} onPress={() => pay(checkout.mutate)} style={{ flexGrow: 1 }} /> : null}
+                    {options.upi ? <Button label={t("fees.parentPayUpi")} variant={options.online ? "secondary" : "primary"} disabled={selected.length === 0} busy={upiStart.isPending} onPress={() => pay(upiStart.mutate)} style={{ flexGrow: 1 }} /> : null}
+                  </View>
+                ) : (
+                  <Note tone="warn">
+                    <Text variant="sm" tone="warn">
+                      {t("fees.parentSchoolTakesNothing")}
+                    </Text>
+                  </Note>
+                )}
+              </>
+            )}
+          </Card>
+          {after}
         </>
+      )}
+
+      {options.bankNote ? (
+        <Card title={t("fees.parentPayBank")}>
+          <Text variant="sm" tone="muted">
+            {t("fees.parentPayBankHint")}
+          </Text>
+          <Text variant="base" selectable>
+            {options.bankNote}
+          </Text>
+        </Card>
       ) : null}
-    </Screen>
+
+      <Text variant="xs" tone="subtle">
+        {t("fees.parentPayeeNote", { school: schoolName })}
+      </Text>
+    </>
   );
 }
 
@@ -355,7 +377,7 @@ function UpiFlow({ flow, onNoApp, onClaimed, onClose }: { flow: Extract<Flow, { 
   return (
     <Card title={t("fees.upiFlowTitle")}>
       <Text variant="sm" tone="muted">
-        {t("fees.upiFlowIntro")}
+        {t(start.referenceOnly ? "fees.upiReferenceOnly" : "fees.upiFlowIntro")}
       </Text>
       <Row title={t("fees.upiPayTo")} caption={start.payeeVpa} right={<Text variant="sm" bold>{start.payeeName}</Text>} />
       <Row title={t("fees.upiAmount")} right={<Text variant="base" bold>{money(start.amountPaise, locale)}</Text>} />
@@ -370,7 +392,7 @@ function UpiFlow({ flow, onNoApp, onClaimed, onClose }: { flow: Extract<Flow, { 
           </Text>
         </Note>
       ) : null}
-      <Button label={t("fees.upiOpen")} onPress={() => Linking.openURL(start.link).catch(onNoApp)} />
+      {start.referenceOnly ? null : <Button label={t("fees.upiOpen")} onPress={() => Linking.openURL(start.link).catch(onNoApp)} />}
       <View style={{ gap: th.space[2], borderTopWidth: 1, borderTopColor: th.border, paddingTop: th.space[3] }}>
         <Field label={t("fees.upiEnterUtr")} value={utr} onChangeText={setUtr} autoCapitalize="characters" autoCorrect={false} maxLength={22} error={clean && !utrOk ? t("fees.refuseUtr") : error} />
         <Button label={t("fees.upiClaim")} disabled={!utrOk} busy={claim.isPending} onPress={() => claim.mutate()} />
@@ -380,11 +402,11 @@ function UpiFlow({ flow, onNoApp, onClaimed, onClose }: { flow: Extract<Flow, { 
   );
 }
 
-function History({ child }: { child: Child }) {
+function History({ payments }: { payments: Child["payments"] }) {
   const t = useT();
   const { locale } = useLocale();
   const router = useRouter();
-  const rows = [...child.payments].sort((a, b) => ((a.paidAt ?? a.createdAt) < (b.paidAt ?? b.createdAt) ? 1 : -1));
+  const rows = [...payments].sort((a, b) => ((a.paidAt ?? a.createdAt) < (b.paidAt ?? b.createdAt) ? 1 : -1));
   return (
     <Card title={t("fees.parentHistory")}>
       {rows.length === 0 ? (
@@ -411,9 +433,10 @@ function History({ child }: { child: Child }) {
 }
 
 /** The calendar's words for a row's state, by the server's status. */
-const CAL_STATUS: Record<string, { key: "fees.calStatusUpcoming" | "fees.calStatusDueSoon" | "fees.calStatusOverdue" | "fees.calStatusPaid" | "fees.calStatusPart" | "fees.calStatusWaived" | "fees.calStatusCarried"; tone: "muted" | "ok" | "warn" | "danger" | "accent" }> = {
+const CAL_STATUS: Record<string, { key: "fees.calStatusUpcoming" | "fees.calStatusDueSoon" | "fees.calStatusAwaited" | "fees.calStatusOverdue" | "fees.calStatusPaid" | "fees.calStatusPart" | "fees.calStatusWaived" | "fees.calStatusCarried"; tone: "muted" | "ok" | "warn" | "danger" | "accent" }> = {
   UPCOMING: { key: "fees.calStatusUpcoming", tone: "muted" },
   DUE_SOON: { key: "fees.calStatusDueSoon", tone: "warn" },
+  AWAITED: { key: "fees.calStatusAwaited", tone: "muted" },
   OVERDUE: { key: "fees.calStatusOverdue", tone: "danger" },
   PAID: { key: "fees.calStatusPaid", tone: "ok" },
   PART: { key: "fees.calStatusPart", tone: "warn" },
@@ -536,9 +559,10 @@ function PaymentCalendar({ studentMembershipId, childName }: { studentMembership
 }
 
 /**
- * A pupil's own fees — the web's /student/fees: dues, what is paid and the
- * next due date, only while the school lets pupils of their age see them.
- * No way to pay, by design: a pupil never pays, and the screen says so.
+ * A student's own fees — the web's /student/fees: dues, what is paid and the
+ * next due date, as far as the server lets them see. A pupil has no way to
+ * pay, by design, and the screen says so; a college student of 18 (the
+ * answer's `pay`) pays here as a guardian does and reads their payments.
  */
 function PupilFees() {
   const t = useT();
@@ -554,14 +578,16 @@ function PupilFees() {
     <Screen title={t("fees.myFeesTitle")} description={d ? [d.schoolName, d.year?.name].filter(Boolean).join(" · ") : t("fees.pupilIntro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
-      {d && !d.allowed ? <Empty title={t("fees.myFeesTitle")} body={d.reason === "UNDER_AGE" ? t("fees.pupilNotAllowedAge", { age: d.fromAge ?? 0 }) : d.reason === "NO_BIRTHDATE" ? t("fees.pupilNotAllowedBirthdate") : t("fees.pupilNotAllowedOff")} action={<Button label={t("agenda.title")} variant="secondary" onPress={() => router.push("/(app)/agenda" as never)} />} /> : null}
+      {d && !d.allowed ? <Empty title={t("fees.myFeesTitle")} body={d.reason === "UNDER_AGE" ? t("fees.pupilNotAllowedAge", { age: d.fromAge ?? 0 }) : d.reason === "NO_BIRTHDATE" ? t(d.college ? "fees.ownNoBirthdate" : "fees.pupilNotAllowedBirthdate") : t("fees.pupilNotAllowedOff")} action={<Button label={t("agenda.title")} variant="secondary" onPress={() => router.push("/(app)/agenda" as never)} />} /> : null}
       {d?.allowed ? (
         <>
-          <Note tone="accent">
-            <Text variant="sm" bold tone="accent">
-              {t("fees.pupilAskGrownUp")}
-            </Text>
-          </Note>
+          {d.pay ? null : (
+            <Note tone="accent">
+              <Text variant="sm" bold tone="accent">
+                {t("fees.pupilAskGrownUp")}
+              </Text>
+            </Note>
+          )}
           <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
             <Stat label={t("fees.parentOutstanding")} value={money(d.totals.outstandingPaise, locale)} tone={d.totals.outstandingPaise > 0 ? "warn" : "ok"} />
             <Stat label={t("fees.parentOverdue")} value={money(d.totals.overduePaise, locale)} tone={d.totals.overduePaise > 0 ? "danger" : "fg"} />
@@ -577,7 +603,7 @@ function PupilFees() {
                 <Row
                   key={row.id}
                   title={row.label}
-                  caption={[t("fees.parentDue", { date: formatDateKey(row.dueDateKey, locale) }), `${t("fees.duesColPaid")} ${money(row.paidPaise, locale)}`].join(" · ")}
+                  caption={[t("fees.parentDue", { date: formatDateKey(row.dueDateKey, locale) }), `${t("fees.duesColPaid")} ${money(row.paidPaise, locale)}`, creditCaption(t, locale, row, row.netPaise, row.paidPaise), row.awaitedPaise ? t("fees.scholarshipAwaited", { amount: money(row.awaitedPaise, locale) }) : null].filter(Boolean).join(" · ")}
                   right={
                     <View style={{ alignItems: "flex-end", gap: th.space[1] }}>
                       <Text variant="base" bold style={{ fontVariant: ["tabular-nums"] }}>
@@ -590,6 +616,12 @@ function PupilFees() {
               ))
             )}
           </Card>
+          {d.pay ? (
+            <>
+              <PayPanel payer="STUDENT" studentMembershipId={d.pay.studentMembershipId} schoolName={d.schoolName} demands={d.demands} options={d.pay.options} />
+              <History payments={d.pay.payments} />
+            </>
+          ) : null}
         </>
       ) : null}
     </Screen>

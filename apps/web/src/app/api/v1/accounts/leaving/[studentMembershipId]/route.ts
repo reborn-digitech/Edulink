@@ -1,7 +1,8 @@
 import { collegeLeavingBodySchema, collegeLeavingResultSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { leaveCollege } from "@/lib/college-records";
-import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { moduleFailure } from "@/lib/rule-refusal";
 
 type Params = { params: Promise<{ studentMembershipId: string }> };
 
@@ -15,6 +16,6 @@ export async function POST(request: Request, { params }: Params) {
     const b = parsed.data;
     return ok(collegeLeavingResultSchema.parse(await leaveCollege(ctx, studentMembershipId, b)));
   } catch (error) {
-    return apiFailure(error, "api/v1/accounts/leaving/[studentMembershipId]");
+    return moduleFailure(error, "api/v1/accounts/leaving/[studentMembershipId]");
   }
 }

@@ -12,6 +12,7 @@ import { gateRequest } from "./role-gate";
 import { ROUTE_HEADER } from "./route-header";
 import { doorRoute } from "./door-route";
 import { ADMIN_DUTIES, adminDutiesHeld, isDutyRole, parseAdminDuties, parseDuties, type AnyDutyCode } from "@edulink/contracts";
+import { rememberPlace } from "./session-place";
 export { bearerToken };
 
 /**
@@ -368,11 +369,12 @@ const readSession = cache(async (): Promise<ActiveContext | null> => {
   // school, which every page gate answers by sending the person to choose.
   let refusal: unknown = null;
   let moduleOffPage = false;
+  const place = { schoolId, role };
   try {
     // TA-137: the upload door is outside the middleware, so its stamp is the door's own (door-route.ts) and the
     // header, which there is whatever the client sent, is not read. Everywhere else the middleware's header.
     const route = doorRoute() ?? (await headers()).get(ROUTE_HEADER);
-    const verdict = await gateRequest(route, { role, schoolId, duties, userId: session.userId });
+    const verdict = await gateRequest(route, { role, schoolId, duties, userId: session.userId, membershipId });
     if (verdict === "no-context") {
       schoolId = null;
       role = null;
@@ -415,6 +417,7 @@ const readSession = cache(async (): Promise<ActiveContext | null> => {
     },
   };
   if (refusal) refused.set(ctx, refusal);
+  if (place.role !== role) rememberPlace(ctx, place);
   if (moduleOffPage) moduleOffPages.add(ctx);
   return ctx;
 });

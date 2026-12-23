@@ -10,7 +10,7 @@ import { ChooseContext } from "@/components/choose-context";
 import { ALL_TAB_SCREENS, HIDDEN_SCREENS, TABS, dutiesOfMe, tabFeaturesOf, tabShown } from "@/lib/nav";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
-import { useT } from "@/lib/i18n";
+import { useT, WordsPlace } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { type } from "@edulink/tokens";
 import { consolesFor } from "@/screens/shared/console-home";
@@ -74,6 +74,8 @@ export default function AppLayout() {
     <Tabs
       // "Back" from a screen opened from More goes to More, not to the first tab.
       backBehavior="history"
+      // Each screen its own words: a guardian's follow the child that screen is on (lib/i18n.tsx).
+      screenLayout={({ children }) => <WordsPlace>{children}</WordsPlace>}
       screenOptions={{
         headerShown: false,
         // The bar is the frame: dark's navy in both themes, with dark's accents (lib/theme.tsx).

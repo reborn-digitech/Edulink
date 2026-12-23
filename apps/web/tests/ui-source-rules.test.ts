@@ -281,3 +281,19 @@ describe("pattern attributes (A3-journeys-28)", () => {
     }
   });
 });
+
+describe("a form's own names (walk of the changed pages, 23 December 2026)", () => {
+  it("no form holds a field named \"id\" beside a button with a name: React reads form.id to send the pressed button's value along, and the field stands in its place", () => {
+    const bad: string[] = [];
+    let forms = 0;
+    for (const file of sources()) {
+      const text = readFileSync(file, "utf8");
+      for (const m of text.matchAll(/<(form|ActionForm)\b[\s\S]*?<\/\1>/g)) {
+        forms += 1;
+        if (/\bname="id"/.test(m[0]) && /<(?:Button|button|SubmitButton)\b(?:[^>]|=>)*?\sname=/.test(m[0])) bad.push(`${relative(process.cwd(), file)}:${text.slice(0, m.index).split("\n").length}`);
+      }
+    }
+    expect(forms).toBeGreaterThan(300);
+    expect(bad).toEqual([]);
+  });
+});

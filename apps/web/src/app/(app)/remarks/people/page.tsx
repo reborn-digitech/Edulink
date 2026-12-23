@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { ArrowLeftIcon, CaretRightIcon, PaperPlaneTiltIcon, UserCircleIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
 import { requireUser } from "@/lib/tenancy";
 import { pageOpener } from "@/lib/page-links";
-import { conversationSchools, peopleToMessage, type Person } from "@/lib/conversations";
+import { conversationSchools, isStaffRole, peopleToMessageList, type Person } from "@/lib/conversations";
+import { institutionKindOf } from "@/lib/modules";
+import { isCollegeKind } from "@/lib/institution";
 import { db } from "@/lib/db";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -60,9 +62,13 @@ export default async function PeoplePage({
       ? await db.school.findMany({ where: { id: { in: schoolIds } }, select: { id: true, name: true }, orderBy: { name: "asc" } })
       : [];
 
-  const people = await peopleToMessage(session, schoolId, q ?? "");
+  // The chosen institution's own words: a guardian or an expert may have one of each.
+  const college = isCollegeKind((await institutionKindOf(schoolId)) ?? "SCHOOL");
+  const groupLabel = (key: keyof typeof GROUP_KEY) => t(college && key === "pupils" ? "role.studentPlural" : GROUP_KEY[key]);
+
+  const { people, more } = await peopleToMessageList(session, schoolId, q ?? "");
   const allGroups = [
-    { key: "staff" as const, people: people.filter((p) => p.role === "TEACHER" || p.role === "ADMIN" || p.role === "PRINCIPAL") },
+    { key: "staff" as const, people: people.filter((p) => isStaffRole(p.role)) },
     { key: "pupils" as const, people: people.filter((p) => p.role === "STUDENT") },
     { key: "parents" as const, people: people.filter((p) => p.role === "PARENT") },
   ] satisfies { key: keyof typeof GROUP_KEY; people: Person[] }[];
@@ -83,7 +89,7 @@ export default async function PeoplePage({
         {t("remarks.all")}
       </Link>
 
-      <PageHeader title={t("convo.pickPerson")} description={t("convo.rule")} />
+      <PageHeader title={t("convo.pickPerson")} description={t(college ? "convo.ruleCollege" : "convo.rule")} />
 
       {errorText && (
         <p role="alert" className="rounded-[var(--radius-md)] border border-danger/30 bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
@@ -100,8 +106,8 @@ export default async function PeoplePage({
             <UserCircleIcon weight="duotone" className="size-5" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold text-fg">{t("convo.writeAboutPupil")}</span>
-            <span className="block truncate text-xs text-fg-muted">{t("convo.writeAboutPupilHint")}</span>
+            <span className="block font-semibold text-fg">{t(college ? "convo.aboutStudent" : "convo.writeAboutPupil")}</span>
+            <span className="block truncate text-xs text-fg-muted">{t(college ? "convo.aboutStudentHint" : "convo.writeAboutPupilHint")}</span>
           </span>
           <CaretRightIcon className="size-4 shrink-0 text-fg-subtle" aria-hidden="true" />
         </Link>
@@ -132,7 +138,7 @@ export default async function PeoplePage({
             value: roleFilter ?? "",
             options: [
               { value: "", label: t("vacancies.filterAll"), count: people.length },
-              ...allGroups.map((g) => ({ value: g.key, label: t(GROUP_KEY[g.key]), count: g.people.length })),
+              ...allGroups.map((g) => ({ value: g.key, label: groupLabel(g.key), count: g.people.length })),
             ],
           },
         ]}
@@ -140,18 +146,20 @@ export default async function PeoplePage({
         labels={{ clearAll: t("common.clearAll"), clearSearch: t("common.clearSearch"), activeFilters: t("common.activeFilters") }}
       />
 
+      {more && <p className="text-sm text-fg-muted">{t("convo.moreBySearch")}</p>}
+
       {groups.length === 0 ? (
         <EmptyState
           icon={<UsersThreeIcon weight="duotone" className="size-8" />}
           title={q ? t("convo.nothingMatches", { query: q }) : narrowed ? t("common.noResultsTitle") : t("convo.emptyPeople")}
-          description={narrowed ? undefined : t("convo.rule")}
+          description={narrowed ? undefined : t(college ? "convo.ruleCollege" : "convo.rule")}
         />
       ) : (
         <div className="space-y-5">
           {groups.map((group) => (
             <section key={group.key} aria-labelledby={`group-${group.key}`}>
               <h2 id={`group-${group.key}`} className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">
-                {t(GROUP_KEY[group.key])} · {group.people.length}
+                {groupLabel(group.key)} · {group.people.length}
               </h2>
               <ul className="divide-y divide-border overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
                 {group.people.map((person) => (
@@ -176,7 +184,7 @@ export default async function PeoplePage({
                         )}
                         <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-fg-muted">
                           <Badge tone="neutral" size="sm">
-                            {t(ROLE_META[person.role as Role].labelKey)}
+                            {t(college && person.role === "ADMIN" ? "role.collegeAdmin" : ROLE_META[person.role as Role].labelKey)}
                           </Badge>
                           {person.detail && <span className="truncate">{person.detail}</span>}
                         </span>

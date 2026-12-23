@@ -1,5 +1,5 @@
 import "server-only";
-import { coursePlanWeekSchema, type Attainment, type CourseFile } from "@edulink/contracts";
+import { coursePlanWeekSchema, partsGivenBy, type Attainment, type CourseFile } from "@edulink/contracts";
 import type { z } from "zod";
 import { db } from "./db";
 import { AccessError } from "./access-error";
@@ -8,8 +8,9 @@ import { audit } from "./audit";
 import { notify } from "./notify";
 import { readJson, writeJson } from "./json";
 import { isDateKey, todayKey } from "./dates";
-import { academicsCaller, departmentOfMember, headsDepartment, nameOf, namesOf, readCodes, readOutcomes, type Caller } from "./academics";
-import { ATTAINMENT_TARGET_PERCENT, attainmentLevel, combinedLevel, coverage, poAttainment, termElapsed } from "./academics-rules";
+import { academicsCaller, departmentOfMember, headsDepartment, nameOf, namesOf, readAttainmentRules, readCodes, readOutcomes, type Caller } from "./academics";
+import { ATTAINMENT_TARGET_PERCENT, attainmentLevel, combinedLevel, coverage, marksLevel, poAttainment, termElapsed } from "./academics-rules";
+import { coursesOf, type CourseFacts } from "./exam-cell-academics";
 import type { ActiveContext } from "./session";
 
 /**
@@ -23,11 +24,17 @@ import type { ActiveContext } from "./session";
  *
  * ATTAINMENT, computed on read. DIRECT: for each course outcome, of the
  * students with marks on the internal components that test it, how many
- * reached 60 % of those components' marks — level 3 at 70 % of students,
- * 2 at 60 %, 1 at 50 %. INDIRECT: the course-exit survey, which is the IQAC
- * module's to collect; `indirectAttainment` below is its seam and returns
- * nothing until that module fills it. The final level is 80:20 when both
- * exist. A programme outcome's attainment is its course outcomes' levels
+ * reached 60 % of those components' marks, a student absent from a component
+ * being left out of its figure and not given nought (in the internal mark an
+ * absence stays nought) — level 3 at 70 % of students,
+ * 2 at 60 %, 1 at 50 %. FINAL (NBA-02, 22 December 2026): the same count
+ * over the final examination's published marks, at the share the college
+ * sets; until it sets one the final examination is not counted, and every
+ * place that shows a level says so (`basis`). INDIRECT: the course-exit
+ * survey, which is the IQAC module's to collect; `indirectAttainment` below
+ * is its seam and returns nothing until that module fills it. The level is
+ * 80:20 when both exist. The figures are the scheme's own once the college
+ * sets them (`readAttainmentRules`). A programme outcome's attainment is its course outcomes' levels
  * weighted by the articulation matrix. `attainmentForOffering(offeringId)`
  * is the read other modules call.
  */
@@ -49,37 +56,113 @@ export async function indirectAttainment(offeringId: string): Promise<Map<string
   return indirectLevelsByOutcome(offeringId);
 }
 
-export async function attainmentForOffering(offeringId: string): Promise<Attainment> {
-  const o = await db.courseOffering.findUnique({
-    where: { id: offeringId },
-    select: { courseId: true, course: { select: { outcomes: true, mapping: { select: { coCode: true, poCode: true, level: true } }, scheme: { select: { programmeId: true } } } }, components: { select: { id: true, maxMarks: true, coCodes: true, marks: { select: { studentMembershipId: true, marksTenths: true } } } } },
+/** Each offering's attainment, read together: the principal's page lists a whole term's courses. */
+export async function attainmentForOfferings(offeringIds: readonly string[]): Promise<Map<string, Attainment>> {
+  const out = new Map<string, Attainment>();
+  for (let i = 0; i < offeringIds.length; i += 40) for (const [k, v] of await attainmentBatch(offeringIds.slice(i, i + 40))) out.set(k, v);
+  return out;
+}
+
+async function attainmentBatch(offeringIds: string[]): Promise<Map<string, Attainment>> {
+  const offerings = await db.courseOffering.findMany({
+    where: { id: { in: offeringIds } },
+    select: { id: true, schoolId: true, termId: true, courseId: true, course: { select: { outcomes: true, mapping: { select: { coCode: true, poCode: true, level: true } }, scheme: { select: { programmeId: true, passingRules: true } } } }, components: { select: { id: true, maxMarks: true, coCodes: true, marks: { select: { studentMembershipId: true, marksTenths: true } } } } },
   });
-  if (!o) return { targetPercent: ATTAINMENT_TARGET_PERCENT, cos: [], pos: [] };
-  const [indirect, pos] = await Promise.all([indirectAttainment(offeringId), db.programmeOutcome.findMany({ where: { programmeId: o.course.scheme.programmeId }, orderBy: { code: "asc" }, select: { code: true } })]);
-  const cos = readOutcomes(o.course.outcomes).map((co) => {
-    const tests = o.components.filter((k) => readCodes(k.coCodes).includes(co.code));
-    // Each student's share of the marks on the components that test this outcome.
-    const per = new Map<string, { got: number; max: number }>();
-    for (const k of tests) {
-      for (const m of k.marks) {
-        const v = per.get(m.studentMembershipId) ?? { got: 0, max: 0 };
-        v.got += (m.marksTenths ?? 0) / 10;
-        v.max += k.maxMarks;
-        per.set(m.studentMembershipId, v);
-      }
+  const facts = new Map((await Promise.all([...new Set(offerings.map((o) => o.schoolId))].map((s) => coursesOf(s, offerings.filter((o) => o.schoolId === s).map((o) => o.courseId))))).flatMap((m) => [...m]));
+  const [surveyed, pos, finals] = await Promise.all([
+    db.survey.findMany({ where: { offeringId: { in: offeringIds }, kind: "COURSE_FEEDBACK" }, distinct: ["offeringId"], select: { offeringId: true } }),
+    db.programmeOutcome.findMany({ where: { programmeId: { in: [...new Set(offerings.map((o) => o.course.scheme.programmeId))] } }, orderBy: { code: "asc" }, select: { code: true, programmeId: true } }),
+    finalMarks(offerings.filter((o) => readAttainmentRules(o.course.scheme.passingRules).finalPercent), facts),
+  ]);
+  const indirectOf = new Map(await Promise.all(surveyed.map(async (s) => [s.offeringId!, await indirectAttainment(s.offeringId!)] as const)));
+  return new Map(
+    offerings.map((o) => {
+      const rules = readAttainmentRules(o.course.scheme.passingRules);
+      const indirect = indirectOf.get(o.id) ?? new Map<string, number>();
+      const final = finals.get(o.id);
+      // A course whose own table has no examination part has none to wait for.
+      const plan = facts.get(o.courseId)?.plan;
+      const noFinal = Boolean(plan && !partsGivenBy(plan, "EXAMINATION").length);
+      const finalPercent = noFinal ? 0 : rules.finalPercent;
+      const outcomes = readOutcomes(o.course.outcomes);
+      const listed = outcomes.some((co) => final?.tests.has(co.code));
+      const cos = outcomes.map((co) => {
+        const tests = o.components.filter((k) => readCodes(k.coCodes).includes(co.code));
+        // Each student's share of the marks on the components that test this outcome.
+        const per = new Map<string, { gotTenths: number; max: number }>();
+        for (const k of tests) {
+          for (const m of k.marks) {
+            if (m.marksTenths === null) continue;
+            const v = per.get(m.studentMembershipId) ?? { gotTenths: 0, max: 0 };
+            v.gotTenths += m.marksTenths;
+            v.max += k.maxMarks;
+            per.set(m.studentMembershipId, v);
+          }
+        }
+        const assessed = per.size;
+        const reached = [...per.values()].filter((v) => v.max > 0 && v.gotTenths * 10 >= rules.targetPercent * v.max).length;
+        const direct = attainmentLevel(reached, assessed, rules);
+        // The paper's marks are kept as one total, so the total stands for each outcome its question list names; for all of them where it names none.
+        const sat = final && (!listed || final.tests.has(co.code)) ? final.marks : [];
+        const finalReached = sat.filter((m) => m.milli * 100 >= rules.targetPercent * m.maxMilli).length;
+        const finalLevel = attainmentLevel(finalReached, sat.length, rules);
+        const ind = indirect.get(co.code) ?? null;
+        return { code: co.code, text: co.text, assessed, reached, direct, final: finalLevel, finalAssessed: sat.length, finalReached, indirect: ind, level: combinedLevel(marksLevel(direct, finalLevel, finalPercent), ind, rules.surveyPercent) };
+      });
+      const levelBy = new Map(cos.map((c) => [c.code, c.level]));
+      const basis = finalPercent === null ? "UNSET" : finalPercent === 0 ? "INTERNAL" : final?.marks.length ? "BOTH" : "WAITING";
+      const attainment: Attainment = {
+        targetPercent: rules.targetPercent,
+        cos,
+        pos: pos.filter((p) => p.programmeId === o.course.scheme.programmeId).map((p) => ({ code: p.code, attainment: poAttainment(o.course.mapping.filter((m) => m.poCode === p.code).map((m) => ({ coLevel: levelBy.get(m.coCode) ?? null, mapLevel: m.level }))) })),
+        basis,
+        ...(noFinal ? { noFinal } : {}),
+        rules,
+      };
+      return [o.id, attainment] as const;
+    }),
+  );
+}
+
+/**
+ * The final examination's marks of each offering's students, from the published results of the term's regular sessions:
+ * the first attempt of a student who sat the paper. An absent student has not appeared, an old paper is another year's
+ * examination, a grace mark is not attainment, and a paper cancelled for unfair means attains nothing. `tests` is the outcomes the paper's question list names.
+ */
+async function finalMarks(offerings: { id: string; schoolId: string; termId: string; courseId: string }[], facts: ReadonlyMap<string, CourseFacts>): Promise<Map<string, { marks: { milli: number; maxMilli: number }[]; tests: Set<string> }>> {
+  const out = new Map<string, { marks: { milli: number; maxMilli: number }[]; tests: Set<string> }>();
+  if (!offerings.length) return out;
+  const schoolId = { in: [...new Set(offerings.map((o) => o.schoolId))] };
+  const courseId = { in: [...new Set(offerings.map((o) => o.courseId))] };
+  const runs = await db.resultRun.findMany({ where: { schoolId, status: "PUBLISHED", session: { kind: "REGULAR", termId: { in: [...new Set(offerings.map((o) => o.termId))] } } }, orderBy: { session: { createdAt: "asc" } }, select: { id: true, sessionId: true, session: { select: { termId: true } } } });
+  if (!runs.length) return out;
+  const [rows, papers, registered, cancelled] = await Promise.all([
+    db.courseResult.findMany({ where: { runId: { in: runs.map((r) => r.id) }, courseId, kind: "REGULAR", status: { not: "ABSENT" }, externalMilli: { not: null } }, select: { runId: true, courseId: true, studentMembershipId: true, externalMilli: true, maxMilli: true, status: true } }),
+    db.questionPaper.findMany({ where: { sessionId: { in: runs.map((r) => r.sessionId) }, status: { in: ["SUBMITTED", "MODERATED"] }, schedule: { courseId } }, select: { sessionId: true, status: true, coMapJson: true, schedule: { select: { courseId: true } } } }),
+    db.courseRegistration.findMany({ where: { offeringId: { in: offerings.map((o) => o.id) }, status: "REGISTERED" }, select: { offeringId: true, studentMembershipId: true } }),
+    db.malpractice.findMany({ where: { sessionId: { in: runs.map((r) => r.sessionId) }, decision: { in: ["CANCEL_PAPER", "CANCEL_SESSION"] } }, select: { sessionId: true, studentMembershipId: true, decision: true, schedule: { select: { courseId: true } } } }),
+  ]);
+  for (const o of offerings) {
+    const mine = new Set(registered.filter((r) => r.offeringId === o.id).map((r) => r.studentMembershipId));
+    const internalMilli = facts.get(o.courseId)!.rules.internalMax * 1000;
+    const marks = new Map<string, { milli: number; maxMilli: number }>();
+    const ofTerm = runs.filter((r) => r.session.termId === o.termId);
+    for (const run of ofTerm) for (const r of rows) {
+      if (r.runId !== run.id || r.courseId !== o.courseId || !mine.has(r.studentMembershipId) || marks.has(r.studentMembershipId) || r.maxMilli <= internalMilli) continue;
+      // The published row keeps the marks of a cancelled paper beside its failure.
+      const struck = r.status !== "PASS" && cancelled.some((x) => x.sessionId === run.sessionId && x.studentMembershipId === r.studentMembershipId && (x.decision === "CANCEL_SESSION" || x.schedule.courseId === r.courseId));
+      marks.set(r.studentMembershipId, { milli: struck ? 0 : r.externalMilli!, maxMilli: r.maxMilli - internalMilli });
     }
-    const assessed = per.size;
-    const reached = [...per.values()].filter((v) => v.max > 0 && (v.got / v.max) * 100 >= ATTAINMENT_TARGET_PERCENT).length;
-    const direct = attainmentLevel(reached, assessed);
-    const ind = indirect.get(co.code) ?? null;
-    return { code: co.code, text: co.text, assessed, reached, direct, indirect: ind, level: combinedLevel(direct, ind) };
-  });
-  const levelBy = new Map(cos.map((c) => [c.code, c.level]));
-  return {
-    targetPercent: ATTAINMENT_TARGET_PERCENT,
-    cos,
-    pos: pos.map((p) => ({ code: p.code, attainment: poAttainment(o.course.mapping.filter((m) => m.poCode === p.code).map((m) => ({ coLevel: levelBy.get(m.coCode) ?? null, mapLevel: m.level }))) })),
-  };
+    const set = papers.filter((p) => p.schedule.courseId === o.courseId && ofTerm.some((r) => r.sessionId === p.sessionId));
+    const used = set.some((p) => p.status === "MODERATED") ? set.filter((p) => p.status === "MODERATED") : set;
+    const outcomes = new Set(used.flatMap((p) => readJson<{ co?: unknown }[]>(p.coMapJson, [])).flatMap((q) => String(q?.co ?? "").toUpperCase().split(/[^A-Z0-9]+/)).filter(Boolean));
+    out.set(o.id, { marks: [...marks.values()], tests: outcomes });
+  }
+  return out;
+}
+
+export async function attainmentForOffering(offeringId: string): Promise<Attainment> {
+  return (await attainmentBatch([offeringId])).get(offeringId) ?? { targetPercent: ATTAINMENT_TARGET_PERCENT, cos: [], pos: [] };
 }
 
 async function fileAccess(c: Caller, offeringId: string) {

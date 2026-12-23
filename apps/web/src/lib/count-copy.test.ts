@@ -18,8 +18,8 @@ describe("counted lines agree with their count", () => {
   it("one reads singular, many plural, in English", () => {
     expect(mentoringLinkText(en, 1)).toBe("Mentoring (1 group)");
     expect(mentoringLinkText(en, 2)).toBe("Mentoring (2 groups)");
-    expect(componentsStateText(en, { components: 1, moderated: 0, released: 0 })).toBe("1 part · 0 countersigned · 0 released");
-    expect(componentsStateText(en, { components: 3, moderated: 1, released: 0 })).toBe("3 parts · 1 countersigned · 0 released");
+    expect(componentsStateText(en, { components: 1, moderated: 0, released: 0 })).toBe("1 test · 0 countersigned · 0 released");
+    expect(componentsStateText(en, { components: 3, moderated: 1, released: 0 })).toBe("3 tests · 1 countersigned · 0 released");
     expect(mentoringSummaryText(en, 1, 1)).toBe("1 mentoring group, 1 student mentored.");
     expect(mentoringSummaryText(en, 1, 12)).toBe("1 mentoring group, 12 students mentored.");
     expect(mentoringSummaryText(en, 3, 1)).toBe("3 mentoring groups, 1 student mentored.");

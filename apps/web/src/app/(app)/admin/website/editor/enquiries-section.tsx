@@ -10,8 +10,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { TextAreaField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { useT } from "@/lib/i18n";
+import { moreQuestions } from "@/lib/site-questions-page";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
-import { replySiteEnquiryAction, siteEnquiryStatusAction } from "../actions";
+import { olderSiteEnquiriesAction, replySiteEnquiryAction, siteEnquiryStatusAction } from "../actions";
 
 /**
  * THE WEBSITE'S ENQUIRIES (website-two, 16 October 2026): an inbox of what the site's form brought in — new, replied,
@@ -25,10 +26,33 @@ const STATUS_KEYS: Record<SiteEnquiryStatus, TranslationKey> = { NEW: "website.e
 export function EnquiriesSection({ inbox, when }: { inbox: { enquiries: SiteEnquiryRow[]; counts: Record<SiteEnquiryStatus, number> }; when: (iso: string) => string }) {
   const t = useT();
   const [tab, setTab] = useState<SiteEnquiryStatus>("NEW");
+  const { toast } = useToast();
   const [rows, setRows] = useState(inbox.enquiries);
-  const shown = rows.filter((r) => r.status === tab);
-  const replace = (row: SiteEnquiryRow) => setRows((list) => list.map((r) => (r.id === row.id ? row : r)));
-  const counts = SITE_ENQUIRY_STATUSES.reduce((acc, s) => ({ ...acc, [s]: rows.filter((r) => r.status === s).length }), {} as Record<SiteEnquiryStatus, number>);
+  // The counts are the whole inbox's, never the rows loaded here: each tab holds a hundred at a time.
+  const [counts, setCounts] = useState(inbox.counts);
+  // Per tab, the oldest row the server gave: a row answered or closed here joins its new tab without moving that mark.
+  const [oldest, setOldest] = useState(() => Object.fromEntries(SITE_ENQUIRY_STATUSES.map((s) => [s, inbox.enquiries.filter((r) => r.status === s).at(-1)?.id])) as Record<SiteEnquiryStatus, string | undefined>);
+  const [loading, load] = useTransition();
+  const shown = rows.filter((r) => r.status === tab).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const replace = (row: SiteEnquiryRow) => {
+    const was = rows.find((r) => r.id === row.id)?.status;
+    setRows((list) => list.map((r) => (r.id === row.id ? row : r)));
+    if (was && was !== row.status) setCounts((c) => ({ ...c, [was]: Math.max(0, c[was] - 1), [row.status]: c[row.status] + 1 }));
+  };
+  const older = () =>
+    load(async () => {
+      let refused: string | undefined;
+      const done = await moreQuestions(rows, tab, oldest[tab] ?? "", async (before) => {
+        const r = await olderSiteEnquiriesAction(tab, before);
+        if (r.ok && r.enquiries && r.counts) return { enquiries: r.enquiries, counts: r.counts };
+        refused = r.error;
+        throw new Error("refused");
+      }).catch(() => null);
+      if (!done) return void toast({ tone: "danger", title: refused ?? t("common.tryAgain") });
+      setRows(done.rows);
+      setCounts(done.counts);
+      setOldest((o) => ({ ...o, [tab]: done.oldest }));
+    });
   return (
     <Card data-testid="site-enquiries">
       <CardHeader title={t("website.enquiriesTitle")} description={t("siteEditor.enquiriesIntro")} />
@@ -36,12 +60,12 @@ export function EnquiriesSection({ inbox, when }: { inbox: { enquiries: SiteEnqu
         <div role="tablist" aria-label={t("website.enquiriesTitle")} className="flex flex-wrap gap-2">
           {SITE_ENQUIRY_STATUSES.map((s) => (
             <Button key={s} type="button" role="tab" aria-selected={tab === s} size="sm" variant={tab === s ? "primary" : "secondary"} onClick={() => setTab(s)}>
-              {t("siteEditor.enquiryTab", { state: t(STATUS_KEYS[s]), count: counts[s] ?? inbox.counts[s] })}
+              {t("siteEditor.enquiryTab", { state: t(STATUS_KEYS[s]), count: counts[s] })}
             </Button>
           ))}
         </div>
         {shown.length === 0 ? (
-          <p className="text-sm text-fg-muted">{t("website.enquiriesNone")}</p>
+          <p className="text-sm text-fg-muted">{t(SITE_ENQUIRY_STATUSES.every((s) => counts[s] === 0) ? "website.enquiriesNone" : tab === "NEW" ? "website.enquiriesNoneNew" : "website.enquiriesNoneHere")}</p>
         ) : (
           <ul className="space-y-3">
             {shown.map((q) => (
@@ -49,6 +73,14 @@ export function EnquiriesSection({ inbox, when }: { inbox: { enquiries: SiteEnqu
             ))}
           </ul>
         )}
+        {shown.length < counts[tab] ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm text-fg-muted">{t("siteEditor.enquiriesShown", { shown: shown.length, total: counts[tab] })}</p>
+            <Button type="button" size="sm" variant="secondary" loading={loading} onClick={older}>
+              {t("siteEditor.enquiriesOlder")}
+            </Button>
+          </div>
+        ) : null}
         {/* The office's own sentence: the site's "We keep your question…" is the enquirer's (loose ends, 18 Oct 2026). */}
         <p className="text-xs text-fg-muted">{t("siteEditor.enquiryRetentionOffice")}</p>
       </CardBody>

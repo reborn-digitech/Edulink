@@ -357,7 +357,7 @@ describe("admissions", () => {
     const row = await db.capAllotment.findFirstOrThrow({ where: { roundId, cetApplicationId: "ZZEN0002" }, select: { id: true } });
     // Admission needs the applicant's date of birth (decision 0012, (i)): the office gives it as it makes the application.
     const app = await body<{ id: string; documents: { doc: string }[] }>(await appsPost(json("/x", { roundId, capAllotmentId: row.id, birthdateKey: "2006-05-20" })));
-    expect(app.documents.map((d) => d.doc)).toEqual(["caste", "income", "domicile", "marksheets"]);
+    expect(app.documents.map((d) => d.doc)).toEqual(["caste", "income", "domicile", "marksheets", "conduct"]);
     // The same row again is the same application.
     expect((await body(await appsPost(json("/x", { roundId, capAllotmentId: row.id })))).id).toBe(app.id);
     // Verified with no scan is refused.
@@ -436,20 +436,20 @@ describe("admissions", () => {
     expect(full.status).toBe(409);
     expect((await body<{ error: string }>(full)).error).toContain("ZZ BSc Physics");
     // An offer is held to the same limits.
-    const offerApp = await db.collegeApplication.create({ data: { schoolId: ids.college, roundId, programmeId: ids.programme, number: 903, applicantName: "ZZ Over 903", category: "OPEN", quota: "CAP", status: "SCRUTINY", antiRaggingStudentAt: new Date(), antiRaggingParentAt: new Date(), documentsJson: JSON.stringify({ domicile: { required: true, fileId: "f1", status: "VERIFIED", note: null }, marksheets: { required: true, fileId: "f2", status: "VERIFIED", note: null } }) }, select: { id: true } });
+    const offerApp = await db.collegeApplication.create({ data: { schoolId: ids.college, roundId, programmeId: ids.programme, number: 903, applicantName: "ZZ Over 903", category: "OPEN", socialCategory: "GENERAL", seatKind: "OPEN", quota: "CAP", status: "SCRUTINY", antiRaggingStudentAt: new Date(), antiRaggingParentAt: new Date(), documentsJson: JSON.stringify({ domicile: { required: true, fileId: "f1", status: "VERIFIED", note: null }, marksheets: { required: true, fileId: "f2", status: "VERIFIED", note: null } }) }, select: { id: true } });
     expect((await offerPost(json("/x", {}), params("applicationId", offerApp.id))).status).toBe(409);
     await db.programme.update({ where: { id: ids.programme }, data: { intake: 0 } });
   });
 
   it("measures the refund by the slab from the last date of admission; the caution deposit comes back whole", () => {
-    const base = { paidPaise: 1_200_000, cautionPaise: 200_000, lastKey: "2026-08-15" };
+    const base = { rule: "UGC_2018" as const, paidPaise: 1_200_000, cautionPaise: 200_000, lastDateKey: "2026-08-15" };
     expect(refundFor({ ...base, cancelKey: "2026-07-20" })).toMatchObject({ slab: "FULL", processingPaise: 50_000, refundPaise: 1_000_000 - 50_000 + 200_000 });
     expect(refundFor({ ...base, cancelKey: "2026-08-10" })).toMatchObject({ slab: "BEFORE_LAST", refundPaise: 900_000 + 200_000 });
     expect(refundFor({ ...base, cancelKey: "2026-08-25" })).toMatchObject({ slab: "WITHIN_15_AFTER", refundPaise: 800_000 + 200_000 });
     expect(refundFor({ ...base, cancelKey: "2026-09-10" })).toMatchObject({ slab: "WITHIN_30_AFTER", refundPaise: 500_000 + 200_000 });
     expect(refundFor({ ...base, cancelKey: "2026-10-01" })).toMatchObject({ slab: "NONE", refundPaise: 200_000 });
     // The processing charge stops at ₹5,000.
-    expect(refundFor({ paidPaise: 30_000_000, cautionPaise: 0, lastKey: "2026-08-15", cancelKey: "2026-07-01" }).processingPaise).toBe(500_000);
+    expect(refundFor({ rule: "UGC_2018", paidPaise: 30_000_000, cautionPaise: 0, lastDateKey: "2026-08-15", cancelKey: "2026-07-01" }).processingPaise).toBe(500_000);
   });
 });
 

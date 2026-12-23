@@ -17,8 +17,9 @@ import { mootCourts } from "@/lib/stream-records";
 import { formatDateKey, todayKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { Role } from "@/lib/constants";
-import { saveMootCourtAction } from "@/app/(app)/admin/stream-records/actions";
+import { removeMootCourtAction, saveMootCourtAction } from "@/app/(app)/admin/stream-records/actions";
 import { ActionForm } from "@/components/ui/action-form";
+import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 
 /**
  * MOOT COURTS (a law college's, 5 Oct 2026): every moot with its teams, how
@@ -40,6 +41,10 @@ export async function MootCourtsPage({ roles, base, searchParams, back }: { role
   const today = todayKey(school.timezone);
   // A moot opened for correction (TA-271): ?correct=<id> fills the form with it and its id, where the library lets this reader correct it.
   const editing = typeof params.correct === "string" ? (data.items.find((m) => m.id === params.correct && m.canEdit) ?? null) : null;
+  // The list offered is of present law seats; a member of the moot who has since left keeps a box, or saving would drop them.
+  const saved = new Map((editing?.teams ?? []).flatMap((team) => team.members).map((p) => [p.membershipId, p]));
+  for (const s of data.students) saved.delete(s.membershipId);
+  const students = [...data.students, ...saved.values()];
   const slots = Math.max(4, editing?.teams.length ?? 0);
   return (
     <div className="space-y-6">
@@ -83,9 +88,16 @@ export async function MootCourtsPage({ roles, base, searchParams, back }: { role
                   {m.result ? <p className="text-sm text-fg">{t("streamRecords.moots.resultLine", { result: m.result })}</p> : null}
                   {m.judgeNotes ? <p className="whitespace-pre-line text-sm text-fg-muted">{m.judgeNotes}</p> : null}
                   {m.canEdit ? (
-                    <a className="inline-flex min-h-11 items-center text-sm font-medium text-accent-strong underline" href={`${base}?correct=${m.id}#moot-form`} data-correct={m.id}>
-                      {t("streamRecords.moots.correctThis", { name: m.name })}
-                    </a>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a className="inline-flex min-h-11 items-center text-sm font-medium text-accent-strong underline" href={`${base}?correct=${m.id}#moot-form`} data-correct={m.id}>
+                        {t("streamRecords.moots.correctThis", { name: m.name })}
+                      </a>
+                      <ActionForm action={removeMootCourtAction}>
+                        <input type="hidden" name="id" value={m.id} />
+                        <input type="hidden" name="back" value={base} />
+                        <ConfirmSubmit variant="ghost" confirm={t("streamRecords.moots.removeConfirm", { name: m.name })}>{t("streamRecords.moots.removeThis", { name: m.name })}</ConfirmSubmit>
+                      </ActionForm>
+                    </div>
                   ) : m.frozen ? (
                     <p className="text-sm text-fg-muted">{t("streamRecords.moots.frozenNote")}</p>
                   ) : null}
@@ -98,7 +110,7 @@ export async function MootCourtsPage({ roles, base, searchParams, back }: { role
 
       {data.canEdit ? (
         <Card>
-          <CardHeader title={t(editing ? "streamRecords.moots.correctTitle" : "streamRecords.moots.addTitle")} description={t(editing ? "streamRecords.moots.correctBody" : "streamRecords.moots.addBodyByKind")} />
+          <CardHeader title={t(editing ? "streamRecords.moots.correctTitle" : "streamRecords.moots.addTitle")} description={editing ? t("streamRecords.moots.correctBody") : `${t("streamRecords.moots.addBodyByKind")} ${t("streamRecords.moots.moreTeams")}`} />
           <CardBody>
             <ActionForm key={editing?.id ?? "new"} id="moot-form" action={saveMootCourtAction} className="space-y-4">
               <input type="hidden" name="back" value={base} />
@@ -106,7 +118,7 @@ export async function MootCourtsPage({ roles, base, searchParams, back }: { role
               <input type="hidden" name="teamSlots" value={slots} />
               <div className="grid gap-3 sm:grid-cols-3">
                 <TextField name="name" label={t("streamRecords.moots.fieldName")} required minLength={2} maxLength={160} defaultValue={editing?.name} />
-                <DateField name="at" label={t("streamRecords.moots.fieldDay")} required defaultValue={editing?.at ?? today} />
+                <DateField name="at" label={t("streamRecords.moots.fieldDay")} required defaultValue={editing?.at ?? today} max={today} />
                 <SelectField name="kind" label={t("streamRecords.moots.fieldKind")} required defaultValue={editing?.kind ?? "INTRA"}>
                   {MOOT_COURT_KINDS.map((k) => (
                     <option key={k} value={k}>{t(`streamRecords.moots.kind${k}`)}</option>
@@ -124,11 +136,11 @@ export async function MootCourtsPage({ roles, base, searchParams, back }: { role
                       ))}
                     </SelectField>
                   </div>
-                  {data.students.length ? (
+                  {students.length ? (
                     <details className="mt-2">
                       <summary className="min-h-11 cursor-pointer py-2 text-sm text-accent-strong">{t("streamRecords.moots.chooseMembers")}</summary>
                       <ul className="grid gap-1 sm:grid-cols-2">
-                        {data.students.map((s) => (
+                        {students.map((s) => (
                           <li key={s.membershipId}>
                             <label className="flex min-h-11 items-center gap-2 text-sm text-fg">
                               <input type="checkbox" name={`team${n}Member`} value={s.membershipId} defaultChecked={editing?.teams[n - 1]?.members.some((p) => p.membershipId === s.membershipId) ?? false} className="size-4 accent-[var(--accent)]" />

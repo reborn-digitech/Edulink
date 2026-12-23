@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { QUICK } from "@/lib/nav";
+import { quickFor } from "@/lib/nav";
 import { Linking, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
@@ -11,6 +11,7 @@ import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { FamilyApplicationsCard } from "./applications";
+import { AdultChildHome, CollegeDayCards } from "./college-day";
 import { CompleteRecordCard } from "./record";
 import { FamilyPenChangesCard } from "../shared/pupil-record";
 import { ATTENDANCE, ChildSwitcher, childQuery, ExamMarksCards, formatDateKey, LessonList, Note, param, relativeTime, SectionTitle, StatusBadge } from "./shared";
@@ -64,7 +65,7 @@ export function ParentHome() {
       {children.isError && !overview.data ? <Failed message={children.error.message} onRetry={refresh} /> : null}
       {overview.isPending && !noChildren && !children.isError ? <Loading /> : null}
       {overview.isError ? <Failed error={overview.error} onRetry={() => void overview.refetch()} /> : null}
-      {overview.data ? overview.data.left ? <ChildLeft data={overview.data} /> : <ChildDay data={overview.data} /> : null}
+      {overview.data ? overview.data.shares ? <AdultChildHome name={overview.data.child.name} childId={overview.data.child.studentMembershipId} shares={overview.data.shares} attendance={overview.data.shares.includes("ATTENDANCE") ? (overview.data.college?.attendance ?? null) : null} /> : overview.data.left ? <ChildLeft data={overview.data} /> : <ChildDay data={overview.data} /> : null}
     </Screen>
   );
 }
@@ -105,7 +106,7 @@ function ChildDay({ data }: { data: Overview }) {
         </Text>
         <Text variant="sm" tone="muted">
           {child.schoolName}
-          {child.gradeLevel ? ` · ${t("parent.gradeLevel", { level: child.gradeLevel })}` : ""}
+          {data.college ? (child.className ? ` · ${child.className}` : "") : child.gradeLevel ? ` · ${t("parent.gradeLevel", { level: child.gradeLevel })}` : ""}
         </Text>
       </View>
 
@@ -129,6 +130,8 @@ function ChildDay({ data }: { data: Overview }) {
       {/* A correction to a child's PEN awaiting this guardian's word — every child's, because the office is waiting on it. */}
       <FamilyPenChangesCard />
 
+      {/* A college keeps no day register (22 Dec 2026): its day is the lectures, below. */}
+      {data.college ? null : (
       <Card>
         <Text variant="xs" tone="muted" style={{ textTransform: "uppercase" }}>
           {`${t("parent.today")} · ${formatDateKey(data.today, locale, { weekday: "long", day: "numeric", month: "long" })}`}
@@ -145,27 +148,31 @@ function ChildDay({ data }: { data: Overview }) {
           </Text>
         ) : null}
       </Card>
+      )}
+      {data.college ? <CollegeDayCards day={data.college} closedToday={data.closedToday} closedName={data.closedName} attendanceTitle={t("academics.childAttendance", { name })} onTimetable={() => router.push({ pathname: "/(app)/timetable", params: childParams } as never)} /> : null}
 
       <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
-        <Stat label={t("parent.attendance")} value={percent === null ? "—" : `${percent}%`} tone={percent === null ? "fg" : percent >= 95 ? "ok" : percent >= 90 ? "warn" : "danger"} />
+        {data.college ? null : <Stat label={t("parent.attendance")} value={percent === null ? "—" : `${percent}%`} tone={percent === null ? "fg" : percent >= 95 ? "ok" : percent >= 90 ? "warn" : "danger"} />}
         <Stat label={t("parent.homeworkAverage")} value={data.averagePercent === null ? "—" : `${data.averagePercent}%`} tone={data.averagePercent === null ? "fg" : data.averagePercent >= 70 ? "ok" : "warn"} />
-        <Stat label={t("parent.streak")} value={streak} tone={streak >= 5 ? "ok" : "fg"} />
+        {data.college ? null : <Stat label={t("parent.streak")} value={streak} tone={streak >= 5 ? "ok" : "fg"} />}
       </View>
-      <QuickActions actions={QUICK.PARENT ?? []} onOpen={(href) => router.push(href as never)} />
+      <QuickActions actions={quickFor("PARENT", Boolean(data.college), `?child=${child.studentMembershipId}`)} onOpen={(href) => router.push(href as never)} />
       <Text variant="xs" tone="muted">
         {[
-          !attendance || attendance.total === 0 ? t("parent.noRecordsYet") : t("parent.lastFourWeeks"),
+          data.college ? null : !attendance || attendance.total === 0 ? t("parent.noRecordsYet") : t("parent.lastFourWeeks"),
           data.scoredCount === 0 ? t("parent.homeworkNoneMarked") : data.scoredCount === 1 ? t("parent.homeworkAcrossPiecesOne") : t("parent.homeworkAcrossPieces", { count: data.scoredCount }),
-          streak === 0 ? t("qaInterface.streakStartsNextDay") : streak === 1 ? t("parent.streakDaysOne") : t("parent.streakDays", { count: streak }),
-        ].join(" · ")}
+          data.college ? null : streak === 0 ? t("qaInterface.streakStartsNextDay") : streak === 1 ? t("parent.streakDaysOne") : t("parent.streakDays", { count: streak }),
+        ].filter(Boolean).join(" · ")}
       </Text>
 
+      {data.college ? null : (
       <Card title={t("parent.todayLessons", { name })} action={<Button variant="ghost" label={t("teacher.openTimetable")} onPress={() => router.push({ pathname: "/(app)/timetable", params: childParams } as never)} />}>
         <Text variant="sm" tone="muted">
           {data.closedToday ? t("teacher.closedToday", { name: data.closedName ?? "" }) : t("parent.todayLessonsBody")}
         </Text>
         <LessonList lessons={data.lessonsToday} closedToday={data.closedToday} closedName={data.closedName} />
       </Card>
+      )}
 
       <Card title={t("parent.comingUp")} action={<Button variant="ghost" label={t("agenda.link")} onPress={() => router.push({ pathname: "/(app)/agenda", params: childParams } as never)} />}>
         <Text variant="sm" tone="muted">

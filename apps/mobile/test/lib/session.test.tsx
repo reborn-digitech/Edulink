@@ -6,7 +6,7 @@ import { createApiClient } from "@edulink/api-client";
 import { __setApiClient } from "@/lib/api";
 import { __setKeyStore, KEYS, memoryStore } from "@/lib/storage";
 import { SessionProvider, useSession } from "@/lib/session";
-import { I18nProvider, useLocale } from "@/lib/i18n";
+import { I18nProvider, useLocale, useT } from "@/lib/i18n";
 
 const ME = { user: { id: "u1", name: "ZZ Teacher", preferredName: null, email: "t@zz.test", avatarKey: null, isMinor: false, locale: "en" }, active: { schoolId: "s1", role: "TEACHER", membershipId: "m1" }, contexts: [{ schoolId: "s1", schoolName: "ZZ School", role: "TEACHER" }] };
 
@@ -104,5 +104,28 @@ describe("the account's language on a phone", () => {
     const { result } = await renderHook(() => ({ session: useSession(), ...useLocale() }), { wrapper: both });
     await waitFor(() => expect(result.current.session.status).toBe("signed-in"));
     await waitFor(() => expect(result.current.locale).toBe("hi"));
+  });
+});
+
+describe("the words of the person's place", () => {
+  const wrapped = ({ children }: { children: ReactNode }) => <I18nProvider><SessionProvider>{children}</SessionProvider></I18nProvider>;
+  const said = async (me: object) => {
+    await store.set(KEYS.token, "tok-words");
+    fakeApi({ "/api/v1/me": () => new Response(JSON.stringify(me), { status: 200 }) });
+    const { result } = await renderHook(() => ({ status: useSession().status, text: useT()("common.officeSetsThis") }), { wrapper: wrapped });
+    await waitFor(() => expect(result.current.status).toBe("signed-in"));
+    return result.current.text;
+  };
+  const parent = { ...ME, active: { schoolId: null, role: "PARENT", membershipId: null } };
+
+  it("are a college's at a college, and a school's where the kind is a school's or not said", async () => {
+    expect(await said({ ...ME, institutionKind: "COLLEGE" })).toMatch(/^The college office/);
+    expect(await said({ ...ME, institutionKind: "SCHOOL" })).toMatch(/^The school office/);
+    expect(await said(ME)).toMatch(/^The school office/);
+  });
+
+  it("are a college's for a guardian only when every child is at one", async () => {
+    expect(await said({ ...parent, childrenAtCollegesOnly: true })).toMatch(/^The college office/);
+    expect(await said({ ...parent, childrenAtCollegesOnly: false })).toMatch(/^The school office/);
   });
 });

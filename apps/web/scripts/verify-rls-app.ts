@@ -26,8 +26,10 @@ const DB = process.env.PGDATABASE_RLS ?? "edulink_rls_verify";
 const APP_ROLE = "edulink_app_verify";
 const APP_PASSWORD = "verify-only-password";
 const OWNER = process.env.PGUSER ?? process.env.USER ?? "postgres";
-const APP_URL = `postgresql://${APP_ROLE}:${APP_PASSWORD}@localhost:5432/${DB}`;
-const OWNER_URL = `postgresql://${OWNER}@localhost:5432/${DB}`;
+/** The server psql itself reaches: PGPORT, so that the check can run beside the shared one on a server of its own. */
+const PORT = process.env.PGPORT ?? "5432";
+const APP_URL = `postgresql://${APP_ROLE}:${APP_PASSWORD}@localhost:${PORT}/${DB}`;
+const OWNER_URL = `postgresql://${OWNER}@localhost:${PORT}/${DB}`;
 
 const PG_SCHEMA = resolve(ROOT, "prisma/.pg-schema.prisma");
 const PG_CLIENT = resolve(ROOT, ".pg-client");
@@ -2135,6 +2137,57 @@ async function main() {
       "⚠ a CLOSED enquiry takes no more words from outside, in the database itself",
       wroteAfterClose === 0,
       "the opener wrote onto a closed enquiry — closure is a page decoration, not a policy",
+    );
+
+    // THE CASE DESK (24 Dec 2026): five tables that answer only while `app.case_desk` is up, which forCaseDesk alone sets.
+    // Without it the college's own office reads nothing of a case, and with it another college still reads nothing.
+    psql(
+      DB,
+      `INSERT INTO "CaseFile" (id,"schoolId",kind,reference,"receivedAt","receivedHow") VALUES ('verify-case-a','verify-a','HARASSMENT','AAAA1111',now(),'PAPER'), ('verify-case-b','verify-b','RAGGING','BBBB2222',now(),'PAPER');
+       INSERT INTO "CaseParty" (id,"schoolId","caseId",part,"membershipId") VALUES ('verify-cp-a','verify-a','verify-case-a','COMPLAINED_OF','verify-m-other');
+       INSERT INTO "CaseStep" (id,"schoolId","caseId",code,at) VALUES ('verify-cs-a','verify-a','verify-case-a','COPY_SENT',now());
+       INSERT INTO "CaseOrder" (id,"schoolId","caseId","actionCode") VALUES ('verify-co-a','verify-a','verify-case-a','EXPELLED');
+       INSERT INTO "CaseRead" (id,"schoolId","caseId","readerUserId",seat,what) VALUES ('verify-cr-a','verify-a','verify-case-a','verify-u','ICC','CASE');`,
+    );
+    const CASE_MODELS = ["caseFile", "caseParty", "caseStep", "caseOrder", "caseRead"];
+    const atDesk = <T>(schoolId: string, work: (tx: TxLike) => Promise<T>, flag = "1"): Promise<T> =>
+      withTenantOn(client, schoolId, async (tx: TxLike) => {
+        await tx.$executeRawUnsafe(`SELECT set_config('app.case_desk', $1, true)`, flag);
+        return work(tx);
+      });
+    const caseRows = async (tx: TxLike) => {
+      const out: string[] = [];
+      for (const m of CASE_MODELS) out.push(...(await ids(tx, m)));
+      return out.sort();
+    };
+    const everyRow = ["verify-case-a", "verify-co-a", "verify-cp-a", "verify-cr-a", "verify-cs-a"];
+    const unlocked = await atDesk("verify-a", caseRows);
+    const shut = await withTenantOn(client, "verify-a", caseRows);
+    const lowered = await atDesk("verify-a", caseRows, "0");
+    const neighbour = await atDesk("verify-b", caseRows);
+    check(
+      "⚠ a case is read inside the case desk alone, and only its own college's",
+      same(unlocked, everyRow) && shut.length === 0 && lowered.length === 0 && same(neighbour, ["verify-case-b"]),
+      `inside ${JSON.stringify(unlocked)}; outside ${JSON.stringify(shut)}; flag lowered ${JSON.stringify(lowered)}; the other college ${JSON.stringify(neighbour)}`,
+    );
+    const newStep = (id: string, schoolId = "verify-a") => ({ data: { id, schoolId, caseId: "verify-case-a", code: "NOTE", at: new Date() } });
+    const wroteStep = await atDesk("verify-a", (tx) => outreachTx(tx).caseStep!.create(newStep("verify-cs-in"))).then(() => true, () => false);
+    const wroteOutside = await withTenantOn(client, "verify-a", (tx: TxLike) => outreachTx(tx).caseStep!.create(newStep("verify-cs-out"))).then(() => true, () => false);
+    const wroteElsewhere = await atDesk("verify-b", (tx) => outreachTx(tx).caseStep!.create(newStep("verify-cs-else"))).then(() => true, () => false);
+    const closedOutside = await withTenantOn(client, "verify-a", (tx: TxLike) => outreachTx(tx).caseFile!.updateMany({ where: { id: "verify-case-a" }, data: { closedAt: new Date() } }));
+    const removedOutside = await withTenantOn(client, "verify-a", (tx: TxLike) => outreachTx(tx).caseFile!.deleteMany({ where: { id: "verify-case-a" } }));
+    check(
+      "⚠ nothing of a case is written, changed or removed outside the case desk, nor under another college",
+      wroteStep && !wroteOutside && !wroteElsewhere && closedOutside.count === 0 && removedOutside.count === 0,
+      `step inside ${wroteStep}, outside ${wroteOutside}, under the other college ${wroteElsewhere}; changed outside ${closedOutside.count}, removed outside ${removedOutside.count}`,
+    );
+    const opened = await atDesk("verify-a", (tx) => outreachTx(tx).caseRead!.create({ data: { id: "verify-cr-in", schoolId: "verify-a", caseId: "verify-case-a", readerUserId: "verify-u", seat: "HEAD", what: "PAPER" } })).then(() => true, () => false);
+    const readChanged = await atDesk("verify-a", (tx) => outreachTx(tx).caseRead!.updateMany({ where: { id: "verify-cr-a" }, data: { readerUserId: "verify-other" } })).then((r) => r.count, () => 0);
+    const readRemoved = await atDesk("verify-a", (tx) => outreachTx(tx).caseRead!.deleteMany({ where: { id: "verify-cr-a" } })).then((r) => r.count, () => 0);
+    check(
+      "⚠ an opening of a case is added and read, never changed or removed, inside the case desk too",
+      opened && readChanged === 0 && readRemoved === 0,
+      `added ${opened}, changed ${readChanged}, removed ${readRemoved}`,
     );
 
     // LAST, because it deliberately poisons the connection: the mistake this

@@ -1,12 +1,14 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { defaultErrorMap, type z } from "zod";
-import { apiErrorSchema, sessionResponseSchema as apiSessionSchema, meSchema, type ApiError, type FeatureCode, type InstitutionKind } from "@edulink/contracts";
+import { apiErrorSchema, sessionResponseSchema as apiSessionSchema, meSchema, type ApiError, type FeatureCode, type InstitutionKind, COMMITTEE_STAFF_ROLES, isCollegeKind } from "@edulink/contracts";
 import { AccessError } from "@/lib/tenancy";
 import { FeatureOffError, ModuleOffError, PlanRequiredError } from "@/lib/access-error";
 import { MODULE_META } from "@/lib/module-meta";
 import { enabledModules, enabledModulesForFamily, institutionKindOf } from "@/lib/modules";
+import { institutionKindsForFamily } from "@/lib/family-child";
 import { streamsOf } from "@/lib/streams";
+import { committeeSeatsOf } from "@/lib/committee-members";
 import { myAdminDuties, myDuties } from "@/lib/duties";
 import { featuresFor, hiddenFor, lockedFor } from "@/lib/platform-features";
 import { hasOnceSets } from "@/lib/practice-once";
@@ -267,6 +269,7 @@ export async function meBody(ctx: ActiveContext) {
       ? []
       : (await forOwnSchools(ctx.user.id, contextSchoolIds, () => db.school.findMany({ where: { id: { in: contextSchoolIds } }, select: { id: true, kind: true } }))).map((s) => [s.id, s.kind as InstitutionKind]),
   );
+  const familyKinds = ctx.role === "PARENT" ? await institutionKindsForFamily(ctx.user.id) : [];
   return meSchema.parse({
     user: {
       id: ctx.user.id,
@@ -285,6 +288,8 @@ export async function meBody(ctx: ActiveContext) {
     modules: ctx.role === "PARENT" ? await enabledModulesForFamily(ctx.user.id) : await enabledModules(ctx.schoolId),
     // What kind of institution the active school is (4 Oct 2026); null with none on the session.
     institutionKind: await institutionKindOf(ctx.schoolId),
+    // A guardian's session names no school, so what their menu leaves out follows the children's (the web's menuKinds).
+    ...(ctx.role === "PARENT" ? { childrenAtCollegesOnly: familyKinds.length > 0 && familyKinds.every((kind) => isCollegeKind(kind)) } : {}),
     // Whether the operator has checked the active school (decision 0013), for the line the intake screen draws; null with none.
     schoolChecked: ctx.schoolId ? (await schoolMark(ctx.schoolId)).checked : null,
     // The active college's streams and the active membership's duties (5 Oct 2026); empty at a school and for every role but FACULTY and HOD.
@@ -292,6 +297,8 @@ export async function meBody(ctx: ActiveContext) {
     duties: await myDuties(ctx),
     // The office's duties (owner-batch-item9): HEAD_PAGES while the head has given this admin the head's pages, or the school has no head.
     adminDuties: await myAdminDuties(ctx),
+    // The internal and the anti-ragging committee, while this person sits on them with a confirmed seat (24 Dec 2026).
+    ...(ctx.schoolId && ctx.membershipId && (COMMITTEE_STAFF_ROLES as readonly string[]).includes(ctx.role ?? "") && isCollegeKind(await institutionKindOf(ctx.schoolId)) ? { committeeSeats: await committeeSeatsOf({ schoolId: ctx.schoolId, membershipId: ctx.membershipId }) } : {}),
     // The platform features this person may use (15 Oct 2026); the phone hides a feature's tabs and screens by them.
     features: await featuresFor(ctx),
     // Of those, the ones this person reaches only with a plan they do not hold (16 Oct 2026): their doors answer 402 PLAN_REQUIRED.

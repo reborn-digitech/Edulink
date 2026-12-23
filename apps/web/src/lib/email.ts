@@ -148,9 +148,9 @@ export async function localeForAddress(email: string, fallback?: string | null):
 
 type Vars = Record<string, string | number>;
 
-/** The words of one email in one language: `say` for subjects and plain text, `html` for the body. */
-function wordsIn(locale: Locale) {
-  const t = translator(locale);
+/** The words of one email in one language: `say` for subjects and plain text, `html` for the body. `kind`: of the institution it is about, where a college says it differently. */
+function wordsIn(locale: Locale, kind?: string | null) {
+  const t = translator(locale, kind);
   return {
     say: (key: EmailKey, vars?: Vars) => t(`email.${key}`, vars),
     /**
@@ -317,8 +317,8 @@ export async function sendEmailChangeCode(to: string, code: string, minutes: num
  * `isDeliverableEmail`. There is no previous owner to warn, and the domain does
  * not route.
  */
-export async function sendEmailChangedNotice(to: string, newEmail: string, locale: Locale) {
-  const { say, html } = wordsIn(locale);
+export async function sendEmailChangedNotice(to: string, newEmail: string, locale: Locale, kind?: string | null) {
+  const { say, html } = wordsIn(locale, kind);
   await sendEmail({
     to,
     purpose: "EMAIL_CHANGE",
@@ -469,8 +469,9 @@ export async function sendParentClaimNotice(
   schoolName: string,
   url: string,
   locale: Locale,
+  kind?: string | null,
 ) {
-  const { say, html } = wordsIn(locale);
+  const { say, html } = wordsIn(locale, kind);
   const vars = { child: childName, school: schoolName };
   await sendEmail({
     to,

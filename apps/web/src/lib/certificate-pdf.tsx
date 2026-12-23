@@ -6,6 +6,7 @@ import type { IssuedCertificateView } from "./certificate-types";
 import { db } from "./db";
 import { readStoredFile } from "./storage";
 import { wordsFor } from "./certificate-rules";
+import { paperKindOf } from "./certificates";
 import { paragraphFont } from "./fonts";
 import { pdfFamilyFor } from "./pdf-font-registry";
 import { paperImages } from "./signatures";
@@ -34,16 +35,18 @@ const LINE = "#d6dce6";
 
 const styles = StyleSheet.create({
   page: { paddingTop: 40, paddingBottom: 44, paddingHorizontal: 52, fontFamily: ["Mukta", "Helvetica"] as unknown as string, fontSize: 10.5, color: INK, lineHeight: 1.35 },
-  header: { flexDirection: "row", alignItems: "center", gap: 14, borderBottomWidth: 2, paddingBottom: 12, marginBottom: 14 },
+  header: { flexDirection: "row", alignItems: "center", gap: 14, borderBottomWidth: 2, paddingBottom: 9, marginBottom: 8 },
   logo: { width: 56, height: 56, objectFit: "contain" },
-  schoolName: { fontSize: 19, fontWeight: 700, marginBottom: 4 },
+  // The two big lines have a line height of their own: the page's is worked out at its 10.5 points, so a name of two lines ran into
+  // itself and into the address. The margins around them give what that takes, as a leaving paper's twenty-four rows just fill a page.
+  schoolName: { fontSize: 19, fontWeight: 700, lineHeight: 1.2, marginBottom: 2 },
   small: { fontSize: 8.5, color: MUTED },
-  serialRow: { flexDirection: "row", justifyContent: "space-between", marginBottom: 12, fontSize: 9, color: MUTED },
-  title: { fontSize: 17, fontWeight: 700, textAlign: "center", marginVertical: 10, textDecoration: "underline" },
+  serialRow: { flexDirection: "row", justifyContent: "space-between", marginBottom: 6, fontSize: 9, color: MUTED },
+  title: { fontSize: 17, fontWeight: 700, lineHeight: 1.2, textAlign: "center", marginVertical: 6, textDecoration: "underline" },
   para: { marginBottom: 10, textAlign: "justify" },
   row: { flexDirection: "row", borderBottomWidth: 0.5, borderBottomColor: LINE, paddingVertical: 2.5 },
   num: { width: 22, color: MUTED, fontSize: 9 },
-  label: { flex: 5, color: MUTED },
+  label: { flex: 5, color: MUTED, paddingRight: 4 },
   value: { flex: 6, fontWeight: 700 },
   signatures: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", marginTop: 24, gap: 24 },
   signatureLine: { borderTopWidth: 0.75, borderTopColor: INK, paddingTop: 4, fontSize: 9, color: MUTED, textAlign: "center" },
@@ -75,9 +78,9 @@ export async function issuedOnFor(cert: Pick<IssuedCertificateView, "id" | "issu
 }
 
 type Pictures = Partial<Record<"LEFT" | "RIGHT" | "SEAL", Uint8Array>>;
-export function CertificatePage({ cert, logo, verifyUrl, issuedOn, pictures }: { cert: IssuedCertificateView; logo: Logo | null; verifyUrl: string; issuedOn: string; pictures: Pictures }) {
+export function CertificatePage({ cert, logo, verifyUrl, issuedOn, pictures, kind }: { cert: IssuedCertificateView; logo: Logo | null; verifyUrl: string; issuedOn: string; pictures: Pictures; kind?: string | null }) {
   const locale = cert.locale as WordsLocale;
-  const words = wordsFor(locale);
+  const words = wordsFor(locale, kind);
   const accent = cert.layout.useBrandColour && cert.school.brandPrimary ? cert.school.brandPrimary : INK;
   const address = [cert.school.addressLine, cert.school.city, cert.school.region, cert.school.postalCode].filter(Boolean).join(", ");
   const contact = [cert.school.contactPhone, cert.school.contactEmail].filter(Boolean).join(" · ");
@@ -148,7 +151,7 @@ export async function renderCertificatePdf(cert: IssuedCertificateView, verifyUr
   const pictures = await paperImages(cert);
   const doc = (
     <Document title={`${cert.title} · ${cert.serial}`} author={cert.school.name}>
-      <CertificatePage cert={cert} logo={logo} verifyUrl={verifyUrl} issuedOn={issuedOn} pictures={pictures} />
+      <CertificatePage cert={cert} logo={logo} verifyUrl={verifyUrl} issuedOn={issuedOn} pictures={pictures} kind={await paperKindOf(cert.id)} />
     </Document>
   );
   return Buffer.from(await renderToBuffer(doc));

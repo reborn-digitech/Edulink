@@ -2,6 +2,8 @@ import "server-only";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { db } from "./db";
 import { audit } from "./audit";
+import { isCollegeKind } from "./institution";
+import { institutionKindOf } from "./modules";
 import { notify, type NotifyInput } from "./notify";
 import type { Defer } from "./after-response";
 import { AccessError } from "./tenancy";
@@ -14,6 +16,7 @@ import type { CardCoScholastic, CardSubject, GradeBand, PaperSignatureView, Repo
 import { cardSetId, paperSignatures, signOnIssue, unsignCardSet } from "./signatures";
 import { bandFor, combineTerms, DEFAULT_LAYOUT, kindWeighted, meanPercent, meanPoints, shownPercent, termSharesComplete, type PaperPart } from "./report-card-rules";
 import { readReportCardConfig } from "./report-card-config";
+import { assertParentMaySee, guardiansToTell, parentMaySee, studentsGuardianMaySee } from "./student-consent";
 
 /**
  * Report cards.
@@ -880,17 +883,17 @@ export async function publishCards(
    * read once for the set, and the notices go out a few at a time, after the answer where the caller defers them
    * (the door and the web's action do; a caller that names no `defer` waits for them, as before).
    */
-  const guardians = await db.guardianship.findMany({
-    where: { studentMembershipId: { in: drafts.map((d) => d.studentMembershipId) }, status: "ACTIVE" },
-    select: { studentMembershipId: true, parentUserId: true },
-  });
+  // An adult college student's guardians hear of the card only under the RESULTS grant, as they may open it.
+  const guardians = await guardiansToTell(drafts.map((d) => d.studentMembershipId), "RESULTS");
+  // A college has no exams page (exams/layout.tsx): its student and their guardian are sent to the card itself.
+  const college = isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL");
+  const urlOf = (cardId: string) => (college ? `/report-cards/${cardId}` : "/exams?tab=cards");
   const notices: NotifyInput[] = [];
   for (const draft of drafts) {
-    notices.push({ userId: draft.student.userId, schoolId: ctx.schoolId, kind: "GRADE", titleKey: "notifTitle.reportCardReady", body: title, url: "/exams?tab=cards" });
+    notices.push({ userId: draft.student.userId, schoolId: ctx.schoolId, kind: "GRADE", titleKey: "notifTitle.reportCardReady", body: title, url: urlOf(draft.id) });
     const childName = draft.student.user.preferredName ?? draft.student.user.name;
-    for (const guardian of guardians) {
-      if (guardian.studentMembershipId !== draft.studentMembershipId) continue;
-      notices.push({ userId: guardian.parentUserId, schoolId: ctx.schoolId, kind: "GRADE", titleKey: "notifTitle.childReportCardReady", titleVars: { name: childName }, body: title, url: "/exams?tab=cards" });
+    for (const guardianUserId of guardians.get(draft.studentMembershipId) ?? []) {
+      notices.push({ userId: guardianUserId, schoolId: ctx.schoolId, kind: "GRADE", titleKey: "notifTitle.childReportCardReady", titleVars: { name: childName }, body: title, url: urlOf(draft.id) });
     }
   }
   const tell = async () => {
@@ -1035,8 +1038,12 @@ export async function getCard(ctx: ActiveContext, cardId: string, memo?: CardRea
   });
   if (!card) return null;
 
-  const allowed = await mayRead(ctx, card);
-  if (!allowed) return null;
+  const reading = await mayRead(ctx, card);
+  // The student's own guardian is told why, in the sentence the examination cell's marks say; anybody else hears nothing.
+  if (reading === "NOT_SHARED") throw new AccessError("consent.refuseNotGranted");
+  if (reading === "NO") return null;
+  // The register is a grant of its own (ATTENDANCE): a guardian let see the results alone reads the card without it (TA-556).
+  const attendanceWithheld = reading === "GUARDIAN" && !(await parentMaySee(card.studentMembershipId, "ATTENDANCE", ctx.user.id));
 
   const school = await readOnce(memo, `school:${card.schoolId}`, () =>
     db.school.findUniqueOrThrow({
@@ -1102,10 +1109,10 @@ export async function getCard(ctx: ActiveContext, cardId: string, memo?: CardRea
     classSection: frozen ? (frozenSection ?? null) : card.class.section,
     fromDateKey: card.fromDateKey,
     toDateKey: card.toDateKey,
-    attendancePresent: card.attendancePresent,
-    attendanceTotal: card.attendanceTotal,
+    attendancePresent: attendanceWithheld ? 0 : card.attendancePresent,
+    attendanceTotal: attendanceWithheld ? 0 : card.attendanceTotal,
     attendancePercent:
-      card.attendanceTotal === 0
+      card.attendanceTotal === 0 || attendanceWithheld
         ? null
         // Whole percent — the same rounding the attendance pages use, so the
         // card and the page never disagree by a decimal.
@@ -1124,7 +1131,7 @@ export async function getCard(ctx: ActiveContext, cardId: string, memo?: CardRea
     gradePoints: card.gradePointsMilli === null ? null : card.gradePointsMilli / 1000,
     coScholastic: card.items.filter((i) => i.kind === "CO_SCHOLASTIC").map((i) => ({ area: i.title, grade: i.letter, note: i.comment })),
     scale: storedScale ? { bands: storedScale.bands, coScale: storedScale.coScale } : { bands: current.bands, coScale: current.coScholastic.scale },
-    layout: { ...DEFAULT_LAYOUT, ...layoutSnapshot },
+    layout: { ...DEFAULT_LAYOUT, ...layoutSnapshot, ...(attendanceWithheld ? { showAttendance: false } : {}) },
     signatures: signed.signatures,
     seal: signed.seal,
     setCount,
@@ -1159,28 +1166,32 @@ export function gradingHintKey(card: Pick<Card, "overallPercent" | "gradingMetho
 export async function mayReadCard(ctx: ActiveContext, card: { classId: string; studentMembershipId: string; status: string; schoolId: string }): Promise<boolean> {
   // A guardian has no school; everybody else must stand at the card's.
   if (ctx.role !== "PARENT" && ctx.schoolId !== card.schoolId) return false;
-  return mayRead(ctx, card);
+  const reading = await mayRead(ctx, card);
+  return reading === "OWN" || reading === "GUARDIAN";
 }
+
+/** Who the reader is to the card: the pupil or the school's staff, a guardian who may read it, one an adult college student has not shared their results with, or nobody. */
+type CardReading = "OWN" | "GUARDIAN" | "NOT_SHARED" | "NO";
 
 async function mayRead(
   ctx: ActiveContext,
   card: { classId: string; studentMembershipId: string; status: string },
-): Promise<boolean> {
+): Promise<CardReading> {
   // Staff who run or oversee the school see drafts as well as published.
-  if (ctx.role === "ADMIN" || ctx.role === "PRINCIPAL") return true;
+  if (ctx.role === "ADMIN" || ctx.role === "PRINCIPAL") return "OWN";
 
   if (ctx.role === "TEACHER" && ctx.membershipId) {
     const teaches = await db.classTeacher.findFirst({
       where: { schoolId: ctx.schoolId!, classId: card.classId, teacherMembershipId: ctx.membershipId },
       select: { id: true },
     });
-    if (teaches) return true;
+    if (teaches) return "OWN";
   }
 
   // Everybody else needs it to be published, first.
-  if (card.status !== "PUBLISHED") return false;
+  if (card.status !== "PUBLISHED") return "NO";
 
-  if (ctx.role === "STUDENT") return ctx.membershipId === card.studentMembershipId;
+  if (ctx.role === "STUDENT") return ctx.membershipId === card.studentMembershipId ? "OWN" : "NO";
 
   // The relationship, not the role: a session whose active context is unset
   // (a guardian fresh from login has no school to activate) still reads their
@@ -1193,9 +1204,24 @@ async function mayRead(
     },
     select: { id: true },
   });
-  if (guardian) return true;
+  if (!guardian) return "NO";
+  // An adult college student's card is theirs until they grant RESULTS (student-consent.ts), as the examination cell's marks are.
+  return (await parentMaySee(card.studentMembershipId, "RESULTS", ctx.user.id)) ? "GUARDIAN" : "NOT_SHARED";
+}
 
-  return false;
+/**
+ * Where a college reader who follows a stored notice to the exams page is taken: the newest published card that is
+ * their own, or of a child whose results they may see. Null where there is none, and the page is not found as before.
+ */
+export async function newestCardHref(ctx: ActiveContext): Promise<string | null> {
+  let rows = await myCards(ctx);
+  if (ctx.role === "PARENT") {
+    const links = await db.guardianship.findMany({ where: { parentUserId: ctx.user.id, status: "ACTIVE" }, select: { studentMembershipId: true } });
+    const open = await studentsGuardianMaySee(links.map((l) => l.studentMembershipId), "RESULTS", ctx.user.id);
+    rows = (await Promise.all(open.map((id) => cardsForChild(ctx, id)))).flat();
+  }
+  const newest = [...rows].sort((a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0))[0];
+  return newest ? `/report-cards/${newest.id}` : null;
 }
 
 /** A child's own published cards. */
@@ -1233,6 +1259,8 @@ export async function cardsForChild(ctx: ActiveContext, studentMembershipId: str
       select: { student: { select: { schoolId: true } } },
     });
     if (!guardian) throw new AccessError("access.thatIsNotYourChild", "NOT_FOUND");
+    // Refused, not an empty list, which would read as "no report cards yet".
+    await assertParentMaySee(studentMembershipId, "RESULTS", ctx.user.id);
     schoolId = guardian.student.schoolId;
   } else if (ctx.role === "TEACHER") {
     // Their own pupils only — the list carries draft status and the overall

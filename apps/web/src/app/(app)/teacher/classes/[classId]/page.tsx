@@ -323,7 +323,7 @@ export default async function ClassDetailPage({
                     <span
                       className={
                         student.percent === null
-                          ? "block text-sm text-fg-subtle"
+                          ? "block text-xs text-fg-subtle"
                           : student.percent >= 95
                             ? "block text-sm font-bold tabular-nums text-ok"
                             : student.percent >= 90
@@ -331,11 +331,11 @@ export default async function ClassDetailPage({
                               : "block text-sm font-bold tabular-nums text-danger"
                       }
                     >
-                      {student.percent === null ? "—" : `${student.percent}%`}
+                      {student.percent === null ? t("academics.attendanceNone") : `${student.percent}%`}
                     </span>
                     {student.absences > 0 && (
                       <span className="block text-xs text-fg-muted">
-                        {student.absences} absence{student.absences === 1 ? "" : "s"}
+                        {`${t("attendance.absent")}: ${student.absences}`}
                       </span>
                     )}
                   </span>

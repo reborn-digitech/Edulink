@@ -15,6 +15,7 @@
  *                         record on each of the three students
  *   posting(99)           a teaching-practice posting no row has (the observation door's sample: no
  *                         ZZ college has EDUCATION, so every caller is refused before it is read)
+ *   moot(99)              a moot court no row has (the removal door's sample)
  */
 const pad = (prefix: string, n: number) => `c${prefix}${String(n).padStart(20 - prefix.length, "0")}`;
 
@@ -24,6 +25,7 @@ export const STREAM_RECORDS_FIXTURE = {
   nssActivity: (n: number) => pad("zzsrnssact", n),
   squadVisit: (n: number) => pad("zzsrsquad", n),
   posting: (n: number) => pad("zzsrpost", n),
+  moot: (n: number) => pad("zzsrmoot", n),
   shastri: {
     department: pad("zzsrsdept", 1),
     programme: pad("zzsrsprog", 1),

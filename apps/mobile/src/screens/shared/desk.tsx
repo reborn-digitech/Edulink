@@ -6,6 +6,7 @@ import { formatPaise } from "@edulink/i18n";
 import { Button, Empty, Screen, Text } from "@/components";
 import { useT } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
+import { formatDateKey } from "@/screens/family/shared";
 import { MODULE_KEYS } from "@/screens/modules/role-home";
 
 /**
@@ -51,6 +52,14 @@ export function OfflineDecisionNote() {
       {t("deskParity.offlineDecision")}
     </Text>
   );
+}
+
+/** A term's concessions given after money was paid on it, each with its day, and by how much more was paid than is now asked. Null without one. */
+export function creditCaption(t: ReturnType<typeof useT>, locale: Parameters<typeof formatPaise>[1], row: { credits?: { onKey: string; amountPaise: number }[] }, askedPaise: number, paidPaise: number): string | null {
+  if (!row.credits?.length) return null;
+  const said = row.credits.map((c) => t("fees.creditLine", { date: formatDateKey(c.onKey, locale), amount: formatPaise(c.amountPaise, locale) }));
+  if (paidPaise > askedPaise) said.push(t("fees.creditPaidOver", { amount: formatPaise(paidPaise - askedPaise, locale) }));
+  return said.join(" · ");
 }
 
 export const money = (paise: number, locale: Parameters<typeof formatPaise>[1]) => formatPaise(paise, locale);

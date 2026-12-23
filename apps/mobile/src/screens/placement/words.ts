@@ -1,5 +1,5 @@
 import type { TranslationKey, Translate } from "@edulink/i18n";
-import type { DriveApplicationView, EligibilityFail, OfferView, PlacementSector } from "@edulink/contracts";
+import type { DriveApplicationView, EligibilityFail, OfferKind, OfferView, PlacementSector } from "@edulink/contracts";
 
 /**
  * The placement module's words on the phone (4 Oct 2026), the web's
@@ -41,7 +41,11 @@ function needOf(f: EligibilityFail): string {
 export function applicationLabel(a: Pick<DriveApplicationView, "status" | "round">, t: Translate): string {
   return a.status === "ROUND" ? t("placement.appRoundN", { round: a.round ?? 1 }) : t(APP_STATUS_KEY[a.status]!);
 }
+/** What an offer is for, as on the web; a job is not said beside every offer, so the line names only the two kinds of internship. */
+export const OFFER_KIND_KEY: Record<OfferKind, TranslationKey> = { JOB: "placement.offerKindJOB", INTERNSHIP: "placement.offerKindINTERNSHIP", INTERNSHIP_TO_JOB: "placement.offerKindINTERNSHIP_TO_JOB" };
+
 export function offerLine(o: OfferView, t: Translate): string {
   const state = o.joinedAt ? t("placement.offerJoined") : o.acceptedAt ? t("placement.offerAcceptedState") : o.declinedAt ? t("placement.offerDeclinedState") : t("placement.offerWaiting");
-  return `${o.companyName} · ${lpa(o.packageRupees, t)} · ${state}${o.dreamException ? ` · ${t("placement.dreamOffer")}` : ""}`;
+  const internship = o.kind && o.kind !== "JOB" ? t(OFFER_KIND_KEY[o.kind]) : null;
+  return [o.companyName, internship, internship && o.packageRupees === 0 ? null : lpa(o.packageRupees, t), state, o.dreamException ? t("placement.dreamOffer") : null].filter(Boolean).join(" · ");
 }

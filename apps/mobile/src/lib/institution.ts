@@ -1,4 +1,5 @@
 import { isCollegeKind, type Me } from "@edulink/contracts";
+import { useChildPlace } from "./i18n";
 import { useSessionIfAny } from "./session";
 import type { Translate, TranslationKey } from "@edulink/i18n";
 
@@ -24,4 +25,11 @@ export function contextPlace(c: Pick<Context, "schoolName" | "institutionKind">,
 export function useCollege(): boolean {
   const session = useSessionIfAny();
   return session?.status === "signed-in" ? isCollegeKind(session.me.institutionKind) : false;
+}
+
+/** The words of a guardian's screen follow the child it is on (lib/i18n.tsx): that child's school, by the kind /me gives it. */
+export function useChildWords(schoolId: string | null | undefined): void {
+  const session = useSessionIfAny();
+  const kind = session?.status === "signed-in" && schoolId ? session.me.contexts.find((c) => c.role === "PARENT" && c.schoolId === schoolId)?.institutionKind : null;
+  useChildPlace(kind ? isCollegeKind(kind) : null);
 }

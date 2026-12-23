@@ -18,6 +18,7 @@ export type AbsenceNoteResult = { ok: true; data: AbsenceNotes } | { ok: false; 
 function refresh() {
   revalidatePath("/parent/attendance");
   revalidatePath("/student");
+  revalidatePath("/student/academics");
 }
 
 function failure(error: unknown): AbsenceNoteResult {

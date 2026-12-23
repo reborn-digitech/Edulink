@@ -100,7 +100,7 @@ describe("the family's fees", () => {
     await press(await screen.findByRole("checkbox", { name: /ZZ Term 2/ }));
     await press(screen.getByRole("button", { name: "Pay by UPI" }));
     expect(await screen.findByText("ZZ School Trust")).toBeTruthy();
-    expect(bodyOf(calls(fetch, UPI_PATH)[0]!)).toEqual({ studentMembershipId: ID.child, demandIds: ["d1"] });
+    expect(bodyOf(calls(fetch, UPI_PATH)[0]!)).toEqual({ studentMembershipId: ID.child, demandIds: ["d1"], forReference: true });
     expect(screen.getByText("zzschool@upi")).toBeTruthy();
     expect(screen.getByText("ZZ-REF-42")).toBeTruthy();
     await press(screen.getByRole("button", { name: "Open UPI app" }));
@@ -113,6 +113,18 @@ describe("the family's fees", () => {
     // The dues are read again once the claim is in.
     await waitFor(() => expect(calls(fetch, PATH).length).toBe(2));
     open.mockRestore();
+  });
+
+  it("a payment opened earlier, while another holds the same dues, takes its UTR and offers no second way to pay", async () => {
+    const { fetch } = await renderFamily(<FamilyFees />, ME_PARENT, { [PATH]: () => FAMILY, [UPI_PATH]: () => ({ ...UPI_START, link: "", referenceOnly: true }), [CLAIM_PATH]: () => ({ ok: true }) });
+    await press(await screen.findByRole("button", { name: "Pay by UPI" }));
+    expect(await screen.findByText(/If you have not paid yet, do not pay now\./)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Open UPI app" })).toBeNull();
+    expect(screen.queryByText(/Open your UPI app/)).toBeNull();
+    await type(screen.getByLabelText("UTR from your UPI app"), "ZZ12345678901");
+    await press(screen.getByRole("button", { name: "I have paid — send the UTR" }));
+    expect(await screen.findByText(/Thank you\. The office will confirm/)).toBeTruthy();
+    expect(bodyOf(calls(fetch, CLAIM_PATH)[0]!)).toEqual({ paymentId: PAYMENT, utr: "ZZ12345678901" });
   });
 
   it("when no UPI app opens, the id is shown to pay by hand", async () => {
@@ -313,5 +325,31 @@ describe("a pupil's own fees", () => {
     expect(await screen.findByText(/Your date of birth is not on file/)).toBeTruthy();
     await renderFamily(<FamilyFees />, ME_STUDENT, { [MINE_PATH]: () => MINE({ allowed: false, reason: "OFF", fromAge: null, demands: [], nextDue: null }) });
     expect(await screen.findByText("Your school does not show fees to pupils.")).toBeTruthy();
+  });
+
+  // EXTRA-P05 (college gap review of 22 December 2026): the server says who may pay, by sending `pay`.
+  it("a college student of 18 pays here: the dues, the college's ways to pay, and the payments so far", async () => {
+    const pay = { studentMembershipId: ID.child, options: { online: true, upi: { vpa: "zzcollege@upi", payee: "ZZ College" }, bankNote: null }, payments: CHILD.payments };
+    const { fetch } = await renderFamily(<FamilyFees />, ME_STUDENT, { [MINE_PATH]: () => MINE({ college: true, pay }), [CHECKOUT_PATH]: () => CHECKOUT("razorpay"), [STATUS_PATH]: () => STATUS("INITIATED") });
+    await press(await screen.findByRole("button", { name: "Pay online" }));
+    expect(screen.queryByText(/Ask a grown-up at home to pay/)).toBeNull();
+    expect(screen.getByText(/Receipt ZZ\/2026\/000001/)).toBeTruthy();
+    expect(bodyOf(calls(fetch, CHECKOUT_PATH)[0]!)).toMatchObject({ studentMembershipId: ID.child });
+    // The gateway's own page opens on the student's fees page, not a guardian's.
+    await waitFor(() => expect(mockOpenBrowser).toHaveBeenCalledWith(expect.stringContaining(`/student/fees?checkout=${PAYMENT}`)));
+  });
+
+  it("an instalment whose whole balance the State still owes is not offered for payment", async () => {
+    const pay = { studentMembershipId: ID.child, options: { online: true, upi: null, bankNote: null }, payments: [] };
+    const covered = { ...DEMAND("d2", "ZZ Tuition", "2026-10-15", 750_000), outstandingPaise: 0, awaitedPaise: 750_000 };
+    await renderFamily(<FamilyFees />, ME_STUDENT, { [MINE_PATH]: () => MINE({ college: true, pay, demands: [covered], nextDue: null, totals: { outstandingPaise: 0, overduePaise: 0, paidPaise: 0 } }) });
+    expect(await screen.findByText("Nothing is due. Thank you.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Pay online" })).toBeNull();
+  });
+
+  it("a college student with no date of birth on record is told what to ask for", async () => {
+    await renderFamily(<FamilyFees />, ME_STUDENT, { [MINE_PATH]: () => MINE({ allowed: false, college: true, reason: "NO_BIRTHDATE", fromAge: 18, demands: [], nextDue: null }) });
+    expect(await screen.findByText(/From the age of 18 you can see your fees here and pay them yourself/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Pay online" })).toBeNull();
   });
 });

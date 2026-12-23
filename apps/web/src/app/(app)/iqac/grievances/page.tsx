@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { grievanceInquiryDays } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -12,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
-import { DeskNav, IqacFlash, day, keyed } from "@/components/iqac/parts";
+import { DeskNav, IqacFlash, complaintWords, day, keyed } from "@/components/iqac/parts";
 import { actGrievanceAction } from "../actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -23,10 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The grievance line (module IQAC, 4 Oct 2026): every student grievance with
- * its UGC 2023 time limit, the month's summary for the committee, and — for
+ * its time limit, the month's summary for the committee, and — for
  * the office and the principal — acknowledge, resolve or send to the
- * Ombudsperson. Ragging and harassment are the office's and the head's alone
- * to read; the IQAC sees that they exist and counts them.
+ * Ombudsperson. Ragging and harassment are counted apart and worked in their
+ * cases: here everybody sees only that one exists, its days and its state.
  */
 export default async function GrievancesPage({ searchParams }: { searchParams: Promise<{ month?: string; ok?: string; error?: string }> }) {
   const ctx = await requireRole("IQAC", "ADMIN", "PRINCIPAL");
@@ -67,25 +68,45 @@ export default async function GrievancesPage({ searchParams }: { searchParams: P
             <StatTile key={k} label={tt("iqac.summary." + k)} value={s[k]} tone={k === "overdue" && s[k] ? "danger" : "neutral"} />
           ))}
         </CardBody>
+        {g.apart.map((a) => (
+          <CardBody key={a.kind} className="space-y-2 border-t border-border">
+            <p className="text-sm font-medium">{tt("iqac.grievanceKind." + a.kind)}</p>
+            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {(["filed", "resolved", "withinLimit", "overdue", "escalated", "open"] as const).map((k) => (
+                <StatTile key={k} label={k === "escalated" ? t("iqac.underAppeal") : tt("iqac.summary." + k)} value={a[k]} tone={k === "overdue" && a[k] ? "danger" : "neutral"} />
+              ))}
+            </div>
+          </CardBody>
+        ))}
+        <CardBody className="border-t border-border">
+          <p className="text-sm text-fg-muted">{t("iqac.countedApart")}</p>
+        </CardBody>
       </Card>
       {g.items.length === 0 ? (
         <EmptyState title={t("iqac.noGrievancesDesk")} />
       ) : (
         <div className="space-y-3">
-          {g.items.map((x) => (
+          {g.items.map((x) => {
+            const words = complaintWords(t, x);
+            const ownLaw = grievanceInquiryDays(x.kind) !== null;
+            return (
             <Card key={x.id} data-testid={`grievance-${x.id}`}>
               <CardHeader
                 title={[tt("iqac.grievanceKind." + x.kind), " · ", x.by].join("")}
-                description={[tt("iqac.committeeKind." + x.committee), " · ", day(x.filedAt.slice(0, 10), locale), " · ", t("iqac.dueLine", { date: day(x.dueOn, locale) })].join("")}
+                description={[tt("iqac.committeeKind." + x.committee), " · ", day(x.filedOn ?? x.filedAt.slice(0, 10), locale), " · ", words.due(day(x.dueOn, locale))].join("")}
                 action={
                   <span className="flex flex-wrap gap-2">
                     {x.overdue ? <Badge tone="danger">{t("iqac.overdueBadge")}</Badge> : null}
-                    <Badge tone={x.status === "RESOLVED" ? "ok" : x.status === "ESCALATED" ? "warn" : "neutral"}>{tt("iqac.grievanceStatus." + x.status)}</Badge>
+                    <Badge tone={x.status === "RESOLVED" ? "ok" : x.status === "ESCALATED" ? "warn" : "neutral"}>{words.status}</Badge>
                   </span>
                 }
               />
               <CardBody className="space-y-3 text-sm">
                 <p className="whitespace-pre-line">{x.text}</p>
+                {/* Of a case, only that it exists, its days and its state (cases/access.ts says who reads one). */}
+                {x.caseReference ? <p className="text-fg-muted">{t("voiceCase.deskReference", { reference: x.caseReference })}</p> : null}
+                {x.nextOn ? <p>{t("voiceCase.deskNext", { date: day(x.nextOn, locale) })}</p> : null}
+                {ownLaw && x.status !== "ESCALATED" ? <p className="text-fg-muted">{t(x.kind === "RAGGING" ? "iqac.raggingDeskNote" : "iqac.harassmentDeskNote")}</p> : null}
                 {x.fileId ? (
                   <a className="text-accent-strong underline" href={`/api/files/${x.fileId}`} target="_blank" rel="noreferrer">
                     {t("iqac.view")}
@@ -93,7 +114,7 @@ export default async function GrievancesPage({ searchParams }: { searchParams: P
                 ) : null}
                 {x.response ? <p>{t("iqac.responseLine", { text: x.response })}</p> : null}
                 {x.ombudspersonNote ? <p className="text-fg-muted">{x.ombudspersonNote}</p> : null}
-                {g.canAct && x.status !== "ESCALATED" ? (
+                {g.canAct && !ownLaw && x.status !== "ESCALATED" ? (
                   <ActionForm action={actGrievanceAction} className="space-y-2">
                     <input type="hidden" name="back" value={back} />
                     <input type="hidden" name="grievanceId" value={x.id} />
@@ -110,14 +131,15 @@ export default async function GrievancesPage({ searchParams }: { searchParams: P
                         </Button>
                       ) : null}
                       <Button type="submit" name="action" value="ESCALATE" size="sm" variant="ghost">
-                        {t("iqac.escalateDeskButton")}
+                        {words.appeal(t("iqac.escalateDeskButton"))}
                       </Button>
                     </div>
                   </ActionForm>
                 ) : null}
               </CardBody>
             </Card>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

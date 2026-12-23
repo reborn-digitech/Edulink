@@ -83,10 +83,10 @@ describe("TA-410: the published words about the company's team", () => {
 });
 
 describe("TA-261: the privacy page says what is kept, where it goes and for how long", () => {
-  it("TA-261: the page's date is the day of the rewrite, in the three languages", () => {
-    expect(en.privacy.updated).toMatch(/14 November 2026/);
-    expect(hi.privacy.updated).toMatch(/14 नवंबर 2026/);
-    expect(mr.privacy.updated).toMatch(/14 नोव्हेंबर 2026/);
+  it("TA-261: the page's date is the day of its last change, in the three languages (an adult college student's own yes to a mentor, 23 December 2026)", () => {
+    expect(en.privacy.updated).toMatch(/23 December 2026/);
+    expect(hi.privacy.updated).toMatch(/23 दिसंबर 2026/);
+    expect(mr.privacy.updated).toMatch(/23 डिसेंबर 2026/);
   });
 
   it("TA-261: the three sentences that said the opposite are gone", () => {
@@ -240,7 +240,8 @@ describe("TA-261: the sentences about Razorpay and Anthropic are held to the cod
     expect(plan).toContain("pupilName: c.holderName");
     // These two are the only panels that open Razorpay's page; the phone opens the web's pages for a fee and a seat.
     expect(filesHolding("new window.Razorpay(")).toEqual(["apps/web/src/app/(app)/parent/fees/online-flow.tsx", "apps/web/src/components/gigs/seat-checkout.tsx"]);
-    expect(read("apps/mobile/src/screens/family/fees.tsx")).toContain("/parent/fees?checkout=");
+    // From 18 a college student pays their own fee, on the same panel of their own page (23 Dec 2026).
+    expect(read("apps/mobile/src/screens/family/fees.tsx")).toContain('payer === "PARENT" ? "/parent/fees" : "/student/fees"}?checkout=');
     expect(read("apps/mobile/src/screens/family/sessions.tsx")).toContain("/sessions?checkout=");
     // An expert who links a payout account: the details Razorpay is sent to open it.
     const gateway = source("apps/web/src/lib/gig-gateway.ts");

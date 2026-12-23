@@ -2,15 +2,16 @@
 
 Written 2 October 2026 from the code at `a11a7aa4`, and revised the same day after the code and the other runbooks
 were fixed where they disagreed (below). Its facts were brought up to date with the code at `f6922ac2`
-(14 November 2026), at the owner's request of that day. This runbook takes Shalaghar from nothing to a live web app
+(14 November 2026), at the owner's request of that day; the counts of what is deployed, and what the four migrations of
+22 to 24 December 2026 ask for (2.3, 2.4, 9.1), on 23 December 2026. This runbook takes Shalaghar from nothing to a live web app
 on Fly.io and a phone app in both stores. Every step names who does it, what exactly, and how to tell it worked.
 Tick a box only when its check has passed. Write the date and your initials beside it.
 
 What is being deployed: one Next.js image (`apps/web/Dockerfile`) running as two Fly process groups (`web`
-and `jobs`), 453 page files (`apps/web/src/app/**/page.tsx`), 1,265 API endpoints (the catalog,
-`apps/web/src/lib/api-catalog.ts`, and `docs/api/openapi.json`, 8.5 MB), 141 migrations, 349 row-level security
-policies on 291 tables (`apps/web/prisma/rls.sql`), and 27 scheduled jobs (`apps/web/src/lib/jobs.ts`), counted at
-`f6922ac2`. The phone app is the Expo project in `apps/mobile`, built by EAS.
+and `jobs`), 477 page files (`apps/web/src/app/**/page.tsx`), 1,369 API endpoints (the catalog,
+`apps/web/src/lib/api-catalog.ts`, and `docs/api/openapi.json`, 10 MB), 150 migrations, 362 row-level security
+policies on 303 tables (`apps/web/prisma/rls.sql`), and 29 scheduled jobs (`apps/web/src/lib/jobs.ts`), counted on
+23 December 2026 with the migration `20261224100000_approvals_cases_marks_report`. The phone app is the Expo project in `apps/mobile`, built by EAS.
 
 Who is who:
 
@@ -325,7 +326,7 @@ the server with `Refusing to start: N environment problem(s).` and the key names
 | `SSO_GOOGLE_*`, `SSO_MICROSOFT_*`, `SSO_APPLE_*` | leave out | never (half-set is a warning) | only when a school asks (Phase 5) |
 | `HSTS_PRELOAD` | leave out | never | Phase 5, last |
 | `APP_MIN_VERSION_*`, `APP_LATEST_VERSION_*`, `APP_STORE_URL_*`, `APP_UPDATE_MESSAGE` | leave out | never (malformed is treated as unset) | Phase 6 |
-| `RETENTION_*` (fifteen) | leave out | never (a malformed one is said at boot and its default stands) | defaults (`RETENTION_DEFAULTS` in `env.ts`): sessions 7, tokens 7, rate limits 1, upload tickets 30, outbox 30, job runs 90, audit 730, health reads 365, bus positions 30, assistant conversations 30, assistant daily counts 62, texts 365, bus boardings 365, closed enquiries 365, refused or withdrawn expert applications 365 days. The last four since 14 November 2026 (TA-457), counsel to confirm the year (0.17) |
+| `RETENTION_*` (sixteen) | leave out | never (a malformed one is said at boot and its default stands) | defaults (`RETENTION_DEFAULTS` in `env.ts`): sessions 7, tokens 7, rate limits 1, upload tickets 30, outbox 30, job runs 90, audit 730, health reads 365, bus positions 30, assistant conversations 30, assistant daily counts 62, texts 365, bus boardings 365, closed enquiries 365, refused or withdrawn expert applications 365 days, and a college's closed cases 5 years (`RETENTION_CASES_YEARS`, years and not days). The four of 365 from texts on since 14 November 2026 (TA-457), counsel to confirm the year (0.17) |
 | `EXPO_ACCESS_TOKEN` | optional | never | an Expo access token; raises the push rate ceiling |
 | `ANTHROPIC_API_KEY` | owner's decision | never | turns on machine drafts of question translations (`translate.ts`); it sends question text to Anthropic. Leave out unless the owner decides. Left out, nothing goes to Anthropic and the translation is off: a question the content team saves on `/appadmin/bank` is saved in English only (the form says so), readers get the English until its Hindi and Marathi exist, and the content team types them on `/appadmin/translations`, where the question waits under "missing"; a teacher writing for the bank is told to write them too (`gigs.draftOff`). The privacy text names Anthropic either way, as used only where the server is set up for it (`privacy.s5e`) |
 | `TZ`, `NODE_ENV`, `PORT` | in `fly.toml` | — | do not set as secrets |
@@ -397,9 +398,10 @@ and one-off scripts connect as the owner. Never run `db:seed`, `db:reset` or `db
   and with `NODE_ENV=production` (Fly's release step) on one role for app and owner: `scripts/with-admin-db.mjs`,
   before `prisma migrate deploy` runs (TA-243). Then `prisma migrate deploy` as the owner, then `db-grants.mjs`,
   which asks both roles again, grants the app role, applies `prisma/rls.sql`, and proves the app role can read and
-  cannot rewrite the audit log. Two migrations also refuse, in their own data step, a role that is neither a superuser
+  cannot rewrite the audit log or the case desk's list of openings. Four migrations also refuse, in their own data step, a role that is neither a superuser
   nor BYPASSRLS: `20261114161500_consent_per_guardian_and_wider_totals`, whose two `NULLS NOT DISTINCT` keys also need
-  Postgres 15 or later (0.4 asks for 16), and `20261126090100_school_paid_from_day_fill`. Fly's release
+  Postgres 15 or later (0.4 asks for 16), `20261126090100_school_paid_from_day_fill`,
+  `20261223100000_college_facts_ground` and `20261224100000_approvals_cases_marks_report`. Fly's release
   step runs the same command on every deploy; running it here first separates a database problem from a
   deploy problem. Never `db:migrate` here: it is the dev machine's, and dumps first onto this laptop and its
   iCloud-synced Desktop (TA-254; `db-backup.mjs` now refuses a database that is not on this machine).
@@ -414,17 +416,17 @@ and one-off scripts connect as the owner. Never run `db:seed`, `db:reset` or `db
 
 - [ ] **2.4 Count what the database now holds** — engineer
 
-  **What.** Compare with the commit being deployed (these are the numbers at `f6922ac2`: the `CREATE POLICY` and
+  **What.** Compare with the commit being deployed (these are the numbers of 23 December 2026: the `CREATE POLICY` and
   `ENABLE ROW LEVEL SECURITY` lines of `prisma/rls.sql`, which no migration adds to, and the folders under
   `prisma/migrations`).
 
   ```bash
-  psql "$PROD_OWNER_URL" -tAc "select count(*) from pg_policies where schemaname='public'"            # 349
-  psql "$PROD_OWNER_URL" -tAc "select count(*) from pg_tables where schemaname='public' and rowsecurity" # 291
-  psql "$PROD_OWNER_URL" -tAc "select count(*) from _prisma_migrations where finished_at is not null and rolled_back_at is null"  # 141
+  psql "$PROD_OWNER_URL" -tAc "select count(*) from pg_policies where schemaname='public'"            # 362
+  psql "$PROD_OWNER_URL" -tAc "select count(*) from pg_tables where schemaname='public' and rowsecurity" # 303
+  psql "$PROD_OWNER_URL" -tAc "select count(*) from _prisma_migrations where finished_at is not null and rolled_back_at is null"  # 150
   ```
 
-  **Verify.** 349, 291 and 141, or the numbers a local database migrated to the same commit gives.
+  **Verify.** 362, 303 and 150, or the numbers a local database migrated to the same commit gives.
 
 - [ ] **2.5 Know what `rls:generate` and `rls:verify` are for** — engineer
 
@@ -864,7 +866,7 @@ Nothing in this phase writes test data. Which scripts are safe here:
 
   **What.** `/root/jobs` an hour after 3.7, and again the next morning.
 
-  **Verify.** All 27 jobs listed (`JOBS` in `src/lib/jobs.ts`). The minutely `circulars:deliver` and
+  **Verify.** All 29 jobs listed (`JOBS` in `src/lib/jobs.ts`). The minutely `circulars:deliver` and
   `messages:send` and the quarter-hourly `jobs:watch` have recent runs. Next morning `retention:sweep` (04:00) has
   run, and the `health:digest` mail (07:00 IST) has reached the operator.
 
@@ -1299,7 +1301,10 @@ production API URL is an EAS environment variable, never a file. Run EAS command
 - [ ] **9.1 The jobs, every morning** — operator
 
   **What.** `/root/jobs` and the 07:00 health digest. `retention:sweep` runs at 04:00 with the defaults in 1.3;
-  the audit log is kept two years (`RETENTION_AUDIT_DAYS`, 0 keeps it for ever). `jobs:watch` mails the operator
+  the audit log is kept two years (`RETENTION_AUDIT_DAYS`, 0 keeps it for ever). At a college it also empties every case
+  of harassment, ragging or discipline that closed more than five years ago (`RETENTION_CASES_YEARS`): the words, names
+  and papers go for good on the first night. Before it, ask each college whether a court, the police or a council wants
+  an old one kept, and have it marked under "Keep the case beyond five years" (on a discipline case, "Keep this matter"). `jobs:watch` mails the operator
   about any job past its own interval.
 
   **Verify.** Seven mornings without an overdue job, or each one explained.

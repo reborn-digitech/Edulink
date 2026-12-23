@@ -47,13 +47,24 @@ export function IqacHome() {
         <>
           {o.cycle ? (
             <Card title={t("iqac.cycleTitle")}>
-              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[3] }}>
-                <Stat label={t("iqac.cgpaLabel")} value={o.cycle.cgpa?.toFixed(2) ?? "—"} />
-                <Stat label={t("iqac.gradeLabel")} value={o.cycle.grade ?? "—"} />
-              </View>
-              <Text variant="sm" tone="muted">
-                {o.nextBand ? t("iqac.nextBandLine", { distance: o.nextBand.distance.toFixed(2), grade: o.nextBand.grade, min: o.nextBand.min.toFixed(2) }) : t("iqac.topBand")}
-              </Text>
+              {o.cycle.ownManual ? (
+                <Text>{o.cycle.ownManual}</Text>
+              ) : (
+                <>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[3] }}>
+                    <Stat label={t("iqac.cgpaLabel")} value={o.cycle.cgpa?.toFixed(2) ?? "—"} />
+                    <Stat label={t("iqac.gradeLabel")} value={o.cycle.grade ?? "—"} />
+                  </View>
+                  <Text variant="sm" tone="muted">
+                    {o.nextBand ? t("iqac.nextBandLine", { distance: o.nextBand.distance.toFixed(2), grade: o.nextBand.grade, min: o.nextBand.min.toFixed(2) }) : t("iqac.topBand")}
+                  </Text>
+                  {o.cycle.years ? (
+                    <Text variant="sm" tone="muted">
+                      {t(o.cycle.years.of === 1 ? "iqac.yearsCountedOne" : "iqac.yearsCounted", { n: o.cycle.years.counted, of: o.cycle.years.of })}
+                    </Text>
+                  ) : null}
+                </>
+              )}
             </Card>
           ) : (
             <Empty icon="medal" title={t("iqac.noCycleTitle")} body={t("iqac.noCycleBody")} action={<Button label={t("nav.bulletin")} variant="secondary" onPress={() => router.push("/(app)/bulletin" as never)} />} />
@@ -82,12 +93,12 @@ export function IqacHome() {
               </Text>
             ) : null}
             {filings.data?.items.slice(0, 12).map((f) => (
-              <Row key={f.id} title={`${filingKindLabel(f.kind, t)} · ${f.year}-${String((f.year + 1) % 100).padStart(2, "0")}`} caption={t(FILING_STATUS_KEY[f.status])} />
+              <Row key={f.id} title={filingTitle(f, t)} caption={t(FILING_STATUS_KEY[f.status])} />
             ))}
           </Card>
           <Card title={t("iqac.calendarTitle")}>
             {o.calendar.map((c) => (
-              <Row key={c.code} title={calendarLabel(t, c.code, c.label)} caption={`${t("iqac.calendarDue", { from: formatDate(c.from), to: formatDate(c.to) })}${c.filedThisYear ? ` · ${t("iqac.calendarFiled")}` : ""}`} />
+              <Row key={c.code} title={calendarLabel(t, c.code, c.label)} caption={`${t("iqac.calendarDue", { from: formatDate(c.from), to: formatDate(c.to) })}${c.filedThisYear ? ` · ${t("iqac.calendarFiled")}` : ""}${c.appliedOn ? ` · ${t("iqac.calendarApplied", { date: formatDate(c.appliedOn) })}` : ""}${c.noticed ? ` · ${[t("iqac.calendarNoticed"), c.note].filter(Boolean).join(" ")}` : ""}`} />
             ))}
             <Text variant="xs" tone="muted">
               {t("iqac.calendarCheck")}
@@ -134,6 +145,11 @@ export function unitLabel(t: (key: TranslationKey) => string, code: string): str
 const CALENDAR_CODES = ["AQAR", "AISHE", "NIRF", "AICTE_EOA", "AFFILIATION"];
 export function calendarLabel(t: (key: TranslationKey) => string, code: string, label: string): string {
   return CALENDAR_CODES.includes(code) ? t(`iqac.calendar.${code}` as TranslationKey) : label;
+}
+
+/** A filing as the lists name it: its kind, what an NBA report is of (its course, or its department), and its year. */
+export function filingTitle(f: { kind: CollegeFilingKind; subject?: string; year: number }, t: (key: TranslationKey) => string): string {
+  return [filingKindLabel(f.kind, t), f.subject, `${f.year}-${String((f.year + 1) % 100).padStart(2, "0")}`].filter(Boolean).join(" · ");
 }
 
 export function filingKindLabel(kind: CollegeFilingKind, t: (key: TranslationKey) => string): string {

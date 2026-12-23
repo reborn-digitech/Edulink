@@ -4,7 +4,7 @@ import { saveCourse } from "@/lib/academics";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
-/** POST /api/v1/academics/courses — A course made or changed: semester, L/T/P credits, kind, outcomes. */
+/** POST /api/v1/academics/courses — A course made or changed: semester, L/T/P credits, kind, outcomes, its own table of marks. */
 export async function POST(request: Request) {
   try {
     const ctx = await requireApiRoles("ADMIN");

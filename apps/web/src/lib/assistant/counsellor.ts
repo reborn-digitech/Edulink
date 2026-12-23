@@ -12,13 +12,16 @@ import { notify } from "../notify";
  * may need someone to talk to; never the words. Once a school day per pupil: a pupil who asks again is
  * given the helpline again, and nobody is told twice.
  */
-const COUNSELLOR_DESIGNATION = /counsel|समुपदेशक|परामर्शदाता|परामर्शदात्री|काउंसलर|कौन्सेलर/i;
+const COUNSELLOR_DESIGNATION = /counsell?(?:or|ing)|समुपदेश|परामर्शदाता|परामर्शदात्री|काउंसलर|कौन्सेलर/i;
+/** Called a counsellor too, and nobody to tell of a pupil in danger: whoever counsels on admissions, business or the law. A college or a school that has only these has no counsellor, so the head is told. */
+const COUNSELS_ON_ANOTHER_MATTER = /admission|enrol|enquir|business|marketing|sales|legal|प्रवेश|विक्री|कायदे|कानूनी|विधि/i;
+const counselsPupils = (designation: string) => COUNSELLOR_DESIGNATION.test(designation) && !COUNSELS_ON_ANOTHER_MATTER.test(designation);
 
 export type CounsellorRoute = { routedTo: "COUNSELLOR" | "PRINCIPAL" | "ADMIN" | "NOBODY"; told: number };
 
 export async function counsellorsOf(schoolId: string): Promise<{ routedTo: CounsellorRoute["routedTo"]; userIds: string[] }> {
   const records = await db.staffRecord.findMany({ where: { schoolId, designation: { not: null }, membership: { status: "ACTIVE", leftAt: null } }, select: { designation: true, membership: { select: { userId: true } } } });
-  const counsellors = records.filter((r) => COUNSELLOR_DESIGNATION.test(r.designation ?? "")).map((r) => r.membership.userId);
+  const counsellors = records.filter((r) => counselsPupils(r.designation ?? "")).map((r) => r.membership.userId);
   if (counsellors.length) return { routedTo: "COUNSELLOR", userIds: [...new Set(counsellors)] };
   for (const role of ["PRINCIPAL", "ADMIN"] as const) {
     const heads = await db.membership.findMany({ where: { schoolId, role, status: "ACTIVE", leftAt: null }, select: { userId: true } });

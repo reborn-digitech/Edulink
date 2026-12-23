@@ -6,10 +6,12 @@ import {
   type InsightStep,
   type NaacFormulaId,
   type NaacFramework,
+  type NaacListCode,
+  type NaacMetric,
   type NbaInputs,
   type NirfInputs,
 } from "@edulink/contracts";
-import { FORMULAS, NIRF_WHOLES, cgpaOf, evaluate, gainPerUnit, gradeOf, nextBand, nirfSubs, round2, totalWeight, weightedScore, type Facts } from "./iqac-rules";
+import { FORMULAS, NIRF_WHOLES, atLeastScore, cgpaOf, countedIn, evaluate, gainPerUnit, gradeOf, leftOutBySheet, nextBand, nirfSubs, round2, scaleOf, totalWeight, weightedScore, type Facts } from "./iqac-rules";
 import { NBA_COMPUTED, NBA_WHOLES, nbaMarks, type NbaComputedCode } from "./council-rules";
 
 /**
@@ -56,14 +58,21 @@ export const FACT_CTA: Record<string, InsightCtaCode> = {
   studentsLatest: "ADMISSIONS",
   windowYears: "QUALITATIVE",
   fullTimeTeachers: "PEOPLE",
+  teachersLatest: "PEOPLE",
   phdNetTeachers: "FACULTY_RECORDS",
   experienceTotalYears: "FACULTY_RECORDS",
   staffTotal: "PEOPLE",
+  teachersOnce: "PEOPLE",
+  doctoratesOnce: "FACULTY_RECORDS",
+  teachersFirstYear: "PEOPLE",
+  teachersStayed: "PEOPLE",
   sanctionedPosts: "ENTERED",
   papers: "RESEARCH",
   books: "RESEARCH",
   grantLakhs: "RESEARCH",
   seedLakhs: "RESEARCH",
+  seedGrantLakhs: "RESEARCH",
+  bookChapters: "RESEARCH",
   consultancyLakhs: "RESEARCH",
   mous: "RESEARCH",
   teachersAwarded: "RESEARCH",
@@ -82,12 +91,16 @@ export const FACT_CTA: Record<string, InsightCtaCode> = {
   capacityThemes: "ACTIVITIES",
   auditOptions: "ACTIVITIES",
   staffInFdp: "ACTIVITIES",
+  teachersInFdp: "ACTIVITIES",
+  workshops: "ACTIVITIES",
+  eventKinds: "ACTIVITIES",
   grievanceOptions: "COMMITTEES",
   feedbackStakeholders: "SURVEYS",
   feedbackProcess: "SURVEYS",
   sssMean: "SURVEYS",
   qaOptions: "COMMITTEES",
-  egovOptions: "MODULES",
+  qualityOptions: "COMMITTEES",
+  egovOptions: "ENTERED",
   programmes: "ACADEMICS",
   programmesRevised: "ACADEMICS",
   cbcsProgrammes: "ACADEMICS",
@@ -99,25 +112,32 @@ export const FACT_CTA: Record<string, InsightCtaCode> = {
   reservedAdmitted: "ADMISSIONS",
   reservedEarmarked: "ADMISSIONS",
   projectStudents: "INTERNSHIPS",
+  projectProgrammes: "INTERNSHIPS",
   appeared: "EXAMS",
   passed: "EXAMS",
   examAppeared: "EXAMS",
   resultDaysAvg: "EXAMS",
   evalGrievances: "EXAMS",
   outgoing: "PLACEMENT",
+  outgoingPassed: "PLACEMENT",
   placed: "PLACEMENT",
   higherStudies: "PLACEMENT",
   scholarshipBeneficiaries: "SCHOLARSHIPS",
-  infraLakhs: "PURCHASES",
-  computers: "PURCHASES",
+  infraLakhs: "ENTERED",
+  computers: "ENTERED",
   nonSalaryLakhs: "ENTERED",
   maintenanceLakhs: "ENTERED",
   bandwidthMbps: "ENTERED",
   greenOptions: "ENTERED",
+  energyFacilities: "ENTERED",
+  waterFacilities: "ENTERED",
   qaCertifications: "ENTERED",
   employabilityCourses: "ENTERED",
 };
 export const ctaOfFact = (fact: string): InsightCtaCode => FACT_CTA[fact] ?? "QUALITATIVE";
+/** A figure that is missing because a record is not filled in, where that is another page than the lever's: the kind of each seat given stands under "Category and seat". */
+const FACT_CTA_MISSING: Record<string, InsightCtaCode> = { reservedAdmitted: "ACADEMICS" };
+export const ctaOfMissing = (fact: string): InsightCtaCode => FACT_CTA_MISSING[fact] ?? ctaOfFact(fact);
 
 /* -------------------------------------------------------------------------- */
 /* A part is never more than its whole (audit of 5 Oct 2026, A3-journeys-13)    */
@@ -136,8 +156,12 @@ export const ctaOfFact = (fact: string): InsightCtaCode => FACT_CTA[fact] ?? "QU
 export type Whole = { metric: string; parts: readonly string[]; of: string | number };
 type Figures = Record<string, unknown>;
 
-/** Every NAAC formula's declared whole (FORMULAS[f].whole), named by the formula. */
-export const NAAC_WHOLES: readonly Whole[] = Object.entries(FORMULAS).flatMap(([id, s]) => (s.whole ? [{ metric: id, parts: s.whole.parts, of: s.whole.of }] : []));
+/** Every NAAC formula's declared whole (FORMULAS[f].whole), named by the formula; and an affiliated college's students who passed, who are part of the final year and the whole of its progression. */
+export const NAAC_WHOLES: readonly Whole[] = [
+  ...Object.entries(FORMULAS).flatMap(([id, s]) => (s.whole ? [{ metric: id, parts: s.whole.parts, of: s.whole.of }] : [])),
+  { metric: "PROGRESSION_PCT", parts: ["outgoingPassed"], of: "outgoing" },
+  { metric: "PROGRESSION_PCT", parts: ["placed", "higherStudies"], of: "outgoingPassed" },
+];
 export const NIRF_PART_WHOLES: readonly Whole[] = NIRF_WHOLES;
 export const NBA_PART_WHOLES: readonly Whole[] = NBA_WHOLES;
 
@@ -203,31 +227,40 @@ export type NaacSimulated = {
   cgpa: number;
   grade: string;
   nextBand: { grade: string; min: number; distance: number } | null;
-  scores: Map<string, number>;
+  /** null: no score — a figure of a list of 2023 that is missing, or one the council's sheet gives no band. */
+  scores: Map<string, number | null>;
   values: Map<string, number | null>;
+  /** The list without the metrics that take no part in the CGPA (iqac-rules.ts `countedIn`). */
+  counted: NaacFramework;
   criteria: { code: string; score: number }[];
 };
 
 /** The predictor's arithmetic over a set of figures: each QN metric evaluate()d over the facts, each QL its 0–4 (null: 0). */
 export function simulateNaac(fw: NaacFramework, inputs: NaacInputs): NaacSimulated {
-  const scores = new Map<string, number>();
+  const scores = new Map<string, number | null>();
   const values = new Map<string, number | null>();
   // A part above its whole is held to it (A3-journeys-13); no score moves, the value reads at most 100 %.
   const facts = holdParts(NAAC_WHOLES, inputs.facts);
+  const leftOut = new Set<string>();
   for (const m of fw.metrics) {
-    if (m.kind === "QN" && m.formula) {
-      const ev = evaluate(m.formula, facts);
+    if (m.without) {
+      scores.set(m.code, null);
+      values.set(m.code, null);
+    } else if (m.kind === "QN" && m.formula) {
+      const ev = evaluate(m.formula, facts, fw.code);
       scores.set(m.code, ev.score);
       values.set(m.code, ev.value);
+      if (leftOutBySheet(m, ev.value, ev.score)) leftOut.add(m.code);
     } else {
       const s = inputs.ql[m.code];
       scores.set(m.code, s === null || s === undefined ? 0 : Math.max(0, Math.min(4, s)));
       values.set(m.code, s ?? null);
     }
   }
-  const cgpa = cgpaOf(fw, scores);
-  const criteria = fw.criteria.map((c) => ({ code: c.code, score: weightedScore(fw.metrics.filter((m) => m.ki.split(".")[0] === c.code), scores) }));
-  return { cgpa, grade: gradeOf(cgpa), nextBand: nextBand(cgpa), scores, values, criteria };
+  const counted = countedIn(fw, leftOut);
+  const cgpa = cgpaOf(counted, scores);
+  const criteria = fw.criteria.map((c) => ({ code: c.code, score: weightedScore(counted.metrics.filter((m) => m.ki.split(".")[0] === c.code), scores) }));
+  return { cgpa, grade: gradeOf(cgpa), nextBand: nextBand(cgpa), scores, values, counted, criteria };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -239,17 +272,21 @@ export function simulateNaac(fw: NaacFramework, inputs: NaacInputs): NaacSimulat
  * never below 0) taking the metric's score to `target` or more; null when the
  * lever is missing, another input is missing, or no number of steps can.
  * Every scale is monotone in its lever, so an exponential bracket and a
- * binary search find it.
+ * binary search find it; a figure the council's sheet gives no band counts there
+ * as the lesser band beside it, and is never where a step ends.
  */
-export function stepFor(formula: NaacFormulaId, facts: Facts, target: number): { units: number; delta: number; toValue: number | null; toScore: number } | null {
+export function stepFor(formula: NaacFormulaId, facts: Facts, target: number, framework?: NaacListCode): { units: number; delta: number; toValue: number | null; toScore: number } | null {
   const spec = FORMULAS[formula];
   const lever = facts[spec.lever.fact];
   if (lever === null || lever === undefined) return null;
   if (spec.inputs.some((k) => k !== spec.lever.fact && (facts[k] === null || facts[k] === undefined))) return null;
   const step = spec.lever.step;
-  const at = (k: number) => evaluate(formula, { ...facts, [spec.lever.fact]: Math.max(0, roundLever(lever + k * step)) });
+  const at = (k: number) => {
+    const ev = evaluate(formula, { ...facts, [spec.lever.fact]: Math.max(0, roundLever(lever + k * step)) }, framework);
+    return { value: ev.value, score: ev.score ?? atLeastScore(scaleOf(formula, framework), ev.value), none: ev.score === null };
+  };
   if (at(0).score >= target - EPS) return { units: 0, delta: 0, toValue: at(0).value, toScore: at(0).score };
-  const ceiling = step < 0 ? Math.ceil(lever / -step - EPS) : 10_000_000;
+  const ceiling = step < 0 ? Math.ceil(lever / -step - EPS) : spec.lever.most !== undefined ? Math.floor((spec.lever.most - lever) / step + EPS) : 10_000_000;
   let hi = 1;
   while (hi < ceiling && at(hi).score < target - EPS) hi *= 2;
   hi = Math.min(hi, ceiling);
@@ -260,7 +297,9 @@ export function stepFor(formula: NaacFormulaId, facts: Facts, target: number): {
     if (at(mid).score >= target - EPS) hi = mid;
     else lo = mid;
   }
+  while (at(hi).none && hi < ceiling) hi += 1;
   const end = at(hi);
+  if (end.none) return null;
   return { units: hi, delta: roundLever(Math.max(0, lever + hi * step) - lever), toValue: end.value, toScore: end.score };
 }
 
@@ -286,6 +325,17 @@ export type RawNaacInsight = {
   cta: InsightCtaCode;
 };
 
+/**
+ * What one more unit of a metric's lever adds. On a list of 2023 a score moves a whole band at a time, so that most units
+ * alone add nothing: the band ahead is shared over the units it takes.
+ */
+export function gainAhead(m: NaacMetric, facts: Facts, score: number | null, total: number, fw: Pick<NaacFramework, "code" | "edition">): number {
+  if (!fw.edition || m.kind === "QL" || !m.formula) return gainPerUnit(m, facts, score, total, fw.code);
+  if (score === null || score >= 4 - EPS || total <= 0) return 0;
+  const next = stepFor(m.formula, facts, Math.floor(score + EPS) + 1, fw.code);
+  return next && next.units > 0 ? round4(((next.toScore - score) * m.weight) / total / next.units) : 0;
+}
+
 const withLever = (inputs: NaacInputs, fact: string, value: number): NaacInputs => ({ facts: { ...inputs.facts, [fact]: value }, ql: inputs.ql });
 
 /**
@@ -296,12 +346,15 @@ const withLever = (inputs: NaacInputs, fact: string, value: number): NaacInputs 
  * unscored first, then by weight.
  */
 export function naacInsightsOf(fw: NaacFramework, inputs: NaacInputs): RawNaacInsight[] {
-  const total = totalWeight(fw);
   const base = simulateNaac(fw, inputs);
-  const baseExact = exactCgpa(fw, base.scores);
-  const gainOf = (next: NaacInputs) => round4(exactCgpa(fw, simulateNaac(fw, next).scores) - baseExact);
+  const total = totalWeight(base.counted);
+  const baseExact = exactCgpa(base.counted, base.scores);
+  const gainOf = (next: NaacInputs) => {
+    const after = simulateNaac(fw, next);
+    return round4(exactCgpa(after.counted, after.scores) - baseExact);
+  };
   const out: RawNaacInsight[] = [];
-  for (const m of fw.metrics) {
+  for (const m of base.counted.metrics) {
     const score = base.scores.get(m.code) ?? 0;
     if (score >= 4 - EPS) continue;
     const criterion = m.ki.split(".")[0]!;
@@ -310,7 +363,7 @@ export function naacInsightsOf(fw: NaacFramework, inputs: NaacInputs): RawNaacIn
       const next = Math.min(4, Math.floor(score + EPS) + 1);
       const step = (to: number): InsightStep => ({ units: 1, delta: round4(to - score), toValue: to, toScore: to, points: round4(((to - score) * m.weight) / total) });
       const nextStep = step(next);
-      out.push({ code: m.code, ki: m.ki, criterion, kind: "QL", weight: m.weight, value: scored ? score : null, score, scored, lever: null, leverValue: null, unit: "step", nextStep, toTop: step(4), units: 1, pointsPerUnit: gainPerUnit(m, inputs.facts, score, total), efficiency: nextStep.delta > 0 ? nextStep.points / nextStep.delta : 0, missing: [], cta: "QUALITATIVE" });
+      out.push({ code: m.code, ki: m.ki, criterion, kind: "QL", weight: m.weight, value: scored ? score : null, score, scored, lever: null, leverValue: null, unit: "step", nextStep, toTop: step(4), units: 1, pointsPerUnit: gainPerUnit(m, inputs.facts, score, total, fw.code), efficiency: nextStep.delta > 0 ? nextStep.points / nextStep.delta : 0, missing: [], cta: "QUALITATIVE" });
       continue;
     }
     const spec = FORMULAS[m.formula];
@@ -318,8 +371,8 @@ export function naacInsightsOf(fw: NaacFramework, inputs: NaacInputs): RawNaacIn
     const lever = spec.lever.fact;
     const leverValue = inputs.facts[lever] ?? null;
     const asStep = (s: ReturnType<typeof stepFor>): InsightStep | null => (s && s.units > 0 ? { units: s.units, delta: s.delta, toValue: s.toValue, toScore: s.toScore, points: gainOf(withLever(inputs, lever, Math.max(0, roundLever((leverValue ?? 0) + s.units * spec.lever.step)))) } : null);
-    const first = stepFor(m.formula, inputs.facts, Math.min(4, Math.floor(score + EPS) + 1));
-    const top = stepFor(m.formula, inputs.facts, 4);
+    const first = stepFor(m.formula, inputs.facts, Math.min(4, Math.floor(score + EPS) + 1), fw.code);
+    const top = stepFor(m.formula, inputs.facts, 4, fw.code);
     const nextStep = asStep(first);
     out.push({
       code: m.code,
@@ -336,10 +389,10 @@ export function naacInsightsOf(fw: NaacFramework, inputs: NaacInputs): RawNaacIn
       nextStep,
       toTop: asStep(top),
       units: first?.units ?? 0,
-      pointsPerUnit: gainPerUnit(m, inputs.facts, score, total),
+      pointsPerUnit: gainAhead(m, inputs.facts, score, total, fw),
       efficiency: nextStep && first && first.units > 0 ? nextStep.points / first.units : 0,
       missing,
-      cta: ctaOfFact(missing[0] ?? lever),
+      cta: missing[0] ? ctaOfMissing(missing[0]) : ctaOfFact(lever),
     });
   }
   const qn = out.filter((i) => i.kind === "QN");
@@ -417,7 +470,7 @@ export function nbaTotals(i: NbaInputs): { marks: Record<NbaComputedCode, number
 }
 
 /** The smallest k of `step` (up to the lever's bound) for which `ok(k)`; null if none. */
-function smallest(start: number, step: number, max: number | null, ok: (value: number) => boolean): { units: number; value: number } | null {
+export function smallest(start: number, step: number, max: number | null, ok: (value: number) => boolean): { units: number; value: number } | null {
   const valueAt = (k: number) => roundLever(max === null ? start + k * step : Math.min(max, start + k * step));
   const ceiling = max === null ? 10_000_000 : Math.max(0, Math.ceil((max - start) / step - EPS));
   if (ceiling < 1) return null;

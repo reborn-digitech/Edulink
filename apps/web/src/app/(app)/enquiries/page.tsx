@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/ssr";
 import { requireUser } from "@/lib/tenancy";
-import { listEnquiries, type EnquiryListItem } from "@/lib/enquiries";
+import { listEnquiries, websiteQuestionCounts, type EnquiryListItem } from "@/lib/enquiries";
 import { Card, CardBody } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/states";
@@ -80,7 +80,7 @@ export default async function EnquiriesPage({
   const relative = await getRelativeTime();
   const ctx = await requireUser();
   if (!ctx.role) redirect("/switch");
-  const { sent: allSent, inbox: allInbox } = await listEnquiries(ctx);
+  const [{ sent: allSent, inbox: allInbox }, website] = await Promise.all([listEnquiries(ctx), websiteQuestionCounts(ctx)]);
   const status = rawStatus === "open" || rawStatus === "closed" ? rawStatus : null;
   const kind = rawKind === "ADMISSION" || rawKind === "VACANCY" ? rawKind : null;
   const keep = (e: EnquiryListItem) =>
@@ -90,11 +90,26 @@ export default async function EnquiriesPage({
   const everything = [...allSent, ...allInbox];
   const narrowed = Boolean(status || kind);
 
-  const isStaff = ctx.role === "ADMIN" || ctx.role === "PRINCIPAL" || ctx.role === "TEACHER";
+  const isStaff = ctx.role === "ADMIN" || ctx.role === "PRINCIPAL" || ctx.role === "TEACHER" || ctx.role === "FACULTY" || ctx.role === "HOD";
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader title={t("enquiries.title")} description={t("enquiries.intro")} />
+
+      {website && website.total > 0 && (
+        <Card interactive>
+          <Link href="/website-questions" className="block">
+            <CardBody className="flex flex-wrap items-center gap-2 py-3">
+              <span className="font-medium text-fg">{t("website.enquiriesTitle")}</span>
+              {website.newCount > 0 && (
+                <Badge tone="accent" size="sm">
+                  {t("enquiries.websiteNew", { count: website.newCount })}
+                </Badge>
+              )}
+            </CardBody>
+          </Link>
+        </Card>
+      )}
 
       {(everything.length > 2 || narrowed) && (
         <DataToolbar
@@ -128,7 +143,7 @@ export default async function EnquiriesPage({
         <EmptyState title={t("common.noResultsTitle")} description={t("common.noResultsBody")} />
       )}
 
-      {allSent.length === 0 && allInbox.length === 0 && (
+      {allSent.length === 0 && allInbox.length === 0 && !website?.total && (
         <EmptyState
           icon={<EnvelopeSimpleIcon className="size-8" aria-hidden="true" />}
           title={t("enquiries.emptyTitle")}

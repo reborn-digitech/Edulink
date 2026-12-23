@@ -1,6 +1,8 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { isCollegeKind, type StudentConsentGrant } from "@edulink/contracts";
 import { db } from "./db";
+import { institutionKindOf } from "./modules";
 import { audit } from "./audit";
 import { AccessError } from "./tenancy";
 import { forSchool } from "./tenant-context";
@@ -14,7 +16,9 @@ import { messageCapOf } from "./message-cap";
 import { todayKey, zonedStartOfDay } from "./dates";
 import { currentAcademicYear } from "./academic-year";
 import { notify } from "./notify";
+import { guardiansToTell } from "./student-consent";
 import { mayUse } from "./platform-features";
+import { awaitedByDemand } from "./scholarship-awaited";
 import { consume } from "./rate-limit";
 import { NOT_A_STOP_REPLY, SKIPPED_WORDS, STOP_REPLY } from "./text-retention";
 import { MESSAGE_EVENTS, MESSAGE_TEMPLATES, OPT_OUT_FORM, isMessageTemplateKey, renderTemplate, smsSegments, whatsappVarOrder, type MessageEvent, type MessageTemplateKey } from "./message-templates";
@@ -548,8 +552,28 @@ export function twilioSignatureValid(authToken: string, url: string, params: Rec
 
 export type Audience = { kind: "ALL_PARENTS" } | { kind: "CLASS"; classId: string } | { kind: "GRADE"; gradeLevel: string } | { kind: "OVERDUE_FEES" } | { kind: "PEOPLE"; userIds: string[] };
 
-/** Every active guardian the audience names, once each, with whether they can be texted. */
-export async function resolveAudience(schoolId: string, audience: Audience): Promise<{ parentUserIds: string[] }> {
+/** What an adult student must have granted before a guardian is told: a notice to families with overdue fees says by itself that money is owed. */
+const grantFor = (audience: Audience): StudentConsentGrant => (audience.kind === "OVERDUE_FEES" ? "MONEY" : "MESSAGES");
+
+const isCollege = async (schoolId: string) => isCollegeKind((await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true } })).kind);
+
+/**
+ * The guardians of these links, once each. At a college only where a student the notice is about lets them be told
+ * (student-consent.ts): a circular already asks this, and the count shown before sending comes from here too, with
+ * how many the students' permission leaves out. The stand-in is not counted there: no student can allow it.
+ */
+async function mayBeTold(schoolId: string, links: readonly { parentUserId: string; studentMembershipId: string; relation: string }[], grant: StudentConsentGrant): Promise<{ parentUserIds: string[]; leftOut?: number }> {
+  const once = (some: typeof links) => [...new Set(some.map((l) => l.parentUserId))];
+  if (!(await isCollege(schoolId))) return { parentUserIds: once(links) };
+  const told = await guardiansToTell(links.map((l) => l.studentMembershipId), grant);
+  const parentUserIds = once(links.filter((l) => told.get(l.studentMembershipId)?.includes(l.parentUserId)));
+  const reached = new Set(parentUserIds);
+  return { parentUserIds, leftOut: once(links.filter((l) => l.relation !== "SCHOOL" && !reached.has(l.parentUserId))).length };
+}
+
+/** Every active guardian the audience names who may be told, once each; at a college, also how many others there are. */
+export async function resolveAudience(schoolId: string, audience: Audience): Promise<{ parentUserIds: string[]; leftOut?: number }> {
+  const grant = grantFor(audience);
   const activePupil = { schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null } as const;
   let studentIds: string[] | null = null;
   if (audience.kind === "CLASS") {
@@ -564,26 +588,28 @@ export async function resolveAudience(schoolId: string, audience: Audience): Pro
     // office's to chase, not a broadcast's; last year's is carried forward.
     const [school, year] = await Promise.all([db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { timezone: true } }), currentAcademicYear(schoolId)]);
     const today = new Date(`${todayKey(school.timezone)}T00:00:00.000Z`);
-    studentIds = year ? [...new Set((await db.feeDemand.findMany({ where: { schoolId, academicYearId: year.id, status: { in: ["OPEN", "PART"] }, dueDate: { lt: today }, student: activePupil }, select: { studentMembershipId: true } })).map((d) => d.studentMembershipId))] : [];
+    // A fee only the State is late with, its scholarship still to come, is nobody's overdue fee.
+    const awaited = await awaitedByDemand(schoolId);
+    studentIds = year ? [...new Set((await db.feeDemand.findMany({ where: { schoolId, academicYearId: year.id, status: { in: ["OPEN", "PART"] }, dueDate: { lt: today }, student: activePupil }, select: { id: true, studentMembershipId: true, netPaise: true, paidPaise: true } })).filter((d) => !awaited.has(d.id) || d.netPaise - d.paidPaise > awaited.get(d.id)!).map((d) => d.studentMembershipId))] : [];
   } else if (audience.kind === "PEOPLE") {
     if (audience.userIds.length === 0) throw new AccessError("messaging.refuseNobody");
-    const links = await db.guardianship.findMany({ where: { parentUserId: { in: audience.userIds }, status: "ACTIVE", studentSchoolId: schoolId }, select: { parentUserId: true }, distinct: ["parentUserId"] });
-    return { parentUserIds: links.map((l) => l.parentUserId) };
+    const links = await db.guardianship.findMany({ where: { parentUserId: { in: audience.userIds }, status: "ACTIVE", studentSchoolId: schoolId }, select: { parentUserId: true, studentMembershipId: true, relation: true } });
+    return mayBeTold(schoolId, links, grant);
   }
   const links = await db.guardianship.findMany({
     where: { status: "ACTIVE", studentSchoolId: schoolId, ...(studentIds ? { studentMembershipId: { in: studentIds } } : { student: activePupil }) },
-    select: { parentUserId: true },
-    distinct: ["parentUserId"],
+    select: { parentUserId: true, studentMembershipId: true, relation: true },
   });
-  return { parentUserIds: links.map((l) => l.parentUserId) };
+  return mayBeTold(schoolId, links, grant);
 }
 
-export type AudiencePreview = { recipients: number; withPhone: number; whatsapp: number; sms: number; unreachable: number; estimatedSegments: number };
+/** `leftOut`: at a college alone, the guardians no adult student of theirs in the audience has let be told. */
+export type AudiencePreview = { recipients: number; withPhone: number; whatsapp: number; sms: number; unreachable: number; estimatedSegments: number; leftOut?: number };
 
 /** What a notice would do before it is sent: who, on which channel, and roughly how many segments. */
 export async function previewBroadcast(ctx: ActiveContext, input: { audience: Audience; body: string }): Promise<AudiencePreview> {
   const caller = office(ctx);
-  const { parentUserIds } = await resolveAudience(caller.schoolId, input.audience);
+  const { parentUserIds, leftOut } = await resolveAudience(caller.schoolId, input.audience);
   const [settings, users, school] = await Promise.all([
     messagingSettings(caller.schoolId),
     db.user.findMany({ where: { id: { in: parentUserIds } }, select: { id: true, phone: true, prefs: true, disabledAt: true } }),
@@ -621,7 +647,7 @@ export async function previewBroadcast(ctx: ActiveContext, input: { audience: Au
       segments += smsSegments(renderTemplate(templateKey, normaliseLocale(prefs.locale), { school: school.name, notice: input.body }));
     }
   }
-  return { recipients: parentUserIds.length, withPhone, whatsapp, sms, unreachable: parentUserIds.length - whatsapp - sms, estimatedSegments: segments };
+  return { recipients: parentUserIds.length, withPhone, whatsapp, sms, unreachable: parentUserIds.length - whatsapp - sms, estimatedSegments: segments, ...(leftOut === undefined ? {} : { leftOut }) };
 }
 
 export type BroadcastInput = { title: string; body: string; audience: Audience; channels: ("TEXT" | "PUSH")[] };
@@ -641,7 +667,8 @@ export async function createBroadcast(ctx: ActiveContext, input: BroadcastInput)
   const channels = [...new Set(input.channels)];
   if (channels.length === 0) throw new AccessError("messaging.refuseChannels");
   const { parentUserIds } = await resolveAudience(caller.schoolId, input.audience);
-  if (parentUserIds.length === 0) throw new AccessError("messaging.refuseNobody");
+  // At a college the group may have guardians whom no student has allowed: "nobody has a guardian" would be untrue.
+  if (parentUserIds.length === 0) throw new AccessError((await isCollege(caller.schoolId)) ? "messaging.refuseNobodyCollege" : "messaging.refuseNobody");
 
   const broadcast = await db.broadcast.create({
     data: { schoolId: caller.schoolId, authorUserId: caller.userId, title, body, channelsJson: writeJson(channels), audienceJson: writeJson(input.audience), recipients: parentUserIds.length },
@@ -703,6 +730,16 @@ function baseTemplateKey(key: string): MessageTemplateKey | null {
   return isMessageTemplateKey(key) ? key : null;
 }
 
+/** Who a notice already sent would go to today; a class that is gone has nobody left to be told about. */
+async function audienceNow(schoolId: string, audience: Audience): Promise<string[]> {
+  try {
+    return (await resolveAudience(schoolId, audience)).parentUserIds;
+  } catch (error) {
+    if (error instanceof AccessError && error.code === "NOT_FOUND") return [];
+    throw error;
+  }
+}
+
 /**
  * The failed and undelivered rows of a broadcast, tried again; a family that opted out or has no number is not retried.
  *
@@ -714,7 +751,7 @@ function baseTemplateKey(key: string): MessageTemplateKey | null {
  */
 export async function resendBroadcastFailures(ctx: ActiveContext, broadcastId: string): Promise<{ requeued: number }> {
   const caller = office(ctx);
-  const b = await db.broadcast.findFirst({ where: { id: broadcastId, schoolId: caller.schoolId }, select: { id: true } });
+  const b = await db.broadcast.findFirst({ where: { id: broadcastId, schoolId: caller.schoolId }, select: { id: true, audienceJson: true } });
   if (!b) throw new AccessError("messaging.notFound", "NOT_FOUND");
   // A STOP reply's row is never tried again (TA-457): it is the record that the number opted out, kept for good.
   const rows = await db.outboundMessage.findMany({ where: { broadcastId: b.id, status: { in: ["FAILED", "UNDELIVERED"] }, ...NOT_A_STOP_REPLY } });
@@ -722,8 +759,12 @@ export async function resendBroadcastFailures(ctx: ActiveContext, broadcastId: s
   if (rows.length === 0) return { requeued: 0 };
   const gate = await consume(`broadcast-resend:${b.id}`, 1, RESEND_WINDOW_MS);
   if (!gate.allowed) throw new AccessError("messaging.refuseResendSoon", "FORBIDDEN", { minutes: Math.max(1, Math.ceil(gate.retryAfterSeconds / 60)) });
+  // At a college the first send's question is asked again, about the students the notice is about as they stand now: one
+  // may have taken a grant back, or paid. Any other student of the guardian's must not answer it, a minor least of all.
+  const allowed = (await isCollege(caller.schoolId)) ? new Set(await audienceNow(caller.schoolId, readJson<Audience>(b.audienceJson, { kind: "ALL_PARENTS" }))) : null;
   let requeued = 0;
   for (const row of rows) {
+    if (allowed && row.userId && !allowed.has(row.userId)) continue;
     const templateKey = baseTemplateKey(row.templateKey);
     // A row blanked when its person left the school (TA-457) has no words to send again.
     if (!row.userId || !templateKey || row.to === "") continue;
@@ -822,7 +863,7 @@ export async function messagingOverview(ctx: ActiveContext): Promise<MessagingOv
   ]);
   const count = (status: string) => groups.find((g) => g.status === status)?._count._all ?? 0;
   const ids = readMessageTemplateIds().ids;
-  const t = translator(normaliseLocale((ctx.user.prefs as { locale?: string } | undefined)?.locale));
+  const t = translator(normaliseLocale((ctx.user.prefs as { locale?: string } | undefined)?.locale), await institutionKindOf(schoolId));
   return {
     settings,
     transports: transportStatus(),

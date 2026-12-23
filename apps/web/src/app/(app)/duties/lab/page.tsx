@@ -36,6 +36,7 @@ export default async function LabDeskPage({ searchParams }: { searchParams: Prom
   if (!moduleOn) return <ModuleOff page module="ACADEMICS" t={t} college />;
   const params = await searchParams;
   const d = await labDesk(ctx);
+  const toSign = d.toSignTotal ?? d.toSign.length;
   const holder = ctx.role === "FACULTY" || ctx.role === "HOD";
   // The office's way on from an empty card (5 Oct 2026, the UX pass): it marks the labs and splits the batches.
   const office = ctx.role === "ADMIN" || ctx.role === "PRINCIPAL";
@@ -47,7 +48,7 @@ export default async function LabDeskPage({ searchParams }: { searchParams: Prom
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label={t("duties.lab.statLabs")} value={d.labs.length} />
         <StatTile label={t("duties.lab.statBatches")} value={d.divisions.reduce((a, x) => a + x.batches.length, 0)} />
-        <StatTile label={t("duties.lab.statToSign")} value={d.toSign.length} tone={d.toSign.length ? "warn" : "ok"} />
+        <StatTile label={t("duties.lab.statToSign")} value={toSign} tone={toSign ? "warn" : "ok"} />
         <StatTile label={t("duties.lab.statBreakages")} value={d.breakages.length} />
       </div>
 
@@ -130,6 +131,7 @@ export default async function LabDeskPage({ searchParams }: { searchParams: Prom
       <Card>
         <CardHeader icon={<SealCheckIcon weight="duotone" className="size-5" />} title={t("duties.lab.signTitle")} description={t("duties.lab.signBody")} />
         <CardBody>
+          {toSign > d.toSign.length ? <p className="mb-3 text-sm text-fg-muted">{t("duties.lab.signShown", { shown: d.toSign.length, total: toSign })}</p> : null}
           {d.toSign.length === 0 ? (
             <p className="text-sm text-fg-muted">{t("duties.lab.nothingToSign")}</p>
           ) : holder ? (

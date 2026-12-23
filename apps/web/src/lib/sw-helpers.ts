@@ -4,6 +4,9 @@
  * runs it. Nothing here is "use client" or server-only; it runs in the worker and in the page alike.
  */
 
+/** The pages of a case, which the worker keeps no copy of: without a network, and after somebody has left a committee, the device must show nothing of them. */
+export const keepsNoCopy = (pathname: string): boolean => pathname === "/cases" || pathname.startsWith("/cases/");
+
 /** The outbox's object store, as src/lib/offline-queue.ts writes it: db "edulink", store "outbox", keyPath "id". */
 export const OUTBOX_STORE = "outbox";
 export const OUTBOX_META = "meta";

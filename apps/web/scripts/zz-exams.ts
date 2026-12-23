@@ -32,6 +32,7 @@
 import type { PrismaClient } from "@prisma/client";
 import { EXAMS_FIXTURE as F } from "../src/lib/api-catalog/exams-fixture";
 import { ACADEMICS_FIXTURE as A } from "../src/lib/api-catalog/academics-fixture";
+import { buildMarksPlans } from "./zz-marks-plan"; // courses with a table of marks of their own
 import { classFor, courseOutcome, gradingTableOf, rulesOf, sgpaHundredths, termStatusOf } from "../src/lib/exam-cell-rules";
 
 const DAY = 86_400_000;
@@ -235,5 +236,6 @@ export async function buildCollegeExams(db: PrismaClient): Promise<{ published: 
   await db.questionPaper.upsert({ where: { id: F.paper }, create: { id: F.paper, ...paper }, update: { status: paper.status, sealedBody, fileName: paper.fileName, mime: paper.mime, sizeBytes: paper.sizeBytes, sha256: paper.sha256 } });
   await db.assessmentAllocation.upsert({ where: { id: F.allocation }, create: { id: F.allocation, schoolId: t, sessionId: F.conductSession, scheduleId: F.schedule(4), assessorMembershipId: sCtrlFaculty.id, bundle: "ZZ-B1", count: 20 }, update: {} });
 
+  await buildMarksPlans(db); // ZZ Kanad College: a course for each pattern of a table of marks
   return { published: computed.length, forms: students.length * 2, sealed };
 }

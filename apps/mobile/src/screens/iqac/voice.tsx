@@ -1,15 +1,20 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "expo-router";
-import { GRIEVANCE_KINDS, SURVEY_SCALE, voiceSchema, type Voice } from "@edulink/contracts";
-import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, SwitchRow, Text } from "@/components";
+import { useIsFocused, useRouter } from "expo-router";
+import { GRIEVANCE_KINDS, SURVEY_SCALE, grievanceInquiryDays, grievanceMayAppeal, voiceSchema, type PartyCases as OwnCases, type Voice } from "@edulink/contracts";
+import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
 import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
-import { useRole } from "@/lib/session";
+import { useRole, useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { formatDate } from "@/lib/dates";
+import { ComplaintForm } from "../cases/complain";
+import { PartyCases, useOwnCases } from "../cases/party";
+import { Secret, useWhere } from "../cases/shared";
+import { MODULE_KEYS } from "../modules/role-home";
+import { complaintWords } from "./complaint";
 
 /**
  * The IQAC module's respondent side on the phone (4 Oct 2026), the web's
@@ -17,14 +22,15 @@ import { formatDate } from "@/lib/dates";
  * offerings' course feedback and the exit survey for a student, the alumni
  * survey for an alumnus, the teachers' survey for faculty — each answered 4
  * to 0 and sent once; and, for a student, a grievance to the committee with
- * its fifteen-working-day limit and the way to the Ombudsperson after it.
+ * its fifteen-working-day limit and the way to the Ombudsperson after it;
+ * ragging and harassment keep the limit and the appeal of their own law, and
+ * stand below as cases (24 Dec 2026).
  * A guardian (PARENT, campaign 2026-10-04, G-5) answers the parent survey of
  * their child's college here, with no grievance line (the server says
  * `canFileGrievance: false` and sends none).
  */
 type Survey = Voice["surveys"][number];
 type Grievance = Voice["grievances"][number];
-type GrievanceKind = (typeof GRIEVANCE_KINDS)[number];
 
 const KEY = ["voice"] as const;
 
@@ -75,20 +81,9 @@ function SurveyCard({ survey }: { survey: Survey }) {
   );
 }
 
-function GrievanceForm() {
+function GrievanceForm({ asked }: { asked: OwnCases["form"] | null }) {
   const t = useT();
-  const th = useTheme();
   const client = useQueryClient();
-  const [kind, setKind] = useState<GrievanceKind>("ACADEMIC");
-  const [text, setText] = useState("");
-  const [hidden, setHidden] = useState(false);
-  const file = useMutation({
-    mutationFn: () => post("/api/v1/voice/grievances", { kind, text, anonymousToStaff: hidden }, t("common.somethingWrong")),
-    onSuccess: (d) => {
-      client.setQueryData(KEY, d);
-      setText("");
-    },
-  });
   return (
     <Card title={t("iqac.grievanceTitle")}>
       <Text variant="sm" tone="muted">
@@ -97,21 +92,10 @@ function GrievanceForm() {
       <Text variant="sm" tone="muted">
         {t("iqac.raggingNote")}
       </Text>
-      <Text bold>{t("iqac.grievanceKindField")}</Text>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
-        {GRIEVANCE_KINDS.map((k) => (
-          <Button key={k} label={t(`iqac.grievanceKind.${k}`)} variant={kind === k ? "primary" : "secondary"} onPress={() => setKind(k)} accessibilityState={{ selected: kind === k }} />
-        ))}
-      </View>
-      <Field label={t("iqac.grievanceTextField")} value={text} onChangeText={setText} multiline />
-      <SwitchRow label={t("iqac.anonymousToStaff")} value={hidden} onChange={setHidden} />
-      {file.isError ? (
-        <Text variant="sm" tone="danger">
-          {file.error.message}
-        </Text>
-      ) : null}
-      {file.isSuccess ? <Text tone="ok">{t("iqac.filedSimple")}</Text> : null}
-      <Button label={t("iqac.fileButton")} disabled={text.trim().length < 10} busy={file.isPending} onPress={() => file.mutate()} />
+      <Text variant="sm" tone="muted">
+        {t("iqac.harassmentNote")}
+      </Text>
+      <ComplaintForm kinds={GRIEVANCE_KINDS} asked={asked} onFiled={(v) => client.setQueryData(KEY, v)} />
     </Card>
   );
 }
@@ -121,10 +105,11 @@ function GrievanceRow({ g }: { g: Grievance }) {
   const client = useQueryClient();
   const [note, setNote] = useState("");
   const escalate = useMutation({ mutationFn: () => post(`/api/v1/voice/grievances/${g.id}/escalate`, { note }, t("common.somethingWrong")), onSuccess: (d) => client.setQueryData(KEY, d) });
-  const canEscalate = g.status !== "ESCALATED" && (g.overdue || g.status === "RESOLVED");
+  const canEscalate = grievanceMayAppeal(g);
+  const words = complaintWords(t, g);
   return (
     <Card>
-      <Row title={t(`iqac.grievanceKind.${g.kind}`)} caption={`${t(`iqac.grievanceStatus.${g.status}`)} · ${t("iqac.dueLine", { date: formatDate(g.dueOn) })}${g.overdue ? ` · ${t("iqac.overdueBadge")}` : ""}`} />
+      <Row title={t(`iqac.grievanceKind.${g.kind}`)} caption={`${words.status} · ${words.due(formatDate(g.dueOn))}${g.overdue ? ` · ${t("iqac.overdueBadge")}` : ""}`} />
       <Text variant="sm">{g.text}</Text>
       {g.response ? <Text variant="sm">{t("iqac.responseLine", { text: g.response })}</Text> : null}
       {canEscalate ? (
@@ -135,7 +120,7 @@ function GrievanceRow({ g }: { g: Grievance }) {
               {escalate.error.message}
             </Text>
           ) : null}
-          <Button label={t("iqac.escalateButton")} variant="secondary" disabled={note.trim().length < 2} busy={escalate.isPending} onPress={() => escalate.mutate()} />
+          <Button label={words.appeal} variant="secondary" disabled={note.trim().length < 2} busy={escalate.isPending} onPress={() => escalate.mutate()} />
         </>
       ) : null}
     </Card>
@@ -145,13 +130,33 @@ function GrievanceRow({ g }: { g: Grievance }) {
 export function VoiceScreen() {
   const t = useT();
   const router = useRouter();
-  const guardian = useRole() === "PARENT";
-  const query = useQuery({ queryKey: KEY, queryFn: async () => voiceSchema.parse(unwrap(await api().get("/api/v1/voice"))) });
-  const d = query.data;
+  const role = useRole();
+  const guardian = role === "PARENT";
+  const session = useSession();
+  const modules = session.status === "signed-in" ? session.me.modules : undefined;
+  // A guardian's own line comes from the child's college; the page is asked for unless the college is known to have the module off.
+  const on = guardian || !modules || modules.includes("IQAC");
+  const focused = useIsFocused();
+  const where = useWhere();
+  // One's own cases of harassment and ragging (24 Dec 2026), of a student and of an alumnus who was one; the staff have theirs under "Raise a complaint".
+  const party = role === "STUDENT" || role === "ALUMNUS";
+  const own = useOwnCases(party);
+  const query = useQuery({ queryKey: KEY, enabled: on && session.status === "signed-in", queryFn: async () => voiceSchema.parse(unwrap(await api().get("/api/v1/voice"))) });
+  const d = on ? query.data : undefined;
+  const cases = own.isError ? undefined : own.data;
+  // They stand below as cases, unless the server is one from before the case desk, or has not answered.
+  const ordinary = d ? (cases ? d.grievances.filter((g) => grievanceInquiryDays(g.kind) === null) : d.grievances) : [];
+  const secret = focused && party && (role === "STUDENT" || !!cases?.items.length);
+  const again = () => {
+    if (on) void query.refetch();
+    if (party) void own.refetch();
+  };
   return (
-    <Screen title={guardian ? t("iqac.navParentVoice") : t("iqac.voiceTitle")} description={guardian ? t("iqac.parentVoiceIntro") : t("iqac.voiceIntro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
-      {query.isPending ? <Loading /> : null}
-      {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
+    <Screen title={guardian ? t("iqac.navParentVoice") : t("iqac.voiceTitle")} description={guardian ? t("iqac.parentVoiceIntro") : t("iqac.voiceIntro")} refreshing={query.isRefetching} onRefresh={again}>
+      {secret ? <Secret>{null}</Secret> : null}
+      {on && query.isPending ? <Loading /> : null}
+      {on && query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
+      {on ? null : <Empty icon="puzzle" title={t("modules.offTitle", { module: t(MODULE_KEYS.IQAC.name) })} body={t("modules.offBodyCollege", { module: t(MODULE_KEYS.IQAC.name) })} action={<Button label={t("nav.more")} variant="secondary" onPress={() => router.push("/(app)/more" as never)} />} />}
       {d ? (
         <>
           <Text variant="lg" bold>
@@ -164,19 +169,21 @@ export function VoiceScreen() {
           )}
           {d.canFileGrievance && !guardian ? (
             <>
-              <GrievanceForm />
+              <GrievanceForm key={where} asked={cases === null ? null : cases?.form} />
               <Text variant="lg" bold>
                 {t("iqac.myGrievances")}
               </Text>
-              {d.grievances.length === 0 ? (
+              {ordinary.length === 0 ? (
                 <Empty icon="chat" title={t("iqac.noGrievances")} action={<Button label={t("nav.account")} variant="secondary" onPress={() => router.push("/(app)/account" as never)} />} />
               ) : (
-                d.grievances.map((g) => <GrievanceRow key={g.id} g={g} />)
+                ordinary.map((g) => <GrievanceRow key={g.id} g={g} />)
               )}
             </>
           ) : null}
         </>
       ) : null}
+      {/* A case already open goes on answering its people, with the module off too. */}
+      {party && focused ? <PartyCases query={own} page={role === "STUDENT" ? "/student/voice" : "/alumni/survey"} quiet={!on || role === "ALUMNUS"} /> : null}
     </Screen>
   );
 }

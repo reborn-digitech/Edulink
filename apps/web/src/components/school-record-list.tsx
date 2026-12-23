@@ -68,7 +68,8 @@ export function SchoolRecordList({
           </div>
 
           <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <div className="rounded-[var(--radius-sm)] bg-surface-muted p-2.5 print:bg-transparent print:p-0">
+            {/* A college's figure is lectures, and one with nothing behind it is left out (EXTRA-X13). */}
+            {record.college && record.attendanceMarked === 0 ? null : <div className="rounded-[var(--radius-sm)] bg-surface-muted p-2.5 print:bg-transparent print:p-0">
               <dt className="text-xs text-fg-muted">{t("record.attendance")}</dt>
               <dd className="text-lg font-semibold tabular-nums text-fg">
                 {/* Never 0% for a child nobody ever marked. A pupil who joined
@@ -79,18 +80,20 @@ export function SchoolRecordList({
               <dd className="text-xs text-fg-muted">
                 {record.attendanceMarked === 0
                   ? t("ui.noRegisterTaken")
-                  : `${record.attendancePresent} of ${record.attendanceMarked} days`}
+                  : record.college
+                    ? t("record.lecturesOf", { present: record.attendancePresent, marked: record.attendanceMarked })
+                    : `${record.attendancePresent} of ${record.attendanceMarked} days`}
               </dd>
-            </div>
-            <div className="rounded-[var(--radius-sm)] bg-surface-muted p-2.5 print:bg-transparent print:p-0">
-              <dt className="text-xs text-fg-muted">{t("ui.reportCardsIssued")}</dt>
+            </div>}
+            {record.college && record.reportCardCount === 0 ? null : <div className="rounded-[var(--radius-sm)] bg-surface-muted p-2.5 print:bg-transparent print:p-0">
+              <dt className="text-xs text-fg-muted">{t(record.college ? "record.gradeCards" : "ui.reportCardsIssued")}</dt>
               <dd className="text-lg font-semibold tabular-nums text-fg">
                 {record.reportCardCount}
               </dd>
               <dd className="text-xs text-fg-muted">
                 {record.reportCardCount === 0 ? t("ui.noneShort") : t("ui.askFamilyCopies")}
               </dd>
-            </div>
+            </div>}
             {record.destination && (
               <div className="rounded-[var(--radius-sm)] bg-surface-muted p-2.5 print:bg-transparent print:p-0">
                 <dt className="text-xs text-fg-muted">{t("ui.wentOnTo")}</dt>

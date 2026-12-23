@@ -12,6 +12,11 @@ let locale = "en";
 export function setApiLocale(next: string): void {
   locale = next;
 }
+/** What a request without an answer says, in that language; the i18n provider sets it beside the language. */
+let noAnswer: (() => string) | null = null;
+export function setNoAnswerWords(words: (() => string) | null): void {
+  noAnswer = words;
+}
 /** The language the app last set, for a request that does not go through the client (a PDF download). */
 export function apiLocale(): string {
   return locale;
@@ -67,6 +72,7 @@ export function api(): ApiClient {
       baseUrl: API_BASE,
       getToken: () => keyStore().get(KEYS.token),
       getLocale: () => locale,
+      noAnswer: () => noAnswer?.(),
       onUnauthorized: sessionEndedOnServer,
     });
   }

@@ -12,7 +12,8 @@ import { useTheme } from "@/lib/theme";
 import { Notice, formatDateKey } from "../staff/shared";
 import { Pill } from "../family/shared";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
-import { filingKindLabel } from "./home";
+import { filingKindLabel, filingTitle } from "./home";
+import { NbaReportsCard, paperTotal } from "./nba-reports";
 
 type Filing = z.infer<typeof collegeFilingsSchema>["items"][number];
 const STATUS_TONE: Record<Filing["status"], "muted" | "warn" | "ok" | "danger" | "accent"> = { DRAFT: "muted", AWAITING_SIGNOFF: "warn", SIGNED_OFF: "ok", RETURNED: "danger", FILED: "accent" };
@@ -38,9 +39,23 @@ export function FilingsDeskScreen() {
   return (
     <Screen title={t("iqac.navDocuments")} description={t("deskParity.filingsIntro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
+      <NbaReportsCard />
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {d && items.length === 0 ? <Empty icon="clipboard" title={t("iqac.noFilings")} body={t("deskParity.filingsNoneBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
+      {d?.recordsDiffer?.length ? (
+        <Card>
+          <Text bold>{t("iqac.recordsDifferTitle")}</Text>
+          {d.recordsDiffer.map((l) => (
+            <Text key={l.href ?? l.text} variant="sm">
+              {l.text}
+            </Text>
+          ))}
+          <Text variant="xs" tone="muted">
+            {t("iqac.recordsDifferIntro")}
+          </Text>
+        </Card>
+      ) : null}
       {items.map((f) => (
         <FilingCard key={f.id} filing={f} canSignOff={Boolean(d?.canSignOff)} onDone={setNotice} />
       ))}
@@ -68,15 +83,19 @@ function FilingCard({ filing, canSignOff, onDone }: { filing: Filing; canSignOff
     onError: (e: Error) => setError(e.message),
   });
   const year = `${filing.year}-${String((filing.year + 1) % 100).padStart(2, "0")}`;
-  const figures = Object.entries(filing.figures).slice(0, 8);
+  // A course's NBA report is said in words, its open items beside its marks; the other filings by their figures.
+  const total = filing.programmeId ? paperTotal(filing.figures, t) : null;
+  const figures = total ? [] : Object.entries(filing.figures).filter(([key]) => !filing.figureNames || filing.figureNames[key]).slice(0, 8);
+  const named = `${filingKindLabel(filing.kind as CollegeFilingKind, t)} ${filing.subject ? `${filing.subject} ` : ""}${year}`;
   return (
-    <Card title={`${filingKindLabel(filing.kind as CollegeFilingKind, t)} · ${year}`} action={<Pill label={t(`iqac.filingStatus.${filing.status}` as TranslationKey)} tone={STATUS_TONE[filing.status]} />}>
+    <Card title={filingTitle(filing, t)} action={<Pill label={t(`iqac.filingStatus.${filing.status}` as TranslationKey)} tone={STATUS_TONE[filing.status]} />}>
       <Text variant="sm" tone="muted">
         {[filing.format, t("deskParity.filingGenerated", { date: formatDateKey(filing.generatedAt.slice(0, 10), locale) }), filing.signedOffAt ? t("iqac.signedOn", { date: formatDateKey(filing.signedOffAt.slice(0, 10), locale) }) : null, t("deskParity.filingHash", { hash: filing.hash.slice(0, 12) })].filter(Boolean).join(" · ")}
       </Text>
       {filing.principalNote ? <Text variant="sm">{t("deskParity.filingPrincipalNote", { note: filing.principalNote })}</Text> : null}
+      {total ? <Text>{total}</Text> : null}
       {figures.map(([key, value]) => (
-        <Row key={key} title={key} right={<Text>{String(value)}</Text>} />
+        <Row key={key} title={filing.figureNames?.[key] ?? key} right={<Text>{String(value)}</Text>} />
       ))}
       {error ? (
         <Text variant="sm" tone="danger" accessibilityLiveRegion="polite">
@@ -87,8 +106,8 @@ function FilingCard({ filing, canSignOff, onDone }: { filing: Filing; canSignOff
         <>
           {decision === null ? (
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
-              <Button label={t("deskParity.filingSign")} accessibilityLabel={`${t("deskParity.filingSign")}: ${filingKindLabel(filing.kind as CollegeFilingKind, t)} ${year}`} onPress={() => setDecision("SIGN")} />
-              <Button label={t("deskParity.filingReturn")} accessibilityLabel={`${t("deskParity.filingReturn")}: ${filingKindLabel(filing.kind as CollegeFilingKind, t)} ${year}`} variant="secondary" onPress={() => setDecision("RETURN")} />
+              <Button label={t("deskParity.filingSign")} accessibilityLabel={`${t("deskParity.filingSign")}: ${named}`} onPress={() => setDecision("SIGN")} />
+              <Button label={t("deskParity.filingReturn")} accessibilityLabel={`${t("deskParity.filingReturn")}: ${named}`} variant="secondary" onPress={() => setDecision("RETURN")} />
             </View>
           ) : (
             <>

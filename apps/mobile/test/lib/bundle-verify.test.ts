@@ -1,6 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const verify = require("../../scripts/bundle-verify.cjs") as {
-  verifyBundle: (code: string, expected?: { wanted?: Iterable<string>; dictionaries?: Record<string, Map<string, string>> }) => { ok: boolean; problems: string[]; facts: Record<string, number> };
+  verifyBundle: (code: string, expected?: { wanted?: Iterable<string>; exported?: Iterable<string>; dictionaries?: Record<string, Map<string, string>> }) => { ok: boolean; problems: string[]; facts: Record<string, number> };
   modulesOf: (code: string) => Map<number, { source: string; deps: number[] }>;
 };
 
@@ -42,6 +42,12 @@ describe("the bundle gate's check of its own export", () => {
     expect(verify.verifyBundle(bundle(PLAIN), { wanted: [...wanted, "notInTheBundle"] }).problems).toEqual([expect.stringMatching(/1 of the 3 values the phone imports .* undefined in the bundle: notInTheBundle/)]);
     const other = { en: new Map([["a.b", "B"], ["c", "Not C"], ["d", "D"]]) };
     expect(verify.verifyBundle(bundle(PLAIN), { wanted, dictionaries: other }).problems).toEqual([expect.stringMatching(/2 of the 3 en keys are missing or not their sentence: c, d/)]);
+  });
+
+  it("fails a bundle whose index hands on more than the cut keeps, or less", () => {
+    expect(verify.verifyBundle(bundle(PLAIN), { wanted, exported: ["apiErrorSchema", "localeSchema"] })).toMatchObject({ ok: true, facts: { exported: 2 } });
+    expect(verify.verifyBundle(bundle(PLAIN), { wanted, exported: ["apiErrorSchema"] }).problems).toEqual([expect.stringMatching(/hands on 1 names beyond the 1 .* the cut was not applied: localeSchema/)]);
+    expect(verify.verifyBundle(bundle(PLAIN), { wanted, exported: ["apiErrorSchema", "localeSchema", "lost"] }).problems).toEqual([expect.stringMatching(/1 of the 3 names .* are not handed on by the bundled index: lost/)]);
   });
 
   it("fails a bundle with no contracts index", () => {

@@ -88,11 +88,11 @@ export const PAYROLL_RUN_STATUSES = ["DRAFT", "LOCKED", "PAID"] as const;
 export const PAYROLL_FROZEN_STATUSES = ["LOCKED", "PAID"] as const;
 export type PayrollRunStatus = (typeof PAYROLL_RUN_STATUSES)[number];
 
-export const PAYROLL_EXPORT_KINDS = ["PF_ECR", "ESI", "BANK_ADVICE", "PT", "TDS_SUMMARY", "UPI_ADVICE"] as const;
+export const PAYROLL_EXPORT_KINDS = ["PF_ECR", "PF_ARREARS", "ESI", "BANK_ADVICE", "PT", "TDS_SUMMARY", "UPI_ADVICE"] as const;
 export const payrollExportKindSchema = z.enum(PAYROLL_EXPORT_KINDS);
 export type PayrollExportKind = z.infer<typeof payrollExportKindSchema>;
 /** The URL segment of each file, as the routes name them. */
-export const PAYROLL_EXPORT_SLUG: Record<PayrollExportKind, string> = { PF_ECR: "pf-ecr", ESI: "esi", BANK_ADVICE: "bank-advice", PT: "pt", TDS_SUMMARY: "tds", UPI_ADVICE: "upi-advice" };
+export const PAYROLL_EXPORT_SLUG: Record<PayrollExportKind, string> = { PF_ECR: "pf-ecr", PF_ARREARS: "pf-arrears", ESI: "esi", BANK_ADVICE: "bank-advice", PT: "pt", TDS_SUMMARY: "tds", UPI_ADVICE: "upi-advice" };
 
 export const ADVANCE_STATUSES = ["REQUESTED", "RECORDED", "DECLINED", "CANCELLED"] as const;
 export type AdvanceStatus = (typeof ADVANCE_STATUSES)[number];
@@ -105,33 +105,48 @@ export type PtState = z.infer<typeof ptStateSchema>;
 /* ------------------------------------------------- the statutory table */
 
 /**
- * THE STATUTORY RATES, with the day each took effect. A run uses the row in
- * force on the first day of its month, so a change is a new row here with
- * its date, never an edit of an old one: a locked run keeps the figures it
- * was locked with whatever this table says later.
+ * THE STATUTORY RATES, with the day each took effect. A change is a new row
+ * here with its date, never an edit of an old one: a locked run keeps the
+ * figures it was locked with whatever this table says later. ESI and PT take
+ * the row in force on the first day of the run's month; PF takes each day's
+ * own row, because its ceiling rose inside a month (below).
  *
- * As read on 3 October 2026 from the published schemes — THE SCHOOL'S
- * ACCOUNTANT CONFIRMS THEM before the first run is filed:
- *   PF  — the EPF Scheme 1952 (para 29): 12 % of basic + DA from the member
- *         and 12 % from the employer, of which 8.33 % goes to the pension
- *         scheme (EPS 1995) on wages up to the ₹15,000 ceiling (from
- *         1 September 2014). Contributions above the ceiling are optional
+ * PF as read on 22 December 2026, ESI and PT as read on 3 October 2026, from
+ * the published schemes — THE SCHOOL'S ACCOUNTANT CONFIRMS THEM before the
+ * first run is filed:
+ *   PF  — the EPF Scheme 2026 (G.S.R. 525(E), 29 June 2026, para 18; before
+ *         it the EPF Scheme 1952, para 29): 12 % of the wages from the member
+ *         and 12 % from the employer, each to the nearest rupee, fifty paise
+ *         up. Of the employer's, 8.33 % of the wages goes to the pension
+ *         scheme (EPS 2026, para 4) for its members only. Wages count up to
+ *         the ceiling: ₹15,000 a month from 1 September 2014, and ₹25,000
+ *         from 17 SEPTEMBER 2026 (S.O. 5109(E)), so September 2026 has two
+ *         parts in one return, sixteen days under the old ceiling and
+ *         fourteen under the new (EPFO's questions and answers, 7 to 9).
+ *         Contributions above the ceiling are optional
  *         (PayrollSettings.pfOnFullBasic). Administrative charges and EDLI
  *         are the employer's, outside the payslip, and not computed here.
  *   ESI — 0.75 % from the employee and 3.25 % from the employer (from
  *         1 July 2019) for an employee whose wages are within ₹21,000 a
  *         month (from 1 January 2017), each rounded UP to the next rupee as
- *         ESIC does. Coverage is decided per month here; the Act fixes it
- *         for a contribution period (April–September, October–March), which
- *         the accountant reconciles.
+ *         ESIC does. Wages are the Code's (WAGES_BY_THE_CODE_FROM), and
+ *         somebody whose pay passes the limit after a contribution period
+ *         has begun (April–September, October–March) is covered to its end,
+ *         both shares on the higher pay (section 2(26), proviso).
  *   PT  — Maharashtra (the Maharashtra State Tax on Professions, Trades,
  *         Callings and Employments Act 1975, Schedule I entry 1, as amended
  *         from 1 July 2023): men — up to ₹7,500 nil, ₹7,501–₹10,000 ₹175,
  *         above ₹10,000 ₹200 a month and ₹300 in February; women — up to
  *         ₹25,000 nil, above ₹25,000 ₹200 and ₹300 in February. Anyone the
- *         staff record does not name as a woman is charged on the men's slab.
+ *         staff record does not name as a woman is charged on the men's slab,
+ *         and nobody whose salary says that the tax is not due.
  */
-export const PF_RATES = [{ effectiveFrom: "2014-09-01", employeeBp: 1200, employerBp: 1200, epsBp: 833, wageCeilingPaise: 1_500_000 }] as const;
+export const PF_RATES = [
+  { effectiveFrom: "2014-09-01", employeeBp: 1200, employerBp: 1200, epsBp: 833, wageCeilingPaise: 1_500_000 },
+  { effectiveFrom: "2026-09-17", employeeBp: 1200, employerBp: 1200, epsBp: 833, wageCeilingPaise: 2_500_000 },
+] as const;
+/** The limit for a person with a disability (notified on 20 November 2026 with the ₹21,000). Told to the office and never applied: the platform asks nobody about a disability. */
+export const ESI_DISABILITY_LIMIT_PAISE = 2_500_000;
 export const ESI_RATES = [{ effectiveFrom: "2019-07-01", employeeBp: 75, employerBp: 325, wageLimitPaise: 2_100_000 }] as const;
 export type PtSlab = { upToPaise: number | null; monthlyPaise: number; februaryPaise: number };
 export const PT_SLABS: { state: Exclude<PtState, "NONE">; effectiveFrom: string; men: PtSlab[]; women: PtSlab[] }[] = [
@@ -149,6 +164,41 @@ export const PT_SLABS: { state: Exclude<PtState, "NONE">; effectiveFrom: string;
     ],
   },
 ];
+
+/**
+ * WHAT COUNTS AS WAGES for the provident fund and State insurance: the Code on Social Security 2020, s. 2(88). Every payment counts but
+ * the ones the section names, of which a structure here can hold two, house rent and conveyance; a special or another
+ * earning counts unless the office says on the structure that it is one of them. What is left out beyond half of the
+ * whole pay is added back, so the wages are never less than half of the pay.
+ */
+export const WAGES_LEFT_OUT = ["HRA", "CONVEYANCE"] as const satisfies readonly SalaryComponentCode[];
+/** The earnings the office may say are not wages; basic and dearness allowance always are. */
+export const WAGES_OFFICE_SAYS = ["SPECIAL", "OTHER_EARNING"] as const satisfies readonly SalaryComponentCode[];
+/**
+ * The first month the half is counted for: the first whole month under the fund's own scheme of 2026 (G.S.R. 525(E) of
+ * 29 June 2026), from which the Ministry and EPFO both read wages by the Code. For the months between 21 November 2025,
+ * when the Code came into force, and then they differ, and those months keep the wages they had. Whether the employer's
+ * own share is part of the pay that is halved is not settled either: the Ministry said so once, in March 2026, but the
+ * example it works out (pay of ₹60,000 with ₹20,000 of basic and dearness allowance makes wages of ₹30,000) leaves it
+ * out, and so does this.
+ */
+export const HALF_OF_PAY_FROM = "2026-07";
+/**
+ * The day the same definition began for State insurance (the Labour Ministry's answers of 16 March 2026, question 12) and
+ * for the limit on a month's deductions, half of its wages (Code on Wages 2019, s. 18(3)): the day the Codes came into
+ * force. As with the rates, a month takes what is in force on its first day, so December 2025 is the first.
+ */
+export const WAGES_BY_THE_CODE_FROM = "2025-11-21";
+
+/**
+ * A person's place in the pension scheme (EPS), as the office says it on the salary: IN it, or OUT, when the
+ * employer's whole share goes to the member's own fund. Not said, the person is taken to be in it. A member leaves it
+ * on the day they turn 58; DEFERRED is a member who has put their pension off and goes on contributing, as they may to
+ * 60 at the latest (the scheme of 2026, paragraph 12(9)), and whom the college has marked so on the fund's portal.
+ */
+export const PF_PENSION_PLACES = ["IN", "OUT", "DEFERRED"] as const;
+export const pfPensionSchema = z.enum(PF_PENSION_PLACES);
+export type PfPension = z.infer<typeof pfPensionSchema>;
 
 /** The row of a dated table in force on `on` (YYYY-MM-DD): the latest that began on or before it. */
 export function ratesOn<T extends { effectiveFrom: string }>(table: readonly T[], on: string): T | null {
@@ -184,6 +234,8 @@ export const salaryComponentSchema = z.object({
   /** Paise for FIXED, basis points (1/100 of a per cent) for a percentage; ignored for BASIC, ADVANCE and the statutory codes. */
   value: z.number().int().min(0).max(2_000_000_000),
   statutory: z.boolean(),
+  /** The office's word that a special or another earning is not wages for the provident fund and State insurance (WAGES_OFFICE_SAYS); false on every other line. */
+  notWages: z.boolean(),
 });
 export type SalaryComponentView = z.infer<typeof salaryComponentSchema>;
 
@@ -202,7 +254,7 @@ export const salaryStructureSaveSchema = z.object({
   id: cuid.optional(),
   name: z.string().trim().min(1).max(80),
   components: z
-    .array(z.object({ code: salaryComponentCodeSchema, label: z.string().trim().max(60).default(""), formula: salaryFormulaSchema.default("FIXED"), value: z.number().int().min(0).max(2_000_000_000).default(0) }))
+    .array(z.object({ code: salaryComponentCodeSchema, label: z.string().trim().max(60).default(""), formula: salaryFormulaSchema.default("FIXED"), value: z.number().int().min(0).max(2_000_000_000).default(0), /** Left out on a rewrite, the structure keeps what it had for the code. */ notWages: z.boolean().optional() }))
     .min(1)
     .max(SALARY_COMPONENT_CODES.length),
   archived: z.boolean().optional(),
@@ -216,6 +268,8 @@ export const staffSalarySchema = z.object({
   name: z.string(),
   role: z.string(),
   designation: z.string().nullable(),
+  /** An earlier salary of theirs that carries provident fund does not say their place in the pension scheme. */
+  pensionUnsaidEarlier: z.boolean().optional(),
   salary: z
     .object({
       structureId: z.string(),
@@ -234,6 +288,10 @@ export const staffSalarySchema = z.object({
       /** The UPI id masked ("ra•••@okaxis"); the sealed id itself is never answered. */
       upiMasked: z.string().nullable(),
       paymentMode: paymentModeSchema,
+      /** In the pension scheme or out of it, as the office has said; null when it has not. */
+      pfPension: pfPensionSchema.nullable(),
+      /** The office has said that professional tax is not due from this person; no reason is asked or kept. */
+      ptNotDue: z.boolean().nullable().optional(),
       /** A full month's gross with no day lost, for the list. */
       monthlyGrossPaise: count,
     })
@@ -258,13 +316,20 @@ export const staffSalarySaveSchema = z.object({
   /** The member of staff's own UPI id, `local@handle`; sealed on arrival, a blank keeps the sealed one. */
   upiId: z.string().trim().toLowerCase().regex(/^([a-z0-9][a-z0-9._-]{1,63}@[a-z][a-z0-9]{1,31})?$/, "vpa").default(""),
   paymentMode: paymentModeSchema.default("BANK"),
+  /** In the pension scheme or out of it; null, the office does not know; left out, as the salary before had it. */
+  pfPension: pfPensionSchema.nullable().optional(),
+  /** The same answer goes on this person's earlier salaries that carry provident fund and have none; one given before is never written over. */
+  pfPensionEarlier: z.boolean().optional(),
+  /** Professional tax is not due; left out, as the salary before had it. */
+  ptNotDue: z.boolean().nullable().optional(),
 });
 export type StaffSalarySave = z.infer<typeof staffSalarySaveSchema>;
 
 /* ------------------------------------------------------------ runs, slips */
 
 export const payslipLineSchema = z.object({
-  code: salaryComponentCodeSchema.or(z.literal("ARREARS")),
+  /** A structure's code, or one the month alone brings: arrears, and the provident fund taken on them. */
+  code: salaryComponentCodeSchema.or(z.enum(["ARREARS", "PF_EMPLOYEE_ARREARS", "PF_EMPLOYER_ARREARS"])),
   kind: z.enum(SALARY_COMPONENT_KINDS),
   label: z.string(),
   /** What this month pays or takes, after the days lost. */
@@ -275,9 +340,34 @@ export const payslipLineSchema = z.object({
   advanceId: z.string().optional(),
   /** For a PF or ESI line: the wages it was worked out on (EPF wages; ESI wages). */
   basePaise: count.optional(),
-  /** For the PF_EMPLOYER line: the pension (EPS) wages and share; the rest of the employer's 12 % is the EPF difference. */
+  /** For the employer's PF line: the pension (EPS) wages and share; the rest of the employer's 12 % is the EPF difference. */
   epsBasePaise: count.optional(),
   epsPaise: count.optional(),
+  /** For the employee's PF line: the wages the insurance (EDLI) is on. Not there on a slip drawn before 22 December 2026, whose return gave the pension wages in its place. */
+  edliBasePaise: count.optional(),
+  /** For an earning the office has said is not wages for the provident fund and State insurance. */
+  notWages: z.literal(true).optional(),
+  /** For an earning whose monthly figure changed inside the month: each stretch of days, its figure for a full month, and what it comes to. The parts add up to `paise`. */
+  parts: z.array(z.object({ from: dateKey, to: dateKey, fullPaise: count, paise: count })).optional(),
+  /** For an ESI line of somebody whose pay has passed the limit: the last month of the contribution period they stay covered for. */
+  coveredTo: monthKey.optional(),
+  /** For an ADVANCE line cut so that the month's deductions stay within half of the wages: the part of the instalment left for later months. */
+  laterPaise: count.optional(),
+  /** On the basic pay: the day of the rules the slip was worked out by. Not there on a slip drawn before 22 December 2026. */
+  rules: dateKey.optional(),
+  /**
+   * For a PF line on arrears: the months they belong to, and what was worked out for each, a month already at its ceiling left out.
+   * For the ARREARS line: what of them is each month's (`basePaise`: its PF wages), where the months are not owed alike.
+   */
+  fromMonth: monthKey.optional(),
+  toMonth: monthKey.optional(),
+  months: z.array(z.object({ month: monthKey, paise: count, basePaise: count, epsBasePaise: count.optional(), epsPaise: count.optional(), edliBasePaise: count.optional() })).optional(),
+  /**
+   * For the ARREARS line: what no payslip here could say of an earlier month, and was taken for the provident fund.
+   * `basePaise`: the month has no payslip here, and these PF wages were taken as paid for it before the arrears.
+   * `onWhole`: nothing says whether the month was contributed on the whole wages, and today's setting was used.
+   */
+  pfTaken: z.array(z.object({ month: monthKey, basePaise: count.optional(), onWhole: z.boolean().optional() })).optional(),
 });
 export type PayslipLine = z.infer<typeof payslipLineSchema>;
 
@@ -345,7 +435,10 @@ export type UtrSheetAnswer = z.infer<typeof utrSheetAnswerSchema>;
 export const payslipSchema = z.object({
   membershipId: z.string(),
   name: z.string(),
+  /** The role the person is paid in. */
   department: z.string(),
+  /** The college department a teacher belonged to when the slip was drawn. Not there for anybody else, nor on a slip drawn before 22 December 2026. */
+  departmentName: z.string().optional(),
   designation: z.string().nullable(),
   daysInMonth: count,
   /** Loss-of-pay days, in halves (a half day is 0.5). */
@@ -357,6 +450,11 @@ export const payslipSchema = z.object({
   employerPaise: count,
   netPaise: z.number().int(),
   arrearsPaise: count,
+  /** How much of the arrears is basic pay, dearness allowance or another payment that counts as wages; null when the office has not said. */
+  arrearsPfPaise: count.nullable(),
+  /** The months the arrears belong to, both among them. */
+  arrearsFromMonth: monthKey.nullable(),
+  arrearsToMonth: monthKey.nullable(),
   tdsOverridePaise: count.nullable(),
   lopOverrideDays: z.number().min(0).nullable(),
   notes: z.string(),
@@ -368,8 +466,24 @@ export const payslipSchema = z.object({
   slipRef: z.string(),
   /** How the school paid it, once recorded; null while unpaid (and always in a DRAFT run). */
   payment: salaryPaymentSchema.nullable(),
-  /** Codes of what the office should look at before locking: NEGATIVE_NET, NO_BANK, NO_UPI, NO_UAN, NO_ESI_NUMBER, and OFF_ROLL_KEPT (TA-046: not on the month's roll, kept by a redraw because it carries figures typed by hand). */
+  /**
+   * Codes of what the office should look at before locking: NEGATIVE_NET, NO_BANK, NO_UPI, NO_UAN, NO_ESI_NUMBER, and
+   * OFF_ROLL_KEPT (TA-046: not on the month's roll, kept by a redraw because it carries figures typed by hand). Of the
+   * provident fund: PF_MUST_JOIN (pay within the limit, no fund on the salary), PENSION_UNSAID (pay above it, and the
+   * office has not said whether the pension scheme covers the person), PENSION_WITHIN_LIMIT (said to be out of the
+   * pension scheme on pay within the limit), ARREARS_PF_UNSAID (arrears with no word on how much of them is wages, or for which months),
+   * ARREARS_TAKEN (arrears for a month whose payslip is not here or does not say enough: the ARREARS line says what was taken),
+   * PAY_REDRAW (the salary, or another fact the pay is worked out from, has changed since the draft was drawn; the lock is refused),
+   * ARREARS_REDRAW (another run locked since, a setting or a salary has changed what the arrears' provident fund comes to; the lock is refused),
+   * PF_REDRAW (a draft from before the rules of September 2026 came in here), and on a frozen slip PF_OLD_LIMIT (the
+   * old limit held it down in a month of the new one). Of the rest, on a draft: RULES_REDRAW (drawn on older pay rules),
+   * ESI_MUST_JOIN (State insurance covers the person, and the salary's structure has no line for it), NO_GENDER (professional tax on the men's table, more than the women's, because no gender is recorded),
+   * PT_REDRAW (whether professional tax is due was changed after the draft was drawn), and
+   * OVER_HALF (with a deduction the office typed, all of them pass half of the wages).
+   */
   warnings: z.array(z.string()),
+  /** With PENSION_UNSAID: the first day of each salary the answer is missing on, the latest salary not always being the one. */
+  pensionUnsaidFrom: z.array(dateKey).optional(),
 });
 export type PayslipView = z.infer<typeof payslipSchema>;
 
@@ -396,6 +510,8 @@ export const payrollRunSchema = z.object({
   missingSalary: z.array(z.object({ membershipId: z.string(), name: z.string() })),
   /** TA-046: staff whose access is paused, with no leaving day, and a salary for this month: off the roll, not in this run. */
   paused: z.array(z.object({ membershipId: z.string(), name: z.string() })),
+  /** Staff in a DRAFT whose employer's share pays into the pension and who have no day of birth here: nothing says when it ends. */
+  noBirthdate: z.array(z.object({ membershipId: z.string(), name: z.string() })),
   canEdit: z.boolean(),
 });
 export type PayrollRunView = z.infer<typeof payrollRunSchema>;
@@ -408,7 +524,12 @@ export const payrollRunDraftSchema = z.object({ month: monthKey });
 /** POST /api/v1/admin/payroll/runs/{month}/slips/{membershipId} — the office's review of one slip; null clears an override. */
 export const payslipEditSchema = z
   .object({
+    /** Changed with nothing said of its PF part, the part goes back to unsaid; 0 takes the part and the months off with it. */
     arrearsPaise: count.max(2_000_000_000).optional(),
+    /** 0 where none of it is PF wages; the months are asked for all the same where the person is in the fund. */
+    arrearsPfPaise: count.max(2_000_000_000).nullable().optional(),
+    arrearsFromMonth: monthKey.nullable().optional(),
+    arrearsToMonth: monthKey.nullable().optional(),
     tdsOverridePaise: count.max(2_000_000_000).nullable().optional(),
     lopOverrideDays: z.number().min(0).max(31).multipleOf(0.5).nullable().optional(),
     notes: z.string().trim().max(300).optional(),
@@ -421,6 +542,10 @@ export const payrollRunLockSchema = z.object({ confirm: z.literal(true) });
 export const payrollRunShareSchema = z.object({ shared: z.boolean() });
 
 /** GET /api/v1/admin/payroll/runs/{month}/export/{kind} — one statutory, bank or UPI file, cut from a LOCKED (or PAID) run. Audited. */
+export const payrollExportQuerySchema = z.object({
+  /** For pf-arrears alone: one of the months the arrears belong to. Left out, the file holds the whole of what the run paid. */
+  arrearsOf: monthKey.optional(),
+});
 export const payrollExportFileSchema = z.object({ kind: payrollExportKindSchema, filename: z.string(), mime: z.string(), content: z.string(), rows: count, totalPaise: count });
 export type PayrollExportFile = z.infer<typeof payrollExportFileSchema>;
 
@@ -434,8 +559,8 @@ export const payrollSummarySchema = z.object({
   runs: z.array(z.object({ month: monthKey, status: z.enum(PAYROLL_RUN_STATUSES), lockedAt: iso.nullable(), ...payrollTotalsSchema.shape })),
   /** The last twelve LOCKED months, oldest first. */
   costByMonth: z.array(z.object({ month: monthKey, grossPaise: count, employerPaise: count, netPaise: z.number().int(), headcount: count })),
-  /** The latest LOCKED run, by department (the role the person is paid in). */
-  costByDepartment: z.array(z.object({ department: z.string(), grossPaise: count, employerPaise: count, headcount: count })),
+  /** The latest LOCKED run, by department: a college teacher's own (`departmentName`), and for everybody else the role the person is paid in. */
+  costByDepartment: z.array(z.object({ department: z.string(), departmentName: z.string().optional(), grossPaise: count, employerPaise: count, headcount: count })),
   latestLockedMonth: monthKey.nullable(),
   advancesWaiting: count,
   canEdit: z.boolean(),

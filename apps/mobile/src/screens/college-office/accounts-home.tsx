@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
+import { formatDateKey } from "../staff/shared";
 
 /**
  * The ACCOUNTS home on the phone (4 Oct 2026), the web's /accounts at a glance:
@@ -43,7 +44,8 @@ export function AccountsHomeScreen() {
           <Row title={t("collegeOffice.tileDemand")} right={<Text>{money(totals.demand)}</Text>} />
           <Row title={t("collegeOffice.tileCollected")} right={<Text tone="ok">{money(totals.collected)}</Text>} />
           <Row title={t("collegeOffice.tileOutstanding")} right={<Text tone={totals.outstanding > 0 ? "warn" : "fg"}>{money(totals.outstanding)}</Text>} />
-          {o.pendingConcessions > 0 ? <Text variant="sm" tone="warn">{t("collegeOffice.tilePendingConcessions", { n: o.pendingConcessions })}</Text> : null}
+          {(o.depositsInFees?.demandedPaise ?? 0) > 0 ? <Text variant="sm" tone="muted">{t("collegeOffice.depositsInFeesShort", { demanded: money(o.depositsInFees!.demandedPaise), collected: money(o.depositsInFees!.collectedPaise) })}</Text> : null}
+          {o.pendingConcessions > 0 ? <Text variant="sm" tone="warn">{t(o.pendingConcessions === 1 ? "collegeOffice.tilePendingConcessionsOne" : "collegeOffice.tilePendingConcessions", { n: o.pendingConcessions })}</Text> : null}
         </Card>
       ) : null}
       {o ? (
@@ -59,8 +61,9 @@ export function AccountsHomeScreen() {
         <Card>
           <Text bold>{t("collegeOffice.defaultersTitle")}</Text>
           {o.defaulters.slice(0, 20).map((d) => (
-            <Row key={d.studentMembershipId} title={d.name} caption={d.oldestDueKey} right={<Text tone="warn">{money(d.overduePaise)}</Text>} />
+            <Row key={d.studentMembershipId} title={d.name} caption={`${t("collegeOffice.colOldestDue")} ${formatDateKey(d.oldestDueKey, locale)}`} right={<Text tone="warn">{money(d.overduePaise)}</Text>} />
           ))}
+          {(o.defaultersTotal ?? 0) > 20 ? <Text variant="sm" tone="muted">{t("collegeOffice.defaultersShown", { shown: 20, total: o.defaultersTotal! })}</Text> : null}
         </Card>
       ) : null}
     </Screen>

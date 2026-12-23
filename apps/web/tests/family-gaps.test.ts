@@ -143,11 +143,11 @@ describe("DS-2 and DS-3: a college child's attendance and week", () => {
 });
 
 describe("DS-4: school-only entries at a college", () => {
-  it("hides the school's exams, syllabus, substitutions and admissions at a college and keeps them at a school or with no kind in scope", () => {
-    expect(hiddenByKind(NAV.ADMIN, ["COLLEGE"]).sort()).toEqual(["/admin/admissions", "/admin/exams", "/admin/substitutions", "/admin/syllabus"]);
-    expect(hiddenByKind(NAV.PRINCIPAL, ["AUTONOMOUS_COLLEGE"]).sort()).toEqual(["/admin/admissions", "/admin/substitutions", "/admin/syllabus", "/exams"]);
-    expect(hiddenByKind(NAV.STUDENT, ["COLLEGE"])).toEqual(["/exams"]);
-    expect(hiddenByKind(NAV.PARENT, ["COLLEGE"])).toEqual(["/exams"]);
+  it("hides the school's exams, syllabus, substitutions, admissions and review rounds at a college and keeps them at a school or with no kind in scope", () => {
+    expect(hiddenByKind(NAV.ADMIN, ["COLLEGE"]).sort()).toEqual(["/admin/admissions", "/admin/exams", "/admin/reviews", "/admin/substitutions", "/admin/syllabus"]);
+    expect(hiddenByKind(NAV.PRINCIPAL, ["AUTONOMOUS_COLLEGE"]).sort()).toEqual(["/admin/admissions", "/admin/reviews", "/admin/substitutions", "/admin/syllabus", "/exams"]);
+    expect(hiddenByKind(NAV.STUDENT, ["COLLEGE"]).sort()).toEqual(["/exams", "/reviews"]);
+    expect(hiddenByKind(NAV.PARENT, ["COLLEGE"]).sort()).toEqual(["/exams", "/reviews"]);
     for (const role of ["ADMIN", "PRINCIPAL", "STUDENT", "PARENT"] as const) {
       expect(hiddenByKind(NAV[role], ["SCHOOL"])).toEqual([]);
       expect(hiddenByKind(NAV[role], ["JUNIOR_COLLEGE"])).toEqual([]);

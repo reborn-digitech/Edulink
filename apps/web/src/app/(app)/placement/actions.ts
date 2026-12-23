@@ -15,6 +15,7 @@ import {
   internshipEvaluateSchema,
   internshipProposeSchema,
   offerJoinedSchema,
+  offerKindSaveSchema,
   offerSaveSchema,
   placementProfileSaveSchema,
   placementSettingsSchema,
@@ -29,6 +30,7 @@ import {
 } from "@edulink/contracts";
 import { AccessError, requireApiUser } from "@/lib/tenancy";
 import { RuleRefusal } from "@/lib/rule-refusal";
+import { indiaInstantOfLocalInput } from "@/lib/dates";
 import { lakhOf, offerNeedsConfirm } from "@/lib/placement-rules";
 import { getT } from "@/lib/i18n/server";
 import { answerForm } from "@/lib/form-action";
@@ -52,6 +54,7 @@ import {
   saveMyProfile,
   savePlacementSettings,
   setDreamFlag,
+  setOfferKind,
   updateDrive,
   verifyCompany,
   withdrawApplication,
@@ -219,7 +222,7 @@ export async function openDriveAction(previous: FormState, formData: FormData): 
           packageMaxRupees: lakh(formData, "packageMax"),
           bond: str(formData, "bond"),
           rounds: roundsFrom(formData),
-          schedule: at ? [{ label: str(formData, "firstLabel") || t("placement.scheduleVisit"), at: new Date(at).toISOString() }] : [],
+          schedule: at ? [{ label: str(formData, "firstLabel") || t("placement.scheduleVisit"), at: indiaInstantOfLocalInput(at) ?? "" }] : [],
           venues: str(formData, "venues"),
           rule: ruleFrom(formData),
           poolSchoolIds: all(formData, "poolSchoolIds"),
@@ -284,7 +287,7 @@ export async function offerAction(previous: FormState, formData: FormData): Prom
     const driveId = str(formData, "driveId");
     // The door's own schema first (campaign S-19): a negative or absurd package skews the NIRF
     // median and the dream rule, and the letter is stored only for an offer that will be made.
-    const input = parsed(offerSaveSchema.safeParse({ studentMembershipId: str(formData, "studentMembershipId"), packageRupees: lakh(formData, "package"), letterFileId: null }));
+    const input = parsed(offerSaveSchema.safeParse({ studentMembershipId: str(formData, "studentMembershipId"), packageRupees: lakh(formData, "package"), letterFileId: null, kind: str(formData, "kind") || undefined }));
     const actor = ctx.role === "RECRUITER" ? await recruiterActor(ctx, driveId) : await cellActor(ctx, driveId);
     // Far above the drive's top package (A3-journeys-18): refused under the package box, before the letter is stored,
     // until the recorder ticks "the figure is right"; then recorded, and the audit row says it was confirmed.
@@ -300,6 +303,15 @@ export async function offerAction(previous: FormState, formData: FormData): Prom
 }
 /** The library names the schema's field; the form's box is "package" (typed in lakh). */
 const OFFER_FIELDS: FieldMap = { packageRupees: "package" };
+
+export async function offerKindAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const offerId = str(formData, "offerId");
+    const input = parsed(offerKindSaveSchema.safeParse({ kind: str(formData, "kind"), packageRupees: str(formData, "package") ? lakh(formData, "package") : undefined, confirmedHigh: formData.get("confirmedHigh") === "on" }));
+    const o = await setOfferKind(await cellActorForOffer(ctx, offerId), offerId, input.kind, input);
+    return { key: "placement.offerKindSaved", vars: { name: o.studentName } };
+  }, OFFER_FIELDS);
+}
 
 export async function joinedAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
@@ -498,7 +510,7 @@ export async function recruiterFeedbackAction(previous: FormState, formData: For
 export async function mentorSlotAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     const at = str(formData, "startsAt");
-    await offerMentorSlot(ctx, parsed(alumniMentorSlotSaveSchema.safeParse({ title: str(formData, "title"), startsAt: at ? new Date(at).toISOString() : "", minutes: num(formData, "minutes") ?? 30, meetingUrl: str(formData, "meetingUrl") })));
+    await offerMentorSlot(ctx, parsed(alumniMentorSlotSaveSchema.safeParse({ title: str(formData, "title"), startsAt: indiaInstantOfLocalInput(at) ?? "", minutes: num(formData, "minutes") ?? 30, meetingUrl: str(formData, "meetingUrl") })));
     return "placement.slotOffered";
   });
 }

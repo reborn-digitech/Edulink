@@ -59,7 +59,7 @@ export default async function StudentPlacementPage({ searchParams }: { searchPar
   }
   const [p, talks] = await Promise.all([studentPlacement(ctx), studentTalks(ctx)]);
   const r = p.record;
-  // The windows the student's own programme allows (TA-469, TA-495): AICTE's 2, 4 and 6, or any semester of a programme under another regulator; a law college's even semesters too.
+  // The windows the student's own programme allows (TA-469, TA-495, RESEARCH-09): any semester of it; a law college's even semesters too.
   const windows = [...new Set([...p.internshipRule.windows, ...(streams.includes("LAW") ? LAW_INTERNSHIP_WINDOWS : [])])].sort((a, b) => a - b);
   return (
     <div className="space-y-5">
@@ -190,7 +190,7 @@ export default async function StudentPlacementPage({ searchParams }: { searchPar
       </Card>
 
       <Card>
-        <CardHeader icon={<NotebookIcon weight="duotone" className="size-5" />} title={t("placement.myInternships")} description={t(p.internshipRule.kind === "AICTE" ? "placement.myInternshipsIntro" : "placement.myInternshipsIntroScheme", { credits: p.internshipCredits })} />
+        <CardHeader icon={<NotebookIcon weight="duotone" className="size-5" />} title={t("placement.myInternships")} description={[t(p.internshipRule.kind === "AICTE" ? "placement.myInternshipsIntro" : "placement.myInternshipsIntroScheme", { credits: p.internshipCredits }), ...(p.internshipRule.uncapped ? [t("placement.myInternshipsNoCeiling")] : [])].join(" ")} />
         <CardBody className="space-y-4 text-sm">
           {p.internships.map((i) => (
             <div key={i.id} className="space-y-2 rounded-[var(--radius-md)] border border-border p-3">

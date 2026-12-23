@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { ToastProvider } from "@/components";
 import { CertificateIssue } from "@/screens/staff/certificate-issue";
 import { StaffCertificates } from "@/screens/staff/certificates";
-import { json, mountStaff, refused, type Answers } from "./staff-harness";
+import { json, me, mountStaff, refused, type Answers } from "./staff-harness";
 
 /** The router is the harness's; the screen reads the pupil's membership id from the params. */
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
@@ -137,6 +137,55 @@ describe("issuing a certificate", () => {
     expect(calls().find((c) => c.line === ISSUE)!.body).toEqual({ templateId: TC, studentMembershipId: ASHA, leftOn: "2026-09-30" });
   });
 
+  it("at a college a transfer certificate asks whether the student was punished for ragging and whether they showed violent behaviour, and sends both answers; a school's asks nothing", async () => {
+    const { calls } = await mountStaff(compose(), "ADMIN", answers(), { me: { ...me("ADMIN"), institutionKind: "COLLEGE" } });
+    await screen.findByRole("header", { name: "ZZ Asha" });
+    expect(screen.queryByText("Was this student punished for ragging?")).toBeNull();
+    await fireEvent.press(screen.getByRole("radio", { name: "ZZ Transfer · मराठी" }));
+    expect(screen.getByText("Was this student punished for ragging?")).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Issue" }));
+    expect(screen.getAllByText("This is required.")).toHaveLength(2);
+    // The second question of the same rule is asked beside it, and one answer alone does not issue the paper.
+    expect(screen.getByText(/persistent violent or aggressive behaviour/)).toBeTruthy();
+    await fireEvent.press(screen.getAllByRole("radio", { name: "No" })[0]!);
+    await fireEvent.press(screen.getByRole("button", { name: "Issue" }));
+    expect(screen.getAllByText("This is required.")).toHaveLength(1);
+    expect(calls().some((c) => c.line === ISSUE)).toBe(false);
+    await fireEvent.press(screen.getAllByRole("radio", { name: "Yes" })[1]!);
+    await fireEvent.press(screen.getByRole("button", { name: "Issue" }));
+    await waitFor(() => expect(calls().some((c) => c.line === ISSUE)).toBe(true));
+    expect(calls().find((c) => c.line === ISSUE)!.body).toEqual({ templateId: TC, studentMembershipId: ASHA, ragging: "NOT_PUNISHED", behaviour: "SHOWN" });
+  });
+
+  it("when some terms have no result there, asks the office to confirm them and sends the confirmation with that paper", async () => {
+    let asked = 0;
+    const PROVISIONAL = "czz0000000000000000tpl04";
+    const { calls } = await mountStaff(
+      compose(),
+      "ADMIN",
+      {
+        ...answers(),
+        [TEMPLATES]: () => json({ ...TEMPLATE_VIEW, templates: [template(PROVISIONAL, "PROVISIONAL", "ZZ Provisional", "en")] }),
+        [ISSUE]: () => (asked++ === 0 ? json({ error: "ZZ 40 of 120 credits here", code: "BAD_REQUEST", issues: { earlierTermsChecked: "ZZ 40 of 120 credits here" } }, 422) : json(ISSUED)),
+      },
+      { me: { ...me("ADMIN"), institutionKind: "COLLEGE" } },
+    );
+    await screen.findByRole("header", { name: "ZZ Asha" });
+    await fireEvent.press(screen.getByRole("radio", { name: "ZZ Provisional · English" }));
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Issue" }));
+    // The words hold for a programme finished by its credits and for one finished by its courses.
+    const tick = await screen.findByRole("checkbox", { name: /passed them all and has completed the programme/ });
+    expect(tick).not.toBeChecked();
+    await fireEvent.press(tick);
+    await fireEvent.press(screen.getByRole("button", { name: "Issue" }));
+    await waitFor(() => expect(calls().filter((c) => c.line === ISSUE)).toHaveLength(2));
+    expect(calls().filter((c) => c.line === ISSUE).map((c) => c.body)).toEqual([
+      { templateId: PROVISIONAL, studentMembershipId: ASHA },
+      { templateId: PROVISIONAL, studentMembershipId: ASHA, earlierTermsChecked: true },
+    ]);
+  });
+
   it("a refused issue is said above the button, which stays", async () => {
     await mountStaff(compose(), "ADMIN", { ...answers(), [ISSUE]: refused("ZZ no year", 409) });
     await screen.findByRole("header", { name: "ZZ Asha" });
@@ -157,7 +206,7 @@ describe("issuing a certificate", () => {
   it("opened with no pupil, offers the records list", async () => {
     mockRouter.params = {};
     await mountStaff(compose(), "ADMIN", answers());
-    expect(await screen.findByText("No pupils yet")).toBeTruthy();
+    expect(await screen.findByText("Choose a pupil")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Pupil records" }));
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/pupil-records");
   });
@@ -181,7 +230,7 @@ describe("requests from families", () => {
     // A study certificate has no active template, so that one cannot be issued from here.
     expect(screen.getAllByRole("button", { name: "Issue this" })[1]).toBeDisabled();
     // With no pupil opened, the form still says so beneath the queue.
-    expect(screen.getByText("No pupils yet")).toBeTruthy();
+    expect(screen.getByText("Choose a pupil")).toBeTruthy();
   });
 
   it("\"Issue this\" puts the pupil and a template of that kind into the form with the purpose, and the issue carries the request", async () => {

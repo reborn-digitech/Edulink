@@ -1,18 +1,21 @@
 import "server-only";
 import type { CourseAttendance, FacultyHome, FamilyAcademics, HodHome, StudentAcademics } from "@edulink/contracts";
 import { db } from "./db";
+import { latestMainResult } from "./exam-first-published";
 import { AccessError } from "./access-error";
 import { assertModuleOn, isModuleOn } from "./modules";
 import { resultsForDepartment } from "./exam-cell-marks";
 import { listProjects } from "./placement-projects";
 import { assertGuardianAccess } from "./tenancy";
 import { parentMaySee } from "./student-consent";
-import { addDaysToKey, isDateKey, todayKey, weekdayOfKey } from "./dates";
-import { academicsCaller, academicsSettings, currentTerm, departmentOfMember, divisionNames, hodDepartment, loadAndRatios, nameOf, namesOf, termView, timetableFor, zoneOf, type Caller } from "./academics";
+import { addDaysToKey, isDateKey, todayKey } from "./dates";
+import { academicsCaller, academicsSettings, currentTerm, departmentOfMember, divisionNames, hodDepartment, loadAndRatios, nameOf, namesOf, teacherLoads, termView, timetableFor, zoneOf, type Caller } from "./academics";
 import { attendanceRows, condonationsFor, lecturesFor } from "./academics-attendance";
 import { releasedMarksFor, toModerateFor } from "./academics-assessment";
 import { coverageBy } from "./academics-coursefile";
 import { registrationViewFor } from "./academics-registration";
+// That file reads this one's answers in turn; both only inside their functions.
+import { lecturesToday } from "./family-college";
 import type { ActiveContext } from "./session";
 
 /**
@@ -24,7 +27,7 @@ import type { ActiveContext } from "./session";
  */
 
 /** One student's row on one course, without whose it is (the reader already knows). */
-const courseOnly = (r: CourseAttendance): CourseAttendance => ({ offeringId: r.offeringId, courseCode: r.courseCode, courseName: r.courseName, held: r.held, attended: r.attended, percent: r.percent, threshold: r.threshold, remaining: r.remaining, canMiss: r.canMiss, condoned: r.condoned, eligible: r.eligible });
+export const courseOnly = (r: CourseAttendance): CourseAttendance => ({ offeringId: r.offeringId, courseCode: r.courseCode, courseName: r.courseName, held: r.held, attended: r.attended, percent: r.percent, threshold: r.threshold, remaining: r.remaining, canMiss: r.canMiss, condoned: r.condoned, eligible: r.eligible, ...(r.parts ? { parts: r.parts } : {}) });
 
 async function offeringSummaries(c: Caller, where: Record<string, unknown>, termId: string | null, today: string, term: { startsOn: string; endsOn: string } | null) {
   if (!termId) return [];
@@ -41,6 +44,7 @@ async function offeringSummaries(c: Caller, where: Record<string, unknown>, term
     namesOf(offerings.map((o) => o.facultyMembershipId)),
   ]);
   return offerings.map((o) => {
+    const short = attendance.filter((a) => a.offeringId === o.id && !a.eligible).map((a) => a.studentMembershipId);
     const k = cov.get(o.id) ?? { planned: 0, taught: 0, behind: false };
     return {
       offeringId: o.id,
@@ -55,7 +59,8 @@ async function offeringSummaries(c: Caller, where: Record<string, unknown>, term
       moderated: o.components.filter((x) => x.moderatedAt).length,
       released: o.components.filter((x) => x.releasedAt).length,
       locked: Boolean(o.lock),
-      defaulters: attendance.filter((a) => a.offeringId === o.id && !a.eligible).length,
+      defaulters: short.length,
+      short,
       facultyName: o.facultyMembershipId ? (names.get(o.facultyMembershipId) ?? null) : null,
     };
   });
@@ -84,14 +89,15 @@ export async function facultyHome(ctx: ActiveContext, day?: string): Promise<Fac
     academicsSettings(c.schoolId),
     departmentOfMember(c.schoolId, c.membershipId),
   ]);
-  const [dept, todayLectures, offerings, groups, toModerate] = await Promise.all([
+  const [dept, todayLectures, offerings, groups, toModerate, loads] = await Promise.all([
     deptId ? db.department.findUnique({ where: { id: deptId }, select: { name: true } }) : Promise.resolve(null),
     lecturesFor(c, shownDay),
     offeringSummaries(c, { facultyMembershipId: c.membershipId }, term?.id ?? null, today, term),
     db.mentoringGroup.count({ where: { schoolId: c.schoolId, facultyMembershipId: c.membershipId, ...(term ? { termId: term.id } : {}) } }),
     toModerateFor(c),
+    teacherLoads(c.schoolId, term?.id ?? null, settings, [{ membershipId: c.membershipId, role: c.role, departmentId: deptId }]),
   ]);
-  const hours = term ? (await db.courseOffering.findMany({ where: { schoolId: c.schoolId, termId: term.id, facultyMembershipId: c.membershipId }, select: { lectureHours: true, tutorialHours: true, practicalHours: true } })).reduce((n, o) => n + o.lectureHours + o.tutorialHours + o.practicalHours, 0) : 0;
+  const { hours, ...load } = loads.get(c.membershipId)!;
   return {
     name: nameOf(me.user),
     departmentName: dept?.name ?? null,
@@ -99,18 +105,19 @@ export async function facultyHome(ctx: ActiveContext, day?: string): Promise<Fac
     today: todayLectures,
     offerings: offerings.map((o) => ({ offeringId: o.offeringId, courseCode: o.courseCode, courseName: o.courseName, divisionName: o.divisionName, registered: o.registered, planned: o.planned, taught: o.taught, behind: o.behind, components: o.components, moderated: o.moderated, released: o.released, locked: o.locked, defaulters: o.defaulters })),
     hours,
+    load,
     settings,
     mentoringGroups: groups,
     toModerate,
   };
 }
 
-/** The department's results for the latest term with a PUBLISHED result run, read through the exams module; null before any. */
+/** The department's results for the term of the newest main examination (a supplementary one alone has no pass rate or toppers, NBA-09), read through the exams module; null before any. */
 async function departmentResults(schoolId: string, departmentId: string): Promise<HodHome["results"]> {
   if (!(await isModuleOn(schoolId, "EXAMS"))) return null;
-  const latest = await db.resultRun.findFirst({ where: { schoolId, status: "PUBLISHED" }, orderBy: { publishedAt: "desc" }, select: { session: { select: { termId: true } } } });
+  const latest = await latestMainResult(schoolId);
   if (!latest) return null;
-  const term = await db.academicTerm.findFirst({ where: { id: latest.session.termId, schoolId }, select: { id: true, name: true } });
+  const term = await db.academicTerm.findFirst({ where: { id: latest.termId, schoolId }, select: { id: true, name: true } });
   if (!term) return null;
   const r = await resultsForDepartment(schoolId, departmentId, term.id);
   if (r.appeared === 0) return null;
@@ -150,7 +157,9 @@ export async function hodHome(ctx: ActiveContext): Promise<HodHome> {
     load,
     ratio: ratios,
     offerings,
-    defaulters: offerings.reduce((n, o) => n + o.defaulters, 0),
+    // One student short in five courses is one student: the courses are counted beside them.
+    defaulters: new Set(offerings.flatMap((o) => o.short)).size,
+    defaulterCourses: offerings.reduce((n, o) => n + o.defaulters, 0),
     condonationsWaiting: condonations.items.length,
     mentoringGroups: groups,
     mentees,
@@ -165,21 +174,20 @@ export async function hodHome(ctx: ActiveContext): Promise<HodHome> {
 
 export async function studentAcademics(ctx: ActiveContext): Promise<StudentAcademics> {
   const c = await academicsCaller(ctx, ["STUDENT"]);
-  const today = todayKey(c.timeZone);
   const registration = await registrationViewFor(c);
   const termId = registration.term?.id ?? null;
-  const [week, attendance, condonations, marks, mentor] = await Promise.all([
+  const [week, today, attendance, condonations, marks, mentor] = await Promise.all([
     timetableFor(c, termId ? { termId } : {}),
+    lecturesToday(c),
     termId ? attendanceRows(c.schoolId, termId, { studentMembershipId: c.membershipId }) : Promise.resolve([]),
     condonationsFor(c, "ALL"),
     termId ? releasedMarksFor(c.membershipId, termId) : Promise.resolve([]),
     db.mentoringMember.findFirst({ where: { studentMembershipId: c.membershipId, ...(termId ? { group: { termId } } : {}) }, select: { group: { select: { name: true, facultyMembershipId: true } } }, orderBy: { id: "desc" } }),
   ]);
   const mentorName = mentor ? (await namesOf([mentor.group.facultyMembershipId])).get(mentor.group.facultyMembershipId) : null;
-  const weekday = weekdayOfKey(today);
   return {
     registration,
-    today: week.cells.filter((x) => x.weekday === weekday),
+    today,
     week,
     attendance: attendance.map(courseOnly),
     condonations: condonations.items,

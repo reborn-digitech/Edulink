@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { UsersThreeIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise } from "@edulink/i18n";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
+import { institutionKindOf } from "@/lib/modules";
 import { duesList } from "@/lib/fees-reports";
 import { formatDateKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
@@ -34,6 +36,7 @@ export default async function DuesPage({ searchParams }: { searchParams: Promise
   const t = await getT();
   const locale = await getLocale();
   const ctx = await requireRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
+  const college = isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL");
   const office = ctx.role === "ADMIN" || ctx.role === "ACCOUNTS";
   const params = await searchParams;
   const status: Status = STATUSES.includes(params.status as Status) ? (params.status as Status) : "all";
@@ -53,7 +56,7 @@ export default async function DuesPage({ searchParams }: { searchParams: Promise
 
   return (
     <div className="space-y-5">
-      <PageHeader title={t("fees.duesTitle")} description={t("fees.duesIntro")} back={{ href: "/admin/fees", label: t("fees.title") }} actions={office ? <RemindButton disabled={!list.year} /> : undefined} />
+      <PageHeader title={t("fees.duesTitle")} description={t(college ? "fees.duesIntroCollege" : "fees.duesIntro")} back={{ href: "/admin/fees", label: t("fees.title") }} actions={office ? <RemindButton disabled={!list.year} /> : undefined} />
 
       <TabBar
         ariaLabel={t("fees.duesTitle")}
@@ -80,7 +83,7 @@ export default async function DuesPage({ searchParams }: { searchParams: Promise
           <table className="w-full text-sm">
             <thead className="text-left text-xs uppercase tracking-wide text-fg-muted">
               <tr>
-                <th className="px-4 py-3 font-medium">{t("fees.duesColPupil")}</th>
+                <th className="px-4 py-3 font-medium">{t(college ? "fees.colStudent" : "fees.duesColPupil")}</th>
                 <th className="px-4 py-3 font-medium">{t("fees.duesColClass")}</th>
                 <th className="px-4 py-3 text-right font-medium">{t("fees.duesColDue")}</th>
                 <th className="px-4 py-3 text-right font-medium">{t("fees.duesColPaid")}</th>
@@ -111,7 +114,10 @@ export default async function DuesPage({ searchParams }: { searchParams: Promise
                   <td className="px-4 py-3 text-fg-muted">{r.className ?? r.gradeLevel ?? "—"}</td>
                   <td className="px-4 py-3 text-right">{money(r.netPaise)}</td>
                   <td className="px-4 py-3 text-right text-ok">{money(r.paidPaise)}</td>
-                  <td className="px-4 py-3 text-right font-medium">{money(r.outstandingPaise)}</td>
+                  <td className="px-4 py-3 text-right font-medium">
+                    {money(r.outstandingPaise)}
+                    {r.awaitedPaise ? <span className="block text-xs font-normal text-fg-muted">{t("fees.scholarshipAwaited", { amount: money(r.awaitedPaise) })}</span> : null}
+                  </td>
                   <td className={`px-4 py-3 text-right ${r.overduePaise > 0 ? "font-medium text-danger" : "text-fg-muted"}`}>{money(r.overduePaise)}</td>
                   <td className="px-4 py-3 text-fg-muted">{r.nextDueKey ? formatDateKey(r.nextDueKey, { day: "numeric", month: "short" }, locale) : "—"}</td>
                 </tr>

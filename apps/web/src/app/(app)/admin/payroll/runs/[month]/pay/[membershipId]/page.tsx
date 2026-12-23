@@ -6,7 +6,7 @@ import { formatPaise } from "@edulink/i18n";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
-import { TextField } from "@/components/ui/field";
+import { DateField, TextField } from "@/components/ui/field";
 import { ActionForm } from "@/components/ui/action-form";
 import { ModuleOff } from "@/components/module-off";
 import { ModuleFlash, LINK } from "@/components/module-flash";
@@ -101,7 +101,7 @@ export default async function PayFromUpiApp({ params, searchParams }: { params: 
                 <input type="hidden" name="amountPaise" value={intent.amountPaise} />
                 <input type="hidden" name="mode" value="UPI" />
                 <input type="hidden" name="back" value="pay" />
-                <TextField label={t("salaryPay.fieldPaidOn")} name="paidOn" type="date" required defaultValue={today} min={`${month}-01`} max={today} />
+                <DateField label={t("salaryPay.fieldPaidOn")} name="paidOn" required defaultValue={today} min={`${month}-01`} max={today} />
                 <TextField label={t("salaryPay.fieldReference")} name="reference" required maxLength={22} autoComplete="off" inputMode="text" hint={t("salaryPay.fieldReferenceHint")} />
                 <TextField label={t("salaryPay.fieldNote")} name="note" maxLength={300} className="sm:col-span-2" />
                 <div className="sm:col-span-2">

@@ -29,20 +29,19 @@ export default async function ResearchDeskPage() {
   const t = await getT();
   if (!moduleOn) return <ModuleOff page module="IQAC" t={t} college />;
   const d = await researchDesk(ctx);
-  const pubs = d.perFaculty.reduce((a, f) => a + f.publications, 0);
-  const projects = d.perFaculty.reduce((a, f) => a + f.projects, 0);
-  const lakhs = Math.round(d.perFaculty.reduce((a, f) => a + f.amountLakhs, 0) * 100) / 100;
   // The API-score columns are the office's and the head's (A3-S-11): the duty's holder reads the counts only.
   const showApi = d.perFaculty.some((f) => f.apiScoreInputs !== null);
   return (
     <div className="space-y-6">
-      <PageHeader title={t("duties.research.title")} description={t("duties.research.intro")} />
+      <PageHeader title={t("duties.research.title")} description={t(showApi ? "duties.research.intro" : "duties.research.introDuty")} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatTile label={t("duties.research.statItems")} value={d.items.length} />
-        <StatTile label={t("duties.research.statPublications")} value={pubs} />
-        <StatTile label={t("duties.research.statProjects")} value={projects} />
-        <StatTile label={t("duties.research.statLakhs")} value={lakhs} />
+        <StatTile label={t("duties.research.statItems")} value={d.totals.items} />
+        <StatTile label={t("duties.research.statPublications")} value={d.totals.publications} />
+        <StatTile label={t("duties.research.statProjects")} value={d.totals.projects} />
+        <StatTile label={t("duties.research.statLakhs")} value={d.totals.amountLakhs} />
       </div>
+      {d.totals.seedGrants ? <p className="text-sm text-fg-muted">{t("duties.research.seedGrantsLine", { n: d.totals.seedGrants })}</p> : null}
+      {d.totals.fromYear !== null && d.totals.toYear !== null ? <p className="text-sm text-fg-muted">{t("duties.research.totalsNote", { years: d.totals.fromYear === d.totals.toYear ? String(d.totals.fromYear) : `${d.totals.fromYear}–${d.totals.toYear}` })}</p> : null}
       <Card>
         <CardHeader icon={<MedalIcon weight="duotone" className="size-5" />} title={t("duties.research.facultyTitle")} description={t(showApi ? "duties.research.facultyBody" : "duties.research.facultyBodyDuty")} />
         <CardBody>

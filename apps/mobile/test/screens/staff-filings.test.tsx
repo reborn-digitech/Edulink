@@ -64,8 +64,8 @@ describe("the filings for the office", () => {
     expect(screen.getByRole("radio", { name: "Maharashtra State Board (MSBSHSE)" }).props.accessibilityState.checked).toBe(true);
     expect(within(screen.getByLabelText("Management")).getByRole("radio", { name: "Not set" }).props.accessibilityState.checked).toBe(true);
     expect(screen.getByLabelText("Region or state: Pune · Maharashtra · 411001")).toBeTruthy();
-    expect(screen.getByText("40 of 48 pupils have every UDISE+ field")).toBeTruthy();
-    expect(screen.getByText("9 of 10 teachers have every profile field")).toBeTruthy();
+    expect(screen.getByText("Pupils with every UDISE+ field: 40 of 48")).toBeTruthy();
+    expect(screen.getByText("Teachers with every profile field: 9 of 10")).toBeTruthy();
     expect(screen.getByText("3 pupils have no name in the school’s script")).toBeTruthy();
     expect(screen.getByText("Below-poverty-line card")).toBeTruthy();
     expect(screen.getByText("8")).toBeTruthy();
@@ -118,7 +118,7 @@ describe("the filings for the office", () => {
     expect(screen.getByRole("radio", { name: "CBSE" }).props.accessibilityState.disabled).toBe(true);
     expect(screen.queryByRole("button", { name: "Save: What the portals know the school as" })).toBeNull();
     expect(screen.queryByRole("button", { name: /^Share: / })).toBeNull();
-    expect(screen.getByText("40 of 48 pupils have every UDISE+ field")).toBeTruthy();
+    expect(screen.getByText("Pupils with every UDISE+ field: 40 of 48")).toBeTruthy();
     expect(screen.getByText("UDISE+ teacher profile")).toBeTruthy();
   });
 

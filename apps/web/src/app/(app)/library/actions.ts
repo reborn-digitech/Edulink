@@ -204,7 +204,7 @@ export async function cancelReservationAction(previous: FormState, formData: For
 export async function noticesAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx): Promise<Done> => {
     const r = await sendOverdueNotices(ctx);
-    return { key: "library.noticesSent", vars: { sent: r.sent, already: r.already } };
+    return r.left > 0 ? { key: "library.noticesSentMore", vars: { sent: r.sent, already: r.already, left: r.left } } : { key: "library.noticesSent", vars: { sent: r.sent, already: r.already } };
   });
 }
 

@@ -55,6 +55,16 @@ export async function hasStream(schoolId: string | null | undefined, stream: Str
   return (await streamsOf(schoolId)).includes(stream);
 }
 
+/**
+ * Which of these colleges run a programme recorded under AICTE, whatever their streams (an arts or commerce college's
+ * BBA). A pharmacy programme does not count: the Pharmacy Council alone decides on it. One with no stream recorded is
+ * read as the college's only stream, as the disclosure reads it (underAicte).
+ */
+export async function collegesWithAicteProgramme(schoolIds: string[]): Promise<Set<string>> {
+  const rows = await db.programme.findMany({ where: { schoolId: { in: schoolIds }, regulator: "AICTE", archivedAt: null }, select: { schoolId: true, stream: true, school: { select: { streamsJson: true } } } });
+  return new Set(rows.filter((p) => (p.stream ?? parseStreams(p.school.streamsJson).join()) !== "PHARMACY").map((p) => p.schoolId));
+}
+
 /** The union of these streams' presets (presetUnion in the contracts): the one reading every page and library shares. */
 export function streamPreset(streams: readonly StreamCode[]): StreamPreset {
   return presetUnion(streams);

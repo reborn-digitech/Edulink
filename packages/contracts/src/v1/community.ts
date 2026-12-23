@@ -33,10 +33,12 @@ export const communityMentoringOptionsSchema = z.object({
   ),
   openRequests: count,
   maxOpenRequests: count,
+  /** Whether adult college students, who agree for themselves, are among those this reader's screen is about (22 Dec 2026); an adult student's own answer included. */
+  adultsDecide: z.boolean().optional(),
 });
 export type CommunityMentoringOptions = z.infer<typeof communityMentoringOptionsSchema>;
 
-/** POST /api/v1/community/mentoring/pair — staff pair a pupil with a published expert; a guardian is asked next. */
+/** POST /api/v1/community/mentoring/pair — staff pair a pupil with a published expert; a guardian, or an adult college student, is asked next. */
 export const communityMentorPairSchema = z.object({
   expertProfileId: cuid,
   studentMembershipId: cuid,
@@ -53,7 +55,7 @@ export const communityMentorAskSchema = z.object({
   purpose: z.string().max(2_000),
 });
 
-/** POST /api/v1/community/mentoring/{threadId}/decide — the office agrees (a guardian is asked) or declines with a reason the pupil reads. */
+/** POST /api/v1/community/mentoring/{threadId}/decide — the office agrees (a guardian, or an adult college student, is asked) or declines with a reason the pupil reads. */
 export const communityMentorDecideSchema = z.object({
   approve: z.boolean(),
   reason: z.string().trim().max(1_000).optional(),
@@ -89,8 +91,12 @@ export const communitySchoolProfileSchema = z.object({
   ours: z.boolean(),
   published: z.boolean(),
   verified: z.boolean(),
+  /** For the phones installed before `foundedYear`: the founding year, else the year the account was made. Draw `foundedYear`, never this. */
   sinceYear: z.number().int(),
-  metrics: z.object({ pupils: count, teachers: count, classes: count }),
+  /** The founding year the school gives on its published website; null when it is kept nowhere. */
+  foundedYear: z.number().int().nullable().optional(),
+  /** `programmes` at a college alone, null at a school. */
+  metrics: z.object({ pupils: count, teachers: count, classes: count, programmes: count.nullable().optional() }),
   achievements: z.array(z.object({ competitionTitle: z.string(), bestRank: z.number().int().nullable(), participants: count })),
   highlights: z.array(z.object({ id: z.string(), title: z.string(), category: z.string(), createdAt: iso })),
   canEnquire: z.boolean(),

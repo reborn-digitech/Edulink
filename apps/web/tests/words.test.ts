@@ -35,8 +35,21 @@ describe("numbers in words", () => {
     expect(numberToWords(1998, "mr")).toBe("एक हजार नऊशे अठ्ठ्याण्णव");
   });
 
+  it("writes a lakh and a crore, as a payslip and an invoice pay them", () => {
+    expect(numberToWords(100_000)).toBe("one lakh");
+    expect(numberToWords(110_320)).toBe("one lakh ten thousand three hundred and twenty");
+    expect(numberToWords(2_00_005)).toBe("two lakh and five");
+    expect(numberToWords(1_00_00_000)).toBe("one crore");
+    expect(numberToWords(99_99_99_999)).toBe("ninety-nine crore ninety-nine lakh ninety-nine thousand nine hundred and ninety-nine");
+    expect(numberToWords(110_320, "hi")).toBe("एक लाख दस हज़ार तीन सौ बीस");
+    expect(numberToWords(1_25_00_000, "hi")).toBe("एक करोड़ पच्चीस लाख");
+    expect(numberToWords(110_320, "mr")).toBe("एक लाख दहा हजार तीनशे वीस");
+    expect(numberToWords(1_25_00_000, "mr")).toBe("एक कोटी पंचवीस लाख");
+  });
+
   it("refuses what it cannot say", () => {
-    expect(numberToWords(100_000)).toBe("100000");
+    expect(numberToWords(1_00_00_00_000)).toBe("1000000000");
+    expect(numberToWords(1.5)).toBe("1.5");
     expect(numberToWords(-3)).toBe("-3");
   });
 });

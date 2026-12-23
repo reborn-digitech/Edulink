@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { realDateKey } from "./calendar-keys";
+import { socialCategorySchema } from "./college-office";
 
 /**
  * Certificates the office designs and issues — transfer certificate, Nirgam
@@ -230,6 +231,14 @@ export const pupilRecordSaveSchema = z.object({
   vocationalTradeId: z.string().trim().regex(/^[0-9A-Za-z-]{0,20}$/).optional(),
   vocationalJobRoleId: z.string().trim().regex(/^[0-9A-Za-z-]{0,20}$/).optional(),
   vocationalExamAppeared: yesNo.optional(),
+  /**
+   * A COLLEGE STUDENT'S RECORD ALONE; from a school each changes nothing. The social category by the college's own list
+   * (college-office.ts), which wins over `category`: a phone in use goes on sending the schools' codes there. The
+   * student's own phone and email: never a sign-in and never messaged. A blank clears; left out: as it stands.
+   */
+  socialCategory: z.union([socialCategorySchema, z.literal("")]).optional(),
+  studentPhone: z.string().trim().max(24).optional(),
+  studentEmail: z.union([z.string().trim().email().max(200), z.literal("")]).optional(),
 });
 export type PupilRecordSave = z.infer<typeof pupilRecordSaveSchema>;
 
@@ -282,6 +291,9 @@ export const pupilRecordSchema = z.object({
   vocationalTradeId: z.string().nullable().default(null),
   vocationalJobRoleId: z.string().nullable().default(null),
   vocationalExamAppeared: z.string().nullable().default(null),
+  /** A college student's own phone and email; not sent for a school's pupil. */
+  studentPhone: z.string().nullable().optional(),
+  studentEmail: z.string().nullable().optional(),
   requestedAt: iso.nullable(),
   familyFilledAt: iso.nullable(),
   updatedAt: iso.nullable(),
@@ -455,6 +467,11 @@ export const pupilRecordViewSchema = z.object({
    * The form says so under the field. Absent from an older server.
    */
   penCopyClearable: z.boolean().optional(),
+  /**
+   * At a college, the social categories its record picks from (college-office.ts), null until the State is in the
+   * college's address. Left out at a school, whose list is PUPIL_CATEGORIES, and by an older server.
+   */
+  collegeCategories: z.array(z.string()).nullable().optional(),
   /** The pending correction to the PEN, if any, and what this reader may do about it. */
   penChange: penChangeRequestSchema.nullable(),
 });
@@ -504,6 +521,18 @@ export const recordRequestedSchema = z.object({ asked: count, families: count })
 /* Issuing                                                                      */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * The office's answer when it issues a college's two leaving papers: whether the student was punished for ragging (UGC
+ * regulation of 2009, 6.4(m)). It is the office's own word, printed as given. Where an order for ragging stands
+ * against the student the form says so beside the question, and nothing else of the case.
+ */
+export const RAGGING_ANSWERS = ["NOT_PUNISHED", "PUNISHED"] as const;
+export const raggingAnswerSchema = z.enum(RAGGING_ANSWERS);
+export type RaggingAnswer = z.infer<typeof raggingAnswerSchema>;
+/** The second entry the same rule asks of the same papers: persistent violent or aggressive behaviour, or an inclination to harm others, during the course. The office's own word too. */
+export const BEHAVIOUR_ANSWERS = ["NOT_SHOWN", "SHOWN"] as const;
+export const behaviourAnswerSchema = z.enum(BEHAVIOUR_ANSWERS);
+export type BehaviourAnswer = z.infer<typeof behaviourAnswerSchema>;
 /** POST /api/v1/office/certificates — issue one certificate to one pupil from a template. */
 export const certificateIssueSchema = z.object({
   templateId: cuid,
@@ -515,6 +544,12 @@ export const certificateIssueSchema = z.object({
   leftOn: realDateKey.optional(),
   /** Issued from a family's request: the request is marked issued and points at the paper. */
   requestId: cuid.optional(),
+  /** Asked for a college's leaving papers alone: the transfer (or Nirgam Utara) and the migration certificate. */
+  ragging: raggingAnswerSchema.optional(),
+  /** Asked with `ragging`, for the same papers. */
+  behaviour: behaviourAnswerSchema.optional(),
+  /** A provisional or course completion certificate where some terms have no result here: the office's word, for this one paper, that it checked them in the college's own records. */
+  earlierTermsChecked: z.boolean().optional(),
 });
 
 export const issuedCertificateSchema = z.object({

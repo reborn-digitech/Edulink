@@ -10,6 +10,8 @@ import { EmptyState } from "@/components/ui/states";
 import { Badge } from "@/components/ui/badge";
 import { ClassRowActions } from "./row-actions";
 import { getT } from "@/lib/i18n/server";
+import { institutionKindOf } from "@/lib/modules";
+import { isCollegeKind } from "@/lib/institution";
 import { PersonLink } from "@/components/person-link";
 import { DataToolbar } from "@/components/ui/data-toolbar";
 import { PageHeader } from "@/components/ui/page-header";
@@ -54,6 +56,7 @@ export default async function ClassesPage({
     orderBy: { name: "asc" },
   });
 
+  const college = isCollegeKind(await institutionKindOf(ctx.schoolId));
   const [archivedCount, activeCount] = await Promise.all([
     db.class.count({ where: { schoolId: ctx.schoolId, archivedAt: { not: null } } }),
     db.class.count({ where: { schoolId: ctx.schoolId, archivedAt: null } }),
@@ -89,7 +92,7 @@ export default async function ClassesPage({
                 : t("classes.activeCountMany", { count: activeCount })} />
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="secondary" icon={<GraduationCapIcon weight="bold" />}>
-            <Link href="/admin/promotion">{t("promotion.link")}</Link>
+            <Link href="/admin/promotion">{t(college ? "promotion.collegeLink" : "promotion.link")}</Link>
           </Button>
           <Button asChild icon={<PlusIcon weight="bold" />}>
             <Link href="/admin/classes/new">{t("classes.newClass")}</Link>

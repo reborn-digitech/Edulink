@@ -1,14 +1,16 @@
-import { purchaseRecordSaveSchema, purchaseRecordSchema, purchaseRecordsSchema } from "@edulink/contracts";
+import { purchaseRecordSaveSchema, purchaseRecordSchema, purchaseRecordsQuerySchema, purchaseRecordsSchema } from "@edulink/contracts";
 import { requireApiRole } from "@/lib/tenancy";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { listPurchases, recordPurchase } from "@/lib/inventory";
 import { moduleFailure } from "@/lib/rule-refusal";
 
-/** GET /api/v1/admin/inventory/purchases — the bills, newest first. */
-export async function GET() {
+/** GET /api/v1/admin/inventory/purchases — the bills, newest first; ?heads=missing those with a line that carries no head of spending. */
+export async function GET(request: Request) {
   try {
     const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
-    return ok(purchaseRecordsSchema.parse(await listPurchases(ctx)));
+    const q = purchaseRecordsQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
+    if (!q.success) return apiInvalid(q);
+    return ok(purchaseRecordsSchema.parse(await listPurchases(ctx, { unheaded: q.data.heads === "missing" })));
   } catch (error) {
     return moduleFailure(error, "api/v1/admin/inventory/purchases");
   }

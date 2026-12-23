@@ -257,7 +257,8 @@ export function AppRuntime({ owner }: { owner: string | null | undefined }) {
         className={cn(
           "fixed inset-x-0 top-0 z-[90] flex items-center justify-center gap-2",
           "bg-warn px-4 py-2 pt-[calc(env(safe-area-inset-top,0px)+0.5rem)] text-sm font-semibold text-status-fg",
-          "transition-transform duration-[var(--dur)] ease-[var(--ease-out)]",
+          // Off the top of a screen is the foot of the sheet before on paper: a page printed online said "Offline" over its own lines.
+          "transition-transform duration-[var(--dur)] ease-[var(--ease-out)] print:hidden",
           online ? "-translate-y-full" : "translate-y-0",
         )}
       >
@@ -275,7 +276,7 @@ export function AppRuntime({ owner }: { owner: string | null | undefined }) {
       </div>
 
       {updateReady && (
-        <div className="fixed inset-x-0 bottom-0 z-[95] flex items-center justify-center gap-3 border-t border-border bg-surface px-4 py-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] shadow-lg">
+        <div className="fixed inset-x-0 bottom-0 z-[95] flex items-center justify-center gap-3 border-t border-border bg-surface px-4 py-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] shadow-lg print:hidden">
           <span className="text-sm font-medium text-fg">{t("ui.newVersion")}</span>
           <button
             type="button"

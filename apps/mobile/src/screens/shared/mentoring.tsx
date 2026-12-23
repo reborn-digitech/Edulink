@@ -10,6 +10,7 @@ import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
+import { useCollege } from "@/lib/institution";
 import { useRole, useSession } from "@/lib/session";
 import { Chips } from "../staff/shared";
 import { Note, Pill, relativeTime } from "../family/shared";
@@ -48,7 +49,15 @@ export function Mentoring() {
   const data = query.data;
   const threads = data?.threads ?? [];
   const shown = status ? threads.filter((x) => x.status === status) : threads;
-  const waiting = threads.filter((x) => x.awaitingConsent).length;
+  // Who agrees and who reads, in the words that are true for this reader (an adult at a college, 22 Dec 2026).
+  const adults = data?.adultsDecide === true;
+  const own = adults && role === "STUDENT";
+  // A college's words by the kind of the place, whatever the age: a student under 18 is no school's pupil, and a
+  // guardian's session names no place, so theirs follow the children's.
+  const atCollege = useCollege();
+  const college = adults || atCollege || (session.status === "signed-in" && session.me.childrenAtCollegesOnly === true);
+  // Waiting for this reader's own yes: a guardian's, or an adult student's for themself.
+  const waiting = threads.filter((x) => x.awaitingConsent && (role === "PARENT" ? !x.studentDecides : own)).length;
   const isStaff = role === "ADMIN" || role === "TEACHER";
   const reviews = role === "ADMIN" || role === "PRINCIPAL";
   const requests = reviews ? (data?.requests ?? []) : [];
@@ -62,7 +71,7 @@ export function Mentoring() {
   };
 
   return (
-    <Screen title={t("feature.mentoring")} description={t("mentoring.intro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("feature.mentoring")} description={t(own ? "mentoring.introOwn" : college ? (role === "STUDENT" ? "mentoring.introUnder18" : "mentoring.introCollege") : "mentoring.intro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} planFrom={query.error} onRetry={() => void query.refetch()} /> : null}
       {data ? (
@@ -78,9 +87,9 @@ export function Mentoring() {
           {isStaff ? <Button label={t("mentoring.setUp")} variant="secondary" onPress={setUp} /> : null}
           {mayAsk ? <Button label={t("mentoring.askTitle")} variant="secondary" onPress={setUp} /> : null}
           {requests.length > 0 ? (
-            <Card title={requests.length === 1 ? t("mentoring.askingOne") : t("mentoring.askingMany", { count: requests.length })}>
+            <Card title={t(requests.length === 1 ? (college ? "mentoring.askingCollegeOne" : "mentoring.askingOne") : college ? "mentoring.askingCollegeMany" : "mentoring.askingMany", { count: requests.length })}>
               <Text variant="xs" tone="muted">
-                {t("mentoring.decisionFirst")}
+                {t(adults ? "mentoring.decisionFirstCollege" : "mentoring.decisionFirst")}
               </Text>
               {requests.map((r) => (
                 <Row key={r.threadId} title={`${r.studentName} & ${r.expertName}`} caption={`${r.purpose} · ${t("mentoring.askedAgo", { when: relativeTime(r.askedAt, locale) })}`} right={r.expertVerified ? <Text variant="xs" tone="accent" bold>{t("mentoring.checked")}</Text> : null} />
@@ -88,9 +97,9 @@ export function Mentoring() {
               <Button label={t("mentoring.reviewRequests")} onPress={setUp} />
             </Card>
           ) : null}
-          {role === "PARENT" && waiting > 0 ? (
+          {waiting > 0 ? (
             <Note tone="warn">
-              <Text variant="sm">{t("mentoring.needsYourAgreement", { count: waiting })}</Text>
+              <Text variant="sm">{waiting === 1 ? t("mentoring.needsYourAgreementOne") : t("mentoring.needsYourAgreement", { count: waiting })}</Text>
             </Note>
           ) : null}
           {threads.length > 2 || status ? (
@@ -105,7 +114,7 @@ export function Mentoring() {
             />
           ) : null}
           {threads.length === 0 ? (
-            <Empty title={t("mentoring.emptyTitle")} body={t("mentoring.emptyBody")} action={door()} />
+            <Empty title={t("mentoring.emptyTitle")} body={t(college ? "mentoring.emptyBodyCollege" : "mentoring.emptyBody")} action={door()} />
           ) : shown.length === 0 ? (
             <Empty title={t("common.noResultsTitle")} body={t("common.noResultsBody")} action={<Button label={t("vacancies.filterAll")} variant="secondary" onPress={() => setStatus("")} />} />
           ) : (
@@ -117,7 +126,7 @@ export function Mentoring() {
                   caption={thread.purpose}
                   right={
                     <View style={{ alignItems: "flex-end", gap: th.space[1] }}>
-                      <Pill tone={thread.status === "ACTIVE" ? "ok" : thread.status === "CLOSED" ? "muted" : "warn"} label={thread.awaitingConsent ? t("mentoring.waitingForGuardian") : t(STATUS_KEY[thread.status] ?? "mentoring.statusActive")} />
+                      <Pill tone={thread.status === "ACTIVE" ? "ok" : thread.status === "CLOSED" ? "muted" : "warn"} label={thread.awaitingConsent ? t(thread.studentDecides ? (own ? "mentoring.waitingForYou" : "mentoring.waitingForStudent") : "mentoring.waitingForGuardian") : t(STATUS_KEY[thread.status] ?? "mentoring.statusActive")} />
                       {thread.unread > 0 ? (
                         <Text variant="xs" bold tone="accent">
                           {t("mentoring.newCount", { count: thread.unread })}

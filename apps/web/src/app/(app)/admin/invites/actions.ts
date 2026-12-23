@@ -9,7 +9,9 @@ import { parseInviteCsv } from "@/lib/csv";
 import { localeForAddress, sendTeacherInvite } from "@/lib/email";
 import { audit } from "@/lib/audit";
 import { scrubbedError } from "@/lib/metrics";
+import { isCollegeKind } from "@/lib/institution";
 import { resendInviteFor } from "@/lib/invites";
+import { notify } from "@/lib/notify";
 import { INVITE_TTL_DAYS, INVITABLE_ROLES, invitableRolesFor, type InvitableRole } from "@/lib/constants";
 import { INVITE_EMAILS_DAILY } from "@/lib/rate-limit";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
@@ -149,6 +151,7 @@ export async function createInvites(input: {
   const inviterName = ctx.user.preferredName ?? ctx.user.name;
 
   const outcomes: InviteOutcome[] = [];
+  const made: string[] = [];
   let sent = 0;
 
   for (const row of valid) {
@@ -203,6 +206,7 @@ export async function createInvites(input: {
           expiresAt: new Date(Date.now() + INVITE_TTL_DAYS * 86_400_000),
         },
       });
+      made.push(row.email);
 
       await sendTeacherInvite(
         row.email,
@@ -234,6 +238,15 @@ export async function createInvites(input: {
     action: "invite.create",
     meta: { role, requested: valid.length, sent, skipped: outcomes.length - sent },
   });
+
+  // A college's principal is told at once that somebody else is asked to the post: whoever takes it opens the case desk as they do.
+  if (role === "PRINCIPAL" && isCollegeKind(kindRow?.kind) && made.length > 0) {
+    const heads = await db.membership.findMany({ where: { schoolId: ctx.schoolId, role: "PRINCIPAL", status: "ACTIVE", leftAt: null, userId: { not: ctx.user.id } }, select: { userId: true } });
+    const who = `${made.slice(0, 3).join(", ")}${made.length > 3 ? ` +${made.length - 3}` : ""}`;
+    for (const { userId } of heads) {
+      await notify({ userId, schoolId: ctx.schoolId, kind: "SYSTEM", titleKey: "invites.notifyPrincipalTitle", bodyKey: "invites.notifyPrincipalBody", bodyVars: { who } }).catch((error) => console.error("[createInvites] the principal was not told", scrubbedError(error)));
+    }
+  }
 
   revalidatePath("/admin/invites");
   revalidatePath("/admin");

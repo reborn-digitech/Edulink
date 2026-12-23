@@ -17,6 +17,7 @@ import { IqacFlash } from "@/components/iqac/parts";
 import { CouncilWorksheet } from "@/components/iqac/council-worksheet";
 import { NbaInsightsSection } from "@/components/iqac/insights";
 import { nbaInsights } from "@/lib/iqac-insights";
+import { FormerNote, NbaReportPage, nbaCourses } from "@/components/iqac/nba-report-page";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * report and the principal signs it off; a department or a college the SAR
  * is not for is told so.
  */
-export default async function HodNbaPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; year?: string }> }) {
+export default async function HodNbaPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; year?: string; departmentId?: string; programmeId?: string }> }) {
   const ctx = await requireRole("HOD");
   const [query, t, locale] = await Promise.all([searchParams, getT(), getLocale()]);
   if (!(await isModuleOn(ctx.schoolId, "IQAC"))) {
@@ -38,6 +39,18 @@ export default async function HodNbaPage({ searchParams }: { searchParams: Promi
       <div className="space-y-5">
         <PageHeader title={t("councilFilings.hodTitle")} />
         <ModuleOff module="IQAC" t={t} college />
+      </div>
+    );
+  }
+  // The Board's present format (24 Dec 2026): by course, once it is open to the college. A department named without a course is a former report's.
+  const present = await nbaCourses(ctx);
+  const former = !query.programmeId && Boolean(query.departmentId);
+  if (present && !former) {
+    return (
+      <div className="space-y-5">
+        <PageHeader title={t("councilFilings.hodTitle")} description={t("nbaReport.page.hodCardBody")} />
+        <IqacFlash ok={query.ok} error={query.error} />
+        {await NbaReportPage({ ctx, t, locale, here: "/hod/nba", simulator: "/hod/nba/simulator", asked: query, of: present })}
       </div>
     );
   }
@@ -49,17 +62,23 @@ export default async function HodNbaPage({ searchParams }: { searchParams: Promi
   if ((await filingsOf(ctx.schoolId)).includes("NBA_SAR")) {
     try {
       // Actionable insights (5 Oct 2026) read the same department and year as the worksheet.
-      view = await councilView(ctx, "NBA_SAR", { year });
-      insights = await nbaInsights(ctx, { year: view.year });
+      // A person who heads two departments comes from a visit of either; councilView refuses one they do not head.
+      // With a programme named, the insights are that programme's and the worksheet its department's, of the same year.
+      insights = query.programmeId ? await nbaInsights(ctx, { year, programmeId: query.programmeId }) : null;
+      view = await councilView(ctx, "NBA_SAR", { year: insights?.year ?? year, departmentId: insights?.departmentId ?? (query.departmentId || undefined) });
+      // Beside a former worksheet the advice, a present course's by then, would be of another report.
+      if (!present) insights ??= await nbaInsights(ctx, { year: view.year, departmentId: view.departmentId ?? undefined });
     } catch (error) {
       if (!(error instanceof AccessError) && !(error instanceof RuleRefusal)) throw error;
-      refusal = t(error.key);
+      refusal = t(error.key, error.vars);
     }
   }
+  const programme = insights?.programmeId ? `&programmeId=${insights.programmeId}` : "";
   return (
     <div className="space-y-5">
       <PageHeader title={t("councilFilings.hodTitle")} description={t("councilFilings.hodIntro")} />
       <IqacFlash ok={query.ok} error={query.error} />
+      {present || view ? <FormerNote t={t} here={present ? "/hod/nba" : null} /> : null}
       {!view ? (
         <EmptyState
           title={t("councilFilings.hodNotApplicable")}
@@ -75,6 +94,8 @@ export default async function HodNbaPage({ searchParams }: { searchParams: Promi
           <Card>
             <CardBody className="pt-5">
               <form method="get" action="/hod/nba" className="grid gap-3 sm:grid-cols-4 sm:items-end">
+                {view.departmentId ? <input type="hidden" name="departmentId" value={view.departmentId} /> : null}
+                {insights?.programmeId ? <input type="hidden" name="programmeId" value={insights.programmeId} /> : null}
                 <TextField name="year" type="number" min={2000} max={2100} label={t("iqac.yearField")} hint={t("iqac.yearHint")} defaultValue={view.year} />
                 <Button type="submit" variant="secondary">
                   {t("councilFilings.showButton")}
@@ -83,8 +104,8 @@ export default async function HodNbaPage({ searchParams }: { searchParams: Promi
             </CardBody>
           </Card>
           <p className="text-sm text-fg-muted">{view.departmentName}</p>
-          {insights ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} simulatorHref={`/hod/nba/simulator?year=${view.year}`} /> : null}
-          <CouncilWorksheet t={t} locale={locale} view={view} back={`/hod/nba?year=${view.year}`} />
+          {insights ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} simulatorHref={`/hod/nba/simulator?year=${view.year}${programme}`} /> : null}
+          <CouncilWorksheet t={t} locale={locale} view={view} back={`/hod/nba?year=${view.year}${view.departmentId ? `&departmentId=${view.departmentId}` : ""}${programme}`} />
         </>
       )}
     </div>

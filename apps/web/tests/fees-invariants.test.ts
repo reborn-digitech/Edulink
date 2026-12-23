@@ -100,7 +100,9 @@ describe("salary payments are the school's record of a transfer it made itself",
 describe("invariant 3 — the amount a family pays is the sum of its dues, nothing added", () => {
   it("the checkout amount is computed on the server from the demands, and the order is refused if the gateway reports another amount", () => {
     const payments = read("src/lib/fees-payments.ts");
-    expect(payments).toMatch(/const amountPaise = demands\.reduce\(\(a, d\) => a \+ d\.netPaise - d\.paidPaise, 0\)/);
+    // What is left of each chosen demand, less the scholarship the State still owes on it, and nothing else (22 Dec 2026).
+    expect(payments).toMatch(/const own = demands\.map\(\(d\) => \(\{ id: d\.id, paise: d\.netPaise - d\.paidPaise - \(awaited\.get\(d\.id\) \?\? 0\) \}\)\)\.filter\(\(d\) => d\.paise > 0\);/);
+    expect(payments).toMatch(/const amountPaise = own\.reduce\(\(a, d\) => a \+ d\.paise, 0\);/);
     expect(payments).toMatch(/if \(p\.amountPaise !== input\.amountPaise\)/);
     expect(payments).toMatch(/refuseOverpayment/);
   });

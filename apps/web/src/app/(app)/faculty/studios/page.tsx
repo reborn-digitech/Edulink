@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GavelIcon, PaletteIcon } from "@phosphor-icons/react/ssr";
+import { ActionForm } from "@/components/ui/action-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { SelectField } from "@/components/ui/field";
 // A sheet cell's input takes the kit's field look (fieldClass), compacted to the 44 px target (integration, 11 Oct 2026).
 import { fieldClass } from "@/components/ui/field-class";
+import { OpenedWith } from "@/components/ui/opened-with";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { TableScroll } from "@/components/ui/table-scroll";
@@ -65,7 +67,7 @@ export default async function FacultyStudiosPage({ searchParams }: { searchParam
                 <p className="text-fg-muted">{j.signedAt ? t("duties.studio.signedLine", { name: j.signedByName ?? "" }) : t("duties.studio.unsignedLine", { marked: j.marked, students: j.students })}</p>
               </div>
               {j.canMark ? (
-                <form action={saveJuryMarksAction} className="space-y-3">
+                <ActionForm action={saveJuryMarksAction} className="space-y-3">
                   <input type="hidden" name="juryId" value={j.id} />
                   <TableScroll label={t("duties.studio.sheetTitle")}>
                     <table className="w-full text-sm">
@@ -82,6 +84,7 @@ export default async function FacultyStudiosPage({ searchParams }: { searchParam
                           <tr key={row.studentMembershipId}>
                             <td className={TD}>
                               <input type="hidden" name="student" value={row.studentMembershipId} />
+                              <OpenedWith name={`was_${row.studentMembershipId}`} value={JSON.stringify(row.entered ? { marks: row.marks, remark: row.remark } : null)} boxes={[`marks_${row.studentMembershipId}`, `remark_${row.studentMembershipId}`]} />
                               {row.name}
                             </td>
                             <td className={TD}>
@@ -98,7 +101,7 @@ export default async function FacultyStudiosPage({ searchParams }: { searchParam
                   </TableScroll>
                   <p className="text-sm text-fg-muted">{t("duties.studio.absentHint")}</p>
                   <Button type="submit" variant="secondary">{t("duties.studio.saveMarks")}</Button>
-                </form>
+                </ActionForm>
               ) : (
                 <ul className="divide-y divide-border text-sm">
                   {j.sheet.map((row) => (

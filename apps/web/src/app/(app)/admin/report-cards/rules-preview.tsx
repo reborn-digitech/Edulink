@@ -143,7 +143,7 @@ export function RulesPreview({ schoolName, locale, bands, areas, coScale, layout
                     ? layout.showSeal && <span className="grid size-9 place-items-center rounded-full border border-dashed border-border-strong text-[0.5625rem] italic">{t("signatures.sampleSeal")}</span>
                     : layout[slot] !== "NONE" && <span className="rounded-[var(--radius-sm)] border border-dashed border-border-strong px-2 py-0.5 italic">{t("signatures.sampleSignature")}</span>}
                 </div>
-                <div className="min-h-6 border-t border-border pt-1.5">{who}</div>
+                <div className="min-h-6 border-t border-border pt-1.5">{said(who)}</div>
               </div>
             ))}
           </div>

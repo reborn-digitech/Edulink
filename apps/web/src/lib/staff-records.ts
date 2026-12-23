@@ -1,4 +1,4 @@
-import { STAFF_APPOINTED_SUBJECTS } from "@edulink/contracts";
+import { COLLEGE_APPOINTED_SUBJECTS, STAFF_APPOINTED_SUBJECTS, isCollegeKind } from "@edulink/contracts";
 import "server-only";
 import { PUPIL_CATEGORIES } from "@edulink/contracts";
 import { db } from "./db";
@@ -6,10 +6,12 @@ import { AccessError } from "./tenancy";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { dateKeyRange, isDateKey, isTeachingDay, parseTeachingDays, todayKey, DEFAULT_TEACHING_DAYS } from "./dates";
+import { ownRecordPage } from "./own-pages";
 import type { ActiveContext } from "./session";
 import { birthdateBeforeFloor } from "./birthdate-rules";
 import type { TranslationKey } from "./i18n/dictionary";
 import { closedDayKeys, listHolidays } from "./holidays";
+import { carryJoiningDay, joiningDay } from "./joining-day";
 
 /**
  * Staff records, and the leave balance that falls out of them.
@@ -70,8 +72,10 @@ export type StaffRecordView = {
   academicQualification: string | null;
   professionalQualification: string | null;
   appointmentType: string | null;
-  /** DCF 3.2.18: the subject appointed for, one of STAFF_APPOINTED_SUBJECTS. */
+  /** DCF 3.2.18: the subject appointed for, one of STAFF_APPOINTED_SUBJECTS; at a college also one of COLLEGE_APPOINTED_SUBJECTS. */
   appointedSubject: string | null;
+  /** The person's own starting time at a college, minutes from midnight; null reads the college's. */
+  checkInMinute?: number | null;
 };
 
 export type StaffRecordInput = {
@@ -88,6 +92,8 @@ export type StaffRecordInput = {
   professionalQualification?: string | null;
   appointmentType?: string | null;
   appointedSubject?: string | null;
+  /** Left out, it stays as it stands: a phone in use sends none. */
+  checkInMinute?: number | null;
 };
 
 /** The portal's own codes, so a filing needs no translation: UDISE+ DCF 2024-25 §3.2. */
@@ -113,10 +119,10 @@ export type LeaveBalance = {
 };
 
 function empty(membershipId: string): StaffRecordView {
-  return { membershipId, staffNumber: null, designation: null, qualification: null, joinedOnKey: null, birthdateKey: null, serviceJoinedOnKey: null, leaveDaysPerYear: null, gender: null, socialCategory: null, academicQualification: null, professionalQualification: null, appointmentType: null, appointedSubject: null };
+  return { membershipId, staffNumber: null, designation: null, qualification: null, joinedOnKey: null, birthdateKey: null, serviceJoinedOnKey: null, leaveDaysPerYear: null, gender: null, socialCategory: null, academicQualification: null, professionalQualification: null, appointmentType: null, appointedSubject: null, checkInMinute: null };
 }
 
-function view(row: { membershipId: string; staffNumber: string | null; designation: string | null; qualification: string | null; joinedOn: Date | null; birthdate: Date | null; serviceJoinedOn: Date | null; leaveDaysPerYear: number | null; gender: string | null; socialCategory: string | null; academicQualification: string | null; professionalQualification: string | null; appointmentType: string | null; appointedSubject: string | null }): StaffRecordView {
+function view(row: { membershipId: string; staffNumber: string | null; designation: string | null; qualification: string | null; joinedOn: Date | null; birthdate: Date | null; serviceJoinedOn: Date | null; leaveDaysPerYear: number | null; gender: string | null; socialCategory: string | null; academicQualification: string | null; professionalQualification: string | null; appointmentType: string | null; appointedSubject: string | null; checkInMinute: number | null }): StaffRecordView {
   return {
     membershipId: row.membershipId,
     staffNumber: row.staffNumber,
@@ -132,6 +138,7 @@ function view(row: { membershipId: string; staffNumber: string | null; designati
     professionalQualification: row.professionalQualification,
     appointmentType: row.appointmentType,
     appointedSubject: row.appointedSubject,
+    checkInMinute: row.checkInMinute,
   };
 }
 
@@ -149,50 +156,57 @@ function pick<T extends string>(value: string | null | undefined, allowed: reado
   return null;
 }
 
-export async function staffRecordFor(ctx: ActiveContext, membershipId: string): Promise<StaffRecordView | null> {
+/** `facultyRecord`: what the returns read of a college teacher, for the office to see beside its own record; absent where there is none. */
+export async function staffRecordFor(ctx: ActiveContext, membershipId: string): Promise<(StaffRecordView & { facultyRecord?: { designation: string; joinedOn: string | null } }) | null> {
   if (!ctx.schoolId) return null;
   const own = ctx.membershipId === membershipId;
   const office = ctx.role === "ADMIN" || ctx.role === "PRINCIPAL";
   if (!own && !office) return null;
   const member = await db.membership.findFirst({
     where: { id: membershipId, schoolId: ctx.schoolId, role: { in: [...SCHOOL_STAFF_ROLES] } },
-    select: { id: true, staffRecord: true },
+    select: { id: true, school: { select: { kind: true } }, staffRecord: true, facultyRecord: { select: { designation: true, joinedOn: true } } },
   });
   if (!member) return null;
-  return member.staffRecord ? view(member.staffRecord) : empty(member.id);
+  const record = member.staffRecord ? view(member.staffRecord) : empty(member.id);
+  // A school has one starting time for everybody, so its answer is as it was.
+  if (!isCollegeKind(member.school.kind)) delete record.checkInMinute;
+  // A staff record with no joining day reads the faculty record's; with one of its own it shows its own, also where the two differ.
+  return member.facultyRecord ? { ...record, joinedOnKey: record.joinedOnKey ?? joiningDay(member.facultyRecord.joinedOn, null), facultyRecord: member.facultyRecord } : record;
 }
 
 export async function setStaffRecord(
   ctx: ActiveContext,
   membershipId: string,
   input: StaffRecordInput,
-): Promise<{ ok: true } | { ok: false; errorKey: TranslationKey }> {
+): Promise<{ ok: true } | { ok: false; errorKey: TranslationKey; field?: keyof StaffRecordInput }> {
   if (ctx.role !== "ADMIN" || !ctx.schoolId) throw new AccessError("access.onlyAnAdminCanEditStaffRecords");
   const schoolId = ctx.schoolId;
   const member = await db.membership.findFirst({
     where: { id: membershipId, schoolId, role: { in: [...SCHOOL_STAFF_ROLES] } },
-    select: { id: true, userId: true },
+    select: { id: true, userId: true, role: true, school: { select: { kind: true } }, staffRecord: { select: { checkInMinute: true } } },
   });
   if (!member) return { ok: false, errorKey: "staff.notStaffHere" };
+  const college = isCollegeKind(member.school.kind);
 
   const trim = (v: string | null | undefined, max: number) => (v?.trim().slice(0, max) || null);
-  for (const k of [input.joinedOnKey, input.birthdateKey, input.serviceJoinedOnKey]) if (k && !isDateKey(k)) return { ok: false, errorKey: "staff.badDate" };
-  if (input.birthdateKey && birthdateBeforeFloor(new Date(`${input.birthdateKey}T00:00:00.000Z`))) return { ok: false, errorKey: "common.birthdateBefore1900" };
+  // Three dates and one sentence: the refusal names the field, so that the form marks the one that is wrong.
+  for (const field of ["joinedOnKey", "birthdateKey", "serviceJoinedOnKey"] as const) if (input[field] && !isDateKey(input[field])) return { ok: false, field, errorKey: "staff.badDate" };
+  if (input.birthdateKey && birthdateBeforeFloor(new Date(`${input.birthdateKey}T00:00:00.000Z`))) return { ok: false, field: "birthdateKey", errorKey: "common.birthdateBefore1900" };
   if (input.birthdateKey || input.serviceJoinedOnKey) {
     const school = await db.school.findUnique({ where: { id: schoolId }, select: { timezone: true } });
     const today = todayKey(school?.timezone ?? "UTC");
     // A date of birth in the future has its own sentence; a joining date's is the joining date's.
-    if (input.birthdateKey && input.birthdateKey > today) return { ok: false, errorKey: "admissions.refuseBirthdateFuture" };
-    if (input.serviceJoinedOnKey && input.serviceJoinedOnKey > today) return { ok: false, errorKey: "staff.joinedInFuture" };
+    if (input.birthdateKey && input.birthdateKey > today) return { ok: false, field: "birthdateKey", errorKey: "admissions.refuseBirthdateFuture" };
+    if (input.serviceJoinedOnKey && input.serviceJoinedOnKey > today) return { ok: false, field: "serviceJoinedOnKey", errorKey: "staff.joinedInFuture" };
   }
   if (input.joinedOnKey) {
     // Today in the school's zone, not the server's: at 02:00 IST on the 1st a
     // UTC server still thinks it is yesterday.
     const school = await db.school.findUnique({ where: { id: schoolId }, select: { timezone: true } });
-    if (input.joinedOnKey > todayKey(school?.timezone ?? "UTC")) return { ok: false, errorKey: "staff.joinedInFuture" };
+    if (input.joinedOnKey > todayKey(school?.timezone ?? "UTC")) return { ok: false, field: "joinedOnKey", errorKey: "staff.joinedInFuture" };
   }
   const days = input.leaveDaysPerYear;
-  if (days != null && (!Number.isInteger(days) || days < 0 || days > 365)) return { ok: false, errorKey: "staff.badLeaveDays" };
+  if (days != null && (!Number.isInteger(days) || days < 0 || days > 365)) return { ok: false, field: "leaveDaysPerYear", errorKey: "staff.badLeaveDays" };
 
   const bad = { hit: false };
   const coded = {
@@ -201,8 +215,10 @@ export async function setStaffRecord(
     academicQualification: pick(input.academicQualification, ACADEMIC_QUALIFICATIONS, bad),
     professionalQualification: pick(input.professionalQualification, PROFESSIONAL_QUALIFICATIONS, bad),
     appointmentType: pick(input.appointmentType, APPOINTMENT_TYPES, bad),
-    appointedSubject: pick(input.appointedSubject, STAFF_APPOINTED_SUBJECTS, bad),
+    appointedSubject: pick(input.appointedSubject, college ? [...STAFF_APPOINTED_SUBJECTS, ...COLLEGE_APPOINTED_SUBJECTS] : STAFF_APPOINTED_SUBJECTS, bad),
   };
+  const start = input.checkInMinute;
+  if (start != null && (!college || !Number.isInteger(start) || start < 0 || start > 1439)) bad.hit = true;
   if (bad.hit) return { ok: false, errorKey: "staff.badCode" };
   const data = {
     ...coded,
@@ -213,12 +229,19 @@ export async function setStaffRecord(
     birthdate: input.birthdateKey ? new Date(`${input.birthdateKey}T00:00:00.000Z`) : null,
     serviceJoinedOn: input.serviceJoinedOnKey ? new Date(`${input.serviceJoinedOnKey}T00:00:00.000Z`) : null,
     leaveDaysPerYear: days ?? null,
+    ...(start === undefined ? {} : { checkInMinute: start }),
   };
-  await db.staffRecord.upsert({
-    where: { membershipId: member.id },
-    create: { schoolId, membershipId: member.id, ...data },
-    update: data,
+  const carried = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    const both = await carryJoiningDay(tx, { schoolId, membershipId: member.id }, "STAFF", input.joinedOnKey || null);
+    await tx.staffRecord.upsert({ where: { membershipId: member.id }, create: { schoolId, membershipId: member.id, ...data }, update: data });
+    return both;
   });
+  if (start !== undefined && start !== (member.staffRecord?.checkInMinute ?? null)) {
+    // Loaded here: the register reads this file's roles.
+    const { rereadTodaysCheckIns } = await import("./staff-attendance");
+    await rereadTodaysCheckIns(schoolId, member.id);
+  }
 
   await audit({
     schoolId,
@@ -226,7 +249,7 @@ export async function setStaffRecord(
     action: "staff.record.set",
     targetType: "Membership",
     targetId: member.id,
-    meta: { designation: data.designation, joinedOn: input.joinedOnKey ?? null, leaveDaysPerYear: data.leaveDaysPerYear },
+    meta: { designation: data.designation, joinedOn: input.joinedOnKey ?? null, leaveDaysPerYear: data.leaveDaysPerYear, ...(carried ? { facultyRecordToo: true } : {}) },
   });
   // Told, because it is a record about them — in their own language.
   await notify({
@@ -234,8 +257,9 @@ export async function setStaffRecord(
     schoolId,
     kind: "SYSTEM",
     titleKey: "notifTitle.staffRecordUpdated",
-    bodyKey: "notifBody.staffRecordUpdated",
-    url: "/teacher/profile",
+    // Only the school teacher has a profile page that shows the record; "open your profile" would send anyone else to look for it in vain.
+    bodyKey: member.role === "TEACHER" ? "notifBody.staffRecordUpdated" : "notifBody.staffRecordUpdatedAsk",
+    url: ownRecordPage(member.role),
   }).catch(() => {});
   return { ok: true };
 }

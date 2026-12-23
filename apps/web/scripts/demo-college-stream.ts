@@ -77,8 +77,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { COMPONENT_KIND, DUTY_BUILT, STATUTORY_CODES, STREAM_PRESETS, defaultAttendanceThreshold, eResourceNameKey, gstinCheckChar, type DutyCode, type SalaryComponentCode, type SalaryFormula } from "@edulink/contracts";
+import { issueReceipt } from "../src/lib/fees-payments";
 import type { ActiveContext } from "../src/lib/session";
 import { classCode, schoolCode } from "../src/lib/codes";
+import { designationOnPaper } from "../src/lib/said";
 import { openAlumnus } from "../src/lib/alumni-membership";
 import { lockTotals } from "../src/lib/academics-assessment";
 import { checkCode, classFor, courseOutcome, gradingTableOf, rulesOf, sgpaHundredths, sgpaNumber, tenths, termStatusOf } from "../src/lib/exam-cell-rules";
@@ -96,6 +98,9 @@ import { sendAlumniNote } from "../src/lib/alumni";
 import { giveHeadPages, HEAD_PAGES_NOTE } from "./head-pages"; // owner-batch-item9
 import { db, link, refuseUnlessLocal, switchModulesOn, upsertMembership, upsertUser, type Ctx } from "./zz-fixtures";
 import { PASSWORD } from "./demo-schools";
+import { atADesk } from "./at-a-desk";
+import { buildSampleLetters, buildSamplePoints } from "./zz-approvals";
+import { sampleCases, sampleCommittee, sampleConduct, type SampleMember } from "./zz-cases";
 import { demoCalendar, describeCalendar, refuseAnotherYear, registerDays } from "./demo-calendar";
 import { STREAM_SPECS, specOf, type CourseRow, type StreamSpec } from "./demo-college-stream-specs";
 
@@ -581,12 +586,12 @@ async function buildOffice(spec: StreamSpec, college: College, people: People, a
     if (await db.feePayment.findUnique({ where: { schoolId_clientId: { schoolId: s, clientId } }, select: { id: true } })) continue;
     const odd = await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: st.id, academicYearId: year.id }, orderBy: { dueDate: "asc" } });
     const reference = `UTR2026072${spec.aishe.slice(-2)}${pad(st.n, 2)}`;
-    const y = await db.academicYear.update({ where: { id: year.id }, data: { feeReceiptNext: { increment: 1 } }, select: { feeReceiptNext: true } });
-    const number = y.feeReceiptNext - 1;
     const paidAt = T(`2026-07-${pad(2 + st.n)}T06:00:00Z`);
     const payment = await db.feePayment.create({ data: { schoolId: s, studentMembershipId: st.id, amountPaise: odd.netPaise, method: "BANK", status: "PAID", clientId, reference, collectedByUserId: staff.accounts.userId, paidAt, intentJson: JSON.stringify([odd.id]) }, select: { id: true } });
     await db.feeAllocation.create({ data: { schoolId: s, paymentId: payment.id, demandId: odd.id, amountPaise: odd.netPaise } });
-    await db.feeReceipt.create({ data: { schoolId: s, paymentId: payment.id, academicYearId: year.id, number, serial: `RCPT/${year.name}/${pad(number, 6)}`, issuedAt: paidAt, snapshotJson: JSON.stringify({ school: college.name, pupil: st.name, lines: [{ label: odd.label, amountPaise: odd.netPaise }], method: "BANK", reference }) } });
+    // The product numbers the receipt and freezes it, so a sample receipt is one of the product's own.
+    const receipt = await issueReceipt(db as never, s, { id: payment.id, studentMembershipId: st.id, amountPaise: odd.netPaise, method: "BANK", reference: reference, gatewayMethod: null, paidAt: paidAt, note: null, collectedByUserId: staff.accounts.userId }, [{ demandId: odd.id, amountPaise: odd.netPaise }]);
+    await db.feeReceipt.update({ where: { id: receipt.id }, data: { issuedAt: paidAt } });
     await db.feeDemand.update({ where: { id: odd.id }, data: { paidPaise: odd.netPaise, status: "PAID" } });
   }
 
@@ -984,7 +989,7 @@ async function buildIqac(spec: StreamSpec, college: College, people: People, aca
   ];
   for (const [key, designation, highestQualification, netSetQualified, experienceBeforeYears, joinedOn, dept] of records) {
     // The staff record's gender (UDISE+ codes), which NIRF's women-in-faculty share reads.
-    await db.staffRecord.upsert({ where: { membershipId: staff[key].id }, create: { schoolId: s, membershipId: staff[key].id, designation, gender: genderOf(nameOfKey(spec, key)), joinedOn: day(joinedOn) }, update: {} });
+    await db.staffRecord.upsert({ where: { membershipId: staff[key].id }, create: { schoolId: s, membershipId: staff[key].id, designation: designationOnPaper(designation), gender: genderOf(nameOfKey(spec, key)), joinedOn: day(joinedOn) }, update: {} });
     await db.facultyRecord.upsert({ where: { membershipId: staff[key].id }, create: { schoolId: s, membershipId: staff[key].id, designation, appointment: "REGULAR", highestQualification, netSetQualified, experienceBeforeYears, joinedOn, departmentId: deptOf(dept), apiScoreJson: JSON.stringify({ teaching: 82, research: key.startsWith("hod") ? 55 : 30, service: 18 }), updatedByUserId: staff.registrar.userId }, update: {} });
   }
   for (const [kind, title, indexing, year, amountLakhs, by] of spec.research) {
@@ -992,15 +997,31 @@ async function buildIqac(spec: StreamSpec, college: College, people: People, aca
     await db.researchItem.create({ data: { schoolId: s, kind, title, indexing, year: Y(year), amountLakhs, facultyMembershipId: staff[by].id, departmentId: deptOf(by === "hodA" || by === "f1" || by === "f2" ? 0 : 1), createdByUserId: staff.iqac.userId } });
   }
   const squad = dutyHolder(spec, "ANTI_RAGGING_SQUAD");
-  const committees: [string, string, { name: string; role: string; membershipId: string | null }[], string, string][] = [
-    ["ANTI_RAGGING", "Anti-ragging Committee and Squad", [{ name: spec.staff.principal, role: "Chair", membershipId: staff.principal.id }, ...(squad ? [{ name: spec.staff[squad], role: "Squad member", membershipId: staff[squad].id }] : []), { name: spec.staff.warden, role: "Warden", membershipId: staff.warden.id }], K("2026-08-05"), "Undertakings collected from every first-year student; the squad's night rounds of the hostel fixed."],
+  // The approvals register, before the figures that read the seats are worked out.
+  const desk = { schoolId: s, year: Y(2026), mark: "", office: staff.registrar.id, principal: staff.principal.id };
+  await buildSampleLetters(db, desk);
+  const committees: [string, string, SampleMember[], string, string][] = [
+    ["ANTI_RAGGING", "Anti-ragging Committee and Squad", [
+      { name: spec.staff.principal, role: "Chair", membershipId: staff.principal.id, seat: "HEAD" }, ...(squad ? [{ name: spec.staff[squad], role: "Squad member", membershipId: staff[squad].id, seat: "TEACHER" as const }] : []), { name: spec.staff.warden, role: "Warden", membershipId: staff.warden.id, seat: "NON_TEACHING" },
+      { name: spec.parent, role: "", membershipId: null, seat: "PARENT" }, { name: "The officer in charge, the police station", role: "", membershipId: null, seat: "POLICE" },
+    ], K("2026-08-05"), "Undertakings collected from every first-year student; the squad's night rounds of the hostel fixed."],
     ["GRIEVANCE", "Students' Grievance Redressal Committee", [{ name: spec.staff.principal, role: "Chair", membershipId: staff.principal.id }, { name: spec.depts[1].hod, role: "Member", membershipId: staff.hodB.id }], K("2026-09-02"), "One case heard and closed within the limit."],
+    ["ICC", "Internal Committee", internalMembers(spec, staff), K("2026-08-12"), "The committee's names and its telephone put up on the notice boards; the session's awareness talk fixed."],
     ["IQAC", "Internal Quality Assurance Cell", [{ name: spec.staff.principal, role: "Chair", membershipId: staff.principal.id }, { name: spec.staff.iqac, role: "Coordinator", membershipId: staff.iqac.id }, { name: spec.depts[0].hod, role: "Member", membershipId: staff.hodA.id }], K("2026-09-12"), "The council's return and the peer-team visit file assigned; the cycle's metrics reviewed."],
   ];
   for (const [kind, name, members, at, actionTaken] of committees) {
-    const committee = (await db.committee.findFirst({ where: { schoolId: s, kind, name }, select: { id: true } })) ?? (await db.committee.create({ data: { schoolId: s, kind, name, membersJson: JSON.stringify(members) }, select: { id: true } }));
-    if (!(await db.committeeMeeting.findFirst({ where: { committeeId: committee.id, at }, select: { id: true } }))) await db.committeeMeeting.create({ data: { schoolId: s, committeeId: committee.id, at, actionTaken, createdByUserId: staff.registrar.userId } });
+    const committeeId = await sampleCommittee(db, desk, { kind, name, members });
+    if (!(await db.committeeMeeting.findFirst({ where: { committeeId, at }, select: { id: true } }))) await db.committeeMeeting.create({ data: { schoolId: s, committeeId, at, actionTaken, createdByUserId: staff.registrar.userId } });
   }
+  // A case of each kind among the six students of the second year, who are of age, and the code of conduct with some still to sign.
+  const pupil = (n: number) => people.students.find((x) => x.n === n)!.id;
+  const grown = studentsOf(spec).filter((x) => !x.minor);
+  await sampleCases(db, desk, {
+    ragging: { by: staff[squad ?? "warden"].id, complainant: pupil(2), about: pupil(4), crime: spec.aicte },
+    harassment: { by: staff[presidingOf(spec)].id, complainant: pupil(grown.find((x) => x.gender === "F")!.n), about: pupil(grown.filter((x) => x.gender === "M").at(-1)!.n), settled: true },
+    discipline: { student: pupil(5) },
+  });
+  await sampleConduct(db, desk, { inTheApp: [pupil(1), pupil(2)], onPaper: [pupil(3), pupil(4)] });
   // Last year's student satisfaction survey, closed with every student's answers, its action taken; one grievance closed in time.
   const salt = `demo-${spec.prefix}-sss-2025`;
   const SSS_TITLE = `Student Satisfaction Survey ${CAL.ay(-1)}`;
@@ -1044,18 +1065,18 @@ async function buildIqac(spec: StreamSpec, college: College, people: People, aca
       if (rows.some((r) => r.status !== "DRAFT" || r.hash === iqacHash(fresh.body))) continue;
       await db.collegeFiling.deleteMany({ where: { schoolId: s, id: { in: rows.map((r) => r.id) }, status: "DRAFT" } });
     }
-    await generateFiling(iqac, { kind, year: f.year, cycleId });
+    await atADesk(() => generateFiling(iqac, { kind, year: f.year, cycleId }));
   }
   // The AICTE disclosure, published where AICTE approves (once: setDisclosure stamps the day).
   if (filingsPlanned(spec).some((f) => f.kind === "AICTE_DISCLOSURE") && !(await db.disclosurePage.findFirst({ where: { schoolId: s, publishedAt: { not: null } }, select: { id: true } }))) {
-    await setDisclosure(iqac, true);
+    await atADesk(() => setDisclosure(iqac, true));
   }
 
   // The peer-team visit file: NAAC's visit next February, its first day's schedule and two lines of evidence.
   const title = `NAAC peer-team visit, ${spec.name}`;
   let visit = await db.peerTeamVisit.findFirst({ where: { schoolId: s, title }, select: { id: true } });
   if (!visit) {
-    const made = await createVisit(iqac, { framework: "NAAC", cycleId: cycle.id, departmentId: null, year: Y(2026), title, fromDate: K("2027-02-15"), toDate: K("2027-02-17"), team: [{ name: "Prof R. Iyer", role: "Chair" }, { name: "Dr S. Banerjee", role: "Member coordinator" }, { name: "Dr P. Menon", role: "Member" }] });
+    const made = await atADesk(() => createVisit(iqac, { framework: "NAAC", cycleId: cycle.id, departmentId: null, year: Y(2026), title, fromDate: K("2027-02-15"), toDate: K("2027-02-17"), team: [{ name: "Prof R. Iyer", role: "Chair" }, { name: "Dr S. Banerjee", role: "Member coordinator" }, { name: "Dr P. Menon", role: "Member" }] }));
     visit = { id: made.id };
     const filing = await db.collegeFiling.findFirst({ where: { schoolId: s, kind: "AQAR", year: Y(2025) }, select: { id: true } });
     const items: Parameters<typeof addVisitItem>[2][] = [
@@ -1064,8 +1085,9 @@ async function buildIqac(spec: StreamSpec, college: College, people: People, aca
       { kind: "EVIDENCE", criterion: "6.5.3", title: `The AQAR for ${CAL.ay(-1)}, filed`, linkKind: "FILING", linkId: filing?.id ?? null, url: null, note: "" },
       { kind: "EVIDENCE", criterion: "2.6.3", title: "Last term's pass percentage from the published results", linkKind: "NOTE", linkId: null, url: null, note: "The exam cell's run 1 of last term's sitting." },
     ];
-    for (const item of items) await addVisitItem(iqac, made.id, item);
+    for (const item of items) await atADesk(() => addVisitItem(iqac, made.id, item));
   }
+  await buildSamplePoints(db, { ...desk, library: staff.librarian.id, staffing: staff.hodB.id, iqac: staff.iqac.id });
   return { cycleId: cycle.id, visitId: visit.id };
 }
 
@@ -1213,6 +1235,23 @@ export function genderOf(name: string): "M" | "F" {
   return WOMEN.has(first) ? "F" : "M";
 }
 
+/** The internal committee's presiding member: a woman who teaches, and is no head of department, principal or office account. */
+function presidingOf(spec: StreamSpec): "iqac" | "f1" | "f2" | "f3" | "f4" {
+  return (["iqac", "f1", "f2", "f3", "f4"] as const).find((k) => genderOf(spec.staff[k]) === "F") ?? "iqac";
+}
+/** Its members: the women of the staff first, two of them teaching and two not, and one from outside by name. */
+function internalMembers(spec: StreamSpec, staff: Record<StaffKey, Member>): SampleMember[] {
+  const womenFirst = <K extends StaffKey & keyof StreamSpec["staff"]>(keys: readonly K[]) => [...keys].sort((a, b) => Number(genderOf(spec.staff[b]) === "F") - Number(genderOf(spec.staff[a]) === "F"));
+  const presiding = presidingOf(spec);
+  const member = (key: StaffKey & keyof StreamSpec["staff"], seat: SampleMember["seat"]): SampleMember => ({ name: spec.staff[key], role: "", membershipId: staff[key].id, seat });
+  return [
+    member(presiding, "PRESIDING"),
+    ...womenFirst((["f1", "f2", "f3", "f4", "iqac"] as const).filter((k) => k !== presiding)).slice(0, 2).map((k) => member(k, "TEACHER")),
+    ...womenFirst(["accounts", "librarian", "warden"] as const).slice(0, 2).map((k) => member(k, "NON_TEACHING")),
+    { name: "Adv Farida Contractor", role: "Of a women's association", membershipId: null, seat: "OUTSIDE" },
+  ];
+}
+
 /** The hostel's boarders: up to four students of the hostel's kind, the twin of that kind among them. */
 export function boardersOf(spec: StreamSpec): number[] {
   const want = spec.hostel.kind === "BOYS" ? "M" : "F";
@@ -1227,7 +1266,7 @@ async function giveConsent(college: College, people: People) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* the feed, the work, the alumni's note, an e-resource, an anti-ragging case   */
+/* the feed, the work, the alumni's note, an e-resource                        */
 /* -------------------------------------------------------------------------- */
 
 async function buildCommunity(spec: StreamSpec, college: College, people: People, academics: Academics) {
@@ -1257,12 +1296,6 @@ async function buildCommunity(spec: StreamSpec, college: College, people: People
     await sendAlumniNote(office, { batchYear: null, title: noteTitle, body: `The alumni meet is on the last Saturday of December at the college. Write to the office if you can speak to the final years.` });
   }
   await db.libraryEResource.upsert({ where: { schoolId_nameKey: { schoolId: s, nameKey: eResourceNameKey("N-LIST (INFLIBNET e-books and e-journals)") } }, create: { schoolId: s, name: "N-LIST (INFLIBNET e-books and e-journals)", nameKey: eResourceNameKey("N-LIST (INFLIBNET e-books and e-journals)"), url: "https://nlist.inflibnet.ac.in/", kind: "NLIST" }, update: {} });
-  // A case before the anti-ragging committee, heard and closed (the squad's register lists that it exists, never its words).
-  const text = "Seniors in the hostel asked first-years to stand outside their rooms after dinner.";
-  if (dutyHolder(spec, "ANTI_RAGGING_SQUAD") && !(await db.grievance.findFirst({ where: { schoolId: s, text }, select: { id: true } }))) {
-    const filed = K("2026-08-18");
-    await db.grievance.create({ data: { schoolId: s, byMembershipId: people.students.find((x) => x.n === 7)!.id, kind: "RAGGING", committeeKind: "ANTI_RAGGING", text, status: "RESOLVED", filedAt: new Date(`${filed}T05:00:00Z`), dueOn: addWorkingDays(filed, 15), response: "The committee met the seniors and their parents; a written warning issued and the squad's rounds doubled.", acknowledgedAt: new Date(`${filed}T08:00:00Z`), resolvedAt: T("2026-08-21T06:00:00Z"), decidedByUserId: staff.registrar.userId } });
-  }
 }
 
 /* -------------------------------------------------------------------------- */

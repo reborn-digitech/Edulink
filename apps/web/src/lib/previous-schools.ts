@@ -3,7 +3,9 @@ import type { PreviousSchool, PreviousSchoolsView } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { readJson } from "./json";
+import { collegesAmong } from "./school-record";
 import { assertGuardianAccess } from "./tenancy";
+import { studentsGuardianMaySee } from "./student-consent";
 import type { ActiveContext } from "./session";
 
 /**
@@ -94,7 +96,10 @@ export async function previousSchoolsFor(ctx: ActiveContext, studentMembershipId
     orderBy: { leftAt: "desc" },
     select: { id: true, schoolId: true, schoolName: true, serial: true, className: true, gradeLevel: true, joinedAt: true, leftAt: true, reason: true, conduct: true, attendanceMarked: true, attendancePresent: true, reportCardCount: true, studentMembershipId: true },
   });
-  const memberships = records.map((r) => r.studentMembershipId!).filter(Boolean);
+  const left = records.map((r) => r.studentMembershipId!).filter(Boolean);
+  // A college they left as an adult: its cards under the RESULTS grant, as everywhere a guardian reads one.
+  const memberships = who.clause === "GUARDIAN" ? await studentsGuardianMaySee(left, "RESULTS", ctx.user.id) : left;
+  const registers = new Set(who.clause === "GUARDIAN" ? await studentsGuardianMaySee(left, "ATTENDANCE", ctx.user.id) : left);
   const cards: CardRow[] = memberships.length
     ? await db.reportCard.findMany({
         where: { studentMembershipId: { in: memberships }, status: "PUBLISHED", ...(who.clause === "GUARDIAN" ? { student: { guardianships: { some: { parentUserId: ctx.user.id, status: "ACTIVE" } } } } : who.clause === "SELF" ? { student: { userId: ctx.user.id } } : {}) },
@@ -102,6 +107,7 @@ export async function previousSchoolsFor(ctx: ActiveContext, studentMembershipId
         select: { id: true, title: true, fromDateKey: true, toDateKey: true, publishedAt: true, attendancePresent: true, attendanceTotal: true, overallPercentMilli: true, overallLetter: true, gradePointsMilli: true, subjects: true, remark: true, studentMembershipId: true },
       })
     : [];
+  const colleges = await collegesAmong(ctx.user.id, records.map((r) => r.schoolId));
   const schools: PreviousSchool[] = records.map((r) => ({
     recordId: r.id,
     schoolName: r.schoolName,
@@ -112,10 +118,13 @@ export async function previousSchoolsFor(ctx: ActiveContext, studentMembershipId
     leftAt: r.leftAt.toISOString(),
     reason: r.reason,
     conduct: r.conduct,
-    attendanceMarked: r.attendanceMarked,
-    attendancePresent: r.attendancePresent,
-    reportCardCount: r.reportCardCount,
-    cards: cards.filter((c) => c.studentMembershipId === r.studentMembershipId).map(cardView),
+    // An adult's lectures and grade cards at a college are said only to a guardian they have let see them, as the cards below are.
+    attendanceMarked: registers.has(r.studentMembershipId!) ? r.attendanceMarked : 0,
+    attendancePresent: registers.has(r.studentMembershipId!) ? r.attendancePresent : 0,
+    reportCardCount: memberships.includes(r.studentMembershipId!) ? r.reportCardCount : 0,
+    ...(colleges.has(r.schoolId) ? { college: true } : {}),
+    cards: cards.filter((c) => c.studentMembershipId === r.studentMembershipId).map((c) => cardView(registers.has(c.studentMembershipId) ? c : { ...c, attendancePresent: 0, attendanceTotal: 0 })),
+    ...(who.clause === "GUARDIAN" ? { withheld: { results: !memberships.includes(r.studentMembershipId!), attendance: !registers.has(r.studentMembershipId!) } } : {}),
   }));
   return { studentMembershipId, studentName: who.name, schools };
 }

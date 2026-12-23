@@ -4,14 +4,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { NO_DUES_EVENT_CODES, noDuesDeskSchema, noDuesEventSchema, noDuesListSchema, noDuesSchema, type RoleCode } from "@edulink/contracts";
 import type { z } from "zod";
 import type { TranslationKey } from "@edulink/i18n";
-import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, ShowMore, Text } from "@/components";
+import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, ShowMore, Text, useToast } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { useRole } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
-import { Chips, Notice } from "../staff/shared";
+import { Chips } from "../staff/shared";
 import { Pill } from "../family/shared";
 import { OfflineDecisionNote, money } from "@/screens/shared/desk";
 
@@ -40,12 +40,12 @@ export function NoDuesDeskScreen() {
   // No module gate (TA-352): the no-dues doors need none (api-catalog/accounts.ts), so ACADEMICS off leaves this screen as it is on the web.
   const [event, setEvent] = useState<NoDuesEvent>("EXAM_FORM");
   const [chosen, setChosen] = useState<string | null>(null);
-  const [notice, setNotice] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
+  // A toast and not a line at the top: the student cleared may stand far down the list, and leaves it once complete.
+  const toast = useToast();
   const list = useQuery({ queryKey: ["accounts", "no-dues", "list", event], queryFn: async () => noDuesListSchema.parse(unwrap(await api().get(`/api/v1/accounts/no-dues?event=${event}`))) });
   const items = list.data?.items ?? [];
   return (
     <Screen title={t("collegeOffice.navNoDues")} description={t("deskParity.noDuesIntro")} refreshing={list.isRefetching} onRefresh={() => void list.refetch()}>
-      {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
       <Chips
         label={t("deskParity.noDuesEvent")}
         value={event}
@@ -57,25 +57,26 @@ export function NoDuesDeskScreen() {
       />
       {list.isPending ? <Loading /> : null}
       {list.isError ? <Failed message={list.error.message} onRetry={() => void list.refetch()} /> : null}
-      {list.data && items.length === 0 ? <Empty icon="checks" title={t("deskParity.noDuesAllClear")} body={t("deskParity.noDuesAllClearBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void list.refetch()} />} /> : null}
+      {list.data && items.length === 0 ? <Empty icon="checks" title={t("deskParity.noDuesAllClear")} body={t("deskParity.noDuesAllClearBody")} action={<Button label={t("ui.refresh")} variant="secondary" onPress={() => void list.refetch()} />} /> : null}
       {items.length > 0 ? (
         <Card title={t("deskParity.noDuesOpen", { count: items.length })}>
           <ShowMore items={items}>
             {(page) =>
               page.map((s) => (
-                <Row
-                  key={s.studentMembershipId}
-                  title={s.studentName}
-                  caption={`${t("collegeOffice.colOpenDesks")}: ${s.uncleared.map((d) => t(DESK_KEY[d])).join(", ")}`}
-                  right={chosen === s.studentMembershipId ? <Pill label={t("collegeDesks.lookupShown")} tone="accent" /> : undefined}
-                  onPress={() => setChosen(s.studentMembershipId)}
-                />
+                <View key={s.studentMembershipId}>
+                  <Row
+                    title={s.studentName}
+                    caption={`${t("collegeOffice.colOpenDesks")}: ${s.uncleared.map((d) => t(DESK_KEY[d])).join(", ")}`}
+                    right={chosen === s.studentMembershipId ? <Pill label={t("collegeDesks.lookupShown")} tone="accent" /> : undefined}
+                    onPress={() => setChosen(s.studentMembershipId)}
+                  />
+                  {chosen === s.studentMembershipId ? <ClearanceCard studentMembershipId={chosen} event={event} ownDesk={role === "ADMIN" ? "ANY" : (role && OWN_DESK[role]) || null} onDone={(n) => toast.show(n.text, n.tone)} /> : null}
+                </View>
               ))
             }
           </ShowMore>
         </Card>
       ) : null}
-      {chosen ? <ClearanceCard studentMembershipId={chosen} event={event} ownDesk={role === "ADMIN" ? "ANY" : (role && OWN_DESK[role]) || null} onDone={setNotice} /> : null}
     </Screen>
   );
 }
@@ -118,7 +119,7 @@ export function ClearanceCard({ studentMembershipId, event, ownDesk, onDone }: {
           <View key={line.desk} style={{ gap: th.space[2] }}>
             <Row
               title={t(DESK_KEY[line.desk])}
-              caption={[line.owedPaise > 0 ? `${t("collegeOffice.colOwed")} ${money(line.owedPaise, locale)}` : null, line.itemsOut > 0 ? `${t("collegeOffice.colOut")} ${line.itemsOut}` : null, line.cleared && line.clearedByName ? t("collegeOffice.clearedBy", { name: line.clearedByName }) : null].filter(Boolean).join(" · ") || undefined}
+              caption={[line.owedPaise > 0 ? `${t("collegeOffice.colOwed")} ${money(line.owedPaise, locale)}` : null, line.awaitedPaise ? t("fees.scholarshipAwaited", { amount: money(line.awaitedPaise, locale) }) : null, line.itemsOut > 0 ? `${t("collegeOffice.colOut")} ${line.itemsOut}` : null, line.cleared && line.clearedByName ? t("collegeOffice.clearedBy", { name: line.clearedByName }) : null].filter(Boolean).join(" · ") || undefined}
               right={line.cleared ? <Pill label={t("collegeOffice.cleared")} tone="ok" /> : mine && clearing !== line.desk ? <Button label={t("collegeOffice.clear")} accessibilityLabel={`${t("collegeOffice.clear")}: ${t(DESK_KEY[line.desk])}`} variant="secondary" disabled={clear.isPending} onPress={() => setClearing(line.desk)} /> : <Pill label={t("collegeOffice.notCleared")} tone="warn" />}
             />
             {clearing === line.desk ? (

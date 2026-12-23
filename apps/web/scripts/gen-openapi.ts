@@ -40,7 +40,7 @@ function describeAccess(e: Endpoint): string {
   if (e.access === "account") return "Decided by the person's memberships, not the session's role; the handler answers 403 otherwise.";
   if (e.access === "operator") return "The server operator.";
   if (e.access === "app-admin") return "The content team.";
-  return `Roles: ${e.access.join(", ")}.${dutyWords(e.duties ?? [])}${e.module ? ` Only while the school has ${e.module} switched on.` : ""}${e.kinds ? ` Only at an institution of kind ${e.kinds.join(" or ")}; elsewhere 404.` : ""}`;
+  return `Roles: ${e.access.join(", ")}.${dutyWords(e.duties ?? [])}${e.module ? ` Only while the school has ${e.module} switched on.` : ""}${e.kinds ? ` Only at an institution of kind ${e.kinds.join(" or ")}; elsewhere 404.` : ""}${e.streams ? ` Only at a college that teaches ${e.streams.join(" or ")}; elsewhere 404.` : ""}`;
 }
 
 function build() {
@@ -58,6 +58,8 @@ function build() {
       ...(e.module ? { "x-module": e.module } : {}),
       // The kinds of institution the door is for (owner-batch-item5): at any other kind the gate answers 404 NOT_FOUND.
       ...(e.kinds ? { "x-kinds": [...e.kinds] } : {}),
+      // The streams whose colleges the door is for: at a college that teaches none of them the handler answers 404 NOT_FOUND.
+      ...(e.streams ? { "x-streams": [...e.streams] } : {}),
       ...(e.feature ? { "x-feature": typeof e.feature === "string" ? e.feature : [...e.feature] } : {}),
       ...(e.featureInHandler ? { "x-feature-note": e.featureInHandler } : {}),
       // The plans the door's feature may ask for (402 PLAN_REQUIRED while on and not held), or why a plan is not asked (16 Oct 2026).

@@ -1,13 +1,13 @@
-import { committeeSaveSchema, committeesSchema } from "@edulink/contracts";
+import { COMMITTEE_STAFF_ROLES, committeeSaveSchema, committeesSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { listCommittees, saveCommittee } from "@/lib/iqac";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
-/** GET /api/v1/iqac/committees — The committees with their members and meetings. */
+/** GET /api/v1/iqac/committees — The committees with their members and meetings; a sitting member, without another desk, sees their own. */
 export async function GET() {
   try {
-    const ctx = await requireApiRoles("IQAC", "ADMIN", "PRINCIPAL");
+    const ctx = await requireApiRoles(...COMMITTEE_STAFF_ROLES);
     return ok(committeesSchema.parse(await listCommittees(ctx)));
   } catch (error) {
     return moduleFailure(error, "api/v1/iqac/committees");

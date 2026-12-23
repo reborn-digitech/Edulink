@@ -113,6 +113,14 @@ describe("the phone's share of the dictionaries", () => {
     }
   });
 
+  it("takes a college's own form of every sentence it keeps, in each language, and of no other", () => {
+    const college = [...all.keys()].filter((key) => key.startsWith("atCollege."));
+    expect(college.length).toBeGreaterThan(400);
+    for (const key of college) expect(`${key}: ${used.has(key)}`).toBe(`${key}: ${used.has(key.slice("atCollege.".length))}`);
+    const boot = subset.bootKeys(used);
+    for (const key of boot) if (used.has(`atCollege.${key}`)) expect(boot.has(`atCollege.${key}`)).toBe(true);
+  });
+
   it("leaves out what only the web's pages say", () => {
     for (const key of ["gigs.operatorNav", "gigs.queueNav"]) {
       expect(all.has(key)).toBe(true);

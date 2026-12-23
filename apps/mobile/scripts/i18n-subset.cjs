@@ -168,6 +168,15 @@ function sentSites() {
   return found;
 }
 
+/**
+ * A college's own form of each sentence, under `atCollege` by the same name, is asked for by no caller: the translator
+ * looks there by itself where the reader's place is a college (packages/i18n/src/core.ts). So a key kept brings it.
+ */
+function withCollege(keys, held) {
+  for (const key of [...keys]) if (held(`atCollege.${key}`)) keys.add(`atCollege.${key}`);
+  return keys;
+}
+
 /** The keys the phone can ask for, and the whole English dictionary they are taken from. */
 function usedKeys() {
   const all = flatten(readDictionary("en"));
@@ -191,7 +200,10 @@ function usedKeys() {
     if (!fs.existsSync(file)) throw new Error(`i18n-subset: apps/web/src/${name} is missing, and the keys it sends the phone would be left out of the phone's dictionaries`);
     literals(fs.readFileSync(file, "utf8"));
   }
+  // The translator's own look under `atCollege.` (core.ts) asks for a kept key's college form and for no more: withCollege.
+  for (const [name, [before]] of built) if (before === "atCollege.") built.delete(name);
   for (const pair of built.values()) for (const key of all.keys()) if (fits(key, pair)) used.add(key);
+  withCollege(used, (key) => all.has(key));
   const prefixes = new Set([...built.values()].filter(([, after]) => after === "").map(([before]) => before));
   const around = new Set([...built.keys()].filter((name) => !name.endsWith("${…}")));
   return { used, prefixes, around, server, all };
@@ -228,7 +240,7 @@ function bootKeys(used) {
     }
   }
   for (const prefix of before) for (const key of used) if (key.startsWith(prefix)) boot.add(key);
-  return boot;
+  return withCollege(boot, (key) => used.has(key));
 }
 
 /** One language with only the keys the phone can ask for, nested as the whole one is. */

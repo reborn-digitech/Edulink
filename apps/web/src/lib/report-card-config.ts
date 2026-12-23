@@ -31,8 +31,8 @@ function admin(ctx: ActiveContext): Office {
 
 /** The school's words for the defaults, in its own locale. */
 export async function wordsFor(schoolId: string): Promise<Words> {
-  const school = await db.school.findUnique({ where: { id: schoolId }, select: { locale: true } });
-  const t = translator(normaliseLocale(school?.locale ?? "en"));
+  const school = await db.school.findUnique({ where: { id: schoolId }, select: { locale: true, kind: true } });
+  const t = translator(normaliseLocale(school?.locale ?? "en"), school?.kind);
   return (key) => t(key as Parameters<typeof t>[0]);
 }
 

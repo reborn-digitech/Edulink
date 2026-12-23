@@ -100,12 +100,22 @@ describe("the payroll summary on the phone, read-only", () => {
   it("shows the runs with their totals, the cost by month and by department, and the asks waiting", async () => {
     await mountStaff(<StaffPayroll />, "ADMIN", { [PAYROLL]: () => json(PAY) });
     expect(await screen.findByText("Staff with a salary: 3/4")).toBeTruthy();
-    expect(screen.getByText("1 advance asks waiting")).toBeTruthy();
+    expect(screen.getByText("1 advance ask waiting")).toBeTruthy();
     expect(screen.getByText(/^September 2026 · Draft$/)).toBeTruthy();
     expect(screen.getByText(/^August 2026 · Locked$/)).toBeTruthy();
     expect(screen.getByText(/^July 2026 · Paid$/)).toBeTruthy();
     expect(screen.getByText("People 3 · Gross ₹90,000 · Net ₹81,000 · Employer's share ₹5,000")).toBeTruthy();
     expect(screen.getByText("Teaching")).toBeTruthy();
+  });
+
+  it("names a college's teaching departments, each on its own row (STAFF-06)", async () => {
+    const teachers = { department: "FACULTY", employerPaise: 0 };
+    const costByDepartment = [{ ...teachers, departmentName: "Physics", grossPaise: 120_000_000, headcount: 12 }, { ...teachers, departmentName: "Chemistry", grossPaise: 80_000_000, headcount: 8 }, { department: "LIBRARIAN", grossPaise: 3_000_000, employerPaise: 0, headcount: 1 }];
+    await mountStaff(<StaffPayroll />, "ADMIN", { [PAYROLL]: () => json({ ...PAY, costByDepartment }) });
+    expect(await screen.findByText("Physics")).toBeTruthy();
+    expect(screen.getByText("Chemistry")).toBeTruthy();
+    expect(screen.getByText("Library")).toBeTruthy();
+    expect(screen.queryByText("Faculty")).toBeNull();
   });
 
   it("with no runs says so with the way home; the head is told what they read", async () => {

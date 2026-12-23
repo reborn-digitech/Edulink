@@ -22,7 +22,8 @@ import type { Role } from "./constants";
  *     college's), so its returns are judged by the leave's end alone.
  *   - the warden reads the night: every approved leave that covers it, by
  *     when each is due back, who is out, who came in late, and who is not
- *     back yet with the time past.
+ *     back yet with the time past - at a college on every later day too, for
+ *     as long as they are not back (EXTRA-C02).
  *
  * Nothing is stored here but what the gate already wrote (HostelLeave.late,
  * outAt, inAt); `backBy` and the state are computed on every read.
@@ -58,6 +59,20 @@ export async function curfewRuleFor(hostelId: string): Promise<CurfewRule> {
   return { college: isCollegeKind(h.school.kind), curfewMinute: h.curfewMinute, timeZone: h.school.timezone };
 }
 
+/**
+ * Leave that ran out before the day `day` (from `start` to `end`) began, with the boarder not back by then
+ * (EXTRA-C02): the one missing longest, who dropped off the register at midnight. Only on a place the boarder still
+ * holds that day, so that leave never signed in by somebody who has given the bed up does not stay overdue for ever.
+ */
+export function stillOutWhere(day: string, start: Date, end: Date) {
+  return {
+    toAt: { lt: start },
+    outAt: { not: null, lt: end },
+    AND: [{ OR: [{ inAt: null }, { inAt: { gte: start } }] }],
+    allotment: { OR: [{ status: "ACTIVE", expulsions: { none: { status: "APPROVED", effectiveOn: { lte: day } } } }, { toDate: { gte: day } }] },
+  };
+}
+
 /** The night of `dateKey` (today in the school's zone when none): every approved leave that covers it, and where each stands. */
 export async function nightRegister(ctx: ActiveContext, dateKey?: string, now: Date = new Date()): Promise<HostelNight> {
   if (!ctx.schoolId || !ctx.role || !READERS.includes(ctx.role)) throw new AccessError("access.wrongRoleForThisAction");
@@ -71,7 +86,15 @@ export async function nightRegister(ctx: ActiveContext, dateKey?: string, now: D
   const hostels = await db.hostel.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { name: "asc" }, select: { id: true, name: true, curfewMinute: true, nightOutAllowed: true } });
   const byHostel = new Map(hostels.map((h) => [h.id, h]));
   const rows = await db.hostelLeave.findMany({
-    where: { schoolId: ctx.schoolId, status: "APPROVED", fromAt: { lt: end }, toAt: { gte: start }, OR: [{ inAt: null }, { inAt: { gte: start } }] },
+    where: {
+      schoolId: ctx.schoolId,
+      status: "APPROVED",
+      OR: [
+        { fromAt: { lt: end }, toAt: { gte: start }, OR: [{ inAt: null }, { inAt: { gte: start } }] },
+        // Not on a night still to come: nobody is late for it yet.
+        ...(college && day <= todayKey(tz, now) ? [stillOutWhere(day, start, end)] : []),
+      ],
+    },
     orderBy: [{ fromAt: "asc" }, { id: "asc" }],
     select: { id: true, kind: true, fromAt: true, toAt: true, outAt: true, inAt: true, late: true, allotment: { select: { room: { select: { number: true, hostelId: true } }, student: { select: { user: { select: { name: true, preferredName: true } } } } } } },
   });

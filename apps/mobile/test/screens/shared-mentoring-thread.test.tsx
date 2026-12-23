@@ -142,4 +142,31 @@ describe("a mentoring thread", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(/That link did not work/);
     expect(calls().some((c) => c.line.startsWith("GET /api/v1/shared/mentoring"))).toBe(false);
   });
+
+  /** An adult college student's own (EXTRA-P06, the owner's answer of 22 December 2026): the yes, the end and who reads are theirs. */
+  const OWN = { ...ASKING, isGuardian: false, studentDecides: true, canAgree: true, canEnd: true, sharedWith: [] as string[] };
+
+  it("an adult college student is asked for their own yes, reads who can read it, and goes to change that", async () => {
+    const { calls } = await mountStaff(<MentoringThread />, "STUDENT", { [`GET ${PATH}`]: () => json(OWN), [`POST ${CONSENT}`]: () => json({ ok: true }) });
+    await screen.findByText("Waiting for you to agree — nobody can send a message yet");
+    expect(screen.getByText(/You are 18 or older, so a guardian can read it only if you share your messages with them\..*so none can read this\.$/)).toBeTruthy();
+    expect(screen.queryByText(/guardians and ZZ School/)).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "What my family sees" }));
+    expect(mockRouter.push).toHaveBeenCalledWith("/(app)/consent");
+    await fireEvent.press(screen.getByRole("button", { name: "Yes, go ahead" }));
+    await waitFor(() => expect(calls().some((c) => c.line === `POST ${CONSENT}`)).toBe(true));
+  });
+
+  it("an adult student under way is told by name who reads it and may end it; a guardian who reads it may neither agree nor end it", async () => {
+    const running = { ...THREAD, studentDecides: true, canAgree: false, canEnd: true, sharedWith: ["ZZ Father"] };
+    const student = await mountStaff(<MentoringThread />, "STUDENT", { [`GET ${PATH}`]: () => json(running) });
+    await screen.findByText(/You share your messages with ZZ Father now/);
+    expect(screen.getByRole("button", { name: "End this mentorship" })).toBeTruthy();
+    await student.unmount();
+    await mountStaff(<MentoringThread />, "PARENT", { [`GET ${PATH}`]: () => json({ ...running, sharedWith: undefined, isGuardian: true, canPost: false, canEnd: false, status: "PENDING_CONSENT", awaitingConsent: true }) });
+    await screen.findByText("Waiting for the student to agree — nobody can send a message yet");
+    expect(screen.getByText("This conversation is not private: ZZ School can read every message. ZZ Asha is 18 or older and decides which guardians can read it too.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Yes, go ahead" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "End this mentorship" })).toBeNull();
+  });
 });

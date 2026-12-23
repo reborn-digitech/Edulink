@@ -269,6 +269,15 @@ export * from "./v1/streams";
 export * from "./v1/duties";
 export * from "./v1/council-filings";
 export * from "./v1/iqac-insights";
+// The engineering accreditation report's two present formats and their gate, and the councils' norms for teachers, ranks, computers and hours (23 Dec 2026).
+export * from "./v1/nba-formats";
+export * from "./v1/council-norms";
+export * from "./v1/nba-report";
+// approvals-cases-marks-report (24 Dec 2026): the approvals register, the case desk and the code of conduct, a course's own table of marks.
+export * from "./v1/approvals";
+export * from "./v1/cases";
+export * from "./v1/marks-plan";
+// end approvals-cases-marks-report
 export * from "./v1/stream-records";
 // The studio coordinator's desk (R-56, the studio half, 10 Oct 2026).
 export * from "./v1/studio";

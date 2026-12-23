@@ -14,9 +14,13 @@ import { useRole } from "@/lib/session";
 import { formatInstant, Pill } from "../family/shared";
 import { clientId, demandStatusLabel, methodLabel, money, PAY_TONE, payStatusLabel, receiptPath } from "../shared/fees";
 import { Chips, formatDateKey, must, openWeb, Refusal } from "./shared";
+import { creditCaption } from "@/screens/shared/desk";
 
 type CounterMethod = "CASH" | "CHEQUE" | "BANK" | "UPI";
 const METHODS: CounterMethod[] = ["CASH", "CHEQUE", "BANK", "UPI"];
+
+/** The concession that no dated line says: one given after a payment stands in the same caption with its day (creditCaption). */
+const undated = (row: FeePupilLedger["demands"][number]) => row.concessionPaise - (row.credits ?? []).reduce((a, c) => a + c.amountPaise, 0);
 
 /**
  * One pupil's ledger — the web's /admin/fees/pupils/[id]: the plan, the
@@ -68,6 +72,7 @@ export function FeePupil() {
             <Stat label={t("fees.cardOutstanding")} value={money(d.totals.outstandingPaise, locale)} tone={d.totals.outstandingPaise > 0 ? "warn" : "fg"} />
             <Stat label={t("fees.cardOverdue")} value={money(d.totals.overduePaise, locale)} tone={d.totals.overduePaise > 0 ? "danger" : "fg"} />
           </View>
+          {d.awaitedPaise ? <Text variant="sm" tone="muted">{t("fees.scholarshipAwaitedNote", { amount: money(d.awaitedPaise, locale) })}</Text> : null}
 
           <Card title={t("fees.pupilPlan")}>
             {d.plan ? (
@@ -94,7 +99,7 @@ export function FeePupil() {
                 <Row
                   key={row.id}
                   title={row.label}
-                  caption={[formatDateKey(row.dueDateKey, locale), row.overdue ? t("fees.overdue") : demandStatusLabel(t, row.status), row.concessionPaise > 0 ? `${t("fees.lineConcession")} ${money(row.concessionPaise, locale)}` : null].filter(Boolean).join(" · ")}
+                  caption={[formatDateKey(row.dueDateKey, locale), row.overdue ? t("fees.overdue") : demandStatusLabel(t, row.status), undated(row) > 0 ? `${t("fees.lineConcession")} ${money(undated(row), locale)}` : null, creditCaption(t, locale, row, row.netPaise, row.paidPaise), row.awaitedPaise ? t("fees.scholarshipAwaited", { amount: money(row.awaitedPaise, locale) }) : null].filter(Boolean).join(" · ")}
                   right={
                     <View style={{ alignItems: "flex-end" }}>
                       <Text variant="base" bold tone={row.overdue ? "danger" : row.outstandingPaise > 0 ? "warn" : "ok"} style={{ fontVariant: ["tabular-nums"] }}>

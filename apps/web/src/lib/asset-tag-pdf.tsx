@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
   tag: { fontSize: 13, fontWeight: 700, marginVertical: 2 },
   name: { fontSize: 8 },
   place: { fontSize: 7, color: "#5b6472" },
+  part: { position: "absolute", bottom: 8, left: 20, right: 20, textAlign: "center", fontSize: 7, color: "#5b6472" },
 });
 
 /** What a label's code says: the asset's page, so a scan opens it. */
@@ -37,7 +38,7 @@ export function tagTarget(tag: string, origin = process.env.NEXT_PUBLIC_APP_URL?
   return base ? `${base}/admin/inventory/assets/${encodeURIComponent(tag)}` : `ASSET:${tag}`;
 }
 
-export async function renderTagSheetPdf(input: { schoolName: string; locale: Locale; assets: { tagNumber: string; name: string; location: string }[] }): Promise<Buffer> {
+export async function renderTagSheetPdf(input: { schoolName: string; locale: Locale; assets: { tagNumber: string; name: string; location: string }[]; from: number; total: number }): Promise<Buffer> {
   ensureFonts();
   const t = translatorFor(dictionaryFor(input.locale)) as (key: TranslationKey, vars?: Record<string, string | number>) => string;
   const labels = input.assets.map((a) => {
@@ -60,6 +61,11 @@ export async function renderTagSheetPdf(input: { schoolName: string; locale: Loc
             </View>
           </View>
         ))}
+        {input.total > input.assets.length ? (
+          <Text style={styles.part} fixed>
+            {t("inventory.tagSheetPart", { from: input.from, to: input.from + input.assets.length - 1, total: input.total })}
+          </Text>
+        ) : null}
       </Page>
     </Document>
   );

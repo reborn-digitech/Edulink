@@ -11,7 +11,7 @@ import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { useRole } from "@/lib/session";
 import { Chips } from "../staff/shared";
-import { Pill, relativeTime } from "../family/shared";
+import { Pill, openWeb, relativeTime } from "../family/shared";
 
 type Status = "" | "open" | "closed";
 type Kind = "" | "ADMISSION" | "VACANCY";
@@ -40,7 +40,7 @@ export function Enquiries() {
   const sent = data?.sent.filter(keep) ?? [];
   const inbox = data?.inbox.filter(keep) ?? [];
   const narrowed = Boolean(status || kind);
-  const isStaff = role === "ADMIN" || role === "PRINCIPAL" || role === "TEACHER";
+  const isStaff = role === "ADMIN" || role === "PRINCIPAL" || role === "TEACHER" || role === "FACULTY" || role === "HOD";
   const open = (enquiryId: string) => router.push({ pathname: "/(app)/enquiries/detail", params: { enquiryId } } as never);
 
   const row = (e: Enquiry, showFrom: boolean) => {
@@ -69,6 +69,14 @@ export function Enquiries() {
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {data ? (
         <>
+          {/* The website's questions are answered on the web; the row says how many wait for me, their named contact. */}
+          {data.website?.total ? (
+            <Row
+              title={t("website.enquiriesTitle")}
+              caption={data.website.newCount ? t("enquiries.websiteNew", { count: data.website.newCount }) : undefined}
+              onPress={() => openWeb("/website-questions")}
+            />
+          ) : null}
           {everything.length > 2 || narrowed ? (
             <>
               <Chips
@@ -93,13 +101,13 @@ export function Enquiries() {
               />
             </>
           ) : null}
-          {everything.length === 0 ? (
+          {everything.length === 0 ? (data.website?.total ? null : (
             <Empty
               title={t("enquiries.emptyTitle")}
               body={isStaff ? t("enquiries.emptyBodyStaff") : t("enquiries.emptyBodyParent")}
               action={isStaff ? <Button label={t("nav.messages")} variant="secondary" onPress={() => router.push("/(app)/messages" as never)} /> : <Button label={t("nav.explore")} variant="secondary" onPress={() => router.push("/(app)/explore" as never)} />}
             />
-          ) : sent.length === 0 && inbox.length === 0 ? (
+          )) : sent.length === 0 && inbox.length === 0 ? (
             <Empty
               title={t("common.noResultsTitle")}
               body={t("common.noResultsBody")}

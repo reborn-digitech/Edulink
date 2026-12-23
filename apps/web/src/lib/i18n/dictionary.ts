@@ -1,5 +1,6 @@
 import { DEFAULT_LOCALE, type Locale } from "./locales";
-import { format, lookup, translatorFor, type Dictionary, type Translate, type TranslationKey } from "./core";
+import { isCollegeKind } from "@edulink/contracts";
+import { format, sentenceFor, translatorFor, type Dictionary, type Translate, type TranslationKey } from "./core";
 
 export { format, translatorFor, type Dictionary, type Translate, type TranslationKey };
 
@@ -30,14 +31,20 @@ export function resolve(
   dictionary: Dictionary,
   key: string,
   vars?: Record<string, string | number>,
+  atCollege = false,
 ): string {
-  const value = lookup(dictionary, key) ?? lookup(DICTIONARIES[DEFAULT_LOCALE], key) ?? key;
+  const value = sentenceFor(dictionary, key, atCollege) ?? sentenceFor(DICTIONARIES[DEFAULT_LOCALE], key, atCollege) ?? key;
   return format(value, vars);
 }
 
-/** Builds the `t` for one locale. */
-export function translator(locale: Locale): Translate {
+/**
+ * Builds the `t` for one locale. `kind` is the kind (School.kind) of the institution the words are about, for a
+ * message made outside its reader's own request: a college's own sentences are used where it is a college. Left out,
+ * it speaks as to a school, which is right only for a sentence of the platform's own.
+ */
+export function translator(locale: Locale, kind?: string | null): Translate {
   const dictionary = DICTIONARIES[locale] ?? DICTIONARIES[DEFAULT_LOCALE];
-  return (key, vars) => resolve(dictionary, key, vars);
+  const atCollege = isCollegeKind(kind);
+  return (key, vars) => resolve(dictionary, key, vars, atCollege);
 }
 

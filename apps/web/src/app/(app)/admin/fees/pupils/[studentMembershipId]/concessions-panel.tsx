@@ -13,13 +13,14 @@ import { useLocale, useT } from "@/lib/i18n";
 import { CONCESSION_KIND_KEY } from "../../labels";
 import { grantConcessionAction, revokeConcessionAction } from "./actions";
 
-export type ConcessionRow = { id: string; headId: string | null; headName: string | null; kind: string; value: number; reason: string; grantedBy: string; revoked: boolean };
+export type ConcessionRow = { id: string; headId: string | null; headName: string | null; kind: string; value: number; reason: string; grantedBy: string; revoked: boolean; /** At a college: what the student would owe again on terms with money on them, if it were taken back. */ ifTakenBack?: { owedPaise: number; terms: string[] } | null };
 
 /**
  * Concessions: a percentage or a fixed amount, on one head or on every
  * head. The value is typed as a percent or in rupees and sent as basis
  * points or paise; the open instalments are recalculated on grant and on
- * revoke, and the paid ones stay exactly as they were.
+ * revoke, and the paid ones stay exactly as they were — but at a college,
+ * where one taken back is asked again on them, which is said beside the button.
  */
 export function ConcessionsPanel({ studentMembershipId, concessions, heads, office }: { studentMembershipId: string; concessions: ConcessionRow[]; heads: { id: string; name: string }[]; office: boolean }) {
   const t = useT();
@@ -82,6 +83,7 @@ export function ConcessionsPanel({ studentMembershipId, concessions, heads, offi
                 <span className="block text-xs text-fg-muted">
                   {c.reason} · {c.grantedBy}
                 </span>
+                {office && !c.revoked && c.ifTakenBack ? <span className="mt-1 block text-xs text-warn">{t("fees.concessionTakeBackOwes", { terms: c.ifTakenBack.terms.join(", "), amount: formatPaise(c.ifTakenBack.owedPaise, locale) })}</span> : null}
               </span>
               {c.revoked ? (
                 <Badge tone="neutral" size="sm">{t("fees.concessionRevoked")}</Badge>

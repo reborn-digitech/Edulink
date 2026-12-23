@@ -1,4 +1,6 @@
 import { formatDateKey, isDateKey } from "./dates";
+import { translator, type TranslationKey } from "./i18n/dictionary";
+import type { Locale } from "./i18n/locales";
 
 /**
  * A DATE IN A NOTICE, KEPT AS A DATE (campaign B-15's leftover, 5 Oct 2026).
@@ -13,8 +15,10 @@ import { formatDateKey, isDateKey } from "./dates";
  * `noticeDate("2026-09-09", "long")` → "@date:long:2026-09-09", and every
  * place that says the sentence (`notify`, the notifications page, the phone's
  * list) passes the variables through `localiseVars`, which formats each
- * marked date in that reader's language. A value without the marker is left
- * as it is, so every older row reads as before.
+ * marked date in that reader's language. A value that is nothing but a date
+ * key ("2027-01-22", as a dozen notices passed it) is read as a plain date
+ * too, in the rows already stored as in a new one; any other value is left
+ * as it is.
  */
 
 export type NoticeDateStyle = "short" | "long" | "plain";
@@ -35,13 +39,23 @@ export function noticeDate(dateKey: string, style: NoticeDateStyle = "short"): s
   return isDateKey(dateKey) ? `@date:${style}:${dateKey}` : dateKey;
 }
 
-/** The variables with every marked date formatted for `locale`; anything else untouched. */
+const WORD = /^@word:([\w.]+)$/;
+/** A variable that is itself a word of the dictionary, as the kind of a paper: kept by its key and said in each reader's language, never as a code or in the sender's. */
+export const noticeWord = (key: TranslationKey): string => `@word:${key}`;
+
+/** The variables with every marked word and date, and every bare date, said for `locale`; anything else untouched. */
 export function localiseVars<T extends Record<string, string | number> | undefined>(vars: T, locale: string | undefined): T {
   if (!vars) return vars;
   let out: Record<string, string | number> | null = null;
   for (const [name, value] of Object.entries(vars)) {
     if (typeof value !== "string") continue;
-    const m = MARK.exec(value);
+    const word = WORD.exec(value);
+    if (word) {
+      out ??= { ...vars };
+      out[name] = translator((locale ?? "en") as Locale)(word[1] as TranslationKey);
+      continue;
+    }
+    const m = MARK.exec(isDateKey(value) ? noticeDate(value, "plain") : value);
     if (!m) continue;
     out ??= { ...vars };
     out[name] = formatDateKey(m[2]!, STYLES[m[1] as NoticeDateStyle], locale);

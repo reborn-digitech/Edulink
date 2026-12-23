@@ -3,21 +3,26 @@ import { Pressable, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
+  academicYearWindow,
   corpsDeskSchema,
   examSquadDeskSchema,
   labDeskSchema,
   LESSON_GRADES,
+  practicalSavedSchema,
   practicalSheetSchema,
   researchDeskSchema,
   RESEARCH_KINDS,
+  savedForExperiment,
   streamRecordsCountSchema,
   streamRecordsIdSchema,
   teachingPracticeDeskSchema,
   type CorpsCode,
   type CorpsDesk,
   type DutyCode,
+  type PracticalSheet,
   type RoleCode,
   type SchoolModuleCode,
+  type TeachingPracticeCourse,
   type TeachingPracticeDesk,
 } from "@edulink/contracts";
 import type { TranslationKey } from "@edulink/i18n";
@@ -106,12 +111,13 @@ function toggle(list: string[], id: string): string[] {
 }
 
 /** A write's mutation: the server's sentence as a danger toast, the saved sentence and a refetch on success. */
-function useWrite<A, R>(fn: (args: A) => Promise<R>, saved: (r: R) => string, refetch: () => unknown) {
+function useWrite<A, R>(fn: (args: A) => Promise<R>, saved: (r: R) => string | null, refetch: () => unknown) {
   const toast = useToast();
   return useMutation({
     mutationFn: fn,
     onSuccess: (r: R) => {
-      toast.show(saved(r), "ok");
+      const said = saved(r);
+      if (said !== null) toast.show(said, "ok");
       void refetch();
     },
     onError: (e: Error) => toast.show(e.message, "danger"),
@@ -168,7 +174,7 @@ export function LabDeskScreen() {
           <StatRow>
             <Stat label={t("duties.lab.statLabs")} value={d.labs.length} />
             <Stat label={t("duties.lab.statBatches")} value={d.divisions.reduce((a, x) => a + x.batches.length, 0)} />
-            <Stat label={t("duties.lab.statToSign")} value={d.toSign.length} tone={d.toSign.length ? "warn" : "ok"} />
+            <Stat label={t("duties.lab.statToSign")} value={d.toSignTotal ?? d.toSign.length} tone={d.toSign.length ? "warn" : "ok"} />
             <Stat label={t("duties.lab.statBreakages")} value={d.breakages.length} />
           </StatRow>
           <Card title={t("duties.lab.labsTitle")}>
@@ -211,6 +217,7 @@ export function LabDeskScreen() {
               {t("duties.lab.signBody")}
             </Text>
             {d.toSign.length === 0 ? <Text tone="muted">{t("duties.lab.nothingToSign")}</Text> : null}
+            {(d.toSignTotal ?? 0) > d.toSign.length ? <Text variant="sm" tone="muted">{t("duties.lab.signShown", { shown: d.toSign.length, total: d.toSignTotal ?? 0 })}</Text> : null}
             {d.toSign.length > 0 && guard.holder ? (
               <SignRows rows={d.toSign} line={(row) => labSignLine(t, d.toSign.find((x) => x.id === row.id)!)} onSigned={() => desk.refetch()} />
             ) : null}
@@ -286,7 +293,7 @@ export function PracticalsScreen() {
           })}
         </Card>
       ) : null}
-      {s && offering && s.canWrite && s.students.length > 0 ? <ExperimentForm key={offering.offeringId} offeringId={offering.offeringId} students={s.students} nextNo={(experiments[experiments.length - 1] ?? 0) + 1} onSaved={() => sheet.refetch()} /> : null}
+      {s && offering && s.canWrite && s.students.length > 0 ? <ExperimentForm key={offering.offeringId} offeringId={offering.offeringId} students={s.students} records={s.records} nextNo={(experiments[experiments.length - 1] ?? 0) + 1} onSaved={() => sheet.refetch()} /> : null}
       {s && offering && s.canSign && unsigned.length > 0 ? (
         <Card title={t("streamRecords.practicals.signTitle")}>
           <Text variant="sm" tone="muted">
@@ -306,24 +313,40 @@ export function PracticalsScreen() {
   );
 }
 
-function ExperimentForm({ offeringId, students, nextNo, onSaved }: { offeringId: string; students: { studentMembershipId: string; name: string }[]; nextNo: number; onSaved: () => unknown }) {
+function ExperimentForm({ offeringId, students, records, nextNo, onSaved }: { offeringId: string; students: { studentMembershipId: string; name: string }[]; records: PracticalSheet["records"]; nextNo: number; onSaved: () => unknown }) {
   const t = useT();
   const th = useTheme();
   const [no, setNo] = useState(String(nextNo));
-  const [title, setTitle] = useState("");
+  const [typedTitle, setTitle] = useState<string | null>(null);
   const [day, setDay] = useState(todayKey());
+  const [moveDay, setMoveDay] = useState(false);
   const [off, setOff] = useState<string[]>([]);
   const [marks, setMarks] = useState<Record<string, string>>({});
-  const ticked = students.filter((s) => !off.includes(s.studentMembershipId));
+  // The row as it stood when its mark was first typed over, by experiment and student: a refresh must not pass a newer
+  // one off as the row the teacher saw.
+  const [was, setWas] = useState<Record<string, PracticalSheet["records"][number] | null>>({});
+  const [kept, setKept] = useState<string | null>(null);
+  // A number already recorded opens with what is saved: the marks, and each day, which stays theirs unless moved. A
+  // signed student is only shown.
+  const saved = savedForExperiment(records, Number(no));
+  const title = typedTitle ?? saved.title;
+  const rowOf = (id: string) => saved.rows.get(id);
+  const wasOf = (id: string) => {
+    const row = `${Number(no)}|${id}` in was ? was[`${Number(no)}|${id}`] : rowOf(id);
+    return row ? { title: row.title, performedOn: row.performedOn, marks: row.marks } : null;
+  };
+  const markOf = (id: string) => (marks[id] ?? rowOf(id)?.marks?.toString() ?? "").trim();
+  const open = students.filter((s) => !rowOf(s.studentMembershipId)?.signed);
+  const ticked = open.filter((s) => !off.includes(s.studentMembershipId));
   const marksBad = (id: string) => {
-    const m = (marks[id] ?? "").trim();
+    const m = markOf(id);
     return m !== "" && !(/^\d{1,3}$/.test(m) && Number(m) <= 100);
   };
   const noBad = !/^\d{1,3}$/.test(no.trim()) || Number(no) < 1 || Number(no) > 200;
   const ready = !noBad && title.trim().length >= 2 && /^\d{4}-\d{2}-\d{2}$/.test(day) && ticked.length > 0 && !ticked.some((s) => marksBad(s.studentMembershipId));
   const save = useWrite(
     async () =>
-      streamRecordsCountSchema.parse(
+      practicalSavedSchema.parse(
         unwrap(
           await api().post("/api/v1/stream-records/practicals", {
             offeringId,
@@ -331,14 +354,28 @@ function ExperimentForm({ offeringId, students, nextNo, onSaved }: { offeringId:
             title: title.trim(),
             performedOn: day,
             entries: ticked.map((s) => {
-              const m = (marks[s.studentMembershipId] ?? "").trim();
-              return { studentMembershipId: s.studentMembershipId, marks: m === "" ? null : Number(m) };
+              const m = markOf(s.studentMembershipId);
+              const row = rowOf(s.studentMembershipId);
+              return { studentMembershipId: s.studentMembershipId, marks: m === "" ? null : Number(m), ...(row ? { performedOn: moveDay ? day : row.performedOn } : {}), was: wasOf(s.studentMembershipId) };
             }),
           }),
         ),
       ),
-    () => t("streamRecords.practicalSaved"),
-    onSaved,
+    (r) => {
+      setKept(r.kept ? t("streamRecords.keptMeanwhile", { list: r.kept.map((k) => `${k.name} (${k.marks ?? t("streamRecords.keptNoMark")}, ${formatDate(k.performedOn)})`).join(", ") }) : null);
+      // With nothing written because others changed it meanwhile, the notice above is the whole reason.
+      if (!r.count && r.kept) return null;
+      return t(r.count ? "streamRecords.practicalSaved" : "streamRecords.practicalUnchanged");
+    },
+    () => {
+      // What was typed is saved now; the next number starts blank.
+      setMarks({});
+      setWas({});
+      setOff([]);
+      setTitle(null);
+      setMoveDay(false);
+      return onSaved();
+    },
   );
   return (
     <Card title={t("streamRecords.practicals.addTitle")}>
@@ -353,14 +390,18 @@ function ExperimentForm({ offeringId, students, nextNo, onSaved }: { offeringId:
       </Text>
       {ticked.length === 0 ? <Text tone="warn">{t("streamRecords.chooseStudents")}</Text> : null}
       {students.map((s) => {
+        const row = rowOf(s.studentMembershipId);
+        if (row?.signed) return <Row key={s.studentMembershipId} title={s.name} caption={t("streamRecords.practicals.signedOn", { day: formatDate(row.performedOn) })} />;
         const on = !off.includes(s.studentMembershipId);
         return (
           <View key={s.studentMembershipId} style={{ gap: th.space[1] }}>
-            <Tick label={s.name} on={on} onToggle={() => setOff((o) => toggle(o, s.studentMembershipId))} />
-            {on ? <Field label={t("streamRecords.practicals.marksFor", { name: s.name })} value={marks[s.studentMembershipId] ?? ""} onChangeText={(v) => setMarks((m) => ({ ...m, [s.studentMembershipId]: v }))} keyboardType="number-pad" maxLength={3} error={marksBad(s.studentMembershipId) ? t("streamRecords.refuseMarks") : null} /> : null}
+            <Tick label={row ? `${s.name} · ${t("streamRecords.practicals.savedOn", { day: formatDate(row.performedOn) })}` : s.name} on={on} onToggle={() => setOff((o) => toggle(o, s.studentMembershipId))} />
+            {on ? <Field label={t("streamRecords.practicals.marksFor", { name: s.name })} value={marks[s.studentMembershipId] ?? row?.marks?.toString() ?? ""} onChangeText={(v) => { setMarks((m) => ({ ...m, [s.studentMembershipId]: v })); setWas((w) => (`${Number(no)}|${s.studentMembershipId}` in w ? w : { ...w, [`${Number(no)}|${s.studentMembershipId}`]: row ?? null })); }} keyboardType="number-pad" maxLength={3} error={marksBad(s.studentMembershipId) ? t("streamRecords.refuseMarks") : null} /> : null}
           </View>
         );
       })}
+      {open.some((s) => rowOf(s.studentMembershipId)) ? <Tick label={t("streamRecords.practicals.moveDay")} on={moveDay} onToggle={() => setMoveDay((m) => !m)} /> : null}
+      {kept ? <Text tone="warn">{kept}</Text> : null}
       <Button label={t("streamRecords.practicals.save")} busy={save.isPending} disabled={!ready} onPress={() => save.mutate(undefined)} />
     </Card>
   );
@@ -379,7 +420,7 @@ export function TeachingPracticeScreen() {
   const d = desk.data;
   const today = todayKey();
   return (
-    <Screen title={title} description={d ? t("duties.teachingPractice.introServed", { weeks: d.summary.minimumWeeks }) : undefined} refreshing={desk.isRefetching} onRefresh={() => void desk.refetch()}>
+    <Screen title={title} description={d ? t("duties.teachingPractice.introServed") : undefined} refreshing={desk.isRefetching} onRefresh={() => void desk.refetch()}>
       {desk.isPending ? <Loading /> : null}
       {desk.isError ? <Failed message={desk.error.message} onRetry={() => void desk.refetch()} /> : null}
       {d ? (
@@ -389,8 +430,25 @@ export function TeachingPracticeScreen() {
             <Stat label={t("streamRecords.statPracticeSchools")} value={d.summary.practiceSchools} />
             <Stat label={t("streamRecords.statPostings")} value={d.summary.postings} />
             <Stat label={t("streamRecords.statObserved")} value={`${d.summary.lessonsObserved} / ${d.summary.lessonsPlanned}`} />
-            <Stat label={t("streamRecords.statServedFinalYear")} value={`${d.summary.meetingMinimum} / ${d.summary.students}`} tone={d.summary.meetingMinimum < d.summary.students ? "warn" : "ok"} />
+            <Stat label={t("streamRecords.statServedFinalYear")} value={`${d.summary.meetingMinimum} / ${d.summary.studentsJudged ?? d.summary.students}`} tone={d.summary.meetingMinimum < (d.summary.studentsJudged ?? d.summary.students) ? "warn" : "ok"} />
           </StatRow>
+          {d.summary.courses?.length ? (
+            <Card title={t("duties.teachingPractice.coursesTitle")}>
+              <Text variant="sm" tone="muted">
+                {t("duties.teachingPractice.coursesBody")}
+              </Text>
+              {d.summary.courses.map((x) => (
+                <View key={x.programmeId}>
+                  <Text bold>{`${x.programmeName} (${x.programmeCode})`}</Text>
+                  {courseLines(x, d.summary, t).map((line) => (
+                    <Text key={line} variant="sm" tone="muted">
+                      {line}
+                    </Text>
+                  ))}
+                </View>
+              ))}
+            </Card>
+          ) : null}
           <Card title={t("duties.teachingPractice.schoolsTitle")}>
             {d.schools.length === 0 ? <Text tone="muted">{t("duties.teachingPractice.noSchools")}</Text> : null}
             {d.schools.map((s) => (
@@ -403,13 +461,24 @@ export function TeachingPracticeScreen() {
             </Text>
             {d.postings.length === 0 ? <Text tone="muted">{t(d.canManage ? "duties.teachingPractice.noPostingsPhone" : "duties.teachingPractice.noPostingsRead")}</Text> : null}
             {d.postings.map((p) => (
-              <Posting key={p.id} posting={p} canObserve={d.canObserve && p.from <= today} today={today} onSaved={() => desk.refetch()} />
+              <Posting key={p.id} posting={p} canObserve={d.canObserve && !p.cancelled && p.from <= today} today={today} onSaved={() => desk.refetch()} />
             ))}
           </Card>
         </>
       ) : null}
     </Screen>
   );
+}
+
+/** What a programme's course asks and how its final-year students stand, as the web's desk says it. */
+function courseLines(x: TeachingPracticeCourse, s: TeachingPracticeDesk["summary"], t: ReturnType<typeof useT>): string[] {
+  const rule = x.source ? [t("duties.teachingPractice.courseSource", { source: x.source })] : [];
+  if (x.minimumWeeks !== null) return [t("duties.teachingPractice.courseWeeks", { meeting: x.meeting ?? 0, students: x.students, weeks: x.minimumWeeks }), ...(x.fieldWorkWeeks ? [t("duties.teachingPractice.courseFieldWork", { weeks: x.fieldWorkWeeks })] : []), ...rule];
+  if (x.lessonsInSchools !== null && x.lessonsInCoaching !== null) {
+    const list = s.perStudent.filter((p) => p.programmeId === x.programmeId).map((p) => `${p.name} ${p.lessonsOnRecord ?? 0}`).join(", ");
+    return [t("duties.teachingPractice.courseLessons", { total: x.lessonsInSchools + x.lessonsInCoaching, schools: x.lessonsInSchools, coaching: x.lessonsInCoaching }), t("duties.teachingPractice.courseLessonsRecorded", { list }), ...rule];
+  }
+  return [t("duties.teachingPractice.courseNotKnown", { students: x.students })];
 }
 
 function Posting({ posting: p, canObserve, today, onSaved }: { posting: TeachingPracticeDesk["postings"][number]; canObserve: boolean; today: string; onSaved: () => unknown }) {
@@ -430,8 +499,9 @@ function Posting({ posting: p, canObserve, today, onSaved }: { posting: Teaching
     <View style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderTopColor: th.border }}>
       <Text bold>{`${p.studentName} · ${p.practiceSchoolName}`}</Text>
       <Text variant="sm" tone="muted">
-        {t("duties.teachingPractice.spanLine", { from: formatDate(p.from), to: formatDate(p.to), weeks: p.weeks, planned: p.lessonsPlanned, observed: p.observations.length })}
+        {p.cancelled ? t("duties.teachingPractice.cancelledSpan", { from: formatDate(p.from), to: formatDate(p.to) }) : t("duties.teachingPractice.spanLine", { from: formatDate(p.from), to: formatDate(p.to), weeks: p.weeks, planned: p.lessonsPlanned, observed: p.observations.length })}
       </Text>
+      {p.cancelled ? <Text variant="sm">{t("duties.teachingPractice.cancelledLine", { day: formatDate(p.cancelled.on), name: p.cancelled.byName, reason: p.cancelled.reason })}</Text> : null}
       {p.observations.map((o) => (
         <Text key={o.id} variant="sm">
           {[t("duties.teachingPractice.observationLine", { day: formatDate(o.at), observer: o.observerName }), t("duties.teachingPractice.gradeN", { grade: o.grade }), o.note || null].filter(Boolean).join(" · ")}
@@ -459,6 +529,7 @@ const CORPS_META: Record<CorpsCode, { duty: DutyCode; title: TranslationKey; int
 /** The NSS or NCC officer's desk: GET /api/v1/duties/nss or /ncc. The enrolled with this year's hours, the activities; the officer records an activity with its hours, camp and who took part. */
 export function CorpsScreen({ corps }: { corps: CorpsCode }) {
   const t = useT();
+  const { locale } = useLocale();
   const meta = CORPS_META[corps];
   const guard = useDeskGuard(meta.duty, "IQAC", ["ADMIN", "PRINCIPAL"]);
   const desk = useQuery({
@@ -486,46 +557,61 @@ export function CorpsScreen({ corps }: { corps: CorpsCode }) {
             <Text variant="sm" tone="muted">
               {t("duties.corps.enrolledBody", { hours: d.hoursPerYear })}
             </Text>
-            {d.enrolled.length === 0 ? <Text tone="muted">{t(d.canEdit ? "duties.corps.noneEnrolledBody" : "duties.corps.noneEnrolledRead")}</Text> : null}
+            {d.enrolled.length === 0 ? <Text tone="muted">{t("duties.corps.noneEnrolledPhone")}</Text> : null}
             {d.enrolled.map((e) => (
-              <Row key={e.studentMembershipId} icon="user" title={e.name} caption={[e.unit || null, e.enrolledOn, `${t("duties.corps.colHours")}: ${e.hours}`, e.hours >= d.hoursPerYear ? t("duties.corps.metHours") : null].filter(Boolean).join(" · ")} />
+              <Row key={e.studentMembershipId} icon="user" title={e.name} caption={[e.unit || null, formatDateKey(e.enrolledOn, locale), `${t("duties.corps.colHours")}: ${e.hours}`, e.hours >= d.hoursPerYear ? t("duties.corps.metHours") : null].filter(Boolean).join(" · ")} />
             ))}
           </Card>
+          {d.left && d.left.length > 0 ? (
+            <Card title={t("duties.corps.leftTitle", { count: d.left.length })}>
+              {d.left.map((e) => (
+                <Row key={e.studentMembershipId} icon="user" title={e.name} caption={[e.unit || null, t("duties.corps.leftOn", { day: formatDateKey(e.leftOn, locale) })].filter(Boolean).join(" · ")} />
+              ))}
+            </Card>
+          ) : null}
           <Card title={t("duties.corps.activitiesTitle")}>
             <Text variant="sm" tone="muted">
               {t("duties.corps.activitiesBody")}
             </Text>
             {d.activities.length === 0 ? <Text tone="muted">{t("duties.corps.noActivities")}</Text> : null}
             {d.activities.map((a) => (
-              <Row key={a.id} icon={meta.icon} title={a.title} caption={[t("duties.corps.activityLine", { day: a.at, hours: a.hours, count: a.participants }), a.camp ? t("duties.corps.camp") : null].filter(Boolean).join(" · ")} />
+              <Row key={a.id} icon={meta.icon} title={a.title} caption={[t("duties.corps.activityLine", { day: formatDateKey(a.at, locale), hours: a.hours, count: a.participants }), a.camp ? t("duties.corps.camp") : null, a.nationalDay ? t("duties.corps.nationalDay") : null].filter(Boolean).join(" · ")} />
             ))}
           </Card>
-          {d.canEdit && d.enrolled.length > 0 ? <ActivityForm corps={corps} enrolled={d.enrolled} onSaved={() => desk.refetch()} /> : null}
+          {d.canEdit && d.enrolled.length > 0 ? <ActivityForm corps={corps} enrolled={d.enrolled} left={(d.left ?? []).filter((e) => e.leftOn >= academicYearWindow(d.year).from)} onSaved={() => desk.refetch()} /> : null}
         </>
       ) : null}
     </Screen>
   );
 }
 
-function ActivityForm({ corps, enrolled, onSaved }: { corps: CorpsCode; enrolled: CorpsDesk["enrolled"]; onSaved: () => unknown }) {
+function ActivityForm({ corps, enrolled, left, onSaved }: { corps: CorpsCode; enrolled: CorpsDesk["enrolled"]; /** Who left this year: offered for an activity they went to before it, and not ticked. */ left: NonNullable<CorpsDesk["left"]>; onSaved: () => unknown }) {
   const t = useT();
+  const { locale } = useLocale();
   const [title, setTitle] = useState("");
   const [day, setDay] = useState(todayKey());
   const [hours, setHours] = useState("4");
   const [camp, setCamp] = useState(false);
-  const [off, setOff] = useState<string[]>([]);
-  const participants = enrolled.map((e) => e.studentMembershipId).filter((id) => !off.includes(id));
+  const [nationalDay, setNationalDay] = useState(false);
+  const [turned, setTurned] = useState<string[]>([]);
+  const participants = [...enrolled.map((e) => e.studentMembershipId).filter((id) => !turned.includes(id)), ...left.map((e) => e.studentMembershipId).filter((id) => turned.includes(id))];
   const h = Number(hours.trim().replace(",", "."));
   const hoursBad = !/^\d+([.,]\d+)?$/.test(hours.trim()) || h < 0.5 || h > 240;
   const ready = title.trim().length >= 2 && /^\d{4}-\d{2}-\d{2}$/.test(day) && !hoursBad;
   const save = useWrite(
     async () => {
-      const body = { title: title.trim(), at: day, hours: h, camp, participantMembershipIds: participants };
+      const body = { title: title.trim(), at: day, hours: h, camp, participantMembershipIds: participants, ...(nationalDay ? { nationalDay } : {}) };
       return streamRecordsIdSchema.parse(unwrap(corps === "NSS" ? await api().post("/api/v1/duties/nss/activities", body) : await api().post("/api/v1/duties/ncc/activities", body)));
     },
     () => t("duties.corps.activitySaved"),
     () => {
+      // The whole form starts afresh: a national day left switched on would mark the next activity one too.
       setTitle("");
+      setDay(todayKey());
+      setHours("4");
+      setCamp(false);
+      setNationalDay(false);
+      setTurned([]);
       return onSaved();
     },
   );
@@ -535,7 +621,8 @@ function ActivityForm({ corps, enrolled, onSaved }: { corps: CorpsCode; enrolled
       <Field label={t("duties.corps.fieldDay")} value={day} onChangeText={setDay} placeholder="YYYY-MM-DD" autoCapitalize="none" keyboardType="numbers-and-punctuation" />
       <Field label={t("duties.corps.fieldHours")} value={hours} onChangeText={setHours} keyboardType="decimal-pad" maxLength={5} error={hoursBad ? t("duties.corps.refuseHours") : null} />
       <SwitchRow label={t("duties.corps.fieldCamp")} value={camp} onChange={setCamp} />
-      <MultiChips label={t("duties.corps.fieldParticipants")} values={participants} options={enrolled.map((e) => ({ value: e.studentMembershipId, label: e.name }))} onToggle={(id) => setOff((o) => toggle(o, id))} />
+      <SwitchRow label={t("duties.corps.fieldNationalDay")} value={nationalDay} onChange={setNationalDay} />
+      <MultiChips label={t("duties.corps.fieldParticipants")} values={participants} options={[...enrolled.map((e) => ({ value: e.studentMembershipId, label: e.name })), ...left.map((e) => ({ value: e.studentMembershipId, label: `${e.name} · ${t("duties.corps.leftOn", { day: formatDateKey(e.leftOn, locale) })}` }))]} onToggle={(id) => setTurned((o) => toggle(o, id))} />
       <Button label={t("duties.corps.addActivity")} busy={save.isPending} disabled={!ready} onPress={() => save.mutate(undefined)} />
     </Card>
   );
@@ -552,19 +639,32 @@ export function ResearchDeskScreen() {
   const refused = refusal(guard, title, t);
   if (refused) return refused;
   const d = desk.data;
+  // The whole register's figures; an older server sends none, and its years are then added up here, never today's teachers.
+  const sum = (of: (y: NonNullable<typeof d>["byYear"][number]) => number) => Math.round((d?.byYear ?? []).reduce((a, y) => a + of(y), 0) * 100) / 100;
+  const totals = d ? (d.totals ?? { items: d.items.length, publications: sum((y) => y.publications), projects: sum((y) => y.projects), amountLakhs: sum((y) => y.amountLakhs), fromYear: null, toYear: null, seedGrants: undefined }) : null;
   const kind = (k: string) => ((RESEARCH_KINDS as readonly string[]).includes(k) ? t(`iqac.researchKind.${k}` as TranslationKey) : k);
   return (
-    <Screen title={title} description={t("duties.research.intro")} refreshing={desk.isRefetching} onRefresh={() => void desk.refetch()}>
+    <Screen title={title} description={t(d?.perFaculty.some((f) => f.apiScoreInputs !== null) ? "duties.research.intro" : "duties.research.introDuty")} refreshing={desk.isRefetching} onRefresh={() => void desk.refetch()}>
       {desk.isPending ? <Loading /> : null}
       {desk.isError ? <Failed message={desk.error.message} onRetry={() => void desk.refetch()} /> : null}
-      {d ? (
+      {d && totals ? (
         <>
           <StatRow>
-            <Stat label={t("duties.research.statItems")} value={d.items.length} />
-            <Stat label={t("duties.research.statPublications")} value={d.perFaculty.reduce((a, f) => a + f.publications, 0)} />
-            <Stat label={t("duties.research.statProjects")} value={d.perFaculty.reduce((a, f) => a + f.projects, 0)} />
-            <Stat label={t("duties.research.statLakhs")} value={Math.round(d.perFaculty.reduce((a, f) => a + f.amountLakhs, 0) * 100) / 100} />
+            <Stat label={t("duties.research.statItems")} value={totals.items} />
+            <Stat label={t("duties.research.statPublications")} value={totals.publications} />
+            <Stat label={t("duties.research.statProjects")} value={totals.projects} />
+            <Stat label={t("duties.research.statLakhs")} value={totals.amountLakhs} />
           </StatRow>
+          {totals.seedGrants ? (
+            <Text variant="sm" tone="muted">
+              {t("duties.research.seedGrantsLine", { n: totals.seedGrants })}
+            </Text>
+          ) : null}
+          {totals.fromYear !== null && totals.toYear !== null ? (
+            <Text variant="sm" tone="muted">
+              {t("duties.research.totalsNote", { years: totals.fromYear === totals.toYear ? String(totals.fromYear) : `${totals.fromYear}–${totals.toYear}` })}
+            </Text>
+          ) : null}
           <Card title={t("duties.research.facultyTitle")}>
             <Text variant="sm" tone="muted">
               {t(d.perFaculty.some((f) => f.apiScoreInputs !== null) ? "duties.research.facultyBody" : "duties.research.facultyBodyDuty")}

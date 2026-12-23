@@ -30,14 +30,15 @@ export default async function AttendanceAdminPage({ searchParams }: { searchPara
   ]);
   const at = (iso: string) => formatInZone(new Date(iso), school.timezone, { day: "numeric", month: "short" }, locale);
   const students = new Set(report.rows.map((r) => r.studentMembershipId)).size;
-  const short = report.rows.filter((r) => !r.eligible).length;
+  const shortRows = report.rows.filter((r) => !r.eligible);
+  const short = new Set(shortRows.map((r) => r.studentMembershipId)).size;
   return (
     <div className="space-y-6">
       <OfficeTop t={t} current="attendance" params={params} />
       <TermPicker t={t} terms={s.terms} current={report.termId} path="/admin/academics/attendance" extra={defaulters ? "&defaulters=1" : ""} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile label={t("academics.statStudents")} value={students} />
-        <StatTile label={t("academics.statDefaulters")} value={short} tone={short ? "warn" : "ok"} />
+        <StatTile label={t("academics.statDefaulters")} value={short} hint={short ? t("academics.defaulterCourses", { n: shortRows.length }) : undefined} tone={short ? "warn" : "ok"} />
         <StatTile label={t("academics.statRows")} value={report.rows.length} />
       </div>
       <Card>

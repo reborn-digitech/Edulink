@@ -167,7 +167,10 @@ page path of the English (`src/lib/assistant/guide-render.ts`). Each lands in `H
 used at once: every rebuild writes a Hindi and a Marathi help entry per guide paragraph rendered, its heading path in
 that language, so a Hindi question meets help written in Hindi and the drawer suggests the guide's own questions in
 Hindi. A unit's identity is a hash of its English, so editing a paragraph of a guide leaves its old rendering unused
-and the next `--render` renders the new words; nothing else needs doing after a guide changes. On 17 October 2026, with
+and the next `--render` renders the new words; nothing else needs doing after a guide changes. After the release of the
+college desks of 24 December 2026 (the case desk, approvals, marks by course, classes attended again, the engineering
+report) run `npm run help:index -- --render=hi,mr` once with both servers on: most guides changed, and until then the
+assistant answers from the old words. On 17 October 2026, with
 another project's two model servers loaded beside the chat server, a rendering took about 30 seconds a slot (7 to 15
 tokens a second); render on an otherwise idle machine.
 

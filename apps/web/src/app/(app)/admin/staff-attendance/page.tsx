@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { staffMonth, staffRegister } from "@/lib/staff-attendance";
 import { addDaysToKey, formatDateKey, todayKey } from "@/lib/dates";
 import { MONTH_KEY } from "@/lib/attendance-history";
-import { minuteToClock } from "@/lib/staff-attendance-labels";
+import { minuteToClock, overWorkingDaysTone } from "@/lib/staff-attendance-labels";
 import { ROLE_META, type Role } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -56,6 +56,9 @@ export default async function StaffAttendancePage({ searchParams }: { searchPara
   ].join(" · ");
   const countsLine = t("staffAttendance.counts", { present: register.counts.present, late: register.counts.late, absent: register.counts.absent, onLeave: register.counts.onLeave });
   const dayDescription = [dayLabel, countsLine].join(" · ");
+  // A college is shown both figures, each with what it is a percentage of (STAFF-08); a school has the one it had.
+  // The councils ask their figure of teachers, so only a teacher's is coloured by it.
+  const college = month.rows.some((row) => row.overWorkingDays);
   const monthDescription = [monthLabel, t("staffAttendance.workingDays", { count: month.workingDays })].join(" · ");
   const exportHref = `/admin/staff-attendance/export?month=${month.month}`;
   const link = "font-medium text-accent-strong underline underline-offset-2 hover:text-accent";
@@ -109,7 +112,8 @@ export default async function StaffAttendancePage({ searchParams }: { searchPara
           {register.closed && (
             <p className="flex items-center gap-2 rounded-[var(--radius-md)] border border-warn/40 bg-warn-soft px-3 py-2 text-sm text-warn">
               <WarningIcon weight="fill" className="size-4 shrink-0" aria-hidden="true" />
-              {register.closedName ? t("staffAttendance.closedDay", { name: register.closedName }) : t("staffAttendance.sunday")}
+              {/* A weekly day off need not be a Sunday: it is named, as the phone names it. */}
+              {t("staffAttendance.closedDay", { name: register.closedName || formatDateKey(date, { weekday: "long" }, locale) })}
             </p>
           )}
 
@@ -163,7 +167,9 @@ export default async function StaffAttendancePage({ searchParams }: { searchPara
                     <th scope="col" className="py-2 pr-3 text-right font-semibold">{t("staffAttendance.columnAbsent")}</th>
                     <th scope="col" className="py-2 pr-3 text-right font-semibold">{t("staffAttendance.columnLeave")}</th>
                     <th scope="col" className="py-2 pr-3 text-right font-semibold">{t("staffAttendance.columnUnmarked")}</th>
-                    <th scope="col" className="py-2 text-right font-semibold">{t("staffAttendance.columnPercent")}</th>
+                    <th scope="col" className={college ? "py-2 pr-3 text-right font-semibold" : "py-2 text-right font-semibold"}>{t(college ? "staffAttendance.columnPercentMarked" : "staffAttendance.columnPercent")}</th>
+                    {college && <th scope="col" className="py-2 pr-3 text-right font-semibold">{t("staffAttendance.columnPercentWorking")}</th>}
+                    {college && <th scope="col" className="py-2 text-right font-semibold">{t("staffAttendance.columnDuty")}</th>}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -179,13 +185,20 @@ export default async function StaffAttendancePage({ searchParams }: { searchPara
                       <td className="py-2 pr-3 text-right tabular-nums">{row.absent}</td>
                       <td className="py-2 pr-3 text-right tabular-nums">{row.onLeave}</td>
                       <td className="py-2 pr-3 text-right tabular-nums">{row.unmarked}</td>
-                      <td className="py-2 text-right tabular-nums font-semibold">{row.percent === null ? "—" : `${row.percent}%`}</td>
+                      <td className={college ? "py-2 pr-3 text-right tabular-nums" : "py-2 text-right tabular-nums font-semibold"}>{row.percent === null ? "—" : `${row.percent}%`}</td>
+                      {college && (
+                        <td className="py-2 pr-3 text-right tabular-nums font-semibold">
+                          <span className={{ danger: "text-danger", warn: "text-warn", neutral: "" }[overWorkingDaysTone(row.overWorkingDays, row.role === "FACULTY" || row.role === "HOD" ? month.councilMinimum : undefined)]}>{row.overWorkingDays?.percent == null ? "—" : `${row.overWorkingDays.percent}%`}</span>
+                        </td>
+                      )}
+                      {college && <td className="py-2 text-right tabular-nums">{row.dutyDays ?? 0}</td>}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </TableScroll>
           )}
+          {month.councilMinimum ? <p className="text-xs leading-relaxed text-fg-muted">{t("staffAttendance.councilNote", { minimum: month.councilMinimum })}</p> : null}
 
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <DownloadSimpleIcon weight="bold" className="size-4 text-fg-muted" aria-hidden="true" />

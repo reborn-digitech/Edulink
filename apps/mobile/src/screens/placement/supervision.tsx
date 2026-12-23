@@ -65,6 +65,11 @@ export function SupervisionScreen() {
           {t("placement.internshipRuleGeneral")}
         </Text>
       ) : null}
+      {list?.uncapped ? (
+        <Text variant="xs" tone="muted">
+          {t("placement.internshipNoCeiling")}
+        </Text>
+      ) : null}
       {waiting.length > 0 ? (
         <Card title={t("deskParity.internshipsWaiting", { count: waiting.length })}>
           {waiting.map((i) => (
@@ -145,7 +150,7 @@ function InternshipCard({ item, canDecide, supervisors, creditsMax, onDone }: { 
       const creditsN = credits.trim() === "" ? null : intOfTyped(credits);
       if (viva.trim() !== "" && (vivaN === null || vivaN < 0 || vivaN > 100)) throw new Error(t("deskParity.checkViva"));
       if (visit.trim() !== "" && !DATE_KEY.test(visit.trim())) throw new Error(t("deskParity.checkDate"));
-      if (credits.trim() !== "" && (creditsN === null || creditsN < 1 || creditsN > creditsMax)) throw new Error(t("deskParity.checkCredits", { max: creditsMax }));
+      if (credits.trim() !== "" && (creditsN === null || creditsN < 1 || (!item.uncapped && creditsN > creditsMax))) throw new Error(item.uncapped ? t("deskParity.checkCreditsNoCeiling") : t("deskParity.checkCredits", { max: creditsMax }));
       // A field left as the server sent it is left out, which the door reads as "keep" (TA-153); one changed here is sent, blank as clear.
       const body = {
         ...(grade !== storedGrade ? { industryGrade: grade || null } : {}),
@@ -213,7 +218,7 @@ function InternshipCard({ item, canDecide, supervisors, creditsMax, onDone }: { 
           <Chips label={t("placement.fieldGrade")} value={grade} options={[{ value: "", label: "—" }, ...INDUSTRY_GRADES.map((g) => ({ value: g, label: g }))]} onChange={setGrade} />
           <Field label={t("placement.fieldVisit")} hint={t("deskParity.dateHint")} value={visit} onChangeText={setVisit} placeholder={todayKey()} autoCapitalize="none" autoCorrect={false} maxLength={10} />
           <Field label={t("placement.fieldViva")} value={viva} onChangeText={setViva} keyboardType="number-pad" maxLength={3} />
-          {canDecide ? <Field label={t("placement.fieldCredits")} hint={t("deskParity.creditsHint", { max: creditsMax })} value={credits} onChangeText={setCredits} keyboardType="number-pad" maxLength={3} /> : null}
+          {canDecide ? <Field label={t("placement.fieldCredits")} hint={item.uncapped ? t("deskParity.creditsHintNoCeiling") : t("deskParity.creditsHint", { max: creditsMax })} value={credits} onChangeText={setCredits} keyboardType="number-pad" maxLength={3} /> : null}
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
             <Button label={t("common.save")} disabled={evaluate.isPending} busy={evaluate.isPending} onPress={() => evaluate.mutate()} />
             <Button

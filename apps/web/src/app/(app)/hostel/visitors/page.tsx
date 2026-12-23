@@ -8,6 +8,7 @@ import { WardenFrame, wardenContext, when } from "@/components/hostel/parts";
 import { visitorInAction, visitorOutAction } from "../actions";
 import { fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
+import { DateField } from "@/components/ui/field";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -60,10 +61,7 @@ export default async function HostelVisitorsPage({ searchParams }: { searchParam
         </Card>
       ) : null}
       <form action="/hostel/visitors" method="get" className="flex flex-wrap items-end gap-2">
-        <label className="text-sm font-medium text-fg">
-          {t("hostel.day")}
-          <input type="date" name="date" defaultValue={book.dateKey} className={fieldClass("mt-1.5 block")} />
-        </label>
+        <DateField name="date" label={t("hostel.day")} defaultValue={book.dateKey} />
         <Button type="submit" variant="secondary">
           {t("hostel.showDay")}
         </Button>

@@ -14,6 +14,7 @@ import { formatDate } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { ROLE_META, type Role } from "@/lib/constants";
 import { issueAppointmentAction } from "./actions";
+import { designationText } from "@/lib/said";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("appointmentLetters.title") };
@@ -46,7 +47,7 @@ export default async function AppointmentLettersPage({ searchParams }: { searchP
                 {view.templates.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
               </SelectField>
               <SelectField label={t("appointmentLetters.fieldStaff")} name="staffMembershipId" required>
-                {view.staff.map((m) => <option key={m.membershipId} value={m.membershipId}>{[m.name, m.designation ?? (ROLE_META[m.role as Role] ? t(ROLE_META[m.role as Role].labelKey) : m.role)].join(" · ")}</option>)}
+                {view.staff.map((m) => <option key={m.membershipId} value={m.membershipId}>{[m.name, designationText(t, m.designation) ?? (ROLE_META[m.role as Role] ? t(ROLE_META[m.role as Role].labelKey) : m.role)].join(" · ")}</option>)}
               </SelectField>
               <TextField label={t("appointmentLetters.fieldPurpose")} name="purpose" maxLength={200} />
               <TextField label={t("appointmentLetters.fieldRemark")} name="remark" maxLength={200} />

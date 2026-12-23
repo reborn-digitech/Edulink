@@ -1,6 +1,8 @@
 "use server";
 
+import { isCollegeKind } from "@edulink/contracts";
 import { requireApiUser } from "@/lib/tenancy";
+import { institutionKindOf } from "@/lib/modules";
 import { answerForm } from "@/lib/form-action";
 import type { FormState } from "@/lib/form-state";
 import { setHeadDuty } from "@/lib/duties";
@@ -19,6 +21,7 @@ export async function headDutyAction(previous: FormState, formData: FormData): P
       const ctx = await requireApiUser();
       const held = String(formData.get("held") ?? "") === "true";
       await setHeadDuty(ctx, String(formData.get("membershipId") ?? ""), held);
+      if (isCollegeKind(await institutionKindOf(ctx.schoolId))) return held ? "headDuty.givenCollege" : "headDuty.takenBackCollege";
       return held ? "headDuty.given" : "headDuty.takenBack";
     },
     { revalidate: ["/principal/staff"] },

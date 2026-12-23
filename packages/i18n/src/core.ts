@@ -34,7 +34,11 @@ type Paths<T> = T extends string
   ? ""
   : { [K in keyof T & string]: Join<K, Paths<T[K]>> }[keyof T & string];
 
-export type TranslationKey = Paths<typeof en>;
+/**
+ * A key a caller may ask for. `atCollege` is not among them: it holds, under the same names, the sentences that read
+ * differently at a college, and the translator looks there by itself (translatorFor), so no caller ever names it.
+ */
+export type TranslationKey = Paths<Omit<typeof en, "atCollege">>;
 
 export type Translate = (key: TranslationKey, vars?: Record<string, string | number>) => string;
 
@@ -55,10 +59,20 @@ export function lookup(dictionary: Dictionary, key: string): string | undefined 
 }
 
 /**
- * `t` over one dictionary that already carries its fallbacks. A key the
- * dictionary lacks comes back as the key itself — readable, and visible in a
- * screenshot, which is how such gaps get found.
+ * The sentence for `key` where the reader's place is a college (`atCollege`),
+ * or a school: a college's own form of it where there is one, else the
+ * sentence every place shares.
  */
-export function translatorFor(dictionary: Dictionary): Translate {
-  return (key, vars) => format(lookup(dictionary, key) ?? key, vars);
+export function sentenceFor(dictionary: Dictionary, key: string, atCollege: boolean): string | undefined {
+  return (atCollege ? lookup(dictionary, `atCollege.${key}`) : undefined) ?? lookup(dictionary, key);
+}
+
+/**
+ * `t` over one dictionary that already carries its fallbacks, in the words of
+ * a school or of a college. A key the dictionary lacks comes back as the key
+ * itself — readable, and visible in a screenshot, which is how such gaps get
+ * found.
+ */
+export function translatorFor(dictionary: Dictionary, atCollege = false): Translate {
+  return (key, vars) => format(sentenceFor(dictionary, key, atCollege) ?? key, vars);
 }

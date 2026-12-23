@@ -52,7 +52,7 @@ export async function applyMatchesAction(paymentIds: string[]): Promise<ActionRe
     const t = await getT();
     let confirmed = 0;
     const failed: { paymentId: string; error: string }[] = [];
-    for (const paymentId of [...new Set(paymentIds)].slice(0, 500)) {
+    for (const paymentId of [...new Set(paymentIds)].slice(0, 2000)) {
       try {
         await confirmClaim(ctx, paymentId);
         confirmed += 1;

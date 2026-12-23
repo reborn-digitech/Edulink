@@ -29,7 +29,7 @@ export function CheckInButton({ lateAfter }: { lateAfter: string }) {
         setError(actionError(t, result, "common.tryAgain"));
         return;
       }
-      toast({ tone: result.late ? "warn" : "ok", title: result.late ? t("staffAttendance.checkInLateDone", { time: lateAfter }) : t("staffAttendance.checkInDone") });
+      toast({ tone: result.late ? "warn" : "ok", title: result.late ? t("staffAttendance.checkInLateDone", { time: lateAfter }) : t(result.duty ? "staffAttendance.checkInDutyDone" : "staffAttendance.checkInDone") });
       router.refresh();
     });
   }

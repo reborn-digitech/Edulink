@@ -50,9 +50,10 @@ export function DateTimeField({
   const [time, setTime] = useState(start && start.length >= 16 ? start.slice(11, 16) : defaultTime);
   const value = dateTimeValue(date, time, defaultTime);
   return (
-    <div className={`grid grid-cols-[minmax(0,1fr)_8rem] items-start gap-2 ${className ?? ""}`}>
-      <DateField label={label} hint={hint} error={fed.error} required={required} value={date} onChange={(e) => setDate(e.target.value)} />
-      <TextField label={t("field.time")} aria-label={t("field.timeOf", { label })} type="time" value={time} onChange={(e) => setTime(e.target.value)} required={required} />
+    // The time box holds "09:00 AM" and its clock; where the two do not fit side by side the time goes under the date.
+    <div className={`flex flex-wrap items-start gap-2 ${className ?? ""}`}>
+      <DateField className="min-w-0 flex-[1_1_10.5rem]" label={label} hint={hint} error={fed.error} required={required} value={date} onChange={(e) => setDate(e.target.value)} />
+      <TextField className="w-[9.5rem]" label={t("field.time")} aria-label={t("field.timeOf", { label })} type="time" value={time} onChange={(e) => setTime(e.target.value)} required={required} />
       <input type="hidden" name={name} value={value} />
     </div>
   );

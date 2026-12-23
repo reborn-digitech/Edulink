@@ -16,15 +16,17 @@ import { readJsonArray } from "@/lib/json";
 import { getT, getRelativeTime } from "@/lib/i18n/server";
 import { isDeliverableEmail } from "@/lib/login-name";
 import { TabBar } from "@/components/ui/tabs";
-import { isCollegeRole, ROLE_META, SCHOOL_ROLES, type SchoolRole } from "@/lib/constants";
+import { DIRECTORY_FILE_MAX, isCollegeRole, ROLE_META, SCHOOL_ROLES, type SchoolRole } from "@/lib/constants";
 import { isCollegeKind } from "@/lib/institution";
 import { isDutyRole, parseDuties } from "@edulink/contracts";
 import { offeredDuties } from "@/lib/duties";
 import { pendingParentInvites } from "@/lib/parent-link";
 import { PersonLink } from "@/components/person-link";
-import { offersStaffLeaving } from "@/lib/staff-leaving";
+import { isGovernmentInstitution, offersStaffLeaving } from "@/lib/staff-leaving";
+import { dayKeyOf } from "@/lib/joining-day";
 import { PageHeader } from "@/components/ui/page-header";
 import { birthdateElsewhereRows } from "@/lib/student-place";
+import { designationText } from "@/lib/said";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -32,6 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const PAGE_SIZE = 50;
+
+/** A role's name inside a line: its first letter small, unless the word is initials (IQAC). */
+const midSentence = (name: string) => name.replace(/^\p{Lu}(?!\p{Lu})/u, (c) => c.toLowerCase());
 
 export default async function DirectoryPage({
   searchParams,
@@ -58,7 +63,7 @@ export default async function DirectoryPage({
     : null;
   const sort = params.sort === "recent" ? "recent" : "name";
   // The role chips by the institution's kind (4 Oct 2026): a college's six staff roles at a college, TEACHER elsewhere.
-  const kindRow = await db.school.findUnique({ where: { id: ctx.schoolId }, select: { kind: true } });
+  const kindRow = await db.school.findUnique({ where: { id: ctx.schoolId }, select: { kind: true, managementType: true } });
   const roleChips = SCHOOL_ROLES.filter((r) => (isCollegeKind(kindRow?.kind) ? r !== "TEACHER" : !isCollegeRole(r)));
   // The duties a college's streams offer its teachers (5 Oct 2026): the row menu's editor on a FACULTY or HOD.
   const dutiesOffered = isCollegeKind(kindRow?.kind) ? await offeredDuties(ctx.schoolId) : [];
@@ -131,6 +136,7 @@ export default async function DirectoryPage({
         classTeachers: { include: { class: { select: { name: true } } } },
         schoolRecord: { select: { id: true, destination: true } },
         staffRecord: true,
+        facultyRecord: { select: { designation: true, joinedOn: true } },
         scheduledDeparture: { select: { leaveOnKey: true } },
       },
       orderBy:
@@ -176,20 +182,23 @@ export default async function DirectoryPage({
     ...(classFilter ? { classId: classFilter.id } : {}),
     ...(status !== "ACTIVE" ? { status } : {}),
   })}`;
+  const exportParts = Array.from({ length: Math.ceil(total / DIRECTORY_FILE_MAX) }, (_, i) => ({ part: i + 1, from: i * DIRECTORY_FILE_MAX + 1, to: Math.min(total, (i + 1) * DIRECTORY_FILE_MAX) }));
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <PageHeader title={t("nav.people")} description={roleCounts
               .map((c) =>
-                t("people.countOfRole", {
+                // At a college the roles are named as its menu names them, each with its number: its office is no "school admin", and an "accounts" cannot be counted.
+                isCollegeKind(kindRow?.kind) ? `${t(c.role === "ADMIN" ? "role.collegeAdmin" : ROLE_META[c.role as SchoolRole].pluralKey)}: ${c._count}` : t("people.countOfRole", {
                   count: c._count,
                   // "1 admin", not "1 admins" — the role has a singular.
-                  role: t(
-                    c._count === 1
+                  // "Accounts" is the desk's name and cannot be counted: one is "1 accounts staff" too.
+                  role: midSentence(t(
+                    c._count === 1 && c.role !== "ACCOUNTS"
                       ? ROLE_META[c.role as SchoolRole].labelKey
                       : ROLE_META[c.role as SchoolRole].pluralKey,
-                  ).toLowerCase(),
+                  )),
                 }),
               )
               .join(" · ") || t("people.nobodyYet")} />
@@ -201,8 +210,8 @@ export default async function DirectoryPage({
           <Button asChild variant="secondary" icon={<BroomIcon weight="bold" />}>
             <Link href="/admin/people/support">{t("supportStaff.addButton")}</Link>
           </Button>
-          {/* At one member the list on screen is that member's row, so the roll is not offered for export there. */}
-          {member ? null : (
+          {/* At one member the list on screen is that member's row, so the roll is not offered for export there. A roll longer than one file is offered in parts below. */}
+          {member || exportParts.length > 1 ? null : (
             <>
               <Button asChild variant="secondary" icon={<DownloadSimpleIcon weight="bold" />}>
                 <a href={exportHref}>{t("people.exportCsv")}</a>
@@ -214,6 +223,21 @@ export default async function DirectoryPage({
           )}
         </div>
       </div>
+      {exportParts.length > 1 ? (
+        <div className="space-y-1 text-sm text-fg-muted" data-testid="export-parts">
+          <p>{t("people.exportInParts", { total, size: DIRECTORY_FILE_MAX })}</p>
+          <ul>
+            {exportParts.map((p) => (
+              <li key={p.part}>
+                {t("people.exportPart", { from: p.from, to: p.to })}{" "}
+                <a className="font-medium text-accent-strong hover:underline" href={`${exportHref}&part=${p.part}`}>{t("people.exportCsv")}</a>
+                {" · "}
+                <a className="font-medium text-accent-strong hover:underline" href={`${exportHref}&part=${p.part}&format=xlsx`}>{t("people.exportXlsx")}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <TabBar
         ariaLabel={t("nav.people")}
@@ -352,7 +376,7 @@ export default async function DirectoryPage({
                         )}
                         {role !== "STUDENT" && member.staffRecord && (member.staffRecord.designation || member.staffRecord.joinedOn) && (
                           <p className="mt-0.5 text-xs text-fg-subtle">
-                            {[member.staffRecord.designation, member.staffRecord.joinedOn ? t("staff.joined", { date: formatDate(member.staffRecord.joinedOn) }) : null].filter(Boolean).join(" · ")}
+                            {[designationText(t, member.staffRecord.designation), member.staffRecord.joinedOn ? t("staff.joined", { date: formatDate(member.staffRecord.joinedOn) }) : null].filter(Boolean).join(" · ")}
                           </p>
                         )}
                         {/* A pupil's later last day, and a member of staff's (TA-046). */}
@@ -399,7 +423,7 @@ export default async function DirectoryPage({
                         tone={role === "ADMIN" ? "accent" : role === "TEACHER" ? "info" : "ok"}
                         size="sm"
                       >
-                        {t(ROLE_META[role].labelKey)}
+                        {t(role === "ADMIN" && isCollegeKind(kindRow?.kind) ? "role.collegeAdmin" : ROLE_META[role].labelKey)}
                       </Badge>
 
                       {/* Every verb for the row lives behind one kebab. Pupils
@@ -412,6 +436,7 @@ export default async function DirectoryPage({
                           membershipId={member.id}
                           name={displayName}
                           isStudent={role === "STUDENT"}
+                          college={isCollegeKind(kindRow?.kind)}
                           isSupport={role === "SUPPORT"}
                           isTeacher={role === "TEACHER" || role === "PRINCIPAL"}
                           subjects={subjects}
@@ -426,9 +451,10 @@ export default async function DirectoryPage({
                               ? undefined
                               : {
                                   staffNumber: member.staffRecord?.staffNumber ?? "",
-                                  designation: member.staffRecord?.designation ?? "",
+                                  designation: designationText(t, member.staffRecord?.designation) ?? "",
+                                  designationStored: member.staffRecord?.designation ?? "",
                                   qualification: member.staffRecord?.qualification ?? "",
-                                  joinedOnKey: member.staffRecord?.joinedOn?.toISOString().slice(0, 10) ?? "",
+                                  joinedOnKey: dayKeyOf(member.staffRecord?.joinedOn) ?? member.facultyRecord?.joinedOn ?? "",
                                   birthdateKey: member.staffRecord?.birthdate?.toISOString().slice(0, 10) ?? "",
                                   serviceJoinedOnKey: member.staffRecord?.serviceJoinedOn?.toISOString().slice(0, 10) ?? "",
                                   leaveDaysPerYear: member.staffRecord?.leaveDaysPerYear?.toString() ?? "",
@@ -438,12 +464,14 @@ export default async function DirectoryPage({
                                   professionalQualification: member.staffRecord?.professionalQualification ?? "",
                                   appointmentType: member.staffRecord?.appointmentType ?? "",
                                   appointedSubject: member.staffRecord?.appointedSubject ?? "",
+                                  ...(isCollegeKind(kindRow?.kind) ? { college: { checkInMinute: member.staffRecord?.checkInMinute ?? null, facultyRecord: member.facultyRecord } } : {}),
                                 }
                           }
                           duties={isDutyRole(role) && isCollegeKind(kindRow?.kind) ? { held: parseDuties(member.dutiesJson), offered: dutiesOffered } : undefined}
                           suspended={member.status === "SUSPENDED"}
                           hasLeft={member.leftAt !== null}
                           staffLeaving={offersStaffLeaving(role)}
+                          government={isGovernmentInstitution(kindRow?.managementType)}
                         />
                       )}
                     </div>

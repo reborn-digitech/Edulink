@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { accountsLookupSchema, noDuesSchema, studentLedgerSchema } from "@edulink/contracts";
@@ -11,6 +12,7 @@ import { useLocale, useT } from "@/lib/i18n";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { useRole } from "@/lib/session";
 import { Pill } from "../family/shared";
+import { creditCaption } from "@/screens/shared/desk";
 
 /**
  * THE COUNTER QUESTION ON THE PHONE (5 Oct 2026, the campaign's ACCOUNTS
@@ -42,26 +44,8 @@ export function AccountsLookupScreen() {
     setQ(typed.trim());
   };
   const l = ledger.data;
-  return (
-    <Screen title={t("collegeDesks.lookupTitle")} description={t("collegeDesks.lookupIntro")}>
-      <Field label={t("collegeDesks.lookupField")} value={typed} onChangeText={setTyped} onSubmitEditing={search} returnKeyType="search" autoCapitalize="characters" autoCorrect={false} maxLength={60} />
-      <Button label={t("collegeDesks.lookupButton")} disabled={typed.trim().length < 2} onPress={search} />
-      {found.isFetching && !found.data ? <Loading /> : null}
-      {found.isError ? <Failed message={found.error.message} onRetry={() => void found.refetch()} /> : null}
-      {found.data && found.data.items.length === 0 ? <Empty icon="users" title={t("collegeDesks.lookupNone", { q })} body={t("collegeDesks.lookupNoneBody")} action={<Button label={t("collegeDesks.lookupAgain")} variant="secondary" onPress={() => setTyped("")} />} /> : null}
-      {found.data && found.data.items.length > 0 ? (
-        <Card>
-          {found.data.items.map((s) => (
-            <Row
-              key={s.studentMembershipId}
-              title={s.name}
-              caption={[s.prn ? `${t("collegeOffice.prn")} ${s.prn}` : null, s.studentCode, s.programme ? `${s.programme}${s.yearOfStudy ? ` · ${s.yearOfStudy}` : ""}` : null].filter(Boolean).join(" · ")}
-              right={chosen === s.studentMembershipId ? <Pill label={t("collegeDesks.lookupShown")} tone="accent" /> : undefined}
-              onPress={() => setChosen(s.studentMembershipId)}
-            />
-          ))}
-        </Card>
-      ) : null}
+  const account = (
+    <>
       {chosen && (ledger.isPending || noDues.isPending) ? <Loading /> : null}
       {ledger.isError ? <Failed message={ledger.error.message} onRetry={() => void ledger.refetch()} /> : null}
       {l ? (
@@ -69,13 +53,13 @@ export function AccountsLookupScreen() {
           <Row title={t("collegeOffice.colDemand")} right={<Text>{money(l.totals.demandPaise)}</Text>} />
           <Row title={t("collegeOffice.colScholarship")} right={<Text>{money(l.totals.scholarshipReceivablePaise)}</Text>} />
           <Row title={t("collegeOffice.colPaid")} right={<Text>{money(l.totals.paidPaise)}</Text>} />
-          <Row title={t("collegeOffice.colNetDue")} right={<Text bold tone={l.totals.netDuePaise > 0 ? "warn" : "fg"}>{money(l.totals.netDuePaise)}</Text>} />
+          <Row title={t("deskParity.netDue")} right={<Text bold tone={l.totals.netDuePaise > 0 ? "warn" : "fg"}>{money(l.totals.netDuePaise)}</Text>} />
           {l.terms.map((x) => (
-            <Row key={x.demandId} title={x.label} caption={`${t("collegeOffice.colDemand")} ${money(x.demandPaise)} · ${t("collegeOffice.colPaid")} ${money(x.paidPaise)}${x.lateFeePaise > 0 ? ` · ${t("collegeOffice.colLateFee")} ${money(x.lateFeePaise)}` : ""}`} right={<Text bold>{money(x.netDuePaise)}</Text>} />
+            <Row key={x.demandId} title={x.label} caption={`${t("collegeOffice.colDemand")} ${money(x.demandPaise)} · ${t("collegeOffice.colPaid")} ${money(x.paidPaise)}${x.scholarshipReceivablePaise > 0 ? ` · ${t("fees.scholarshipAwaited", { amount: money(x.scholarshipReceivablePaise) })}` : ""}${x.lateFeePaise > 0 ? ` · ${t("collegeOffice.colLateFee")} ${money(x.lateFeePaise)}` : ""}${x.credits?.length ? ` · ${creditCaption(t, locale, x, x.demandPaise, x.paidPaise)}` : ""}`} right={<Text bold>{money(x.netDuePaise)}</Text>} />
           ))}
           {/* The claims on the ledger, and the way to a concession for this student (the parity batch, 10 Oct 2026, R-4). */}
           {l.claims.map((c) => (
-            <Row key={c.id} title={t(`collegeOffice.scheme${c.scheme}`)} caption={[`${t("collegeOffice.colReceivable")} ${money(c.receivablePaise)}`, c.sanctionedPaise === null ? null : `${t("collegeOffice.colSanctioned")} ${money(c.sanctionedPaise)}`, c.disbursedPaise === null ? null : `${t("collegeOffice.colDisbursed")} ${money(c.disbursedPaise)}`].filter(Boolean).join(" · ")} right={<Pill label={t(`collegeOffice.claim${c.status}`)} tone={c.status === "DISBURSED" ? "ok" : c.status === "LAPSED" || c.status === "REJECTED" ? "danger" : "warn"} />} />
+            <Row key={c.id} title={t(`collegeOffice.scheme${c.scheme}`)} caption={[c.academicYear ?? null, `${t("collegeOffice.colReceivable")} ${money(c.receivablePaise)}`, c.sanctionedPaise === null ? null : `${t("collegeOffice.colSanctioned")} ${money(c.sanctionedPaise)}`, c.disbursedPaise === null ? null : `${t("collegeOffice.colDisbursed")} ${money(c.disbursedPaise)}`].filter(Boolean).join(" · ")} right={<Pill label={t(`collegeOffice.claim${c.status}`)} tone={c.status === "DISBURSED" ? "ok" : c.status === "LAPSED" || c.status === "REJECTED" ? "danger" : "warn"} />} />
           ))}
           {role === "ACCOUNTS" || role === "ADMIN" ? <Button label={t("collegeOffice.concessionNew")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/concessions", params: { studentMembershipId: l.student.studentMembershipId, name: l.student.name } } as never)} /> : null}
         </Card>
@@ -87,9 +71,34 @@ export function AccountsLookupScreen() {
             <Row
               key={line.desk}
               title={t(DESK_KEY[line.desk] ?? "collegeOffice.deskACCOUNTS")}
-              caption={[line.owedPaise > 0 ? `${t("collegeOffice.colOwed")} ${money(line.owedPaise)}` : null, line.cleared && line.clearedByName ? t("collegeOffice.clearedBy", { name: line.clearedByName }) : null].filter(Boolean).join(" · ") || undefined}
+              caption={[line.owedPaise > 0 ? `${t("collegeOffice.colOwed")} ${money(line.owedPaise)}` : null, line.awaitedPaise ? t("fees.scholarshipAwaited", { amount: money(line.awaitedPaise) }) : null, line.cleared && line.clearedByName ? t("collegeOffice.clearedBy", { name: line.clearedByName }) : null].filter(Boolean).join(" · ") || undefined}
               right={<Pill label={line.cleared ? t("collegeOffice.cleared") : t("collegeOffice.notCleared")} tone={line.cleared ? "ok" : "warn"} />}
             />
+          ))}
+        </Card>
+      ) : null}
+    </>
+  );
+  return (
+    <Screen title={t("collegeDesks.lookupTitle")} description={t("collegeDesks.lookupIntro")}>
+      <Field label={t("collegeDesks.lookupField")} value={typed} onChangeText={setTyped} onSubmitEditing={search} returnKeyType="search" autoCapitalize="characters" autoCorrect={false} maxLength={60} />
+      <Button label={t("collegeDesks.lookupButton")} disabled={typed.trim().length < 2} onPress={search} />
+      {found.isFetching && !found.data ? <Loading /> : null}
+      {found.isError ? <Failed message={found.error.message} onRetry={() => void found.refetch()} /> : null}
+      {found.data && found.data.items.length === 0 ? <Empty icon="users" title={t("collegeDesks.lookupNone", { q })} body={t("collegeDesks.lookupNoneBody")} action={<Button label={t("collegeDesks.lookupAgain")} variant="secondary" onPress={() => setTyped("")} />} /> : null}
+      {found.data && found.data.items.length > 0 ? (
+        <Card>
+          {found.data.items.map((s) => (
+            // The account opens under the student tapped: below twenty names it stood off the screen.
+            <View key={s.studentMembershipId}>
+              <Row
+                title={s.name}
+                caption={[s.prn ? `${t("collegeOffice.prn")} ${s.prn}` : null, s.studentCode, s.programme ? `${s.programme}${s.yearOfStudy ? ` · ${s.yearOfStudy}` : ""}` : null].filter(Boolean).join(" · ")}
+                right={chosen === s.studentMembershipId ? <Pill label={t("collegeDesks.lookupShown")} tone="accent" /> : undefined}
+                onPress={() => setChosen(s.studentMembershipId)}
+              />
+              {chosen === s.studentMembershipId ? account : null}
+            </View>
           ))}
         </Card>
       ) : null}

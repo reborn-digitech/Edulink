@@ -1,7 +1,11 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { cache } from "react";
+import { isCollegeKind } from "@edulink/contracts";
 import { sessionForLocale } from "../session";
+import { placeOf } from "../session-place";
+import { institutionKindOf } from "../modules";
+import { institutionKindsForFamily } from "../family-child";
 import { bearerToken } from "../bearer";
 import { SESSION_COOKIE } from "../constants";
 import { normaliseLocale, LOCALE_COOKIE, LOCALES, type Locale } from "./locales";
@@ -53,9 +57,35 @@ async function phoneLocale(): Promise<Locale | null> {
   return LOCALES.some((l) => l.code === raw) ? (raw as Locale) : null;
 }
 
-/** The `t` for this request. Server components only. */
-export async function getT(): Promise<Translate> {
-  return translator(await getLocale());
+/**
+ * Whether this request's reader is at a college, which has its own words (`atCollege` in the dictionaries): by the
+ * institution of the active membership; for a guardian, whose session names no school, by the children, a college only
+ * when every one of them is at one, as their menu is (api-v1.ts `childrenAtCollegesOnly`). Nobody signed in, no place,
+ * or a place that cannot be read: a school's words. Read once per request.
+ */
+export const readerAtCollege = cache(async (): Promise<boolean> => {
+  const session = await sessionForLocale();
+  if (!session) return false;
+  const { schoolId, role } = placeOf(session);
+  try {
+    if (role === "PARENT") {
+      const kinds = await institutionKindsForFamily(session.user.id);
+      return kinds.length > 0 && kinds.every((kind) => isCollegeKind(kind));
+    }
+    return isCollegeKind(await institutionKindOf(schoolId));
+  } catch {
+    return false; // The words of an error page must not fail with the read that failed.
+  }
+});
+
+/**
+ * The `t` for this request. Server components only. `kind` is given by a page that is about one institution whoever
+ * opens it (a college's admission form, the page that checks its certificate): it speaks as that place, and wraps what
+ * it draws in the browser in <WordsOf> (provider.tsx).
+ */
+export async function getT(kind?: string | null): Promise<Translate> {
+  const locale = await getLocale();
+  return translator(locale, kind ?? ((await readerAtCollege()) ? "COLLEGE" : "SCHOOL"));
 }
 
 /**

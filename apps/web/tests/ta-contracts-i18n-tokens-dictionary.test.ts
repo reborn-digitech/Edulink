@@ -74,11 +74,13 @@ const COUNTED = /\{(?!(?:name|school|title|term|subject|service|role|module|host
  * merging TA-388's report counts, 14 November 2026), so the ratchet stays at today's number. The owner's decision on
  * TA-332 (14 November 2026) widened the nouns, which made the true count 416, and gave seventeen sentences that show 1
  * their form for one, and then the two "{taken} of {seats} seats taken" lines of a one-to-one theirs: 397; 395 since 16 December 2026, when the free-offer rule's two counted sentences
- * (gigs.freeDutyFirst, gigs.gateDutyOwed) left the dictionary. The cap
+ * (gigs.freeDutyFirst, gigs.gateDutyOwed) left the dictionary; 344 since 23 December 2026, when the lines of
+ * the college desks, the duties' desks, the principal's page and the ratio of students to faculty became a label and its
+ * number. The cap
  * is the true count, not a margin: tests/ta-decision-332-counted-at-one.test.ts fails when it is not, so a sentence
  * given its form for one lowers it in the same change.
  */
-const COUNTED_WITHOUT_ONE_CEILING = 395;
+const COUNTED_WITHOUT_ONE_CEILING = 344;
 
 describe("TA-332: a counted English sentence reads correctly at one", () => {
   it("TA-332: the operator's due line, the teacher's pupils and the bulk removal each have a sentence for one", () => {

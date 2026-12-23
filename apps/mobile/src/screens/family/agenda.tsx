@@ -80,7 +80,7 @@ export function FamilyAgenda() {
   const dayLabel = (key: string) => (d && key === d.fromKey ? t("agenda.today") : key === tomorrow ? t("agenda.tomorrow") : formatDateKey(key, locale, { weekday: "long", day: "numeric", month: "short" }));
   const groups = d ? groupByDay(d.rows) : [];
   return (
-    <Screen title={t("agenda.title")} description={d ? (role === "PARENT" ? t("agenda.intro", { name: d.student.name, days: d.days }) : t("agenda.introPupil", { days: d.days })) : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("agenda.title")} description={d ? (role === "PARENT" ? t(d.sharedOnly ? "agenda.introShared" : "agenda.intro", { name: d.student.name, days: d.days }) : t("agenda.introPupil", { days: d.days })) : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {role !== "PARENT" && role !== "STUDENT" ? <Empty title={t("agenda.title")} body={t("fees.refuseFamily")} action={<Button label={t("nav.messages")} variant="secondary" onPress={() => router.push("/(app)/messages" as never)} />} /> : null}
       {role === "PARENT" ? <ChildSwitcher pupils={pupils} selectedId={d?.student.studentMembershipId ?? childId} onSelect={setChildId} /> : null}
       <Chips label={t("agenda.title")} value={days} onChange={setDays} options={[{ value: "14", label: t("agenda.days14") }, { value: "30", label: t("agenda.days30") }]} />

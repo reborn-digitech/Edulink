@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircleIcon, DownloadSimpleIcon, FilePdfIcon, LockIcon, QrCodeIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise } from "@edulink/i18n";
-import { PAYMENT_MODES, PAYROLL_EXPORT_KINDS, PAYROLL_EXPORT_SLUG, type PayslipView } from "@edulink/contracts";
+import { PAYMENT_MODES, PAYROLL_EXPORT_KINDS, PAYROLL_EXPORT_SLUG, type PayslipLine, type PayslipView } from "@edulink/contracts";
 import { ActionForm } from "@/components/ui/action-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,13 +19,13 @@ import { todayKey } from "@/lib/dates";
 import { FILE_HEADINGS } from "@/lib/module-file-headings";
 import { db } from "@/lib/db";
 import { CODE_LABEL_KEY } from "@/lib/payroll-rules";
+import { payNotes } from "@/lib/payslip-notes";
 import { formatInZone } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
-import { monthName, payrollGate } from "../../shared";
+import { monthName, payPostKey, payrollGate } from "../../shared";
 import { bankBatchAction, draftRunAction, editSlipAction, lockRunAction, recordPaymentAction, shareRunAction, utrSheetAction, voidPaymentAction } from "../../actions";
-import { fieldClass } from "@/components/ui/field-class";
-import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { TableScroll } from "@/components/ui/table-scroll";
 
@@ -34,9 +34,10 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
 }
 
 /**
- * One month's run. While a DRAFT the office reviews each slip (arrears,
- * the month's TDS, its own loss-of-pay figure, a note), draws it afresh
- * from the register, and locks it; once LOCKED the files are cut from it.
+ * One month's run. While a DRAFT the office reviews each slip (arrears and
+ * the months they are for, the month's TDS, its own loss-of-pay figure, a
+ * note), draws it afresh from the register, and locks it; once LOCKED the
+ * files are cut from it. A provident fund line says what it was worked on.
  * The head sees the totals, and the slips once the admin shares the run.
  *
  * PAYMENTS (owner-batch-item2b, 27 October 2026). Once locked the school
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
  * refused lines, each with why) answers in place, what was typed kept. The run is PAID when the last slip is recorded.
  */
 export default async function PayrollRunPage({ params, searchParams }: { params: Promise<{ month: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, canEdit } = await payrollGate();
+  const { ctx, t, locale, on, college, canEdit } = await payrollGate();
   if (!on) return <ModuleOff page module="PAYROLL" t={t} />;
   const { month } = await params;
   const sp = await searchParams;
@@ -67,6 +68,12 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
   const unpaidBank = locked && run.slips ? run.slips.filter((s) => s.paymentMode === "BANK" && s.netPaise > 0 && !s.payment) : [];
   const adviceCut = run.exports.some((e) => e.kind === "BANK_ADVICE");
   const label = (code: string, l: string) => l || t(CODE_LABEL_KEY[code as keyof typeof CODE_LABEL_KEY] as TranslationKey);
+  // The arrears return is offered where the run paid provident fund on arrears: whole, and each of their months alone.
+  const arrearsMonths = [...new Set((run.slips ?? []).flatMap((s) => s.lines.flatMap((l) => (l.code === "PF_EMPLOYEE_ARREARS" ? (l.months ?? []) : [])).map((m) => m.month)))].sort();
+  const files = PAYROLL_EXPORT_KINDS.filter((k) => k !== "PF_ARREARS" || arrearsMonths.length).flatMap((k) => [
+    { href: PAYROLL_EXPORT_SLUG[k], label: t(`payroll.export${k}`) },
+    ...(k === "PF_ARREARS" && arrearsMonths.length > 1 ? arrearsMonths.map((m) => ({ href: `${PAYROLL_EXPORT_SLUG[k]}?arrearsOf=${m}`, label: t("payroll.exportArrearsOf", { month: monthName(m, locale) }) })) : []),
+  ]);
   return (
     <div className="space-y-6">
       <PageHeader
@@ -75,7 +82,7 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
         meta={<Badge tone={locked ? "ok" : "warn"}>{t(`payroll.status${run.status}`)}</Badge>}
       />
       <ModuleFlash t={t} params={sp} />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <StatTile label={t("payroll.colPeople")} value={run.totals.headcount} />
         <StatTile label={t("payroll.colGross")} value={formatPaise(run.totals.grossPaise, locale)} />
         <StatTile label={t("payroll.colDeductions")} value={formatPaise(run.totals.deductionsPaise, locale)} />
@@ -94,16 +101,19 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
           <CardHeader title={locked ? t("payroll.filesTitle") : t("payroll.reviewTitle")} description={locked ? t("payroll.filesBody") : t("payroll.reviewBody")} />
           <CardBody className="space-y-4">
             {locked ? (
-              <ul className="flex flex-wrap gap-3 text-sm">
-                {PAYROLL_EXPORT_KINDS.map((k) => (
-                  <li key={k}>
-                    <a className={`${LINK} inline-flex items-center gap-1`} href={`/admin/payroll/runs/${run.month}/export/${PAYROLL_EXPORT_SLUG[k]}`}>
-                      <DownloadSimpleIcon className="size-4" aria-hidden="true" />
-                      {t(`payroll.export${k}`)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className="flex flex-wrap gap-3 text-sm">
+                  {files.map((f) => (
+                    <li key={f.href}>
+                      <a className={`${LINK} inline-flex items-center gap-1`} href={`/admin/payroll/runs/${run.month}/export/${f.href}`}>
+                        <DownloadSimpleIcon className="size-4" aria-hidden="true" />
+                        {f.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {arrearsMonths.length ? <p className="text-sm text-fg-muted">{t(arrearsMonths.length > 1 ? "payroll.arrearsFilesHint" : "payroll.arrearsFileHint")}</p> : null}
+              </>
             ) : (
               <div className="flex flex-wrap items-end gap-4">
                 <form action={draftRunAction}>
@@ -152,6 +162,15 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
                 </span>
               </p>
             ) : null}
+            {run.noBirthdate.length ? (
+              <p className="flex items-start gap-2 rounded-[var(--radius-md)] border border-warn/40 bg-warn-soft px-3 py-2 text-sm text-warn">
+                <WarningIcon weight="fill" className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {t("payroll.noBirthdate", { names: run.noBirthdate.map((m) => m.name).join(", ") })}{" "}
+                  <Link className={LINK} href="/admin/people">{t("nav.people")}</Link>
+                </span>
+              </p>
+            ) : null}
           </CardBody>
         </Card>
       ) : null}
@@ -173,7 +192,7 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
                   <ActionForm action={bankBatchAction} className="space-y-3">
                     <p className="text-sm text-fg-muted">{t("salaryPay.bankBatchBody")}</p>
                     <input type="hidden" name="month" value={run.month} />
-                    <TextField label={t("salaryPay.fieldPaidOn")} name="paidOn" type="date" required defaultValue={today} min={`${run.month}-01`} max={today} className="max-w-xs" />
+                    <DateField label={t("salaryPay.fieldPaidOn")} name="paidOn" required defaultValue={today} min={`${run.month}-01`} max={today} className="max-w-xs" />
                     <div className="grid gap-3 sm:grid-cols-2">
                       {unpaidBank.map((s, i) => (
                         <div key={s.membershipId}>
@@ -220,10 +239,10 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
                     <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 text-sm [&::-webkit-details-marker]:hidden">
                       <span>
                         <span className="font-medium text-fg">{s.name}</span>
-                        <span className="text-fg-muted"> · {t(`payroll.dept${s.department}` as TranslationKey)} · {t("payroll.paidDays", { paid: s.paidDays, days: s.daysInMonth })}</span>
-                        {s.warnings.map((w) => (
-                          <Badge key={w} tone={w === "NEGATIVE_NET" ? "danger" : "warn"} size="sm" className="ml-2">{t(`payroll.warn${w}` as TranslationKey)}</Badge>
-                        ))}
+                        <span className="text-fg-muted"> · {s.departmentName ?? t(payPostKey(s.department, college))} · {t("payroll.paidDays", { paid: s.paidDays, days: s.daysInMonth })}</span>
+                        {s.warnings.flatMap((w) => (w === "PENSION_UNSAID" ? (s.pensionUnsaidFrom ?? []).map((from) => t("payroll.warnPENSION_UNSAID", { from: day(from) })) : [t(`payroll.warn${w}` as TranslationKey)]).map((text) => (
+                          <Badge key={text} tone={w === "NEGATIVE_NET" ? "danger" : "warn"} size="sm" className="ml-2">{text}</Badge>
+                        )))}
                         {locked && s.netPaise > 0 ? (
                           <Badge tone={s.payment ? "ok" : "neutral"} size="sm" className="ml-2">{s.payment ? t("payroll.statusPAID") : t("salaryPay.unpaid")}</Badge>
                         ) : null}
@@ -245,7 +264,12 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
                           <tbody className="divide-y divide-border">
                             {s.lines.map((l, i) => (
                               <tr key={`${l.code}-${i}`}>
-                                <td className={TD}>{label(l.code, l.label)} <span className="text-xs text-fg-muted">{t(`payroll.kind${l.kind}`)}</span></td>
+                                <td className={TD}>
+                                  {label(l.code, l.label)} <span className="text-xs text-fg-muted">{t(`payroll.kind${l.kind}`)}</span>
+                                  {[...fundNotes(t, l, money, locale), ...payNotes(t, l, { money, day, month: (m) => monthName(m, locale) })].map((note) => (
+                                    <span key={note} className="block text-xs text-fg-muted">{note}</span>
+                                  ))}
+                                </td>
                                 <td className={NUM}>{money(l.fullPaise)}</td>
                                 <td className={NUM}>{money(l.paise)}</td>
                               </tr>
@@ -267,29 +291,20 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
                           ) : null}
                         </p>
                         {run.canEdit ? (
-                          <form action={editSlipAction} className="grid gap-2 sm:grid-cols-2">
+                          <ActionForm action={editSlipAction} className="grid gap-2 sm:grid-cols-2">
                             <input type="hidden" name="month" value={run.month} />
                             <input type="hidden" name="membershipId" value={s.membershipId} />
-                            <label className="text-xs">
-                              <span className="mb-1 block font-medium text-fg">{t("payroll.fieldArrears")}</span>
-                              <input className={fieldClass()} name="arrears" inputMode="decimal" defaultValue={s.arrearsPaise ? (s.arrearsPaise / 100).toFixed(2) : ""} />
-                            </label>
-                            <label className="text-xs">
-                              <span className="mb-1 block font-medium text-fg">{t("payroll.fieldTds")}</span>
-                              <input className={fieldClass()} name="tds" inputMode="decimal" defaultValue={s.tdsOverridePaise === null ? "" : (s.tdsOverridePaise / 100).toFixed(2)} />
-                            </label>
-                            <label className="text-xs">
-                              <span className="mb-1 block font-medium text-fg">{t("payroll.fieldLopDays", { found: s.lopOverrideDays === null ? s.lopDays : "—" })}</span>
-                              <input className={fieldClass()} name="lopDays" inputMode="decimal" defaultValue={s.lopOverrideDays === null ? "" : String(s.lopOverrideDays)} />
-                            </label>
-                            <label className="text-xs">
-                              <span className="mb-1 block font-medium text-fg">{t("payroll.fieldNotes")}</span>
-                              <input className={fieldClass()} name="notes" maxLength={300} defaultValue={s.notes} />
-                            </label>
+                            <TextField label={t("payroll.fieldArrears")} name="arrears" inputMode="decimal" defaultValue={s.arrearsPaise ? (s.arrearsPaise / 100).toFixed(2) : ""} />
+                            <TextField label={t("payroll.fieldArrearsPf")} name="arrearsPf" inputMode="decimal" defaultValue={s.arrearsPfPaise === null ? "" : (s.arrearsPfPaise / 100).toFixed(2)} hint={t("payroll.fieldArrearsPfHint")} />
+                            <TextField label={t("payroll.fieldArrearsFrom")} name="arrearsFrom" type="month" defaultValue={s.arrearsFromMonth ?? ""} />
+                            <TextField label={t("payroll.fieldArrearsTo")} name="arrearsTo" type="month" defaultValue={s.arrearsToMonth ?? ""} />
+                            <TextField label={t("payroll.fieldTds")} name="tds" inputMode="decimal" defaultValue={s.tdsOverridePaise === null ? "" : (s.tdsOverridePaise / 100).toFixed(2)} />
+                            <TextField label={t("payroll.fieldLopDays", { found: s.lopOverrideDays === null ? s.lopDays : "—" })} name="lopDays" inputMode="decimal" defaultValue={s.lopOverrideDays === null ? "" : String(s.lopOverrideDays)} />
+                            <TextField label={t("payroll.fieldNotes")} name="notes" maxLength={300} defaultValue={s.notes} />
                             <div className="sm:col-span-2">
                               <Button type="submit" size="sm" variant="secondary">{t("payroll.saveSlip")}</Button>
                             </div>
-                          </form>
+                          </ActionForm>
                         ) : s.notes ? (
                           <p className="text-sm text-fg-muted">{s.notes}</p>
                         ) : null}
@@ -305,6 +320,19 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
       </Card>
     </div>
   );
+}
+
+/** What a provident fund or State insurance line was worked out on: the wages, the pension's part of the employer's share, and the months of arrears; and on the arrears themselves, what was taken for a month no payslip here speaks for. */
+function fundNotes(t: Translate, l: PayslipLine, money: (p: number) => string, locale: Parameters<typeof monthName>[1]): string[] {
+  if (l.pfTaken)
+    return l.pfTaken.flatMap((x) => [
+      ...(x.basePaise === undefined ? [] : [t("payroll.arrearsTakenPay", { month: monthName(x.month, locale), wages: money(x.basePaise) })]),
+      ...(x.onWhole === undefined ? [] : [t(x.onWhole ? "payroll.arrearsTakenWhole" : "payroll.arrearsTakenLimit", { month: monthName(x.month, locale) })]),
+    ]);
+  if (l.basePaise === undefined || !/^(PF|ESI)_/.test(l.code)) return [];
+  const notes = [l.epsPaise === undefined ? t("payroll.pfOn", { wages: money(l.basePaise) }) : l.epsPaise === 0 ? t("payroll.pfOnEmployerOwn", { wages: money(l.basePaise) }) : t("payroll.pfOnEmployer", { wages: money(l.basePaise), pension: money(l.epsPaise), pensionWages: money(l.epsBasePaise ?? 0) })];
+  if (l.fromMonth && l.toMonth) notes.push(l.fromMonth === l.toMonth ? t("payroll.arrearsOfMonth", { month: monthName(l.fromMonth, locale) }) : t("payroll.arrearsOfMonths", { from: monthName(l.fromMonth, locale), to: monthName(l.toMonth, locale) }));
+  return notes;
 }
 
 /** One slip's payment: how it was paid and the void form, or the record form (and, for UPI, the pay-from-your-app page). */
@@ -357,7 +385,7 @@ function SlipPayment({ t, s, month, canEdit, today, day, money }: { t: Translate
                       <option key={m} value={m}>{mode(m)}</option>
                     ))}
                   </SelectField>
-                  <TextField label={t("salaryPay.fieldPaidOn")} name="paidOn" type="date" required defaultValue={today} min={`${month}-01`} max={today} />
+                  <DateField label={t("salaryPay.fieldPaidOn")} name="paidOn" required defaultValue={today} min={`${month}-01`} max={today} />
                   <TextField label={t("salaryPay.fieldReference")} name="reference" maxLength={22} autoComplete="off" hint={t("salaryPay.fieldReferenceHint")} />
                   <TextField label={t("salaryPay.fieldNote")} name="note" maxLength={300} />
                   <div className="sm:col-span-2">

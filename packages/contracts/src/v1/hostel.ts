@@ -72,8 +72,10 @@ export const hostelBoarderSchema = z.object({
   bed: z.number().int(),
   fromDate: dateKey,
   toDate: dateKey.nullable(),
-  /** Out of the hostel on approved leave right now. */
+  /** Out of the hostel on approved leave right now; false once the time to be back has gone by, at a college. */
   onLeave: z.boolean(),
+  /** Still out with the time to be back gone by, and since when, as on the roll call; an older server sends none. */
+  overdueSince: iso.optional(),
   feeDemandId: z.string().nullable(),
 });
 export type HostelBoarder = z.infer<typeof hostelBoarderSchema>;
@@ -124,6 +126,11 @@ export const hostelAllotSchema = z.object({
   fromDate: dateKey,
   /** The hostel fee's demand on the pupil's ledger, made under the fees module; only linked here. */
   feeDemandId: cuid.nullable().default(null),
+  /**
+   * A person's yes to a bed that the student's record does not settle (EXTRA-P09), at a college: without it such a bed
+   * is answered 409 about `confirmed`, with the recorded gender and who the hostel is for in the sentence.
+   */
+  confirmed: z.boolean().optional(),
 });
 export type HostelAllot = z.infer<typeof hostelAllotSchema>;
 export const hostelAllotmentEndSchema = z.object({ toDate: dateKey });
@@ -151,6 +158,8 @@ export const hostelRollCallSheetSchema = z.object({
       /** As recorded, or — before the call is taken — ON_LEAVE for a boarder out on approved leave and PRESENT otherwise. */
       status: hostelRollStatusSchema,
       onLeave: z.boolean(),
+      /** At a college: out with the time gone by, and since when (EXTRA-C02); such a boarder opens ABSENT. Left out for everybody else. */
+      overdueSince: iso.optional(),
     }),
   ),
 });
@@ -217,11 +226,16 @@ export const hostelLeaveRowSchema = z.object({
 });
 export type HostelLeaveRow = z.infer<typeof hostelLeaveRowSchema>;
 
-export const hostelLeaveListQuerySchema = z.object({ status: z.enum(["OPEN", "TODAY", "ALL"]).default("OPEN") });
+export const hostelLeaveListQuerySchema = z.object({ status: z.enum(["OPEN", "TODAY", "ALL"]).default("OPEN"),
+  /** Of all leave, which page, newest first (EXTRA-C03, a college); the first when left out. */
+  page: z.coerce.number().int().min(1).max(100_000).optional() });
 export const hostelLeaveListSchema = z.object({
   items: z.array(hostelLeaveRowSchema),
   /** The school's IANA zone, in which the leave's times are printed (TA-500). Absent from older servers. */
   timeZone: z.string().optional(),
+  /** At a college: how many leaves the list has in all, so that one that is cut can say so (EXTRA-C03), and the page this is. */
+  total: z.number().int().optional(),
+  page: z.number().int().optional(),
 });
 export const hostelLeaveDecideSchema = z.object({ approve: z.boolean(), note: z.string().trim().max(300).default("") });
 

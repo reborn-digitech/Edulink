@@ -124,6 +124,10 @@ function JuryPanel({ jury, onDone }: { jury: FacultyJury; onDone: () => unknown 
   // A student who was absent is said so with the row's Absent switch (TA-151): a blank field is never read as absent, so
   // only a row this juror marked Absent is sent with no marks, and a row left blank or untouched is not sent at all.
   const [absent, setAbsent] = useState<Record<string, boolean>>({});
+  // The row as this juror first touched it: one a colleague changed since is left as it is by the save, and said.
+  const [was, setWas] = useState<Record<string, FacultyJury["sheet"][number]>>({});
+  const [kept, setKept] = useState<string | null>(null);
+  const touch = (r: FacultyJury["sheet"][number]) => setWas((w) => (r.studentMembershipId in w ? w : { ...w, [r.studentMembershipId]: r }));
   const shownMarks = (r: FacultyJury["sheet"][number]) => marks[r.studentMembershipId] ?? (r.marks === null ? "" : String(r.marks));
   const shownRemark = (r: FacultyJury["sheet"][number]) => remarks[r.studentMembershipId] ?? r.remark;
   const isAbsent = (r: FacultyJury["sheet"][number]) => absent[r.studentMembershipId] ?? (marks[r.studentMembershipId] === undefined && r.entered && r.marks === null);
@@ -136,16 +140,19 @@ function JuryPanel({ jury, onDone }: { jury: FacultyJury; onDone: () => unknown 
           await api().post(`${FACULTY_PATH}/juries/${jury.id}/marks`, {
             entries: touched.map((r) => {
               const raw = shownMarks(r).trim().replace(",", ".");
-              return { studentMembershipId: r.studentMembershipId, marks: isAbsent(r) ? null : Number(raw), remark: shownRemark(r).trim() };
+              const seen = was[r.studentMembershipId] ?? r;
+              return { studentMembershipId: r.studentMembershipId, marks: isAbsent(r) ? null : Number(raw), remark: shownRemark(r).trim(), was: seen.entered ? { marks: seen.marks, remark: seen.remark } : null };
             }),
           }),
         ),
       ),
-    onSuccess: () => {
+    onSuccess: (done) => {
+      setKept(done.kept ? t("streamRecords.keptMeanwhile", { list: done.kept.map((k) => `${k.name} (${k.marks ?? t("duties.studio.absent")})`).join(", ") }) : null);
+      setWas({});
       setMarks({});
       setRemarks({});
       setAbsent({});
-      toast.show(t("duties.studio.marksSaved"), "ok");
+      if (done.saved || !done.kept) toast.show(t("duties.studio.marksSaved"), "ok");
       void onDone();
     },
     onError: (e: Error) => toast.show(e.message, "danger"),
@@ -183,6 +190,7 @@ function JuryPanel({ jury, onDone }: { jury: FacultyJury; onDone: () => unknown 
                 value={isAbsent(r) ? "" : shownMarks(r)}
                 editable={!isAbsent(r)}
                 onChangeText={(v) => {
+                  touch(r);
                   setMarks((m) => ({ ...m, [r.studentMembershipId]: v }));
                   setAbsent((a) => ({ ...a, [r.studentMembershipId]: false }));
                 }}
@@ -192,6 +200,7 @@ function JuryPanel({ jury, onDone }: { jury: FacultyJury; onDone: () => unknown 
                 label={`${r.name}: ${t("duties.studio.absent")}`}
                 value={isAbsent(r)}
                 onChange={(on) => {
+                  touch(r);
                   setAbsent((a) => ({ ...a, [r.studentMembershipId]: on }));
                   // Switched off, the field shows the sheet's marks again until this juror types others.
                   setMarks((m) => {
@@ -201,12 +210,13 @@ function JuryPanel({ jury, onDone }: { jury: FacultyJury; onDone: () => unknown 
                   });
                 }}
               />
-              <Field label={`${r.name}: ${t("duties.studio.colRemark")}`} value={shownRemark(r)} onChangeText={(v) => setRemarks((m) => ({ ...m, [r.studentMembershipId]: v }))} maxLength={400} />
+              <Field label={`${r.name}: ${t("duties.studio.colRemark")}`} value={shownRemark(r)} onChangeText={(v) => { touch(r); setRemarks((m) => ({ ...m, [r.studentMembershipId]: v })); }} maxLength={400} />
             </View>
           ))}
           <Text variant="sm" tone="muted">
             {t("duties.studio.absentHintPhone")}
           </Text>
+          {kept ? <Text tone="warn">{kept}</Text> : null}
           <Button label={t("duties.studio.saveMarks")} variant="secondary" busy={save.isPending} disabled={!ready} onPress={() => save.mutate()} />
         </View>
       ) : (
@@ -281,6 +291,13 @@ function SubmissionNote({ studioId, stage, on, open, mine, onDone }: { studioId:
     onError: (e: Error) => toast.show(e.message, "danger"),
   });
   const sent = mine ? mine.state !== "DRAFT" : false;
+  // The server refuses work with neither a note nor a file: it is said at the note, before anything is sent.
+  const [empty, setEmpty] = useState(false);
+  const submit = () => {
+    const blank = !note.trim() && !mine?.fileName;
+    setEmpty(blank);
+    if (!blank) send.mutate(true);
+  };
   return (
     <View style={{ gap: th.space[2], borderTopWidth: 1, borderTopColor: th.border, paddingTop: th.space[3] }}>
       <Text variant="sm" bold>
@@ -293,9 +310,9 @@ function SubmissionNote({ studioId, stage, on, open, mine, onDone }: { studioId:
       </Text>
       {open ? (
         <>
-          <Field label={`${t(STAGE_KEY[stage])}: ${t("duties.studio.fieldNote")}`} value={note} onChangeText={setNote} multiline maxLength={1000} />
+          <Field label={`${t(STAGE_KEY[stage])}: ${t("duties.studio.fieldNote")}`} value={note} onChangeText={setNote} multiline maxLength={1000} error={empty ? t("duties.studio.refuseEmpty") : undefined} />
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
-            <Button label={t("duties.studio.submit")} busy={send.isPending} onPress={() => send.mutate(true)} />
+            <Button label={t("duties.studio.submit")} busy={send.isPending} onPress={submit} />
             {!sent ? <Button label={t("duties.studio.saveDraft")} variant="secondary" busy={send.isPending} onPress={() => send.mutate(false)} /> : null}
           </View>
         </>

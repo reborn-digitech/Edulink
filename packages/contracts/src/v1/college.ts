@@ -94,6 +94,8 @@ export const NAAC_GRADES = ["A++", "A+", "A", "B++", "B+", "B", "C", "D"] as con
 export const naacGradeSchema = z.enum(NAAC_GRADES);
 export const NIRF_CATEGORIES = ["OVERALL", "COLLEGE", "ENGINEERING", "MANAGEMENT", "PHARMACY", "LAW", "MEDICAL", "ARCHITECTURE", "DENTAL", "AGRICULTURE", "RESEARCH", "INNOVATION"] as const;
 export const nirfCategorySchema = z.enum(NIRF_CATEGORIES);
+/** The categories whose own list of marks is held (NIRF_PARAMETERS). Every other category has its own weights and formulas, so no estimate is made for it (RANK-09). */
+export const NIRF_ESTIMATED_CATEGORIES = ["COLLEGE"] as const satisfies readonly (typeof NIRF_CATEGORIES)[number][];
 
 /** GET /api/v1/admin/college-profile — the college's regulator references, as the office keeps them. */
 export const collegeProfileSchema = z.object({

@@ -4,6 +4,7 @@ import { db } from "./db";
 import { audit } from "./audit";
 import { readRetentionConfig, type RetentionConfig } from "./env";
 import { deleteStoredFile } from "./storage";
+import { emptyOldCases, oldCases, type CasesOf } from "./cases/purge";
 import { NOT_A_STOP_REPLY, SKIPPED_WORDS, STOP_REPLY } from "./text-retention";
 
 /**
@@ -12,7 +13,7 @@ import { NOT_A_STOP_REPLY, SKIPPED_WORDS, STOP_REPLY } from "./text-retention";
  * Everything a school writes about a child is kept on purpose — a register,
  * a mark, a report card, a leaving certificate is the school's record and
  * the policy (docs/decisions/0002, rows 1–17) says so. This file touches
- * none of it. What it sweeps is the security context that accumulates
+ * none of it but one, named below. What it sweeps is the security context that accumulates
  * underneath: sessions long expired or revoked, sign-in tokens spent or
  * lapsed, rate-limit buckets whose window closed, upload tickets already
  * spent, the dev mailbox, a job's run history, the record of which staff
@@ -31,6 +32,11 @@ import { NOT_A_STOP_REPLY, SKIPPED_WORDS, STOP_REPLY } from "./text-retention";
  * applications a year after the decision with their document (RETENTION_EXPERT_APPLICATIONS_DAYS). The row that
  * records a number's STOP reply is never deleted: past the year it loses its words and keeps the number. The words
  * of a skipped text are blanked when it is written (messaging.ts); the sweep blanks those written before that.
+ *
+ * A COLLEGE'S CLOSED CASES of harassment, ragging and discipline are the one record of a college that it takes (24 Dec
+ * 2026): five years after the last closing (RETENTION_CASES_YEARS) they are emptied down to the figures, unless a court,
+ * the police or a council asks for one to be kept. cases/purge.ts does it and says how; the counts of what went, and of
+ * what is kept and by whose request, stand in this sweep's own row of the log.
  *
  * COUNTS, NOT ROWS. A JobRun summary is a whole-server row outside the
  * tenant fence, so this returns numbers per table and, for the audit log,
@@ -52,8 +58,8 @@ import { NOT_A_STOP_REPLY, SKIPPED_WORDS, STOP_REPLY } from "./text-retention";
  */
 export type RetentionScope = { userIds?: string[]; buckets?: string[]; outboxTo?: string; jobs?: string[]; schoolIds?: string[]; applicationEmails?: string[] };
 
-export type RetentionKey = "sessions" | "tokens" | "rateLimits" | "uploadTickets" | "outbox" | "jobRuns" | "auditRows" | "healthReads" | "tripPositions" | "assistantConversations" | "assistantUsage" | "textMessages" | "tripBoardings" | "enquiries" | "expertApplications";
-export const RETENTION_KEYS: RetentionKey[] = ["sessions", "tokens", "rateLimits", "uploadTickets", "outbox", "jobRuns", "auditRows", "healthReads", "tripPositions", "assistantConversations", "assistantUsage", "textMessages", "tripBoardings", "enquiries", "expertApplications"];
+export type RetentionKey = "sessions" | "tokens" | "rateLimits" | "uploadTickets" | "outbox" | "jobRuns" | "auditRows" | "healthReads" | "tripPositions" | "assistantConversations" | "assistantUsage" | "textMessages" | "tripBoardings" | "enquiries" | "expertApplications" | "cases";
+export const RETENTION_KEYS: RetentionKey[] = ["sessions", "tokens", "rateLimits", "uploadTickets", "outbox", "jobRuns", "auditRows", "healthReads", "tripPositions", "assistantConversations", "assistantUsage", "textMessages", "tripBoardings", "enquiries", "expertApplications", "cases"];
 export type RetentionCounts = Record<RetentionKey, number>;
 
 const DAY = 86_400_000;
@@ -138,6 +144,8 @@ const where = (at: ReturnType<typeof cutoffs>, scope: RetentionScope) => {
       status: { in: ["REFUSED", "WITHDRAWN"] },
       OR: [{ decidedAt: { lt: at.expertApplications } }, { decidedAt: null, createdAt: { lt: at.expertApplications } }],
     }),
+    // A college's old cases (cases/purge.ts): which are due is worked out there, by each college's own calendar.
+    cases: narrowed<CasesOf>(!!scope.schoolIds, { schoolIds: scope.schoolIds }),
   };
 };
 
@@ -157,7 +165,7 @@ export async function retentionPreview(now: Date = new Date(), config: Retention
   const at = cutoffs(now, config);
   const w = where(at, scope);
   const none = Promise.resolve(0);
-  const [sessions, tokens, rateLimits, uploadTickets, outbox, jobRuns, auditRows, healthReads, tripPositions, assistantConversations, assistantUsage, textMessages, tripBoardings, enquiries, expertApplications] = await Promise.all([
+  const [sessions, tokens, rateLimits, uploadTickets, outbox, jobRuns, auditRows, healthReads, tripPositions, assistantConversations, assistantUsage, textMessages, tripBoardings, enquiries, expertApplications, cases] = await Promise.all([
     w.sessions ? db.session.count({ where: w.sessions }) : none,
     w.tokens ? db.authToken.count({ where: w.tokens }) : none,
     w.rateLimits ? db.rateLimit.count({ where: w.rateLimits }) : none,
@@ -173,8 +181,9 @@ export async function retentionPreview(now: Date = new Date(), config: Retention
     w.tripBoardings ? db.tripBoarding.count({ where: w.tripBoardings }) : none,
     w.enquiries ? db.enquiry.count({ where: w.enquiries }) : none,
     w.expertApplications ? db.expertApplication.count({ where: w.expertApplications }) : none,
+    w.cases ? oldCases(now, config.caseYears, w.cases) : none,
   ]);
-  return { config, pending: { sessions, tokens, rateLimits, uploadTickets, outbox, jobRuns, auditRows, healthReads, tripPositions, assistantConversations, assistantUsage, textMessages, tripBoardings, enquiries, expertApplications } };
+  return { config, pending: { sessions, tokens, rateLimits, uploadTickets, outbox, jobRuns, auditRows, healthReads, tripPositions, assistantConversations, assistantUsage, textMessages, tripBoardings, enquiries, expertApplications, cases } };
 }
 
 /**
@@ -244,6 +253,7 @@ export async function sweepExpired(now: Date = new Date(), config: RetentionConf
     // An enquiry's messages go with it (onDelete: Cascade); the count is the enquiries'.
     enquiries: w.enquiries ? (await db.enquiry.deleteMany({ where: w.enquiries })).count : 0,
     expertApplications: w.expertApplications ? (await db.expertApplication.deleteMany({ where: w.expertApplications })).count : 0,
+    cases: 0,
   };
   // A document no remaining application names is deleted; one already gone is the desired end state.
   if (applicationFiles.length > 0) {
@@ -253,6 +263,10 @@ export async function sweepExpired(now: Date = new Date(), config: RetentionConf
   const stale = w.jobRuns ? await staleJobRunIds(at.jobRuns, scope) : [];
   if (stale.length > 0) summary.jobRuns = (await db.jobRun.deleteMany({ where: { id: { in: stale } } })).count;
   if (w.auditRows) summary.auditRows = (await db.auditLog.deleteMany({ where: w.auditRows })).count;
-  await audit({ schoolId: null, actorUserId: null, action: "retention.sweep", meta: { ...summary, auditDays: config.auditDays, healthReadDays: config.healthReadDays, tripPositionDays: config.tripPositionDays, assistantDays: config.assistantDays, textMessageDays: config.textMessageDays, tripBoardingDays: config.tripBoardingDays, enquiryDays: config.enquiryDays, expertApplicationDays: config.expertApplicationDays, textWordsBlanked } });
+  // Last, as one that fails is said by the job and must keep nothing else. Its counts stand beside no college: a small one's would say too much.
+  const cases = w.cases ? await emptyOldCases(now, config.caseYears, w.cases) : null;
+  if (cases) summary.cases = cases.cases;
+  await audit({ schoolId: null, actorUserId: null, action: "retention.sweep", meta: { ...summary, auditDays: config.auditDays, healthReadDays: config.healthReadDays, tripPositionDays: config.tripPositionDays, assistantDays: config.assistantDays, textMessageDays: config.textMessageDays, tripBoardingDays: config.tripBoardingDays, enquiryDays: config.enquiryDays, expertApplicationDays: config.expertApplicationDays, caseYears: config.caseYears, textWordsBlanked, ...(cases ? { ofCases: cases } : {}) } });
+  if (cases?.failed) throw new Error(`retention: ${cases.failed} of the cases past their years could not be emptied and stay whole; everything else was swept`);
   return { summary, perSchool };
 }

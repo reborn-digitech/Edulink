@@ -6,7 +6,7 @@ This guide is for the training and placement officer at a college, whose home is
 
 ## How do I read the season?
 
-Open `/placement`. "The season of the batch of {batch}: who is placed, what is waiting, and every drive." The four tiles: "Final year" (students whose programme ends in the season's batch), "Placed", "Median salary" and "Placement index" (NBA: placed, higher studies and entrepreneurs over the final year). "Waiting for you" links "{count} requirements from recruiters", "{count} internships to approve" and "{count} companies to check". "Drives" lists the latest twelve with "Open a drive". When no student's programme ends in the batch the first tile says why it is 0 and that the season's batch is set under the placement table's settings.
+Open `/placement`. "The season of the batch of {batch}: who is placed, what is waiting, and every drive." The four tiles: "Final year" (students whose programme ends in the season's batch), "Placed", "Median salary" and "Placement index" (the whole college: placed, higher studies and entrepreneurs over the final year). "Waiting for you" links "{count} requirements from recruiters", "{count} internships to approve" and "{count} companies to check". "Drives" lists the latest twelve with "Open a drive". When no student's programme ends in the batch the first tile says why it is 0 and that the season's batch is set under the placement table's settings.
 
 ## How do I set the season's batch and the dream ratio?
 
@@ -17,7 +17,7 @@ Open `/placement/analytics` ("Placement table") and scroll to "Settings".
 3. Tick "Allow a drive limited by gender when a company insists" only if the college allows it; the default is not to.
 4. Press "Save the settings".
 
-"How these figures are counted" above states the rules in words: placed means holding an offer made and not declined, counted once at the best offer; one offer per student unless the dream rule applies; and whether gender-limited drives are allowed.
+"How these figures are counted" above states the rules in words: placed means holding a job offer made and not declined, counted once at the best offer, an internship being left out; one offer per student unless the dream rule applies; and whether gender-limited drives are allowed.
 
 ## How do I add a company and mark it checked?
 
@@ -53,7 +53,7 @@ Open the drive from `/placement/drives`. "About the drive" shows its company, ki
 2. Press "Tell the eligible students" on an open drive: only your college's eligible students are told, and those who applied are not told again. "Remind the applicants" nudges the live applicants before the next round.
 3. Move on with "Move to: Shortlisting", "Move to: Rounds", "Move to: Offers" and "Move to: Closed". The rule is fixed once shortlisting starts; a closed drive changes no more.
 
-"Who qualifies" lists every student of the college with their CGPA and live backlogs, "Eligible" or each failed condition in words (for example "CGPA {have} is below {need}", "{have} live backlogs; this drive takes none", "Already placed: a second drive needs the dream flag and at least ₹{need} lakh a year"). While the drive is a draft or open you may change "Lowest CGPA", "Batch (year of passing)" and "No live backlogs" and press "Save the rule". "Applicants" shows each applicant's shared record and where they stand; applying is the student's consent to share it with the company for this drive, and a minor's application waits for the guardian's consent.
+"Who qualifies" lists every student of the college with their CGPA and live backlogs, "Eligible" or each failed condition in words (for example "CGPA {have} is below {need}", "Live backlogs: {have}; this drive takes none", "Already placed: a second drive needs the dream flag and at least ₹{need} lakh a year"). While the drive is a draft or open you may change "Lowest CGPA", "Batch (year of passing)" and "No live backlogs" and press "Save the rule". "Applicants" shows each applicant's shared record and where they stand; applying is the student's consent to share it with the company for this drive, and a minor's application waits for the guardian's consent.
 
 ## How do I enter a round's results?
 
@@ -67,14 +67,16 @@ Round n takes only those through round n − 1. A bound recruiter may enter the 
 
 ## How do I record an offer and a joining?
 
-Open a live drive. "Record an offer" says "To a candidate still in the drive. A student who has accepted another offer receives this one only under the dream rule."
+Open a live drive. "Record an offer" says "To a candidate still in the drive. A student who has accepted another offer receives this one only under the dream rule. An internship is outside this rule."
 
-1. Choose the "Student", type the "Package (lakh a year)" and attach the "Offer letter (PDF or photo)".
+1. Choose the "Student" and "What the offer is for" ("Job", "Internship" or "Internship that may lead to a job"), type the "Package (lakh a year)" and attach the "Offer letter (PDF or photo)".
 2. If the figure is far above the drive's highest package, tick "The figure is right, even if it is more than {ratio} times this drive's highest package".
 3. Press "Record the offer". The student is told and accepts or declines from their own placement page.
 4. Once accepted, "Joining" lists the offer: give "Joined on" and press "Record".
 
 The applicant's row shows the offer as "waiting for an answer", "accepted", "declined" or "joined", and "dream offer" where the dream rule applied. A bound recruiter may record offers and joinings too.
+
+An internship is not counted as placed, its pay stays out of the salary figures, and accepting one closes no other drive to the student. An internship that may lead to a job counts as a job. An offer nobody has marked counts as a job too, and the figures say how many there are; the "Drives" list shows "Not marked: {n}" beside a drive. To mark one, also on a closed drive, open the drive, choose under "What each offer is for" and press "Save what it is for"; if the batch is published, publish it again. When an internship becomes a job, give the job's "Package (lakh a year)" with it, or 0 if it is not known yet: what the internship paid is not the job's pay. An offer recorded with 0 takes its pay the same way once it is known; the pay of a job already on record is not changed here. An internship that may lead to a job, recorded with that job's pay, shows the box once you choose "Job"; leave it empty to keep the pay on record, or give the pay the job has come to. The offers of a pooled drive are marked by the college that hosts it.
 
 ## How do I grant a student the dream flag?
 
@@ -82,14 +84,16 @@ Open `/placement/students` ("Students"): "The roll as the cell reads it: each re
 
 ## How do I approve, follow and credit an internship?
 
-Open `/placement/internships` ("Internships"): "Proposed by students, approved with a supervising faculty member, followed through the diary and the report, and credited last." The rule follows each student's programme, by the regulator the office stored for it: where the college has a programme under AICTE the card states the AICTE rule for credits and hours (after semester 2, 4 or 6, at most 20 credits); where it has a programme under any other regulator it says "Record the hours and the diary here; the credits follow the university's scheme for the programme.", and those students may propose an internship after any semester of their programme, credited up to the programme's total credits.
+Open `/placement/internships` ("Internships"): "Proposed by students, approved with a supervising faculty member, followed through the diary and the report, and credited last." The rule follows each student's programme, by the regulator the office stored for it: where the college has an engineering programme or a diploma under AICTE the card says that at most 20 credits are recorded and what AICTE's policy suggests for credits, hours and the vacations to use (a student may propose one after any semester of the programme); where it has a programme under any other regulator it says "Record the hours and the diary here; the credits follow the university's scheme for the programme.", and those students are credited up to the programme's total credits. AICTE wrote its credits for engineering and diplomas alone, so for another programme under it, such as an MBA or an MCA, the card says that no ceiling is checked, and none is.
 
-1. Each internship shows the student and company, its kind ("Industry", "Research", "Family business"; at a law college also court, law firm and legal aid), dates, hours, "after semester {n}", the supervisor, the "Report", the "Parent's declaration" for a family business, and "Diary, {count} days".
+What waits for you comes first: the proposals, then the reports handed in. A long list is served 500 to a page, with "Next page" and "Previous page" under it.
+
+1. Each internship shows the student and company, its kind ("Industry", "Research", "Family business"; at a law college also court, law firm and legal aid), dates, hours, "after semester {n}", the supervisor, the "Report", the "Parent's declaration" for a family business, and "Days in the diary: {count}".
 2. On a "Proposed" one, choose the "Supervising faculty" and press "Approve", or write the "Reason" and press "Refuse".
 3. Once it reads "Report in", record the "Industry grade", "Faculty visit on" and "Viva marks"; the supervisor or the HOD may record these too.
 4. Last, type the "Credits" and press "Save". It then reads "Credited" and "{credits} credits recorded for the exam cell."
 
-Credits are refused until the report, the grade, the viva and any declaration are in ("Credits come last: the report, the industry grade and the viva first."), and never past the maximum of the student's rule (20 under an AICTE programme, the programme's total credits under another regulator). The department's HOD may decide and credit as you do.
+Credits are refused until the report, the grade, the viva and any declaration are in ("Credits come last: the report, the industry grade and the viva first."), and never past the maximum of the student's rule (20 for an engineering programme or a diploma under AICTE, the programme's total credits under another regulator; none is checked for another programme under AICTE). The department's HOD may decide and credit as you do.
 
 ## How do I set a pre-placement talk and mark who came?
 
@@ -116,16 +120,48 @@ Completion is counted from the attendance each time; a completed training shows 
 
 ## How do I publish the season's table for the filings?
 
-Open `/placement/analytics` ("Placement table"). "The batches" gives three years of "Final year (N)", "Placed (X)", "Higher studies (Y)", "Entrepreneurs (Z)", the "Placement index", the "Median salary" and the offers per student; "NBA sheet", "NIRF sheet" and "The batch's offers" download as CSV. The cards below break the batch down by company, "Salary bands", "By programme", "By category" and "Recruiters by sector".
+Open `/placement/analytics` ("Placement table"). "The batches" gives three years of "Final year (N)", "Placed (X)", "Higher studies (Y)", "Entrepreneurs (Z)", the "Placement index", the "Median salary" and the offers per student; "NBA sheet", "NIRF sheet" and "The batch's offers" download as CSV. The index on the page is the whole college's; the NBA sheet has a row for each programme, with the students admitted in the first year and the highest salary, and works out a postgraduate management programme by NBA's management formula (placed, higher studies and 1.2 times the ventures, over the students admitted). Notes under its rows say how it counts: a graduate who went on to another course of the college is in both batches, each with what was recorded in its own time, and NAAC and the ranking count differently. Internship offers, and offers not yet marked as a job or an internship, are said beside the offers. The NIRF sheet has a line for each level and length of course, so that a degree and a master's are never one median salary. The cards below break the batch down by level and length of course, by company, "Salary bands", "By programme", "By category" and "Recruiters by sector".
 
-1. Under "Published seasons" ("The table as the cell published it, for the filings. Republishing replaces it."), set the "Batch (year of passing)".
+1. Under "Published seasons" (the table as you published it), set the "Batch (year of passing)".
 2. Press "Publish the season".
 
-The message says "The season of {batch} is published as it stands." The IQAC's predictor, the NBA and NIRF filings and the AICTE disclosure read the published rows; the IQAC reads this page too.
+The message says "The season of {batch} is published as it stands." The NIRF file and the AICTE disclosure print every batch in the figures as they stand, and write beside a batch that it is "not yet published by the placement cell", or that it "changed since the placement cell published it": publish it again to bring it in step. The IQAC's predictor and the NBA report read the offers and profiles themselves; the IQAC reads this page too.
 
 ## What do alumni bring to the cell?
 
 A former student's accepted offer stays on the drive that made it, so a closed season's drive still shows who was placed where, and the companies table counts your college's alumni at each company under "Alumni". Alumni who work at a company may refer an opening into one of your drives or name a company for the cell from their own college page; the office marks alumni as mentors who offer free one-to-ones and mock interviews to students. The cell reads these; it does not write the alumni pages.
+
+## How do I answer a point the office has named me on?
+
+At a college, a council, the university or a visiting team asks things of the college, and the office may name you to answer one. You get a notice, and the point stands at `/staff/points` ("Points I answer"), in the menu under your name. You see the point, its last day and the letter it stands under, and no other letter.
+
+1. Press "Open the letter" to read it.
+2. Write under "Your reply" and, if a paper goes with it, choose one PDF or picture under "Paper with your reply".
+3. Press "Save my reply". You can change it until the office has sent it.
+
+The office sends your reply and marks the day; you send nothing to the council yourself. When the office names another person, or the point is closed, it leaves your page. In the Shalaghar app on your phone the same points are under "More", "Points I answer"; there "Attach" takes a PDF, or a photograph you have already taken.
+
+## What does a seat on the Internal Complaints Committee or the anti-ragging committee open?
+
+The office adds a member with a last day and the principal confirms them; you are then told by a notice. "Cases" at `/cases` is in your menu while you are a confirmed member of the Internal Complaints Committee or the anti-ragging committee. It lists your own committee's cases by a reference of eight letters and digits, with the state, the next legal day ("Due by {date}" or "Late: it was due by {date}") and "Waits for you" where you decide a proposal. No name stands in the list. Press the reference to open a case: the page says "Your opening is recorded", since the head of the college and the presiding officer read "Who has looked in". A case that names you is not on your list, and a case opens to you no more from the minute you leave the committee. Papers open one at a time, and each opening is recorded too. On a case you "Enter a step" with its day, "Enter a hearing" with who of the committee was there, members entered by name among them, "Enter the finding" after the inquiry has ended, "Propose an action", and enter an appeal and its result; a wrong step is struck out with the reason and stays to be read. If you are too close to a case, open "Step aside from this case": it closes to you at once, and this is not taken back.
+
+"Papers to print" on a case lists what can be printed now, each in English, Hindi and Marathi: the copy of the complaint for the other side (in a case of ragging the committee's own words in its place, without the name of whoever reported it), the notice of a hearing, the cover of the committee's report, the show-cause notice, an order and, where ragging was not upheld, the reply to whoever complained. A paper appears once what it says is entered. Each print is recorded with your name, like any opening. The witnesses' names are left out; a name spelt another way, or half a name in small letters, is not found, so read a paper before you hand it over. "Figures of the year" on "Cases" (`/cases/report`) shows your own committee's numbers for a year: received, decided, pending for more than 90 days, awareness programmes, and the actions ordered. "Print the sheet" gives them on paper, with numbers and no person. A case that names you is in none of them, and the page always says so.
+
+In the Shalaghar app on your phone, "More", "Cases" opens the same cases with a connection. There you read a case, enter a step or a hearing with a photograph from the camera, take off a person entered by mistake, let a member in, step aside and, where it is yours, decide. Nothing of a case stays on the phone, a step without a signal is refused, and the phone blocks a picture of the screen where it can. A photograph opens in the app and any other paper on the web; the finding, a proposal, an appeal, adding a person, striking out a step and printing are on the web too.
+
+## How do I complain of harassment or ragging?
+
+At a college, open `/staff/voice` ("Raise a complaint"), in the menu under your name. A new complaint needs the IQAC module; a case already open stays on the page without it.
+
+1. Choose "What it is about". Under "When did it happen?" give the day if you know it, and write "What happened, and what you would like done". Add a document if you have one.
+2. Under "Is it about one of these people?" tick everybody it is about, or "None of these". The list holds the principal, the members of that committee and the office. Whoever you tick cannot open the case and is not told of it. Type anybody else's name, one on each line.
+3. Press "Send to the committee".
+
+For harassment, the person you complain about is later given a copy of your words and learns who wrote them. The rules ask for this, so your name cannot be hidden. For ragging it is the other way: the college must protect the identity of whoever reports it. Only those at the college who read the complaint see who you are, and the person you complain about is told what they are said to have done, in the committee's own words and without your name. If you tick everybody who could read the complaint, nobody at the college reads it, and the page says whom to go to outside. It says the same where nobody else at the college could open it yet.
+
+"My cases" on the same page shows each step with its date, the days to know, what the committee found, what the college decided and, while it is open, a box to appeal. It shows no witness, and what others wrote only where it is for you: what an order about you means, the result of your own appeal and, where you are complained of for ragging, what the committee says you are said to have done. If a complaint is about you, its case appears there once your copy has been sent, and a notice tells you to look; write "Your answer" there, once. If the page asks you to "Say whom it is about", the committee does not see your complaint until you have answered.
+
+In the Shalaghar app on your phone the same page is under "More", "Raise a complaint", with a photograph or a file. What you write is not kept on the phone, and without a signal it is not sent.
 
 ## How do I use Vidura, and manage my own account?
 

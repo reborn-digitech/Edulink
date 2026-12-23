@@ -25,7 +25,7 @@ export default async function VacancyPage({
 }) {
   const t = await getT();
   const relative = await getRelativeTime();
-  const ctx = await requireRole("TEACHER", "ADMIN", "PRINCIPAL");
+  const ctx = await requireRole("TEACHER", "ADMIN", "PRINCIPAL", "FACULTY", "HOD");
   const { postingId } = await params;
 
   const posting = await readPosting(ctx, postingId);
@@ -84,14 +84,17 @@ export default async function VacancyPage({
         </CardBody>
       </Card>
 
-      <div className="text-sm">
-        <Link
-          href={`/explore/${posting.schoolId}`}
-          className="font-medium text-accent hover:underline"
-        >
-          {t("vacancies.viewProfile")}
-        </Link>
-      </div>
+      {/* The directory's pages are not open to a lecturer or a head of department, who reach only the vacancy that names them. */}
+      {ctx.role !== "FACULTY" && ctx.role !== "HOD" && (
+        <div className="text-sm">
+          <Link
+            href={`/explore/${posting.schoolId}`}
+            className="font-medium text-accent hover:underline"
+          >
+            {t("vacancies.viewProfile")}
+          </Link>
+        </div>
+      )}
 
       {posting.ours && posting.enquiryCount !== null && (
         <p className="text-sm text-fg-muted">

@@ -15,6 +15,7 @@ import {
   verifyPassword,
 } from "./crypto";
 import { readJson } from "./json";
+import { kindForPerson } from "./notice-words";
 import type { Defer } from "./after-response";
 import { totpAccountBucket } from "./two-factor";
 import { isDeliverableEmail, toLoginEmail } from "./login-name";
@@ -820,7 +821,7 @@ export async function confirmPhoneChange(
    * texting a stranger.
    */
   if (previous?.phone && previous.phoneVerifiedAt && previous.phone !== phone) {
-    await sendPhoneChangedNotice(previous.phone, phoneHint(phone));
+    await sendPhoneChangedNotice(previous.phone, phoneHint(phone), "en", await kindForPerson(userId));
   }
 
   await audit({ actorUserId: userId, action: "account.mobile.confirm" });
@@ -1067,7 +1068,7 @@ export async function confirmEmailChange(
    * arrives late.
    */
   if (isDeliverableEmail(previous?.email)) {
-    await sendEmailChangedNotice(previous!.email!, email, await localeForUser(userId));
+    await sendEmailChangedNotice(previous!.email!, email, await localeForUser(userId), await kindForPerson(userId));
   }
 
   await audit({ actorUserId: userId, action: "account.email.confirm" });

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { leaveBalancesFor, leaveDayCounterFor } from "@/lib/staff-records";
 import { CalendarCheckIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
+import { institutionKindOf } from "@/lib/modules";
 import { db } from "@/lib/db";
 import {
   schoolLeave,
@@ -43,6 +45,8 @@ export default async function PrincipalLeavePage({
   const { tab } = await searchParams;
   const t = await getT();
   const ctx = await requireRole("PRINCIPAL", "ADMIN");
+
+  const college = isCollegeKind(await institutionKindOf(ctx.schoolId));
 
   const [all, staff] = await Promise.all([
     schoolLeave(ctx),
@@ -137,6 +141,8 @@ export default async function PrincipalLeavePage({
       lessonCount: number;
       options: { membershipId: string; name: string; hint: string | null }[];
       groups: import("./decide-card").GroupPick[];
+      lectureCount: number;
+      lectures: import("./decide-card").LectureMissed[];
     }
   >();
   // Every pending request's cover search at once; they are independent and
@@ -148,9 +154,11 @@ export default async function PrincipalLeavePage({
   );
   pending.forEach((request, i) => {
     if (!suggestions[i]) return;
-    const { lessonCount, candidates, groups } = suggestions[i]!;
+    const { lessonCount, candidates, groups, lectureCount, lectures } = suggestions[i]!;
     suggestionsBy.set(request.id, {
       lessonCount,
+      lectureCount,
+      lectures,
       options: candidates.map((candidate) => ({
         membershipId: candidate.membershipId,
         name: candidate.name,
@@ -186,7 +194,7 @@ export default async function PrincipalLeavePage({
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader
         title={t("principal.staffLeave")}
-        description={t("principal.staffLeaveBody")}
+        description={t(college ? "principal.staffLeaveBodyCollege" : "principal.staffLeaveBody")}
         actions={
           <Button asChild variant="secondary" size="sm" icon={<UsersThreeIcon weight="bold" />}>
             <Link href="/principal/staff">{t("staff.rosterTitle")}</Link>
@@ -236,6 +244,8 @@ export default async function PrincipalLeavePage({
                       .map((person) => ({ ...person, hint: null }))
                   }
                   groups={suggestionsBy.get(request.id)?.groups ?? []}
+                  lectureCount={suggestionsBy.get(request.id)?.lectureCount ?? 0}
+                  lectures={suggestionsBy.get(request.id)?.lectures ?? []}
                   classesCovered={dutyCounts.get(request.applicantMembershipId) ?? 0}
                   balance={(() => {
                     const b = balances.get(request.applicantMembershipId);
@@ -272,7 +282,7 @@ export default async function PrincipalLeavePage({
                     {LEAVE_KIND_LABEL_KEY[request.kind as LeaveKind]
                       ? t(LEAVE_KIND_LABEL_KEY[request.kind as LeaveKind])
                       : request.kind}
-                    {request.decidedByName ? ` · ${request.decidedByName}` : ""}
+                    {request.decidedByName ? ` · ${t("principal.decidedBy", { name: request.decidedByName })}` : ""}
                   </span>
                 </span>
                 <Badge

@@ -36,6 +36,8 @@ export const TALLY_LEDGERS = {
   bank: "Bank",
   feesPrefix: "Fees - ",
   feeRefunds: "Fee refunds",
+  /** What a college owes back to a student: money that came with nothing due. A liability, not income. */
+  heldForStudents: "Money held for students",
   salaries: "Salaries and wages",
   employerContributions: "Employer contributions",
   salariesPayable: "Salaries payable",

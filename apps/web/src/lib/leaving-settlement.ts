@@ -8,6 +8,8 @@ import { readJson, writeJson } from "./json";
 import { notifyGuardians } from "./notify";
 import { noDuesFor } from "./no-dues";
 import { dateToDay } from "./fees";
+import { awaitedByDemand } from "./scholarship-awaited";
+import { formatPaise } from "@edulink/i18n";
 import { assertGuardianAccess } from "./tenancy";
 import { forSchool } from "./tenant-context";
 import { listContexts } from "./session";
@@ -54,10 +56,11 @@ async function leaverOf(ctx: ActiveContext, studentMembershipId: string) {
 export async function leavingSettlementFor(ctx: ActiveContext, studentMembershipId: string): Promise<LeavingSettlementView> {
   const m = await leaverOf(ctx, studentMembershipId);
   const leftOnKey = m.leftAt ? dateToDay(m.leftAt) : null;
-  const [demands, settlement, clearance] = await Promise.all([
+  const [demands, settlement, clearance, awaited] = await Promise.all([
     db.feeDemand.findMany({ where: { schoolId: m.schoolId, studentMembershipId: m.id }, orderBy: [{ dueDate: "asc" }, { createdAt: "asc" }], select: { id: true, label: true, dueDate: true, netPaise: true, paidPaise: true, status: true } }),
     db.leavingSettlement.findUnique({ where: { studentMembershipId: m.id }, select: { decidedAt: true, decidedByUserId: true, linesJson: true } }),
     noDuesFor(m.id, "LEAVING"),
+    awaitedByDemand(m.schoolId, [m.id]),
   ]);
   const decided = settlement ? readJson<SettledLine[]>(settlement.linesJson, []) : [];
   const choiceOf = new Map(decided.map((l) => [l.demandId, l.choice]));
@@ -66,7 +69,7 @@ export async function leavingSettlementFor(ctx: ActiveContext, studentMembership
     .map((d) => {
       const dueDateKey = dateToDay(d.dueDate);
       const recorded = decided.find((l) => l.demandId === d.id);
-      return { demandId: d.id, label: d.label, dueDateKey, netPaise: d.netPaise, paidPaise: d.paidPaise, balancePaise: recorded ? recorded.balancePaise : Math.max(0, d.netPaise - d.paidPaise), later: leftOnKey !== null && dueDateKey > leftOnKey, choice: choiceOf.get(d.id) ?? null };
+      return { demandId: d.id, label: d.label, dueDateKey, netPaise: d.netPaise, paidPaise: d.paidPaise, balancePaise: recorded ? recorded.balancePaise : Math.max(0, d.netPaise - d.paidPaise), later: leftOnKey !== null && dueDateKey > leftOnKey, choice: choiceOf.get(d.id) ?? null, ...(awaited.get(d.id) ? { awaitedPaise: awaited.get(d.id)! } : {}) };
     });
   const cancelled = demands.filter((d) => d.status === "CANCELLED" && (leftOnKey === null || dateToDay(d.dueDate) > leftOnKey)).map((d) => ({ demandId: d.id, label: d.label, dueDateKey: dateToDay(d.dueDate), netPaise: d.netPaise }));
   const items = clearance.lines.filter((l) => l.itemsOut > 0).map((l) => ({ desk: l.desk, itemsOut: l.itemsOut, owedPaise: l.owedPaise }));
@@ -96,6 +99,9 @@ export async function settleOnLeaving(ctx: ActiveContext, studentMembershipId: s
   for (const id of choices.keys()) if (!owedIds.has(id)) throw new RuleRefusal("ownerDecisions.refuseLineUnknown", 422, undefined, "lines");
   const missing = view.owed.filter((l) => !choices.has(l.demandId));
   if (missing.length) throw new RuleRefusal("ownerDecisions.refuseLineMissing", 422, { count: missing.length }, "lines");
+  // The State still owes it: a cancelled line would let the claim go with it and tell the family that all of it was let go.
+  const held = view.owed.find((l) => l.awaitedPaise && choices.get(l.demandId) === "CANCEL");
+  if (held) throw new RuleRefusal("ownerDecisions.refuseCancelAwaited", 409, { label: held.label, amount: formatPaise(held.awaitedPaise!, "en", { always: true }) }, "lines");
   const lines: SettledLine[] = view.owed.map((l) => ({ demandId: l.demandId, label: l.label, dueDateKey: l.dueDateKey, balancePaise: l.balancePaise, choice: choices.get(l.demandId)! }));
   const schoolId = ctx.schoolId!;
   await db.$tenantTransaction(async (raw) => {

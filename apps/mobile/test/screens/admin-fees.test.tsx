@@ -176,6 +176,12 @@ describe("plans open to families and the pupil's age", () => {
     expect(await screen.findByText("Saved.")).toBeTruthy();
   });
 
+  it("names the scholarship still awaited beside the figures it is left out of, and one pupil as one (OFP-0)", async () => {
+    await mountStaff(<StaffFees />, "PRINCIPAL", { "GET /api/v1/fees/overview": () => json({ ...OVERVIEW, awaitedPaise: 5_600_000, byGrade: [{ ...OVERVIEW.byGrade[0]!, pupils: 1 }] }), "GET /api/v1/fees/structures": () => json(STRUCTURES) });
+    expect(await screen.findByText("Scholarship awaited: ₹56,000. It is not asked of the student or the family.")).toBeTruthy();
+    expect(screen.getByText(/^1 pupil · Collected/)).toBeTruthy();
+  });
+
   it("the head sees neither card", async () => {
     await mountStaff(<StaffFees />, "PRINCIPAL", { "GET /api/v1/fees/overview": () => json(OVERVIEW), "GET /api/v1/fees/structures": () => json(STRUCTURES) });
     expect(await screen.findByLabelText("Asked for: ₹5,00,000")).toBeTruthy();
@@ -253,6 +259,22 @@ describe("one pupil's ledger", () => {
     await fireEvent.press(screen.getByRole("button", { name: /^₹1,000 · Cash,/ }));
     expect(open).toHaveBeenCalledWith(expect.stringContaining("/fees/receipts/r1"));
     open.mockRestore();
+  });
+
+  it("says at a college how much of the fee is a scholarship still awaited, in all and term by term (EXTRA-M02, OFP-0)", async () => {
+    mockRouter.params = { studentMembershipId: PUPIL };
+    const term = { ...LEDGER.demands[0]!, outstandingPaise: 0, awaitedPaise: 350_000, overdue: false };
+    await mountStaff(pupil(), "PRINCIPAL", { [`GET /api/v1/fees/pupils/${PUPIL}`]: () => json({ ...LEDGER, demands: [term], awaitedPaise: 1_000_000 }) });
+    expect(await screen.findByText("Scholarship awaited: ₹10,000. It is not asked of the student or the family.")).toBeTruthy();
+    expect(screen.getByText(/Concession ₹500 · Scholarship awaited: ₹3,500$/)).toBeTruthy();
+  });
+
+  it("a concession given after a payment is said once, with its day, and what else was let off beside it (OFP-13)", async () => {
+    mockRouter.params = { studentMembershipId: PUPIL };
+    const paid = { ...LEDGER.demands[0]!, status: "PAID", overdue: false, outstandingPaise: 0, netPaise: 6_650_000, paidPaise: 6_850_000, credits: [{ onKey: "2026-12-23", amountPaise: 200_000 }] };
+    await mountStaff(pupil(), "PRINCIPAL", { [`GET /api/v1/fees/pupils/${PUPIL}`]: () => json({ ...LEDGER, demands: [{ ...paid, concessionPaise: 200_000 }, { ...paid, id: "d9", label: "ZZ Term 9", concessionPaise: 250_000 }] }) });
+    expect(await screen.findByText("15/06/2026 · Paid · Concession of 23/12/2026: −₹2,000 · ₹2,000 more has been paid than is now asked.")).toBeTruthy();
+    expect(screen.getByText("15/06/2026 · Paid · Concession ₹500 · Concession of 23/12/2026: −₹2,000 · ₹2,000 more has been paid than is now asked.")).toBeTruthy();
   });
 
   it("the office takes a payment: rupees become paise, the method and reference go with it, and the serial is said", async () => {

@@ -306,8 +306,10 @@ export const libraryReturnResultSchema = z.object({
 export type LibraryReturnResult = z.infer<typeof libraryReturnResultSchema>;
 
 export const libraryRenewSchema = z.object({ issueId: cuid });
-export const libraryOverdueSchema = z.object({ todayKey: dateKey, items: z.array(libraryLoanSchema) });
-export const libraryNoticesResultSchema = z.object({ sent: z.number().int(), already: z.number().int() });
+/** Lists of the desk come 500 to a page (since 22 Dec 2026), `total` counting them all. */
+export const libraryOverdueQuerySchema = z.object({ page: z.coerce.number().int().min(1).max(10_000).default(1) });
+export const libraryOverdueSchema = z.object({ todayKey: dateKey, items: z.array(libraryLoanSchema), total: z.number().int().optional() });
+export const libraryNoticesResultSchema = z.object({ sent: z.number().int(), already: z.number().int(), /** Overdue borrowers not told yet today: one press tells 500 at most. */ left: z.number().int().optional() });
 
 export const libraryReservationCreateSchema = z.object({
   titleId: cuid,
@@ -318,8 +320,8 @@ export const libraryReservationCreateSchema = z.object({
 });
 export const libraryReservationsSchema = z.object({ items: z.array(libraryReservationSchema) });
 
-export const libraryFinesQuerySchema = z.object({ status: z.enum(["DUE", "ALL"]).default("DUE") });
-export const libraryFinesSchema = z.object({ items: z.array(libraryFineSchema), duePaise: z.number().int() });
+export const libraryFinesQuerySchema = z.object({ status: z.enum(["DUE", "ALL"]).default("DUE"), page: z.coerce.number().int().min(1).max(10_000).default(1) });
+export const libraryFinesSchema = z.object({ items: z.array(libraryFineSchema), total: z.number().int().optional(), duePaise: z.number().int() });
 export const libraryFineCreateSchema = z.object({ issueId: cuid, reason: z.enum(["DAMAGE", "LOST"]), paise: z.number().int().min(1).max(10_000_000) });
 export const libraryFineWaiveSchema = z.object({ reason: z.string().trim().min(3).max(300) });
 

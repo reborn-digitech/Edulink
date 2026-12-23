@@ -5,14 +5,16 @@ import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { sessionView } from "@/lib/exam-cell";
+import { latePapers, ordersToTakeBack } from "@/lib/exam-cell-after";
 import { db } from "@/lib/db";
 import { termsOf } from "@/lib/exam-cell-academics";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DateField } from "@/components/ui/field";
+import { DateField, TextField } from "@/components/ui/field";
 import { DateTimeField } from "@/components/ui/date-time-field";
-import { CellOff, FORM_STATUS_KEY, Hidden, Labelled, SessionFrame, localInput, money, when } from "@/components/exam-cell/parts";
+import { CellOff, FORM_STATUS_KEY, Hidden, Labelled, SessionFrame, localInput, maySend, money, when } from "@/components/exam-cell/parts";
+import { LatePaperCard } from "@/components/exam-cell/late-paper";
 import { decideFormAction, generateFormsAction, sessionStatusAction, submitFormAction, updateSessionAction } from "../../actions";
 import { fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
@@ -45,7 +47,7 @@ export default async function SessionFormsPage({ params, searchParams }: { param
         {s.canWrite ? (
           <CardBody className="flex flex-wrap gap-2">
             {s.status === "DRAFT" || s.status === "FORMS" ? (
-              <ActionForm action={generateFormsAction}>
+              <ActionForm action={generateFormsAction} className="space-y-2">
                 <Hidden fields={{ sessionId: s.id, back }} />
                 <Button type="submit" variant="secondary">
                   {t("examCell.generateForms")}
@@ -53,7 +55,7 @@ export default async function SessionFormsPage({ params, searchParams }: { param
               </ActionForm>
             ) : null}
             {next ? (
-              <ActionForm action={sessionStatusAction}>
+              <ActionForm action={sessionStatusAction} className="space-y-2">
                 <Hidden fields={{ sessionId: s.id, status: next, back }} />
                 <Button type="submit">{t(`examCell.moveTo${next}` as const)}</Button>
               </ActionForm>
@@ -85,26 +87,33 @@ export default async function SessionFormsPage({ params, searchParams }: { param
                     </div>
                   </div>
                   <p className="text-xs text-fg-muted">
-                    {f.courses.map((c) => `${c.code}${c.kind === "BACKLOG" ? ` (${t("examCell.backlogShort")})` : ""}`).join(", ")}
-                    {f.status !== "DRAFT" ? ` · ${t("examCell.feeLine", { fee: money(f.feePaise + f.lateFeePaise, locale) })}` : ""}
-                    {f.demandStatus ? ` · ${t("examCell.demandStatus", { status: FEE_DEMAND_STATUS_KEY[f.demandStatus] ? t(FEE_DEMAND_STATUS_KEY[f.demandStatus]!) : f.demandStatus })}` : ""}
-                    {f.refusalReason ? ` · ${f.refusalReason}` : ""}
-                    {f.waiverReason ? ` · ${t("examCell.waived", { reason: f.waiverReason })}` : ""}
+                    {[
+                      f.courses.length === 0 ? t("examCell.noPaperShort") : f.courses.map((c) => `${c.code}${c.kind === "BACKLOG" ? ` (${t("examCell.backlogShort")})` : ""}`).join(", "),
+                      f.status !== "DRAFT" ? t("examCell.feeLine", { fee: money(f.feePaise + f.lateFeePaise, locale) }) : "",
+                      f.demandStatus ? t("examCell.demandStatus", { status: FEE_DEMAND_STATUS_KEY[f.demandStatus] ? t(FEE_DEMAND_STATUS_KEY[f.demandStatus]!) : f.demandStatus }) : "",
+                      ...(f.moreCharges ?? []).map((m) => `${t("examCell.addedCharge", { fee: money(m.feePaise, locale) })}${m.demandStatus && FEE_DEMAND_STATUS_KEY[m.demandStatus] ? ` (${t(FEE_DEMAND_STATUS_KEY[m.demandStatus]!)})` : ""}`),
+                      ...(["BARRED", "LEFT"] as const).map((mark) => {
+                        const codes = (f.paperMarks ?? []).filter((p) => p.mark === mark).map((p) => p.code).join(", ");
+                        return codes ? t(mark === "BARRED" ? "examCell.barredLine" : "examCell.leftLine", { courses: codes }) : "";
+                      }),
+                      f.refusalReason ? t("examCell.refusedBecause", { reason: f.refusalReason }) : "",
+                      f.waiverReason ? t("examCell.waived", { reason: f.waiverReason }) : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </p>
-                  {s.canWrite && f.status === "DRAFT" && s.status === "FORMS" ? (
-                    <ActionForm action={submitFormAction}>
+                  {s.canWrite && maySend(f) && s.status === "FORMS" ? (
+                    <ActionForm action={submitFormAction} className="space-y-2">
                       <Hidden fields={{ formId: f.id, back }} />
                       <Button type="submit" size="sm" variant="secondary">
-                        {t("examCell.submitFor")}
+                        {t(f.status === "REFUSED" ? "examCell.submitForAgain" : "examCell.submitFor")}
                       </Button>
                     </ActionForm>
                   ) : null}
                   {s.canWrite && f.status === "SUBMITTED" && !f.lockedAt ? (
                     <ActionForm action={decideFormAction} className="flex flex-wrap items-end gap-2">
                       <Hidden fields={{ formId: f.id, back }} />
-                      <Labelled label={t("examCell.reason")} className="min-w-48 flex-1">
-                        <input name="reason" maxLength={300} className={fieldClass()} />
-                      </Labelled>
+                      <TextField label={t("examCell.reason")} name="reason" maxLength={300} className="min-w-48 flex-1" />
                       <label className="flex min-h-11 items-center gap-2 text-sm">
                         <input type="checkbox" name="waiveFee" value="1" /> {t("examCell.waiveFee")}
                       </label>
@@ -116,12 +125,26 @@ export default async function SessionFormsPage({ params, searchParams }: { param
                       </Button>
                     </ActionForm>
                   ) : null}
+                  {s.canWrite && s.status === "FORMS" && f.status === "APPROVED" && !f.lockedAt && (f.paperMarks ?? []).some((p) => p.mark === "BARRED") ? (
+                    <ActionForm action={decideFormAction} className="flex flex-wrap items-end gap-2">
+                      <Hidden fields={{ formId: f.id, back, approve: "0", sendBack: "1" }} />
+                      <p className="w-full text-xs text-fg-muted">{t("examCell.sendBackHint")}</p>
+                      <Labelled label={t("examCell.reason")} className="min-w-48 flex-1">
+                        <input name="reason" required minLength={3} maxLength={300} className={fieldClass()} />
+                      </Labelled>
+                      <Button type="submit" size="sm" variant="secondary">
+                        {t("examCell.sendBack")}
+                      </Button>
+                    </ActionForm>
+                  ) : null}
                 </li>
               ))}
             </ul>
           )}
         </CardBody>
       </Card>
+
+      <LatePaperCard t={t} session={s} late={await latePapers(ctx, s.id)} mayTakeBack={await ordersToTakeBack(ctx, s.id)} back={back} />
 
       {s.canWrite && (s.status === "DRAFT" || s.status === "FORMS") ? (
         <Card>

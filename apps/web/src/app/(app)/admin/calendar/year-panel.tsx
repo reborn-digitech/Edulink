@@ -30,7 +30,7 @@ type Year = {
  * and empties the board for a fresh year, so it asks for confirmation and states
  * plainly what it is about to do, in the numbers the admin will see afterwards.
  */
-export function YearPanel({ years, today }: { years: Year[]; today: string }) {
+export function YearPanel({ years, today, college = false }: { years: Year[]; today: string; college?: boolean }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -293,7 +293,7 @@ export function YearPanel({ years, today }: { years: Year[]; today: string }) {
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-strong hover:underline"
               >
                 <GraduationCapIcon weight="bold" className="size-4" />
-                {t("promotion.link")}
+                {t(college ? "promotion.collegeLink" : "promotion.link")}
               </Link>
             </div>
           </div>

@@ -152,7 +152,7 @@ export function PostDetail() {
 
   const mine = d ? d.author.id === me?.user.id : false;
   const where = d ? (d.scope === "CLASS" ? (d.className ?? t("bulletin.classField")) : d.scope === "SCHOOL" ? t("bulletin.wholeSchool") : t("bulletin.globalFeed")) : "";
-  const meta = d ? [where, relativeTime(d.createdAt, locale), d.audience !== "ALL" ? t(AUDIENCE[d.audience]) : null, d.audienceGrade ? t("practice.classN", { n: d.audienceGrade }) : null].filter(Boolean).join(" · ") : "";
+  const meta = d ? [where, relativeTime(d.createdAt, locale), d.audience !== "ALL" ? t(AUDIENCE[d.audience]) : null, d.audienceGrade ? t("bulletin.audienceGradeN", { n: d.audienceGrade }) : null].filter(Boolean).join(" · ") : "";
   const tops = d ? d.comments.filter((c) => !c.parentCommentId) : [];
   const repliesTo = (id: string) => (d ? d.comments.filter((c) => c.parentCommentId === id) : []);
   const count = d?.comments.length ?? 0;

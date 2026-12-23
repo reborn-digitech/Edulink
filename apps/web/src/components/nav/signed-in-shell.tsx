@@ -14,6 +14,7 @@ import type { Role } from "@/lib/constants";
 import { NAV } from "@/lib/nav";
 import { enabledModules, enabledModulesForFamily } from "@/lib/modules";
 import { myAdminDuties, myDuties } from "@/lib/duties";
+import { caseLinesHidden } from "@/lib/cases/desk";
 import { streamsOf } from "@/lib/streams";
 import { hiddenByFeature, hiddenByKind, PHONE_BAR } from "@/lib/nav";
 import { accessTo } from "@/lib/platform-features";
@@ -139,6 +140,10 @@ export async function SignedInShell({
     const kinds = role === "PARENT" ? await institutionKindsForFamily(session.user.id) : kind ? [kind] : [];
     for (const href of hiddenByKind(NAV[role], kinds)) if (!hiddenHrefs.includes(href)) hiddenHrefs.push(href);
   }
+  // The case desk's lines (24 Dec 2026): a confirmed seat of a committee, the head, and the office while a committee has nobody.
+  if (NAV[role].some((item) => item.caseDesk && !hiddenHrefs.includes(item.href))) {
+    for (const href of await caseLinesHidden(session)) if (!hiddenHrefs.includes(href)) hiddenHrefs.push(href);
+  }
   if (role === "STUDENT" || role === "PARENT") {
     if (!(await anyOpenReviews(session))) hiddenHrefs.push("/reviews");
   }
@@ -177,7 +182,7 @@ export async function SignedInShell({
    * no menu item — the notification that announces the first one is what
    * makes the entry appear.
    */
-  if (role === "PARENT" || role === "TEACHER" || role === "ADMIN" || role === "PRINCIPAL") {
+  if (role === "PARENT" || role === "TEACHER" || role === "FACULTY" || role === "HOD" || role === "ADMIN" || role === "PRINCIPAL") {
     if (!(await anyEnquiries(session))) hiddenHrefs.push("/enquiries");
   }
 

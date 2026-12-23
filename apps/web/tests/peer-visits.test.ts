@@ -58,7 +58,7 @@ beforeAll(async () => {
   const C = ids.college!;
   ids.mech = (await db.department.create({ data: { schoolId: C, code: "MECH", name: "ZZ Visit Mechanical", hodMembershipId: ids.hodM }, select: { id: true } })).id;
   ids.civil = (await db.department.create({ data: { schoolId: C, code: "CIVIL", name: "ZZ Visit Civil", hodMembershipId: ids.otherHodM }, select: { id: true } })).id;
-  for (const [code, dept] of [["BEME", ids.mech], ["BECE", ids.civil]] as const) await db.programme.create({ data: { schoolId: C, departmentId: dept!, code, name: `ZZ ${code}`, level: "UG", durationYears: 4, intake: 60, regulator: "AICTE", stream: "ENGINEERING" } });
+  for (const [code, dept] of [["BEME", ids.mech], ["BECE", ids.civil]] as const) ids[code] = (await db.programme.create({ data: { schoolId: C, departmentId: dept!, code, name: `ZZ ${code}`, level: "UG", durationYears: 4, intake: 60, regulator: "AICTE", stream: "ENGINEERING" }, select: { id: true } })).id;
   ids.cycle = (await db.accreditationCycle.create({ data: { schoolId: C, framework: "NAAC_AFFILIATED", institutionType: "AFFILIATED", windowFrom: "2021-22", windowTo: "2025-26", cgpa: 2.84 }, select: { id: true } })).id;
   ids.ssr = (await db.collegeFiling.create({ data: { schoolId: C, kind: "SSR", cycleId: ids.cycle, year: 2026, format: "JSON", body: "{}", hash: "a".repeat(64), status: "DRAFT" }, select: { id: true } })).id;
   ids.sar = (await db.collegeFiling.create({ data: { schoolId: C, kind: "NBA_SAR", year: 2026, format: "JSON", body: "{}", hash: "b".repeat(64), status: "DRAFT", departmentId: ids.mech, figuresJson: JSON.stringify({ totalMarks: 612.5 }) }, select: { id: true } })).id;
@@ -96,8 +96,8 @@ describe("who files a visit", () => {
     expect(naac.canEdit).toBe(true);
     const hod = await as("hod", "HOD");
     expect(await refusal(createVisit(hod, { ...NAAC, cycleId: ids.cycle }))).toBe("access.wrongRoleForThisAction");
-    expect(await refusal(createVisit(hod, { framework: "NBA", departmentId: ids.civil, year: 2026, title: "ZZ NBA civil", fromDate: "2027-01-11", toDate: "2027-01-12", team: [] }))).toBe("access.wrongRoleForThisAction");
-    const nba = await createVisit(hod, { framework: "NBA", departmentId: ids.mech, year: 2026, title: "ZZ NBA mechanical", fromDate: "2027-01-11", toDate: "2027-01-12", team: [] });
+    expect(await refusal(createVisit(hod, { framework: "NBA", departmentId: ids.civil, programmeId: ids.BECE, year: 2026, title: "ZZ NBA civil", fromDate: "2027-01-11", toDate: "2027-01-12", team: [] }))).toBe("access.wrongRoleForThisAction");
+    const nba = await createVisit(hod, { framework: "NBA", departmentId: ids.mech, programmeId: ids.BEME, year: 2026, title: "ZZ NBA mechanical", fromDate: "2027-01-11", toDate: "2027-01-12", team: [] });
     ids.nba = nba.id;
     expect(nba.departmentName).toBe("ZZ Visit Mechanical");
     // The HOD sees their own NBA visit alone; the NAAC visit is not theirs to read.
@@ -154,8 +154,9 @@ describe("the file", () => {
     const hod = await as("hod", "HOD");
     const nba = await visitDetail(hod, ids.nba!);
     expect(nba.pack).toMatchObject({ figure: 612.5, missing: [] });
-    expect(nba.pack.filings.map((f) => f.href)).toEqual([`/iqac/documents/nba?year=2026&departmentId=${ids.mech}`]);
-    expect(nba.pack.coverage).toHaveLength(10);
+    // The head's own page (EXTRA-Q04): the coordinator's, which this named, turns an HOD away.
+    expect(nba.pack.filings.map((f) => f.href)).toEqual([`/hod/nba?year=2026&departmentId=${ids.mech}`]);
+    expect(nba.pack.coverage).toHaveLength(9);
   });
 
   it("downloads the index as CSV, audited, and a line comes off", async () => {

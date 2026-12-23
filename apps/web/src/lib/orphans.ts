@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "./db";
+import { forCaseDesk } from "./tenant-context";
 import { readAttachments, readMedia } from "./files";
 import { blobStore } from "./blob-store";
 import { deleteStoredVariants, VARIANT_WIDTHS } from "./storage";
@@ -115,6 +116,8 @@ export const FILE_REFERENCES = [
   "internship.reportFileId",
   "internship.parentDeclarationFileId",
   "iqacFile.fileId",
+  "caseStep.fileId", // the case desk (24 Dec 2026)
+  "conductCode.fileId", // the code of conduct (24 Dec 2026)
   "assignment.attachments",
   "post.media",
 ] as const;
@@ -161,6 +164,9 @@ const READERS: Record<FileReference, () => Promise<Claimed>> = {
   "internship.reportFileId": async () => (await db.internship.findMany({ where: { reportFileId: { not: null } }, select: { schoolId: true, reportFileId: true } })).map((r) => ({ fileId: r.reportFileId, schoolId: r.schoolId })),
   "internship.parentDeclarationFileId": async () => (await db.internship.findMany({ where: { parentDeclarationFileId: { not: null } }, select: { schoolId: true, parentDeclarationFileId: true } })).map((r) => ({ fileId: r.parentDeclarationFileId, schoolId: r.schoolId })),
   "iqacFile.fileId": async () => (await db.iqacFile.findMany({ select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  // A paper on a step of a harassment, ragging or discipline case: never an IqacFile. Its table answers only inside the case desk's lock, on this connection too.
+  "caseStep.fileId": async () => forCaseDesk(async () => (await db.caseStep.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId }))),
+  "conductCode.fileId": async () => (await db.conductCode.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
   "assignment.attachments": async () => (await db.assignment.findMany({ select: { schoolId: true, attachments: true } })).flatMap((r) => readAttachments(r.attachments).map((a) => ({ fileId: a.fileId, schoolId: r.schoolId }))),
   "post.media": async () => (await db.post.findMany({ select: { schoolId: true, media: true } })).flatMap((r) => readMedia(r.media).map((m) => ({ fileId: m.fileId, schoolId: r.schoolId }))),
 };

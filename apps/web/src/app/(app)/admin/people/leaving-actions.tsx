@@ -14,10 +14,10 @@ import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { fieldClass } from "@/components/ui/field-class";
 
 const REASONS = [
-  { value: "TRANSFERRED", labelKey: "people.transferred" },
-  { value: "GRADUATED", labelKey: "people.graduated" },
-  { value: "LEFT", labelKey: "people.leftOther" },
-] as const satisfies readonly { value: string; labelKey: TranslationKey }[];
+  { value: "TRANSFERRED", labelKey: "people.transferred", collegeKey: "tc.collegeReasonTransferred" },
+  { value: "GRADUATED", labelKey: "people.graduated", collegeKey: "tc.collegeReasonGraduated" },
+  { value: "LEFT", labelKey: "people.leftOther", collegeKey: "people.leftOther" },
+] as const satisfies readonly { value: string; labelKey: TranslationKey; collegeKey: TranslationKey }[];
 
 /**
  * The leaving form, opened from the row's action menu (directory-menu.tsx).
@@ -36,10 +36,13 @@ const REASONS = [
 export function LeavingPanel({
   membershipId,
   name,
+  college = false,
   onClose,
 }: {
   membershipId: string;
   name: string;
+  /** A college student moves to another college or completes a programme. */
+  college?: boolean;
   onClose: () => void;
 }) {
   const t = useT();
@@ -67,7 +70,7 @@ export function LeavingPanel({
         >
           {REASONS.map((option) => (
             <option key={option.value} value={option.value}>
-              {t(option.labelKey)}
+              {t(college ? option.collegeKey : option.labelKey)}
             </option>
           ))}
         </select>

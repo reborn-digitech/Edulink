@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { realDateKey } from "./calendar-keys";
+import { nbaTileFiguresSchema } from "./nba-report";
 import type { StreamCode } from "./streams";
 
 /**
@@ -20,9 +21,10 @@ import type { StreamCode } from "./streams";
  *     internship as at least twenty weeks over a five-year course and twelve
  *     over a three-year one (BCI_MIN_INTERNSHIP_WEEKS).
  *   - TEACHING PRACTICE (education): the schools a college sends its student
- *     teachers to, each posting and the lessons watched — the NCTE's B.Ed.
- *     norms (Regulations 2014, Appendix 4) ask for twenty weeks of school
- *     internship over the programme (NCTE_MIN_PRACTICE_WEEKS).
+ *     teachers to, each posting and the lessons watched — the NCTE's norms
+ *     ask a different least of each course (TEACHER_COURSE_PRACTICE): twenty
+ *     weeks for the B.Ed., four for the M.Ed., lessons and no weeks for the
+ *     B.P.Ed.
  *   - NSS AND NCC: the unit's enrolled students and its activities (IQAC
  *     Activity rows of kind NSS or NCC, with the hours each participant
  *     earned and whether it was a camp). The NSS Manual (Ministry of Youth
@@ -80,6 +82,55 @@ export function isLawInternshipKind(kind: string): kind is LawInternshipKind {
 
 /** THE NCTE's MINIMUM for a B.Ed. (NCTE Regulations 2014, Appendix 4): twenty weeks of school internship over the programme. */
 export const NCTE_MIN_PRACTICE_WEEKS = 20;
+
+/**
+ * WHAT THE NCTE ASKS OF EACH TEACHER-EDUCATION COURSE, with the paper and the clause (the owner's decision of
+ * 22 December 2026, "Each course gets the figure in the Council's rules"; until then every course was held to the
+ * B.Ed.'s twenty weeks). `weeks` is the least school internship (the M.Ed.'s field attachment) over the course; the
+ * four-year course of 2021 also asks field work, which a posting does not tell apart; the B.P.Ed. asks lessons and no
+ * weeks. A course whose figure was not read is not here, and is judged by nothing.
+ */
+export const TEACHER_COURSES = ["PRESCHOOL_DIPLOMA", "ELEMENTARY_DIPLOMA", "BED", "MED", "BPED", "INTEGRATED_2014", "ITEP_2021"] as const;
+export const teacherCourseSchema = z.enum(TEACHER_COURSES);
+export type TeacherCourse = z.infer<typeof teacherCourseSchema>;
+export type TeacherCoursePractice = { weeks: number | null; fieldWorkWeeks: number | null; lessons: { inSchools: number; inCoaching: number } | null; source: string };
+export const TEACHER_COURSE_PRACTICE: Record<TeacherCourse, TeacherCoursePractice> = {
+  PRESCHOOL_DIPLOMA: { weeks: 20, fieldWorkWeeks: null, lessons: null, source: "NCTE Regulations 2014, Appendix 1, school internship" },
+  /** Four weeks in the first year and sixteen in the second. */
+  ELEMENTARY_DIPLOMA: { weeks: 20, fieldWorkWeeks: null, lessons: null, source: "NCTE Regulations 2014, Appendix 2, school internship" },
+  BED: { weeks: NCTE_MIN_PRACTICE_WEEKS, fieldWorkWeeks: null, lessons: null, source: "NCTE Regulations 2014, Appendix 4, school internship" },
+  MED: { weeks: 4, fieldWorkWeeks: null, lessons: null, source: "NCTE Regulations 2014, Appendix 5, field attachment" },
+  BPED: { weeks: null, fieldWorkWeeks: null, lessons: { inSchools: 20, inCoaching: 10 }, source: "NCTE Regulations 2014, Appendix 7, practice teaching" },
+  /** The older four-year B.A. B.Ed. and B.Sc. B.Ed. */
+  INTEGRATED_2014: { weeks: 20, fieldWorkWeeks: null, lessons: null, source: "NCTE Regulations 2014, Appendix 13, school internship" },
+  ITEP_2021: { weeks: 18, fieldWorkWeeks: 6, lessons: null, source: "NCTE Amendment Regulations 2021, Appendix 15, paragraph 4.2" },
+};
+
+/**
+ * Which of those courses a programme is, by its code, name and length: nothing else on record says it. Null where they
+ * do not settle it, or name two courses, or a course with a paper of its own that is not above (distance, part-time,
+ * special education). A four-year B.A. B.Ed. that does not call itself the Integrated Teacher Education Programme is the
+ * older course only for a student who entered before the norms of October 2021; a later one may be either.
+ */
+export function teacherCourseOf(p: { code: string; name: string; durationYears: number }, entryYear: number): TeacherCourse | null {
+  const text = `${p.code} | ${p.name}`.toLowerCase().replace(/\./g, "").replace(/[^a-z0-9|]+/g, " ");
+  if (/\bspecial\b|\bspl\b|spl ?ed\b|\bodl\b|\bdistance\b|\bcorrespondence\b|\bpart ?time\b/.test(text)) return null;
+  const named = [
+    /\bb ?p ?ed\b|\bbachelor of physical education\b/.test(text) ? "BPED" : null,
+    /\bm ?ed\b|\bmaster of education\b/.test(text) ? "MED" : null,
+    /\bd ?el ?ed\b|\bdiploma in elementary education\b/.test(text) ? "ELEMENTARY_DIPLOMA" : null,
+    /\bd ?p ?s ?e\b|\bd ?e ?c ?ed\b|\bdiploma in (pre ?school|early childhood) education\b/.test(text) ? "PRESCHOOL_DIPLOMA" : null,
+    /\bitep\b|\bintegrated teacher education\b/.test(text) ? "ITEP_2021" : null,
+  ].filter((x) => x !== null) as TeacherCourse[];
+  const degreeWithBed = /\b(ba|bsc|bcom) ?b ?ed\b/.test(text);
+  const bed = degreeWithBed || /\bb ?ed\b|\bbachelor of education\b/.test(text);
+  if (named.length > 1) return null;
+  if (named[0] === "ITEP_2021") return p.durationYears === 4 ? "ITEP_2021" : null;
+  if (named[0]) return !bed && p.durationYears === 2 ? named[0] : null;
+  if (!bed) return null;
+  if (p.durationYears === 2) return degreeWithBed ? null : "BED";
+  return p.durationYears === 4 && entryYear <= 2021 ? "INTEGRATED_2014" : null;
+}
 /** A watched lesson's grade, as the observation sheets of the B.Ed. practicum print it. */
 export const LESSON_GRADES = ["A", "B", "C", "D"] as const;
 export const lessonGradeSchema = z.enum(LESSON_GRADES);
@@ -108,7 +159,8 @@ export function weeksBetween(from: string, to: string): number {
 
 /* ------------------------------------------------------------ lab batches */
 
-const memberRow = z.object({ studentMembershipId: cuid, name: z.string(), rollNumber: z.number().int().nullable() });
+/** `again`: a student of another division, in the class because they attend a subject barred for attendance again. */
+const memberRow = z.object({ studentMembershipId: cuid, name: z.string(), rollNumber: z.number().int().nullable(), again: z.boolean().optional() });
 export const labBatchSchema = z.object({ id: cuid, name: z.string(), capacity: z.number().int(), members: z.array(memberRow) });
 export type LabBatchView = z.infer<typeof labBatchSchema>;
 export const labDivisionSchema = z.object({
@@ -172,17 +224,31 @@ export const practicalSheetSchema = z.object({
   canSign: z.boolean(),
 });
 export type PracticalSheet = z.infer<typeof practicalSheetSchema>;
-/** POST /api/v1/stream-records/practicals — one experiment for some of an offering's students (a signed row is not changed). */
+/**
+ * POST /api/v1/stream-records/practicals — one experiment for some of an offering's students (a signed row is not changed).
+ * An entry's own `performedOn` says the writer saw that student's saved entry and corrects it: the mark becomes the one
+ * sent (null clears it) and the day this one. Without it a null mark leaves an entry already saved exactly as it is, so
+ * recording the experiment for a second batch never takes the first batch's marks or day.
+ * `was` is the entry as the writer's form was opened with it (null where it showed none): an entry somebody else changed
+ * since is left as it is now and named in the answer's `kept`, and one the writer did not change is not written.
+ */
 export const practicalSaveSchema = z.object({
   offeringId: cuid,
   experimentNo: z.number().int().min(1).max(200),
   title: text(160).min(2),
   performedOn: realDateKey,
-  entries: z.array(z.object({ studentMembershipId: cuid, marks: z.number().int().min(0).max(100).nullable() })).min(1).max(200),
+  entries: z.array(z.object({ studentMembershipId: cuid, marks: z.number().int().min(0).max(100).nullable(), performedOn: realDateKey.optional(), was: z.object({ title: z.string().max(160), performedOn: dateKey, marks: z.number().int().nullable() }).nullable().optional() })).min(1).max(200),
 });
+/** What a sheet holds for one experiment number, for the form (web and phone) to open with: its title and each student's saved row. */
+export function savedForExperiment(records: readonly PracticalRecordRow[], experimentNo: number): { title: string; rows: Map<string, PracticalRecordRow> } {
+  const own = records.filter((r) => r.experimentNo === experimentNo);
+  return { title: own[0]?.title ?? "", rows: new Map(own.map((r) => [r.studentMembershipId, r])) };
+}
 /** POST /api/v1/stream-records/practicals/sign — the offering's teacher or a lab in-charge signs rows. */
 export const practicalSignSchema = z.object({ recordIds: z.array(cuid).min(1).max(500) });
 export const streamRecordsCountSchema = z.object({ count: z.number().int().min(0) });
+/** What a save of an experiment answers: the rows written and, where there are any, the entries left as somebody else had changed them meanwhile. */
+export const practicalSavedSchema = streamRecordsCountSchema.extend({ kept: z.array(z.object({ studentMembershipId: cuid, name: z.string(), marks: z.number().int().nullable(), performedOn: dateKey })).optional() });
 
 /* ------------------------------------------------------------ moot courts */
 
@@ -235,10 +301,29 @@ export const lawInternshipSummarySchema = z.object({
   weeks: z.number(),
   students: z.number().int(),
   meetingMinimum: z.number().int(),
-  perStudent: z.array(z.object({ studentMembershipId: cuid, name: z.string(), programmeCode: z.string(), weeks: z.number(), minimumWeeks: z.number().int(), meets: z.boolean() })),
+  /** `students` and `meetingMinimum` count the final year of the first-degree law courses alone (Schedule III is over the whole course); `perStudent` lists every student of those courses, `finalYear` saying who is counted. */
+  perStudent: z.array(z.object({ studentMembershipId: cuid, name: z.string(), programmeCode: z.string(), weeks: z.number(), minimumWeeks: z.number().int(), meets: z.boolean(), finalYear: z.boolean().optional() })),
   mootCourts: z.object({ total: z.number().int(), INTRA: z.number().int(), INTER: z.number().int(), NATIONAL: z.number().int(), participants: z.number().int() }),
 });
 export type LawInternshipSummary = z.infer<typeof lawInternshipSummarySchema>;
+/** One programme's final-year students and what its course asks of them; `course` null where it could not be told. */
+export const teachingPracticeCourseSchema = z.object({
+  programmeId: cuid,
+  programmeCode: z.string(),
+  programmeName: z.string(),
+  course: teacherCourseSchema.nullable(),
+  source: z.string().nullable(),
+  minimumWeeks: z.number().int().nullable(),
+  fieldWorkWeeks: z.number().int().nullable(),
+  lessonsInSchools: z.number().int().nullable(),
+  lessonsInCoaching: z.number().int().nullable(),
+  students: z.number().int(),
+  /** Those who have served `minimumWeeks`; null where the course asks no weeks, or is not known. */
+  meeting: z.number().int().nullable(),
+  /** The lessons watched on record over the whole course, these students' together. */
+  lessonsOnRecord: z.number().int(),
+});
+export type TeachingPracticeCourse = z.infer<typeof teachingPracticeCourseSchema>;
 export const teachingPracticeSummarySchema = z.object({
   year: z.number().int(),
   practiceSchools: z.number().int(),
@@ -247,10 +332,14 @@ export const teachingPracticeSummarySchema = z.object({
   lessonsPlanned: z.number().int(),
   lessonsObserved: z.number().int(),
   weeks: z.number(),
+  /** The B.Ed.'s figure, kept for a phone that knows no other; each course's own is in `courses`. */
   minimumWeeks: z.number().int(),
   meetingMinimum: z.number().int(),
+  /** Of `students`, those whose course asks a number of weeks: what `meetingMinimum` is out of. */
+  studentsJudged: z.number().int().optional(),
+  courses: z.array(teachingPracticeCourseSchema).optional(),
   bySchool: z.array(z.object({ practiceSchoolId: cuid, name: z.string(), udise: z.string().nullable(), postings: z.number().int(), students: z.number().int() })),
-  perStudent: z.array(z.object({ studentMembershipId: cuid, name: z.string(), weeks: z.number(), lessonsPlanned: z.number().int(), lessonsObserved: z.number().int(), meets: z.boolean() })),
+  perStudent: z.array(z.object({ studentMembershipId: cuid, name: z.string(), weeks: z.number(), lessonsPlanned: z.number().int(), lessonsObserved: z.number().int(), meets: z.boolean(), programmeId: cuid.optional(), minimumWeeks: z.number().int().nullable().optional(), lessonsOnRecord: z.number().int().optional() })),
 });
 export type TeachingPracticeSummary = z.infer<typeof teachingPracticeSummarySchema>;
 export const corpsSummarySchema = z.object({
@@ -277,6 +366,8 @@ export const streamRecordsSummarySchema = z.object({
   lawInternships: lawInternshipSummarySchema,
   teachingPractice: teachingPracticeSummarySchema,
   corps: nssSummarySchema,
+  /** The engineering accreditation reports; null while none is made, left out where the college files none or has IQAC off. */
+  nba: nbaTileFiguresSchema.nullable().optional(),
 });
 export type StreamRecordsSummary = z.infer<typeof streamRecordsSummarySchema>;
 /** GET /api/v1/stream-records/law-internships?year= */
@@ -297,7 +388,9 @@ export const labDeskSchema = z.object({
     }),
   ),
   divisions: z.array(labDivisionSchema),
+  /** The latest 200 rows waiting; `toSignTotal` is all of them. Absent from older servers. */
   toSign: z.array(practicalRecordRowSchema.extend({ offeringId: cuid, courseCode: z.string() })),
+  toSignTotal: z.number().int().min(0).optional(),
   breakages: z.array(z.object({ id: cuid, at: iso, itemCode: z.string(), itemName: z.string(), quantity: z.number().int(), location: z.string(), note: z.string(), byName: z.string() })),
 });
 export type LabDesk = z.infer<typeof labDeskSchema>;
@@ -308,7 +401,10 @@ export const labBreakageSaveSchema = z.object({ roomId: cuid, itemCode: z.string
 export const practiceSchoolSaveSchema = z.object({ id: cuid.optional(), name: text(160).min(2), udise: z.string().trim().regex(/^\d{11}$/, "udise").nullable(), contact: text(200) });
 /** Every day a request carries here is a day on the calendar (TA-382): a posting ending 2027-13-01 was stored and turned the desk's weeks to NaN, a 500 for the college. */
 export const practicePostingSaveSchema = z.object({ id: cuid.optional(), studentMembershipId: cuid, practiceSchoolId: cuid, from: realDateKey, to: realDateKey, lessonsPlanned: z.number().int().min(0).max(400) });
-export const lessonObservationSaveSchema = z.object({ at: realDateKey, grade: lessonGradeSchema, note: text(1000) });
+/** With `id`, a lesson already recorded is corrected and set under the posting of the path: one given to the wrong student moves to the right one's posting. */
+export const lessonObservationSaveSchema = z.object({ id: cuid.optional(), at: realDateKey, grade: lessonGradeSchema, note: text(1000) });
+/** POST /api/v1/duties/teaching-practice/postings/{postingId}/cancel */
+export const practicePostingCancelSchema = z.object({ reason: text(400).min(3) });
 export const practicePostingSchema = z.object({
   id: cuid,
   studentMembershipId: cuid,
@@ -317,8 +413,10 @@ export const practicePostingSchema = z.object({
   practiceSchoolName: z.string(),
   from: dateKey,
   to: dateKey,
+  /** 0 for a cancelled posting, which counts for nothing. */
   weeks: z.number(),
   lessonsPlanned: z.number().int(),
+  cancelled: z.object({ on: dateKey, byName: z.string(), reason: z.string() }).nullable().optional(),
   observations: z.array(z.object({ id: cuid, at: dateKey, observerName: z.string(), grade: lessonGradeSchema, note: z.string() })),
 });
 /** GET /api/v1/duties/teaching-practice */
@@ -338,15 +436,17 @@ export type TeachingPracticeDesk = z.infer<typeof teachingPracticeDeskSchema>;
 export const corpsEnrolSchema = z.object({ studentMembershipIds: z.array(cuid).min(1).max(500), unit: text(80), enrolledOn: realDateKey.optional() });
 export const corpsLeaveSchema = z.object({ studentMembershipIds: z.array(cuid).min(1).max(500), on: realDateKey });
 // participantMembershipIds is capped at 1000 on purpose (item 16, 2 Nov 2026): an NSS or NCC camp enrols the whole corps of a large college, where an enrolment or leave sheet (500) is one unit's.
-export const corpsActivitySaveSchema = z.object({ title: text(160).min(2), at: realDateKey, hours: z.number().min(0.5).max(240), camp: z.boolean(), participantMembershipIds: z.array(cuid).max(1000) });
+export const corpsActivitySaveSchema = z.object({ title: text(160).min(2), at: realDateKey, hours: z.number().min(0.5).max(240), camp: z.boolean(), participantMembershipIds: z.array(cuid).max(1000), /** A national day kept, which NAAC does not count as extension work. */ nationalDay: z.boolean().optional() });
 /** GET /api/v1/duties/nss and /ncc */
 export const corpsDeskSchema = z.object({
   corps: corpsSchema,
   year: z.number().int(),
   canEdit: z.boolean(),
   enrolled: z.array(z.object({ studentMembershipId: cuid, name: z.string(), unit: z.string(), enrolledOn: dateKey, hours: z.number() })),
+  /** Who has left the unit, with the day: the day pressed on the desk, or the day they left the college when that came first. */
+  left: z.array(z.object({ studentMembershipId: cuid, name: z.string(), unit: z.string(), enrolledOn: dateKey, leftOn: dateKey, hours: z.number() })).optional(),
   students: z.array(z.object({ membershipId: cuid, name: z.string() })),
-  activities: z.array(z.object({ id: cuid, title: z.string(), at: dateKey, hours: z.number(), camp: z.boolean(), participants: z.number().int() })),
+  activities: z.array(z.object({ id: cuid, title: z.string(), at: dateKey, hours: z.number(), camp: z.boolean(), participants: z.number().int(), nationalDay: z.boolean().optional() })),
   summary: corpsSummarySchema,
   hoursPerYear: z.number().int(),
 });
@@ -369,6 +469,11 @@ export const researchDeskSchema = z.object({
     }),
   ),
   byYear: z.array(z.object({ year: z.number().int(), publications: z.number().int(), projects: z.number().int(), amountLakhs: z.number() })),
+  /**
+   * The whole register: the sum of `byYear`, so that the two agree. It takes in the work of teachers who have left and the
+   * items with no teacher named, which `perFaculty` (today's teachers) does not. The years are the first and last on it.
+   */
+  totals: z.object({ items: z.number().int(), publications: z.number().int(), projects: z.number().int(), amountLakhs: z.number(), fromYear: z.number().int().nullable(), toYear: z.number().int().nullable(), /** Seed money is the college's own grant to a teacher, so it is counted here and not among the projects. */ seedGrants: z.number().int().optional() }).optional(),
 });
 export type ResearchDesk = z.infer<typeof researchDeskSchema>;
 

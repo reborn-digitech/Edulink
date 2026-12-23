@@ -6,6 +6,7 @@ import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/compo
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useCollege } from "@/lib/institution";
 import { useRole } from "@/lib/session";
 import { formatMonth } from "@/lib/dates";
 import { AdvanceAsksCard } from "./office-asks";
@@ -29,6 +30,7 @@ export function StaffPayroll() {
   const t = useT();
   const { locale } = useLocale();
   const role = useRole();
+  const college = useCollege();
   const router = useRouter();
   // The accounts desk keeps payroll with the office (the parity batch, 10 Oct 2026): the doors name ACCOUNTS.
   const office = role === null || role === "ADMIN" || role === "PRINCIPAL" || role === "ACCOUNTS";
@@ -54,7 +56,7 @@ export function StaffPayroll() {
             {d.latestLockedMonth ? <Text variant="sm">{`${t("payroll.statHeadcount")}: ${monthLabel(d.latestLockedMonth, locale)}`}</Text> : null}
             {d.canEdit && d.advancesWaiting > 0 ? (
               <Text variant="sm" tone="accent">
-                {t("payroll.advancesWaiting", { count: d.advancesWaiting })}
+                {t(d.advancesWaiting === 1 ? "payroll.advancesWaitingOne" : "payroll.advancesWaiting", { count: d.advancesWaiting })}
               </Text>
             ) : null}
             {!d.canEdit ? (
@@ -89,7 +91,7 @@ export function StaffPayroll() {
             {d.costByDepartment.length === 0 ? (
               <Empty icon="users" title={t("payroll.noLockedRun")} body={t("payroll.noLockedRunBody")} action={home} />
             ) : (
-              d.costByDepartment.map((x) => <Row key={x.department} title={t(`payroll.dept${x.department}` as TranslationKey)} caption={[`${t("payroll.colPeople")} ${x.headcount}`, `${t("payroll.colGross")} ${money(x.grossPaise)}`, `${t("payroll.colEmployer")} ${money(x.employerPaise)}`].join(" · ")} />)
+              d.costByDepartment.map((x) => <Row key={`${x.department}/${x.departmentName ?? ""}`} title={x.departmentName ?? t((college && x.department === "PRINCIPAL" ? "iqac.designation.PRINCIPAL" : `payroll.dept${x.department}`) as TranslationKey)} caption={[`${t("payroll.colPeople")} ${x.headcount}`, `${t("payroll.colGross")} ${money(x.grossPaise)}`, `${t("payroll.colEmployer")} ${money(x.employerPaise)}`].join(" · ")} />)
             )}
           </Card>
         </>

@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { getT } from "@/lib/i18n/server";
 import { formValues, refusalOf, type FieldMap, type FormState } from "./form-state";
+import { scrubbedError } from "./metrics";
 
 /**
  * THE SERVER HALF OF <ActionForm> (A3-journeys-27, 5 Oct 2026): run the
@@ -16,7 +17,9 @@ import { formValues, refusalOf, type FieldMap, type FormState } from "./form-sta
  */
 export type FormDone =
   | TranslationKey
-  | { key: TranslationKey; vars?: Record<string, string | number>; reveal?: string }
+  | { key: TranslationKey; vars?: Record<string, string | number>; reveal?: string; note?: { key: TranslationKey; vars?: Record<string, string | number> } }
+  /** Nothing was written, and the note says why: no word that it was saved. */
+  | { note: { key: TranslationKey; vars?: Record<string, string | number> } }
   /** A sentence the library already wrote in the reader's language (the exam cell's import summary). */
   | { text: string }
   /** Done with nothing to say: the page is refreshed and the form starts clean. */
@@ -38,7 +41,8 @@ export async function answerForm(
       // Next's own interrupts (a redirect from a session check, notFound) pass through.
       const digest = (error as { digest?: unknown } | null)?.digest;
       if (typeof digest === "string" && digest.startsWith("NEXT_")) throw error;
-      console.error("[answerForm]", error);
+      // As the /api/v1 doors log theirs (TA-443): the database's own message can hold what was typed, a complaint among it.
+      console.error("[answerForm]", scrubbedError(error));
       return { ok: false, message: t("common.somethingWrong"), values: formValues(form), n: previous.n };
     }
     return { ok: false, message: refusal.message, field: refusal.field, values: formValues(form), n: previous.n };
@@ -48,5 +52,6 @@ export async function answerForm(
   if (done === null) return { ok: true, n };
   if (typeof done === "string") return { ok: true, message: t(done), n };
   if ("text" in done) return { ok: true, message: done.text, n };
-  return { ok: true, message: t(done.key, done.vars), reveal: done.reveal, n };
+  if (!("key" in done)) return { ok: true, note: t(done.note.key, done.note.vars), n };
+  return { ok: true, message: t(done.key, done.vars), reveal: done.reveal, ...(done.note ? { note: t(done.note.key, done.note.vars) } : {}), n };
 }

@@ -3205,8 +3205,9 @@ async function main() {
       await zzWalker("zz-vidya-college", "EXAM_CONTROLLER", "zz.examctrl@zz.test"),
       await zzWalker("zz-vidya-college", "IQAC", "zz.iqac@zz.test"),
       await zzWalker("zz-vidya-college", "TPO", "zz.tpo@zz.test"),
-      await zzWalker("zz-vidya-college", "ACCOUNTS", "zz.accounts@zz.test"),
-      await zzWalker("zz-vidya-college", "ADMIN", "zz.cadmin@zz.test"),
+      // The deposits are opened from the desk's home, the office's two academics pages from a link; none is in a menu.
+      await zzWalker("zz-vidya-college", "ACCOUNTS", "zz.accounts@zz.test", { also: ["/accounts/deposits"] }),
+      await zzWalker("zz-vidya-college", "ADMIN", "zz.cadmin@zz.test", { also: ["/admin/academics/placing", "/admin/academics/condonations/print"] }),
       // A college's head is sent from the school dashboard to the college's (principal/page.tsx), which is asked for too.
       await zzWalker("zz-vidya-college", "PRINCIPAL", "zz.cprincipal@zz.test", { expect: { "/principal": 307 }, also: ["/principal/college"] }),
       await zzWalker("zz-vidya-college", "STUDENT", "zz.cstudent02@zz.test"),

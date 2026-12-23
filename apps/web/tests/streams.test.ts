@@ -75,7 +75,7 @@ beforeAll(async () => {
   ids.student = (await user("Student")).id;
   ids.studentM = (await member(ids.student, "STUDENT")).id;
   ids.dept = (await db.department.create({ data: { schoolId: ids.college, code: "MECH", name: "ZZ Mechanical" }, select: { id: true } })).id;
-  ids.grievance = (await db.grievance.create({ data: { schoolId: ids.college, byMembershipId: ids.studentM, kind: "RAGGING", committeeKind: "ANTI_RAGGING", text: `ZZ secret words ${STAMP}`, dueOn: "2026-10-01" }, select: { id: true } })).id;
+  ids.grievance = (await db.grievance.create({ data: { schoolId: ids.college, byMembershipId: ids.studentM, kind: "RAGGING", committeeKind: "ANTI_RAGGING", text: `ZZ secret words ${STAMP}`, filedAt: new Date("2026-09-24T06:00:00Z"), dueOn: "2026-10-01" }, select: { id: true } })).id;
 });
 
 afterAll(async () => {

@@ -6,6 +6,7 @@ import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { designationText } from "@/lib/role-label";
 import { useRole } from "@/lib/session";
 import { Chips, formatDateKey, roleLabel } from "./shared";
 
@@ -82,13 +83,13 @@ export function StaffRoster() {
             {d.staff.map((s) => {
               const record = s.staffRecord;
               const caption = [
-                record?.designation ?? roleLabel(t, s.role),
+                designationText(t, record?.designation) ?? roleLabel(t, s.role),
                 s.subjects.join(", ") || null,
                 s.leadClasses.length > 0 ? t("staff.leadOf", { classes: s.leadClasses.join(", ") }) : null,
                 record?.joinedOnKey ? t("staff.joined", { date: formatDateKey(record.joinedOnKey, locale) }) : null,
                 record?.serviceJoinedOnKey ? `${t("staff.serviceJoinedOn")} ${formatDateKey(record.serviceJoinedOnKey, locale)}` : null,
                 record?.birthdateKey ? `${t("staff.birthdate")}: ${formatDateKey(record.birthdateKey, locale)}` : null,
-                s.balance ? (s.balance.entitlement === null ? t("staff.noEntitlement", { used: s.balance.used }) : t("staff.balance", { used: s.balance.used, entitlement: s.balance.entitlement, remaining: s.balance.remaining ?? 0 })) : null,
+                s.balance ? (s.balance.entitlement === null ? t(s.balance.used === 1 ? "staff.noEntitlementOne" : "staff.noEntitlement", { used: s.balance.used }) : t("staff.balance", { used: s.balance.used, entitlement: s.balance.entitlement, remaining: s.balance.remaining ?? 0 })) : null,
                 s.balance && s.balance.pending > 0 ? t("staff.balancePending", { pending: s.balance.pending }) : null,
               ]
                 .filter(Boolean)

@@ -143,3 +143,25 @@ export class PlanRequiredError extends AccessError {
     this.name = "PlanRequiredError";
   }
 }
+
+/**
+ * A rule of a module saying no to an allowed person: a stock that would go
+ * below nothing, a run that is already locked, a tag another asset carries.
+ * Not an AccessError — the person may be here, the request may not stand —
+ * so it is answered 409 (the thing's state is in the way) or 422 (what was
+ * sent cannot be), with the sentence in the reader's language and, for a
+ * 422, the field it is about. The inventory and payroll libraries throw it;
+ * their routes answer it through `moduleFailure`, their pages and actions
+ * show its key.
+ */
+export class RuleRefusal extends Error {
+  constructor(
+    readonly key: TranslationKey,
+    readonly status: 409 | 422 = 422,
+    readonly vars?: Record<string, string | number>,
+    readonly field?: string,
+  ) {
+    super(key);
+    this.name = "RuleRefusal";
+  }
+}

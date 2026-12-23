@@ -5,6 +5,8 @@ import { notify } from "./notify";
 import { headPageHolders } from "./duties";
 import { AccessError } from "./tenancy";
 import { arrangeCover, REGISTER_COVER_ROLES } from "./register-duty";
+import { divisionNames, lecturesDueBetween } from "./academics";
+import { minuteOfDayIn } from "./staff-attendance";
 import { addDaysToKey, dateKeyRange, isDateKey, todayKey, weekdayOfKey } from "./dates";
 import type { ActiveContext } from "./session";
 
@@ -36,6 +38,7 @@ import type { TranslationKey } from "./i18n/dictionary";
 import { readJsonArray } from "./json";
 // Dates in a notice are said in each reader's language (B-15, 5 Oct 2026).
 import { noticeDate } from "./notice-dates";
+import { ownLeavePage } from "./own-pages";
 
 export { LEAVE_KINDS, LEAVE_KIND_LABEL_KEY, LEAVE_STATUSES, LEAVE_STATUS_KEY } from "./leave-kinds";
 export type { LeaveKind, LeaveStatus, LeaveRow } from "./leave-kinds";
@@ -220,7 +223,7 @@ export async function decideLeave(
       fromDateKey: true,
       toDateKey: true,
       nominatedCoverMembershipId: true,
-      teacher: { select: { userId: true, user: { select: { name: true, preferredName: true } } } },
+      teacher: { select: { userId: true, role: true, user: { select: { name: true, preferredName: true } } } },
     },
   });
   if (!request) return { ok: false, errorKey: "leaveKind.notInSchool" };
@@ -257,6 +260,18 @@ export async function decideLeave(
     },
   });
   if (claimed.count === 0) return { ok: false, errorKey: "leaveKind.alreadyDecided" };
+
+  // A lecturer's lectures are covered one by one on the lecture board, by the head of department (the owner's rule of
+  // 5 Oct 2026), so the colleague the decider chose is kept on the request, where the board reads the suggestion.
+  // What the applicant had suggested stays in the audit row.
+  let replaced: string | null = null;
+  if (decision === "APPROVED" && opts.coverMembershipId && opts.coverMembershipId !== request.nominatedCoverMembershipId && opts.coverMembershipId !== request.teacherMembershipId) {
+    const lecturer = await db.membership.findFirst({ where: { id: opts.coverMembershipId, schoolId: ctx.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true } });
+    if (lecturer) {
+      await db.leaveRequest.update({ where: { id: request.id }, data: { nominatedCoverMembershipId: lecturer.id } });
+      replaced = request.nominatedCoverMembershipId;
+    }
+  }
 
   let coversCreated = 0;
   // Who is now covering what, told once each with the whole list — the
@@ -448,7 +463,7 @@ export async function decideLeave(
     action: decision === "APPROVED" ? "leave.approve" : "leave.decline",
     targetType: "LeaveRequest",
     targetId: request.id,
-    meta: { coversCreated, teacherMembershipId: request.teacherMembershipId },
+    meta: { coversCreated, teacherMembershipId: request.teacherMembershipId, ...(replaced ? { applicantSuggested: replaced } : {}) },
   });
 
   if (coveredBy.size > 0) {
@@ -489,7 +504,7 @@ export async function decideLeave(
       : opts.note?.trim()
         ? { body: opts.note.trim() }
         : { bodyKey: "notifBody.leaveDeclinedOffice" as const }),
-    url: "/teacher/leave",
+    url: ownLeavePage(request.teacher.role),
   });
 
   return { ok: true, coversCreated };
@@ -506,6 +521,7 @@ type TenantTx = {
   leaveRequest: { update(args: unknown): Promise<unknown> };
   attendanceCover: { deleteMany(args: unknown): Promise<unknown>; updateMany(args: unknown): Promise<unknown> };
   substitution: { deleteMany(args: unknown): Promise<unknown> };
+  lecture: { updateMany(args: unknown): Promise<unknown> };
 };
 
 /**
@@ -593,6 +609,31 @@ export async function cancelLeave(ctx: ActiveContext, leaveId: string): Promise<
           },
         })
       : [];
+  // A college's lectures go back the same way (EXTRA-P07), those still to come: one already begun or marked keeps
+  // whoever took it, and so does a day the staff register itself has the lecturer away, which still needs its cover.
+  const nowMinute = minuteOfDayIn(school.timezone);
+  const releasingLectures =
+    request.status === "APPROVED"
+      ? (
+          await db.lecture.findMany({
+            where: {
+              schoolId: ctx.schoolId,
+              dateKey: { gte: releaseFrom, lte: request.toDateKey },
+              offering: { facultyMembershipId: request.teacherMembershipId },
+              substituteMembershipId: { not: null },
+              cancelledAt: null,
+              attendance: { none: {} },
+            },
+            select: { id: true, dateKey: true, startMinute: true, substituteMembershipId: true, offering: { select: { course: { select: { code: true, name: true } } } } },
+          })
+        ).filter((l) => l.dateKey > today || l.startMinute > nowMinute)
+      : [];
+  if (releasingLectures.length > 0) {
+    const away = new Set(
+      (await db.staffAttendance.findMany({ where: { schoolId: ctx.schoolId, membershipId: request.teacherMembershipId, dateKey: { in: releasingLectures.map((l) => l.dateKey) }, status: { in: ["ABSENT", "ON_LEAVE"] } }, select: { dateKey: true } })).map((r) => r.dateKey),
+    );
+    releasingLectures.splice(0, releasingLectures.length, ...releasingLectures.filter((l) => !away.has(l.dateKey)));
+  }
 
   /**
    * `$tenantTransaction`, and NOT `db.$transaction` in either of its forms.
@@ -629,6 +670,7 @@ export async function cancelLeave(ctx: ActiveContext, leaveId: string): Promise<
       where: { leaveRequestId: request.id, schoolId: ctx.schoolId, fromDateKey: { gte: today } },
     });
     if (releasingLessons.length > 0) await t.substitution.deleteMany({ where: substitutionsWhere });
+    if (releasingLectures.length > 0) await t.lecture.updateMany({ where: { id: { in: releasingLectures.map((l) => l.id) }, schoolId: ctx.schoolId }, data: { substituteMembershipId: null } });
   });
 
   for (const cover of releasing) {
@@ -663,6 +705,17 @@ export async function cancelLeave(ctx: ActiveContext, leaveId: string): Promise<
       url: "/teacher",
       meta: { slotId: row.slotId, dateKey: row.dateKey },
     });
+  }
+
+  if (releasingLectures.length > 0) {
+    const people = await db.membership.findMany({ where: { id: { in: releasingLectures.map((l) => l.substituteMembershipId!) }, schoolId: ctx.schoolId }, select: { id: true, userId: true } });
+    const userOf = new Map(people.map((p) => [p.id, p.userId]));
+    for (const l of releasingLectures) {
+      const userId = userOf.get(l.substituteMembershipId!);
+      if (!userId) continue;
+      const vars = { course: `${l.offering.course.code} ${l.offering.course.name}`, date: noticeDate(l.dateKey), name: request.teacher.user.preferredName ?? request.teacher.user.name };
+      await notify({ userId, schoolId: ctx.schoolId, kind: "SYSTEM", titleKey: "academics.notifySubstituteReleasedTitle", titleVars: vars, bodyKey: "academics.notifySubstituteReleasedBody", bodyVars: vars, url: "/faculty" });
+    }
   }
 
   // An approved leave withdrawn changes the register, the balance and the pay the office reads: the head's pages are
@@ -784,6 +837,7 @@ const LEAVE_INCLUDE = {
     decidedAt: true,
     teacherMembershipId: true,
     teacher: { select: { user: { select: { name: true, preferredName: true } } } },
+    nominatedCoverMembershipId: true,
     nominated: { select: { user: { select: { name: true, preferredName: true } } } },
     decidedBy: { select: { user: { select: { name: true, preferredName: true } } } },
   },
@@ -800,6 +854,7 @@ type RawLeave = {
   decidedAt: Date | null;
   teacherMembershipId: string;
   teacher: { user: { name: string; preferredName: string | null } };
+  nominatedCoverMembershipId: string | null;
   nominated: { user: { name: string; preferredName: string | null } } | null;
   decidedBy: { user: { name: string; preferredName: string | null } } | null;
 };
@@ -819,6 +874,7 @@ function shape(row: RawLeave): LeaveRow {
     nominatedName: row.nominated
       ? (row.nominated.user.preferredName ?? row.nominated.user.name)
       : null,
+    nominatedMembershipId: row.nominatedCoverMembershipId,
     decidedByName: row.decidedBy
       ? (row.decidedBy.user.preferredName ?? row.decidedBy.user.name)
       : null,
@@ -893,7 +949,13 @@ export type CoverSuggestions = {
   lessonCount: number;
   candidates: CoverCandidate[];
   groups: CoverGroup[];
+  /** A college lecturer's lectures on the leave days: all counted, and the first of them for the desk to list. */
+  lectureCount: number;
+  lectures: { dateKey: string; startMinute: number; endMinute: number; courseCode: string; courseName: string; divisionName: string | null }[];
 };
+
+/** How many lectures the desk lists; the count beside them is of all. */
+const LECTURES_LISTED = 20;
 
 /**
  * Rank the staff room by who is actually free for the absent teacher's
@@ -914,7 +976,7 @@ export async function coverCandidates(
 
   // A stored request whose day is not a day (made before applyForLeave checked it, TA-033) has nothing to
   // suggest; answering empty keeps one bad row from taking the whole desk down.
-  if (!isDateKey(fromDateKey) || !isDateKey(toDateKey)) return { lessonCount: 0, candidates: [], groups: [] };
+  if (!isDateKey(fromDateKey) || !isDateKey(toDateKey)) return { lessonCount: 0, candidates: [], groups: [], lectureCount: 0, lectures: [] };
 
   // The weekdays this leave actually touches — a Monday-only absence needs
   // nobody free on Thursday. Capped: past a fortnight every weekday is in.
@@ -947,6 +1009,7 @@ export async function coverCandidates(
       },
       select: {
         id: true,
+        role: true,
         subjects: true,
         user: { select: { name: true, preferredName: true } },
       },
@@ -993,12 +1056,36 @@ export async function coverCandidates(
     a.load - b.load ||
     a.name.localeCompare(b.name);
 
+  /* A COLLEGE'S LECTURES are not timetable slots: the applicant's on the leave
+   * days, and each colleague's own beside them. Colleagues are compared over
+   * the first fortnight, as the weekdays above are. */
+  const lectures = await lecturesDueBetween(ctx.schoolId, fromDateKey, toDateKey, applicantMembershipId);
+  const windowEnd = dateKeyRange(fromDateKey, toDateKey, 14).at(-1)!;
+  const compared = lectures.filter((l) => l.dateKey <= windowEnd);
+  const theirs = new Map<string, typeof lectures>();
+  if (compared.length > 0) {
+    for (const l of await lecturesDueBetween(ctx.schoolId, fromDateKey, windowEnd)) {
+      const list = theirs.get(l.takerMembershipId) ?? [];
+      list.push(l);
+      theirs.set(l.takerMembershipId, list);
+    }
+  }
+  const lectureClashes = (person: string) =>
+    compared.filter((l) => (theirs.get(person) ?? []).some((x) => x.dateKey === l.dateKey && x.startMinute < l.endMinute && x.endMinute > l.startMinute)).length;
+  // Only teaching staff may be named on the lecture board; a register or a timetabled lesson beside the lectures
+  // keeps the rest of the list, whose cover is a cover row.
+  const lecturesOnly =
+    lectures.length > 0 &&
+    needed.size === 0 &&
+    (await db.classTeacher.count({ where: { schoolId: ctx.schoolId, teacherMembershipId: applicantMembershipId, canTakeAttendance: true, class: { archivedAt: null } } })) === 0;
+
   const candidates = staff
+    .filter((person) => !lecturesOnly || person.role === "FACULTY" || person.role === "HOD")
     .map((person) => ({
       membershipId: person.id,
       name: person.user.preferredName ?? person.user.name,
-      clashes: clashesBy.get(person.id)?.size ?? 0,
-      load: loadBy.get(person.id) ?? 0,
+      clashes: (clashesBy.get(person.id)?.size ?? 0) + lectureClashes(person.id),
+      load: (loadBy.get(person.id) ?? 0) + (theirs.get(person.id)?.length ?? 0),
       teachesSubject: false,
     }))
     .sort((a, b) => a.clashes - b.clashes || a.load - b.load || a.name.localeCompare(b.name));
@@ -1049,5 +1136,19 @@ export async function coverCandidates(
     }))
     .sort((a, b) => a.className.localeCompare(b.className) || a.subject.localeCompare(b.subject));
 
-  return { lessonCount: needed.size, candidates, groups };
+  const divisions = await divisionNames(lectures.slice(0, LECTURES_LISTED).map((l) => l.divisionId));
+  return {
+    lessonCount: needed.size + compared.length,
+    candidates,
+    groups,
+    lectureCount: lectures.length,
+    lectures: lectures.slice(0, LECTURES_LISTED).map((l) => ({
+      dateKey: l.dateKey,
+      startMinute: l.startMinute,
+      endMinute: l.endMinute,
+      courseCode: l.courseCode,
+      courseName: l.courseName,
+      divisionName: l.divisionId ? (divisions.get(l.divisionId) ?? null) : null,
+    })),
+  };
 }

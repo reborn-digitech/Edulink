@@ -32,7 +32,7 @@ export function OfficeTransportScreen() {
       {d ? (
         <>
           <Card title={t("transport.routesTitle")}>
-            {d.routes.length === 0 ? <Empty icon="bus" title={t("transport.noRoutes")} body={t("transport.noRoutesBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
+            {d.routes.length === 0 ? <Empty icon="bus" title={t("transport.noRoutes")} body={t("transport.noRoutesBody")} action={<Button label={t("ui.refresh")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
             {d.routes.map((r) => (
               <Row key={r.id} title={r.name} caption={[t(direction[r.direction] ?? "transport.directionBoth"), t("transport.ridersCount", { count: r.riders }), `${t("transport.stopsTitle")} ${r.stops.length}`].join(" · ")} right={r.active ? undefined : <Pill label={t("deskParity.inactive")} tone="muted" />} />
             ))}
@@ -60,18 +60,19 @@ export function OfficeAlumniScreen() {
   const query = useQuery({ queryKey: ["admin", "alumni"], enabled: on, queryFn: async () => alumniAdminSchema.parse(unwrap(await api().get("/api/v1/admin/alumni"))) });
   if (!on) return <ModuleOffScreen title={t("modules.alumniName")} module="ALUMNI" />;
   const d = query.data;
+  const mentors = d?.mentors ?? d?.alumni.filter((a) => a.mentor).length ?? 0;
   return (
     <Screen title={t("modules.alumniName")} description={t("alumni.adminIntro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
-      {d && d.batches.length === 0 ? <Empty icon="graduationCap" title={t("alumni.adminNoAlumni")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
+      {d && d.batches.length === 0 ? <Empty icon="graduationCap" title={t("alumni.adminNoAlumni")} action={<Button label={t("ui.refresh")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
       {d && d.batches.length > 0 ? (
         <Card title={t("alumni.adminBatches")}>
           {d.batches.map((b) => (
             <Row key={b.year} title={t("alumni.batchOf", { year: b.year })} caption={t("alumni.adminBatchRow", { count: b.count, listed: b.listed })} />
           ))}
           <Text variant="xs" tone="muted">
-            {t("deskParity.alumniMentors", { count: d.alumni.filter((a) => a.mentor).length, muted: d.alumni.filter((a) => a.muted).length })}
+            {t(mentors === 1 ? "deskParity.alumniMentorsOne" : "deskParity.alumniMentors", { count: mentors, muted: d.muted ?? d.alumni.filter((a) => a.muted).length })}
           </Text>
         </Card>
       ) : null}
@@ -147,19 +148,19 @@ export function OfficeAcademicsScreen() {
       {d ? (
         <>
           <Card title={t("academics.departmentsTitle")}>
-            {d.departments.length === 0 ? <Empty icon="users" title={t("academics.departmentsNone")} body={t("academics.departmentsNoneBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
+            {d.departments.length === 0 ? <Empty icon="users" title={t("academics.departmentsNone")} body={t("academics.departmentsNoneBody")} action={<Button label={t("ui.refresh")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
             {d.departments.map((x) => (
               <Row key={x.id} title={`${x.code} · ${x.name}`} caption={[x.hodName ?? t("deskParity.noHod"), t("deskParity.deptLine", { faculty: x.faculty, students: x.students })].join(" · ")} />
             ))}
           </Card>
           <Card title={t("academics.programmesTitle")}>
             {d.programmes.map((p) => (
-              <Row key={p.id} title={`${p.code} · ${p.name}`} caption={[t(`academics.level${p.level}` as TranslationKey), t("deskParity.programmeLine", { years: p.durationYears, intake: p.intake })].join(" · ")} />
+              <Row key={p.id} title={`${p.code} · ${p.name}`} caption={[t(`academics.level${p.level}` as TranslationKey), t("deskParity.programmeLine", { years: p.durationYears, intake: p.intake }), ...(p.seatsFrom ? [t(p.seatsFrom === "letter" ? "academics.seatsByLetter" : "academics.seatsByTyped")] : [])].join(" · ")} />
             ))}
           </Card>
           <Card title={t("academics.termsTitle")}>
             {d.terms.map((x) => (
-              <Row key={x.id} title={x.name} caption={`${x.academicYear} · ${x.startsOn} – ${x.endsOn}`} right={x.registrationOpen ? <Pill label={t("deskParity.registrationOpen")} tone="ok" /> : undefined} />
+              <Row key={x.id} title={x.name} caption={`${x.academicYear} · ${formatDateRange(x.startsOn, x.endsOn)}`} right={x.registrationOpen ? <Pill label={t("deskParity.registrationOpen")} tone="ok" /> : undefined} />
             ))}
           </Card>
         </>
@@ -185,7 +186,7 @@ export function OfficeAdmissionsScreen() {
     <Screen title={t("collegeOffice.admissionsTitle")} description={t("deskParity.officeReadIntro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
-      {d && d.rounds.length === 0 ? <Empty icon="userPlus" title={t("collegeOffice.roundsEmpty")} body={t("collegeOffice.roundsEmptyBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
+      {d && d.rounds.length === 0 ? <Empty icon="userPlus" title={t("collegeOffice.roundsEmpty")} body={t("collegeOffice.roundsEmptyBody")} action={<Button label={t("ui.refresh")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
       {d && d.rounds.length > 0 ? (
         <Card title={t("collegeOffice.roundsTitle")}>
           {d.rounds.map((r) => (

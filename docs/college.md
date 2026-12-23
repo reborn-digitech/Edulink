@@ -94,7 +94,7 @@ handler (403 `duties.refuseNoDuty`), and the same rule runs in `permits()`, both
 | RESEARCH_DEAN | /duties/research | the research register, read-only (the office writes the faculty record); no teacher's API score inputs since 5 Oct (A3-S-11), so the list is sorted by publications plus projects (R-55) |
 | EXAM_SQUAD | /duties/exam-squad | papers two days back to sixty ahead; a visit that found something tells the exam controllers; a case's state, never its note |
 | PRACTICE_TEACHING_COORDINATOR | /duties/teaching-practice | practice schools, postings, lesson observations |
-| CLINICAL_COORDINATOR | /duties/clinical | clinical sites (the teaching hospital, a PHC, a clinic, a hospital pharmacy) with their departments and the agreement's dates, a contact as a role word; postings of a division or a lab batch to a department under a supervising faculty member in rotation order; each student's logbook (a case, a procedure, a skill, dispensing; DRAFT → SUBMITTED → SIGNED or RETURNED) signed or returned by the posting's supervisor (no duty needed; `/faculty/clinical`, `GET /duties/clinical/supervising`) or the coordinator; the student writes and hands in at `/student/clinical` (`/family/clinical`, no guardian door); no patient identifier is stored (a note carrying one is refused); the councils' minimum counts are an empty coded list (`CLINICAL_REQUIREMENTS`) until one can be cited (built 10 Oct 2026, R-56) |
+| CLINICAL_COORDINATOR | /duties/clinical | clinical sites (the teaching hospital, a PHC, a clinic, a hospital pharmacy) with their departments and the agreement's dates, a contact as a role word; postings of a division or a lab batch to a department under a supervising faculty member in rotation order; each student's logbook (a case, a procedure, a skill, dispensing; DRAFT → SUBMITTED → SIGNED or RETURNED) signed or returned by the posting's supervisor (no duty needed; `/faculty/clinical`, `GET /duties/clinical/supervising`) or the coordinator; the student writes and hands in at `/student/clinical` (`/family/clinical`, no guardian door); no patient identifier is stored (a note carrying one is refused); the councils' minimum counts are an empty coded list (`CLINICAL_REQUIREMENTS`): the nursing (2021) and dental (2011) rules set them for named procedures, which an entry cannot name yet, so the desk quotes the rules and checks nothing (built 10 Oct 2026, R-56) |
 | STUDIO_COORDINATOR | /duties/studio | an architecture college's design studios: a studio per course offering and term with its brief, its maximum marks and four stage days (brief issued, interim pin-up, final submission, jury), kept by a holder of the duty or the office; the students' submissions per stage (DRAFT → SUBMITTED by the day, LATE after it; a note and a file by upload ticket, `files.ts` 2e-studio); juries convened by a holder with a panel of the college's teachers, one the chair, and up to two external jurors by a coded role and institution only; the sheet marked by a juror on the panel (`/faculty/studios`, no duty needed; the one writer `saveJuryMarks`) and signed by the chair, after which it changes no more, reaches the student (`/student/studios`, `/family/studios`) with the band read from the marks (`gradeBandFor`, never stored) and may be posted into an internal component through `saveInternalMarks`; the HOD reads the department's on `/faculty/studios`, the office the desk (the `studios` tile). Built 10 Oct 2026, R-56 |
 
 **Records per stream** (migration `20261004222809_stream_records`, `src/lib/stream-records.ts`,
@@ -105,7 +105,8 @@ today — or tomorrow when one of the division's batch labs of today is marked �
 it was marked on; until the division's first batch lab is marked the rows are simply rewritten),
 the practical record (the offering's teacher or HOD writes, that teacher or a lab in-charge signs, a signed row
 is final), moot courts (law only), law internships of kind COURT, FIRM and LEGAL_AID with the Bar Council's
-minimum weeks, teaching practice (schools, postings, observations, the NCTE's twenty weeks), NSS and NCC
+minimum weeks, teaching practice (schools, postings, observations, the NCTE's least weeks or lessons for each course; since
+22 December 2026 a posting can be corrected or cancelled, and a cancelled one counts for nothing), NSS and NCC
 enrolment with hours. Internship credits credited within a term now reach that term's credit push.
 
 **Filings per stream** (`applicableFilings(streams)` in contracts `v1/council-filings.ts`; the gate
@@ -204,7 +205,7 @@ computes through it). For NIRF it gives `nirfScore` (the parameters, the partial
 band) and the move per published parameter. Every step carries a coded call to action
 (`INSIGHT_CTAS`, twenty, in `packages/contracts/src/v1/iqac-insights.ts`): a web link, shown as a 44 px link to
 the roles who make that change and as "Ask: page, who" to everyone else. Every section says that the platform
-does not score for NAAC, NBA or NIRF. "What you did last" reads the audit log (22 action prefixes mapped to
+does not score for NAAC, NBA or NIRF. "What was done last" reads the audit log (22 action prefixes mapped to
 CTAs) and flags what happened after the last recompute (NAAC) or the last SAR draft (NBA).
 
 **Where it shows.** An "Actionable insights" section on `/iqac/predictor` (anchors `#insights`, `#metric-x-y-z`,
@@ -273,6 +274,7 @@ decided 5 Oct 2026: keep; a college that wants otherwise says so).
 | printing lists | the autonomous conduct | exam-printing |
 | `AccreditationCycle.cgpa` | `writeCycleCgpa` | iqac-cgpa |
 | `CollegeFiling.hash`, `body` (NAAC, NIRF, AISHE, AICTE and since 5 Oct the PCI, BCI, NCTE and NBA returns; a `FilingWorksheet` is input, not a derived value) | `buildFiling` | iqac-filing |
+| an engineering report's paper in the Board's present formats (made again from the facts it keeps), and the "what if" beside the report's page; one in the former format has its fingerprint alone | `buildFiling` | nba-report |
 | `Grievance.dueOn`, disclosure hash | filing, `setDisclosure` | iqac-grievance |
 | `PlacementSeason` | `publishSeason` | placement-season |
 | `StudentProgramme.prn` (a copy of `PupilRecord.prn`) | the admission and the seat page | college-prn |
@@ -309,11 +311,18 @@ regulators' calendar with reminders from `accounts:tidy`, and recruiter accounts
     LAB_INCHARGE; the current year's NBA SAR for MECH as a draft with three ZZ criteria. Its exam fixture's
     BCom has no stream. No ZZ college is law, pharmacy or education: `tests/streams-filings.test.ts` and
     `tests/stream-records.test.ts` make and remove their own.
+  - The engineering report in the Board's present formats (`zz-nba-report.ts`, 23 Dec 2026): ZZ Visvesvaraya College of
+    Engineering (`zz-visvesvaraya-college`), one department with a B.E. and an M.Tech, seven years of records and a
+    2026-27 report in Tier II that reads 17, 12.14 and 15.74 marks for 4.1, 4.2 and 4.6, and 14 for students per teacher (none once the
+    M.Tech is counted in); and ZZ Shastri's BTECHME in Tier I, nearly all of it typed. Sign in as
+    `npm run zz:token -- IQAC zz.iqac.e@zz.test`, or HOD `zz.hod.e1@zz.test`. Real colleges do not see the report until
+    a person has compared our tables with the Board's own files: `npm run nba:sheet -- <folder>` prints what to compare,
+    one sheet for each file.
 - Lifecycle: `npm run zz:lifecycle -- --college engineering --years 5` walks ZZ Lifecycle Engineering
   College (`zz-lifecycle-engineering`, autonomous, ENGINEERING; BE Computer and BE Mechanical, four years) on
   its own through the libraries: lab batches each term, a LAB hour per batch, practical records written and
   signed by a lab in-charge, the autonomous session each term (papers set, sealed, moderated, opened once;
-  halls, hall tickets, printing lists; marks by double entry), the NBA SAR each year, graduation from year 4;
+  halls, hall tickets, printing lists; marks by double entry), the NBA SAR each year in the former format and in the present one, graduation from year 4;
   `--college engineering --teardown` removes it. Without the flag the walk is the school and the arts
   college, as before.
 - Demo: `npm run demo:college` builds Saraswati Arts and Science College (`saraswati-college`, streams
@@ -321,7 +330,7 @@ regulators' calendar with reminders from `accounts:tidy`, and recruiter accounts
   (`scripts/demo-college-engineering.ts`) builds **Saraswati Institute of Technology** (`saraswati-tech`,
   AUTONOMOUS_COLLEGE, ENGINEERING: Computer and Mechanical Engineering, lab batches, practical records,
   Winter 2026 in conduct with a sealed paper, a published session with grade cards, the NBA SAR draft for
-  Computer Engineering, the AICTE disclosure, hostel, bus, lab inventory, payroll and every duty) with
+  Computer Engineering in the former format and in the present one, the AICTE disclosure, hostel, bus, lab inventory, payroll and every duty) with
   `sit.*@demo.relay.test` accounts. Both on the demo password; both rosters, with what to look at per
   account, are in docs/demo-schools.md. Each is idempotent and needs nothing else first.
 
@@ -351,8 +360,11 @@ regulators' calendar with reminders from `accounts:tidy`, and recruiter accounts
   live server (no ZZ or demo college has those streams). The NBA SAR reads its own year since S4B-1 (students
   entered by then and on the roll during it, teachers on the staff during it by their recorded joining date,
   results and offers by the year's end); what still has no history and is read as it stands: a teacher's
-  department link and designation, a programme's intake, the placement profile's higher-studies flag. The
-  PCI, BCI and NCTE returns still read the rows as they stand.
+  department link and designation, a programme's intake, the placement profile's higher-studies flag. Since
+  22 December 2026 every other return counts its own year's students and teachers too (`src/lib/on-the-rolls.ts`),
+  AISHE and the university's return the staff of 31 December, and each says under "Who is counted" how many
+  people the record cannot place. What the PCI, BCI and NCTE returns still read as it stands: the
+  laboratories and equipment, and the library.
 
 ## Talks, soft skills, the gate reader, Tally and the peer-team visit (risks batch, 5 October 2026)
 
@@ -428,14 +440,17 @@ counts, total and the SHA-256's first characters, never a name or a person's amo
 `/admin/fees/tally` with the ledger names to create in Tally. Not imported into a real Tally here.
 
 **The peer-team visit file** (module IQAC; `PeerTeamVisit`, `PeerVisitItem`; `src/lib/peer-visits.ts`). One
-NAAC peer team's visit (naming its cycle) or one NBA expert team's visit (an engineering department and the
-SAR's year), at most seven days: the visiting team, the schedule (slots inside the visit's days) and the
+NAAC peer team's visit (naming its cycle) or one NBA expert team's visit (one undergraduate engineering programme,
+`programmeId`, with its department and the SAR's year; a visit made before 24 December 2026, or to a department
+with no such programme, names the department alone and keeps the ten criteria, the others are asked nine), at most seven days: the visiting team, the schedule (slots inside the visit's days) and the
 evidence index — each line a criterion or metric code and what answers it: a filing (`CollegeFiling`), an IQAC
 file, a metric's latest score, the NBA worksheet, an https link or a note, each checked to be this college's
 and resolved on every read, MISSING when its target is gone. The SAR pack is read from the filings each time
 (NAAC: the cycle's IIQA, SSR and AQARs with state and hash, what is not generated, the cycle's CGPA; NBA: the
-department's SAR of the year and its marks), with the evidence counted per criterion. The IQAC writes any visit,
-an HOD writes and reads their own department's NBA visits only, the principal and the office read. Doors: `GET`/
+programme's report of the year, or its department's SAR, and its marks), with the evidence counted per criterion. The IQAC writes any visit,
+an HOD writes and reads their own department's NBA visits only, the principal and the office read. An IQAC file
+that the coordinator named on a visit with a programme opens to the department's head while the line stands
+(`src/lib/visit-files.ts`), never a complaint's paper, a confidential committee's minutes or an approval paper. Doors: `GET`/
 `POST /iqac/visits`, `GET`/`POST /iqac/visits/{visitId}`, `POST …/items`, `DELETE …/items/{itemId}`, `GET
 …/export` (CSV, audited). Pages: `/iqac/visits` and `/iqac/visits/[visitId]` (a link in the IQAC desk's nav),
 `/hod/visits` and `/hod/visits/[visitId]`. No phone screen (the roles keep it on the web). Fixture: the NAAC

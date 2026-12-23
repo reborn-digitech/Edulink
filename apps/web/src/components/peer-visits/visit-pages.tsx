@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarCheckIcon, FolderOpenIcon, ListChecksIcon, PackageIcon } from "@phosphor-icons/react/ssr";
-import { EVIDENCE_LINK_KINDS, type EvidenceLinkKind, type VisitDetail, type VisitList } from "@edulink/contracts";
+import { EVIDENCE_LINK_KINDS, type EvidenceLinkKind, type VisitDetail, type VisitList, type VisitSummary } from "@edulink/contracts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +8,10 @@ import { EmptyState } from "@/components/ui/states";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { ActionForm } from "@/components/ui/action-form";
 import { DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { AfterVisit } from "@/components/peer-visits/after-visit";
+import type { PointCount } from "@/lib/iqac-filings";
 import { formatDateKey } from "@/lib/dates";
+import { labelSaid } from "@/lib/said";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 import { addEvidenceAction, addScheduleAction, createVisitAction, removeItemAction, setVisitStatusAction } from "@/app/(app)/iqac/visits/actions";
 
@@ -25,8 +28,15 @@ const TD = "px-3 py-2 align-top";
 export const LINK_KIND_KEY: Record<EvidenceLinkKind, TranslationKey> = { FILING: "peerVisit.linkFILING", FILE: "peerVisit.linkFILE", METRIC: "peerVisit.linkMETRIC", WORKSHEET: "peerVisit.linkWORKSHEET", LINK: "peerVisit.linkLINK", NOTE: "peerVisit.linkNOTE" };
 const hhmm = (m: number | null) => (m === null ? "" : `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
 
+/** The programme an NBA visit is for; one that names none is the department's. */
+const visitedOf = (v: VisitSummary, t: Translate) => (v.framework !== "NBA" ? null : <span>{v.programmeId ? v.programmeName : t("peerVisit.departmentVisit")}</span>);
+
 export function VisitListView({ list, base, t, locale, thisYear }: { list: VisitList; base: string; t: Translate; locale: string; thisYear: number }) {
   const canCreate = list.canCreateNaac || list.nbaDepartments.length > 0;
+  const programmes = list.nbaProgrammes ?? [];
+  const departmentName = new Map(list.nbaDepartments.map((d) => [d.id, d.name]));
+  // A department with a programme is reached by the programme; the others are visited as departments.
+  const whole = list.nbaDepartments.filter((d) => !programmes.some((p) => p.departmentId === d.id));
   return (
     <>
       <Card>
@@ -45,9 +55,11 @@ export function VisitListView({ list, base, t, locale, thisYear }: { list: Visit
                   </Link>
                   <Badge tone="accent">{v.framework}</Badge>
                   {v.departmentName ? <span>{v.departmentName}</span> : null}
+                  {visitedOf(v, t)}
                   <span className="text-fg-muted">{`${formatDateKey(v.fromDate, { dateStyle: "medium" }, locale)} – ${formatDateKey(v.toDate, { dateStyle: "medium" }, locale)}`}</span>
                   <span className="text-fg-muted">{t("peerVisit.counts", { slots: v.scheduleCount, lines: v.evidenceCount })}</span>
                   <Badge tone={v.status === "DONE" ? "ok" : "neutral"}>{v.status === "DONE" ? t("peerVisit.statusDONE") : t("peerVisit.statusPLANNED")}</Badge>
+                  {v.outcome ? <span className="line-clamp-2 basis-full text-fg">{`${t("peerVisit.outcome")}: ${v.outcome}`}</span> : null}
                 </li>
               ))}
             </ul>
@@ -69,14 +81,22 @@ export function VisitListView({ list, base, t, locale, thisYear }: { list: Visit
                 <SelectField name="cycleId" label={t("peerVisit.fieldCycle")} defaultValue={list.cycles[0]?.id ?? ""} hint={t("peerVisit.fieldCycleHint")}>
                   <option value="">—</option>
                   {list.cycles.map((c) => (
-                    <option key={c.id} value={c.id}>{c.label}</option>
+                    <option key={c.id} value={c.id}>{labelSaid(t, c.label, locale)}</option>
                   ))}
                 </SelectField>
               ) : null}
-              {list.nbaDepartments.length ? (
-                <SelectField name="departmentId" label={t("peerVisit.fieldDepartment")} defaultValue="" hint={t("peerVisit.fieldDepartmentHint")}>
+              {programmes.length ? (
+                <SelectField name="programmeId" label={t("peerVisit.fieldProgramme")} defaultValue="" hint={t("peerVisit.fieldProgrammeHint")}>
                   <option value="">—</option>
-                  {list.nbaDepartments.map((d) => (
+                  {programmes.map((p) => (
+                    <option key={p.id} value={p.id}>{`${departmentName.get(p.departmentId) ?? ""}: ${p.code} · ${p.name}`}</option>
+                  ))}
+                </SelectField>
+              ) : null}
+              {whole.length ? (
+                <SelectField name="departmentId" label={t("peerVisit.fieldDepartment")} defaultValue="" hint={t(programmes.length ? "peerVisit.fieldDepartmentWhole" : "peerVisit.fieldDepartmentHint")}>
+                  <option value="">—</option>
+                  {whole.map((d) => (
                     <option key={d.id} value={d.id}>{d.name}</option>
                   ))}
                 </SelectField>
@@ -96,7 +116,7 @@ export function VisitListView({ list, base, t, locale, thisYear }: { list: Visit
   );
 }
 
-export function VisitFileView({ v, base, t, locale }: { v: VisitDetail; base: string; t: Translate; locale: string }) {
+export function VisitFileView({ v, base, t, locale, today, points }: { v: VisitDetail; base: string; t: Translate; locale: string; today: string; points?: PointCount }) {
   const days: string[] = [];
   for (let d = v.fromDate; d <= v.toDate && days.length < 8; ) {
     days.push(d);
@@ -115,6 +135,7 @@ export function VisitFileView({ v, base, t, locale }: { v: VisitDetail; base: st
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <Badge tone="accent">{v.framework}</Badge>
         {v.departmentName ? <span>{v.departmentName}</span> : null}
+        {visitedOf(v, t)}
         <span>{t("peerVisit.yearLine", { year: v.year })}</span>
         <Badge tone={v.status === "DONE" ? "ok" : "neutral"}>{v.status === "DONE" ? t("peerVisit.statusDONE") : t("peerVisit.statusPLANNED")}</Badge>
         <a className={LINK} href={`/api/v1/iqac/visits/${v.id}/export`}>{t("peerVisit.export")}</a>
@@ -122,20 +143,20 @@ export function VisitFileView({ v, base, t, locale }: { v: VisitDetail; base: st
       {v.team.length ? <p className="text-sm">{t("peerVisit.teamLine", { team: v.team.map((m) => (m.role ? `${m.name} (${m.role})` : m.name)).join(", ") })}</p> : null}
 
       <Card>
-        <CardHeader icon={<PackageIcon weight="duotone" className="size-5" />} title={t("peerVisit.packTitle")} description={v.framework === "NAAC" ? t("peerVisit.packIntroNaac") : t("peerVisit.packIntroNba")} />
+        <CardHeader icon={<PackageIcon weight="duotone" className="size-5" />} title={t("peerVisit.packTitle")} description={v.framework === "NAAC" ? t("peerVisit.packIntroNaac") : v.programmeId ? t("peerVisit.packIntroProgramme") : t("peerVisit.packIntroNba")} />
         <CardBody className="space-y-3 text-sm">
           {v.pack.figure !== null ? <p className="font-semibold">{v.framework === "NAAC" ? t("peerVisit.cgpa", { value: v.pack.figure.toFixed(2) }) : t("peerVisit.marks", { value: String(v.pack.figure) })}</p> : null}
           {v.pack.filings.length === 0 ? <p className="text-fg-muted">{t("peerVisit.packEmpty")}</p> : null}
           <ul className="space-y-1">
             {v.pack.filings.map((f) => (
               <li key={f.id} className="flex flex-wrap items-center gap-2">
-                <Link className={LINK} href={f.href}>{`${f.kind} ${f.year}`}</Link>
-                <Badge tone={f.status === "FILED" || f.status === "SIGNED_OFF" ? "ok" : "neutral"}>{f.status}</Badge>
+                <Link className={LINK} href={f.href}>{labelSaid(t, `${f.kind} ${f.year}`, locale)}</Link>
+                <Badge tone={f.status === "FILED" || f.status === "SIGNED_OFF" ? "ok" : "neutral"}>{t(`iqac.filingStatus.${f.status}` as TranslationKey)}</Badge>
                 <span className="font-mono text-xs text-fg-muted">sha256 {f.hash.slice(0, 12)}</span>
               </li>
             ))}
           </ul>
-          {v.pack.missing.length ? <p className="text-warn">{t("peerVisit.packMissing", { kinds: v.pack.missing.join(", ") })}</p> : null}
+          {v.pack.missing.length ? <p className="text-warn">{t("peerVisit.packMissing", { kinds: v.pack.missing.map((k) => t(`iqac.filingKind.${k}` as TranslationKey)).join(", ") })}</p> : null}
         </CardBody>
       </Card>
 
@@ -227,10 +248,10 @@ export function VisitFileView({ v, base, t, locale }: { v: VisitDetail; base: st
                           <Badge tone="danger">{t("peerVisit.missing")}</Badge>
                         ) : e.resolved?.href ? (
                           <a className={LINK} href={e.resolved.href} {...(e.linkKind === "LINK" ? { target: "_blank", rel: "noreferrer" } : {})}>
-                            {e.resolved.label || t("peerVisit.open")}
+                            {e.resolved.label ? labelSaid(t, e.resolved.label, locale) : t("peerVisit.open")}
                           </a>
                         ) : (
-                          e.resolved?.label ?? ""
+                          labelSaid(t, e.resolved?.label ?? "", locale)
                         )}
                       </td>
                       {v.canEdit ? (
@@ -251,17 +272,17 @@ export function VisitFileView({ v, base, t, locale }: { v: VisitDetail; base: st
           {v.canEdit ? (
             <ActionForm action={addEvidenceAction} className="grid gap-3 sm:grid-cols-2">
               {hidden}
-              <TextField name="criterion" label={t("peerVisit.fieldCriterion")} required maxLength={20} hint={t("peerVisit.fieldCriterionHint")} />
+              <TextField name="criterion" label={t(v.programmeId ? "peerVisit.colCriterion" : "peerVisit.fieldCriterion")} required maxLength={20} hint={t(v.programmeId ? "peerVisit.fieldCriterionNine" : "peerVisit.fieldCriterionHint")} />
               <TextField name="title" label={t("peerVisit.fieldEvidenceTitle")} required minLength={2} maxLength={200} />
               <SelectField name="linkKind" label={t("peerVisit.fieldLinkKind")} defaultValue={v.options.filings.length ? "FILING" : "NOTE"}>
-                {EVIDENCE_LINK_KINDS.filter((k) => k !== "WORKSHEET" || v.framework === "NBA").map((k) => (
+                {EVIDENCE_LINK_KINDS.filter((k) => (k !== "WORKSHEET" || v.framework === "NBA") && (k !== "METRIC" || v.framework === "NAAC")).map((k) => (
                   <option key={k} value={k}>{t(LINK_KIND_KEY[k])}</option>
                 ))}
               </SelectField>
               <SelectField name="filingId" label={t("peerVisit.fieldFiling")} defaultValue="" hint={t("peerVisit.fieldFilingHint")}>
                 <option value="">—</option>
                 {v.options.filings.map((f) => (
-                  <option key={f.id} value={f.id}>{f.label}</option>
+                  <option key={f.id} value={f.id}>{labelSaid(t, f.label, locale)}</option>
                 ))}
               </SelectField>
               <SelectField name="fileId" label={t("peerVisit.fieldFile")} defaultValue="" hint={t("peerVisit.fieldFileHint")}>
@@ -272,13 +293,16 @@ export function VisitFileView({ v, base, t, locale }: { v: VisitDetail; base: st
               </SelectField>
               <TextField name="url" label={t("peerVisit.fieldUrl")} type="url" maxLength={500} hint={t("peerVisit.fieldUrlHint")} />
               <TextAreaField name="note" label={t("peerVisit.fieldNote")} maxLength={1000} className="sm:col-span-2" />
-              <div className="sm:col-span-2">
+              <div className="space-y-2 sm:col-span-2">
+                {v.programmeId && base === "/iqac/visits" ? <p className="text-sm text-fg-muted">{t("peerVisit.headOpens")}</p> : null}
                 <Button type="submit" variant="secondary">{t("peerVisit.addEvidence")}</Button>
               </div>
             </ActionForm>
           ) : null}
         </CardBody>
       </Card>
+
+      <AfterVisit v={v} base={base} t={t} locale={locale} today={today} points={points} />
 
       {v.canEdit ? (
         <ActionForm action={setVisitStatusAction}>

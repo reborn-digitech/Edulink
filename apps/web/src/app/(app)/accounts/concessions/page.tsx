@@ -6,12 +6,13 @@ import { institutionKindOf } from "@/lib/modules";
 import { officeSettings, pendingConcessions } from "@/lib/college-fees";
 import { listHeads } from "@/lib/fees";
 import { getLocale, getT } from "@/lib/i18n/server";
-import { db } from "@/lib/db";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextField } from "@/components/ui/field";
 import { Flash, Hidden, NotCollege, Table, money } from "@/components/college-office/parts";
+import { StudentFinder } from "@/components/college-office/student-finder";
+import { studentFinder } from "@/lib/student-finder";
 import { concessionAction, decideConcessionAction } from "../actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -26,16 +27,17 @@ export async function generateMetadata(): Promise<Metadata> {
  * limit waits here for the principal, who approves (it is applied at once) or
  * refuses (it never is).
  */
-export default async function ConcessionsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function ConcessionsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; find?: string; student?: string }> }) {
   const ctx = await requireRole("ACCOUNTS", "ADMIN", "PRINCIPAL");
   const [t, locale, kind] = await Promise.all([getT(), getLocale(), institutionKindOf(ctx.schoolId)]);
-  const { ok, error } = await searchParams;
+  const sp = await searchParams;
+  const { ok, error } = sp;
   if (!isCollegeKind(kind ?? "SCHOOL")) return <NotCollege t={t} />;
-  const [pending, settings, heads, students] = await Promise.all([
+  const [pending, settings, heads, find] = await Promise.all([
     pendingConcessions(ctx),
     officeSettings(ctx.schoolId),
     listHeads(ctx.schoolId),
-    db.membership.findMany({ where: { schoolId: ctx.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null }, orderBy: { user: { name: "asc" } }, take: 1000, select: { id: true, studentCode: true, user: { select: { name: true } } } }),
+    studentFinder(ctx, sp),
   ]);
   const back = "/accounts/concessions";
   return (
@@ -52,7 +54,12 @@ export default async function ConcessionsPage({ searchParams }: { searchParams: 
               {pending.items.map((c) => (
                 <tr key={c.id}>
                   <td className="py-2 pr-3">{c.studentName}</td>
-                  <td className="py-2 pr-3 tabular-nums">{money(c.valuePaise, locale)}</td>
+                  <td className="py-2 pr-3 tabular-nums">
+                    {money(c.valuePaise, locale)}
+                    {c.onPaidTermsPaise > 0 ? <span className="block text-xs text-warn">{t("collegeOffice.concessionOnPaidTerms", { amount: money(c.onPaidTermsPaise, locale) })}</span> : null}
+                    {c.overPaidPaise > 0 ? <span className="block text-xs text-warn">{t("collegeOffice.concessionOverPaid", { amount: money(c.overPaidPaise, locale) })}</span> : null}
+                    {c.owedIfRefused ? <span className="block text-xs text-warn">{t("collegeOffice.concessionRefuseOwes", { amount: money(c.owedIfRefused.owedPaise, locale), terms: c.owedIfRefused.terms.join(", ") })}</span> : null}
+                  </td>
                   <td className="py-2 pr-3">{c.reason}</td>
                   <td className="py-2 pr-3">{c.authority ?? "—"}</td>
                   <td className="py-2 pr-3">{c.grantedBy}</td>
@@ -79,18 +86,13 @@ export default async function ConcessionsPage({ searchParams }: { searchParams: 
         </CardBody>
       </Card>
       {ctx.role !== "PRINCIPAL" ? (
-        <Card>
+        <Card id="new-concession">
           <CardHeader title={t("collegeOffice.concessionNew")} />
-          <CardBody>
-            <ActionForm action={concessionAction} className="grid gap-4 sm:grid-cols-2">
-              <Hidden fields={{ back }} />
-              <SelectField name="studentMembershipId" required label={t("collegeOffice.colName")}>
-                {students.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.user.name} {s.studentCode ? `(${s.studentCode})` : ""}
-                  </option>
-                ))}
-              </SelectField>
+          <CardBody className="space-y-4">
+            <StudentFinder t={t} find={find} path="/accounts/concessions" anchor="#new-concession" />
+            {find.chosen ? (
+            <ActionForm action={concessionAction} key={find.chosen.id} className="grid gap-4 sm:grid-cols-2">
+              <Hidden fields={{ back, studentMembershipId: find.chosen.id }} />
               <SelectField name="headId" label={t("collegeOffice.concessionHead")}>
                 <option value="">{t("collegeOffice.allHeads")}</option>
                 {heads.filter((h) => !h.retiredAt).map((h) => (
@@ -110,6 +112,7 @@ export default async function ConcessionsPage({ searchParams }: { searchParams: 
                 <Button type="submit">{t("collegeOffice.concessionGrant")}</Button>
               </div>
             </ActionForm>
+            ) : null}
           </CardBody>
         </Card>
       ) : null}

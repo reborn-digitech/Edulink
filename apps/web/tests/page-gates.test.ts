@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { __resetCookies, __setHeaders } from "./stubs/next-headers";
 
 /**
@@ -47,5 +47,35 @@ describe("pages and layouts", () => {
     expect(thrown).not.toBeNull();
     expect((thrown as { name?: string }).name).not.toBe("AccessError");
     expect(String((thrown as { digest?: string }).digest)).toMatch(/^NEXT_REDIRECT;[a-z]+;\/login;307;/);
+  });
+});
+
+/**
+ * THE GATE READS THE SESSION, NEVER THE OTHER WAY (23 December 2026). lib/session.ts asks lib/role-gate.ts about the
+ * address on every request, and role-gate.ts asks who sits on a case committee; that file took one class from
+ * rule-refusal.ts, which reaches lib/tenancy.ts through api-v1.ts, and tenancy.ts reads the session. Files that load each
+ * other this way see one another half-made, and a suite that stands in for the session is passed by. So no import of a
+ * value leads from the session back to the page's gate; types and imports made inside a function do not count.
+ */
+describe("lib/session.ts", () => {
+  it("imports nothing that leads back to the page's gate, lib/tenancy.ts", () => {
+    const SRC = join(process.cwd(), "src");
+    const fileOf = (from: string, spec: string) => {
+      const base = spec.startsWith("@/") ? join(SRC, spec.slice(2)) : spec.startsWith(".") ? join(dirname(from), spec) : null;
+      return base && ["", ".ts", ".tsx", "/index.ts", "/index.tsx"].map((end) => base + end).find((f) => existsSync(f) && statSync(f).isFile());
+    };
+    const imported = (file: string) =>
+      [...readFileSync(file, "utf8").matchAll(/^(?:import|export)\s+(?!type\b)([^;'"]*?)(?:\bfrom\s*)?["']([^"']+)["']/gm)]
+        .filter(([, names]) => !/^\{(\s*type\s[^,}]+,?)+\s*\}\s*$/.test(names!))
+        .flatMap(([, , spec]) => fileOf(file, spec!) ?? []);
+    const start = join(SRC, "lib", "session.ts");
+    const target = join(SRC, "lib", "tenancy.ts");
+    const cameFrom = new Map<string, string | null>([[start, null]]);
+    for (const file of cameFrom.keys()) for (const next of imported(file)) if (!cameFrom.has(next)) cameFrom.set(next, file);
+    const way: string[] = [];
+    for (let f = cameFrom.has(target) ? target : null; f; f = cameFrom.get(f) ?? null) way.unshift(relative(SRC, f));
+    expect(way).toEqual([]);
+    // The walk is a real one: it reaches the gate of the address and the committees behind it.
+    expect([...cameFrom.keys()].map((f) => relative(SRC, f))).toEqual(expect.arrayContaining(["lib/role-gate.ts", "lib/committee-members.ts", "lib/modules.ts"]));
   });
 });

@@ -7,10 +7,11 @@ import { collegeLibrarySettings, hostelTable, libraryTable, listEResources } fro
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
 import { PageHeader } from "@/components/ui/page-header";
-import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
+import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckboxField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
-import { Flash, Hidden, NotCollege, Table, money } from "@/components/college-office/parts";
+import { CheckboxField, DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { Flash, Hidden, NotCollege, Table } from "@/components/college-office/parts";
+import { HostelTiles, LibraryTiles } from "@/components/college-office/year-tables";
 import { calendarImportAction, collegeLibrarySettingsAction, eResourceAction, hostelRulesAction, messBillAction, routeCollegeAction, routeFeesAction } from "../../accounts/actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -55,13 +56,7 @@ export default async function CollegeCampusPage({ searchParams }: { searchParams
         <Card>
           <CardHeader icon={<BookOpenIcon weight="duotone" className="size-5" />} title={t("collegeOffice.libraryTitle")} />
           <CardBody className="space-y-5">
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              <StatTile label={t("collegeOffice.ltTitles")} value={lt.titles} />
-              <StatTile label={t("collegeOffice.ltPeriodicals")} value={lt.periodicals} />
-              <StatTile label={t("collegeOffice.ltEResources")} value={lt.eResources} hint={lt.eResourceClicks === 1 ? t("collegeOffice.ltOpensOne", { n: 1 }) : t("collegeOffice.ltOpens", { n: lt.eResourceClicks })} />
-              <StatTile label={t("collegeOffice.ltIssues", { year: lt.academicYear })} value={lt.issues} hint={t("collegeOffice.ltPerStudent", { n: lt.issuesPerStudent })} />
-              <StatTile label={t("collegeOffice.ltSpend")} value={money(lt.expenditurePaise, locale)} />
-            </div>
+            <LibraryTiles lt={lt} t={t} locale={locale} />
             <ActionForm action={collegeLibrarySettingsAction} className="grid gap-3 sm:grid-cols-5">
               <Hidden fields={{ back }} />
               <fieldset disabled={!write} className="contents">
@@ -114,13 +109,7 @@ export default async function CollegeCampusPage({ searchParams }: { searchParams
         <Card>
           <CardHeader icon={<HouseLineIcon weight="duotone" className="size-5" />} title={t("collegeOffice.hostelTitle")} />
           <CardBody className="space-y-5">
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              <StatTile label={t("collegeOffice.htOccupancy")} value={`${ht.occupancyPercent} %`} hint={t("collegeOffice.htBeds", { occupied: ht.occupied, beds: ht.beds })} />
-              <StatTile label={t("collegeOffice.htBoarders", { year: ht.academicYear })} value={ht.boarders} />
-              <StatTile label={t("collegeOffice.htIncidents")} value={ht.incidents} />
-              <StatTile label={t("collegeOffice.htRounds")} value={ht.squadRounds} hint={t("collegeOffice.htFlagged", { n: ht.flaggedRounds })} />
-              <StatTile label={t("collegeOffice.htLate")} value={ht.lateReturns} />
-            </div>
+            <HostelTiles ht={ht} t={t} locale={locale} />
             {hostels.map((h) => (
               <ActionForm key={h.id} action={hostelRulesAction} className="grid gap-3 rounded-[var(--radius-md)] border border-border p-3 sm:grid-cols-4">
                 <Hidden fields={{ back, hostelId: h.id }} />
@@ -173,7 +162,7 @@ export default async function CollegeCampusPage({ searchParams }: { searchParams
               <ActionForm action={routeFeesAction} className="flex flex-wrap items-end gap-3">
                 <Hidden fields={{ back }} />
                 <TextField name="termLabel" required label={t("collegeOffice.termLabel")} defaultValue={t("collegeOffice.termOdd")} />
-                <TextField name="dueDateKey" type="date" required label={t("collegeOffice.termDue")} />
+                <DateField name="dueDateKey" required label={t("collegeOffice.termDue")} />
                 <Button type="submit">{t("collegeOffice.raiseRouteFees")}</Button>
               </ActionForm>
             ) : null}

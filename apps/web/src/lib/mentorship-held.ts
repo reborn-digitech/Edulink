@@ -15,7 +15,7 @@ import type { ActiveContext } from "./session";
 
 /**
  * Whether this pupil has a mentorship the school has paired for them that has not ended: paired and waiting for a
- * guardian's yes, or under way. These are the two statuses in which a mentorship holds one of its mentor's places
+ * guardian's yes (an adult college student's own), or under way. These are the two statuses in which a mentorship holds one of its mentor's places
  * (HOLDS_A_PLACE in mentoring.ts, whose comment names this function): a change to one meets the other.
  */
 export async function holdsMentorship(session: ActiveContext): Promise<boolean> {

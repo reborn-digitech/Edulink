@@ -39,6 +39,16 @@ export function PlacementTableScreen() {
       <Row title={t("placement.colIndex")} right={<Text bold>{x.placementIndex === null ? "—" : x.placementIndex.toFixed(2)}</Text>} />
       <Row title={t("placement.colMedian")} right={<Text bold>{x.medianSalaryRupees === null ? "—" : lpa(x.medianSalaryRupees, t)}</Text>} />
       <Row title={t("placement.colOffers")} caption={x.offersPerStudent === null ? undefined : t("deskParity.tableOffersPerStudent", { n: x.offersPerStudent.toFixed(2) })} right={<Text bold>{String(x.offers)}</Text>} />
+      {x.internships?.offers ? (
+        <Text variant="xs" tone="muted">
+          {t("placement.internshipOffersLine", x.internships)}
+        </Text>
+      ) : null}
+      {x.unmarkedOffers ? (
+        <Text variant="xs" tone="muted">
+          {t("placement.unmarkedOffersLine", { n: x.unmarkedOffers })}
+        </Text>
+      ) : null}
       <Text variant="xs" tone={published.has(x.batchYear) ? "ok" : "muted"}>
         {published.has(x.batchYear) ? t("deskParity.tablePublished") : t("deskParity.tableNotPublished")}
       </Text>
@@ -49,6 +59,21 @@ export function PlacementTableScreen() {
           </Text>
           {x.bands.map((b) => (
             <Row key={b.band} title={t(`placement.band${b.band}` as TranslationKey)} right={<Text>{String(b.count)}</Text>} />
+          ))}
+        </>
+      ) : null}
+      {x.byLevel?.length ? (
+        <>
+          <Text variant="sm" bold>
+            {t("placement.byLevelTitle")}
+          </Text>
+          {x.byLevel.map((l) => (
+            <Row
+              key={`${l.level}${l.durationYears}`}
+              title={l.level ? t("placement.levelYears", { level: t(`academics.level${l.level}` as TranslationKey), years: l.durationYears }) : t("placement.noProgramme")}
+              caption={t("placement.levelLine", { finalYear: l.finalYear, placed: l.placed, higher: l.higherStudies })}
+              right={<Text>{l.medianSalaryRupees === null ? "—" : lpa(l.medianSalaryRupees, t)}</Text>}
+            />
           ))}
         </>
       ) : null}

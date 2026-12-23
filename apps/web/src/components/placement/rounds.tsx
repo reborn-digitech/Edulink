@@ -1,14 +1,15 @@
 import { CheckCircleIcon, ListChecksIcon, SealCheckIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
-import { ROUND_OUTCOMES, type DriveApplicationView, type DriveRound } from "@edulink/contracts";
+import { OFFER_KINDS, ROUND_OUTCOMES, type DriveApplicationView, type DriveRound } from "@edulink/contracts";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DateField, SelectField, TextField } from "@/components/ui/field";
-import { joinedAction, offerAction, resultsAction } from "@/app/(app)/placement/actions";
+import { joinedAction, offerAction, offerKindAction, resultsAction } from "@/app/(app)/placement/actions";
 import { HIGH_OFFER_RATIO } from "@/lib/placement-rules";
-import { OUTCOME_KEY, ROUND_KIND_KEY, TABLE, TD, TH, applicationBadge, lpa, offerLine } from "./parts";
+import { OFFER_KIND_KEY, OUTCOME_KEY, ROUND_KIND_KEY, TABLE, TD, TH, applicationBadge, lpa, offerLine } from "./parts";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { ActionForm } from "@/components/ui/action-form";
+import { PayForJob } from "./pay-for-job";
 
 /**
  * A drive's applicants and what is recorded about them — the host cell's
@@ -114,6 +115,74 @@ export function ResultsForm({ driveId, applications, rounds, back, t }: { driveI
   );
 }
 
+/** Ticked by the recorder who has seen that a figure is far above the drive's highest package. */
+const ConfirmHigh = ({ t }: { t: Translate }) => (
+  <label className="flex min-h-11 items-center gap-2 text-sm text-fg sm:col-span-2">
+    <input type="checkbox" name="confirmedHigh" className="size-5 shrink-0" data-testid="offer-confirm-high" />
+    {t("risksWeb.offerConfirmHigh", { ratio: HIGH_OFFER_RATIO })}
+  </label>
+);
+
+/** Nothing is chosen beforehand: the pay does not say whether an offer is a job, and neither does the form. */
+function OfferKindField({ t, value }: { t: Translate; value?: string | null }) {
+  return (
+    <SelectField label={t("placement.fieldOfferKind")} name="kind" defaultValue={value ?? ""} required>
+      <option value="">{t("placement.chooseOfferKind")}</option>
+      {OFFER_KINDS.map((k) => (
+        <option key={k} value={k}>
+          {t(OFFER_KIND_KEY[k])}
+        </option>
+      ))}
+    </SelectField>
+  );
+}
+
+/** The kind, and the job's pay where the mark takes one: from the start where no pay is on record or it is an internship's, and once "Job" is chosen where the pay on record is that of the job the internship may lead to. */
+function OfferKindAndPay({ t, offer }: { t: Translate; offer: NonNullable<DriveApplicationView["offer"]> }) {
+  const kind = <OfferKindField t={t} value={offer.kind} />;
+  const pay = (
+    <>
+      <TextField label={t("placement.fieldPackage")} name="package" type="number" step="0.1" min="0" hint={t("placement.fieldJobPayHint")} />
+      <ConfirmHigh t={t} />
+    </>
+  );
+  if (offer.kind === "INTERNSHIP_TO_JOB" && offer.packageRupees > 0) return <PayForJob kind={kind} pay={pay} />;
+  return (
+    <>
+      {kind}
+      {offer.packageRupees === 0 || offer.kind === "INTERNSHIP" ? pay : null}
+    </>
+  );
+}
+
+/** What each offer of the drive is for, for the host's cell: also on a closed drive, where the older offers stand unmarked. */
+export function OfferKindForms({ applications, back, t }: { applications: DriveApplicationView[]; back: string; t: Translate }) {
+  // The unmarked ones first: they are what the figures wait for.
+  const offered = applications.filter((a) => a.offer && !a.offer.declinedAt).sort((a, b) => Number(Boolean(a.offer!.kind)) - Number(Boolean(b.offer!.kind)));
+  if (offered.length === 0) return null;
+  return (
+    <Card data-testid="offer-kinds">
+      <CardHeader icon={<SealCheckIcon weight="duotone" className="size-5" />} title={t("placement.offerKindsTitle")} description={t("placement.offerKindsIntro")} />
+      <CardBody className="space-y-3">
+        {offered.map((a) => (
+          <ActionForm key={a.id} action={offerKindAction} className="flex flex-wrap items-end gap-3">
+            <input type="hidden" name="back" value={back} />
+            <input type="hidden" name="offerId" value={a.offer!.id} />
+            <div className="min-w-48 text-sm">
+              <div className="font-medium">{a.studentName}</div>
+              <div className="text-xs text-fg-muted">{[lpa(a.offer!.packageRupees, t), a.offer!.kind ? null : t("placement.offerKindNone")].filter(Boolean).join(" · ")}</div>
+            </div>
+            <OfferKindAndPay t={t} offer={a.offer!} />
+            <Button type="submit" size="sm" variant="secondary">
+              {t("placement.saveOfferKind")}
+            </Button>
+          </ActionForm>
+        ))}
+      </CardBody>
+    </Card>
+  );
+}
+
 /** An offer to a candidate still in the drive, with the letter as a PDF or a photo. */
 export function OfferForm({ driveId, applications, back, t }: { driveId: string; applications: DriveApplicationView[]; back: string; t: Translate }) {
   const candidates = applications.filter((a) => live(a) && !a.offer);
@@ -122,7 +191,7 @@ export function OfferForm({ driveId, applications, back, t }: { driveId: string;
     <Card>
       <CardHeader icon={<SealCheckIcon weight="duotone" className="size-5" />} title={t("placement.offerTitle")} description={t("placement.offerIntro")} />
       <CardBody>
-        <ActionForm action={offerAction} className="grid gap-4 sm:grid-cols-3 sm:items-end">
+        <ActionForm action={offerAction} className="grid gap-4 sm:grid-cols-2 sm:items-start">
           <input type="hidden" name="back" value={back} />
           <input type="hidden" name="driveId" value={driveId} />
           <SelectField label={t("placement.colStudent")} name="studentMembershipId" required>
@@ -132,14 +201,12 @@ export function OfferForm({ driveId, applications, back, t }: { driveId: string;
               </option>
             ))}
           </SelectField>
-          <TextField label={t("placement.fieldPackage")} name="package" type="number" step="0.1" min="0" required hint={t("placement.fieldPackageHint")} />
+          <OfferKindField t={t} />
+          <TextField label={t("placement.fieldPackage")} name="package" type="number" step="0.1" min="0" required hint={t("placement.fieldOfferPayHint")} />
           <TextField label={t("placement.fieldLetter")} name="letter" type="file" accept="application/pdf,image/*" />
           {/* A3-journeys-18: an offer far above the drive's top package is refused under the package until this is ticked. */}
-          <label className="flex min-h-11 items-center gap-2 text-sm text-fg sm:col-span-3">
-            <input type="checkbox" name="confirmedHigh" className="size-5 shrink-0" data-testid="offer-confirm-high" />
-            {t("risksWeb.offerConfirmHigh", { ratio: HIGH_OFFER_RATIO })}
-          </label>
-          <Button type="submit" className="sm:col-span-3 sm:justify-self-start">
+          <ConfirmHigh t={t} />
+          <Button type="submit" className="sm:col-span-2 sm:justify-self-start">
             {t("placement.recordOffer")}
           </Button>
         </ActionForm>

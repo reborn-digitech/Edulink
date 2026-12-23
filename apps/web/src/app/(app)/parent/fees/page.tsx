@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeftIcon, CalendarBlankIcon, ListChecksIcon, ReceiptIcon, WalletIcon, WarningIcon } from "@phosphor-icons/react/ssr";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireParent, AccessError } from "@/lib/tenancy";
 import { db } from "@/lib/db";
 import { familyFees, type FamilyFees } from "@/lib/fees-payments";
 import { familyPlans, paymentCalendar, type FamilyCalendar, type FamilyPlans } from "@/lib/fees-family";
-import { formatDateKey, formatInZone } from "@/lib/dates";
+import { formatDateKey } from "@/lib/dates";
 import { formatPaise } from "@edulink/i18n";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -18,10 +19,13 @@ import { PlanChooser } from "./plan-chooser";
 // R-61 Q2 (10 Oct 2026): the outcome of the office's settlement on leaving.
 import { LeavingOutcomeCard } from "./leaving-outcome";
 import { familyLeavingOutcome } from "@/lib/leaving-settlement";
-import { FEE_CALENDAR_KIND_KEY, FEE_CALENDAR_STATUS_KEY, FEE_DEMAND_STATUS_KEY, FEE_METHOD_KEY, FEE_PAYMENT_STATUS_KEY, calendarTone, demandTone, paymentTone } from "./labels";
+import { PaymentList } from "./payment-list";
+import { FEE_CALENDAR_KIND_KEY, FEE_CALENDAR_STATUS_KEY, FEE_DEMAND_STATUS_KEY, calendarTone, demandTone } from "./labels";
 import { TableScroll } from "@/components/ui/table-scroll";
 // Vidura pass 2 (17 Oct 2026): "Explain this to me" beside each fee demand.
 import { ExplainThis } from "@/components/assistant/explain-this";
+import { FeeCredits } from "@/components/fee-credits";
+import { FeeInstalments } from "@/components/fee-instalments";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -54,11 +58,20 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
     fees = await familyFees(session, requested);
   } catch (error) {
     if (!(error instanceof AccessError)) throw error;
-    refused = t(error.key, error.vars);
-    fees = { children: [], child: null };
+    if (error.key === "consent.refuseNotGranted") {
+      // An adult who keeps their fees to themself is named, and the other children stay within reach.
+      const all = await familyFees(session);
+      fees = { ...all, child: null, notShared: all.notShared?.filter((c) => c.studentMembershipId === requested) };
+    } else {
+      refused = t(error.key, error.vars);
+      fees = { children: [], child: null };
+    }
   }
   const { children, child } = fees;
-  const timezone = child ? ((await db.school.findUnique({ where: { id: child.schoolId }, select: { timezone: true } }))?.timezone ?? "UTC") : "UTC";
+  const notShared = fees.notShared ?? [];
+  const place = child ? await db.school.findUnique({ where: { id: child.schoolId }, select: { timezone: true, kind: true } }) : null;
+  const timezone = place?.timezone ?? "UTC";
+  const college = isCollegeKind(place?.kind ?? "SCHOOL");
   // The plans the office opened to families, and the year's dates — read beside the ledger, never from it.
   let plans: FamilyPlans | null = null;
   let calendar: FamilyCalendar | null = null;
@@ -71,6 +84,24 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
   const dueDate = (key: string) => formatDateKey(key, { day: "numeric", month: "short", year: "numeric" }, locale);
   const money = (paise: number) => formatPaise(paise, locale);
   const payable = child ? child.demands.filter((d) => (d.status === "OPEN" || d.status === "PART") && d.outstandingPaise > 0) : [];
+  const status = (d: { status: string; overdue: boolean }) => (
+    <span className="inline-flex flex-wrap items-center gap-1.5">
+      <Badge tone={demandTone(d.status, d.overdue)} size="sm">
+        {FEE_DEMAND_STATUS_KEY[d.status] ? t(FEE_DEMAND_STATUS_KEY[d.status]!) : d.status}
+      </Badge>
+      {d.overdue && (
+        <Badge tone="danger" size="sm" dot>
+          {t("fees.overdue")}
+        </Badge>
+      )}
+    </span>
+  );
+  const owed = (d: { outstandingPaise: number; awaitedPaise?: number }) => (
+    <>
+      {money(d.outstandingPaise)}
+      {d.awaitedPaise ? <span className="block text-xs font-normal text-fg-muted">{t("fees.scholarshipAwaited", { amount: money(d.awaitedPaise) })}</span> : null}
+    </>
+  );
 
   return (
     <div className="space-y-5">
@@ -79,7 +110,9 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
         {t("parent.overview")}
       </Link>
 
-      {children.length > 1 && child && <ChildSwitcher pupils={children} selectedId={child.studentMembershipId} basePath="/parent/fees" />}
+      {(child ? children.length > 1 : notShared.length > 0 && children.length > 0) && <ChildSwitcher pupils={children} selectedId={child?.studentMembershipId ?? ""} basePath="/parent/fees" />}
+
+      {child && notShared.map((c) => <p key={c.studentMembershipId} className="text-sm text-fg-muted">{t("familyGaps.notSharedBody", { name: c.name })}</p>)}
 
       <PageHeader
         title={t("fees.parentTitle")}
@@ -96,12 +129,17 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
       )}
 
       {!child ? (
-        !refused && <EmptyState icon={<ReceiptIcon weight="duotone" className="size-8" />} title={t("fees.parentNoChild")} />
+        !refused &&
+        (notShared.length > 0 ? (
+          notShared.map((c) => <EmptyState key={c.studentMembershipId} icon={<ReceiptIcon weight="duotone" className="size-8" />} title={t("familyGaps.notSharedTitle")} description={t("familyGaps.notSharedBody", { name: c.name })} />)
+        ) : (
+          <EmptyState icon={<ReceiptIcon weight="duotone" className="size-8" />} title={t("fees.parentNoChild")} />
+        ))
       ) : (
         <>
           {!child.year && (
             <Card>
-              <CardBody className="text-sm text-fg-muted">{t("fees.parentNoYear")}</CardBody>
+              <CardBody className="text-sm text-fg-muted">{t(college ? "fees.parentNoYearCollege" : "fees.parentNoYear")}</CardBody>
             </Card>
           )}
 
@@ -111,7 +149,7 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
             <StatTile label={t("fees.parentPaidSoFar")} value={money(child.totals.paidPaise)} tone="neutral" />
           </div>
 
-          {leaving && <LeavingOutcomeCard outcome={leaving} />}
+          {leaving && <LeavingOutcomeCard outcome={leaving} college={college} />}
 
           {plans && child.year && !plans.current && (
             <Card>
@@ -130,7 +168,32 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
                   <EmptyState className="border-0 bg-transparent py-6" title={t("fees.parentNothingDue")} />
                 </div>
               ) : (
-                <TableScroll>
+                <>
+                <FeeInstalments
+                  className="px-5"
+                  items={child.demands.map((d) => ({
+                    id: d.id,
+                    label: (
+                      <>
+                        {d.label}
+                        <FeeCredits t={t} locale={locale} credits={d.credits} askedPaise={d.netPaise} paidPaise={d.paidPaise} />
+                        <ExplainThis className="flex" about={{ kind: "FEE_DEMAND", id: d.id, childId: child.studentMembershipId }} label={d.label} />
+                      </>
+                    ),
+                    status: status(d),
+                    overdue: d.overdue,
+                    owedLabel: t("fees.duesColOutstanding"),
+                    owed: owed(d),
+                    figures: [
+                      { label: t("fees.structureDueDate"), value: dueDate(d.dueDateKey) },
+                      { label: t("fees.lineGross"), value: money(d.grossPaise) },
+                      { label: t("fees.lineConcession"), value: d.concessionPaise > 0 ? `−${money(d.concessionPaise)}` : "—" },
+                      { label: t("fees.lineNet"), value: money(d.netPaise) },
+                      { label: t("fees.duesColPaid"), value: money(d.paidPaise) },
+                    ],
+                  }))}
+                />
+                <TableScroll className="hidden sm:block">
                   <table className="w-full text-sm" data-testid="fees-demands">
                     <thead>
                       <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-fg-muted">
@@ -149,6 +212,7 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
                         <tr key={d.id} className={d.overdue ? "bg-danger-soft/40" : undefined} data-testid="fees-demand" data-demand-id={d.id} data-status={d.status}>
                           <td className="px-5 py-2.5 font-medium text-fg">
                             {d.label}
+                            <FeeCredits t={t} locale={locale} credits={d.credits} askedPaise={d.netPaise} paidPaise={d.paidPaise} />
                             <ExplainThis className="flex" about={{ kind: "FEE_DEMAND", id: d.id, childId: child.studentMembershipId }} label={d.label} />
                           </td>
                           <td className="whitespace-nowrap px-3 py-2.5 text-fg-muted">{dueDate(d.dueDateKey)}</td>
@@ -156,24 +220,18 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
                           <td className="px-3 py-2.5 text-right tabular-nums text-fg-muted">{d.concessionPaise > 0 ? `−${money(d.concessionPaise)}` : "—"}</td>
                           <td className="px-3 py-2.5 text-right tabular-nums text-fg">{money(d.netPaise)}</td>
                           <td className="px-3 py-2.5 text-right tabular-nums text-fg">{money(d.paidPaise)}</td>
-                          <td className="px-3 py-2.5 text-right font-semibold tabular-nums text-fg">{money(d.outstandingPaise)}</td>
+                          <td className="px-3 py-2.5 text-right font-semibold tabular-nums text-fg">
+                            {owed(d)}
+                          </td>
                           <td className="whitespace-nowrap px-5 py-2.5">
-                            <span className="inline-flex flex-wrap items-center gap-1.5">
-                              <Badge tone={demandTone(d.status, d.overdue)} size="sm">
-                                {FEE_DEMAND_STATUS_KEY[d.status] ? t(FEE_DEMAND_STATUS_KEY[d.status]!) : d.status}
-                              </Badge>
-                              {d.overdue && (
-                                <Badge tone="danger" size="sm" dot>
-                                  {t("fees.overdue")}
-                                </Badge>
-                              )}
-                            </span>
+                            {status(d)}
                           </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </TableScroll>
+                </>
               )}
             </CardBody>
           </Card>
@@ -223,6 +281,7 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
                 <p className="py-4 text-center text-sm text-fg-muted">{t("fees.parentNothingDue")}</p>
               ) : (
                 <PayChooser
+                  college={college}
                   studentMembershipId={child.studentMembershipId}
                   demands={payable.map((d) => ({ id: d.id, label: d.label, dueDateKey: d.dueDateKey, outstandingPaise: d.outstandingPaise, overdue: d.overdue }))}
                   options={child.options}
@@ -230,7 +289,7 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
                 />
               )}
               <p className="text-xs leading-relaxed text-fg-subtle" data-testid="fees-payee-note">
-                {t("fees.parentPayeeNote", { school: child.schoolName })}
+                {t(college ? "fees.parentPayeeNoteCollege" : "fees.parentPayeeNote", { school: child.schoolName })}
               </p>
             </CardBody>
           </Card>
@@ -238,40 +297,7 @@ export default async function ParentFeesPage({ searchParams }: { searchParams: P
           <Card>
             <CardHeader icon={<ReceiptIcon weight="duotone" className="size-5" />} title={t("fees.parentHistory")} />
             <CardBody className="p-0">
-              {child.payments.length === 0 ? (
-                <div className="px-5 py-6">
-                  <EmptyState className="border-0 bg-transparent py-6" title={t("fees.parentNoHistory")} />
-                </div>
-              ) : (
-                <ul className="divide-y divide-border" data-testid="fees-payments">
-                  {child.payments.map((p) => (
-                    <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3" data-testid="fees-payment" data-payment-id={p.id} data-status={p.status}>
-                      <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-fg">
-                          <span className="tabular-nums">{money(p.amountPaise)}</span>
-                          <Badge tone="outline" size="sm">
-                            {FEE_METHOD_KEY[p.method] ? t(FEE_METHOD_KEY[p.method]!) : p.method}
-                          </Badge>
-                          <Badge tone={paymentTone(p.status)} size="sm">
-                            {FEE_PAYMENT_STATUS_KEY[p.status] ? t(FEE_PAYMENT_STATUS_KEY[p.status]!) : p.status}
-                          </Badge>
-                        </p>
-                        <p className="mt-0.5 text-xs text-fg-muted">
-                          {formatInZone(p.paidAt ?? p.createdAt, timezone, { dateStyle: "medium", timeStyle: "short" }, locale)}
-                          {p.reference ? ` · ${p.reference}` : ""}
-                          {p.status === "CLAIMED" ? ` · ${t("fees.parentWaiting")}` : ""}
-                          {p.status === "FAILED" ? ` · ${t("fees.parentFailed")}${p.failedReason ? ` · ${p.failedReason}` : ""}` : ""}
-                        </p>
-                      </div>
-                      {p.receiptId && (
-                        <Link href={`/fees/receipts/${p.receiptId}`} className="text-sm font-semibold text-accent-strong underline underline-offset-2">
-                          {p.serial ? t("fees.parentReceipt", { serial: p.serial }) : t("fees.receiptOpen")}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <PaymentList payments={child.payments} timezone={timezone} locale={locale} t={t} />
             </CardBody>
           </Card>
         </>

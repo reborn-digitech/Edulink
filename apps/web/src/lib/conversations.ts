@@ -9,6 +9,7 @@ import { readJsonArray } from "./json";
 import { assertAlumnusMay, roomHasAlumnus } from "./alumni";
 import { assertModuleOn, isModuleOn } from "./modules";
 import type { ActiveContext } from "./session";
+import { isCollegeKind } from "@edulink/contracts";
 import { isLimitedRole, type Role } from "./constants";
 
 /**
@@ -132,17 +133,27 @@ export type Person = {
   detail: string | null;
 };
 
+/** The people of `peopleToMessageList`, for a caller with no use for whether there are more. */
+export async function peopleToMessage(ctx: ActiveContext, schoolId: string, q = "", limit = 60): Promise<Person[]> {
+  return (await peopleToMessageList(ctx, schoolId, q, limit)).people;
+}
+
 /**
  * Everyone at `schoolId` the caller may write to, by name. Search is a
  * case-insensitive substring on the name; the list is capped because a
  * picker is not a roll.
+ *
+ * A COLLEGE'S STAFF ARE ALL LISTED (the gap review of 22 December 2026): read
+ * in order of role and cut together, forty lecturers pushed the placement cell
+ * off the list. There the cap is on the students and on the guardians, each by
+ * itself, and `more` says that a search is needed to find the rest.
  */
-export async function peopleToMessage(
+export async function peopleToMessageList(
   ctx: ActiveContext,
   schoolId: string,
   q = "",
   limit = 60,
-): Promise<Person[]> {
+): Promise<{ people: Person[]; more: boolean }> {
   const me = await standingAt(ctx, schoolId);
   if (!me) throw new AccessError("access.notAtThisSchool", "NOT_FOUND");
 
@@ -152,16 +163,15 @@ export async function peopleToMessage(
     : {};
 
   const out: Person[] = [];
+  const college = isCollegeKind((await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true } })).kind);
+  let more = false;
 
-  const members = await db.membership.findMany({
+  const membersOf = (role: Prisma.MembershipWhereInput["role"], take?: number) => db.membership.findMany({
     where: {
       schoolId,
       status: "ACTIVE",
       leftAt: null,
-      // Not the school's former pupils (the alumni module): they write to
-      // staff and staff answer in that room; a school's leavers listed here
-      // would outnumber its roll, ahead of it in the picker's order.
-      role: { not: "ALUMNUS" },
+      role,
       userId: { not: ctx.user.id },
       user: { disabledAt: null, ...nameFilter },
     },
@@ -178,8 +188,16 @@ export async function peopleToMessage(
       },
     },
     orderBy: [{ role: "asc" }, { user: { name: "asc" } }],
-    take: limit * 2,
+    take,
   });
+  const students = college && mayConverse(me, "STUDENT") ? await membersOf("STUDENT", limit + 1) : [];
+  if (students.length > limit) more = true;
+  const members = college
+    ? [...(await membersOf({ in: [...STAFF] })), ...students.slice(0, limit)]
+    : // Not the school's former pupils (the alumni module): they write to
+      // staff and staff answer in that room; a school's leavers listed here
+      // would outnumber its roll, ahead of it in the picker's order.
+      await membersOf({ not: "ALUMNUS" }, limit * 2);
   for (const m of members) {
     const role = m.role as Role;
     if (!mayConverse(me, role)) continue;
@@ -240,12 +258,14 @@ export async function peopleToMessage(
         children: [child],
       });
     }
-    for (const parent of byParent.values()) {
+    const parents = [...byParent.values()];
+    if (college && (parents.length > limit || links.length === limit * 2)) more = true;
+    for (const parent of college ? parents.slice(0, limit) : parents) {
       out.push({ ...parent, detail: parent.children.join(", ") });
     }
   }
 
-  return out.slice(0, limit);
+  return college ? { people: out, more } : { people: out.slice(0, limit), more: false };
 }
 
 /* -------------------------------------------------------------------------- */

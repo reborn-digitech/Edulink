@@ -1,6 +1,7 @@
 import "server-only";
 import {
   academicYearOf,
+  applicableFilings,
   DUTY_STREAMS,
   LAB_BATCH_DEFAULT_SIZE,
   type LabBatches,
@@ -16,7 +17,8 @@ import { db } from "./db";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
-import { assertCollege, assertModuleOn } from "./modules";
+import { assertCollege, assertModuleOn, isModuleOn } from "./modules";
+import { nbaTile } from "./nba-pages";
 import { streamsOf } from "./streams";
 import { myDuties } from "./duties";
 import { addDaysToKey, todayKey } from "./dates";
@@ -26,6 +28,7 @@ import type { Role } from "./constants";
 import type { SchoolModuleCode } from "@edulink/contracts";
 import { lawInternshipSummary, nssSummary, practicalRecordSummary, teachingPracticeSummary } from "./stream-summaries";
 import { SEATED_NOW } from "./academics";
+import { attendedAgain } from "./attendance-bars";
 
 /**
  * STREAM RECORDS (the owner's decision of 5 October 2026; the codes and the
@@ -63,8 +66,8 @@ import { SEATED_NOW } from "./academics";
  *
  *   MOOT COURTS (a law college's): the office, an HOD or a faculty member
  *   records one with its teams, their outcome, the result and the judges'
- *   notes; a correction is the office's, its author's or the law
- *   department's HOD's. Refused (409) at a college with no LAW stream; the
+ *   notes; a correction or a removal is the office's, its author's or the
+ *   law department's HOD's. Refused (409) at a college with no LAW stream; the
  *   read says whether the college offers it.
  *
  * Every door asks for its roles first and then the college and the module, so
@@ -166,7 +169,9 @@ async function refile(tx: Tx, schoolId: string, divisionId: string, want: Map<st
 /**
  * Divisions of the college (or one) with their students — the seats in the
  * division, by roll number — and their batches. The roll number is the
- * division's class enrolment's.
+ * division's class enrolment's. A student of another division who attends a
+ * subject again with this one is in its batches too, last and with no roll
+ * number here, and is not counted among its students.
  */
 export async function labDivisions(schoolId: string, divisionId?: string, scope: Prisma.DivisionWhereInput = {}): Promise<LabDivision[]> {
   const divisions = await db.division.findMany({
@@ -176,9 +181,10 @@ export async function labDivisions(schoolId: string, divisionId?: string, scope:
     select: { id: true, academicYear: true, yearOfStudy: true, classId: true, programme: { select: { code: true } }, class: { select: { name: true } }, labBatches: { orderBy: { name: "asc" }, select: { id: true, name: true, capacity: true, members: { where: { untilKey: null }, select: { studentMembershipId: true } }, _count: { select: { slots: true } } } } },
   });
   if (!divisions.length) return [];
-  const [seats, rolls] = await Promise.all([
+  const [seats, rolls, visitors] = await Promise.all([
     db.studentProgramme.findMany({ where: { schoolId, ...SEATED_NOW, divisionId: { in: divisions.map((d) => d.id) } }, select: { studentMembershipId: true, divisionId: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } }),
     db.enrollment.findMany({ where: { schoolId, status: "ACTIVE", classId: { in: divisions.map((d) => d.classId) } }, select: { classId: true, studentMembershipId: true, rollNumber: true } }),
+    visitorsOf(schoolId, divisions.map((d) => d.id)),
   ]);
   const rollBy = new Map(rolls.map((r) => [`${r.classId}|${r.studentMembershipId}`, r.rollNumber]));
   return divisions.map((d) => {
@@ -186,6 +192,7 @@ export async function labDivisions(schoolId: string, divisionId?: string, scope:
       .filter((s) => s.divisionId === d.id)
       .map((s) => ({ studentMembershipId: s.studentMembershipId, name: nameOf(s.student.user), rollNumber: rollBy.get(`${d.classId}|${s.studentMembershipId}`) ?? null }))
       .sort((a, b) => (a.rollNumber ?? 9999) - (b.rollNumber ?? 9999) || a.name.localeCompare(b.name));
+    const here = [...people, ...visitors.filter((v) => v.divisionId === d.id).map((v) => ({ studentMembershipId: v.studentMembershipId, name: v.name, rollNumber: null, again: true }))];
     // A batch a re-split retired (kept for its past lectures: no open member and no timetable hour) is not shown.
     const shown = d.labBatches.filter((b) => b.members.length > 0 || b._count.slots > 0);
     const inBatch = new Set(shown.flatMap((b) => b.members.map((m) => m.studentMembershipId)));
@@ -196,10 +203,29 @@ export async function labDivisions(schoolId: string, divisionId?: string, scope:
       yearOfStudy: d.yearOfStudy,
       academicYear: d.academicYear,
       students: people.length,
-      batches: shown.map((b) => ({ id: b.id, name: b.name, capacity: b.capacity, members: people.filter((p) => b.members.some((m) => m.studentMembershipId === p.studentMembershipId)) })),
-      unbatched: people.filter((p) => !inBatch.has(p.studentMembershipId)),
+      batches: shown.map((b) => ({ id: b.id, name: b.name, capacity: b.capacity, members: here.filter((p) => b.members.some((m) => m.studentMembershipId === p.studentMembershipId)) })),
+      unbatched: here.filter((p) => !inBatch.has(p.studentMembershipId)),
     };
   });
+}
+
+/** Who attends a practical subject again with one of these divisions this term, being of another one (attendance-bars.ts), by name. */
+async function visitorsOf(schoolId: string, divisionIds: string[]): Promise<{ studentMembershipId: string; divisionId: string; name: string }[]> {
+  const zone = (await db.school.findUnique({ where: { id: schoolId }, select: { timezone: true } }))?.timezone ?? "Asia/Kolkata";
+  const regs = await db.courseRegistration.findMany({
+    where: {
+      schoolId,
+      status: "REGISTERED",
+      term: { endsOn: { gte: todayKey(zone) } },
+      offering: { divisionId: { in: divisionIds }, OR: [{ practicalHours: { gt: 0 } }, { course: { creditsP: { gt: 0 } } }, { slots: { some: { labBatchId: { not: null } } } }] },
+      // Cheap for a college where nobody was ever barred from one subject.
+      student: { academicSeat: SEATED_NOW, examForms: { some: { coursesJson: { contains: "BARRED" } } } },
+    },
+    select: { studentMembershipId: true, termId: true, student: { select: { academicSeat: { select: { divisionId: true } }, user: { select: { name: true, preferredName: true } } } }, offering: { select: { divisionId: true, courseId: true, course: { select: { schemeId: true, semester: true } } } } },
+  });
+  const away = regs.filter((r) => r.student.academicSeat?.divisionId !== r.offering.divisionId);
+  const again = await attendedAgain(schoolId, away.map((r) => ({ studentMembershipId: r.studentMembershipId, courseId: r.offering.courseId, termId: r.termId, course: r.offering.course, divisionId: r.offering.divisionId!, name: nameOf(r.student.user) })));
+  return [...new Map(again.map((r) => [`${r.divisionId}|${r.studentMembershipId}`, { studentMembershipId: r.studentMembershipId, divisionId: r.divisionId, name: r.name }])).values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /**
@@ -282,14 +308,32 @@ export async function moveToLabBatch(ctx: ActiveContext, batchId: string, studen
   const batch = await db.labBatch.findFirst({ where: { id: batchId, schoolId: c.schoolId }, select: { id: true, divisionId: true } });
   if (!batch) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const ids = [...new Set(studentMembershipIds)];
-  const seated = await db.studentProgramme.count({ where: { schoolId: c.schoolId, ...SEATED_NOW, divisionId: batch.divisionId, studentMembershipId: { in: ids } } });
-  if (seated !== ids.length) throw new RuleRefusal("streamRecords.refuseNotInDivision", 422, undefined, "studentMembershipIds");
+  const seated = new Set((await db.studentProgramme.findMany({ where: { schoolId: c.schoolId, ...SEATED_NOW, divisionId: batch.divisionId, studentMembershipId: { in: ids } }, select: { studentMembershipId: true } })).map((s) => s.studentMembershipId));
+  const others = ids.filter((id) => !seated.has(id));
+  const visitors = others.length ? new Set((await visitorsOf(c.schoolId, [batch.divisionId])).map((v) => v.studentMembershipId)) : new Set<string>();
+  if (others.some((id) => !visitors.has(id))) throw new RuleRefusal("streamRecords.refuseNotInDivision", 422, undefined, "studentMembershipIds");
+  for (const id of others) await refuseBatchClash(c, batch, id);
   const from = await effectiveFrom(batch.divisionId, c.timeZone);
   await db.$tenantTransaction(async (raw) => {
     await refile(raw as Tx, c.schoolId, batch.divisionId, new Map(ids.map((id) => [id, batch.id])), from, false);
   });
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "streamRecords.labBatches.move", targetType: "LabBatch", targetId: batch.id, meta: { students: ids.length, from } });
   return { ...(await labBatches(ctx, { divisionId: batch.divisionId })), effectiveFrom: from || null };
+}
+
+/** A student of another division has hours of their own, which the timetable did not keep free: a batch whose practical meets one of them is refused, naming both. */
+async function refuseBatchClash(c: Caller, batch: { id: string; divisionId: string }, studentMembershipId: string): Promise<void> {
+  const [regs, mine] = await Promise.all([
+    db.courseRegistration.findMany({ where: { schoolId: c.schoolId, studentMembershipId, status: "REGISTERED", term: { endsOn: { gte: todayKey(c.timeZone) } } }, select: { termId: true, offering: { select: { courseId: true, course: { select: { code: true } }, slots: { select: { weekday: true, periodId: true, labBatchId: true } } } } } }),
+    // Their batch of this division is the one being changed; those of any other stay.
+    db.labBatchMember.findMany({ where: { studentMembershipId, untilKey: null, divisionId: { not: batch.divisionId } }, select: { batchId: true } }),
+  ]);
+  const own = new Set(mine.map((m) => m.batchId));
+  const hours = regs.flatMap((r) => r.offering.slots.filter((s) => !s.labBatchId || s.labBatchId === batch.id || own.has(s.labBatchId)).map((s) => ({ key: `${r.termId}|${s.weekday}|${s.periodId}`, courseId: r.offering.courseId, code: r.offering.course.code, here: s.labBatchId === batch.id })));
+  for (const h of hours.filter((x) => x.here)) {
+    const other = hours.find((x) => x.key === h.key && x.courseId !== h.courseId);
+    if (other) throw new RuleRefusal("academics.refuseClash", 409, { a: other.code, b: h.code }, "batchId");
+  }
 }
 
 /** The members of a lab batch on a lecture's day, for a lecture that names it (academics-attendance.ts). */
@@ -362,7 +406,7 @@ export async function practicalSheet(ctx: ActiveContext, query: { offeringId?: s
 }
 
 /** One experiment for some of an offering's students: written (or re-written, while unsigned) by the offering's teacher or its department's HOD. */
-export async function savePracticals(ctx: ActiveContext, input: { offeringId: string; experimentNo: number; title: string; performedOn: string; entries: { studentMembershipId: string; marks: number | null }[] }): Promise<{ count: number }> {
+export async function savePracticals(ctx: ActiveContext, input: { offeringId: string; experimentNo: number; title: string; performedOn: string; entries: { studentMembershipId: string; marks: number | null; performedOn?: string; was?: { title: string; performedOn: string; marks: number | null } | null }[] }): Promise<{ count: number; kept?: { studentMembershipId: string; name: string; marks: number | null; performedOn: string }[] }> {
   const c = await recordsCaller(ctx, ["FACULTY", "HOD"]);
   const row = await db.courseOffering.findFirst({ where: { id: input.offeringId, schoolId: c.schoolId }, select: OFFERING_SELECT });
   if (!row) throw new AccessError("access.entryNotFound", "NOT_FOUND");
@@ -372,26 +416,47 @@ export async function savePracticals(ctx: ActiveContext, input: { offeringId: st
   // rows on a course with no practicals were written and then never shown, though the lab desk signed and counted them.
   if (!labStreams(await streamsOf(c.schoolId))) throw new RuleRefusal("streamRecords.refuseNoLabs", 409);
   if (!keepsPracticals(offering)) throw new RuleRefusal("streamRecords.refuseNoPracticals", 422, undefined, "offeringId");
-  if (input.performedOn > todayKey(c.timeZone)) throw new RuleRefusal("streamRecords.refuseFutureDay", 422, undefined, "performedOn");
-  const marks = new Map(input.entries.map((e) => [e.studentMembershipId, e.marks]));
-  const ids = [...marks.keys()];
+  const today = todayKey(c.timeZone);
+  if (input.performedOn > today || input.entries.some((e) => e.performedOn && e.performedOn > today)) throw new RuleRefusal("streamRecords.refuseFutureDay", 422, undefined, "performedOn");
+  const entries = new Map(input.entries.map((e) => [e.studentMembershipId, e]));
+  const ids = [...entries.keys()];
   const registered = await db.courseRegistration.count({ where: { offeringId: offering.id, status: "REGISTERED", studentMembershipId: { in: ids } } });
   if (registered !== ids.length) throw new RuleRefusal("streamRecords.refuseNotRegistered", 422, undefined, "entries");
-  const count = await db.$tenantTransaction(async (raw) => {
+  const { count, kept } = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     // The experiment's rows are held first (TA-208): a signature landing between the count and the writes waits, and one
     // that landed before is counted, so a signed row is never rewritten.
     await tx.$queryRaw`SELECT "id" FROM "PracticalRecord" WHERE "offeringId" = ${offering.id} AND "experimentNo" = ${input.experimentNo} FOR UPDATE`;
     const signed = await tx.practicalRecord.count({ where: { offeringId: offering.id, experimentNo: input.experimentNo, studentMembershipId: { in: ids }, signedAt: { not: null } } });
     if (signed) throw new RuleRefusal("streamRecords.refuseSigned", 409);
-    for (const id of ids) {
-      const data = { title: input.title.trim(), performedOn: input.performedOn, marks: marks.get(id) ?? null };
+    const saved = new Map((await tx.practicalRecord.findMany({ where: { offeringId: offering.id, experimentNo: input.experimentNo, studentMembershipId: { in: ids } }, select: { studentMembershipId: true, title: true, performedOn: true, marks: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } })).map((r) => [r.studentMembershipId, r]));
+    const kept: { studentMembershipId: string; name: string; marks: number | null; performedOn: string }[] = [];
+    // A blank mark for a student already recorded is a box nobody touched, not a correction, unless the entry carries its
+    // own day: another batch's experiment used to take the first batch's marks and day this way.
+    const changed = ids.filter((id) => !saved.has(id) || entries.get(id)!.marks !== null || entries.get(id)!.performedOn !== undefined || entries.get(id)!.was !== undefined);
+    let count = 0;
+    for (const id of changed) {
+      const entry = entries.get(id)!;
+      const now = saved.get(id);
+      // A title nobody touched on the form is not put back over a newer one.
+      const title = now && entry.was && entry.was.title === input.title.trim() ? now.title : input.title.trim();
+      // The whole form is sent, also the marks nobody touched: a form open since the morning would put the old ones back
+      // over a correction made meanwhile.
+      if (now && entry.was !== undefined) {
+        if (now.marks === entry.marks && now.performedOn === (entry.performedOn ?? input.performedOn) && now.title === title) continue;
+        if (!entry.was || entry.was.marks !== now.marks || entry.was.performedOn !== now.performedOn) {
+          kept.push({ studentMembershipId: id, name: nameOf(now.student.user), marks: now.marks, performedOn: now.performedOn });
+          continue;
+        }
+      }
+      count += 1;
+      const data = { title, performedOn: entry.performedOn ?? input.performedOn, marks: entry.marks };
       await tx.practicalRecord.upsert({ where: { offeringId_studentMembershipId_experimentNo: { offeringId: offering.id, studentMembershipId: id, experimentNo: input.experimentNo } }, create: { schoolId: c.schoolId, offeringId: offering.id, studentMembershipId: id, experimentNo: input.experimentNo, createdByUserId: c.userId, ...data }, update: data });
     }
-    return ids.length;
+    return { count, kept };
   });
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "streamRecords.practical.save", targetType: "CourseOffering", targetId: offering.id, meta: { experimentNo: input.experimentNo, entries: count } });
-  return { count };
+  if (count) await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "streamRecords.practical.save", targetType: "CourseOffering", targetId: offering.id, meta: { experimentNo: input.experimentNo, entries: count } });
+  return { count, ...(kept.length ? { kept } : {}) };
 }
 
 /** Rows signed by the offering's teacher, its department's HOD, or a member holding LAB_INCHARGE (any department's: the in-charge signs college-wide, R-8, decided 5 Oct 2026: keep); already-signed rows are left as they are. */
@@ -482,7 +547,7 @@ function refuseFiledMoot(filed: Set<number>, at: string): void {
   if (filed.has(year)) throw new RuleRefusal("riskDecisions.refuseMootFiled", 409, { year: `${year}-${String((year + 1) % 100).padStart(2, "0")}` }, "at");
 }
 
-/** A moot recorded (or corrected, by its id): the office, an HOD or a faculty member, at a college with LAW; every team member a student of the college. A correction is the office's, its author's or the law department's HOD's. */
+/** A moot recorded (or corrected, by its id): the office, an HOD or a faculty member, at a college with LAW, on a day that has come; every team member a student of the college. A correction is the office's, its author's or the law department's HOD's. */
 export async function saveMootCourt(ctx: ActiveContext, input: MootCourtSave): Promise<{ id: string }> {
   const c = await recordsCaller(ctx, ["ADMIN", "HOD", "FACULTY"]);
   if (!(await streamsOf(c.schoolId)).includes("LAW")) throw new RuleRefusal("streamRecords.refuseNotLaw", 409);
@@ -491,6 +556,8 @@ export async function saveMootCourt(ctx: ActiveContext, input: MootCourtSave): P
     const students = await db.membership.count({ where: { id: { in: ids }, schoolId: c.schoolId, role: "STUDENT" } });
     if (students !== ids.length) throw new RuleRefusal("streamRecords.refuseTeamMember", 422, undefined, "teams");
   }
+  // Every moot on record is counted in the year's return, so one is recorded once it is held.
+  if (input.at > todayKey(c.timeZone)) throw new RuleRefusal("streamRecords.refuseFutureDay", 422, undefined, "at");
   const data = { name: input.name.trim(), at: input.at, kind: input.kind, teamsJson: JSON.stringify(input.teams.map((t) => ({ name: t.name.trim(), membershipIds: [...new Set(t.membershipIds)], outcome: t.outcome }))), result: input.result.trim(), judgeNotes: input.judgeNotes.trim() };
   const filed = await bciFiledYears(c.schoolId);
   refuseFiledMoot(filed, input.at);
@@ -504,6 +571,19 @@ export async function saveMootCourt(ctx: ActiveContext, input: MootCourtSave): P
     if (!done.count) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   } else id = (await db.mootCourt.create({ data: { schoolId: c.schoolId, createdByUserId: c.userId, ...data }, select: { id: true } })).id;
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "streamRecords.moot.save", targetType: "MootCourt", targetId: id, meta: { kind: input.kind, teams: input.teams.length, edit: Boolean(input.id) } });
+  return { id };
+}
+
+/** A moot entered twice or never held, taken off the record by whoever may correct it, until its year's return is made; the audit keeps what it was and who removed it. */
+export async function removeMootCourt(ctx: ActiveContext, id: string): Promise<{ id: string }> {
+  const c = await recordsCaller(ctx, ["ADMIN", "HOD", "FACULTY"]);
+  const row = await db.mootCourt.findFirst({ where: { id, schoolId: c.schoolId }, select: { createdByUserId: true, at: true, kind: true, teamsJson: true } });
+  if (!row) throw new AccessError("access.entryNotFound", "NOT_FOUND");
+  if (!(await mayCorrectMoot(c, row.createdByUserId))) throw new AccessError("streamRecords.refuseNotYourMoot");
+  refuseFiledMoot(await bciFiledYears(c.schoolId), row.at);
+  const done = await db.mootCourt.deleteMany({ where: { id, schoolId: c.schoolId } });
+  if (!done.count) throw new AccessError("access.entryNotFound", "NOT_FOUND");
+  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "streamRecords.moot.remove", targetType: "MootCourt", targetId: id, meta: { at: row.at, kind: row.kind, teams: readJsonArray<Team>(row.teamsJson).length } });
   return { id };
 }
 
@@ -532,6 +612,7 @@ export async function streamRecordsSummary(ctx: ActiveContext, year?: number): P
   const c = await recordsCaller(ctx, ["ADMIN", "PRINCIPAL"]);
   const y = yearOrCurrent(year, c);
   const streams = await streamsOf(c.schoolId);
-  const [practical, lawInternshipsRow, teachingPractice, corps] = await Promise.all([practicalRecordSummary(c.schoolId, y), lawInternshipSummary(c.schoolId, y), teachingPracticeSummary(c.schoolId, y), nssSummary(c.schoolId, y)]);
-  return { year: y, streams, labs: labStreams(streams), law: streams.includes("LAW"), education: streams.includes("EDUCATION"), practical, lawInternships: lawInternshipsRow, teachingPractice, corps };
+  const reports = applicableFilings(streams).includes("NBA_SAR") && (await isModuleOn(c.schoolId, "IQAC"));
+  const [practical, lawInternshipsRow, teachingPractice, corps, nba] = await Promise.all([practicalRecordSummary(c.schoolId, y), lawInternshipSummary(c.schoolId, y), teachingPracticeSummary(c.schoolId, y), nssSummary(c.schoolId, y), reports ? nbaTile(c.schoolId) : undefined]);
+  return { year: y, streams, labs: labStreams(streams), law: streams.includes("LAW"), education: streams.includes("EDUCATION"), practical, lawInternships: lawInternshipsRow, teachingPractice, corps, ...(nba === undefined ? {} : { nba }) };
 }

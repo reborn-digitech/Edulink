@@ -65,14 +65,17 @@ describe("provisional until the coordinator signs (G4-15)", () => {
 
   it("every page that prints a NAAC or NIRF figure passes the status", () => {
     const read = (rel: string) => readFileSync(join(process.cwd(), "src", rel), "utf8");
-    for (const page of ["app/(app)/iqac/page.tsx", "app/(app)/iqac/simulator/page.tsx", "app/(app)/iqac/documents/page.tsx", "app/(app)/principal/accreditation/page.tsx"]) {
+    for (const page of ["app/(app)/iqac/page.tsx", "app/(app)/iqac/simulator/page.tsx", "app/(app)/iqac/documents/page.tsx"]) {
       expect(read(page), page).toContain("<NotAScore t={t} benchmarks={await benchmarkStatus(ctx.schoolId)} />");
     }
+    // Where NAAC grades the college by a manual of its own this page prints no figure of either, so nothing on it is provisional.
+    expect(read("app/(app)/principal/accreditation/page.tsx")).toContain("<NotAScore t={t} benchmarks={o.cycle?.ownManual ? null : await benchmarkStatus(ctx.schoolId)} />");
     const predictor = read("app/(app)/iqac/predictor/page.tsx");
-    expect(predictor).toContain("<NotAScore t={t} benchmarks={benchmarks} />");
-    expect(predictor).toContain("<BenchmarkListCard t={t} view={benchmarks} back={back} />");
+    expect(predictor).toContain("<NotAScore t={t} benchmarks={p.cycle.ownManual ? null : benchmarks} />");
+    expect(predictor).toContain("<BenchmarkListCard t={t} view={benchmarks} back={back} nirfOnly={Boolean(p.cycle.ownManual)} />");
     expect(read("app/(app)/principal/college/page.tsx")).toContain("<BenchmarkLabel t={t} status={await benchmarkStatus(ctx.schoolId)} />");
-    const insights = read("components/iqac/insights.tsx");
+    // One file for each accreditation body since 23 December 2026; insights.tsx passes their names on.
+    const insights = ["insights-naac.tsx", "insights-nba.tsx", "insights-nirf.tsx"].map((file) => read(`components/iqac/${file}`)).join("\n");
     expect(insights.match(/<InsightsNotAScore t=\{t\} benchmarks=\{insights\.benchmarks\} \/>/g)).toHaveLength(3);
   });
 });

@@ -12,6 +12,8 @@ import {
   type DriveUpdate,
   type DriveView,
   type EligibilityRule,
+  type OfferKind,
+  type OfferKindSave,
   type OfferView,
   type PlacementProfileSave,
   type PlacementRecord,
@@ -33,7 +35,7 @@ import { readJson, writeJson } from "./json";
 import { dateKeyInZone, isDateKey, todayKey } from "./dates";
 import { EMPTY_RECORD, placementRecords } from "./placement-record";
 import { softSkillsCompletions } from "./soft-skills-count";
-import { applicationStatus, evaluateEligibility, lakhOf, offerNeedsConfirm, seasonBatchFor } from "./placement-rules";
+import { JOB_OFFERS, applicationStatus, evaluateEligibility, isInternshipOffer, lakhOf, offerKindOf, offerNeedsConfirm, seasonBatchFor } from "./placement-rules";
 
 export { applicationStatus, evaluateEligibility, seasonBatchFor };
 import type { ActiveContext } from "./session";
@@ -57,6 +59,9 @@ import type { Role } from "./constants";
  * is not eligible again unless the cell has granted them the dream flag and
  * the drive's best package is at least the college's dream ratio times the
  * accepted one; an offer made under that rule is marked `dreamException`.
+ * An internship offer (placement-rules.ts) stands outside the rule both ways:
+ * accepted, it closes no drive, and it may be made to and accepted by a
+ * student who has a job offer without touching it.
  *
  * WHERE AN APPLICATION STANDS is computed on read from the round results
  * (round 0 is the shortlist) and the offers, the host's rows — never stored
@@ -153,10 +158,10 @@ export async function rollOf(schoolId: string, onlyIds?: readonly string[]): Pro
   return rows.map((r) => ({ id: r.id, userId: r.userId, name: nameOf(r.user) }));
 }
 
-/** Each student's best accepted offer, from every college's rows the reader may see (a pooled drive's host's too). */
+/** Each student's best accepted offer, an internship being none, from every college's rows the reader may see (a pooled drive's host's too). */
 async function acceptedOffers(studentIds: readonly string[]): Promise<Map<string, number>> {
   if (studentIds.length === 0) return new Map();
-  const rows = await db.offer.findMany({ where: { studentMembershipId: { in: [...studentIds] }, acceptedAt: { not: null }, declinedAt: null }, select: { studentMembershipId: true, packageRupees: true } });
+  const rows = await db.offer.findMany({ where: { studentMembershipId: { in: [...studentIds] }, acceptedAt: { not: null }, declinedAt: null, ...JOB_OFFERS }, select: { studentMembershipId: true, packageRupees: true } });
   const best = new Map<string, number>();
   for (const r of rows) best.set(r.studentMembershipId, Math.max(best.get(r.studentMembershipId) ?? 0, r.packageRupees));
   return best;
@@ -234,7 +239,7 @@ function nextAtOf(rounds: DriveRound[], schedule: { at: string }[], now: Date): 
   return times[0] ?? null;
 }
 
-type OfferRow = { id: string; driveId: string; studentMembershipId: string; packageRupees: number; letterFileId: string | null; acceptedAt: Date | null; declinedAt: Date | null; joinedAt: Date | null; dreamException: boolean; createdAt: Date };
+type OfferRow = { id: string; driveId: string; studentMembershipId: string; packageRupees: number; kind: string | null; letterFileId: string | null; acceptedAt: Date | null; declinedAt: Date | null; joinedAt: Date | null; dreamException: boolean; createdAt: Date };
 /** Offers as views. `names` (membership id → name) when the reader cannot read the memberships — a recruiter reads names off the applications. */
 export async function offerViews(rows: readonly OfferRow[], names?: ReadonlyMap<string, string>): Promise<OfferView[]> {
   if (rows.length === 0) return [];
@@ -252,6 +257,7 @@ export async function offerViews(rows: readonly OfferRow[], names?: ReadonlyMap<
     studentMembershipId: o.studentMembershipId,
     studentName: nameOfMember.get(o.studentMembershipId) ?? "",
     packageRupees: o.packageRupees,
+    kind: offerKindOf(o.kind),
     hasLetter: Boolean(o.letterFileId),
     letterFileId: o.letterFileId,
     acceptedAt: o.acceptedAt?.toISOString() ?? null,
@@ -262,7 +268,7 @@ export async function offerViews(rows: readonly OfferRow[], names?: ReadonlyMap<
   }));
 }
 
-const OFFER_SELECT = { id: true, driveId: true, studentMembershipId: true, packageRupees: true, letterFileId: true, acceptedAt: true, declinedAt: true, joinedAt: true, dreamException: true, createdAt: true } as const;
+const OFFER_SELECT = { id: true, driveId: true, studentMembershipId: true, packageRupees: true, kind: true, letterFileId: true, acceptedAt: true, declinedAt: true, joinedAt: true, dreamException: true, createdAt: true } as const;
 
 /**
  * The applications to a drive a reader may see, as views: `filter` narrows
@@ -318,13 +324,16 @@ async function schoolNames(ids: readonly string[]): Promise<Map<string, string>>
 async function summaries(rows: NonNullable<DriveRow>[], readerSchoolId: string): Promise<DriveSummary[]> {
   if (rows.length === 0) return [];
   const ids = rows.map((d) => d.id);
-  const [apps, offers, hosts] = await Promise.all([
+  const [apps, offers, unmarked, hosts] = await Promise.all([
     db.driveApplication.groupBy({ by: ["driveId"], where: { driveId: { in: ids }, withdrawnAt: null }, _count: { _all: true } }),
     db.offer.groupBy({ by: ["driveId"], where: { driveId: { in: ids } }, _count: { _all: true } }),
+    // Only the host's cell can mark an offer, so a guest is told of none.
+    db.offer.groupBy({ by: ["driveId"], where: { driveId: { in: rows.filter((d) => d.schoolId === readerSchoolId).map((d) => d.id) }, kind: null, declinedAt: null }, _count: { _all: true } }),
     schoolNames(rows.map((d) => d.schoolId)),
   ]);
   const appCount = new Map(apps.map((a) => [a.driveId, a._count._all]));
   const offerCount = new Map(offers.map((a) => [a.driveId, a._count._all]));
+  const unmarkedCount = new Map(unmarked.map((a) => [a.driveId, a._count._all]));
   const now = new Date();
   return rows.map((d) => ({
     id: d.id,
@@ -341,6 +350,7 @@ async function summaries(rows: NonNullable<DriveRow>[], readerSchoolId: string):
     nextAt: nextAtOf(readRounds(d.rounds), readSchedule(d.schedule), now),
     applicants: appCount.get(d.id) ?? 0,
     offers: offerCount.get(d.id) ?? 0,
+    unmarkedOffers: unmarkedCount.get(d.id) ?? 0,
     createdAt: d.createdAt.toISOString(),
   }));
 }
@@ -779,9 +789,10 @@ class OfferChangedMeanwhile extends Error {}
  * An offer to a candidate who reached the end (or whom the company selects).
  * THE ONE-OFFER RULE: a candidate who has accepted another offer receives
  * this one only under the dream rule (the flag, and this package at least
- * the ratio times the accepted one), and the offer says so.
+ * the ratio times the accepted one), and the offer says so. An internship is
+ * outside the rule. `kind` left out (a phone in use) leaves the offer unmarked.
  */
-export async function recordOffer(actor: DriveActor, input: { studentMembershipId: string; packageRupees: number; letterFileId: string | null; confirmedHigh?: boolean }, opts: { storedFileId?: string | null } = {}): Promise<OfferView> {
+export async function recordOffer(actor: DriveActor, input: { studentMembershipId: string; packageRupees: number; letterFileId: string | null; confirmedHigh?: boolean; kind?: OfferKind }, opts: { storedFileId?: string | null } = {}): Promise<OfferView> {
   const d = actor.drive;
   if (!(RECRUITER_LIVE_STATUSES as readonly string[]).includes(d.status)) throw new RuleRefusal("placement.refuseNotLive", 409);
   // The package is the schema's (offerSaveSchema) whichever door calls: never negative, never absurd (S-19).
@@ -801,13 +812,14 @@ export async function recordOffer(actor: DriveActor, input: { studentMembershipI
     accepted: (await acceptedOffers([input.studentMembershipId])).get(input.studentMembershipId) ?? null,
     profile: await db.placementProfile.findUnique({ where: { studentMembershipId: input.studentMembershipId }, select: { dreamFlag: true } }),
   }));
+  const existing = await db.offer.findUnique({ where: { driveId_studentMembershipId: { driveId: d.id, studentMembershipId: input.studentMembershipId } }, select: { id: true, acceptedAt: true, declinedAt: true, packageRupees: true, kind: true, updatedAt: true } });
+  const kind = input.kind ?? offerKindOf(existing?.kind);
   let dream = false;
-  if (accepted !== null) {
+  if (accepted !== null && kind !== "INTERNSHIP") {
     if (!profile?.dreamFlag || input.packageRupees < Math.ceil(accepted * settings.dreamRatio)) throw new RuleRefusal("placement.refuseOneOffer", 409);
     dream = true;
   }
   const key = { driveId_studentMembershipId: { driveId: d.id, studentMembershipId: input.studentMembershipId } };
-  const existing = await db.offer.findUnique({ where: key, select: { id: true, acceptedAt: true, declinedAt: true, packageRupees: true, updatedAt: true } });
   // A decline is an answer as an acceptance is (answerOffer): an edit would erase it (TA-312).
   if (existing?.acceptedAt || existing?.declinedAt) throw new RuleRefusal("placement.refuseOfferAnswered", 409);
   // From the phone, an upload ticket of the actor's, spent here; from the web page, a file its own action has just stored.
@@ -824,9 +836,9 @@ export async function recordOffer(actor: DriveActor, input: { studentMembershipI
         const tx = raw as Tx;
         let o: OfferRow;
         if (!existing) {
-          o = await tx.offer.create({ data: { schoolId: d.schoolId, driveId: d.id, studentMembershipId: input.studentMembershipId, packageRupees: input.packageRupees, letterFileId, dreamException: dream, byUserId: actor.userId }, select: OFFER_SELECT });
+          o = await tx.offer.create({ data: { schoolId: d.schoolId, driveId: d.id, studentMembershipId: input.studentMembershipId, packageRupees: input.packageRupees, kind, letterFileId, dreamException: dream, byUserId: actor.userId }, select: OFFER_SELECT });
         } else {
-          const changed = await tx.offer.updateMany({ where: { id: existing.id, updatedAt: existing.updatedAt, acceptedAt: null, declinedAt: null }, data: { packageRupees: input.packageRupees, ...(letterFileId ? { letterFileId } : {}), dreamException: dream, byUserId: actor.userId } });
+          const changed = await tx.offer.updateMany({ where: { id: existing.id, updatedAt: existing.updatedAt, acceptedAt: null, declinedAt: null }, data: { packageRupees: input.packageRupees, kind, ...(letterFileId ? { letterFileId } : {}), dreamException: dream, byUserId: actor.userId } });
           if (changed.count !== 1) throw new OfferChangedMeanwhile();
           o = await tx.offer.findUniqueOrThrow({ where: { id: existing.id }, select: OFFER_SELECT });
         }
@@ -843,7 +855,7 @@ export async function recordOffer(actor: DriveActor, input: { studentMembershipI
     throw new RuleRefusal("placement.refuseOfferChangedMeanwhile", 409, { offer: lakhOf(stands?.packageRupees ?? 0) }, "packageRupees");
   }
   await forSchool(app.schoolId, () => notify({ userId: app.studentUserId, schoolId: app.schoolId, kind: "SYSTEM", titleKey: "placement.notifOffer", titleVars: { company: d.company.name, title: d.title }, url: "/student/placement" })).catch((error) => console.error("[placement] offer notice failed", error));
-  await forSchool(d.schoolId, () => audit({ schoolId: d.schoolId, actorUserId: actor.userId, action: "placement.offer", targetType: "Offer", targetId: offer.id, meta: { driveId: d.id, packageRupees: input.packageRupees, ...(existing ? { previousPackageRupees: existing.packageRupees } : {}), dream, letter: Boolean(letterFileId), via: actor.via, ...(high ? { confirmedHigh: true, drivePackageMaxRupees: d.packageMaxRupees } : {}) } }));
+  await forSchool(d.schoolId, () => audit({ schoolId: d.schoolId, actorUserId: actor.userId, action: "placement.offer", targetType: "Offer", targetId: offer.id, meta: { driveId: d.id, packageRupees: input.packageRupees, kind, ...(existing ? { previousPackageRupees: existing.packageRupees } : {}), dream, letter: Boolean(letterFileId), via: actor.via, ...(high ? { confirmedHigh: true, drivePackageMaxRupees: d.packageMaxRupees } : {}) } }));
   // The name off the application, as applicationViews reads it: a recruiter (or a pooled drive's host) cannot read
   // the student's membership, and the toast read "Offer recorded for ; they are told" (A3-journeys-18).
   const student = await db.user.findUnique({ where: { id: app.studentUserId }, select: { name: true, preferredName: true } });
@@ -866,6 +878,45 @@ export async function recordJoined(actor: DriveActor, offerId: string, joinedOn:
   // The name off the application, as recordOffer reads it: a recruiter cannot read the membership, and the answer
   // carried studentName "" (QA-48).
   return (await offerViews([row], await applicantNames(d.id, [row.studentMembershipId])))[0]!;
+}
+
+/**
+ * The cell says what an offer of its own drive is for: a job, an internship, or an internship that may lead to a job. Also
+ * once the offer is answered and the drive closed, since the offers made before 23 December 2026 were never marked and the
+ * figures count them as jobs until they are. An accepted internship is not made a job beside another accepted job: the
+ * student holds one. The marks move the figures at once; a published season stays as published until published again.
+ *
+ * The pay of an internship is not the pay of the job it became, and an offer may stand with none (0): the mark that makes
+ * it a job then says the job's pay, or 0 while it is not known. A job's own pay stays as it was accepted.
+ */
+export async function setOfferKind(actor: DriveActor, offerId: string, kind: OfferKind, { packageRupees: pay, confirmedHigh }: Omit<OfferKindSave, "kind"> = {}): Promise<OfferView> {
+  const d = actor.drive;
+  const o = await db.offer.findFirst({ where: { id: offerId, driveId: d.id }, select: OFFER_SELECT });
+  if (!o || actor.via !== "CELL") throw new AccessError("placement.noSuchOffer", "NOT_FOUND");
+  const app = await db.driveApplication.findFirst({ where: { driveId: d.id, studentMembershipId: o.studentMembershipId }, select: { schoolId: true } });
+  const names = await applicantNames(d.id, [o.studentMembershipId]);
+  if (o.kind === kind && pay === undefined) return (await offerViews([o], names))[0]!;
+  if (pay !== undefined && confirmedHigh !== true && offerNeedsConfirm(pay, d.packageMaxRupees)) throw new RuleRefusal("placement.confirmHighOffer", 409, { offer: lakhOf(pay), max: lakhOf(d.packageMaxRupees) }, "packageRupees");
+  // The student's other acceptances may stand at another college's drive, which this cell cannot read: their own college can.
+  const homeId = app?.schoolId ?? d.schoolId;
+  const row = await forTenant({ schoolIds: [...new Set([d.schoolId, homeId])], userId: actor.userId, joinCode: null, isSuperuser: false }, () =>
+    db.$tenantTransaction(async (raw) => {
+      const tx = raw as Tx;
+      // The student's row first, as answerOffer takes it: an acceptance pressed at this moment waits for the mark.
+      await tx.$queryRaw`SELECT "id" FROM "Membership" WHERE "id" = ${o.studentMembershipId} FOR UPDATE`;
+      const now = await tx.offer.findUniqueOrThrow({ where: { id: offerId }, select: OFFER_SELECT });
+      if (isInternshipOffer(now) && kind !== "INTERNSHIP" && now.acceptedAt && !now.declinedAt) {
+        const other = await tx.offer.findFirst({ where: { studentMembershipId: now.studentMembershipId, id: { not: offerId }, acceptedAt: { not: null }, declinedAt: null, ...JOB_OFFERS }, select: { id: true } });
+        if (other) throw new RuleRefusal("placement.refuseSecondJob", 409, undefined, "kind");
+      }
+      const unsaid = now.packageRupees === 0 || isInternshipOffer(now);
+      if (pay === undefined && kind !== "INTERNSHIP" && kind !== now.kind && unsaid) throw new RuleRefusal("placement.askJobPay", 422, undefined, "packageRupees");
+      if (pay !== undefined && !unsaid && !(now.kind === "INTERNSHIP_TO_JOB" && kind === "JOB")) throw new RuleRefusal("placement.refuseJobPayStands", 409);
+      return tx.offer.update({ where: { id: offerId }, data: { kind, packageRupees: pay }, select: OFFER_SELECT });
+    }),
+  );
+  await forSchool(d.schoolId, () => audit({ schoolId: d.schoolId, actorUserId: actor.userId, action: "placement.offer.kind", targetType: "Offer", targetId: offerId, meta: { driveId: d.id, kind, before: o.kind, ...(pay === undefined ? {} : { packageRupees: pay, previousPackageRupees: o.packageRupees }) } }));
+  return (await offerViews([row], names))[0]!;
 }
 
 /** Applicants' names off their applications (studentUserId), for a reader who may not read the memberships: a recruiter, a pooled drive's host. */
@@ -894,7 +945,7 @@ export async function listPlacementStudents(ctx: ActiveContext) {
   const [records, profiles, offers, softSkills] = await Promise.all([
     placementRecords(cell.schoolId, ids, todayKey(await zoneOf(cell.schoolId))),
     db.placementProfile.findMany({ where: { schoolId: cell.schoolId, studentMembershipId: { in: ids } } }),
-    db.offer.findMany({ where: { studentMembershipId: { in: ids } }, select: { studentMembershipId: true, packageRupees: true, acceptedAt: true, declinedAt: true } }),
+    db.offer.findMany({ where: { studentMembershipId: { in: ids } }, select: { studentMembershipId: true, packageRupees: true, kind: true, acceptedAt: true, declinedAt: true } }),
     softSkillsCompletions(cell.schoolId, ids),
   ]);
   const profileOf = new Map(profiles.map((p) => [p.studentMembershipId, p]));
@@ -903,7 +954,7 @@ export async function listPlacementStudents(ctx: ActiveContext) {
     students: roll.map((s) => {
       const p = profileOf.get(s.id);
       const mine = offers.filter((o) => o.studentMembershipId === s.id);
-      const accepted = mine.filter((o) => o.acceptedAt && !o.declinedAt).map((o) => o.packageRupees);
+      const accepted = mine.filter((o) => o.acceptedAt && !o.declinedAt && !isInternshipOffer(o)).map((o) => o.packageRupees);
       return {
         studentMembershipId: s.id,
         name: s.name,
@@ -1025,7 +1076,8 @@ export async function withdrawApplication(ctx: ActiveContext, driveId: string): 
 
 /**
  * The student answers an offer. Accepting a second offer is allowed only for
- * one made under the dream rule, and declines the earlier acceptance. The
+ * one made under the dream rule, and declines the earlier acceptance; an
+ * internship neither declines a job nor is declined by one. The
  * offer is the host's row: a pooled drive's guest's answer is written under
  * the host's binding once the offer is found to be theirs.
  */
@@ -1049,8 +1101,10 @@ export async function answerOffer(ctx: ActiveContext, offerId: string, accept: b
       const tx = raw as Tx;
       await tx.$queryRaw`SELECT "id" FROM "Membership" WHERE "id" = ${me.membershipId} FOR UPDATE`;
       let earlier: { id: string; schoolId: string }[] = [];
-      if (accept) {
-        earlier = await tx.offer.findMany({ where: { studentMembershipId: me.membershipId, acceptedAt: { not: null }, declinedAt: null, id: { not: offerId } }, select: { id: true, schoolId: true } });
+      // The kind is read under the lock: the cell may have marked the offer since it was drawn.
+      const { kind } = await tx.offer.findUniqueOrThrow({ where: { id: offerId }, select: { kind: true } });
+      if (accept && !isInternshipOffer({ kind })) {
+        earlier = await tx.offer.findMany({ where: { studentMembershipId: me.membershipId, acceptedAt: { not: null }, declinedAt: null, id: { not: offerId }, ...JOB_OFFERS }, select: { id: true, schoolId: true } });
         if (earlier.length > 0 && !o.dreamException) throw new RuleRefusal("placement.refuseOneOffer", 409);
         // An offer made at a college this transaction is not bound to (made since the read above): answer again.
         if (earlier.some((e) => !schoolIds.includes(e.schoolId))) throw new RuleRefusal("placement.refuseOfferAnswered", 409);

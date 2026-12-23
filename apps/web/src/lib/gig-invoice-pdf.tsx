@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
 });
 
 type T = (key: TranslationKey, vars?: Record<string, string | number>) => string;
-const wordsOf = (locale: Locale): T => translatorFor(dictionaryFor(locale));
+const wordsOf = (locale: Locale, atCollege = false): T => translatorFor(dictionaryFor(locale), atCollege);
 
 /** ₹1,250.00 — the invoice's figures carry paise, as a tax invoice must. */
 function money(paise: number, locale: Locale): string {
@@ -204,7 +204,7 @@ export async function renderInvoicePdf(inv: InvoiceView): Promise<Buffer> {
 }
 
 function ReceiptPage({ r, locale }: { r: ReceiptView; locale: Locale }) {
-  const t = wordsOf(locale);
+  const t = wordsOf(locale, r.atCollege);
   const rows: [string, string][] = [
     [t("gigs.rcptNumber"), r.receiptNumber],
     [t("gigs.rcptDate"), day(r.paidAt)],

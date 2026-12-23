@@ -329,6 +329,18 @@ export function utcInstantOfLocalInput(value: string): string | null {
 }
 
 /**
+ * The same box read on the college's clock, India's, for the forms whose page prints the time that way: a squad's round, a
+ * company's visit, an alumni talk. `new Date(value)` read it in the server's own zone, so on a server set to UTC a round
+ * typed as 10:00 PM was shown as 3:30 AM of the next day.
+ */
+export function indiaInstantOfLocalInput(value: string): string | null {
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value.trim());
+  if (!match) return null;
+  const at = new Date(`${match[1]}T${match[2]}:${match[3]}:${match[4] ?? "00"}.000+05:30`);
+  return Number.isNaN(at.getTime()) ? null : at.toISOString();
+}
+
+/**
  * "in 5 days", "3 hours ago" — for due dates and activity feeds. A PHRASE, not
  * a date — so unlike every formatter above it takes the reader's locale: a
  * Hindi screen reading "देय in 5 days" is two languages in one breath.

@@ -141,18 +141,18 @@ export async function buildPayroll(db: Db, school: { id: string; code: string },
       // The ECR as the app cuts it, for the one file the fixture has.
       const ecr = slips
         .map((s) => {
-          const lines = JSON.parse(s.linesJson) as { code: string; paise: number; basePaise?: number; epsPaise?: number; epsBasePaise?: number }[];
+          const lines = JSON.parse(s.linesJson) as { code: string; paise: number; basePaise?: number; epsPaise?: number; epsBasePaise?: number; edliBasePaise?: number }[];
           const ee = lines.find((l) => l.code === "PF_EMPLOYEE");
           const er = lines.find((l) => l.code === "PF_EMPLOYER");
           const uan = people.find((p) => p.id === s.membershipId)!.uan;
           if (!ee) return null;
           const r2 = (p: number) => Math.round(p / 100);
-          return [uan, s.staffName.toUpperCase(), r2(s.grossPaise), r2(ee.basePaise ?? 0), r2(er?.epsBasePaise ?? 0), r2(er?.epsBasePaise ?? 0), r2(ee.paise), r2(er?.epsPaise ?? 0), r2((er?.paise ?? 0) - (er?.epsPaise ?? 0)), 0, 0].join("#~#");
+          return [uan, s.staffName.toUpperCase(), r2(s.grossPaise), r2(ee.basePaise ?? 0), r2(er?.epsBasePaise ?? 0), r2(ee.edliBasePaise ?? 0), r2(ee.paise), r2(er?.epsPaise ?? 0), r2((er?.paise ?? 0) - (er?.epsPaise ?? 0)), 0, 0].join("#~#");
         })
         .filter(Boolean);
       const content = ecr.length ? ecr.join("\n") + "\n" : "";
       const pfTotal = slips.reduce((a, s) => a + (JSON.parse(s.linesJson) as { code: string; paise: number }[]).filter((l) => l.code === "PF_EMPLOYEE" || l.code === "PF_EMPLOYER").reduce((b, l) => b + l.paise, 0), 0);
-      await tx.payrollExport.create({ data: { schoolId, runId: r.id, kind: "PF_ECR", fileName: `${school.code}-pf-ecr-${ZZ_PAYROLL_MONTH}.txt`, sha256: createHash("sha256").update(content).digest("hex"), rows: ecr.length, totalPaise: pfTotal, createdByUserId: adminUserId } });
+      await tx.payrollExport.create({ data: { schoolId, runId: r.id, kind: "PF_ECR", fileName: `${school.code}PFECR${ZZ_PAYROLL_MONTH}.txt`.replace(/[^A-Za-z0-9.]/g, ""), sha256: createHash("sha256").update(content).digest("hex"), rows: ecr.length, totalPaise: pfTotal, createdByUserId: adminUserId } });
     });
   }
   const [salaries, slips] = await Promise.all([db.staffSalary.count({ where: { schoolId } }), db.payslip.count({ where: { schoolId } })]);

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { realDateKey } from "./calendar-keys";
+import { FEE_MOST_PAISE as MOST_PAISE } from "./fees";
 
 /**
  * college-office: the coded lists and the door shapes of the college office
@@ -19,6 +20,7 @@ const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date");
 const iso = z.string().datetime();
 const isoOrNull = iso.nullable();
 const paise = z.number().int().min(0);
+const OVER = "collegeOffice.refuseAmountOver";
 const trimmed = (min: number, max: number) => z.string().trim().min(min).max(max);
 
 /* ---------------------------------------------------------------------- */
@@ -37,6 +39,58 @@ export const COLLEGE_CATEGORIES = ["OPEN", "SC", "ST", "OBC", "VJNT", "SBC", "EW
 export const collegeCategorySchema = z.enum(COLLEGE_CATEGORIES);
 export type CollegeCategory = z.infer<typeof collegeCategorySchema>;
 
+/**
+ * TWO FACTS THE LIST ABOVE MIXES (the owner's answer of 22 December 2026, "Two separate facts"): the student's own social
+ * category, and the kind of seat they were admitted on. COLLEGE_CATEGORIES stays, as THE FEE GROUP: which fee structure a
+ * student is asked. It is worked out from the two once, when the enrolment is made, and never rewritten, so no fee moves
+ * when the two facts are filled in (apps/web/src/lib/category-seat.ts and programme-enrolment.ts).
+ *
+ * THE STUDENT'S OWN SOCIAL CATEGORY AT A COLLEGE. The schools' list (PUPIL_CATEGORIES, certificates.ts) stays theirs.
+ * The groups after OBC are the State of Maharashtra's own and are offered only where the college's State is Maharashtra.
+ * Source: State CET Cell, information brochure 2026-27, rule 6, whose Nomadic Tribes 1, 2 and 3 are NT-B, NT-C and NT-D.
+ */
+export const SOCIAL_CATEGORIES = ["GENERAL", "EWS", "SC", "ST", "OBC", "SEBC", "SBC", "VJ", "NT_B", "NT_C", "NT_D"] as const;
+export const socialCategorySchema = z.enum(SOCIAL_CATEGORIES);
+export type SocialCategory = z.infer<typeof socialCategorySchema>;
+export const MAHARASHTRA_SOCIAL_CATEGORIES = ["SEBC", "SBC", "VJ", "NT_B", "NT_C", "NT_D"] as const satisfies readonly SocialCategory[];
+
+/**
+ * The fee group each social category is asked by: the group's own fee on every seat that has none of its own (the
+ * owner's answer of 22 December 2026, "Their group's fee"). NT is what a record from before says, the group not said.
+ */
+export const FEE_GROUP_OF_CATEGORY = {
+  GENERAL: "OPEN", EWS: "EWS", SC: "SC", ST: "ST", OBC: "OBC", SEBC: "OBC", SBC: "SBC", VJ: "VJNT", NT_B: "VJNT", NT_C: "VJNT", NT_D: "VJNT", NT: "VJNT",
+} as const satisfies Record<SocialCategory | "NT", CollegeCategory>;
+
+/** THE KIND OF SEAT, one per enrolment. SC to EWS are seats reserved for that group. */
+export const SEAT_KINDS = ["OPEN", "SC", "ST", "OBC", "SEBC", "SBC", "VJ", "NT_B", "NT_C", "NT_D", "EWS", "TFWS", "MINORITY", "INSTITUTE", "MANAGEMENT", "NRI"] as const;
+export const seatKindSchema = z.enum(SEAT_KINDS);
+export type SeatKind = z.infer<typeof seatKindSchema>;
+/** The kinds that are reserved seats: what a return on reserved seats counts, both set aside and filled. */
+export const RESERVED_SEAT_KINDS = ["SC", "ST", "OBC", "SEBC", "SBC", "VJ", "NT_B", "NT_C", "NT_D", "EWS"] as const satisfies readonly SeatKind[];
+
+/**
+ * WHOM A SEAT WAS SET ASIDE FOR within its kind. It is said of the SEAT and is never read as a fact about the student:
+ * no certificate number, percentage or type of disability is asked or kept with it (decision 0002, amendment of 23
+ * December 2026).
+ */
+export const SEAT_SHARES = ["WOMEN", "OTHER_STATE", "DISABILITY", "DEFENCE", "ORPHAN"] as const;
+export const seatShareSchema = z.enum(SEAT_SHARES);
+export type SeatShare = z.infer<typeof seatShareSchema>;
+
+/** A round's seats by kind and share, {"SC":8,"SC/WOMEN":2}: eight seats, two of the eight for women. */
+export const seatPlanSchema = z.record(z.string(), z.number().int().min(0).max(5000)).superRefine((plan, ctx) => {
+  const shares = new Map<string, number>();
+  for (const [key, seats] of Object.entries(plan)) {
+    const [kind = "", share, more] = key.split("/");
+    const known = (SEAT_KINDS as readonly string[]).includes(kind) && more === undefined && (share === undefined || (SEAT_SHARES as readonly string[]).includes(share));
+    if (!known) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "seat", path: [key] });
+    else if (share !== undefined) shares.set(kind, (shares.get(kind) ?? 0) + seats);
+  }
+  for (const [kind, seats] of shares) if (seats > (plan[kind] ?? 0)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: "share", path: [kind] });
+});
+export type SeatPlan = z.infer<typeof seatPlanSchema>;
+
 /** The quota a seat was filled under: the CET Cell's CAP rounds, the institute-level round, management, NRI, a minority institution's quota, the tuition-fee-waiver scheme. */
 export const ADMISSION_QUOTAS = ["CAP", "INSTITUTE", "MANAGEMENT", "NRI", "MINORITY", "TFWS"] as const;
 export const admissionQuotaSchema = z.enum(ADMISSION_QUOTAS);
@@ -51,8 +105,8 @@ export const COLLEGE_APPLICATION_STATUSES = ["APPLIED", "SCRUTINY", "OFFERED", "
 export const collegeApplicationStatusSchema = z.enum(COLLEGE_APPLICATION_STATUSES);
 export type CollegeApplicationStatus = z.infer<typeof collegeApplicationStatusSchema>;
 
-/** The documents the scrutiny checks: caste and income certificates, domicile, a gap certificate, a migration certificate, the mark sheets. */
-export const SCRUTINY_DOCUMENTS = ["caste", "income", "domicile", "gap", "migration", "marksheets"] as const;
+/** The documents the scrutiny checks: caste and income certificates, domicile, a gap certificate, a migration certificate, the mark sheets, and the last institution's report on conduct (UGC ragging regulations 2009, 6.1(f)): asked of every applicant, and holding up no offer. */
+export const SCRUTINY_DOCUMENTS = ["caste", "income", "domicile", "gap", "migration", "marksheets", "conduct"] as const;
 export const scrutinyDocumentSchema = z.enum(SCRUTINY_DOCUMENTS);
 export type ScrutinyDocument = z.infer<typeof scrutinyDocumentSchema>;
 export const SCRUTINY_STATUSES = ["PENDING", "VERIFIED", "REJECTED"] as const;
@@ -109,10 +163,56 @@ export const REFUND_SLABS = [
   { code: "WITHIN_30_AFTER", fromDaysBeforeLast: null, toDaysAfterLast: 30, percent: 50, processing: false },
   { code: "NONE", fromDaysBeforeLast: null, toDaysAfterLast: null, percent: 0, processing: false },
 ] as const;
-export type RefundSlabCode = (typeof REFUND_SLABS)[number]["code"];
+export type RefundSlabCode = (typeof REFUND_SLABS)[number]["code"] | "UGC_WHOLE" | "UGC_LESS_1000" | "AICTE_BEFORE_START" | "AICTE_SEAT_REFILLED" | "AICTE_SEAT_NOT_FILLED";
 export const REFUND_SLAB_SOURCE = { title: "UGC notification on refund of fees, F.No.1-3/2007(CPP-II)", dated: "2018-04-23", reiterated: "2024-06-04" } as const;
 /** The processing charge on a full refund: 5 % of the fee, at most ₹5,000 (in paise). */
 export const REFUND_PROCESSING = { percent: 5, capPaise: 500_000 } as const;
+/**
+ * THE RULE A CANCELLATION IS REFUNDED UNDER, confirmed by the office once for each admission round (the owner's
+ * decision of 23 December 2026, "Once per round"): the platform suggests it from the programme's council
+ * (councilRefundRule), and every cancellation in the round then follows it.
+ *   UGC_2018 … the slabs above.
+ *   UGC_2024 … the UGC's 2024-25 policy, which its letter D.O. No. F.12-5/2024 of 27 October 2025 keeps until it is
+ *              replaced: the whole fee to a first announced day, all but ₹1,000 to a second, then the slabs above.
+ *   AICTE …    the AICTE Approval Process Handbook 2024-27, clause 6.45: at most ₹1,000 kept before the course starts;
+ *              after it, where the seat is filled again, ₹1,000 and a share of the monthly fee and hostel rent, and
+ *              where it is not, the refundable deposit alone goes back. The refund is to be paid within 7 days.
+ * The announced days are kept on the round with the rule.
+ */
+export const REFUND_RULES = ["UGC_2018", "UGC_2024", "AICTE"] as const;
+export const refundRuleSchema = z.enum(REFUND_RULES);
+export type RefundRule = z.infer<typeof refundRuleSchema>;
+/** What the two newer rules let a college keep, in paise: ₹1,000. */
+export const REFUND_FLAT_KEEP_PAISE = 100_000;
+/** The days a technical college has to pay the refund (AICTE handbook 2024-27, clause 6.45). */
+export const AICTE_REFUND_DAYS = 7;
+/**
+ * The rule a programme's council points to: the technical council's for a programme that answers to it, else the UGC's
+ * policy of 2024-25. The slabs of 2018 are never suggested by themselves: a college that is under them says so.
+ */
+export const councilRefundRule = (regulator: string | null | undefined): RefundRule => (regulator === "AICTE" ? "AICTE" : "UGC_2024");
+/** The days each rule is read by. */
+export const REFUND_RULE_DAYS = {
+  UGC_2018: ["lastDateKey"],
+  UGC_2024: ["wholeUntilKey", "flatUntilKey", "lastDateKey"],
+  AICTE: ["classesStartKey"],
+} as const satisfies Record<RefundRule, readonly string[]>;
+/** A round's own refund rule and its announced days. It is confirmed once it names a rule or says `byCouncil`; every cancellation in the round follows it. */
+export const refundRulesSchema = z.object({
+  rule: refundRuleSchema.optional(),
+  /** In place of a rule, for a round that holds programmes of more than one council: each programme by its own council's (councilRefundRule). */
+  byCouncil: z.boolean().optional(),
+  /** The formally notified last date of admission. */
+  lastDateKey: realDateKey.optional(),
+  /** UGC_2024: the day the whole fee is returned until, and the day all but ₹1,000 is. */
+  wholeUntilKey: realDateKey.optional(),
+  flatUntilKey: realDateKey.optional(),
+  /** AICTE: the day classes begin. */
+  classesStartKey: realDateKey.optional(),
+}).refine((r) => !(r.rule && r.byCouncil), { path: ["rule"] });
+export type RefundRules = z.infer<typeof refundRulesSchema>;
+/** The rule a seat of the round is refunded under; null while the round's rule is not confirmed. */
+export const refundRuleOf = (rules: RefundRules | null | undefined, regulator: string | null | undefined): RefundRule | null => rules?.rule ?? (rules?.byCouncil ? councilRefundRule(regulator) : null);
 
 /**
  * THE SCHOLARSHIP SCHEMES a Maharashtra college files on MahaDBT, with the
@@ -149,6 +249,87 @@ export const COLLEGE_FEE_HEAD_KINDS = ["DEVELOPMENT", "LIBRARY", "LABORATORY", "
 /** The heads a scholarship's share is worked out on. */
 export const SCHOLARSHIP_ELIGIBLE_HEAD_KINDS = ["TUITION", "DEVELOPMENT", "EXAM"] as const;
 
+/**
+ * WHAT A SCHEME GIVES ONE STUDENT, one function for the office, the fee demand, the student's page and the phone: whether
+ * it is open, the share the State pays and the fee heads it pays it on, and which facts are not on record.
+ *
+ * Beside the scheme's own row above stands the State's fee concession (Maharashtra resolution of 8 July 2024, paras 1 to
+ * 5, with the circular of 19 July 2024): on a professional seat from the State's central rounds, with a family income up
+ * to ₹8 lakh, a girl of the OBC, SEBC or EWS group owes no tuition and her examination fee is returned, and a boy of
+ * these groups owes half the tuition. It is read for the schemes those groups claim under (OBC_POST_MATRIC;
+ * RSM_FEE_SCHOLARSHIP_50 and EBC). The resolution covers orphans too: that is not held of a person, so the office types
+ * the sum itself. A seat at a private deemed or self-financed university is outside it: say `stateSeat: false`.
+ *
+ * A FACT NOT ON RECORD IS NAMED, AND THE LOWER SHARE IS USED, never the higher: each unknown fact is tried every way it
+ * could turn out, and the lowest share any of them opens is the answer. `missing` lists only the facts that could change it.
+ */
+export type ScholarshipFacts = {
+  /** The student's own social category as the record has it; null while it is blank. */
+  category: string | null;
+  /** The enrolment's fee group: read while the category is blank, and a management, institute or NRI one is outside every scheme limited to groups. */
+  feeGroup: string | null;
+  /** The family's yearly income in rupees. */
+  income: number | null;
+  gender: string | null;
+  /** A professional programme. */
+  professional: boolean | null;
+  /** Admitted on a seat of the State's central rounds. */
+  stateSeat: boolean | null;
+};
+export const SCHOLARSHIP_FACTS = ["income", "gender", "professional", "stateSeat"] as const;
+export type ScholarshipFact = "category" | (typeof SCHOLARSHIP_FACTS)[number];
+export type ScholarshipHead = (typeof SCHOLARSHIP_ELIGIBLE_HEAD_KINDS)[number];
+export type ScholarshipTerms = { open: boolean; percent: number; heads: readonly ScholarshipHead[]; missing: ScholarshipFact[] };
+/** The income up to which the resolution of 8 July 2024 applies, in rupees. */
+export const STATE_FEE_CONCESSION_INCOME = 800_000;
+const CONCESSION_SCHEMES: Partial<Record<ScholarshipScheme, readonly string[]>> = { OBC_POST_MATRIC: ["OBC", "SEBC"], RSM_FEE_SCHOLARSHIP_50: ["EWS"], EBC: ["EWS"] };
+const OWN_FEE_GROUPS: readonly string[] = ["MANAGEMENT", "INSTITUTE", "NRI"] satisfies CollegeCategory[];
+
+type KnownFacts = { income: number; gender: string; professional: boolean; stateSeat: boolean };
+type OneAnswer = { percent: number; heads: readonly ScholarshipHead[] } | null;
+
+/** The answer when every fact is known; null where the scheme is not open. */
+function termsWhenKnown(scheme: ScholarshipScheme, group: string | null, word: string | null, f: KnownFacts): OneAnswer {
+  const rule = SCHOLARSHIP_SCHEME_TABLE[scheme];
+  if (rule.categories && !(rule.categories as readonly string[]).includes(word ?? "")) return null;
+  const base: OneAnswer = rule.incomeCeilingRupees === null || f.income <= rule.incomeCeilingRupees ? { percent: rule.coversPercent, heads: SCHOLARSHIP_ELIGIBLE_HEAD_KINDS } : null;
+  if (base?.percent === 100) return base;
+  const conceded = (CONCESSION_SCHEMES[scheme] ?? []).includes(group ?? "") && f.professional && f.stateSeat && f.income <= STATE_FEE_CONCESSION_INCOME;
+  if (conceded && f.gender === "F") return { percent: 100, heads: ["TUITION", "EXAM"] };
+  return base ?? (conceded ? { percent: 50, heads: ["TUITION"] } : null);
+}
+
+export function scholarshipTerms(scheme: ScholarshipScheme, facts: ScholarshipFacts): ScholarshipTerms {
+  const rule = SCHOLARSHIP_SCHEME_TABLE[scheme];
+  const blank = facts.category === null || !facts.category.trim();
+  const none = (missing: ScholarshipFact[]): ScholarshipTerms => ({ open: false, percent: 0, heads: [], missing });
+  if (rule.categories && facts.feeGroup !== null && OWN_FEE_GROUPS.includes(facts.feeGroup)) return none([]);
+  const category = facts.category?.trim() || null;
+  // The word a scheme's row is read by. A category that is not of the lists, like a blank one, leaves the old word.
+  const own = category !== null && Object.hasOwn(FEE_GROUP_OF_CATEGORY, category) ? FEE_GROUP_OF_CATEGORY[category as keyof typeof FEE_GROUP_OF_CATEGORY] : null;
+  const word = own ?? facts.feeGroup;
+  if (rule.categories && word === null) return none(["category"]);
+  // The concession's group: SEBC's old word is OBC, so while the category is blank the word says enough.
+  const group = own !== null ? category : facts.feeGroup;
+
+  const incomes = facts.income !== null ? [facts.income] : [...new Set([0, rule.incomeCeilingRupees ?? 0, STATE_FEE_CONCESSION_INCOME])].flatMap((n) => [n, n + 1]);
+  const genders = facts.gender ? [facts.gender] : ["F", "M"];
+  const yesNo = (v: boolean | null) => (v === null ? [true, false] : [v]);
+  const tried: { facts: KnownFacts; answer: OneAnswer }[] = [];
+  for (const income of incomes) for (const gender of genders) for (const professional of yesNo(facts.professional)) for (const stateSeat of yesNo(facts.stateSeat)) {
+    const known = { income, gender, professional, stateSeat };
+    tried.push({ facts: known, answer: termsWhenKnown(scheme, group, word, known) });
+  }
+  const same = (a: OneAnswer, b: OneAnswer) => (a === null || b === null ? a === b : a.percent === b.percent && a.heads.length === b.heads.length);
+  // A fact is missing where two tries that differ in it alone give two answers.
+  const missing: ScholarshipFact[] = SCHOLARSHIP_FACTS.filter((k) => tried.some((a) => tried.some((b) => SCHOLARSHIP_FACTS.every((o) => (o === k) !== (a.facts[o] === b.facts[o])) && !same(a.answer, b.answer))));
+  const open = tried.flatMap((x) => (x.answer ? [x.answer] : []));
+  if (rule.categories && blank) missing.unshift("category");
+  if (open.length === 0) return none(missing);
+  const lowest = open.reduce((a, b) => (b.percent < a.percent || (b.percent === a.percent && b.heads.length < a.heads.length) ? b : a));
+  return { open: true, percent: lowest.percent, heads: lowest.heads, missing };
+}
+
 /** The events a no-dues clearance is for, and the desks that each clear a line. */
 export const NO_DUES_EVENT_CODES = ["EXAM_FORM", "HOSTEL_EXIT", "LEAVING"] as const;
 export const noDuesEventSchema = z.enum(NO_DUES_EVENT_CODES);
@@ -180,6 +361,9 @@ export const admissionRoundSchema = z.object({
   allotments: z.number().int(),
   applications: z.number().int(),
   admitted: z.number().int(),
+  /** The seats by kind and share (seatPlanSchema's keys); null on a round saved with the ten old codes alone. */
+  seatPlan: z.record(z.string(), z.number().int()).nullable().optional(),
+  refundRules: refundRulesSchema.nullable().optional(),
 });
 export type AdmissionRoundView = z.infer<typeof admissionRoundSchema>;
 export const admissionRoundsSchema = z.object({ rounds: z.array(admissionRoundSchema) });
@@ -191,6 +375,10 @@ export const admissionRoundSaveSchema = z.object({
   opensOn: dateKey,
   closesOn: dateKey,
   seats: z.record(collegeCategorySchema, z.number().int().min(0).max(5000)),
+  /** The seats by kind and share. With it `seats` is worked out from it; a request with the old seats alone clears it. */
+  seatPlan: seatPlanSchema.optional(),
+  /** Left out: as the round has it; null: none. */
+  refundRules: refundRulesSchema.nullable().optional(),
 });
 /** A round's dates alone (TA-572): the office extends a round, or closes it by moving the closing day, without retyping its seats. */
 export const admissionRoundDatesSchema = z.object({ opensOn: realDateKey, closesOn: realDateKey });
@@ -203,8 +391,16 @@ export const capImportResultSchema = z.object({
   unmatchedProgramme: z.number().int(),
 });
 
-export const vacancyRowSchema = z.object({ category: collegeCategorySchema, seats: z.number().int(), admitted: z.number().int(), vacant: z.number().int() });
-export const vacancyReportSchema = z.object({ roundId: z.string(), programmeId: z.string().nullable(), rows: z.array(vacancyRowSchema), totals: vacancyRowSchema.omit({ category: true }) });
+/** `admitted` counts the seats of the round alone; `extra` the admissions the principal gave beyond them, which fill none of its seats. */
+export const vacancyRowSchema = z.object({ category: collegeCategorySchema, seats: z.number().int(), admitted: z.number().int(), extra: z.number().int().optional(), vacant: z.number().int() });
+/** One kind of seat of a round. `kind` and `share` are SEAT_KINDS and SEAT_SHARES as text, so that a kind added later does not break a phone in use. */
+export const seatRowSchema = z.object({ kind: z.string(), seats: z.number().int(), admitted: z.number().int(), extra: z.number().int().optional(), vacant: z.number().int(), shares: z.array(z.object({ share: z.string(), seats: z.number().int(), admitted: z.number().int() })) });
+export const vacancyReportSchema = z.object({ roundId: z.string(), programmeId: z.string().nullable(), rows: z.array(vacancyRowSchema), totals: vacancyRowSchema.omit({ category: true }),
+  /** One line a kind of seat, with its shares under it, where the round has a seat plan. */
+  seatRows: z.array(seatRowSchema).optional(),
+  /** Admitted students of the intake whose seat is not on record: in no line of seatRows. */
+  unplaced: z.number().int().optional(),
+});
 
 export const scrutinyItemSchema = z.object({ doc: scrutinyDocumentSchema, required: z.boolean(), fileId: z.string().nullable(), status: scrutinyStatusSchema, note: z.string().nullable() });
 export const collegeApplicationSchema = z.object({
@@ -239,6 +435,11 @@ export const collegeApplicationSchema = z.object({
   /** LIFECYCLE-4: the principal's approval of a seat beyond the round's seats or the intake. */
   supernumeraryAt: isoOrNull.optional(),
   supernumeraryReason: z.string().nullable().optional(),
+  /** The group the applicant claims, the seat, and the applicant's own number (`phone` is the parent's); codes as text, null while not on record. */
+  socialCategory: z.string().nullable().optional(),
+  seatKind: z.string().nullable().optional(),
+  seatShare: z.string().nullable().optional(),
+  studentPhone: z.string().nullable().optional(),
   /** A refund outside the slab (5 Oct 2026): the office's ask and the principal's word on it; null while none was asked. */
   refundAsk: z.object({ paise: paise, reason: z.string(), status: z.enum(["ASKED", "APPROVED", "REFUSED"]), askedAt: iso, decidedAt: isoOrNull, note: z.string().nullable(), slabPaise: paise.nullable() }).nullable().optional(),
   createdAt: iso,
@@ -246,9 +447,10 @@ export const collegeApplicationSchema = z.object({
 export type CollegeApplicationView = z.infer<typeof collegeApplicationSchema>;
 export const collegeApplicationsQuerySchema = z.object({ roundId: id.optional(), status: collegeApplicationStatusSchema.optional() });
 export const collegeApplicationsSchema = z.object({ items: z.array(collegeApplicationSchema) });
+const studentPhoneSchema = z.string().trim().regex(/^\+?\d{10,15}$/);
 export const collegeApplicationCreateSchema = z.object({
   roundId: id,
-  /** From an imported allotment row: name, category and quota come from it. */
+  /** From an imported allotment row: name, gender, category and seat come from it. */
   capAllotmentId: id.optional(),
   programmeId: id.optional(),
   applicantName: trimmed(2, 120).optional(),
@@ -256,22 +458,42 @@ export const collegeApplicationCreateSchema = z.object({
   category: collegeCategorySchema.optional(),
   quota: admissionQuotaSchema.optional(),
   gender: z.enum(["M", "F", "T"]).optional(),
+  /** A parent's or guardian's number: at admission it becomes the number the college rings on the student's record. */
   phone: z.string().trim().regex(/^\+?\d{10,15}$/).optional(),
+  /** The applicant's own email. At admission it goes to the student's record, never to the account; it signs nobody in, and no message is sent to it. */
   email: z.string().trim().email().max(200).optional(),
   meritRank: z.number().int().min(1).max(10_000_000).optional(),
   /** The gap and migration certificates, when this candidate must show them. */
   extraDocuments: z.array(z.enum(["gap", "migration"])).max(2).optional(),
+  /** The category claimed and the seat, from which `category` (the fee group) and `quota` are worked out. */
+  socialCategory: socialCategorySchema.optional(),
+  seatKind: seatKindSchema.optional(),
+  seatShare: seatShareSchema.nullable().optional(),
+  /** The applicant's own number. It goes to the student's record at admission, never to the account, and signs nobody in. */
+  studentPhone: studentPhoneSchema.optional(),
 });
 export const collegeDocumentBodySchema = z.object({ doc: scrutinyDocumentSchema, fileId: id.nullable().optional(), status: scrutinyStatusSchema.optional(), note: z.string().trim().max(300).optional() });
+/** POST /api/v1/college/admissions/applications/{id}/seat: the applicant's category and the seat, filled in or corrected on the application's own page. */
+export const collegeApplicationSeatBodySchema = z.object({ socialCategory: socialCategorySchema, seatKind: seatKindSchema, seatShare: seatShareSchema.nullable() });
 /** The applicant's date of birth on an application not yet admitted (admission needs it). */
 export const collegeApplicationBirthdateBodySchema = z.object({ birthdateKey: dateKey });
 export const antiRaggingBodySchema = z.object({ by: z.enum(["STUDENT", "PARENT"]) });
-export const admissionFeeBodySchema = z.object({ amountPaise: z.number().int().min(100).max(10_000_000_000), method: z.enum(["CASH", "CHEQUE", "BANK", "UPI"]), reference: trimmed(3, 80) });
+export const admissionFeeBodySchema = z.object({ amountPaise: z.number().int().min(100).max(MOST_PAISE, OVER), method: z.enum(["CASH", "CHEQUE", "BANK", "UPI"]), reference: trimmed(3, 80) });
 export const collegeOfferBodySchema = z.object({ feeStructureId: id.optional() });
 export const collegeSupernumeraryBodySchema = z.object({ reason: trimmed(3, 300) });
-export const collegeAdmitBodySchema = z.object({ prn: z.string().trim().max(40).optional(), apaarId: z.string().trim().regex(/^\d{12}$/).optional(), abcId: z.string().trim().regex(/^\d{12}$/).optional() });
+export const collegeAdmitBodySchema = z.object({ prn: z.string().trim().max(40).optional(), apaarId: z.string().trim().regex(/^\d{12}$/).optional(), abcId: z.string().trim().regex(/^\d{12}$/).optional(), /** The category, seat and own number, where the application still lacks them. */ socialCategory: socialCategorySchema.optional(), seatKind: seatKindSchema.optional(), seatShare: seatShareSchema.nullable().optional(), studentPhone: studentPhoneSchema.optional() });
 export const collegeAdmittedSchema = z.object({ studentMembershipId: z.string(), studentCode: z.string(), enrolmentId: z.string(), demands: z.number().int(), receiptSerial: z.string().nullable() });
-export const collegeCancelBodySchema = z.object({ reason: trimmed(3, 300), /** The formally notified last date of admission the slab is measured from. */ lastDateKey: dateKey });
+export const collegeCancelBodySchema = z.object({ reason: trimmed(3, 300),
+  /** The refund follows the round's rule and days, so none need be sent; a rule or a day that is not the round's is refused. */
+  rule: refundRuleSchema.optional(),
+  lastDateKey: dateKey.optional(),
+  wholeUntilKey: dateKey.optional(),
+  flatUntilKey: dateKey.optional(),
+  classesStartKey: dateKey.optional(),
+  /** AICTE, once classes have begun: whether the seat was filled again, and, where it was, the share of the monthly fee and hostel rent kept. A share sent alone says that it was. */
+  seatRefilled: z.boolean().optional(),
+  refilledSharePaise: paise.max(MOST_PAISE, OVER).optional(),
+});
 export const collegeRefundBodySchema = z.object({ reference: trimmed(3, 80) });
 export const admissionRegisterQuerySchema = z.object({ intakeYear: z.coerce.number().int().min(2000).max(2100) });
 
@@ -288,7 +510,7 @@ export const collegeFeeStructureBodySchema = z.object({
   approvalRef: trimmed(3, 120),
   name: trimmed(2, 80),
   /** One instalment per term: its label, due day and lines by head. */
-  terms: z.array(z.object({ label: trimmed(1, 40), dueDateKey: dateKey, lines: z.array(z.object({ headId: id, amountPaise: z.number().int().min(0).max(10_000_000_000) })).min(1).max(30) })).min(1).max(4),
+  terms: z.array(z.object({ label: trimmed(1, 40), dueDateKey: dateKey, lines: z.array(z.object({ headId: id, amountPaise: z.number().int().min(0).max(MOST_PAISE, OVER) })).min(1).max(30) })).min(1).max(4),
   lateFeeSlabs: z.array(lateFeeSlabSchema).max(6).default([]),
 });
 export const collegeFeeStructureSchema = z.object({
@@ -305,20 +527,24 @@ export const collegeFeeStructureSchema = z.object({
   students: z.number().int(),
 });
 export const collegeFeeStructuresSchema = z.object({ structures: z.array(collegeFeeStructureSchema), year: z.object({ id: z.string(), name: z.string() }).nullable() });
-export const raiseDemandsBodySchema = z.object({ academicYearId: id.optional(), programmeId: id.optional() });
-export const raiseDemandsResultSchema = z.object({ students: z.number().int(), assigned: z.number().int(), unchanged: z.number().int(), noStructure: z.array(z.object({ studentMembershipId: z.string(), name: z.string() })), refused: z.number().int() });
+export const raiseDemandsBodySchema = z.object({ academicYearId: id.optional(), programmeId: id.optional(), /** Students whose saved year of study the office says is right though their year of entry gives another. */ yearConfirmedFor: z.array(id).max(3000).optional() });
+export const raiseDemandsResultSchema = z.object({ students: z.number().int(), assigned: z.number().int(), unchanged: z.number().int(), noStructure: z.array(z.object({ studentMembershipId: z.string(), name: z.string() })), refused: z.number().int(), /** Left out until the seat is moved or the year confirmed. */ yearDiffers: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), savedYear: z.number().int(), yearByEntry: z.number().int() })).optional(), /** On the roll with no active enrolment in a programme, so no fee is asked until the office places them; counted in `students`. */ notPlaced: z.array(z.object({ studentMembershipId: z.string(), name: z.string() })).optional() });
+/** The terms whose balance was already carried into the next year when the concession was approved, and how much of it was not taken off each. */
+const keptTermsSchema = z.array(z.object({ label: z.string(), notTakenPaise: paise })).optional();
+/** The terms already paid on that the concession is now a credit on, and how much of each credit is more than was left to pay there. */
+const creditTermsSchema = z.array(z.object({ label: z.string(), creditPaise: paise, overPaise: paise })).optional();
 export const collegeConcessionBodySchema = z.object({
   studentMembershipId: id,
   headId: id.nullable().optional(),
   kind: z.enum(["PERCENT", "AMOUNT"]),
-  value: z.number().int().min(1).max(10_000_000_000),
+  value: z.number().int().min(1).max(MOST_PAISE, OVER),
   reason: trimmed(3, 200),
   /** Who sanctioned it, as the order names them: the governing body, the trust, the fee regulating authority. */
   authority: trimmed(3, 120),
 });
-export const collegeConcessionResultSchema = z.object({ id: z.string(), approvalStatus: z.enum(["APPROVED", "PENDING"]), valuePaise: paise });
+export const collegeConcessionResultSchema = z.object({ id: z.string(), approvalStatus: z.enum(["APPROVED", "PENDING"]), valuePaise: paise, keptTerms: keptTermsSchema, creditTerms: creditTermsSchema });
 export const concessionDecisionBodySchema = z.object({ approve: z.boolean(), note: z.string().trim().max(300).optional() });
-export const pendingConcessionsSchema = z.object({ items: z.array(z.object({ id: z.string(), studentMembershipId: z.string(), studentName: z.string(), kind: z.string(), value: z.number().int(), valuePaise: paise, reason: z.string(), authority: z.string().nullable(), grantedBy: z.string(), createdAt: iso })) });
+export const pendingConcessionsSchema = z.object({ items: z.array(z.object({ id: z.string(), studentMembershipId: z.string(), studentName: z.string(), kind: z.string(), value: z.number().int(), valuePaise: paise, onPaidTermsPaise: paise.optional(), overPaidPaise: paise.optional(), owedIfRefused: z.object({ owedPaise: paise, terms: z.array(z.string()) }).optional(), reason: z.string(), authority: z.string().nullable(), grantedBy: z.string(), createdAt: iso })) });
 export const accountsSettingsSchema = z.object({ concessionLimitPaise: paise });
 
 /* ---------------------------------------------------------------------- */
@@ -339,14 +565,19 @@ export const ledgerTermSchema = z.object({
   overdue: z.boolean(),
   /** The late fee the structure's slabs put on an overdue term, if paid today (the college charges it at its counter; shown, not raised). */
   lateFeePaise: paise,
+  /** The concessions given after money was paid on it, each with the day it was approved; already taken off demandPaise. */
+  credits: z.array(z.object({ onKey: dateKey, amountPaise: paise })).optional(),
 });
 export const studentLedgerSchema = z.object({
   student: z.object({ studentMembershipId: z.string(), name: z.string(), programmeId: z.string().nullable(), category: z.string().nullable(), yearOfStudy: z.number().int().nullable() }),
   year: z.object({ id: z.string(), name: z.string() }).nullable(),
   terms: z.array(ledgerTermSchema),
-  claims: z.array(z.object({ id: z.string(), scheme: scholarshipSchemeSchema, status: scholarshipStatusSchema, receivablePaise: paise, sanctionedPaise: paise.nullable(), disbursedPaise: paise.nullable() })),
+  /** This year's claims, and those of earlier years the State has still to pay, which carry their `academicYear`. */
+  claims: z.array(z.object({ id: z.string(), scheme: scholarshipSchemeSchema, status: scholarshipStatusSchema, academicYear: z.string().optional(), receivablePaise: paise, sanctionedPaise: paise.nullable(), disbursedPaise: paise.nullable() })),
   totals: z.object({ demandPaise: paise, scholarshipReceivablePaise: paise, paidPaise: paise, netDuePaise: paise }),
   todayKey: dateKey,
+  /** To the student and a guardian: whether the college takes a payment from home (its gateway or UPI), or at its counter alone. */
+  payFromHome: z.boolean().optional(),
 });
 export type StudentLedger = z.infer<typeof studentLedgerSchema>;
 export const studentLedgerQuerySchema = z.object({ childId: id.optional(), academicYearId: id.optional() });
@@ -373,7 +604,7 @@ export const scholarshipClaimSchema = z.object({
 });
 export type ScholarshipClaimView = z.infer<typeof scholarshipClaimSchema>;
 export const scholarshipClaimsQuerySchema = z.object({ status: scholarshipStatusSchema.optional(), academicYear: z.string().regex(/^\d{4}-\d{2}$/).optional(), scheme: scholarshipSchemeSchema.optional() });
-export const scholarshipClaimsSchema = z.object({ items: z.array(scholarshipClaimSchema) });
+export const scholarshipClaimsSchema = z.object({ items: z.array(scholarshipClaimSchema), /** How many there are in all, where the list stops short of it. */ total: z.number().int().optional() });
 export const scholarshipClaimCreateSchema = z.object({
   studentMembershipId: id,
   scheme: scholarshipSchemeSchema,
@@ -381,35 +612,47 @@ export const scholarshipClaimCreateSchema = z.object({
   portalApplicationId: z.string().trim().min(4).max(40).optional(),
   appliedOn: dateKey.optional(),
   /** Null: worked out from the scheme's share of the eligible heads this year. */
-  expectedPaise: paise.max(10_000_000_000).optional(),
+  expectedPaise: paise.max(MOST_PAISE, OVER).optional(),
   alumniGiftId: id.optional(),
 });
 export const scholarshipClaimUpdateSchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("SANCTION"), amountPaise: paise.max(10_000_000_000), on: dateKey }),
-  z.object({ action: z.literal("DISBURSE"), amountPaise: paise.max(10_000_000_000), on: dateKey, reference: trimmed(3, 80) }),
+  /** What is expected, set again while the claim is only applied for: the office's own sum, or left out to work it out afresh from the record. */
+  z.object({ action: z.literal("EXPECTED"), amountPaise: paise.max(MOST_PAISE, OVER).optional() }),
+  z.object({ action: z.literal("SANCTION"), amountPaise: paise.max(MOST_PAISE, OVER), on: dateKey }),
+  z.object({ action: z.literal("DISBURSE"), amountPaise: paise.max(MOST_PAISE, OVER), on: dateKey, reference: trimmed(3, 80) }),
   z.object({ action: z.literal("LAPSE"), reason: trimmed(3, 300) }),
   z.object({ action: z.literal("REJECT"), reason: trimmed(3, 300) }),
   z.object({ action: z.literal("PORTAL_ID"), portalApplicationId: trimmed(4, 40) }),
 ]);
 export const scholarshipSchemesSchema = z.object({
-  schemes: z.array(z.object({ scheme: scholarshipSchemeSchema, categories: z.array(collegeCategorySchema).nullable(), incomeCeilingRupees: z.number().int().nullable(), coversPercent: z.number().int(), portal: z.string(), eligible: z.boolean().nullable() })),
+  schemes: z.array(z.object({ scheme: scholarshipSchemeSchema, categories: z.array(collegeCategorySchema).nullable(), incomeCeilingRupees: z.number().int().nullable(), coversPercent: z.number().int(), portal: z.string(), eligible: z.boolean().nullable(), /** For one student: the heads the share is paid on, and the facts not on record that could change it (the lower share is shown until they are). */ heads: z.array(z.enum(SCHOLARSHIP_ELIGIBLE_HEAD_KINDS)).optional(), missing: z.array(z.enum(["category", ...SCHOLARSHIP_FACTS])).optional() })),
   source: z.object({ title: z.string(), dated: z.string() }),
 });
-export const studentScholarshipsSchema = z.object({ claims: z.array(scholarshipClaimSchema), schemes: scholarshipSchemesSchema.shape.schemes, category: z.string().nullable() });
+export const studentScholarshipsSchema = z.object({ claims: z.array(scholarshipClaimSchema), schemes: scholarshipSchemesSchema.shape.schemes, /** The old word: the fee group. */ category: z.string().nullable(), /** The student's own category as the record has it (SOCIAL_CATEGORIES, or NT from before); null while it is blank. */ socialCategory: z.string().nullable().optional() });
 export const scholarshipDocumentBodySchema = z.object({ key: z.enum(["income", "caste", "domicile", "fee_receipt", "bank_passbook", "marksheet", "other"]), fileId: id, name: trimmed(1, 120) });
 
 /* ---------------------------------------------------------------------- */
 /* No-dues                                                                 */
 /* ---------------------------------------------------------------------- */
 
-export const noDuesLineSchema = z.object({ desk: noDuesDeskSchema, owedPaise: paise, itemsOut: z.number().int(), cleared: z.boolean(), clearedByName: z.string().nullable(), clearedAt: isoOrNull });
+export const noDuesLineSchema = z.object({ desk: noDuesDeskSchema, owedPaise: paise, /** The scholarship the State still owes on the line: not in `owedPaise`, and it holds nothing up. */ awaitedPaise: paise.optional(), itemsOut: z.number().int(), cleared: z.boolean(), clearedByName: z.string().nullable(), clearedAt: isoOrNull });
 export const noDuesSchema = z.object({ studentMembershipId: z.string(), studentName: z.string(), event: noDuesEventSchema, lines: z.array(noDuesLineSchema), completed: z.boolean(), completedAt: isoOrNull });
 export const noDuesQuerySchema = z.object({ event: noDuesEventSchema });
 export const noDuesClearBodySchema = z.object({ event: noDuesEventSchema, desk: noDuesDeskSchema, note: z.string().trim().max(300).optional() });
 export const noDuesListSchema = z.object({ items: z.array(noDuesSchema.pick({ studentMembershipId: true, studentName: true, completed: true }).extend({ uncleared: z.array(noDuesDeskSchema) })) });
 /** leftOn is a day on the calendar (TA-113): 2026-02-30 is a 422 naming leftOn. */
-export const collegeLeavingBodySchema = z.object({ leftOn: realDateKey, reason: z.enum(["TRANSFERRED", "GRADUATED", "LEFT"]), cautionReturnRef: z.string().trim().max(80).optional() });
-export const collegeLeavingResultSchema = z.object({ studentMembershipId: z.string(), cautionReturnPaise: paise, alumnus: z.boolean() });
+export const collegeLeavingBodySchema = z.object({ leftOn: realDateKey, reason: z.enum(["TRANSFERRED", "GRADUATED", "LEFT"]), cautionReturnRef: z.string().trim().max(80).optional(), /** What the leaving paper prints, as the office's own leaving form asks it: LEAVING_CONDUCTS and leavingBodySchema of admin.ts, which this file cannot import (admin reads certificates, which reads this one). */ conduct: z.enum(["EXCELLENT", "GOOD", "SATISFACTORY"]).nullable().optional(), destination: z.string().trim().max(160).optional(), note: z.string().trim().max(500).optional() });
+/**
+ * A refundable deposit: HELD while the student is here, DUE to one who has left, UNCLAIMED when it is still not given
+ * back DEPOSIT_UNCLAIMED_DAYS after the leaving, RETURNED, or KEPT whole for what the student owed.
+ */
+export const DEPOSIT_STATES = ["HELD", "DUE", "UNCLAIMED", "RETURNED", "KEPT"] as const;
+export type DepositState = (typeof DEPOSIT_STATES)[number];
+export const DEPOSIT_UNCLAIMED_DAYS = 90;
+/** The day a leaver's deposit went back and the bank's reference; `correct` writes over a return already recorded. */
+export const depositReturnBodySchema = z.object({ paidOn: realDateKey, reference: trimmed(1, 80), correct: z.boolean().optional() });
+export const depositReturnResultSchema = z.object({ studentMembershipId: z.string(), amountPaise: paise, paidOn: dateKey, reference: z.string() });
+export const collegeLeavingResultSchema = z.object({ studentMembershipId: z.string(), cautionReturnPaise: paise, givenBackPaise: paise.optional(), alumnus: z.boolean() });
 
 /* ---------------------------------------------------------------------- */
 /* The accounts desk                                                       */
@@ -419,15 +662,25 @@ export const accountsOverviewSchema = z.object({
   year: z.object({ id: z.string(), name: z.string() }).nullable(),
   collection: z.array(z.object({ programmeId: z.string().nullable(), term: z.string(), demandPaise: paise, collectedPaise: paise, outstandingPaise: paise })),
   defaulters: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), overduePaise: paise, oldestDueKey: dateKey })),
+  /** Everybody overdue, counted: `defaulters` names the 200 who owe most. */
+  defaultersTotal: z.number().int().optional(),
   receivableAgeing: z.array(z.object({ bucket: z.enum(["0_30", "31_90", "91_180", "OVER_180"]), claims: z.number().int(), receivablePaise: paise })),
-  incomeExpense: z.object({ feesCollectedPaise: paise, scholarshipsDisbursedPaise: paise, purchasesPaise: paise, payrollGrossPaise: paise }),
+  /** What families paid and the scholarships paid to the college, two parts that add up, both by the day the money came. */
+  incomeExpense: z.object({ feesCollectedPaise: paise, scholarshipsDisbursedPaise: paise, purchasesPaise: paise, payrollGrossPaise: paise, /** Refundable deposits, apart from the income: received this year and given back this year. */ depositsReceivedPaise: paise.optional(), depositsReturnedPaise: paise.optional() }),
+  /** The refundable deposits inside `collection`'s demands and inside what is collected on them; the finance table leaves them out of the fees. */
+  depositsInFees: z.object({ demandedPaise: paise, collectedPaise: paise }).optional(),
   pendingConcessions: z.number().int(),
 });
 export const financeTableSchema = z.object({
-  years: z.array(z.object({ academicYear: z.string(), feesDemandedPaise: paise, feesCollectedPaise: paise, scholarshipsDisbursedPaise: paise, salariesPaise: paise, purchasesPaise: paise, libraryPaise: paise })),
+  /** feesCollectedPaise is what families paid; scholarshipsDisbursedPaise the scholarships paid to the college; they add up. */
+  years: z.array(z.object({ academicYear: z.string(), feesDemandedPaise: paise, feesCollectedPaise: paise, scholarshipsDisbursedPaise: paise, salariesPaise: paise, purchasesPaise: paise, libraryPaise: paise,
+    /** Refundable deposits, in no other figure here. */
+    depositsReceivedPaise: paise.optional(), depositsReturnedPaise: paise.optional(),
+    /** The library's spending by the heads on the bills: null where no bill of the year carries a head. `unheadedPaise`: the bills that carry none. */
+    libraryByHeadPaise: paise.nullable().optional(), unheadedPaise: paise.optional() })),
 });
 export const financeTableQuerySchema = z.object({ years: z.coerce.number().int().min(1).max(5).default(3) });
-export const accountsReportQuerySchema = z.object({ report: z.enum(["collection", "defaulters", "receivable", "income-expense", "finance-table"]) });
+export const accountsReportQuerySchema = z.object({ report: z.enum(["collection", "defaulters", "receivable", "income-expense", "finance-table", "deposits"]) });
 export const messBillBodySchema = z.object({ month: z.string().regex(/^\d{4}-\d{2}$/), hostelId: id.optional() });
 export const messBillResultSchema = z.object({ billed: z.number().int(), already: z.number().int(), skipped: z.number().int() });
 export const routeFeesBodySchema = z.object({ termLabel: trimmed(1, 40), dueDateKey: dateKey });
@@ -443,13 +696,23 @@ export const eResourceSaveSchema = z.object({ name: trimmed(2, 120), url: z.stri
 export const eResourceOpenSchema = z.object({ url: z.string(), clicks: z.number().int() });
 export const isbnImportBodySchema = z.object({ text: z.string().min(1).max(200_000) });
 export const isbnImportResultSchema = z.object({ added: z.number().int(), already: z.number().int(), invalid: z.array(z.string()) });
-export const libraryTableSchema = z.object({ academicYear: z.string(), titles: z.number().int(), copies: z.number().int(), periodicals: z.number().int(), eResources: z.number().int(), eResourceClicks: z.number().int(), issues: z.number().int(), members: z.number().int(), issuesPerStudent: z.number(), expenditurePaise: paise });
+export const libraryTableSchema = z.object({ academicYear: z.string(), titles: z.number().int(), copies: z.number().int(), periodicals: z.number().int(), eResources: z.number().int(), eResourceClicks: z.number().int(), issues: z.number().int(), members: z.number().int(), issuesPerStudent: z.number(), expenditurePaise: paise,
+  /** Of the year's purchase bills, the lines that carry no head of spending: the library's figure cannot count them. */
+  unheadedPaise: paise.optional(),
+  /** What was kept of the year asked for: null is "not kept for past years", never today's figure. The numbers above stay numbers for whoever reads them now. */
+  kept: z.object({ titles: z.number().int().nullable(), copies: z.number().int().nullable(), periodicals: z.number().int().nullable(), eResources: z.number().int().nullable(), eResourceClicks: z.number().int().nullable(), members: z.number().int().nullable(), issuesPerStudent: z.number().nullable(), expenditurePaise: paise.nullable() }).optional(),
+});
 export const yearQuerySchema = z.object({ year: z.string().regex(/^\d{4}-\d{2}$/).optional() });
 export const squadRoundSchema = z.object({ id: z.string(), hostelId: z.string(), hostelName: z.string(), at: iso, members: z.string(), note: z.string(), flagged: z.boolean() });
 export const squadRoundsSchema = z.object({ items: z.array(squadRoundSchema) });
 export const squadRoundSaveSchema = z.object({ hostelId: id, at: iso, members: trimmed(3, 300), note: z.string().trim().max(1000).default(""), flagged: z.boolean().default(false) });
-export const hostelTableSchema = z.object({ academicYear: z.string(), hostels: z.number().int(), beds: z.number().int(), occupied: z.number().int(), occupancyPercent: z.number(), boarders: z.number().int(), incidents: z.number().int(), squadRounds: z.number().int(), flaggedRounds: z.number().int(), lateReturns: z.number().int() });
-export const roomChangeBodySchema = z.object({ allotmentId: id, roomId: id, bed: z.number().int().min(1).max(100) });
+export const hostelTableSchema = z.object({ academicYear: z.string(), hostels: z.number().int(), beds: z.number().int(), occupied: z.number().int(), occupancyPercent: z.number(), boarders: z.number().int(), incidents: z.number().int(), squadRounds: z.number().int(), flaggedRounds: z.number().int(), lateReturns: z.number().int(),
+  /** The beds on one named day of the year asked for; null is "not kept for past years", never today's figure. */
+  kept: z.object({ onKey: dateKey.nullable(), hostels: z.number().int().nullable(), beds: z.number().int().nullable(), occupied: z.number().int().nullable(), occupancyPercent: z.number().nullable() }).optional(),
+});
+export const roomChangeBodySchema = z.object({ allotmentId: id, roomId: id, bed: z.number().int().min(1).max(100),
+  /** As hostelAllotSchema's: a person's yes, asked for at a college when the move is into another hostel (EXTRA-P09). */
+  confirmed: z.boolean().optional() });
 export const hostelRulesBodySchema = z.object({ curfewMinute: z.number().int().min(0).max(1439), nightOutAllowed: z.boolean(), messMonthlyPaise: paise.max(100_000_000) });
 export const routeCollegeBodySchema = z.object({ kind: z.enum(TRANSPORT_ROUTE_KINDS), feePerTermPaise: paise.max(100_000_000) });
 export const calendarImportBodySchema = z.object({ text: z.string().min(1).max(200_000) });
@@ -470,7 +733,7 @@ export const studentAccountSchema = z.object({
 export const studentNoDuesSchema = z.object({ items: z.array(noDuesSchema) });
 export const reconciliationQuerySchema = z.object({ scheme: scholarshipSchemeSchema, academicYear: z.string().regex(/^\d{4}-\d{2}$/) });
 export const collegeSavedSchema = z.object({ id: z.string() });
-export const concessionDecidedSchema = z.object({ approvalStatus: z.string() });
+export const concessionDecidedSchema = z.object({ approvalStatus: z.string(), keptTerms: keptTermsSchema, creditTerms: creditTermsSchema });
 export const roomChangedSchema = z.object({ allotmentId: z.string() });
 export const hostelRulesSchema = z.object({ id: z.string(), curfewMinute: z.number().int(), nightOutAllowed: z.boolean(), messMonthlyPaise: z.number().int() });
 export const routeCollegeSchema = z.object({ id: z.string(), kind: z.string(), feePerTermPaise: z.number().int() });
@@ -498,6 +761,8 @@ export const refundExceptionSchema = z.object({
   applicantName: z.string(),
   status: z.enum(["ASKED", "APPROVED", "REFUSED"]),
   slabPaise: paise,
+  /** The code of the slab that gave slabPaise (REFUND_SLABS and the two newer rules), which says the rule. */
+  refundSlab: z.string().nullable().optional(),
   askedPaise: paise,
   reason: z.string(),
   askedByName: z.string(),
@@ -509,7 +774,7 @@ export const refundExceptionsSchema = z.object({ items: z.array(refundExceptionS
 
 /**
  * GET /api/v1/college/admissions/refunds-awaiting (R-60, risks batch 5 Oct 2026): the cancelled seats whose admission
- * fee was paid and whose refund the college's bank has not yet paid (no reference recorded), oldest cancellation first,
+ * fee was paid and whose refund the college's bank has not yet paid (no reference recorded), those past their last day first and then the oldest cancellation first,
  * for the office and the accounts desk. `askStatus` is the refund outside the slab when one was asked (ASKED waits for
  * the principal before the bank pays).
  */
@@ -523,6 +788,9 @@ export const refundAwaitingSchema = z.object({
   refundPaise: z.number().int(),
   refundSlab: z.string().nullable(),
   askStatus: z.string().nullable(),
+  /** The last day to pay a refund by the technical council's rule (AICTE_REFUND_DAYS), and whether it has passed; null and false under the other rules. */
+  payByKey: z.string().nullable().optional(),
+  overdue: z.boolean().optional(),
 });
 export const refundsAwaitingSchema = z.object({ items: z.array(refundAwaitingSchema) });
 export type RefundsAwaiting = z.infer<typeof refundsAwaitingSchema>;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isCollegeKind } from "@edulink/contracts";
 import { formatPaise } from "@edulink/i18n";
 import { requireRole, AccessError } from "@/lib/tenancy";
 import { db } from "@/lib/db";
@@ -13,7 +14,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { StructureEditor } from "../editor";
 import { StructureButtons } from "./structure-buttons";
 import { AssignCard } from "./assign-card";
-import { pupilHref } from "../../labels";
+import { pupilHref, structureFor } from "../../labels";
 import { TableScroll } from "@/components/ui/table-scroll";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,7 +44,8 @@ export default async function StructurePage({ params, searchParams }: { params: 
     if (error instanceof AccessError && error.code === "NOT_FOUND") notFound();
     throw error;
   }
-  const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } });
+  const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, kind: true } });
+  const college = isCollegeKind(school.kind);
   const today = todayKey(school.timezone);
   const draft = !s.publishedAt && !s.archivedAt;
   const [heads, classes] = await Promise.all([
@@ -65,7 +67,7 @@ export default async function StructurePage({ params, searchParams }: { params: 
       <PageHeader
         title={s.name}
         meta={status}
-        description={[s.gradeLevel ?? t("fees.structureAllGrades"), s.yearName, [t("fees.structureTotal"), money(s.totalPaise)].join(" "), [t("fees.structurePupils"), s.pupils].join(" ")].join(" · ")}
+        description={[structureFor(s, college, t), s.yearName, [t("fees.structureTotal"), money(s.totalPaise)].join(" "), [t(college ? "fees.structurePupilsCollege" : "fees.structurePupils"), s.pupils].join(" ")].join(" · ")}
         back={{ href: "/admin/fees/structures", label: t("fees.structuresTitle") }}
         actions={office ? <StructureButtons structureId={s.id} published={Boolean(s.publishedAt)} archived={Boolean(s.archivedAt)} /> : undefined}
       />
@@ -82,6 +84,7 @@ export default async function StructurePage({ params, searchParams }: { params: 
               }}
               heads={heads.map((h) => ({ id: h.id, name: h.name, code: h.code }))}
               todayKey={today}
+              college={college}
             />
           </CardBody>
         </Card>
@@ -93,7 +96,7 @@ export default async function StructurePage({ params, searchParams }: { params: 
               s.publishedAt ? (
                 <>
                   {t("fees.structureFrozenNote")}
-                  {s.paidDemands > 0 && <> {t("fees.structurePaidNote", { count: s.paidDemands })}</>}
+                  {s.paidDemands > 0 && <> {s.paidDemands === 1 ? t("fees.structurePaidNoteOne") : t("fees.structurePaidNote", { count: s.paidDemands })}</>}
                 </>
               ) : undefined
             }
@@ -130,7 +133,7 @@ export default async function StructurePage({ params, searchParams }: { params: 
         <Card>
           <CardHeader title={t("fees.assignTitle")} />
           <CardBody>
-            <AssignCard structureId={s.id} classes={classes} selectedClassId={classId ?? null} />
+            <AssignCard structureId={s.id} classes={college ? classes.map((c) => ({ ...c, gradeLevel: null })) : classes} selectedClassId={classId ?? null} />
           </CardBody>
         </Card>
       )}
@@ -146,7 +149,7 @@ export default async function StructurePage({ params, searchParams }: { params: 
                 <table className="w-full text-sm">
                   <thead className="text-left text-xs uppercase tracking-wide text-fg-muted">
                     <tr>
-                      <th className="py-2 pr-3 font-medium">{t("fees.duesColPupil")}</th>
+                      <th className="py-2 pr-3 font-medium">{t(college ? "fees.colStudent" : "fees.duesColPupil")}</th>
                       <th className="py-2 pr-3 font-medium">{t("fees.pupilPlan")}</th>
                       <th className="py-2 pr-3 text-right font-medium">{t("fees.duesColDue")}</th>
                       <th className="py-2 pr-3 text-right font-medium">{t("fees.duesColPaid")}</th>
@@ -166,7 +169,10 @@ export default async function StructurePage({ params, searchParams }: { params: 
                         <td className="py-2 pr-3">{p.structureId === s.id ? <Badge tone="ok" size="sm">{p.structureName}</Badge> : p.structureName ? <Badge tone="neutral" size="sm">{p.structureName}</Badge> : <span className="text-fg-muted">—</span>}</td>
                         <td className="py-2 pr-3 text-right">{money(p.netPaise)}</td>
                         <td className="py-2 pr-3 text-right text-ok">{money(p.paidPaise)}</td>
-                        <td className="py-2 pr-3 text-right">{money(p.outstandingPaise)}</td>
+                        <td className="py-2 pr-3 text-right">
+                          {money(p.outstandingPaise)}
+                          {p.awaitedPaise ? <span className="block text-xs text-fg-muted">{t("fees.scholarshipAwaited", { amount: money(p.awaitedPaise) })}</span> : null}
+                        </td>
                         <td className={`py-2 text-right ${p.overduePaise > 0 ? "text-danger" : ""}`}>{money(p.overduePaise)}</td>
                       </tr>
                     ))}

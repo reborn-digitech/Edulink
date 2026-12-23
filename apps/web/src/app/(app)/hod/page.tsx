@@ -8,7 +8,8 @@ import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, ModuleFlash, NUM, TD, TH } from "@/components/module-flash";
-import { LOAD_KEY } from "@/components/academics/parts";
+import { LoadWords, TeachersNeeded, TeachersNotes } from "@/components/academics/load";
+import { partRatesLine } from "@/components/exam-cell/course-parts";
 import { OfferingForm } from "@/components/academics/offering-form";
 import { SubstitutionBoard } from "@/components/academics/substitution-board";
 import { requireRole } from "@/lib/tenancy";
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The HOD home (the college's academics, 4 October 2026): the department's
- * faculty and their load against the band, students per faculty member, the
+ * faculty and their load against what is asked of them, the teachers needed, the
  * offerings with their course files' coverage and the internal marks' state,
  * defaulters and condonations waiting, today's lectures of faculty who are
  * away, mentoring, the exam cell's published results for the department and
@@ -72,7 +73,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
         <StatTile label={t("academics.statBehind")} value={home.offerings.filter((o) => o.behind).length} tone={home.offerings.some((o) => o.behind) ? "warn" : "ok"} />
         {/* The whole tile is the link: a bare number was a 15×28 px target (the walk of 4 October). */}
         <Link href="/hod/defaulters" className="block rounded-[var(--radius-lg)] hover:shadow-md">
-          <StatTile className="h-full" label={t("academics.statDefaulters")} value={home.defaulters} tone={home.defaulters ? "warn" : "ok"} />
+          <StatTile className="h-full" label={t("academics.statDefaulters")} value={home.defaulters} hint={home.defaulterCourses ? t("academics.defaulterCourses", { n: home.defaulterCourses }) : undefined} tone={home.defaulters ? "warn" : "ok"} />
         </Link>
         <Link href="/hod/condonations" className="block rounded-[var(--radius-lg)] hover:shadow-md">
           <StatTile className="h-full" label={t("academics.statCondonations")} value={home.condonationsWaiting} tone={home.condonationsWaiting ? "warn" : "neutral"} />
@@ -113,7 +114,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
               </table>
             </TableScroll>
           )}
-          {home.term ? <OfferingForm t={t} s={s} termId={home.term.id} back="/hod" departmentId={home.department.id} /> : null}
+          {home.term ? <OfferingForm t={t} s={s} termId={home.term.id} departmentId={home.department.id} /> : null}
         </CardBody>
       </Card>
       <Card>
@@ -123,18 +124,16 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
             {home.load.map((l) => (
               <li key={l.membershipId} className="flex items-center justify-between gap-2 py-2">
                 <span className="text-fg">{l.name}</span>
-                <span className="flex items-center gap-2">
-                  <span className="tabular-nums text-fg-muted">{t("academics.hoursWeek", { n: l.hours })}</span>
-                  <Badge tone={l.state === "WITHIN" ? "ok" : l.state === "OVER" ? "danger" : "warn"}>{t(LOAD_KEY[l.state]!)}</Badge>
-                </span>
+                <LoadWords t={t} load={l} />
               </li>
             ))}
           </ul>
           {home.ratio.map((r) => (
-            <p key={r.departmentId} className="text-sm text-fg-muted">
-              {t("academics.ratioLine", { students: r.students, faculty: r.faculty, per: r.perFaculty ?? "—" })} <Badge tone={r.withinNorm ? "ok" : "warn"}>{t(r.withinNorm ? "academics.ratioWithin" : "academics.ratioOver", { norm: r.norm })}</Badge>
-            </p>
+            <div key={r.departmentId} className="text-sm">
+              <TeachersNeeded t={t} ratio={r} />
+            </div>
           ))}
+          <TeachersNotes t={t} ratios={home.ratio} />
         </CardBody>
       </Card>
       <Card>
@@ -151,13 +150,17 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
               <>
                 <ul className="space-y-1">
                   {home.results.byCourse.map((c) => (
-                    <li key={c.key} className="flex justify-between gap-3">
+                    <li key={c.key}>
+                      <div className="flex justify-between gap-3">
                       <span>{c.label}</span>
-                      <span className="tabular-nums text-fg-muted">{t("collegeHub.passRateLine", { passed: c.passed, appeared: c.appeared, rate: c.passRatePercent })}</span>
+                      <span className="tabular-nums text-fg-muted">{c.appeared ? t("collegeHub.passRateLine", { passed: c.passed, appeared: c.appeared, rate: c.passRatePercent }) : t("collegeHub.passRateNone")}</span>
+                      </div>
+                      {c.parts ? <p className="text-xs text-fg-muted">{partRatesLine(t, c.parts)}</p> : null}
                     </li>
                   ))}
                 </ul>
                 {home.results.toppers.length ? <p className="text-fg-muted">{t("collegeHub.toppersLine", { names: home.results.toppers.map((x) => t("collegeHub.topperOne", { name: x.name, sgpa: x.sgpa.toFixed(2) })).join(", ") })}</p> : null}
+                {home.results.repeat ? <p className="text-fg-muted">{t("collegeHub.repeatLine", { passed: home.results.repeat.passed, appeared: home.results.repeat.appeared })}</p> : null}
                 <p className="text-fg-muted">{t("collegeHub.openBacklogs", { count: home.results.openBacklogs })}</p>
               </>
             ) : null}
@@ -185,7 +188,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
         ) : null}
       </div>
       <Card>
-        <CardBody className="flex flex-wrap gap-3">
+        <CardBody className="flex flex-wrap gap-3 pt-5">
           <Button asChild variant="secondary">
             <Link href="/faculty">{t("academics.myTeaching")}</Link>
           </Button>

@@ -34,6 +34,7 @@
  */
 import type { PrismaClient } from "@prisma/client";
 import { eResourceNameKey } from "@edulink/contracts";
+import { issueReceipt } from "../src/lib/fees-payments";
 import { OFFICE_FIXTURE as F } from "../src/lib/api-catalog/college-office-fixture";
 import { ACADEMICS_FIXTURE as A } from "../src/lib/api-catalog/academics-fixture";
 import { collegePresetsFor } from "../src/lib/certificate-rules";
@@ -128,11 +129,11 @@ export async function buildCollegeOffice(db: PrismaClient): Promise<OfficeFixtur
   // cstudent02's odd semester, paid by bank transfer, with its receipt.
   const first2 = await db.feeDemand.findFirst({ where: { studentMembershipId: c2.id, academicYearId: year.id }, orderBy: { dueDate: "asc" } });
   if (first2 && first2.paidPaise === 0) {
-    const y = await db.academicYear.update({ where: { id: year.id }, data: { feeReceiptNext: { increment: 1 } }, select: { feeReceiptNext: true } });
-    const number = y.feeReceiptNext - 1;
     const payment = await db.feePayment.create({ data: { schoolId: s, studentMembershipId: c2.id, amountPaise: first2.netPaise, method: "BANK", status: "PAID", reference: "ZZUTR20260710001", collectedByUserId: accounts.userId, paidAt: day("2026-07-10"), intentJson: JSON.stringify([first2.id]) }, select: { id: true } });
     await db.feeAllocation.create({ data: { schoolId: s, paymentId: payment.id, demandId: first2.id, amountPaise: first2.netPaise } });
-    await db.feeReceipt.create({ data: { schoolId: s, paymentId: payment.id, academicYearId: year.id, number, serial: `RCPT/${year.name}/${String(number).padStart(6, "0")}`, snapshotJson: JSON.stringify({ school: "ZZ Vidya College", pupil: "ZZ Ananya Pathak", lines: [{ label: first2.label, amountPaise: first2.netPaise }], method: "BANK", reference: "ZZUTR20260710001" }) } });
+    // The product numbers the receipt and freezes it, so a sample receipt is one of the product's own.
+    const receipt = await issueReceipt(db as never, s, { id: payment.id, studentMembershipId: c2.id, amountPaise: first2.netPaise, method: "BANK", reference: "ZZUTR20260710001", gatewayMethod: null, paidAt: day("2026-07-10"), note: null, collectedByUserId: accounts.userId }, [{ demandId: first2.id, amountPaise: first2.netPaise }]);
+    await db.feeReceipt.update({ where: { id: receipt.id }, data: { issuedAt: day("2026-07-10") } });
     await db.feeDemand.update({ where: { id: first2.id }, data: { paidPaise: first2.netPaise, status: "PAID" } });
   }
 

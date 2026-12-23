@@ -22,7 +22,7 @@ import { studentCode } from "./codes";
 import { HANDLE_DOMAIN } from "./login-name";
 import { addDaysToKey, ageInYears, dateKeyInZone, formatDateKey, isDateKey, parseDateOnly, todayKey, zonedStartOfDay } from "./dates";
 import { schoolBirthdateProblem } from "./birthdate-rules";
-import { CONSENT_AGE, CONTACTABLE_ROLES, type Role } from "./constants";
+import { CONSENT_AGE, CONTACTABLE_ROLES, NAMED_CONTACT_ROLES, type Role } from "./constants";
 import { regenerateDemands } from "./fees";
 import { issueFirstSignIn } from "./first-signin";
 import { syncStandinGuardian } from "./standin-guardian";
@@ -412,16 +412,20 @@ export type ApplicationRow = {
   id: string; serial: string; status: AdmissionStatus; childName: string; gradeApplied: string; applicantName: string; cycleName: string; schoolName: string; documentsMissing: number; testBooked: boolean; createdAt: string; updatedAt: string;
 };
 
-/** Where a new application is announced: the admissions contact if named and still here, else the admins. Same routing as enquiries.ts. */
-async function officeUserIds(schoolId: string): Promise<string[]> {
+/**
+ * Where a new application is announced: the admissions contact if named and still here, else the admins. Same routing as
+ * enquiries.ts. A contact who teaches cannot open an application (OFFICE alone may), so their notice has the words and no link.
+ */
+async function officeRecipients(schoolId: string, applicationId: string): Promise<{ userId: string; url?: string }[]> {
+  const url = `/admin/admissions/applications/${applicationId}`;
   return forSchool(schoolId, async () => {
     const school = await db.school.findFirst({ where: { id: schoolId }, select: { admissionsContactMembershipId: true } });
     if (school?.admissionsContactMembershipId) {
-      const named = await db.membership.findFirst({ where: { id: school.admissionsContactMembershipId, schoolId, status: "ACTIVE", role: { in: [...CONTACTABLE_ROLES] } }, select: { userId: true } });
-      if (named) return [named.userId];
+      const named = await db.membership.findFirst({ where: { id: school.admissionsContactMembershipId, schoolId, status: "ACTIVE", role: { in: [...CONTACTABLE_ROLES] } }, select: { userId: true, role: true } });
+      if (named) return [NAMED_CONTACT_ROLES.includes(named.role) ? { userId: named.userId } : { userId: named.userId, url }];
     }
     const admins = await db.membership.findMany({ where: { schoolId, status: "ACTIVE", leftAt: null, role: "ADMIN" }, select: { userId: true } });
-    return admins.map((a) => a.userId);
+    return admins.map((a) => ({ userId: a.userId, url }));
   });
 }
 
@@ -527,8 +531,8 @@ export async function apply(ctx: ActiveContext, input: ApplicationSave & { schoo
     return { id: made.id, created: true };
   });
   if (created) {
-    const recipients = await officeUserIds(school.id);
-    await forSchool(school.id, () => Promise.all(recipients.map((userId) => notify({ userId, schoolId: school.id, kind: "ADMISSION", titleKey: "admissions.notifNew", titleVars: { grade: input.gradeApplied }, body: input.childName, url: `/admin/admissions/applications/${id}` }))));
+    const recipients = await officeRecipients(school.id, id);
+    await forSchool(school.id, () => Promise.all(recipients.map(({ userId, url }) => notify({ userId, schoolId: school.id, kind: "ADMISSION", titleKey: "admissions.notifNew", titleVars: { grade: input.gradeApplied }, body: input.childName, url }))));
   }
   return applicationView(ctx, id);
 }
@@ -778,8 +782,8 @@ export async function respond(ctx: ActiveContext, applicationId: string, input: 
       throw new AccessError(effectiveStatus(stands) === "EXPIRED" ? "admissions.refuseOfferExpired" : "admissions.refuseNoOffer");
     }
     await audit({ schoolId: who.schoolId, actorUserId: ctx.user.id, action: "admissions.respond", targetType: "Application", targetId: applicationId, meta: { answer: input.answer, byOffice: who.asOffice } });
-    const recipients = await officeUserIds(who.schoolId);
-    await Promise.all(recipients.map((userId) => notify({ userId, schoolId: who.schoolId, kind: "ADMISSION", titleKey: input.answer === "ACCEPT" ? "admissions.notifAccepted" : "admissions.notifDeclined", titleVars: { name: a.childName, grade: a.gradeApplied }, url: `/admin/admissions/applications/${applicationId}` })));
+    const recipients = await officeRecipients(who.schoolId, applicationId);
+    await Promise.all(recipients.map(({ userId, url }) => notify({ userId, schoolId: who.schoolId, kind: "ADMISSION", titleKey: input.answer === "ACCEPT" ? "admissions.notifAccepted" : "admissions.notifDeclined", titleVars: { name: a.childName, grade: a.gradeApplied }, url })));
   });
   return applicationView(ctx, applicationId);
 }
@@ -803,8 +807,8 @@ export async function withdraw(ctx: ActiveContext, applicationId: string): Promi
       throw new AccessError("admissions.refuseAdmitted");
     }
     await audit({ schoolId: who.schoolId, actorUserId: ctx.user.id, action: "admissions.withdraw", targetType: "Application", targetId: applicationId });
-    const recipients = await officeUserIds(who.schoolId);
-    await Promise.all(recipients.map((userId) => notify({ userId, schoolId: who.schoolId, kind: "ADMISSION", titleKey: "admissions.notifWithdrawn", titleVars: { name: a.childName }, url: `/admin/admissions/applications/${applicationId}` })));
+    const recipients = await officeRecipients(who.schoolId, applicationId);
+    await Promise.all(recipients.map(({ userId, url }) => notify({ userId, schoolId: who.schoolId, kind: "ADMISSION", titleKey: "admissions.notifWithdrawn", titleVars: { name: a.childName }, url })));
   });
   return applicationView(ctx, applicationId);
 }
@@ -883,13 +887,13 @@ export async function offer(ctx: ActiveContext, applicationId: string, input: { 
   }
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "admissions.offer", targetType: "Application", targetId: applicationId, meta: { expires: input.expiresOn, hasStructure: Boolean(feeStructureId), from: effectiveStatus(a) } });
   await tellApplicant(a, "admissions.notifOffer", { grade: a.gradeApplied });
-  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { name: true, locale: true } });
+  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { name: true, locale: true, kind: true } });
   if (a.applicantEmail) {
     // In the applicant's own language when they have an account that says, else the school's.
     const applicant = a.applicantUserId ? await db.user.findUnique({ where: { id: a.applicantUserId }, select: { prefs: true } }) : null;
     const prefs = applicant ? readJson<{ locale?: string }>(applicant.prefs, {}) : {};
     const locale = normaliseLocale(prefs.locale ?? school.locale);
-    const w = wordsFor(locale);
+    const w = wordsFor(locale, school.kind);
     const vars = { name: a.childName, school: school.name, grade: a.gradeApplied };
     const lines = [w("admissions.emailBody", vars)];
     if (input.expiresOn) lines.push(w("admissions.respondBy", { date: formatDateKey(input.expiresOn, { day: "numeric", month: "numeric", year: "numeric" }) }));

@@ -1,6 +1,8 @@
 import { getSession } from "@/lib/session";
 import { authorizeFileRead, type FileAccess } from "@/lib/files";
-import { verifyFileLink } from "@/lib/file-links";
+import { caseFileFor } from "@/lib/cases/access";
+import { schoolOfFileLink, verifyFileLink } from "@/lib/file-links";
+import { forTenant, NO_TENANT } from "@/lib/tenant-context";
 import { FILE_SLICE_BYTES, hasSizedCopies, readStoredFile, readStoredVariant, storedFileEtag, streamStoredRange, VARIANT_WIDTHS, type VariantWidth } from "@/lib/storage";
 import { resolveRange, type ByteRange } from "@/lib/blob-store";
 // meta-posting (16 Oct 2026)
@@ -34,6 +36,13 @@ export async function GET(
   // the read rule below for the person who asked (see lib/file-links.ts). It
   // opens this one file, privately cached, and nothing else.
   const linked = verifyFileLink(fileId, url.searchParams.get("t"));
+  // A case's file opens to nobody by a link, also by one made before it was a case's (24 Dec 2026): asked in the college
+  // the link was made in, whoever follows it.
+  if (linked) {
+    const madeIn = schoolOfFileLink(url.searchParams.get("t"));
+    const ofCase = await forTenant({ ...NO_TENANT, schoolIds: madeIn ? [madeIn] : [] }, () => caseFileFor(fileId, null));
+    if (ofCase !== "NOT_A_CASE_FILE") return new Response("Not found", { status: 404 });
+  }
   // meta-posting (16 Oct 2026): ?social= is the link a queued copy of a school post hands Instagram, which fetches the
   // picture itself with no session (src/lib/social.ts socialPictureOpen): open while the copy is QUEUED and for a
   // day after it is SENT, and served as a JPEG, the only kind Instagram takes.

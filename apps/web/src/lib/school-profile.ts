@@ -5,6 +5,9 @@ import { audit } from "./audit";
 import { AccessError } from "./tenancy";
 import { CONTACTABLE_ROLES } from "./constants";
 import { forSchool } from "./tenant-context";
+import { isCollegeKind } from "@edulink/contracts";
+import { institutionKindOf, isModuleOn } from "./modules";
+import { readJson } from "./json";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -272,7 +275,9 @@ export type SchoolProfile = DirectoryEntry & {
   contactPhone: string | null;
   published: boolean;
   verified: boolean;
-  /** The year the school joined the platform. */
+  /** The founding year, when the school gives it on its own published website; null when it is kept nowhere, never the year the account was made. */
+  foundedYear: number | null;
+  /** For the phones installed before `foundedYear`, which print this number as it comes: the founding year, else the year the account was made. */
   sinceYear: number;
   /**
    * THE PROSPECTUS NUMBERS — counts and only counts, computed by the server
@@ -282,7 +287,7 @@ export type SchoolProfile = DirectoryEntry & {
    * no row of any person leaves the fence — the CompetitionStanding
    * precedent, "what crosses is a school, not a child."
    */
-  metrics: { pupils: number; teachers: number; classes: number };
+  metrics: { pupils: number; teachers: number; classes: number; /** At a college, the programmes it runs now; null at a school. */ programmes: number | null };
   /**
    * Platform-competition standings whose organiser switched the leaderboard
    * on — ALREADY readable across schools by the standing policy; this only
@@ -347,8 +352,8 @@ export async function readSchoolProfile(
   if (!school) return null;
 
   // Counts under the school's own binding — see the note on `metrics`.
-  const metrics = await forSchool(schoolId, async () => {
-    const [pupils, teachers, classes] = await Promise.all([
+  const { metrics, foundedYear } = await forSchool(schoolId, async () => {
+    const [pupils, teachers, classes, kind, websiteOn] = await Promise.all([
       db.membership.count({ where: { schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null } }),
       // TA-395: the distinct people in every teaching role, a college's FACULTY and HOD too, as the website counts them (site-metrics.ts).
       db.membership.findMany({
@@ -357,8 +362,15 @@ export async function readSchoolProfile(
         distinct: ["userId"],
       }),
       db.class.count({ where: { schoolId, archivedAt: null } }),
+      institutionKindOf(schoolId),
+      isModuleOn(schoolId, "WEBSITE"),
     ]);
-    return { pupils, teachers: teachers.length, classes };
+    const programmes = isCollegeKind(kind) ? await db.programme.count({ where: { schoolId, archivedAt: null } }) : null;
+    // Only what the school has published of itself: the year on the live website, not the one in a draft.
+    const live = websiteOn ? await db.schoolSiteVersion.findFirst({ where: { schoolId, liveAt: { not: null } }, select: { snapshotJson: true } }) : null;
+    const typed = readJson<{ config?: { foundedYear?: unknown } }>(live?.snapshotJson, {}).config?.foundedYear;
+    const founded = typeof typed === "number" && Number.isInteger(typed) && typed >= 1800 && typed <= new Date().getFullYear() ? typed : null;
+    return { metrics: { pupils, teachers: teachers.length, classes, programmes }, foundedYear: founded };
   });
 
   // Standings cross on their own policy (board on, platform competition);
@@ -401,7 +413,8 @@ export async function readSchoolProfile(
     ours: school.id === ctx.schoolId,
     published: Boolean(school.profilePublishedAt),
     verified: Boolean(school.verifiedAt),
-    sinceYear: school.createdAt.getFullYear(),
+    foundedYear,
+    sinceYear: foundedYear ?? school.createdAt.getFullYear(),
     metrics,
     achievements: standings.map((row) => ({
       competitionTitle: row.competition.title,

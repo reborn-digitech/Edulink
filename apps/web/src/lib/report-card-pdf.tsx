@@ -245,7 +245,7 @@ function CardPage({ card, logo, t, locale, pictures }: { card: Card; logo: Logo 
             return (
               <View key={slot} style={{ flex: 1 }}>
                 <View style={{ height: 38, alignItems: "center", justifyContent: "flex-end" }}>{image ? <Image src={{ data: Buffer.from(image), format: "png" }} style={{ maxHeight: 36, maxWidth: 130, objectFit: "contain" }} /> : null}</View>
-                <Text style={styles.signatureLine}>{slot === "LEFT" ? layout.signatureLeft : slot === "RIGHT" ? layout.signatureRight : t("reportView.signatureParent")}</Text>
+                <Text style={styles.signatureLine}>{slot === "PARENT" ? t("reportView.signatureParent") : reportCardDefaultLabel(slot === "LEFT" ? layout.signatureLeft : layout.signatureRight, t)}</Text>
                 {signer ? <Text style={styles.signerLine}>{signer}</Text> : null}
               </View>
             );

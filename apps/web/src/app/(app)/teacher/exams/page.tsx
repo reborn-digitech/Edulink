@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExamIcon, DownloadSimpleIcon, WarningIcon } from "@phosphor-icons/react/ssr";
+import { isCollegeKind } from "@edulink/contracts";
+import { institutionKindOf } from "@/lib/modules";
 import { requireRole } from "@/lib/tenancy";
 import { EXAM_CATEGORY, examClassesFor, marksGrid } from "@/lib/exams";
 import { listGradeCategories, weightsAreUsable } from "@/lib/grading";
@@ -34,6 +36,7 @@ export default async function TeacherExamsPage({
   searchParams: Promise<{ classId?: string; slotId?: string }>;
 }) {
   const ctx = await requireRole("TEACHER", "ADMIN");
+  const college = isCollegeKind(await institutionKindOf(ctx.schoolId));
   const t = await getT();
   const locale = await getLocale();
   const { classId: requestedClass, slotId: requestedSlot } = await searchParams;
@@ -81,15 +84,17 @@ export default async function TeacherExamsPage({
       <PageHeader title={t("nav.exams")} description={t("exams.marksIntro")} />
 
       {/* Marks and report cards are two tabs of one Exams — the cards tab is
-          the shared staff view on /exams, which lists this teacher's classes. */}
-      <TabBar
-        ariaLabel={t("nav.exams")}
-        current="marks"
-        tabs={[
-          { key: "marks", href: "/teacher/exams", label: t("exams.tabMarksEntry") },
-          { key: "cards", href: "/exams?tab=cards", label: t("exams.tabCards") },
-        ]}
-      />
+          the shared staff view on /exams, which lists this teacher's classes. A college has no report cards and no such tab. */}
+      {!college && (
+        <TabBar
+          ariaLabel={t("nav.exams")}
+          current="marks"
+          tabs={[
+            { key: "marks", href: "/teacher/exams", label: t("exams.tabMarksEntry") },
+            { key: "cards", href: "/exams?tab=cards", label: t("exams.tabCards") },
+          ]}
+        />
+      )}
 
       {classes.length > 1 && (
         <nav aria-label={t("nav.classes")} className="flex flex-wrap gap-2">

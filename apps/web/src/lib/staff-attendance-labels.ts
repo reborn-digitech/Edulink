@@ -44,3 +44,13 @@ export function clockToMinute(clock: string): number | null {
   if (hour > 23 || minute > 59) return null;
   return hour * 60 + minute;
 }
+
+/**
+ * How to colour a college's figure over working days against what its councils ask: below it even if every unmarked day
+ * was worked, in danger; below it only while unmarked days are left out, a warning, because an unmarked day is not an
+ * absence; no council figure, no colour.
+ */
+export function overWorkingDaysTone(over: { daysIn: number; workingDays: number; unmarked: number; percent: number | null } | undefined, minimum: number | undefined): "neutral" | "warn" | "danger" {
+  if (!over || over.percent === null || !minimum || over.percent >= minimum) return "neutral";
+  return ((over.daysIn + over.unmarked) / over.workingDays) * 100 < minimum ? "danger" : "warn";
+}

@@ -68,7 +68,7 @@ describe("the clinical desk", () => {
     expect(screen.getByText("ZZ SY Nursing A · ZZ Civil Hospital › ZZ Medical ward · Today")).toBeTruthy();
     expect(screen.getByText("Rotation 1 · 21/09/2026 to 18/10/2026 · ZZ Prof Shinde\n1 · ZZ Pooja: 1 signed · 1 waiting · 0 returned · 0 draft")).toBeTruthy();
     expect(screen.getByText("ZZ Civil Hospital · Hospital")).toBeTruthy();
-    expect(screen.getByText("Agreement 01/06/2026 to 31/05/2027\nContact: Medical superintendent\nZZ Medical ward · 40 beds; ZZ Surgical ward")).toBeTruthy();
+    expect(screen.getByText("Agreement 01/06/2026 to 31/05/2027\nContact: Medical superintendent\nZZ Medical ward · Beds: 40; ZZ Surgical ward")).toBeTruthy();
     // The second entry is another supervisor's and the reader may not sign it.
     expect(screen.getByText("Only the posting's supervisor or the coordinator may sign this one.")).toBeTruthy();
     expect(screen.getAllByRole("button", { name: "Sign: ZZ Pooja" })).toHaveLength(1);

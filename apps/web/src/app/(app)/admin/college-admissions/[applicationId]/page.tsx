@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircleIcon, FileTextIcon } from "@phosphor-icons/react/ssr";
-import { isCollegeKind, REFUND_SLAB_SOURCE } from "@edulink/contracts";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
-import { getApplication } from "@/lib/college-admissions";
+import { getApplication, lettersBesideRound, paperOpen, refundIfCancelledToday, refundPayBy, refundRulesOf } from "@/lib/college-admissions";
+import { categoriesOffered, categoryWords, isReservedSeat, isSeatKind, recordedCategory, seatWords, shareWords } from "@/lib/category-seat";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { SelectField, TextField } from "@/components/ui/field";
+import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
-import { APP_STATUS_KEY, CATEGORY_KEY, DOC_KEY, Flash, Hidden, NotCollege, QUOTA_KEY, Table, money } from "@/components/college-office/parts";
-import { admissionFeeAction, admitAction, applicationBirthdateAction, cancelAdmissionAction, documentAction, offerAction, refundAction, supernumeraryAction, undertakingAction } from "../../../accounts/actions";
+import { APP_STATUS_KEY, CATEGORY_KEY, DOC_KEY, Flash, Hidden, NotCollege, QUOTA_KEY, REFUND_RULE_NAME_KEY, Table, money } from "@/components/college-office/parts";
+import { CategorySeatFields, StateFirst } from "@/components/college-office/seat-fields";
+import { LetterSeatLines } from "@/components/college-office/letter-seats";
+import { RefundRuleLines } from "@/components/college-office/refund-rule";
+import { admissionFeeAction, admitAction, applicationBirthdateAction, applicationSeatAction, cancelAdmissionAction, documentAction, offerAction, refundAction, supernumeraryAction, undertakingAction } from "../../../accounts/actions";
 import { askRefundExceptionAction, decideRefundExceptionAction } from "../refunds/actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -29,7 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * ONE COLLEGE APPLICATION (4 Oct 2026): the category's documents with their
  * files and scrutiny, the anti-ragging undertaking from the student and a
  * parent, the offer and the admission fee, the seat, and — when the seat is
- * given up — the refund the slab allows, recorded, then its bank reference.
+ * given up — the refund the round's rule allows, shown before the button, recorded, then its
+ * bank reference.
  */
 export default async function ApplicationPage({ params, searchParams }: { params: Promise<{ applicationId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
   const ctx = await requireRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
@@ -39,20 +44,37 @@ export default async function ApplicationPage({ params, searchParams }: { params
   if (!isCollegeKind(kind ?? "SCHOOL")) return <NotCollege t={t} />;
   if (!(await isModuleOn(ctx.schoolId, "ADMISSIONS"))) return <ModuleOff page module="ADMISSIONS" t={t} college />;
   const a = await getApplication(ctx, applicationId);
-  const programme = await db.programme.findFirst({ where: { id: a.programmeId, schoolId: ctx.schoolId }, select: { code: true, name: true } });
+  const programme = await db.programme.findFirst({ where: { id: a.programmeId, schoolId: ctx.schoolId }, select: { code: true, name: true, regulator: true } });
+  const { timezone, region } = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, region: true } });
+  // What the round keeps for its refunds, and the words the allotment list used.
+  const { round, capAllotment: listed, admitted, refundReference } = await db.collegeApplication.findUniqueOrThrow({ where: { id: a.id }, select: { refundReference: true, admitted: { select: { id: true, studentCode: true } }, round: { select: { refundRulesJson: true } }, capAllotment: { select: { rawCategory: true, rawSeatType: true } } } });
+  // The day the refund was recorded as paid is on the log alone (refundRecordedAt is the day the seat was cancelled).
+  const refunded = a.status === "REFUNDED" ? await db.auditLog.findFirst({ where: { schoolId: ctx.schoolId, action: "college.admissions.refund", targetId: a.id }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }) : null;
+  const roundRules = refundRulesOf(round.refundRulesJson);
+  const today = await refundIfCancelledToday(ctx, a.id);
   const write = ctx.role === "ADMIN";
   // The accounts desk records the admission fee and the bank's refund reference, as its two doors permit (A3-inventory-3).
   const moneyDesk = ctx.role === "ADMIN" || ctx.role === "ACCOUNTS";
   const back = `/admin/college-admissions/${a.id}`;
   const open = a.status === "APPLIED" || a.status === "SCRUTINY" || a.status === "OFFERED";
+  const letters = (open || a.status === "FEE_DUE") && !a.supernumeraryAt ? (await lettersBesideRound(ctx, a.roundId)).filter((x) => x.programmeId === a.programmeId) : [];
+  const ruleName = t(REFUND_RULE_NAME_KEY(a.refundSlab));
+  const payBy = refundPayBy(a, timezone);
+  // The principal's own figure, which the rule's words would contradict.
+  const outsideRule = a.refundAsk?.status === "APPROVED";
+  const refundWords = { amount: money(a.refundPaise ?? 0, locale), slab: t(`collegeOffice.slab${a.refundSlab ?? "NONE"}` as TranslationKey) };
+  const seatKnown = isSeatKind(a.seatKind);
+  // A reserved seat may only look like another group's (an EWS card, a caste written wrongly on the list), so it is said and not refused.
+  const otherGroup = isReservedSeat(a.seatKind) && recordedCategory(a.socialCategory) !== null && a.seatKind !== a.socialCategory;
   return (
     <div className="space-y-6">
       <PageHeader
         title={a.applicantName}
-        description={t("collegeOffice.applicationLine", { round: a.roundName, number: a.number, programme: programme ? `${programme.code} · ${programme.name}` : "—", category: t(CATEGORY_KEY(a.category)), quota: t(QUOTA_KEY(a.quota)) })}
+        description={t("collegeOffice.applicationLine", { round: a.roundName, number: a.number, programme: programme ? `${programme.code} · ${programme.name}` : "—", category: recordedCategory(a.socialCategory) ? categoryWords(t, a.socialCategory) : t(CATEGORY_KEY(a.category)), quota: seatKnown ? seatWords(t, a.seatKind) : t(QUOTA_KEY(a.quota)) })}
         actions={
           <Button asChild variant="secondary">
-            <Link href={`/admin/college-admissions?round=${a.roundId}`}>{t("collegeOffice.backToRound")}</Link>
+            {/* The accounts desk has no way into the round: its list is the refunds page. */}
+            {ctx.role === "ACCOUNTS" ? <Link href="/admin/college-admissions/refunds">{t("collegeDesks.refundsTitle")}</Link> : <Link href={`/admin/college-admissions?round=${a.roundId}`}>{t("collegeOffice.backToRound")}</Link>}
           </Button>
         }
       />
@@ -62,8 +84,50 @@ export default async function ApplicationPage({ params, searchParams }: { params
           <Badge tone={a.status === "ADMITTED" ? "ok" : a.status === "CANCELLED" || a.status === "REFUNDED" ? "danger" : "warn"}>{t(APP_STATUS_KEY(a.status))}</Badge>
           {a.cetApplicationId ? <span className="text-sm text-fg-muted">{t("collegeOffice.colCetId")}: {a.cetApplicationId}</span> : null}
           {a.meritRank ? <span className="text-sm text-fg-muted">{t("collegeOffice.colMerit")}: {a.meritRank}</span> : null}
-          {a.admittedMembershipId ? <span className="text-sm text-ok">{t("collegeOffice.admittedOn")}</span> : null}
+          {a.gender ? <span className="text-sm text-fg-muted">{t("pupilRecord.gender")}: {t(`pupilRecord.gender${a.gender}` as TranslationKey)}</span> : null}
+          {a.phone ? <span className="text-sm text-fg-muted">{t("collegeOffice.guardianPhone")}: {a.phone}</span> : null}
+          {a.studentPhone ? <span className="text-sm text-fg-muted">{t("collegeOffice.studentPhone")}: {a.studentPhone}</span> : null}
+          {a.email ? <span className="text-sm text-fg-muted">{t("collegeOffice.studentEmail")}: {a.email}</span> : null}
+          {a.admittedMembershipId && a.status === "ADMITTED" ? <span className="text-sm text-ok">{t("collegeOffice.admittedOn")}</span> : null}
+          {admitted ? (
+            <span className="text-sm text-fg-muted">
+              {t("collegeOffice.placingCode")}:{" "}
+              {a.status === "ADMITTED" ? (
+                <Link className="text-accent-strong hover:underline" href={ctx.role === "ACCOUNTS" ? `/accounts/students?student=${admitted.id}` : `/admin/records/${admitted.id}`}>
+                  {admitted.studentCode ?? a.applicantName}
+                </Link>
+              ) : (
+                (admitted.studentCode ?? "—")
+              )}
+            </span>
+          ) : null}
           {a.supernumeraryAt ? <Badge tone="info">{t("collegeOffice.supernumeraryApproved", { reason: a.supernumeraryReason ?? "—" })}</Badge> : null}
+        </CardBody>
+      </Card>
+      <Card>
+        <CardHeader title={t("collegeOffice.seatCardTitle")} description={t("collegeOffice.seatCardIntro")} />
+        <CardBody className="space-y-2 text-sm" data-testid="application-seat">
+          <p>
+            {categoryWords(t, a.socialCategory)} · {seatWords(t, a.seatKind)}
+            {a.seatShare ? ` · ${shareWords(t, a.seatShare)}` : ""}
+          </p>
+          <p className="text-fg-muted">
+            {t("collegeOffice.feeGroup")}: {t(CATEGORY_KEY(a.category))}
+          </p>
+          {listed?.rawCategory || listed?.rawSeatType ? <p className="text-fg-muted">{t("collegeOffice.seatListSaid", { category: listed.rawCategory || "—", seat: listed.rawSeatType || "—" })}</p> : null}
+          {otherGroup ? <p className="text-warn">{t("collegeOffice.seatOtherGroup", { group: categoryWords(t, a.seatKind), category: categoryWords(t, a.socialCategory) })}</p> : null}
+          {write && (open || a.status === "FEE_DUE") ? (
+            categoriesOffered(region) ? (
+              <ActionForm action={applicationSeatAction} className="flex flex-wrap items-end gap-3">
+                <Hidden fields={{ back, applicationId: a.id }} />
+                <CategorySeatFields t={t} state={region} now={a} />
+                <Button type="submit" size="sm" variant="secondary">{t("collegeOffice.save")}</Button>
+                {a.status === "FEE_DUE" ? <p className="w-full text-xs text-fg-muted">{t("collegeOffice.seatFeeStays")}</p> : null}
+              </ActionForm>
+            ) : (
+              <StateFirst t={t} link />
+            )
+          ) : null}
         </CardBody>
       </Card>
       {/* The applicant's date of birth, which admission needs (decision 0012, (i)): said from the start where it is missing. */}
@@ -73,7 +137,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
           {write && (open || a.status === "FEE_DUE") ? (
             <ActionForm action={applicationBirthdateAction} className="flex flex-wrap items-end gap-3">
               <Hidden fields={{ back, applicationId: a.id }} />
-              <TextField name="birthdateKey" type="date" required label={t("collegeOffice.dob")} defaultValue={a.birthdateKey ?? ""} hint={a.birthdateKey ? undefined : t("collegeOffice.birthdateMissing")} />
+              <DateField name="birthdateKey" required label={t("collegeOffice.dob")} defaultValue={a.birthdateKey ?? ""} hint={a.birthdateKey ? undefined : t("collegeOffice.birthdateMissing")} />
               <Button type="submit" size="sm" variant="secondary">{t("collegeOffice.save")}</Button>
             </ActionForm>
           ) : (
@@ -102,7 +166,10 @@ export default async function ApplicationPage({ params, searchParams }: { params
           <Table head={[t("collegeOffice.colDocument"), t("collegeOffice.colFile"), t("collegeOffice.colStatus"), { srOnly: t("qaInterface.colActions") }]} testId="scrutiny">
             {a.documents.map((d) => (
               <tr key={d.doc} className="align-top">
-                <td className="py-2 pr-3">{t(DOC_KEY(d.doc))}</td>
+                <td className="py-2 pr-3">
+                  {t(DOC_KEY(d.doc))}
+                  {d.required ? null : <p className="mt-1 text-xs text-fg-muted">{t("collegeOffice.docHoldsNothing")}</p>}
+                </td>
                 <td className="py-2 pr-3">
                   {d.fileId ? (
                     <a className="text-accent-strong hover:underline" href={`/api/files/${d.fileId}`} target="_blank" rel="noreferrer">
@@ -117,7 +184,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
                   {d.note ? <p className="mt-1 text-xs text-fg-muted">{d.note}</p> : null}
                 </td>
                 <td className="py-2">
-                  {write && open ? (
+                  {write && paperOpen(a.status, d.required) ? (
                     <ActionForm action={documentAction} encType="multipart/form-data" className="flex flex-wrap items-end gap-2">
                       <Hidden fields={{ back, applicationId: a.id, doc: d.doc }} />
                       <label className="text-xs text-fg-muted">
@@ -161,7 +228,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
       {ctx.role === "PRINCIPAL" && a.refundAsk?.status === "ASKED" ? (
         // A refund outside the slab waits for the head's word (5 Oct 2026, head-approvals.ts).
         <Card>
-          <CardHeader title={t("collegeDesks.refundTitle")} description={t("collegeDesks.refundWaiting", { amount: money(a.refundAsk.paise, locale), slab: money(a.refundPaise ?? 0, locale) })} />
+          <CardHeader title={t("collegeDesks.refundTitle")} description={t("collegeDesks.refundWaiting", { amount: money(a.refundAsk.paise, locale), slab: money(a.refundPaise ?? 0, locale), rule: ruleName })} />
           <CardBody className="space-y-3">
             <p className="text-sm">{a.refundAsk.reason}</p>
             <ActionForm action={decideRefundExceptionAction} className="flex flex-wrap items-end gap-2">
@@ -177,11 +244,15 @@ export default async function ApplicationPage({ params, searchParams }: { params
         <Card>
           <CardHeader title={t("collegeOffice.seatTitle")} />
           <CardBody className="space-y-4">
+            <LetterSeatLines t={t} letters={letters} />
             {write && open ? (
               <ActionForm action={offerAction}>
                 <Hidden fields={{ back, applicationId: a.id }} />
-                <Button type="submit" disabled={!a.scrutinyComplete || !a.antiRaggingStudentAt || !a.antiRaggingParentAt}>{t("collegeOffice.offer")}</Button>
+                <Button type="submit" disabled={!a.scrutinyComplete || !a.antiRaggingStudentAt || !a.antiRaggingParentAt || !a.socialCategory || !seatKnown}>{t("collegeOffice.offer")}</Button>
                 <p className="mt-1 text-xs text-fg-muted">{t("collegeOffice.offerHint")}</p>
+                {a.scrutinyComplete ? null : <p className="mt-1 text-xs text-warn" data-testid="offer-needs-papers">{t("collegeOffice.offerWaitsPapers", { papers: a.documents.filter((d) => d.required && d.status !== "VERIFIED").map((d) => t(DOC_KEY(d.doc))).join(", ") })}</p>}
+                {a.antiRaggingStudentAt && a.antiRaggingParentAt ? null : <p className="mt-1 text-xs text-warn" data-testid="offer-needs-undertaking">{t("collegeOffice.refuseUndertaking")}</p>}
+                {!a.socialCategory || !seatKnown ? <p className="mt-1 text-xs text-warn" data-testid="offer-needs-seat">{t("collegeOffice.refuseSeatFirst")}</p> : null}
               </ActionForm>
             ) : null}
             {a.status === "FEE_DUE" && !a.admissionFeePaidAt ? (
@@ -204,38 +275,77 @@ export default async function ApplicationPage({ params, searchParams }: { params
                 <TextField name="prn" label={t("collegeOffice.prn")} />
                 <TextField name="apaarId" inputMode="numeric" pattern="\d{12}" label={t("collegeOffice.apaar")} />
                 <TextField name="abcId" inputMode="numeric" pattern="\d{12}" label={t("collegeOffice.abc")} />
+                {!a.studentPhone ? <TextField name="studentPhone" type="tel" label={t("collegeOffice.studentPhone")} /> : null}
                 <Button type="submit" disabled={!a.birthdateKey}>{t("collegeOffice.admit")}</Button>
                 {!a.birthdateKey ? <p className="w-full text-xs text-warn" data-testid="admit-needs-birthdate">{t("collegeOffice.refuseNoBirthdate")}</p> : null}
               </ActionForm>
             ) : null}
-            {write && a.status !== "CANCELLED" && a.status !== "REFUNDED" ? (
+            {today ? (
               <details>
-                <summary className="cursor-pointer text-sm text-danger">{t("collegeOffice.cancelSeat")}</summary>
-                <ActionForm action={cancelAdmissionAction} className="mt-2 flex flex-wrap items-end gap-3">
-                  <Hidden fields={{ back, applicationId: a.id }} />
-                  <TextField name="reason" required minLength={3} label={t("collegeOffice.colReason")} />
-                  <TextField name="lastDateKey" type="date" required label={t("collegeOffice.lastDate")} hint={t("collegeOffice.slabSource", { title: REFUND_SLAB_SOURCE.title, dated: REFUND_SLAB_SOURCE.dated })} />
+                <summary className={`cursor-pointer text-sm ${write ? "text-danger" : "text-accent-strong"}`}>{t(write ? "collegeOffice.cancelSeat" : "collegeOffice.roundRefundTitle")}</summary>
+                <div className="mt-2 space-y-2" data-testid="refund-today">
+                  {today.rule ? <RefundRuleLines t={t} rules={{ ...roundRules, byCouncil: undefined, rule: today.rule }} regulators={[]} /> : null}
+                  {today.refuse ? (
+                    <p className="text-sm text-warn" data-testid="refund-refused">
+                      {t(write || today.refuse === "collegeOffice.refuseRefundNoRule" ? today.refuse : "collegeOffice.refundOfficeFirst")}{" "}
+                      {write ? (
+                        <Link className="text-accent-strong hover:underline" href={`/admin/college-admissions?round=${a.roundId}#refund-rule`}>
+                          {t("collegeOffice.refundOpenRound")}
+                        </Link>
+                      ) : null}
+                    </p>
+                  ) : null}
+                  {today.back ? (
+                    <>
+                      <p className="text-sm font-medium">{t("collegeOffice.refundTodayTitle", { date: formatDateKey(today.cancelKey, { day: "2-digit", month: "2-digit", year: "numeric" }) })}</p>
+                      {today.paidPaise === 0 ? (
+                        <p className="text-sm">{t("collegeOffice.refundTodayNothing")}</p>
+                      ) : (
+                        <p className="text-sm">{t("collegeOffice.refundTodayLine", { back: money(today.back.refundPaise, locale), kept: money(today.paidPaise - today.back.refundPaise, locale), paid: money(today.paidPaise, locale), slab: t(`collegeOffice.slab${today.back.slab}` as TranslationKey) })}</p>
+                      )}
+                      {today.refilledBackPaise !== null && today.paidPaise > 0 ? <p className="text-sm">{t("collegeOffice.refundTodayRefilled", { back: money(today.refilledBackPaise, locale) })}</p> : null}
+                    </>
+                  ) : null}
+                </div>
+                {write && today.back ? (
+                  <ActionForm action={cancelAdmissionAction} className="mt-2 flex flex-wrap items-end gap-3">
+                    <Hidden fields={{ back, applicationId: a.id, rule: today.rule ?? "", lastDateKey: roundRules?.lastDateKey ?? "", wholeUntilKey: roundRules?.wholeUntilKey ?? "", flatUntilKey: roundRules?.flatUntilKey ?? "", classesStartKey: roundRules?.classesStartKey ?? "" }} />
+                    <TextField name="reason" required minLength={3} label={t("collegeOffice.colReason")} />
+                    {today.refilledBackPaise !== null ? (
+                      <>
+                        <SelectField name="seatRefilled" required defaultValue="" label={t("collegeOffice.refundSeatRefilled")} hint={t("collegeOffice.refundRefilledLater")}>
+                          <option value="">{t("collegeOffice.choose")}</option>
+                          <option value="NO">{t("collegeOffice.refundRefilledNo")}</option>
+                          <option value="YES">{t("collegeOffice.refundRefilledYes")}</option>
+                        </SelectField>
+                        <TextField name="refilledShare" inputMode="decimal" label={t("collegeOffice.refundRefilledShare")} hint={t("collegeOffice.refundRefilledHint")} />
+                      </>
+                    ) : null}
                   <Button type="submit" variant="danger">{t("collegeOffice.cancelSeat")}</Button>
                 </ActionForm>
+                ) : null}
               </details>
             ) : null}
             {a.status === "CANCELLED" ? (
               <div className="space-y-2">
-                <p className="text-sm">{t("collegeOffice.refundLine", { amount: money(a.refundPaise ?? 0, locale), slab: t(`collegeOffice.slab${a.refundSlab ?? "NONE"}` as TranslationKey) })}</p>
+                <p className="text-sm">{outsideRule ? t("collegeOffice.refundLineApproved", { amount: refundWords.amount }) : t("collegeOffice.refundLine", refundWords)}</p>
+                {payBy ? (
+                  <p className="text-sm text-warn">{t("collegeOffice.refundPayBy", { date: formatDateKey(payBy, { day: "2-digit", month: "2-digit", year: "numeric" }) })}</p>
+                ) : null}
                 {/* A refund outside the slab (5 Oct 2026): the office asks the principal; the bank reference waits for the answer. */}
                 {a.refundAsk ? (
                   <p className={`text-sm ${a.refundAsk.status === "ASKED" ? "text-warn" : "text-fg-muted"}`}>
                     {a.refundAsk.status === "ASKED"
-                      ? t("collegeDesks.refundWaiting", { amount: money(a.refundAsk.paise, locale), slab: money(a.refundPaise ?? 0, locale) })
+                      ? t("collegeDesks.refundWaiting", { amount: money(a.refundAsk.paise, locale), slab: money(a.refundPaise ?? 0, locale), rule: ruleName })
                       : a.refundAsk.status === "APPROVED"
-                        ? t("collegeDesks.refundApprovedLine", { amount: money(a.refundAsk.paise, locale), slab: money(a.refundAsk.slabPaise ?? 0, locale) })
-                        : t("collegeDesks.refundRefusedLine", { slab: money(a.refundPaise ?? 0, locale) })}
+                        ? t("collegeDesks.refundApprovedLine", { amount: money(a.refundAsk.paise, locale), slab: money(a.refundAsk.slabPaise ?? 0, locale), rule: ruleName })
+                        : t("collegeDesks.refundRefusedLine", { slab: money(a.refundPaise ?? 0, locale), rule: ruleName })}
                   </p>
                 ) : null}
                 {write && (!a.refundAsk || a.refundAsk.status === "REFUSED") ? (
                   <details>
                     <summary className="cursor-pointer text-sm text-accent-strong">{t("collegeDesks.refundTitle")}</summary>
-                    <p className="mt-2 text-sm text-fg-muted">{t("collegeDesks.refundIntro", { amount: money(a.refundPaise ?? 0, locale) })}</p>
+                    <p className="mt-2 text-sm text-fg-muted">{t("collegeDesks.refundIntro", { amount: money(a.refundPaise ?? 0, locale), rule: ruleName })}</p>
                     <ActionForm action={askRefundExceptionAction} className="mt-2 flex flex-wrap items-end gap-3">
                       <Hidden fields={{ back, applicationId: a.id }} />
                       <TextField name="amount" required inputMode="decimal" label={t("collegeDesks.refundField")} />
@@ -250,6 +360,13 @@ export default async function ApplicationPage({ params, searchParams }: { params
                   <TextField name="reference" required minLength={3} label={t("collegeOffice.bankReference")} />
                   <Button type="submit" variant="secondary">{t("collegeOffice.recordRefund")}</Button>
                 </ActionForm>
+              </div>
+            ) : null}
+            {a.status === "REFUNDED" ? (
+              <div className="space-y-1 text-sm" data-testid="refund-paid">
+                <p>{outsideRule ? t("collegeOffice.refundPaidApproved", { amount: refundWords.amount }) : t("collegeOffice.refundPaid", refundWords)}</p>
+                {refunded ? <p>{t("collegeOffice.refundPaidOn", { date: formatDateKey(dateKeyInZone(refunded.createdAt, timezone), { day: "2-digit", month: "2-digit", year: "numeric" }) })}</p> : null}
+                {refundReference ? <p>{t("collegeOffice.bankReference")}: {refundReference}</p> : null}
               </div>
             ) : null}
           </CardBody>

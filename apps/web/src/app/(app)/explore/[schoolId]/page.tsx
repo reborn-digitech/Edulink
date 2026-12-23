@@ -12,6 +12,7 @@ import { ADMISSION_STATUS_KEY, ADMISSION_STATUS_TONE } from "@/components/admiss
 import { Card, CardBody } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { getT, getRelativeTime, getLocale } from "@/lib/i18n/server";
+import { WordsOf } from "@/lib/i18n";
 import { EMPLOYMENT_TYPE_KEYS, type EmploymentType } from "@/lib/constants";
 import { EnquireForm } from "../enquire-form";
 import { PageHeader } from "@/components/ui/page-header";
@@ -33,7 +34,6 @@ export default async function SchoolProfilePage({
 }: {
   params: Promise<{ schoolId: string }>;
 }) {
-  const t = await getT();
   const locale = await getLocale();
   const relative = await getRelativeTime();
   const ctx = await requireUser();
@@ -48,6 +48,10 @@ export default async function SchoolProfilePage({
     schoolAdmissions(ctx, schoolId),
   ]);
 
+  // Only a college counts its programmes; it is spoken of as one below, its people as students and faculty.
+  const college = school.metrics.programmes !== null;
+  // The page is about this one institution, so it speaks as it does, whatever its reader's own place.
+  const t = await getT(college ? "COLLEGE" : "SCHOOL");
   const place = [school.addressLine, school.city, school.region, school.postalCode, school.country]
     .filter(Boolean)
     .join(", ");
@@ -67,7 +71,7 @@ export default async function SchoolProfilePage({
             )}
             {school.ours && (
               <Badge tone="info" size="sm">
-                {t("explore.yourSchool")}
+                {t(college ? "explore.collegeYours" : "explore.yourSchool")}
               </Badge>
             )}
           </>
@@ -78,10 +82,11 @@ export default async function SchoolProfilePage({
       {/* The prospectus numbers — counts and only counts; see school-profile.ts. */}
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[
-          [t("explore.metricPupils"), school.metrics.pupils],
-          [t("explore.metricTeachers"), school.metrics.teachers],
-          [t("explore.metricClasses"), school.metrics.classes],
-          [t("explore.metricSince"), school.sinceYear],
+          [t(college ? "role.studentPlural" : "explore.metricPupils"), school.metrics.pupils],
+          [t(college ? "role.facultyPlural" : "explore.metricTeachers"), school.metrics.teachers],
+          // A college is read by its programmes; its classes are only their divisions.
+          ...(school.metrics.programmes === null ? [[t("explore.metricClasses"), school.metrics.classes]] : school.metrics.programmes > 0 ? [[t("explore.metricProgrammes"), school.metrics.programmes]] : []),
+          ...(school.foundedYear === null ? [] : [[t("explore.metricFounded"), school.foundedYear]]),
         ].map(([label, value]) => (
           <div key={String(label)} className="rounded-[var(--radius-md)] border border-border bg-surface px-3 py-2">
             <dt className="text-xs uppercase tracking-wide text-fg-muted">{label}</dt>
@@ -93,12 +98,12 @@ export default async function SchoolProfilePage({
       <Card>
         <CardBody className="space-y-2 py-4">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">
-            {t("explore.aboutTitle")}
+            {t(college ? "explore.collegeAbout" : "explore.aboutTitle")}
           </h2>
           {school.about ? (
             <p className="whitespace-pre-wrap text-sm text-fg">{school.about}</p>
           ) : (
-            <p className="text-sm text-fg-muted">{t("explore.noAbout")}</p>
+            <p className="text-sm text-fg-muted">{t(college ? "explore.collegeNoAbout" : "explore.noAbout")}</p>
           )}
           <div className="flex flex-wrap items-center gap-3 pt-1 text-sm text-fg-muted">
             {school.gradeLow && school.gradeHigh && (
@@ -164,7 +169,7 @@ export default async function SchoolProfilePage({
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-fg-muted">{t("explore.highlightsNote")}</p>
+            <p className="text-xs text-fg-muted">{t(college ? "explore.collegeHighlightsNote" : "explore.highlightsNote")}</p>
           </CardBody>
         </Card>
       )}
@@ -258,7 +263,7 @@ export default async function SchoolProfilePage({
             </h2>
             {myEnquiryId ? (
               <div className="space-y-1">
-                <p className="text-sm text-fg-muted">{t("explore.yourEnquiry")}</p>
+                <p className="text-sm text-fg-muted">{t(college ? "explore.collegeYourEnquiry" : "explore.yourEnquiry")}</p>
                 <Link
                   href={`/enquiries/${myEnquiryId}`}
                   className="-my-3 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
@@ -268,8 +273,10 @@ export default async function SchoolProfilePage({
               </div>
             ) : (
               <>
-                <p className="text-sm text-fg-muted">{t("explore.admissionsBody")}</p>
-                <EnquireForm schoolId={school.schoolId} />
+                <p className="text-sm text-fg-muted">{t(college ? "explore.collegeAdmissionsBody" : "explore.admissionsBody")}</p>
+                <WordsOf college={college}>
+                  <EnquireForm schoolId={school.schoolId} />
+                </WordsOf>
               </>
             )}
           </CardBody>

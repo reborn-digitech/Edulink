@@ -16,7 +16,7 @@ import { getT } from "@/lib/i18n/server";
 async function limited(): Promise<NextResponse | null> {
   const gate = await consumeByCaller("survey-link", CODE_LOOKUPS);
   if (gate.allowed) return null;
-  const t = await getT();
+  const t = await getT("COLLEGE");
   return NextResponse.json(apiErrorSchema.parse({ error: t("common.tryAgainMoment"), code: "RATE_LIMITED", retryAfterSeconds: gate.retryAfterSeconds }), { status: 429, headers: { "Retry-After": String(gate.retryAfterSeconds), "Cache-Control": "no-store" } });
 }
 
@@ -25,7 +25,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tok
     const refused = await limited();
     if (refused) return refused;
     const { token } = await params;
-    const view = await linkSurveyView(token, await getT());
+    const view = await linkSurveyView(token, await getT("COLLEGE"));
     if (!view) throw new AccessError("iqac.refuseNotYourSurvey", "NOT_FOUND");
     return ok(publicSurveySchema.parse(view));
   } catch (error) {
@@ -40,7 +40,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
     const { token } = await params;
     const parsed = surveyAnswerSchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
-    return ok(publicSurveySchema.parse(await answerByLink(token, parsed.data.answers, await getT())));
+    return ok(publicSurveySchema.parse(await answerByLink(token, parsed.data.answers, await getT("COLLEGE"))));
   } catch (error) {
     return moduleFailure(error, "api/v1/public/surveys/[token]");
   }

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getT, getLocale } from "@/lib/i18n/server";
 import { requireApiRole, AccessError } from "@/lib/tenancy";
+import { isCollegeKind } from "@edulink/contracts";
 import { parseIntakeCsv } from "@/lib/csv";
 import { admitPupils, INTAKE_MAX_ROWS, IntakeLimited, type IntakeResult } from "@/lib/intake";
 import { retryHintKey } from "@/lib/rate-limit";
@@ -42,8 +43,8 @@ export async function runIntake(input: { csv: string }): Promise<IntakeState> {
   if (!text) return { ok: false, errorKey: "invites.needOneEmail", problems: [], result: null };
   if (text.length > 500_000) return { ok: false, errorKey: "invites.listTooLarge", problems: [], result: null };
 
-  const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } });
-  const { valid, problems } = parseIntakeCsv(text, todayKey(school.timezone));
+  const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, kind: true } });
+  const { valid, problems } = parseIntakeCsv(text, todayKey(school.timezone), isCollegeKind(school.kind));
   if (valid.length === 0) return { ok: false, errorKey: "invites.noUsableRows", problems, result: null };
   if (valid.length > INTAKE_MAX_ROWS) {
     return { ok: false, errorKey: "access.tooManyPupilsAtOnce", errorVars: { max: INTAKE_MAX_ROWS }, problems, result: null };

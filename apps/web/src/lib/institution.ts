@@ -11,10 +11,9 @@ export { INSTITUTION_KINDS, isCollegeKind, type InstitutionKind };
  * (`institutionKindOf` in modules.ts on the server, /api/v1/me's
  * `institutionKind` on the phone).
  *
- * THE REST OF THE DICTIONARY STILL SAYS "SCHOOL", and the owner accepts that
- * for the college batch: renaming every sentence is a later sweep. What says
- * "college" by kind now is the college roles' homes, the modules page and the
- * operator's tenant list — and any new college screen, which should call this.
+ * A sentence that says "school" whatever the kind has a college's form of its own under `atCollege` in the
+ * dictionaries, which the translator reads for a person at a college; these nouns are for a sentence that takes the
+ * name of the kind as a word.
  */
 function asKind(kind: string | null | undefined): InstitutionKind {
   return (INSTITUTION_KINDS as readonly string[]).includes(kind ?? "") ? (kind as InstitutionKind) : "SCHOOL";

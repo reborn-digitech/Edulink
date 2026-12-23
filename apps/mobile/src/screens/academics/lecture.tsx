@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { FlatList, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { lectureSheetSchema, type LectureMark } from "@edulink/contracts";
+import { lectureMarkResultSchema, lectureSheetSchema, type LectureMark } from "@edulink/contracts";
 import { Button, Empty, Failed, Loading, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
-import { useT } from "@/lib/i18n";
+import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { newClientId, onQueueEvent } from "@/lib/outbox";
-import { Chips, Notice } from "../staff/shared";
+import { Chips, Notice, formatDateKey } from "../staff/shared";
 import { OutboxBadge, postOrQueue, useOutboxRunner } from "../teacher/support";
 import { useSessionIfAny } from "@/lib/session";
+import { REASON_KEY } from "../family/absence-notes";
 import { MARK_KEY, clock, lectureKindLabel } from "./words";
 
 /**
@@ -31,6 +32,7 @@ import { MARK_KEY, clock, lectureKindLabel } from "./words";
  */
 export function LectureScreen({ lectureId }: { lectureId: string }) {
   const t = useT();
+  const { locale } = useLocale();
   const th = useTheme();
   const qc = useQueryClient();
   const [marks, setMarks] = useState<Record<string, LectureMark>>({});
@@ -44,6 +46,12 @@ export function LectureScreen({ lectureId }: { lectureId: string }) {
   useEffect(
     () =>
       onQueueEvent((e) => {
+        // Sent from the outbox, but an exam form had arrived meanwhile: that student's mark was not written.
+        if (e.type === "sent" && !e.superseded && e.item.tag === `lecture:${lectureId}` && leftOut(e.data)) {
+          setNotice({ tone: "ok", text: t("academics.lectureMarkedClosed") });
+          void refetchSheet();
+          return;
+        }
         if (e.type !== "rejected" || e.item.tag !== `lecture:${lectureId}`) return;
         setNotice({ tone: "danger", text: t("academics.lectureReplayRefused") });
         void refetchSheet();
@@ -53,7 +61,7 @@ export function LectureScreen({ lectureId }: { lectureId: string }) {
   const save = useMutation({
     mutationFn: async () => {
       const s = sheet.data!;
-      const entries = s.entries.map((e) => ({ studentMembershipId: e.studentMembershipId, status: marks[e.studentMembershipId] ?? e.status ?? "PRESENT" }));
+      const entries = s.entries.filter((e) => !e.closed).map((e) => ({ studentMembershipId: e.studentMembershipId, status: marks[e.studentMembershipId] ?? e.status ?? "PRESENT" }));
       const key = `${lectureId}:${JSON.stringify(entries)}`;
       const last = lastSave.current;
       const clientId = last !== null && last.body === key ? last.clientId : newClientId();
@@ -64,7 +72,7 @@ export function LectureScreen({ lectureId }: { lectureId: string }) {
       if (outcome.kind === "refused") setNotice({ tone: "danger", text: outcome.message });
       else if (outcome.kind === "queued") setNotice({ tone: "ok", text: t("common.queuedOffline") });
       else {
-        setNotice({ tone: "ok", text: t("academics.lectureMarked") });
+        setNotice({ tone: "ok", text: t(leftOut(outcome.data) ? "academics.lectureMarkedClosed" : "academics.lectureMarked") });
         void qc.invalidateQueries({ queryKey: ["academics"] });
       }
     },
@@ -96,7 +104,7 @@ export function LectureScreen({ lectureId }: { lectureId: string }) {
   return (
     <Screen
       title={s ? `${s.lecture.courseCode} · ${s.lecture.courseName}` : t("academics.markLecture")}
-      description={s ? [s.lecture.dateKey, clock(s.lecture.startMinute, s.lecture.endMinute), lectureKindLabel(s.lecture.kind, t, streams), s.lecture.divisionName].filter(Boolean).join(" · ") : undefined}
+      description={s ? [formatDateKey(s.lecture.dateKey, locale), clock(s.lecture.startMinute, s.lecture.endMinute), lectureKindLabel(s.lecture.classKind ?? s.lecture.kind, t, streams), s.lecture.divisionName].filter(Boolean).join(" · ") : undefined}
       scroll={false}
       style={{ flex: 1, paddingHorizontal: th.space[4] }}
     >
@@ -109,18 +117,39 @@ export function LectureScreen({ lectureId }: { lectureId: string }) {
         ListHeaderComponent={header}
         ListFooterComponent={footer}
         ItemSeparatorComponent={RowGap}
-        renderItem={({ item: e }) => (
+        renderItem={({ item: e }) => {
+          const note = e.absenceNote ? (
+            <Text variant="xs" bold tone="warn" testID="absence-note-line">
+              {t(e.absenceNote.byFamily ? "familyCare.registerLine" : "familyCare.registerLineStudent", { reason: t(REASON_KEY[e.absenceNote.reason]) })}
+              {e.absenceNote.text ? ` · “${e.absenceNote.text}”` : ""}
+            </Text>
+          ) : null;
+          return e.closed ? (
+            <View style={{ gap: th.space[1] }}>
+              <Text variant="xs" tone="subtle" bold>{`${e.rollNumber ?? "—"} · ${e.name}${e.percent !== null ? ` · ${e.percent}%` : ""}`}</Text>
+              {note}
+              <Text variant="sm" tone="muted">{`${t(e.status ? MARK_KEY[e.status] : "academics.markNone")} · ${e.closed.sentOn ? t("academics.closedByForm", { date: formatDateKey(e.closed.sentOn) }) : t("academics.closedByFormNoDay")}`}</Text>
+            </View>
+          ) : (
           <Chips
+            note={note}
             label={`${e.rollNumber ?? "—"} · ${e.name}${e.percent !== null ? ` · ${e.percent}%` : ""}`}
             value={marks[e.studentMembershipId] ?? e.status ?? "PRESENT"}
             disabled={!s?.canMark}
             onChange={(next) => setMarks((m) => ({ ...m, [e.studentMembershipId]: next }))}
             options={(["PRESENT", "ABSENT", "LATE"] as const).map((v) => ({ value: v, label: t(MARK_KEY[v]) }))}
           />
-        )}
+          );
+        }}
       />
     </Screen>
   );
+}
+
+/** Whether the server left a sent mark out because that student's exam form was already in. */
+function leftOut(data: unknown): boolean {
+  const r = lectureMarkResultSchema.safeParse(data);
+  return r.success && Boolean(r.data.closedKept);
 }
 
 /** The space between two students' rows of the roster. */

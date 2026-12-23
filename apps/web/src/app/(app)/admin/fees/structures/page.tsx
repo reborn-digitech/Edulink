@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PlusIcon, StackIcon } from "@phosphor-icons/react/ssr";
+import { isCollegeKind } from "@edulink/contracts";
 import { formatPaise } from "@edulink/i18n";
 import { requireRole } from "@/lib/tenancy";
 import { listStructures } from "@/lib/fees";
 import { db } from "@/lib/db";
+import { institutionKindOf } from "@/lib/modules";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { TabBar } from "@/components/ui/tabs";
+import { structureFor } from "../labels";
 import { SelfEnrolToggle } from "./self-enrol-toggle";
 import { TableScroll } from "@/components/ui/table-scroll";
 
@@ -32,6 +35,9 @@ export default async function FeeStructuresPage({ searchParams }: { searchParams
   const { show } = await searchParams;
   const includeArchived = show === "archived";
   const [all, heads] = await Promise.all([listStructures(ctx, { includeArchived: true }), db.feeHead.count({ where: { schoolId: ctx.schoolId, retiredAt: null } })]);
+  const college = isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL");
+  // A college's structure names a programme, a year and a fee group: its own form asks for them.
+  const newHref = college ? "/accounts/structures#new-structure" : "/admin/fees/structures/new";
   const structures = includeArchived ? all.filter((s) => s.archivedAt) : all.filter((s) => !s.archivedAt);
   const archivedCount = all.filter((s) => s.archivedAt).length;
 
@@ -44,7 +50,7 @@ export default async function FeeStructuresPage({ searchParams }: { searchParams
         actions={
           office && heads > 0 ? (
             <Button asChild icon={<PlusIcon weight="bold" />}>
-              <Link href="/admin/fees/structures/new">{t("fees.structureNew")}</Link>
+              <Link href={newHref}>{t("fees.structureNew")}</Link>
             </Button>
           ) : undefined
         }
@@ -78,11 +84,11 @@ export default async function FeeStructuresPage({ searchParams }: { searchParams
             <thead className="text-left text-xs uppercase tracking-wide text-fg-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t("fees.structureName")}</th>
-                <th className="px-4 py-3 font-medium">{t("fees.structureGrade")}</th>
+                <th className="px-4 py-3 font-medium">{t(college ? "collegeOffice.colYear" : "fees.structureGrade")}</th>
                 <th className="px-4 py-3 font-medium">{t("fees.structureYear")}</th>
                 <th className="px-4 py-3 text-right font-medium">{t("fees.structureInstalments")}</th>
                 <th className="px-4 py-3 text-right font-medium">{t("fees.structureTotal")}</th>
-                <th className="px-4 py-3 text-right font-medium">{t("fees.structurePupils")}</th>
+                <th className="px-4 py-3 text-right font-medium">{t(college ? "fees.structurePupilsCollege" : "fees.structurePupils")}</th>
                 <th className="px-4 py-3 text-center font-medium" title={t("fees.selfEnrolHint")}>{t("fees.selfEnrolColumn")}</th>
               </tr>
             </thead>
@@ -101,7 +107,7 @@ export default async function FeeStructuresPage({ searchParams }: { searchParams
                       )}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-fg-muted">{s.gradeLevel ?? t("fees.structureAllGrades")}</td>
+                  <td className="px-4 py-3 text-fg-muted">{structureFor(s, college, t)}</td>
                   <td className="px-4 py-3 text-fg-muted">{s.yearName}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{s.instalments}</td>
                   <td className="px-4 py-3 text-right tabular-nums font-medium">{formatPaise(s.totalPaise, locale)}</td>

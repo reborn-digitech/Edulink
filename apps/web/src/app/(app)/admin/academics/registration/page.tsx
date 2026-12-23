@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { ClockCounterClockwiseIcon, ListPlusIcon } from "@phosphor-icons/react/ssr";
+import Link from "next/link";
+import { ArrowCounterClockwiseIcon, ClockCounterClockwiseIcon, ListPlusIcon } from "@phosphor-icons/react/ssr";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
-import { SelectField, TextField } from "@/components/ui/field";
+import { DateField, SelectField, TextField } from "@/components/ui/field";
+import { PageHeader } from "@/components/ui/page-header";
+import { Pager } from "@/components/ui/pager";
 import { ModuleOff } from "@/components/module-off";
-import { OfficeTop } from "@/components/academics/parts";
+import { OfficeTop, SeatsCut } from "@/components/academics/parts";
+import { againText, AttendAgainCard } from "@/components/academics/attend-again";
 import { RegistrationForm } from "@/components/academics/registration-form";
-import { academicsStructure, listSeats } from "@/lib/academics";
-import { listLateRegistrations, registrationView } from "@/lib/academics-registration";
+import { academicsSettings, academicsStructure, listSeats } from "@/lib/academics";
+import { ATTEND_AGAIN_PAGE, attendAgainList, listLateRegistrations, registrationView } from "@/lib/academics-registration";
+import { isoToDisplayDate } from "@/lib/dates";
+import type { Translate } from "@/lib/i18n/dictionary";
 import { getT } from "@/lib/i18n/server";
 import { academicsGate, one, type SearchParams } from "../shared";
 import { askLateAction, decideLateAction, registerOnBehalfAction } from "../actions";
@@ -20,31 +26,88 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const STATUS_TONE = { ASKED: "warn", APPROVED: "ok", REFUSED: "danger" } as const;
 
-/** Registration on a student's behalf, and late registrations: the office asks, the principal decides. */
+const AGAIN_KEY = { NOT_TAUGHT: "academics.againListNotTaught", TAUGHT: "academics.againListTaught", REGISTERED: "academics.againListRegistered" } as const;
+
+/** Who has classes to attend again, by name, a page at a time; the office goes from a row to that student's registration above. */
+function AttendAgainListCard({ t, list, canEdit }: { t: Translate; list: Awaited<ReturnType<typeof attendAgainList>>; canEdit: boolean }) {
+  const from = (list.page - 1) * ATTEND_AGAIN_PAGE + 1;
+  const to = from + list.items.length - 1;
+  const pages = Math.ceil(list.total / ATTEND_AGAIN_PAGE);
+  return (
+    <Card>
+      <CardHeader icon={<ArrowCounterClockwiseIcon weight="duotone" className="size-5" />} title={t("academics.againListTitle")} description={t("academics.againListBody")} />
+      <CardBody>
+        {list.items.length === 0 ? (
+          <EmptyState className="border-0 bg-transparent py-4" title={t("academics.againListNone")} description={t("academics.againListNoneBody")} />
+        ) : (
+          <ul className="divide-y divide-border text-sm">
+            {list.items.map((a) => (
+              <li key={`${a.studentMembershipId}-${a.courseId}`} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span className="min-w-0">
+                  <span className="font-medium text-fg">{a.studentName}</span>
+                  {a.studentCode ? <span className="text-fg-muted"> · {a.studentCode}</span> : null}
+                  <span className="block text-fg-muted">{againText(t, a)}</span>
+                  {a.thisTerm ? <span className="block text-fg-muted">{t(AGAIN_KEY[a.thisTerm])}</span> : null}
+                </span>
+                {canEdit && a.thisTerm === "TAUGHT" ? (
+                  <Link href={`/admin/academics/registration?student=${a.studentMembershipId}`} className="inline-flex min-h-11 items-center text-accent-strong underline-offset-4 hover:underline">
+                    {t("academics.againListRegister", { name: a.studentName })}
+                  </Link>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
+        <Pager page={list.page} pages={pages} from={from} to={to} total={list.total} hrefFor={(page) => `/admin/academics/registration?again=${page}`} labels={{ previous: t("people.previous"), next: t("people.next"), range: t("people.showingRange", { from, to, total: list.total }), pageOf: t("people.pageOf", { page: list.page, pages }) }} className="mt-4" />
+      </CardBody>
+    </Card>
+  );
+}
+
+/**
+ * Registration on a student's behalf, who has classes to attend again, and late registrations: the office asks, the
+ * principal decides. The exam cell reads the second alone.
+ */
 export default async function RegistrationAdminPage({ searchParams }: { searchParams: SearchParams }) {
-  const { ctx, t, on, college, canEdit } = await academicsGate();
+  const { ctx, t, on, college, canEdit } = await academicsGate("EXAM_CONTROLLER");
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={college} />;
   const params = await searchParams;
   const student = one(params.student);
-  const [s, late, seats] = await Promise.all([academicsStructure(ctx), listLateRegistrations(ctx), listSeats(ctx, {})]);
+  const asked = Number(one(params.again));
+  const again = await attendAgainList(ctx, { page: Number.isInteger(asked) && asked > 0 ? asked : 1 });
+  if (ctx.role === "EXAM_CONTROLLER") {
+    return (
+      <div className="space-y-6">
+        <PageHeader title={t("academics.tabRegistration")} back={{ href: "/exam-cell", label: t("examCell.title") }} />
+        <AttendAgainListCard t={t} list={again} canEdit={false} />
+      </div>
+    );
+  }
+  const programmeId = one(params.programme) || undefined;
+  const [s, late, seats, settings] = await Promise.all([academicsStructure(ctx), listLateRegistrations(ctx), listSeats(ctx, { programmeId }), academicsSettings(ctx.schoolId)]);
   const view = canEdit && student ? await registrationView(ctx, { studentMembershipId: student }) : null;
   return (
     <div className="space-y-6">
       <OfficeTop t={t} current="registration" params={params} />
+      {canEdit ? <SeatsCut t={t} seats={seats} programmes={s.programmes} chosen={programmeId ?? ""} /> : null}
       {canEdit ? (
         <Card>
           <CardHeader icon={<ListPlusIcon weight="duotone" className="size-5" />} title={t("academics.onBehalfTitle")} description={t("academics.onBehalfBody")} />
           <CardBody className="space-y-4">
             <form method="get" className="flex flex-wrap items-end gap-3">
+              {programmeId ? <input type="hidden" name="programme" value={programmeId} /> : null}
               <SelectField label={t("academics.colStudent")} name="student" defaultValue={student ?? ""}>
                 {seats.seats.map((x) => <option key={x.studentMembershipId} value={x.studentMembershipId}>{`${x.name} · ${x.programmeCode}`}</option>)}
               </SelectField>
               <Button type="submit" variant="secondary">{t("academics.show")}</Button>
             </form>
+            <AttendAgainCard t={t} items={view?.attendAgain} />
             {view ? <RegistrationForm t={t} view={view} action={registerOnBehalfAction} hidden={{ studentMembershipId: view.studentMembershipId }} /> : null}
           </CardBody>
         </Card>
       ) : null}
+      {/* A college that bars the whole form has nobody here, and is told nothing of it. */}
+      {settings.shortageBars === "SUBJECT" || again.total > 0 ? <AttendAgainListCard t={t} list={again} canEdit={canEdit} /> : null}
       <Card>
         <CardHeader icon={<ClockCounterClockwiseIcon weight="duotone" className="size-5" />} title={t("academics.lateTitle")} description={t("academics.lateBody")} />
         <CardBody className="space-y-4">
@@ -55,7 +118,7 @@ export default async function RegistrationAdminPage({ searchParams }: { searchPa
               {late.items.map((l) => (
                 <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <span>
-                    <span className="font-medium text-fg">{l.studentName}</span> <span className="text-fg-muted">· {l.termName} · {t("academics.openUntil", { until: l.openUntil })} · {l.reason}</span>
+                    <span className="font-medium text-fg">{l.studentName}</span> <span className="text-fg-muted">· {l.termName} · {t("academics.openUntil", { until: isoToDisplayDate(l.openUntil) })} · {l.reason}</span>
                   </span>
                   <span className="flex items-center gap-2">
                     <Badge tone={STATUS_TONE[l.status]}>{t(l.status === "ASKED" ? "academics.lateASKED" : l.status === "APPROVED" ? "academics.lateAPPROVED" : "academics.lateREFUSED")}</Badge>
@@ -86,7 +149,7 @@ export default async function RegistrationAdminPage({ searchParams }: { searchPa
               <SelectField label={t("academics.fieldTerm")} name="termId" required>
                 {s.terms.map((term) => <option key={term.id} value={term.id}>{term.name}</option>)}
               </SelectField>
-              <TextField label={t("academics.fieldOpenUntil")} name="openUntil" type="date" required />
+              <DateField label={t("academics.fieldOpenUntil")} name="openUntil" required />
               <TextField label={t("academics.fieldReason")} name="reason" required minLength={4} maxLength={400} />
               <div>
                 <Button type="submit">{t("academics.askLate")}</Button>

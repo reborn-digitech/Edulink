@@ -48,6 +48,10 @@ import { PAGE_TITLE } from "@/components/ui/page-header";
 import { openSlipsForFamily } from "@/lib/permission-slips-family";
 import { FamilySlipsCard } from "./slips-card";
 import { mayUse } from "@/lib/platform-features";
+import { isCollegeKind } from "@edulink/contracts";
+import { CollegeDayCards, CollegeDayTiles } from "@/components/academics/college-day";
+import { collegeDay, divisionNameOf } from "@/lib/family-college";
+import { streamsOf } from "@/lib/streams";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -109,6 +113,10 @@ export default async function ParentDashboard({
 
   const today = todayKey(timezone);
   const fourWeeksAgo = addDaysToKey(today, -28);
+  // A student under eighteen at a college: the lectures, attendance by course and the next examination stand where the school day does (22 Dec 2026).
+  const [college, streams, division] = isCollegeKind(student.school.kind)
+    ? await Promise.all([collegeDay({ schoolId: student.schoolId, userId: student.user.id, membershipId: selectedId, timeZone: timezone }).then((d) => d.college), streamsOf(student.schoolId), divisionNameOf({ schoolId: student.schoolId, membershipId: selectedId })])
+    : [null, [], null];
 
   /**
    * THE CHILD'S DAY, ON THE PARENT'S OVERVIEW. Third page of the same
@@ -219,7 +227,7 @@ export default async function ParentDashboard({
           </h1>
           <p className="text-sm text-fg-muted">
             {student.school.name}
-            {student.gradeLevel ? ` · ${t("parent.gradeLevel", { level: student.gradeLevel })}` : ""}
+            {college ? (division ? ` · ${division}` : "") : student.gradeLevel ? ` · ${t("parent.gradeLevel", { level: student.gradeLevel })}` : ""}
           </p>
         </div>
       </div>
@@ -281,6 +289,7 @@ export default async function ParentDashboard({
       )}
 
       {/* ---------------- today ---------------- */}
+      {college ? null : (
       <Card className={todayRecord && todayRecord.status !== "PRESENT" ? "border-warn/40" : undefined}>
         <CardBody className="flex flex-wrap items-center justify-between gap-3 pt-5">
           <div className="flex items-center gap-3">
@@ -321,9 +330,11 @@ export default async function ParentDashboard({
           {todayRecord && <AttendanceBadge status={todayRecord.status as AttendanceStatus} />}
         </CardBody>
       </Card>
+      )}
 
       {/* ---------------- at a glance ---------------- */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {college ? <CollegeDayTiles t={t} locale={locale} day={college} /> : (
         <StatTile
           label={t("parent.attendance")}
           value={attendance.percent === null ? "—" : `${attendance.percent}%`}
@@ -339,6 +350,7 @@ export default async function ParentDashboard({
           icon={<CalendarCheckIcon weight="duotone" className="size-5" />}
           hint={attendance.total === 0 ? t("parent.noRecordsYet") : t("parent.lastFourWeeks")}
         />
+        )}
         <StatTile
           label={t("parent.homeworkAverage")}
           value={averagePercent === null ? "—" : `${averagePercent}%`}
@@ -352,6 +364,7 @@ export default async function ParentDashboard({
                 : t("parent.homeworkAcrossPieces", { count: homework.count })
           }
         />
+        {college ? null : (
         <StatTile
           label={t("parent.streak")}
           value={streak}
@@ -359,6 +372,7 @@ export default async function ParentDashboard({
           icon={<FireIcon weight="duotone" className="size-5" />}
           hint={streak === 0 ? t("qaInterface.streakStartsNextDay") : streak === 1 ? t("parent.streakDaysOne") : t("parent.streakDays", { count: streak })}
         />
+        )}
       </div>
 
       {/* Attendance detail lives on Attendance and marks on Assignments →
@@ -366,6 +380,9 @@ export default async function ParentDashboard({
           what is due, messages, and the latest exam marks. */}
 
       {/* ---------------- today's lessons ---------------- */}
+      {college ? (
+        <CollegeDayCards t={t} day={college} streams={streams} closedSentence={closedToday ? (holidayName ? t("academics.closedTodayFor", { name: holidayName }) : t("collegeHub.closedToday")) : null} lecturesBody={t("parent.todayLecturesBody")} weekHref={`/parent/timetable?child=${selectedId}`} attendanceTitle={t("academics.childAttendance", { name: childName })} attendanceBody={t("familyGaps.lectureAttendanceBody")} attendanceHref={`/parent/academics?child=${selectedId}`} />
+      ) : (
       <Card>
         <CardHeader
           icon={<ClockIcon weight="duotone" className="size-5" />}
@@ -417,6 +434,7 @@ export default async function ParentDashboard({
           )}
         </CardBody>
       </Card>
+      )}
 
       {/* ---------------- upcoming ---------------- */}
       <Card>

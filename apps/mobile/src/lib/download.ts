@@ -73,6 +73,17 @@ export async function clearSharedFiles(): Promise<number> {
 /** The folders the document picker and the camera copy what they hand over into, in the cache (expo's own names). */
 const PICKER_FOLDERS = ["DocumentPicker", "ImagePicker"];
 
+/** One of those copies, gone as soon as it was sent: a paper of a case (lib/pick-file.ts, `keepNoCopy`). */
+export function forgetPickedFile(uri: string): void {
+  if (Platform.OS === "web") return;
+  try {
+    const file = new File(uri);
+    if (file.exists) file.delete();
+  } catch {
+    // Left for clearPickedFiles, at the session's end.
+  }
+}
+
 /**
  * What this person picked or photographed — a medical certificate for a leave note, a homework photograph — sits in
  * the pickers' own cache folders after the upload, which clearSharedFiles never looked in (TA-348, 13 Nov 2026).

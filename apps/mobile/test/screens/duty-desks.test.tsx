@@ -50,7 +50,7 @@ describe("the lab in-charge's desk", () => {
   it("shows the labs with their stock, the batch rosters and the breakages, and signs the ticked rows", async () => {
     const { calls } = await mountStaff(<LabDeskScreen />, "FACULTY", { "GET /api/v1/duties/lab": () => json(labDesk), "POST /api/v1/stream-records/practicals/sign": () => json({ count: 1 }) }, { me: meAs("FACULTY", { duties: ["LAB_INCHARGE"] }) });
     expect(screen.getByRole("progressbar")).toBeTruthy();
-    expect(await screen.findByText("ZZ Physics Lab · 30 seats")).toBeTruthy();
+    expect(await screen.findByText("ZZ Physics Lab · Seats: 30")).toBeTruthy();
     expect(screen.getByText("ZZ Beaker (BEAKER): 40 pcs\nZZ-OSC-1 · ZZ Oscilloscope")).toBeTruthy();
     expect(screen.getByText("Batch A: ZZ Asha")).toBeTruthy();
     expect(screen.getByText("ZZ Beaker (BEAKER) · 2")).toBeTruthy();
@@ -127,13 +127,25 @@ describe("the practical record", () => {
     await fireEvent.press(screen.getByRole("checkbox", { name: "ZZ Bilal" }));
     await fireEvent.press(screen.getByRole("button", { name: "Record the experiment" }));
     await waitFor(() =>
-      expect(calls().find((c) => c.line === "POST /api/v1/stream-records/practicals")?.body).toEqual({ offeringId: id("off1"), experimentNo: 2, title: "ZZ Pendulum", performedOn: todayKey(), entries: [{ studentMembershipId: id("stu1"), marks: 9 }] }),
+      expect(calls().find((c) => c.line === "POST /api/v1/stream-records/practicals")?.body).toEqual({ offeringId: id("off1"), experimentNo: 2, title: "ZZ Pendulum", performedOn: todayKey(), entries: [{ studentMembershipId: id("stu1"), marks: 9, was: null }] }),
     );
     // Bilal's unsigned row is the one to sign.
     await fireEvent.press(screen.getByRole("button", { name: "Sign the ticked rows" }));
     await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/stream-records/practicals/sign")?.body).toEqual({ recordIds: [id("rec2")] }));
     await fireEvent.press(screen.getByRole("radio", { name: "CHE101" }));
     await waitFor(() => expect(calls().some((c) => c.line === `GET /api/v1/stream-records/practicals?offeringId=${id("off2")}`)).toBe(true));
+  });
+
+  it("sends the saved mark it was opened with, and names a mark changed meanwhile (ODDS-01)", async () => {
+    const saved = [row(1, 1, "ZZ Asha", 1, { marks: 14, performedOn: "2026-10-01" }), row(2, 2, "ZZ Bilal", 1, { marks: null, performedOn: "2026-10-01" })];
+    const { calls } = await mountStaff(<PracticalsScreen />, "FACULTY", { "GET /api/v1/stream-records/practicals": () => json(sheet(id("off1"), { records: saved })), "POST /api/v1/stream-records/practicals": () => json({ count: 1, kept: [{ studentMembershipId: id("stu1"), name: "ZZ Asha", marks: 17, performedOn: "2026-10-01" }] }) }, { me: meAs("FACULTY") });
+    await fireEvent.changeText(await screen.findByLabelText("Experiment number"), "1");
+    await fireEvent.changeText(screen.getByLabelText("Marks for ZZ Bilal"), "12");
+    await fireEvent.press(screen.getByRole("button", { name: "Record the experiment" }));
+    await waitFor(() => expect(calls().some((c) => c.line === "POST /api/v1/stream-records/practicals")).toBe(true));
+    const entries = (calls().find((c) => c.line === "POST /api/v1/stream-records/practicals")!.body as { entries: { studentMembershipId: string; was?: { marks: number | null } }[] }).entries;
+    expect(entries.find((e) => e.studentMembershipId === id("stu1"))?.was?.marks).toBe(14);
+    expect(await screen.findByText(/ZZ Asha \(17, /)).toBeTruthy();
   });
 
   it("holds the form back on a mark above 100, and hides the forms the sheet does not grant", async () => {
@@ -191,7 +203,7 @@ describe("teaching practice", () => {
       { me: meAs("FACULTY", { duties: ["PRACTICE_TEACHING_COORDINATOR"] }) },
     );
     expect(await screen.findByText("ZZ Asha · ZZ Model School")).toBeTruthy();
-    expect(screen.getByText("UDISE 27000000001 · ZZ Head · 1 postings")).toBeTruthy();
+    expect(screen.getByText("UDISE 27000000001 · ZZ Head · Postings: 1")).toBeTruthy();
     expect(screen.getByText("15/09/2026, watched by ZZ Neha · Grade B · ZZ steady")).toBeTruthy();
     await fireEvent.press(screen.getByRole("radio", { name: "A" }));
     await fireEvent.changeText(screen.getByLabelText("Note"), "ZZ confident");
@@ -228,8 +240,8 @@ const corpsDesk = (corps: "NSS" | "NCC", extra: Record<string, unknown> = {}) =>
 describe("the NSS and NCC units", () => {
   it("shows the volunteers with their hours and the activities, and records an activity", async () => {
     const { calls } = await mountStaff(<CorpsScreen corps="NSS" />, "FACULTY", { "GET /api/v1/duties/nss": () => json(corpsDesk("NSS")), "POST /api/v1/duties/nss/activities": () => json({ id: id("act2") }) }, { me: meAs("FACULTY", { duties: ["NSS_OFFICER"] }) });
-    expect(await screen.findByText("ZZ Unit 1 · 2026-07-01 · Hours: 120 · Year met")).toBeTruthy();
-    expect(screen.getByText("2026-08-15 · 4 hours · 2 took part · Camp")).toBeTruthy();
+    expect(await screen.findByText("ZZ Unit 1 · 01/07/2026 · Hours: 120 · Year met")).toBeTruthy();
+    expect(screen.getByText("15/08/2026 · Hours each: 4 · Took part: 2 · Camp")).toBeTruthy();
     await fireEvent.changeText(screen.getByLabelText("Activity"), "ZZ Blood camp");
     await fireEvent.changeText(screen.getByLabelText("Hours each"), "2.5");
     await fireEvent.press(screen.getByRole("switch", { name: "It was a camp" }));
@@ -237,6 +249,28 @@ describe("the NSS and NCC units", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Record the activity" }));
     await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/duties/nss/activities")?.body).toEqual({ title: "ZZ Blood camp", at: todayKey(), hours: 2.5, camp: true, participantMembershipIds: [id("stu1")] }));
     await waitFor(() => expect(gets(calls, "/api/v1/duties/nss")).toBe(2));
+  });
+
+  it("lists who left with the day, does not count or tick them, and lets the officer name one who was at an earlier activity (EXTRA-K02)", async () => {
+    const gone = { studentMembershipId: id("stu9"), name: "ZZ Graduate", unit: "ZZ Unit 1", enrolledOn: "2026-07-01", leftOn: "2026-12-01", hours: 0 };
+    const { calls } = await mountStaff(<CorpsScreen corps="NSS" />, "FACULTY", { "GET /api/v1/duties/nss": () => json(corpsDesk("NSS", { left: [gone, { ...gone, studentMembershipId: id("stu8"), name: "ZZ Older", leftOn: "2025-05-31" }] })), "POST /api/v1/duties/nss/activities": () => json({ id: id("act2") }) }, { me: meAs("FACULTY", { duties: ["NSS_OFFICER"] }) });
+    expect(await screen.findByText("Left the unit (2)")).toBeTruthy();
+    expect(screen.getByText("ZZ Unit 1 · left on 31/05/2025")).toBeTruthy();
+    expect(screen.queryByRole("checkbox", { name: /ZZ Older/ })).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText("Activity"), "ZZ Blood camp");
+    await fireEvent.press(screen.getByRole("button", { name: "Record the activity" }));
+    await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/duties/nss/activities")?.body).toMatchObject({ participantMembershipIds: [id("stu1"), id("stu2")] }));
+    expect(screen.getByRole("checkbox", { name: "ZZ Graduate · left on 01/12/2026" })).not.toBeChecked();
+  });
+
+  it("a national day is sent marked, and shown so (NAAC-17)", async () => {
+    const day = { id: id("act3"), title: "ZZ Independence Day", at: "2026-08-15", hours: 3, camp: false, participants: 2, nationalDay: true };
+    const { calls } = await mountStaff(<CorpsScreen corps="NSS" />, "FACULTY", { "GET /api/v1/duties/nss": () => json(corpsDesk("NSS", { activities: [day] })), "POST /api/v1/duties/nss/activities": () => json({ id: id("act2") }) }, { me: meAs("FACULTY", { duties: ["NSS_OFFICER"] }) });
+    expect(await screen.findByText("15/08/2026 · Hours each: 3 · Took part: 2 · National day")).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("Activity"), "ZZ Republic Day");
+    await fireEvent.press(screen.getByRole("switch", { name: "It was a national day (NAAC does not count it as extension work)" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Record the activity" }));
+    await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/duties/nss/activities")?.body).toMatchObject({ title: "ZZ Republic Day", nationalDay: true }));
   });
 
   it("holds back hours that are not a number, and reads the NCC unit from its own door", async () => {
@@ -254,7 +288,7 @@ describe("the NSS and NCC units", () => {
 
   it("reads without the form for the head, and refuses the NSS officer the NCC unit", async () => {
     await mountStaff(<CorpsScreen corps="NSS" />, "PRINCIPAL", { "GET /api/v1/duties/nss": () => json(corpsDesk("NSS", { canEdit: false, enrolled: [], activities: [] })) }, { me: meAs("PRINCIPAL") });
-    expect(await screen.findByText("The officer enrols students here.")).toBeTruthy();
+    expect(await screen.findByText("Students are enrolled on the web; they appear here.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Record the activity" })).toBeNull();
     await mountStaff(<CorpsScreen corps="NCC" />, "FACULTY", {}, { me: meAs("FACULTY", { duties: ["NSS_OFFICER"] }) });
     expect(await screen.findByText("This is for a member of staff who holds that duty.")).toBeTruthy();
@@ -275,8 +309,29 @@ describe("the research dean's desk", () => {
     await mountStaff(<ResearchDeskScreen />, "FACULTY", { "GET /api/v1/duties/research": () => json(research) }, { me: meAs("FACULTY", { duties: ["RESEARCH_DEAN"] }) });
     expect(await screen.findByText("ZZ Neha · API score 80")).toBeTruthy();
     expect(screen.getByText("Publication · 2026 · ZZ Neha")).toBeTruthy();
-    expect(screen.getByText("Funded project · 2025 · 4.5 lakhs")).toBeTruthy();
-    expect(screen.getByText("2026: 1 publications, 0 projects, 0 lakhs")).toBeTruthy();
+    expect(screen.getByText("Funded project · 2025 · 4.5 lakh")).toBeTruthy();
+    expect(screen.getByText("2026: publications 1, projects 0, 0 lakh")).toBeTruthy();
+  });
+
+  it("CAM-17: tells the dean of no API scores, which are the office's and the principal's to read", async () => {
+    const own = { ...research, perFaculty: research.perFaculty.map((f) => ({ ...f, apiScoreInputs: null, apiScore: null })) };
+    await mountStaff(<ResearchDeskScreen />, "FACULTY", { "GET /api/v1/duties/research": () => json(own) }, { me: meAs("FACULTY", { duties: ["RESEARCH_DEAN"] }) });
+    expect(await screen.findByText("ZZ Neha")).toBeTruthy();
+    expect(screen.queryByText(/API-score inputs/)).toBeNull();
+  });
+
+  it("heads the page with the whole register's figures: 40 = 33 by present teachers, 5 by one who left and 2 with no teacher named", async () => {
+    const perFaculty = [{ ...research.perFaculty[0]!, publications: 33, projects: 0, amountLakhs: 0 }];
+    const byYear = [{ year: 2026, publications: 33, projects: 1, amountLakhs: 4.5 }, { year: 2024, publications: 7, projects: 0, amountLakhs: 0 }];
+    const totals = { items: 41, publications: 40, projects: 1, amountLakhs: 4.5, fromYear: 2024, toYear: 2026 };
+    const who = { me: meAs("FACULTY", { duties: ["RESEARCH_DEAN"] }) };
+    await mountStaff(<ResearchDeskScreen />, "FACULTY", { "GET /api/v1/duties/research": () => json({ ...research, perFaculty, byYear, totals }) }, who);
+    expect(await screen.findByText("40")).toBeTruthy();
+    expect(screen.queryByText("33")).toBeNull();
+    expect(screen.getByText(/^These four are for the whole register, 2024–2026\./)).toBeTruthy();
+    // A server from before the totals: the years are added up, never today's teachers.
+    await mountStaff(<ResearchDeskScreen />, "FACULTY", { "GET /api/v1/duties/research": () => json({ ...research, perFaculty, byYear }) }, who);
+    expect(await screen.findByText("40")).toBeTruthy();
   });
 
   it("is refused without the duty and while IQAC is off", async () => {

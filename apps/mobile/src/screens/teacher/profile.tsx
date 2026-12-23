@@ -8,6 +8,7 @@ import { Avatar } from "@/components/avatar";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { designationText } from "@/lib/role-label";
 import { useTheme } from "@/lib/theme";
 import { Notice, formatDateKey } from "../staff/shared";
 import { Pill } from "../family/shared";
@@ -80,7 +81,7 @@ export function TeacherProfile() {
   const recordRows = d?.record
     ? ([
         [t("staff.staffNumber"), d.record.staffNumber],
-        [t("staff.designation"), d.record.designation],
+        [t("staff.designation"), designationText(t, d.record.designation)],
         [t("staff.qualification"), d.record.qualification],
         [t("staff.joinedOn"), d.record.joinedOnKey ? formatDateKey(d.record.joinedOnKey, locale, { day: "numeric", month: "short", year: "numeric" }) : null],
         // The DCF's own two dates, beside the day they joined this school.
@@ -144,7 +145,7 @@ export function TeacherProfile() {
 
           <Card title={t("staff.balanceTitle")}>
             <Text variant="base">
-              {d.balance.entitlement === null ? t("staff.noEntitlement", { used: d.balance.used }) : t("staff.balance", { used: d.balance.used, entitlement: d.balance.entitlement, remaining: d.balance.remaining ?? 0 })}
+              {d.balance.entitlement === null ? t(d.balance.used === 1 ? "staff.noEntitlementOne" : "staff.noEntitlement", { used: d.balance.used }) : t("staff.balance", { used: d.balance.used, entitlement: d.balance.entitlement, remaining: d.balance.remaining ?? 0 })}
             </Text>
             {d.balance.pending > 0 ? (
               <Text variant="sm" tone="muted">

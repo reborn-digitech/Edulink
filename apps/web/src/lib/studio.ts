@@ -336,7 +336,7 @@ async function juryFor(c: Caller, juryId: string) {
 }
 
 /** A juror on the panel writes marks (null is absent) and a remark for some of the studio's registered students; refused once the chair has signed. The one writer of StudioJuryMark. */
-export async function saveJuryMarks(ctx: ActiveContext, juryId: string, input: { entries: { studentMembershipId: string; marks: number | null; remark: string }[] }): Promise<{ saved: number }> {
+export async function saveJuryMarks(ctx: ActiveContext, juryId: string, input: { entries: { studentMembershipId: string; marks: number | null; remark: string; was?: { marks: number | null; remark: string } | null }[] }): Promise<{ saved: number; kept?: { studentMembershipId: string; name: string; marks: number | null }[] }> {
   const c = await collegeCaller(ctx, ["FACULTY", "HOD"]);
   const jury = await juryFor(c, juryId);
   if (!panelOf(jury.panelJson).includes(c.membershipId)) throw new AccessError("duties.studio.refuseNotOnPanel");
@@ -348,24 +348,39 @@ export async function saveJuryMarks(ctx: ActiveContext, juryId: string, input: {
     if (e.marks !== null && e.marks > jury.studio.maxMarks) throw new RuleRefusal("duties.studio.refuseOverMax", 422, { max: jury.studio.maxMarks }, "entries");
   }
   const now = new Date();
-  await db.$tenantTransaction(async (raw) => {
+  const { saved, kept } = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     // The chair's signature may have landed since the read above (TA-208): the jury's row is held and its signature read
     // again, so a signed sheet never takes a mark after it (signJury holds the same row).
     await tx.$queryRaw`SELECT "id" FROM "StudioJury" WHERE "id" = ${jury.id} FOR UPDATE`;
     const still = await tx.studioJury.findUnique({ where: { id: jury.id }, select: { signedAt: true } });
     if (!still || still.signedAt) throw new RuleRefusal("duties.studio.refuseSigned", 409);
+    const stored = new Map((await tx.studioJuryMark.findMany({ where: { juryId: jury.id }, select: { studentMembershipId: true, marksTenths: true, remark: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } })).map((r) => [r.studentMembershipId, r]));
+    const kept: { studentMembershipId: string; name: string; marks: number | null }[] = [];
+    let saved = 0;
     for (const e of input.entries) {
       const marksTenths = e.marks === null ? null : Math.round(e.marks * 10);
+      const row = stored.get(e.studentMembershipId);
+      // The panel shares one sheet and the page sends all of it: without this a second juror's older page puts blanks
+      // (which read as absent) over the marks the first one gave meanwhile.
+      if (row && e.was !== undefined) {
+        if (row.marksTenths === marksTenths && row.remark === e.remark.trim()) continue;
+        if (!e.was || (e.was.marks === null ? null : Math.round(e.was.marks * 10)) !== row.marksTenths || e.was.remark !== row.remark) {
+          kept.push({ studentMembershipId: e.studentMembershipId, name: nameOf(row.student.user), marks: row.marksTenths === null ? null : row.marksTenths / 10 });
+          continue;
+        }
+      }
+      saved += 1;
       await tx.studioJuryMark.upsert({
         where: { juryId_studentMembershipId: { juryId: jury.id, studentMembershipId: e.studentMembershipId } },
         create: { schoolId: c.schoolId, juryId: jury.id, studentMembershipId: e.studentMembershipId, marksTenths, remark: e.remark.trim(), markedByMembershipId: c.membershipId, markedAt: now },
         update: { marksTenths, remark: e.remark.trim(), markedByMembershipId: c.membershipId, markedAt: now },
       });
     }
+    return { saved, kept };
   });
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "studio.marks", targetType: "StudioJury", targetId: jury.id, meta: { studioId: jury.studio.id, saved: input.entries.length } });
-  return { saved: input.entries.length };
+  if (saved) await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "studio.marks", targetType: "StudioJury", targetId: jury.id, meta: { studioId: jury.studio.id, saved } });
+  return { saved, ...(kept.length ? { kept } : {}) };
 }
 
 /** The chair signs the sheet once every registered student has an entry; a signed sheet answers as it stands. The students are told. */
@@ -515,6 +530,8 @@ export async function saveStudioSubmission(ctx: ActiveContext, studioId: string,
   if (!stageOpen(studio, input.stage)) throw new RuleRefusal("duties.studio.refuseClosed", 409);
   const today = await schoolToday(c.schoolId);
   const existing = await db.studioSubmission.findUnique({ where: { studioId_studentMembershipId_stage: { studioId: studio.id, studentMembershipId: c.membershipId, stage: input.stage } }, select: { id: true, state: true, submittedAt: true, fileId: true } });
+  // Work sent with neither words nor a file is a blank for the jury to mark: it stays unsent, and what is missing is said.
+  if ((input.submit || (existing && sent(existing.state))) && !input.note.trim() && !stored && !input.fileId && !existing?.fileId) throw new RuleRefusal("duties.studio.refuseEmpty", 422, undefined, "note");
   // The file: one the web form stored, or a ticket of the caller's spent here; otherwise the one already there stays.
   let file: { fileId: string; fileName: string | null; fileMime: string | null; fileSize: number | null } | null = null;
   if (stored) file = { fileId: stored.fileId, fileName: stored.name, fileMime: stored.mime, fileSize: stored.size };

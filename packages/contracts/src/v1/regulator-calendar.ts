@@ -1,5 +1,7 @@
 import { z } from "zod";
-import { REGULATOR_CALENDAR, type RegulatorCalendarCode } from "./naac";
+import { realDateKey } from "./calendar-keys";
+import { REGULATOR_CALENDAR, type RegulatorCalendarCode, type RegulatorWindow } from "./naac";
+import type { CollegeFilingKind } from "./iqac";
 import type { InstitutionKind } from "./modules";
 import type { StreamCode } from "./streams";
 import { streamsBringing } from "./council-filings";
@@ -13,29 +15,36 @@ import { streamsBringing } from "./council-filings";
  * window when one opens within fourteen days.
  *
  * ONE TRUTH WITH THE IQAC DESK. The five returns the IQAC builder already
- * fixed in REGULATOR_CALENDAR (naac.ts) — AQAR July to September, AISHE and
- * NIRF November to January, the AICTE extension of approval February to
- * April, the affiliation return March to May — are read from that table here,
+ * fixed in REGULATOR_CALENDAR (naac.ts) — AQAR July to December, AISHE and
+ * NIRF November to January, the AICTE extension of approval 28 November to 17
+ * January, the affiliation return March to May — are read from that table here,
  * never restated, so the two calendars cannot disagree. Three rows are the
  * operator's own: the affiliating university's two exam seasons and the State
  * CET Cell's centralised admission (CAP) rounds.
  *
- * EVERY WINDOW IS APPROXIMATE. A regulator moves its dates by notice each
+ * EVERY WINDOW IS APPROXIMATE until the operator enters the regulator's notice
+ * for its year (RegulatorNotice, 23 December 2026; `withNotices` puts it in
+ * place of the usual window). A regulator moves its dates by notice each
  * year; every row carries the regulator's site as `source`, and every page
  * and reminder that shows one says "check the regulator's notice". A day is
- * the first of `fromMonth` to the last of `toMonth`; a range whose `toMonth`
- * is before its `fromMonth` crosses the year's end.
+ * the first of `fromMonth` to the last of `toMonth` unless the row names the
+ * day or a notice has fixed the window (RegulatorWindow, naac.ts); a range
+ * whose `toMonth` is before its `fromMonth` crosses the year's end.
  *
- * WHO A ROW APPLIES TO: `kinds` (a college or an autonomous one), and `needs`
+ * WHO A ROW APPLIES TO: `kinds` (a college or an autonomous one; the
+ * university affiliates both, and examines only the first), and `needs`
  * — "AICTE" only where the college has an AICTE approval reference (a
  * professional programme), "NAAC" only where it holds a NAAC grade or keeps
  * the IQAC module on — or null for every college of those kinds.
  *
  * BY STREAM (5 Oct 2026): a row may name `streams`, and then applies only to a
  * college teaching one of them, so a law college is not reminded of AICTE's
- * extension of approval. The AICTE extension and the affiliation return name
- * the streams whose preset brings their filing (`streamsBringing`, the same
- * gate as the IQAC's documents page); the CET Cell's CAP names the
+ * extension of approval. The affiliation return names the streams whose preset
+ * brings its filing (`streamsBringing`, the same gate as the IQAC's documents
+ * page); the AICTE extension names management and engineering, not pharmacy,
+ * whose courses and seats the Pharmacy Council alone decides (Supreme Court, 5
+ * March 2020), and applies besides to any college with a programme it recorded
+ * under AICTE (`aicteProgramme`); the CET Cell's CAP names the
  * professional streams it admits to. Where a college's streams are known they
  * decide in place of `needs: "AICTE"` (the approval reference was the old
  * stand-in for "an AICTE programme"); a college with none recorded is judged
@@ -57,10 +66,10 @@ export type RegulatorDeadlineCode = z.infer<typeof regulatorDeadlineCodeSchema>;
 export const REGULATOR_REMIND_ROLES = ["IQAC", "ADMIN"] as const;
 export type RegulatorRemindRole = (typeof REGULATOR_REMIND_ROLES)[number];
 
-export type RegulatorDeadline = {
+export type RegulatorDeadline = RegulatorWindow & {
   code: RegulatorDeadlineCode;
-  fromMonth: number;
-  toMonth: number;
+  /** The return whose filing answers the window; null where the platform keeps none (an application, an examination season, the CAP). */
+  filing: CollegeFilingKind | null;
   kinds: readonly InstitutionKind[];
   needs: "AICTE" | "NAAC" | null;
   remind: readonly RegulatorRemindRole[];
@@ -75,29 +84,34 @@ const CAP_STREAMS: readonly StreamCode[] = ["MANAGEMENT", "ENGINEERING", "PHARMA
 const BOTH_COLLEGES: readonly InstitutionKind[] = ["COLLEGE", "AUTONOMOUS_COLLEGE"];
 const AFFILIATED: readonly InstitutionKind[] = ["COLLEGE"];
 
-/** The months of one of the IQAC desk's five rows: read, never restated. */
-function iqacMonths(code: RegulatorCalendarCode): { fromMonth: number; toMonth: number } {
-  const row = REGULATOR_CALENDAR.find((r) => r.code === code)!;
-  return { fromMonth: row.fromMonth, toMonth: row.toMonth };
+/** The AICTE extension's own streams: those that bring its disclosure, without pharmacy (see above). */
+const EOA_STREAMS: readonly StreamCode[] = streamsBringing("AICTE_DISCLOSURE").filter((s) => s !== "PHARMACY");
+
+/** The dates and the return of one of the IQAC desk's five rows: read, never restated. */
+function iqacRow(code: RegulatorCalendarCode): RegulatorWindow & { filing: CollegeFilingKind | null } {
+  const { code: _code, filing, ...window } = REGULATOR_CALENDAR.find((r) => r.code === code)!;
+  return { ...window, filing: code === "AICTE_EOA" ? null : filing };
 }
 
 export const REGULATOR_DEADLINES: readonly RegulatorDeadline[] = [
-  { code: "AQAR", ...iqacMonths("AQAR"), kinds: BOTH_COLLEGES, needs: "NAAC", remind: ["IQAC", "ADMIN"], source: "https://naac.gov.in/", streams: null },
-  { code: "AISHE", ...iqacMonths("AISHE"), kinds: BOTH_COLLEGES, needs: null, remind: ["IQAC", "ADMIN"], source: "https://aishe.gov.in/", streams: null },
-  { code: "NIRF", ...iqacMonths("NIRF"), kinds: BOTH_COLLEGES, needs: null, remind: ["IQAC", "ADMIN"], source: "https://www.nirfindia.org/", streams: null },
-  { code: "AICTE_EOA", ...iqacMonths("AICTE_EOA"), kinds: BOTH_COLLEGES, needs: "AICTE", remind: ["IQAC", "ADMIN"], source: "https://www.aicte-india.org/", streams: streamsBringing("AICTE_DISCLOSURE") },
-  { code: "AFFILIATION", ...iqacMonths("AFFILIATION"), kinds: AFFILIATED, needs: null, remind: ["ADMIN"], source: "https://www.unipune.ac.in/", streams: streamsBringing("AFFILIATION_RETURN") },
-  { code: "UNIVERSITY_EXAMS_WINTER", fromMonth: 10, toMonth: 12, kinds: AFFILIATED, needs: null, remind: ["ADMIN"], source: "https://www.unipune.ac.in/", streams: null },
-  { code: "UNIVERSITY_EXAMS_SUMMER", fromMonth: 3, toMonth: 5, kinds: AFFILIATED, needs: null, remind: ["ADMIN"], source: "https://www.unipune.ac.in/", streams: null },
-  { code: "CET_CAP", fromMonth: 6, toMonth: 8, kinds: BOTH_COLLEGES, needs: "AICTE", remind: ["ADMIN"], source: "https://cetcell.mahacet.org/", streams: CAP_STREAMS },
+  { code: "AQAR", ...iqacRow("AQAR"), kinds: BOTH_COLLEGES, needs: "NAAC", remind: ["IQAC", "ADMIN"], source: "https://naac.gov.in/", streams: null },
+  { code: "AISHE", ...iqacRow("AISHE"), kinds: BOTH_COLLEGES, needs: null, remind: ["IQAC", "ADMIN"], source: "https://aishe.gov.in/", streams: null },
+  { code: "NIRF", ...iqacRow("NIRF"), kinds: BOTH_COLLEGES, needs: null, remind: ["IQAC", "ADMIN"], source: "https://www.nirfindia.org/", streams: null },
+  { code: "AICTE_EOA", ...iqacRow("AICTE_EOA"), kinds: BOTH_COLLEGES, needs: "AICTE", remind: ["IQAC", "ADMIN"], source: "https://www.aicte-india.org/", streams: EOA_STREAMS },
+  { code: "AFFILIATION", ...iqacRow("AFFILIATION"), kinds: BOTH_COLLEGES, needs: null, remind: ["ADMIN"], source: "https://www.unipune.ac.in/", streams: streamsBringing("AFFILIATION_RETURN") },
+  { code: "UNIVERSITY_EXAMS_WINTER", filing: null, fromMonth: 10, toMonth: 12, kinds: AFFILIATED, needs: null, remind: ["ADMIN"], source: "https://www.unipune.ac.in/", streams: null },
+  { code: "UNIVERSITY_EXAMS_SUMMER", filing: null, fromMonth: 3, toMonth: 5, kinds: AFFILIATED, needs: null, remind: ["ADMIN"], source: "https://www.unipune.ac.in/", streams: null },
+  { code: "CET_CAP", filing: null, fromMonth: 6, toMonth: 8, kinds: BOTH_COLLEGES, needs: "AICTE", remind: ["ADMIN"], source: "https://cetcell.mahacet.org/", streams: CAP_STREAMS },
 ];
 
-/** What the calendar needs to know of a college to say whether a row applies; `streams` as School.streamsJson holds them (absent or empty: none recorded). */
-export type RegulatorSubject = { kind: string; aicteApprovalRef: string | null; naacGrade: string | null; iqacOn: boolean; streams?: readonly string[] };
+/** What the calendar needs to know of a college to say whether a row applies; `streams` as School.streamsJson holds them (absent or empty: none recorded); `aicteProgramme` where it runs a programme, other than a pharmacy one, recorded under AICTE. */
+export type RegulatorSubject = { kind: string; aicteApprovalRef: string | null; naacGrade: string | null; streams?: readonly string[]; aicteProgramme?: boolean };
 
 export function deadlineApplies(row: RegulatorDeadline, college: RegulatorSubject): boolean {
   if (!(row.kinds as readonly string[]).includes(college.kind)) return false;
-  if (row.needs === "NAAC" && !(Boolean(college.naacGrade) || college.iqacOn)) return false;
+  // NAAC asks its yearly report of a college it has accredited: only a recorded grade says so (24 Dec 2026).
+  if (row.needs === "NAAC" && !college.naacGrade?.trim()) return false;
+  if (row.code === "AICTE_EOA" && college.aicteProgramme) return true;
   const streams = college.streams ?? [];
   // The streams, where known, decide (a law college is not reminded of AICTE's extension); the approval reference is the old stand-in.
   if (streams.length > 0) return row.streams === null || row.streams.some((s) => streams.includes(s));
@@ -108,23 +122,70 @@ export function deadlineApplies(row: RegulatorDeadline, college: RegulatorSubjec
 const pad = (n: number) => String(n).padStart(2, "0");
 const lastDay = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).getUTCDate();
 
+/** One year's window of a row. `year` is the calendar year in which the usual window opens; `entered`: the operator's notice gave the dates; `moved`: and they differ from those that stood before it. */
+export type DeadlineWindow = { from: string; to: string; year: number; returnYear: number; entered: boolean; moved: boolean; note: string };
+
+/** The window of one year as it stands without the operator's notice: a notice written in the code, else the usual days. A window ends a year later than it starts when it crosses the year's end. */
+function standingWindow(row: RegulatorWindow, year: number): { from: string; to: string } {
+  const endYear = row.toMonth < row.fromMonth ? year + 1 : year;
+  return (
+    row.noticed?.find((n) => n.year === year && !n.entered) ?? {
+      from: `${year}-${pad(row.fromMonth)}-${pad(row.fromDay ?? 1)}`,
+      to: `${endYear}-${pad(row.toMonth)}-${pad(row.toDay ?? lastDay(endYear, row.toMonth))}`,
+    }
+  );
+}
+
+/** The academic year (2025 for 2025-26) a window's return covers: the one before the year running when the USUAL window opens, as the documents page starts on (defaultFilingYear). Never read from a noticed opening day, which may fall in the next calendar year. */
+export function windowReturnYear(row: RegulatorWindow, year: number): number {
+  return year - (row.fromMonth >= 6 ? 1 : 2);
+}
+
 /**
  * Every occurrence of a row's window that touches [fromDay, toDay] (YYYY-MM-DD,
- * both inclusive), earliest first. A window starts on the 1st of fromMonth and
- * ends on the last day of toMonth, a year later when it crosses the year's end.
+ * both inclusive), earliest first. One a notice fixed stands in place of the
+ * usual one of its year; it may open or close in another calendar year than the
+ * usual one, so the years beside the stretch, and every noticed one, are read too.
  */
-export function deadlineWindows(row: Pick<RegulatorDeadline, "fromMonth" | "toMonth">, fromDay: string, toDay: string): { from: string; to: string }[] {
-  const first = Number(fromDay.slice(0, 4)) - 1;
-  const last = Number(toDay.slice(0, 4));
-  const crosses = row.toMonth < row.fromMonth;
-  const out: { from: string; to: string }[] = [];
-  for (let year = first; year <= last; year++) {
-    const endYear = crosses ? year + 1 : year;
-    const from = `${year}-${pad(row.fromMonth)}-01`;
-    const to = `${endYear}-${pad(row.toMonth)}-${pad(lastDay(endYear, row.toMonth))}`;
-    if (to >= fromDay && from <= toDay) out.push({ from, to });
+export function deadlineWindows(row: RegulatorWindow, fromDay: string, toDay: string): DeadlineWindow[] {
+  const years = new Set((row.noticed ?? []).map((n) => n.year));
+  for (let year = Number(fromDay.slice(0, 4)) - 1; year <= Number(toDay.slice(0, 4)); year++) years.add(year);
+  const out: DeadlineWindow[] = [];
+  for (const year of years) {
+    const usual = standingWindow(row, year);
+    const notice = row.noticed?.find((n) => n.year === year && n.entered);
+    const { from, to } = notice ?? usual;
+    if (to < fromDay || from > toDay) continue;
+    out.push({ from, to, year, returnYear: windowReturnYear(row, year), entered: Boolean(notice), moved: from !== usual.from || to !== usual.to, note: notice?.note ?? "" });
   }
-  return out;
+  return out.sort((a, b) => a.from.localeCompare(b.from) || a.year - b.year);
+}
+
+/** Whether the window's own return is in: marked filed (a draft or a signed-off report has not been sent), and for the year the window is for. */
+export function windowFiled(filing: string | null, window: Pick<DeadlineWindow, "returnYear">, filings: readonly { kind: string; year: number; status: string }[]): boolean {
+  return filing !== null && filings.some((f) => f.kind === filing && f.status === "FILED" && f.year === window.returnYear);
+}
+
+/** What the readers need of a notice the operator entered. */
+export type RegulatorNoticeDates = { code: string; year: number; opensOn: string; closesOn: string; note: string };
+
+/** A row with the operator's notices for it, each in place of its year's window. */
+export function withNotices<T extends RegulatorWindow & { code: string }>(row: T, notices: readonly RegulatorNoticeDates[]): T {
+  const mine = notices.filter((n) => n.code === row.code).map((n) => ({ year: n.year, from: n.opensOn, to: n.closesOn, entered: true, note: n.note }));
+  return mine.length === 0 ? row : { ...row, noticed: [...mine, ...(row.noticed ?? [])] };
+}
+
+/** The windows a notice with this opening day may move, the nearest first: that year's, the one before and the one after. The operator confirms which. */
+export function noticeYears(code: RegulatorDeadlineCode, opensOn: string): { year: number; from: string; to: string }[] {
+  const row = REGULATOR_DEADLINES.find((r) => r.code === code)!;
+  const windowIn = (year: number) => {
+    const { from, to } = standingWindow(row, year);
+    return { year, from, to };
+  };
+  const away = (w: { from: string }) => Math.abs(Date.parse(`${w.from}T00:00:00Z`) - Date.parse(`${opensOn}T00:00:00Z`));
+  const about = Number(opensOn.slice(0, 4));
+  const nearest = [about, about - 1, about + 1].map(windowIn).reduce((best, w) => (away(w) < away(best) ? w : best));
+  return [nearest, windowIn(nearest.year - 1), windowIn(nearest.year + 1)];
 }
 
 /** GET /api/v1/operator/colleges/calendar — the next 120 days across the colleges, one entry per row and window. */
@@ -141,7 +202,31 @@ export const operatorCollegeCalendarSchema = z.object({
       remind: z.array(z.enum(REGULATOR_REMIND_ROLES)),
       source: z.string(),
       colleges: z.array(z.object({ schoolId: z.string(), name: z.string(), kind: z.string() })),
+      /** The dates are those of the regulator's notice as the operator entered it, with its note (23 Dec 2026). */
+      noticed: z.boolean().optional(),
+      note: z.string().optional(),
     }),
   ),
 });
 export type OperatorCollegeCalendar = z.infer<typeof operatorCollegeCalendarSchema>;
+
+/**
+ * A COUNCIL'S NOTICE THAT MOVED ONE OF ITS WINDOWS, written by the operator and read by every college. `year` is the
+ * calendar year in which the usual window opens: the return's year is worked out from it, never from the noticed opening
+ * day, which may fall in the next year.
+ */
+export const regulatorNoticeSaveSchema = z
+  .object({
+    code: regulatorDeadlineCodeSchema,
+    year: z.number().int().min(2020).max(2100),
+    opensOn: realDateKey,
+    closesOn: realDateKey,
+    note: z.string().trim().max(300).default(""),
+  })
+  .refine((n) => n.closesOn >= n.opensOn, { message: "range", path: ["closesOn"] });
+export type RegulatorNoticeSave = z.infer<typeof regulatorNoticeSaveSchema>;
+export const regulatorNoticeSchema = z.object({ id: z.string(), code: regulatorDeadlineCodeSchema, year: z.number().int(), opensOn: z.string(), closesOn: z.string(), note: z.string(), updatedAt: z.string().datetime() });
+export type RegulatorNoticeView = z.infer<typeof regulatorNoticeSchema>;
+/** `proposed`: where a filing and an opening day are asked with, the windows such a notice may move, the nearest first. */
+export const regulatorNoticesSchema = z.object({ items: z.array(regulatorNoticeSchema), proposed: z.array(z.object({ year: z.number().int(), from: z.string(), to: z.string() })).optional() });
+export const regulatorNoticesQuerySchema = z.object({ code: regulatorDeadlineCodeSchema.optional(), opensOn: realDateKey.optional() });

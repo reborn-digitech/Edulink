@@ -36,9 +36,12 @@ export const REASON_KEY: Record<AbsenceReason, TranslationKey> = {
 export function AbsenceNotesCard({
   initial,
   self,
+  college,
 }: {
   initial: AbsenceNotes;
   self?: boolean;
+  /** At a college the note is read on the day's lecture registers, and no absence notice is held back for it. */
+  college?: boolean;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -71,7 +74,7 @@ export function AbsenceNotesCard({
       setData(result.data);
       setDateKey("");
       setText("");
-      toast({ tone: "ok", title: t("familyCare.absenceFiled") });
+      toast({ tone: "ok", title: t(college ? "familyCare.absenceFiledCollege" : "familyCare.absenceFiled") });
     });
   }
 
@@ -97,8 +100,8 @@ export function AbsenceNotesCard({
         title={t("familyCare.absenceTitle")}
         description={
           self
-            ? t("familyCare.absenceIntroSelf")
-            : t("familyCare.absenceIntro", { name })
+            ? t(college ? "familyCare.absenceIntroSelfCollege" : "familyCare.absenceIntroSelf")
+            : t(college ? "familyCare.absenceIntroCollege" : "familyCare.absenceIntro", { name })
         }
       />
       <CardBody className="space-y-5">
@@ -106,7 +109,7 @@ export function AbsenceNotesCard({
           <EmptyState
             className="border-0 bg-transparent py-4"
             title={t("familyCare.absenceNone")}
-            description={t("familyCare.absenceNoneBody")}
+            description={t(college ? "familyCare.absenceNoneBodyCollege" : "familyCare.absenceNoneBody")}
           />
         ) : (
           <ul
@@ -190,14 +193,14 @@ export function AbsenceNotesCard({
             </SelectField>
           </div>
           <TextField
-            label={t("familyCare.absenceText")}
+            label={t(college ? "familyCare.absenceTextCollege" : "familyCare.absenceText")}
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={300}
             placeholder={t("familyCare.absenceTextPlaceholder")}
           />
           <Button type="submit" size="sm" loading={pending}>
-            {t("familyCare.absenceSend")}
+            {t(college ? "familyCare.absenceSendCollege" : "familyCare.absenceSend")}
           </Button>
         </form>
       </CardBody>

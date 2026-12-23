@@ -209,7 +209,7 @@ describe("lending", () => {
     await as("LIBRARIAN");
     const loan = await body<{ id: string }>(await issuePost(json("/api/v1/library/issues", { accession: "ZLA-1", membershipId: ids.p1 })));
     await db.libraryIssue.update({ where: { id: loan.id }, data: { dueOn: addDaysToKey(today(), -3) } });
-    const overdue = await body<{ items: { id: string; overdueDays: number }[] }>(await overdueGet());
+    const overdue = await body<{ items: { id: string; overdueDays: number }[] }>(await overdueGet(new Request("http://localhost/api/v1/library/overdue")));
     expect(overdue.items.find((i) => i.id === loan.id)?.overdueDays).toBe(3);
     const back = await body<{ fine: { id: string; paise: number; reason: string; onLedger: boolean; status: string } }>(await returnPost(json("/api/v1/library/returns", { accession: "ZLA-1" })));
     expect(back.fine).toMatchObject({ paise: 600, reason: "OVERDUE", onLedger: true, status: "DUE" });

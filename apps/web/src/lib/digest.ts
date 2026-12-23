@@ -7,6 +7,7 @@ import { DEFAULT_PREFS, type UserPrefs } from "./session";
 import { translator, type Translate } from "./i18n/dictionary";
 import { normaliseLocale } from "./i18n/locales";
 import { guardiansToTellEach } from "./student-consent";
+import { isCollegeKind } from "./institution";
 
 /**
  * The parent weekly digest: one message per family, once a week, saying what
@@ -27,6 +28,8 @@ const DIGEST_FLAG = "weekly-digest";
 export type ChildDigest = {
   childName: string;
   schoolId: string;
+  /** The kind of institution, for the words of the line. */
+  kind: string;
   attended: number | null;
   attendanceTotal: number;
   practiceAnswers: number;
@@ -43,7 +46,7 @@ async function childWeek(studentMembershipId: string): Promise<ChildDigest | nul
       id: true,
       schoolId: true,
       user: { select: { name: true, preferredName: true } },
-      school: { select: { timezone: true } },
+      school: { select: { timezone: true, kind: true } },
       enrollments: {
         where: { status: "ACTIVE" },
         select: { classId: true, class: { select: { gradeLevel: true } } },
@@ -101,6 +104,7 @@ async function childWeek(studentMembershipId: string): Promise<ChildDigest | nul
   return {
     childName: membership.user.preferredName ?? membership.user.name,
     schoolId: membership.schoolId,
+    kind: membership.school.kind,
     attended: attendance.length === 0
       ? null
       : attendance.filter((r) => r.status === "PRESENT" || r.status === "LATE").length,
@@ -249,13 +253,16 @@ export async function sendWeeklyDigests(
     }
 
     const parent = await db.user.findUnique({ where: { id: parentUserId }, select: { prefs: true } });
-    const t = translator(normaliseLocale(readJson<UserPrefs>(parent?.prefs ?? "{}", DEFAULT_PREFS).locale));
+    const locale = normaliseLocale(readJson<UserPrefs>(parent?.prefs ?? "{}", DEFAULT_PREFS).locale);
+    // Each child's line speaks as that child's institution. The notice itself is of one place: a school's where any
+    // child is at a school, so that a family with children at both is not told of "college" for all of them.
+    const about = weeks.find((week) => !isCollegeKind(week.kind)) ?? weeks[0]!;
     await notify({
       userId: parentUserId,
-      schoolId: weeks[0]!.schoolId,
+      schoolId: about.schoolId,
       kind: "SYSTEM",
       titleKey: "notifTitle.thisWeekAtSchool",
-      body: weeks.map((week) => lineFor(week, t)).join("\n"),
+      body: weeks.map((week) => lineFor(week, translator(locale, week.kind))).join("\n"),
       url: "/parent",
       meta: { flag: DIGEST_FLAG },
     });

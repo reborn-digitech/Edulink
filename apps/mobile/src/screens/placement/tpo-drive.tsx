@@ -2,16 +2,16 @@ import { useState } from "react";
 import { View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { DRIVE_STATUSES, driveViewSchema, offerViewSchema, roundResultsResultSchema, type DriveApplicationView, type DriveView, type RoundOutcome } from "@edulink/contracts";
+import { DRIVE_STATUSES, OFFER_KINDS, driveViewSchema, offerViewSchema, roundResultsResultSchema, type DriveApplicationView, type DriveView, type OfferKind, type RoundOutcome } from "@edulink/contracts";
 import { Button, Card, Failed, Field, Loading, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
-import { Notice } from "../staff/shared";
+import { Chips, Notice } from "../staff/shared";
 import { Confirm } from "../family/shared";
 import { OfflineDecisionNote } from "../shared/desk";
-import { DRIVE_STATUS_KEY, OUTCOME_KEY, applicationLabel, offerLine, packageRange } from "./words";
+import { DRIVE_STATUS_KEY, OFFER_KIND_KEY, OUTCOME_KEY, applicationLabel, offerLine, packageRange } from "./words";
 
 /**
  * ONE DRIVE ON THE TPO'S PHONE (5 Oct 2026, the campaign's TPO recommendation:
@@ -29,6 +29,8 @@ import { DRIVE_STATUS_KEY, OUTCOME_KEY, applicationLabel, offerLine, packageRang
  * figure above one and a half times the drive's top package is answered 409
  * with the server's sentence under the package field (issues.packageRupees); the
  * TPO checks it and confirms, which posts again with `confirmedHigh: true`.
+ * What the offer is for (a job, an internship, or one that may lead to a job) is
+ * asked with it, and may be marked on an offer already made, on a closed drive too.
  */
 export function TpoDriveScreen() {
   const t = useT();
@@ -91,6 +93,7 @@ export function TpoDriveScreen() {
                   ) : null}
                   {next !== null && rejecting === a.studentMembershipId ? <Confirm question={t("placement.confirmReject", { name: a.studentName })} confirmLabel={t("placement.outcomeREJECTED")} busy={record.isPending} onConfirm={() => record.mutate({ round: next, studentMembershipId: a.studentMembershipId, outcome: "REJECTED" })} onCancel={() => setRejecting(null)} /> : null}
                   {d.hosted && offerable(a) ? <Button label={t("placement.offerTitle")} accessibilityLabel={`${t("placement.offerTitle")}: ${a.studentName}`} variant="ghost" onPress={() => setOfferFor(a)} /> : null}
+                  {d.hosted && a.offer && !a.offer.declinedAt ? <OfferKindRow offerId={a.offer.id} name={a.studentName} kind={a.offer.kind ?? null} onSaved={(text) => setNotice({ tone: "ok", text })} onError={(text) => setNotice({ tone: "danger", text })} /> : null}
                 </View>
               );
             })}
@@ -157,6 +160,59 @@ function MoveOnCard({ drive, onMoved }: { drive: DriveView; onMoved: (text: stri
   );
 }
 
+/** What an offer already made is for: one press on the kind, kept by the server at once. The server asks for the job's pay where the pay on record is an internship's, or none; its question stands over the field that opens. */
+function OfferKindRow({ offerId, name, kind, onSaved, onError }: { offerId: string; name: string; kind: OfferKind | null; onSaved: (text: string) => void; onError: (text: string) => void }) {
+  const t = useT();
+  const qc = useQueryClient();
+  const [asked, setAsked] = useState<{ kind: OfferKind; text: string; high: boolean } | null>(null);
+  const [lakh, setLakh] = useState("");
+  const pay = rupeesOfLakh(lakh);
+  const mark = useMutation({
+    mutationFn: async (sent: { kind: OfferKind; packageRupees?: number; confirmedHigh?: true }) => {
+      const r = await api().post(`/api/v1/placement/offers/${offerId}/kind`, sent);
+      if (!r.ok && r.issues?.packageRupees) return setAsked({ kind: sent.kind, text: r.issues.packageRupees, high: r.status === 409 });
+      offerViewSchema.parse(unwrap(r));
+      setAsked(null);
+      onSaved(t("placement.offerKindSaved", { name }));
+      void qc.invalidateQueries({ queryKey: ["placement"] });
+    },
+    onError: (e: Error) => onError(e.message),
+  });
+  return (
+    <>
+    <Chips<OfferKind | "">
+      label={kind ? t("placement.fieldOfferKind") : `${t("placement.fieldOfferKind")}: ${t("placement.offerKindNone")}`}
+      value={kind ?? ""}
+      options={OFFER_KINDS.map((k) => ({ value: k, label: t(OFFER_KIND_KEY[k]) }))}
+      disabled={mark.isPending}
+      onChange={(next) => {
+        if (next && next !== kind) mark.mutate({ kind: next });
+      }}
+    />
+    {asked ? (
+      <>
+        <Field
+          label={t("placement.fieldPackage")}
+          value={lakh}
+          onChangeText={(next) => {
+            setLakh(next);
+            if (asked.high) setAsked({ ...asked, high: false });
+          }}
+          keyboardType="decimal-pad"
+          error={asked.text}
+        />
+        <Button
+          label={t(asked.high ? "phoneJoins.confirmHighOffer" : "placement.saveOfferKind")}
+          disabled={pay === null || mark.isPending}
+          busy={mark.isPending}
+          onPress={() => mark.mutate({ kind: asked.kind, packageRupees: pay!, ...(asked.high ? { confirmedHigh: true } : {}) })}
+        />
+      </>
+    ) : null}
+    </>
+  );
+}
+
 /** A candidate still in the drive (the web's `live`) with no offer yet. */
 const offerable = (a: DriveApplicationView) => a.status !== "WITHDRAWN" && a.status !== "REJECTED" && a.consentAt !== null && !a.offer;
 
@@ -173,13 +229,14 @@ function OfferCard({ driveId, candidate, onSaved }: { driveId: string; candidate
   const t = useT();
   const qc = useQueryClient();
   const [lakh, setLakh] = useState("");
+  const [kind, setKind] = useState<OfferKind | "">("");
   const [high, setHigh] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const save = useMutation({
     mutationFn: async (confirmedHigh: boolean) => {
       const packageRupees = rupeesOfLakh(lakh);
       if (packageRupees === null) throw new Error(t("placement.fieldPackageHint"));
-      const r = await api().post(`/api/v1/placement/drives/${driveId}/offers`, { studentMembershipId: candidate.studentMembershipId, packageRupees, letterFileId: null, ...(confirmedHigh ? { confirmedHigh: true } : {}) });
+      const r = await api().post(`/api/v1/placement/drives/${driveId}/offers`, { studentMembershipId: candidate.studentMembershipId, packageRupees, letterFileId: null, ...(kind ? { kind } : {}), ...(confirmedHigh ? { confirmedHigh: true } : {}) });
       if (!r.ok && r.status === 409 && r.issues?.packageRupees) throw new HighOffer(r.issues.packageRupees);
       return offerViewSchema.parse(unwrap(r));
     },
@@ -202,9 +259,10 @@ function OfferCard({ driveId, candidate, onSaved }: { driveId: string; candidate
       <Text variant="sm" tone="muted">
         {t("placement.offerIntro")}
       </Text>
+      <Chips<OfferKind | ""> label={t("placement.fieldOfferKind")} value={kind} options={OFFER_KINDS.map((k) => ({ value: k, label: t(OFFER_KIND_KEY[k]) }))} onChange={setKind} />
       <Field
         label={t("placement.fieldPackage")}
-        hint={t("placement.fieldPackageHint")}
+        hint={t("placement.fieldOfferPayHint")}
         value={lakh}
         onChangeText={(next) => {
           setLakh(next);
@@ -216,7 +274,7 @@ function OfferCard({ driveId, candidate, onSaved }: { driveId: string; candidate
       {high ? (
         <Button label={t("phoneJoins.confirmHighOffer")} disabled={save.isPending} busy={save.isPending} onPress={() => save.mutate(true)} />
       ) : (
-        <Button label={t("placement.recordOffer")} disabled={rupeesOfLakh(lakh) === null || save.isPending} busy={save.isPending} onPress={() => save.mutate(false)} />
+        <Button label={t("placement.recordOffer")} disabled={rupeesOfLakh(lakh) === null || kind === "" || save.isPending} busy={save.isPending} onPress={() => save.mutate(false)} />
       )}
     </Card>
   );

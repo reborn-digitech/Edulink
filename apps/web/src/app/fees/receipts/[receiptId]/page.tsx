@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireUser } from "@/lib/tenancy";
 import { db } from "@/lib/db";
 import { receiptFor } from "@/lib/fees-payments";
@@ -25,32 +26,33 @@ export async function generateMetadata(): Promise<Metadata> {
  * was since reversed, and whether any of it went back — both banners, not
  * edits, because the ledger is append-only.
  *
- * WHO MAY OPEN IT is settled in `receiptFor`: the issuing office, or an
- * active guardian of the pupil named. Anybody else, and any guessed id,
+ * WHO MAY OPEN IT is settled in `receiptFor`: the issuing office, an active
+ * guardian of the pupil named, or a college student of 18 their own. Anybody else, and any guessed id,
  * gets the same 404. No shell, no nav: a document for printing.
  */
 export default async function FeeReceiptPage({ params }: { params: Promise<{ receiptId: string }> }) {
   const session = await requireUser();
-  const t = await getT();
   const locale = await getLocale();
   const latin = locale === "en";
   const { receiptId } = await params;
   const receipt = await receiptFor(session, receiptId);
   if (!receipt) notFound();
 
-  const school = await db.school.findUnique({ where: { id: receipt.schoolId }, select: { timezone: true, logoPath: true } });
+  const school = await db.school.findUnique({ where: { id: receipt.schoolId }, select: { timezone: true, logoPath: true, kind: true } });
+  const college = isCollegeKind(school?.kind ?? "SCHOOL");
+  const t = await getT(school?.kind);
   const timezone = school?.timezone ?? "UTC";
   const { snapshot } = receipt;
   const money = (paise: number) => formatPaise(paise, locale, { always: true });
   const dash = "—";
   const method = FEE_METHOD_KEY[snapshot.payment.method] ? t(FEE_METHOD_KEY[snapshot.payment.method]!) : snapshot.payment.method;
   const methodLine = snapshot.payment.gatewayMethod ? `${method} · ${snapshot.payment.gatewayMethod}` : method;
-  const backHref = session.role === "PARENT" ? "/parent/fees" : "/admin/fees";
+  const backHref = session.role === "PARENT" ? "/parent/fees" : session.role === "STUDENT" ? "/student/fees" : "/admin/fees";
 
   const facts: { label: string; value: string }[] = [
     { label: t("fees.receiptSerial"), value: receipt.serial },
     { label: t("fees.receiptDate"), value: formatDate(new Date(snapshot.payment.paidAt), timezone) },
-    { label: t("fees.receiptPupil"), value: snapshot.pupil.name || dash },
+    { label: t(college ? "fees.colStudent" : "fees.receiptPupil"), value: snapshot.pupil.name || dash },
     // "Admission no." is the school's admission register number (A3-journeys-26); it printed the platform's student code,
     // which opens an account and does not belong on a paper that changes hands (the certificates' rule). A receipt written
     // before the number was frozen with it shows a dash.
@@ -167,7 +169,7 @@ export default async function FeeReceiptPage({ params }: { params: Promise<{ rec
 
         {snapshot.school.bankNote && <p className="mt-8 whitespace-pre-wrap border-t border-[#bbb] pt-3 text-xs leading-relaxed text-[#444]">{snapshot.school.bankNote}</p>}
 
-        <p className="mt-6 text-[0.7rem] leading-relaxed text-[#666]">{t("fees.receiptFooter", { school: snapshot.school.name })}</p>
+        <p className="mt-6 text-[0.7rem] leading-relaxed text-[#666]">{t(college ? "fees.receiptFooterCollege" : "fees.receiptFooter", { school: snapshot.school.name })}</p>
       </article>
     </main>
   );

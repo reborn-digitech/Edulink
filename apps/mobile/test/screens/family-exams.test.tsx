@@ -104,6 +104,19 @@ describe("exams and report cards", () => {
     expect(screen.getByText("No marks yet")).toBeTruthy();
   });
 
+  // LEAK-03: at a college an adult's marks and cards are theirs to share; "No marks yet" would say what is not known.
+  it("an adult student who has not shared their results: both tabs say so by name, with nothing else", async () => {
+    const groups = [{ studentMembershipId: "m-pupil", name: "ZZ Meera", rows: [], notShared: true }];
+    await renderFamily(<FamilyExams />, ME_STUDENT, { [PATH]: () => ({ ...EXAMS, marks: [], upcoming: [], cards: groups }), [CARDS]: () => ({ groups }) });
+    await press(await screen.findByRole("tab", { name: "Marks" }));
+    expect(screen.getByText("Not shared with you")).toBeTruthy();
+    expect(screen.getByText(/ZZ Meera is an adult student and has not shared this with you/)).toBeTruthy();
+    expect(screen.queryByText("No marks yet")).toBeNull();
+    await press(screen.getByRole("tab", { name: /Report cards/ }));
+    expect(await screen.findByText("Not shared with you")).toBeTruthy();
+    expect(screen.queryByText("No report cards yet")).toBeNull();
+  });
+
   it("a refusal is an alert with a retry", async () => {
     await renderFamily(<FamilyExams />, ME_STUDENT, { [PATH]: refused(500, "ZZ broke") });
     expect(await screen.findByRole("alert")).toHaveTextContent("ZZ broke");

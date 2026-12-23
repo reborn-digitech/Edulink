@@ -81,6 +81,19 @@
  * contracts index runs and every value the phone imports from it is defined,
  * no contracts module exports through a getter, and each language holds its
  * share in its own words; a problem there fails the gate as the ceiling does.
+ *
+ * On 23 Dec 2026 the bundle stood at 5.95 MB Android and 5.79 MB iOS, 0.05 MB
+ * under the ceiling with screens still to come. Two cuts, nothing a screen
+ * shows lost, the compiler, the target and the ceiling as they were: the
+ * contracts files the phone keeps are bundled without the statements nothing
+ * it imports needs, the web's own lists and schemas beside the phone's
+ * (scripts/contracts-cut.cjs; 528 to 276 KB); and two parts of the libraries
+ * no screen can use are left out (scripts/library-parts.cjs): the Compose
+ * toolbar expo-router carries on Android, with @expo/ui and
+ * react-native-worklets behind it (about 170 KB, Android alone), and the
+ * devtools client expo-sqlite asks for in development (15 KB). 5.52 MB
+ * Android, 5.53 MB iOS (1.54 MB gzipped each). bundle-verify.cjs now also
+ * holds the bundled contracts index to the names the cut keeps, no other.
  */
 import { execSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";

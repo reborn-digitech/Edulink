@@ -6,14 +6,18 @@ import {
   inventoryCategorySaveSchema,
   inventoryItemSaveSchema,
   inventoryRequestDecideSchema,
+  placeToRoomSchema,
+  purchaseHeadsSaveSchema,
   purchaseRecordSaveSchema,
   stockMovementSaveSchema,
   stockTakeSaveSchema,
   vendorSaveSchema,
 } from "@edulink/contracts";
 import { requireApiUser } from "@/lib/tenancy";
-import { actOnAsset, createAsset, decideRequest, recordMovement, recordPurchase, saveCategory, saveItem, saveVendor, stockTake } from "@/lib/inventory";
+import { actOnAsset, createAsset, decideRequest, movePlaceToRoom, recordMovement, recordPurchase, saveCategory, saveItem, saveVendor, setPurchaseHeads, stockTake } from "@/lib/inventory";
 import { field, intField, runAction, rupeesField } from "@/lib/module-actions";
+import { answerForm } from "@/lib/form-action";
+import type { FormState } from "@/lib/form-state";
 import { storeAttachments, discard } from "@/lib/uploads";
 
 /**
@@ -73,18 +77,21 @@ export async function stockTakeAction(form: FormData): Promise<void> {
   });
 }
 
-export async function recordPurchaseAction(form: FormData): Promise<void> {
-  await runAction("/admin/inventory/purchases", async () => {
+/** The bill's form, answered in place (MON-6): a refusal at its box, or the question whether the same bill is recorded twice, with everything typed still there. */
+export async function recordPurchaseAction(previous: FormState, form: FormData): Promise<FormState> {
+  const filled = [0, 1, 2, 3, 4, 5].filter((i) => intField(form, `qty${i}`) || field(form, `desc${i}`) || field(form, `code${i}`));
+  // The schema counts the lines sent; the form's own row is the box to point at.
+  const fields = Object.fromEntries([["lines", ""], ...filled.flatMap((i, at) => [[`lines.${at}.itemCode`, `code${i}`], [`lines.${at}.description`, `desc${i}`], [`lines.${at}.quantity`, `qty${i}`], [`lines.${at}.unitPaise`, `unit${i}`]])]) as Record<string, string>;
+  return answerForm(previous, form, async () => {
     const ctx = await requireApiUser();
-    const lines: { itemCode: string | null; description: string; quantity: number; unitPaise: number }[] = [];
-    for (let i = 0; i < 6; i++) {
+    const lines: { itemCode: string | null; description: string; quantity: number; unitPaise: number; head: string | null }[] = [];
+    for (const i of filled) {
       const qty = intField(form, `qty${i}`);
       const desc = field(form, `desc${i}`);
       const code = field(form, `code${i}`);
-      if (!qty && !desc && !code) continue;
-      lines.push({ itemCode: code || null, description: desc, quantity: qty, unitPaise: rupeesField(form, `unit${i}`) ?? 0 });
+      lines.push({ itemCode: code || null, description: desc, quantity: qty, unitPaise: rupeesField(form, `unit${i}`) ?? 0, head: blankToNull(field(form, `head${i}`)) });
     }
-    const input = purchaseRecordSaveSchema.parse({ vendorId: blankToNull(field(form, "vendorId")), vendorName: field(form, "vendorName"), dateKey: field(form, "dateKey"), invoiceRef: field(form, "invoiceRef"), location: field(form, "location"), lines, note: field(form, "note") });
+    const input = purchaseRecordSaveSchema.parse({ vendorId: blankToNull(field(form, "vendorId")), vendorName: field(form, "vendorName"), dateKey: field(form, "dateKey"), invoiceRef: field(form, "invoiceRef"), location: field(form, "location"), lines, note: field(form, "note"), confirmed: field(form, "confirmed") !== "" && field(form, "confirmed") === ["vendorId", "vendorName", "invoiceRef"].map((name) => field(form, name)).join("|") });
     // The scan is stored first and thrown away again if the record is refused.
     const file = form.get("bill");
     const stored = file instanceof File && file.size > 0 ? await storeAttachments([file], { max: 1 }) : [];
@@ -95,11 +102,31 @@ export async function recordPurchaseAction(form: FormData): Promise<void> {
       throw error;
     }
     return "inventory.purchaseSaved";
+  }, { fields, revalidate: ["/admin/inventory/purchases"] });
+}
+
+export async function purchaseHeadsAction(form: FormData): Promise<void> {
+  await runAction(field(form, "heads") === "missing" ? "/admin/inventory/purchases?heads=missing" : "/admin/inventory/purchases", async () => {
+    const ctx = await requireApiUser();
+    const heads: (string | null)[] = [];
+    for (let i = 0; form.has(`head${i}`); i++) heads.push(blankToNull(field(form, `head${i}`)));
+    await setPurchaseHeads(ctx, field(form, "purchaseId"), purchaseHeadsSaveSchema.parse({ heads }));
+    return "inventory.headsSaved";
   });
 }
 
-export async function createAssetAction(form: FormData): Promise<void> {
+export async function placeToRoomAction(form: FormData): Promise<void> {
   await runAction("/admin/inventory/assets", async () => {
+    const ctx = await requireApiUser();
+    // The place exactly as it is kept: `field` trims, and a place could once be typed with a space at its end.
+    await movePlaceToRoom(ctx, placeToRoomSchema.parse({ place: String(form.get("place") ?? ""), roomId: field(form, "roomId") }));
+    return "inventory.placeMoved";
+  });
+}
+
+/** An asset added: a tag another asset has, or a warranty that ends before the purchase, is said at its box, and the form keeps the rest. */
+export async function createAssetAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
     const ctx = await requireApiUser();
     const rate = field(form, "ratePercent");
     await createAsset(
@@ -122,7 +149,7 @@ export async function createAssetAction(form: FormData): Promise<void> {
       }),
     );
     return "inventory.assetSaved";
-  });
+  }, { fields: { costPaise: "cost", depreciationRateBp: "ratePercent" }, revalidate: ["/admin/inventory/assets"] });
 }
 
 export async function assetActionAction(form: FormData): Promise<void> {

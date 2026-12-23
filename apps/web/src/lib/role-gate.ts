@@ -2,6 +2,7 @@ import "server-only";
 import { ENDPOINTS } from "./api-catalog";
 import { doorForKind, featuresOf, permits, type Endpoint } from "./api-catalog/types";
 import { isCollegeKind, MODULE_OF_ROLE } from "@edulink/contracts";
+import { committeeSeatsOf } from "./committee-members";
 import { isLimitedRole, ROLE_HOME, type LimitedRole, type Role } from "./constants";
 import { NAV, isActive } from "./nav";
 import { AccessError, ModuleOffError, NotForThisKindError } from "./access-error";
@@ -81,6 +82,11 @@ import { assertAnyFeatureOn, assertFeatureSwitchOn } from "./platform-features";
  * holds them; an admin holds them while the head has given them, or while the
  * school has no head (lib/duties.ts).
  *
+ * A SEAT ON A COMMITTEE (24 December 2026) is a duty too, and of any staff role: a sitting member of the internal or the
+ * anti-ragging committee opens the pages of SEAT_PAGES. It is read from the member list at that very request
+ * (committee-members.ts `committeeSeatsOf`) and kept nowhere, so the pages shut the minute the member is marked as left.
+ * The API doors behind them name every staff role in the catalog, and their library functions ask for the seat.
+ *
  * The four roles that existed before are not checked against `access` here:
  * their handlers do that and the API sweep proves it, and this file is not
  * the place to change what they are answered.
@@ -119,10 +125,10 @@ export function endpointFor(method: string, path: string, catalog: readonly Endp
  * a pupil's record, sign-in — are the person's own and are not gated here.
  */
 export const APP_SEGMENTS = [
-  "accounts", "admin", "alumni", "archive", "assistant", "attachments", "attendance", "bulletin", "certificates", "competitions", "driver", "duties",
+  "accounts", "admin", "alumni", "archive", "assistant", "attachments", "attendance", "bulletin", "cases", "certificates", "competitions", "driver", "duties",
   "enquiries", "exam-cell", "exams", "expert", "experts", "explore", "faculty", "hod", "hostel", "incidents", "iqac", "joins",
   "library", "mentoring", "notifications", "parent", "people", "placement", "principal", "recruiter", "remarks",
-  "report-cards", "reports", "reviews", "sessions", "student", "teacher", "timetable", "vacancies",
+  "report-cards", "reports", "reviews", "sessions", "staff", "student", "teacher", "timetable", "vacancies", "website-questions",
 ] as const;
 
 /**
@@ -130,6 +136,13 @@ export const APP_SEGMENTS = [
  * 2026: no longer a menu entry; it sends the person back with Vidura's drawer open).
  */
 const MODULE_ROLE_PAGES = ["/notifications", "/assistant"];
+
+/** The pages a sitting member of one of the two committees may open, whatever their role: the committee's own page and the case desk. */
+const SEAT_PAGES = ["/admin/committees", "/cases"];
+async function seatOpens(path: string, ctx: { schoolId: string | null; membershipId?: string | null }): Promise<boolean> {
+  if (!ctx.schoolId || !ctx.membershipId || !SEAT_PAGES.some((p) => path === p || path.startsWith(`${p}/`))) return false;
+  return (await committeeSeatsOf({ schoolId: ctx.schoolId, membershipId: ctx.membershipId })).length > 0;
+}
 
 /**
  * owner-batch-item2a (27 Oct 2026): SUPPORT STAFF. The owner's decision is that
@@ -149,10 +162,14 @@ export function supportPagePermitted(path: string): boolean {
 
 /**
  * The person's own doors: who I am, my account, my devices, my notices, my
- * sign-out. A module role keeps these while its module is off.
+ * sign-out, and the harassment or ragging case I am part of. A module role keeps
+ * these while its module is off.
  */
-const PERSON_DOORS = ["/api/v1/me", "/api/v1/account", "/api/v1/auth/", "/api/v1/shared/notifications", "/api/v1/events", "/api/v1/shared/inbox"];
+const PERSON_DOORS = ["/api/v1/me", "/api/v1/account", "/api/v1/auth/", "/api/v1/shared/notifications", "/api/v1/events", "/api/v1/shared/inbox", "/api/v1/voice/cases"];
 const isPersonDoor = (path: string) => PERSON_DOORS.some((p) => path === p || path.startsWith(p.endsWith("/") ? p : `${p}/`));
+
+/** The page of a member of staff's own case (24 Dec 2026): it answers them while their own module is off, as the case goes on. Who has it, and that it is a college's, their menu says. */
+const OWN_CASE_PAGE = "/staff/voice";
 
 /** Whether the school on the session has this limited role's own module on; a role that hangs on no module (ACCOUNTS, RECRUITER) always has. */
 async function ownModuleOn(role: LimitedRole, schoolId: string | null): Promise<boolean> {
@@ -165,7 +182,8 @@ async function ownModuleOn(role: LimitedRole, schoolId: string | null): Promise<
  * working surface; on it, its home, the notices, and the NAV entries whose
  * module the school has on — none of the NAV while its own module is off.
  * A NAV entry carrying `duty` (5 Oct 2026) opens only to a member holding it:
- * `duties` are the session's own (a FACULTY's or HOD's).
+ * `duties` are the session's own (a FACULTY's or HOD's). A line of the case
+ * desk (`caseDesk`) opens nothing by itself: `seatOpens` asks for the seat.
  */
 export function modulePagePermitted(role: Role, path: string, modulesOn: readonly string[], duties: readonly string[] = []): boolean {
   const segment = path.split("/")[1] ?? "";
@@ -175,9 +193,9 @@ export function modulePagePermitted(role: Role, path: string, modulesOn: readonl
   if (MODULE_ROLE_PAGES.some((p) => path === p || path.startsWith(`${p}/`))) return true;
   if (isLimitedRole(role)) {
     const own = MODULE_OF_ROLE[role];
-    if (own && !modulesOn.includes(own)) return false;
+    if (own && !modulesOn.includes(own) && path !== OWN_CASE_PAGE) return false;
   }
-  return NAV[role].some((item) => (!item.module || modulesOn.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && isActive(path, item));
+  return NAV[role].some((item) => (!item.module || modulesOn.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && !item.caseDesk && isActive(path, item));
 }
 
 /**
@@ -190,7 +208,7 @@ export function modulePagePermitted(role: Role, path: string, modulesOn: readonl
  * of school would open it.
  */
 export function ownPageModuleOff(role: Role, path: string, modulesOn: readonly string[]): boolean {
-  return NAV[role].some((item) => !!item.module && !modulesOn.includes(item.module) && isActive(path, item));
+  return NAV[role].some((item) => !!item.module && !item.caseDesk && !modulesOn.includes(item.module) && isActive(path, item));
 }
 
 /**
@@ -227,7 +245,7 @@ export function adminDutyPagePermitted(path: string, duties: readonly string[] =
   return !NAV.ADMIN.some((item) => item.duty && !duties.includes(item.duty) && (path === item.href || path.startsWith(`${item.href}/`)));
 }
 
-export async function gateRequest(route: string | null, ctx: { role: Role | null; schoolId: string | null; duties?: readonly string[]; userId?: string | null }, catalog: readonly Endpoint[] = ENDPOINTS): Promise<"pass" | "no-context" | "not-found"> {
+export async function gateRequest(route: string | null, ctx: { role: Role | null; schoolId: string | null; duties?: readonly string[]; userId?: string | null; membershipId?: string | null }, catalog: readonly Endpoint[] = ENDPOINTS): Promise<"pass" | "no-context" | "not-found"> {
   // FAIL CLOSED (campaign S-11). No stamp means the middleware did not run — a path its matcher
   // skips, such as one ending in ".ab", still reaches a page — and a stamp whose path does not
   // decode ("!") cannot be gated. Either way a limited role is served as if it had no school,
@@ -269,7 +287,7 @@ export async function gateRequest(route: string | null, ctx: { role: Role | null
   if (ctx.role === "ADMIN" && !adminDutyPagePermitted(path, ctx.duties ?? [])) return "not-found";
   if (isLimitedRole(ctx.role)) {
     const on = await enabledModules(ctx.schoolId);
-    if (!modulePagePermitted(ctx.role, path, on, ctx.duties ?? [])) return ownPageModuleOff(ctx.role, path, on) ? "not-found" : "no-context";
+    if (!modulePagePermitted(ctx.role, path, on, ctx.duties ?? []) && !(await seatOpens(path, ctx))) return ownPageModuleOff(ctx.role, path, on) ? "not-found" : "no-context";
   }
   return "pass";
 }

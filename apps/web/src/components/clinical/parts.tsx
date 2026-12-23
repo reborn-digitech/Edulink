@@ -36,6 +36,7 @@ export function PostingsList({ postings, t, locale, empty }: { postings: Clinica
               {p.students.map((s) => (
                 <li key={s.membershipId} className="tabular-nums">
                   <span className="text-fg">{s.rollNumber != null ? `${s.rollNumber} · ` : ""}{s.name}</span> — {t("duties.clinical.studentCounts", { signed: s.signed, waiting: s.waiting, returned: s.returned, draft: s.draft })}
+                  {s.signedWork?.length ? ` · ${t("duties.clinical.studentWork", { work: s.signedWork.map((w) => t("duties.clinical.entryLine", { kind: t(`duties.clinical.logKind.${w.kind}` as TranslationKey), count: w.count })).join(", ") })}` : null}
                 </li>
               ))}
             </ul>

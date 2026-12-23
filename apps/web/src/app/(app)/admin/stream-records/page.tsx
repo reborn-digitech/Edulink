@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { notFound } from "next/navigation";
@@ -71,6 +72,21 @@ export default async function StreamRecordsPage() {
               <StatTile label={t("streamRecords.statLawStudents")} value={s.lawInternships.students} />
               <StatTile label={t("streamRecords.statMeetingBci")} value={`${s.lawInternships.meetingMinimum} / ${s.lawInternships.students}`} tone={s.lawInternships.meetingMinimum < s.lawInternships.students ? "warn" : "ok"} />
             </div>
+            {s.lawInternships.perStudent.length ? (
+              <details data-law-weeks>
+                <summary className="min-h-11 cursor-pointer py-2 text-sm text-accent-strong">{t("streamRecords.lawWeeksTitle")}</summary>
+                <p className="text-sm text-fg-muted">{t("streamRecords.lawWeeksBody")}</p>
+                <ul className="divide-y divide-border text-sm">
+                  {[...s.lawInternships.perStudent].sort((a, b) => Number(b.finalYear ?? false) - Number(a.finalYear ?? false)).map((p) => (
+                    <li key={p.studentMembershipId} className="flex flex-wrap items-center gap-2 py-2">
+                      <span className="font-medium text-fg">{p.name}</span>
+                      <span className="tabular-nums text-fg-muted">{t("streamRecords.lawWeeksLine", { programme: p.programmeCode, weeks: p.weeks, minimum: p.minimumWeeks })}</span>
+                      {p.finalYear ? <Badge tone={p.meets ? "ok" : "warn"}>{t("streamRecords.lawWeeksFinal")}</Badge> : null}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
             <div className="flex flex-wrap gap-2">
               <Button asChild size="sm" variant="secondary"><Link href="/admin/stream-records/moot-courts">{t("streamRecords.openMoots")}</Link></Button>
               <Button asChild size="sm" variant="secondary"><Link href="/placement/internships">{t("streamRecords.openInternships")}</Link></Button>
@@ -81,13 +97,13 @@ export default async function StreamRecordsPage() {
 
       {s.education ? (
         <Card data-record="teaching-practice">
-          <CardHeader icon={<ChalkboardTeacherIcon weight="duotone" className="size-5" />} title={t("streamRecords.practiceTitle")} description={t("streamRecords.practiceBodyServed", { weeks: s.teachingPractice.minimumWeeks })} />
+          <CardHeader icon={<ChalkboardTeacherIcon weight="duotone" className="size-5" />} title={t("streamRecords.practiceTitle")} description={t("streamRecords.practiceBodyServed")} />
           <CardBody className="space-y-4">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <StatTile label={t("streamRecords.statPracticeSchools")} value={s.teachingPractice.practiceSchools} />
               <StatTile label={t("streamRecords.statPostings")} value={s.teachingPractice.postings} />
               <StatTile label={t("streamRecords.statObserved")} value={`${s.teachingPractice.lessonsObserved} / ${s.teachingPractice.lessonsPlanned}`} />
-              <StatTile label={t("streamRecords.statServedFinalYear")} value={`${s.teachingPractice.meetingMinimum} / ${s.teachingPractice.students}`} tone={s.teachingPractice.meetingMinimum < s.teachingPractice.students ? "warn" : "ok"} />
+              <StatTile label={t("streamRecords.statServedFinalYear")} value={`${s.teachingPractice.meetingMinimum} / ${s.teachingPractice.studentsJudged ?? s.teachingPractice.students}`} tone={s.teachingPractice.meetingMinimum < (s.teachingPractice.studentsJudged ?? s.teachingPractice.students) ? "warn" : "ok"} />
             </div>
             <div className="flex flex-wrap gap-2">
               <Button asChild size="sm" variant="secondary"><Link href="/duties/teaching-practice">{t("streamRecords.openPractice")}</Link></Button>

@@ -122,8 +122,9 @@ beforeAll(async () => {
     await db.studentProgramme.create({ data: { schoolId: A, studentMembershipId: ids[`s${n}M`]!, programmeId: ids.btech!, schemeId: ids.scheme!, entryYear: 2026, divisionId: ids.division! } });
     await db.enrollment.create({ data: { schoolId: A, classId: klass.id, studentMembershipId: ids[`s${n}M`]!, rollNumber: n } });
   }
-  await db.studentProgramme.create({ data: { schoolId: A, studentMembershipId: ids.s6M!, programmeId: ids.llb5!, schemeId: ids.lawScheme!, entryYear: 2024 } });
-  await db.studentProgramme.create({ data: { schoolId: A, studentMembershipId: ids.s7M!, programmeId: ids.llb3!, schemeId: ids.lawScheme3!, entryYear: 2025 } });
+  // Both law students are in their final year in 2026–27: the BCI's minimum is over the whole course, so only they are counted against it.
+  await db.studentProgramme.create({ data: { schoolId: A, studentMembershipId: ids.s6M!, programmeId: ids.llb5!, schemeId: ids.lawScheme!, entryYear: 2022 } });
+  await db.studentProgramme.create({ data: { schoolId: A, studentMembershipId: ids.s7M!, programmeId: ids.llb3!, schemeId: ids.lawScheme3!, entryYear: 2024 } });
   ids.o1 = (await db.courseOffering.create({ data: { schoolId: A, termId: ids.term!, courseId: ids.c1!, divisionId: ids.division!, facultyMembershipId: ids.teacherM!, practicalHours: 2 }, select: { id: true } })).id;
   ids.o2 = (await db.courseOffering.create({ data: { schoolId: A, termId: ids.term!, courseId: ids.c2!, divisionId: ids.division!, facultyMembershipId: ids.hodM!, practicalHours: 4 }, select: { id: true } })).id;
   for (const o of [ids.o1!, ids.o2!]) for (let n = 1; n <= 5; n += 1) await db.courseRegistration.create({ data: { schoolId: A, studentMembershipId: ids[`s${n}M`]!, offeringId: o, termId: ids.term!, kind: "CORE" } });
@@ -297,13 +298,12 @@ describe("a law college's records", () => {
   });
 
   it("offers court, firm and legal-aid internships (after semester 8 too) and counts the BCI's weeks per student", async () => {
-    // A law student proposes a court internship after semester 8; an AICTE kind there is refused to an AICTE programme's student; an education college offers no court kind.
+    // A law student proposes a court internship after semester 8; an AICTE programme's student may follow any semester too (RESEARCH-09); an education college offers no court kind.
     const s6 = await as("s6", "STUDENT", ids.A!);
     const court = await proposeInternship(s6, { companyName: "ZZ District Court", kind: "COURT", from: "2026-06-01", to: "2026-07-26", hours: 300, windowSemester: 8, supervisorName: "ZZ Adv. Rao" });
     expect(court.kind).toBe("COURT");
-    // An AICTE kind after semester 8 is refused to a student of the college's AICTE programme (the B.Tech); the law student's own
-    // programme answers to the BCI, whose students may follow any semester since the owner's decision on TA-469 (tests/ta-decision-469-495-*).
-    await expect(proposeInternship(await as("s1", "STUDENT", ids.A!), { companyName: "ZZ Firm", kind: "INDUSTRY", from: "2026-06-01", to: "2026-06-30", hours: 100, windowSemester: 8, supervisorName: "ZZ X" })).rejects.toMatchObject({ key: "placement.refuseInternshipWindow" });
+    // Past the last semester of the B.Tech's four years is refused.
+    await expect(proposeInternship(await as("s1", "STUDENT", ids.A!), { companyName: "ZZ Firm", kind: "INDUSTRY", from: "2026-06-01", to: "2026-06-30", hours: 100, windowSemester: 9, supervisorName: "ZZ X" })).rejects.toMatchObject({ key: "placement.refuseInternshipSemester" });
     await expect(proposeInternship(await as("t1", "STUDENT", ids.B!), { companyName: "ZZ Court", kind: "COURT", from: "2026-06-01", to: "2026-06-30", hours: 100, windowSemester: 2, supervisorName: "ZZ X" })).rejects.toMatchObject({ key: "streamRecords.refuseInternshipKind" });
     // Completed ones, by hand: s6 (five years, needs 20) 8 weeks + 12 weeks evaluated; s7 (three years, needs 12) 4 weeks credited + one refused.
     await db.internship.update({ where: { id: court.id }, data: { status: "EVALUATED" } });
@@ -477,9 +477,10 @@ describe("the desks' doors", () => {
       await expect(gateRequest(`${method} ${path}`, { role: "FACULTY", schoolId: ids.A!, duties: [duty] })).resolves.toBe("pass");
     }
     // Every stream-records and duty door is in the catalog with a response schema.
-    // The clinical and studio desks (10 Oct 2026) count their doors in their own suites (tests/clinical.test.ts), so S2's 27 stand.
+    // The clinical and studio desks (10 Oct 2026) count their doors in their own suites (tests/clinical.test.ts), so S2's 27 stand,
+    // and two more since 22 December 2026: a teaching-practice posting cancelled (STREAMS-01) and a moot removed; and two since 23 December 2026: an activity of the NSS and of the NCC unit removed.
     const mine = ENDPOINTS.filter((e) => e.path.startsWith("/api/v1/stream-records/") || (e.path.startsWith("/api/v1/duties/") && !e.path.includes("anti-ragging") && !e.path.startsWith("/api/v1/duties/clinical") && !e.path.startsWith("/api/v1/duties/studio")));
-    expect(mine.length).toBe(27);
+    expect(mine.length).toBe(31);
     const on = await enabledModules(ids.A);
     expect(modulePagePermitted("FACULTY", "/duties/lab", on, ["LAB_INCHARGE"])).toBe(true);
     expect(modulePagePermitted("FACULTY", "/duties/lab", on, [])).toBe(false);

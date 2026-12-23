@@ -10,13 +10,13 @@ import { ModuleOff } from "@/components/module-off";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
 import { ModuleFlash } from "@/components/module-flash";
 import { clock, lectureKindLabel } from "@/components/academics/parts";
+import { loadHint } from "@/components/academics/load";
 import { streamsOf } from "@/lib/streams";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { facultyDaySteps, facultyHome } from "@/lib/academics-homes";
 import { zoneOf } from "@/lib/academics";
-import { loadState } from "@/lib/academics-rules";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { formatDateKey, todayKey } from "@/lib/dates";
 import { componentsStateText, mentoringLinkText, weeksTaughtText } from "@/lib/count-copy";
@@ -50,7 +50,7 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
   // Today's own page for ?day=<today> or later, and Next day from yesterday leads there (not to ?day=<today>).
   const steps = facultyDaySteps(asked, todayKey(zone));
   const earlierDay = steps.earlier;
-  const state = loadState(home.hours, home.settings.loadMinHours, home.settings.loadMaxHours);
+  const load = home.load!;
   return (
     <div className="space-y-6">
       <PageHeader title={t("academics.facultyHomeTitle", { name: home.name })} description={[home.departmentName, home.term?.name].filter(Boolean).join(" · ") || t("academics.facultyHomeIntro")} />
@@ -60,7 +60,7 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label={t("academics.statToday")} value={home.today.lectures.length} />
         <StatTile label={t("academics.statOfferings")} value={home.offerings.length} />
-        <StatTile label={t("academics.statLoad")} value={t("academics.hoursWeek", { n: home.hours })} hint={t(state === "UNDER" ? "qaInterface.loadUnderRange" : state === "OVER" ? "qaInterface.loadOverRange" : "qaInterface.loadWithinRange", { min: home.settings.loadMinHours, max: home.settings.loadMaxHours })} tone={state === "WITHIN" ? "ok" : "warn"} />
+        <StatTile label={t("academics.statLoad")} value={t("academics.hoursWeek", { n: home.hours })} hint={loadHint(t, load, home.settings)} tone={load.state === "WITHIN" ? "ok" : "warn"} />
         <StatTile label={t("academics.statToModerate")} value={home.toModerate.length} tone={home.toModerate.length ? "warn" : "neutral"} />
       </div>
       <Card>
@@ -81,7 +81,7 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
               </>
             ) : null}
           </nav>
-          {home.today.closed ? (
+          {home.today.closed && home.today.lectures.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t(earlierDay ? "academics.closedOnDay" : "academics.closedToday")} description={earlierDay ? undefined : t("academics.closedTodayBody")} />
           ) : home.today.lectures.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t(earlierDay ? "academics.noLecturesOnDay" : "academics.noLecturesToday")} description={earlierDay ? undefined : t("academics.noLecturesTodayBody")} />
@@ -91,7 +91,7 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
                 <li key={l.lectureId} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <span>
                     <span className="tabular-nums text-fg-muted">{clock(l.startMinute, l.endMinute)}</span> <span className="font-medium text-fg">{l.courseCode}</span>{" "}
-                    <span className="text-fg-muted">{[lectureKindLabel(l.kind, t, streams), l.divisionName, l.roomName].filter(Boolean).join(" · ")}</span>
+                    <span className="text-fg-muted">{[lectureKindLabel(l.classKind ?? l.kind, t, streams), l.divisionName, l.roomName].filter(Boolean).join(" · ")}</span>
                     {l.substitute ? <> <Badge tone="info">{t("academics.standingIn")}</Badge></> : null}
                   </span>
                   <span className="flex items-center gap-2">
@@ -158,7 +158,7 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
         </Card>
       ) : null}
       <Card>
-        <CardBody className="flex flex-wrap gap-3">
+        <CardBody className="flex flex-wrap gap-3 pt-5">
           <Button asChild variant="secondary">
             <Link href="/faculty/mentoring">
               <ChatsCircleIcon weight="duotone" className="size-5" aria-hidden />

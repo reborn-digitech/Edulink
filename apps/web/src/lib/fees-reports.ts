@@ -1,14 +1,19 @@
 import "server-only";
 import { db } from "./db";
 import { audit } from "./audit";
-import { notifyGuardians } from "./notify";
+import { notify, notifyGuardians } from "./notify";
+import { consentAppliesMany, guardiansToTell } from "./student-consent";
+import { awaitedByDemand } from "./scholarship-awaited";
+import { depositsStillDue, withCarriedDeposits } from "./college-admissions";
+import { institutionKindOf } from "./modules";
+import { isCollegeKind } from "./institution";
 import { AccessError } from "./tenancy";
 import { forSchool } from "./tenant-context";
 import { currentAcademicYear } from "./academic-year";
 import { addDaysToKey, dateKeyInZone, todayKey, zonedStartOfDay } from "./dates";
 import { toCsv } from "./csv";
 import { writeJson } from "./json";
-import { officeOrHead, requireFeesOffice, dateToDay, dayToDate, WHOLE_SCHOOL_TX_MS } from "./fees";
+import { officeOrHead, requireFeesOffice, dateToDay, dayToDate, DEMAND_ORDER, WHOLE_SCHOOL_TX_MS } from "./fees";
 import { FEE_CLAIM_STALE_DAYS } from "./constants";
 import type { ActiveContext } from "./session";
 import type { Prisma } from "@prisma/client";
@@ -27,6 +32,12 @@ import { normaliseLocale } from "@edulink/i18n";
  *   outstanding = Σ over the year's demands of max(0, net − paid), counted
  *   only while the demand is OPEN or PART; overdue is the same sum over the
  *   demands whose due day is before today in the school's zone.
+ *
+ * WHAT A STUDENT OR A FAMILY IS ASKED FOR is that less the scholarship the
+ * State still owes on the demand (scholarship-awaited.ts; a college only):
+ * the overview, the dues list, its file, the reminders, the student's ledger
+ * and the family's own pages. Beside each such figure stands what is awaited,
+ * so that the two add up to what the college has yet to receive.
  *
  * Never netted across a pupil's demands: an overpaid demand does not hide
  * another's balance. WHO COUNTS: every demand of the year, whoever it is
@@ -68,6 +79,8 @@ export type FeeOverview = {
   structures: number;
   heads: number;
   options: { online: boolean; upi: boolean };
+  /** The scholarship the State still owes, already off every outstanding, overdue and ageing figure above; absent where there is none. */
+  awaitedPaise?: number;
 };
 
 export async function feeOverview(ctx: ActiveContext): Promise<FeeOverview> {
@@ -101,8 +114,8 @@ export async function feeOverview(ctx: ActiveContext): Promise<FeeOverview> {
   empty.structures = structures;
   if (!year) return empty;
 
-  const [demands, onPlan, pupilsTotal, monthPayments, recent, claims, initiatedOnline] = await Promise.all([
-    db.feeDemand.findMany({ where: { schoolId, academicYearId: year.id, status: { in: ["OPEN", "PART", "PAID", "CARRIED"] } }, select: { studentMembershipId: true, netPaise: true, paidPaise: true, dueDate: true, status: true, student: { select: { gradeLevel: true } } } }),
+  const [demands, onPlan, pupilsTotal, monthPayments, recent, claims, initiatedOnline, awaited] = await Promise.all([
+    db.feeDemand.findMany({ where: { schoolId, academicYearId: year.id, status: { in: ["OPEN", "PART", "PAID", "CARRIED"] } }, select: { id: true, studentMembershipId: true, netPaise: true, paidPaise: true, dueDate: true, status: true, student: { select: { gradeLevel: true } } } }),
     db.studentFeePlan.count({ where: { schoolId, academicYearId: year.id } }),
     db.membership.count({ where: { schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null } }),
     // "This month" starts at the school's local midnight on the 1st, not UTC's.
@@ -110,6 +123,7 @@ export async function feeOverview(ctx: ActiveContext): Promise<FeeOverview> {
     db.feePayment.findMany({ where: { schoolId, status: { in: ["PAID", "CLAIMED", "REVERSED", "REFUNDED", "UNALLOCATED"] } }, orderBy: { updatedAt: "desc" }, take: 8, include: { student: { select: { user: { select: { name: true, preferredName: true } } } }, receipt: { select: { id: true, serial: true } } } }),
     db.feePayment.findMany({ where: { schoolId, method: "UPI", status: "CLAIMED" }, select: { claimedAt: true } }),
     db.feePayment.count({ where: { schoolId, method: "ONLINE", status: "INITIATED" } }),
+    awaitedByDemand(schoolId),
   ]);
 
   const grades = new Map<string, FeeOverview["byGrade"][number] & { ids: Set<string> }>();
@@ -118,6 +132,7 @@ export async function feeOverview(ctx: ActiveContext): Promise<FeeOverview> {
   let collected = 0;
   let outstanding = 0;
   let overdue = 0;
+  let awaitedPaise = 0;
   const d30Key = addDaysToKey(today, -30);
   const d90Key = addDaysToKey(today, -90);
   for (const d of demands) {
@@ -132,7 +147,9 @@ export async function feeOverview(ctx: ActiveContext): Promise<FeeOverview> {
       continue;
     }
     row.ids.add(d.studentMembershipId);
-    const left = demandOutstanding(d);
+    const fromState = awaited.get(d.id) ?? 0;
+    const left = demandOutstanding(d) - fromState;
+    awaitedPaise += fromState;
     const dueKey = dateToDay(d.dueDate);
     const isOverdue = left > 0 && dueKey < today;
     demanded += d.netPaise;
@@ -161,6 +178,7 @@ export async function feeOverview(ctx: ActiveContext): Promise<FeeOverview> {
     recent: recent.map((p) => ({ paymentId: p.id, pupilName: p.student.user.preferredName ?? p.student.user.name, amountPaise: p.amountPaise, method: p.method, status: p.status, when: p.paidAt ?? p.claimedAt ?? p.updatedAt, serial: p.receipt?.serial ?? null, receiptId: p.receipt?.id ?? null })),
     claims: { waiting: claims.length, stale: claims.filter((c) => (c.claimedAt?.getTime() ?? 0) < staleBefore).length },
     initiatedOnline,
+    ...(awaitedPaise > 0 ? { awaitedPaise } : {}),
   };
 }
 
@@ -170,7 +188,7 @@ export async function feeOverview(ctx: ActiveContext): Promise<FeeOverview> {
 
 export type DuesFilter = { status?: "all" | "open" | "overdue" | "paid"; classId?: string; q?: string; page?: number; pageSize?: number };
 
-export type DuesRow = { studentMembershipId: string; name: string; studentCode: string | null; className: string | null; gradeLevel: string | null; netPaise: number; paidPaise: number; outstandingPaise: number; overduePaise: number; nextDueKey: string | null; hasPlan: boolean; left: boolean };
+export type DuesRow = { studentMembershipId: string; name: string; studentCode: string | null; className: string | null; gradeLevel: string | null; netPaise: number; paidPaise: number; outstandingPaise: number; overduePaise: number; /** The scholarship the State still owes on them, already off `outstandingPaise` and `overduePaise`; absent where there is none. */ awaitedPaise?: number; nextDueKey: string | null; hasPlan: boolean; left: boolean };
 
 export async function duesList(ctx: ActiveContext, filter: DuesFilter): Promise<{ rows: DuesRow[]; total: number; page: number; pageSize: number; year: { id: string; name: string } | null; todayKey: string; classes: { id: string; name: string }[] }> {
   const caller = officeOrHead(ctx);
@@ -199,10 +217,12 @@ export async function duesList(ctx: ActiveContext, filter: DuesFilter): Promise<
     orderBy: { user: { name: "asc" } },
   });
   const ids = pupils.map((p) => p.id);
-  const [demands, plans] = await Promise.all([
-    db.feeDemand.findMany({ where: { schoolId, academicYearId: year.id, studentMembershipId: { in: ids }, status: { in: ["OPEN", "PART", "PAID"] } }, select: { studentMembershipId: true, netPaise: true, paidPaise: true, dueDate: true, status: true } }),
+  const [demands, plans, awaited] = await Promise.all([
+    db.feeDemand.findMany({ where: { schoolId, academicYearId: year.id, studentMembershipId: { in: ids }, status: { in: ["OPEN", "PART", "PAID"] } }, select: { id: true, studentMembershipId: true, netPaise: true, paidPaise: true, dueDate: true, status: true } }),
     db.studentFeePlan.findMany({ where: { schoolId, academicYearId: year.id, studentMembershipId: { in: ids } }, select: { studentMembershipId: true } }),
+    awaitedByDemand(schoolId, ids),
   ]);
+  const ownBalance = (d: (typeof demands)[number]) => demandOutstanding(d) - (awaited.get(d.id) ?? 0);
   const planned = new Set(plans.map((p) => p.studentMembershipId));
   const byPupil = new Map<string, typeof demands>();
   for (const d of demands) {
@@ -215,16 +235,17 @@ export async function duesList(ctx: ActiveContext, filter: DuesFilter): Promise<
     const netPaise = mine.reduce((a, d) => a + d.netPaise, 0);
     const paidPaise = mine.reduce((a, d) => a + d.paidPaise, 0);
     // Per demand, never netted: an overpaid Term 1 does not pay Term 2.
-    const open = mine.filter((d) => demandOutstanding(d) > 0);
-    const outstandingPaise = open.reduce((a, d) => a + demandOutstanding(d), 0);
-    const overduePaise = open.filter((d) => dateToDay(d.dueDate) < today).reduce((a, d) => a + demandOutstanding(d), 0);
+    const open = mine.filter((d) => ownBalance(d) > 0);
+    const outstandingPaise = open.reduce((a, d) => a + ownBalance(d), 0);
+    const awaitedPaise = mine.reduce((a, d) => a + (awaited.get(d.id) ?? 0), 0);
+    const overduePaise = open.filter((d) => dateToDay(d.dueDate) < today).reduce((a, d) => a + ownBalance(d), 0);
     const next = open.map((d) => dateToDay(d.dueDate)).sort()[0] ?? null;
-    return { studentMembershipId: p.id, name: p.user.preferredName ?? p.user.name, studentCode: p.studentCode, className: p.enrollments[0]?.class.name ?? null, gradeLevel: p.gradeLevel, netPaise, paidPaise, outstandingPaise, overduePaise, nextDueKey: next, hasPlan: planned.has(p.id), left: p.status !== "ACTIVE" || p.leftAt !== null };
+    return { studentMembershipId: p.id, name: p.user.preferredName ?? p.user.name, studentCode: p.studentCode, className: p.enrollments[0]?.class.name ?? null, gradeLevel: p.gradeLevel, netPaise, paidPaise, outstandingPaise, overduePaise, ...(awaitedPaise > 0 ? { awaitedPaise } : {}), nextDueKey: next, hasPlan: planned.has(p.id), left: p.status !== "ACTIVE" || p.leftAt !== null };
   });
   const status = filter.status ?? "all";
   if (status === "open") rows = rows.filter((r) => r.outstandingPaise > 0);
   if (status === "overdue") rows = rows.filter((r) => r.overduePaise > 0);
-  if (status === "paid") rows = rows.filter((r) => r.hasPlan && r.outstandingPaise === 0);
+  if (status === "paid") rows = rows.filter((r) => r.hasPlan && r.outstandingPaise === 0 && !r.awaitedPaise);
   const total = rows.length;
   return { rows: rows.slice((page - 1) * pageSize, page * pageSize), total, page, pageSize, year: { id: year.id, name: year.name }, todayKey: today, classes };
 }
@@ -250,13 +271,14 @@ export async function collectionsExport(ctx: ActiveContext, range: { fromKey: st
   const rows = await db.feePayment.findMany({
     where: { schoolId: caller.schoolId, status: { in: ["PAID", "REVERSED", "REFUNDED"] }, paidAt: { gte: from, lt: to } },
     orderBy: { paidAt: "asc" },
-    include: { student: { select: { studentCode: true, gradeLevel: true, user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } }, receipt: { select: { serial: true } }, collectedBy: { select: { name: true } }, refunds: { where: { status: "DONE" }, select: { amountPaise: true } } },
+    include: { student: { select: { studentCode: true, gradeLevel: true, user: { select: { name: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } }, receipt: { select: { serial: true } }, collectedBy: { select: { name: true } }, refunds: { where: { status: "DONE" }, select: { amountPaise: true } } },
   });
   const csv = toCsv(
     rows.map((p) => ({
       date: p.paidAt ? dateKeyInZone(p.paidAt, school.timezone) : "",
       receipt: p.receipt?.serial ?? "",
-      pupil: p.student.user.preferredName ?? p.student.user.name,
+      // A money paper, matched with receipts and the bank: the legal name.
+      pupil: p.student.user.name,
       code: p.student.studentCode ?? "",
       class: p.student.enrollments[0]?.class.name ?? "",
       grade: p.student.gradeLevel ?? "",
@@ -281,9 +303,13 @@ export async function outstandingExport(ctx: ActiveContext): Promise<CsvExport> 
   // duesList pages; pull every page for the file.
   const all = [...list.rows];
   for (let page = 2; (page - 1) * list.pageSize < list.total; page++) all.push(...(await duesList(ctx, { status: "open", pageSize: 200, page })).rows);
+  // Like the register: the legal name, as on the other papers of the same money.
+  const legal = new Map((await db.membership.findMany({ where: { schoolId: caller.schoolId, id: { in: all.map((r) => r.studentMembershipId) } }, select: { id: true, user: { select: { name: true } } } })).map((m) => [m.id, m.user.name]));
+  // The column is there only where a scholarship is awaited: a school's file is as it was.
+  const awaiting = all.some((r) => r.awaitedPaise);
   const csv = toCsv(
-    all.map((r) => ({ pupil: r.name, code: r.studentCode ?? "", class: r.className ?? "", grade: r.gradeLevel ?? "", due: (r.netPaise / 100).toFixed(2), paid: (r.paidPaise / 100).toFixed(2), outstanding: (r.outstandingPaise / 100).toFixed(2), overdue: (r.overduePaise / 100).toFixed(2), nextDue: r.nextDueKey ?? "", left: r.left ? "yes" : "" })),
-    ["pupil", "code", "class", "grade", "due", "paid", "outstanding", "overdue", "nextDue", "left"],
+    all.map((r) => ({ pupil: legal.get(r.studentMembershipId) ?? r.name, code: r.studentCode ?? "", class: r.className ?? "", grade: r.gradeLevel ?? "", due: (r.netPaise / 100).toFixed(2), paid: (r.paidPaise / 100).toFixed(2), outstanding: (r.outstandingPaise / 100).toFixed(2), overdue: (r.overduePaise / 100).toFixed(2), nextDue: r.nextDueKey ?? "", left: r.left ? "yes" : "", ...(awaiting ? { awaitedFromState: ((r.awaitedPaise ?? 0) / 100).toFixed(2) } : {}) })),
+    ["pupil", "code", "class", "grade", "due", "paid", "outstanding", "overdue", "nextDue", "left", ...(awaiting ? ["awaitedFromState"] : [])],
   );
   await audit({ schoolId: caller.schoolId, actorUserId: caller.userId, action: "fees.exportOutstanding", targetType: "School", targetId: caller.schoolId, meta: { rows: all.length } });
   return { filename: `fees-outstanding-${list.todayKey}.csv`, csv };
@@ -293,16 +319,33 @@ export async function outstandingExport(ctx: ActiveContext): Promise<CsvExport> 
 /* Reminders                                                                   */
 /* -------------------------------------------------------------------------- */
 
-type Bucket = { key: "D-7" | "D0" | "D+7" | "D+30"; titleKey: "notifTitle.feeDueSoon" | "notifTitle.feeDueToday" | "notifTitle.feeOverdue"; bodyKey: "notifBody.feeDueSoon" | "notifBody.feeDueToday" | "notifBody.feeOverdue" };
+type Bucket = { key: "D-7" | "D0" | "D+7" | "D+30"; titleKey: "notifTitle.feeDueSoon" | "notifTitle.feeDueToday" | "notifTitle.feeOverdue"; ownTitleKey: "notifTitle.feeDueSoonOwn" | "notifTitle.feeDueTodayOwn" | "notifTitle.feeOverdueOwn"; bodyKey: "notifBody.feeDueSoon" | "notifBody.feeDueToday" | "notifBody.feeOverdue" };
 const BUCKETS: { offsetDays: number; bucket: Bucket }[] = [
-  { offsetDays: 7, bucket: { key: "D-7", titleKey: "notifTitle.feeDueSoon", bodyKey: "notifBody.feeDueSoon" } },
-  { offsetDays: 0, bucket: { key: "D0", titleKey: "notifTitle.feeDueToday", bodyKey: "notifBody.feeDueToday" } },
-  { offsetDays: -7, bucket: { key: "D+7", titleKey: "notifTitle.feeOverdue", bodyKey: "notifBody.feeOverdue" } },
-  { offsetDays: -30, bucket: { key: "D+30", titleKey: "notifTitle.feeOverdue", bodyKey: "notifBody.feeOverdue" } },
+  { offsetDays: 7, bucket: { key: "D-7", titleKey: "notifTitle.feeDueSoon", ownTitleKey: "notifTitle.feeDueSoonOwn", bodyKey: "notifBody.feeDueSoon" } },
+  { offsetDays: 0, bucket: { key: "D0", titleKey: "notifTitle.feeDueToday", ownTitleKey: "notifTitle.feeDueTodayOwn", bodyKey: "notifBody.feeDueToday" } },
+  { offsetDays: -7, bucket: { key: "D+7", titleKey: "notifTitle.feeOverdue", ownTitleKey: "notifTitle.feeOverdueOwn", bodyKey: "notifBody.feeOverdue" } },
+  { offsetDays: -30, bucket: { key: "D+30", titleKey: "notifTitle.feeOverdue", ownTitleKey: "notifTitle.feeOverdueOwn", bodyKey: "notifBody.feeOverdue" } },
 ];
 
+/** Who is told of a student's fee: the guardians who may be (an adult at a college decides which), and the adult student themself. */
+type Reach = { ownUserId: string | null; guardianUserIds: string[] };
+
 /**
- * One notice to the pupil's guardians about demand `d`, quoting `amountPaise` — its own balance from the daily job, the
+ * WHO THE REMINDERS REACH, AT A COLLEGE (null at a school, whose reminders go to the guardians as they always did). An
+ * adult student's guardians hear nothing of money until the student allows it, so the fee was reminded to nobody and
+ * counted as told: the adult student is told directly, and a student nobody can be told about is neither marked as
+ * reminded nor counted.
+ */
+async function reachOf(schoolId: string, studentIds: string[]): Promise<Map<string, Reach> | null> {
+  if (!isCollegeKind(await institutionKindOf(schoolId))) return null;
+  const ids = [...new Set(studentIds)];
+  const [adults, guardians] = await Promise.all([consentAppliesMany(ids), guardiansToTell(ids, "MONEY")]);
+  const users = new Map((await db.membership.findMany({ where: { schoolId, id: { in: [...adults] }, user: { disabledAt: null } }, select: { id: true, userId: true } })).map((m) => [m.id, m.userId]));
+  return new Map(ids.map((id) => [id, { ownUserId: users.get(id) ?? null, guardianUserIds: guardians.get(id) ?? [] }]));
+}
+
+/**
+ * One notice to the pupil's guardians, and to an adult college student themself, about demand `d`, quoting `amountPaise` — its own balance from the daily job, the
  * pupil's whole overdue total from "remind now".
  *
  * ⚠ CLAIMED BEFORE IT IS TOLD (TA-412, TA-417, testing analysis of 13 November 2026). The demand used to be marked
@@ -311,10 +354,13 @@ const BUCKETS: { offsetDays: number; bucket: Bucket }[] = [
  * condition under which this reminder is still due, and only the caller whose write lands tells the family; the
  * other is answered false. Returns whether this call told them.
  */
-async function remindDemand(schoolId: string, d: { id: string; studentMembershipId: string; label: string; dueDate: Date }, amountPaise: number, bucket: Bucket, stamp: string, unclaimed: Prisma.FeeDemandWhereInput): Promise<boolean> {
+async function remindDemand(schoolId: string, d: { id: string; studentMembershipId: string; label: string; dueDate: Date }, amountPaise: number, bucket: Bucket, stamp: string, unclaimed: Prisma.FeeDemandWhereInput, reach: Reach | null): Promise<boolean> {
+  if (reach && reach.ownUserId === null && reach.guardianUserIds.length === 0) return false;
   const claimed = await db.feeDemand.updateMany({ where: { AND: [{ id: d.id, schoolId }, unclaimed] }, data: { lastReminderKey: `${bucket.key}:${stamp}` } });
   if (claimed.count === 0) return false;
   const dueKey = dateToDay(d.dueDate);
+  // Their money page, which is open to every adult: "My fees" is shut to one with no birth date on record (own-fees.ts).
+  if (reach?.ownUserId) await notify({ userId: reach.ownUserId, schoolId, kind: "FEES", titleKey: bucket.ownTitleKey, bodyKey: bucket.bodyKey, bodyVars: { amount: rupees(amountPaise), date: dueKey, label: d.label }, url: "/student/money", meta: { demandId: d.id, bucket: bucket.key } });
   await notifyGuardians(d.studentMembershipId, (childName) => ({
     schoolId,
     kind: "FEES",
@@ -359,10 +405,13 @@ export async function sendFeeReminders(now: Date = new Date()): Promise<{ sent: 
           // Every demand of the day, no cap (TA-508): past 2,000 the rest were never reminded for the bucket.
           select: { id: true, studentMembershipId: true, label: true, dueDate: true, netPaise: true, paidPaise: true, status: true },
         });
+        if (due.length === 0) continue;
+        const students = due.map((d) => d.studentMembershipId);
+        const [awaited, reach] = await Promise.all([awaitedByDemand(school.id, students), reachOf(school.id, students)]);
         for (const d of due) {
-          const owed = demandOutstanding(d);
+          const owed = demandOutstanding(d) - (awaited.get(d.id) ?? 0);
           if (owed <= 0) continue;
-          if (!(await remindDemand(school.id, d, owed, bucket, today, bucketNotSent(bucket)))) continue;
+          if (!(await remindDemand(school.id, d, owed, bucket, today, bucketNotSent(bucket), reach?.get(d.studentMembershipId) ?? null))) continue;
           sent += 1;
           (perSchool[school.id] ??= { reminders: 0 }).reminders += 1;
         }
@@ -372,8 +421,12 @@ export async function sendFeeReminders(now: Date = new Date()): Promise<{ sent: 
   return { sent, perSchool };
 }
 
-/** The office's button: everyone on the roll overdue now (or the pupils named), whatever the buckets say — one notice per pupil quoting their whole overdue total. */
-export async function remindNow(ctx: ActiveContext, input: { studentMembershipIds?: string[] } = {}): Promise<{ families: number; demands: number }> {
+/**
+ * The office's button: everyone on the roll overdue now (or the pupils named), whatever the buckets say — one notice per
+ * pupil quoting their whole overdue total. `families` is the pupils whose reminder went out and `people`, at a college,
+ * the persons it reached, students and guardians.
+ */
+export async function remindNow(ctx: ActiveContext, input: { studentMembershipIds?: string[] } = {}): Promise<{ families: number; demands: number; people?: number }> {
   const caller = requireFeesOffice(ctx);
   const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true } });
   const today = todayKey(school.timezone);
@@ -382,28 +435,33 @@ export async function remindNow(ctx: ActiveContext, input: { studentMembershipId
   const demands = await db.feeDemand.findMany({
     where: { schoolId: caller.schoolId, academicYearId: year.id, status: { in: ["OPEN", "PART"] }, dueDate: { lt: dayToDate(today) }, student: { status: "ACTIVE", leftAt: null }, ...(input.studentMembershipIds?.length ? { studentMembershipId: { in: input.studentMembershipIds } } : {}) },
     select: { id: true, studentMembershipId: true, label: true, dueDate: true, netPaise: true, paidPaise: true, status: true },
-    take: 5000,
+    // Every one, no cap: past 5,000 a family was told part of what it owes, or nothing.
+    orderBy: DEMAND_ORDER,
   });
+  const students = demands.map((d) => d.studentMembershipId);
+  const [awaited, reach] = await Promise.all([awaitedByDemand(caller.schoolId, input.studentMembershipIds?.length ? students : undefined), reachOf(caller.schoolId, students)]);
+  const ownBalance = (d: (typeof demands)[number]) => demandOutstanding(d) - (awaited.get(d.id) ?? 0);
   // One notice per pupil, dated and labelled by their oldest overdue
   // instalment but quoting everything overdue, so a family three terms
   // behind reads one line with the whole figure and not three.
   const oldest = new Map<string, (typeof demands)[number]>();
   const owed = new Map<string, number>();
   for (const d of demands) {
-    const balance = demandOutstanding(d);
+    const balance = ownBalance(d);
     if (balance <= 0) continue;
     owed.set(d.studentMembershipId, (owed.get(d.studentMembershipId) ?? 0) + balance);
     const cur = oldest.get(d.studentMembershipId);
     if (!cur || d.dueDate < cur.dueDate) oldest.set(d.studentMembershipId, d);
   }
-  const bucket: Bucket = { key: "D+7", titleKey: "notifTitle.feeOverdue", bodyKey: "notifBody.feeOverdue" };
+  const bucket: Bucket = { key: "D+7", titleKey: "notifTitle.feeOverdue", ownTitleKey: "notifTitle.feeOverdueOwn", bodyKey: "notifBody.feeOverdue" };
   // A pupil a manual round already reached today is not reminded again (TA-412): a second press, by the same person
   // after a slow first one or by another office session, claims nothing and texts nobody.
   const told = new Set<string>();
-  for (const d of oldest.values()) if (await remindDemand(caller.schoolId, d, owed.get(d.studentMembershipId) ?? 0, bucket, `${today}:manual`, notRemindedToday(today))) told.add(d.studentMembershipId);
-  const toldDemands = demands.filter((d) => told.has(d.studentMembershipId) && demandOutstanding(d) > 0).length;
-  await audit({ schoolId: caller.schoolId, actorUserId: caller.userId, action: "fees.remindNow", targetType: "School", targetId: caller.schoolId, meta: { families: told.size, demands: toldDemands } });
-  return { families: told.size, demands: toldDemands };
+  for (const d of oldest.values()) if (await remindDemand(caller.schoolId, d, owed.get(d.studentMembershipId) ?? 0, bucket, `${today}:manual`, notRemindedToday(today), reach?.get(d.studentMembershipId) ?? null)) told.add(d.studentMembershipId);
+  const toldDemands = demands.filter((d) => told.has(d.studentMembershipId) && ownBalance(d) > 0).length;
+  const people = reach ? new Set([...told].flatMap((id) => [reach.get(id)?.ownUserId, ...(reach.get(id)?.guardianUserIds ?? [])].filter(Boolean))).size : undefined;
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.userId, action: "fees.remindNow", targetType: "School", targetId: caller.schoolId, meta: { families: told.size, demands: toldDemands, ...(people !== undefined ? { people } : {}) } });
+  return { families: told.size, demands: toldDemands, ...(people !== undefined ? { people } : {}) };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -425,8 +483,8 @@ export async function carryForward(ctx: ActiveContext, input: { fromYearId: stri
   if (input.fromYearId === input.toYearId) throw new AccessError("fees.refuseYearSame");
   // The label is stored text a family reads for a year, so it is written in
   // the school's own language at the moment it is made.
-  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { locale: true } });
-  const t = translator(normaliseLocale(school.locale));
+  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { locale: true, kind: true } });
+  const t = translator(normaliseLocale(school.locale), school.kind);
   const [from, to] = await Promise.all([
     db.academicYear.findFirst({ where: { id: input.fromYearId, schoolId: caller.schoolId }, select: { id: true, name: true, startDate: true } }),
     db.academicYear.findFirst({ where: { id: input.toYearId, schoolId: caller.schoolId }, select: { id: true, name: true, startDate: true } }),
@@ -448,6 +506,10 @@ export async function carryForward(ctx: ActiveContext, input: { fromYearId: stri
     await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`fee-carry:${caller.schoolId}:${from.id}:${to.id}`}))`;
     await tx.$queryRaw`SELECT "id" FROM "FeeDemand" WHERE "schoolId" = ${caller.schoolId} AND "academicYearId" = ${from.id} AND "status" IN ('OPEN', 'PART') ORDER BY "id" FOR UPDATE`;
     const open = await tx.feeDemand.findMany({ where: { schoolId: caller.schoolId, academicYearId: from.id, status: { in: ["OPEN", "PART"] } }, select: { id: true, studentMembershipId: true, label: true, netPaise: true, paidPaise: true, linesJson: true } });
+    // At a college a refundable deposit part paid is carried as one: its own head stays on the line, so that the rest of
+    // it, paid next year, is held for the student and given back, and is not counted as fees.
+    const depositHeads = new Set(isCollegeKind(school.kind) ? (await tx.feeHead.findMany({ where: { schoolId: caller.schoolId, kind: "CAUTION_DEPOSIT" }, select: { id: true } })).map((h) => h.id) : []);
+    const deposits = new Map((depositHeads.size ? await withCarriedDeposits(caller.schoolId, open, depositHeads, tx) : []).map((d) => [d.id, depositsStillDue(d, depositHeads)]));
     const byPupil = new Map<string, typeof open>();
     for (const d of open) {
       if (d.netPaise - d.paidPaise <= 0) continue;
@@ -470,7 +532,7 @@ export async function carryForward(ctx: ActiveContext, input: { fromYearId: stri
           concessionPaise: 0,
           netPaise: amount,
           status: "OPEN",
-          linesJson: writeJson(list.map((d) => ({ headId: d.id, code: "OB", name: [from.name, d.label].join(" · "), grossPaise: d.netPaise - d.paidPaise, concessionPaise: 0 }))),
+          linesJson: writeJson(list.map((d) => ({ headId: d.id, code: "OB", name: [from.name, d.label].join(" · "), grossPaise: d.netPaise - d.paidPaise, concessionPaise: 0, ...(depositHeads.size ? { deposits: deposits.get(d.id) ?? [] } : {}) }))),
         },
         select: { id: true },
       });

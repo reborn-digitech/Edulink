@@ -118,6 +118,23 @@ describe("the /api/v1 catalog", () => {
   });
 
   /**
+   * 23 December 2026: `streams` says a door is for the colleges of some streams alone, and there the handler answers, not
+   * the gate. Held against what the handlers ask (`filingApplies`), so that the two cannot part: a council's doors name
+   * the streams that bring its return, and no other door says it is for a college that teaches one thing.
+   */
+  it("a door naming streams names those that bring its council's return, and a door for one stream's colleges names it", async () => {
+    const { STREAMS, streamsBringing } = await import("@edulink/contracts");
+    const of = { pci: "PCI_INSPECTION", bci: "BCI_RETURN", ncte: "NCTE_RETURN", nba: "NBA_SAR" } as const;
+    const kindOf = (path: string) => of[/^\/api\/v1\/iqac\/(?:council|insights|simulate)\/(pci|bci|ncte|nba)(?:\/|$)/.exec(path)?.[1] as keyof typeof of];
+    const named = ENDPOINTS.filter((e) => e.streams).map((e) => [`${e.method} ${e.path}`, e.streams]);
+    const councils = ENDPOINTS.filter((e) => kindOf(e.path)).map((e) => [`${e.method} ${e.path}`, streamsBringing(kindOf(e.path))]);
+    expect(councils.length).toBeGreaterThanOrEqual(9);
+    expect(named).toEqual(councils);
+    for (const e of ENDPOINTS.filter((x) => x.streams)) expect(e.streams!.length > 0 && e.streams!.length < STREAMS.length && Boolean(e.module), e.path).toBe(true);
+    expect(ENDPOINTS.filter((e) => /404 unless the college teaches/.test(e.summary) && !e.streams).map((e) => e.path)).toEqual([]);
+  });
+
+  /**
    * owner-batch-item13 (1 Nov 2026, after the subject-teacher bug of 10e5f2d2): a door whose path or body names a
    * class, a pupil, a child, a membership or a piece of work declares its REACH — which of those rows each of its roles
    * reaches (catalog types.ts REACHES) — so the API sweep walks it as the role variants that reach implies. Those that

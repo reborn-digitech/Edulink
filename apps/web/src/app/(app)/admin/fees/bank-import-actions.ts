@@ -15,7 +15,7 @@ import { failure, type ActionResult } from "./action-result";
 export async function previewBankImportAction(csv: string): Promise<ActionResult & { preview?: BankImportPreview }> {
   try {
     const ctx = await requireApiRole("ADMIN", "ACCOUNTS");
-    const preview = await previewBankImport(ctx, csv.slice(0, 500_000));
+    const preview = await previewBankImport(ctx, csv);
     return { ok: true, preview };
   } catch (error) {
     return failure(error);
@@ -26,7 +26,7 @@ export async function commitBankImportAction(csv: string): Promise<ActionResult 
   try {
     const ctx = await requireApiRole("ADMIN", "ACCOUNTS");
     const t = await getT();
-    const result = await commitBankImport(ctx, csv.slice(0, 500_000), (e) => t(e.key, e.vars));
+    const result = await commitBankImport(ctx, csv, (e) => t(e.key, e.vars));
     revalidatePath("/admin/fees");
     revalidatePath("/admin/fees/claims");
     revalidatePath("/admin/fees/dues");

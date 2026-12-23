@@ -189,6 +189,23 @@ describe("TA-017: DateField and a controlled form", () => {
     expect(wouldSend(host)).toBe("2026-11-24");
   });
 
+  it("⚠ half a date stops the form, so that a day that need not be given is never lost without a word", async () => {
+    const { DateField: Field } = await import("@/components/ui/field");
+    const host = await mount(React.createElement("form", null, React.createElement(Field, { label: "Whole fee returned until", name: "wholeUntilKey", defaultValue: "" })));
+    const form = host.querySelector("form")!;
+    expect(form.checkValidity(), "a day not given is no fault").toBe(true);
+
+    await browserWrites(textBox(host), "31/02/2026");
+    expect(nativeDate(host).value, "what would be sent").toBe("");
+    expect(form.checkValidity()).toBe(false);
+    // Drawn with no dictionary here, so the key stands for the sentence.
+    expect(textBox(host).validationMessage).toBe("field.dateInvalid");
+
+    await browserWrites(textBox(host), "28/02/2026");
+    expect(form.checkValidity()).toBe(true);
+    expect(nativeDate(host).value).toBe("2026-02-28");
+  });
+
   it("⚠ DateTimeField posts the picked day: its hidden input is built from the state DateField reports into", async () => {
     const host = await mount(React.createElement("form", null, React.createElement(DateTimeField, { label: "Starts", name: "startsAt", defaultValue: "2026-11-13T10:30" })));
     const posted = () => host.querySelector<HTMLInputElement>('input[type="hidden"][name="startsAt"]')!.value;

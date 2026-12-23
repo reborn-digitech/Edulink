@@ -9,6 +9,7 @@ import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { haptics } from "@/lib/haptics";
 import { useLocale, useT } from "@/lib/i18n";
+import { useCollege } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
 import { useRole } from "@/lib/session";
 import { Note, Pill, relativeTime } from "../family/shared";
@@ -130,6 +131,7 @@ function AskForMentor() {
   const toast = useToast();
   const toList = useToList();
   const query = useOptions(true);
+  const college = useCollege();
   const [chosen, setChosen] = useState<string | null>(null);
   const [why, setWhy] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -145,7 +147,7 @@ function AskForMentor() {
       setWhy("");
       setError(null);
       setSent(true);
-      toast.show(t("mentoring.sentToSchool"));
+      toast.show(t(college ? "mentoring.sentToCollege" : "mentoring.sentToSchool"));
       void qc.invalidateQueries({ queryKey: ["community", "mentoring"] });
       void qc.invalidateQueries({ queryKey: ["shared", "mentoring"] });
     },
@@ -156,18 +158,18 @@ function AskForMentor() {
   const atLimit = d ? d.openRequests >= d.maxOpenRequests : false;
   const ready = Boolean(chosen) && why.trim().length >= ASK_MIN;
   return (
-    <Screen title={t("mentoring.askTitle")} description={t("mentoring.askDescription")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("mentoring.askTitle")} description={t(college ? "mentoring.askDescriptionCollege" : "mentoring.askDescription")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} planFrom={query.error} onRetry={() => void query.refetch()} /> : null}
       {d ? (
         <>
           <Note tone="accent">
-            <Text variant="sm">{t("mentoring.askExplainer")}</Text>
+            <Text variant="sm">{t(d.adultsDecide ? "mentoring.askExplainerOwn" : college ? "mentoring.askExplainerUnder18" : "mentoring.askExplainer")}</Text>
           </Note>
           {sent ? (
             <Note tone="ok">
               <Text variant="sm" bold tone="ok" accessibilityLiveRegion="polite">
-                {t("mentoring.sentToSchool")}
+                {t(college ? "mentoring.sentToCollege" : "mentoring.sentToSchool")}
               </Text>
               <Text variant="xs" tone="muted">
                 {t("mentoring.willLetYouKnow")}
@@ -175,7 +177,7 @@ function AskForMentor() {
             </Note>
           ) : null}
           {atLimit ? (
-            <Empty icon="handshake" title={t("mentoring.askTitle")} body={d.openRequests === 1 ? t("mentoring.atLimitOne") : t("mentoring.atLimitMany", { count: d.openRequests })} action={<Button label={t("mentoring.all")} variant="secondary" onPress={toList} />} />
+            <Empty icon="handshake" title={t("mentoring.askTitle")} body={t(d.openRequests === 1 ? (college ? "mentoring.atLimitCollegeOne" : "mentoring.atLimitOne") : college ? "mentoring.atLimitCollegeMany" : "mentoring.atLimitMany", { count: d.openRequests })} action={<Button label={t("mentoring.all")} variant="secondary" onPress={toList} />} />
           ) : d.askable.length === 0 ? (
             <Empty icon="handshake" title={t("mentoring.askTitle")} body={t("mentoring.nobodyToAsk")} action={<Button label={t("mentoring.all")} variant="secondary" onPress={toList} />} />
           ) : (
@@ -203,7 +205,7 @@ function AskForMentor() {
                 <Card>
                   <Field
                     label={t("mentoring.helpWithWhat")}
-                    hint={t("mentoring.helpHint")}
+                    hint={t(college ? "mentoring.helpHintCollege" : "mentoring.helpHint")}
                     value={why}
                     onChangeText={(next) => {
                       setWhy(next);
@@ -214,7 +216,7 @@ function AskForMentor() {
                     error={error}
                     style={{ minHeight: th.tap * 2, textAlignVertical: "top", paddingTop: th.space[3] }}
                   />
-                  <Button label={t("mentoring.askYourSchool")} busy={ask.isPending} disabled={!ready} onPress={() => ask.mutate({ expertProfileId: chosen, purpose: why.trim() })} />
+                  <Button label={t(college ? "mentoring.askYourCollege" : "mentoring.askYourSchool")} busy={ask.isPending} disabled={!ready} onPress={() => ask.mutate({ expertProfileId: chosen, purpose: why.trim() })} />
                 </Card>
               ) : null}
             </>
@@ -252,14 +254,16 @@ function StaffSetUp({ role }: { role: "ADMIN" | "TEACHER" | "PRINCIPAL" }) {
     if (pairs) void options.refetch();
     if (reviews) void page.refetch();
   };
+  // At a college a student of eighteen or more is asked, not a guardian (22 Dec 2026).
+  const college = (options.data?.adultsDecide ?? page.data?.adultsDecide) === true;
   return (
-    <Screen title={t("mentoring.setUp")} description={pairs ? t("mentoring.guardianFirst") : t("mentoring.decisionFirst")} refreshing={options.isRefetching || page.isRefetching} onRefresh={refetch}>
+    <Screen title={t("mentoring.setUp")} description={pairs ? t(college ? "mentoring.eitherFirst" : "mentoring.guardianFirst") : t(college ? "mentoring.decisionFirstCollege" : "mentoring.decisionFirst")} refreshing={options.isRefetching || page.isRefetching} onRefresh={refetch}>
       {loading ? <Loading /> : null}
       {failed ? <Failed message={failed.message} planFrom={failed} onRetry={refetch} /> : null}
       {!loading && !failed ? (
         <>
-          {reviews && page.data ? <RequestQueue requests={page.data.requests} showEmpty={!pairs} /> : null}
-          {pairs && options.data ? <PairForm pairing={options.data.pairing} /> : null}
+          {reviews && page.data ? <RequestQueue requests={page.data.requests} showEmpty={!pairs} college={college} /> : null}
+          {pairs && options.data ? <PairForm pairing={options.data.pairing} college={college} /> : null}
         </>
       ) : null}
     </Screen>
@@ -271,7 +275,7 @@ function StaffSetUp({ role }: { role: "ADMIN" | "TEACHER" | "PRINCIPAL" }) {
  * family; declining asks for a reason the pupil reads (the web's prompt,
  * here a box that opens under the request, with a cancel).
  */
-function RequestQueue({ requests, showEmpty }: { requests: Request[]; showEmpty: boolean }) {
+function RequestQueue({ requests, showEmpty, college }: { requests: Request[]; showEmpty: boolean; college: boolean }) {
   const t = useT();
   const th = useTheme();
   const qc = useQueryClient();
@@ -291,7 +295,7 @@ function RequestQueue({ requests, showEmpty }: { requests: Request[]; showEmpty:
       setDeclining(null);
       setReason("");
       setError(null);
-      toast.show(v.approve ? t("mentoring.sentToFamily") : t("mentoring.pupilTold"));
+      toast.show(v.approve ? t(college ? "mentoring.sentToEither" : "mentoring.sentToFamily") : t(college ? "mentoring.studentTold" : "mentoring.pupilTold"));
       void qc.invalidateQueries({ queryKey: ["shared", "mentoring"] });
       void qc.invalidateQueries({ queryKey: ["community", "mentoring"] });
     },
@@ -301,12 +305,12 @@ function RequestQueue({ requests, showEmpty }: { requests: Request[]; showEmpty:
     },
   });
   if (requests.length === 0) {
-    return showEmpty ? <Empty icon="handshake" title={t("mentoring.noRequests")} body={t("mentoring.decisionFirst")} action={<Button label={t("mentoring.all")} variant="secondary" onPress={toList} />} /> : null;
+    return showEmpty ? <Empty icon="handshake" title={t("mentoring.noRequests")} body={t(college ? "mentoring.decisionFirstCollege" : "mentoring.decisionFirst")} action={<Button label={t("mentoring.all")} variant="secondary" onPress={toList} />} /> : null;
   }
   return (
-    <Card title={requests.length === 1 ? t("mentoring.askingOne") : t("mentoring.askingMany", { count: requests.length })}>
+    <Card title={t(requests.length === 1 ? (college ? "mentoring.askingCollegeOne" : "mentoring.askingOne") : college ? "mentoring.askingCollegeMany" : "mentoring.askingMany", { count: requests.length })}>
       <Text variant="xs" tone="muted">
-        {t("mentoring.decisionFirst")}
+        {t(college ? "mentoring.decisionFirstCollege" : "mentoring.decisionFirst")}
       </Text>
       {error ? <Failed message={error} /> : null}
       {requests.map((r) => {
@@ -340,7 +344,7 @@ function RequestQueue({ requests, showEmpty }: { requests: Request[]; showEmpty:
               </>
             ) : (
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
-                <Button label={t("mentoring.agreeAsk")} busy={mine} disabled={decide.isPending} accessibilityLabel={`${t("mentoring.agreeAsk")}: ${r.studentName}`} onPress={() => decide.mutate({ threadId: r.threadId, approve: true })} />
+                <Button label={t(college ? "mentoring.agreeAskEither" : "mentoring.agreeAsk")} busy={mine} disabled={decide.isPending} accessibilityLabel={`${t(college ? "mentoring.agreeAskEither" : "mentoring.agreeAsk")}: ${r.studentName}`} onPress={() => decide.mutate({ threadId: r.threadId, approve: true })} />
                 <Button
                   label={t("mentoring.noTellWhy")}
                   variant="secondary"
@@ -365,7 +369,7 @@ function RequestQueue({ requests, showEmpty }: { requests: Request[]; showEmpty:
  * pressed — a guardian is asked, nobody writes until they agree — and on
  * success opens the thread it made, which is where that wait is shown.
  */
-function PairForm({ pairing }: { pairing: Pairing }) {
+function PairForm({ pairing, college }: { pairing: Pairing; college: boolean }) {
   const t = useT();
   const th = useTheme();
   const qc = useQueryClient();
@@ -388,7 +392,7 @@ function PairForm({ pairing }: { pairing: Pairing }) {
       setExpertId("");
       setPurpose("");
       setError(null);
-      toast.show(t("mentoring.sentToFamily"));
+      toast.show(t(college ? "mentoring.sentToEither" : "mentoring.sentToFamily"));
       void qc.invalidateQueries({ queryKey: ["shared", "mentoring"] });
       void qc.invalidateQueries({ queryKey: ["community", "mentoring"] });
       router.push({ pathname: "/(app)/mentoring/thread", params: { threadId } } as never);
@@ -403,11 +407,12 @@ function PairForm({ pairing }: { pairing: Pairing }) {
       <Empty
         icon="handshake"
         title={t("mentoring.setUp")}
-        body={pairing.experts.length === 0 ? t("mentoring.noExpertsYet") : t("mentoring.noPupils")}
+        body={t(pairing.experts.length === 0 ? (college ? "mentoring.noExpertsYetCollege" : "mentoring.noExpertsYet") : college ? "mentoring.noStudents" : "mentoring.noPupils")}
         action={pairing.experts.length === 0 ? <Button label={t("nav.experts")} variant="secondary" onPress={() => router.push("/(app)/experts" as never)} /> : <Button label={t("mentoring.all")} variant="secondary" onPress={toList} />}
       />
     );
   }
+  const choose = t(college ? "remarks.chooseStudent" : "mentoring.choosePupil");
   const needle = find.trim().toLowerCase();
   // Once a pupil is chosen the list folds to them; tapping them again opens it.
   const pupils = pupilId ? pairing.pupils.filter((p) => p.id === pupilId) : pairing.pupils.filter((p) => !needle || p.name.toLowerCase().includes(needle)).slice(0, PUPILS_SHOWN);
@@ -416,9 +421,9 @@ function PairForm({ pairing }: { pairing: Pairing }) {
   const ready = Boolean(pupilId && expertId) && purpose.trim().length >= PAIR_MIN;
   return (
     <>
-      <Card title={t("mentoring.pupil")}>
-        {!pupilId && pairing.pupils.length > PUPILS_SHOWN ? <Field label={t("common.searchLabel")} placeholder={t("mentoring.choosePupil")} value={find} onChangeText={setFind} autoCapitalize="none" returnKeyType="search" /> : null}
-        <View accessibilityRole="radiogroup" accessibilityLabel={t("mentoring.choosePupil")} style={{ gap: th.space[2] }}>
+      <Card title={t(college ? "role.student" : "mentoring.pupil")}>
+        {!pupilId && pairing.pupils.length > PUPILS_SHOWN ? <Field label={t("common.searchLabel")} placeholder={choose} value={find} onChangeText={setFind} autoCapitalize="none" returnKeyType="search" /> : null}
+        <View accessibilityRole="radiogroup" accessibilityLabel={choose} style={{ gap: th.space[2] }}>
           {pupils.length === 0 ? (
             <Text variant="sm" tone="muted">
               {t("common.noResultsTitle")}
@@ -441,9 +446,9 @@ function PairForm({ pairing }: { pairing: Pairing }) {
         ) : null}
       </Card>
       <Card title={t("mentoring.setUp")}>
-        <Field label={t("mentoring.forWhat")} placeholder={t("mentoring.purposePlaceholder")} hint={t("mentoring.guardianSees")} value={purpose} onChangeText={setPurpose} maxLength={1000} />
+        <Field label={t("mentoring.forWhat")} placeholder={t("mentoring.purposePlaceholder")} hint={t(college ? "mentoring.eitherSees" : "mentoring.guardianSees")} value={purpose} onChangeText={setPurpose} maxLength={1000} />
         {error ? <Failed message={error} /> : null}
-        <Button label={t("mentoring.askTheGuardian")} busy={pair.isPending} disabled={!ready} onPress={() => pair.mutate({ expertProfileId: expertId, studentMembershipId: pupilId, purpose: purpose.trim() })} />
+        <Button label={t(college ? "mentoring.askEither" : "mentoring.askTheGuardian")} busy={pair.isPending} disabled={!ready} onPress={() => pair.mutate({ expertProfileId: expertId, studentMembershipId: pupilId, purpose: purpose.trim() })} />
       </Card>
     </>
   );

@@ -10,7 +10,7 @@ import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Stat, Text } 
 import { Avatar } from "@/components/avatar";
 import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
-import { useLocale, useT } from "@/lib/i18n";
+import { useLocale, useT, WordsPlace } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { useRole, useSessionIfAny } from "@/lib/session";
 import { formatDateKey, formatInstant, Note, Pill } from "./shared";
@@ -169,11 +169,19 @@ function PreviousSchools({ profile }: { profile: Profile }) {
       <Text variant="xs" tone="muted">
         {t("student.recordNote")}
       </Text>
-      {profile.previousSchools.map((record) => (
-        <Row key={record.id} title={record.schoolName} caption={[record.gradeLevel ? t("parent.gradeLevel", { level: record.gradeLevel }) : null, `${when(record.joinedAt)} – ${when(record.leftAt)}`, record.reason].filter(Boolean).join(" · ")} />
-      ))}
+      {/* The grade left in is that place's, whatever the reader's own place calls a year now. */}
+      <WordsPlace college={false}>
+        {profile.previousSchools.map((record) => (
+          <PreviousSchool key={record.id} record={record} when={when} />
+        ))}
+      </WordsPlace>
     </Card>
   );
+}
+
+function PreviousSchool({ record, when }: { record: Profile["previousSchools"][number]; when: (iso: string) => string }) {
+  const t = useT();
+  return <Row title={record.schoolName} caption={[record.gradeLevel ? t("parent.gradeLevel", { level: record.gradeLevel }) : null, `${when(record.joinedAt)} – ${when(record.leftAt)}`, record.reason].filter(Boolean).join(" · ")} />;
 }
 
 function Badges({ profile }: { profile: Profile }) {

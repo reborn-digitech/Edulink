@@ -2,6 +2,7 @@ import { certificateIssueSchema, certificatesListSchema, issuedCertificateSchema
 import { requireApiRole } from "@/lib/tenancy";
 import { issueCertificate, listCertificates } from "@/lib/certificates";
 import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { moduleFailure } from "@/lib/rule-refusal";
 
 /** GET /api/v1/office/certificates?membershipId= — everything issued, newest first. */
 export async function GET(request: Request) {
@@ -23,6 +24,6 @@ export async function POST(request: Request) {
     if (!parsed.success) return apiInvalid(parsed);
     return ok(issuedCertificateSchema.parse(await issueCertificate(ctx, parsed.data)));
   } catch (error) {
-    return apiFailure(error, "api/v1/office/certificates");
+    return moduleFailure(error, "api/v1/office/certificates");
   }
 }

@@ -20,7 +20,9 @@ import { DUTIES, streamOffersDuty, type DutyCode } from "./duties";
  *
  * Each stream's council, the body whose norms its records answer to:
  *   ARTS, SCIENCE, COMMERCE — the UGC (and the affiliating university);
- *   MANAGEMENT — AICTE for the MBA/PGDM, the UGC for the BBA/BMS;
+ *   MANAGEMENT — AICTE for the MBA/PGDM, and for the BBA, BCA and BMS of an
+ *     affiliated college (AICTE's handbook 2024-27 and its addendum for
+ *     2026-27); the UGC where AICTE's approval is not needed;
  *   ENGINEERING — AICTE (and NBA for programme accreditation);
  *   PHARMACY — the Pharmacy Council of India (PCI), with AICTE's approval;
  *   LAW — the Bar Council of India (BCI);

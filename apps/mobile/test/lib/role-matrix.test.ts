@@ -53,10 +53,10 @@ describe("the contract matrix's module and college rules (LOAD-6)", () => {
   });
 
   it("reads where an actor stands from its own /me", () => {
-    expect(northgate).toEqual({ schoolId: "s1", modules: new Set(SCHOOL_ON), college: false, kind: "SCHOOL" });
+    expect(northgate).toEqual({ schoolId: "s1", modules: new Set(SCHOOL_ON), college: false, kind: "SCHOOL", streams: [] });
     expect(vidya?.college).toBe(true);
     expect(vidya?.kind).toBe("COLLEGE");
-    expect(guardian).toEqual({ schoolId: null, modules: new Set(SCHOOL_ON), college: false, kind: null });
+    expect(guardian).toEqual({ schoolId: null, modules: new Set(SCHOOL_ON), college: false, kind: null, streams: [] });
     // An expert or a recruiter: no school on the session and none among the contexts.
     expect(tenantFromMe({ active: { schoolId: null, role: "RECRUITER", membershipId: null }, modules: [], institutionKind: null, contexts: [] })).toBeNull();
   });
@@ -153,6 +153,38 @@ describe("a door for another kind of institution (x-kinds, owner-batch-item5)", 
     expect(verdict("/api/v1/library/eresources", "STUDENT", northgate, OK)).toBeNull();
     expect(verdict("/api/v1/library/eresources", "TEACHER", northgate, OK)).toBeNull();
     expect(verdict("/api/v1/library/eresources", "STUDENT", northgate, MODULE_OFF)).toBe("wanted 2xx, got 403 (MODULE_OFF)");
+  });
+});
+
+describe("a door for the colleges of some streams (x-streams)", () => {
+  const NOT_HERE: Answer = { ok: false, status: 404, code: "NOT_FOUND" };
+  const REFUSED: Answer = { ok: false, status: 403, code: "FORBIDDEN" };
+  const NBA = "/api/v1/iqac/council/nba";
+  const at = (streams: string[]): Tenant => ({ ...vidya!, streams });
+  const general = at(["ARTS", "SCIENCE", "COMMERCE"]);
+  it("the document marks the councils' returns, and not what every college files", () => {
+    for (const [path, stream] of [[NBA, "ENGINEERING"], ["/api/v1/iqac/council/pci", "PHARMACY"], ["/api/v1/iqac/council/bci", "LAW"], ["/api/v1/iqac/council/ncte", "EDUCATION"]] as const) expect({ path, streams: op(path)["x-streams"] }).toEqual({ path, streams: [stream] });
+    expect(op("/api/v1/iqac/overview")["x-streams"]).toBeUndefined();
+  });
+
+  it("at a college that teaches none of them a role it opens to is answered 404, and a role it refuses 403", () => {
+    for (const role of ["IQAC", "HOD", "PRINCIPAL"]) expect({ role, verdict: verdict(NBA, role, general, NOT_HERE) }).toEqual({ role, verdict: null });
+    expect(verdict(NBA, "HOD", general, OK)).toBe("wanted 404 (a door for colleges of other streams), got 2xx");
+    expect(verdict(NBA, "HOD", general, REFUSED)).toBe("wanted 404 (a door for colleges of other streams), got 403 (FORBIDDEN)");
+    expect(verdict(NBA, "STUDENT", general, REFUSED)).toBeNull();
+    expect(verdict(NBA, "STUDENT", general, NOT_HERE)).toBe("wanted 403, got 404 (NOT_FOUND)");
+  });
+
+  it("at a college that teaches one of them the door answers by the access list, and with its module off by the gate", () => {
+    expect(verdict(NBA, "HOD", at(["SCIENCE", "ENGINEERING"]), OK)).toBeNull();
+    expect(verdict(NBA, "HOD", at(["SCIENCE", "ENGINEERING"]), NOT_HERE)).toBe("wanted 2xx, got 404 (NOT_FOUND)");
+    expect(verdict(NBA, "HOD", { ...general!, modules: new Set(SCHOOL_ON) }, MODULE_OFF)).toBeNull();
+  });
+
+  it("reads the streams of the active college from the actor's own /me, and none for a guardian", () => {
+    const me = { active: { schoolId: "c1", role: "IQAC" as const, membershipId: "m3" }, modules: [...COLLEGE_ON], institutionKind: "COLLEGE" as const, contexts: [{ schoolId: "c1", schoolName: "ZZ Vidya College", role: "IQAC" as const, institutionKind: "COLLEGE" as const }], streams: ["ARTS" as const] };
+    expect(tenantFromMe(me)?.streams).toEqual(["ARTS"]);
+    expect(tenantFromMe({ ...me, active: { ...me.active, schoolId: null } })?.streams).toEqual([]);
   });
 });
 

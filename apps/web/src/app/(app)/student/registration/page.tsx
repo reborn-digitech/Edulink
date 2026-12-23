@@ -4,6 +4,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
 import { ModuleFlash } from "@/components/module-flash";
+import { AttendAgainCard } from "@/components/academics/attend-again";
 import { RegistrationForm } from "@/components/academics/registration-form";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
@@ -27,6 +28,7 @@ export default async function StudentRegistrationPage({ searchParams }: { search
     <div className="space-y-6">
       <PageHeader title={t("academics.registrationTitle")} description={view.term ? view.term.name : t("academics.registrationIntro")} />
       <ModuleFlash t={t} params={await searchParams} />
+      <AttendAgainCard t={t} items={view.attendAgain} />
       <Card>
         <CardHeader icon={<ListChecksIcon weight="duotone" className="size-5" />} title={t("academics.chooseCourses")} description={t("academics.chooseCoursesBody")} />
         <CardBody>

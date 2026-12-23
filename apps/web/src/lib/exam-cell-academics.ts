@@ -2,7 +2,9 @@ import "server-only";
 import { db } from "./db";
 import { creditsOf } from "./academics-rules";
 import { eligibilityForTerm } from "./academics-attendance";
+import { partsGivenBy, partsMax, type MarksPlan } from "@edulink/contracts";
 import { examRulesSaved, gradingTableOf, rulesOf, type ExamRules, type GradeRow } from "./exam-cell-rules";
+import { readMarksPlan, type LockedMarks } from "./marks-plan";
 
 /**
  * WHAT THE EXAM CELL READS OF THE ACADEMICS MODULE (4 October 2026), in one
@@ -16,7 +18,12 @@ import { examRulesSaved, gradingTableOf, rulesOf, type ExamRules, type GradeRow 
  */
 
 export type TermFacts = { id: string; name: string; academicYear: string; startsOn: string; endsOn: string };
-export type CourseFacts = { id: string; code: string; name: string; semester: number; creditsTenths: number; schemeId: string; programmeId: string; rules: ExamRules; table: GradeRow[]; /** The scheme's name and whether its pass rules were ever saved (TA-070: a run refuses a scheme whose rules were not). */ schemeName: string; rulesSaved: boolean };
+/**
+ * A course as the exam cell grades it. `plan`: its own table of marks, null where it goes by the scheme. `rules` are the
+ * scheme's, but for a course with a table their two maximums are the table's: 25 + 25 where the scheme says 30 + 70.
+ * `schemeRules` stay the scheme's own.
+ */
+export type CourseFacts = { id: string; code: string; name: string; semester: number; creditsTenths: number; schemeId: string; programmeId: string; plan: MarksPlan | null; rules: ExamRules; schemeRules: ExamRules; table: GradeRow[]; /** The scheme's name and whether its pass rules were ever saved (TA-070: a run refuses a scheme whose rules were not). */ schemeName: string; rulesSaved: boolean };
 
 export async function termsOf(schoolId: string): Promise<TermFacts[]> {
   const rows = await db.academicTerm.findMany({ where: { schoolId }, orderBy: [{ startsOn: "desc" }], select: { id: true, name: true, academicYear: true, startsOn: true, endsOn: true } });
@@ -34,12 +41,12 @@ export async function termNames(schoolId: string, termIds: readonly string[]): P
 }
 
 /** Courses by id, each with its scheme's rules and table read once per scheme. */
-export async function coursesOf(schoolId: string, courseIds: readonly string[]): Promise<Map<string, CourseFacts>> {
+export async function coursesOf(schoolId: string, courseIds: readonly string[], client: typeof db = db): Promise<Map<string, CourseFacts>> {
   const ids = [...new Set(courseIds)];
   if (ids.length === 0) return new Map();
-  const rows = await db.course.findMany({
+  const rows = await client.course.findMany({
     where: { schoolId, id: { in: ids } },
-    select: { id: true, code: true, name: true, semester: true, creditsL: true, creditsT: true, creditsP: true, schemeId: true, scheme: { select: { name: true, programmeId: true, gradingTable: true, passingRules: true } } },
+    select: { id: true, code: true, name: true, semester: true, creditsL: true, creditsT: true, creditsP: true, marksPlan: true, schemeId: true, scheme: { select: { name: true, programmeId: true, gradingTable: true, passingRules: true } } },
   });
   const schemes = new Map<string, { rules: ExamRules; table: GradeRow[]; rulesSaved: boolean }>();
   const out = new Map<string, CourseFacts>();
@@ -49,7 +56,11 @@ export async function coursesOf(schoolId: string, courseIds: readonly string[]):
       s = { rules: rulesOf(r.scheme.passingRules), table: gradingTableOf(r.scheme.gradingTable), rulesSaved: examRulesSaved(r.scheme.passingRules) };
       schemes.set(r.schemeId, s);
     }
-    out.set(r.id, { id: r.id, code: r.code, name: r.name, semester: r.semester, creditsTenths: creditsOf(r) * 10, schemeId: r.schemeId, programmeId: r.scheme.programmeId, rules: s.rules, table: s.table, schemeName: r.scheme.name, rulesSaved: s.rulesSaved });
+    const plan = readMarksPlan(r.marksPlan);
+    const rules = plan ? { ...s.rules, internalMax: partsMax(partsGivenBy(plan, "COLLEGE")), externalMax: partsMax(partsGivenBy(plan, "EXAMINATION")) } : s.rules;
+    out.set(r.id, { id: r.id, code: r.code, name: r.name, semester: r.semester, creditsTenths: creditsOf(r) * 10, schemeId: r.schemeId, programmeId: r.scheme.programmeId, plan, rules, schemeRules: s.rules, table: s.table, schemeName: r.scheme.name,
+      // A table that is there and cannot be read is not "as the scheme": the run is refused, not graded on other figures.
+      rulesSaved: s.rulesSaved && (plan !== null || !r.marksPlan) });
   }
   return out;
 }
@@ -90,8 +101,9 @@ export async function termCourses(schoolId: string, termId: string): Promise<{ c
  * scheme's internal maximum (InternalLock keeps hundredths out of `outOf`).
  */
 export async function lockedInternals(schoolId: string, termId: string): Promise<Map<string, number>> {
-  const locks = await db.internalLock.findMany({ where: { schoolId, termId }, select: { outOf: true, totalsJson: true, offering: { select: { courseId: true } } } });
+  const locks = await db.internalLock.findMany({ where: { schoolId, termId }, orderBy: { lockedAt: "asc" }, select: { outOf: true, totalsJson: true, offering: { select: { courseId: true } } } });
   const out = new Map<string, number>();
+  // The later lock is written over the earlier: a student who changed division can be in both classes' totals.
   for (const l of locks) {
     let totals: { studentMembershipId?: unknown; totalHundredths?: unknown }[] = [];
     try {
@@ -176,23 +188,31 @@ export async function internalsFor(schoolId: string, courseIds: readonly string[
 
 /**
  * The same totals with the maximum each was locked out of (TA-070): `outOf`, the scheme's internal maximum at the
- * lock, which the run compares with the scheme's maximum now before adding the total to an external.
+ * lock, which the run compares with the scheme's maximum now before adding the total to an external. `parts` are the
+ * figures by college part of a course with its own table, null in a lock made without one; `lockedAt` tells a new lock
+ * from the one an earlier result was worked out on. `until` leaves out the locks made after that moment.
  */
-export async function lockedInternalsFor(schoolId: string, courseIds: readonly string[]): Promise<Map<string, { milli: number; outOf: number }>> {
-  const out = new Map<string, { milli: number; outOf: number }>();
+export async function lockedInternalsFor(schoolId: string, courseIds: readonly string[], until?: Date): Promise<Map<string, LockedMarks>> {
+  const out = new Map<string, LockedMarks>();
   if (courseIds.length === 0) return out;
-  const locks = await db.internalLock.findMany({ where: { schoolId, offering: { courseId: { in: [...new Set(courseIds)] } } }, orderBy: { lockedAt: "asc" }, select: { outOf: true, totalsJson: true, offering: { select: { courseId: true } } } });
+  const locks = await db.internalLock.findMany({ where: { schoolId, offering: { courseId: { in: [...new Set(courseIds)] } }, ...(until ? { lockedAt: { lte: until } } : {}) }, orderBy: { lockedAt: "asc" }, select: { outOf: true, totalsJson: true, lockedAt: true, termId: true, offering: { select: { courseId: true } } } });
   for (const l of locks) {
-    let totals: { studentMembershipId?: unknown; totalHundredths?: unknown }[] = [];
+    let totals: { studentMembershipId?: unknown; totalHundredths?: unknown; parts?: unknown }[] = [];
     try {
       const parsed = JSON.parse(l.totalsJson) as unknown;
       if (Array.isArray(parsed)) totals = parsed as typeof totals;
     } catch {
       totals = [];
     }
-    for (const t of totals) if (typeof t.studentMembershipId === "string" && typeof t.totalHundredths === "number") out.set(`${t.studentMembershipId}|${l.offering.courseId}`, { milli: Math.round(t.totalHundredths * 10), outOf: l.outOf });
+    for (const t of totals) if (typeof t.studentMembershipId === "string" && typeof t.totalHundredths === "number") out.set(`${t.studentMembershipId}|${l.offering.courseId}`, { milli: Math.round(t.totalHundredths * 10), outOf: l.outOf, parts: lockParts(t.parts), lockedAt: l.lockedAt, termId: l.termId });
   }
   return out;
+}
+
+/** A lock's figures by part, from hundredths to the thousandths every mark is kept in. */
+function lockParts(raw: unknown): Record<string, number> | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  return Object.fromEntries(Object.entries(raw).flatMap(([key, v]) => (typeof v === "number" ? [[key, Math.round(v * 10)]] : [])));
 }
 
 /** The university's numbers for each student: the PRN (the seat's, else the record's) and the APAAR id the Academic Bank credits against. */

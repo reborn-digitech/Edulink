@@ -59,6 +59,7 @@ import { FileTextIcon } from "phosphor-react-native/src/icons/FileText";
 import { ExportIcon } from "phosphor-react-native/src/icons/Export";
 import { ChatCircleDotsIcon } from "phosphor-react-native/src/icons/ChatCircleDots";
 import { HandshakeIcon } from "phosphor-react-native/src/icons/Handshake";
+import { GavelIcon } from "phosphor-react-native/src/icons/Gavel";
 import { GlobeIcon } from "phosphor-react-native/src/icons/Globe";
 import { HandHeartIcon } from "phosphor-react-native/src/icons/HandHeart";
 import { BooksIcon } from "phosphor-react-native/src/icons/Books";
@@ -133,6 +134,8 @@ const MAP = {
   // The module roles' homes (3 Oct 2026), named as on the web: transport, the library, the hostel, the alumni; and a module switched off.
   bus: BusIcon,
   bookOpen: BookOpenIcon,
+  // Cases (24 Dec 2026), as on the web.
+  gavel: GavelIcon,
   bed: BedIcon,
   graduationCap: GraduationCapIcon,
   puzzle: PuzzlePieceIcon,

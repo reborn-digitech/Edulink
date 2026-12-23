@@ -6,8 +6,11 @@ import { AccessError, assertGuardianAccess } from "./tenancy";
 import { forSchool } from "./tenant-context";
 import { listContexts } from "./session";
 import { currentAcademicYear } from "./academic-year";
-import { addDaysToKey, ageInYears, todayKey } from "./dates";
+import { addDaysToKey, todayKey } from "./dates";
+import { awaitedByDemand } from "./scholarship-awaited";
 import { assignPlansAs, dateToDay, toDemandRow, type DemandRow } from "./fees";
+import { feePaymentsOf, feeWays, type FeeWays } from "./fees-payments";
+import { ownFeesOf, pupilMaySeeFees } from "./own-fees";
 import type { ActiveContext } from "./session";
 
 /**
@@ -15,9 +18,11 @@ import type { ActiveContext } from "./session";
  * choosing an OPEN fee structure for their child, the year's payment
  * calendar, and a pupil's own read of their dues.
  *
- * NOTHING HERE MOVES MONEY, AND A PUPIL NEVER PAYS. The pupil's read is a
- * read: dues, what is paid, the next due date, with the sentence "ask a
- * grown-up at home to pay" on the page. The guardian's choice of a plan
+ * NOTHING HERE MOVES MONEY, AND A PUPIL AT A SCHOOL NEVER PAYS. The pupil's
+ * read is a read: dues, what is paid, the next due date, with the sentence
+ * "ask a grown-up at home to pay" on the page. A college student of 18 reads
+ * the ways to pay and their payments as well (own-fees.ts holds the rule; the
+ * payments are fees-payments.ts's). The guardian's choice of a plan
  * writes through `assignPlansAs` — the one writer of plans and demands in
  * fees.ts — after this file's own refusals, so a self-enrolment leaves the
  * ledger exactly as an office assignment would. See docs/decisions/0003.
@@ -145,6 +150,7 @@ const DUE_SOON_DAYS = 7;
 function dueStatus(row: DemandRow, today: string): string {
   if (row.status === "PAID") return "PAID";
   if (row.status === "WAIVED" || row.status === "CARRIED" || row.status === "CANCELLED") return row.status;
+  if (row.awaitedPaise && row.outstandingPaise === 0) return "AWAITED";
   if (row.status === "PART") return row.overdue ? "OVERDUE" : "PART";
   if (row.overdue) return "OVERDUE";
   return row.dueDateKey <= addDaysToKey(today, DUE_SOON_DAYS) ? "DUE_SOON" : "UPCOMING";
@@ -211,13 +217,14 @@ export async function paymentCalendar(ctx: ActiveContext, studentMembershipId?: 
   return forSchool(schoolId, async () => {
     const year = await currentAcademicYear(schoolId);
     if (!year) return { student, year: null, todayKey: today, rows: [], totalPaise: 0 };
-    const [plan, demands] = await Promise.all([
+    const [plan, demands, awaited] = await Promise.all([
       db.studentFeePlan.findUnique({ where: { studentMembershipId_academicYearId: { studentMembershipId: student.studentMembershipId, academicYearId: year.id } }, select: { structure: { select: { instalments: { orderBy: { sortOrder: "asc" }, include: { lines: { select: { amountPaise: true } } } } } } } }),
       db.feeDemand.findMany({ where: { schoolId, studentMembershipId: student.studentMembershipId, academicYearId: year.id }, orderBy: [{ dueDate: "asc" }, { createdAt: "asc" }] }),
+      awaitedByDemand(schoolId, [student.studentMembershipId]),
     ]);
     const rows = buildCalendar({
       instalments: (plan?.structure.instalments ?? []).map((i) => ({ id: i.id, label: i.label, dueDateKey: dateToDay(i.dueDate), totalPaise: i.lines.reduce((a, l) => a + l.amountPaise, 0) })),
-      demands: demands.map((d) => toDemandRow(d, today)),
+      demands: demands.map((d) => toDemandRow(d, today, awaited.get(d.id))),
       demandInstalment: new Map(demands.map((d) => [d.id, d.instalmentId])),
       today,
     });
@@ -239,42 +246,40 @@ export type PupilFeesView = {
   demands: DemandRow[];
   totals: { outstandingPaise: number; overduePaise: number; paidPaise: number };
   nextDue: { label: string; dueDateKey: string; amountPaise: number } | null;
+  /** Only at a college, where the rule from 18 holds. */
+  college?: true;
+  /** Only for a student who may pay their own fees: how the college takes payment, and what has been paid. */
+  pay?: { studentMembershipId: string; options: FeeWays; payments: { id: string; amountPaise: number; method: string; status: string; reference: string | null; paidAt: string | null; createdAt: string; receiptId: string | null; serial: string | null; failedReason: string | null }[] };
 };
 
-/** Whether a pupil of this age may read their fees under the school's setting. Exported for the test. */
-export function pupilMaySeeFees(fromAge: number | null, birthdate: Date | null, now: Date = new Date()): { allowed: boolean; reason: PupilFeesView["reason"] } {
-  if (fromAge === null) return { allowed: false, reason: "OFF" };
-  if (!birthdate) return { allowed: false, reason: "NO_BIRTHDATE" };
-  return ageInYears(birthdate, now) >= fromAge ? { allowed: true, reason: null } : { allowed: false, reason: "UNDER_AGE" };
-}
+export { pupilMaySeeFees };
 
 /**
- * A pupil's own fees: only while the school lets pupils of their age see
- * them. Dues, what is paid and the next due date — no way to pay and no
- * payment history, because a pupil never pays.
+ * A student's own fees, as far as own-fees.ts lets them: closed, a read (dues,
+ * what is paid and the next due date), or, for a college student of 18, the
+ * read with the ways to pay and the payments so far.
  */
 export async function pupilFees(ctx: ActiveContext, now: Date = new Date()): Promise<PupilFeesView> {
-  if (ctx.role !== "STUDENT" || !ctx.schoolId || !ctx.membershipId) throw new AccessError("fees.refusePupil");
-  const membership = await db.membership.findFirst({ where: { id: ctx.membershipId, schoolId: ctx.schoolId, role: "STUDENT" }, select: { id: true, user: { select: { birthdate: true } }, school: { select: { name: true, timezone: true, pupilFeeViewAge: true } } } });
-  if (!membership) throw new AccessError("fees.notFound", "NOT_FOUND");
-  const today = todayKey(membership.school.timezone, now);
-  const gate = pupilMaySeeFees(membership.school.pupilFeeViewAge, membership.user.birthdate, now);
-  const closed: PupilFeesView = { allowed: false, fromAge: membership.school.pupilFeeViewAge, reason: gate.reason, schoolName: membership.school.name, year: null, todayKey: today, demands: [], totals: { outstandingPaise: 0, overduePaise: 0, paidPaise: 0 }, nextDue: null };
-  if (!gate.allowed) return closed;
-  const year = await currentAcademicYear(ctx.schoolId);
-  if (!year) return { ...closed, allowed: true };
-  const demands = await db.feeDemand.findMany({ where: { schoolId: ctx.schoolId, studentMembershipId: membership.id, academicYearId: year.id, status: { in: ["OPEN", "PART", "PAID"] } }, orderBy: [{ dueDate: "asc" }] });
-  const rows = demands.map((d) => toDemandRow(d, today));
+  const own = await ownFeesOf(ctx, now);
+  const { rule, school } = own;
+  const today = todayKey(school.timezone, now);
+  const closed: PupilFeesView = { allowed: rule.see, fromAge: rule.fromAge, reason: rule.reason, schoolName: school.name, year: null, todayKey: today, demands: [], totals: { outstandingPaise: 0, overduePaise: 0, paidPaise: 0 }, nextDue: null, ...(rule.college ? { college: true as const } : {}) };
+  if (!rule.see) return closed;
+  const year = await currentAcademicYear(school.id);
+  const pay = rule.pay
+    ? { studentMembershipId: own.id, options: await feeWays(school), payments: (await feePaymentsOf(school.id, own.id)).map((p) => ({ ...p, paidAt: p.paidAt?.toISOString() ?? null, createdAt: p.createdAt.toISOString() })) }
+    : undefined;
+  if (!year) return { ...closed, ...(pay ? { pay } : {}) };
+  const demands = await db.feeDemand.findMany({ where: { schoolId: school.id, studentMembershipId: own.id, academicYearId: year.id, status: { in: ["OPEN", "PART", "PAID"] } }, orderBy: [{ dueDate: "asc" }] });
+  const awaited = await awaitedByDemand(school.id, [own.id]);
+  const rows = demands.map((d) => toDemandRow(d, today, awaited.get(d.id)));
   const next = rows.find((d) => d.outstandingPaise > 0) ?? null;
   return {
-    allowed: true,
-    fromAge: membership.school.pupilFeeViewAge,
-    reason: null,
-    schoolName: membership.school.name,
+    ...closed,
     year: { id: year.id, name: year.name },
-    todayKey: today,
     demands: rows,
     totals: { outstandingPaise: rows.reduce((a, d) => a + d.outstandingPaise, 0), overduePaise: rows.filter((d) => d.overdue).reduce((a, d) => a + d.outstandingPaise, 0), paidPaise: rows.reduce((a, d) => a + d.paidPaise, 0) },
     nextDue: next ? { label: next.label, dueDateKey: next.dueDateKey, amountPaise: next.outstandingPaise } : null,
+    ...(pay ? { pay } : {}),
   };
 }

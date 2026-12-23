@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { DriveApplicationView, EligibilityFail, OfferView } from "@edulink/contracts";
+import type { DriveApplicationView, EligibilityFail, OfferKind, OfferView } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -72,9 +72,13 @@ export function applicationBadge(a: Pick<DriveApplicationView, "status" | "round
   return <Badge tone={tone}>{a.status === "ROUND" ? t("placement.appRoundN", { round: a.round ?? 1 }) : t(APP_STATUS_KEY[a.status]!)}</Badge>;
 }
 
+/** What an offer is for; a job is not said beside every offer, so the line names only the two kinds of internship. */
+export const OFFER_KIND_KEY: Record<OfferKind, TranslationKey> = { JOB: "placement.offerKindJOB", INTERNSHIP: "placement.offerKindINTERNSHIP", INTERNSHIP_TO_JOB: "placement.offerKindINTERNSHIP_TO_JOB" };
+
 export function offerLine(o: OfferView, t: Translate): string {
   const state = o.joinedAt ? t("placement.offerJoined") : o.acceptedAt ? t("placement.offerAcceptedState") : o.declinedAt ? t("placement.offerDeclinedState") : t("placement.offerWaiting");
-  return `${o.companyName} · ${lpa(o.packageRupees, t)} · ${state}${o.dreamException ? ` · ${t("placement.dreamOffer")}` : ""}`;
+  const internship = o.kind && o.kind !== "JOB" ? t(OFFER_KIND_KEY[o.kind]) : null;
+  return [o.companyName, internship, internship && o.packageRupees === 0 ? null : lpa(o.packageRupees, t), state, o.dreamException ? t("placement.dreamOffer") : null].filter(Boolean).join(" · ");
 }
 
 /** The cell's pages: the TPO, and the office and principal who read them, at a college with PLACEMENT on. */

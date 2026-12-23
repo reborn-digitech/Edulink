@@ -53,6 +53,7 @@ export default async function MyLeavePage() {
   ]);
   // Who answers (G4-27): the same rule as the phone's staffLeave read — the office for module staff or with no principal.
   const principals = await db.membership.count({ where: { schoolId, role: "PRINCIPAL", status: "ACTIVE", leftAt: null, id: { not: membershipId } } });
+  // The principal answers only a college's teachers here (a school's have /teacher/leave), and their cover is named by hand.
   const decidedBy = leaveDecidedBy(ctx.role ?? "", principals > 0);
 
   return (
@@ -61,7 +62,7 @@ export default async function MyLeavePage() {
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong">
           <CalendarIcon weight="duotone" className="size-6" />
         </span>
-        <PageHeader title={t("teacher.leave")} description={t(decidedBy === "OFFICE" ? "leaveDecider.explainerOffice" : "teacher.leaveExplainer")} />
+        <PageHeader title={t("teacher.leave")} description={t(decidedBy === "OFFICE" ? "leaveDecider.explainerOffice" : "teacher.leaveExplainerCollege")} />
       </div>
       <LeaveBalanceCard balance={balance} t={t} />
       <LeaveForm

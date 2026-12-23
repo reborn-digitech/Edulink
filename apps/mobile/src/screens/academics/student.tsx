@@ -8,7 +8,7 @@ import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
 import { Chips, Notice } from "../staff/shared";
 import { useSessionIfAny } from "@/lib/session";
-import { CONDONATION_KEY, GROUND_KEY, INTERNAL_KIND_KEY, clock, lectureKindLabel, projectionText, standingText } from "./words";
+import { CONDONATION_KEY, GROUND_KEY, INTERNAL_KIND_KEY, clock, lectureKindLabel, attendanceCaption } from "./words";
 
 /** One course's attendance as a row: attended of held, the percentage, the standing and how many more may be missed. */
 export function AttendanceRows({ rows }: { rows: CourseAttendance[] }) {
@@ -20,7 +20,7 @@ export function AttendanceRows({ rows }: { rows: CourseAttendance[] }) {
         <Row
           key={a.offeringId}
           title={`${a.courseCode} · ${a.percent === null ? "—" : `${a.percent}%`}`}
-          caption={[t("academics.attendedOf", { attended: a.attended, held: a.held }), standingText(t, a), projectionText(t, a)].join(" · ")}
+          caption={attendanceCaption(t, a)}
         />
       ))}
     </>
@@ -67,7 +67,7 @@ export function StudentAcademicsScreen() {
           <Card title={t("academics.todayLectures")}>
             {a.today.length === 0 ? <Text tone="muted">{t("academics.noLectures")}</Text> : null}
             {a.today.map((c) => (
-              <Row key={c.slotId} title={`${clock(c.startMinute, c.endMinute)} · ${c.courseCode}`} caption={[lectureKindLabel(c.kind, t, streams), c.roomName, c.facultyName].filter(Boolean).join(" · ")} />
+              <Row key={c.slotId} title={`${clock(c.startMinute, c.endMinute)} · ${c.courseCode}`} caption={[lectureKindLabel(c.kind, t, streams), c.labBatchName ? t("streamRecords.batchN", { name: c.labBatchName }) : null, c.roomName, c.facultyName].filter(Boolean).join(" · ")} />
             ))}
             <Button label={t("academics.registrationTitle")} variant="secondary" onPress={() => router.push("/(app)/registration" as never)} />
           </Card>
@@ -93,7 +93,7 @@ export function StudentAcademicsScreen() {
             {a.marks.map((m) => (
               <Card key={m.offeringId} title={`${m.courseCode} · ${m.courseName}`}>
                 {m.components.map((k) => (
-                  <Row key={k.name} title={k.name} caption={`${t(INTERNAL_KIND_KEY[k.kind]!)} · ${k.marks === null ? t("academics.absentShort") : `${k.marks} / ${k.maxMarks}`}`} />
+                  <Row key={k.name} title={k.name} caption={[t(INTERNAL_KIND_KEY[k.kind]!), k.part ? t("academics.countsTowards", { part: k.part }) : null, k.marks === null ? t("academics.absentShort") : `${k.marks} / ${k.maxMarks}`].filter(Boolean).join(" · ")} />
                 ))}
               </Card>
             ))}

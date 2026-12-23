@@ -10,14 +10,17 @@ export function TabBar({
   tabs,
   current,
   ariaLabel,
+  wrap = false,
 }: {
   tabs: { key: string; href: string; label: string; count?: number }[];
   current: string;
   ariaLabel: string;
+  /** More tabs than one line holds go on to the next, so that the chosen one is never out of sight. */
+  wrap?: boolean;
 }) {
   return (
     <nav aria-label={ariaLabel} className="-mx-1 overflow-x-auto">
-      <ul className="flex gap-1 border-b border-border px-1">
+      <ul className={cn("flex gap-1 border-b border-border px-1", wrap && "flex-wrap")}>
         {tabs.map((tab) => {
           const active = tab.key === current;
           return (

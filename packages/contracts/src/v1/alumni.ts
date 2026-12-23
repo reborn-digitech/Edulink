@@ -153,6 +153,11 @@ export const alumniAdminSchema = z.object({
   feedMode: alumniFeedModeSchema,
   batches: z.array(z.object({ year: z.number().int(), count: z.number().int().min(0), listed: z.number().int().min(0) })),
   alumni: z.array(alumniAdminRowSchema),
+  /** How many the search found (everybody, with none). `alumni` holds the first 500 of them. */
+  found: z.number().int().min(0).optional(),
+  /** Mentors and muted alumni of the whole register, not of the rows in `alumni`. */
+  mentors: z.number().int().min(0).optional(),
+  muted: z.number().int().min(0).optional(),
   notes: z.array(alumniNoteSchema.extend({ recipientCount: z.number().int().min(0) })),
 });
 

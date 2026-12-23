@@ -10,6 +10,8 @@ EduLink records what a school asks its families for and what arrived. It does no
 - **By UPI**, straight to the school's own UPI id. EduLink builds a standard `upi://pay` intent with the school as payee; the parent pays from any UPI app and types the UTR back; the office confirms it against the bank statement before a receipt exists. No account, no keys, no fee.
 - **At the counter**: cash, cheque or bank transfer the office already holds, recorded after the fact.
 
+**23 December 2026, the owner's decision ("Yes, from 18"):** at a college, a student who is 18 by the date of birth on record pays their own fees from their own login, in the same two ways and straight to the college, so wherever this record says "parent" as the payer it means that student as well; with no date of birth on record not yet, and at a school a pupil never pays (`src/lib/own-fees.ts`).
+
 Under the Reserve Bank of India (Regulation of Payment Aggregators) Directions, 2025, an entity that receives customers' money and settles it to merchants is a payment aggregator and needs authorisation; a technology provider that routes data and never holds funds does not. This decision keeps EduLink on the second side of that line. It is recorded so that it is not crossed by accident — a "small" split-settlement feature would cross it.
 
 ## The five invariants, and what enforces them

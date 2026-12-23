@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarBlankIcon, DownloadSimpleIcon, ReceiptIcon, ArrowCounterClockwiseIcon, BankIcon, WrenchIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise } from "@edulink/i18n";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
+import { institutionKindOf } from "@/lib/modules";
 import { feeOverview } from "@/lib/fees-reports";
 import { listAcademicYears } from "@/lib/academic-year";
 import { FEE_CLAIM_STALE_DAYS } from "@/lib/constants";
@@ -34,12 +36,13 @@ export default async function FeesOverviewPage() {
   const t = await getT();
   const locale = await getLocale();
   const ctx = await requireRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
+  const college = isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL");
   const office = ctx.role === "ADMIN" || ctx.role === "ACCOUNTS";
   const o = await feeOverview(ctx);
   const money = (paise: number) => formatPaise(paise, locale);
   const dateOf = (key: string) => formatDateKey(key, { day: "numeric", month: "short" }, locale);
 
-  const header = <PageHeader title={t("fees.title")} description={t("fees.overviewIntro")} />;
+  const header = <PageHeader title={t("fees.title")} description={t(college ? "fees.overviewIntroCollege" : "fees.overviewIntro")} />;
 
   if (!o.year) {
     return (
@@ -136,9 +139,10 @@ export default async function FeesOverviewPage() {
         <StatTile label={t("fees.cardOutstanding")} value={money(o.totals.outstandingPaise)} tone={o.totals.outstandingPaise > 0 ? "warn" : "neutral"} />
         <StatTile label={t("fees.cardOverdue")} value={money(o.totals.overduePaise)} tone={o.totals.overduePaise > 0 ? "danger" : "neutral"} />
       </div>
+      {o.awaitedPaise ? <p className="text-sm text-fg-muted">{t("fees.scholarshipAwaitedNote", { amount: money(o.awaitedPaise) })}</p> : null}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatTile label={t("fees.cardPupilsOnPlan")} value={o.pupils.onPlan} />
-        <StatTile label={t("fees.cardPupilsWithout")} value={o.pupils.withoutPlan} tone={o.pupils.withoutPlan > 0 ? "warn" : "neutral"} />
+        <StatTile label={t(college ? "fees.cardPupilsOnPlanCollege" : "fees.cardPupilsOnPlan")} value={o.pupils.onPlan} />
+        <StatTile label={t(college ? "fees.cardPupilsWithoutCollege" : "fees.cardPupilsWithout")} value={o.pupils.withoutPlan} tone={o.pupils.withoutPlan > 0 ? "warn" : "neutral"} />
         <StatTile
           label={t("fees.cardClaims")}
           value={o.claims.waiting}
@@ -159,8 +163,8 @@ export default async function FeesOverviewPage() {
                 <table className="w-full text-sm">
                   <thead className="text-left text-xs uppercase tracking-wide text-fg-muted">
                     <tr>
-                      <th className="py-2 pr-3 font-medium">{t("fees.structureGrade")}</th>
-                      <th className="py-2 pr-3 text-right font-medium">{t("fees.structurePupils")}</th>
+                      <th className="py-2 pr-3 font-medium">{t(college ? "collegeOffice.colYear" : "fees.structureGrade")}</th>
+                      <th className="py-2 pr-3 text-right font-medium">{t(college ? "fees.structurePupilsCollege" : "fees.structurePupils")}</th>
                       <th className="py-2 pr-3 text-right font-medium">{t("fees.cardDemanded")}</th>
                       <th className="py-2 pr-3 text-right font-medium">{t("fees.cardCollected")}</th>
                       <th className="py-2 pr-3 text-right font-medium">{t("fees.cardOutstanding")}</th>
@@ -248,9 +252,14 @@ export default async function FeesOverviewPage() {
                         {p.receiptId && p.serial && (
                           <>
                             {" · "}
-                            <Link href={receiptHref(p.receiptId)} className="text-accent-strong underline decoration-accent-strong/40 hover:decoration-accent-strong">
-                              {p.serial}
-                            </Link>
+                            {/* A receipt opens to the office that issues it (receiptFor), and not to the head, who reads its number here. */}
+                            {office ? (
+                              <Link href={receiptHref(p.receiptId)} className="text-accent-strong underline decoration-accent-strong/40 hover:decoration-accent-strong">
+                                {p.serial}
+                              </Link>
+                            ) : (
+                              p.serial
+                            )}
                           </>
                         )}
                       </span>
@@ -279,7 +288,7 @@ export default async function FeesOverviewPage() {
           </Card>
           {years.length >= 2 && (
             <Card>
-              <CardHeader icon={<ArrowCounterClockwiseIcon weight="duotone" className="size-5" />} title={t("fees.carryTitle")} description={t("fees.carryIntro")} />
+              <CardHeader icon={<ArrowCounterClockwiseIcon weight="duotone" className="size-5" />} title={t("fees.carryTitle")} description={t(college ? "fees.carryIntroCollege" : "fees.carryIntro")} />
               <CardBody>
                 <CarryForwardForm years={years.map((y) => ({ id: y.id, name: y.name }))} currentYearId={o.year.id} />
               </CardBody>
@@ -291,7 +300,7 @@ export default async function FeesOverviewPage() {
       {/* ---------------- the bank statement ---------------- */}
       {office && (
         <Card>
-          <CardHeader icon={<BankIcon weight="duotone" className="size-5" />} title={t("officeBulk.bankTitle")} description={t("officeBulk.bankBody")} />
+          <CardHeader icon={<BankIcon weight="duotone" className="size-5" />} title={t("officeBulk.bankTitle")} description={t(college ? "officeBulk.bankBodyCollege" : "officeBulk.bankBody")} />
           <CardBody>
             <BankImportCard />
           </CardBody>

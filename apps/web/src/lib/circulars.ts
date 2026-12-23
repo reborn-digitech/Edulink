@@ -9,7 +9,7 @@ import { consume } from "./rate-limit";
 import { studentTokensMany } from "./college-audience";
 import { guardiansToTell } from "./student-consent";
 import type { ActiveContext } from "./session";
-import type { Role } from "./constants";
+import { COLLEGE_ROLES, type Role } from "./constants";
 
 /**
  * Circular reach: the loop a school could not close.
@@ -33,6 +33,16 @@ const STAFF: readonly Role[] = ["ADMIN", "PRINCIPAL", "TEACHER"];
 export const INLINE_DELIVERY_MAX = 60;
 const REMIND_EVERY_MS = 20 * 3_600_000;
 const CHUNK = 20;
+
+/**
+ * The staff a circular is for: these roles of the school, and a college's own six, who read the feed as a teacher does
+ * (bulletin.ts asFeedReader). A college role is counted for a class's circular only where it teaches the class: it
+ * could not open another's.
+ */
+export function circularStaffWhere(post: { schoolId: string; scope: string; classId: string | null }, roles: readonly Role[] = STAFF): Prisma.MembershipWhereInput {
+  const college: Prisma.MembershipWhereInput = { role: { in: [...COLLEGE_ROLES] }, ...(post.scope === "CLASS" && post.classId ? { classTeachers: { some: { classId: post.classId } } } : {}) };
+  return { schoolId: post.schoolId, status: "ACTIVE", leftAt: null, OR: [{ role: { in: [...roles] } }, college] };
+}
 
 type PostRow = { id: string; schoolId: string | null; scope: string; classId: string | null; audience: string; audienceGrade: string | null; audienceTarget: string | null; title: string; requiresAck: boolean; status: string; createdAt: Date; deliveredAt: Date | null; deliveryQueuedAt: Date | null; remindedAt: Date | null; remindCount: number };
 
@@ -148,7 +158,7 @@ async function recipients(post: PostRow): Promise<{ guardianIds: string[]; other
     }
   }
   if (post.audience === "TEACHERS" || post.audience === "ALL") {
-    const staff = await db.membership.findMany({ where: { schoolId, role: { in: ["ADMIN", "PRINCIPAL", "TEACHER"] }, status: "ACTIVE", leftAt: null }, select: { userId: true } });
+    const staff = await db.membership.findMany({ where: circularStaffWhere({ ...post, schoolId }), select: { userId: true } });
     staff.forEach((m) => otherIds.add(m.userId));
   }
   return { guardianIds: [...guardianIds], otherIds: [...otherIds].filter((id) => !guardianIds.has(id)) };
@@ -285,10 +295,16 @@ async function countReach(posts: readonly PostRow[], viewer: Viewer & { schoolId
   const office = OFFICE.includes(viewer.role);
   const toFamilies = posts.filter((p) => p.audience !== "TEACHERS");
   // Who is on the lists first, then one lookup per fact for exactly those people and those circulars.
-  const staff: StaffRow[] = posts.some((p) => p.audience === "TEACHERS") ? await db.membership.findMany({ where: { schoolId, role: { in: ["ADMIN", "PRINCIPAL", "TEACHER"] }, status: "ACTIVE", leftAt: null }, select: { id: true, userId: true, user: { select: { name: true, preferredName: true, phone: true } } } }) : [];
+  // Read once for the school's circulars, and once for each class that has one of its own (circularStaffWhere).
+  const staffOf = new Map<string | null, StaffRow[]>();
+  const staffKey = (p: PostRow) => (p.scope === "CLASS" ? p.classId : null);
+  for (const p of posts) {
+    if (p.audience !== "TEACHERS" || staffOf.has(staffKey(p))) continue;
+    staffOf.set(staffKey(p), await db.membership.findMany({ where: circularStaffWhere({ ...p, schoolId }), select: { id: true, userId: true, user: { select: { name: true, preferredName: true, phone: true } } } }));
+  }
   const roster = toFamilies.length ? await loadRoster(schoolId, toFamilies, viewer) : null;
   const groupsOf = new Map<string, Group[]>(toFamilies.map((p) => [p.id, familyGroupsOf(p, roster!)]));
-  const everyone = new Set<string>(staff.map((m) => m.userId));
+  const everyone = new Set<string>([...staffOf.values()].flat().map((m) => m.userId));
   for (const fgroups of groupsOf.values()) for (const g of fgroups) for (const f of g.families) { everyone.add(f.studentUserId); f.guardians.forEach((x) => everyone.add(x.userId)); }
   const ids = [...everyone];
   const postIds = posts.map((p) => p.id);
@@ -311,7 +327,7 @@ async function countReach(posts: readonly PostRow[], viewer: Viewer & { schoolId
   const textedBy = byPost(texted.map((m) => ({ postId: m.purpose.slice(m.purpose.indexOf(":") + 1), userId: m.userId })));
   const hasApp = new Set([...pushDevices.map((d) => d.userId), ...pushSubs.map((s) => s.userId)]);
   for (const post of posts) {
-    out.set(post.id, reachFrom(post, office, groupsOf.get(post.id) ?? [], staff, { acked: ackedBy.get(post.id) ?? NO_ONE, seen: seenBy.get(post.id) ?? NO_ONE, told: toldBy.get(post.id) ?? NO_ONE, texted: textedBy.get(post.id) ?? NO_ONE, hasApp }));
+    out.set(post.id, reachFrom(post, office, groupsOf.get(post.id) ?? [], staffOf.get(staffKey(post)) ?? [], { acked: ackedBy.get(post.id) ?? NO_ONE, seen: seenBy.get(post.id) ?? NO_ONE, told: toldBy.get(post.id) ?? NO_ONE, texted: textedBy.get(post.id) ?? NO_ONE, hasApp }));
   }
   return out;
 }

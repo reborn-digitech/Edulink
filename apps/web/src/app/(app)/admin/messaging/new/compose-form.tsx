@@ -81,7 +81,7 @@ export function ComposeForm({ school, classes, grades }: { school: string; class
     startSend(async () => {
       const result = await createBroadcastAction({ title: title.trim(), body: trimmed, audience: v.audience, channels: [...channels] });
       if (!result.ok || !result.broadcastId) return setError(actionError(t, result, "common.tryAgain"));
-      toast({ tone: "ok", title: t("messaging.composeSent", { queued: result.queued ?? 0, skipped: result.skipped ?? 0 }) });
+      toast({ tone: "ok", title: t(result.queued === 1 ? "messaging.composeSentOne" : "messaging.composeSent", { queued: result.queued ?? 0, skipped: result.skipped ?? 0 }) });
       router.push(broadcastHref(result.broadcastId));
     });
   }
@@ -168,10 +168,11 @@ export function ComposeForm({ school, classes, grades }: { school: string; class
         <div className="rounded-[var(--radius-md)] border border-border bg-surface-muted p-4 text-sm" aria-live="polite">
           <p className="font-semibold text-fg">{t("messaging.previewTitle")}</p>
           <ul className="mt-1.5 space-y-0.5 text-fg-muted tabular-nums">
-            <li>{t("messaging.previewRecipients", { count: preview.recipients })}</li>
+            <li>{t(preview.recipients === 1 ? "messaging.previewRecipientsOne" : "messaging.previewRecipients", { count: preview.recipients })}</li>
             <li>{t("messaging.previewWhatsapp", { count: preview.whatsapp })}</li>
-            <li>{t("messaging.previewSms", { count: preview.sms, segments: preview.estimatedSegments })}</li>
+            <li>{t(preview.estimatedSegments === 1 ? "messaging.previewSmsOne" : "messaging.previewSms", { count: preview.sms, segments: preview.estimatedSegments })}</li>
             <li className={preview.unreachable > 0 ? "text-warn" : undefined}>{t("messaging.previewUnreachable", { count: preview.unreachable })}</li>
+            {preview.leftOut ? <li className="text-warn">{t("messaging.previewLeftOut", { count: preview.leftOut })}</li> : null}
           </ul>
         </div>
       )}

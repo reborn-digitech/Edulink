@@ -7,10 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/toast";
 import { resendAdminInviteAction, sendAdminSignInLinkAction, signOutAdminAction } from "../actions";
-import { useLocale, useT } from "@/lib/i18n";
-import { relativeTime } from "@/lib/dates";
+import { useT } from "@/lib/i18n";
 
-export type AdminView = { userId: string; name: string; email: string | null; role: string; liveSessions: number; lastSeenAt: string | null };
+export type AdminView = { userId: string; name: string; email: string | null; role: string; liveSessions: number; /** "2 minutes ago", worked out on the server: a clock read here again would not agree with the page as sent. */ lastSeen: string | null };
 export type PendingInviteView = { id: string; email: string | null; role: string };
 
 /**
@@ -21,7 +20,6 @@ export type PendingInviteView = { id: string; email: string | null; role: string
  */
 export function SupportPanel({ schoolId, admins, pending }: { schoolId: string; admins: AdminView[]; pending: PendingInviteView[] }) {
   const t = useT();
-  const locale = useLocale();
   const router = useRouter();
   const { toast } = useToast();
   const [busy, startTransition] = useTransition();
@@ -79,7 +77,7 @@ export function SupportPanel({ schoolId, admins, pending }: { schoolId: string; 
                 <Badge size="sm" tone={a.liveSessions > 0 ? "accent" : "neutral"}>
                   {a.liveSessions === 0 ? t("root.supportLiveSessionsNone") : a.liveSessions === 1 ? t("root.supportLiveSessionsOne") : t("root.supportLiveSessionsMany", { count: a.liveSessions })}
                 </Badge>
-                {a.lastSeenAt && <span className="text-xs text-fg-subtle">{t("root.supportLastSeen", { when: relativeTime(new Date(a.lastSeenAt), new Date(), locale) })}</span>}
+                {a.lastSeen && <span className="text-xs text-fg-subtle">{t("root.supportLastSeen", { when: a.lastSeen })}</span>}
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button

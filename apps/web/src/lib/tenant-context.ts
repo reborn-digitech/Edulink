@@ -112,6 +112,7 @@ const globalForTenant = globalThis as unknown as {
   __edulinkTenantOverride?: AsyncLocalStorage<RequestTenant>;
   __edulinkOpenTransaction?: AsyncLocalStorage<true>;
   __edulinkPlacementDirectory?: AsyncLocalStorage<true>;
+  __edulinkCaseDesk?: AsyncLocalStorage<true>;
 };
 
 const override = (globalForTenant.__edulinkTenantOverride ??=
@@ -154,6 +155,26 @@ export function forPlacementDirectory<T>(work: () => Promise<T>): Promise<T> {
 
 export function inPlacementDirectory(): boolean {
   return directory.getStore() === true;
+}
+
+/**
+ * THE CASE DESK (24 Dec 2026). The five tables of a harassment, ragging or discipline case are readable and writable
+ * only inside this wrapper, which sets `app.case_desk` (CASE_DESK_TABLES in scripts/gen-rls.ts): outside it the
+ * application's own role finds no row, whoever asks and however widely. It composes with the tenant, as the directory
+ * does: the school's own clause still holds.
+ *
+ * Two rules for using it. Only src/lib/cases calls it (and countRecords in membership.ts sets the same flag for a count
+ * alone); who may see WHICH case is caseAccess, asked every time. And it stands AROUND the whole `$tenantTransaction`,
+ * never inside one: the flag is set as the transaction opens, so a call within it does nothing.
+ */
+const caseDesk = (globalForTenant.__edulinkCaseDesk ??= new AsyncLocalStorage<true>());
+
+export function forCaseDesk<T>(work: () => Promise<T>): Promise<T> {
+  return caseDesk.run(true, async () => await work());
+}
+
+export function inCaseDesk(): boolean {
+  return caseDesk.getStore() === true;
 }
 
 /** What a caller explicitly asked for, if anything. `db.ts` prefers this. */

@@ -17,6 +17,9 @@ const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date");
 const iso = z.string().datetime();
 const isoOrNull = iso.nullable();
 const paise = z.number().int().min(0);
+/** The largest sum one box takes, ₹2 crore: the database keeps a sum as whole paise up to 2,147,483,647, and more than that was a crash. */
+export const FEE_MOST_PAISE = 2_000_000_000;
+const OVER = "collegeOffice.refuseAmountOver";
 const trimmed = (min: number, max: number) => z.string().trim().min(min).max(max);
 const ok = z.object({ ok: z.literal(true) });
 
@@ -33,7 +36,8 @@ export const feeConcessionKindSchema = z.enum(["PERCENT", "AMOUNT"]);
 /* Pieces                                                                  */
 /* ---------------------------------------------------------------------- */
 
-export const feeDemandLineSchema = z.object({ headId: z.string(), code: z.string(), name: z.string(), grossPaise: paise, concessionPaise: paise });
+/** A line with `creditOn` asks nothing: it is a concession given on that day, after money was paid on the instalment. */
+export const feeDemandLineSchema = z.object({ headId: z.string(), code: z.string(), name: z.string(), grossPaise: paise, concessionPaise: paise, creditOn: dateKey.optional() });
 
 export const feeDemandRowSchema = z.object({
   id: z.string(),
@@ -44,9 +48,13 @@ export const feeDemandRowSchema = z.object({
   netPaise: paise,
   paidPaise: paise,
   outstandingPaise: paise,
+  /** At a college: the scholarship the State still owes on this demand, already off `outstandingPaise`. Absent where there is none. */
+  awaitedPaise: paise.optional(),
   status: z.string(),
   overdue: z.boolean(),
   lines: z.array(feeDemandLineSchema),
+  /** The concessions given after money was paid on it, each with its day; already inside concessionPaise. */
+  credits: z.array(z.object({ onKey: dateKey, amountPaise: paise })).optional(),
 });
 export type FeeDemandRow = z.infer<typeof feeDemandRowSchema>;
 
@@ -104,6 +112,9 @@ export const feeStructureSummarySchema = z.object({
   id: z.string(),
   name: z.string(),
   gradeLevel: z.string().nullable(),
+  /** A college's structure is for a programme and a year of study, not a grade; absent on a school's. */
+  programmeCode: z.string().optional(),
+  yearOfStudy: z.number().int().optional(),
   academicYearId: z.string(),
   yearName: z.string(),
   instalments: z.number().int(),
@@ -118,7 +129,7 @@ export const feeStructureSummarySchema = z.object({
 export const feeStructuresQuerySchema = z.object({ academicYearId: id.optional(), includeArchived: z.enum(["true", "false"]).optional().transform((v) => (v === undefined ? undefined : v === "true")) });
 export const feeStructuresSchema = z.object({ structures: z.array(feeStructureSummarySchema), year: yearRef, heads: z.number().int() });
 
-export const feeStructureLineBodySchema = z.object({ headId: id, amountPaise: paise.max(10_000_000_000) });
+export const feeStructureLineBodySchema = z.object({ headId: id, amountPaise: paise.max(FEE_MOST_PAISE, OVER) });
 export const feeStructureInstalmentBodySchema = z.object({ label: trimmed(1, 40), dueDateKey: dateKey, lines: z.array(feeStructureLineBodySchema).min(1).max(30) });
 export const feeStructureBodySchema = z.object({
   name: trimmed(2, 80),
@@ -175,6 +186,8 @@ export const feeClassRosterSchema = z.object({
       paidPaise: paise,
       outstandingPaise: paise,
       overduePaise: paise,
+      /** At a college: the scholarship the State still owes on their fees, already off the two sums above. Absent where there is none. */
+      awaitedPaise: paise.optional(),
     }),
   ),
 });
@@ -184,8 +197,8 @@ export const feeConcessionBodySchema = z.object({
   academicYearId: id.optional(),
   headId: id.nullable().optional(),
   kind: feeConcessionKindSchema,
-  /** Basis points for PERCENT (1250 = 12.5 %), paise per instalment line for AMOUNT. Bounded at 100 % and at a crore of rupees respectively; the server checks the kind's own ceiling. */
-  value: z.number().int().min(1).max(10_000_000_000),
+  /** Basis points for PERCENT (1250 = 12.5 %), paise per instalment line for AMOUNT. The server checks the kind's own ceiling. */
+  value: z.number().int().min(1).max(FEE_MOST_PAISE, OVER),
   reason: trimmed(3, 200),
 });
 export const feeConcessionCreatedSchema = z.object({ id: z.string() });
@@ -196,6 +209,8 @@ export const feeConcessionCreatedSchema = z.object({ id: z.string() });
 
 export const feePupilQuerySchema = z.object({ academicYearId: id.optional() });
 export const feePupilLedgerSchema = z.object({
+  /** At a college: the scholarship the State still owes on the demands below, already off their and the totals' outstanding and overdue (the desk may still take the whole). Absent where there is none. */
+  awaitedPaise: paise.optional(),
   pupil: z.object({ studentMembershipId: z.string(), name: z.string(), studentCode: z.string().nullable(), gradeLevel: z.string().nullable(), className: z.string().nullable(), leftAt: isoOrNull }),
   year: yearRef,
   plan: z.object({ structureId: z.string(), structureName: z.string() }).nullable(),
@@ -234,7 +249,7 @@ export type FeePupilLedger = z.infer<typeof feePupilLedgerSchema>;
 
 export const feeCounterPaymentBodySchema = z.object({
   studentMembershipId: id,
-  amountPaise: z.number().int().min(100).max(100_000_000_00),
+  amountPaise: z.number().int().min(100).max(FEE_MOST_PAISE, OVER),
   method: feeCounterMethodSchema,
   reference: z.string().trim().max(60).nullable().optional(),
   note: z.string().trim().max(300).nullable().optional(),
@@ -244,7 +259,7 @@ export const feeCounterPaymentBodySchema = z.object({
 });
 export const feeReceiptIssuedSchema = z.object({ paymentId: z.string(), receiptId: z.string(), serial: z.string(), already: z.boolean() });
 export const feeReasonBodySchema = z.object({ reason: trimmed(3, 300) });
-export const feeRefundBodySchema = z.object({ amountPaise: z.number().int().min(100).max(10_000_000_000), reason: trimmed(3, 300) });
+export const feeRefundBodySchema = z.object({ amountPaise: z.number().int().min(100).max(FEE_MOST_PAISE, OVER), reason: trimmed(3, 300) });
 export const feeRefundResultSchema = z.object({ refundId: z.string(), status: z.string() });
 
 /* ---------------------------------------------------------------------- */
@@ -295,6 +310,8 @@ export const feeOverviewSchema = z.object({
   year: yearRef,
   todayKey: dateKey,
   totals: z.object({ demandedPaise: paise, collectedPaise: paise, outstandingPaise: paise, overduePaise: paise }),
+  /** At a college: the scholarship the State still owes, already off every outstanding, overdue and ageing figure here. Absent where there is none. */
+  awaitedPaise: paise.optional(),
   pupils: z.object({ onPlan: z.number().int(), withoutPlan: z.number().int() }),
   byGrade: z.array(z.object({ gradeLevel: z.string(), pupils: z.number().int(), demandedPaise: paise, collectedPaise: paise, outstandingPaise: paise, overduePaise: paise })),
   ageing: z.object({ current: paise, d30: paise, d90: paise, d90plus: paise }),
@@ -325,6 +342,8 @@ export const feeDuesRowSchema = z.object({
   paidPaise: paise,
   outstandingPaise: paise,
   overduePaise: paise,
+  /** At a college: the scholarship the State still owes on their fees, already off the two sums above. Absent where there is none. */
+  awaitedPaise: paise.optional(),
   nextDueKey: dateKey.nullable(),
   hasPlan: z.boolean(),
   /** Off the roll (left, or no longer ACTIVE) but still owing this year: kept on the list so the office can chase it. */
@@ -344,7 +363,8 @@ export type FeeDues = z.infer<typeof feeDuesSchema>;
 
 // Large cap on purpose: the reminder goes to the defaulter list, which can be most of a big school; left out, it goes to every defaulter.
 export const feeRemindBodySchema = z.object({ studentMembershipIds: z.array(id).max(2000).optional() });
-export const feeRemindResultSchema = z.object({ families: z.number().int(), demands: z.number().int() });
+/** `families`: the pupils whose reminder went out. `people`, at a college only: the persons it reached, adult students themselves and the guardians who may be told. */
+export const feeRemindResultSchema = z.object({ families: z.number().int(), demands: z.number().int(), people: z.number().int().optional() });
 
 export const feeCarryForwardBodySchema = z.object({ fromYearId: id, toYearId: id });
 export const feeCarryForwardResultSchema = z.object({ pupils: z.number().int(), carriedPaise: paise });
@@ -385,6 +405,8 @@ export const familyFeesQuerySchema = z.object({ childId: id.optional() });
 export const familyFeesSchema = z.object({
   // `leftAt`: a child who has left the school stays in the list, labelled (A3-journeys-15); absent from an older server.
   children: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), schoolId: z.string(), schoolName: z.string(), leftAt: isoOrNull.default(null) })),
+  /** Adults at a college who have not shared their money with this guardian: linked, so named, with nothing else of theirs. */
+  notShared: z.array(z.object({ studentMembershipId: z.string(), name: z.string() })).optional(),
   child: z
     .object({
       studentMembershipId: z.string(),
@@ -415,6 +437,8 @@ export const familyFeesSchema = z.object({
 export type FamilyFees = z.infer<typeof familyFeesSchema>;
 
 export const familyPayBodySchema = z.object({ studentMembershipId: id, demandIds: z.array(id).min(1).max(24) });
+/** `forReference`: the client can show a link opened earlier for its UTR alone; one that does not say so is refused while another payer's payment holds the dues. */
+export const familyUpiBodySchema = familyPayBodySchema.extend({ forReference: z.boolean().optional() });
 /** What a checkout page needs to open the SCHOOL'S gateway on one order. */
 const checkoutShape = {
   paymentId: z.string(),
@@ -441,6 +465,8 @@ export const familyUpiStartSchema = z.object({
   reference: z.string(),
   schoolName: z.string(),
   pupilName: z.string(),
+  /** Opened earlier, and another payer's payment holds the dues now: the UTR may be given, nothing is to be paid, and `link` is empty. */
+  referenceOnly: z.boolean().optional(),
 });
 export const familyUpiClaimBodySchema = z.object({ paymentId: id, utr: trimmed(12, 22) });
 export const familyPaymentStatusSchema = z.object({

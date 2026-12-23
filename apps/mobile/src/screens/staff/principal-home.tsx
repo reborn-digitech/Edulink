@@ -82,10 +82,11 @@ function Overview({ d }: { d: PrincipalOverview }) {
       </View>
       </>
       )}
+      {/* At a college approving arranges no cover: the head of department or the office names who takes each lecture. */}
       <Card>
         <Row
           title={summary.pendingLeave === 1 ? t("principal.leaveWaitingOne") : t("principal.leaveWaitingMany", { count: summary.pendingLeave })}
-          caption={t("principal.approvingArranges")}
+          caption={college ? undefined : t("principal.approvingArranges")}
           right={<Text variant="lg" bold tone={summary.pendingLeave > 0 ? "warn" : "muted"}>{summary.pendingLeave}</Text>}
           onPress={() => router.push("/(app)/leave" as never)}
         />
@@ -97,7 +98,7 @@ function Overview({ d }: { d: PrincipalOverview }) {
       {/* While an admission cycle is open: the pipeline's counts; the card asks for the cycles itself. */}
       <OfficeAdmissionsCard />
       {/* While the filing identity has a blank or a pupil lacks a UDISE+ field: the door to the filings, read-only for the head. */}
-      <FilingsCard />
+      {college ? null : <FilingsCard />}
       {college ? null : d.classes.length === 0 ? (
         <Empty title={t("principal.noClasses")} body={t("principal.noClassesBody")} action={<Button label={t("nav.messages")} variant="secondary" onPress={() => router.push("/(app)/messages" as never)} />} />
       ) : (
@@ -121,7 +122,7 @@ function Overview({ d }: { d: PrincipalOverview }) {
           </Card>
         </>
       )}
-      {d.reviews.length > 0 ? (
+      {!college && d.reviews.length > 0 ? (
         <Card title={t("reviews.title")} action={<Button label={t("reviews.manageRounds")} variant="ghost" onPress={() => router.push("/(app)/reviews" as never)} />}>
           {d.reviews.map((r) => (
             <Row

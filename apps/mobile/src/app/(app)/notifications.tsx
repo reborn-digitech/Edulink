@@ -41,6 +41,8 @@ function NotificationsInner() {
     if (!n.read) readOne.mutate(n.id);
     if (!n.url) return;
     const target = screenFor(n.url);
+    // As for a notice tapped outside the app (deep-links.tsx, TA-164): a screen visited before stays mounted, and would show its old answer.
+    if (target) void qc.invalidateQueries();
     if (target) router.push((target.params ? { pathname: target.pathname, params: target.params } : target.pathname) as never);
     else openWeb(n.url);
   };

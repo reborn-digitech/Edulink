@@ -14,8 +14,10 @@ import { streamsOf } from "@/lib/streams";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
+import { listAbsenceNotes } from "@/lib/absence-notes";
 import { studentAcademics } from "@/lib/academics-homes";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { AbsenceNotesCard } from "../../parent/attendance/absence-notes";
 import { askCondonationAction } from "./actions";
 import { TableScroll } from "@/components/ui/table-scroll";
 
@@ -34,7 +36,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
   const [t, locale, streams] = await Promise.all([getT(), getLocale(), streamsOf(ctx.schoolId)]);
   const [on, kind] = await Promise.all([isModuleOn(ctx.schoolId, "ACADEMICS"), institutionKindOf(ctx.schoolId)]);
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={isCollegeKind(kind)} />;
-  const a = await studentAcademics(ctx);
+  const [a, awayNotes] = await Promise.all([studentAcademics(ctx), listAbsenceNotes(ctx, ctx.membershipId ?? "")]);
   const term = a.registration.term;
   const short = a.attendance.filter((x) => !x.eligible);
   return (
@@ -50,7 +52,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
             <ul className="space-y-1 text-sm">
               {a.today.map((c) => (
                 <li key={c.slotId}>
-                  <span className="tabular-nums text-fg-muted">{clock(c.startMinute, c.endMinute)}</span> <span className="font-medium text-fg">{c.courseCode}</span> <span className="text-fg-muted">{[lectureKindLabel(c.kind, t, streams), c.roomName, c.facultyName].filter(Boolean).join(" · ")}</span>
+                  <span className="tabular-nums text-fg-muted">{clock(c.startMinute, c.endMinute)}</span> <span className="font-medium text-fg">{c.courseCode}</span> <span className="text-fg-muted">{[lectureKindLabel(c.kind, t, streams), c.labBatchName ? t("streamRecords.batchN", { name: c.labBatchName }) : null, c.roomName, c.facultyName].filter(Boolean).join(" · ")}</span>
                 </li>
               ))}
             </ul>
@@ -66,6 +68,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
           <AttendanceTable t={t} rows={a.attendance} />
         </CardBody>
       </Card>
+      <AbsenceNotesCard initial={awayNotes} self college />
       <Card>
         <CardHeader icon={<SealCheckIcon weight="duotone" className="size-5" />} title={t("academics.condonationsTitle")} description={t("academics.condonationAskBody")} />
         <CardBody className="space-y-4">
@@ -119,7 +122,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
                     <tbody className="divide-y divide-border">
                       {m.components.map((k) => (
                         <tr key={k.name}>
-                          <td className={TD}>{`${k.name} · ${t(INTERNAL_KIND_KEY[k.kind]!)}`}</td>
+                          <td className={TD}>{[k.name, t(INTERNAL_KIND_KEY[k.kind]!), k.part ? t("academics.countsTowards", { part: k.part }) : null].filter(Boolean).join(" · ")}</td>
                           <td className={NUM}>{k.marks === null ? t("academics.absentShort") : `${k.marks} / ${k.maxMarks}`}</td>
                         </tr>
                       ))}

@@ -55,7 +55,8 @@
  * tickets, printing lists, assessment bundles, external marks by double entry
  * of the controller and the registrar instead of the university's file), and
  * each year's NBA SAR for the Computer Engineering department (generated,
- * self-assessed by its HOD, regenerated, submitted, signed off, filed).
+ * self-assessed by its HOD, regenerated, submitted, signed off, filed), and the
+ * same programme's report in the Board's present format (zz-nba-report.ts).
  * Without the flag the walk is exactly as before. `--college engineering
  * --teardown` tears down the engineering tenant only; the plain `--teardown`
  * leaves zzlc.e.* accounts alone.
@@ -209,6 +210,7 @@ async function loadLibs() {
     duties: await import("@/lib/duties"),
     councilFilings: await import("@/lib/council-filings"),
     secretBox: await import("@/lib/secret-box"),
+    nbaSamples: await import("./zz-nba-report"),
   };
 }
 type Libs = Awaited<ReturnType<typeof loadLibs>>;
@@ -1384,6 +1386,7 @@ async function collegeYear(W: CollegeWorld, y: number, idx: number) {
   setClock(`${y + 1}-05-25`, 11);
   await iqacYear(W, y, idx);
   if (SPEC.nba) await nbaYear(W, y);
+  if (SPEC.nba) await L.nbaSamples.walkNbaReport(step, { iqac: W.iqac.ctx, hod: W.hod[PROGRAMMES[0].dept]!.ctx, principal: W.principal.ctx }, { programmeId: W.programmes[PROGRAMMES[0].code]!.id, year: y, mark: "ZZ " });
   // Placement's season for the graduating batch.
   setClock(`${y + 1}-05-20`, 11);
   await step("TPO", "placement.publishSeason", () => L.placementAnalytics.publishSeason(W.tpo.ctx, y + 1));
@@ -1718,11 +1721,11 @@ async function nbaYear(W: CollegeWorld, y: number) {
   const items = L.contracts.NBA_SAR_ITEMS.filter((i) => !i.computed).map((i, j) => ({ code: i.code, answer: null, score: Math.round(i.marks * (0.55 + ((j + y) % 4) * 0.05)), note: `ZZ ${P0.short}, ${yearName(y)}: the department's account of ${i.text.toLowerCase()}.` }));
   await step("HOD", "councilFilings.saveWorksheet NBA_SAR", () => L.councilFilings.saveWorksheet(hod.ctx, "NBA_SAR", { year: y, departmentId, items }));
   await step("IQAC", "iqacFilings.generateFiling NBA_SAR (regenerated)", () => L.iqacFilings.generateFiling(Q.ctx, { kind: "NBA_SAR", year: y, cycleId: null, departmentId }));
-  const f = await dbx.collegeFiling.findFirst({ where: { schoolId: W.id, kind: "NBA_SAR", year: y, departmentId }, orderBy: { generatedAt: "desc" }, select: { id: true, figuresJson: true } });
+  const f = await dbx.collegeFiling.findFirst({ where: { schoolId: W.id, kind: "NBA_SAR", year: y, departmentId, nbaReportId: null }, orderBy: { generatedAt: "desc" }, select: { id: true, figuresJson: true } });
   if (!f) return noteBreak("IQAC", "iqacFilings.generateFiling NBA_SAR", "no filing row after generating");
   await step("IQAC", "iqacFilings.submitFiling NBA_SAR", () => L.iqacFilings.submitFiling(Q.ctx, f.id));
   await step("PRINCIPAL", "iqacFilings.signOffFiling NBA_SAR", () => L.iqacFilings.signOffFiling(W.principal.ctx, f.id, { decision: "SIGN", note: "Signed." } as never));
-  await step("IQAC", "iqacFilings.markFiled NBA_SAR", () => L.iqacFilings.markFiled(Q.ctx, f.id, null));
+  await step("IQAC", "iqacFilings.markFiled NBA_SAR", () => L.iqacFilings.markFiled(Q.ctx, f.id, {}));
   const fig = JSON.parse(f.figuresJson ?? "{}") as { computedMarks?: number; selfMarks?: number };
   const status = (await dbx.collegeFiling.findUnique({ where: { id: f.id }, select: { status: true } }))?.status ?? "?";
   const hundredths = (x: number) => Math.round(x * 100) / 100;
@@ -2164,7 +2167,7 @@ async function iqacYear(W: CollegeWorld, y: number, idx: number) {
   if (!fid) return noteBreak("IQAC", "iqacFilings.generateFiling AQAR", "no filing row after generating");
   await step("IQAC", "iqacFilings.submitFiling", () => L.iqacFilings.submitFiling(Q.ctx, fid));
   await step("PRINCIPAL", "iqacFilings.signOffFiling", () => L.iqacFilings.signOffFiling(W.principal.ctx, fid, { decision: "SIGN", note: "Signed." } as never));
-  await step("IQAC", "iqacFilings.markFiled", () => L.iqacFilings.markFiled(Q.ctx, fid, null));
+  await step("IQAC", "iqacFilings.markFiled", () => L.iqacFilings.markFiled(Q.ctx, fid, {}));
 }
 
 /* ========================================================================== */
@@ -2590,7 +2593,8 @@ async function engineeringCounts(schoolId: string) {
     printingLists: await dbx.printingList.count({ where: { schoolId } }),
     bundlesReturned: await dbx.assessmentAllocation.count({ where: { schoolId, status: "RETURNED" } }),
     doubleEntryMarks: await dbx.examMark.count({ where: { schoolId, source: "DOUBLE_ENTRY", matched: true } }),
-    nbaSarFiled: await dbx.collegeFiling.count({ where: { schoolId, kind: "NBA_SAR", status: "FILED" } }),
+    nbaSarFiled: await dbx.collegeFiling.count({ where: { schoolId, kind: "NBA_SAR", status: "FILED", nbaReportId: null } }),
+    nbaReportsFiled: await dbx.collegeFiling.count({ where: { schoolId, kind: "NBA_SAR", status: "FILED", nbaReportId: { not: null } } }),
     aqarFiled: await dbx.collegeFiling.count({ where: { schoolId, kind: "AQAR", status: "FILED" } }),
     graduates: await dbx.membership.count({ where: { schoolId, role: "ALUMNUS" } }),
   };

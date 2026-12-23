@@ -176,7 +176,7 @@ function CheckInCard() {
   return (
     <Card title={t("staffAttendance.myTitle")} action={<Button label={t("staffAttendance.month")} variant="ghost" onPress={() => router.push("/(app)/my-attendance" as never)} />}>
       {d.canCheckIn ? (
-        <Button label={t("staffAttendance.checkIn")} busy={checkIn.isPending} onPress={() => checkIn.mutate({ checkInMinute: d.checkInMinute, lateGraceMinutes: d.lateGraceMinutes })} />
+        <Button label={t("staffAttendance.checkIn")} busy={checkIn.isPending} onPress={() => checkIn.mutate({ checkInMinute: d.ownCheckInMinute ?? d.checkInMinute, lateGraceMinutes: d.lateGraceMinutes })} />
       ) : (
         <Text variant="base" bold tone={d.todayStatus === "LATE" ? "warn" : d.todayStatus === "ON_LEAVE" ? "accent" : "ok"} accessibilityLiveRegion="polite">
           {line}

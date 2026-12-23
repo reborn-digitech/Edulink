@@ -60,6 +60,7 @@ export function paymentTone(status: string): BadgeTone {
 export const FEE_CALENDAR_STATUS_KEY: Record<string, TranslationKey> = {
   UPCOMING: "fees.calStatusUpcoming",
   DUE_SOON: "fees.calStatusDueSoon",
+  AWAITED: "fees.calStatusAwaited",
   OVERDUE: "fees.calStatusOverdue",
   PAID: "fees.calStatusPaid",
   PART: "fees.calStatusPart",

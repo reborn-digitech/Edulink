@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { certificateRequestSchema, certificateTemplatesViewSchema, issuedCertificateSchema, officeCertificateRequestsSchema, pupilRecordViewSchema, type CertificateRequestView } from "@edulink/contracts";
+import { certificateRequestSchema, certificateTemplatesViewSchema, issuedCertificateSchema, officeCertificateRequestsSchema, pupilRecordViewSchema, type BehaviourAnswer, type CertificateRequestView, type RaggingAnswer } from "@edulink/contracts";
 import { LOCALES } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text, useToast } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useCollege } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
 import { CERTIFICATE_KIND, certificateRequestStatus, Note, Pill, type CertificateKind } from "../family/shared";
 import { dateProblem, fieldList } from "../shared/pupil-record";
@@ -54,6 +55,12 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
   const [purpose, setPurpose] = useState("");
   const [remark, setRemark] = useState("");
   const [leftOn, setLeftOn] = useState("");
+  // Answers about one student and one paper: another choice of either asks again.
+  const [ragging, setRagging] = useState<{ about: string; answer: RaggingAnswer } | null>(null);
+  const [behaviour, setBehaviour] = useState<{ about: string; answer: BehaviourAnswer } | null>(null);
+  const [checkedFor, setCheckedFor] = useState<string | null>(null);
+  const [asksTerms, setAsksTerms] = useState<string | null>(null);
+  const college = useCollege();
   const [tried, setTried] = useState(false);
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const [fromRequest, setFromRequest] = useState<CertificateRequestView | null>(null);
@@ -66,10 +73,18 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
     queryKey: ["office", "certificate-templates"],
     queryFn: async () => certificateTemplatesViewSchema.parse(unwrap(await api().get("/api/v1/office/certificate-templates"))),
   });
-  const active = (templates.data?.templates ?? []).filter((tp) => tp.active);
+  // A letter of appointment is for a member of staff and is refused for a pupil: the web keeps it off this page too.
+  const active = (templates.data?.templates ?? []).filter((tp) => tp.active && tp.kind !== "APPOINTMENT");
   const chosen = active.find((tp) => tp.id === templateId) ?? null;
   const leaving = chosen?.kind === "TC" || chosen?.kind === "NIRGAM";
   const dateBad = leaving ? dateProblem(t, leftOn) : undefined;
+  const about = `${membershipId ?? ""}:${templateId}`;
+  // At a college a transfer or migration certificate says whether the student was punished for ragging and whether they showed violent behaviour, and only the office can answer.
+  const asksRagging = college && (leaving || chosen?.kind === "MIGRATION");
+  const raggingAnswer = ragging?.about === about ? ragging.answer : null;
+  const behaviourAnswer = behaviour?.about === about ? behaviour.answer : null;
+  // Asked once the server has said that some terms have no result there: a paper that says the programme was passed then rests on the office's word.
+  const termsAsked = asksTerms === about;
   const issue = useMutation({
     mutationFn: async () =>
       issuedCertificateSchema.parse(
@@ -81,6 +96,9 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
             ...(purpose.trim() ? { purpose: purpose.trim() } : {}),
             ...(remark.trim() ? { remark: remark.trim() } : {}),
             ...(leaving && leftOn.trim() ? { leftOn: leftOn.trim() } : {}),
+            ...(asksRagging && raggingAnswer ? { ragging: raggingAnswer } : {}),
+            ...(asksRagging && behaviourAnswer ? { behaviour: behaviourAnswer } : {}),
+            ...(termsAsked && checkedFor === about ? { earlierTermsChecked: true } : {}),
           }),
           t("common.somethingWrong"),
         ),
@@ -93,7 +111,10 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
       onIssued();
       router.replace({ pathname: "/(app)/certificate", params: { id: cert.id } } as never);
     },
-    onError: (e) => setRefusal(e instanceof Refusal ? e : new Refusal(e.message, 0, {})),
+    onError: (e) => {
+      if (e instanceof Refusal && e.issues.earlierTermsChecked) setAsksTerms(about);
+      setRefusal(e instanceof Refusal ? e : new Refusal(e.message, 0, {}));
+    },
   });
   /** "Issue this": the pupil, a template of that kind, and the purpose the family gave. */
   const pick = (r: CertificateRequestView) => {
@@ -112,7 +133,7 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
     <Screen title={t("certificates.issueTitle")} description={t("certificates.issueIntro")}>
       <RequestQueue active={active.map((tp) => tp.kind)} onIssue={pick} />
       {!membershipId ? (
-        <Empty icon="users" title={t("pupilRecord.noPupils")} body={t("pupilRecord.noPupilsBody")} action={<Button label={t("pupilRecord.officeTitle")} variant="secondary" onPress={() => router.push("/(app)/pupil-records" as never)} />} />
+        <Empty icon="users" title={t(college ? "collegeOffice.pickStudent" : "access.chooseAPupil")} action={<Button label={t("pupilRecord.officeTitle")} variant="secondary" onPress={() => router.push("/(app)/pupil-records" as never)} />} />
       ) : null}
       {pending ? <Loading /> : null}
       {record.isError ? <Failed error={record.error} onRetry={() => void record.refetch()} /> : null}
@@ -140,7 +161,6 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
                 <Button label={t("certificates.fillRecord")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/pupil-record", params: { membershipId } } as never)} />
               </Note>
             ) : null}
-            {refusal ? <Failed message={refusal.message} /> : null}
             <Chips<string>
               label={t("certificates.template")}
               value={templateId}
@@ -156,13 +176,56 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
             <Field label={t("certificates.purpose")} hint={t("certificates.purposeHint")} value={purpose} onChangeText={setPurpose} maxLength={200} error={refusal?.issues.purpose} />
             <Field label={t("certificates.remark")} value={remark} onChangeText={setRemark} maxLength={400} multiline error={refusal?.issues.remark} />
             {leaving ? <Field label={t("certificates.leftOn")} hint={`${t("certificates.leftOnHint")} · YYYY-MM-DD`} value={leftOn} onChangeText={setLeftOn} autoCapitalize="none" keyboardType="numbers-and-punctuation" maxLength={10} error={tried && dateBad ? dateBad : refusal?.issues.leftOn} /> : null}
-            <View style={{ paddingTop: th.space[2] }}>
+            {asksRagging ? (
+              <>
+                <Chips<RaggingAnswer | "">
+                  label={t("certificates.raggingQuestion")}
+                  value={raggingAnswer ?? ""}
+                  options={[
+                    { value: "NOT_PUNISHED", label: t("certificateDefaults.raggingNOT_PUNISHED") },
+                    { value: "PUNISHED", label: t("certificateDefaults.raggingPUNISHED") },
+                  ]}
+                  onChange={(answer) => (answer ? setRagging({ about, answer }) : undefined)}
+                  disabled={issue.isPending}
+                />
+                <Text variant="xs" tone="muted">
+                  {t("certificates.raggingHint")}
+                </Text>
+                {tried && !raggingAnswer ? (
+                  <Text variant="xs" tone="danger" accessibilityLiveRegion="polite">
+                    {t("refusal.required")}
+                  </Text>
+                ) : null}
+                <Chips<BehaviourAnswer | "">
+                  label={t("certificates.behaviourQuestion")}
+                  value={behaviourAnswer ?? ""}
+                  options={[
+                    { value: "NOT_SHOWN", label: t("certificateDefaults.behaviourNOT_SHOWN") },
+                    { value: "SHOWN", label: t("certificateDefaults.behaviourSHOWN") },
+                  ]}
+                  onChange={(answer) => (answer ? setBehaviour({ about, answer }) : undefined)}
+                  disabled={issue.isPending}
+                />
+                <Text variant="xs" tone="muted">
+                  {t("certificates.behaviourHint")}
+                </Text>
+                {tried && !behaviourAnswer ? (
+                  <Text variant="xs" tone="danger" accessibilityLiveRegion="polite">
+                    {t("refusal.required")}
+                  </Text>
+                ) : null}
+              </>
+            ) : null}
+            {termsAsked ? <Tick label={t("certificates.earlierTermsChecked")} on={checkedFor === about} onToggle={() => setCheckedFor(checkedFor === about ? null : about)} /> : null}
+            <View style={{ paddingTop: th.space[2], gap: th.space[2] }}>
+              {/* Beside the button that was pressed: above the templates it stood off the screen, and the press seemed to do nothing. */}
+              {refusal ? <Failed message={refusal.message} /> : null}
               <Button
                 label={t("certificates.issue")}
                 busy={issue.isPending}
                 onPress={() => {
                   setTried(true);
-                  if (templateId && !dateBad) issue.mutate();
+                  if (templateId && !dateBad && (!asksRagging || (raggingAnswer && behaviourAnswer))) issue.mutate();
                 }}
               />
             </View>
@@ -170,6 +233,25 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
         )
       ) : null}
     </Screen>
+  );
+}
+
+/** One sentence the office confirms: a checkbox at least the tap height. */
+function Tick({ label, on, onToggle }: { label: string; on: boolean; onToggle: () => void }) {
+  const th = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      aria-checked={on}
+      accessibilityState={{ checked: on }}
+      accessibilityLabel={label}
+      onPress={onToggle}
+      style={({ pressed }) => ({ minHeight: th.tap, justifyContent: "center", padding: th.space[3], borderRadius: th.radius.md, borderWidth: 1, borderColor: on ? th.accent : th.border, backgroundColor: on ? th.accentSoft : th.surface, opacity: pressed ? 0.8 : 1 })}
+    >
+      <Text variant="sm" bold={on} tone={on ? "accent" : "fg"}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
 

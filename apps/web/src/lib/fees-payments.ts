@@ -4,17 +4,22 @@ import { db } from "./db";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { AccessError, assertGuardianAccess } from "./tenancy";
+import { isCollegeKind } from "./institution";
 import { parentMaySee } from "./student-consent";
+import { assertPaysOwnFees, ownFeesOf } from "./own-fees";
 import { forSchool } from "./tenant-context";
 import { currentAcademicYear } from "./academic-year";
 import { isDateKey, todayKey } from "./dates";
 import { readJson, writeJson } from "./json";
+import { readReceiptSnapshot, type ReceiptSnapshot } from "./receipt-snapshot";
 import { parseCsv } from "./csv";
 import { createOrder, fetchOrderPayments, refundPayment, verifyCheckoutSignature, upiIntentLink, looksLikeUtr, GatewayError } from "./gateway";
-import { gatewayAccountFor, gatewayKeyTakesPayments, dateToDay, toDemandRow, requireFeesOffice, DEMAND_ORDER, type DemandLine } from "./fees";
+import { awaitedByDemand } from "./scholarship-awaited";
+import { gatewayAccountFor, gatewayKeyTakesPayments, dateToDay, toDemandRow, requireFeesOffice, DEMAND_ORDER, foldCredits, type DemandLine } from "./fees";
 import { readFeesGatewayTransport } from "./env";
 import { COUNTER_METHODS, FEE_CLAIM_STALE_DAYS, FEE_ORDER_EXPIRY_MS, FEE_ORDER_RECONCILE_AFTER_MS, type FeeMethod } from "./constants";
 import type { ActiveContext } from "./session";
+import type { TranslationKey } from "./i18n/dictionary";
 
 /**
  * Fees: what arrived.
@@ -27,7 +32,8 @@ import type { ActiveContext } from "./session";
  * printed.
  *
  * THE MONEY NEVER PASSES THROUGH HERE. ONLINE goes parent → school's gateway
- * account; UPI goes parent → school's UPI id; the counter methods are cash
+ * account; UPI goes parent → school's UPI id (an adult college student pays
+ * their own fees the same two ways, own-fees.ts); the counter methods are cash
  * or paper the office already holds. This file records, allocates and
  * numbers; it moves nothing. See docs/decisions/0003.
  *
@@ -114,27 +120,26 @@ async function recomputeDemands(tx: Tx, demandIds: string[]): Promise<void> {
   }
 }
 
-type ReceiptSnapshot = {
-  school: { name: string; addressLine: string | null; city: string | null; contactPhone: string | null; bankNote: string | null };
-  pupil: { name: string; studentCode: string | null; admissionNumber?: string | null; className: string | null; gradeLevel: string | null };
-  payment: { amountPaise: number; method: string; reference: string | null; gatewayMethod: string | null; paidAt: string; collectedBy: string | null; note: string | null };
-  year: string;
-  lines: { demandLabel: string; head: string; code: string; amountPaise: number }[];
-  allocations: { demandLabel: string; amountPaise: number }[];
-};
-
 /**
  * Numbers the receipt. `SELECT … FOR UPDATE` on the year row serialises two
  * counters posting at once, so the serial the second one gets is the next
  * one, not the same one. Runs inside the payment's own transaction, so a
  * failed insert rolls the number back with it.
  */
-async function issueReceipt(tx: Tx, schoolId: string, payment: { id: string; studentMembershipId: string; amountPaise: number; method: string; reference: string | null; gatewayMethod: string | null; paidAt: Date; note: string | null; collectedByUserId: string | null }, allocations: { demandId: string; amountPaise: number }[]): Promise<{ id: string; serial: string }> {
-  const [school, pupil, demands] = await Promise.all([
-    tx.school.findUniqueOrThrow({ where: { id: schoolId }, select: { name: true, addressLine: true, city: true, contactPhone: true, feeBankNote: true, feeReceiptPrefix: true } }),
+export async function issueReceipt(tx: Tx, schoolId: string, payment: { id: string; studentMembershipId: string; amountPaise: number; method: string; reference: string | null; gatewayMethod: string | null; paidAt: Date; note: string | null; collectedByUserId: string | null }, allocations: { demandId: string; amountPaise: number }[]): Promise<{ id: string; serial: string }> {
+  const [school, pupil, found] = await Promise.all([
+    tx.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true, name: true, addressLine: true, city: true, contactPhone: true, feeBankNote: true, feeReceiptPrefix: true } }),
     tx.membership.findUniqueOrThrow({ where: { id: payment.studentMembershipId }, select: { studentCode: true, gradeLevel: true, pupilRecord: { select: { admissionNumber: true } }, user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } }),
     tx.feeDemand.findMany({ where: { id: { in: allocations.map((a) => a.demandId) } }, select: { id: true, label: true, academicYearId: true, linesJson: true, netPaise: true }, orderBy: [{ dueDate: "asc" }, { createdAt: "asc" }] }),
   ]);
+  // A college's balance carried before 23 December 2026 does not say how much of it is a deposit: read back, or its
+  // payment would be a fee on the receipt and in the file for Tally, and a deposit on the deposits' list.
+  let demands = found;
+  if (isCollegeKind(school.kind) && found.some((d) => d.linesJson.includes('"code":"OB"'))) {
+    const { withCarriedDeposits } = await import("./college-admissions");
+    const depositHeads = await tx.feeHead.findMany({ where: { schoolId, kind: "CAUTION_DEPOSIT" }, select: { id: true } });
+    demands = await withCarriedDeposits(schoolId, found, new Set(depositHeads.map((h) => h.id)), tx);
+  }
   // The receipt is numbered in the year of the EARLIEST-DUE demand the money
   // settled. A payment can span two years — last year's balance carried in
   // beside this year's own term, or a straggling bus pass next to next
@@ -155,7 +160,9 @@ async function issueReceipt(tx: Tx, schoolId: string, payment: { id: string; stu
   const lines: ReceiptSnapshot["lines"] = [];
   for (const a of allocations) {
     const d = demands.find((x) => x.id === a.demandId)!;
-    const heads = readJson<DemandLine[]>(d.linesJson, []);
+    // A credit line asks nothing: left as a line of its own its share would be below zero, and the receipt's lines would
+    // add up to more than was paid.
+    const heads = foldCredits(readJson<DemandLine[]>(d.linesJson, []));
     const net = heads.reduce((s, h) => s + h.grossPaise - h.concessionPaise, 0);
     let remaining = a.amountPaise;
     heads.forEach((h, i) => {
@@ -167,7 +174,8 @@ async function issueReceipt(tx: Tx, schoolId: string, payment: { id: string; stu
   }
   const snapshot: ReceiptSnapshot = {
     school: { name: school.name, addressLine: school.addressLine, city: school.city, contactPhone: school.contactPhone, bankNote: school.feeBankNote },
-    pupil: { name: pupil.user.preferredName ?? pupil.user.name, studentCode: pupil.studentCode, admissionNumber: pupil.pupilRecord?.admissionNumber ?? null, className: pupil.enrollments[0]?.class.name ?? null, gradeLevel: pupil.gradeLevel },
+    // A receipt is a paper for a bank or a scholarship office: like every paper, it prints the legal name.
+    pupil: { name: pupil.user.name, studentCode: pupil.studentCode, admissionNumber: pupil.pupilRecord?.admissionNumber ?? null, className: pupil.enrollments[0]?.class.name ?? null, gradeLevel: pupil.gradeLevel },
     payment: { amountPaise: payment.amountPaise, method: payment.method, reference: payment.reference, gatewayMethod: payment.gatewayMethod, paidAt: payment.paidAt.toISOString(), collectedBy: collectedBy?.name ?? null, note: payment.note },
     year: year.name,
     lines,
@@ -297,6 +305,17 @@ async function tellFamilyReceived(schoolId: string, studentMembershipId: string,
     meta: { paymentId, receiptId },
     text: { templateKey: "feeReceived", vars: { child: childName, amount: rupees(amountPaise), serial }, purpose: "fees:received" },
   }), "MONEY");
+  await tellStudentWhoPaid(schoolId, paymentId, { titleKey: "notifTitle.feeReceivedOwn", bodyKey: "notifBody.feeReceived", bodyVars: { amount: rupees(amountPaise), serial }, url: `/fees/receipts/${receiptId}`, meta: { paymentId, receiptId } });
+}
+
+/**
+ * The student who made this payment for themself hears what became of it, beside the guardians they share money with.
+ * A payment anybody else made, or one taken at the counter, tells them nothing here.
+ */
+async function tellStudentWhoPaid(schoolId: string, paymentId: string, notice: { titleKey: TranslationKey; bodyKey?: TranslationKey; bodyVars?: Record<string, string>; body?: string; url: string; meta: Record<string, string> }): Promise<void> {
+  const p = await db.feePayment.findFirst({ where: { id: paymentId, schoolId }, select: { payerUserId: true, student: { select: { userId: true } } } });
+  if (!p || p.payerUserId !== p.student.userId) return;
+  await notify({ ...notice, userId: p.student.userId, schoolId, kind: "FEES" });
 }
 
 /** ₹1,250.50 for a notification body — the i18n money helper is client-side; this is the same output, server-side. */
@@ -387,15 +406,59 @@ export type CheckoutStart = {
   transport: "devbox" | "razorpay" | "off";
 };
 
-async function familyIntent(parentUserId: string, input: { studentMembershipId: string; demandIds: string[] }) {
-  const link = await assertGuardianAccess(parentUserId, input.studentMembershipId, "MONEY");
-  const schoolId = link.student.school.id;
+/** Whose fees this payer may pay: a guardian a child's whose money they may see; an adult college student only their own. */
+async function payerOf(ctx: ActiveContext, studentMembershipId: string): Promise<{ schoolId: string; schoolName: string; pupilName: string; pupilUserId: string }> {
+  if (ctx.role === "STUDENT") {
+    const own = await assertPaysOwnFees(ctx);
+    if (own.id !== studentMembershipId) throw new AccessError("fees.notFound", "NOT_FOUND");
+    return { schoolId: own.school.id, schoolName: own.school.name, pupilName: own.user.preferredName ?? own.user.name, pupilUserId: own.user.id };
+  }
+  if (ctx.role !== "PARENT") throw new AccessError("fees.refuseFamily");
+  const { student } = await assertGuardianAccess(ctx.user.id, studentMembershipId, "MONEY");
+  return { schoolId: student.school.id, schoolName: student.school.name, pupilName: student.user.preferredName ?? student.user.name, pupilUserId: student.user.id };
+}
+
+/** The payer's own payments, for the doors that name one: a student's only those of the place they are signed in at. */
+async function ownPayments(ctx: ActiveContext): Promise<{ payerUserId: string; studentMembershipId?: string }> {
+  if (ctx.role === "STUDENT") return { payerUserId: ctx.user.id, studentMembershipId: (await assertPaysOwnFees(ctx)).id };
+  if (ctx.role !== "PARENT") throw new AccessError("fees.refuseFamily");
+  return { payerUserId: ctx.user.id };
+}
+
+async function familyIntent(ctx: ActiveContext, input: { studentMembershipId: string; demandIds: string[] }) {
+  const payer = await payerOf(ctx, input.studentMembershipId);
+  const schoolId = payer.schoolId;
   if (!input.demandIds.length) throw new AccessError("fees.refuseNothingDue");
   const demands = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId: input.studentMembershipId, id: { in: input.demandIds }, status: { in: ["OPEN", "PART"] } } });
   if (demands.length !== new Set(input.demandIds).size) throw new AccessError("fees.refuseDemandsChanged");
-  const amountPaise = demands.reduce((a, d) => a + d.netPaise - d.paidPaise, 0);
+  // The family pays what is theirs: the scholarship the State still owes on a term is not asked of them, and a term
+  // the State owes whole is left out, so the money lands on the ones they chose to pay.
+  const awaited = await forSchool(schoolId, () => awaitedByDemand(schoolId, [input.studentMembershipId]));
+  const own = demands.map((d) => ({ id: d.id, paise: d.netPaise - d.paidPaise - (awaited.get(d.id) ?? 0) })).filter((d) => d.paise > 0);
+  const amountPaise = own.reduce((a, d) => a + d.paise, 0);
   if (amountPaise < 100) throw new AccessError("fees.refuseNothingDue");
-  return { link, schoolId, amountPaise, demandIds: demands.map((d) => d.id) };
+  return { ...payer, amountPaise, demandIds: own.map((d) => d.id) };
+}
+
+/**
+ * ONE PAYMENT AT A TIME ACROSS PAYERS, WHERE THE STUDENT IS ONE OF THEM. A guardian's online payment still open, or a
+ * transfer they reported that the office has not looked at yet, holds the same dues against the student, and the
+ * student's holds them against the guardian: otherwise both pay one fee. Two guardians between them are as before.
+ */
+async function refuseWhileAnotherPays(tx: Tx, schoolId: string, input: { studentMembershipId: string; pupilUserId: string; payerUserId: string; demandIds: string[] }): Promise<void> {
+  const open = await tx.feePayment.findMany({
+    where: {
+      schoolId,
+      studentMembershipId: input.studentMembershipId,
+      payerUserId: input.payerUserId === input.pupilUserId ? { not: input.payerUserId } : input.pupilUserId,
+      OR: [{ method: "ONLINE", status: "INITIATED", createdAt: { gte: new Date(Date.now() - CHECKOUT_HOLD_MS) } }, { method: "UPI", status: "CLAIMED" }],
+    },
+    select: { method: true, intentJson: true },
+  });
+  const wanted = new Set(input.demandIds);
+  const holding = open.filter((p) => readJson<string[]>(p.intentJson, []).some((d) => wanted.has(d)));
+  if (holding.some((p) => p.method === "UPI")) throw new AccessError("fees.refuseClaimWaiting");
+  if (holding.length > 0) throw new AccessError("fees.refuseCheckoutInProgress");
 }
 
 /**
@@ -422,8 +485,7 @@ const CHECKOUT_HOLD_MS = FEE_ORDER_RECONCILE_AFTER_MS;
  * overlapping it, is told a payment is in progress.
  */
 export async function startOnlineCheckout(ctx: ActiveContext, input: { studentMembershipId: string; demandIds: string[] }): Promise<CheckoutStart> {
-  if (ctx.role !== "PARENT") throw new AccessError("fees.refuseFamily");
-  const { link, schoolId, amountPaise, demandIds } = await familyIntent(ctx.user.id, input);
+  const { schoolId, schoolName, pupilName, pupilUserId, amountPaise, demandIds } = await familyIntent(ctx, input);
   const account = readFeesGatewayTransport() === "off" ? null : await forSchool(schoolId, () => gatewayAccountFor(schoolId));
   if (!account) throw new AccessError("fees.refuseNoGateway");
   // A test key on a deployed server takes no real money and would number real receipts (TA-447).
@@ -434,8 +496,8 @@ export async function startOnlineCheckout(ctx: ActiveContext, input: { studentMe
     keyId: account.keyId,
     amountPaise,
     currency: "INR",
-    schoolName: link.student.school.name,
-    pupilName: link.student.user.preferredName ?? link.student.user.name,
+    schoolName,
+    pupilName,
     payerName: ctx.user.name,
     payerEmail: ctx.user.email ?? null,
     transport: readFeesGatewayTransport(),
@@ -459,6 +521,7 @@ export async function startOnlineCheckout(ctx: ActiveContext, input: { studentMe
       };
       if (holding.length === 1 && same(holding[0]!)) return { kind: "reuse" as const, id: holding[0]!.id, orderId: holding[0]!.gatewayOrderId! };
       if (holding.length > 0) throw new AccessError("fees.refuseCheckoutInProgress");
+      await refuseWhileAnotherPays(tx, schoolId, { studentMembershipId: input.studentMembershipId, pupilUserId, payerUserId: ctx.user.id, demandIds });
       const created = await tx.feePayment.create({ data: { schoolId, studentMembershipId: input.studentMembershipId, amountPaise, method: "ONLINE", status: "INITIATED", payerUserId: ctx.user.id, intentJson: writeJson(demandIds) }, select: { id: true } });
       return { kind: "created" as const, id: created.id };
     }),
@@ -467,7 +530,7 @@ export async function startOnlineCheckout(ctx: ActiveContext, input: { studentMe
   const payment = { id: claim.id };
   let orderId: string;
   try {
-    const order = await createOrder(account, { amountPaise, receipt: payment.id, notes: { edulink_payment: payment.id, school: link.student.school.name.slice(0, 60) } });
+    const order = await createOrder(account, { amountPaise, receipt: payment.id, notes: { edulink_payment: payment.id, school: schoolName.slice(0, 60) } });
     orderId = order.orderId;
   } catch (error) {
     const reason = error instanceof GatewayError ? error.message : "gateway error";
@@ -531,6 +594,7 @@ async function holdUnallocated(schoolId: string, p: { id: string; studentMembers
     url: "/parent/fees",
     meta: { paymentId: p.id },
   }), "MONEY").catch(() => undefined);
+  await tellStudentWhoPaid(schoolId, p.id, { titleKey: "notifTitle.feeUnallocatedOwn", bodyKey: "notifBody.feeUnallocated", bodyVars: { amount: rupees(p.amountPaise) }, url: "/student/fees", meta: { paymentId: p.id } }).catch(() => undefined);
   return { outcome: "unallocated", paymentId: p.id };
 }
 
@@ -613,8 +677,7 @@ export async function failOnlinePayment(schoolId: string, orderId: string, reaso
  * both are idempotent.
  */
 export async function confirmOnlineCheckout(ctx: ActiveContext, input: { paymentId: string; gatewayPaymentId: string; signature: string }): Promise<{ outcome: SettleOutcome; receiptId: string | null }> {
-  if (ctx.role !== "PARENT") throw new AccessError("fees.refuseFamily");
-  const p = await db.feePayment.findFirst({ where: { id: input.paymentId, payerUserId: ctx.user.id }, select: { id: true, schoolId: true, gatewayOrderId: true, amountPaise: true } });
+  const p = await db.feePayment.findFirst({ where: { id: input.paymentId, ...(await ownPayments(ctx)) }, select: { id: true, schoolId: true, gatewayOrderId: true, amountPaise: true } });
   if (!p || !p.gatewayOrderId) throw new AccessError("fees.notFound", "NOT_FOUND");
   const account = await forSchool(p.schoolId, () => gatewayAccountFor(p.schoolId));
   if (!account) throw new AccessError("fees.refuseNoGateway");
@@ -726,15 +789,13 @@ async function closeUnclaimedUpiIntents(now: Date, inScope: { schoolId?: { in: s
 /* UPI to the school's own id                                                  */
 /* -------------------------------------------------------------------------- */
 
-export type UpiStart = { paymentId: string; link: string; amountPaise: number; payeeVpa: string; payeeName: string; reference: string; schoolName: string; pupilName: string };
+export type UpiStart = { paymentId: string; link: string; amountPaise: number; payeeVpa: string; payeeName: string; reference: string; schoolName: string; pupilName: string; referenceOnly?: boolean };
 
 /** An intent link the parent's UPI app opens with the school as payee; the payment waits for the UTR. */
-export async function startUpiPayment(ctx: ActiveContext, input: { studentMembershipId: string; demandIds: string[] }): Promise<UpiStart> {
-  if (ctx.role !== "PARENT") throw new AccessError("fees.refuseFamily");
-  const { link, schoolId, amountPaise, demandIds } = await familyIntent(ctx.user.id, input);
+export async function startUpiPayment(ctx: ActiveContext, input: { studentMembershipId: string; demandIds: string[]; forReference?: boolean }): Promise<UpiStart> {
+  const { schoolId, pupilName, pupilUserId, amountPaise, demandIds } = await familyIntent(ctx, input);
   const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { name: true, feeUpiId: true, feeUpiPayee: true } });
   if (!school.feeUpiId || !school.feeUpiPayee) throw new AccessError("fees.refuseNoUpi");
-  const pupilName = link.student.user.preferredName ?? link.student.user.name;
   // ONE OPEN INTENT FOR THE SAME DUES (TA-449, testing analysis of 13 November 2026): every press used to write a
   // payment row and an audit row, for good. The guardian's own intent for exactly these dues and this amount, still
   // waiting for its UTR and younger than the bound after which the reconcile job closes it, is handed back instead;
@@ -744,6 +805,8 @@ export async function startUpiPayment(ctx: ActiveContext, input: { studentMember
     db.$tenantTransaction(async (raw) => {
       const tx = raw as Tx;
       await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`fee-upi:${ctx.user.id}:${input.studentMembershipId}`}))`;
+      const held = await refuseWhileAnotherPays(tx, schoolId, { studentMembershipId: input.studentMembershipId, pupilUserId, payerUserId: ctx.user.id, demandIds }).then(() => null, (error: unknown) => error);
+      if (held && !(input.forReference && held instanceof AccessError)) throw held;
       const open = await tx.feePayment.findMany({
         where: { schoolId, studentMembershipId: input.studentMembershipId, payerUserId: ctx.user.id, method: "UPI", status: "INITIATED", amountPaise, createdAt: { gte: new Date(Date.now() - FEE_UPI_INTENT_MS) } },
         orderBy: { createdAt: "desc" },
@@ -753,13 +816,15 @@ export async function startUpiPayment(ctx: ActiveContext, input: { studentMember
         const named = readJson<string[]>(p.intentJson, []);
         return p.note !== null && named.length === wanted.size && named.every((d) => wanted.has(d));
       });
-      if (same) return { id: same.id, reference: same.note!, reused: true };
+      if (same) return { id: same.id, reference: same.note!, reused: true, referenceOnly: held !== null };
+      // Money sent on a link opened earlier needs somewhere to give its UTR; a new link is another payment, and waits.
+      if (held) throw held;
       const reference = `EL${randomBytes(6).toString("hex").toUpperCase()}`;
       const created = await tx.feePayment.create({
         data: { schoolId, studentMembershipId: input.studentMembershipId, amountPaise, method: "UPI", status: "INITIATED", payerUserId: ctx.user.id, intentJson: writeJson(demandIds), note: reference },
         select: { id: true },
       });
-      return { id: created.id, reference, reused: false };
+      return { id: created.id, reference, reused: false, referenceOnly: false };
     }),
   );
   const payment = { id: claim.id };
@@ -767,22 +832,23 @@ export async function startUpiPayment(ctx: ActiveContext, input: { studentMember
   if (!claim.reused) await audit({ schoolId, actorUserId: ctx.user.id, action: "fees.upiStart", targetType: "FeePayment", targetId: payment.id, meta: { amountPaise, reference } });
   return {
     paymentId: payment.id,
-    link: upiIntentLink({ payeeVpa: school.feeUpiId, payeeName: school.feeUpiPayee, amountPaise, reference, note: `${pupilName} fees ${reference}` }),
+    link: claim.referenceOnly ? "" : upiIntentLink({ payeeVpa: school.feeUpiId, payeeName: school.feeUpiPayee, amountPaise, reference, note: `${pupilName} fees ${reference}` }),
     amountPaise,
     payeeVpa: school.feeUpiId,
     payeeName: school.feeUpiPayee,
     reference,
     schoolName: school.name,
     pupilName,
+    ...(claim.referenceOnly ? { referenceOnly: true } : {}),
   };
 }
 
 /** The parent says it went through and gives the UTR; the office confirms against the statement. */
 export async function claimUpiPayment(ctx: ActiveContext, input: { paymentId: string; utr: string }): Promise<void> {
-  if (ctx.role !== "PARENT") throw new AccessError("fees.refuseFamily");
+  const own = await ownPayments(ctx);
   const utr = input.utr.trim().toUpperCase();
   if (!looksLikeUtr(utr)) throw new AccessError("fees.refuseUtr");
-  const p = await db.feePayment.findFirst({ where: { id: input.paymentId, payerUserId: ctx.user.id, method: "UPI" }, select: { id: true, schoolId: true, status: true, studentMembershipId: true, amountPaise: true } });
+  const p = await db.feePayment.findFirst({ where: { id: input.paymentId, ...own, method: "UPI" }, select: { id: true, schoolId: true, status: true, studentMembershipId: true, amountPaise: true } });
   if (!p) throw new AccessError("fees.notFound", "NOT_FOUND");
   if (p.status !== "INITIATED" && p.status !== "CLAIMED") throw new AccessError("fees.refuseNotSettleable");
   // ONE UTR, ONE PAYMENT, AS A RULE AND NOT A READ (TA-255, testing analysis of 13 November 2026): the look for
@@ -898,6 +964,7 @@ export async function rejectClaim(ctx: ActiveContext, paymentId: string, reason:
     url: "/parent/fees",
     meta: { paymentId: p.id },
   }), "MONEY");
+  await tellStudentWhoPaid(caller.schoolId, p.id, { titleKey: "notifTitle.feeClaimRejectedOwn", body: why, url: "/student/fees", meta: { paymentId: p.id } });
 }
 
 export type BankMatch = { row: number; utr: string; amountPaise: number | null; paymentId: string | null; pupilName: string | null; problem: "no-utr" | "no-amount" | "no-claim" | "amount-differs" | null };
@@ -910,14 +977,17 @@ export type BankMatch = { row: number; utr: string; amountPaise: number | null; 
  */
 export async function matchBankRows(ctx: ActiveContext, csv: string): Promise<{ matches: BankMatch[] }> {
   const caller = requireFeesOffice(ctx);
-  const parsed = parseCsv(csv.slice(0, 200_000));
+  // A longer statement is refused whole, as in fees-bank-import.ts: read in part, the office believed all of it was checked.
+  if (csv.length > 200_000) throw new AccessError("officeBulk.bankTextTooLong");
+  const parsed = parseCsv(csv);
+  if (parsed.rows.length > 2000) throw new AccessError("officeBulk.bankTooManyLines", "FORBIDDEN", { lines: parsed.rows.length, max: 2000 });
   const headers = parsed.headers.map((h) => h.toLowerCase());
   const utrCol = headers.findIndex((h) => /utr|ref|reference|transaction|txn|rrn/.test(h));
   const amtCol = headers.findIndex((h) => /credit|amount|amt/.test(h));
   if (utrCol < 0) throw new AccessError("fees.refuseNoUtrColumn");
   const claims = await db.feePayment.findMany({ where: { schoolId: caller.schoolId, method: "UPI", status: "CLAIMED" }, select: { id: true, reference: true, amountPaise: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } });
   const byUtr = new Map(claims.map((c) => [c.reference?.toUpperCase() ?? "", c]));
-  const matches: BankMatch[] = parsed.rows.slice(0, 2000).map((cells, i) => {
+  const matches: BankMatch[] = parsed.rows.map((cells, i) => {
     const rawUtr = (cells[parsed.headers[utrCol]!] ?? "").trim().toUpperCase();
     const utr = rawUtr.replace(/[^A-Z0-9]/g, "");
     const amountText = amtCol >= 0 ? (cells[parsed.headers[amtCol]!] ?? "").replace(/[₹,\s]/g, "") : "";
@@ -998,16 +1068,23 @@ export async function requestRefund(ctx: ActiveContext, input: { paymentId: stri
     }
     // Reopen the newest allocations first by the refunded amount — and keep what was
     // taken from each, so that a refund the gateway fails can be put back exactly.
-    const allocations = await tx.feeAllocation.findMany({ where: { paymentId: p.id }, orderBy: { id: "desc" } });
+    // First what is more than a term now asks (a college's concession given after the payment, fees.ts creditTerm):
+    // cut from the newest term instead, that money went back and the student was asked for it again there.
+    const allocations = await tx.feeAllocation.findMany({ where: { paymentId: p.id }, orderBy: { id: "desc" }, include: { demand: { select: { status: true, netPaise: true, paidPaise: true } } } });
     const cuts: { allocationId: string; amountPaise: number }[] = [];
     let left = input.amountPaise;
-    for (const a of allocations) {
-      if (left <= 0) break;
-      const cut = Math.min(a.amountPaise, left);
+    const over = allocations.map((a) => {
+      const cut = a.demand.status === "PAID" ? Math.min(a.amountPaise, left, Math.max(0, a.demand.paidPaise - a.demand.netPaise)) : 0;
+      left -= cut;
+      return cut;
+    });
+    for (const [i, a] of allocations.entries()) {
+      const more = Math.min(a.amountPaise - over[i]!, left);
+      const cut = over[i]! + more;
       if (cut <= 0) continue;
       await tx.feeAllocation.update({ where: { id: a.id }, data: { amountPaise: a.amountPaise - cut } });
       cuts.push({ allocationId: a.id, amountPaise: cut });
-      left -= cut;
+      left -= more;
     }
     const created = await tx.feeRefund.create({ data: { schoolId: caller.schoolId, paymentId: p.id, amountPaise: input.amountPaise, reason: why, status, gatewayRefundId, cutsJson: JSON.stringify(cuts), requestedByUserId: caller.userId, settledAt: status === "DONE" ? new Date() : null }, select: { id: true } });
     const total = refundedSoFar + input.amountPaise;
@@ -1031,6 +1108,7 @@ export async function requestRefund(ctx: ActiveContext, input: { paymentId: stri
     url: "/parent/fees",
     meta: { paymentId: p.id, refundId: refund.id },
   }), "MONEY");
+  await tellStudentWhoPaid(caller.schoolId, p.id, { titleKey: "notifTitle.feeRefundedOwn", bodyKey: "notifBody.feeRefunded", bodyVars: { amount: rupees(input.amountPaise) }, url: "/student/fees", meta: { paymentId: p.id, refundId: refund.id } });
   return { refundId: refund.id, status };
 }
 
@@ -1088,6 +1166,7 @@ export async function markRefundFailed(schoolId: string, gatewayRefundId: string
       url: "/parent/fees",
       meta: { paymentId: done.payment.id, refundId: done.refund.id },
     }), "MONEY").catch(() => {});
+    await tellStudentWhoPaid(schoolId, done.payment.id, { titleKey: "notifTitle.feeRefundFailedOwn", bodyKey: "notifBody.feeRefundFailed", bodyVars: { amount: rupees(done.refund.amountPaise) }, url: "/student/fees", meta: { paymentId: done.payment.id, refundId: done.refund.id } }).catch(() => {});
   });
   return "refund-failed";
 }
@@ -1102,11 +1181,10 @@ export async function markRefundDone(schoolId: string, gatewayRefundId: string):
 /* Reading a payment or a receipt                                              */
 /* -------------------------------------------------------------------------- */
 
-/** For the family's poll after a checkout or a claim. Their own payments only. */
+/** For the payer's poll after a checkout or a claim. Their own payments only. */
 export async function familyPaymentStatus(ctx: ActiveContext, paymentId: string): Promise<{ paymentId: string; status: string; method: string; amountPaise: number; receiptId: string | null; serial: string | null; failedReason: string | null; checkout: CheckoutStart | null }> {
-  if (ctx.role !== "PARENT") throw new AccessError("fees.refuseFamily");
   const p = await db.feePayment.findFirst({
-    where: { id: paymentId, payerUserId: ctx.user.id },
+    where: { id: paymentId, ...(await ownPayments(ctx)) },
     include: { receipt: { select: { id: true, serial: true } }, school: { select: { name: true } }, student: { select: { user: { select: { name: true, preferredName: true } } } } },
   });
   if (!p) throw new AccessError("fees.notFound", "NOT_FOUND");
@@ -1138,12 +1216,13 @@ export async function familyPaymentStatus(ctx: ActiveContext, paymentId: string)
 export type ReceiptView = { id: string; serial: string; issuedAt: Date; reversed: boolean; reversalReason: string | null; refundedPaise: number; snapshot: ReceiptSnapshot; schoolId: string };
 
 /**
- * Who may open a receipt: the office of the school that issued it, or an
- * active guardian of the pupil it names. Anybody else — and any guessed id —
+ * Who may open a receipt: the office of the school that issued it, an
+ * active guardian of the pupil it names, or that student themself where they
+ * may pay their own fees (own-fees.ts). Anybody else — and any guessed id —
  * gets the same not-found.
  */
 export async function receiptFor(ctx: ActiveContext, receiptId: string): Promise<ReceiptView | null> {
-  const r = await db.feeReceipt.findUnique({ where: { id: receiptId }, include: { payment: { select: { status: true, reversalReason: true, studentMembershipId: true, refunds: { where: { status: "DONE" }, select: { amountPaise: true } } } } } });
+  const r = await db.feeReceipt.findUnique({ where: { id: receiptId }, include: { payment: { select: { status: true, amountPaise: true, method: true, reference: true, paidAt: true, reversalReason: true, studentMembershipId: true, refunds: { where: { status: "DONE" }, select: { amountPaise: true } } } } } });
   if (!r) return null;
   const office = (ctx.role === "ADMIN" || ctx.role === "ACCOUNTS") && ctx.schoolId === r.schoolId;
   let guardian = false;
@@ -1152,7 +1231,8 @@ export async function receiptFor(ctx: ActiveContext, receiptId: string): Promise
     // An adult college student's receipts are theirs until they grant MONEY (campaign S-2).
     guardian = Boolean(link) && (await parentMaySee(r.payment.studentMembershipId, "MONEY", ctx.user.id));
   }
-  if (!office && !guardian) return null;
+  const own = ctx.role === "STUDENT" && ctx.membershipId === r.payment.studentMembershipId && (await ownFeesOf(ctx)).rule.pay;
+  if (!office && !guardian && !own) return null;
   return {
     id: r.id,
     serial: r.serial,
@@ -1160,7 +1240,7 @@ export async function receiptFor(ctx: ActiveContext, receiptId: string): Promise
     reversed: r.payment.status === "REVERSED",
     reversalReason: r.payment.reversalReason,
     refundedPaise: r.payment.refunds.reduce((a, x) => a + x.amountPaise, 0),
-    snapshot: readJson<ReceiptSnapshot>(r.snapshotJson, { school: { name: "", addressLine: null, city: null, contactPhone: null, bankNote: null }, pupil: { name: "", studentCode: null, className: null, gradeLevel: null }, payment: { amountPaise: 0, method: "", reference: null, gatewayMethod: null, paidAt: r.issuedAt.toISOString(), collectedBy: null, note: null }, year: "", lines: [], allocations: [] }),
+    snapshot: readReceiptSnapshot(r.snapshotJson, r.payment, r.issuedAt),
     schoolId: r.schoolId,
   };
 }
@@ -1169,19 +1249,41 @@ export async function receiptFor(ctx: ActiveContext, receiptId: string): Promise
 /* The family's page                                                           */
 /* -------------------------------------------------------------------------- */
 
+export type FeeWays = { online: boolean; upi: { vpa: string; payee: string } | null; bankNote: string | null };
+export type FeePaymentLine = { id: string; amountPaise: number; method: string; status: string; reference: string | null; paidAt: Date | null; createdAt: Date; receiptId: string | null; serial: string | null; failedReason: string | null };
+
+/** The ways this school takes a payment from home, for a guardian's page and an adult student's own. */
+export async function feeWays(school: { id: string; feeUpiId: string | null; feeUpiPayee: string | null; feeBankNote: string | null }): Promise<FeeWays> {
+  const gateway = readFeesGatewayTransport() === "off" ? null : await db.feeGatewayAccount.findUnique({ where: { schoolId: school.id }, select: { keyId: true } });
+  return { online: gateway ? gatewayKeyTakesPayments(gateway.keyId) : false, upi: school.feeUpiId && school.feeUpiPayee ? { vpa: school.feeUpiId, payee: school.feeUpiPayee } : null, bankNote: school.feeBankNote };
+}
+
+/** One student's payments, newest first, as the family reads them. */
+export async function feePaymentsOf(schoolId: string, studentMembershipId: string): Promise<FeePaymentLine[]> {
+  const payments = await db.feePayment.findMany({ where: { schoolId, studentMembershipId, status: { in: ["INITIATED", "CLAIMED", "PAID", "REVERSED", "REFUNDED", "FAILED", "UNALLOCATED"] } }, orderBy: { createdAt: "desc" }, take: 40, include: { receipt: { select: { id: true, serial: true } } } });
+  return (
+    payments
+      // A UPI intent the payer opened and never claimed is noise, not history.
+      .filter((p) => !(p.method === "UPI" && p.status === "INITIATED"))
+      .map((p) => ({ id: p.id, amountPaise: p.amountPaise, method: p.method, status: p.status, reference: p.reference, paidAt: p.paidAt, createdAt: p.createdAt, receiptId: p.receipt?.id ?? null, serial: p.receipt?.serial ?? null, failedReason: p.failedReason }))
+  );
+}
+
 export type FamilyFees = {
   /** Every child whose money this guardian may see; one who has left the school is kept, with the day (A3-journeys-15). */
   children: { studentMembershipId: string; name: string; schoolId: string; schoolName: string; leftAt: Date | null }[];
+  /** The adults who keep their money to themselves, by name; left out when there is none. */
+  notShared?: { studentMembershipId: string; name: string }[];
   child: {
     studentMembershipId: string;
     name: string;
     schoolId: string;
     schoolName: string;
     year: { id: string; name: string } | null;
-    options: { online: boolean; upi: { vpa: string; payee: string } | null; bankNote: string | null };
+    options: FeeWays;
     demands: ReturnType<typeof toDemandRow>[];
     totals: { outstandingPaise: number; overduePaise: number; paidPaise: number };
-    payments: { id: string; amountPaise: number; method: string; status: string; reference: string | null; paidAt: Date | null; createdAt: Date; receiptId: string | null; serial: string | null; failedReason: string | null }[];
+    payments: FeePaymentLine[];
   } | null;
 };
 
@@ -1204,31 +1306,32 @@ export async function familyFees(ctx: ActiveContext, childId?: string): Promise<
     .map((l) => ({ studentMembershipId: l.studentMembershipId, name: l.student.user.preferredName ?? l.student.user.name, schoolId: l.student.school.id, schoolName: l.student.school.name, leftAt: l.student.leftAt }))
     .sort((a, b) => Number(a.leftAt !== null) - Number(b.leftAt !== null));
   const link = visible.find((l) => l.studentMembershipId === (childId ?? children[0]?.studentMembershipId));
-  if (!link) return { children, child: null };
+  const withheld = links.filter((l) => !visible.includes(l)).map((l) => ({ studentMembershipId: l.studentMembershipId, name: l.student.user.preferredName ?? l.student.user.name }));
+  const notShared = withheld.length > 0 ? { notShared: withheld } : {};
+  if (!link) return { children, ...notShared, child: null };
   const school = link.student.school;
   const schoolId = school.id;
-  const [year, gateway] = await Promise.all([currentAcademicYear(schoolId), readFeesGatewayTransport() === "off" ? null : db.feeGatewayAccount.findUnique({ where: { schoolId }, select: { id: true, keyId: true } })]);
+  const [year, options] = await Promise.all([currentAcademicYear(schoolId), feeWays(school)]);
   const today = todayKey(school.timezone);
   const [demands, payments] = await Promise.all([
     year ? db.feeDemand.findMany({ where: { schoolId, studentMembershipId: link.studentMembershipId, academicYearId: year.id, status: { in: ["OPEN", "PART", "PAID"] } }, orderBy: [{ dueDate: "asc" }] }) : [],
-    db.feePayment.findMany({ where: { schoolId, studentMembershipId: link.studentMembershipId, status: { in: ["INITIATED", "CLAIMED", "PAID", "REVERSED", "REFUNDED", "FAILED", "UNALLOCATED"] } }, orderBy: { createdAt: "desc" }, take: 40, include: { receipt: { select: { id: true, serial: true } } } }),
+    feePaymentsOf(schoolId, link.studentMembershipId),
   ]);
-  const rows = demands.map((d) => toDemandRow(d, today));
+  const awaited = await forSchool(schoolId, () => awaitedByDemand(schoolId, [link.studentMembershipId]));
+  const rows = demands.map((d) => toDemandRow(d, today, awaited.get(d.id)));
   return {
     children,
+    ...notShared,
     child: {
       studentMembershipId: link.studentMembershipId,
       name: link.student.user.preferredName ?? link.student.user.name,
       schoolId,
       schoolName: school.name,
       year: year ? { id: year.id, name: year.name } : null,
-      options: { online: gateway ? gatewayKeyTakesPayments(gateway.keyId) : false, upi: school.feeUpiId && school.feeUpiPayee ? { vpa: school.feeUpiId, payee: school.feeUpiPayee } : null, bankNote: school.feeBankNote },
+      options,
       demands: rows,
       totals: { outstandingPaise: rows.reduce((a, d) => a + d.outstandingPaise, 0), overduePaise: rows.filter((d) => d.overdue).reduce((a, d) => a + d.outstandingPaise, 0), paidPaise: rows.reduce((a, d) => a + d.paidPaise, 0) },
-      payments: payments
-        // A UPI intent the parent opened and never claimed is noise, not history.
-        .filter((p) => !(p.method === "UPI" && p.status === "INITIATED"))
-        .map((p) => ({ id: p.id, amountPaise: p.amountPaise, method: p.method, status: p.status, reference: p.reference, paidAt: p.paidAt, createdAt: p.createdAt, receiptId: p.receipt?.id ?? null, serial: p.receipt?.serial ?? null, failedReason: p.failedReason })),
+      payments,
     },
   };
 }

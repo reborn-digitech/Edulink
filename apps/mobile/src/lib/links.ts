@@ -1,4 +1,5 @@
-import { WEB_PATH_PATTERN } from "@edulink/contracts";
+import { WEB_PATH_PATTERN, type RoleCode } from "@edulink/contracts";
+import { MENU } from "./nav";
 
 /**
  * The server writes web URLs into notifications (/teacher/attendance?classId=…,
@@ -39,6 +40,8 @@ const FLAT: Record<string, string> = {
   "/report-cards": "/(app)/exams",
   "/teacher/leave": "/(app)/leave",
   "/principal/leave": "/(app)/leave",
+  // A college's staff and the module staff: their own leave.
+  "/account/leave": "/(app)/leave",
   "/principal/staff": "/(app)/staff",
   "/student/practice": "/(app)/practice",
   "/parent/practice": "/(app)/practice",
@@ -106,6 +109,10 @@ const FLAT: Record<string, string> = {
   "/root/content-team": "/(app)",
   // Fees (September 2026): the family's page and the office's overview, dues and claims.
   "/parent/fees": "/(app)/fees",
+  // An adult college student's own, where a notice about a payment they made lands.
+  "/student/fees": "/(app)/fees",
+  // A college fee reminder to the adult student: their own money page.
+  "/student/money": "/(app)/money",
   "/admin/fees": "/(app)/fees",
   "/admin/fees/claims": "/(app)/fee-claims",
   "/admin/fees/dues": "/(app)/fees-dues",
@@ -184,6 +191,10 @@ const FLAT: Record<string, string> = {
   "/parent/academics": "/(app)/academics",
   "/student/registration": "/(app)/registration",
   "/student/voice": "/(app)/voice",
+  // The cases (24 Dec 2026). A matter of discipline is worked on the web by the office and the head; its student reads it here, with the code of conduct.
+  "/cases": "/(app)/cases",
+  "/staff/voice": "/(app)/complaint",
+  "/student/conduct": "/(app)/conduct",
   "/parent/record": "/(app)/record",
   "/student/record": "/(app)/record",
   "/student/clinical": "/(app)/clinical-logbook",
@@ -195,6 +206,9 @@ const FLAT: Record<string, string> = {
   "/parent/library": "/(app)/library",
   "/faculty/mentoring": "/(app)/academics-mentoring",
   "/alumni/college": "/(app)/alumni-college",
+  // A college's approvals (December 2026): the reminder of a paper that runs out, and the notice of a point that names the reader.
+  "/admin/approvals": "/(app)/approvals",
+  "/staff/points": "/(app)/my-points",
   "/admin/website": "/(app)/website",
   "/admin/certificates/issue": "/(app)/certificate-issue",
   // The homes of the roles the web names (WEB_HOME below), and the site's root: the phone's home tab.
@@ -228,17 +242,28 @@ const BY_ID: { prefix: string; pathname: string; param: string; not?: string[] }
   { prefix: "/faculty/offerings/", pathname: "/(app)/offering", param: "id" },
   { prefix: "/certificates/", pathname: "/(app)/certificate", param: "id" },
   { prefix: "/admin/records/", pathname: "/(app)/pupil-record", param: "membershipId" },
+  { prefix: "/admin/approvals/", pathname: "/(app)/approval", param: "approvalId", not: ["new", "points", "aicte"] },
+  // One case by its reference in a notice; access is asked again there (24 Dec 2026).
+  { prefix: "/cases/", pathname: "/(app)/case", param: "caseId", not: ["new", "discipline", "conduct", "report"] },
   { prefix: "/admin/fees/pupils/", pathname: "/(app)/fee-pupil", param: "studentMembershipId" },
 ];
 
-export function screenFor(url: string): ScreenTarget | null {
+/**
+ * `role` is given for an address the app was opened with, which can be the phone's own as well as the web's: a page of
+ * the reader's own menu wins, so a student's /hostel is their room and not the warden's home, the web's page of that name.
+ */
+export function screenFor(url: string, role?: RoleCode | null): ScreenTarget | null {
   const u = new URL(url, "https://app.local");
   const p = u.pathname.replace(/\/$/, "") || "/";
   const q = Object.fromEntries(u.searchParams.entries());
   const withQuery = (pathname: string): ScreenTarget => (Object.keys(q).length ? { pathname, params: q } : { pathname });
+  const own = `/(app)${p}`;
+  if (role && MENU[role].some((i) => i.screen === own)) return withQuery(own);
   const flat = FLAT[p];
   if (flat) return withQuery(flat);
   const seg = p.split("/");
+  // The open points: those of one letter stand under it, all of them are a part of the approvals screen.
+  if (p === "/admin/approvals/points") return q.approvalId ? { pathname: "/(app)/approval", params: { approvalId: q.approvalId } } : { pathname: "/(app)/approvals", params: { show: "points" } };
   if (p === "/student/practice/revision") return { pathname: "/(app)/quiz", params: { ...q, mode: "revision" } };
   if (p.startsWith("/student/practice/") && seg[3] && seg.length === 4) return { pathname: "/(app)/quiz", params: { ...q, mode: "topic", slug: seg[3] } };
   if (p.startsWith("/teacher/classes/") && seg[3] && seg[4] === "report-cards") return { pathname: "/(app)/report-cards", params: { classId: seg[3] } };
@@ -252,6 +277,8 @@ export function screenFor(url: string): ScreenTarget | null {
   if (p.startsWith("/remarks/c/") && seg[3]) return { pathname: "/(app)/messages/room", params: { conversationId: seg[3] } };
   if (p.startsWith("/remarks/") && seg[2] && seg.length === 3) return { pathname: "/(app)/messages/thread", params: { threadId: seg[2] } };
   if ((p.startsWith("/teacher/classes/") || p.startsWith("/principal/classes/") || p.startsWith("/admin/classes/")) && seg[3] && seg.length === 4 && seg[3] !== "new") return { pathname: "/(app)/classes/detail", params: { classId: seg[3] } };
+  // "thread" and "detail" are the phone's own pages under these three, not somebody's id.
+  if (p === "/mentoring/thread" || p === "/competitions/detail" || p === "/enquiries/detail") return null;
   if (p.startsWith("/mentoring/") && seg[2]) return { pathname: "/(app)/mentoring/thread", params: { threadId: seg[2] } };
   // The query goes with it (TA-168): a guardian's agenda names the child (?child=), whose Enrol the detail draws.
   if (p.startsWith("/competitions/") && seg[2] && seg[2] !== "new") return { pathname: "/(app)/competitions/detail", params: { ...q, competitionId: seg[2] } };

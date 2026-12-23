@@ -8,6 +8,7 @@ import { Button, Card, Empty, Failed, Loading, Row, Screen, Text, useToast } fro
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
+import { useCollege } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
 import { Confirm, Pill } from "../family/shared";
 import { must, openWeb } from "./shared";
@@ -120,12 +121,14 @@ export function CyclePill({ status }: { status: CycleView["status"] }) {
  * The card on the office's home while a cycle is open: its name and how
  * many applications wait, are offered and are accepted, opening the
  * pipeline on that cycle. Nothing while it loads, fails, or no cycle is open.
+ * A college admits by rounds and has no cycles, so none are asked for there.
  */
 export function OfficeAdmissionsCard() {
   const t = useT();
   const router = useRouter();
-  const query = useQuery({ queryKey: CYCLES_KEY, queryFn: async () => cyclesViewSchema.parse(unwrap(await api().get(CYCLES_PATH))) });
-  const open = query.data?.cycles.find((c) => c.status === "OPEN");
+  const college = useCollege();
+  const query = useQuery({ queryKey: CYCLES_KEY, enabled: !college, queryFn: async () => cyclesViewSchema.parse(unwrap(await api().get(CYCLES_PATH))) });
+  const open = college ? undefined : query.data?.cycles.find((c) => c.status === "OPEN");
   if (!open) return null;
   const n = (status: "SUBMITTED" | "OFFERED" | "ACCEPTED") => open.counts[status] ?? 0;
   return (

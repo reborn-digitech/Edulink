@@ -3,14 +3,15 @@ import { BookOpenIcon } from "@phosphor-icons/react/ssr";
 import { isCollegeKind, LIBRARY_ERESOURCE_KINDS } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
-import { libraryTable, listEResources } from "@/lib/college-campus";
+import { libraryTable, listEResources, tableYears } from "@/lib/college-campus";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
-import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
+import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
-import { Flash, Hidden, NotCollege, Table, money } from "@/components/college-office/parts";
+import { Flash, Hidden, NotCollege, Table } from "@/components/college-office/parts";
+import { LibraryTiles, YearChips } from "@/components/college-office/year-tables";
 import { eResourceAction, isbnImportAction } from "../../accounts/actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -24,26 +25,22 @@ export async function generateMetadata(): Promise<Metadata> {
  * office): e-resources with their opens, a publisher's ISBN list pasted in,
  * and the year's criterion-4 numbers.
  */
-export default async function LibraryCollegePage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function LibraryCollegePage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; year?: string }> }) {
   const ctx = await requireRole("LIBRARIAN", "ADMIN", "PRINCIPAL");
   const [t, locale, kind] = await Promise.all([getT(), getLocale(), institutionKindOf(ctx.schoolId)]);
   const sp = await searchParams;
   if (!isCollegeKind(kind ?? "SCHOOL")) return <NotCollege t={t} />;
   if (!(await isModuleOn(ctx.schoolId, "LIBRARY"))) return <ModuleOff page module="LIBRARY" t={t} college />;
-  const [eres, lt] = await Promise.all([listEResources(ctx), libraryTable(ctx.schoolId)]);
+  const years = await tableYears(ctx.schoolId);
+  const [eres, lt] = await Promise.all([listEResources(ctx), libraryTable(ctx.schoolId, years.find((y) => y === sp.year))]);
   const write = ctx.role !== "PRINCIPAL";
   const back = "/library/college";
   return (
     <div className="space-y-6">
       <PageHeader title={t("collegeOffice.libraryTitle")} description={t("collegeOffice.libraryIntro")} />
       <Flash ok={sp.ok} error={sp.error} />
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <StatTile label={t("collegeOffice.ltTitles")} value={lt.titles} />
-        <StatTile label={t("collegeOffice.ltPeriodicals")} value={lt.periodicals} />
-        <StatTile label={t("collegeOffice.ltEResources")} value={lt.eResources} hint={lt.eResourceClicks === 1 ? t("collegeOffice.ltOpensOne", { n: 1 }) : t("collegeOffice.ltOpens", { n: lt.eResourceClicks })} />
-        <StatTile label={t("collegeOffice.ltIssues", { year: lt.academicYear })} value={lt.issues} hint={t("collegeOffice.ltPerStudent", { n: lt.issuesPerStudent })} />
-        <StatTile label={t("collegeOffice.ltSpend")} value={money(lt.expenditurePaise, locale)} />
-      </div>
+      <YearChips years={years} current={lt.academicYear} base={back} t={t} />
+      <LibraryTiles lt={lt} t={t} locale={locale} />
       <Card>
         <CardHeader icon={<BookOpenIcon weight="duotone" className="size-5" />} title={t("collegeOffice.eResourcesTitle")} />
         <CardBody className="space-y-4">

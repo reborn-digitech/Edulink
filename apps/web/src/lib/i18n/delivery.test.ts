@@ -192,7 +192,7 @@ describe("the provider on the server", () => {
 
   it("puts no dictionary in the page: the layout passes the file's address, not its words", () => {
     const layout = readFileSync("src/app/layout.tsx", "utf8");
-    expect(layout).toMatch(/<I18nProvider locale=\{locale\} href=\{dictionary\}>/);
+    expect(layout).toMatch(/<I18nProvider locale=\{locale\} href=\{dictionary\} college=\{college\}>/);
     expect(layout).not.toMatch(/dictionaryFor\(/);
     expect(layout).toMatch(/rel="preload" href=\{dictionary\} as="fetch" crossOrigin="anonymous"/);
     // The provider is a client module: no language file may reach the bundle through it.

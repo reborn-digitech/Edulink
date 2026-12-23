@@ -9,10 +9,13 @@ import { audit } from "./audit";
 import { parseCsvRecords } from "./csv";
 import { isDateKey, todayKey } from "./dates";
 import { currentAcademicYear } from "./academic-year";
-import { financeTable } from "./accounts";
+import { purchaseSpend } from "./accounts";
+import { dateToDay } from "./fees";
+import { collegeZone, onRolls, rollOf, sessionsOf, staffDay } from "./on-the-rolls";
 import { consume } from "./rate-limit";
 import { campusDesk, collegeDesk, startYearOfKey, yearKeyOf } from "./college-office";
-import { liveAllotmentWhere, settleExpulsions } from "./hostel";
+import { HELD_TITLE, PRESENT_MEMBER } from "./library";
+import { bedFits, liveAllotmentWhere, settleExpulsions } from "./hostel";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 
@@ -190,37 +193,76 @@ export function isbnImportSentence(r: { added: number; already: number; invalid:
   return { key: one ? "campusForms.isbnAddedOneNamed" : "campusForms.isbnAddedManyNamed", vars: { ...vars, list: r.invalid.slice(0, 20).join(", ") } };
 }
 
+/** Whether the year asked for is the one running (or none was asked), and whether it has begun. */
+async function yearAsked(schoolId: string, r: { key: string; from: Date }, year?: string) {
+  return { current: !year || (await yearRange(schoolId)).key === r.key, begun: r.from <= new Date() };
+}
+
 /**
  * THE LIBRARY'S CRITERION-4 NUMBERS for a year (NAAC 4.2; the AICTE norms):
- * titles, copies, periodicals, e-resources and their opens, the year's
- * issues, members, issues per student, and the year's library spend (from the
- * accounts' finance table). For the IQAC builder; plain reads.
+ * the titles held (a catalogued book with no copy is not one), copies,
+ * periodicals, e-resources and their opens, the year's issues, present members, issues per student, and the year's library spend (by
+ * the heads on its bills, accounts.ts purchaseSpend). For the IQAC builder; plain reads.
+ *
+ * WHAT IS NOT KEPT OF A PAST YEAR IS NULL IN `kept` (CAMPUS-26). The catalogue and the members are today's: nothing
+ * says what was held or who had a card on a day gone by. A past year's loans are divided by that year's students
+ * (on-the-rolls.ts). The older fields stay numbers, today's, for a phone or a program that reads them as numbers.
  */
 export async function libraryTable(schoolId: string, year?: string) {
   const r = await yearRange(schoolId, year);
-  const [titles, copies, periodicals, eRows, issues, members, studentIssues, students, finance] = await Promise.all([
-    db.libraryTitle.count({ where: { schoolId } }),
+  const { current, begun } = await yearAsked(schoolId, r, year);
+  const inYear = { schoolId, issuedAt: { gte: r.from, lte: r.to } };
+  const [titles, copies, periodicals, eRows, issues, members, studentIssues, today, lentYet, spend] = await Promise.all([
+    db.libraryTitle.count({ where: { schoolId, ...HELD_TITLE } }),
     db.libraryCopy.count({ where: { schoolId, status: { notIn: ["WITHDRAWN", "LOST"] } } }),
     db.libraryTitle.count({ where: { schoolId, category: "PERIODICAL" } }),
     db.libraryEResource.findMany({ where: { schoolId, active: true }, select: { clicks: true } }),
-    db.libraryIssue.count({ where: { schoolId, issuedAt: { gte: r.from, lte: r.to } } }),
-    db.libraryMember.count({ where: { schoolId } }),
-    db.libraryIssue.count({ where: { schoolId, issuedAt: { gte: r.from, lte: r.to }, member: { kind: { in: ["PUPIL", "STUDENT_COLLEGE"] } } } }),
+    db.libraryIssue.count({ where: inYear }),
+    db.libraryMember.count({ where: { schoolId, ...PRESENT_MEMBER } }),
+    db.libraryIssue.count({ where: { ...inYear, member: { kind: { in: ["PUPIL", "STUDENT_COLLEGE"] } } } }),
     db.membership.count({ where: { schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null } }),
-    financeTable(schoolId, 5),
+    db.libraryIssue.findFirst({ where: { schoolId, issuedAt: { lte: r.to } }, select: { id: true } }),
+    purchaseSpend(schoolId, dateToDay(r.from), dateToDay(r.to)),
   ]);
+  const eResourceClicks = eRows.reduce((a, e) => a + e.clicks, 0);
+  // A year before the first loan ever recorded here has no loans on record, which is not the same as none.
+  const students = current ? today : begun && lentYet ? await studentsInYear(schoolId, startYearOfKey(r.key)) : 0;
+  const issuesPerStudent = students > 0 ? Math.round((studentIssues / students) * 100) / 100 : null;
   return {
     academicYear: r.key,
     titles,
     copies,
     periodicals,
     eResources: eRows.length,
-    eResourceClicks: eRows.reduce((a, e) => a + e.clicks, 0),
+    eResourceClicks,
     issues,
     members,
-    issuesPerStudent: students > 0 ? Math.round((studentIssues / students) * 100) / 100 : 0,
-    expenditurePaise: finance.years.find((y) => y.academicYear === r.key)?.libraryPaise ?? 0,
+    issuesPerStudent: issuesPerStudent ?? 0,
+    expenditurePaise: spend.libraryPaise ?? 0,
+    unheadedPaise: spend.unheadedPaise,
+    kept: {
+      titles: current ? titles : null,
+      copies: current ? copies : null,
+      periodicals: current ? periodicals : null,
+      eResources: current ? eRows.length : null,
+      eResourceClicks: current ? eResourceClicks : null,
+      members: current ? members : null,
+      issuesPerStudent: current ? (issuesPerStudent ?? 0) : issuesPerStudent,
+      expenditurePaise: spend.libraryPaise,
+    },
   };
+}
+
+/** The students on the rolls in a year's teaching session, as the councils' returns count them. */
+async function studentsInYear(schoolId: string, year: number): Promise<number> {
+  const session = (await sessionsOf(schoolId, [year])).get(year)!.session;
+  return (await rollOf(schoolId, await collegeZone(schoolId))).filter((s) => onRolls(s, session)).length;
+}
+
+/** The years a yearly table can be opened for: those the college keeps that have begun, the newest five, as "2023-24". */
+export async function tableYears(schoolId: string): Promise<string[]> {
+  const rows = await db.academicYear.findMany({ where: { schoolId, startDate: { lte: new Date() } }, orderBy: { startDate: "desc" }, take: 5, select: { startDate: true } });
+  return [...new Set(rows.map((y) => yearKeyOf(y.startDate)))];
 }
 
 export async function libraryTableFor(ctx: ActiveContext, year?: string) {
@@ -256,23 +298,25 @@ export async function saveHostelRules(ctx: ActiveContext, hostelId: string, inpu
  * pupil's key, and is told 409 that the boarder has just been moved — the
  * same as a press of an old page after the move, rather than "not found".
  */
-export async function changeRoom(ctx: ActiveContext, input: { allotmentId: string; roomId: string; bed: number }): Promise<{ allotmentId: string }> {
+export async function changeRoom(ctx: ActiveContext, input: { allotmentId: string; roomId: string; bed: number; confirmed?: boolean }): Promise<{ allotmentId: string }> {
   const d = await campusDesk(ctx, HOSTEL_DESK, "HOSTEL");
   const { timezone } = await db.school.findUniqueOrThrow({ where: { id: d.schoolId }, select: { timezone: true } });
   const today = todayKey(timezone);
   // A place whose expulsion has taken effect is no longer live (A3-S-15): it cannot move.
-  const a = await db.hostelAllotment.findFirst({ where: { id: input.allotmentId, schoolId: d.schoolId, ...liveAllotmentWhere(today) }, select: { id: true, membershipId: true, roomId: true, bed: true, feeDemandId: true } });
+  const a = await db.hostelAllotment.findFirst({ where: { id: input.allotmentId, schoolId: d.schoolId, ...liveAllotmentWhere(today) }, select: { id: true, membershipId: true, roomId: true, bed: true, feeDemandId: true, room: { select: { hostelId: true } } } });
   if (!a) {
     if (await justMoved(d.schoolId, input.allotmentId, today)) throw justMovedRefusal();
     throw new AccessError("hostel.refuseNoAllotment", "NOT_FOUND");
   }
-  const room = await db.hostelRoom.findFirst({ where: { id: input.roomId, schoolId: d.schoolId }, select: { id: true, beds: true } });
+  const room = await db.hostelRoom.findFirst({ where: { id: input.roomId, schoolId: d.schoolId }, select: { id: true, beds: true, hostelId: true, hostel: { select: { kind: true } } } });
   if (!room) throw new AccessError("hostel.refuseNoRoom", "NOT_FOUND");
   if (input.bed > room.beds) throw new RuleRefusal("hostel.refuseNoSuchBed", 422, { beds: room.beds }, "bed");
   if (room.id === a.roomId && input.bed === a.bed) return { allotmentId: a.id };
   const bedKey = `${room.id}:${input.bed}`;
   // A bed a live place holds is refused before the transaction; the unique key still decides two moves into one bed.
   if (await db.hostelAllotment.findFirst({ where: { schoolId: d.schoolId, activeBedKey: bedKey, ...liveAllotmentWhere(today) }, select: { id: true } })) throw new RuleRefusal("hostel.refuseBedTaken", 409, undefined, "bed");
+  // Into another hostel, the student's record and who that hostel is for are compared as when a bed is given (EXTRA-P09).
+  const fitConfirmed = room.hostelId !== a.room.hostelId && (await bedFits(d.schoolId, a.membershipId, room.hostel, input.confirmed === true));
   try {
     const id = await db.$tenantTransaction(async (raw) => {
       const tx = raw as typeof db;
@@ -289,7 +333,7 @@ export async function changeRoom(ctx: ActiveContext, input: { allotmentId: strin
       await tx.hostelLeave.updateMany({ where: { schoolId: d.schoolId, allotmentId: a.id, inAt: null, status: { in: ["AWAITING_CONSENT", "PENDING", "APPROVED"] } }, data: { allotmentId: created.id } });
       return created.id;
     });
-    await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "hostel.roomChange", targetType: "HostelAllotment", targetId: id, meta: { from: a.id, roomId: room.id, bed: input.bed } });
+    await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "hostel.roomChange", targetType: "HostelAllotment", targetId: id, meta: { from: a.id, roomId: room.id, bed: input.bed, ...(fitConfirmed ? { fitConfirmed: true } : {}) } });
     return { allotmentId: id };
   } catch (error) {
     if (error instanceof AccessError || error instanceof RuleRefusal) throw error;
@@ -334,13 +378,19 @@ export async function logSquadRound(ctx: ActiveContext, input: { hostelId: strin
  * THE HOSTEL'S CRITERION-5 NUMBERS for a year: hostels, beds, beds held now
  * and the occupancy, boarders over the year, incidents tagged to a hostel,
  * the squad's rounds and those flagged, and late returns. Plain reads.
+ *
+ * `kept` is the strength on ONE NAMED DAY (CAMPUS-26): today for the year running, 31 December for a past one, the day
+ * the higher-education survey counts the staff on (staffDay). The beds held then are read from the allotments, which
+ * carry their days. How many hostels and beds there were is not kept, and nor is a day before the first allotment.
  */
 export async function hostelTable(schoolId: string, year?: string) {
   const r = await yearRange(schoolId, year);
+  const { current, begun } = await yearAsked(schoolId, r, year);
   const fromKey = r.from.toISOString().slice(0, 10);
   const toKey = r.to.toISOString().slice(0, 10);
   const today = todayKey((await db.school.findUnique({ where: { id: schoolId }, select: { timezone: true } }))?.timezone ?? "Asia/Kolkata");
-  const [hostels, rooms, occupied, boarders, incidents, rounds, flagged, late] = await Promise.all([
+  const onKey = current ? today : begun ? staffDay(startYearOfKey(r.key), today) : null;
+  const [hostels, rooms, occupied, boarders, incidents, rounds, flagged, late, heldThen, firstBed] = await Promise.all([
     db.hostel.count({ where: { schoolId } }),
     db.hostelRoom.findMany({ where: { schoolId, kind: { not: "SICK_BAY" } }, select: { beds: true } }),
     db.hostelAllotment.count({ where: { schoolId, ...liveAllotmentWhere(today) } }),
@@ -349,9 +399,14 @@ export async function hostelTable(schoolId: string, year?: string) {
     db.hostelSquadRound.count({ where: { schoolId, at: { gte: r.from, lte: r.to } } }),
     db.hostelSquadRound.count({ where: { schoolId, flagged: true, at: { gte: r.from, lte: r.to } } }),
     db.hostelLeave.count({ where: { schoolId, late: true, fromAt: { gte: r.from, lte: r.to } } }),
+    // A place is given up on its last day, as a move to another bed writes it, so that day is the new bed's alone.
+    onKey ? db.hostelAllotment.count({ where: { schoolId, fromDate: { lte: onKey }, OR: [{ toDate: null }, { toDate: { gt: onKey } }], expulsions: { none: { status: "APPROVED", effectiveOn: { lte: onKey } } } } }) : 0,
+    db.hostelAllotment.findFirst({ where: { schoolId }, orderBy: { fromDate: "asc" }, select: { fromDate: true } }),
   ]);
   const beds = rooms.reduce((a, x) => a + x.beds, 0);
-  return { academicYear: r.key, hostels, beds, occupied, occupancyPercent: beds > 0 ? Math.round((occupied / beds) * 1000) / 10 : 0, boarders: boarders.length, incidents, squadRounds: rounds, flaggedRounds: flagged, lateReturns: late };
+  const occupancyPercent = beds > 0 ? Math.round((occupied / beds) * 1000) / 10 : 0;
+  const then = onKey && firstBed && firstBed.fromDate <= onKey ? heldThen : null;
+  return { academicYear: r.key, hostels, beds, occupied, occupancyPercent, boarders: boarders.length, incidents, squadRounds: rounds, flaggedRounds: flagged, lateReturns: late, kept: current ? { onKey, hostels, beds, occupied, occupancyPercent } : { onKey, hostels: null, beds: null, occupied: then, occupancyPercent: null } };
 }
 
 export async function hostelTableFor(ctx: ActiveContext, year?: string) {
@@ -368,7 +423,7 @@ export async function saveRouteCollege(ctx: ActiveContext, routeId: string, inpu
   const d = await collegeDesk(ctx, ["ADMIN"], "TRANSPORT");
   const route = await db.transportRoute.findFirst({ where: { id: routeId, schoolId: d.schoolId }, select: { id: true } });
   if (!route) throw new AccessError("collegeOffice.notFound", "NOT_FOUND");
-  if (input.kind === "LOOP" && (await db.transportAllotment.count({ where: { routeId: route.id, toDateKey: null } })) > 0) throw new AccessError("collegeOffice.refuseLoopHasRiders");
+  if (input.kind === "LOOP" && (await db.transportAllotment.count({ where: { routeId: route.id, toDateKey: null, student: { leftAt: null } } })) > 0) throw new AccessError("collegeOffice.refuseLoopHasRiders");
   const row = await db.transportRoute.update({ where: { id: route.id }, data: { kind: input.kind, feePerTermPaise: input.kind === "LOOP" ? 0 : input.feePerTermPaise }, select: { id: true, kind: true, feePerTermPaise: true } });
   await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "transport.routeCollege", targetType: "TransportRoute", targetId: route.id, meta: { ...input } });
   return row;

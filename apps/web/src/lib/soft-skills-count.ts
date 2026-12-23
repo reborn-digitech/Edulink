@@ -1,5 +1,6 @@
 import "server-only";
 import { softSkillsCompleted } from "@edulink/contracts";
+import { addDaysToKey, dateKeyInZone, zonedStartOfDay } from "./dates";
 import { db } from "./db";
 
 /**
@@ -35,4 +36,14 @@ export async function softSkillsCompletions(schoolId: string, studentIds: readon
     }
   }
   return out;
+}
+
+/** The trainings with a session held on a day from `from` to `to` (the college's own days) that a student sat in, each with the last such day: what the accreditation file counts (iqac-facts/activities.ts). */
+export async function trainingsHeld(schoolId: string, from: string, to: string, timeZone: string): Promise<{ id: string; title: string; at: string }[]> {
+  const sessions = await db.softSkillsSession.findMany({
+    where: { schoolId, cancelledAt: null, heldAt: { not: null }, startsAt: { gte: zonedStartOfDay(from, timeZone), lt: zonedStartOfDay(addDaysToKey(to, 1), timeZone) }, attendance: { some: { present: true } } },
+    orderBy: { startsAt: "asc" },
+    select: { startsAt: true, training: { select: { id: true, title: true } } },
+  });
+  return [...new Map(sessions.map((s) => [s.training.id, { ...s.training, at: dateKeyInZone(s.startsAt, timeZone) }])).values()];
 }

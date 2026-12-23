@@ -48,13 +48,14 @@ export const logbookStateSchema = z.enum(LOGBOOK_STATES);
 export type LogbookState = z.infer<typeof logbookStateSchema>;
 
 /**
- * THE COUNCILS' MINIMUM COUNTS PER PROGRAMME. Left empty on purpose (10 Oct
- * 2026): the INC's B.Sc. (N) syllabus states clinical HOURS per course and the
- * NMC's CBME logbook asks for certifiable competencies per subject, neither a
- * count of cases, procedures or skills per year that this logbook could be
- * held against, and no figure is written here that cannot be cited to the
- * council's own document. A builder who can cite one adds a row with its
- * source; the desk prints the list as it stands.
+ * THE COUNCILS' MINIMUM COUNTS PER PROGRAMME, a year and a broad kind. Empty,
+ * and not because no council states a number: the dental internship rules
+ * (Revised BDS Course, 3rd Amendment, 2011, Annexure A) and the B.Sc. Nursing
+ * regulations (Gazette 5 July 2021, pp. 442 to 450) both do, but for NAMED
+ * procedures (extractions, deliveries conducted), which an entry's four broad
+ * kinds cannot tell apart. The desk says so and quotes those figures
+ * (duties.clinical.requirementsDental, requirementsNursing); nothing is held
+ * against them until an entry can name its procedure.
  */
 export const clinicalRequirementSchema = z.object({
   /** INC | NMC | DCI | PCI: whose figure it is. */
@@ -155,6 +156,8 @@ export const clinicalPostingStudentSchema = z.object({
   waiting: z.number().int(),
   returned: z.number().int(),
   draft: z.number().int(),
+  /** The numbers written in the signed entries, added up per kind: one signed entry "Procedure × 6" is six, where `signed` counts the entry once. Absent from older servers. */
+  signedWork: z.array(z.object({ kind: logbookKindSchema, count: z.number().int() })).optional(),
 });
 
 export const clinicalPostingSchema = z.object({
@@ -197,6 +200,8 @@ export const logbookQueueRowSchema = z.object({
 });
 export type LogbookQueueRow = z.infer<typeof logbookQueueRowSchema>;
 
+/** GET /api/v1/duties/clinical?on= — with a day, the postings running on it; without, those nearest today. */
+export const clinicalDeskQuerySchema = z.object({ on: realDateKey.optional() });
 /** GET /api/v1/duties/clinical — the coordinator's desk; `offered` false at a college with neither clinical stream. */
 export const clinicalDeskSchema = z.object({
   offered: z.boolean(),
@@ -206,7 +211,7 @@ export const clinicalDeskSchema = z.object({
   canPost: z.boolean(),
   today: dateKey,
   sites: z.array(clinicalSiteSchema),
-  /** Today's postings first, then the rest by rotation and start. */
+  /** At most 300: with `on`, the postings of that day; without, every one running today and then those nearest today, before and after. The summary counts every posting. */
   postings: z.array(clinicalPostingSchema),
   /** Every SUBMITTED entry of the college, oldest first. */
   queue: z.array(logbookQueueRowSchema),
@@ -247,7 +252,7 @@ export const logbookEntrySchema = z.object({
 });
 export type LogbookEntry = z.infer<typeof logbookEntrySchema>;
 
-/** GET /api/v1/family/clinical — the student's postings (current first) and their whole logbook, newest first. */
+/** GET /api/v1/family/clinical — the student's postings (current first) and their logbook, newest first (the latest 500 entries; the summary counts every one). */
 export const familyClinicalSchema = z.object({
   offered: z.boolean(),
   today: dateKey,

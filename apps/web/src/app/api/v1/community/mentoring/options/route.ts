@@ -1,5 +1,5 @@
 import { communityMentoringOptionsSchema } from "@edulink/contracts";
-import { MAX_OPEN_REQUESTS, listMentorships, pairingOptions, requestableExperts } from "@/lib/mentoring";
+import { MAX_OPEN_REQUESTS, adultsDecideFor, listMentorships, pairingOptions, requestableExperts } from "@/lib/mentoring";
 import { apiFailure, ok } from "@/lib/api-v1";
 import { requireApiSession } from "@/lib/api-reads/shared";
 
@@ -26,6 +26,7 @@ export async function GET() {
         askable,
         openRequests: threads.filter((t) => t.status === "REQUESTED").length,
         maxOpenRequests: MAX_OPEN_REQUESTS,
+        adultsDecide: await adultsDecideFor(ctx, threads),
       }),
     );
   } catch (error) {

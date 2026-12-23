@@ -56,6 +56,8 @@ const LANGUAGE_LABEL: Record<MotherTongue, TranslationKey> = { ASSAMESE: "pupilR
 const NATIONALITY_LABEL: Record<Nationality, TranslationKey> = { INDIAN: "pupilRecord.natIndian", NEPALI: "pupilRecord.natNepali", BHUTANESE: "pupilRecord.natBhutanese", BANGLADESHI: "pupilRecord.natBangladeshi", SRI_LANKAN: "pupilRecord.natSriLankan", OTHER: "pupilRecord.natOther" };
 export const RELIGION_VALUES = PUPIL_RELIGIONS;
 const CATEGORY_LABEL: Record<(typeof PUPIL_CATEGORIES)[number], TranslationKey> = { GENERAL: "pupilRecord.catGeneral", SC: "pupilRecord.catSC", ST: "pupilRecord.catST", OBC: "pupilRecord.catOBC", VJ: "pupilRecord.catVJ", NT: "pupilRecord.catNT", SBC: "pupilRecord.catSBC" };
+/** The codes a college's list has and a school's has not. The rest read as they do on a school's record. */
+const COLLEGE_CATEGORY_LABEL: Partial<Record<string, TranslationKey>> = { EWS: "collegeOffice.socEWS", SEBC: "collegeOffice.socSEBC", NT_B: "collegeOffice.socNT_B", NT_C: "collegeOffice.socNT_C", NT_D: "collegeOffice.socNT_D" };
 const RELIGION_LABEL: Record<(typeof PUPIL_RELIGIONS)[number], TranslationKey> = { HINDU: "pupilRecord.relHindu", MUSLIM: "pupilRecord.relMuslim", CHRISTIAN: "pupilRecord.relChristian", SIKH: "pupilRecord.relSikh", BUDDHIST: "pupilRecord.relBuddhist", PARSI: "pupilRecord.relParsi", JAIN: "pupilRecord.relJain", OTHER: "pupilRecord.relOther" };
 
 export type RecordForm = Record<PupilRecordField, string>;
@@ -82,12 +84,20 @@ export function formFrom(record: PupilRecordView["record"]): RecordForm {
  * two dates as a day key or null. `omit` leaves fields out altogether —
  * the PEN once it is locked, which the server would refuse changed and which
  * has no business in the body at all, and the roll number from a family,
- * which is the office's to set.
+ * which is the office's to set. At a `college` the category goes by the
+ * college's own list, and only where it was changed, and the student's own
+ * phone and email go with it.
  */
-export function bodyFrom(form: RecordForm, omit: PupilRecordField[] = []): PupilRecordSave {
+export function bodyFrom(form: RecordForm, omit: PupilRecordField[] = [], college?: { record: PupilRecordView["record"]; studentPhone: string; studentEmail: string }): PupilRecordSave {
   const body: Record<string, string | null> = {};
   for (const field of ALL_FIELDS) if (!omit.includes(field)) body[field] = form[field].trim();
   for (const field of DATE_FIELDS) if (!omit.includes(field)) body[field] = form[field].trim() || null;
+  if (college) {
+    delete body.category;
+    if (form.category.trim() !== (college.record?.category ?? "")) body.socialCategory = form.category.trim();
+    body.studentPhone = college.studentPhone.trim();
+    body.studentEmail = college.studentEmail.trim();
+  }
   return body as PupilRecordSave;
 }
 
@@ -96,13 +106,13 @@ export function bodyFrom(form: RecordForm, omit: PupilRecordField[] = []): Pupil
  * differs from the record's, a blank asking for the field to be cleared (a
  * blank date as null). Nothing in it means there is nothing to ask.
  */
-export function changesFrom(form: RecordForm, record: PupilRecordView["record"]): RecordChangeFile["changes"] {
+export function changesFrom(form: RecordForm, record: PupilRecordView["record"], college = false): RecordChangeFile["changes"] {
   const changes: Record<string, string | null> = {};
   for (const field of ALL_FIELDS) {
     if (!ASKABLE.has(field)) continue;
     const value = form[field].trim();
     if (value === (record?.[field] ?? "").trim()) continue;
-    changes[field] = DATE_FIELDS.includes(field) && !value ? null : value;
+    changes[field === "category" && college ? "socialCategory" : field] = DATE_FIELDS.includes(field) && !value ? null : value;
   }
   return changes as RecordChangeFile["changes"];
 }
@@ -114,7 +124,7 @@ export function valueWords(t: Translate, field: PupilRecordField, value: string)
   if (field === "cwsnType") return value === CWSN_NONE ? t("pupilRecord.cwsnNone") : cwsnLabel(value);
   if (field === "motherTongue") return (LANGUAGE_VALUES as readonly string[]).includes(value) ? t(LANGUAGE_LABEL[value as MotherTongue]) : value;
   if (field === "nationality") return (NATIONALITY_VALUES as readonly string[]).includes(value) ? t(NATIONALITY_LABEL[value as Nationality]) : value;
-  if (field === "category") return (CATEGORY_VALUES as readonly string[]).includes(value) ? t(CATEGORY_LABEL[value as (typeof PUPIL_CATEGORIES)[number]]) : value;
+  if (field === "category") return (CATEGORY_VALUES as readonly string[]).includes(value) ? t(CATEGORY_LABEL[value as (typeof PUPIL_CATEGORIES)[number]]) : COLLEGE_CATEGORY_LABEL[value] ? t(COLLEGE_CATEGORY_LABEL[value]!) : value;
   if (field === "religion") return (RELIGION_VALUES as readonly string[]).includes(value) ? t(RELIGION_LABEL[value as (typeof PUPIL_RELIGIONS)[number]]) : value;
   return value;
 }
@@ -150,6 +160,9 @@ export function PupilRecordForm({ view, intro, busy, refusal, onSave, onAsk, ext
   const role = useRole();
   const { locale } = useLocale();
   const [form, setForm] = useState<RecordForm>(() => formFrom(view.record));
+  // A college's record: its own list of categories, and the student's own phone and email, which its office writes and the student reads.
+  const college = view.collegeCategories !== undefined;
+  const [own, setOwn] = useState({ studentPhone: view.record?.studentPhone ?? "", studentEmail: view.record?.studentEmail ?? "" });
   const [tried, setTried] = useState(false);
   // The family's form: read first, and typed in only once they have said they want something changed.
   const [asking, setAsking] = useState(false);
@@ -198,17 +211,18 @@ export function PupilRecordForm({ view, intro, busy, refusal, onSave, onAsk, ext
    * chip, so it still shows and goes back only as it is.
    */
   const coded = (field: "category" | "religion" | "motherTongue" | "nationality") => {
-    const codes: readonly string[] = field === "category" ? CATEGORY_VALUES : field === "religion" ? RELIGION_VALUES : field === "motherTongue" ? LANGUAGE_VALUES : NATIONALITY_VALUES;
+    const codes: readonly string[] = field === "category" ? (college ? (view.collegeCategories ?? []) : CATEGORY_VALUES) : field === "religion" ? RELIGION_VALUES : field === "motherTongue" ? LANGUAGE_VALUES : NATIONALITY_VALUES;
     const stored = view.record?.[field] ?? "";
     const options = [{ value: "", label: t("pupilRecord.notSaid") }, ...codes.map((code) => ({ value: code, label: valueWords(t, field, code) }))];
-    if (stored && !codes.includes(stored)) options.push({ value: stored, label: stored });
-    const hintKey = HINT[field];
+    if (stored && !codes.includes(stored)) options.push({ value: stored, label: valueWords(t, field, stored) });
+    const hintKey = field === "category" && college ? (view.collegeCategories ? undefined : ("collegeOffice.stateFirst" as const)) : HINT[field];
+    const wrong = issue(field) ?? (field === "category" ? (refusal?.issues.socialCategory ?? refusal?.issues["changes.socialCategory"]) : undefined);
     return (
       <View key={field} style={{ gap: th.space[1] }}>
-        <Chips label={fieldLabel(t, field)} value={form[field]} options={options} onChange={(v) => set(field, v)} disabled={!editable} />
-        {hintKey || issue(field) ? (
-          <Text variant="xs" tone={issue(field) ? "danger" : "subtle"}>
-            {issue(field) ?? t(hintKey!)}
+        <Chips label={fieldLabel(t, field)} value={form[field]} options={options} onChange={(v) => { set(field, v); if (college && field === "category" && v === "EWS" && !familySide) set("ews", "yes"); }} disabled={!editable} />
+        {hintKey || wrong ? (
+          <Text variant="xs" tone={wrong ? "danger" : "subtle"}>
+            {wrong ?? t(hintKey!)}
           </Text>
         ) : null}
       </View>
@@ -264,7 +278,7 @@ export function PupilRecordForm({ view, intro, busy, refusal, onSave, onAsk, ext
   const ask = () => {
     setTried(true);
     if (dateBad) return;
-    const changes = changesFrom(form, view.record);
+    const changes = changesFrom(form, view.record, college);
     if (Object.keys(changes).length === 0) {
       setProblem(t("recordChanges.nothingChanges"));
       return;
@@ -316,6 +330,25 @@ export function PupilRecordForm({ view, intro, busy, refusal, onSave, onAsk, ext
           {t("pupilRecord.optional")}
         </Text>
         {OPTIONAL_FIELDS.map((field) => input(field, true))}
+        {college && (!familySide || view.record?.studentPhone !== undefined)
+          ? (["studentPhone", "studentEmail"] as const).map((f) => {
+              const label = t(f === "studentPhone" ? "collegeOffice.studentPhone" : "collegeOffice.studentEmail");
+              return (
+                <Field
+                  key={f}
+                  label={label}
+                  hint={t(familySide ? "collegeOffice.ownContactOffice" : "pupilRecord.optional")}
+                  value={familySide ? own[f] || "—" : own[f]}
+                  onChangeText={(v) => setOwn((was) => ({ ...was, [f]: v }))}
+                  maxLength={f === "studentPhone" ? 24 : 200}
+                  editable={!familySide && editable}
+                  autoCapitalize="none"
+                  keyboardType={f === "studentPhone" ? "phone-pad" : "email-address"}
+                  error={refusal?.issues[f]}
+                />
+              );
+            })
+          : null}
       </View>
       <View style={{ gap: th.space[3], paddingTop: th.space[2], borderTopWidth: 1, borderTopColor: th.border }}>
         <Text variant="base" bold accessibilityRole="header" level={3}>
@@ -355,7 +388,7 @@ export function PupilRecordForm({ view, intro, busy, refusal, onSave, onAsk, ext
           busy={busy}
           onPress={() => {
             setTried(true);
-            if (!dateBad) onSave?.(bodyFrom(form, omitted));
+            if (!dateBad) onSave?.(bodyFrom(form, omitted, college ? { record: view.record, ...own } : undefined));
           }}
         />
       ) : null}

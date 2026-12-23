@@ -203,8 +203,8 @@ describe("R-21: a council return's no-history fields are frozen at generation", 
 
     const again = await councilDocument(school, "PCI_INSPECTION", year, null);
     expect(again.figures).toEqual(filed);
-    expect(JSON.stringify(again.document)).toContain("ASSISTANT_PROFESSOR");
-    expect(JSON.stringify(again.document)).not.toContain("\"PROFESSOR\"");
+    expect(JSON.stringify(again.document)).toContain("\"Assistant professor\"");
+    expect(JSON.stringify(again.document)).not.toContain("\"Professor\"");
     // The data audit's regeneration reads the same snapshot.
     expect((await buildFiling(school, "PCI_INSPECTION", year, null)).figures).toEqual(filed);
     // The open year, with no filing, reads the rows as they stand.

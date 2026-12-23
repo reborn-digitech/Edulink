@@ -66,9 +66,10 @@ describe("which doors the assistant may ever read for a person", () => {
     expect(readableDoorsFor("PARENT").map((e) => e.path)).toContain("/api/v1/fees/family");
     expect(readableDoorsFor("LIBRARIAN").map((e) => e.path)).toContain("/api/v1/library/overdue");
     expect(readableDoorsFor("LIBRARIAN").map((e) => e.path)).not.toContain("/api/v1/fees/overview");
-    // A duty's desk is a FACULTY's only holding the duty.
-    expect(readableDoor("/api/v1/duties/exam-squad", "FACULTY", [])).toBeNull();
-    expect(readableDoor("/api/v1/duties/exam-squad", "FACULTY", ["EXAM_SQUAD"])).not.toBeNull();
+    // A duty's desk is a FACULTY's only holding the duty; the examination squad's, with its cases of unfair means, is read for nobody.
+    expect(readableDoor("/api/v1/duties/lab", "FACULTY", [])).toBeNull();
+    expect(readableDoor("/api/v1/duties/lab", "FACULTY", ["LAB_INCHARGE"])).not.toBeNull();
+    expect(readableDoor("/api/v1/duties/exam-squad", "FACULTY", ["EXAM_SQUAD"])).toBeNull();
   });
 
   it("has a loader for exactly the doors it may read (scripts/assistant-doors.ts writes the file from the catalog)", () => {

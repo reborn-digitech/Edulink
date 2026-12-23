@@ -8,7 +8,7 @@ import { AccessError, NotACollegeError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import type { ActiveContext } from "./session";
 import { presetOf } from "./streams";
-import { assertModuleOn } from "./modules";
+import { assertModuleOn, institutionKindOf } from "./modules";
 
 /**
  * DUTIES ON A COLLEGE TEACHER'S ROLE (the owner's decision of 5 October
@@ -153,7 +153,8 @@ export async function setHeadDuty(ctx: ActiveContext, membershipId: string, held
   const next = held ? [...others, "HEAD_PAGES"] : others;
   await db.membership.update({ where: { id: member.id }, data: { dutiesJson: JSON.stringify(next) } });
   await audit({ schoolId: ctx.schoolId, actorUserId: ctx.user.id, action: "people.headDuty.set", targetType: "Membership", targetId: member.id, meta: { duty: "HEAD_PAGES", held } });
-  if (held) await notify({ userId: member.userId, schoolId: ctx.schoolId, kind: "SYSTEM", titleKey: "headDuty.notifyGivenTitle", bodyKey: "headDuty.notifyGivenBody", url: "/principal/leave" });
+  // A college has no teacher reviews.
+  if (held) await notify({ userId: member.userId, schoolId: ctx.schoolId, kind: "SYSTEM", titleKey: "headDuty.notifyGivenTitle", bodyKey: isCollegeKind(await institutionKindOf(ctx.schoolId)) ? "headDuty.notifyGivenBodyCollege" : "headDuty.notifyGivenBody", url: "/principal/leave" });
   return { membershipId: member.id, held };
 }
 // end owner-batch-item9

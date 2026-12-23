@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { requireUser } from "@/lib/tenancy";
+import { AccessError, requireUser } from "@/lib/tenancy";
+import { EmptyState } from "@/components/ui/states";
 import { getCard, gradingHintKey } from "@/lib/report-cards";
 import { SUBJECT_KEY, type QuizSubject } from "@/lib/quiz";
 import { formatDateKey } from "@/lib/dates";
@@ -10,12 +11,17 @@ import { getLocale, getT } from "@/lib/i18n/server";
 import { reportCardDefaultLabel } from "@/lib/certificate-names";
 import { PersonLink } from "@/components/person-link";
 import Link from "next/link";
-import { ArrowLeftIcon, DownloadSimpleIcon } from "@phosphor-icons/react/ssr";
+import { ArrowLeftIcon, DownloadSimpleIcon, LockSimpleIcon } from "@phosphor-icons/react/ssr";
 import { PrintButton } from "../../reports/[studentMembershipId]/print-button";
 import { SignPaper } from "@/components/certificates/sign-paper";
 import { fontStack } from "@/lib/fonts";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { signerLine } from "@/lib/signer-line";
+import { Button } from "@/components/ui/button";
+import { isCollegeKind } from "@/lib/institution";
+import { homeFor } from "@/lib/role-home";
+import { menuKinds } from "@/lib/school-only-page";
+import type { ActiveContext } from "@/lib/session";
 // Vidura pass 2 (17 Oct 2026): "Explain this to me" beside each line, for the pupil and their family.
 import { ExplainThis } from "@/components/assistant/explain-this";
 
@@ -26,6 +32,9 @@ export async function generateMetadata(): Promise<Metadata> {
   robots: { index: false, follow: false },
 };
 }
+
+/** Where the reader lands after signing in. */
+const ownHome = async (session: ActiveContext) => (session.role ? homeFor(session.role, session.schoolId) : "/");
 
 /**
  * One report card, as it will be printed.
@@ -44,7 +53,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * `getCard` returns null rather than throwing when the reader is not allowed —
  * a draft to a parent, another school's card to anybody — and this renders that
  * as a 404. Not "forbidden": a card somebody may not read should not confirm
- * that it exists.
+ * that it exists. The one exception is a guardian whose own child, an adult at
+ * a college, has not shared their results: they are told so.
  */
 export default async function ReportCardPage({
   params,
@@ -62,11 +72,34 @@ export default async function ReportCardPage({
   const session = await requireUser();
   const { cardId } = await params;
   const { from } = await searchParams;
-  // Only a path of our own is a way back; anything else is the cards tab.
-  const backHref = from && from.startsWith("/") && !from.startsWith("//") && !from.includes("\\") ? from : "/exams?tab=cards";
 
-  const card = await getCard(session, cardId);
+  const read = await getCard(session, cardId).catch((error: unknown) => {
+    if (error instanceof AccessError && error.key === "consent.refuseNotGranted") return "NOT_SHARED" as const;
+    throw error;
+  });
+  if (read === "NOT_SHARED") {
+    return (
+      <EmptyState
+        heading="h1"
+        icon={<LockSimpleIcon weight="duotone" className="size-8" />}
+        title={t("familyGaps.notSharedTitle")}
+        description={t("consent.refuseNotGranted")}
+        action={
+          <Button asChild size="sm" variant="secondary">
+            <Link href={await ownHome(session)}>{t("collegeOffice.goHome")}</Link>
+          </Button>
+        }
+      />
+    );
+  }
+  const card = read;
   if (!card) notFound();
+  // Only a path of our own is a way back; anything else is the cards tab, which no college has (exams/layout.tsx): there a
+  // student goes back to their results, and anybody else to their own home.
+  const kinds = await menuKinds(session);
+  const atCollege = kinds.length > 0 && kinds.every((kind) => isCollegeKind(kind));
+  const named = from && from.startsWith("/") && !from.startsWith("//") && !from.includes("\\") ? from : null;
+  const backHref = named ?? (!atCollege ? "/exams?tab=cards" : session.role === "STUDENT" ? "/student/exams" : await ownHome(session));
 
   const logoUrl = card.school.logoPath ? `/api/files/${card.school.logoPath}` : null;
   const { layout, scale } = card;
@@ -86,6 +119,17 @@ export default async function ReportCardPage({
   const childOf = session.role === "PARENT" ? card.studentMembershipId : undefined;
   // A descriptor still the English default reads in the reader's language (A3-states-18); one the office typed, as typed.
   const scaleLine = scale.bands.map((b) => `${b.label} ${b.minPercent}%${b.descriptor ? ` ${reportCardDefaultLabel(b.descriptor, t)}` : ""}`).join(" · ");
+  /** A subject's papers (or terms), each on a line: its name, its mark and its weight. */
+  const partsOf = (subject: (typeof card.subjects)[number]) =>
+    subject.parts.map((part) =>
+      [
+        part.label,
+        part.scoreMilli !== null && part.pointsMilli ? `${formatMilli(part.scoreMilli)}/${formatMilli(part.pointsMilli)}` : part.percent !== null ? `${part.percent.toFixed(1)}%` : "",
+        part.weight !== null ? `(${Math.round(part.weight)}%)` : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
   const cell = "py-2 text-fg print:text-black";
   const head = "py-2 font-medium";
   const headRow = "border-b border-border text-left text-xs text-fg-muted print:border-black/20 print:text-black/70";
@@ -212,24 +256,24 @@ export default async function ReportCardPage({
                     <th scope="col" className={head}>
                       {t("reportView.subject")}
                     </th>
-                    <th scope="col" className={head}>
+                    <th scope="col" className={`${head} max-sm:hidden print:table-cell`}>
                       {card.scope === "YEAR" ? t("reportView.terms") : t("reportView.papers")}
                     </th>
                     {showMarksColumn && (
-                      <th scope="col" className={`${head} text-right`}>
+                      <th scope="col" className={`${head} text-right max-sm:pl-2`}>
                         {t("reportView.mark")}
                       </th>
                     )}
-                    <th scope="col" className={`${head} text-right`}>
+                    <th scope="col" className={`${head} text-right max-sm:pl-2`}>
                       {t("reportView.percent")}
                     </th>
                     {showGradeColumn && (
-                      <th scope="col" className={`${head} text-right`}>
+                      <th scope="col" className={`${head} text-right max-sm:pl-2`}>
                         {t("reportView.grade")}
                       </th>
                     )}
                     {showPointsColumn && (
-                      <th scope="col" className={`${head} text-right`}>
+                      <th scope="col" className={`${head} text-right max-sm:pl-2`}>
                         {t("reportView.points")}
                       </th>
                     )}
@@ -240,29 +284,29 @@ export default async function ReportCardPage({
                     <tr key={subject.subject} className={bodyRow}>
                       <td className={`${cell} pr-3 font-medium`}>
                         {subject.subject}
+                        {/* On a phone the papers stand under their subject, so that the grade is in view without scrolling sideways. */}
+                        {partsOf(subject).map((line, index) => (
+                          <span key={index} className="block text-xs font-normal tabular-nums text-fg-muted sm:hidden print:hidden">
+                            {line}
+                          </span>
+                        ))}
                         {explainer ? <ExplainThis className="flex" about={{ kind: "REPORT_LINE", id: `${card.id}:s${subjectIndex}`, ...(childOf ? { childId: childOf } : {}) }} label={subject.subject} /> : null}
                       </td>
-                      <td className={`${cell} pr-3 text-xs text-fg-muted print:text-black/70`}>
-                        {subject.parts.map((part, index) => (
+                      <td className={`${cell} pr-3 text-xs text-fg-muted max-sm:hidden print:table-cell print:text-black/70`}>
+                        {partsOf(subject).map((line, index) => (
                           <span key={index} className="block whitespace-nowrap tabular-nums">
-                            {part.label}
-                            {part.scoreMilli !== null && part.pointsMilli
-                              ? ` ${formatMilli(part.scoreMilli)}/${formatMilli(part.pointsMilli)}`
-                              : part.percent !== null
-                                ? ` ${part.percent.toFixed(1)}%`
-                                : ""}
-                            {part.weight !== null ? ` (${Math.round(part.weight)}%)` : ""}
+                            {line}
                           </span>
                         ))}
                       </td>
                       {showMarksColumn && (
-                        <td className={`${cell} text-right tabular-nums`}>
+                        <td className={`${cell} text-right max-sm:pl-2 tabular-nums`}>
                           {subject.scoreMilli !== null && subject.scoreMilli !== undefined && subject.pointsMilli ? `${formatMilli(subject.scoreMilli)}/${formatMilli(subject.pointsMilli)}` : "—"}
                         </td>
                       )}
-                      <td className={`${cell} text-right tabular-nums`}>{subject.percent === null ? "—" : `${subject.percent.toFixed(1)}%`}</td>
-                      {showGradeColumn && <td className={`${cell} text-right font-semibold`}>{subject.letter ?? "—"}</td>}
-                      {showPointsColumn && <td className={`${cell} text-right tabular-nums`}>{subject.points === null ? "—" : subject.points}</td>}
+                      <td className={`${cell} text-right max-sm:pl-2 tabular-nums`}>{subject.percent === null ? "—" : `${subject.percent.toFixed(1)}%`}</td>
+                      {showGradeColumn && <td className={`${cell} text-right max-sm:pl-2 font-semibold`}>{subject.letter ?? "—"}</td>}
+                      {showPointsColumn && <td className={`${cell} text-right max-sm:pl-2 tabular-nums`}>{subject.points === null ? "—" : subject.points}</td>}
                     </tr>
                   ))}
                 </tbody>
@@ -444,7 +488,7 @@ export default async function ReportCardPage({
                       <img src={card.seal} alt={t("signatures.sealTitle")} className="size-14 object-contain" data-testid="card-seal" />
                     ) : null}
                   </div>
-                  <div className="border-t border-border pt-2 print:border-black/40">{slot === "LEFT" ? layout.signatureLeft : slot === "RIGHT" ? layout.signatureRight : t("reportView.signatureParent")}</div>
+                  <div className="border-t border-border pt-2 print:border-black/40">{slot === "PARENT" ? t("reportView.signatureParent") : reportCardDefaultLabel(slot === "LEFT" ? layout.signatureLeft : layout.signatureRight, t)}</div>
                   {signer && (
                     <div className="mt-0.5 text-[0.6875rem]" data-testid={`card-signer-${slot.toLowerCase()}`}>
                       {signer}

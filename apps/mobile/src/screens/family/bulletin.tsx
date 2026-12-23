@@ -177,7 +177,7 @@ function PostCard({ post, headers, onReact, onOpen, family = false }: { post: Po
   const pending = post.status === "PENDING";
   const rejected = post.status === "REJECTED";
   const where = post.scope === "CLASS" ? (post.className ?? t("bulletin.classField")) : t("bulletin.wholeSchool");
-  const meta = [where, relativeTime(post.createdAt, locale), post.audience !== "ALL" ? t(AUDIENCE[post.audience]) : null, post.audienceGrade ? t("practice.classN", { n: post.audienceGrade }) : null].filter(Boolean).join(" · ");
+  const meta = [where, relativeTime(post.createdAt, locale), post.audience !== "ALL" ? t(AUDIENCE[post.audience]) : null, post.audienceGrade ? t("bulletin.audienceGradeN", { n: post.audienceGrade }) : null].filter(Boolean).join(" · ");
   return (
     <Card>
       {post.pinned && !pending && !rejected ? <Pill tone="accent" label={t("bulletin.pinnedBySchool")} /> : null}

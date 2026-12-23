@@ -53,6 +53,23 @@ export const NEVER_DOORS: { path: RegExp; why: string }[] = [
   { path: /\/health(?:\/|$)/, why: "a child's health card, its check-ups and who read it: health data, never handed to the model (decisions 0002, 0005)" },
   { path: /\/incidents(?:\/|$)/, why: "the incident log: safeguarding text about children, never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/(?:family\/record|office\/pupil-records|office\/record-changes)(?:\/|$)/, why: "the pupil record (category, religion, income, previous schools) and its change requests: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/academics\/placing(?:\/|$)/, why: "each college student's social category, kind of seat and whom that seat was set aside for: never handed to the model (decisions 0002, 0005)" },
+  // The same two decisions, for the words of a complaint, a report or a case (23 Dec 2026). tests/gap-leaks.test.ts reads the whole catalog for others.
+  { path: /^\/api\/v1\/(?:iqac\/grievances|voice)(?:\/|$)/, why: "students' complaints, ragging and harassment among them, with their words and who complained: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/iqac\/committees(?:\/|$)/, why: "the committees' meetings: what the ICC and the anti-ragging committee decided on a complaint, never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/iqac\/teachers-counted(?:\/|$)/, why: "the year's teachers by name, with why the college leaves one out, a year on leave among the reasons: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/admin\/safety(?:\/|$)/, why: "the safety centre: what was reported about whom and by whom, and the log of who did what, never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/hostel\/(?:expulsions|squad-rounds)(?:\/|$)/, why: "a boarder's expulsion with the incident it rests on, and what an anti-ragging round found: safeguarding text, never handed to the model (decisions 0002, 0005)" },
+  // The owner's word of 23 December 2026, "Close the private ones": what is private in part is taken out in summary.ts (TAKEN_OUT).
+  { path: /^\/api\/v1\/academics\/mentoring(?:\/|$)/, why: "a college mentor's notes about a student, a referral to counselling among them: never handed to the model (decision 0002)" },
+  { path: /^\/api\/v1\/shared\/mentoring\/\{/, why: "what a student and an outside mentor wrote to each other: never handed to the model (decision 0002)" },
+  { path: /^\/api\/v1\/duties\/(?:exam-squad|anti-ragging)(?:\/|$)/, why: "cases of unfair means in an examination, and when a ragging complaint came and how it stands: never handed to the model (decision 0002)" },
+  // approvals-cases (24 Dec 2026): each named, before the doors are there.
+  { path: /^\/api\/v1\/cases(?:\/|$)/, why: "a case of harassment, ragging or discipline: its people, words and papers, never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/conduct(?:\/|$)/, why: "the code of conduct and who has signed it, kept beside the case desk: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/committees(?:\/|$)/, why: "the members of the two confidential committees, and who confirmed them: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/approvals(?:\/|$)/, why: "the councils' letters to the college with their conditions and show-cause notices: the college's own confidential papers, never handed to the model (decision 0005)" },
+  { path: /^\/api\/v1\/my-points(?:\/|$)/, why: "a council's points put to a person by name, with their reply: never handed to the model (decisions 0002, 0005)" },
 ];
 
 /** What a door's summary says that keeps it out: a file, a stream, or a read that writes. */

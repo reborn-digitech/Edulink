@@ -62,7 +62,8 @@ web panel / phone tab ──► /api/v1/assistant/* (catalog doors, module ASSIS
   candidates are the catalog's GET doors the role passes (`permits` with the person's duties, the school's module
   on) that answer JSON and change nothing on a read (never a PDF, a CSV, a stream, a door that marks a thread
   read, records a circular as seen, tells students or is audited; never the operator's, the assistant's own or a
-  list of people to write to; `doors.ts` `NEVER_DOORS` names each with its reason) and whose parameters the
+  list of people to write to; `doors.ts` `NEVER_DOORS` names each with its reason, and `summary.ts` `TAKEN_OUT` the
+  private facts taken out of an answer that is otherwise read: decision 0002, 23 December 2026) and whose parameters the
   person's context fills (their own membership, a guardian's children at the conversation's school one by one, a
   month, a year, a class or a term the question names; a report card read row by row from the person's own cards
   door). They are ranked by embedding similarity between the question and the door's entry in the help index

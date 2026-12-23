@@ -10,6 +10,7 @@ import { unwrap } from "@/lib/query";
 import { formatWith, latn as latnOf, weekdayName as weekdayNameOf } from "@/lib/dates";
 import { webPathUrl } from "@/lib/links";
 import { useLocale, useT } from "@/lib/i18n";
+import { useChildWords } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
 import { KEYS, keyStore } from "@/lib/storage";
 
@@ -213,8 +214,9 @@ export function useSwitcherChildren(fromAnswer: FamilyChild[] | undefined, refus
 export function ChildSwitcher({ pupils, selectedId, onSelect }: { pupils: FamilyChild[]; selectedId: string | null; onSelect: (studentMembershipId: string) => void }) {
   const th = useTheme();
   const t = useT();
-  if (pupils.length < 2) return null;
   const active = selectedId ?? firstChild(pupils)?.studentMembershipId;
+  useChildWords(pupils.find((c) => c.studentMembershipId === active)?.schoolId);
+  if (pupils.length < 2) return null;
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel={t("parent.chooseChild")} contentContainerStyle={{ gap: th.space[2] }}>
       {pupils.map((child) => {

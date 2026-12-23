@@ -108,8 +108,16 @@ export function RegisterForm({ register, timezone }: { register: StaffRegisterVi
                   <Avatar avatarKey={row.avatarKey} name={row.name} size="sm" />
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-fg">{row.name}</span>
-                    <span className="block text-xs text-fg-muted">{t(ROLE_META[row.role as Role]?.labelKey ?? "role.teacher")}</span>
+                    <span className="block text-xs text-fg-muted">
+                      {t(ROLE_META[row.role as Role]?.labelKey ?? "role.teacher")}
+                      {row.ownCheckInMinute != null && ` · ${t("staffAttendance.startsAt", { time: minuteToClock(row.ownCheckInMinute) })}`}
+                    </span>
                   </span>
+                  {row.duty && (
+                    <Badge tone="info" size="sm" className="ml-auto">
+                      {t("staffAttendance.duty")}
+                    </Badge>
+                  )}
                   {row.onLeave && (
                     <Badge tone="neutral" size="sm" className="ml-auto">
                       {t("staffAttendance.onLeave")}
@@ -141,6 +149,7 @@ export function RegisterForm({ register, timezone }: { register: StaffRegisterVi
                       {time && ` · ${time}`}
                     </p>
                   )}
+                  {row.lastOutAt && <p className="text-xs text-fg-muted">{t("staffAttendance.lastOut", { time: formatInZone(new Date(row.lastOutAt), timezone, { timeStyle: "short" }, locale) })}</p>}
                 </div>
               </fieldset>
             </li>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { NAAC_METRIC_KINDS } from "./naac";
-import { iqacCycleSchema } from "./iqac";
+import { iqacCycleSchema, missingLineSchema, rankingBasisSchema } from "./iqac";
 import { roleSchema } from "./auth";
 
 /**
@@ -153,6 +153,11 @@ export const benchmarksSchema = benchmarkStatusSchema.extend({
   canSign: z.boolean(),
   naac: z.array(z.object({ formula: z.string(), type: z.string(), benchmark: z.number() })),
   nirfBands: z.array(z.object({ code: z.string(), min: z.number() })),
+  /** The metric list the college's cycle is read by, and the five bands of the council's own sheet for it, 4 first. Absent on the older lists and from older servers. */
+  list: z.string().optional(),
+  bands: z.array(z.object({ code: z.string(), text: z.string(), bands: z.array(z.string()) })).optional(),
+  /** On an older list: each measured metric by its number and its words, with the scale it is scored on (`bands`, 4 first, where the scale is one of bands). Absent on the lists of 2023 and from older servers. */
+  metrics: z.array(z.object({ code: z.string(), text: z.string(), type: z.string(), benchmark: z.number(), bands: z.array(z.string()).optional() })).optional(),
 });
 export type Benchmarks = z.infer<typeof benchmarksSchema>;
 /** POST /api/v1/iqac/benchmarks/sign — the IQAC coordinator signs the list they read; `version` must be the list's current one (409 otherwise). */
@@ -207,6 +212,29 @@ export const nbaInputsSchema = z.object({
 });
 export type NbaInputs = z.infer<typeof nbaInputsSchema>;
 
+/** Figures by year, the first calendar year of the academic year or the year in which a batch entered; the codes are those of apps/web/src/lib/nba-rules.ts, which the server checks. Null: not recorded. */
+const nbaFiguresByYearSchema = z.record(z.string().regex(/^2\d{3}$/), z.record(z.string().max(48), z.number().min(0).max(100_000).nullable()));
+/** The report formats by hand: the phone reads this file, and the file they stand in would bring the Board's whole tables into its bundle. The web's types hold the two lists equal (nba-what-if-facts.ts). */
+const WHAT_IF_FORMATS = ["TIER1_2024", "TIER2_2025"] as const;
+const nbaWhatIfProgrammeSchema = z.object({ id: z.string().min(1).max(64), level: z.enum(["UG", "PG"]), allied: z.boolean(), batches: nbaFiguresByYearSchema });
+/**
+ * What a "what if" of a programme's report in the Board's present format is worked from: every figure its items read, and
+ * the college's own marks. It holds its `format`, so that a scenario is always worked by the rules it was made on; one
+ * saved before has none and is of the former format (nbaInputsSchema).
+ */
+export const nbaWhatIfSchema = z.object({
+  format: z.enum(WHAT_IF_FORMATS),
+  programmeId: z.string().min(1).max(64),
+  programmes: z.array(nbaWhatIfProgrammeSchema).min(1).max(100),
+  performance: z.object({ "4.3": nbaFiguresByYearSchema, "4.4": nbaFiguresByYearSchema, "4.5": nbaFiguresByYearSchema }),
+  teachers: nbaFiguresByYearSchema,
+  /** The college's first year, item 9.1. */
+  college: z.object({ programmes: z.array(nbaWhatIfProgrammeSchema).max(100), teachers: nbaFiguresByYearSchema }),
+  /** The college's own marks by item; an item left out is open. */
+  judged: z.record(z.string().max(10), z.number().min(0).max(1000)),
+});
+export type NbaWhatIf = z.infer<typeof nbaWhatIfSchema>;
+
 export const nbaInsightSchema = z.object({
   code: z.string(),
   criterion: z.string(),
@@ -226,6 +254,8 @@ export const nbaInsightSchema = z.object({
   pointsPerUnit: z.number(),
   sentence: z.string(),
   cta: insightCtaSchema,
+  /** One of ITEM_LABELS (./nba-formats.ts), as a plain string. An OPEN item has no mark: its `marks` is 0 here and is not to be shown. */
+  itemLabel: z.string().optional(),
 });
 export type NbaInsight = z.infer<typeof nbaInsightSchema>;
 
@@ -247,6 +277,14 @@ export const nbaInsightsSchema = z.object({
   selfAssess: z.array(nbaInsightSchema),
   lastDone: z.array(insightDoneSchema),
   notAScore: z.string(),
+  /** By programme, on the Board's present format; left out: the former rules, by department. */
+  programmeId: z.string().nullable().optional(),
+  format: z.string().nullable().optional(),
+  missing: z.array(missingLineSchema).optional(),
+  /** Items with nothing recorded: they are in no total. */
+  open: z.number().int().optional(),
+  /** The items whose years are over, in one sentence; null when there are none. */
+  settled: z.string().nullable().optional(),
 });
 export type NbaInsights = z.infer<typeof nbaInsightsSchema>;
 
@@ -334,6 +372,8 @@ export const nirfInsightsSchema = z.object({
   parameters: z.array(z.object({ code: z.string(), name: z.string(), weight: z.number(), marks: z.number().nullable(), covered: z.number() })),
   /** Published sub-parameters below their marks, by score points per unit; the unpublished ones last, with what to keep ready. */
   ranked: z.array(nirfInsightSchema),
+  /** Its years, whom it leaves out, and why there is no estimate where there is none. Absent from older servers. */
+  basis: rankingBasisSchema.optional(),
   notAScore: z.string(),
   /** G4-15: provisional until the coordinator signs the benchmark list. Absent from older servers. */
   benchmarks: benchmarkStatusSchema.optional(),
@@ -358,7 +398,7 @@ export const scenarioKindSchema = z.enum(SCENARIO_KINDS);
 /** POST /api/v1/iqac/scenarios — save what the simulator shows under a name. The result is recomputed on the server; a sent result is not read. */
 export const scenarioSaveSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("NAAC"), cycleId: z.string().min(1).max(64), name: z.string().trim().min(2).max(120), inputs: naacScenarioInputsSchema }),
-  z.object({ kind: z.literal("NBA"), year: z.number().int().min(2000).max(2100), departmentId: z.string().min(1).max(64), name: z.string().trim().min(2).max(120), inputs: nbaInputsSchema }),
+  z.object({ kind: z.literal("NBA"), year: z.number().int().min(2000).max(2100), departmentId: z.string().min(1).max(64), programmeId: z.string().max(64).nullable().optional(), name: z.string().trim().min(2).max(120), inputs: z.union([nbaWhatIfSchema, nbaInputsSchema]) }),
 ]);
 export type ScenarioSave = z.infer<typeof scenarioSaveSchema>;
 
@@ -368,6 +408,7 @@ export const scenarioQuerySchema = z.object({
   cycleId: z.string().max(64).optional(),
   year: z.coerce.number().int().min(2000).max(2100).optional(),
   departmentId: z.string().max(64).optional(),
+  programmeId: z.string().max(64).optional(),
 });
 
 export const scenarioSchema = z.object({
@@ -377,6 +418,9 @@ export const scenarioSchema = z.object({
   cycleId: z.string().nullable(),
   year: z.number().int().nullable(),
   departmentId: z.string().nullable(),
+  /** By programme, on the Board's present format; left out: the former rules, by department. */
+  programmeId: z.string().nullable().optional(),
+  format: z.string().nullable().optional(),
   by: z.string(),
   at: z.string().datetime(),
   /** NAAC: the CGPA; NBA: the SAR's total of 1,000 — recomputed now from the inputs with today's formulas. */
@@ -388,6 +432,8 @@ export const scenarioSchema = z.object({
   today: z.number(),
   delta: z.number(),
   canRemove: z.boolean(),
+  /** Items open in it, on the Board's present format. */
+  open: z.number().int().optional(),
 });
 export type Scenario = z.infer<typeof scenarioSchema>;
 
@@ -403,6 +449,8 @@ export const scenarioCompareSchema = z.object({
   /** Every input that differs (or every metric's score), with b − a. */
   inputs: z.array(z.object({ key: z.string(), label: z.string(), a: z.number().nullable(), b: z.number().nullable(), delta: z.number().nullable() })),
   scores: z.array(z.object({ code: z.string(), label: z.string(), a: z.number(), b: z.number(), delta: z.number() })),
+  /** Items with nothing recorded in one of the two, or in both: null there, and so no difference and not in `scores`. */
+  openScores: z.array(z.object({ code: z.string(), label: z.string(), a: z.number().nullable(), b: z.number().nullable() })).optional(),
   result: z.object({ a: z.number(), b: z.number(), delta: z.number() }),
 });
 export type ScenarioCompare = z.infer<typeof scenarioCompareSchema>;
@@ -412,14 +460,18 @@ export const simulateQuerySchema = z.object({ cycleId: z.string().max(64).option
 export const naacSimulationSchema = z.object({
   cycleId: z.string(),
   framework: z.string(),
+  /** The list itself where it is one of 2023, as on a cycle (iqacCycleSchema.list). */
+  list: z.string().optional(),
   scenarioId: z.string().nullable(),
   inputs: naacScenarioInputsSchema,
   cgpa: z.number(),
   grade: z.string(),
   nextBand: z.object({ grade: z.string(), min: z.number(), distance: z.number() }).nullable(),
   criteria: z.array(z.object({ code: z.string(), score: z.number() })),
-  metrics: z.array(z.object({ code: z.string(), kind: z.enum(NAAC_METRIC_KINDS), value: z.number().nullable(), score: z.number() })),
+  metrics: z.array(z.object({ code: z.string(), kind: z.enum(NAAC_METRIC_KINDS), value: z.number().nullable(), score: z.number(), /** The metric has no score and takes no part; `score` is then 0. */ noScore: z.boolean().optional() })),
   nirf: z.object({ partial: z.number(), coveredMarks: z.number(), projected: z.number().nullable(), subs: z.record(z.string(), z.number().nullable()) }).nullable(),
+  /** The ranking's years and, where `nirf` is null for the college's category, why. Absent from older servers. */
+  nirfBasis: rankingBasisSchema.optional(),
   notAScore: z.string(),
   /** G4-15: provisional until the coordinator signs the benchmark list. Absent from older servers. */
   benchmarks: benchmarkStatusSchema.optional(),
@@ -427,18 +479,27 @@ export const naacSimulationSchema = z.object({
 export type NaacSimulation = z.infer<typeof naacSimulationSchema>;
 
 /** GET /api/v1/iqac/simulate/nba?year=&departmentId=&scenarioId= */
-export const nbaSimulateQuerySchema = z.object({ year: z.coerce.number().int().min(2000).max(2100).optional(), departmentId: z.string().max(64).optional(), scenarioId: z.string().max(64).optional() });
+export const nbaSimulateQuerySchema = z.object({ year: z.coerce.number().int().min(2000).max(2100).optional(), departmentId: z.string().max(64).optional(), programmeId: z.string().max(64).optional(), scenarioId: z.string().max(64).optional() });
 export const nbaSimulationSchema = z.object({
   year: z.number().int(),
   departmentId: z.string(),
   scenarioId: z.string().nullable(),
-  inputs: nbaInputsSchema,
+  /** The figures of the programme's format where one is given, else those of the former format. */
+  inputs: z.union([nbaWhatIfSchema, nbaInputsSchema]),
   marks: z.record(z.string(), z.number()),
   computed: z.number(),
   self: z.number(),
   total: z.number(),
   max: z.number(),
   notAScore: z.string(),
+  /** By programme, on the Board's present format; left out: the former rules, by department. */
+  programmeId: z.string().nullable().optional(),
+  format: z.string().nullable().optional(),
+  missing: z.array(missingLineSchema).optional(),
+  /** Items with nothing recorded: they are in no total, and not in `marks`. */
+  open: z.number().int().optional(),
+  /** Items for which the college typed a whole year's totals. */
+  typedItems: z.array(z.string()).optional(),
 });
 export type NbaSimulation = z.infer<typeof nbaSimulationSchema>;
 

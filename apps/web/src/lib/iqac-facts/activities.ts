@@ -1,0 +1,107 @@
+import "server-only";
+import { db } from "../db";
+import { AccessError } from "../access-error";
+import { audit } from "../audit";
+import { readJsonArray } from "../json";
+import { yearSpan } from "../on-the-rolls";
+import { trainingsHeld } from "../soft-skills-count";
+import { academicYearAt, factGroup, keyIn, stillStudying } from "./context";
+
+/**
+ * THE ACTIVITY REGISTER: courses, extension work, collaborations, guidance, awards, events and training. The rows are
+ * read once for the context, as the projects (projects.ts) and the audits (governance.ts) are counted from them too.
+ */
+export type ActivityRow = { id: string; kind: string; title: string; at: string; participants: number; participantIdsJson: string; theme: string | null; hours: number | null; agreementId: string | null };
+
+export const readActivities = (schoolId: string, windowFrom: string, windowTo: string): Promise<ActivityRow[]> =>
+  db.activity.findMany({ where: { schoolId, at: { gte: windowFrom, lte: windowTo } }, select: { id: true, kind: true, title: true, at: true, participants: true, participantIdsJson: true, theme: true, hours: true, agreementId: true } });
+
+/** The activities of these kinds, in the register's order. */
+export const ofKinds = (rows: readonly ActivityRow[], ...kinds: string[]) => rows.filter((a) => kinds.includes(a.kind));
+export const activityEvidence = (xs: readonly { id: string; title: string; at: string }[]) => xs.map((x) => ({ type: "Activity", id: x.id, label: x.title + " (" + x.at + ")" }));
+
+/** NAAC 1.2.1 counts a certificate or value-added course of 30 hours or more. */
+export const COURSE_LEAST_HOURS = 30;
+
+/** Whether an agreement was in force on a day: from the year it was signed in to its last day, or on, where no end is said. */
+export const agreementInForce = (a: { year: number; endsOn: string | null }, day: string) => day >= `${a.year}-01-01` && (a.endsOn === null || day <= a.endsOn);
+
+/** A row the NSS or NCC unit wrote, with the hours each student has from it: the unit's own page puts it right, never the register's. */
+export const ofUnit = (a: { kind: string; hours: number | null }) => (a.kind === "NSS" || a.kind === "NCC") && a.hours !== null;
+
+/** Take an activity off the register, for whoever the caller found may. Of two who press at once the second is told that it is gone; the log keeps what was counted. */
+export async function takeOffRegister(by: { schoolId: string; userId: string }, a: { id: string; kind: string; at: string; participants: number; hours: number | null }, action: "iqac.activity.remove" | "duties.corps.remove"): Promise<void> {
+  const gone = await db.activity.deleteMany({ where: { id: a.id, schoolId: by.schoolId } });
+  if (gone.count === 0) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  await audit({ schoolId: by.schoolId, actorUserId: by.userId, action, targetType: "Activity", targetId: a.id, meta: { kind: a.kind, at: a.at, participants: a.participants, ...(a.hours === null ? {} : { hours: a.hours }) } });
+}
+
+export const named = (title: string) => title.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+function groupedBy<R>(rows: readonly R[], key: (r: R) => string): R[][] {
+  const out = new Map<string, R[]>();
+  for (const r of rows) (out.get(key(r)) ?? out.set(key(r), []).get(key(r))!).push(r);
+  return [...out.values()];
+}
+
+type EventRow = Pick<ActivityRow, "title" | "at" | "participants" | "theme" | "hours">;
+/**
+ * One event for each name and day, however many lines record it (NAAC takes the activities of one event as one): two
+ * desks may each write it down. Its students are the largest number said, never the sum, and a mark on one line is the event's.
+ */
+const eventsOf = <R extends EventRow>(rows: readonly R[]) => groupedBy(rows, (r) => `${r.at} ${named(r.title)}`).map((lines) => ({ lines, participants: Math.max(...lines.map((l) => l.participants)), nationalDay: lines.some((l) => l.theme === "NATIONAL_DAY") }));
+
+/** The students of these activities, an event counted once however many lines record it. */
+export const headsOf = (xs: readonly EventRow[]) => eventsOf(xs).reduce((a, e) => a + e.participants, 0);
+
+/** The courses by name, a course that ran every year being one. A run with no hours said takes those of another run of it; one said to be shorter does not count its students. */
+export function coursesByName<R extends EventRow>(rows: readonly R[]): { counted: R[][]; leftOut: R[][] } {
+  const courses = groupedBy(rows, (r) => named(r.title));
+  const long = (runs: R[]) => Math.max(...runs.map((r) => r.hours ?? 0)) >= COURSE_LEAST_HOURS;
+  return { counted: courses.filter(long), leftOut: courses.filter((runs) => !long(runs)) };
+}
+
+export const activities = factGroup(
+  "activities",
+  ["valueAddedCourses", "valueAddedParticipants", "extensionProgrammes", "extensionParticipants", "extensionAwards", "collaborations", "iprWorkshops", "careerGuidanceParticipants", "competitiveQualified", "studentAwards", "sportsCulturalEvents", "capacityThemes", "staffInFdp", "teachersInFdp", "workshops", "eventKinds"],
+  async (c, { set, because }) => {
+    const acts = (...kinds: string[]) => ofKinds(c.activities, ...kinds);
+    const courses = coursesByName(acts("VALUE_ADDED_COURSE"));
+    const runs = courses.counted.flat().filter((r) => (r.hours ?? COURSE_LEAST_HOURS) >= COURSE_LEAST_HOURS);
+    set("valueAddedCourses", courses.counted.length, { evidence: activityEvidence(runs) });
+    set("valueAddedParticipants", headsOf(runs), { evidence: activityEvidence(runs) });
+    if (courses.leftOut.length) for (const k of ["valueAddedCourses", "valueAddedParticipants"] as const) because(k, `courses:${courses.leftOut.length}`);
+    // A national day kept is not extension work (NAAC 3.4.3).
+    const extension = eventsOf(acts("EXTENSION", "NSS", "NCC")).filter((e) => !e.nationalDay);
+    const extensionRows = extension.flatMap((e) => e.lines);
+    set("extensionProgrammes", extension.length, { evidence: activityEvidence(extensionRows) });
+    set("extensionParticipants", headsOf(extensionRows), { evidence: activityEvidence(extensionRows) });
+    // An award, and those who qualified in an examination, are a line each: two students may win by one name on one day.
+    set("extensionAwards", acts("EXTENSION_AWARD").length, { evidence: activityEvidence(acts("EXTENSION_AWARD")) });
+    set("collaborations", eventsOf(acts("COLLABORATION", "INDUSTRIAL_VISIT")).length, { evidence: activityEvidence(acts("COLLABORATION", "INDUSTRIAL_VISIT")) });
+    set("iprWorkshops", eventsOf(acts("IPR_WORKSHOP")).length, { evidence: activityEvidence(acts("IPR_WORKSHOP")) });
+    set("careerGuidanceParticipants", headsOf(acts("CAREER_GUIDANCE")), { evidence: activityEvidence(acts("CAREER_GUIDANCE")) });
+    // Divided by the outgoing students, so of the same years as those (placement.ts): the years that are over.
+    const qualified = acts("COMPETITIVE_EXAM").filter((a) => c.over.includes(academicYearAt(new Date(`${a.at}T00:00:00Z`))));
+    set("competitiveQualified", c.over.length ? qualified.reduce((a, x) => a + x.participants, 0) : null, { evidence: activityEvidence(qualified) });
+    const studying = stillStudying(c);
+    if (studying) because("competitiveQualified", studying);
+    set("studentAwards", acts("STUDENT_AWARD").length, { evidence: activityEvidence(acts("STUDENT_AWARD")) });
+    set("sportsCulturalEvents", eventsOf(acts("SPORTS", "CULTURAL")).length, { evidence: activityEvidence(acts("SPORTS", "CULTURAL")) });
+    // The lists of 2023 count every workshop, seminar and conference, and the kinds of event held.
+    const workshops = acts("WORKSHOP", "IPR_WORKSHOP");
+    set("workshops", eventsOf(workshops).length, { evidence: activityEvidence(workshops) });
+    const events = acts("SPORTS", "CULTURAL");
+    set("eventKinds", new Set(events.map((a) => a.kind)).size, { evidence: activityEvidence(events) });
+    const trainings = await trainingsHeld(c.schoolId, c.windowFrom, c.windowTo, c.zone);
+    const themes = new Set(acts("CAPACITY_BUILDING").map((a) => a.theme).filter(Boolean));
+    if (trainings.length) themes.add("SOFT_SKILLS");
+    set("capacityThemes", themes.size, { evidence: [...activityEvidence(acts("CAPACITY_BUILDING")), ...trainings.map((x) => ({ ...activityEvidence([x])[0]!, type: "SoftSkillsTraining" }))] });
+    const trainedIn = (y: number, people = c.staffBy) => {
+      const span = yearSpan(y);
+      const ids = new Set(acts("FDP").filter((a) => keyIn(a.at, span.from, span.to)).flatMap((a) => readJsonArray<string>(a.participantIdsJson)));
+      return people.get(y)!.filter((p) => p.ids.some((i) => ids.has(i))).length;
+    };
+    set("staffInFdp", c.average((y) => trainedIn(y)), { evidence: activityEvidence(acts("FDP")) });
+    set("teachersInFdp", c.average((y) => trainedIn(y, c.fullTimeBy)), { evidence: activityEvidence(acts("FDP")) });
+  },
+);

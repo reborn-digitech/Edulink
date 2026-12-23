@@ -18,10 +18,11 @@ import type { TranslationKey } from "@/lib/i18n/dictionary";
  */
 export type Outcome = { done?: TranslationKey; error?: TranslationKey; vars?: Record<string, string | number> };
 
-export async function runAction(path: string, work: () => Promise<TranslationKey>, revalidate: string[] = []): Promise<never> {
+export async function runAction(path: string, work: () => Promise<TranslationKey | { key: TranslationKey; vars: Record<string, string | number> }>, revalidate: string[] = []): Promise<never> {
   let outcome: Outcome;
   try {
-    outcome = { done: await work() };
+    const done = await work();
+    outcome = typeof done === "string" ? { done } : { done: done.key, vars: done.vars };
   } catch (error) {
     if (error instanceof RuleRefusal || error instanceof AccessError) outcome = { error: error.key, vars: error.vars };
     else if (isZodError(error)) outcome = { error: "common.checkTheForm" };

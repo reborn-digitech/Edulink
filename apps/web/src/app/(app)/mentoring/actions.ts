@@ -12,7 +12,7 @@ type Result = { ok: boolean; error?: string };
 async function run(work: () => Promise<unknown>, gate: () => Promise<void> = () => assertFeatureForAction("EXPERT_SESSIONS")): Promise<Result> {
   try {
     // Mentoring is an expert's (15 Oct 2026): closed while the platform has expert sessions off. Every act here asks
-    // the plan too but a message in a mentorship already paired, which asks the switch alone, as its door does (18 Dec 2026).
+    // the plan too but those in a mentorship already paired (a message, the yes and the end), which ask the switch alone, as their doors do (18 and 22 Dec 2026).
     await gate();
     await work();
     revalidatePath("/mentoring");
@@ -36,11 +36,11 @@ export async function pair(expertProfileId: string, studentMembershipId: string,
 }
 
 export async function consent(threadId: string) {
-  return run(async () => consentToMentorship(await requireApiUser(), threadId));
+  return run(async () => consentToMentorship(await requireApiUser(), threadId), () => assertFeatureSwitchOn(["EXPERT_SESSIONS"]));
 }
 
 export async function close(threadId: string) {
-  return run(async () => closeMentorship(await requireApiUser(), threadId));
+  return run(async () => closeMentorship(await requireApiUser(), threadId), () => assertFeatureSwitchOn(["EXPERT_SESSIONS"]));
 }
 
 export async function say(threadId: string, body: string) {

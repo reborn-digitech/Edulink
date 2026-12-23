@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { ChartBarIcon, DownloadSimpleIcon, GearIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 import { getT } from "@/lib/i18n/server";
+import { formatInZone } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { placementAnalytics } from "@/lib/placement-analytics";
 import { placementSettings } from "@/lib/placement";
+import { categoryWords } from "@/lib/category-seat";
+import { LEVEL_KEY } from "@/components/academics/parts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
@@ -30,9 +34,10 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const { batch, ok, error } = await searchParams;
   if (!on) return <CellFrame t={t} on={false} college={college} current="analytics" title={t("placement.tabAnalytics")}>{null}</CellFrame>;
   const wanted = batch && /^\d{4}$/.test(batch) ? Number(batch) : undefined;
-  const [{ tables, seasons }, settings] = await Promise.all([placementAnalytics(ctx, wanted), placementSettings(ctx.schoolId)]);
+  const [{ tables, seasons }, settings, zone] = await Promise.all([placementAnalytics(ctx, wanted), placementSettings(ctx.schoolId), schoolZone(ctx.schoolId)]);
   const top = tables[0]!;
   const back = "/placement/analytics";
+  const nobody = <p className="text-fg-muted">{t("placement.noFinalYear")}</p>;
   const ex = (kind: string) => `/api/v1/placement/analytics/export?kind=${kind}&batchYear=${top.batchYear}`;
   return (
     <CellFrame t={t} on college={college} current={ctx.role === "IQAC" ? null : "analytics"} title={t("placement.tabAnalytics")} description={t("placement.analyticsIntro")} ok={ok} error={error} opens={await pageOpener(ctx)}>
@@ -65,6 +70,8 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
                     <td className={TD}>{r.medianSalaryRupees === null ? "—" : lpa(r.medianSalaryRupees, t)}</td>
                     <td className={TD}>
                       {r.offers}
+                      {r.internships?.offers ? <div className="text-xs text-fg-muted">{t("placement.internshipOffersLine", r.internships)}</div> : null}
+                      {r.unmarkedOffers ? <div className="text-xs text-warn">{t("placement.unmarkedOffersLine", { n: r.unmarkedOffers })}</div> : null}
                       {r.offersPerStudent !== null ? <div className="text-xs text-fg-muted">{t("placement.perStudent", { n: r.offersPerStudent })}</div> : null}
                     </td>
                   </tr>
@@ -98,11 +105,26 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           <ul className="list-disc space-y-1.5 pl-5 text-sm text-fg-muted">
             <li>{t("risksWeb.placementDefPlaced")}</li>
             <li>{t("risksWeb.placementDefOneOffer", { ratio: settings.dreamRatio })}</li>
-            <li>{t(settings.allowGenderRule ? "risksWeb.placementDefGenderOn" : "risksWeb.placementDefGenderOff")}</li>
+            <li>{t(settings.allowGenderRule ? "risksWeb.placementDefGenderOn" : canWrite ? "risksWeb.placementDefGenderOff" : "risksWeb.placementDefGenderOffRead")}</li>
           </ul>
         </CardBody>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
+        <Card>
+          <CardHeader title={t("placement.byLevelTitle")} description={t("placement.byLevelIntro")} />
+          <CardBody className="space-y-1 text-sm">
+            {top.byLevel?.length ? null : nobody}
+            {(top.byLevel ?? []).map((l) => (
+              <div key={`${l.level}${l.durationYears}`} className="flex justify-between gap-3">
+                <span>{l.level ? t("placement.levelYears", { level: t(LEVEL_KEY[l.level] ?? "academics.levelUG"), years: l.durationYears }) : t("placement.noProgramme")}</span>
+                <span className="text-right text-fg-muted">
+                  {t("placement.levelLine", { finalYear: l.finalYear, placed: l.placed, higher: l.higherStudies })}
+                  {l.medianSalaryRupees === null ? "" : ` · ${t("placement.colMedian")}: ${lpa(l.medianSalaryRupees, t)}`}
+                </span>
+              </div>
+            ))}
+          </CardBody>
+        </Card>
         <Card>
           <CardHeader title={t("placement.byCompanyTitle", { batch: top.batchYear })} />
           <CardBody className="space-y-1 text-sm">
@@ -132,6 +154,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <Card>
           <CardHeader title={t("placement.byProgrammeTitle")} />
           <CardBody className="space-y-1 text-sm">
+            {top.byProgramme.length === 0 ? nobody : null}
             {top.byProgramme.map((p) => (
               <div key={p.programmeId} className="flex justify-between gap-3">
                 <span>{p.programmeName || t("placement.noProgramme")}</span>
@@ -143,9 +166,10 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <Card>
           <CardHeader title={t("placement.byCategoryTitle")} />
           <CardBody className="space-y-1 text-sm">
+            {top.byCategory.length === 0 ? nobody : null}
             {top.byCategory.map((p) => (
               <div key={p.category} className="flex justify-between gap-3">
-                <span>{p.category || t("placement.noCategory")}</span>
+                <span>{p.category ? categoryWords(t, p.category) : t("placement.noCategory")}</span>
                 <span>{t("placement.placedOf", { placed: p.placed, of: p.finalYear })}</span>
               </div>
             ))}
@@ -154,6 +178,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <Card>
           <CardHeader title={t("placement.bySectorTitle")} />
           <CardBody className="space-y-1 text-sm">
+            {top.bySector.length === 0 ? <p className="text-fg-muted">{t("placement.noOffersYet")}</p> : null}
             {top.bySector.map((s) => (
               <div key={s.sector} className="flex justify-between gap-3">
                 <span>{t(SECTOR_KEY[s.sector]!)}</span>
@@ -169,7 +194,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
             {seasons.map((s) => (
               <div key={s.batchYear} className="flex justify-between gap-3">
                 <span>{s.batchYear}</span>
-                <span className="text-fg-muted">{t("placement.seasonLine", { placed: s.placed, higher: s.higherStudies, entrepreneurs: s.entrepreneurs, on: s.computedAt.slice(0, 10) })}</span>
+                <span className="text-fg-muted">{t("placement.seasonLine", { placed: s.placed, higher: s.higherStudies, entrepreneurs: s.entrepreneurs, on: formatInZone(new Date(s.computedAt), zone, { day: "2-digit", month: "2-digit", year: "numeric" }) })}{s.changed ? <span className="block text-warn">{t("placement.seasonChanged")}</span> : null}</span>
               </div>
             ))}
             {canWrite ? (

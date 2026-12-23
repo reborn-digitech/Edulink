@@ -4,6 +4,8 @@ import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { visitDetail } from "@/lib/peer-visits";
+import { schoolZone } from "@/lib/school-zone";
+import { todayKey } from "@/lib/dates";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
 import { VisitFileView } from "@/components/peer-visits/visit-pages";
@@ -30,7 +32,7 @@ export default async function VisitPage({ params }: { params: Promise<{ visitId:
   return (
     <div className="space-y-5">
       <PageHeader title={v.title} description={t("peerVisit.fileIntro")} back={back} />
-      <VisitFileView v={v} base="/hod/visits" t={t} locale={locale} />
+      <VisitFileView v={v} base="/hod/visits" t={t} locale={locale} today={todayKey(await schoolZone(ctx.schoolId))} />
     </div>
   );
 }

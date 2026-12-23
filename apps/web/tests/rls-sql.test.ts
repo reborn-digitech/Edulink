@@ -88,6 +88,27 @@ describe("prisma/rls.sql", () => {
     expect(sql).not.toMatch(/ON "OperatorAccess"\s+FOR ALL/);
   });
 
+  it("⚠ the five tables of the case desk answer only inside it, and an opening is never changed or removed", () => {
+    // The school's clause alone would hand a harassment case to any forgotten list, search or export of the college.
+    const sql = readFileSync(resolve(ROOT, "prisma/rls.sql"), "utf8");
+    const LOCK = "current_setting('app.case_desk', true) = '1'";
+    const policiesOn = (table: string) => [...sql.matchAll(new RegExp(`CREATE POLICY "\\w+" ON "${table}"([\\s\\S]*?);\\n`, "g"))].map((m) => m[1]!);
+    for (const table of ["CaseFile", "CaseOrder", "CaseParty", "CaseRead", "CaseStep"]) {
+      const bodies = policiesOn(table);
+      expect(bodies.length, table).toBeGreaterThan(0);
+      // Each USING and each WITH CHECK of each policy, not one of them.
+      for (const body of bodies) {
+        const clauses = body.match(/USING \(|WITH CHECK \(/g) ?? [];
+        expect(clauses.length, table).toBeGreaterThan(0);
+        expect(body.split(LOCK).length - 1, `${table}: ${body}`).toBe(clauses.length);
+        expect(body.split("app.school_ids").length - 1, `${table}: ${body}`).toBe(clauses.length);
+      }
+    }
+    for (const body of policiesOn("CaseRead")) expect(body).toMatch(/FOR (SELECT|INSERT)/);
+    // No other table waits for the lock: a complaint without a case, a committee and its members read as before.
+    expect(sql.split(LOCK).length - 1).toBe(["CaseFile", "CaseOrder", "CaseParty", "CaseRead", "CaseStep"].flatMap(policiesOn).join("").split(LOCK).length - 1);
+  });
+
   it("⚠ every read-widening policy is SELECT-only and has no WITH CHECK", () => {
     // THE PROPERTY A DELETE CAN VIOLATE. Postgres applies WITH CHECK to INSERT
     // and UPDATE only; a DELETE is authorised by USING alone. So a clause added

@@ -1,12 +1,14 @@
 "use server";
 
-import { corpsActivitySaveSchema, corpsEnrolSchema, corpsLeaveSchema, examSquadVisitSaveSchema, labBreakageSaveSchema, lessonObservationSaveSchema, practicePostingSaveSchema, practiceSchoolSaveSchema } from "@edulink/contracts";
+import { corpsActivitySaveSchema, corpsEnrolSchema, corpsLeaveSchema, examSquadVisitSaveSchema, labBreakageSaveSchema, lessonObservationSaveSchema, practicePostingCancelSchema, practicePostingSaveSchema, practiceSchoolSaveSchema } from "@edulink/contracts";
 import { requireApiUser } from "@/lib/tenancy";
+import { answerForm } from "@/lib/form-action";
+import type { FormState } from "@/lib/form-state";
 import { field, intField, runAction } from "@/lib/module-actions";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { recordLabBreakage, recordSquadVisit } from "@/lib/duty-desks";
-import { addLessonObservation, savePracticePosting, savePracticeSchool } from "@/lib/teaching-practice";
-import { addCorpsActivity, enrolInCorps, leaveCorps } from "@/lib/corps";
+import { addLessonObservation, cancelPracticePosting, savePracticePosting, savePracticeSchool } from "@/lib/teaching-practice";
+import { addCorpsActivity, enrolInCorps, leaveCorps, removeCorpsActivity } from "@/lib/corps";
 
 /**
  * The duties' desks' writes from the web (5 Oct 2026): a breakage in a lab,
@@ -23,26 +25,33 @@ export async function labBreakageAction(form: FormData): Promise<void> {
   });
 }
 
-export async function practiceSchoolAction(form: FormData): Promise<void> {
-  await runAction("/duties/teaching-practice", async () => {
+export async function practiceSchoolAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
     const udise = field(form, "udise");
-    await savePracticeSchool(await requireApiUser(), practiceSchoolSaveSchema.parse({ name: field(form, "name"), udise: udise || null, contact: field(form, "contact") }));
+    await savePracticeSchool(await requireApiUser(), practiceSchoolSaveSchema.parse({ id: field(form, "id") || undefined, name: field(form, "name"), udise: udise || null, contact: field(form, "contact") }));
     return "duties.teachingPractice.schoolSaved";
-  });
+  }, { revalidate: ["/duties/teaching-practice"] });
 }
 
-export async function practicePostingAction(form: FormData): Promise<void> {
-  await runAction("/duties/teaching-practice", async () => {
-    await savePracticePosting(await requireApiUser(), practicePostingSaveSchema.parse({ studentMembershipId: field(form, "studentMembershipId"), practiceSchoolId: field(form, "practiceSchoolId"), from: field(form, "from"), to: field(form, "to"), lessonsPlanned: intField(form, "lessonsPlanned") }));
+export async function practicePostingAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await savePracticePosting(await requireApiUser(), practicePostingSaveSchema.parse({ id: field(form, "id") || undefined, studentMembershipId: field(form, "studentMembershipId"), practiceSchoolId: field(form, "practiceSchoolId"), from: field(form, "from"), to: field(form, "to"), lessonsPlanned: intField(form, "lessonsPlanned") }));
     return "duties.teachingPractice.postingSaved";
-  });
+  }, { revalidate: ["/duties/teaching-practice"] });
 }
 
-export async function lessonObservationAction(form: FormData): Promise<void> {
-  await runAction("/duties/teaching-practice", async () => {
-    await addLessonObservation(await requireApiUser(), field(form, "postingId"), lessonObservationSaveSchema.parse({ at: field(form, "at"), grade: field(form, "grade"), note: field(form, "note") }));
+export async function cancelPracticePostingAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await cancelPracticePosting(await requireApiUser(), field(form, "postingId"), practicePostingCancelSchema.parse({ reason: field(form, "reason") }));
+    return "duties.teachingPractice.postingCancelled";
+  }, { revalidate: ["/duties/teaching-practice"] });
+}
+
+export async function lessonObservationAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await addLessonObservation(await requireApiUser(), field(form, "postingId"), lessonObservationSaveSchema.parse({ id: field(form, "id") || undefined, at: field(form, "at"), grade: field(form, "grade"), note: field(form, "note") }));
     return "duties.teachingPractice.observationSaved";
-  });
+  }, { revalidate: ["/duties/teaching-practice"] });
 }
 
 const corpsOf = (form: FormData) => (field(form, "corps") === "NCC" ? "NCC" : "NSS");
@@ -71,8 +80,16 @@ export async function corpsActivityAction(form: FormData): Promise<void> {
   await runAction(corpsPath(corps), async () => {
     const hours = Number(field(form, "hours").replace(",", "."));
     if (!Number.isFinite(hours)) throw new RuleRefusal("duties.corps.refuseHours", 422);
-    await addCorpsActivity(await requireApiUser(), corps, corpsActivitySaveSchema.parse({ title: field(form, "title"), at: field(form, "at"), hours, camp: field(form, "camp") === "on", participantMembershipIds: form.getAll("participant").map(String).filter(Boolean) }));
+    await addCorpsActivity(await requireApiUser(), corps, corpsActivitySaveSchema.parse({ title: field(form, "title"), at: field(form, "at"), hours, camp: field(form, "camp") === "on", nationalDay: field(form, "nationalDay") === "on", participantMembershipIds: form.getAll("participant").map(String).filter(Boolean) }));
     return "duties.corps.activitySaved";
+  });
+}
+
+export async function removeCorpsActivityAction(form: FormData): Promise<void> {
+  const corps = corpsOf(form);
+  await runAction(corpsPath(corps), async () => {
+    await removeCorpsActivity(await requireApiUser(), corps, field(form, "activityId"));
+    return "duties.corps.activityRemoved";
   });
 }
 

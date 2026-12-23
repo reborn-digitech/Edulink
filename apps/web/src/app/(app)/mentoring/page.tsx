@@ -3,10 +3,13 @@ import Link from "next/link";
 import { HandshakeIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { requireUser } from "@/lib/tenancy";
 import { notFound } from "next/navigation";
+import { isCollegeKind } from "@/lib/institution";
+import { menuKinds } from "@/lib/school-only-page";
 import { accessTo } from "@/lib/platform-features";
 import { PlanCard } from "@/components/plan-card";
 import {
   MAX_OPEN_REQUESTS,
+  adultsDecideFor,
   listMentorRequests,
   listMentorships,
   pairingOptions,
@@ -29,7 +32,7 @@ const MENTOR_STATUS_KEY: Partial<Record<string, TranslationKey>> = {
 import { PairForm } from "./pair-form";
 import { AskForm } from "./ask-form";
 import { RequestQueue } from "./request-queue";
-import { getT } from "@/lib/i18n/server";
+import { getRelativeTime, getT } from "@/lib/i18n/server";
 import { PersonLink } from "@/components/person-link";
 import { DataToolbar } from "@/components/ui/data-toolbar";
 import { PageHeader } from "@/components/ui/page-header";
@@ -78,14 +81,23 @@ export default async function MentoringPage({
     if (access.state === "plan") return <PlanCard plan={access.plan} feature={access.feature} />;
     notFound();
   }
-  const waiting = threads.filter((t) => t.awaitingConsent);
+  // Who agrees and who reads is said in the words that are true for this reader (an adult at a college, 22 Dec 2026).
+  const adults = await adultsDecideFor(ctx, threads);
+  const own = adults && ctx.role === "STUDENT";
+  // A college's words by the kind of the place, whatever the age: a student under 18 is no school's pupil, and a
+  // guardian's session names no place, so theirs follow the children's.
+  const kinds = await menuKinds(ctx);
+  const college = adults || (kinds.length > 0 && kinds.every((kind) => isCollegeKind(kind)));
+  const ago = await getRelativeTime();
+  // Waiting for this reader's own yes: a guardian's, or an adult student's for themself.
+  const waiting = threads.filter((t) => t.awaitingConsent && (ctx.role === "PARENT" ? !t.studentDecides : own));
   const myOpenRequests = threads.filter((t) => t.status === "REQUESTED").length;
   const statusFilter = rawStatus === "ACTIVE" || rawStatus === "CLOSED" || rawStatus === "REQUESTED" ? rawStatus : null;
   const shown = statusFilter ? threads.filter((t) => t.status === statusFilter) : threads;
 
   return (
     <div className="space-y-5">
-      <PageHeader title={t("feature.mentoring")} description={t("mentoring.intro")} />
+      <PageHeader title={t("feature.mentoring")} description={t(own ? "mentoring.introOwn" : college ? (ctx.role === "STUDENT" ? "mentoring.introUnder18" : "mentoring.introCollege") : "mentoring.intro")} />
 
       {access.state === "plan" && ctx.role === "STUDENT" && (
         <section aria-labelledby="mentoring-ask-locked" className="space-y-2.5">
@@ -96,18 +108,18 @@ export default async function MentoringPage({
         </section>
       )}
 
-      {isStaff && <PairForm experts={options.experts} pupils={options.pupils} />}
+      {isStaff && <PairForm experts={options.experts} pupils={options.pupils} college={adults} />}
 
-      {reviews && <RequestQueue requests={requests} />}
+      {reviews && <RequestQueue requests={requests} asked={Object.fromEntries(requests.map((r) => [r.threadId, ago(r.askedAt)]))} college={adults} />}
 
       {signUp && ctx.role === "STUDENT" && (
-        <AskForm experts={askable} openRequests={myOpenRequests} max={MAX_OPEN_REQUESTS} />
+        <AskForm experts={askable} openRequests={myOpenRequests} max={MAX_OPEN_REQUESTS} own={own} college={college} />
       )}
 
-      {ctx.role === "PARENT" && waiting.length > 0 && (
+      {waiting.length > 0 && (
         <p className="flex items-start gap-2 rounded-[var(--radius-md)] border border-warn/40 bg-warn-soft/40 p-3 text-sm text-fg">
           <WarningIcon weight="fill" className="mt-0.5 size-4 shrink-0 text-warn" />
-          <span>{t("mentoring.needsYourAgreement", { count: waiting.length })}</span>
+          <span>{waiting.length === 1 ? t("mentoring.needsYourAgreementOne") : t("mentoring.needsYourAgreement", { count: waiting.length })}</span>
         </p>
       )}
 
@@ -132,7 +144,7 @@ export default async function MentoringPage({
         <EmptyState
           icon={<HandshakeIcon weight="duotone" className="size-8" />}
           title={t("mentoring.emptyTitle")}
-          description={t("mentoring.emptyBody")}
+          description={t(college ? "mentoring.emptyBodyCollege" : "mentoring.emptyBody")}
         />
       ) : shown.length === 0 ? (
         <EmptyState title={t("common.noResultsTitle")} description={t("common.noResultsBody")} />
@@ -157,7 +169,7 @@ export default async function MentoringPage({
                         size="sm"
                       >
                         {thread.awaitingConsent
-                          ? t("mentoring.waitingForGuardian")
+                          ? t(thread.studentDecides ? (own ? "mentoring.waitingForYou" : "mentoring.waitingForStudent") : "mentoring.waitingForGuardian")
                           : t(MENTOR_STATUS_KEY[thread.status] ?? "mentoring.statusActive")}
                       </Badge>
                       <span className="text-sm font-semibold text-fg">

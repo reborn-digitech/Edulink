@@ -90,6 +90,7 @@ export function LeavingSettlementCard({ view, office, locale }: { view: LeavingS
                         </span>
                         <span className="tabular-nums text-fg">{t("ownerDecisions.balanceOf", { amount: money(l.balancePaise), net: money(l.netPaise), paid: money(l.paidPaise) })}</span>
                       </div>
+                      {l.awaitedPaise ? <p className="text-xs text-fg-muted">{t("fees.scholarshipAwaited", { amount: money(l.awaitedPaise) })}</p> : null}
                       {view.canSettle && office ? (
                         <div className="flex flex-wrap gap-4" role="radiogroup" aria-label={l.label}>
                           {(["CANCEL", "KEEP"] as const).map((choice) => (

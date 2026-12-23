@@ -9,11 +9,14 @@ import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
 import { useRole } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
+import { COLLEGE_INVITES, type InviteRole } from "./invites";
 import { StaffRoster } from "./staff";
 import { Chips, formatDateKey, roleLabel } from "./shared";
 import { useCollege } from "@/lib/institution";
 
-type PeopleRole = "" | "TEACHER" | "STUDENT" | "ADMIN" | "PRINCIPAL";
+type PeopleRole = "" | InviteRole | "ALUMNUS" | "SUPPORT";
+/** A college's chips: everyone it can invite, and the two kinds of people who are never invited, as the web's directory. */
+const COLLEGE_PEOPLE: PeopleRole[] = [...COLLEGE_INVITES, "ALUMNUS", "SUPPORT"];
 type Status = "ACTIVE" | "SUSPENDED" | "LEFT";
 
 export function peoplePath(q: string, role: PeopleRole, status: Status, page: number, member?: string): string {
@@ -98,7 +101,7 @@ function Directory() {
     setPage(1);
   };
   return (
-    <Screen title={t("nav.people")} description={d ? d.roleCounts.map((r) => t("people.countOfRole", { count: r.count, role: roleLabel(t, r.role, r.count !== 1) })).join(" · ") : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("nav.people")} description={d ? d.roleCounts.map((r) => college ? `${r.role === "ADMIN" ? t("role.collegeAdmin") : roleLabel(t, r.role, true)}: ${r.count}` : t("people.countOfRole", { count: r.count, role: roleLabel(t, r.role, r.count !== 1) })).join(" · ") : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       <View style={{ flexDirection: "row", gap: th.space[2], flexWrap: "wrap" }}>
         <Button label={t("people.invitePeople")} icon={<Icon name="userPlus" size={20} color={th.accentFg} />} onPress={invite} style={{ flexGrow: 1 }} />
         <Button label={t(college ? "qaInterface.admitStudents" : "intake.fromPeople")} variant="secondary" onPress={() => router.push("/(app)/intake" as never)} style={{ flexGrow: 1 }} />
@@ -109,10 +112,7 @@ function Directory() {
         value={role}
         options={[
           { value: "", label: t("people.everyone") },
-          { value: "TEACHER", label: t("role.teacherPlural") },
-          { value: "STUDENT", label: t("role.studentPlural") },
-          { value: "ADMIN", label: t("role.adminPlural") },
-          { value: "PRINCIPAL", label: t("role.principalPlural") },
+          ...(college ? COLLEGE_PEOPLE : (["TEACHER", "STUDENT", "ADMIN", "PRINCIPAL"] as const)).map((r) => ({ value: r, label: roleLabel(t, r, true) })),
         ]}
         onChange={(next) => { dropMember(); setRole(next); setPage(1); }}
       />

@@ -2,7 +2,7 @@ Roles: PARENT
 
 # The guardian's guide
 
-This guide is for a parent or guardian of a pupil at a school on Shalaghar, and, in its last part, of a student at a college. You start at `/parent`, the "Overview". The bottom bar on a phone and the rail on a desk carry "Overview", "Attendance", "Assignments", "Exams" and "Messages". The "More" menu groups the rest: "Day to day" holds "Certificates", "Practice", "Timetable", "Meetings", "Fees", "Health card", "Incidents", "Bus", "Feedback" and "Requests to link"; "School life" holds "Social Media", "Explore schools", "Applications", "Enquiries", "Mentoring", "Sessions", "Past years", "Library" and "Hostel"; "Running things" holds "Settings". "Bus", "Library" and "Hostel" appear only while the child's school has that module on; a college child adds "College attendance", "College results", "Placement", "My money" and "Surveys". The command palette offers "Message a teacher", "Notification settings" and "Exam marks".
+This guide is for a parent or guardian of a pupil at a school on Shalaghar, and, in its last part, of a student at a college. You start at `/parent`, the "Overview". The bottom bar on a phone and the rail on a desk carry "Overview", "Attendance", "Assignments", "Exams" and "Messages". The "More" menu groups the rest: "Day to day" holds "Certificates", "Practice", "Timetable", "Meetings", "Fees", "Health card", "Incidents", "Bus", "Feedback" and "Requests to link"; "School life" holds "Social Media", "Explore schools", "Applications", "Enquiries", "Mentoring", "Sessions", "Past years", "Library" and "Hostel"; "Running things" holds "Settings". "Bus", "Library" and "Hostel" appear only while the child's school has that module on; a college child adds "College attendance", "College results", "Placement", "College fees" and "Surveys". The command palette offers "Message a teacher", "Notification settings" and "Exam marks".
 
 ## How do I switch between my children, or link another?
 
@@ -27,7 +27,7 @@ The teacher sees "Absent — {reason}, told by the family" on the register for t
 
 ## How do I see exam marks and report cards?
 
-Open `/exams` ("Exams", or the quick action "Exam marks"). "Marks" shows each child's papers as soon as a teacher saves them, filtered by "Unit test", "Mid-term" or "Final exam"; "Upcoming" shows the published date sheet; "Report cards" lists each child's published cards with the date and overall percentage, and opening one shows the card as printed. Cards are prepared once the school marks the term finished.
+Open `/exams` ("Exams", or the quick action "Exam marks"). "Marks" shows each child's papers as soon as a teacher saves them, filtered by "Unit test", "Mid-term" or "Final exam"; "Upcoming" shows the published date sheet; "Report cards" lists each child's published cards with the date and overall percentage, and opening one shows the card as printed. Cards are prepared once the school marks the term finished. For an adult student at a college, the marks and the report cards show only while the student shares their results with you; otherwise the page says "Not shared with you".
 
 ## How do I write to a teacher, and answer one?
 
@@ -102,7 +102,7 @@ Open `/explore` ("Explore schools"): search by name, narrow by country and state
 
 ## How do I agree to mentoring, book a session, or rate a teacher?
 
-`/mentoring` ("Mentoring"): when the school pairs your child with a mentor, the page asks "Do you agree to this mentoring going ahead?" with "Yes, go ahead" or "No, end it"; nobody can send a message until you agree, and you can read every message and "End this mentorship" at any time. `/sessions` ("Sessions") shows each child's free allowance, "Your sessions" and "Open to book": press "Book this" and say "What do you want from it?"; a child's own ask waits for your "Agree" or "Decline". A paid workshop seat (never a one-to-one) shows "Pay {amount}". After a session, "Rate it" out of five. `/reviews` ("Feedback") lists the open review rounds for the teachers of your children: tap stars for each question and press "Send"; your name is never shown.
+`/mentoring` ("Mentoring"): when the school pairs your child with a mentor, the page asks "Do you agree to this mentoring going ahead?" with "Yes, go ahead" or "No, end it"; nobody can send a message until you agree, and you can read every message and "End this mentorship" at any time. From 18 a college student agrees to a mentor and ends it themself: you see the conversation, and hear of new messages, only if they share "Messages" with you on their "What my family sees" page. `/sessions` ("Sessions") shows each child's free allowance, "Your sessions" and "Open to book": press "Book this" and say "What do you want from it?"; a child's own ask waits for your "Agree" or "Decline". A paid workshop seat (never a one-to-one) shows "Pay {amount}". After a session, "Rate it" out of five. `/reviews` ("Feedback") lists the open review rounds for the teachers of your children: tap stars for each question and press "Send"; your name is never shown. A college has no such rounds, so the page is not there when all your children are at colleges.
 
 ## What are Social Media and Past years?
 
@@ -137,10 +137,12 @@ Ask about days in your own words, in English, Hindi or Marathi: "tomorrow", "nex
 
 ## At a college
 
-A guardian of a college student sees four more pages. For a student under eighteen they always open; for an adult student they open only for what the student has granted on their "What my family sees" page, and otherwise say "Not shared with you".
+A guardian whose children are all at a college reads "college" and "student" on the pages above, where a school's say "school" and "pupil"; with a child at a school too, a school's words stay, and the phone app follows the child you are looking at. A guardian of a college student sees four more pages. For a student under eighteen they always open; for an adult student they open only for what the student has granted on their "What my family sees" page, and otherwise say "Not shared with you".
+
+For a student under eighteen, "Overview" shows "Today's lectures" with their rooms, "Next examination" and the attendance by course in place of the school day; for an adult student it lists what they share with you. "Attendance" and "Timetable" show the courses' attendance and the week of lectures. "Absence notes" on "Attendance" tells the college of a day away: whoever marks the lectures of that day sees it on the register, and it does not change the attendance.
 
 - `/parent/academics` ("College attendance"): lecture attendance per course, as the college records it.
 - `/parent/results` ("College results"): the exam form, "Hall ticket and seats", "Where you stand", each published result, "Grade cards and transcripts", "Backlogs" and "Credit statement", read-only.
 - `/parent/placement` ("Placement"): "Waiting for your consent" lists a minor's drive applications ("{drive} · {company}: the record goes to the company only once you consent.") with "I consent"; then "{name}'s offers" and "{name}'s internships".
-- `/parent/money` ("My money"): the year's ledger by term, "Demand", "Scholarship covers", "Paid" and "You owe"; pay through the college's own gateway or UPI on the fees page, or at its counter.
+- `/parent/money` ("College fees"): your child's name and college, and the year's ledger by term, "Demand", "Scholarship covers", "Paid" and "Still owed"; pay at the college's counter or, where the college has set up its own gateway or UPI id, on the fees page.
 - `/parent/voice` ("Surveys"): the surveys the child's college asks guardians to answer, once and without a name.

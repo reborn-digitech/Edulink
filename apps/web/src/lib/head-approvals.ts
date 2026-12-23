@@ -120,13 +120,14 @@ export async function refundExceptions(ctx: ActiveContext): Promise<RefundExcept
     where: { schoolId: me.schoolId, refundAskStatus: { not: null } },
     orderBy: [{ refundAskedAt: "desc" }, { id: "asc" }],
     take: 200,
-    select: { id: true, applicantName: true, refundPaise: true, refundSlabPaise: true, refundAskPaise: true, refundAskReason: true, refundAskStatus: true, refundAskedByUserId: true, refundAskedAt: true, refundDecidedAt: true, refundDecisionNote: true },
+    select: { id: true, applicantName: true, refundPaise: true, refundSlab: true, refundSlabPaise: true, refundAskPaise: true, refundAskReason: true, refundAskStatus: true, refundAskedByUserId: true, refundAskedAt: true, refundDecidedAt: true, refundDecisionNote: true },
   });
   const names = new Map((await db.user.findMany({ where: { id: { in: [...new Set(rows.map((r) => r.refundAskedByUserId).filter((x): x is string => Boolean(x)))] } }, select: { id: true, name: true } })).map((u) => [u.id, u.name]));
   const items = rows.map((r) => ({
     applicationId: r.id,
     applicantName: r.applicantName,
     status: r.refundAskStatus as "ASKED" | "APPROVED" | "REFUSED",
+    refundSlab: r.refundSlab,
     // Before an approval the slab's figure is still the refund; after, it is kept beside the asked amount.
     slabPaise: r.refundAskStatus === "APPROVED" ? (r.refundSlabPaise ?? 0) : (r.refundPaise ?? 0),
     askedPaise: r.refundAskPaise ?? 0,

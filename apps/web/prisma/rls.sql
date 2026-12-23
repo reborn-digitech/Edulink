@@ -3596,6 +3596,133 @@ CREATE POLICY "SalaryPayment_tenant_isolation" ON "SalaryPayment"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- CollegeApproval
+ALTER TABLE "CollegeApproval" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CollegeApproval" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CollegeApproval_tenant_isolation" ON "CollegeApproval";
+DROP POLICY IF EXISTS "CollegeApproval_readable" ON "CollegeApproval";
+CREATE POLICY "CollegeApproval_tenant_isolation" ON "CollegeApproval"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- CollegeApprovalSeat
+ALTER TABLE "CollegeApprovalSeat" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CollegeApprovalSeat" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CollegeApprovalSeat_tenant_isolation" ON "CollegeApprovalSeat";
+DROP POLICY IF EXISTS "CollegeApprovalSeat_readable" ON "CollegeApprovalSeat";
+CREATE POLICY "CollegeApprovalSeat_tenant_isolation" ON "CollegeApprovalSeat"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- CollegeApprovalPoint
+ALTER TABLE "CollegeApprovalPoint" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CollegeApprovalPoint" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CollegeApprovalPoint_tenant_isolation" ON "CollegeApprovalPoint";
+DROP POLICY IF EXISTS "CollegeApprovalPoint_readable" ON "CollegeApprovalPoint";
+CREATE POLICY "CollegeApprovalPoint_tenant_isolation" ON "CollegeApprovalPoint"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- CommitteeMember
+ALTER TABLE "CommitteeMember" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CommitteeMember" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CommitteeMember_tenant_isolation" ON "CommitteeMember";
+DROP POLICY IF EXISTS "CommitteeMember_readable" ON "CommitteeMember";
+CREATE POLICY "CommitteeMember_tenant_isolation" ON "CommitteeMember"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- CaseFile
+ALTER TABLE "CaseFile" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaseFile" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CaseFile_tenant_isolation" ON "CaseFile";
+DROP POLICY IF EXISTS "CaseFile_readable" ON "CaseFile";
+-- THE CASE DESK: readable and writable only inside forCaseDesk (src/lib/tenant-context.ts), which src/lib/cases
+-- alone calls. Unset is NULL, and NULL = '1' is not true. See CASE_DESK_TABLES in scripts/gen-rls.ts.
+CREATE POLICY "CaseFile_tenant_isolation" ON "CaseFile"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1')
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1');
+
+-- CaseParty
+ALTER TABLE "CaseParty" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaseParty" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CaseParty_tenant_isolation" ON "CaseParty";
+DROP POLICY IF EXISTS "CaseParty_readable" ON "CaseParty";
+-- THE CASE DESK: readable and writable only inside forCaseDesk (src/lib/tenant-context.ts), which src/lib/cases
+-- alone calls. Unset is NULL, and NULL = '1' is not true. See CASE_DESK_TABLES in scripts/gen-rls.ts.
+CREATE POLICY "CaseParty_tenant_isolation" ON "CaseParty"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1')
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1');
+
+-- CaseStep
+ALTER TABLE "CaseStep" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaseStep" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CaseStep_tenant_isolation" ON "CaseStep";
+DROP POLICY IF EXISTS "CaseStep_readable" ON "CaseStep";
+-- THE CASE DESK: readable and writable only inside forCaseDesk (src/lib/tenant-context.ts), which src/lib/cases
+-- alone calls. Unset is NULL, and NULL = '1' is not true. See CASE_DESK_TABLES in scripts/gen-rls.ts.
+CREATE POLICY "CaseStep_tenant_isolation" ON "CaseStep"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1')
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1');
+
+-- CaseOrder
+ALTER TABLE "CaseOrder" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaseOrder" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CaseOrder_tenant_isolation" ON "CaseOrder";
+DROP POLICY IF EXISTS "CaseOrder_readable" ON "CaseOrder";
+-- THE CASE DESK: readable and writable only inside forCaseDesk (src/lib/tenant-context.ts), which src/lib/cases
+-- alone calls. Unset is NULL, and NULL = '1' is not true. See CASE_DESK_TABLES in scripts/gen-rls.ts.
+CREATE POLICY "CaseOrder_tenant_isolation" ON "CaseOrder"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1')
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1');
+
+-- CaseRead
+ALTER TABLE "CaseRead" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaseRead" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CaseRead_tenant_isolation" ON "CaseRead";
+DROP POLICY IF EXISTS "CaseRead_readable" ON "CaseRead";
+-- THE CASE DESK: readable and writable only inside forCaseDesk (src/lib/tenant-context.ts), which src/lib/cases
+-- alone calls. Unset is NULL, and NULL = '1' is not true. See CASE_DESK_TABLES in scripts/gen-rls.ts.
+-- APPEND-ONLY: this is the table's only write policy and it is FOR
+-- INSERT. No policy on this table permits UPDATE or DELETE, so the
+-- application cannot edit or remove a line however it is bound; the
+-- retention sweep prunes by age on the owner connection, which is
+-- outside row security. See APPEND_ONLY in scripts/gen-rls.ts.
+CREATE POLICY "CaseRead_tenant_isolation" ON "CaseRead"
+  FOR INSERT
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1');
+
+CREATE POLICY "CaseRead_readable" ON "CaseRead"
+  FOR SELECT
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')) AND current_setting('app.case_desk', true) = '1');
+
+-- ConductCode
+ALTER TABLE "ConductCode" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConductCode" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "ConductCode_tenant_isolation" ON "ConductCode";
+DROP POLICY IF EXISTS "ConductCode_readable" ON "ConductCode";
+CREATE POLICY "ConductCode_tenant_isolation" ON "ConductCode"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- ConductDeclaration
+ALTER TABLE "ConductDeclaration" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConductDeclaration" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "ConductDeclaration_tenant_isolation" ON "ConductDeclaration";
+DROP POLICY IF EXISTS "ConductDeclaration_readable" ON "ConductDeclaration";
+CREATE POLICY "ConductDeclaration_tenant_isolation" ON "ConductDeclaration"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- NbaReport
+ALTER TABLE "NbaReport" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "NbaReport" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "NbaReport_tenant_isolation" ON "NbaReport";
+DROP POLICY IF EXISTS "NbaReport_readable" ON "NbaReport";
+CREATE POLICY "NbaReport_tenant_isolation" ON "NbaReport"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- OperatorAccess
 --
 -- APPEND-ONLY, AND DELIBERATELY HAS NO DELETE POLICY. Postgres denies
@@ -3704,6 +3831,7 @@ CREATE TRIGGER "OperatorAccess_close_only"
 --   RateLimit
 --   RecruiterProfile
 --   ReferenceSource
+--   RegulatorNotice
 --   Requirement
 --   SchoolOffer
 --   Session

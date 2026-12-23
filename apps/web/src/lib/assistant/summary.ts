@@ -18,6 +18,8 @@
  * The whole stays under TOOL_ANSWER_MAX_CHARS: rows go before counts do. Pure: tests/assistant-data.test.ts.
  */
 import type { Role } from "../constants";
+import { translator, type TranslationKey } from "../i18n/dictionary";
+import { LOCALES } from "../i18n/locales";
 import { TOOL_ANSWER_MAX_CHARS } from "./config";
 import type { QuestionHints } from "./doors";
 import { inWindow, windowWords } from "./when";
@@ -69,7 +71,7 @@ function str(v: unknown): string | null {
 
 /* ---- what is left out ------------------------------------------------------ */
 
-const SKIP_KEY = /^(?:id|ids|.+Id|.+Ids|avatar.*|.+Avatar|logo.*|.+Logo|.+Url|url|href|.+Href|color|colour|font|media|reactions|myReactions|.+Hash|hash|token|secret|.+Key(?<!dateKey|DateKey|todayKey|monthKey|weekKey)|code|(?!(?:course|subject|programme|paper)Code$).+Code|serial|reference|cursor|nextCursor|timezone|canModerate|canClose|schools|options|layout|scale|theme|brand.*|signatures?|website|.*[Aa]ddress.*|.*[Pp]hone.*|.*[Ee]mail.*|postalCode|pinCode|pincode|upi|upiId|bankNote|textKey|consent)$/;
+const SKIP_KEY = /^(?:id|ids|.+Id|.+Ids|avatar.*|.+Avatar|logo.*|.+Logo|.+Url|url|href|.+Href|color|colour|font|media|reactions|myReactions|.+Hash|hash|token|secret|.+Key(?<!dateKey|DateKey|todayKey|monthKey|weekKey)|code|(?!(?:course|subject|programme|paper)Code$).+Code|serial|reference|cursor|nextCursor|timezone|canModerate|canClose|schools|options|layout|scale|theme|brand.*|signatures?|website|.*[Aa]ddress.*|.*[Pp]hone.*|.*[Ee]mail.*|postalCode|pinCode|pincode|upi|upiId|bankNote|textKey|consent|socialCategory|seatKind|seatShare)$/;
 /** Name fields that name a thing, never a person: kept. */
 const THING_NAME = /^(?:class|school|subject|course|session|series|term|house|hostel|room|route|stop|company|drive|programme|program|department|division|offering|book|fee|head|plan|category|template|cycle|paper|exam|unit|chapter|stream|scheme|structure|year|month|kind|level|event|activity|committee|site|bank|venue|file|item|asset|vendor|scholarship|criterion|metric|survey|round|batch|group|award|competition|title|awaitingTerm|leave|badge|topic|practice|sheet|test|quiz|period|slot|bed|block|ward|lab)Name$/;
 /** A row with one of these is a person's: its plain `name` is a person's name. */
@@ -244,6 +246,63 @@ export function windowNothingDue(words: string): string {
   return `nothing is due in ${words} (the rows in ${words} total ₹0 still to pay, and the totals on the other lines count every row, not only ${words}'s)`;
 }
 
+/**
+ * WHAT A DOOR'S ANSWER SAYS OF A PERSON THAT THE MODEL NEVER READS. The assistant still reads the rest of the answer; a
+ * door that is private as a whole is in doors.ts, NEVER_DOORS. `holding`: only in a row that has one of these fields too,
+ * on a door that uses the same name for something else. `titled`: only in a notice whose title is one of these sentences,
+ * in whichever language the door said it. tests/gap-leaks.test.ts holds the list against the whole catalog.
+ */
+const TAKEN_OUT: readonly { door: RegExp; fields: readonly string[]; holding?: readonly string[]; titled?: readonly TranslationKey[] }[] = [
+  // `category` here is a person's own caste category (SC, ST, OBC, EWS…), not a kind of thing. The pupil record's is never handed to the model, so it is not handed on from these either.
+  { door: /^\/api\/v1\/(?:college\/admissions\/applications|placement\/(?:students|drives\/\{driveId\}\/eligibility)|accounts\/ledger|student\/(?:ledger|placement|scholarships))(?:\/\{|$)/, fields: ["category", "socialCategory"] },
+  // On an admission's application these say it too: a caste certificate is asked of some categories alone, a quota may be the minority's, a reserved seat names its group, and so may the reason for a seat over the intake.
+  { door: /^\/api\/v1\/college\/admissions\/applications(?:\/\{|$)/, fields: ["documents", "quota", "seatKind", "seatShare", "supernumeraryReason"] },
+  // Why somebody was away, often an illness: for whoever marks the register, not for the model (the owner, 23 December 2026: "Close the private ones").
+  { door: /^\/api\/v1\/(?:academics\/lectures\/\{lectureId\}|staff\/attendance\/register)$/, fields: ["absenceNote"] },
+  { door: /^\/api\/v1\/(?:staff\/attendance\/(?:register|me)|office\/staff-attendance|family\/(?:attendance|overview|student\/overview))$/, fields: ["note"] },
+  { door: /^\/api\/v1\/family\/students\/\{membershipId\}\/absence-notes$/, fields: ["reason", "text"] },
+  // Why leave was asked: its kind says "sick" as plainly as the words do.
+  { door: /^\/api\/v1\/(?:admin\/(?:leave|calendar)|staff\/leave|hostel\/(?:leave|night|overview)|family\/hostel)$/, holding: ["applicantName", "fromAt"], fields: ["reason", "kind", "destination", "decisionNote"] },
+  // Why a shortage of attendance should be excused; and, on the page of a whole examination session, why a student was let sit all the same, and unfair means.
+  { door: /^\/api\/v1\/academics\/(?:condonations|mine)$/, holding: ["ground"], fields: ["ground", "note", "decisionNote", "hasDocument"] },
+  { door: /^\/api\/v1\/exam-cell\/sessions\/\{sessionId\}$/, fields: ["waiverReason", "malpractice"] },
+  // Why grace marks were asked for, and what was answered: a student's illness as often as a rule.
+  { door: /^\/api\/v1\/exam-cell(?:\/sessions\/\{sessionId\})?$/, holding: ["rule"], fields: ["reason", "decisionNote"] },
+  // Why a person's access was paused, or an expert's pay.
+  { door: /^\/api\/v1\/admin\/(?:people|alumni)$/, fields: ["suspendedReason", "muteReason"] },
+  { door: /^\/api\/v1\/expert\/payout$/, fields: ["note"] },
+  // What a person wrote, or was written of them, to be let off something or lent something: an illness, a death or money trouble at home.
+  { door: /^\/api\/v1\/(?:academics\/late-registrations|accounts\/concessions|fees\/pupils\/\{studentMembershipId\}|duties\/teaching-practice)$/, fields: ["reason"] },
+  { door: /^\/api\/v1\/(?:admin\/payroll\/advances|account\/payslips)$/, fields: ["reason", "decisionNote"] },
+  { door: /^\/api\/v1\/library\/(?:members\/\{membershipId\}|fines|mine)$/, fields: ["waivedReason"] },
+  { door: /^\/api\/v1\/(?:office\/substitutions|staff\/substitutions\/me)$/, fields: ["declineReason"] },
+  { door: /^\/api\/v1\/college\/admissions\/applications(?:\/\{|$)/, fields: ["cancelReason"] },
+  { door: /^\/api\/v1\/college\/admissions\/(?:applications|refund-exceptions)(?:\/\{|$)/, holding: ["askedAt"], fields: ["reason", "note"] },
+  // The numbers a person is paid and taxed by, even their last digits. A GSTIN holds the whole PAN.
+  { door: /^\/api\/v1\/(?:admin\/payroll\/(?:salaries|runs\/\{month\})|expert\/(?:payout|invoices)|gigs\/questions|iqac\/faculty-records)$/, fields: ["bankLast4", "bankIfsc", "ifsc", "bankName", "upiId", "upiMasked", "panLast4", "pfUan", "esiNumber", "gstin"] },
+  // Why a student has an outside mentor, in the words of whoever asked for one.
+  { door: /^\/api\/v1\/shared\/mentoring$/, fields: ["purpose"] },
+  // A notice's second line may be any of these: the words a leave was refused with, a mentor's message, why messages were paused, the last digits of a new bank account, which pupil may be struggling. Its title and its day are read, but for the titles that say such a thing themselves.
+  { door: /^\/api\/v1\/shared\/notifications$/, fields: ["body"] },
+  { door: /^\/api\/v1\/shared\/notifications$/, titled: ["examCell.notifyMalpractice", "duties.examSquad.notifyFlagged", "iqac.notifyCaseTitle", "caseWork.notifyTitle", "iqac.notifyComplaintAppealed", "notifTitle.incidentIllness", "assistantService.counsellorTitle"], fields: ["title"] },
+];
+
+/** Is this title that sentence of the dictionary, in any of its languages and whatever name stands in it? */
+function saysSentence(title: unknown, key: TranslationKey): boolean {
+  return typeof title === "string" && LOCALES.some(({ code }) => {
+    const [before = "", after = ""] = translator(code)(key).split(/\{\w+\}/);
+    return title.startsWith(before) && title.endsWith(after);
+  });
+}
+
+function withoutPrivate(value: unknown, rules: typeof TAKEN_OUT): unknown {
+  if (rules.length === 0) return value;
+  if (Array.isArray(value)) return value.map((v) => withoutPrivate(v, rules));
+  if (!isObj(value)) return value;
+  const out = rules.filter((r) => (!r.holding || r.holding.some((k) => k in value)) && (!r.titled || r.titled.some((key) => saysSentence(value.title, key)))).flatMap((r) => r.fields);
+  return Object.fromEntries(Object.entries(value).filter(([k]) => !out.includes(k)).map(([k, v]) => [k, withoutPrivate(v, rules)]));
+}
+
 /* ---- the walk -------------------------------------------------------------- */
 
 type Line = { text: string; row: boolean; link?: Omit<RowLink, "n"> };
@@ -411,7 +470,8 @@ export type DoorSummary = { text: string; links: RowLink[] };
 export function summariseDoor(raw: unknown, opts: { door: string; hints: QuestionHints; question: string; firstNumber: number; maxChars?: number }): DoorSummary {
   const max = opts.maxChars ?? TOOL_ANSWER_MAX_CHARS;
   const paiseFields = PAISE_FIELDS[opts.door];
-  const data = paiseFields ? withPaiseNames(unwrapDoor(raw), paiseFields) : unwrapDoor(raw);
+  const read = withoutPrivate(unwrapDoor(raw), TAKEN_OUT.filter((r) => r.door.test(opts.door)));
+  const data = paiseFields ? withPaiseNames(read, paiseFields) : read;
   const words = rowWords(opts.question);
   const named = namedBlocks(data, opts.question, words);
   const ordered = named.length && isObj(data) ? Object.fromEntries([...named.map((k) => [k, data[k]] as const), ...Object.entries(data).filter(([k]) => !named.includes(k))]) : data;

@@ -1,17 +1,25 @@
 import { isoToDisplayDate } from "@/lib/dates";
 import type { ReactNode } from "react";
 import { ExamIcon } from "@phosphor-icons/react/ssr";
-import type { MyExams } from "@edulink/contracts";
+import { papersToRevalue, type MyExams } from "@edulink/contracts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import type { Translate } from "@/lib/i18n/dictionary";
-import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, DOC_KIND_KEY, FORM_STATUS_KEY, Flash, Hidden, KIND_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, TermResultCard, day, money, when } from "./parts";
+import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, DOC_KIND_KEY, FORM_STATUS_KEY, Flash, Hidden, KIND_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, TermResultCard, day, lastDayText, maySend, money, when } from "./parts";
 import { addBacklogAction, askRevaluationAction, submitFormAction } from "@/app/(app)/exam-cell/actions";
+import { AttendAgainCard } from "@/components/academics/attend-again";
+import { DESK_KEY } from "@/components/college-office/parts";
 import { ActionForm } from "@/components/ui/action-form";
 import { FEE_DEMAND_STATUS_KEY } from "@/app/(app)/parent/fees/labels";
+
+/** The papers of a form marked one way, by code. */
+const marked = (f: MyExams["forms"][number], mark: "LEFT" | "BARRED") => (f.paperMarks ?? []).filter((p) => p.mark === mark).map((p) => p.code).join(", ");
+
+/** What may be asked of a course: a revaluation only where a written paper was sat; a course without its own table has one figure, and both. */
+const askable = (parts: MyExams["results"][number]["result"]["courses"][number]["parts"]) => (parts && papersToRevalue(parts).length === 0 ? (["PHOTOCOPY"] as const) : (["PHOTOCOPY", "REVAL"] as const));
 
 /**
  * A student's exams on one page (module EXAMS, 4 Oct 2026) — the student's
@@ -32,19 +40,46 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
 
       {data.forms.map((f) => (
         <Card key={f.id}>
-          <CardHeader title={t("examCell.formFor", { session: f.sessionName })} description={f.windowOpen ? t("examCell.windowOpenUntil", { date: when(f.closesAt, locale) }) : t("examCell.windowShut")} action={<Badge tone={f.status === "APPROVED" ? "ok" : f.status === "REFUSED" ? "danger" : f.status === "SUBMITTED" ? "accent" : "neutral"}>{t(FORM_STATUS_KEY[f.status]!)}</Badge>} />
+          <CardHeader title={<span className="whitespace-normal">{t("examCell.formFor", { session: f.sessionName })}</span>} description={f.windowOpen ? (f.closesAt ? t("examCell.windowOpenUntil", { date: when(f.closesAt, locale) }) : t("examCell.windowOpenNow")) : t("examCell.windowShut")} action={<Badge tone={f.status === "APPROVED" ? "ok" : f.status === "REFUSED" ? "danger" : f.status === "SUBMITTED" ? "accent" : "neutral"}>{t(FORM_STATUS_KEY[f.status]!)}</Badge>} />
           <CardBody className="space-y-2 text-sm">
-            <p>{f.courses.map((c) => `${c.code} ${c.name}${c.kind === "BACKLOG" ? ` (${t(KIND_KEY.BACKLOG!)})` : ""}`).join(" · ")}</p>
+            <p>{f.courses.length === 0 ? t("examCell.noPaperOnForm") : f.courses.map((c) => `${c.code} ${c.name}${c.kind === "BACKLOG" ? ` (${t(KIND_KEY.BACKLOG!)})` : ""}`).join(" · ")}</p>
+            {f.courses.map((c) => (c.order ? <p key={c.courseId}>{t("examCell.byOrderLine", { course: c.code, number: c.order.number, date: isoToDisplayDate(c.order.day) })}</p> : null))}
             {f.status !== "DRAFT" && !f.moneyWithheld ? <p>{t("examCell.feeLine", { fee: money(f.feePaise + f.lateFeePaise, locale) })}{f.lateFeePaise > 0 ? ` (${t("examCell.lateIncluded", { late: money(f.lateFeePaise, locale) })})` : ""}{f.demandStatus && FEE_DEMAND_STATUS_KEY[f.demandStatus] ? ` · ${t(FEE_DEMAND_STATUS_KEY[f.demandStatus]!)}` : ""}</p> : null}
+            {(f.moreCharges ?? []).map((m) => (
+              <p key={m.demandId}>{t("examCell.addedCharge", { fee: money(m.feePaise, locale) })}{m.demandStatus && FEE_DEMAND_STATUS_KEY[m.demandStatus] ? ` · ${t(FEE_DEMAND_STATUS_KEY[m.demandStatus]!)}` : ""}</p>
+            ))}
+            {marked(f, "BARRED") ? <p className="text-danger">{t("examCell.barredLine", { courses: marked(f, "BARRED") })}</p> : null}
+            {marked(f, "LEFT") ? <p>{t("examCell.leftLine", { courses: marked(f, "LEFT") })}</p> : null}
             {f.eligibilityNote ? <p className="text-danger">{f.eligibilityNote}</p> : null}
-            {f.noDuesLines.filter((l) => !l.cleared).length > 0 ? <p className="text-danger">{t("examCell.noDuesPending", { desks: f.noDuesLines.filter((l) => !l.cleared).map((l) => l.desk).join(", ") })}</p> : null}
-            {f.refusalReason ? <p className="text-danger">{f.refusalReason}</p> : null}
-            {act && f.status === "DRAFT" && f.windowOpen ? (
-              <ActionForm action={submitFormAction}>
+            {f.noDuesLines.filter((l) => !l.cleared).length > 0 ? <p className="text-danger">{t("examCell.noDuesPending", { desks: f.noDuesLines.filter((l) => !l.cleared).map((l) => t(DESK_KEY(l.desk))).join(", ") })}</p> : null}
+            {f.refusalReason ? <p className="text-danger">{t("examCell.refusedBecause", { reason: f.refusalReason })}</p> : null}
+            {act && maySend(f) && f.windowOpen ? (
+              <ActionForm action={submitFormAction} className="space-y-3">
                 <Hidden fields={{ formId: f.id, back }} />
-                <Button type="submit">{t("examCell.submitForm")}</Button>
+                <Button type="submit">{t(f.status === "REFUSED" ? "examCell.submitAgain" : "examCell.submitForm")}</Button>
               </ActionForm>
             ) : null}
+            {(f.oldPapers ?? []).map((o) => {
+              const code = f.courses.find((c) => c.courseId === o.courseId)?.code ?? f.backlogsToAdd.find((c) => c.courseId === o.courseId)?.code ?? "—";
+              return (
+                <div key={o.courseId} className="flex flex-wrap items-center gap-2">
+                  <span>{t("examCell.oldPaperUntil", { course: code, date: isoToDisplayDate(o.lastDay) })}</span>
+                  {act && o.onForm ? (
+                    <ActionForm action={addBacklogAction} className="flex flex-wrap items-center gap-2">
+                      <Hidden fields={{ sessionId: f.sessionId, courseId: o.courseId, leave: "1", back }} />
+                      {o.mayLapse ? (
+                        <label className="flex min-h-11 items-center gap-2">
+                          <input type="checkbox" name="confirm" value="1" required /> {t("examCell.leaveConfirm", { course: code })}
+                        </label>
+                      ) : null}
+                      <Button type="submit" size="sm" variant="ghost">
+                        {t("examCell.leaveBacklog", { course: code })}
+                      </Button>
+                    </ActionForm>
+                  ) : null}
+                </div>
+              );
+            })}
             {act && f.backlogsToAdd.length > 0 ? (
               <div className="flex flex-wrap gap-2">
                 {f.backlogsToAdd.map((b) => (
@@ -60,6 +95,8 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
           </CardBody>
         </Card>
       ))}
+
+      <AttendAgainCard t={t} items={data.attendAgain} />
 
       {data.tickets.length > 0 || data.seating.length > 0 ? (
         <Card>
@@ -101,7 +138,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
             act && r.revaluationOpenUntil
               ? (courseId) => (
                   <div className="flex gap-1">
-                    {(["PHOTOCOPY", "REVAL"] as const).map((kind) => (
+                    {askable(r.result.courses.find((c) => c.courseId === courseId)?.parts).map((kind) => (
                       <ActionForm key={kind} action={askRevaluationAction}>
                         <Hidden fields={{ sessionId: r.sessionId, courseId, kind, back }} />
                         <Button type="submit" size="sm" variant="ghost">
@@ -151,7 +188,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
           <CardBody className="space-y-1 text-sm">
             {data.backlogs.map((b) => (
               <p key={b.id}>
-                {b.courseCode} {b.courseName} · {t(BACKLOG_STATUS_KEY[b.status]!)} · {t("examCell.lastDay", { date: isoToDisplayDate(b.lastDay) })}
+                {b.courseCode} {b.courseName} · {[t(BACKLOG_STATUS_KEY[b.status]!), lastDayText(t, b), b.waitsForMarks ? t("examCell.waitsForMarks") : null].filter(Boolean).join(" · ")}
               </p>
             ))}
           </CardBody>
@@ -164,7 +201,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
           <CardBody className="space-y-1 text-sm">
             {data.credits.map((c) => (
               <p key={c.id}>
-                {c.termName} · {t("examCell.creditsN", { count: c.credits })} · {t(CREDIT_STATUS_KEY[c.status]!)} {c.abcRef ?? ""}
+                {c.termName} · {t(c.credits === 1 ? "examCell.creditsNOne" : "examCell.creditsN", { count: c.credits })} · {t(CREDIT_STATUS_KEY[c.status]!)} {c.abcRef ?? ""}
               </p>
             ))}
           </CardBody>

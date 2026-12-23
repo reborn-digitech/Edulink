@@ -9,7 +9,9 @@ import {
 } from "@phosphor-icons/react/ssr";
 import { requireUser } from "@/lib/tenancy";
 import { listThreads } from "@/lib/remarks";
-import { listConversations } from "@/lib/conversations";
+import { conversationSchools, listConversations } from "@/lib/conversations";
+import { institutionKindOf } from "@/lib/modules";
+import { isCollegeKind } from "@/lib/institution";
 import { Card } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -54,6 +56,9 @@ export default async function RemarksPage({
   const unreadOnly = unread === "1";
 
   const [conversations, threads] = await Promise.all([listConversations(session), listThreads(session)]);
+  // "The college" where every institution this reader writes to is one.
+  const kinds = await Promise.all((await conversationSchools(session)).map((id) => institutionKindOf(id)));
+  const college = kinds.length > 0 && kinds.every((k) => isCollegeKind(k ?? "SCHOOL"));
   const isTeacher = session.role === "TEACHER";
   const canWriteAboutPupil =
     session.role === "TEACHER" || session.role === "STUDENT" || session.role === "PARENT";
@@ -76,7 +81,7 @@ export default async function RemarksPage({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <PageHeader title={t("remarks.title")} description={unreadTotal > 0 ? t("convo.unreadCount", { count: unreadTotal }) : t("convo.intro")} />
+        <PageHeader title={t("remarks.title")} description={unreadTotal > 0 ? t("convo.unreadCount", { count: unreadTotal }) : t(college ? "convo.introCollege" : "convo.intro")} />
         {/* One door. "Write about a pupil" lives on the people page as the
             first row for those who may — two primary buttons on a phone
             read as a choice nobody asked to make. */}
@@ -108,7 +113,7 @@ export default async function RemarksPage({
         <EmptyState
           icon={<ChatCircleDotsIcon weight="duotone" className="size-8" />}
           title={t("remarks.noMessagesYet")}
-          description={t("convo.emptyBody")}
+          description={t(college ? "convo.emptyBodyCollege" : "convo.emptyBody")}
         />
       ) : (
         <div className="space-y-6">
@@ -176,14 +181,14 @@ export default async function RemarksPage({
             <section aria-labelledby="threads-heading">
               <h2 id="threads-heading" className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-fg">
                 <UserCircleIcon weight="duotone" className="size-4 text-accent" />
-                {t("convo.aboutPupil")}
+                {t(college ? "convo.aboutStudent" : "convo.aboutPupil")}
                 <span className="font-normal text-fg-muted">· {shownThreads.length}</span>
               </h2>
               <p className="mb-2 text-xs text-fg-muted">
                 {isTeacher
                   ? t("remarks.introTeacher")
                   : session.role === "ADMIN" || session.role === "PRINCIPAL"
-                    ? t("remarks.introAdmin")
+                    ? t(college ? "remarks.introAdminCollege" : "remarks.introAdmin")
                     : session.role === "STUDENT"
                       ? t("remarks.introStudent")
                       : t("remarks.introParent")}

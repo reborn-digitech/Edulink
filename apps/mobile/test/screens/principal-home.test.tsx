@@ -42,7 +42,7 @@ describe("filings on the head's dashboard", () => {
   it("while a pupil lacks a UDISE+ field, names the count and opens the filings; nothing when all are ready", async () => {
     await mountStaff(<PrincipalHome />, "PRINCIPAL", { "GET /api/v1/staff/principal/overview": () => json(OVERVIEW), [FILINGS]: () => json(filings([], 45)) });
     expect(await screen.findByText("Filings")).toBeTruthy();
-    await fireEvent.press(screen.getByRole("button", { name: "45 of 48 pupils have every UDISE+ field" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Pupils with every UDISE+ field: 45 of 48" }));
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/filings");
   });
 
@@ -176,6 +176,7 @@ describe("the college at a glance on the head's home (G-4, campaign 2026-10-04)"
     approvals: [
       { key: "lateRegistration", count: 1, href: "/admin/academics/registration" },
       { key: "grace", count: 0, href: "/exam-cell" },
+      { key: "concession", count: 1, href: "/accounts/concessions" },
     ],
   };
   const college = (role: "PRINCIPAL") => ({
@@ -191,18 +192,22 @@ describe("the college at a glance on the head's home (G-4, campaign 2026-10-04)"
     const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
     await mountStaff(<PrincipalHome />, "PRINCIPAL", { "GET /api/v1/staff/principal/overview": () => json(OVERVIEW), "GET /api/v1/principal/college": () => json(GLANCE) }, { me: college("PRINCIPAL") });
     expect(await screen.findByText("Waiting for your word")).toBeTruthy();
-    await fireEvent.press(screen.getByRole("button", { name: /1 late registrations asked by the office/ }));
+    await fireEvent.press(screen.getByRole("button", { name: /Late registrations asked by the office: 1/ }));
     expect(open).toHaveBeenCalledWith(expect.stringMatching(/\/admin\/academics\/registration$/));
+    expect(screen.getByText("Fee concessions above the office's limit: 1")).toBeTruthy();
     // A queue at zero is not listed.
-    expect(screen.queryByText(/grace-mark proposals/)).toBeNull();
+    expect(screen.queryByText(/grace-mark proposals/i)).toBeNull();
     expect(screen.getByLabelText("Faculty present: 2 of 3")).toBeTruthy();
     expect(screen.getByText("Faculty present: 1 on leave, 0 absent, 0 not marked")).toBeTruthy();
+    // The review rounds are a school's (EXTRA-P12): no card leads to them here.
+    expect(screen.queryByText("Teacher reviews")).toBeNull();
     open.mockRestore();
   });
 
   it("at a school: no college card and no request for one", async () => {
     const { calls } = await mountStaff(<PrincipalHome />, "PRINCIPAL", { "GET /api/v1/staff/principal/overview": () => json(OVERVIEW) });
     expect(await screen.findByText("ZZ Class A")).toBeTruthy();
+    expect(screen.getByText("Teacher reviews")).toBeTruthy();
     expect(screen.queryByText("Waiting for your word")).toBeNull();
     expect(calls().some((c) => c.line.startsWith("GET /api/v1/principal/college"))).toBe(false);
   });

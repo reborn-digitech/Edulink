@@ -10,7 +10,7 @@
  * The seat's own status, which older fixtures set by hand, is not read.
  *
  * At a ZZ engineering college of this suite's own: a batch that completed
- * last year (one in time, one a year late, one who exited), one still running
+ * last year (one in time, one half a year late, one who exited), one still running
  * in its final year, and this year's entrants. The same three batches stand on
  * ZZ Shastri (scripts/zz-nba-batches.ts); the last test reads them when the
  * fixture is there.
@@ -45,7 +45,7 @@ beforeAll(async () => {
   ids.scheme = (await db.scheme.create({ data: { schoolId: ids.school, programmeId: ids.be, name: "ZZ BE 2022", effectiveYear: 2022 }, select: { id: true } })).id;
   // Entry 2022, final year 2025-26: graduated in time, graduated late, exited.
   await student("Grad", 2022, "COMPLETED", new Date("2026-05-20T12:00:00Z"));
-  await student("Late", 2022, "COMPLETED", new Date("2026-08-10T12:00:00Z"));
+  await student("Late", 2022, "COMPLETED", new Date("2026-12-10T12:00:00Z"));
   await student("Exit", 2022, "LEFT", new Date("2024-01-10T12:00:00Z"));
   // Entry 2023, in its final year during 2026-27: not a graduating batch yet.
   ids.running = await student("Run", 2023, "ACTIVE", null);

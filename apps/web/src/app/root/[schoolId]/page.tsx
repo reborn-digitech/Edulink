@@ -198,7 +198,7 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
         <CardBody>
           <SupportPanel
             schoolId={school.id}
-            admins={admins.map((a) => ({ ...a, lastSeenAt: a.lastSeenAt?.toISOString() ?? null }))}
+            admins={admins.map(({ lastSeenAt, ...a }) => ({ ...a, lastSeen: lastSeenAt ? relativeTime(lastSeenAt) : null }))}
             pending={invites.filter((i) => i.status === "PENDING").map((i) => ({ id: i.id, email: i.email, role: i.role }))}
           />
         </CardBody>

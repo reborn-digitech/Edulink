@@ -1,7 +1,10 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
-import type { CourseAttendance, Condonation, StreamCode, TimetableCell } from "@edulink/contracts";
+import { exitCreditsEntered, type AttainmentBasis, type CourseAttendance, type Condonation, type ExitPoint, type StreamCode, type TimetableCell } from "@edulink/contracts";
 import { tv } from "@/lib/stream-words";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { SelectField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { TabBar } from "@/components/ui/tabs";
@@ -17,13 +20,16 @@ import { TableScroll } from "@/components/ui/table-scroll";
  */
 
 export const KIND_KEY: Record<string, TranslationKey> = { CORE: "academics.kindCORE", ELECTIVE: "academics.kindELECTIVE", MINOR: "academics.kindMINOR", HONOURS: "academics.kindHONOURS", OPEN: "academics.kindOPEN" };
-export const LECTURE_KIND_KEY: Record<string, TranslationKey> = { LECTURE: "academics.lectureLECTURE", LAB: "academics.lectureLAB", TUTORIAL: "academics.lectureTUTORIAL" };
+export const LECTURE_KIND_KEY: Record<string, TranslationKey> = { LECTURE: "academics.lectureLECTURE", LAB: "academics.lectureLAB", TUTORIAL: "academics.lectureTUTORIAL", MOOT_COURT: "academics.lectureMOOT_COURT", TRAINING_DAY: "academics.lectureTRAINING_DAY" };
 export const MARK_KEY: Record<string, TranslationKey> = { PRESENT: "academics.markPRESENT", ABSENT: "academics.markABSENT", LATE: "academics.markLATE" };
 export const GROUND_KEY: Record<string, TranslationKey> = { MEDICAL: "academics.groundMEDICAL", SPORTS: "academics.groundSPORTS", NCC_NSS: "academics.groundNCC_NSS", CULTURAL: "academics.groundCULTURAL", BEREAVEMENT: "academics.groundBEREAVEMENT", OTHER: "academics.groundOTHER" };
 export const CONDONATION_KEY: Record<string, TranslationKey> = { ASKED: "academics.condASKED", HOD_APPROVED: "academics.condHOD_APPROVED", FORWARDED: "academics.condFORWARDED", PRINCIPAL_APPROVED: "academics.condPRINCIPAL_APPROVED", REFUSED: "academics.condREFUSED" };
 export const INTERNAL_KIND_KEY: Record<string, TranslationKey> = { UNIT_TEST: "academics.internalUNIT_TEST", ASSIGNMENT: "academics.internalASSIGNMENT", PRACTICAL: "academics.internalPRACTICAL", VIVA: "academics.internalVIVA", PROJECT: "academics.internalPROJECT" };
 export const FLAG_KEY: Record<string, TranslationKey> = { NONE: "academics.flagNONE", SLOW: "academics.flagSLOW", ADVANCED: "academics.flagADVANCED", COUNSELLING: "academics.flagCOUNSELLING" };
 export const ITEM_KEY: Record<string, TranslationKey> = { RESOURCE: "academics.itemRESOURCE", NOTES: "academics.itemNOTES", QUESTION_PAPER: "academics.itemQUESTION_PAPER", MODEL_ANSWER: "academics.itemMODEL_ANSWER", LINK: "academics.itemLINK" };
+/** What an attainment level is made of (NBA-02), whole on the course page and short in the principal's list. */
+export const ATTAINMENT_BASIS_KEY: Record<AttainmentBasis, TranslationKey> = { UNSET: "academics.attainmentUNSET", INTERNAL: "academics.attainmentINTERNAL", WAITING: "academics.attainmentWAITING", BOTH: "academics.attainmentBOTH" };
+export const ATTAINMENT_MADE_KEY: Record<AttainmentBasis, TranslationKey> = { UNSET: "collegeHub.attainmentMadeUNSET", INTERNAL: "collegeHub.attainmentMadeINTERNAL", WAITING: "collegeHub.attainmentMadeWAITING", BOTH: "collegeHub.attainmentMadeBOTH" };
 export const LEVEL_KEY: Record<string, TranslationKey> = { UG: "academics.levelUG", PG: "academics.levelPG", DIPLOMA: "academics.levelDIPLOMA" };
 export const ROOM_KEY: Record<string, TranslationKey> = { CLASSROOM: "academics.roomCLASSROOM", LAB: "academics.roomLAB", SEMINAR: "academics.roomSEMINAR", OTHER: "academics.roomOTHER" };
 /**
@@ -41,6 +47,15 @@ export function roomKindLabel(kind: string, t: Translate, streams: readonly Stre
   return kind === "LAB" ? tv("lab", streams, t) : t(ROOM_KEY[kind] ?? "academics.roomOTHER");
 }
 export const AWARD_KEY: Record<string, TranslationKey> = { CERTIFICATE: "academics.awardCERTIFICATE", DIPLOMA: "academics.awardDIPLOMA", DEGREE: "academics.awardDEGREE", HONOURS_DEGREE: "academics.awardHONOURS_DEGREE", ADVANCED_DIPLOMA: "academics.awardADVANCED_DIPLOMA" };
+/** A programme's exits in one line, each with its credits and the extra asked of a student who leaves there. */
+export function exitsSentence(exits: readonly ExitPoint[], t: Translate): string {
+  const one = (e: ExitPoint) => {
+    const vars = { year: e.afterYear, award: t(AWARD_KEY[e.award]!), credits: e.credits };
+    if (!exitCreditsEntered(e)) return t("academics.exitNotEntered", vars);
+    return e.extraCredits ? t("academics.exitAfterExtra", { ...vars, extra: e.extraCredits, total: e.credits + e.extraCredits }) : t("academics.exitAfter", vars);
+  };
+  return t("academics.exitsLine", { exits: exits.map(one).join(" · ") });
+}
 export const LOAD_KEY: Record<string, TranslationKey> = { UNDER: "academics.loadUNDER", WITHIN: "academics.loadWITHIN", OVER: "academics.loadOVER" };
 
 const OFFICE_TABS: { key: string; href: string; labelKey: TranslationKey }[] = [
@@ -48,6 +63,7 @@ const OFFICE_TABS: { key: string; href: string; labelKey: TranslationKey }[] = [
   { key: "programmes", href: "/admin/academics/programmes", labelKey: "academics.tabProgrammes" },
   { key: "terms", href: "/admin/academics/terms", labelKey: "academics.tabTerms" },
   { key: "students", href: "/admin/academics/students", labelKey: "academics.tabStudents" },
+  { key: "placing", href: "/admin/academics/placing", labelKey: "collegeOffice.placingTitle" },
   { key: "offerings", href: "/admin/academics/offerings", labelKey: "academics.tabOfferings" },
   { key: "timetable", href: "/admin/academics/timetable", labelKey: "academics.tabTimetable" },
   { key: "registration", href: "/admin/academics/registration", labelKey: "academics.tabRegistration" },
@@ -60,9 +76,26 @@ export function OfficeTop({ t, current, params, description }: { t: Translate; c
   return (
     <>
       <PageHeader title={t("academics.title")} description={description ?? t("academics.officeIntro")} />
-      <TabBar ariaLabel={t("academics.title")} current={current} tabs={OFFICE_TABS.map((tab) => ({ key: tab.key, href: tab.href, label: t(tab.labelKey) }))} />
+      <TabBar wrap ariaLabel={t("academics.title")} current={current} tabs={OFFICE_TABS.map((tab) => ({ key: tab.key, href: tab.href, label: t(tab.labelKey) }))} />
       <ModuleFlash t={t} params={params} />
     </>
+  );
+}
+
+/** Beside a list of students that stops short of the college's: how many there are, and the choice of the programme to list. */
+export function SeatsCut({ t, seats, programmes, chosen }: { t: Translate; seats: { seats: unknown[]; seatsTotal?: number }; programmes: { id: string; code: string; name: string }[]; chosen: string }) {
+  if (!seats.seatsTotal && !chosen) return null;
+  return (
+    <div className="space-y-3" data-testid="seats-cut">
+      {seats.seatsTotal ? <p className="text-sm text-fg">{t("academics.seatsListed", { shown: seats.seats.length, total: seats.seatsTotal })}</p> : null}
+      <form method="get" className="flex flex-wrap items-end gap-3">
+        <SelectField label={t("academics.fieldProgramme")} name="programme" defaultValue={chosen}>
+          <option value="">{t("collegeOffice.placingAllProgrammes")}</option>
+          {programmes.map((p) => <option key={p.id} value={p.id}>{`${p.code} · ${p.name}`}</option>)}
+        </SelectField>
+        <Button type="submit" variant="secondary">{t("academics.show")}</Button>
+      </form>
+    </div>
   );
 }
 
@@ -72,9 +105,25 @@ export const clock = (start: number, end: number) => formatTimeRange(start, end)
 export function projectionText(t: Translate, a: Pick<CourseAttendance, "canMiss" | "remaining" | "held">): string {
   if (a.held === 0 && a.remaining === 0) return t("academics.projectionNone");
   if (a.canMiss > 0) return t("academics.projectionMiss", { n: a.canMiss, remaining: a.remaining });
+  if (a.canMiss === 0 && a.remaining === 0) return t("academics.projectionNoneLeft");
   if (a.canMiss === 0) return t("academics.projectionNoMore", { remaining: a.remaining });
   return t("academics.projectionShort", { n: -a.canMiss });
 }
+
+/** A course's cell, one line for each kind of class where theory and practical are judged apart (EXAM-06). */
+export function ByKind({ t, a, children }: { t: Translate; a: CourseAttendance; children: (x: Pick<CourseAttendance, "held" | "attended" | "percent" | "remaining" | "canMiss">) => ReactNode }) {
+  if (!a.parts) return children(a);
+  return a.parts.map((p) => (
+    <span key={p.kind} className="block">
+      <span className="text-fg-muted">{t(p.kind === "THEORY" ? "academics.partTHEORY" : "academics.partPRACTICAL")}:</span> {children(p)}
+    </span>
+  ));
+}
+
+/** Attended of held; a course with no class held yet says so rather than "0 of 0". */
+export const attendedText = (t: Translate, x: Pick<CourseAttendance, "attended" | "held">) => (x.held === 0 ? t("academics.notYet") : t("academics.attendedOf", { attended: x.attended, held: x.held }));
+
+export const percentText = (percent: number | null) => (percent === null ? "—" : `${percent}%`);
 
 export function AttendanceTable({ t, rows, withProjection = true }: { t: Translate; rows: CourseAttendance[]; withProjection?: boolean }) {
   if (rows.length === 0) return <EmptyState className="border-0 bg-transparent py-4" title={t("academics.attendanceNone")} description={t("academics.attendanceNoneBody")} />;
@@ -96,9 +145,9 @@ export function AttendanceTable({ t, rows, withProjection = true }: { t: Transla
               <td className={TD}>
                 <span className="font-medium text-fg">{a.courseCode}</span> <span className="text-fg-muted">{a.courseName}</span>
               </td>
-              <td className={NUM}>{t("academics.attendedOf", { attended: a.attended, held: a.held })}</td>
-              <td className={NUM}>{a.percent === null ? "—" : `${a.percent}%`}</td>
-              {withProjection ? <td className={TD}>{projectionText(t, a)}</td> : null}
+              <td className={NUM}><ByKind t={t} a={a}>{(x) => attendedText(t, x)}</ByKind></td>
+              <td className={NUM}><ByKind t={t} a={a}>{(x) => percentText(x.percent)}</ByKind></td>
+              {withProjection ? <td className={TD}><ByKind t={t} a={a}>{(x) => projectionText(t, x)}</ByKind></td> : null}
               <td className={TD}>
                 <StandingBadge t={t} a={a} />
               </td>
@@ -124,10 +173,11 @@ export function CondonationBadge({ t, c }: { t: Translate; c: Pick<Condonation, 
 /**
  * The week as a list per day (a grid is too wide for a phone; the web's narrow screens read this too). `heading` is
  * the days' level: h3 under a card's title, h2 straight under the page's h1 (QA-68: heading-order on /timetable).
+ * `desk` is the timetable desk's own page: it alone is told to add the hours, not the student or guardian reading.
  */
-export function WeekList({ t, locale, weekdays, cells, linkFor, streams = [], heading = "h3" }: { t: Translate; locale: string; weekdays: number[]; cells: TimetableCell[]; linkFor?: (c: TimetableCell) => string; streams?: readonly StreamCode[]; heading?: "h2" | "h3" }) {
+export function WeekList({ t, locale, weekdays, cells, linkFor, streams = [], heading = "h3", desk = false }: { t: Translate; locale: string; weekdays: number[]; cells: TimetableCell[]; desk?: boolean; linkFor?: (c: TimetableCell) => string; streams?: readonly StreamCode[]; heading?: "h2" | "h3" }) {
   const Day = heading;
-  if (cells.length === 0) return <EmptyState className="border-0 bg-transparent py-4" title={t("academics.timetableNone")} description={t("academics.timetableNoneBody")} />;
+  if (cells.length === 0) return <EmptyState className="border-0 bg-transparent py-4" title={t("academics.timetableNone")} description={desk ? t("academics.timetableNoneBody") : undefined} />;
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {weekdays.map((d) => {

@@ -1,5 +1,5 @@
 import "server-only";
-import { SITE_ENQUIRY_KEEP_DAYS, SITE_LANGUAGES, type SiteEnquiryRow, type SiteEnquiryStatus, type SiteLanguage } from "@edulink/contracts";
+import { SITE_ENQUIRY_KEEP_DAYS, SITE_ENQUIRY_STATUSES, SITE_LANGUAGES, type SiteEnquiryRow, type SiteEnquiryStatus, type SiteLanguage } from "@edulink/contracts";
 import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./access-error";
@@ -7,7 +7,10 @@ import { sendSiteEnquiryReply } from "./email";
 import { translator } from "./i18n/dictionary";
 import { isEmailish } from "./site-config";
 import { siteEditor } from "./site-admin";
+import { isAdmissionsContact } from "./enquiries";
+import { assertModuleOn } from "./modules";
 import { pruneSiteVisits } from "./site-visits";
+import { SITE_QUESTIONS_PAGE } from "./site-questions-page";
 // website-three (17 Oct 2026)
 import { randomBytes } from "node:crypto";
 import { readJson, readJsonArray } from "./json";
@@ -24,6 +27,10 @@ import type { TranslationKey } from "./i18n/dictionary";
  * (CLOSED); a closed one may be opened again. Every reply and every change of state is audited (site.enquiry.reply,
  * site.enquiry.status) with nothing personal in the audit row. An enquiry that gave only a phone cannot be answered
  * by email here: the inbox says so and the office calls.
+ *
+ * WHO READS AND ANSWERS: the office and the head, and the one person the school named as its admissions contact, because
+ * that person alone is told of each question (site-enquiry.ts `contactsOf`). Theirs is /website-questions; the rest of
+ * the website stays the office's and the head's.
  *
  * RETENTION, stated on the form: the weekly site:enquiries job (Sundays 04:30) deletes an enquiry closed for
  * SITE_ENQUIRY_KEEP_DAYS (180) days, or one nobody has touched for as long, and the site's page-view counts older
@@ -80,11 +87,25 @@ async function toRows(rows: Row[]): Promise<SiteEnquiryRow[]> {
 
 const SELECT = { id: true, name: true, contact: true, email: true, grade: true, wantsVisit: true, message: true, locale: true, createdAt: true, status: true, replyText: true, repliedAt: true, repliedByUserId: true, repliesJson: true } as const;
 
-/** The inbox, newest first (a hundred at most), filtered by state when asked, with the count in each state. */
-export async function siteInbox(ctx: ActiveContext, status?: SiteEnquiryStatus): Promise<{ enquiries: SiteEnquiryRow[]; counts: Record<SiteEnquiryStatus, number> }> {
-  const ed = await siteEditor(ctx);
+/** Who may read and answer the website's questions: whoever may edit the website, or the school's named admissions contact. */
+async function questionDesk(ctx: ActiveContext): Promise<{ schoolId: string; userId: string }> {
+  if (!ctx.schoolId || !(await isAdmissionsContact(ctx))) return siteEditor(ctx);
+  await assertModuleOn(ctx.schoolId, "WEBSITE");
+  return { schoolId: ctx.schoolId, userId: ctx.user.id };
+}
+
+/**
+ * The inbox, newest first, with the count in each state: a hundred of the state asked for, those after `before` (the id of
+ * the oldest one already read) when it is given; with no state, a hundred of each, so that an older question still new is
+ * never crowded out by newer ones already closed.
+ */
+export async function siteInbox(ctx: ActiveContext, status?: SiteEnquiryStatus, before?: string): Promise<{ enquiries: SiteEnquiryRow[]; counts: Record<SiteEnquiryStatus, number> }> {
+  const ed = await questionDesk(ctx);
+  const last = status && before ? await db.schoolSiteEnquiry.findFirst({ where: { id: before, schoolId: ed.schoolId }, select: { id: true, createdAt: true } }) : null;
+  const older = last ? { OR: [{ createdAt: { lt: last.createdAt } }, { createdAt: last.createdAt, id: { lt: last.id } }] } : {};
+  const pageOf = (state: SiteEnquiryStatus) => db.schoolSiteEnquiry.findMany({ where: { schoolId: ed.schoolId, status: state, ...older }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: SITE_QUESTIONS_PAGE, select: SELECT });
   const [rows, grouped] = await Promise.all([
-    db.schoolSiteEnquiry.findMany({ where: { schoolId: ed.schoolId, ...(status ? { status } : {}) }, orderBy: { createdAt: "desc" }, take: 100, select: SELECT }),
+    status ? pageOf(status) : Promise.all(SITE_ENQUIRY_STATUSES.map(pageOf)).then((pages) => pages.flat().sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())),
     db.schoolSiteEnquiry.groupBy({ by: ["status"], where: { schoolId: ed.schoolId }, _count: { _all: true } }),
   ]);
   const counts: Record<SiteEnquiryStatus, number> = { NEW: 0, REPLIED: 0, CLOSED: 0 };
@@ -144,16 +165,16 @@ export function quotedThread(input: { message: string; createdAt: Date; replies:
  * enquiry (repliesJson), the latest also as replyText.
  */
 export async function replyToSiteEnquiry(ctx: ActiveContext, enquiryId: string, text: string, now: Date = new Date()): Promise<SiteReplyResult> {
-  const ed = await siteEditor(ctx);
+  const ed = await questionDesk(ctx);
   const words = text.trim();
   if (!words || words.length > 4000) return { ok: false, status: 422, errorKey: "siteEditor.refuseReplyEmpty" };
   const row = await db.schoolSiteEnquiry.findFirst({ where: { id: enquiryId, schoolId: ed.schoolId }, select: SELECT });
   if (!row) throw new AccessError("website.enquiryNotFound", "NOT_FOUND");
   const to = replyAddress(row);
   if (!to) return { ok: false, status: 409, errorKey: "siteEditor.refuseReplyNoEmail" };
-  const school = await db.school.findUniqueOrThrow({ where: { id: ed.schoolId }, select: { name: true, timezone: true } });
+  const school = await db.school.findUniqueOrThrow({ where: { id: ed.schoolId }, select: { name: true, timezone: true, kind: true } });
   const locale = languageOf(row.locale);
-  const t = translator(locale);
+  const t = translator(locale, school.kind);
   const earlier = repliesOf(row);
   const ids = earlier.flatMap((r) => (r.messageId ? [r.messageId] : []));
   const messageId = replyMessageId(row.id, earlier.length + 1);
@@ -180,7 +201,7 @@ export async function replyToSiteEnquiry(ctx: ActiveContext, enquiryId: string, 
 
 /** Close an enquiry, or open it again (NEW, or REPLIED when it was answered). Audited when the state changes. */
 export async function setSiteEnquiryStatus(ctx: ActiveContext, enquiryId: string, status: SiteEnquiryStatus, now: Date = new Date()): Promise<SiteEnquiryRow> {
-  const ed = await siteEditor(ctx);
+  const ed = await questionDesk(ctx);
   const row = await db.schoolSiteEnquiry.findFirst({ where: { id: enquiryId, schoolId: ed.schoolId }, select: SELECT });
   if (!row) throw new AccessError("website.enquiryNotFound", "NOT_FOUND");
   // REPLIED is what a reply makes; asked for directly it stands for "open again" on an answered enquiry.

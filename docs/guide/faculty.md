@@ -2,15 +2,15 @@ Roles: FACULTY
 
 # The faculty member's guide (college)
 
-This guide is for a faculty member at a college: a teacher whose home is `/faculty`. It covers your day (lectures and their registers, homework, the course file, internal marks), the term (countersigning, mentoring, your exam duties, the internships and projects you supervise), the year (your research register, your public page, the surveys the IQAC opens to you), your own leave, attendance and letters, and the duties the office may give you beside your teaching. The menu has three groups: "Day to day" holds "Messages", "Exam duties", "Students' work", "Homework", "Practical record" and "Moot courts"; "School life" holds "E-resources"; "Running things" holds "Account", "Leave", "Staff attendance", "My letters", "My research", "My public page", "My appraisal" and the desk of each duty you hold. A page behind a module is only in the menu while the college has that module on; academics is always on at a college. A head of department reads this guide too: an HOD's teaching uses the same pages, under "My teaching" in their menu.
+This guide is for a faculty member at a college: a teacher whose home is `/faculty`. It covers your day (lectures and their registers, homework, the course file, internal marks), the term (countersigning, mentoring, your exam duties, the internships and projects you supervise), the year (your research register, your public page, the surveys the IQAC opens to you), your own leave, attendance and letters, and the duties the office may give you beside your teaching. The menu has three groups: "Day to day" holds "Messages", "Exam duties", "Students' work", "Homework", "Practical record" and "Moot courts"; "College life" holds "E-resources"; "Running things" holds "Account", "Leave", "Staff attendance", "My letters", "My research", "My public page", "My appraisal" and the desk of each duty you hold. A page behind a module is only in the menu while the college has that module on; academics is always on at a college. A head of department reads this guide too: an HOD's teaching uses the same pages, under "My teaching" in their menu.
 
 ## How do I see my day?
 
 Open `/faculty`. The page is headed "Good to see you, {your name}" with your department and the term under it.
 
-1. Read the four tiles: "Lectures today", "Courses this term", "Weekly load" (your hours a week against the college's band, marked Under, Within or Over) and "To countersign".
+1. Read the four tiles: "Lectures today", "Courses this term", "Weekly load" (your hours a week against what is asked of your rank: 16 for an assistant professor, 14 for an associate professor or a professor, two less for a head of department or when the office has marked you as having other duties; with no rank on record, or at a course whose council's hours are not held here, the college's own range) and "To countersign".
 2. Under "Lectures on {date}" each lecture of the day shows its time, course code, kind, division and room, with "Standing in" when you cover a colleague; press "Mark the lecture", or "Review the marks" once it is marked.
-3. Under "My courses this term" each course you teach shows "Registered", "Coverage" (weeks taught of weeks planned, with "Behind" when the plan is two or more weeks behind the term), "Internal marks" (the parts, how many are countersigned and released, or "Locked") and "Below the rule".
+3. Under "My courses this term" each course you teach shows "Registered", "Coverage" (weeks taught of weeks planned, with "Behind" when the plan is two or more weeks behind the term), "Internal marks" (the tests, how many are countersigned and released, or "Locked") and "Below the rule".
 4. Under "Countersign a colleague's marks" are the internal marks in your department waiting for your second signature.
 5. The buttons at the foot open "Mentoring" and "My payslips".
 
@@ -24,7 +24,11 @@ Open `/faculty`, find the lecture under "Lectures on {date}" and press "Mark the
 2. Each student is "Present" unless you choose "Absent" or "Late".
 3. Press "Save". When you come back to a marked lecture the button reads "Save changes".
 
-The phone marks the same register. A second press of the same form writes nothing twice. A lecture whose attendance the exam cell has already used to decide eligibility cannot be changed: the page says "The exam eligibility was decided from this lecture's attendance, so it can no longer be changed. Lectures after the decision can still be marked." A lecture that is not yet markable says "This lecture cannot be marked now."
+A line under a name such as "Absent — Illness, told by the student" (or "told by the family") means a note was filed ahead for that day. It marks nobody and changes no percentage: the mark is yours. The lecture's faculty member (or whoever stands in) and the head of department see it.
+
+A student who attends the subject again after a shortage in an earlier term is on this register with the others, also one of another division, and is marked in the same way: the attendance that lets them sit the examination is counted from this class alone.
+
+The phone marks the same register. A second press of the same form writes nothing twice. A student's exam form is decided on the attendance of the day it is sent, so from then on that student's own marks up to and including that day stay as they are: the register shows the mark that stands and "Closed: exam form sent on {date}" in place of the choices. Everybody else can still be marked and corrected, and a lecture nobody had marked can be marked later; it then counts for them and not for the student whose form is in. A form the examination cell has refused closes nothing: the student's marks can be corrected until the form is sent again, and the attendance is then read afresh. If a form arrives while you mark, "Save" says "The lecture is marked, except for students who had already sent their exam form: their attendance up to that day stays as it was." When every student has sent a form there is no "Save", and the page says "Every student here has already sent their exam form. Attendance up to and including the day a form was sent stays as it is; later lectures can still be marked." A lecture that is not yet markable says "This lecture cannot be marked now."
 
 ## How do I see a course's attendance by student?
 
@@ -34,30 +38,32 @@ Open `/faculty`, press the course's code under "My courses this term", and choos
 
 Open `/faculty`, press the course's code and stay on the "Course file" tab. The "Teaching plan" card tells you how far you are: "{taught} of {planned} weeks taught; {expected} expected by now, the term {elapsed}% through."
 
-1. In "The plan", write one week a line as the hint says: "week | topic | outcomes | the day taught, when it was (1 | Units and measurement | CO1 | 2026-07-20)". The outcome codes are the course's own, listed above the plan.
+1. In "The plan", write one week a line as the hint says: "week | topic | outcomes | the day taught, when it was (1 | Units and measurement | CO1 | 20/07/2026)". The outcome codes are the course's own, listed above the plan.
 2. Press "Save the plan". The whole plan is replaced by what you typed, so keep the earlier weeks in it.
 3. Under "Resources and papers", choose "What it is" ("Resource", "Lecture notes", "Question paper", "Model answer" or "Link"), give a "Title", the "Outcomes" it serves (for example CO1 CO3), and either a "Link" or a "File"; press "Add". Students see the resources, never the papers.
 
-The "Outcome attainment" card reads the internal marks: the share of students reaching the target on the parts that test each outcome, with the exit survey's part beside it once the IQAC has run one. The last card shows "Not reviewed by the HOD yet." until your head marks the file reviewed with a note.
+The "Outcome attainment" card reads the internal marks: the share of students reaching the target on the tests of each outcome, with the course feedback's part beside it once the IQAC has run that survey for the course. A student absent from a test is left out of that test's figure, and one absent from every test of an outcome is not counted for it: 14 of 20 in one test and absent from the other is 70%. An outcome nobody has sat a test for reads "Not assessed". In the internal mark itself an absence stays nought. The final examination counts too, from its published result, once the office has set its share for the scheme; the card says what the level is made of. The last card shows "Not reviewed by the HOD yet." until your head marks the file reviewed with a note.
 
 ## How do I set up the internal assessment and enter marks?
 
-Open the course from `/faculty` and choose the "Internal marks" tab. The card is headed "Internal assessment out of {max}" and says "The parts' weights add to {total} of {max}. A colleague countersigns each part, the HOD releases it, and locks the marks for the exam cell."
+Open the course from `/faculty` and choose the "Internal marks" tab. The card is headed "Internal assessment out of {max}" and says "The tests' weights add to {total} of {max}. A colleague countersigns each test, the HOD releases it, and locks the marks for the exam cell."
 
-1. Add each part with "Name", "Kind" ("Unit test", "Assignment", "Practical", "Viva" or "Project"), "Out of", "Weight" and the "Outcomes" it tests, then press "Add part". The weights may not pass the scheme's internal total.
-2. To enter marks, choose the "Part", type each student's marks in the box beside their name (AB for absent), or paste a sheet in "Or paste a sheet": one student a line, roll number or student code, then the marks. Press "Save".
-3. Each part shows "{n} of {of} entered" and "Not countersigned" until a colleague countersigns it.
+1. Add each test with "Name", "Kind" ("Unit test", "Assignment", "Practical", "Viva" or "Project"), "Out of", "Weight" and the "Outcomes" it tests, then press "Add test". The weights may not pass the scheme's internal total.
+2. To enter marks, choose the "Test", type each student's marks in the box beside their name (AB for absent), or paste a sheet in "Or paste a sheet": one student a line, roll number or student code, then the marks. Press "Save". A mark above the most the test carries is refused with the student's name, at that student's box, and what you typed stays.
+3. Each test shows "{n} of {of} entered" and "Not countersigned" until a colleague countersigns it.
 
-A change to a part's marks takes its countersign away, so the colleague signs again. Once the HOD has released a part to the students it can no longer be entered, and once the HOD has locked the course the page says "Locked by {name}: no change is possible." The locked totals are what the exam cell takes into the results.
+A change to a test's marks takes its countersign away, so the colleague signs again. Once the HOD has released a test to the students it can no longer be entered, and once the HOD has locked the course the page says "Locked by {name}: no change is possible." The locked totals are what the exam cell takes into the results.
+
+Where the office has given the course its own table of marks, the card is out of that table's college marks, and "What each test counts towards" shows each part of the table, for example "Term work" with "15 of 25 placed". With one such part there is nothing to choose. With more, choose "Counts towards" when you add a test; a test that reads "Not placed yet" gets its part, and any test not yet released its weight, in the row beside its name, then "Save". Moving a test to another part, or changing its weight, takes its countersign away; placing one that stood nowhere does not. The table below shows each student's figure for every part beside the total. A course whose marks are all given in the examination has nothing to enter here, and the page says so.
 
 ## How do I countersign a colleague's marks?
 
-Open `/faculty`. The card "Countersign a colleague's marks" lists the parts in your department waiting for a second signature, each as "{course} · {part}" with the colleague's name; the "To countersign" tile counts them. Press one to open the course's "Internal marks" tab.
+Open `/faculty`. The card "Countersign a colleague's marks" lists the tests in your department waiting for a second signature, each as "{course} · {test}" with the colleague's name; the "To countersign" tile counts them. Press one to open the course's "Internal marks" tab.
 
 1. Read the marks in the table.
-2. Press "Countersign" beside the part.
+2. Press "Countersign" beside the test.
 
-The part then reads "Countersigned by {your name}" and the HOD may release it. You can countersign only a part of your own department that you neither teach nor entered marks on; your own courses are signed by a colleague. A part that is changed after you signed loses the signature and comes back to the list.
+The test then reads "Countersigned by {your name}" and the HOD may release it. You can countersign only a test of your own department that you neither teach nor entered marks on; your own courses are signed by a colleague. A test that is changed after you signed loses the signature and comes back to the list.
 
 ## How do I set homework for a course and mark it?
 
@@ -112,18 +118,20 @@ Only at a college with a stream that keeps labs (science, engineering, pharmacy,
 2. Under "Record an experiment", give the "Experiment number" (the next one is filled in), the "Experiment", "Performed on" (today or earlier) and, under "Students and marks", untick anyone who did not perform it and type "Marks" (0 to 100, or blank for none). Press "Record the experiment".
 3. Under "To sign", tick the rows and press "Sign the ticked rows".
 
-Recording the same experiment number again corrects it until it is signed; a signed row is final. The course's teacher writes; the teacher or a lab in-charge signs. A course with no practicals does not appear here.
+Type a number already recorded and the form shows what is saved: the experiment, each student's marks and the day each was recorded on. Change a mark to correct it; a student already recorded keeps their own day unless you tick the box that moves them to the day above. So a second batch recorded on a later day leaves the first batch as it was. If somebody else changed a student's mark while you had the form open, theirs stays and the page names the student and the mark that is there now. A signed row is final and is only shown. The course's teacher writes; the teacher or a lab in-charge signs. A course with no practicals does not appear here.
 
 ## How do I record a moot court?
 
 Only at a law college; elsewhere the page says "Moot courts are kept by a college with the law stream; yours has none." Open `/faculty/moot-courts`.
 
 1. "Moots" lists every moot the college held or sent teams to, with each team's outcome, the result and the judges' notes.
-2. Under "Record a moot court", give the "Name of the moot", "Held on" and the "Kind" ("Intra-college", "Inter-college" or "National").
+2. Under "Record a moot court", give the "Name of the moot", "Held on" (today or earlier) and the "Kind" ("Intra-college", "Inter-college" or "National").
 3. For "Team 1" and "Team 2" (and up to "Team 4") give the "Team name", the "Outcome" ("Winner", "Runner-up", "Best memorial", "Best speaker" or "Took part") and open "Choose the team's students" to tick them.
 4. Add the "Result" and "Judges' notes" and press "Record the moot court".
 
-Every team member must be a student of the college. A recorded moot is corrected by the person who recorded it, the office or the head of the law department.
+Every team member must be a student of the college. A recorded moot is corrected or removed by the person who recorded it, the office or the head of the law department: the two are beside the moot, and a removal asks once more. A year whose return to the Bar Council is written is not changed.
+
+This record is the college's list of moots. To count a moot court or a day of practical training towards attendance, open the course from `/faculty`, then "Attendance". Under "Moot courts and practical training" choose the "Kind of class", the "Date" and the times "From" and "To", press "Add to the register", then "Mark" it like any lecture. It counts with the course's lectures. One added by mistake goes with "Take off the register", until a student marked in it has sent the exam form. The day may be one on which the college is closed.
 
 ## How do I see my exam duties and set a paper?
 
@@ -159,8 +167,8 @@ The flags are the ones NAAC counts. Only the HOD forms or changes a group.
 
 Only when the college has the IQAC module on. Open `/faculty/research` ("My research").
 
-1. "My faculty record" shows what the office keeps about you (designation, qualification, API score, FDPs and publications), or "The office has not filled in your record yet."
-2. Under "Research", choose the "Kind" ("Publication", "Patent", "Funded project", "Consultancy", "Book or chapter", "Conference paper", "Ph.D. scholar guided", "Award", "MoU" or "Seed money"), give the "Title", "Indexed in (publications)", the "Year", the "Amount in ₹ lakh (grants, consultancy)" if any, and a "Document (optional)". Press "Add to the register".
+1. "My faculty record" shows what the office keeps about you (designation, qualification, API score, FDPs and publications, whether your master's degree is an M.E. or M.Tech, and whether other duties lower your teaching hours), or "The office has not filled in your record yet."
+2. Under "Research", choose the "Kind" ("Publication", "Patent", "Funded project", "Consultancy", "Book or chapter", "Conference paper", "Ph.D. scholar guided", "Award", "MoU" or "Seed money"), give the "Title", "Indexed in (publications)", the "Year", the "Amount in ₹ lakh (grants, consultancy)" if any, for an MoU its "Last day (MoU)" where one is said, and a "Document (optional)". Press "Add to the register".
 3. Press "Remove" beside one of your own items to take it off.
 
 Your items are always your own; the IQAC desk can add an item in your name and read the whole college's register. Below the register the page shows the course feedback on the courses you teach, as totals only and only once five or more students have answered ("Fewer than five answers: the results stay hidden so no answer can be traced to anyone."). Under "Surveys for you" any teachers' survey the IQAC has opened is a form of 4-to-0 answers; press "Send my answers". A survey is answered once.
@@ -179,9 +187,9 @@ If the office has not written your faculty record yet, the page says so and offe
 
 Only when the college has the Library module on. Open `/library/e-resources` ("E-resources"): "The journals, e-books and databases the library subscribes to. Each opens in a new tab, and the library counts the opens for its yearly return." Press "Open" beside a resource; it opens in a new tab. Open them through this page rather than from a bookmark, so the open is counted on the library's criterion-4 numbers. The librarian keeps the list (N-LIST, DELNET, e-journals, e-books and databases); until they have listed any the page says "The library has not listed any e-resources yet." Students see the same list on their own library page.
 
-## How do I see what the head has written about me?
+## How do I see what the principal has written about me?
 
-Open `/teacher/appraisals` ("My appraisal"): "What the head has shown you: observations, targets and appraisals, newest first." The "Timeline" lists each entry the head has marked visible to you; it is read-only, and nothing here is yours to write or answer. Until the head shares something it says "Nothing shared with you yet" and "When the head marks an observation, a target or an appraisal as visible to you, it shows here." The head writes these on your staff page and chooses, entry by entry, what you see; an entry not marked visible never appears. The page needs no module and is the same page a school's teacher reads.
+Open `/teacher/appraisals` ("My appraisal"): "What the principal has shown you: observations, targets and appraisals, newest first." The "Timeline" lists each entry the principal has marked visible to you; it is read-only, and nothing here is yours to write or answer. Until the principal shares something it says "Nothing shared with you yet" and "When the principal marks an observation, a target or an appraisal as visible to you, it shows here." The principal writes these on your staff page and chooses, entry by entry, what you see; an entry not marked visible never appears. The page needs no module and is the same page a school's teacher reads.
 
 ## How do I apply for leave?
 
@@ -200,7 +208,7 @@ Open `/account/attendance` ("My attendance"): "Your own days this month, as the 
 1. Press "I'm in" to record today. After the college's grace it says "Checked in — after {time}, so it is marked late."
 2. The month's tiles count present, late, half and absent days and days on leave; an approved leave shows itself.
 
-A second check-in in the day changes nothing, and there is nothing to check in to on a closed day.
+A second check-in in the day changes nothing. A check-in on a closed day is kept as "On duty": it is never late and is counted apart.
 
 ## How do I read my appointment letters?
 
@@ -210,9 +218,37 @@ Open `/account/letters` ("My letters"): "Appointment letters the office has issu
 
 Open `/remarks` ("Messages") and press "New message" to write to anyone at the college; former students write to their faculty here too, and you answer in the same thread. The list is searched with "Search messages by name or subject" and narrowed with "Unread"; the heading counts the unread ones. Open `/bulletin` ("Social Media") to read the college's feed and press "New post" to share with the college, a programme, a department or a division; a post files under one category, and "Global feed" shows every school's and college's shared posts. A guardian reads the feed but cannot post; students' posts wait for review. Both pages are shared with every role and need no module.
 
+## How do I answer questions from the college's website?
+
+Only for whoever the college has named to answer about admissions, while it has its own website here. Open `/enquiries` ("Enquiries") and press "Questions from the website" (`/website-questions`): it holds the questions sent through the website's form. A head of department who is named has the same page.
+
+## How do I answer a point the office has named me on?
+
+At a college, a council, the university or a visiting team asks things of the college, and the office may name you to answer one. You get a notice, and the point stands at `/staff/points` ("Points I answer"), in the menu under your name. You see the point, its last day and the letter it stands under, and no other letter.
+
+1. Press "Open the letter" to read it.
+2. Write under "Your reply" and, if a paper goes with it, choose one PDF or picture under "Paper with your reply".
+3. Press "Save my reply". You can change it until the office has sent it.
+
+The office sends your reply and marks the day; you send nothing to the council yourself. When the office names another person, or the point is closed, it leaves your page. In the Shalaghar app on your phone the same points are under "More", "Points I answer"; there "Attach" takes a PDF, or a photograph you have already taken.
+
+## How do I complain of harassment or ragging?
+
+At a college, open `/staff/voice` ("Raise a complaint"), in the menu under your name. A new complaint needs the IQAC module; a case already open stays on the page without it.
+
+1. Choose "What it is about". Under "When did it happen?" give the day if you know it, and write "What happened, and what you would like done". Add a document if you have one.
+2. Under "Is it about one of these people?" tick everybody it is about, or "None of these". The list holds the principal, the members of that committee and the office. Whoever you tick cannot open the case and is not told of it. Type anybody else's name, one on each line.
+3. Press "Send to the committee".
+
+For harassment, the person you complain about is later given a copy of your words and learns who wrote them. The rules ask for this, so your name cannot be hidden. For ragging it is the other way: the college must protect the identity of whoever reports it. Only those at the college who read the complaint see who you are, and the person you complain about is told what they are said to have done, in the committee's own words and without your name. If you tick everybody who could read the complaint, nobody at the college reads it, and the page says whom to go to outside. It says the same where nobody else at the college could open it yet.
+
+"My cases" on the same page shows each step with its date, the days to know, what the committee found, what the college decided and, while it is open, a box to appeal. It shows no witness, and what others wrote only where it is for you: what an order about you means, the result of your own appeal and, where you are complained of for ragging, what the committee says you are said to have done. If a complaint is about you, its case appears there once your copy has been sent, and a notice tells you to look; write "Your answer" there, once. If the page asks you to "Say whom it is about", the committee does not see your complaint until you have answered.
+
+In the Shalaghar app on your phone the same page is under "More", "Raise a complaint", with a photograph or a file. What you write is not kept on the phone, and without a signal it is not sent.
+
 ## How do I manage my account?
 
-Open `/account` ("Account"). Its tabs are "Sign-in and schools", "Preferences" and "Devices": your email and mobile, the colleges and roles you belong to (each row switches you there), the permanent record if you have one, notifications, language (English, Hindi or Marathi), appearance, and the devices signed in. When the college has the Payroll module on, "My payslips" is here too (your locked payslips, the structure you are paid on and your advances), and when it has the Inventory module on, "Things issued to me" (what the stores gave you and still hold against you, and your asks). The "Leave" card here opens the same leave page as the menu. A card offers to join another account of yours to this one, for someone who changed college and started again; and the college, not you, closes an account, by ending the membership, which the page explains.
+Open `/account` ("Account"). Its tabs are "Sign-in and colleges", "Preferences" and "Devices": your email and mobile, the colleges and roles you belong to (each row switches you there), the permanent record if you have one, notifications, language (English, Hindi or Marathi), appearance, and the devices signed in. When the college has the Payroll module on, "My payslips" is here too (your locked payslips, the structure you are paid on and your advances), and when it has the Inventory module on, "Things issued to me" (what the stores gave you and still hold against you, and your asks). The "Leave" card here opens the same leave page as the menu. A card offers to join another account of yours to this one, for someone who changed college and started again; and the college, not you, closes an account, by ending the membership, which the page explains.
 
 ## What are duties, and how do I open my desk?
 
@@ -220,19 +256,42 @@ A duty is a job the office gives you beside your teaching, from the row menu on 
 
 ### The lab in-charge's desk
 
-Open `/duties/lab` ("Lab in-charge's desk"). "The labs" lists each room the office marked as a lab with its seats and, when the college keeps its stores in the app, the stock and assets kept there. "Batch rosters" lists the office's lab batches by division. Under "The practical record to sign", rows any teacher recorded wait for a signature: tick them and press "Sign the ticked rows", or "Open the practical record". Under "Breakage log", choose the "Lab", the "Item code", "How many broke" and "What happened", and press "Write it off"; the breakage is written off the lab's stock through the inventory, and the stock never goes below nothing.
+Open `/duties/lab` ("Lab in-charge's desk"). "The labs" lists each room the office marked as a lab with its seats and, when the college keeps its stores in the app, the stock and assets kept there, however the lab's name was typed in the stores. "Batch rosters" lists the office's lab batches by division. Under "The practical record to sign", rows any teacher recorded wait for a signature: tick them and press "Sign the ticked rows", or "Open the practical record". The tile counts every row waiting; the list holds the latest 200, and says so when there are more. Under "Breakage log", choose the "Lab", the "Item code", "How many broke" and "What happened", and press "Write it off"; the breakage is written off the lab's stock through the inventory, and the stock never goes below nothing.
 
 ### The anti-ragging register
 
-Open `/duties/anti-ragging` ("Anti-ragging register"): the squad's rounds of the hostels as the warden logs them (when, which hostel, who went, "Something found" or "Nothing"), the complaints to the anti-ragging committee as "Filed on {date}, due by {date}" with their state ("Open", "Acknowledged", "Resolved" or "Sent to the ombudsperson") and "Overdue" when past the due day, and the committee's members. A complaint's words and who made it stay with the office and the principal; you read that it exists.
+Open `/duties/anti-ragging` ("Anti-ragging register"): the squad's rounds of the hostels as the warden logs them (when, which hostel, who went, "Something found" or "Nothing"), the complaints to the anti-ragging committee as "Filed on {date}, due by {date}" with their state ("Open", "Acknowledged", "Resolved" or "Under appeal") and "Overdue" when past the due day (no longer once the inquiry has ended), and the committee's members. A complaint that names you is not on your list. A complaint's words and who made it are not shown there; you read that it exists.
+
+### A seat on the Internal Complaints Committee or the anti-ragging committee
+
+The office adds a member with a last day and the principal confirms them; you are then told by a notice, which opens `/admin/committees` ("Committees and minutes"). That page shows you your own committee: its members, its meetings and their minutes. Record a meeting with "Date", the "Minutes" file and "Action taken", and press "Save the meeting"; "Change this meeting" puts one right; a new "Minutes" file takes the place of the old one, which is deleted for good, so the page asks first. Only the confirmed members write and read these; the principal also reads the anti-ragging committee's. Your seat closes the day after your last day, or the minute the office marks you as having left.
+
+### A case before a committee you sit on
+
+If the principal has confirmed you as a member of the Internal Complaints Committee or the anti-ragging committee, "A case needs you" reaches you on the mornings a case you may open has something due, for example ten days before a harassment inquiry must end and on its last day. The notice comes in the app and on the phone, never by text message or email, and says neither the kind of case nor a name. It stops once the step is entered, when you leave the committee, and for a case in which you are named.
+
+"Cases" at `/cases` is in your menu while you are a confirmed member of the Internal Complaints Committee or the anti-ragging committee. It lists your own committee's cases by a reference of eight letters and digits, with the state, the next legal day ("Due by {date}" or "Late: it was due by {date}") and "Waits for you" where you decide a proposal. No name stands in the list. Press the reference to open a case: the page says "Your opening is recorded", since the head of the college and the presiding officer read "Who has looked in". A case that names you is not on your list, and a case opens to you no more from the minute you leave the committee. Papers open one at a time, and each opening is recorded too.
+
+1. A complaint that came on paper, by the helpline or from a parent: "Enter a complaint on paper", then "What it is about", "How it came", "When the college received it", "The complaint, in its own words" and "People named in it" (find each by name and press "Add"; somebody without an account is added by "Add this name without an account", which shuts nobody out). "Enter the complaint" gives it to its committee at once. Somebody entered by mistake goes with "Take off the case" beside their name, with the reason, while no step, order or finding rests on them; whoever complained in the app, and whom they named, stay.
+2. What has happened: "Enter a step", choose the "Step" (the copy sent, the reply, the inquiry begun or ended, the report), say "When it happened" and "Whom it is about", add a "Note" or a paper, and press "Enter the step". A step is never changed: under a wrong one press "Strike out" and say why. It stays to be read, struck through.
+3. A hearing: "Enter a hearing", tick "Who of the committee was there" and press "Enter the hearing". The page warns where fewer than three members sat on a harassment case, and a hearing without the presiding officer does not count. Where the person who complained is under 18, the copy and the hearing wait until the report to the police is entered.
+4. The result: "Enter the finding" after the inquiry has ended. One entered by mistake is taken back there with the reason, until it has been given to both sides or an order made on it.
+5. An order: "Propose an action". In a harassment case the head of the college decides; interim relief, such as keeping two people apart, can be proposed at any time, and a punishment once the complaint is proved. In a ragging case another member or the principal enters the committee's decision under "Decide on this", with who was there, after the squad's report. Nobody can be punished until the step is entered that the person was told of the complaint, or sent the copy: only then can they answer, read the order on their own page and appeal. Whoever proposed never decides, and may "Take this back" while it waits.
+6. An appeal: "Enter an appeal" and later "Enter the result of an appeal". A ragging punishment goes on appeal to the university's Vice-Chancellor; in a harassment case write to whom.
+7. If you are too close to a case, open "Step aside from this case" and press "Step aside". It closes to you at once, and this is not taken back. Where a member waits to be let in, the presiding officer does it under "Let a member in".
+8. "Keep the case beyond five years" is for a court, the police or a council that asked for it: while one of them asks, nothing of the case is deleted. Press "Keep it" once for each of them; each stands on a line of its own with "Mark as ended" beside it. Otherwise, five years after it closes, its words, names, papers and the list of who opened it are deleted, and nobody can open it any more; only figures stay. A punishment for ragging stays until the student has left.
+9. "Papers to print" on a case lists what can be printed now, each in English, Hindi and Marathi: the copy of the complaint for the other side (in a case of ragging the committee's own words in its place, without the name of whoever reported it), the notice of a hearing, the cover of the committee's report, the show-cause notice, an order and, where ragging was not upheld, the reply to whoever complained. A paper appears once what it says is entered. Each print is recorded with your name, like any opening. The witnesses' names are left out; a name spelt another way, or half a name in small letters, is not found, so read a paper before you hand it over.
+10. "Figures of the year" on "Cases" (`/cases/report`) shows your own committee's numbers for a year: received, decided, pending for more than 90 days, awareness programmes, and the actions ordered. "Print the sheet" gives them on paper, with numbers and no person. A case that names you is in none of them, and the page always says so.
+
+In the Shalaghar app on your phone, "More", "Cases" opens the same cases with a connection. There you read a case, enter a step or a hearing with a photograph from the camera, take off a person entered by mistake, let a member in, step aside and, where it is yours, decide. Nothing of a case stays on the phone, a step without a signal is refused, and the phone blocks a picture of the screen where it can. A photograph opens in the app and any other paper on the web; the finding, a proposal, an appeal, adding a person, striking out a step and printing are on the web too.
 
 ### The NSS and NCC units
 
-Open `/duties/nss` ("NSS unit") or `/duties/ncc` ("NCC unit"). "Enrolled students" lists each volunteer or cadet with their unit, the day they joined and their hours this year ("Year met" at the NSS Manual's hours). To enrol, open "Choose students to enrol ({count} not enrolled)", tick them, give the "Unit or company" and press "Enrol"; "Leaves today" takes a student out of the unit from today. Under "Activities", give the "Activity", "Held on", "Hours each", tick "It was a camp" if it was, untick anyone under "Who took part" who did not, and press "Record the activity". Each activity is on the IQAC's activity register too.
+Open `/duties/nss` ("NSS unit") or `/duties/ncc` ("NCC unit"). "Enrolled students" lists each volunteer or cadet with their unit, the day they joined and their hours this year ("Year met" at the NSS Manual's hours). To enrol, open "Choose students to enrol ({count} not enrolled)", tick them, give the "Unit or company" and press "Enrol"; "Leaves today" takes a student out of the unit from today, and a student who leaves the college is out of it from the day they left; "Left the unit ({count})" lists them with the day. Under "Activities", give the "Activity", "Held on", "Hours each", tick "It was a camp" if it was, and "It was a national day" for one such as Republic Day (NAAC does not count it as extension work), untick anyone under "Who took part" who did not, and press "Record the activity". Each activity is on the IQAC's activity register too. If the hours or the students were wrong, press "Remove" beside the activity, which takes back the hours it gave, and record it again; a second activity of one name on one day is refused.
 
 ### The research dean's desk
 
-Open `/duties/research` ("Research dean's desk"): the college's whole research register, "By teacher" (publications, books and papers, projects and lakhs; the API scores are for the office and the principal) and "The register" newest year first. It is a read: each teacher adds their own items on "My research", and the office keeps the faculty record.
+Open `/duties/research` ("Research dean's desk"): the college's whole research register, "By teacher" (publications, books and papers, projects and lakhs; the API scores are for the office and the principal) and "The register" newest year first. The four figures at the top are for the whole register and name its years; they take in teachers who have left and entries with no teacher named, and seed money is not counted as received: its grants stand on a line of their own, not among the projects. It is a read: each teacher adds their own items on "My research", and the office keeps the faculty record.
 
 ### The exam flying squad
 
@@ -240,8 +299,12 @@ Open `/duties/exam-squad` ("Exam flying squad"). "Papers" lists what is being sa
 
 ### Teaching practice
 
-Only at an education college. Open `/duties/teaching-practice` ("Teaching practice"). Under "Practice schools" add a school with its "Practice school" name, "UDISE code" (eleven digits, if you know it) and "Contact", and press "Add the school". Under "Postings", choose the "Student teacher", the "Practice school", "From", "To" and "Lessons planned", and press "Post the student teacher". On a posting that has begun, record a lesson you watched with "Lesson on", a "Grade" and a "Note", and press "Record the lesson"; the observation is in your name. The tiles count the practice schools, this year's postings, lessons watched of planned, and how many final-year student teachers have served their weeks, out of all of them, posted or not ("Final-year student teachers with their weeks served"); a posting's weeks count once its days have passed, and a posting longer than a year is refused as a typing slip.
+Only at an education college. Open `/duties/teaching-practice` ("Teaching practice"). Under "Practice schools" add a school with its "Practice school" name, "UDISE code" (eleven digits, if you know it) and "Contact", and press "Add the school"; a UDISE code that another of your practice schools has is refused. Under "Postings", choose the "Student teacher", the "Practice school", "From", "To" and "Lessons planned", and press "Post the student teacher". On a posting that has begun, record a lesson you watched with "Lesson on", a "Grade" and a "Note", and press "Record the lesson"; the observation is in your name. The tiles count the practice schools, this year's postings, lessons watched of planned, and how many final-year student teachers have served their weeks, out of all of them, posted or not ("Final-year student teachers with their weeks served"); a posting's weeks count once its days have passed, and a posting longer than a year is refused as a typing slip. "What each course asks" gives each programme's own figure and how its final-year students stand.
+
+To put a mistake right, open "Correct" under a practice school, or "Correct or cancel" under a posting, change it and press "Save the correction"; what you typed stays in the form if it is refused, with the reason under the box it is about. A posting with lessons recorded keeps its student, and its days must still hold those lessons: if one would fall outside, the page names its day. For a posting that fell through, type a "Reason" and press "Cancel the posting": it stays in the list as "Cancelled", with your name and the reason, counts for no weeks and no lessons, and leaves those days free for a new posting. It cannot be brought back. For a lesson given to the wrong student, open "Correct" under the lesson, choose the right student's posting under "Whose lesson it was" and save. Only the person who watched a lesson can change its grade or note.
 
 ### Clinical and studio coordinators
 
-Open `/duties/clinical` ("Clinical coordinator") or `/duties/studio` ("Studio coordinator"). Both say "Its records are coming": clinical postings and rotations, and design studios and their juries, are not kept in the app yet. Keep them as you do now.
+Only at a college with a health-sciences or pharmacy stream: open `/duties/clinical` ("Clinical postings"). Under "Sites" add a hospital, health centre, clinic or hospital pharmacy with its agreement's dates and "Add the site", then each "Ward or department" with "Add the department". Under "Rotations" choose the "Division", a "Batch" if only one goes, the "Supervisor", "From" and "To", and press "Post the division". Under "Waiting for a signature" the posting's supervisor or you "Sign" an entry the student handed in, or "Return" it with a reason. A logbook entry never names a patient.
+
+Only at a college with the architecture stream: open `/duties/studio` ("Studio desk"). Under "Add a studio" choose the "Course offering", give the title, the brief, the days of the stages and "Jury marks out of", and press "Save the studio". "Convene a jury" on a studio takes the "Jury day", the "Panel" and the "Chair". The jurors mark on `/faculty/studios` ("Studios and juries"); a mark another juror gave while your page was open is left as it is and named. The chair signs the sheet there.

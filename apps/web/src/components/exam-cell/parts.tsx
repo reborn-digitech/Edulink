@@ -1,15 +1,17 @@
 import type { ReactNode } from "react";
 import { CheckCircleIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise, type Locale } from "@edulink/i18n";
-import type { TermResultView } from "@edulink/contracts";
+import type { ExamAnalytics, TermResultView } from "@edulink/contracts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 import { TabBar } from "@/components/ui/tabs";
 import { ModuleOff } from "@/components/module-off";
-import { formatInZone } from "@/lib/dates";
+import { formatInZone, isoToDisplayDate } from "@/lib/dates";
+import { SURVEY_MIN_RESPONSES } from "@/lib/iqac-rules";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 import { isProductSentence } from "@/lib/i18n/product-sentence";
+import { CourseParts, courseNames } from "./course-parts";
 
 /**
  * The exam cell's shared pieces (module EXAMS, 4 Oct 2026): the message a form
@@ -75,6 +77,19 @@ export function Hidden({ fields }: { fields: Record<string, string | undefined> 
   );
 }
 
+/** What is said beside the first year's figures: why the mean and the index are not shown, and whose results are not among them. Null where there is nothing to say. */
+export function firstYearNote(t: Translate, f: ExamAnalytics["firstYear"]): string | null {
+  return [whyNoIndex(t, f), f.oneSemesterLeftOut ? t("examCell.firstYearOneSemester") : null].filter(Boolean).join(" ") || null;
+}
+
+/** The last semester's results are still to come, or too few went on for a mean that is not their own. */
+function whyNoIndex(t: Translate, f: ExamAnalytics["firstYear"]): string | null {
+  if (f.appeared === 0 || f.api !== null) return null;
+  if (f.wentOn === null || f.wentOn === undefined) return t("examCell.firstYearWaits");
+  // Enough went on and still no index: nobody has a grade point, as in a programme without credits.
+  return f.wentOn < SURVEY_MIN_RESPONSES ? t("examCell.firstYearFew", { least: SURVEY_MIN_RESPONSES }) : null;
+}
+
 export const labelClass = "block text-sm font-medium text-fg";
 
 /** A labelled field: the label above whatever control is given. */
@@ -116,16 +131,27 @@ export function CellOff({ t, college }: { t: Translate; college: boolean }) {
   );
 }
 
+/** The credits of a term, said to be of its own courses where old papers were sat beside them, and what those that were passed carry. */
+const creditsLine = (t: Translate, r: TermResultView): string =>
+  r.oldPaperCredits === undefined ? t("examCell.creditsOf", { earned: r.creditsEarned, of: r.creditsAttempted }) : [t("examCell.creditsOwnOf", { earned: r.creditsEarned, of: r.creditsAttempted }), r.oldPaperCredits > 0 ? t("examCell.creditsOld", { credits: r.oldPaperCredits }) : null].filter(Boolean).join(" · ");
+
+/** The last day of an old paper: none for one cleared, and over for one past it. */
+export const lastDayText = (t: Translate, b: { status: string; lastDay: string }): string | null => (b.status === "CLEARED" ? null : t(b.status === "LAPSED" ? "examCell.lastDayWas" : "examCell.lastDay", { date: isoToDisplayDate(b.lastDay) }));
+
+/** Whether a form may be sent: it holds a paper to sit, or a subject barred for attendance, which is judged again as it is sent. */
+export const maySend = (f: { status: string; courses: readonly unknown[]; paperMarks?: readonly { mark: string }[] }): boolean => (f.status === "DRAFT" || f.status === "REFUSED") && (f.courses.length > 0 || (f.paperMarks ?? []).some((p) => p.mark === "BARRED"));
+
 /** One term's result: each course's grade and points, then the SGPA, credits, standing and class. */
 export function TermResultCard({ result, t, title, actions, note }: { result: TermResultView; t: Translate; title: string; actions?: (courseId: string) => ReactNode; note?: string }) {
   return (
     <Card>
-      <CardHeader title={title} description={[[t("examCell.sgpaLabel"), result.sgpa?.toFixed(2) ?? "—"].join(" "), t("examCell.creditsOf", { earned: result.creditsEarned, of: result.creditsAttempted }), t(TERM_STATUS_KEY[result.status]!), result.cls ? t(CLASS_KEY[result.cls]!) : null].filter(Boolean).join(" · ")} />
+      <CardHeader title={<span className="whitespace-normal">{title}</span>} description={[[t("examCell.sgpaLabel"), result.sgpa?.toFixed(2) ?? "—"].join(" "), result.percentMilli === undefined ? null : t("examCell.percentOfMarks", { percent: (Math.floor(result.percentMilli / 10) / 100).toFixed(2) }), creditsLine(t, result), t(TERM_STATUS_KEY[result.status]!), result.cls ? t(CLASS_KEY[result.cls]!) : null].filter(Boolean).join(" · ")} />
       {note ? (
         <p role="status" className="mx-5 mb-3 rounded-[var(--radius-md)] bg-warn-soft p-3 text-sm text-warn">
           {note}
         </p>
       ) : null}
+      {result.barred?.length ? <p className="mx-5 mb-3 text-sm text-fg">{t("examCell.barredInTerm", { courses: courseNames(result.barred) })}</p> : null}
       <CardBody className="relative overflow-x-auto p-0" tabIndex={0} role="group">
         <table className="w-full text-sm">
           <thead className="bg-surface-muted text-left text-xs text-fg-muted">
@@ -145,21 +171,23 @@ export function TermResultCard({ result, t, title, actions, note }: { result: Te
               <tr key={c.courseId}>
                 <td className="px-4 py-2">
                   <span className="font-medium text-fg">{c.code}</span> <span className="text-fg-muted">{c.name}</span>
+                  {c.cancelled ? <p className="mt-1 text-xs text-danger">{t("examCell.courseCancelled")}</p> : <CourseParts course={c} t={t} />}
                 </td>
                 <td className="px-3 py-2 tabular-nums">{c.credits}</td>
-                <td className="px-3 py-2 tabular-nums">{marks(c.internalMilli)}</td>
+                <td className="px-3 py-2 tabular-nums">{c.cancelled ? "—" : marks(c.internalMilli)}</td>
                 <td className="px-3 py-2 tabular-nums">
-                  {c.status === "ABSENT" ? t("examCell.absentShort") : marks(c.externalMilli)}
-                  {c.graceMilli > 0 ? ` +${marks(c.graceMilli)}` : ""}
+                  {c.cancelled ? "—" : c.status === "ABSENT" ? t("examCell.absentShort") : marks(c.externalMilli)}
+                  {c.graceMilli > 0 && !c.cancelled ? ` +${marks(c.graceMilli)}` : ""}
                 </td>
                 <td className="px-3 py-2 tabular-nums">
-                  {marks(c.totalMilli)} / {marks(c.maxMilli)}
+                  {c.cancelled ? "—" : `${marks(c.totalMilli)} / ${marks(c.maxMilli)}`}
                 </td>
                 <td className="px-3 py-2 font-semibold">
                   {c.grade} <span className="font-normal text-fg-muted">({c.points})</span>
                 </td>
                 <td className="px-3 py-2">
                   <Badge tone={c.status === "PASS" ? "ok" : c.status === "ATKT" ? "warn" : "danger"}>{t(COURSE_STATUS_KEY[c.status]!)}</Badge>
+                  {c.distinction ? <span className="mt-1 block text-xs text-fg-muted">{t("examCell.subjectDistinction")}</span> : null}
                 </td>
                 {actions ? <td className="px-3 py-2">{actions(c.courseId)}</td> : null}
               </tr>

@@ -5,6 +5,7 @@ import { apiFailure } from "../api-v1";
 import { getSession, type ActiveContext } from "../session";
 import { AccessError } from "../access-error";
 import { requireApiSession } from "../api-reads/shared";
+import { readerAtCollege } from "../i18n/server";
 import { AssistantUnavailableError, unavailableSentence } from "./service";
 import { policyFor } from "./policy";
 
@@ -43,6 +44,6 @@ export async function assistantFailure(error: unknown, where: string): Promise<N
           ? Math.max(60, Math.ceil((Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1) - now.getTime()) / 1000))
           : undefined;
   const code = error.reason === "MODULE_OFF" ? "MODULE_OFF" : error.status === 429 ? "RATE_LIMITED" : "FORBIDDEN";
-  const body = apiErrorSchema.parse({ error: unavailableSentence(ctx, error), code, ...(retryAfterSeconds ? { retryAfterSeconds } : {}) });
+  const body = apiErrorSchema.parse({ error: unavailableSentence(ctx, error, (await readerAtCollege()) ? "COLLEGE" : null), code, ...(retryAfterSeconds ? { retryAfterSeconds } : {}) });
   return NextResponse.json(body, { status: error.status, headers: { "Cache-Control": "no-store", ...(retryAfterSeconds ? { "Retry-After": String(retryAfterSeconds) } : {}) } });
 }

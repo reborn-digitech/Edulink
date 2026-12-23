@@ -24,7 +24,7 @@ type Expert = Option & { headline: string; verified: boolean };
  * Collapsed by default. This is a rare, deliberate action on a page that mostly
  * exists to be read, and an always-open form invites an accidental one.
  */
-export function PairForm({ experts, pupils }: { experts: Expert[]; pupils: Option[] }) {
+export function PairForm({ experts, pupils, college = false }: { experts: Expert[]; pupils: Option[]; /** At a college a student of eighteen or more is asked, not a guardian. */ college?: boolean }) {
   const t = useT();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -41,7 +41,7 @@ export function PairForm({ experts, pupils }: { experts: Expert[]; pupils: Optio
       <p className="flex items-start gap-2 rounded-[var(--radius-md)] border border-border bg-surface-muted p-3 text-xs text-fg-muted">
         <WarningIcon weight="bold" className="mt-0.5 size-4 shrink-0" />
         <span>
-          {experts.length === 0 ? t("mentoring.noExpertsYet") : t("mentoring.noPupils")}
+          {t(experts.length === 0 ? (college ? "mentoring.noExpertsYetCollege" : "mentoring.noExpertsYet") : college ? "mentoring.noStudents" : "mentoring.noPupils")}
         </span>
       </p>
     );
@@ -63,18 +63,18 @@ export function PairForm({ experts, pupils }: { experts: Expert[]; pupils: Optio
     <Card>
       <CardHeader
         title={t("mentoring.setUp")}
-        description={t("mentoring.guardianFirst")}
+        description={t(college ? "mentoring.eitherFirst" : "mentoring.guardianFirst")}
         icon={<HandshakeIcon weight="duotone" className="size-5" />}
       />
       <CardBody className="space-y-3">
         <label className="block text-sm text-fg-muted">
-          {t("mentoring.pupil")}
+          {t(college ? "role.student" : "mentoring.pupil")}
           <select
             value={pupilId}
             onChange={(e) => setPupilId(e.target.value)}
             className={fieldClass("mt-1")}
           >
-            <option value="">{t("mentoring.choosePupil")}</option>
+            <option value="">{t(college ? "remarks.chooseStudent" : "mentoring.choosePupil")}</option>
             {pupils.map((pupil) => (
               <option key={pupil.id} value={pupil.id}>
                 {pupil.name}
@@ -116,7 +116,7 @@ export function PairForm({ experts, pupils }: { experts: Expert[]; pupils: Optio
             onChange={(e) => setPurpose(e.target.value)}
             className={fieldClass("mt-1")}
           />
-          <span className="mt-1 block text-xs text-fg-subtle">{t("mentoring.guardianSees")}</span>
+          <span className="mt-1 block text-xs text-fg-subtle">{t(college ? "mentoring.eitherSees" : "mentoring.guardianSees")}</span>
         </label>
 
         {error && <p className="text-sm font-medium text-danger">{error}</p>}
@@ -141,7 +141,7 @@ export function PairForm({ experts, pupils }: { experts: Expert[]; pupils: Optio
               })
             }
           >
-            {t("mentoring.askTheGuardian")}
+            {t(college ? "mentoring.askEither" : "mentoring.askTheGuardian")}
           </Button>
           <Button variant="ghost" onClick={() => setOpen(false)}>
             {t("common.cancel")}

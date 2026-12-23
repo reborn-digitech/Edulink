@@ -4,6 +4,9 @@ import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { visitDetail } from "@/lib/peer-visits";
+import { pointsOf } from "@/lib/approval-points";
+import { schoolZone } from "@/lib/school-zone";
+import { todayKey } from "@/lib/dates";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
 import { VisitFileView } from "@/components/peer-visits/visit-pages";
@@ -27,10 +30,12 @@ export default async function VisitPage({ params }: { params: Promise<{ visitId:
     );
   }
   const v = await visitDetail(ctx, visitId);
+  const [points, zone] = await Promise.all([pointsOf(ctx.schoolId, { visitId: v.id }), schoolZone(ctx.schoolId)]);
+  const closed = points.filter((p) => p.closedOn).length;
   return (
     <div className="space-y-5">
       <PageHeader title={v.title} description={t("peerVisit.fileIntro")} back={back} />
-      <VisitFileView v={v} base="/iqac/visits" t={t} locale={locale} />
+      <VisitFileView v={v} base="/iqac/visits" t={t} locale={locale} today={todayKey(zone)} points={{ open: points.length - closed, closed }} />
     </div>
   );
 }

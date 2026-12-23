@@ -137,6 +137,9 @@ if (singleRole) {
     // error rather than a silent zero, and survives a policy being added back.
     // The retention sweep prunes it on the owner connection, not this role.
     "-c", `REVOKE UPDATE, DELETE ON "AuditLog" FROM "${appRole}";`,
+    // The case desk's openings are append-only in the same way (CASE_DESK_TABLES in scripts/gen-rls.ts). Guarded so that a
+    // database without the table yet still takes the rest.
+    "-c", `DO $$ BEGIN IF to_regclass('public."CaseRead"') IS NOT NULL THEN EXECUTE format('REVOKE UPDATE, DELETE ON "CaseRead" FROM %I', '${appRole}'); END IF; END $$;`,
     // The operator's visitor book: a written visit may be CLOSED and nothing
     // else. Column-level, so the app role can set "endedAt" and cannot touch
     // the reason, the start or the expiry. The generated trigger in rls.sql
@@ -184,12 +187,13 @@ if (!readable) {
   process.exit(1);
 }
 
-// The other half of the proof, for the two tables that must be less than
-// fully writable: the app role holding UPDATE or DELETE on the audit log, or
+// The other half of the proof, for the three tables that must be less than
+// fully writable: the app role holding UPDATE or DELETE on the audit log or on
+// the case desk's openings, or
 // UPDATE on any visitor-book column but "endedAt", is a grant that did not
 // take — and, unlike a lost USAGE grant, one that no page would ever show.
 if (!singleRole) {
-  console.log(`  Checking that ${appRole} cannot rewrite the audit log or the visitor book…`);
+  console.log(`  Checking that ${appRole} cannot rewrite the audit log, the case desk's openings or the visitor book…`);
   let held = "";
   try {
     held = psql(
@@ -197,6 +201,7 @@ if (!singleRole) {
         "-d", appUrl, "-tAc",
         `SELECT has_table_privilege('"AuditLog"', 'UPDATE')
              OR has_table_privilege('"AuditLog"', 'DELETE')
+             OR COALESCE(has_table_privilege(to_regclass('public."CaseRead"'), 'UPDATE') OR has_table_privilege(to_regclass('public."CaseRead"'), 'DELETE'), false)
              OR has_column_privilege('"OperatorAccess"', 'reason', 'UPDATE')
              OR has_column_privilege('"OperatorAccess"', 'startedAt', 'UPDATE')
              OR has_column_privilege('"OperatorAccess"', 'expiresAt', 'UPDATE')
@@ -209,7 +214,7 @@ if (!singleRole) {
   }
   if (held !== "f") {
     console.error(`\n  ✗ ${appRole} still holds a write it must not (${held}).\n`);
-    console.error("    The audit log is not append-only, or a visit row can be rewritten.\n");
+    console.error("    The audit log or the case desk's openings are not append-only, or a visit row can be rewritten.\n");
     process.exit(1);
   }
 }

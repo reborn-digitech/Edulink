@@ -1,0 +1,22 @@
+import { NAAC_FRAMEWORKS, type NaacListCode } from "@edulink/contracts";
+import type { Translate, TranslationKey } from "./i18n/dictionary";
+
+/**
+ * THE SHORT NAME OF A NAAC METRIC, in the reader's language. NAAC gives each a sentence of its own, long and in English
+ * alone, which the papers print; a list of steps or of figures needs a few words beside the number. A counted metric is
+ * named by the formula it is worked out by, which the lists share; the others by their number on each list.
+ */
+const NAMED: Partial<Record<NaacListCode, Record<string, string>>> = {
+  AFFILIATED_UG: { "1.1.1": "CURRICULUM_PLANNING", "1.3.1": "CROSSCUTTING_ISSUES", "2.2.1": "LEARNING_LEVELS", "2.3.1": "STUDENT_CENTRIC_METHODS", "2.3.2": "ICT_TEACHING", "2.5.1": "ASSESSMENT_FAIRNESS", "2.6.1": "OUTCOMES_STATED", "2.6.2": "OUTCOMES_ATTAINED", "3.3.1": "EXTENSION_IMPACT", "4.1.1": "INFRASTRUCTURE", "4.2.1": "LIBRARY", "4.3.1": "IT_FACILITIES", "4.4.2": "MAINTENANCE_SYSTEM", "5.4.1": "ALUMNI_ASSOCIATION", "6.1.1": "GOVERNANCE", "6.2.1": "INSTITUTIONAL_BODIES", "6.3.1": "STAFF_WELFARE", "6.4.1": "FUNDS_AND_AUDITS", "6.5.1": "IQAC_WORK", "7.1.1": "GENDER_EQUITY", "7.1.4": "INCLUSIVE_ENVIRONMENT", "7.2.1": "BEST_PRACTICES", "7.3.1": "DISTINCTIVENESS" },
+  AUTONOMOUS: { "1.1.1": "CURRICULUM_RELEVANCE", "1.3.1": "CROSSCUTTING_ISSUES", "2.2.1": "LEARNING_LEVELS", "2.3.1": "STUDENT_CENTRIC_METHODS", "2.3.2": "ICT_TEACHING", "2.5.3": "EXAM_REFORMS", "2.5.4": "EXAM_AUTOMATION", "2.6.1": "OUTCOMES_STATED", "2.6.2": "OUTCOMES_ATTAINED", "3.1.1": "RESEARCH_POLICY", "3.3.1": "INNOVATION", "3.6.1": "EXTENSION_IMPACT", "4.1.1": "INFRASTRUCTURE", "4.2.1": "LIBRARY", "4.3.1": "IT_FACILITIES", "4.4.2": "MAINTENANCE_SYSTEM", "5.4.1": "ALUMNI_ASSOCIATION", "6.1.1": "GOVERNANCE", "6.2.1": "INSTITUTIONAL_BODIES", "6.3.1": "STAFF_WELFARE", "6.4.1": "FUNDS_AND_AUDITS", "6.5.1": "IQAC_WORK", "7.1.1": "GENDER_EQUITY", "7.1.4": "INCLUSIVE_ENVIRONMENT", "7.2.1": "BEST_PRACTICES", "7.3.1": "DISTINCTIVENESS" },
+  AFFILIATED_2023: { "1.1.1": "CURRICULUM_PLANNING", "1.3.1": "CROSSCUTTING_ISSUES", "2.3.1": "STUDENT_CENTRIC_METHODS", "2.5.1": "ASSESSMENT_FAIRNESS", "2.6.1": "OUTCOMES_STATED", "2.6.2": "OUTCOMES_ATTAINED", "3.2.1": "INNOVATION", "3.4.1": "EXTENSION_IMPACT", "3.4.2": "EXTENSION_RECOGNITION", "4.1.1": "INFRASTRUCTURE", "4.2.1": "LIBRARY", "4.3.1": "IT_FACILITIES", "5.4.1": "ALUMNI_ASSOCIATION", "6.1.1": "GOVERNANCE", "6.2.1": "INSTITUTIONAL_BODIES", "6.3.1": "STAFF_WELFARE", "6.4.1": "FUNDS_AND_AUDITS", "6.5.1": "IQAC_WORK", "7.1.1": "GENDER_EQUITY", "7.1.4": "INCLUSIVE_ENVIRONMENT", "7.2.1": "BEST_PRACTICES", "7.3.1": "DISTINCTIVENESS" },
+  AUTONOMOUS_2023: { "1.1.1": "CURRICULUM_RELEVANCE", "1.1.2": "CURRICULUM_EMPLOYABILITY", "1.3.1": "CROSSCUTTING_ISSUES", "2.2.1": "LEARNING_LEVELS", "2.3.1": "STUDENT_CENTRIC_METHODS", "2.3.2": "MENTORING_SCHEME", "2.3.3": "ACADEMIC_CALENDAR", "2.5.3": "EXAM_REFORMS", "2.6.1": "OUTCOMES_STATED", "3.1.1": "RESEARCH_POLICY", "3.1.3": "RESEARCH_FELLOWSHIPS", "3.2.2": "RESEARCH_PROJECTS", "3.2.3": "RESEARCH_GUIDES", "3.3.1": "INNOVATION", "3.4.1": "RESEARCH_ETHICS", "3.4.2": "PHD_CANDIDATES", "3.4.5": "CITATIONS", "3.4.6": "H_INDEX", "3.6.1": "EXTENSION_IMPACT", "4.1.1": "INFRASTRUCTURE", "4.2.1": "LIBRARY", "4.2.2": "LIBRARY_SPENDING", "4.3.1": "IT_FACILITIES", "4.3.3": "MEDIA_CENTRE", "4.4.2": "MAINTENANCE_SYSTEM", "5.1.2": "CAREER_COUNSELLING", "5.3.2": "STUDENT_COUNCIL", "5.4.1": "ALUMNI_FUNDS", "5.4.2": "ALUMNI_ENGAGEMENT", "6.1.1": "GOVERNANCE", "6.2.1": "INSTITUTIONAL_BODIES", "6.3.1": "STAFF_WELFARE", "6.4.1": "FUND_STRATEGY", "6.4.2": "FUNDS_RECEIVED", "6.4.3": "FINANCIAL_AUDITS", "6.5.1": "IQAC_WORK", "6.5.2": "TEACHING_REVIEW", "7.1.1": "GENDER_EQUITY", "7.1.3": "WASTE_MANAGEMENT", "7.1.5": "GREEN_CAMPUS", "7.1.7": "BARRIER_FREE", "7.1.8": "INCLUSIVE_ENVIRONMENT", "7.1.9": "CONSTITUTIONAL_DUTIES", "7.1.10": "CODE_OF_CONDUCT", "7.2.1": "BEST_PRACTICES", "7.3.1": "DISTINCTIVENESS" },
+};
+
+/** The name alone; null for a number that is on no list. */
+export function metricName(t: Translate, list: NaacListCode, code: string): string | null {
+  const name = NAMED[list]?.[code] ?? NAAC_FRAMEWORKS[list].metrics.find((m) => m.code === code)?.formula;
+  return name ? t(`iqac.metricName.${name}` as TranslationKey) : null;
+}
+/** "5.2.1 Placement and higher studies (%)". */
+export const metricNamed = (t: Translate, list: NaacListCode, code: string): string => [code, metricName(t, list, code)].filter(Boolean).join(" ");

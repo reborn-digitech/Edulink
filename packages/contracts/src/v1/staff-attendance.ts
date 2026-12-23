@@ -27,6 +27,12 @@ export const staffRegisterRowSchema = z.object({
   note: z.string().nullable(),
   /** The approved leave covering the day, when there is one — shown even if the office marked something else. */
   onLeave: z.boolean(),
+  /** A college's alone: in on a day it was closed, kept as duty: never late, and no working day. */
+  duty: z.boolean().optional(),
+  /** The last punch of the day, where a device sends one. */
+  lastOutAt: iso.nullable().optional(),
+  /** The person's own starting time, minutes from midnight; null or absent: the college's. */
+  ownCheckInMinute: count.nullable().optional(),
 });
 
 /** GET /api/v1/office/staff-attendance?date= */
@@ -72,7 +78,13 @@ const monthRowSchema = z.object({
   workingDaysInMonth: count.optional(),
   /** Present, late and half days over the working days marked so far, or null with nothing marked. */
   percent: z.number().nullable(),
+  /** A college's alone: the days in (a half day is a half) over every working day since the person joined, with leave and unmarked days among those working days. `unmarked` says how many of them nobody marked; they are not absences. */
+  overWorkingDays: z.object({ daysIn: z.number(), workingDays: count, unmarked: count, percent: z.number().nullable() }).optional(),
+  /** Days in on which the college was closed; in none of the figures above. */
+  dutyDays: count.optional(),
 });
+/** At a health sciences college alone: the percentage of working days its councils ask of teaching staff. */
+const councilMinimum = z.number().int().optional();
 
 /** GET /api/v1/office/staff-attendance/month?month= */
 export const staffMonthQuerySchema = z.object({ month: monthKey.optional() });
@@ -84,6 +96,7 @@ export const staffMonthSchema = z.object({
   workingDays: count,
   /** Open teaching days in the whole month. */
   workingDaysInMonth: count.optional(),
+  councilMinimum,
   rows: z.array(monthRowSchema),
 });
 
@@ -97,9 +110,12 @@ export const myStaffAttendanceSchema = z.object({
   canCheckIn: z.boolean(),
   checkInMinute: count,
   lateGraceMinutes: count,
+  councilMinimum,
   summary: monthRowSchema.omit({ membershipId: true, name: true, role: true }),
-  days: z.array(z.object({ dateKey, status: staffAttendanceStatusSchema.nullable(), source: z.enum(["OFFICE", "SELF", "LEAVE"]).nullable(), checkedInAt: iso.nullable(), note: z.string().nullable(), closed: z.boolean() })),
+  days: z.array(z.object({ dateKey, status: staffAttendanceStatusSchema.nullable(), source: z.enum(["OFFICE", "SELF", "LEAVE"]).nullable(), checkedInAt: iso.nullable(), note: z.string().nullable(), closed: z.boolean(), duty: z.boolean().optional(), lastOutAt: iso.nullable().optional() })),
+  /** My own starting time, minutes from midnight; null or absent: the college's, which is `checkInMinute`. */
+  ownCheckInMinute: count.nullable().optional(),
 });
 
 /** POST /api/v1/staff/attendance/check-in — "I'm in". */
-export const staffCheckInSchema = z.object({ status: staffAttendanceStatusSchema, checkedInAt: iso, late: z.boolean() });
+export const staffCheckInSchema = z.object({ status: staffAttendanceStatusSchema, checkedInAt: iso, late: z.boolean(), /** The college is closed today: kept as duty. */ duty: z.boolean().optional() });

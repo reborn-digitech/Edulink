@@ -1,5 +1,6 @@
-import type { CertificateKind, CertificateLayout, CertificateRow, CertificateTemplateSave } from "@edulink/contracts";
+import { isCollegeKind, type CertificateKind, type CertificateLayout, type CertificateRow, type BehaviourAnswer, type CertificateTemplateSave, type RaggingAnswer } from "@edulink/contracts";
 import { dictionaryFor, translatorFor, type TranslationKey } from "@edulink/i18n";
+import { categoryWords, recordedCategory } from "./category-seat";
 import { dateInFigures, dateInWords, type WordsLocale } from "./words";
 
 /**
@@ -14,7 +15,8 @@ import { dateInFigures, dateInWords, type WordsLocale } from "./words";
  */
 export type Words = (key: string, vars?: Record<string, string | number>) => string;
 const englishWords: Words = (key, vars) => translatorFor(dictionaryFor("en"))(key as TranslationKey, vars);
-export const wordsFor = (locale: WordsLocale): Words => (key, vars) => translatorFor(dictionaryFor(locale))(key as TranslationKey, vars);
+/** A paper's words in its language, and in those of the institution that issues it (`kind`, School.kind): a college's paper does not say "this school". */
+export const wordsFor = (locale: WordsLocale, kind?: string | null): Words => (key, vars) => translatorFor(dictionaryFor(locale), isCollegeKind(kind))(key as TranslationKey, vars);
 
 export const CERTIFICATE_KINDS: CertificateKind[] = ["TC", "NIRGAM", "BONAFIDE", "CHARACTER", "STUDY", "CUSTOM", "MIGRATION", "PROVISIONAL", "COURSE_COMPLETION", "APPOINTMENT"];
 /**
@@ -26,6 +28,9 @@ export const STAFF_CERTIFICATE_KINDS: CertificateKind[] = ["APPOINTMENT"];
 export const isStaffKind = (kind: string): boolean => (STAFF_CERTIFICATE_KINDS as string[]).includes(kind);
 /** The kinds only a college issues (4 Oct 2026). */
 export const COLLEGE_CERTIFICATE_KINDS: CertificateKind[] = ["MIGRATION", "PROVISIONAL", "COURSE_COMPLETION"];
+
+/** A college's papers on which it must say whether the student was punished for ragging, and whether they showed persistent violent or aggressive behaviour (UGC regulations of 2009, 6.4(m)): the transfer certificate, under its Marathi name too, and the migration certificate. */
+export const RAGGING_CERTIFICATE_KINDS: CertificateKind[] = ["TC", "NIRGAM", "MIGRATION"];
 
 export const PLACEHOLDER_KEYS = [
   "pupil.name", "pupil.dob", "pupil.dobWords", "pupil.age",
@@ -84,8 +89,11 @@ export function fill(text: string, data: CertificateData): { text: string; missi
     }
     return value;
   });
-  return { text: out, missing: [...missing] };
+  return { text: bareDash(out), missing: [...missing] };
 }
+
+/** A detail and the same detail in words, neither held ("— (—)"), is one dash. */
+export const bareDash = (text: string) => text.replaceAll(`${BLANK} (${BLANK})`, BLANK);
 
 export function fillRows(rows: CertificateRow[], data: CertificateData): { rows: CertificateRow[]; missing: string[] } {
   const missing = new Set<string>();
@@ -95,6 +103,21 @@ export function fillRows(rows: CertificateRow[], data: CertificateData): { rows:
     return { label: r.label, value: f.text };
   });
   return { rows: out, missing: [...missing] };
+}
+
+/**
+ * The rows of a college's paper as they are filled. The office's two answers (6.4(m)) are no placeholders but rows of their own, under the
+ * conduct or at the end, so a template saved before the questions were asked still says them and none can leave them out. A
+ * line that names only the attendance is left out where no lecture was marked (EXTRA-X13): a dash there reads as a
+ * student whose attendance was never kept.
+ */
+export function collegeRows(rows: CertificateRow[], data: CertificateData, answers: { ragging: RaggingAnswer; behaviour: BehaviourAnswer } | null, words: Words): CertificateRow[] {
+  const out = data["record.attendance"] ? [...rows] : rows.filter((r) => !/^\[\[\s*record\.attendance\s*\]\]$/.test(r.value.trim()));
+  if (answers) {
+    const conduct = out.findIndex((r) => placeholderKeys(r.value).includes("record.conduct"));
+    out.splice(conduct < 0 ? out.length : conduct + 1, 0, row(words, "rowRagging", words(`certificateDefaults.ragging${answers.ragging}`)), row(words, "rowBehaviour", words(`certificateDefaults.behaviour${answers.behaviour}`)));
+  }
+  return out;
 }
 
 export function defaultLayoutFor(words: Words = englishWords): CertificateLayout {
@@ -200,14 +223,14 @@ export function presetsFor(locale: WordsLocale, words: Words = wordsFor(locale))
   ];
 }
 
-/** Every preset in every language, for the office's picker. */
-export function allPresets(): (Omit<CertificateTemplateSave, "active"> & { key: string })[] {
-  return (["en", "hi", "mr"] as const).flatMap((locale) => presetsFor(locale));
+/** Every preset in every language, for the office's picker, in the words of the kind of institution it is. */
+export function allPresets(kind?: string | null): (Omit<CertificateTemplateSave, "active"> & { key: string })[] {
+  return (["en", "hi", "mr"] as const).flatMap((locale) => presetsFor(locale, wordsFor(locale, kind)));
 }
 
 /**
- * A COLLEGE'S PRESETS (4 Oct 2026): a bonafide naming the programme and PRN,
- * and the migration, provisional and course-completion certificates, whose
+ * A COLLEGE'S PRESETS (4 Oct 2026): a bonafide and a transfer certificate
+ * naming the programme and PRN, and the migration, provisional and course-completion certificates, whose
  * year of passing and result come from the exams module's published result.
  */
 export function collegePresetsFor(locale: WordsLocale, words: Words = wordsFor(locale)): (Omit<CertificateTemplateSave, "active"> & { key: string })[] {
@@ -217,14 +240,19 @@ export function collegePresetsFor(locale: WordsLocale, words: Words = wordsFor(l
   const passing = [...base, row(words, "rowYearOfPassing", "[[college.yearOfPassing]]"), row(words, "rowResult", "[[college.result]]")];
   return [
     { key: `COLLEGE-BONAFIDE-${locale}`, kind: "BONAFIDE", name: d("collegeBonafideName"), locale, title: kindTitle("BONAFIDE", words), intro: d("collegeBonafideIntro"), rows: [...base, row(words, "rowYear", "[[year.name]]")], outro: d("bonafideOutro"), layout, serialPrefix: SERIAL_PREFIX.BONAFIDE },
-    { key: `MIGRATION-${locale}`, kind: "MIGRATION", name: kindTitle("MIGRATION", words), locale, title: kindTitle("MIGRATION", words), intro: d("migrationIntro"), rows: [...passing, row(words, "rowLeftOn", "[[record.leftOn]]")], outro: d("migrationOutro"), layout, serialPrefix: SERIAL_PREFIX.MIGRATION },
+    {
+      key: `COLLEGE-TC-${locale}`, kind: "TC", name: d("collegeTcName"), locale, title: kindTitle("TC", words), intro: d("collegeTcIntro"),
+      rows: [...base, row(words, "rowAdmissionNumber", "[[pupil.admissionNumber]]"), row(words, "rowFather", "[[pupil.fatherName]]"), row(words, "rowMother", "[[pupil.motherName]]"), row(words, "rowNationality", "[[pupil.nationality]]"), row(words, "rowCategory", "[[pupil.category]]"), row(words, "rowDob", "[[pupil.dob]] ([[pupil.dobWords]])"), row(words, "rowAdmissionDate", "[[pupil.admissionDate]]"), row(words, "rowLeftOn", "[[record.leftOn]] ([[record.leftOnWords]])"), row(words, "rowReason", "[[record.reason]]"), row(words, "rowConduct", "[[record.conduct]]"), row(words, "rowAttendance", "[[record.attendance]]"), row(words, "rowRemarks", "[[issue.remark]]")],
+      outro: d("collegeTcOutro"), layout, serialPrefix: SERIAL_PREFIX.TC,
+    },
+    { key: `MIGRATION-${locale}`, kind: "MIGRATION", name: kindTitle("MIGRATION", words), locale, title: kindTitle("MIGRATION", words), intro: d("migrationIntro"), rows: [...passing, row(words, "rowLeftOn", "[[record.leftOn]]"), row(words, "rowConduct", "[[record.conduct]]")], outro: d("migrationOutro"), layout, serialPrefix: SERIAL_PREFIX.MIGRATION },
     { key: `PROVISIONAL-${locale}`, kind: "PROVISIONAL", name: kindTitle("PROVISIONAL", words), locale, title: kindTitle("PROVISIONAL", words), intro: d("provisionalIntro"), rows: passing, outro: d("provisionalOutro"), layout, serialPrefix: SERIAL_PREFIX.PROVISIONAL },
     { key: `COURSE_COMPLETION-${locale}`, kind: "COURSE_COMPLETION", name: kindTitle("COURSE_COMPLETION", words), locale, title: kindTitle("COURSE_COMPLETION", words), intro: d("courseCompletionIntro"), rows: passing, outro: d("courseCompletionOutro"), layout, serialPrefix: SERIAL_PREFIX.COURSE_COMPLETION },
   ];
 }
 
 export function allCollegePresets(): (Omit<CertificateTemplateSave, "active"> & { key: string })[] {
-  return (["en", "hi", "mr"] as const).flatMap((locale) => collegePresetsFor(locale));
+  return (["en", "hi", "mr"] as const).flatMap((locale) => collegePresetsFor(locale, wordsFor(locale, "COLLEGE")));
 }
 
 /**
@@ -245,8 +273,8 @@ export function appointmentPresetsFor(locale: WordsLocale, words: Words = wordsF
   ];
 }
 
-export function allAppointmentPresets(): (Omit<CertificateTemplateSave, "active"> & { key: string })[] {
-  return (["en", "hi", "mr"] as const).flatMap((locale) => appointmentPresetsFor(locale));
+export function allAppointmentPresets(kind?: string | null): (Omit<CertificateTemplateSave, "active"> & { key: string })[] {
+  return (["en", "hi", "mr"] as const).flatMap((locale) => appointmentPresetsFor(locale, wordsFor(locale, kind)));
 }
 
 /** What an appointment letter may name about one member of staff (certificates.ts staffFactsFor). */
@@ -323,7 +351,9 @@ export function dataFor(facts: PupilFacts, locale: WordsLocale, words: Words = w
   const r = facts.record;
   const parentage = r?.fatherName && r?.motherName ? words("certificateDefaults.childOf", { father: r.fatherName, mother: r.motherName }) : null;
   const address = r ? [r.addressLine, r.city, r.postalCode].filter(Boolean).join(", ") || null : null;
-  const reasonKey = facts.leaving?.reason ? ({ TRANSFERRED: "tc.reasonTransferred", GRADUATED: "tc.reasonGraduated", LEFT: "tc.reasonLeft" } as Record<string, string>)[facts.leaving.reason] : null;
+  // A college student left for another college or completed a programme; a school's words are untrue on their paper.
+  const reasons: Record<string, string> = facts.college ? { TRANSFERRED: "tc.collegeReasonTransferred", GRADUATED: "tc.collegeReasonGraduated", LEFT: "tc.reasonLeft" } : { TRANSFERRED: "tc.reasonTransferred", GRADUATED: "tc.reasonGraduated", LEFT: "tc.reasonLeft" };
+  const reasonKey = facts.leaving?.reason ? reasons[facts.leaving.reason] : null;
   const conductKey = facts.leaving?.conduct ? ({ EXCELLENT: "tc.conductExcellent", GOOD: "tc.conductGood", SATISFACTORY: "tc.conductSatisfactory" } as Record<string, string>)[facts.leaving.conduct] : null;
   return {
     "pupil.name": facts.name,
@@ -338,7 +368,8 @@ export function dataFor(facts: PupilFacts, locale: WordsLocale, words: Words = w
     // Coded on the record since the filings were made exact; printed as the word in the paper's language. A value from before the codes prints as typed.
     "pupil.religion": r?.religion ? (RELIGION_WORD[r.religion.toUpperCase()] ? words(RELIGION_WORD[r.religion.toUpperCase()]!) : r.religion) : null,
     "pupil.caste": r?.caste ?? null,
-    "pupil.category": r?.category ? (CATEGORY_WORD[r.category.toUpperCase()] ? words(CATEGORY_WORD[r.category.toUpperCase()]!) : r.category) : null,
+    // A college's list has groups a school's has not (Maharashtra's, and EWS), in the words of its own screens (category-seat.ts).
+    "pupil.category": facts.college && recordedCategory(r?.category) ? categoryWords(words, r?.category) : r?.category ? (CATEGORY_WORD[r.category.toUpperCase()] ? words(CATEGORY_WORD[r.category.toUpperCase()]!) : r.category) : null,
     "pupil.motherTongue": worded(LANGUAGE_WORD, r?.motherTongue, words),
     "pupil.address": address,
     "pupil.admissionNumber": r?.admissionNumber ?? null,

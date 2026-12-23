@@ -1,6 +1,7 @@
 import "server-only";
 import type { CertificateKind, CertificateRequestSave, CertificateRequestStatus, CertificateRequestView } from "@edulink/contracts";
 import { db } from "./db";
+import { institutionKindOf } from "./modules";
 import { AccessError, assertGuardianAccess } from "./tenancy";
 import { consentApplies } from "./student-consent";
 import { RuleRefusal } from "./rule-refusal";
@@ -229,7 +230,7 @@ export async function setRequestFee(ctx: ActiveContext, requestId: string, amoun
   ]);
   if (!head) throw new RuleRefusal("certificateRequests.refuseNoFeeHead", 409);
   if (!year) throw new RuleRefusal("fees.refuseNoYear", 409);
-  const t = translator("en");
+  const t = translator("en", await institutionKindOf(caller.schoolId));
   const label = t("certificateRequests.feeLabel", { kind: row.kind });
   const lines = JSON.stringify([{ headId: head.id, code: head.code, name: head.name, grossPaise: amountPaise, concessionPaise: 0 }]);
   const updated = await db.$tenantTransaction(async (raw) => {

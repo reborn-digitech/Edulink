@@ -59,6 +59,7 @@ export type LeaveRow = {
   applicantName: string;
   applicantMembershipId: string;
   nominatedName: string | null;
+  nominatedMembershipId: string | null;
   decidedByName: string | null;
   decidedAt: Date | null;
 };

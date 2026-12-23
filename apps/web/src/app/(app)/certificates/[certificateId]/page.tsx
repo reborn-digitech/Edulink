@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, DownloadSimpleIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { requireUser } from "@/lib/tenancy";
-import { certificateView } from "@/lib/certificates";
+import { certificateView, paperKindOf } from "@/lib/certificates";
 import { formatDate } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
@@ -75,7 +75,7 @@ export default async function CertificatePage({ params, searchParams }: { params
   const latin = cert.locale === "en";
   const muted = "text-fg-muted print:text-black/70";
   // The line naming who signed is part of the sheet, so it is in the paper's language, as the PDF prints it (TA-326).
-  const paperWords = wordsFor(cert.locale as WordsLocale);
+  const paperWords = wordsFor(cert.locale as WordsLocale, await paperKindOf(cert.id));
 
   return (
     <article lang={cert.locale} className="mx-auto max-w-2xl print:max-w-none" data-testid="certificate-document">

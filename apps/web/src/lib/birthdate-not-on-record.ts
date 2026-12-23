@@ -9,8 +9,8 @@ import type { TranslationKey } from "./i18n/dictionary";
  * THAT A PERSON'S DATE OF BIRTH IS NOT ON RECORD, told to the person where the app makes them wait for a guardian, or
  * refuses them, because they count as under eighteen (decision 0012's amendment to point 32, clauses (e) and (h)).
  *
- * One helper for eight such places: a seat at a session, a permission slip, hostel leave, a placement, the end of
- * a guardian's link, a competition entry, joining the alumni directory and a plan's offer; and for the profile of a
+ * One helper for nine such places: a seat at a session, a permission slip, hostel leave, a placement, the end of
+ * a guardian's link, a competition entry, a mentorship, joining the alumni directory and a plan's offer; and for the profile of a
  * person who reads there that nobody at their school can enter the date until the school has been checked. Each place
  * asks it for the person's own session alone, with the person and the school the page is of.
  *
@@ -36,6 +36,7 @@ export type NotOnRecordPlace =
   | "a placement"
   | "the end of a guardian's link"
   | "a competition entry"
+  | "a mentorship"
   | "the alumni directory"
   | "a profile"
   | "a plan's offer";

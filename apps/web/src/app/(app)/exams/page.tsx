@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CertificateIcon, ExamIcon } from "@phosphor-icons/react/ssr";
+import { CertificateIcon, ExamIcon, LockSimpleIcon } from "@phosphor-icons/react/ssr";
 import { requireUser } from "@/lib/tenancy";
 import { db } from "@/lib/db";
 import { dateSheetsFor, examMarksFor } from "@/lib/exams";
 import { myCards, cardsForChild } from "@/lib/report-cards";
 import { currentTerms } from "@/lib/terms";
 import { listContexts } from "@/lib/session";
+import { studentsGuardianMaySee } from "@/lib/student-consent";
 import { ExamMarksCards } from "@/components/exams/exam-marks";
 import { EXAM_KIND_KEY, EXAM_KINDS, type ExamKind } from "@/lib/constants";
 import { formatDateKey, todayKey } from "@/lib/dates";
@@ -60,12 +61,16 @@ export default async function ExamsPage({
   /* Report cards: a pupil's own, or each child's — named per child only when
    * there is more than one. Staff get the classes whose cards they may build. */
   let cards: { name: string | null; rows: CardRow[] }[] = [];
+  // The adults at a college who have not let this guardian see their results: neither their marks nor their cards are here.
+  let notShared: { id: string; name: string }[] = [];
   if (session.role === "STUDENT") {
     cards = [{ name: null, rows: await myCards(session) }];
   } else if (session.role === "PARENT") {
     const { children } = await listContexts(session.user.id);
+    const open = new Set(await studentsGuardianMaySee(children.map((c) => c.studentMembershipId), "RESULTS", session.user.id));
+    notShared = children.filter((c) => !open.has(c.studentMembershipId)).map((c) => ({ id: c.studentMembershipId, name: c.name }));
     cards = await Promise.all(
-      children.map(async (child) => ({
+      children.filter((c) => open.has(c.studentMembershipId)).map(async (child) => ({
         name: children.length > 1 ? child.name : null,
         rows: (await cardsForChild(session, child.studentMembershipId)).filter((c) => c.status === "PUBLISHED"),
       })),
@@ -84,6 +89,8 @@ export default async function ExamsPage({
   // that shows it — the cards tab's four lookups were paid on the marks tab.
   const anyMarks = marks.some((m) => m.series.length > 0);
   const cardCount = cards.reduce((n, c) => n + c.rows.length, 0);
+  // With every child's results withheld, "no marks yet" would say what the page does not know.
+  const withheldFromAll = notShared.length > 0 && cards.length === 0;
   const defaultTab: Tab = isReader ? (anyMarks ? "marks" : "upcoming") : "upcoming";
   const tab: Tab = TABS.includes(rawTab as Tab) ? (rawTab as Tab) : defaultTab;
 
@@ -158,8 +165,18 @@ export default async function ExamsPage({
 
       <TabBar ariaLabel={t("nav.exams")} current={tab} tabs={tabs} />
 
+      {(tab === "marks" || tab === "cards") &&
+        notShared.map(({ id, name }) => (
+          <EmptyState
+            key={id}
+            icon={<LockSimpleIcon weight="duotone" className="size-8" />}
+            title={t("familyGaps.notSharedTitle")}
+            description={t("familyGaps.notSharedBody", { name })}
+          />
+        ))}
+
       {/* ---------------- marks ---------------- */}
-      {tab === "marks" && (
+      {tab === "marks" && !(withheldFromAll && !anyMarks) && (
         anyMarks ? (
           <div className="space-y-3">
             <p className="text-xs leading-relaxed text-fg-muted">{t("exams.myMarksIntro")}</p>
@@ -242,7 +259,7 @@ export default async function ExamsPage({
         ))}
 
       {/* ---------------- report cards ---------------- */}
-      {tab === "cards" && isReader && (
+      {tab === "cards" && isReader && !(withheldFromAll && cardCount === 0) && (
         cardCount === 0 ? (
           <EmptyState
             icon={<CertificateIcon weight="duotone" className="size-8" />}

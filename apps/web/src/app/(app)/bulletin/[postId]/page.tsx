@@ -165,7 +165,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
               {post.audience !== "ALL" && AUDIENCE_LABEL[post.audience] && (
                 <> · {t(AUDIENCE_LABEL[post.audience]!)}</>
               )}
-              {post.audienceGrade && <> · {t("practice.classN", { n: post.audienceGrade })}</>}
+              {post.audienceGrade && <> · {t("bulletin.audienceGradeN", { n: post.audienceGrade })}</>}
             </p>
           </div>
           {post.status !== "APPROVED" && (

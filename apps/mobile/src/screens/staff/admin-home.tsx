@@ -15,7 +15,7 @@ import { OfficeAdmissionsCard } from "./admissions";
 import { CertificateRequestsCard } from "./certificate-issue";
 import { FilingsCard } from "./filings";
 import { OfficePenChangesCard, OfficeRecordChangesCard } from "../shared/pupil-record";
-import { formatDateKey, pct } from "./shared";
+import { formatDateKey, pct, roleLabel } from "./shared";
 import { StreamTilesCard } from "../college/stream-tiles";
 import { CelebrationsCard } from "../shared/celebrations";
 import { useCollege } from "@/lib/institution";
@@ -112,7 +112,9 @@ function Overview({ d }: { d: AdminOverview }) {
       <CelebrationsCard />
       <Card title={t("nav.people")} action={<Button label={t("admin.invitePeople")} variant="ghost" onPress={() => router.push("/(app)/invites" as never)} />}>
         <Text variant="sm" tone="muted">
-          {t("admin.peopleSummary", { teachers: counts.teachers, students: counts.students, classes: counts.classes })}
+          {college
+            ? ([["FACULTY", counts.faculty], ["STUDENT", counts.students]] as const).filter(([, n]) => n !== undefined).map(([role, n]) => t("people.countOfRole", { count: n!, role: roleLabel(t, role, n !== 1) })).join(" · ")
+            : t("admin.peopleSummary", { teachers: counts.teachers, students: counts.students, classes: counts.classes })}
         </Text>
         {counts.pendingInvites > 0 ? (
           <Text variant="sm" tone="accent" bold>
@@ -143,8 +145,8 @@ function Overview({ d }: { d: AdminOverview }) {
       {/* The PEN corrections the office has proposed and the head or a guardian has yet to settle. */}
       <OfficeRecordChangesCard />
       <OfficePenChangesCard />
-      {/* While the filing identity has a blank or a pupil lacks a UDISE+ field: the door to the filings; the card asks for the view itself. */}
-      <FilingsCard />
+      {/* While the filing identity has a blank or a pupil lacks a UDISE+ field: the door to the filings; the card asks for the view itself. UDISE+ is the schools' return, not a college's. */}
+      {college ? null : <FilingsCard />}
       {!college && d.staffingGap.slots > 0 ? (
         <Card title={t("admin.staffingGapTitle")}>
           <Text variant="sm" tone="muted">

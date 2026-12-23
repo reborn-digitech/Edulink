@@ -1,17 +1,21 @@
 import "server-only";
-import { SCHOLARSHIP_SCHEME_TABLE, type CollegeCategory, type ScholarshipScheme, type StudentLedger } from "@edulink/contracts";
+import { SCHOLARSHIP_ELIGIBLE_HEAD_KINDS, scholarshipTerms, type CollegeCategory, type ScholarshipFacts, type ScholarshipHead, type ScholarshipScheme, type StudentLedger } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
+import { formatPaise, type Locale } from "@edulink/i18n";
 import { assertCollege } from "./modules";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { readJson, writeJson } from "./json";
 import { todayKey } from "./dates";
 import { currentAcademicYear } from "./academic-year";
-import { assignPlansAs, CONCESSION_LIMIT_DEFAULT_PAISE, createStructure, dateToDay, dayToDate, publishStructure, regenerateDemands } from "./fees";
-import { campusDesk, collegeDesk, collegeStudent, MONEY_READ, MONEY_WRITE, nameOf, officeUserIds, SCHOOL_MONEY_WRITE, standingOf, yearKeyOf } from "./college-office";
+import { anyTakenBack, assignPlansAs, CONCESSION_LIMIT_DEFAULT_PAISE, createStructure, creditOf, creditsOn, creditTerm, dateToDay, dayToDate, liveConcessions, owedIfTakenBack, publishStructure, regenerateDemands, type CreditTerm, type DemandLine, type KeptTerm } from "./fees";
+import { campusDesk, collegeDesk, collegeStudent, MONEY_READ, MONEY_WRITE, nameOf, officeUserIds, scholarshipFactsOf, SCHOOL_MONEY_WRITE, standingOf, yearKeyOf } from "./college-office";
+import { feeWays } from "./fees-payments";
 import { assertGuardianAccess } from "./tenancy";
 import { forSchool } from "./tenant-context";
+import { studentsNotPlaced } from "./college-placing";
+import { awaitedByDemand } from "./scholarship-awaited";
 import { translator } from "./i18n/dictionary";
 import { LOCALES, normaliseLocale } from "./i18n/locales";
 import type { ActiveContext } from "./session";
@@ -114,22 +118,39 @@ export function lateFeeFor(days: number, slabs: readonly Slab[]): number {
  * same structure as unchanged); a student with nothing paid moves to the
  * right structure; one with money paid against another is refused by the fee
  * module and counted.
+ *
+ * A YEAR OF STUDY IN DOUBT IS NOT CHARGED. The seat's saved year is moved by hand, one student at a time, so before
+ * it is moved it still names last year's. A student whose saved year is not the one their year of entry gives is
+ * left out and named (`yearDiffers`) until the seat is moved or the office says the saved year is right
+ * (`yearConfirmedFor`: a repeater, a direct second-year student).
  */
-export async function raiseDemands(ctx: ActiveContext, input: { academicYearId?: string; programmeId?: string }) {
+export async function raiseDemands(ctx: ActiveContext, input: { academicYearId?: string; programmeId?: string; yearConfirmedFor?: string[] }) {
   const d = await collegeDesk(ctx, MONEY_WRITE);
   const year = input.academicYearId ? await db.academicYear.findFirst({ where: { id: input.academicYearId, schoolId: d.schoolId } }) : await currentAcademicYear(d.schoolId);
   if (!year) throw new AccessError("fees.refuseNoYear");
   const startYear = year.startDate.getUTCFullYear();
   const enrolments = await db.programmeEnrolment.findMany({
     where: { schoolId: d.schoolId, status: "ACTIVE", ...(input.programmeId ? { programmeId: input.programmeId } : {}), student: { status: "ACTIVE", leftAt: null } },
-    select: { studentMembershipId: true, student: { select: { user: { select: { name: true, preferredName: true } } } } },
+    select: { studentMembershipId: true, placedAt: true, createdAt: true, student: { select: { user: { select: { name: true, preferredName: true } }, feePlans: { where: { academicYearId: year.id }, select: { createdAt: true, structureId: true } } } } },
   });
+  // On the roll with no enrolment, so on no structure: named, and not left out without a word (RANK-03).
+  const notPlaced = await studentsNotPlaced(d.schoolId, input.programmeId);
   const structures = await db.feeStructure.findMany({ where: { schoolId: d.schoolId, academicYearId: year.id, programmeId: { not: null }, publishedAt: { not: null }, archivedAt: null }, select: { id: true, programmeId: true, yearOfStudy: true, category: true } });
   const byStructure = new Map<string, string[]>();
   const noStructure: { studentMembershipId: string; name: string }[] = [];
+  const confirmed = new Set(input.yearConfirmedFor ?? []);
+  const yearDiffers = (await yearDifferences(d.schoolId, year, input.programmeId)).filter((x) => !confirmed.has(x.studentMembershipId));
+  const waits = new Set(yearDiffers.map((x) => x.studentMembershipId));
+  let unchanged = 0;
   for (const e of enrolments) {
+    if (waits.has(e.studentMembershipId)) continue;
     const s = await standingOf(e.studentMembershipId, startYear);
     const match = structures.find((x) => x.programmeId === s.programmeId && x.yearOfStudy === s.yearOfStudy && x.category === s.category);
+    // The office gave this student an enrolment after another structure's fee of this year was asked: that fee stays, and the fee group counts from next year.
+    if (e.placedAt && e.student.feePlans.some((p) => p.createdAt < e.createdAt && p.structureId !== match?.id)) {
+      unchanged += 1;
+      continue;
+    }
     if (!match) {
       noStructure.push({ studentMembershipId: e.studentMembershipId, name: nameOf(e.student.user) });
       continue;
@@ -138,7 +159,6 @@ export async function raiseDemands(ctx: ActiveContext, input: { academicYearId?:
   }
   const caller = { schoolId: d.schoolId, userId: d.userId, role: d.role, membershipId: d.membershipId };
   let assigned = 0;
-  let unchanged = 0;
   let refused = 0;
   for (const [structureId, ids] of byStructure) {
     const r = await assignPlansAs(caller, { structureId, studentMembershipIds: ids });
@@ -146,8 +166,38 @@ export async function raiseDemands(ctx: ActiveContext, input: { academicYearId?:
     unchanged += r.unchanged;
     refused += r.refused.length;
   }
-  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.fees.raise", targetType: "AcademicYear", targetId: year.id, meta: { students: enrolments.length, assigned, unchanged, refused, noStructure: noStructure.length } });
-  return { students: enrolments.length, assigned, unchanged, noStructure, refused };
+  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.fees.raise", targetType: "AcademicYear", targetId: year.id, meta: { students: enrolments.length, assigned, unchanged, refused, noStructure: noStructure.length, yearDiffers: yearDiffers.length, notPlaced: notPlaced.length } });
+  return { students: enrolments.length + notPlaced.length, assigned, unchanged, noStructure, refused, yearDiffers, notPlaced };
+}
+
+export type YearDiffers = { studentMembershipId: string; name: string; savedYear: number; yearByEntry: number };
+
+/**
+ * The active students whose seat's saved year of study is not the one their year of entry gives in this academic
+ * year. One already on a structure of the saved year is settled: the office confirmed it, or it was charged before.
+ */
+async function yearDifferences(schoolId: string, year: { id: string; startDate: Date }, programmeId?: string): Promise<YearDiffers[]> {
+  const rows = await db.programmeEnrolment.findMany({
+    where: { schoolId, status: "ACTIVE", ...(programmeId ? { programmeId } : {}), student: { status: "ACTIVE", leftAt: null, academicSeat: { isNot: null } } },
+    orderBy: { student: { user: { name: "asc" } } },
+    select: { studentMembershipId: true, programmeId: true, yearOfEntry: true, student: { select: { user: { select: { name: true, preferredName: true } }, academicSeat: { select: { yearOfStudy: true } }, feePlans: { where: { academicYearId: year.id }, select: { structure: { select: { programmeId: true, yearOfStudy: true } } } } } } },
+  });
+  const out: YearDiffers[] = [];
+  for (const r of rows) {
+    const savedYear = r.student.academicSeat!.yearOfStudy;
+    const yearByEntry = Math.max(1, year.startDate.getUTCFullYear() - r.yearOfEntry + 1);
+    if (savedYear === yearByEntry) continue;
+    if (r.student.feePlans.some((p) => p.structure.programmeId === r.programmeId && p.structure.yearOfStudy === savedYear)) continue;
+    out.push({ studentMembershipId: r.studentMembershipId, name: nameOf(r.student.user), savedYear, yearByEntry });
+  }
+  return out;
+}
+
+/** Who this year's raise would leave out until the office confirms their year of study: the structures page's list. */
+export async function yearsToConfirm(ctx: ActiveContext): Promise<YearDiffers[]> {
+  const d = await collegeDesk(ctx, MONEY_READ);
+  const year = await currentAcademicYear(d.schoolId);
+  return year ? yearDifferences(d.schoolId, year) : [];
 }
 
 /* -------------------------------------------------------------------------- */
@@ -166,6 +216,8 @@ export async function accountsSettingsFor(ctx: ActiveContext) {
 
 export async function saveOfficeSettings(ctx: ActiveContext, input: { concessionLimitPaise: number }) {
   const d = await collegeDesk(ctx, ["ADMIN"]);
+  // The largest sum the college's money forms take (contracts college-office.ts); the database cannot keep much more.
+  if (input.concessionLimitPaise > 2_000_000_000) throw new AccessError("collegeOffice.refuseAmountOver");
   await db.collegeOfficeSettings.upsert({ where: { schoolId: d.schoolId }, create: { schoolId: d.schoolId, concessionLimitPaise: input.concessionLimitPaise, updatedByUserId: d.userId }, update: { concessionLimitPaise: input.concessionLimitPaise, updatedByUserId: d.userId } });
   await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.fees.settings", targetType: "School", targetId: d.schoolId, meta: { concessionLimitPaise: input.concessionLimitPaise } });
   return officeSettings(d.schoolId);
@@ -219,7 +271,7 @@ async function concessionWorth(schoolId: string, studentMembershipId: string, ac
  * recorded; worth more than the office's limit, it waits for the principal
  * and is not applied until approved.
  */
-export async function grantCollegeConcession(ctx: ActiveContext, input: { studentMembershipId: string; headId?: string | null; kind: "PERCENT" | "AMOUNT"; value: number; reason: string; authority: string }): Promise<{ id: string; approvalStatus: "APPROVED" | "PENDING"; valuePaise: number }> {
+export async function grantCollegeConcession(ctx: ActiveContext, input: { studentMembershipId: string; headId?: string | null; kind: "PERCENT" | "AMOUNT"; value: number; reason: string; authority: string }): Promise<{ id: string; approvalStatus: "APPROVED" | "PENDING"; valuePaise: number; keptTerms: KeptTerm[]; creditTerms: CreditTerm[] }> {
   const d = await collegeDesk(ctx, MONEY_WRITE);
   const student = await collegeStudent(d.schoolId, input.studentMembershipId);
   const year = await currentAcademicYear(d.schoolId);
@@ -239,30 +291,54 @@ export async function grantCollegeConcession(ctx: ActiveContext, input: { studen
   const together = unsanctioned.filter((c) => c.approvalStatus === "PENDING" || (c.approvedByUserId !== null && c.approvedByUserId === c.grantedByUserId)).reduce((a, c) => a + worthOn(terms, c).paise, valuePaise);
   const { concessionLimitPaise } = await officeSettings(d.schoolId);
   const approvalStatus = !worth.known || together > concessionLimitPaise ? "PENDING" : "APPROVED";
-  const id = await db.$tenantTransaction(async (raw) => {
+  const { id, keptTerms, creditTerms } = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     const row = await tx.feeConcession.create({ data: { schoolId: d.schoolId, studentMembershipId: student.id, academicYearId: year.id, headId: input.headId ?? null, kind: input.kind, value: input.value, reason, grantedByUserId: d.userId, authority: input.authority.trim().slice(0, 120), approvalStatus, ...(approvalStatus === "APPROVED" ? { approvedByUserId: d.userId, approvedAt: new Date() } : {}) }, select: { id: true } });
-    if (approvalStatus === "APPROVED") await regenerateDemands(tx, d.schoolId, student.id, year.id);
-    return row.id;
+    if (approvalStatus !== "APPROVED") return { id: row.id, keptTerms: [], creditTerms: [] };
+    const r = await regenerateDemands(tx, d.schoolId, student.id, year.id, row.id);
+    return { id: row.id, keptTerms: r.keptTerms, creditTerms: r.creditTerms };
   });
-  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.fees.concession", targetType: "Membership", targetId: student.id, meta: { concessionId: id, kind: input.kind, value: input.value, valuePaise, approvalStatus } });
+  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.fees.concession", targetType: "Membership", targetId: student.id, meta: { concessionId: id, kind: input.kind, value: input.value, valuePaise, approvalStatus, ...creditMeta(creditTerms) } });
   if (approvalStatus === "PENDING") {
     const principals = await officeUserIds(d.schoolId, ["PRINCIPAL"]);
     await Promise.all(principals.map((userId) => notify({ userId, schoolId: d.schoolId, kind: "SYSTEM", titleKey: "collegeOffice.notifConcessionAsk", titleVars: { name: nameOf(student.user) }, url: "/accounts/concessions" }).catch(() => undefined)));
   }
-  return { id, approvalStatus, valuePaise };
+  return { id, approvalStatus, valuePaise, keptTerms, creditTerms };
+}
+
+/** The log's record of what a concession did to terms already paid on. */
+const creditMeta = (terms: CreditTerm[]) => (terms.length ? { creditPaise: terms.reduce((a, x) => a + x.creditPaise, 0), overPaise: terms.reduce((a, x) => a + x.overPaise, 0) } : {});
+
+/** What approving a waiting concession would put as a credit on terms with money already on them, and how much of it is more than is left to pay there. */
+async function creditIfApproved(schoolId: string, timezone: string, c: { id: string; studentMembershipId: string; academicYearId: string; headId: string | null; kind: string; value: number }): Promise<{ onPaidTermsPaise: number; overPaidPaise: number }> {
+  const paid = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId: c.studentMembershipId, academicYearId: c.academicYearId, instalmentId: { not: null }, paidPaise: { gt: 0 }, status: { in: ["OPEN", "PART", "PAID"] } }, select: { linesJson: true, grossPaise: true, paidPaise: true } });
+  if (!paid.length) return { onPaidTermsPaise: 0, overPaidPaise: 0 };
+  const live = [...(await liveConcessions(db, schoolId, c.studentMembershipId, c.academicYearId, timezone)), { id: c.id, headId: c.headId, kind: c.kind, value: c.value, onKey: todayKey(timezone) }];
+  const takenBack = await anyTakenBack(db, schoolId, c.studentMembershipId, c.academicYearId);
+  const each = paid.map((x) => creditOf(creditTerm(readJson<DemandLine[]>(x.linesJson, []), live, { takenBack, newId: c.id }), c.id, x));
+  return { onPaidTermsPaise: each.reduce((a, x) => a + x.creditPaise, 0), overPaidPaise: each.reduce((a, x) => a + x.overPaise, 0) };
 }
 
 export async function pendingConcessions(ctx: ActiveContext) {
   const d = await collegeDesk(ctx, MONEY_READ);
   const rows = await db.feeConcession.findMany({ where: { schoolId: d.schoolId, approvalStatus: "PENDING", revokedAt: null }, orderBy: { createdAt: "asc" }, include: { student: { select: { user: { select: { name: true, preferredName: true } } } }, grantedBy: { select: { name: true } } } });
+  const { timezone } = await db.school.findUniqueOrThrow({ where: { id: d.schoolId }, select: { timezone: true } });
   const items = [];
-  for (const c of rows) items.push({ id: c.id, studentMembershipId: c.studentMembershipId, studentName: nameOf(c.student.user), kind: c.kind, value: c.value, valuePaise: await concessionWorth(d.schoolId, c.studentMembershipId, c.academicYearId, c), reason: c.reason, authority: c.authority, grantedBy: c.grantedBy.name, createdAt: c.createdAt.toISOString() });
+  const refusals = new Map<string, Awaited<ReturnType<typeof owedIfTakenBack>>>();
+  for (const c of rows) {
+    const key = `${c.studentMembershipId}|${c.academicYearId}`;
+    if (!refusals.has(key)) refusals.set(key, await owedIfTakenBack(d.schoolId, c.studentMembershipId, c.academicYearId));
+    const owedIfRefused = refusals.get(key)!.get(c.id);
+    items.push({ ...(await creditIfApproved(d.schoolId, timezone, c)), ...(owedIfRefused ? { owedIfRefused } : {}), id: c.id, studentMembershipId: c.studentMembershipId, studentName: nameOf(c.student.user), kind: c.kind, value: c.value, valuePaise: await concessionWorth(d.schoolId, c.studentMembershipId, c.academicYearId, c), reason: c.reason, authority: c.authority, grantedBy: c.grantedBy.name, createdAt: c.createdAt.toISOString() });
+  }
   return { items };
 }
 
-/** The principal's word on a concession above the limit: approved, it is applied now; refused, it never is. */
-export async function decideConcession(ctx: ActiveContext, concessionId: string, input: { approve: boolean; note?: string }): Promise<{ approvalStatus: string }> {
+/**
+ * The principal's word on a concession above the limit: approved, it is applied now; refused, it is not, and one already
+ * in a term with money on it when the limit sent it back goes out of that term, as one taken back does.
+ */
+export async function decideConcession(ctx: ActiveContext, concessionId: string, input: { approve: boolean; note?: string }): Promise<{ approvalStatus: string; keptTerms?: KeptTerm[]; creditTerms?: CreditTerm[] }> {
   const d = await collegeDesk(ctx, ["PRINCIPAL"]);
   const c = await db.feeConcession.findFirst({ where: { id: concessionId, schoolId: d.schoolId }, select: { id: true, approvalStatus: true, studentMembershipId: true, academicYearId: true, grantedByUserId: true } });
   if (!c) throw new AccessError("collegeOffice.notFound", "NOT_FOUND");
@@ -270,14 +346,47 @@ export async function decideConcession(ctx: ActiveContext, concessionId: string,
   if (c.grantedByUserId === d.userId) throw new AccessError("collegeDesks.refuseOwnAsk");
   if (c.approvalStatus !== "PENDING") return { approvalStatus: c.approvalStatus };
   const approvalStatus = input.approve ? "APPROVED" : "REFUSED";
-  await db.$tenantTransaction(async (raw) => {
+  const done = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
-    await tx.feeConcession.update({ where: { id: c.id }, data: { approvalStatus, approvedByUserId: d.userId, approvedAt: new Date() } });
-    if (input.approve) await regenerateDemands(tx, d.schoolId, c.studentMembershipId, c.academicYearId);
+    // ONE DECISION, WHOEVER PRESSES. Two presses at once each read PENDING above; the write is on that condition, so the
+    // second finds it decided and changes, logs and tells nothing. An approval and a refusal at once left the
+    // concession refused and still taken off. One taken back while it waited is not there to approve.
+    const moved = await tx.feeConcession.updateMany({ where: { id: c.id, schoolId: d.schoolId, approvalStatus: "PENDING", revokedAt: null }, data: { approvalStatus, approvedByUserId: d.userId, approvedAt: new Date() } });
+    if (moved.count !== 1) return null;
+    const { keptTerms, creditTerms } = await regenerateDemands(tx, d.schoolId, c.studentMembershipId, c.academicYearId, c.id);
+    return input.approve ? { keptTerms, creditTerms } : { keptTerms: [], creditTerms: [] };
   });
-  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: input.approve ? "college.fees.concessionApprove" : "college.fees.concessionRefuse", targetType: "FeeConcession", targetId: c.id, meta: { note: input.note?.trim().slice(0, 300) ?? null } });
-  await notify({ userId: c.grantedByUserId, schoolId: d.schoolId, kind: "SYSTEM", titleKey: input.approve ? "collegeOffice.notifConcessionApproved" : "collegeOffice.notifConcessionRefused", url: "/accounts/concessions" }).catch(() => undefined);
-  return { approvalStatus };
+  if (!done) {
+    const now = await db.feeConcession.findFirst({ where: { id: c.id, schoolId: d.schoolId, revokedAt: null }, select: { approvalStatus: true } });
+    if (!now) throw new AccessError("collegeOffice.notFound", "NOT_FOUND");
+    return { approvalStatus: now.approvalStatus };
+  }
+  const { keptTerms, creditTerms } = done;
+  const said = concessionSaid(done);
+  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: input.approve ? "college.fees.concessionApprove" : "college.fees.concessionRefuse", targetType: "FeeConcession", targetId: c.id, meta: { note: input.note?.trim().slice(0, 300) ?? null, ...creditMeta(creditTerms) } });
+  await notify({ userId: c.grantedByUserId, schoolId: d.schoolId, kind: "SYSTEM", titleKey: input.approve ? "collegeOffice.notifConcessionApproved" : "collegeOffice.notifConcessionRefused", ...(said ? { bodyKey: said.key, bodyVars: said.vars } : {}), url: "/accounts/concessions" }).catch(() => undefined);
+  return { approvalStatus, keptTerms, creditTerms };
+}
+
+/**
+ * What the page and the notice say of a concession approved after money was paid: the credit and its terms, and by how
+ * much it is more than was left to pay there; or, for a term already carried into the next year, that it is not taken
+ * off. Null when every term it is on was unpaid.
+ */
+export function concessionSaid(r: { keptTerms?: KeptTerm[]; creditTerms?: CreditTerm[] }, locale: Locale = "en") {
+  const kept = r.keptTerms ?? [];
+  const credited = r.creditTerms ?? [];
+  const sum = (xs: number[]) => formatPaise(xs.reduce((a, x) => a + x, 0), locale);
+  const names = (xs: { label: string }[]) => xs.map((x) => x.label).join(", ");
+  const vars = { amount: sum(credited.map((x) => x.creditPaise)), terms: names(credited) };
+  const over = credited.filter((x) => x.overPaise > 0);
+  const notTaken = sum(kept.map((k) => k.notTakenPaise));
+  // One term paid in full and the next carried forward: both are said, or the desk never hears of the credit.
+  if (kept.length && credited.length) return { key: "collegeOffice.concessionCreditedKept" as const, vars: { ...vars, over: sum(over.map((x) => x.overPaise)), kept: notTaken, keptTerms: names(kept) } };
+  if (kept.length) return { key: "collegeOffice.concessionNotTaken" as const, vars: { amount: notTaken, terms: names(kept) } };
+  if (!credited.length) return null;
+  if (over.length) return { key: "collegeOffice.concessionCreditedOver" as const, vars: { ...vars, over: sum(over.map((x) => x.overPaise)), overTerms: names(over) } };
+  return { key: "collegeOffice.concessionCredited" as const, vars };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -304,9 +413,8 @@ export function claimShownPaise(c: { status: string; expectedPaise?: number | nu
 
 /**
  * THE STUDENT'S LEDGER FOR A YEAR (the function other builders read): each
- * demand with the scholarship receivable set against it (the claims'
- * receivable, spread over the open demands in due order, never more than a
- * demand still owes), what was paid, and what the family owes net of the
+ * demand with the scholarship receivable set against it (scholarship-awaited.ts,
+ * an earlier year's claim on the balance carried from that year among it), what was paid, and what the family owes net of the
  * state's share. `academicYearId` defaults to the current year. Plain reads;
  * the caller has bound the person.
  */
@@ -319,27 +427,27 @@ export async function ledgerFor(studentMembershipId: string, academicYearId?: st
   const empty = { demandPaise: 0, scholarshipReceivablePaise: 0, paidPaise: 0, netDuePaise: 0 };
   if (!year) return { student: { studentMembershipId: m.id, name: nameOf(m.user), programmeId: standing.programmeId, category: standing.category, yearOfStudy: standing.yearOfStudy }, year: null, terms: [], claims: [], totals: empty, todayKey: today };
   const yearKey = yearKeyOf(year.startDate);
-  const [demands, claims, plan] = await Promise.all([
+  const [demands, claims, plan, awaited] = await Promise.all([
     db.feeDemand.findMany({ where: { studentMembershipId: m.id, academicYearId: year.id, status: { notIn: ["CANCELLED", "CARRIED"] } }, orderBy: [{ dueDate: "asc" }, { createdAt: "asc" }] }),
-    db.scholarshipClaim.findMany({ where: { studentMembershipId: m.id, academicYear: yearKey }, orderBy: { createdAt: "asc" } }),
+    db.scholarshipClaim.findMany({ where: { studentMembershipId: m.id, OR: [{ academicYear: yearKey }, { academicYear: { lt: yearKey }, status: { in: ["APPLIED", "SANCTIONED"] } }] }, orderBy: { createdAt: "asc" } }),
     db.studentFeePlan.findUnique({ where: { studentMembershipId_academicYearId: { studentMembershipId: m.id, academicYearId: year.id } }, select: { structure: { select: { lateFeeSlabsJson: true } } } }),
+    awaitedByDemand(m.schoolId, [m.id]),
   ]);
   const slabs = readJson<Slab[]>(plan?.structure.lateFeeSlabsJson, []);
-  let pool = claims.reduce((a, c) => a + claimReceivable(c), 0);
   const terms = demands.map((x) => {
     const outstanding = x.status === "OPEN" || x.status === "PART" ? Math.max(0, x.netPaise - x.paidPaise) : 0;
-    const receivable = Math.min(pool, outstanding);
-    pool -= receivable;
+    const receivable = awaited.get(x.id) ?? 0;
     const dueKey = dateToDay(x.dueDate);
+    const credits = creditsOn(readJson<DemandLine[]>(x.linesJson, []));
     const netDue = outstanding - receivable;
     const overdueDays = netDue > 0 && dueKey < today ? Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${dueKey}T00:00:00Z`)) / 86_400_000) : 0;
-    return { demandId: x.id, label: x.label, dueDateKey: dueKey, demandPaise: x.netPaise, scholarshipReceivablePaise: receivable, paidPaise: x.paidPaise, netDuePaise: netDue, status: x.status, overdue: overdueDays > 0, lateFeePaise: overdueDays > 0 ? lateFeeFor(overdueDays, slabs) : 0 };
+    return { demandId: x.id, label: x.label, dueDateKey: dueKey, demandPaise: x.netPaise, scholarshipReceivablePaise: receivable, paidPaise: x.paidPaise, netDuePaise: netDue, status: x.status, overdue: overdueDays > 0, lateFeePaise: overdueDays > 0 ? lateFeeFor(overdueDays, slabs) : 0, ...(credits.length ? { credits } : {}) };
   });
   return {
     student: { studentMembershipId: m.id, name: nameOf(m.user), programmeId: standing.programmeId, category: standing.category, yearOfStudy: standing.yearOfStudy },
     year: { id: year.id, name: year.name },
     terms,
-    claims: claims.map((c) => ({ id: c.id, scheme: c.scheme as ScholarshipScheme, status: c.status as StudentLedger["claims"][number]["status"], receivablePaise: claimReceivable(c), sanctionedPaise: c.sanctionedPaise, disbursedPaise: c.disbursedPaise })),
+    claims: claims.map((c) => ({ id: c.id, scheme: c.scheme as ScholarshipScheme, status: c.status as StudentLedger["claims"][number]["status"], ...(c.academicYear === yearKey ? {} : { academicYear: c.academicYear }), receivablePaise: claimReceivable(c), sanctionedPaise: c.sanctionedPaise, disbursedPaise: c.disbursedPaise })),
     totals: terms.reduce((t, x) => ({ demandPaise: t.demandPaise + x.demandPaise, scholarshipReceivablePaise: t.scholarshipReceivablePaise + x.scholarshipReceivablePaise, paidPaise: t.paidPaise + x.paidPaise, netDuePaise: t.netDuePaise + x.netDuePaise }), empty),
     todayKey: today,
   };
@@ -352,6 +460,13 @@ export async function officeLedger(ctx: ActiveContext, studentMembershipId: stri
   return ledgerFor(studentMembershipId);
 }
 
+/** The family's read of the ledger, with whether the college takes a payment from home: the money screen names the gateway and UPI only then. */
+async function ledgerWithWays(schoolId: string, studentMembershipId: string): Promise<StudentLedger> {
+  const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { id: true, feeUpiId: true, feeUpiPayee: true, feeBankNote: true } });
+  const [ledger, ways] = await Promise.all([ledgerFor(studentMembershipId), feeWays(school)]);
+  return { ...ledger, payFromHome: ways.online || ways.upi !== null };
+}
+
 /**
  * The student's own ledger, or a guardian's read of it: a minor's guardian
  * always, an adult's only while the student grants MONEY (parentMaySee, via
@@ -360,7 +475,7 @@ export async function officeLedger(ctx: ActiveContext, studentMembershipId: stri
 export async function myLedger(ctx: ActiveContext, childId?: string): Promise<StudentLedger> {
   if (ctx.role === "STUDENT" && ctx.membershipId && ctx.schoolId) {
     await assertCollege(ctx.schoolId);
-    return ledgerFor(ctx.membershipId);
+    return ledgerWithWays(ctx.schoolId, ctx.membershipId);
   }
   if (ctx.role === "PARENT") {
     const link = await db.guardianship.findFirst({ where: { parentUserId: ctx.user.id, status: "ACTIVE", ...(childId ? { studentMembershipId: childId } : {}) }, orderBy: { createdAt: "asc" }, select: { studentMembershipId: true, studentSchoolId: true } });
@@ -368,23 +483,27 @@ export async function myLedger(ctx: ActiveContext, childId?: string): Promise<St
     await assertCollege(link.studentSchoolId);
     await assertGuardianAccess(ctx.user.id, link.studentMembershipId, "MONEY");
     // A guardian's session carries no school: the child's college's rows are read under its binding.
-    return forSchool(link.studentSchoolId, () => ledgerFor(link.studentMembershipId));
+    return forSchool(link.studentSchoolId, () => ledgerWithWays(link.studentSchoolId, link.studentMembershipId));
   }
   throw new AccessError("access.wrongRoleForThisAction");
 }
 
-/** For scholarships.ts: the eligible heads' gross for a student's year — what a scheme's share is worked out on. */
-export async function eligibleGrossPaise(schoolId: string, studentMembershipId: string, academicYearId: string): Promise<number> {
-  const heads = new Set((await db.feeHead.findMany({ where: { schoolId, kind: { in: ["TUITION", "DEVELOPMENT", "EXAM"] } }, select: { id: true } })).map((h) => h.id));
+/** For scholarships.ts: the eligible heads' gross for a student's year, or that of `kinds` alone — what a scheme's share is worked out on. */
+export async function eligibleGrossPaise(schoolId: string, studentMembershipId: string, academicYearId: string, kinds: readonly ScholarshipHead[] = SCHOLARSHIP_ELIGIBLE_HEAD_KINDS): Promise<number> {
+  const heads = new Set((await db.feeHead.findMany({ where: { schoolId, kind: { in: [...kinds] } }, select: { id: true } })).map((h) => h.id));
   const demands = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId, academicYearId, status: { notIn: ["CANCELLED", "CARRIED"] } }, select: { linesJson: true } });
   return demands.flatMap((x) => readJson<{ headId: string; grossPaise: number; concessionPaise: number }[]>(x.linesJson, [])).filter((l) => heads.has(l.headId)).reduce((a, l) => a + l.grossPaise - l.concessionPaise, 0);
 }
 
-/** The scheme's share of the eligible fee, the office's starting estimate of a claim. */
-export async function expectedShare(schoolId: string, studentMembershipId: string, academicYearId: string, scheme: ScholarshipScheme): Promise<number> {
-  const pct = SCHOLARSHIP_SCHEME_TABLE[scheme].coversPercent;
-  if (pct <= 0) return 0;
-  return Math.round(((await eligibleGrossPaise(schoolId, studentMembershipId, academicYearId)) * pct) / 100);
+/**
+ * What the scheme gives THIS student on the year's fee (scholarshipTerms): the office's starting estimate of a claim. The
+ * share and the heads depend on the student (a girl's tuition under the State's concession of 8 July 2024), so the
+ * scheme's own percentage is never read here.
+ */
+export async function expectedShare(schoolId: string, studentMembershipId: string, academicYearId: string, scheme: ScholarshipScheme, facts?: ScholarshipFacts): Promise<number> {
+  const terms = scholarshipTerms(scheme, facts ?? (await scholarshipFactsOf(studentMembershipId)));
+  if (!terms.open || terms.percent <= 0) return 0;
+  return Math.round(((await eligibleGrossPaise(schoolId, studentMembershipId, academicYearId, terms.heads)) * terms.percent) / 100);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -411,8 +530,8 @@ type OnceCharge = { key: string; label: string; legacyLabels: string[] };
 
 async function chargeNamer(schoolId: string) {
   const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { locale: true } });
-  const own = translator(normaliseLocale(school.locale));
-  const every = LOCALES.map((l) => translator(l.code));
+  const own = translator(normaliseLocale(school.locale), "COLLEGE");
+  const every = LOCALES.flatMap((l) => [translator(l.code), translator(l.code, "COLLEGE")]);
   return (key: string, labelKey: "collegeOffice.messLabel" | "collegeOffice.routeFeeLabel", vars: Record<string, string>): OnceCharge => ({ key, label: own(labelKey, vars), legacyLabels: [...new Set(every.map((t) => t(labelKey, vars)))] });
 }
 
@@ -425,22 +544,24 @@ const isUniqueClash = (e: unknown) => typeof e === "object" && e !== null && (e 
  */
 async function raiseOnce(schoolId: string, academicYearId: string, studentMembershipId: string, charge: OnceCharge, dueKey: string, head: { id: string; code: string; name: string }, paise: number): Promise<boolean> {
   try {
-    return await db.$tenantTransaction(async (raw) => {
-      const tx = raw as typeof db;
-      const keyed = await tx.feeDemand.findUnique({ where: { studentMembershipId_raisedKey: { studentMembershipId, raisedKey: charge.key } }, select: { id: true, status: true } });
-      if (keyed && keyed.status !== "CANCELLED") return false;
-      // Raised before the key existed: the label in whichever language it was pressed in.
-      const legacy = await tx.feeDemand.findFirst({ where: { schoolId, studentMembershipId, academicYearId, instalmentId: null, raisedKey: null, label: { in: charge.legacyLabels }, status: { not: "CANCELLED" } }, select: { id: true } });
-      if (legacy) return false;
-      if (keyed) await tx.feeDemand.update({ where: { id: keyed.id }, data: { raisedKey: null } });
-      await tx.feeDemand.create({ data: { schoolId, studentMembershipId, academicYearId, instalmentId: null, label: charge.label, raisedKey: charge.key, dueDate: dayToDate(dueKey), grossPaise: paise, concessionPaise: 0, netPaise: paise, linesJson: writeJson([{ headId: head.id, code: head.code, name: head.name, grossPaise: paise, concessionPaise: 0 }]), status: "OPEN" } });
-      return true;
-    });
+    return await db.$tenantTransaction((raw) => raiseOnceOn(raw as typeof db, schoolId, academicYearId, studentMembershipId, charge, dueKey, head, paise));
   } catch (e) {
     // The other press raised it a moment ago.
     if (isUniqueClash(e)) return false;
     throw e;
   }
+}
+
+/** `raiseOnce` on the caller's transaction, for a charge that must stand or fall with what it is for (an exam form's added papers). */
+export async function raiseOnceOn(tx: typeof db, schoolId: string, academicYearId: string, studentMembershipId: string, charge: OnceCharge, dueKey: string, head: { id: string; code: string; name: string }, paise: number): Promise<boolean> {
+  const keyed = await tx.feeDemand.findUnique({ where: { studentMembershipId_raisedKey: { studentMembershipId, raisedKey: charge.key } }, select: { id: true, status: true } });
+  if (keyed && keyed.status !== "CANCELLED") return false;
+  // Raised before the key existed: the label in whichever language it was pressed in.
+  const legacy = await tx.feeDemand.findFirst({ where: { schoolId, studentMembershipId, academicYearId, instalmentId: null, raisedKey: null, label: { in: charge.legacyLabels }, status: { not: "CANCELLED" } }, select: { id: true } });
+  if (legacy) return false;
+  if (keyed) await tx.feeDemand.update({ where: { id: keyed.id }, data: { raisedKey: null } });
+  await tx.feeDemand.create({ data: { schoolId, studentMembershipId, academicYearId, instalmentId: null, label: charge.label, raisedKey: charge.key, dueDate: dayToDate(dueKey), grossPaise: paise, concessionPaise: 0, netPaise: paise, linesJson: writeJson([{ headId: head.id, code: head.code, name: head.name, grossPaise: paise, concessionPaise: 0 }]), status: "OPEN" } });
+  return true;
 }
 
 /**

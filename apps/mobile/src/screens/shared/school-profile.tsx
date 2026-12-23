@@ -88,8 +88,9 @@ export function SchoolProfile() {
             <Stat label={t("explore.metricTeachers")} value={d.metrics.teachers} />
           </View>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[3] }}>
-            <Stat label={t("explore.metricClasses")} value={d.metrics.classes} />
-            <Stat label={t("explore.metricSince")} value={String(d.sinceYear)} />
+            {/* A college is read by its programmes; its classes are only their divisions. */}
+            {d.metrics.programmes == null ? <Stat label={t("explore.metricClasses")} value={d.metrics.classes} /> : d.metrics.programmes > 0 ? <Stat label={t("explore.metricProgrammes")} value={d.metrics.programmes} /> : null}
+            {d.foundedYear ? <Stat label={t("explore.metricFounded")} value={String(d.foundedYear)} /> : null}
           </View>
           <Card title={t("explore.aboutTitle")}>
             <Text variant="base" tone={d.about ? "fg" : "muted"}>

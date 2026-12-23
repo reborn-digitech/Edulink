@@ -25,7 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
  * document, not a person, and the page shows nothing about the pupil.
  */
 export default async function CertificateCheckPage({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
-  const t = await getT();
   const { code: rawCode } = await searchParams;
   const code = rawCode?.trim().toUpperCase().slice(0, 16) ?? "";
   // The same door as the API: a signed-out caller is an address, and an address gets a hundred and twenty checks a quarter-hour.
@@ -34,6 +33,8 @@ export default async function CertificateCheckPage({ searchParams }: { searchPar
   const result = code && !limited ? await verifyByCode(code) : null;
   // A grade card, transcript or degree typed here is answered too (A3-journeys-21), named by its kind.
   const examKind = result && "examKind" in result ? result.examKind : null;
+  // The answer speaks as the institution that issued the paper, whoever is checking it.
+  const t = await getT(examKind ? "COLLEGE" : result && "place" in result ? result.place : undefined);
 
   return (
     <main id="main" className="flex min-h-safe flex-col justify-center bg-bg px-4 py-10 sm:px-8">

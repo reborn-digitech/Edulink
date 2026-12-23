@@ -3,10 +3,11 @@
  *
  *   node scripts/bundle-verify.cjs <bundle.js> [<bundle.js> …]
  *
- * Two of the cuts that keep the bundle under the ceiling change how things
- * are bundled rather than leave them out: the contracts package with plain
- * exports (scripts/contracts-exports.cjs) and the dictionaries written
- * compactly (scripts/i18n-subset.cjs). Neither shows in a test of the
+ * Three of the cuts that keep the bundle under the ceiling change how things
+ * are bundled: the contracts package with plain exports
+ * (scripts/contracts-exports.cjs) and without the statements the phone does
+ * not need (scripts/contracts-cut.cjs), and the dictionaries written compactly
+ * (scripts/i18n-subset.cjs). None shows in a test of the
  * phone, which runs the source through Babel and not through Metro, so this
  * runs the exported bundle's own modules in Node, with a stand-in for
  * Metro's module runtime, and checks what they make:
@@ -16,7 +17,9 @@
  *   2. no module of the contracts package exports through a getter (Expo's
  *      live bindings, which contracts-exports.cjs turns off for the package:
  *      if that ever stops working, 178 KB come back and this says so);
- *   3. the bundled English holds every key of the phone's share and Hindi and
+ *   3. the index hands on the names contracts-cut.cjs keeps, all of them and
+ *      no other, so that a cut that stopped being applied says so too;
+ *   4. the bundled English holds every key of the phone's share and Hindi and
  *      Marathi every key of the first screens', each the language's own
  *      sentence, none missing and none extra.
  * It reads a release bundle as Metro writes it, one module a line
@@ -78,10 +81,11 @@ function closure(modules, from) {
 
 /**
  * Checks one bundle's text. `wanted` is the names the phone imports from the
- * contracts; `dictionaries`, when given, is { en, hi, mr }, each the keys the
+ * contracts; `exported`, when given, the names its index should hand on, these
+ * and no other; `dictionaries`, when given, is { en, hi, mr }, each the keys the
  * bundle should hold mapped to their sentences.
  */
-function verifyBundle(code, { wanted, dictionaries } = {}) {
+function verifyBundle(code, { wanted, exported, dictionaries } = {}) {
   const problems = [];
   const facts = {};
   const modules = modulesOf(code);
@@ -126,6 +130,14 @@ function verifyBundle(code, { wanted, dictionaries } = {}) {
   const undefinedNames = names.filter((name) => index[name] === undefined);
   facts.wanted = names.length;
   if (undefinedNames.length > 0) problems.push(`${undefinedNames.length} of the ${names.length} values the phone imports from the contracts are undefined in the bundle: ${undefinedNames.slice(0, 20).join(", ")}`);
+  if (exported) {
+    const should = new Set(exported);
+    const lacking = [...should].filter((name) => index[name] === undefined);
+    const beyond = Object.keys(index).filter((name) => !should.has(name));
+    facts.exported = should.size;
+    if (lacking.length > 0) problems.push(`${lacking.length} of the ${should.size} names scripts/contracts-cut.cjs keeps are not handed on by the bundled index: ${lacking.slice(0, 20).join(", ")}`);
+    if (beyond.length > 0) problems.push(`the bundled index hands on ${beyond.length} names beyond the ${should.size} scripts/contracts-cut.cjs keeps, so the cut was not applied: ${beyond.slice(0, 10).join(", ")}`);
+  }
   const schema = index.apiErrorSchema;
   if (!schema || typeof schema.safeParse !== "function" || !schema.safeParse({ error: "x", code: "FORBIDDEN" }).success || schema.safeParse({ error: "x", code: "NOT_A_CODE" }).success) {
     problems.push("apiErrorSchema does not parse an error and refuse an unknown code as the contracts say");
@@ -174,6 +186,7 @@ function verifyBundle(code, { wanted, dictionaries } = {}) {
 
 /** What a release should hold, read as the release itself reads it: the names the phone imports, and each language's share. */
 function expectations() {
+  const { contractsCut } = require("./contracts-cut.cjs");
   const { contractsSubset } = require("./contracts-subset.cjs");
   const subset = require("./i18n-subset.cjs");
   const { used } = subset.usedKeys();
@@ -182,12 +195,14 @@ function expectations() {
     const whole = subset.flatten(subset.readDictionary(locale));
     return new Map([...keys].map((key) => [key, whole.get(key) ?? ""]));
   };
-  return { wanted: contractsSubset().wanted, dictionaries: { en: share("en", used), hi: share("hi", boot), mr: share("mr", boot) } };
+  // With EDULINK_CONTRACTS_FULL=1 metro.config.js cuts nothing, so there is no list to hold the index to.
+  const exported = process.env.EDULINK_CONTRACTS_FULL === "1" ? undefined : contractsCut().exports;
+  return { wanted: contractsSubset().wanted, exported, dictionaries: { en: share("en", used), hi: share("hi", boot), mr: share("mr", boot) } };
 }
 
 /** One line of what was found, for the gate's output. */
 function describe(facts) {
-  return `contracts index ${facts.indexExports} exports, ${facts.wanted} values the phone imports all defined, ${facts.contractsWithGetters} of ${facts.contractsModules} contracts modules with getters; en ${facts.en} keys, hi ${facts.hi}, mr ${facts.mr}, each its own sentence`;
+  return `contracts index ${facts.indexExports} exports${facts.exported === undefined ? "" : ", the ones the cut keeps and no other"}, ${facts.wanted} values the phone imports all defined, ${facts.contractsWithGetters} of ${facts.contractsModules} contracts modules with getters; en ${facts.en} keys, hi ${facts.hi}, mr ${facts.mr}, each its own sentence`;
 }
 
 module.exports = { GETTER_EXPORT, INDEX_EXPORT, closure, describe, expectations, modulesOf, verifyBundle };

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { grievanceDeskSchema } from "@edulink/contracts";
+import { grievanceDeskSchema, grievanceInquiryDays } from "@edulink/contracts";
 import type { z } from "zod";
 import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Stat, Text } from "@/components";
@@ -12,6 +12,7 @@ import { usePrivateScreen } from "@/lib/private-screen";
 import { useTheme } from "@/lib/theme";
 import { Notice, formatDateKey } from "../staff/shared";
 import { Pill } from "../family/shared";
+import { complaintWords } from "./complaint";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
 
 type Grievance = z.infer<typeof grievanceDeskSchema>["items"][number];
@@ -19,8 +20,8 @@ type Action = "ACKNOWLEDGE" | "RESOLVE" | "ESCALATE";
 
 /**
  * The grievance line on the phone (the parity batch, 10 Oct 2026, R-4), the
- * web's /iqac/grievances: every student grievance with its UGC 2023
- * fifteen-working-day limit and the month's summary. The IQAC reads and
+ * web's /iqac/grievances: every student grievance with its time limit and the
+ * month's summary, ragging and harassment counted apart. The IQAC reads and
  * counts; the office and the head act (the door and the web page both give
  * the act to ADMIN and PRINCIPAL alone, `canAct`): acknowledge, resolve or
  * send to the Ombudsperson, each with a note, through the web's door (POST
@@ -54,6 +55,25 @@ export function GrievancesDeskScreen() {
             <Stat label={t("iqac.summary.escalated")} value={d.summary.escalated} />
             <Stat label={t("iqac.summary.open")} value={d.summary.open} tone={d.summary.open > 0 ? "warn" : "fg"} />
           </View>
+          {d.apart?.map((a) => (
+            <View key={a.kind} style={{ gap: th.space[2] }}>
+              <Text variant="sm" bold>
+                {t(`iqac.grievanceKind.${a.kind}` as TranslationKey)}
+              </Text>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
+                <Stat label={t("iqac.summary.filed")} value={a.filed} />
+                <Stat label={t("iqac.summary.resolved")} value={a.resolved} tone="ok" />
+                <Stat label={t("iqac.summary.overdue")} value={a.overdue} tone={a.overdue > 0 ? "danger" : "fg"} />
+                <Stat label={t("iqac.underAppeal")} value={a.escalated} />
+                <Stat label={t("iqac.summary.open")} value={a.open} tone={a.open > 0 ? "warn" : "fg"} />
+              </View>
+            </View>
+          ))}
+          {d.apart ? (
+            <Text variant="xs" tone="muted">
+              {t("iqac.countedApart")}
+            </Text>
+          ) : null}
           {!d.canAct ? (
             <Text variant="xs" tone="muted">
               {t("deskParity.grievancesReadOnly")}
@@ -102,15 +122,25 @@ function GrievanceCard({ item, canAct, onDone }: { item: Grievance; canAct: bool
     onError: (e: Error) => setError(e.message),
   });
   const label = (a: Action) => t(a === "ACKNOWLEDGE" ? "iqac.acknowledgeButton" : a === "RESOLVE" ? "iqac.resolveButton" : "iqac.escalateDeskButton");
-  const actions: Action[] = item.status === "OPEN" ? ["ACKNOWLEDGE", "RESOLVE", "ESCALATE"] : item.status === "ACKNOWLEDGED" ? ["RESOLVE", "ESCALATE"] : [];
+  const words = complaintWords(t, item);
+  // A complaint of ragging or harassment is worked in its case, not here: its reference and next day are all the desk needs (24 Dec 2026).
+  const ownLaw = grievanceInquiryDays(item.kind) !== null;
+  const actions: Action[] = ownLaw ? [] : item.status === "OPEN" ? ["ACKNOWLEDGE", "RESOLVE", "ESCALATE"] : item.status === "ACKNOWLEDGED" ? ["RESOLVE", "ESCALATE"] : [];
   return (
     <View style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderColor: th.border }}>
       <Row
         title={t(`iqac.grievanceKind.${item.kind}` as TranslationKey)}
-        caption={[item.by || t("iqac.grievanceNameWithheld"), t("iqac.dueLine", { date: formatDateKey(item.dueOn, locale) }), item.overdue ? t("iqac.overdueBadge") : null, t(`iqac.committeeKind.${item.committee}` as TranslationKey)].filter(Boolean).join(" · ")}
-        right={<Pill label={t(`iqac.grievanceStatus.${item.status}` as TranslationKey)} tone={TONE[item.status]} />}
+        caption={[item.by || t("iqac.grievanceNameWithheld"), words.due(formatDateKey(item.dueOn, locale)), item.overdue ? t("iqac.overdueBadge") : null, t(`iqac.committeeKind.${item.committee}` as TranslationKey)].filter(Boolean).join(" · ")}
+        right={<Pill label={words.status} tone={TONE[item.status]} />}
       />
       <Text variant="sm">{item.text || t("iqac.grievanceConfidential")}</Text>
+      {ownLaw && item.status !== "ESCALATED" ? (
+        <Text variant="sm" tone="muted">
+          {t(item.kind === "RAGGING" ? "iqac.raggingDeskNote" : "iqac.harassmentDeskNote")}
+        </Text>
+      ) : null}
+      {item.caseReference ? <Text variant="sm">{t("voiceCase.deskReference", { reference: item.caseReference })}</Text> : null}
+      {item.nextOn ? <Text variant="sm">{t("voiceCase.deskNext", { date: formatDateKey(item.nextOn, locale) })}</Text> : null}
       {item.response ? (
         <Text variant="sm" tone="muted">
           {t("deskParity.grievanceResponse", { text: item.response })}

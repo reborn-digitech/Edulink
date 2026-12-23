@@ -23,7 +23,7 @@ export type EditorValue = { name: string; gradeLevel: string; instalments: Edito
  * a draft reaches this editor — a published structure is frozen and its
  * page says so instead of drawing this.
  */
-export function StructureEditor({ structureId, initial, heads, todayKey }: { structureId: string | null; initial: EditorValue | null; heads: EditorHead[]; todayKey: string }) {
+export function StructureEditor({ structureId, initial, heads, todayKey, college = false }: { structureId: string | null; initial: EditorValue | null; heads: EditorHead[]; todayKey: string; college?: boolean }) {
   const t = useT();
   const locale = useLocale();
   const router = useRouter();
@@ -103,7 +103,7 @@ export function StructureEditor({ structureId, initial, heads, todayKey }: { str
       )}
       <div className="grid gap-4 sm:grid-cols-[1fr_10rem]">
         <TextField label={t("fees.structureName")} required value={value.name} onChange={(e) => setValue({ ...value, name: e.target.value })} />
-        <TextField label={t("fees.structureGrade")} value={value.gradeLevel} maxLength={12} placeholder={t("fees.structureAllGrades")} onChange={(e) => setValue({ ...value, gradeLevel: e.target.value })} />
+        {college ? null : <TextField label={t("fees.structureGrade")} value={value.gradeLevel} maxLength={12} placeholder={t("fees.structureAllGrades")} onChange={(e) => setValue({ ...value, gradeLevel: e.target.value })} />}
       </div>
 
       <ol className="space-y-4">

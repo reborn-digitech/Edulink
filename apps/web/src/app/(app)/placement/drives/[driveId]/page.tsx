@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { Badge } from "@/components/ui/badge";
 import { CellFrame, DRIVE_KIND_KEY, DRIVE_STATUS_KEY, ROUND_KIND_KEY, TABLE, TD, TH, cellContext, packageRange, reasons, statusBadge } from "@/components/placement/parts";
-import { Applicants, JoinedForms, OfferForm, ResultsForm } from "@/components/placement/rounds";
+import { Applicants, JoinedForms, OfferForm, OfferKindForms, ResultsForm } from "@/components/placement/rounds";
 import { inviteAction, moveDriveAction, remindAction, saveRuleAction } from "../../actions";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { ActionForm } from "@/components/ui/action-form";
@@ -196,6 +196,7 @@ export default async function DrivePage({ params, searchParams }: { params: Prom
           <JoinedForms applications={d.applications} back={here} t={t} />
         </>
       ) : null}
+      {d.hosted && ctx.role === "TPO" ? <OfferKindForms applications={d.applications} back={here} t={t} /> : null}
       {d.recruiterRating !== null ? (
         <Card>
           <CardHeader icon={<ChatTextIcon weight="duotone" className="size-5" />} title={t("placement.recruiterWord", { rating: d.recruiterRating })} />

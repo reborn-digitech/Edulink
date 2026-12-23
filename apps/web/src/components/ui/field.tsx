@@ -277,6 +277,7 @@ export function DateField({
 }) {
   const t = useT();
   const nativeRef = useRef<HTMLInputElement>(null);
+  const typedRef = useRef<HTMLInputElement>(null);
   const fed = useFormFeedback(name);
 
   const controlled = value !== undefined;
@@ -319,6 +320,15 @@ export function DateField({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [incomplete]);
 
+  // The form is not sent with half a date: it would go as no date at all, and one that need not be given would be lost
+  // without a word (23 Dec 2026). The browser says so at the box, as it did for `type="date"`.
+  // A day outside `min` and `max` is said there too, day first and in the reader's language: left to the hidden box below,
+  // the browser names the day in its own order, over the day typed.
+  const outside = !asIso ? "" : min && asIso < min ? t("field.dateFrom", { date: isoToDisplayDate(String(min)) }) : max && asIso > max ? t("field.dateUntil", { date: isoToDisplayDate(String(max)) }) : "";
+  useEffect(() => {
+    typedRef.current?.setCustomValidity(incomplete ? t("field.dateInvalid") : outside);
+  }, [incomplete, outside, t]);
+
   function report(next: string) {
     setTyped(next);
     if (!onChange) return;
@@ -340,6 +350,7 @@ export function DateField({
       {({ id, describedBy, invalid }) => (
         <div className="flex gap-2">
           <input
+            ref={typedRef}
             id={id}
             type="text"
             inputMode="numeric"

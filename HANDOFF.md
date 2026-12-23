@@ -77,6 +77,17 @@ the figures and see the grade, with saved, compared scenarios (`IqacScenario`, a
 NIRF rank-band table is the platform's own reading and must be checked before it is relied on. The section
 "Accreditation insights and the simulator" of docs/college.md has the detail and the decisions.
 
+**The college desks of December 2026.** Five subjects, for colleges alone, each with a decision record. The
+register of a college's approval letters, the seats they give and the points a council raises
+([0014](docs/decisions/0014-approvals-register-and-points.md): `/admin/approvals`, `/staff/points`). The case desk for
+harassment, ragging and discipline, where the committees' members open their own cases, every opening is recorded and the
+words go after five years ([0015](docs/decisions/0015-case-desk.md): `/cases`, `/staff/voice`, `src/lib/cases/`). Marks by
+course, with a course's own parts and passes ([0016](docs/decisions/0016-marks-by-course.md): `src/lib/marks-plan.ts`).
+The Accreditation Board's report for an engineering programme, built and **shut for real colleges** until a person has
+compared the Board's own files ([0017](docs/decisions/0017-engineering-accreditation-report.md):
+`packages/contracts/src/v1/nba-formats.ts`, `npm run nba:sheet`). And the rules of fees, seats, attendance and placement the
+owner decided on 22 and 23 December ([0018](docs/decisions/0018-what-a-colleges-rules-follow.md)).
+
 ## 2. Architecture
 
 ```
@@ -87,10 +98,11 @@ packages/i18n        en / hi / mr dictionaries; every user-facing sentence is a 
 packages/api-client  The bearer-token fetch wrapper the phone uses.
 packages/tokens      Design tokens shared by web and phone: palettes, role accents, and the light frame
                      (navy menu and bars, tinted canvas, role-colour wash) chosen 2026-09-30.
-docs/api/openapi.json  Generated from the API catalog (npm run api:docs). 1,102 endpoints.
+docs/api/openapi.json  Generated from the API catalog (npm run api:docs). 1,369 endpoints.
 ```
 
-**Data.** Postgres, Prisma, 304 models, 96 migrations (counted 6 October 2026). Every school-owned table carries
+**Data.** Postgres, Prisma, 365 models, 150 migrations (counted 23 December 2026). The case desk's five tables answer
+only inside `forCaseDesk` (`src/lib/tenant-context.ts`), on top of the school's own fence. Every school-owned table carries
 `schoolId` and is behind row-level security. The policies are generated (`npm run rls:generate`) and
 verified (`npm run rls:verify`); the app connects as `edulink_app`, which owns nothing and cannot
 bypass RLS, and sets the tenant per query inside its own transaction (`$tenantTransaction`, never a
@@ -109,7 +121,8 @@ expiry, accounts tidy (expired invitations, who is a minor), weekly digest, sche
 health digest, file reclaim, fee reminders, fee reconciliation, circular delivery, text sending, the
 overdue-job watch (`jobs:watch`), the nightly plan-usage count (`usage:sample`), the question-bank
 statistics (`bank:stats`), session reminders (`gigs:remind`), paid seats released for payout
-(`gigs:release`) and library due reminders (`library:remind`). Each writes a JobRun row with a summary; the operator's page calls a job overdue by
+(`gigs:release`) and library due reminders (`library:remind`). Eleven have been added since, 29 in all on 23 December 2026;
+the newest are `approvals:remind` and `cases:remind`, for colleges. Each writes a JobRun row with a summary; the operator's page calls a job overdue by
 its own schedule.
 
 **Transports.** Email, SMS, WhatsApp, push and the fee gateway each sit behind an env-selected
@@ -163,9 +176,7 @@ notices it caused its actors, so a run leaves the fixtures as it found them.
 ## 4. Current state
 
 - Every feature above is built and its verification is green on the local battery at `ff57b2d`.
-- **CI has not run since 84cc987.** The reborn-digitech Actions runner is refused on billing. Every
-  commit since has been verified locally only. `.github/workflows/battery.yml` is the CI definition;
-  `I18N_FLOOR` there is 113.
+- **CI** is watched on reborn-digitech. `.github/workflows/battery.yml` is its definition, and `I18N_FLOOR` there is the most strings the audit of the dictionary may find outside it.
 - **Never exercised**: the phone on a real device (only the web target and jest); Microsoft SSO
   against a live tenant; any live Twilio or Razorpay account; the after-response magic-link send in a
   real request; the jobs through cron rather than by function.
@@ -241,12 +252,14 @@ repeating as the office's own answers). Open from them: the RTE cell's code 1 ha
 the portal's validation sheet; a certificate's issuer and the school's address are still read live. The
 columns no table holds are decided in docs/decisions/0002, "What the app deliberately does not hold".
 
-**Housekeeping**: restore CI billing and rerun the battery there; scramble the shared passwords; run
+**Housekeeping**: scramble the shared passwords; run
 the phone on a device; try Microsoft SSO against one real tenant; a live Twilio and Razorpay
 end-to-end in staging.
 
 ## 6. Key decisions
 
+- **What a college's rules follow** (decisions 0014 to 0018, December 2026). Still with the owner: who compares the
+  Accreditation Board's files, and the open points at the end of each record.
 - **One tenant fence, enforced by the database.** RLS on every school table, policies generated from
   the schema, the app role unable to bypass them. Handlers still bind the person, not only the school.
 - **Money never touches the platform** (decision 0003). The gateway account is the school's; the

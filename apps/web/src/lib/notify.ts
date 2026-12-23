@@ -8,6 +8,7 @@ import { channel, publish } from "./realtime";
 import { translator, type TranslationKey } from "./i18n/dictionary";
 import { normaliseLocale } from "./i18n/locales";
 import { localiseVars } from "./notice-dates";
+import { kindForPerson, readsDifferentlyAtCollege } from "./notice-words";
 import { readVapidConfig } from "./env";
 import { isPushServiceEndpoint } from "./validation";
 
@@ -121,7 +122,10 @@ export async function notify(input: NotifyInput): Promise<void> {
   const prefs = readJson<UserPrefs>(user.prefs, DEFAULT_PREFS);
 
   const locale = normaliseLocale(prefs.locale);
-  const t = translator(locale);
+  // A notice about a college speaks in a college's words, whoever sends it: a job and an operator have no place of their own.
+  const differs = readsDifferentlyAtCollege(input.titleKey) || readsDifferentlyAtCollege(input.bodyKey);
+  const place = input.schoolId && (differs || prefs.channels?.push) ? await db.school.findUnique({ where: { id: input.schoolId }, select: { kind: true, timezone: true } }) : null;
+  const t = translator(locale, input.schoolId ? place?.kind : differs ? await kindForPerson(input.userId) : null);
   // A date variable (noticeDate) is said in the recipient's language too; the row keeps the date itself (B-15).
   const title = input.titleKey ? t(input.titleKey, localiseVars(input.titleVars, locale)) : input.title;
   const body = input.bodyKey ? t(input.bodyKey, localiseVars(input.bodyVars, locale)) : (input.body ?? "");
@@ -159,9 +163,7 @@ export async function notify(input: NotifyInput): Promise<void> {
   if (!prefs.channels?.push) return;
   // Quiet hours are the person's evening, not the server's. The school's
   // zone is the best fact we hold about where they are.
-  const zone = input.schoolId
-    ? (await db.school.findUnique({ where: { id: input.schoolId }, select: { timezone: true } }))?.timezone
-    : undefined;
+  const zone = place?.timezone;
   if (!input.urgent && inQuietHours(prefs.quietHours, new Date(), zone)) return;
 
   // A CHILD'S LOCK SCREEN CARRIES NO MESSAGE TEXT (TA-249), kept here for every caller rather than by each one: a
@@ -209,7 +211,7 @@ export type GuardianNoticeGrant = StudentConsentGrant | typeof EVERY_GUARDIAN;
  * analysis of 13 November 2026): a notice that names none tells an adult
  * college student's guardians nothing, so a notice written before colleges
  * existed cannot tell them what the family page would refuse them. A notice a
- * guardian must act on whoever the student is (a mentor's or a PEN change's
+ * guardian must act on whoever the student is (a PEN change's
  * ask, which the guardian's own door decides) says so with EVERY_GUARDIAN.
  *
  * Answers how many guardians it told, so a caller that records "the family was

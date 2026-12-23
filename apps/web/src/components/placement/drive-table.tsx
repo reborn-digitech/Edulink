@@ -38,7 +38,10 @@ export function DriveTable({ drives, t, hrefOf = (d) => `/placement/drives/${d.i
               <td className={TD}>{packageRange(d.packageMinRupees, d.packageMaxRupees, t)}</td>
               <td className={TD}>{statusBadge(d.status, t)}</td>
               <td className={TD}>{d.applicants}</td>
-              <td className={TD}>{d.offers}</td>
+              <td className={TD}>
+                {d.offers}
+                {d.unmarkedOffers ? <div className="text-xs text-fg-muted">{t("placement.unmarkedOffersShort", { n: d.unmarkedOffers })}</div> : null}
+              </td>
             </tr>
           ))}
         </tbody>

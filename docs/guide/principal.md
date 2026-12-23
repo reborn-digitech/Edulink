@@ -2,7 +2,7 @@ Roles: PRINCIPAL
 
 # The head's guide
 
-This guide is for the head of a school, and for a college principal under the headings that say at a college. You sign in with the Principal role and start at `/principal`, the "Dashboard"; at a college the dashboard sends you on to "The college" at `/principal/college`. A head reads and decides. There is no register, no gradebook and no class set-up on these pages: the teachers mark and the office sets up, and the head's pages read what they wrote and decide what the rules leave to the head. The menu's first five entries are "Dashboard", "Classes", "Leave", "Reviews" and "Exams"; the rest sit under "More" in "Day to day" (messages), "School life" (the feed, the student council, vacancies, enquiries, sessions, past years) and "Running things" (every office page the head reads, and the ones the head decides on). A page behind a module is in the menu only while the school has that module on. The command palette's quick actions are "Review leave requests" and "Class insights".
+This guide is for the head of a school, and for a college principal under the headings that say at a college. You sign in with the Principal role and start at `/principal`, the "Dashboard"; at a college the dashboard sends you on to "The college" at `/principal/college`. A head reads and decides. There is no register, no gradebook and no class set-up on these pages: the teachers mark and the office sets up, and the head's pages read what they wrote and decide what the rules leave to the head. The menu's first five entries are "Dashboard", "Classes", "Leave", "Teacher reviews" and "Exams"; the rest sit under "More" in "Day to day" (messages), "School life" (the feed, the student council, vacancies, enquiries, sessions, past years) and "Running things" (every office page the head reads, and the ones the head decides on). A page behind a module is in the menu only while the school has that module on. The command palette's quick actions are "Review leave requests" and "Class insights". At a college the pages say "college" and "student" where this guide, quoting a school's pages, says "school" and "pupil".
 
 ## What do I see on the dashboard?
 
@@ -85,7 +85,7 @@ Your signature is drawn at once on a paper you issue yourself, and on a paper so
 "Certificates" at `/admin/certificates` lists the templates the office designed; the head reads them ("The school office sets this up. You can read it here, not change it.") and may issue from them.
 
 1. Open "Issue a certificate" at `/admin/certificates/issue`. Under "Requests from families" press "Issue this" on a request, or "Decline" with "Why not"; the family is told.
-2. Or choose the "Pupil" ("Find a pupil by name or code") and the "Template", add "Purpose", "Remark" and, for a transfer certificate before the last day, "Date of leaving", then "Issue". The page warns which fields the record has nothing for, and that a blank prints as a dash.
+2. Or choose the "Pupil" ("Find a pupil by name or code") and the "Template", add "Purpose", "Remark" and, for a transfer certificate before the last day, "Date of leaving", then "Issue". At a college a transfer, leaving or migration certificate also asks "Was this student punished for ragging?" and whether they showed persistent violent or aggressive behaviour during the course, and a provisional or course completion certificate asks you to confirm the earlier terms where the college has no results here for them. The page warns which fields the record has nothing for, and that a blank prints as a dash.
 3. "Issued certificates" at `/admin/certificates/issued` lists every paper with "Open" and "Revoke" ("Why it is revoked"). A revoked paper stays on the list and the public check says so.
 
 The paper is numbered, frozen, and the family told. The decision is written to your decision log.
@@ -98,7 +98,7 @@ The paper is numbered, frozen, and the family told. The decision is written to y
 2. Under "Changes families have asked for" read "{field}: {from} → {to}" and press "Approve and update" or "Decline" with "A sentence for the family (optional)".
 3. "Ask the families" or "Ask this family" asks for what is blank; "Edit the record" corrects a pupil's record yourself; "Find a pupil by PEN" looks a number up.
 
-A family cannot change a record itself. "Filings" at `/admin/filings` shows what the portals know the school as and "Ready to file" ("{ready} of {total} pupils have every UDISE+ field"); the sheets themselves do not download for the head: "Only an admin can download the sheets, because each names children."
+A family cannot change a record itself. "Filings" at `/admin/filings` shows what the portals know the school as and "Ready to file" ("Pupils with every UDISE+ field: {ready} of {total}"); the sheets themselves do not download for the head: "Only an admin can download the sheets, because each names children."
 
 ## How do I decide an admission?
 
@@ -132,6 +132,8 @@ These office pages are in the head's menu to read.
 
 Answers are only ever aggregated; nobody can see who said what. The dashboard's "Teacher reviews" card shows the ratings and "Unchanged since the previous round ({latest})" when they are.
 
+Review rounds are a school's. At a college the menu has "Surveys" at `/iqac/surveys` in their place, where the quality cell asks students for feedback on their courses.
+
 ## How do I record an incident or write a health card?
 
 The "Incident log" at `/admin/incidents` is the whole school's ("Open", "Closed", "All"), with "When", "Pupil", "Class", "What kind", "How serious", "Family" and "Follow-up".
@@ -144,7 +146,7 @@ The office and the head write the card and close incidents; a teacher of the cla
 
 ## What do I do when Vidura tells me a pupil may need someone?
 
-When a pupil asks Vidura something that reads as self-harm, the pupil is given a helpline sentence and a caring adult at the school is told: the school's counsellor (a member of staff whose designation on the staff record names a counsellor), else the head, else the office.
+When a pupil asks Vidura something that reads as self-harm, the pupil is given a helpline sentence and a caring adult at the school is told: the school's counsellor (a member of staff whose designation on the staff record names a counsellor; one for admissions, business or legal matters does not count), else the head, else the office.
 
 1. The notice arrives among your notifications, marked urgent: "A pupil may need someone to talk to" — "{name} ({className}) asked Vidura something that suggests they may be struggling. Their words are not shared; please check in with them today."
 2. Check in with the pupil that day. Nobody is told twice for the same pupil in a school day, and the pupil's words are never shown to anyone.
@@ -202,8 +204,8 @@ The head does not lend books, mark roll calls or record stock; those are the lib
 At a college the head's home is "The college" at `/principal/college`: "Waiting for your word", "The college at a glance · {date}", "Today's lectures by department", "The ten cheapest metrics to move", "Results and outcomes", "Faculty", "Governance", "Placements and alumni", "Money" and "The accreditation file".
 
 1. "Waiting for your word" lists what the regulations leave to the principal, each with "Decide" to its own page; "Nothing waits for you today." otherwise.
-2. "The college at a glance · {date}" shows "Faculty present" ("{n} of {total}", with those on leave, absent and not marked), "Fees received, {year}", "Scholarships disbursed", "Hostel occupancy", "Open grievances" ("{overdue} past the fifteen working days"), "Open incidents", the "NAAC predictor" ("{distance} short of {grade}") and the "NIRF estimate". "The platform's estimate from the college's own rows. It does not score for NAAC."
-3. "Today's lectures by department" gives each "Department" its lectures, "Marked" and "Present". "Results and outcomes" shows the exam cell's published results for the term ("Passed", "Open backlogs", "Toppers") with "Analytics". "Faculty" gives students per faculty member against the norm, the term's load and the research items. "Governance" lists the committees and when each last met, with "Decision log" and "Committees and minutes". "Money" gives three years of "Fees demanded", "Fees received", "Scholarships", "Salaries" and "Purchases", with "Accounts". "The accreditation file" offers "Sign off".
+2. "The college at a glance · {date}" shows "Faculty present" ("{n} of {total}", with those on leave, absent and not marked), "Fees received, {year}" (with any refundable deposits inside it said beneath), "Scholarships disbursed, {year}" (this year's claims alone), "Hostel occupancy", "Open grievances" ("{overdue} past their time limit"; ragging or harassment is no longer past it once its inquiry has ended, though the complaint is still open), "Open incidents", the "NAAC predictor" ("{distance} short of {grade}") and the "NIRF estimate" with its three years (a dash and the reason where the college's NIRF category is not "College"). "The platform's estimate from the college's own rows. It does not score for NAAC."
+3. "Today's lectures by department" gives each "Department" its lectures, "Marked" and "Present". "Results and outcomes" shows the exam cell's published results for the term of the latest main examination ("Passed", "Open backlogs", "Toppers") with "Analytics"; a supplementary examination of that term is counted on a line of its own. "Faculty" gives for each department the teachers needed and how many are short (a course under AICTE by its approved seats, any other by its students), how many teachers are over or under the hours asked of them, and the research items. "Governance" lists the committees and when each last met, with "Decision log" and "Committees and minutes". "Money" gives three years of "Fees demanded", "Fees paid by families", "Scholarships paid to the college" (the two add up to what came in, less the deposits), "Salaries", "Purchases", "Deposits received" and "Deposits given back", with "Accounts". "The accreditation file" offers "Sign off".
 
 Every figure is one of the other pages' own numbers, computed on read; no payment is made in the app.
 
@@ -212,9 +214,9 @@ Every figure is one of the other pages' own numbers, computed on read; no paymen
 Each decision is made on its own page and written to the decision log at `/principal/decisions`; "Waiting for your word" on "The college" links each one.
 
 1. A late registration: "Academics" at `/admin/academics/registration`, under "Late registrations", "Approve" or "Refuse" the office's ask ("Term", "Open until", "Reason").
-2. A condonation the head of department forwarded: `/admin/academics/condonations`, each with "Attendance {percent} · the department's floor {floor}%"; "Approve" or "Refuse". Below the department's floor the decision is always the principal's.
+2. A condonation the head of department forwarded: `/admin/academics/condonations`, each with "Attendance {percent} · the department's floor {floor}%"; "Approve" or "Refuse". Below the department's floor the decision is always the principal's. For a law degree the ask also shows the Bar Council's rule, 65% in the subject and 70% over all subjects together, the student's figure over all subjects, and whether the rule is met. Where it is not met there is no "Approve": nobody at the college, you included, may excuse that shortage, and the ask can only be refused. "The list for the Bar Council" on the same page prints the law students excused in a term, with the ground and who excused them.
 3. A concession above the office's limit: "Concessions" at `/accounts/concessions` under "Waiting for the principal", with the student, what it is "Worth", the "Reason" and who it was "Sanctioned by"; "Approve" or "Refuse". It is not applied until approved.
-4. A refund outside the slab on a cancelled seat: "Refunds outside the slab" at `/admin/college-admissions/refunds` (each row "{amount} asked; the slab gives {slab} · {name} · {date}"), "Approve" or "Refuse" with "Note (optional)". An approval becomes the refund the college pays from its own account.
+4. A refund other than the rule gives on a cancelled seat: "Refunds other than the rule gives" at `/admin/college-admissions/refunds` (each row "{amount} asked; {slab} by {rule} · {name} · {date}"), "Approve" or "Refuse" with "Note (optional)". An approval becomes the refund the college pays from its own account.
 5. A seat beyond the limits: on an application at `/admin/college-admissions/{applicationId}`, under "A seat beyond the limits", give the "Reason for the supernumerary seat" and press "Approve as supernumerary"; the register carries the reason.
 The office prepares each ask and reads your answer on the same page.
 
@@ -225,19 +227,67 @@ These three are the principal's alone; the warden, the exam cell and the office 
 1. A hostel expulsion: `/hostel/expulsions`, "Approve" or "Refuse" the warden's or the office's proposal with its reason, the incident it rests on and the day it takes effect.
 2. Grace marks: "Exam cell" at `/exam-cell` under "Grace proposals waiting" ("{marks} grace marks for {student} in {course}"), "Approve" or "Refuse". "The exam cell proposes; you decide. Approved grace becomes the mark's next version."
 
-3. A student grievance at `/iqac/grievances` is the office's and the principal's to "Acknowledge", "Resolve" or "Send to the Ombudsperson" within its fifteen working days.
+3. A student grievance at `/iqac/grievances` is the office's and the principal's to "Acknowledge", "Resolve" or "Send to the Ombudsperson" within its fifteen working days. Ragging and harassment are not decided there: the page shows only that a case exists, its reference, the next day the college must keep and its state.
 
-Ragging and harassment complaints are read by the office and the head alone. Faculty leave is decided on "Staff leave" at `/principal/leave` as at a school; the head of department arranges the cover.
+"A case needs you" is a morning notice, in the app and on the phone but never by text message, on the days a ragging or harassment case you may open asks for something: the police report on ragging when its 24 hours end and the next morning if it is missing, the inquiry into ragging on its fifth and seventh day, your college's action and the last day for an appeal. It does not say which kind of case it is or who is in it; open it to see. "A committee member's term is ending" comes once, within thirty days of the last day of a member of one of the two committees.
+
+"Cases" at `/cases` lists the ragging complaints from the first minute and the harassment complaints from the internal committee's report onward, or at once where whoever complained is under 18, each by a reference and with no name. Before that report you see of a harassment case only a request for interim relief, "Interim relief is asked for", which you decide. A case that names you is not shown to you at all. Each case opens with "Your opening is recorded", and you and the presiding officer read "Who has looked in".
+
+1. "Enter a step" takes what is yours to enter: the report to the police, the district and the university told, the squad's report, a student suspended for the inquiry, and in a harassment case the show-cause notice and its answer. A wrong step is struck out with the reason.
+2. "Waits for you" in the list means that somebody proposed an action. Open the case and under "Decide on this" choose "Approve" or "Refuse, with the reasons" and "In whose name"; what the governing body or the disciplinary authority decided needs its paper. A punishment for harassment waits for the committee's report, the show-cause notice and its answer or ten days. In a ragging case tick who of the committee was there.
+3. "Enter an appeal", "Enter the result of an appeal" and "Keep the case beyond five years" stand on the same page.
+4. Where a committee has nobody who is confirmed, or a term has ended, the page says so under "The committees need something first" and leads to "Committees and minutes"; members named by the office wait there for you: "Confirm them".
+5. "Papers to print" on a case lists what you can print now, in English, Hindi and Marathi: the show-cause notice, an order and, where ragging was not upheld, the reply to whoever complained. The copy of the complaint and the call to a hearing are the committee's to print. Each print is recorded with your name. The witnesses' names are left out; a name spelt another way, or half a name in small letters, is not found, so read a paper before you hand it over.
+6. "Figures of the year" on "Cases" (`/cases/report`) shows both committees' numbers for a year (received, decided, pending for more than 90 days, awareness programmes, the actions ordered), and "Print the sheet" gives them on paper for the yearly report. A case that names you is in none of them, and the page always says so.
+
+While no confirmed member of a committee is free to take a complaint up, you read it whole. The office reads it beside you only until you have confirmed that committee's first member; once a committee has had members and they have all left, you alone read its cases, and what needs two people waits until you have confirmed a new member. Faculty leave is decided on "Staff leave" at `/principal/leave` as at a school. Each request says how many lectures fall on the leave days and lists them; the head of department arranges the cover, and the colleague you choose under "Who covers their classes" is shown to them on "Substitutions" as the suggestion.
+
+In the Shalaghar app on your phone, "More", "Cases" opens the same cases with a connection. There you read a case, enter a step or a hearing with a photograph from the camera, take off a person entered by mistake, let a member in, step aside and, where it is yours, decide. Nothing of a case stays on the phone, a step without a signal is refused, and the phone blocks a picture of the screen where it can. A photograph opens in the app and any other paper on the web; the finding, a proposal, an appeal, adding a person, striking out a step and printing are on the web too.
+
+## How do I decide a matter of discipline at a college?
+
+"Discipline" at `/cases/discipline` lists the matters about students. The office opens a matter, enters its steps and its finding, and proposes an order; you decide the order. "Waits for a decision" marks a matter with an order to decide. Every opening is recorded, and you read under "Who has opened it" who has looked. A matter in which you are named is not open to you.
+
+1. Press "Open {reference}" and read what the student is said to have done, the "Steps" with the student's reply, and the "Finding".
+2. Under "Order" choose the "Decision" ("Order it" or "Do not order it") and "In the name of". For the governing body or the disciplinary authority attach their "Paper". Give your reasons, which are needed when you do not order it, and press "Save the decision". The student is told and reads your reasons, and the decision cannot be changed here. "Papers to print" gives the notice and the order on paper in three languages; each print is recorded with your name.
+
+The student may appeal; the office enters the result. An order changes no attendance, result or seat. Five years after a matter closes, its words, names and papers are deleted and only figures stay; if a court, the police or a council has asked for it to be kept, mark that under "Keep this matter", and nothing is deleted until you press "Mark as ended".
+
+"Code of conduct" at `/cases/conduct` shows you the college's rules, their versions, and who has signed, class by class. The office writes them.
 
 ## How do I sign off the accreditation file at a college?
 
-"Accreditation file" at `/principal/accreditation` holds "The IQAC's predictor to read and its NAAC documents to sign off or return with a note." Only when the college has the IQAC module on.
+"Accreditation file" at `/principal/accreditation` holds "The IQAC's predictor to read and its documents to sign off or return with a note." Only when the college has the IQAC module on.
 
-1. Read the "Predicted CGPA" and "Band" ("{distance} below {grade}, which starts at {min}."), the "Grievances" count and "Actionable insights": "How to move to the next band: the cheapest steps first, each with the page where it is made and who makes it." "NAAC predictor" opens the IQAC's full predictor.
+1. Read the "Predicted CGPA" and "Band" ("{distance} below {grade}, which starts at {min}."), the "Grievances" count and "Actionable insights": "How to move to the next band: the cheapest steps first, each with the page where it is made and who makes it." "NAAC predictor" opens the IQAC's full predictor. A college that teaches law, teacher education or health sciences alone is graded by NAAC on a manual of its own: its pages say so and show no score or band.
 2. Under "Waiting for your sign-off" press "Download" to read a document the IQAC sent.
 3. Write "Your note (it goes into the AQAR; a return needs one)" and press "Sign off", or "Return with a note".
 
-The IQAC generates each filing from the live records at `/iqac/documents`, sends the NAAC ones to you with "Send to the principal", and marks them filed on the portal after your sign-off. The platform's NAAC and NIRF figures read as provisional until the IQAC coordinator signs the benchmark list.
+The IQAC generates each filing from the live records at `/iqac/documents`, sends the NAAC ones to you with "Send to the principal", and marks them filed on the portal after your sign-off. An NBA report that waits for you names the department or the course it is about, as one department can send two. A course's report in the Board's present format gives its marks with the number of open items, both as the paper kept them on the day it was made, and "When it was made, this was still missing". You sign that paper, and not the page the records keep changing; "Open the report" shows it item by item. Sign it, or return it with a note: its answers cannot be changed while it is with you or signed, and they open again when you return it. "Filed with the councils", at the end of your page, shows for each return the day it was filed on the council's portal, the day the council approved it, the portal's acknowledgement, and "Points to answer", which holds what the council asks about it. The platform's NAAC and NIRF figures read as provisional until the IQAC coordinator signs the benchmark list.
+
+## Where do I read the college's approvals?
+
+At a college, open `/admin/approvals` ("Approvals"). "Running out" lists the papers with a last day, the nearest first; "Session" shows which yearly letters are on file and each programme's seats, in red where more were admitted than the letters allow; "All letters" opens each letter and its paper. You read it and may download the spreadsheets; the office and the IQAC coordinator make the entries. In the Shalaghar app on your phone, "More", "Approvals" shows what runs out, this session with its seats, the open points, and a letter with its paper.
+
+At a college with a programme under AICTE, "Working sheet for AICTE" on the same page sets a session's papers, seats, teachers and computers against AICTE's numbers and lists what is short. It is the college's own reckoning and not a form of AICTE. You read it and may download it; the office and the IQAC coordinator make points of what is short.
+
+## How do I follow what a council asks of the college?
+
+At a college, open `/admin/approvals/points` ("Points to answer") to read what a council, the university or a visiting team asks, who answers each point, by when, and the reply. "Closed" shows those that are done, and one letter's points, opened by its name, download with "Points and replies, as a PDF". The office and the quality coordinator write here; you read. When you yourself are named on a point, answer it at `/staff/points` ("Points I answer"), in the menu under your name. In the app it is under "More", "Points I answer".
+
+## How do I complain of harassment or ragging?
+
+At a college, open `/staff/voice` ("Raise a complaint"), in the menu under your name. A new complaint needs the IQAC module; a case already open stays on the page without it.
+
+1. Choose "What it is about". Under "When did it happen?" give the day if you know it, and write "What happened, and what you would like done". Add a document if you have one.
+2. Under "Is it about one of these people?" tick everybody it is about, or "None of these". The list holds the principal, the members of that committee and the office. Whoever you tick cannot open the case and is not told of it. Type anybody else's name, one on each line.
+3. Press "Send to the committee".
+
+For harassment, the person you complain about is later given a copy of your words and learns who wrote them. The rules ask for this, so your name cannot be hidden. For ragging it is the other way: the college must protect the identity of whoever reports it. Only those at the college who read the complaint see who you are, and the person you complain about is told what they are said to have done, in the committee's own words and without your name. If you tick everybody who could read the complaint, nobody at the college reads it, and the page says whom to go to outside. It says the same where nobody else at the college could open it yet.
+
+"My cases" on the same page shows each step with its date, the days to know, what the committee found, what the college decided and, while it is open, a box to appeal. It shows no witness, and what others wrote only where it is for you: what an order about you means, the result of your own appeal and, where you are complained of for ragging, what the committee says you are said to have done. If a complaint is about you, its case appears there once your copy has been sent, and a notice tells you to look; write "Your answer" there, once. If the page asks you to "Say whom it is about", the committee does not see your complaint until you have answered.
+
+In the Shalaghar app on your phone the same page is under "More", "Raise a complaint", with a photograph or a file. What you write is not kept on the phone, and without a signal it is not sent.
 
 ## What else does a college head read?
 
@@ -248,6 +298,8 @@ These pages are in the college head's menu to read; the office or the module's r
 3. "College admissions" at `/admin/college-admissions`: the rounds, "Vacancies after {round}", the applications and the "Admission register".
 4. "Exam cell" at `/exam-cell`: the sessions, their forms, seating, marks and results, and "Results analytics".
 5. "Placement" at `/placement`: "Final year", "Placed", "Median salary", "Placement index" and the drives.
-6. "Committees and minutes" at `/admin/committees`, "Faculty records" at `/admin/faculty-records` ("{students} students to {fullTime} full-time teachers", each teacher's designation, appointment, qualification and API score), and "Stream records" at `/admin/stream-records` (lab batches, the practical record, moot courts, teaching practice, NSS and NCC).
+6. "Committees and minutes" at `/admin/committees` (for the Internal Complaints Committee and the anti-ragging committee you press "Confirm this member" beside each colleague the office added; from then on the member opens the committee's cases and minutes, and you read the minutes of the anti-ragging committee and not the internal committee's), "Faculty records" at `/admin/faculty-records` ("{students} students to {fullTime} full-time teachers", each teacher's designation, qualification and API score, whether the master's degree is an M.E. or M.Tech, and "Other duties" where these lower the teaching hours), and "Stream records" at `/admin/stream-records` (lab batches, the practical record, moot courts, teaching practice, NSS and NCC).
+
+In the app you are told, 365, 180 and 60 days before and once after, when a lease, a structural stability certificate, an NBA award or the college's NAAC grade reaches its last day; and from 3 days before the last day, when a condition of the university is not marked as sent yet.
 
 "Staff" at `/principal/staff` and the appraisal pages cover a college's faculty and heads of department as they do a school's teachers.

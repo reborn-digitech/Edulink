@@ -1,20 +1,23 @@
 import "server-only";
 import { db } from "./db";
+import { latestMainResult } from "./exam-first-published";
 import { AccessError } from "./access-error";
 import { enabledModules, institutionKindOf } from "./modules";
 import { isCollegeKind } from "@edulink/contracts";
 import { todayKey } from "./dates";
 import type { ActiveContext } from "./session";
-import { academicsSettings, currentTerm, loadAndRatios } from "./academics";
+import { academicsSettings, currentTerm, divisionNames, loadAndRatios } from "./academics";
 import { lectureDayByDepartment, listCondonations } from "./academics-attendance";
 import { listLateRegistrations } from "./academics-registration";
-import { attainmentForOffering } from "./academics-coursefile";
+import { attainmentForOfferings } from "./academics-coursefile";
 import { staffRegister } from "./staff-attendance";
 import { schoolLeave } from "./leave";
 import { listIncidents } from "./incidents";
 import { accountsOverview, financeTable } from "./accounts";
 import { pendingConcessions } from "./college-fees";
-import { listClaims } from "./scholarships";
+import { currentAcademicYear } from "./academic-year";
+import { yearKeyOf } from "./college-office";
+import { claimTotals } from "./scholarships";
 import { hostelTable } from "./college-campus";
 import { iqacOverview, listCommittees } from "./iqac";
 import { listFilings } from "./iqac-filings";
@@ -74,6 +77,7 @@ export async function principalCollege(ctx: ActiveContext) {
   const on = (m: string) => (modules as readonly string[]).includes(m);
   const today = todayKey(school.timezone);
   const term = await currentTerm(schoolId, today);
+  const year = await currentAcademicYear(schoolId);
 
   // The college at a glance, and the queues (one wave).
   const [lectures, register, leave, incidents, accounts, claims, hostel, iqac, filings, examHome, condonations, concessions, lates, sharedRuns] = await Promise.all([
@@ -82,7 +86,7 @@ export async function principalCollege(ctx: ActiveContext) {
     section("leave", () => schoolLeave(ctx, "PENDING")),
     section("incidents", () => listIncidents(ctx, { status: "OPEN", page: 1 })),
     section("accounts", () => accountsOverview(ctx)),
-    on("SCHOLARSHIPS") ? section("scholarships", () => listClaims(ctx, {})) : null,
+    on("SCHOLARSHIPS") ? section("scholarships", async () => (year ? claimTotals(ctx, yearKeyOf(year.startDate)) : null)) : null,
     on("HOSTEL") ? section("hostel", () => hostelTable(schoolId)) : null,
     on("IQAC") ? section("iqac", () => iqacOverview(ctx)) : null,
     on("IQAC") ? section("filings", () => listFilings(ctx)) : null,
@@ -111,20 +115,14 @@ export async function principalCollege(ctx: ActiveContext) {
         demandPaise: accounts.collection.reduce((a, c) => a + c.demandPaise, 0),
         collectedPaise: accounts.collection.reduce((a, c) => a + c.collectedPaise, 0),
         outstandingPaise: accounts.collection.reduce((a, c) => a + c.outstandingPaise, 0),
-        defaulters: accounts.defaulters.length,
+        defaulters: accounts.defaultersTotal,
+        depositsInFees: accounts.depositsInFees,
         receivablePaise: accounts.receivableAgeing.reduce((a, b) => a + b.receivablePaise, 0),
         scholarshipsDisbursedPaise: accounts.incomeExpense.scholarshipsDisbursedPaise,
       }
     : null;
-  const scholarships = claims
-    ? {
-        applied: claims.items.filter((c) => c.status === "APPLIED").length,
-        sanctioned: claims.items.filter((c) => c.status === "SANCTIONED").length,
-        disbursed: claims.items.filter((c) => c.status === "DISBURSED").length,
-        sanctionedPaise: claims.items.reduce((a, c) => a + (c.sanctionedPaise ?? 0), 0),
-        disbursedPaise: claims.items.reduce((a, c) => a + (c.disbursedPaise ?? 0), 0),
-      }
-    : null;
+  // The year is the fees tile's own beside it, and is named with the figures.
+  const scholarships = claims && year ? { year: year.name, ...claims } : null;
 
   const heads = await headApprovalCounts(schoolId);
   const approvals: ApprovalLine[] = [
@@ -140,17 +138,17 @@ export async function principalCollege(ctx: ActiveContext) {
     ...(on("HOSTEL") ? [{ key: "expulsion" as const, count: heads.expulsion, href: "/hostel/expulsions" }] : []),
   ];
 
-  // Results and outcomes: the latest term the exam cell published, by department; the CO/PO attainment of this term's offerings.
-  const latestRun = on("EXAMS") ? await db.resultRun.findFirst({ where: { schoolId, status: "PUBLISHED" }, orderBy: { publishedAt: "desc" }, select: { session: { select: { termId: true } } } }) : null;
-  const resultTermId = latestRun?.session.termId ?? null;
+  // Results and outcomes: the term of the newest main examination, by department; the CO/PO attainment of this term's offerings.
+  const resultTermId = on("EXAMS") ? ((await latestMainResult(schoolId))?.termId ?? null) : null;
   const departments = await db.department.findMany({ where: { schoolId }, select: { id: true, name: true }, orderBy: { name: "asc" } });
   const settings = await academicsSettings(schoolId);
-  const offerings = term ? await db.courseOffering.findMany({ where: { schoolId, termId: term.id }, select: { id: true, course: { select: { code: true } } }, orderBy: { course: { code: "asc" } }, take: 24 }) : [];
+  const offerings = term ? await db.courseOffering.findMany({ where: { schoolId, termId: term.id }, select: { id: true, divisionId: true, course: { select: { code: true } } }, orderBy: { course: { code: "asc" } } }) : [];
+  const divisions = await divisionNames(offerings.map((o) => o.divisionId));
   const [analytics, byDepartment, loads, attainment, committees, placement, alumni, finance, payroll, resultTerm] = await Promise.all([
     resultTermId ? section("exam analytics", () => examAnalytics(ctx, resultTermId)) : null,
     resultTermId ? Promise.all(departments.map(async (d) => ({ departmentId: d.id, name: d.name, ...(await resultsForDepartment(schoolId, d.id, resultTermId)) }))) : null,
     section("load and ratios", () => loadAndRatios(schoolId, term?.id ?? null, settings)),
-    Promise.all(offerings.map(async (o) => ({ offeringId: o.id, code: o.course.code, ...(await attainmentForOffering(o.id)) }))),
+    attainmentForOfferings(offerings.map((o) => o.id)).then((by) => offerings.flatMap((o) => (by.has(o.id) ? [{ offeringId: o.id, code: o.course.code, divisionName: divisions.get(o.divisionId ?? "") ?? null, ...by.get(o.id)! }] : []))),
     on("IQAC") ? section("committees", () => listCommittees(ctx)) : null,
     on("PLACEMENT") ? section("placement", () => placementSummary(schoolId)) : null,
     on("ALUMNI") ? section("alumni", () => alumniCollegeAdmin(ctx)) : null,

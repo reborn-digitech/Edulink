@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { getLocales } from "expo-localization";
 import { DEFAULT_LOCALE, dictionaryFor, normaliseLocale, translatorFor, type Locale, type Translate } from "@edulink/i18n";
 import { KEYS, keyStore } from "./storage";
-import { setApiLocale } from "./api";
+import { setApiLocale, setNoAnswerWords } from "./api";
 import { overlay, refreshWords, wordsCache, type Words } from "./i18n-words";
 
 /**
@@ -24,7 +24,7 @@ import { overlay, refreshWords, wordsCache, type Words } from "./i18n-words";
  * laid over them as it arrives. Until then, and offline with no copy, a
  * sentence is the first screens' or English.
  */
-type I18n = { locale: Locale; t: Translate; setLocale: (next: Locale) => void; adoptAccountLocale: (account: string) => Promise<void> };
+type I18n = { locale: Locale; t: Translate; tCollege: Translate; setLocale: (next: Locale) => void; adoptAccountLocale: (account: string) => Promise<void> };
 
 const Ctx = createContext<I18n | null>(null);
 
@@ -71,10 +71,12 @@ export function I18nProvider({ children, initial }: { children: ReactNode; initi
   }, [locale]);
   const laid = words && words.locale === locale ? words.words : null;
 
+  const dictionary = useMemo(() => overlay(dictionaryFor(locale), laid), [locale, laid]);
   const value = useMemo<I18n>(
     () => ({
       locale,
-      t: translatorFor(overlay(dictionaryFor(locale), laid)),
+      t: translatorFor(dictionary),
+      tCollege: translatorFor(dictionary, true),
       setLocale: (next) => {
         setLocaleState(next);
         void keyStore().set(KEYS.locale, next);
@@ -86,14 +88,45 @@ export function I18nProvider({ children, initial }: { children: ReactNode; initi
         if (!saved) setLocaleState(normaliseLocale(account));
       },
     }),
-    [locale, laid],
+    [locale, dictionary],
   );
+  useEffect(() => {
+    setNoAnswerWords(() => value.t("mobile.noAnswer"));
+  }, [value]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/**
+ * WHOSE WORDS (24 Dec 2026): a college has its own sentences (`atCollege` in the dictionaries). The session says
+ * whether the person's place is one (lib/session.tsx), and each screen of the bar holds its own answer above it
+ * (app/(app)/_layout.tsx), because a guardian with one child at a school and one at a college reads the words of the
+ * child that screen is on, which its ChildSwitcher tells through `useChildPlace`; with none chosen, a college's only
+ * when every child is at one.
+ */
+type Place = { college: boolean; tellChild: (college: boolean | null) => void };
+const PlaceCtx = createContext<Place>({ college: false, tellChild: () => {} });
+
+export function WordsPlace({ college, children }: { college?: boolean; children: ReactNode }) {
+  const above = useContext(PlaceCtx);
+  const [child, tellChild] = useState<boolean | null>(null);
+  const here = child ?? college ?? above.college;
+  const value = useMemo<Place>(() => ({ college: here, tellChild }), [here]);
+  return <PlaceCtx.Provider value={value}>{children}</PlaceCtx.Provider>;
+}
+
+/** Tells the screen's words which child it is on: true for one at a college, false at a school, null for none known. */
+export function useChildPlace(college: boolean | null): void {
+  const { tellChild } = useContext(PlaceCtx);
+  useEffect(() => {
+    tellChild(college);
+    return () => tellChild(null);
+  }, [college, tellChild]);
 }
 
 export function useT(): Translate {
   const ctx = useContext(Ctx);
-  return ctx ? ctx.t : ((key) => key) as Translate;
+  const { college } = useContext(PlaceCtx);
+  return ctx ? (college ? ctx.tCollege : ctx.t) : ((key) => key) as Translate;
 }
 
 export function useLocale(): { locale: Locale; setLocale: (next: Locale) => void } {

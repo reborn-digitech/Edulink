@@ -60,6 +60,7 @@ describe("the academics helpers", () => {
     expect(projectionText(t as never, { canMiss: 3, remaining: 8, held: 12 })).toContain("projectionMiss");
     expect(projectionText(t as never, { canMiss: 0, remaining: 8, held: 12 })).toContain("projectionNoMore");
     expect(projectionText(t as never, { canMiss: -2, remaining: 8, held: 12 })).toContain("projectionShort");
+    expect(projectionText(t as never, { canMiss: 0, remaining: 0, held: 12 })).toContain("projectionNoneLeft");
     expect(projectionText(t as never, { canMiss: 0, remaining: 0, held: 0 })).toContain("projectionNone");
     expect(standingText(t as never, { condoned: true, eligible: true, threshold: 75, percent: 60 })).toBe("academics.condoned");
     expect(standingText(t as never, { condoned: false, eligible: true, threshold: 75, percent: null })).toBe("academics.notYet");
@@ -78,6 +79,17 @@ describe("a faculty member's day on the phone (4 Oct 2026)", () => {
     expect(mockPush).toHaveBeenCalledWith(`/(app)/lecture?id=${LECTURE}`);
     await userEvent.setup().press(screen.getByText("PHY101 · ZZ Mechanics"));
     expect(mockPush).toHaveBeenCalledWith(`/(app)/offering?id=${OFFERING}`);
+  });
+
+  // The last is an older server's answer: the hours alone.
+  it.each([
+    [{ state: "UNDER", norm: 16, short: 2, otherDuties: false }, "Weekly load: 14 h a week · 2 h short of 16"],
+    [{ state: "WITHIN", norm: 14, short: 0, otherDuties: true }, "Weekly load: 14 h a week · Within · Other duties"],
+    [{ state: "UNDER", norm: null }, "Weekly load: 14 h a week · Under"],
+    [undefined, "Weekly load: 14 h a week"],
+  ])("says how my weekly hours stand, and of other duties only that there are some: %j", async (load, words) => {
+    await mountStaff(<FacultyHomeScreen />, "FACULTY", { "GET /api/v1/academics/faculty-home": () => json({ name: "ZZ Neha", departmentName: "ZZ Physics", term, today: { dateKey: "2026-10-05", closed: false, lectures: [] }, offerings: [], hours: 14, load, settings, mentoringGroups: 0, toModerate: [] }) }, { me: meAs("FACULTY") });
+    expect(await screen.findByText(words)).toBeTruthy();
   });
 
   it("says the module is off when the college has it off", async () => {
@@ -109,9 +121,9 @@ describe("marking a lecture", () => {
     await waitFor(async () => expect((await listQueued(`lecture:${LECTURE}`)).length).toBe(1));
   });
 
-  it("says up front, with no Save, that a lecture the exam eligibility was decided from is closed (A3-journeys-7)", async () => {
+  it("says up front, with no Save, that a lecture is closed when every student in it has sent an exam form (A3-journeys-7)", async () => {
     await mountStaff(<LectureScreen lectureId={LECTURE} />, "FACULTY", { [`GET /api/v1/academics/lectures/${LECTURE}`]: () => json({ ...sheet, canMark: false, frozen: true }) }, { me: meAs("FACULTY") });
-    expect(await screen.findByText("The exam eligibility was decided from this lecture's attendance, so it can no longer be changed. Lectures after the decision can still be marked.")).toBeTruthy();
+    expect(await screen.findByText("Every student here has already sent their exam form. Attendance up to and including the day a form was sent stays as it is; later lectures can still be marked.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
   });
 });
@@ -146,6 +158,31 @@ describe("a course I teach", () => {
     expect(calls().find((c) => c.line.endsWith("/internal/marks"))?.body).toEqual({ componentId: COMP, entries: [{ studentMembershipId: S2, marks: 12.5 }] });
     await user.press(screen.getByRole("button", { name: "Countersign" }));
     expect(await screen.findByText("Countersigned.")).toBeTruthy();
+  });
+
+  it("shows what each test counts towards and how much of each part is placed, where the course has its own table of marks", async () => {
+    const parts = [{ key: "TW", name: "Term work", short: "TW", kind: "TERM_WORK", max: 25, placed: 20 }, { key: "CP", name: "Class practical", short: "CP", kind: "PRACTICAL", max: 25, placed: 0 }];
+    const other = { ...internal.components[0]!, id: id("zzcomp2"), name: "ZZ Viva", partKey: null };
+    const routes = (sheet: object) => ({ [`GET /api/v1/academics/offerings/${OFFERING}/course-file`]: () => json(file), [`GET /api/v1/academics/offerings/${OFFERING}/internal`]: () => json(sheet) });
+    await mountStaff(<OfferingScreen offeringId={OFFERING} initialTab="marks" />, "HOD", routes({ ...internal, internalMax: 50, components: [{ ...internal.components[0]!, partKey: "TW" }, other], parts }), { me: meAs("HOD") });
+    expect(await screen.findByText(/weight 20 · counts towards Term work · Not countersigned/)).toBeTruthy();
+    expect(screen.getByText(/weight 20 · Not placed yet · Not countersigned/)).toBeTruthy();
+    expect(screen.getByText("20 of 25 placed")).toBeTruthy();
+    expect(screen.getByText("0 of 25 placed")).toBeTruthy();
+  });
+
+  it("asks for no test in a course marked in the examination alone", async () => {
+    const routes = { [`GET /api/v1/academics/offerings/${OFFERING}/course-file`]: () => json(file), [`GET /api/v1/academics/offerings/${OFFERING}/internal`]: () => json({ ...internal, internalMax: 0, components: [], parts: [], canEnter: false, canLock: false }) };
+    await mountStaff(<OfferingScreen offeringId={OFFERING} initialTab="marks" />, "HOD", routes, { me: meAs("HOD") });
+    expect(await screen.findByText(/All the marks of this course are given in the examination/)).toBeTruthy();
+    expect(screen.queryByText("No parts yet")).toBeNull();
+  });
+
+  it("says that an outcome nobody sat a test for is not assessed", async () => {
+    const cos = [{ ...file.attainment.cos[0]!, assessed: 0, reached: 0, direct: null, level: null }];
+    await mountStaff(<OfferingScreen offeringId={OFFERING} />, "FACULTY", { [`GET /api/v1/academics/offerings/${OFFERING}/course-file`]: () => json({ ...file, attainment: { ...file.attainment, cos } }) }, { me: meAs("FACULTY") });
+    expect(await screen.findByText("Internal marks Not assessed · Level —")).toBeTruthy();
+    expect(screen.getByText(/A student absent from a test is left out/)).toBeTruthy();
   });
 });
 
@@ -188,6 +225,24 @@ describe("the HOD's department", () => {
     expect(await screen.findByText("Decision recorded.")).toBeTruthy();
     expect(calls().find((c) => c.line.endsWith("/decide"))?.body).toEqual({ decision: "APPROVE", note: "" });
   });
+
+  it("shows the teachers' hours by rank and the teachers short of the approved seats", async () => {
+    const load = [{ membershipId: id("zzt1"), name: "ZZ Asha", departmentId: id("zzdept1"), hours: 14, state: "UNDER", norm: 16, short: 2, otherDuties: false }, { membershipId: id("zzt2"), name: "ZZ Ravi", departmentId: id("zzdept1"), hours: 14, state: "WITHIN" }];
+    const row = { departmentId: id("zzdept1"), name: "ZZ Computer", students: 120, faculty: 8, perFaculty: 15, norm: 20 };
+    const ratio = [{ ...row, withinNorm: false, short: 4, seats: 240, needed: 12, quarterFewer: false }, { ...row, departmentId: id("zzdept2"), withinNorm: false, short: 1, seats: 240, needed: 9, quarterFewer: true }, { ...row, departmentId: id("zzdept3"), withinNorm: true }, { ...row, departmentId: id("zzdept4"), faculty: 11, withinNorm: false, short: 1, seats: 240, needed: 12, quarterFewer: false, visiting: { all: 2, counted: 1, percent: 15 } }];
+    await mountStaff(<HodHomeScreen />, "HOD", { "GET /api/v1/academics/hod-home": () => json({ department: { id: id("zzdept1"), code: "CE", name: "ZZ Computer" }, term, load, ratio, offerings: [], defaulters: 0, condonationsWaiting: 0, mentoringGroups: 0, mentees: 0, resultsAvailable: false, projects: [] }), "GET /api/v1/academics/condonations": () => json({ items: [], canDecide: true }) }, { me: meAs("HOD") });
+    expect(await screen.findByText("Load and the ratio")).toBeTruthy();
+    expect(screen.getByText("14 h a week · 2 h short of 16")).toBeTruthy();
+    expect(screen.getByText("14 h a week · Within")).toBeTruthy();
+    expect(screen.getByText("Approved seats 240 · students 120 · teachers needed 12, counted 8 · 4 short")).toBeTruthy();
+    expect(screen.getByText("Students: 120 · Faculty: 8 · Students to each: 15 · Within 1:20")).toBeTruthy();
+    // Ten full-time and two visiting: one of the two counts, as on AICTE's sheet.
+    expect(screen.getByText("Approved seats 240 · students 120 · teachers needed 12, counted 11 · 1 short. Visiting teachers: 1 of 2 counted. They may fill at most 15 % of the teachers AICTE asks.")).toBeTruthy();
+    // Why 9 and not 12 for the same seats, as the web's list says it.
+    expect(screen.getByText(/^A quarter fewer teachers are asked/)).toBeTruthy();
+    // REP-28: a term with no course says so, where the card was a title over nothing.
+    expect(screen.getByText("Nothing offered yet")).toBeTruthy();
+  });
 });
 
 describe("a student's academics", () => {
@@ -205,6 +260,12 @@ describe("a student's academics", () => {
     expect(calls().find((c) => c.line.startsWith("POST"))?.body).toEqual({ termId: TERM, offeringId: null, ground: "MEDICAL", note: "ZZ Dengue in August", documentFileId: null });
   });
 
+  it("says what a released test counts towards", async () => {
+    const marks = [{ ...mine.marks[0]!, components: [{ ...mine.marks[0]!.components[0]!, part: "Class practical" }] }];
+    await mountStaff(<StudentAcademicsScreen />, "STUDENT", { "GET /api/v1/academics/mine": () => json({ ...mine, marks }) }, { me: meAs("STUDENT") });
+    expect(await screen.findByText("Unit test · counts towards Class practical · 11 / 20")).toBeTruthy();
+  });
+
   it("registers on an elective within the window", async () => {
     const { calls } = await mountStaff(<RegistrationScreen />, "STUDENT", { "GET /api/v1/academics/registration": () => json(registration()), "POST /api/v1/academics/registration": () => json(registration({ chosenCredits: 7 })) }, { me: meAs("STUDENT") });
     const user = userEvent.setup();
@@ -212,6 +273,23 @@ describe("a student's academics", () => {
     await user.press(screen.getByRole("button", { name: "Save my registration" }));
     expect(await screen.findByText("Registration saved.")).toBeTruthy();
     expect(calls().find((c) => c.line.startsWith("POST"))?.body).toEqual({ termId: TERM, offeringIds: [id("zzoffering3")] });
+    expect(screen.queryByText("Classes to attend again")).toBeNull();
+  });
+
+  it("offers a class to attend again under its own heading, never chosen beforehand and outside the term's credits", async () => {
+    const again = { ...registration().offerings[0]!, offeringId: id("zzoffering4"), courseCode: "PHY001", courseName: "ZZ Heat", divisionName: "ZZ FY B", chosen: false, required: false, again: true, semester: 1 };
+    const attendAgain = [{ courseId: id("zzcourse4"), courseCode: "PHY001", courseName: "ZZ Heat", barredTerm: "ZZ Odd 2025", percent: 60, threshold: 75, lastDay: "2033-01-20", thisTerm: "TAUGHT" }];
+    const { calls } = await mountStaff(<RegistrationScreen />, "STUDENT", { "GET /api/v1/academics/registration": () => json(registration({ offerings: [...registration().offerings, again], attendAgain })), "POST /api/v1/academics/registration": () => json(registration()) }, { me: meAs("STUDENT") });
+    const user = userEvent.setup();
+    expect(await screen.findByText("PHY001 ZZ Heat: 60% in ZZ Odd 2025, 75% needed")).toBeTruthy();
+    expect(screen.getAllByText("Classes to attend again")).toHaveLength(2);
+    expect(screen.getByText("Core · Semester 1 · ZZ FY B · 4 credits")).toBeTruthy();
+    expect(screen.getByRole("switch", { name: "PHY001 · ZZ Heat" }).props.accessibilityState?.checked).toBe(false);
+    await user.press(screen.getByRole("switch", { name: "PHY001 · ZZ Heat" }));
+    expect(screen.getByText("4 credits chosen; 14 to 26 allowed · 4 more for classes attended again")).toBeTruthy();
+    await user.press(screen.getByRole("button", { name: "Save my registration" }));
+    expect(await screen.findByText("Registration saved.")).toBeTruthy();
+    expect(calls().find((c) => c.line.startsWith("POST"))?.body).toEqual({ termId: TERM, offeringIds: [id("zzoffering4")] });
   });
 });
 

@@ -6,15 +6,16 @@ import { AccessError, assertGuardianAccess } from "@/lib/tenancy";
 import { getSession, listContexts, type ActiveContext } from "@/lib/session";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { localiseVars } from "@/lib/notice-dates";
+import { wordsOfNotices } from "@/lib/notice-words";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 import { readJson, readJsonArray, type MediaItem } from "@/lib/json";
 import { NOTIFICATION_KINDS, POST_CATEGORIES, type NotificationKind, type PostCategory, type PostStatus, type Role } from "@/lib/constants";
 import { ackReport, commentIsHeld, getPost, heldCommentCount, heldComments, listFeed, parentBulletinSchools, pendingCount, type AckGroup } from "@/lib/bulletin";
 import { globalReader, listGlobalFeed } from "@/lib/global-feed";
-import { conversationSchools, listConversations, peopleToMessage } from "@/lib/conversations";
+import { conversationSchools, listConversations, peopleToMessageList } from "@/lib/conversations";
 import { listThreads } from "@/lib/remarks";
 import { getCompetition, leaderboard, listCompetitions, pendingConsents } from "@/lib/competitions";
-import { listMentorRequests, listMentorships } from "@/lib/mentoring";
+import { adultsDecideFor, listMentorRequests, listMentorships } from "@/lib/mentoring";
 import { assertFeatureOn } from "@/lib/platform-features";
 import {
   closedYearsForPupil,
@@ -267,13 +268,13 @@ export async function readPeople(ctx: ActiveContext, opts: { school?: string; q?
   const schoolIds = await conversationSchools(ctx);
   if (schoolIds.length === 0) throw new AccessError("access.noActiveSchoolSelected");
   const schoolId = schoolIds.includes(opts.school ?? "") ? (opts.school as string) : schoolIds[0]!;
-  const [schools, people] = await Promise.all([
+  const [schools, { people, more }] = await Promise.all([
     schoolIds.length > 1
       ? db.school.findMany({ where: { id: { in: schoolIds } }, select: { id: true, name: true }, orderBy: { name: "asc" } })
       : Promise.resolve([]),
-    peopleToMessage(ctx, schoolId, opts.q ?? ""),
+    peopleToMessageList(ctx, schoolId, opts.q ?? ""),
   ]);
-  return { schoolId, schools, people };
+  return { schoolId, schools, people, ...(more ? { more } : {}) };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -313,12 +314,13 @@ export async function listNotifications(
     db.notification.count({ where: { userId: ctx.user.id } }),
   ]);
   const page = rows.slice(0, opts.limit);
+  const words = await wordsOfNotices(page, locale, t);
   return {
     items: page.map((row) => ({
       id: row.id,
       kind: row.kind,
-      title: sayAgain(t, row.titleKey, row.titleVars, row.title, locale),
-      body: sayAgain(t, row.bodyKey, row.bodyVars, row.body, locale),
+      title: sayAgain(words(row), row.titleKey, row.titleVars, row.title, locale),
+      body: sayAgain(words(row), row.bodyKey, row.bodyVars, row.body, locale),
       url: row.url,
       read: row.readAt !== null,
       createdAt: iso(row.createdAt),
@@ -395,6 +397,7 @@ export async function readMentoring(ctx: ActiveContext, opts: { status?: string 
   return {
     threads: statusFilter ? threads.filter((t) => t.status === statusFilter) : threads,
     requests: requests.map((r) => ({ ...r, askedAt: iso(r.askedAt) })),
+    adultsDecide: await adultsDecideFor(ctx, threads),
   };
 }
 

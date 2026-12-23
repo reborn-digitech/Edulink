@@ -29,6 +29,17 @@ export function useDeepLinks() {
     acceptRef.current = session.accept;
   });
   const handledInitial = useRef(false);
+  // A page's address is read for the person's role, so one that arrives before the session is known waits for it.
+  const sessionRef = useRef(session);
+  const waiting = useRef<string | null>(null);
+  const openRef = useRef<(url: string) => void>(() => {});
+  useEffect(() => {
+    sessionRef.current = session;
+    const url = waiting.current;
+    if (session.status === "loading" || !url) return;
+    waiting.current = null;
+    openRef.current(url);
+  });
   // The query cache, when there is a provider: a notice says something changed, so what is on screen is read again.
   const queryClient = useContext(QueryClientContext);
   const queryClientRef = useRef(queryClient);
@@ -38,6 +49,15 @@ export function useDeepLinks() {
 
   useEffect(() => {
     let alive = true;
+    openRef.current = (url) => {
+      const s = sessionRef.current;
+      if (s.status === "loading") {
+        waiting.current = url;
+        return;
+      }
+      const target = screenFor(url, s.status === "signed-in" ? s.me.active?.role : null);
+      if (target) router.push({ pathname: target.pathname as never, params: target.params });
+    };
     const handle = async (url: string | null) => {
       if (!url || !alive) return;
       const parsed = Linking.parse(url);
@@ -61,8 +81,7 @@ export function useDeepLinks() {
       }
       // A link with no path (the app opened by its bare scheme) goes nowhere, as before "/" became the home (TA-499).
       if (!parsed.path) return;
-      const target = screenFor(`/${parsed.path}${parsed.queryParams ? "?" + new URLSearchParams(parsed.queryParams as Record<string, string>).toString() : ""}`);
-      if (target) router.push({ pathname: target.pathname as never, params: target.params });
+      openRef.current(`/${parsed.path}${parsed.queryParams ? "?" + new URLSearchParams(parsed.queryParams as Record<string, string>).toString() : ""}`);
     };
     if (!handledInitial.current) {
       handledInitial.current = true;

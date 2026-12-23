@@ -61,22 +61,30 @@ describe("admitting pupils from a list", () => {
     expect(calls().some((c) => c.line === "GET /api/v1/admin/classes")).toBe(true);
   });
 
+  it("a college is told that a plain email column is the student's own address", async () => {
+    await mount({}, { institutionKind: "COLLEGE" });
+    const list = await screen.findByLabelText("Admission list");
+    expect(list.props.placeholder).toContain("name,date of birth,class,email,parent email");
+    expect(screen.queryByText(/class, guardian email/)).toBeNull();
+  });
+
   it("the server's parser reads the list back first; Admit then admits, and the codes go to the share sheet", async () => {
     const share = jest.spyOn(Share, "share").mockResolvedValue({ action: "sharedAction" } as never);
     const { calls } = await mount({ "POST /api/v1/office/intake/preview": () => json(PREVIEW), "POST /api/v1/admin/people/intake": () => json(RESULT) });
     await fireEvent.changeText(await screen.findByLabelText("Admission list"), LIST);
     await fireEvent.press(screen.getByRole("button", { name: "Check the list" }));
-    await screen.findByText("2 ready to admit · 1 need a look");
+    // Of the two rows that read well, one names a class the school has not: it is among those that need a look, on the button too.
+    await screen.findByText("1 ready to admit · 2 need a look");
     expect(calls().find((c) => c.line === "POST /api/v1/office/intake/preview")?.body).toEqual({ csv: LIST });
-    expect(screen.getByText("Reading columns: name, date of birth, class, guardian email · 1 with a guardian to invite · 1 without a date of birth · 0 without a class")).toBeTruthy();
-    expect(screen.getByText(/^ZZ Aarav · .*2019, ZZ Gita · Transferred in$/)).toBeTruthy();
+    expect(screen.getByText("Reading columns: name, date of birth, class, guardian email · 1 with a guardian to invite · 0 without a date of birth · 0 without a class")).toBeTruthy();
+    expect(screen.getByText(/^ZZ Aarav · .*2019$/)).toBeTruthy();
     expect(screen.getByText("line 3 · ZZ Class 9")).toBeTruthy();
     expect(screen.getByText("No class by that name")).toBeTruthy();
     expect(screen.getByText("line 4 · (blank row)")).toBeTruthy();
     expect(screen.getByText("No name on this row")).toBeTruthy();
     expect(calls().some((c) => c.line === "POST /api/v1/admin/people/intake")).toBe(false);
 
-    await fireEvent.press(screen.getByRole("button", { name: "Admit 2 pupils" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Admit 1 pupil" }));
     expect((await screen.findAllByText("2 pupils admitted")).length).toBeGreaterThan(0);
     expect(calls().find((c) => c.line === "POST /api/v1/admin/people/intake")?.body).toEqual({ csv: LIST });
     expect(screen.getByText("1 parent invited")).toBeTruthy();
@@ -127,7 +135,7 @@ describe("admitting pupils from a list", () => {
     await mount({ "POST /api/v1/office/intake/preview": () => json(PREVIEW), "POST /api/v1/admin/people/intake": () => json(noted) });
     await fireEvent.changeText(await screen.findByLabelText("Admission list"), LIST);
     await fireEvent.press(screen.getByRole("button", { name: "Check the list" }));
-    await fireEvent.press(await screen.findByRole("button", { name: "Admit 2 pupils" }));
+    await fireEvent.press(await screen.findByRole("button", { name: "Admit 1 pupil" }));
     expect(await screen.findByText(`ZZ Class A · Student code: STU-7K2M-9QDX · Guardian: None given · ${PROMOTED} · ${PEN_NOT_CHECKED}`)).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Share this list" }));
     expect(share).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining(PEN_NOT_CHECKED) }));
@@ -147,7 +155,7 @@ describe("admitting pupils from a list", () => {
     await mount({ "POST /api/v1/office/intake/preview": () => json(PREVIEW), "POST /api/v1/admin/people/intake": refused("None of those rows could be admitted.", 422) });
     await fireEvent.changeText(await screen.findByLabelText("Admission list"), LIST);
     await fireEvent.press(screen.getByRole("button", { name: "Check the list" }));
-    await fireEvent.press(await screen.findByRole("button", { name: "Admit 2 pupils" }));
+    await fireEvent.press(await screen.findByRole("button", { name: "Admit 1 pupil" }));
     expect(await screen.findByText("None of those rows could be admitted.")).toBeTruthy();
     expect(screen.getByLabelText("Admission list")).toHaveDisplayValue(LIST);
   });

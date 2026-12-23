@@ -25,34 +25,80 @@ export function BenchmarkLabel({ t, status }: { t: Translate; status: BenchmarkS
   );
 }
 
+const SCORED: Record<string, TranslationKey> = { percent: "risksWeb.benchmarkScoredShare", count: "risksWeb.benchmarkScoredCount", lowBetter: "risksWeb.benchmarkScoredLow", linearLow: "risksWeb.benchmarkScoredNone", options: "risksWeb.benchmarkScoredOptions", direct: "risksWeb.benchmarkScoredAnswers" };
+
+/** How a metric of an older list is scored, in words; a scale of bands gives each score with its band. */
+function scoredWords(t: Translate, m: NonNullable<Benchmarks["metrics"]>[number]): string {
+  if (m.bands) return m.bands.map((b, i) => `${4 - i}: ${b}`).join(" · ");
+  const key = SCORED[m.type];
+  return key ? t(key, { n: m.benchmark }) : String(m.benchmark);
+}
+
 /** The list itself, as the coordinator reads it before signing; the sign-off for the IQAC coordinator alone. */
-export function BenchmarkListCard({ t, view, back }: { t: Translate; view: Benchmarks; back: string }) {
+export function BenchmarkListCard({ t, view, back, nirfOnly = false }: { t: Translate; view: Benchmarks; back: string; /** At a college NAAC grades by a manual of its own. */ nirfOnly?: boolean }) {
+  // A cycle on a list of 2023 is read by the bands of NAAC's own sheet; on an older list, by the platform's benchmarks.
+  const sheet = view.bands;
+  const older = view.metrics ?? [];
+  if (nirfOnly && view.nirfBands.length === 0) return null;
   return (
     <Card id="benchmarks" className="scroll-mt-20" data-testid="benchmark-list">
-      <CardHeader icon={view.provisional ? <SealWarningIcon weight="duotone" className="size-5" /> : <SealCheckIcon weight="duotone" className="size-5" />} title={t("risksWeb.benchmarkListTitle")} description={t("risksWeb.benchmarkListIntro")} />
+      <CardHeader icon={view.provisional ? <SealWarningIcon weight="duotone" className="size-5" /> : <SealCheckIcon weight="duotone" className="size-5" />} title={t("risksWeb.benchmarkListTitle")} description={t(nirfOnly ? "risksWeb.benchmarkNirfIntro" : sheet ? "risksWeb.benchmarkSheetIntro" : "risksWeb.benchmarkListIntro")} />
       <CardBody className="space-y-4">
         <BenchmarkLabel t={t} status={view} />
         <details>
-          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent-strong">{t("risksWeb.benchmarkShowList", { naac: view.naac.length, nirf: view.nirfBands.length })}</summary>
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent-strong">{nirfOnly ? t("risksWeb.benchmarkShowNirf", { nirf: view.nirfBands.length }) : t("risksWeb.benchmarkShowList", { naac: (sheet ?? older).length, nirf: view.nirfBands.length })}</summary>
           <div className="mt-2 grid gap-4 lg:grid-cols-2">
+            {nirfOnly ? null : sheet ? (
+              <TableScroll className="lg:col-span-2">
+                <table className="w-full text-left text-sm" data-testid="benchmark-bands">
+                  <thead className="text-fg-muted">
+                    <tr>
+                      <th className="py-1.5 pr-3 font-medium">{t("risksWeb.benchmarkColMetric")}</th>
+                      {[4, 3, 2, 1, 0].map((s) => (
+                        <th key={s} className="py-1.5 pr-3 font-medium">
+                          {s}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sheet.map((r) => (
+                      <tr key={r.code} className="border-t border-border align-top">
+                        <td className="min-w-48 py-1.5 pr-3">
+                          <span className="font-mono text-xs">{r.code}</span> {r.text}
+                        </td>
+                        {r.bands.map((b, i) => (
+                          <td key={i} className="py-1.5 pr-3 tabular-nums whitespace-nowrap">
+                            {b}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableScroll>
+            ) : (
             <TableScroll>
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-left text-sm" data-testid="benchmark-older">
                 <thead className="text-fg-muted">
                   <tr>
-                    <th className="py-1.5 pr-3 font-medium">{t("risksWeb.benchmarkColFormula")}</th>
+                    <th className="py-1.5 pr-3 font-medium">{t("risksWeb.benchmarkColMetric")}</th>
                     <th className="py-1.5 pr-3 font-medium">{t("risksWeb.benchmarkColBenchmark")}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {view.naac.map((r) => (
-                    <tr key={r.formula} className="border-t border-border">
-                      <td className="py-1.5 pr-3 font-mono text-xs">{r.formula}</td>
-                      <td className="py-1.5 pr-3 tabular-nums">{r.benchmark}</td>
+                  {older.map((r) => (
+                    <tr key={r.code} className="border-t border-border align-top">
+                      <td className="py-1.5 pr-3">
+                        <span className="font-mono text-xs">{r.code}</span> {r.text}
+                      </td>
+                      <td className="min-w-40 py-1.5 pr-3 tabular-nums">{scoredWords(t, r)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </TableScroll>
+            )}
             <TableScroll>
               <table className="w-full text-left text-sm">
                 <thead className="text-fg-muted">

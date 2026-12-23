@@ -223,20 +223,20 @@ describe("modules on an institution's behalf", () => {
 });
 
 describe("the regulators' calendar", () => {
-  // A fixed day: 20 October 2026 — the university's winter exams are open, AISHE and NIRF open on 1 November.
+  // A fixed day: 20 October 2026 — the AQAR's window and the university's winter exams are open, AISHE and NIRF open on 1 November.
   const NOW = new Date("2026-10-20T06:00:00.000Z");
 
   it("reads the IQAC desk's own months and says which window applies to which college", async () => {
     for (const row of REGULATOR_CALENDAR) {
       const mine = REGULATOR_DEADLINES.find((d) => d.code === row.code)!;
-      expect({ from: mine.fromMonth, to: mine.toMonth }).toEqual({ from: row.fromMonth, to: row.toMonth });
+      expect([mine.fromMonth, mine.fromDay, mine.toMonth, mine.toDay, mine.noticed]).toEqual([row.fromMonth, row.fromDay, row.toMonth, row.toDay, row.noticed]);
     }
     const calendar = await regulatorCalendar(operator(), { schoolIds: [vidyaId, shastriId], now: NOW });
     const winter = calendar.items.find((i) => i.code === "UNIVERSITY_EXAMS_WINTER")!;
     expect(winter).toMatchObject({ from: "2026-10-01", to: "2026-12-31", openNow: true });
     expect(winter.colleges.map((c) => c.schoolId)).toEqual([vidyaId]);
     const aishe = calendar.items.find((i) => i.code === "AISHE")!;
-    expect(aishe).toMatchObject({ from: "2026-11-01", to: "2027-01-31", openNow: false, daysToOpen: 12 });
+    expect(aishe).toMatchObject({ from: "2026-11-01", to: "2027-01-10", openNow: false, daysToOpen: 12 });
     expect(aishe.colleges.map((c) => c.schoolId).sort()).toEqual([vidyaId, shastriId].sort());
     await signIn("OPERATOR");
     const res = await calendarGet(get("/operator/colleges/calendar?test=1"));
@@ -246,7 +246,7 @@ describe("the regulators' calendar", () => {
 
   it("reminds Vidya's IQAC and office once per window: run twice, notified once", async () => {
     const first = await remindRegulatorDeadlines(NOW, { schoolIds: [vidyaId] });
-    // Winter exams (open), AISHE and NIRF (12 days): the three windows that apply to Vidya.
+    // Winter exams (open), AISHE and NIRF (12 days): the three windows that apply to Vidya. The AQAR's is open too, and Vidya's fixtures have that return filed.
     expect(first.windows).toBe(3);
     expect(first.reminded).toBe(3);
     expect(first.people).toBeGreaterThan(0);

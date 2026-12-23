@@ -2,7 +2,7 @@ import type { TranslationKey } from "./i18n/dictionary";
 import { codeFromList, MOTHER_TONGUES, NATIONALITIES, PIN_CODE } from "@edulink/contracts";
 import { normalisePhone } from "./phone";
 import "server-only";
-import { PUPIL_CATEGORIES, type PupilRecordField, type PupilRecordSave, type PupilRecordView } from "@edulink/contracts";
+import { isCollegeKind, PUPIL_CATEGORIES, type PupilRecordField, type PupilRecordSave, type PupilRecordView, type SocialCategory } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError, assertGuardianAccess, assertStudentAccess } from "./tenancy";
 import { RuleRefusal } from "./rule-refusal";
@@ -13,9 +13,11 @@ import { REQUIRED_RECORD_FIELDS } from "./certificate-rules";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import { assignPen, normalisePen } from "./pen";
+import { carriesYear, yearsOfAdmission } from "./admission-number";
 import { schoolMark, uncheckedSchoolRefusal } from "./unchecked-school";
 import { pendingPenChange } from "./pen-changes";
 import { pendingRecordChange } from "./record-changes";
+import { categoriesOffered, categoryOnRecord, recordedCategory } from "./category-seat";
 
 /**
  * The pupil record: the identity and admission details a certificate names.
@@ -58,6 +60,8 @@ export type RecordRow = {
   gender: string | null; nameLocal: string | null; fatherNameLocal: string | null; motherNameLocal: string | null; bpl: boolean | null; ews: boolean | null; cwsnType: string | null; bloodGroup: string | null;
   previousSchoolTcNumber: string | null; previousSchoolTcDate: Date | null; fatherOccupation: string | null; motherOccupation: string | null; annualIncome: number | null; guardianPhone: string | null; rte: boolean | null;
   alternatePhone: string | null; freeUniform: boolean | null; freeTextbook: boolean | null; extracurricular: boolean | null; stream: string | null; vocationalCourse: boolean | null; vocationalTradeId: string | null; vocationalJobRoleId: string | null; vocationalExamAppeared: boolean | null;
+  /** A college student's own; neither is a sign-in and nothing is sent to either (decision 0002). */
+  studentPhone: string | null; studentEmail: string | null;
   requestedAt: Date | null; familyFilledAt: Date | null; updatedAt: Date;
 };
 
@@ -74,10 +78,11 @@ const yesNo = (v: boolean | null | undefined) => (v === true ? "yes" : v === fal
 /** A yes/no as the form sends it: "yes", "no", "" to clear, or nothing to leave as it stands. */
 const flag = (v: "yes" | "no" | "" | undefined) => (v === undefined ? undefined : v === "" ? null : v === "yes");
 
-/** The filing fields still blank on a record; every one of them when there is no record. A category the sheet cannot code counts as blank. */
-export function missingFilingFields(record: RecordRow | null): PupilRecordField[] {
+/** The filing fields still blank on a record; every one of them when there is no record. A category the sheet cannot code counts as blank; at a college the list is the college's own. */
+export function missingFilingFields(record: RecordRow | null, college = false): PupilRecordField[] {
   return FILING_RECORD_FIELDS.filter((f) => {
     const v = record?.[f];
+    if (f === "category" && college) return typeof v !== "string" || recordedCategory(v) === null;
     if (f === "category") return typeof v !== "string" || !(PUPIL_CATEGORIES as readonly string[]).includes(v.trim().toUpperCase());
     // A language typed before the list, or a PIN that is not six digits, is a blank to a sheet that reads them.
     if (f === "motherTongue") return typeof v !== "string" || codeFromList(MOTHER_TONGUES, v) === null;
@@ -86,7 +91,7 @@ export function missingFilingFields(record: RecordRow | null): PupilRecordField[
   }) as PupilRecordField[];
 }
 
-export const EMPTY_RECORD: RecordRow = { fatherName: null, motherName: null, placeOfBirth: null, nationality: null, religion: null, caste: null, category: null, motherTongue: null, addressLine: null, city: null, postalCode: null, admissionNumber: null, admissionDate: null, admittedToGrade: null, previousSchool: null, penNumber: null, gender: null, nameLocal: null, fatherNameLocal: null, motherNameLocal: null, bpl: null, ews: null, cwsnType: null, bloodGroup: null, previousSchoolTcNumber: null, previousSchoolTcDate: null, fatherOccupation: null, motherOccupation: null, annualIncome: null, guardianPhone: null, rte: null, alternatePhone: null, freeUniform: null, freeTextbook: null, extracurricular: null, stream: null, vocationalCourse: null, vocationalTradeId: null, vocationalJobRoleId: null, vocationalExamAppeared: null, requestedAt: null, familyFilledAt: null, updatedAt: new Date(0) };
+export const EMPTY_RECORD: RecordRow = { fatherName: null, motherName: null, placeOfBirth: null, nationality: null, religion: null, caste: null, category: null, motherTongue: null, addressLine: null, city: null, postalCode: null, admissionNumber: null, admissionDate: null, admittedToGrade: null, previousSchool: null, penNumber: null, gender: null, nameLocal: null, fatherNameLocal: null, motherNameLocal: null, bpl: null, ews: null, cwsnType: null, bloodGroup: null, previousSchoolTcNumber: null, previousSchoolTcDate: null, fatherOccupation: null, motherOccupation: null, annualIncome: null, guardianPhone: null, rte: null, alternatePhone: null, freeUniform: null, freeTextbook: null, extracurricular: null, stream: null, vocationalCourse: null, vocationalTradeId: null, vocationalJobRoleId: null, vocationalExamAppeared: null, studentPhone: null, studentEmail: null, requestedAt: null, familyFilledAt: null, updatedAt: new Date(0) };
 
 /** The certificate fields still blank on a record; every one of them when there is no record. */
 export function missingFields(record: RecordRow | null): PupilRecordField[] {
@@ -130,9 +135,63 @@ export async function pupilRecordFor(ctx: ActiveContext, studentMembershipId: st
   // the school's own copy, which its admin may clear, as the form says under the field.
   const copyDiffers = Boolean(viewer.accountPen && record?.penNumber && record.penNumber !== viewer.accountPen);
   const mark = (!viewer.accountPen && record?.penNumber) || copyDiffers ? await schoolMark(viewer.schoolId) : null;
+  const place = await collegePlace(viewer.schoolId);
   const penOnRecordOnly = mark !== null && !mark.checked && !viewer.accountPen;
   const penCopyClearable = ctx.role === "ADMIN" && copyDiffers && mark !== null && mark.checked;
-  return { studentMembershipId, studentName: viewer.studentName, className: enrolment?.class.name ?? null, studentCode: viewer.studentCode, birthdate: viewer.birthdateKey, record: recordView(merged, enrolment?.rollNumber ?? null, enrolment?.repeating ?? null), missing, missingForFiling: missingFilingFields(merged), complete: missing.length === 0, canEdit: viewer.canEdit, canRequest: viewer.family, change: await pendingRecordChange(ctx, studentMembershipId), penEditable: ctx.role === "ADMIN" && !viewer.accountPen, penChange, penOnRecordOnly, penOnRecordAtCollege: (penOnRecordOnly || penCopyClearable) && mark!.college, ...(penCopyClearable ? { penCopyClearable: true } : {}) };
+  const base = recordView(merged, enrolment?.rollNumber ?? null, enrolment?.repeating ?? null);
+  // The student's own phone and email are the college office's and the student's own to read (decision 0002, 23 December 2026).
+  const ownContact = viewer.canEdit || viewer.role === "STUDENT" ? { studentPhone: merged?.studentPhone ?? null, studentEmail: merged?.studentEmail ?? null } : {};
+  return { studentMembershipId, studentName: viewer.studentName, className: enrolment?.class.name ?? null, studentCode: viewer.studentCode, birthdate: viewer.birthdateKey, record: base && place ? { ...base, ...ownContact } : base, missing, missingForFiling: missingFilingFields(merged, place !== null), complete: missing.length === 0, canEdit: viewer.canEdit, canRequest: viewer.family, change: await pendingRecordChange(ctx, studentMembershipId), penEditable: ctx.role === "ADMIN" && !viewer.accountPen, penChange, penOnRecordOnly, penOnRecordAtCollege: (penOnRecordOnly || penCopyClearable) && mark!.college, ...(penCopyClearable ? { penCopyClearable: true } : {}), ...(place ? { collegeCategories: categoriesOffered(place.state)?.slice() ?? null } : {}) };
+}
+
+/** A college's State, by its own address, which says which categories it picks from; null at a school or a junior college, whose record keeps the schools' list. */
+export async function collegePlace(schoolId: string): Promise<{ state: string | null } | null> {
+  const s = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true, region: true } });
+  return isCollegeKind(s.kind) ? { state: s.region } : null;
+}
+
+/** A category that a college may put on a record: one its State has. The State is asked first, since the later groups are Maharashtra's own. */
+export function assertCategoryOffered(state: string | null, category: string, field = "socialCategory"): asserts category is SocialCategory {
+  const offered = categoriesOffered(state);
+  if (!offered) throw new RuleRefusal("collegeOffice.stateFirst", 422, undefined, field);
+  if (!(offered as readonly string[]).includes(category)) throw new RuleRefusal("collegeOffice.refuseCategoryOfState", 422, undefined, field);
+}
+
+/**
+ * What a save puts on record for the category. At a school the answer as it is sent, as ever. At a college the student's
+ * own category by the college's list (`socialCategory`, or `category` from a phone in use, whose list is the schools'),
+ * with the record's yes to the weaker section where the category is EWS: it has one answer there. A value sent back as it
+ * stands is never refused.
+ */
+export async function categoryToSave(place: { state: string | null } | null, studentMembershipId: string, input: PupilRecordSave): Promise<{ category?: string | null; ews?: true }> {
+  const sent = input.category === undefined ? undefined : input.category.trim() || null;
+  if (!place) return { category: sent };
+  const stored = (await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { category: true } }))?.category ?? null;
+  const wanted = input.socialCategory === undefined ? sent : input.socialCategory || null;
+  const stands = wanted === undefined ? stored : wanted;
+  // A phone in use may still send any code of the schools' list, whatever the State.
+  if (wanted && wanted !== stored && !(input.socialCategory === undefined && (PUPIL_CATEGORIES as readonly string[]).includes(wanted))) assertCategoryOffered(place.state, wanted, input.socialCategory === undefined ? "category" : "socialCategory");
+  if (stands !== "EWS") return { category: wanted };
+  // Picking EWS answers the yes or no; a no against a category that already says EWS is not dropped without a word.
+  if (stored === "EWS" && input.ews === "no") throw new RuleRefusal("collegeOffice.refuseEwsNo", 422, undefined, "ews");
+  return { category: wanted, ews: categoryOnRecord("EWS").ews };
+}
+
+/** The category alone, put on a college student's record by the office's "Category and seat" list, inside its transaction. */
+export async function putCategory(tx: typeof db, c: { schoolId: string; studentMembershipId: string; category: SocialCategory; userId: string }): Promise<void> {
+  const data = { ...categoryOnRecord(c.category), updatedByUserId: c.userId };
+  await tx.pupilRecord.upsert({ where: { studentMembershipId: c.studentMembershipId }, create: { schoolId: c.schoolId, studentMembershipId: c.studentMembershipId, ...data }, update: data });
+}
+
+/**
+ * The body of a phone in use, which sends the whole record back. Its list is the schools', so a college's own code that it
+ * sends back as it stands (SEBC, NT_C) would be refused with everything else on the form: it is left out, and stays.
+ */
+export async function withoutCategorySentBack(studentMembershipId: string, body: unknown): Promise<unknown> {
+  const sent = body && typeof body === "object" ? (body as { category?: unknown }).category : undefined;
+  if (typeof sent !== "string" || recordedCategory(sent) === null || (PUPIL_CATEGORIES as readonly string[]).includes(sent)) return body;
+  const stored = await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { category: true } });
+  return stored?.category === sent ? Object.fromEntries(Object.entries(body as object).filter(([k]) => k !== "category")) : body;
 }
 
 /**
@@ -181,6 +240,15 @@ export async function codedValues(studentMembershipId: string, input: PupilRecor
   return { contact, alternate, motherTongue, nationality, pin };
 }
 
+/** At a college one admission number is one student's, whoever left included, in the college or in the year of admission (admission-number.ts): its register and certificates find a student by it. */
+async function assertAdmissionNumberFree(client: Pick<typeof db, "pupilRecord" | "membership">, schoolId: string, studentMembershipId: string, number: string, typedDate?: string | null): Promise<void> {
+  const others = await client.pupilRecord.findMany({ where: { schoolId, admissionNumber: { equals: number, mode: "insensitive" }, studentMembershipId: { not: studentMembershipId } }, select: { studentMembershipId: true } });
+  if (others.length === 0) return;
+  const years = await yearsOfAdmission(client, schoolId, [studentMembershipId, ...others.map((o) => o.studentMembershipId)]);
+  const mine = years.get(studentMembershipId) ?? (typedDate ? Number(typedDate.slice(0, 4)) : null);
+  if (carriesYear(number) || others.some((o) => (years.get(o.studentMembershipId) ?? null) === mine)) throw new RuleRefusal("pupilRecord.refuseAdmissionNumberTaken", 409, { number }, "admissionNumber");
+}
+
 /**
  * Writes the whole record. A blank clears the field. THE OFFICE'S ALONE:
  * until 2026-09-29 a guardian or the pupil wrote the family's fields here,
@@ -199,6 +267,11 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
   // and then the save was refused for a five-digit PIN, so a number no screen showed as saved could only be changed
   // by the head and a guardian.
   const { contact, alternate, motherTongue, nationality, pin } = await codedValues(studentMembershipId, input);
+  const place = await collegePlace(viewer.schoolId);
+  const { category, ews } = await categoryToSave(place, studentMembershipId, input);
+  // A college student's own phone and email, which a school's record does not hold: from a school they change nothing.
+  const ownPhone = place && input.studentPhone !== undefined ? (input.studentPhone.trim() === "" ? null : normalisePhone(input.studentPhone)) : undefined;
+  if (place && input.studentPhone?.trim() && !ownPhone) throw new RuleRefusal("pupilRecord.phoneNotANumber", 422, undefined, "studentPhone");
   // A roll another pupil of the class holds is refused before anything is written (TA-518), as a college seat's is.
   if (input.rollNumber !== undefined && input.rollNumber !== "") {
     const roll = Number(input.rollNumber);
@@ -206,6 +279,13 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
     const clash = classIds.length ? await db.enrollment.findFirst({ where: { classId: { in: classIds }, rollNumber: roll, status: "ACTIVE", NOT: { studentMembershipId } }, select: { id: true } }) : null;
     if (clash) throw new RuleRefusal("pupilRecord.refuseRollTaken", 409, { roll }, "rollNumber");
   }
+  // A college's admission number typed anew. The form sends the stored one back on every save, so a number already
+  // repeated does not stop the rest of the record; a school's own register numbers are left to the school.
+  const typedNumber = input.admissionNumber?.trim() || null;
+  const numberWas = input.admissionNumber === undefined ? null : ((await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { admissionNumber: true } }))?.admissionNumber ?? null);
+  const numberChanged = input.admissionNumber !== undefined && typedNumber !== numberWas && place !== null;
+  const newNumber = numberChanged ? typedNumber : null;
+  if (newNumber) await assertAdmissionNumberFree(db, viewer.schoolId, studentMembershipId, newNumber, input.admissionDate);
   // The PEN is the admin's to enter, once (at a school the operator has not checked, onto this record alone until
   // the check: decision 0013): the family's form shows it and never sends it, a
   // principal reads it, and a correction after the first entry goes through a change request
@@ -263,13 +343,13 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
     // Where the save sends back the number the account holds, nothing of the PEN is written: the record's copy is left as it stands.
   }
   const data = {
-    fatherName: text(input.fatherName), motherName: text(input.motherName), placeOfBirth: text(input.placeOfBirth), nationality, religion: text(input.religion), caste: text(input.caste), category: text(input.category), motherTongue,
+    fatherName: text(input.fatherName), motherName: text(input.motherName), placeOfBirth: text(input.placeOfBirth), nationality, religion: text(input.religion), caste: text(input.caste), category, motherTongue,
     addressLine: text(input.addressLine), city: text(input.city), postalCode: pin, admissionNumber: text(input.admissionNumber),
     admissionDate: input.admissionDate === undefined ? undefined : input.admissionDate ? new Date(`${input.admissionDate}T00:00:00Z`) : null,
     admittedToGrade: text(input.admittedToGrade), previousSchool: text(input.previousSchool), penNumber: pen,
     gender: text(input.gender), nameLocal: text(input.nameLocal), fatherNameLocal: text(input.fatherNameLocal), motherNameLocal: text(input.motherNameLocal),
     bpl: input.bpl === undefined ? undefined : input.bpl === "" ? null : input.bpl === "yes",
-    ews: input.ews === undefined ? undefined : input.ews === "" ? null : input.ews === "yes",
+    ews: ews ?? (input.ews === undefined ? undefined : input.ews === "" ? null : input.ews === "yes"),
     cwsnType: text(input.cwsnType), bloodGroup: text(input.bloodGroup),
     previousSchoolTcNumber: text(input.previousSchoolTcNumber),
     previousSchoolTcDate: input.previousSchoolTcDate === undefined ? undefined : input.previousSchoolTcDate ? new Date(`${input.previousSchoolTcDate}T00:00:00Z`) : null,
@@ -280,10 +360,19 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
     alternatePhone: alternate,
     freeUniform: flag(input.freeUniform), freeTextbook: flag(input.freeTextbook), extracurricular: flag(input.extracurricular), vocationalCourse: flag(input.vocationalCourse), vocationalExamAppeared: flag(input.vocationalExamAppeared),
     stream: text(input.stream), vocationalTradeId: text(input.vocationalTradeId), vocationalJobRoleId: text(input.vocationalJobRoleId),
+    ...(place ? { studentPhone: ownPhone, studentEmail: text(input.studentEmail) } : {}),
     updatedByUserId: viewer.userId,
     ...(opts.fromFamily ? { familyFilledAt: new Date() } : {}),
   };
-  await db.pupilRecord.upsert({ where: { studentMembershipId }, create: { schoolId: viewer.schoolId, studentMembershipId, ...data }, update: data });
+  if (newNumber) {
+    // Looked for again under the lock an admission takes its number under (admission-number.ts, nextAdmissionNumber).
+    await db.$tenantTransaction(async (raw) => {
+      const tx = raw as typeof db;
+      await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`college-seats:${viewer.schoolId}`}))`;
+      await assertAdmissionNumberFree(tx, viewer.schoolId, studentMembershipId, newNumber, input.admissionDate);
+      await tx.pupilRecord.upsert({ where: { studentMembershipId }, create: { schoolId: viewer.schoolId, studentMembershipId, ...data }, update: data });
+    });
+  } else await db.pupilRecord.upsert({ where: { studentMembershipId }, create: { schoolId: viewer.schoolId, studentMembershipId, ...data }, update: data });
   // The roll number lives on the present enrolment and is the office's to set; a family's form never sends it and a family's body is ignored if it does.
   if (input.rollNumber !== undefined) {
     await db.enrollment.updateMany({ where: { studentMembershipId, status: "ACTIVE" }, data: { rollNumber: input.rollNumber === "" ? null : Number(input.rollNumber) } });
@@ -294,8 +383,9 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
   }
   // The school's own copy of a PEN cleared: one row in the school's log, with no number in it.
   if (copyCleared) await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pen.copyCleared", targetType: "Membership", targetId: studentMembershipId });
-  // Which fields, never their values: a caste or an address is not for the audit log.
-  await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pupilRecord.update", targetType: "Membership", targetId: studentMembershipId, meta: { fields: Object.keys(input).filter((k) => (input as Record<string, unknown>)[k] !== undefined), family: opts.fromFamily === true } });
+  // Which fields, never their values: a caste or an address is not for the audit log. A college's admission number that
+  // was replaced is the one exception: the series reads it here, so that it is never given to another student.
+  await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pupilRecord.update", targetType: "Membership", targetId: studentMembershipId, meta: { fields: Object.keys(input).filter((k) => (input as Record<string, unknown>)[k] !== undefined), family: opts.fromFamily === true, ...(numberChanged && numberWas ? { admissionNumberWas: numberWas } : {}) } });
   return pupilRecordFor(ctx, studentMembershipId);
 }
 
@@ -303,7 +393,7 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
 export async function officeRecords(ctx: ActiveContext, missingOnly: boolean, opts: { keptBack?: boolean } = {}) {
   if (!ctx.schoolId || !ctx.role || !OFFICE.includes(ctx.role)) throw new AccessError("access.notAllowed");
   // At a checked school, a record whose PEN is not on its pupil's account is marked (decision 0013): worked out on read.
-  const checked = (await schoolMark(ctx.schoolId)).checked;
+  const { checked, college } = await schoolMark(ctx.schoolId);
   const pupils = await db.membership.findMany({
     where: { schoolId: ctx.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null },
     select: { id: true, user: { select: { name: true, preferredName: true, penNumber: true } }, pupilRecord: true, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } },
@@ -316,7 +406,7 @@ export async function officeRecords(ctx: ActiveContext, missingOnly: boolean, op
     studentName: p.user.preferredName ?? p.user.name,
     className: p.enrollments[0]?.class.name ?? null,
     missing: missingFields(p.pupilRecord),
-    missingForFiling: missingFilingFields(p.pupilRecord),
+    missingForFiling: missingFilingFields(p.pupilRecord, college),
     requestedAt: p.pupilRecord?.requestedAt?.toISOString() ?? null,
     familyFilledAt: p.pupilRecord?.familyFilledAt?.toISOString() ?? null,
     ...(checked && p.pupilRecord?.penNumber && p.pupilRecord.penNumber !== p.user.penNumber ? { penKeptBack: true } : {}),

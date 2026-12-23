@@ -39,6 +39,19 @@ export function FacultyRecordsScreen() {
           {t("iqac.ratioLine", { students: d.ratio.students, fullTime: d.ratio.fullTime })}
         </Text>
       ) : null}
+      {d?.recordsDiffer?.length ? (
+        <Card>
+          <Text bold>{t("iqac.recordsDifferTitle")}</Text>
+          {d.recordsDiffer.map((l) => (
+            <Text key={l.href ?? l.text} variant="sm">
+              {l.text}
+            </Text>
+          ))}
+          <Text variant="xs" tone="muted">
+            {t("iqac.recordsDifferIntro")}
+          </Text>
+        </Card>
+      ) : null}
       <Field label={t("common.searchLabel")} value={q} onChangeText={setQ} autoCorrect={false} returnKeyType="search" maxLength={60} />
       {d && d.items.length === 0 ? <Empty icon="users" title={t("deskParity.recordsNone")} body={t("deskParity.recordsNoneBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void query.refetch()} />} /> : null}
       {shown.length > 0 ? (
@@ -51,9 +64,12 @@ export function FacultyRecordsScreen() {
                   title={r.name}
                   caption={[
                     r.designation ? t(`iqac.designation.${r.designation}` as TranslationKey) : null,
-                    r.appointment ? t(`iqac.appointment.${r.appointment}` as TranslationKey) : null,
+                    r.appointment ? t(`iqac.appointment.${r.appointmentExact ?? r.appointment}` as TranslationKey) : null,
                     r.highestQualification ? t(`iqac.qualification.${r.highestQualification}` as TranslationKey) : null,
                     r.netSetQualified ? t("deskParity.netSet") : null,
+                    // "Not said" is read out: the office has still to answer it.
+                    r.designation && r.masterInEngineering !== undefined ? t("iqac.masterLine", { answer: t(r.masterInEngineering === null ? "iqac.masterNotSaid" : r.masterInEngineering ? "iqac.answerYes" : "iqac.answerNo") }) : null,
+                    r.loadRelief ? t("iqac.otherDuties") : null,
                     r.experienceYears === null ? null : t("deskParity.yearsN", { n: r.experienceYears }),
                     t("deskParity.apiScore", { score: r.apiScore }),
                     t("deskParity.publicationsN", { n: r.publications }),

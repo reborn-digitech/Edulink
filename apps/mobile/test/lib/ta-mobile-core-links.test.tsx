@@ -60,9 +60,11 @@ const WEB_ONLY: Record<string, string> = {
   "/account/letters/zzid": "a letter's PDF page is the web's",
   "/admin/academics/condonations": "the condonation desk is on the web",
   "/admin/academics/registration": "the registration desk is on the web",
+  "/admin/committees": "a committee's member says yes on the web's committees page",
   "/admin/college-admissions/zzid": "a college application by id is the web's",
   "/admin/fees/settings": "fee settings are edited on the web",
   "/admin/settings/modules": "the modules switch is on the web",
+  "/cases/discipline": "the office and the head work a matter of discipline on the web",
   "/exam-cell/sessions/zzid/marks": "a session's marks sheet is the web's",
   "/exam-cell/sessions/zzid/results": "a session's results are published on the web",
   "/expert/earnings": "an expert's earnings are on the web",
@@ -73,7 +75,6 @@ const WEB_ONLY: Record<string, string> = {
   "/people/zzid": "the phone's person screen needs the name the directory row carries",
   "/principal/accreditation": "accreditation is on the web",
   "/reports/zzid": "a report's page is the web's",
-  "/student/fees": "a college student's ledger page is the web's",
 };
 
 describe("a tapped notice opens the phone's own screen where it has one (TA-499)", () => {

@@ -29,7 +29,8 @@ const PROFILE = communitySchoolProfileSchema.parse({
   ours: false,
   published: true,
   verified: true,
-  sinceYear: 2019,
+  sinceYear: 1962,
+  foundedYear: 1962,
   metrics: { pupils: 420, teachers: 31, classes: 14 },
   achievements: [{ competitionTitle: "ZZ Maths Olympiad", bestRank: 2, participants: 12 }],
   highlights: [{ id: "h1", title: "ZZ Sports day", category: "EVENT", createdAt: hourAgo }],
@@ -54,7 +55,7 @@ describe("a school's profile", () => {
     expect(screen.getByText("Verified")).toBeTruthy();
     expect(screen.getByLabelText("Pupils: 420")).toBeTruthy();
     expect(screen.getByLabelText("Teachers: 31")).toBeTruthy();
-    expect(screen.getByLabelText("Since: 2019")).toBeTruthy();
+    expect(screen.getByLabelText("Founded: 1962")).toBeTruthy();
     expect(screen.getByText("ZZ A school on a hill.")).toBeTruthy();
     expect(screen.getByText("Grades 1–10")).toBeTruthy();
     expect(screen.getByText("Best place: 2 · 12 entrants")).toBeTruthy();

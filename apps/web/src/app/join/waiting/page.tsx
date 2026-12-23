@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getSession, listContexts } from "@/lib/session";
 import { myJoinRequests } from "@/lib/join-requests";
+import { isCollegeKind } from "@/lib/institution";
 import { HANDLE_DOMAIN } from "@/lib/login-name";
 import { getRelativeTime, getT } from "@/lib/i18n/server";
 import { SignOutForm } from "@/components/sign-out-form";
@@ -30,11 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function JoinWaitingPage({ searchParams }: { searchParams: Promise<{ handle?: string }> }) {
   const session = await getSession();
   if (!session) redirect("/login");
-  const t = await getT();
   const relativeTime = await getRelativeTime();
   const { handle: asked } = await searchParams;
 
   const [requests, contexts] = await Promise.all([myJoinRequests(session.user.id), listContexts(session.user.id)]);
+  // Somebody with no place yet reads the words of the places they have asked to join: a college's when all are colleges.
+  const t = await getT(!session.role && requests.length > 0 && requests.every((r) => isCollegeKind(r.schoolKind)) ? "COLLEGE" : undefined);
   const waiting = requests.filter((request) => request.status === "PENDING");
   const hasHome = contexts.memberships.length > 0 || contexts.children.length > 0;
 

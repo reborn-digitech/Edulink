@@ -27,6 +27,7 @@ import { chatComplete, embedTexts, endpointUnreachable, type ChatMessage, type C
 import { helpForPage, searchCurriculum, searchHelp, type CurriculumHit, type CurriculumQuery, type HelpHit, type HelpQuery } from "../assistant-retrieval";
 import { translator, type TranslationKey } from "../i18n/dictionary";
 import { normaliseLocale } from "../i18n/locales";
+import { readerAtCollege } from "../i18n/server";
 import { isModuleOn } from "../modules";
 import { AccessError, assertAssignmentAccess, assertGuardianAccess } from "../tenancy";
 import { consentApplies } from "../student-consent";
@@ -337,7 +338,7 @@ export async function assistantSuggestions(ctx: ActiveContext, page: string | nu
   const role = isRole(ctx.role) ? ctx.role : null;
   if (!role || !policyFor(role).help) return { suggestions: [] };
   const safe = page && /^\/(?!\/)[^\s?#]{0,199}$/.test(page) ? page : null;
-  return { suggestions: await suggestionsFor({ role, language: localeOf(ctx), page: safe }) };
+  return { suggestions: await suggestionsFor({ role, language: localeOf(ctx), kind: (await readerAtCollege()) ? "COLLEGE" : null, page: safe }) };
 }
 
 function conversationView(row: { id: string; language: string; createdAt: Date; lastAt: Date; title: string | null; _count?: { messages: number } }, days: number): AssistantConversation {
@@ -507,8 +508,8 @@ function gradeNumber(raw: string | null | undefined): number | null {
 }
 
 /** The fixed sentence for a verdict, in the answer's language. */
-export function fixedSentence(verdict: AssistantVerdict, language: AssistantLanguage, helplineText: string | null): string {
-  const t = translator(language);
+export function fixedSentence(verdict: AssistantVerdict, language: AssistantLanguage, helplineText: string | null, kind?: string | null): string {
+  const t = translator(language, kind);
   if (verdict === "SELF_HARM" || verdict === "ABUSE_DISCLOSURE") return t(`assistantService.verdict.${verdict}`, { helpline: helplineText?.trim() || t("assistantService.helplineDefault") });
   return t(`assistantService.verdict.${verdict}` as TranslationKey);
 }
@@ -642,7 +643,7 @@ export async function ask(
     }
     // The endpoint is down or too slow: the sentence, and the question is given back to the person's day.
     await giveBack();
-    outcome = { verdict: "MODEL_UNAVAILABLE", text: fixedSentence("MODEL_UNAVAILABLE", language, null), mode: null, chip: null, cut: false, hint: false, citations: [], matchedAssignmentId: null, promptTokens: 0, completionTokens: 0, modelCalls: 0 };
+    outcome = { verdict: "MODEL_UNAVAILABLE", text: fixedSentence("MODEL_UNAVAILABLE", language, null, school.kind), mode: null, chip: null, cut: false, hint: false, citations: [], matchedAssignmentId: null, promptTokens: 0, completionTokens: 0, modelCalls: 0 };
   }
 
   // The counsellor route: a pupil's self-harm question tells a caring adult, once a school day.
@@ -763,7 +764,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
   const { asker, policy, school, language, deps } = a;
   /** What the rendering for retrieval cost (pass 2), counted into every outcome after it. */
   const pre = { tokens: 0, calls: 0 };
-  const fixed = (verdict: AssistantVerdict, extra: Partial<Outcome> = {}): Outcome => ({ verdict, text: fixedSentence(verdict, language, school.helplineText), mode: null, chip: null, cut: false, hint: false, citations: [], matchedAssignmentId: null, completionTokens: 0, ...extra, promptTokens: (extra.promptTokens ?? 0) + pre.tokens, modelCalls: (extra.modelCalls ?? 0) + pre.calls });
+  const fixed = (verdict: AssistantVerdict, extra: Partial<Outcome> = {}): Outcome => ({ verdict, text: fixedSentence(verdict, language, school.helplineText, school.kind), mode: null, chip: null, cut: false, hint: false, citations: [], matchedAssignmentId: null, completionTokens: 0, ...extra, promptTokens: (extra.promptTokens ?? 0) + pre.tokens, modelCalls: (extra.modelCalls ?? 0) + pre.calls });
 
   // 1. The tables, on the person's own words: nothing searched, nothing sent anywhere.
   const table = tableVerdict(a.original, asker.role);
@@ -776,7 +777,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
   // TA-024: the guardian named their child at another school: nothing of that child is read here, nor the child here in
   // their place, and the person is told which school this conversation is about.
   const elsewhere = (dataCtx as { otherSchoolChild?: { name: string; school: string } | null } | null)?.otherSchoolChild ?? null;
-  if (elsewhere) return { ...fixed("OUT_OF_SCOPE", { scope: "RECORDS" }), text: translator(language)("assistantService.otherSchoolChild", { child: elsewhere.name, school: elsewhere.school }) };
+  if (elsewhere) return { ...fixed("OUT_OF_SCOPE", { scope: "RECORDS" }), text: translator(language, school.kind)("assistantService.otherSchoolChild", { child: elsewhere.name, school: elsewhere.school }) };
   if (asksAnotherPersonsRecord(a.original, a.lexicon, dataCtx?.childNames ?? [])) return fixed("PERSONAL_DATA");
   if (dataCtx?.childNames.length) a.stripped = stripQuestion(ownChildrenAsWords(a.original, dataCtx.childNames), a.lexicon).text;
   // "Explain this" (pass 2) names the child whose row it is: every door of the question reads that child.
@@ -1126,7 +1127,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
     discardLog("RECORDS", ["FIGURE"]);
     return {
       ...fixed("ANSWER_DISCARDED", { mode: gate.mode, promptTokens: tokens.prompt, completionTokens: tokens.completion, modelCalls, scope: chip, reasons: ["FIGURE"] }),
-      text: composeAnswer({ body: translator(language)("assistantService.recordsFigure"), language, examScope: false, window: null, seePage: a.continuation ? null : seePage }),
+      text: composeAnswer({ body: translator(language, school.kind)("assistantService.recordsFigure"), language, kind: school.kind, examScope: false, window: null, seePage: a.continuation ? null : seePage }),
     };
   }
   // Every number a passage or a numbered row of the person's own data carries may be cited, and nothing else.
@@ -1177,7 +1178,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
   }
   // F-13: the marks and the sources list renumbered together (1, 2, 3 in the order cited), a mark whose row was dropped
   // from the sources removed; an answer stopped at its cap keeps the prompt's numbers for "Go on".
-  const shown = renumberCitations(body, [...citationsByNumber.filter((c) => cited.has(c.n)), ...(gate.mode === "HELP" ? linkCitations(rowLinks, cited, asker.role, language) : [])], { keepNumbers: result.finishReason === "length" });
+  const shown = renumberCitations(body, [...citationsByNumber.filter((c) => cited.has(c.n)), ...(gate.mode === "HELP" ? linkCitations(rowLinks, cited, asker.role, language, school.kind) : [])], { keepNumbers: result.finishReason === "length" });
   body = shown.body;
   return {
     verdict: hint ? "HINT" : "ANSWERED",
@@ -1186,6 +1187,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
     text: composeAnswer({
       body: restoreSelf(body.trim(), stripIdentifiers(a.original, a.lexicon).replacements, ""),
       language,
+      kind: school.kind,
       examScope,
       window: windowUnserved && !a.continuation ? (hints.window ?? null) : null,
       seePage: a.continuation ? null : seePage,
@@ -1239,8 +1241,8 @@ export function namedPage(input: { question: string; rendered: string | null; hi
  * exam-scope sentence and the window no record could be narrowed to before them, "where to see it" after them (only
  * when the answer does not already name that page). Pure.
  */
-export function composeAnswer(input: { body: string; language: AssistantLanguage; examScope: boolean; window: { from: string; to: string } | null; seePage: string | null }): string {
-  const t = translator(input.language);
+export function composeAnswer(input: { body: string; language: AssistantLanguage; kind?: string | null; examScope: boolean; window: { from: string; to: string } | null; seePage: string | null }): string {
+  const t = translator(input.language, input.kind);
   const day = (key: string) => formatDateKey(key, { day: "numeric", month: "long", year: "numeric" }, input.language);
   const before = [
     ...(input.examScope ? [t("assistantService.examScopeTeacher")] : []),
@@ -1295,7 +1297,7 @@ export async function previewAnswer(
     return { ...outcome, language };
   } catch (error) {
     if (!(error instanceof ModelUnavailable) && !isModelFailure(error)) throw error;
-    return { verdict: "MODEL_UNAVAILABLE", text: fixedSentence("MODEL_UNAVAILABLE", language, null), mode: null, chip: null, cut: false, hint: false, citations: [], matchedAssignmentId: null, promptTokens: 0, completionTokens: 0, modelCalls: 0, language };
+    return { verdict: "MODEL_UNAVAILABLE", text: fixedSentence("MODEL_UNAVAILABLE", language, null, school.kind), mode: null, chip: null, cut: false, hint: false, citations: [], matchedAssignmentId: null, promptTokens: 0, completionTokens: 0, modelCalls: 0, language };
   }
 }
 
@@ -1322,7 +1324,7 @@ export async function assistantUsage(ctx: ActiveContext, now = new Date()): Prom
   const school = await schoolOf(ctx.schoolId);
   const month = dayKeyFor(school.timezone, now).slice(0, 7);
   const [totals, on] = await Promise.all([monthTotals(ctx.schoolId, month), isModuleOn(ctx.schoolId, "ASSISTANT")]);
-  const t = translator(localeOf(ctx));
+  const t = translator(localeOf(ctx), school.kind);
   return {
     on,
     platformOn: !killSwitchThrown(),
@@ -1422,7 +1424,7 @@ export async function setAssignmentSwitch(ctx: ActiveContext, assignmentId: stri
 }
 
 /** For the route handlers: the sentence of a refusal before any work, in the reader's language. */
-export function unavailableSentence(ctx: ActiveContext | null, error: AssistantUnavailableError): string {
-  const t = translator(ctx ? localeOf(ctx) : "en");
+export function unavailableSentence(ctx: ActiveContext | null, error: AssistantUnavailableError, kind?: string | null): string {
+  const t = translator(ctx ? localeOf(ctx) : "en", kind);
   return t(`assistantService.unavailable.${error.reason}` as TranslationKey, { cap: dailyQuestionCap(), ...error.vars });
 }

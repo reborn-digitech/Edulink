@@ -22,10 +22,14 @@ import type { RequestableExpert } from "@/lib/mentoring";
  * agree, in what order, before anything is typed, and says it in the second
  * person because a nine-year-old is the reader.
  */
-export function AskForm({ experts, openRequests, max }: {
+export function AskForm({ experts, openRequests, max, own = false, college = false }: {
   experts: RequestableExpert[];
   openRequests: number;
   max: number;
+  /** An adult at a college: the yes after the college's is their own. */
+  own?: boolean;
+  /** A student of a college, of any age: it is the college that is asked. */
+  college?: boolean;
 }) {
   const t = useT();
   const router = useRouter();
@@ -44,19 +48,19 @@ export function AskForm({ experts, openRequests, max }: {
       <CardHeader
         icon={<HandshakeIcon weight="duotone" className="size-5" />}
         title={t("mentoring.askTitle")}
-        description={t("mentoring.askDescription")}
+        description={t(college ? "mentoring.askDescriptionCollege" : "mentoring.askDescription")}
       />
       <CardBody className="space-y-4">
         <p className="rounded-[var(--radius-md)] border border-border bg-surface-muted p-3 text-sm leading-relaxed text-fg-muted">
           {/* One paragraph — the bold spans went with the fragments. */}
-          {t("mentoring.askExplainer")}
+          {t(own ? "mentoring.askExplainerOwn" : college ? "mentoring.askExplainerUnder18" : "mentoring.askExplainer")}
         </p>
 
         {atLimit ? (
           <p className="text-sm text-fg-muted">
             {openRequests === 1
-              ? t("mentoring.atLimitOne")
-              : t("mentoring.atLimitMany", { count: openRequests })}
+              ? t(college ? "mentoring.atLimitCollegeOne" : "mentoring.atLimitOne")
+              : t(college ? "mentoring.atLimitCollegeMany" : "mentoring.atLimitMany", { count: openRequests })}
           </p>
         ) : (
           <>
@@ -114,7 +118,7 @@ export function AskForm({ experts, openRequests, max }: {
                   error={error ?? undefined}
                   maxLength={1000}
                   onChange={(e) => setWhy(e.target.value)}
-                  hint={t("mentoring.helpHint")}
+                  hint={t(college ? "mentoring.helpHintCollege" : "mentoring.helpHint")}
                 />
                 <Button
                   loading={pending}
@@ -132,7 +136,7 @@ export function AskForm({ experts, openRequests, max }: {
                       }
                       toast({
                         tone: "ok",
-                        title: t("mentoring.sentToSchool"),
+                        title: t(college ? "mentoring.sentToCollege" : "mentoring.sentToSchool"),
                         description: t("mentoring.willLetYouKnow"),
                       });
                       setChosen(null);
@@ -141,7 +145,7 @@ export function AskForm({ experts, openRequests, max }: {
                     });
                   }}
                 >
-                  {t("mentoring.askYourSchool")}
+                  {t(college ? "mentoring.askYourCollege" : "mentoring.askYourSchool")}
                 </Button>
               </>
             )}

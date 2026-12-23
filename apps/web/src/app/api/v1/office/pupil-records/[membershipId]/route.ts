@@ -1,6 +1,6 @@
 import { pupilRecordSaveSchema, pupilRecordViewSchema } from "@edulink/contracts";
 import { requireApiRole } from "@/lib/tenancy";
-import { pupilRecordFor, savePupilRecord } from "@/lib/pupil-records";
+import { pupilRecordFor, savePupilRecord, withoutCategorySentBack } from "@/lib/pupil-records";
 import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
@@ -20,7 +20,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ mem
   try {
     const ctx = await requireApiRole("ADMIN", "PRINCIPAL");
     const { membershipId } = await params;
-    const parsed = pupilRecordSaveSchema.safeParse((await readJson(request)) ?? {});
+    const parsed = pupilRecordSaveSchema.safeParse(await withoutCategorySentBack(membershipId, (await readJson(request)) ?? {}));
     if (!parsed.success) return apiInvalid(parsed);
     return ok(pupilRecordViewSchema.parse(await savePupilRecord(ctx, membershipId, parsed.data)));
   } catch (error) {

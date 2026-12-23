@@ -17,7 +17,9 @@ import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { benchmarkStatus } from "@/lib/iqac-benchmarks";
 import { BenchmarkLabel } from "@/components/iqac/benchmark-status";
+import { yearsLine } from "@/components/iqac/predictor-cycle";
 import { institutionKindOf } from "@/lib/modules";
+import { TeachersNeeded, TeachersNotes } from "@/components/academics/load";
 import { principalCollege, type ApprovalLine } from "@/lib/college-principal";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -26,13 +28,18 @@ import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { formatDateKey } from "@/lib/dates";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { StreamHome } from "@/components/college/stream-home";
+import { firstYearNote } from "@/components/exam-cell/parts";
+import { ATTAINMENT_MADE_KEY } from "@/components/academics/parts";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("collegeHub.title") };
 }
+
+const DAY = { day: "2-digit", month: "2-digit", year: "numeric" } as const;
 
 const APPROVAL_KEY: Record<ApprovalLine["key"], TranslationKey> = {
   leave: "collegeHub.approvalLeave",
@@ -96,13 +103,13 @@ export default async function PrincipalCollegePage() {
 
       {/* ---------------- the college at a glance ---------------- */}
       <section aria-labelledby="glance" className="space-y-3">
-        <h2 id="glance" className="text-base font-semibold text-fg">{t("collegeHub.glanceTitle", { date: c.today })}</h2>
+        <h2 id="glance" className="text-base font-semibold text-fg">{t("collegeHub.glanceTitle", { date: formatDateKey(c.today, DAY) })}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {g.faculty ? (
             <StatTile
               icon={<ChalkboardTeacherIcon weight="duotone" className="size-5" />}
               label={t("collegeHub.facultyPresent")}
-              value={g.faculty.closed ? "—" : t("collegeHub.ofTotal", { n: g.faculty.present, total: g.faculty.total })}
+              value={g.faculty.closed ? "—" : g.faculty.total === 0 ? t("staff.rosterEmpty") : t("collegeHub.ofTotal", { n: g.faculty.present, total: g.faculty.total })}
               hint={g.faculty.closed ? t("collegeHub.closedToday") : t("collegeHub.facultyHint", { leave: g.faculty.onLeave, absent: g.faculty.absent, unmarked: g.faculty.unmarked })}
             />
           ) : null}
@@ -111,20 +118,23 @@ export default async function PrincipalCollegePage() {
               icon={<BankIcon weight="duotone" className="size-5" />}
               label={t("collegeHub.feesCollected", { year: g.fees.year ?? "—" })}
               value={money(g.fees.collectedPaise)}
-              hint={t("collegeHub.feesHint", { demand: money(g.fees.demandPaise), outstanding: money(g.fees.outstandingPaise), defaulters: g.fees.defaulters })}
+              hint={<>
+                {t("collegeHub.feesHint", { demand: money(g.fees.demandPaise), outstanding: money(g.fees.outstandingPaise), defaulters: g.fees.defaulters })}
+                {g.fees.depositsInFees.demandedPaise > 0 ? <span className="block">{t("collegeHub.feesDeposits", { demanded: money(g.fees.depositsInFees.demandedPaise), collected: money(g.fees.depositsInFees.collectedPaise) })}</span> : null}
+              </>}
               tone={g.fees.outstandingPaise > 0 ? "warn" : "ok"}
             />
           ) : null}
           {g.scholarships ? (
             <StatTile
               icon={<GraduationCapIcon weight="duotone" className="size-5" />}
-              label={t("collegeHub.scholarships")}
+              label={t("collegeHub.scholarships", { year: g.scholarships.year })}
               value={money(g.scholarships.disbursedPaise)}
               hint={t("collegeHub.scholarshipsHint", { applied: g.scholarships.applied, sanctioned: g.scholarships.sanctioned, disbursed: g.scholarships.disbursed, sanctionedAmount: money(g.scholarships.sanctionedPaise) })}
             />
           ) : null}
           {g.hostel ? (
-            <StatTile icon={<UsersThreeIcon weight="duotone" className="size-5" />} label={t("collegeHub.hostel")} value={`${g.hostel.occupancyPercent} %`} hint={t("collegeHub.hostelHint", { occupied: g.hostel.occupied, beds: g.hostel.beds })} />
+            <StatTile icon={<UsersThreeIcon weight="duotone" className="size-5" />} label={t("collegeHub.hostel")} value={g.hostel.beds === 0 ? "—" : `${g.hostel.occupancyPercent} %`} hint={g.hostel.beds === 0 ? t("collegeOffice.htNoBeds") : t("collegeHub.hostelHint", { occupied: g.hostel.occupied, beds: g.hostel.beds })} />
           ) : null}
           {g.grievances ? (
             <StatTile icon={<CheckSquareIcon weight="duotone" className="size-5" />} label={t("collegeHub.grievances")} value={String(g.grievances.open)} hint={t("collegeHub.grievancesHint", { overdue: g.grievances.overdue })} tone={g.grievances.overdue > 0 ? "danger" : "neutral"} />
@@ -135,14 +145,14 @@ export default async function PrincipalCollegePage() {
               icon={<MedalIcon weight="duotone" className="size-5" />}
               label={t("collegeHub.predictor")}
               value={g.predictor.cycle.cgpa === null ? "—" : `${g.predictor.cycle.cgpa.toFixed(2)} · ${g.predictor.cycle.grade ?? "—"}`}
-              hint={g.predictor.nextBand ? t("collegeHub.nextBand", { grade: g.predictor.nextBand.grade, distance: g.predictor.nextBand.distance.toFixed(2) }) : t("collegeHub.notAScore")}
+              hint={g.predictor.cycle.ownManual ?? [g.predictor.nextBand ? t("collegeHub.nextBand", { grade: g.predictor.nextBand.grade, distance: g.predictor.nextBand.distance.toFixed(2) }) : t("collegeHub.notAScore"), yearsLine(t, g.predictor.cycle)].filter(Boolean).join(" · ")}
               tone="accent"
             />
           ) : null}
-          {g.nirf ? <StatTile icon={<GaugeIcon weight="duotone" className="size-5" />} label={t("collegeHub.nirf")} value={g.nirf.partial.toFixed(2)} hint={t("collegeHub.nirfHint", { covered: g.nirf.coveredMarks })} /> : null}
+          {g.nirf ? <StatTile icon={<GaugeIcon weight="duotone" className="size-5" />} label={t("collegeHub.nirf")} value={g.nirf.basis?.noEstimate ? "—" : g.nirf.partial.toFixed(2)} hint={[g.nirf.basis?.noEstimate ?? t("collegeHub.nirfHint", { covered: g.nirf.coveredMarks }), g.nirf.basis?.lines[0]].filter(Boolean).join(" · ")} /> : null}
         </div>
         {/* G4-15: the predicted grade and the NIRF figure are provisional until the IQAC coordinator signs the benchmark list. */}
-        {g.predictor?.cycle || g.nirf ? (
+        {(g.predictor?.cycle && !g.predictor.cycle.ownManual) || g.nirf ? (
           <div className="text-sm text-fg-muted">
             <BenchmarkLabel t={t} status={await benchmarkStatus(ctx.schoolId)} />
           </div>
@@ -212,7 +222,7 @@ export default async function PrincipalCollegePage() {
                   {c.results.byDepartment.map((d) => (
                     <tr key={d.departmentId} className="border-t border-border">
                       <td className={TD}>{d.name}</td>
-                      <td className={NUM}>{d.appeared ? t("collegeHub.passRateLine", { passed: d.passed, appeared: d.appeared, rate: d.passRatePercent }) : "—"}</td>
+                      <td className={NUM}>{d.appeared ? t("collegeHub.passRateLine", { passed: d.passed, appeared: d.appeared, rate: d.passRatePercent }) : "—"}{d.repeat ? <span className="block text-xs text-fg-muted">{t("collegeHub.repeatLine", { passed: d.repeat.passed, appeared: d.repeat.appeared })}</span> : null}</td>
                       <td className={NUM}>{d.openBacklogs}</td>
                       <td className={TD}>{d.toppers.slice(0, 3).map((x) => t("collegeHub.topperOne", { name: x.name, sgpa: x.sgpa.toFixed(2) })).join(", ") || "—"}</td>
                     </tr>
@@ -222,21 +232,22 @@ export default async function PrincipalCollegePage() {
             </TableScroll>
           ) : null}
           {c.results.analytics?.firstYear.appeared ? (
-            <p className="text-sm text-fg-muted">{t("collegeHub.firstYear", { appeared: c.results.analytics.firstYear.appeared, api: c.results.analytics.firstYear.api ?? "—", success: c.results.analytics.firstYear.successRatePercent ?? "—" })}</p>
+            <p className="text-sm text-fg-muted">{t("collegeHub.firstYear", { appeared: c.results.analytics.firstYear.appeared, api: c.results.analytics.firstYear.api ?? "—", success: c.results.analytics.firstYear.successRatePercent ?? "—" })} {firstYearNote(t, c.results.analytics.firstYear)}</p>
           ) : null}
           {c.results.analytics && c.results.analytics.trend.length > 1 ? (
             <p className="text-sm text-fg-muted">{t("collegeHub.trend", { list: c.results.analytics.trend.map((x) => `${x.sessionName} ${x.passRatePercent} %`).join(" · ") })}</p>
           ) : null}
           <div>
             <h3 className="mb-1 text-sm font-semibold">{t("collegeHub.attainmentTitle")}</h3>
+            {c.results.attainment.length ? <p className="mb-1 text-sm text-fg-muted">{t("collegeHub.attainmentNote")}</p> : null}
             {c.results.attainment.length === 0 ? (
               <p className="text-sm text-fg-muted">{t("collegeHub.attainmentNone")}</p>
             ) : (
               <ul className="space-y-1 text-sm">
                 {c.results.attainment.map((a) => (
                   <li key={a.offeringId}>
-                    <span className="font-medium">{a.code}</span>{" "}
-                    <span className="text-fg-muted">{a.pos.length ? a.pos.map((p) => `${p.code} ${p.attainment ?? "—"}`).join(" · ") : t("collegeHub.attainmentCosOnly", { n: a.cos.length })}</span>
+                    <span className="font-medium">{[a.code, a.divisionName].filter(Boolean).join(" · ")}</span>{" "}
+                    <span className="text-fg-muted">{a.pos.length ? a.pos.map((p) => `${p.code} ${p.attainment ?? "—"}`).join(" · ") : t("collegeHub.attainmentCosOnly", { n: a.cos.length })} · {t(ATTAINMENT_MADE_KEY[a.basis ?? "UNSET"], { internal: 100 - (a.rules?.finalPercent ?? 0), final: a.rules?.finalPercent ?? 0 })}{a.rules?.surveyPercent && a.cos.some((x) => x.indirect !== null) ? ` · ${t("collegeHub.attainmentMadeSurvey", { survey: a.rules.surveyPercent })}` : ""}</span>
                   </li>
                 ))}
               </ul>
@@ -254,13 +265,11 @@ export default async function PrincipalCollegePage() {
             {c.faculty.ratios.map((r) => (
               <li key={r.departmentId} className="flex flex-wrap items-center justify-between gap-2">
                 <span>{r.name}</span>
-                <span className="flex items-center gap-2 text-fg-muted">
-                  {t("collegeHub.ratioLine", { students: r.students, faculty: r.faculty, per: r.perFaculty ?? "—" })}
-                  <Badge tone={r.withinNorm ? "ok" : "warn"}>{t(r.withinNorm ? "collegeHub.withinNorm" : "collegeHub.overNorm", { norm: r.norm })}</Badge>
-                </span>
+                <TeachersNeeded t={t} ratio={r} />
               </li>
             ))}
           </ul>
+          <TeachersNotes t={t} ratios={c.faculty.ratios} />
           {c.faculty.load.length ? (
             <p className="text-fg-muted">{t("collegeHub.loadLine", { over: c.faculty.load.filter((l) => l.state === "OVER").length, under: c.faculty.load.filter((l) => l.state === "UNDER").length, total: c.faculty.load.length })}</p>
           ) : null}
@@ -280,7 +289,7 @@ export default async function PrincipalCollegePage() {
                 {c.governance.committees.map((m) => (
                   <li key={m.id} className="flex justify-between gap-3">
                     <span>{m.name}</span>
-                    <span className="text-fg-muted">{m.meetings[0] ? t("collegeHub.lastMet", { date: String(m.meetings[0].at).slice(0, 10) }) : t("collegeHub.neverMet")}</span>
+                    <span className="text-fg-muted">{m.meetings[0] ? t("collegeHub.lastMet", { date: formatDateKey(m.meetings[0].at.slice(0, 10), DAY) }) : t("collegeHub.neverMet")}</span>
                   </li>
                 ))}
               </ul>
@@ -296,7 +305,7 @@ export default async function PrincipalCollegePage() {
           <CardHeader icon={<BriefcaseIcon weight="duotone" className="size-5" />} title={t("collegeHub.placementTitle")} />
           <CardBody className="space-y-1 text-sm">
             {c.placement?.on ? (
-              <p>{t("collegeHub.placementLine", { batch: c.placement.batchYear ?? "—", placed: c.placement.placed, finalYear: c.placement.finalYear, pct: c.placement.placedPct ?? "—", open: c.placement.drivesOpen, offers: c.placement.offers })}</p>
+              <p>{c.placement.finalYear === 0 ? t("collegeHub.placementNoBatch", { open: c.placement.drivesOpen, offers: c.placement.offers }) : t("collegeHub.placementLine", { batch: c.placement.batchYear ?? "—", placed: c.placement.placed, finalYear: c.placement.finalYear, pct: c.placement.placedPct ?? "—", open: c.placement.drivesOpen, offers: c.placement.offers })}</p>
             ) : (
               <p className="text-fg-muted">{t("collegeHub.placementOff")}</p>
             )}
@@ -322,10 +331,12 @@ export default async function PrincipalCollegePage() {
                   <tr>
                     <th className={TH}>{t("collegeHub.year")}</th>
                     <th className={TH}>{t("collegeHub.feesDemanded")}</th>
-                    <th className={TH}>{t("collegeHub.feesReceived")}</th>
+                    <th className={TH}>{t("collegeHub.feesFromFamilies")}</th>
                     <th className={TH}>{t("collegeHub.scholarshipsReceived")}</th>
                     <th className={TH}>{t("collegeHub.salaries")}</th>
                     <th className={TH}>{t("collegeHub.purchases")}</th>
+                    <th className={TH}>{t("collegeHub.depositsReceived")}</th>
+                    <th className={TH}>{t("collegeHub.depositsReturned")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -337,6 +348,8 @@ export default async function PrincipalCollegePage() {
                       <td className={NUM}>{money(y.scholarshipsDisbursedPaise)}</td>
                       <td className={NUM}>{money(y.salariesPaise)}</td>
                       <td className={NUM}>{money(y.purchasesPaise)}</td>
+                      <td className={NUM}>{money(y.depositsReceivedPaise)}</td>
+                      <td className={NUM}>{money(y.depositsReturnedPaise)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -344,7 +357,7 @@ export default async function PrincipalCollegePage() {
             </TableScroll>
           )}
           {c.money.payrollByDepartment && c.money.payrollByDepartment.length > 0 ? (
-            <p className="text-sm text-fg-muted">{t("collegeHub.payrollLine", { month: c.money.latestPayrollMonth ?? "—", list: c.money.payrollByDepartment.map((d) => `${d.department || "—"} ${money(d.grossPaise + d.employerPaise)}`).join(" · ") })}</p>
+            <p className="text-sm text-fg-muted">{t("collegeHub.payrollLine", { month: c.money.latestPayrollMonth ?? "—", list: c.money.payrollByDepartment.map((d) => `${d.departmentName ?? t(d.department === "PRINCIPAL" ? "iqac.designation.PRINCIPAL" : (`payroll.dept${d.department}` as TranslationKey))} ${money(d.grossPaise + d.employerPaise)}`).join(" · ") })}</p>
           ) : null}
           <p className="text-sm text-fg-muted">{t("collegeHub.noMoneyMoves")}</p>
         </CardBody>
@@ -353,7 +366,7 @@ export default async function PrincipalCollegePage() {
       {/* ---------------- the accreditation file ---------------- */}
       {c.accreditation ? (
         <Card>
-          <CardHeader icon={<MedalIcon weight="duotone" className="size-5" />} title={t("collegeHub.accreditationTitle")} description={c.school.naacGrade ? t("collegeHub.naacLine", { grade: c.school.naacGrade, until: c.school.naacValidUntil ?? "—" }) : t("collegeHub.accreditationBody")} action={<Button asChild size="sm" variant="secondary"><Link href="/principal/accreditation">{t("collegeHub.openAccreditation")}</Link></Button>} />
+          <CardHeader icon={<MedalIcon weight="duotone" className="size-5" />} title={t("collegeHub.accreditationTitle")} description={c.school.naacGrade ? t("collegeHub.naacLine", { grade: c.school.naacGrade, until: c.school.naacValidUntil ? formatDateKey(c.school.naacValidUntil, DAY) : "—" }) : t("collegeHub.accreditationBody")} action={<Button asChild size="sm" variant="secondary"><Link href="/principal/accreditation">{t("collegeHub.openAccreditation")}</Link></Button>} />
           <CardBody>
             {c.accreditation.length === 0 ? (
               <p className="text-sm text-fg-muted">{t("collegeHub.filingsNone")}</p>

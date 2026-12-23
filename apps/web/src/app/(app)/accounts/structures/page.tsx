@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { StackIcon } from "@phosphor-icons/react/ssr";
 import { COLLEGE_CATEGORIES, isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf } from "@/lib/modules";
-import { listCollegeStructures, officeSettings } from "@/lib/college-fees";
+import { listCollegeStructures, officeSettings, yearsToConfirm } from "@/lib/college-fees";
+import { studentsNotPlaced } from "@/lib/college-placing";
 import { listHeads } from "@/lib/fees";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { SelectField, TextField } from "@/components/ui/field";
+import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { CATEGORY_KEY, Flash, Hidden, NotCollege, Table, day, money } from "@/components/college-office/parts";
 import { officeSettingsAction, raiseDemandsAction, structureAction } from "../actions";
@@ -36,6 +38,8 @@ export default async function StructuresPage({ searchParams }: { searchParams: P
   const [list, heads, programmes, settings] = await Promise.all([listCollegeStructures(ctx), listHeads(ctx.schoolId), db.programme.findMany({ where: { schoolId: ctx.schoolId, archivedAt: null }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true } }), officeSettings(ctx.schoolId)]);
   const name = new Map(programmes.map((p) => [p.id, `${p.code} · ${p.name}`]));
   const canWrite = ctx.role !== "PRINCIPAL";
+  const toConfirm = canWrite ? await yearsToConfirm(ctx) : [];
+  const notPlaced = canWrite ? await studentsNotPlaced(ctx.schoolId) : [];
   const back = "/accounts/structures";
   return (
     <div className="space-y-6">
@@ -47,7 +51,7 @@ export default async function StructuresPage({ searchParams }: { searchParams: P
           {list.structures.length === 0 ? (
             <EmptyState title={t("collegeOffice.structuresEmpty")} description={t("collegeOffice.structuresEmptyBody")} action={<Button asChild size="sm"><a href="#new-structure">{t("collegeOffice.structureNew")}</a></Button>} />
           ) : (
-            <Table head={[t("collegeOffice.colProgramme"), t("collegeOffice.colYear"), t("collegeOffice.colCategory"), t("collegeOffice.colApproval"), t("collegeOffice.colTerms"), t("collegeOffice.colTotal"), t("collegeOffice.colStudents")]} testId="college-structures">
+            <Table head={[t("collegeOffice.colProgramme"), t("collegeOffice.colYear"), t("collegeOffice.feeGroup"), t("collegeOffice.colApproval"), t("collegeOffice.colTerms"), t("collegeOffice.colTotal"), t("collegeOffice.colStudents")]} testId="college-structures">
               {list.structures.map((s) => (
                 <tr key={s.id}>
                   <td className="py-2 pr-3">{name.get(s.programmeId) ?? "—"}</td>
@@ -61,9 +65,32 @@ export default async function StructuresPage({ searchParams }: { searchParams: P
               ))}
             </Table>
           )}
+          {notPlaced.length > 0 ? (
+            <div className="mt-4 rounded-[var(--radius-md)] border border-border p-3 text-sm" data-testid="not-placed">
+              <h3 className="font-medium">{t("collegeOffice.notPlacedTitle", { n: notPlaced.length })}</h3>
+              <p className="mt-1 text-fg-muted">{t("collegeOffice.notPlacedBody")}</p>
+              <ul className="mt-2 max-h-48 overflow-y-auto">
+                {notPlaced.slice(0, 50).map((s) => <li key={s.studentMembershipId}>{s.name}</li>)}
+              </ul>
+              {notPlaced.length > 50 ? <p className="mt-1">{t("collegeOffice.placingAndMore", { n: notPlaced.length - 50 })}</p> : null}
+              {ctx.role === "ADMIN" ? <Button asChild size="sm" variant="secondary" className="mt-3"><Link href="/admin/academics/placing">{t("collegeOffice.notPlacedOpen")}</Link></Button> : null}
+            </div>
+          ) : null}
           {canWrite ? (
             <ActionForm action={raiseDemandsAction} className="mt-4">
               <Hidden fields={{ back }} />
+              {toConfirm.length > 0 ? (
+                <fieldset className="mb-4 rounded-[var(--radius-md)] border border-border p-3" data-testid="years-to-confirm">
+                  <legend className="px-1 text-sm font-medium">{t("collegeOffice.yearConfirmTitle")}</legend>
+                  <p className="text-sm text-fg-muted">{t("collegeOffice.yearConfirmBody")}</p>
+                  {toConfirm.map((s) => (
+                    <label key={s.studentMembershipId} className="flex min-h-11 items-center gap-2 text-sm">
+                      <input type="checkbox" name="yearConfirmedFor" value={s.studentMembershipId} />
+                      {t("collegeOffice.yearConfirmLine", { name: s.name, saved: s.savedYear, entry: s.yearByEntry })}
+                    </label>
+                  ))}
+                </fieldset>
+              ) : null}
               <Button type="submit" variant="primary">{t("collegeOffice.raiseDemands")}</Button>
               <p className="mt-2 text-xs text-fg-muted">{t("collegeOffice.raiseDemandsHint")}</p>
             </ActionForm>
@@ -87,7 +114,7 @@ export default async function StructuresPage({ searchParams }: { searchParams: P
                   ))}
                 </SelectField>
                 <TextField name="yearOfStudy" type="number" min={1} max={6} required defaultValue={1} label={t("collegeOffice.colYear")} />
-                <SelectField name="category" required label={t("collegeOffice.colCategory")}>
+                <SelectField name="category" required label={t("collegeOffice.feeGroup")}>
                   {COLLEGE_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
                       {t(CATEGORY_KEY(c))}
@@ -100,7 +127,7 @@ export default async function StructuresPage({ searchParams }: { searchParams: P
                   <fieldset key={n} className="grid gap-3 rounded-[var(--radius-md)] border border-border p-3 sm:col-span-2 sm:grid-cols-3">
                     <legend className="px-1 text-sm font-medium">{t("collegeOffice.termN", { n })}</legend>
                     <TextField name={`term${n}Label`} required={n === 1} label={t("collegeOffice.termLabel")} defaultValue={n === 1 ? t("collegeOffice.termOdd") : t("collegeOffice.termEven")} />
-                    <TextField name={`term${n}Due`} type="date" required={n === 1} label={t("collegeOffice.termDue")} />
+                    <DateField name={`term${n}Due`} required={n === 1} label={t("collegeOffice.termDue")} />
                     <div className="sm:col-span-3 grid gap-3 sm:grid-cols-3">
                       {heads.filter((h) => !h.retiredAt).map((h) => (
                         <TextField key={h.id} name={`term${n}_${h.id}`} inputMode="decimal" label={[h.name, h.code].join(" · ")} />

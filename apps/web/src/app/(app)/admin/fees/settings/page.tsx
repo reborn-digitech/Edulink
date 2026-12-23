@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CreditCardIcon, QrCodeIcon } from "@phosphor-icons/react/ssr";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { feeSettings } from "@/lib/fees";
 import { currentAcademicYear } from "@/lib/academic-year";
@@ -26,18 +27,19 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FeeSettingsPage() {
   const t = await getT();
   const ctx = await requireRole("ADMIN", "ACCOUNTS");
-  const [s, year, school] = await Promise.all([feeSettings(ctx.schoolId), currentAcademicYear(ctx.schoolId), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } })]);
+  const [s, year, school] = await Promise.all([feeSettings(ctx.schoolId), currentAcademicYear(ctx.schoolId), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, kind: true } })]);
+  const college = isCollegeKind(school.kind);
   const base = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const webhookUrl = `${base}/api/webhooks/razorpay/${ctx.schoolId}`;
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <PageHeader title={t("fees.settingsTitle")} description={t("fees.settingsIntro")} back={{ href: "/admin/fees", label: t("fees.title") }} />
+      <PageHeader title={t("fees.settingsTitle")} description={t(college ? "fees.settingsIntroCollege" : "fees.settingsIntro")} back={{ href: "/admin/fees", label: t("fees.title") }} />
 
       <Card>
         <CardHeader icon={<QrCodeIcon weight="duotone" className="size-5" />} title={t("fees.upiTitle")} action={s.upiId ? <Badge tone="ok">{s.upiId}</Badge> : undefined} />
         <CardBody>
-          <SettingsForms initial={{ upiId: s.upiId ?? "", upiPayee: s.upiPayee ?? "", receiptPrefix: s.receiptPrefix, bankNote: s.bankNote ?? "", pupilFeeViewAge: s.pupilFeeViewAge === null ? "" : String(s.pupilFeeViewAge) }} yearName={year?.name ?? "—"} />
+          <SettingsForms initial={{ upiId: s.upiId ?? "", upiPayee: s.upiPayee ?? "", receiptPrefix: s.receiptPrefix, bankNote: s.bankNote ?? "", pupilFeeViewAge: s.pupilFeeViewAge === null ? "" : String(s.pupilFeeViewAge) }} yearName={year?.name ?? "—"} college={college} />
         </CardBody>
       </Card>
 
@@ -45,7 +47,7 @@ export default async function FeeSettingsPage() {
         <CardHeader
           icon={<CreditCardIcon weight="duotone" className="size-5" />}
           title={t("fees.gatewayTitle")}
-          description={t("fees.gatewayIntro")}
+          description={t(college ? "fees.gatewayIntroCollege" : "fees.gatewayIntro")}
           action={s.gateway ? <Badge tone="ok">{s.gateway.mode === "LIVE" ? t("fees.gatewayLive") : t("fees.gatewayTest")}</Badge> : undefined}
         />
         <CardBody className="space-y-4">

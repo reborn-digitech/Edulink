@@ -104,6 +104,7 @@ export default async function AdminAlumniPage({ searchParams }: { searchParams: 
             </label>
             <input id="alumni-q" name="q" defaultValue={q ?? ""} placeholder={t("alumni.adminSearch")} className={fieldClass()} />
           </form>
+          {view.found > view.alumni.length && <p className="text-sm text-fg-muted">{t("alumni.adminShownOf", { shown: view.alumni.length, total: view.found })}</p>}
           {view.alumni.length === 0 ? (
             <EmptyState icon={<GraduationCapIcon weight="duotone" className="size-8" />} title={t("alumni.adminNoAlumni")} />
           ) : (

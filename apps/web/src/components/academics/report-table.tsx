@@ -2,7 +2,7 @@ import type { z } from "zod";
 import type { attendanceReportSchema } from "@edulink/contracts";
 import { EmptyState } from "@/components/ui/states";
 import { NUM, TD, TH } from "@/components/module-flash";
-import { StandingBadge } from "./parts";
+import { attendedText, ByKind, percentText, StandingBadge } from "./parts";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { TableScroll } from "@/components/ui/table-scroll";
 
@@ -29,8 +29,8 @@ export function AttendanceReportTable({ t, rows, formatAt }: { t: Translate; row
             <tr key={`${r.offeringId}|${r.studentMembershipId}`}>
               <td className={TD}>{r.name}</td>
               <td className={TD}>{r.courseCode}</td>
-              <td className={NUM}>{t("academics.attendedOf", { attended: r.attended, held: r.held })}</td>
-              <td className={NUM}>{r.percent === null ? "—" : `${r.percent}%`}</td>
+              <td className={NUM}><ByKind t={t} a={r}>{(x) => attendedText(t, x)}</ByKind></td>
+              <td className={NUM}><ByKind t={t} a={r}>{(x) => percentText(x.percent)}</ByKind></td>
               <td className={TD}>
                 <StandingBadge t={t} a={r} />
               </td>

@@ -10,7 +10,7 @@ import { ModuleOff } from "@/components/module-off";
 import { RecordsFlash } from "@/components/stream-records/flash";
 import { dutyPageContext } from "@/components/stream-records/duty-page";
 import { examSquadDesk } from "@/lib/duty-desks";
-import { db } from "@/lib/db";
+import { momentFormatter } from "@/lib/school-zone";
 import { formatDateKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { squadVisitAction } from "../actions";
@@ -33,8 +33,8 @@ export default async function ExamSquadPage({ searchParams }: { searchParams: Pr
   const locale = await getLocale();
   if (!moduleOn) return <ModuleOff page module="EXAMS" t={t} college />;
   const params = await searchParams;
-  const [d, school] = await Promise.all([examSquadDesk(ctx), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } })]);
-  const when = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: school.timezone }).format(new Date(iso));
+  const d = await examSquadDesk(ctx);
+  const when = await momentFormatter(ctx.schoolId);
   const holder = ctx.role === "FACULTY" || ctx.role === "HOD";
   const halls = d.papers.flatMap((p) => (p.halls.length ? p.halls.map((h) => ({ value: `${p.scheduleId}|${h.id}`, label: [p.courseCode, h.name, when(p.at)].join(" · ") })) : [{ value: `${p.scheduleId}|`, label: [p.courseCode, when(p.at)].join(" · ") }]));
   return (

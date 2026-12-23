@@ -265,7 +265,9 @@ describe("mentoring: a pupil asks, the office agrees, the guardian agrees, the g
     await asTeacher();
     const teacher = communityMentoringOptionsSchema.parse(await (await optionsGet()).json());
     expect(teacher.pairing.pupils.map((x) => x.id).sort()).toEqual([pupilMembershipId, pupil2MembershipId].sort());
-    expect(teacher.pairing.experts.map((e) => e.id)).toEqual(expect.arrayContaining([expertProfileId, sessionsExpertProfileId]));
+    expect(teacher.pairing.experts.map((e) => e.id)).toContain(expertProfileId);
+    // The pairing refuses an expert who gives sessions alone, so the list to choose from leaves them out.
+    expect(teacher.pairing.experts.map((e) => e.id)).not.toContain(sessionsExpertProfileId);
     expect(teacher.askable).toEqual([]);
 
     await asParent();

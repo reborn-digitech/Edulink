@@ -104,6 +104,12 @@ describe("one vacancy", () => {
     expect(mockRouter.push).toHaveBeenCalledWith({ pathname: "/(app)/enquiries/detail", params: { enquiryId: "eq1" } });
   });
 
+  it("a lecturer named as its contact reads the enquiries, and is offered no school page, which is closed to them", async () => {
+    await mountStaff(<VacancyDetail />, "FACULTY", { [`GET ${PATH}`]: () => json(OURS) });
+    expect(await screen.findByRole("button", { name: /^ZZ Candidate, / })).toBeTruthy();
+    expect(screen.queryByText("View school profile")).toBeNull();
+  });
+
   it("a poster with nothing drawn yet is told so", async () => {
     await mountStaff(<VacancyDetail />, "PRINCIPAL", { [`GET ${PATH}`]: () => json({ ...OURS, status: "OPEN", enquiryCount: 0, enquiries: [] }) });
     expect(await screen.findByText("No enquiries yet · Contact: ZZ Head")).toBeTruthy();

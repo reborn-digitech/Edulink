@@ -8,6 +8,7 @@ import { TextField, DateField } from "@/components/ui/field";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { ModuleFlash, NUM, TD, TH } from "@/components/module-flash";
 import { DeskFrame, deskContext } from "@/components/library/desk";
+import { fieldClass } from "@/components/ui/field-class";
 import { readingRoomDay } from "@/lib/reading-room";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { formatDateKey, formatInZone } from "@/lib/dates";
@@ -92,11 +93,22 @@ export default async function ReadingRoomPage({ searchParams }: { searchParams: 
                       </td>
                       <td className={TD}>{time(v.inAt)}</td>
                       <td className={TD}>{v.outAt ? time(v.outAt) : <Badge tone={r.today ? "ok" : "warn"} size="sm">{r.today ? t("readingRoom.inside") : t("readingRoom.notSignedOut")}</Badge>}</td>
-                      <td className={NUM}>{v.minutes}</td>
+                      {/* An earlier day's visit never signed out has no length: nobody knows when the reader left. */}
+                      <td className={NUM}>{v.outAt || r.today ? v.minutes : "—"}</td>
                       <td className={TD}>
                         {!v.outAt && r.canRecord ? (
                           <form action={readingRoomScanAction}>
                             <input type="hidden" name="membershipId" value={v.membershipId} />
+                            {r.askOutTime ? (
+                              // A forgotten sign-out of an earlier day (EXTRA-C07): the desk writes when the reader left, never "now".
+                              <span className="mb-1.5 block">
+                                <input type="hidden" name="day" value={r.dayKey} />
+                                <label className="text-xs text-fg-muted">
+                                  {t("readingRoom.fieldLeftAt")}
+                                  <input type="time" name="outTime" required className={fieldClass("mt-1 block w-auto")} />
+                                </label>
+                              </span>
+                            ) : null}
                             <Button type="submit" name="action" value="OUT" size="sm" variant="secondary" aria-label={t("readingRoom.signOutName", { name: v.name })}>{t("readingRoom.signOut")}</Button>
                           </form>
                         ) : null}

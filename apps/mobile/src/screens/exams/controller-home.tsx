@@ -89,7 +89,7 @@ function LatestRun({ session }: { session: ExamSessionRow }) {
         {`${t("examCell.runNumber", { number: run.number })} · ${t(RUN_STATUS_KEY[run.status])}${when}`}
       </Text>
       <Text variant="xs" tone="muted">
-        {t("examCell.runSummary", { students: run.students, passed: run.passed, atkt: run.atkt, failed: run.failed, rate: run.passRatePercent })}
+        {t(run.appeared === undefined ? "examCell.runSummary" : "examCell.runSummarySat", { appeared: run.appeared ?? 0, students: run.students, passed: run.passed, atkt: run.atkt, failed: run.failed, rate: run.passRatePercent })}
       </Text>
       {waits ? (
         <Text variant="xs" tone="warn">

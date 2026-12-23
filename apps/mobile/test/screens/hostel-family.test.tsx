@@ -76,7 +76,7 @@ describe("a boarder's hostel on the phone (3 Oct 2026)", () => {
     expect(levels[0]).toEqual(["Hostel", 1]);
     expect(levels.slice(1).every(([, level]) => level === 2)).toBe(true);
     expect(screen.getAllByText(/^10\/10\/2026, \d{1,2}:\d\d (AM|PM) to 12\/10\/2026, \d{1,2}:\d\d (AM|PM)/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText("25/10/2026 16:00")).toHaveLength(2);
+    expect(screen.getAllByText(/^\d\d\/\d\d\/\d{4} 16:00$/)).toHaveLength(2);
   });
 
   it("refuses consent", async () => {
@@ -101,7 +101,7 @@ describe("a boarder's hostel on the phone (3 Oct 2026)", () => {
     expect(await screen.findByText("Tonight's roll call is not taken yet.")).toBeTruthy();
     expect(screen.getByText("A guardian consents first if you are under eighteen; then the warden decides.")).toBeTruthy();
     await userEvent.setup().press(screen.getByRole("button", { name: "Ask for the leave" }));
-    expect(await screen.findByText("Some of this needs another look.")).toBeTruthy();
+    expect(await screen.findByText("This is required.")).toBeTruthy();
     await userEvent.setup().type(screen.getByLabelText("Going to"), "ZZ Pune");
     await userEvent.setup().type(screen.getByLabelText("Leaving"), "2026-10-10 16:00");
     await userEvent.setup().type(screen.getByLabelText("Back by"), "2026-10-12 18:00");

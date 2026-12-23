@@ -1,3 +1,4 @@
+import { Linking } from "react-native";
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { enquiriesPageSchema } from "@edulink/contracts";
 import { Enquiries } from "@/screens/shared/enquiries";
@@ -69,6 +70,16 @@ describe("enquiries", () => {
     mockRouter.push.mockClear();
     await fireEvent.press(screen.getAllByRole("button", { name: "Explore schools" })[0]!);
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/explore");
+  });
+
+  it("a head of department named as admissions contact sees how many website questions wait, and opens them on the web", async () => {
+    const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    await mountStaff(<Enquiries />, "HOD", { [`GET ${PATH}`]: () => json({ sent: [], inbox: [], website: { total: 30, newCount: 28 } }) });
+    expect(await screen.findByText("28 new")).toBeTruthy();
+    expect(screen.queryByText("No enquiries yet")).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: /28 new/ }));
+    expect(open).toHaveBeenCalledWith(expect.stringMatching(/\/website-questions$/));
+    open.mockRestore();
   });
 
   it("a refusal is an alert with a retry", async () => {

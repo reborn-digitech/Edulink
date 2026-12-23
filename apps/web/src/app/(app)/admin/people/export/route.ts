@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { toCsv } from "@/lib/csv";
 import { readJsonArray } from "@/lib/json";
 import { audit } from "@/lib/audit";
-import { SCHOOL_ROLES, type SchoolRole } from "@/lib/constants";
+import { DIRECTORY_FILE_MAX, SCHOOL_ROLES, type SchoolRole } from "@/lib/constants";
 
 /**
  * Directory export.
@@ -69,6 +69,9 @@ export async function GET(request: Request) {
         : {}),
     };
 
+    const total = await db.membership.count({ where });
+    const parts = Math.max(1, Math.ceil(total / DIRECTORY_FILE_MAX));
+    const part = Math.min(parts, Math.max(1, Number.parseInt(url.searchParams.get("part") ?? "1", 10) || 1));
     const members = await db.membership.findMany({
       where,
       include: {
@@ -76,9 +79,10 @@ export async function GET(request: Request) {
         enrollments: { where: { status: "ACTIVE" }, include: { class: { select: { name: true } } } },
         classTeachers: { include: { class: { select: { name: true } } } },
       },
-      orderBy: [{ role: "asc" }, { user: { name: "asc" } }],
-      // Hard cap so one click cannot try to stream a million rows.
-      take: 5000,
+      orderBy: [{ role: "asc" }, { user: { name: "asc" } }, { id: "asc" }],
+      // Hard cap so one click cannot try to stream a million rows; the page links each further part, and the file's name says which it is.
+      skip: (part - 1) * DIRECTORY_FILE_MAX,
+      take: DIRECTORY_FILE_MAX,
     });
 
     const rows = members.map((member) => ({
@@ -106,11 +110,11 @@ export async function GET(request: Request) {
       schoolId: ctx.schoolId,
       actorUserId: ctx.user.id,
       action: "directory.export",
-      meta: { rows: rows.length, role: roleFilter, query: query || null },
+      meta: { rows: rows.length, total, part, role: roleFilter, query: query || null },
     });
 
     const stamp = new Date().toISOString().slice(0, 10);
-    return exportResponse(request, { filename: `edulink-directory-${stamp}.csv`, csv });
+    return exportResponse(request, { filename: `edulink-directory-${stamp}${parts > 1 ? `-part-${part}-of-${parts}` : ""}.csv`, csv });
   } catch (error) {
     if (error instanceof AccessError) {
       const status = error.code === "UNAUTHENTICATED" ? 401 : 403;

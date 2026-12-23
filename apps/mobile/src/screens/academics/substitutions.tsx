@@ -72,6 +72,9 @@ function LectureCard({ lecture: l, candidates }: { lecture: Board["lectures"][nu
     onError: (e: Error) => toast.show(e.message, "danger"),
   });
   const title = `${l.courseCode} · ${l.courseName}`;
+  // The colleague suggested on the leave first, those teaching at that hour last, the board's own order between.
+  const place = (id: string) => (l.busyMembershipIds?.includes(id) ? 2 : id === l.suggestedMembershipId ? 0 : 1);
+  const ordered = [...candidates].sort((a, b) => place(a.membershipId) - place(b.membershipId));
   return (
     <Card title={title} action={<Pill label={t(l.reason === "ON_LEAVE" ? "academics.awayLeave" : "academics.awayAbsent")} tone="warn" />}>
       <Text variant="sm" tone="muted">
@@ -80,21 +83,27 @@ function LectureCard({ lecture: l, candidates }: { lecture: Board["lectures"][nu
       <Text variant="base" bold tone={l.substituteName ? "fg" : "warn"}>
         {`${t("academics.fieldSubstitute")}: ${l.substituteName ?? t("academics.noSubstitute")}`}
       </Text>
+      {l.suggestedName ? (
+        <Text variant="sm" tone="muted">
+          {t("academics.suggestedOnLeave", { name: l.suggestedName })}
+        </Text>
+      ) : null}
       <View accessibilityRole="radiogroup" accessibilityLabel={`${t("academics.fieldSubstitute")}: ${title}`} style={{ gap: th.space[1] }}>
-        {candidates.map((c) => {
+        {ordered.map((c) => {
+          const label = [c.name, c.membershipId === l.suggestedMembershipId ? t("academics.suggestedMark") : null, l.busyMembershipIds?.includes(c.membershipId) ? t("academics.busyThen") : null].filter(Boolean).join(" · ");
           const on = c.membershipId === picked;
           return (
             <Pressable
               key={c.membershipId}
               accessibilityRole="radio"
               aria-checked={on}
-              accessibilityLabel={c.name}
+              accessibilityLabel={label}
               accessibilityState={{ checked: on, disabled: save.isPending }}
               disabled={save.isPending}
               onPress={() => setPicked(c.membershipId)}
               style={({ pressed }) => ({ minHeight: th.tap, justifyContent: "center", paddingHorizontal: th.space[3], borderRadius: th.radius.md, borderWidth: 1, borderColor: on ? th.accent : th.border, backgroundColor: on ? th.accentSoft : th.surface, opacity: pressed ? 0.8 : 1 })}
             >
-              <Text bold={on}>{c.name}</Text>
+              <Text bold={on}>{label}</Text>
             </Pressable>
           );
         })}

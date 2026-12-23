@@ -147,7 +147,7 @@ const OWN = {
   slip: en.collegeDesks.slipNoChild,
   leave: en.hostel.statusAWAITING_CONSENT,
   placement: en.placement.awaitingGuardian,
-  guardians: en.consent.notApplies,
+  guardians: en.atCollege.consent.notApplies, // At a college, in its own words; a school's page says en.consent.notApplies.
   entry: en.competitions.waitingForGrownUp,
   handIn: en.competitions.handInOnceYes,
   asked: en.competitions.askedToEnterMsg,
@@ -626,7 +626,7 @@ describe.skipIf(!ENV.appUser)("a date of birth that is not on record is told to 
     const who = await student("S");
     const sentence = "Your date of birth is not on your";
     const linkRead = await reads(linkEnd, "S", who);
-    expect([linkRead.waits, linkRead.field, linkRead.page.includes(OWN.guardians), linkRead.page.includes(sentence), linkRead.refusal], "the end of a guardian's link").toEqual([true, undefined, true, false, refusedWith("consent.refuseEndNotAdult", en.consent.refuseEndNotAdult)]);
+    expect([linkRead.waits, linkRead.field, linkRead.page.includes(en.consent.notApplies), linkRead.page.includes(sentence), linkRead.refusal], "the end of a guardian's link").toEqual([true, undefined, true, false, refusedWith("consent.refuseEndNotAdult", en.consent.refuseEndNotAdult)]);
     expect(await grantRefusal("S", who), "the refusal of a grant").toBe("consent.refuseNotAdult");
     expect(await grantDoor("S", who), "the refusal of a grant, at the door").toEqual({ status: 403, error: en.consent.refuseNotAdult });
     const entryRead = await reads(aCompetition, "S", who);

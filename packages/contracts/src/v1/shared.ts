@@ -357,6 +357,8 @@ export const inboxPeopleSchema = z.object({
       detail: z.string().nullable(),
     }),
   ),
+  /** Present and true when the list leaves out students or guardians that a search by name finds. */
+  more: z.boolean().optional(),
 });
 
 /** POST /api/v1/shared/conversations — the one room with one person, found or made. */
@@ -553,7 +555,12 @@ export const enquiryListItemSchema = z.object({
 });
 
 /** GET /api/v1/shared/enquiries */
-export const enquiriesPageSchema = z.object({ sent: z.array(enquiryListItemSchema), inbox: z.array(enquiryListItemSchema) });
+export const enquiriesPageSchema = z.object({
+  sent: z.array(enquiryListItemSchema),
+  inbox: z.array(enquiryListItemSchema),
+  /** The website's questions the named admissions contact answers on the web, at /website-questions; absent for anybody else. */
+  website: z.object({ total: z.number().int(), newCount: z.number().int() }).optional(),
+});
 
 /** GET /api/v1/shared/enquiries/{enquiryId} */
 export const enquiryThreadSchema = z.object({
@@ -594,6 +601,8 @@ export const mentoringThreadSchema = z.object({
   expertName: z.string(),
   schoolName: z.string(),
   awaitingConsent: z.boolean(),
+  /** An adult at a college (22 Dec 2026): the yes it waits on, and which guardians may read it, are the student's own. Absent from an older server. */
+  studentDecides: z.boolean().optional(),
   unread: count,
 });
 
@@ -613,6 +622,8 @@ export const mentoringPageSchema = z.object({
   threads: z.array(mentoringThreadSchema),
   /** Requests waiting on the school — the admin's and the principal's; empty for everyone else. */
   requests: z.array(mentoringRequestSchema),
+  /** Whether this reader's pages speak of adult college students (22 Dec 2026): the student themself, a guardian of one, a college's staff, an expert who mentors one. */
+  adultsDecide: z.boolean().optional(),
 });
 
 /** GET /api/v1/shared/mentoring/{threadId} */
@@ -628,6 +639,15 @@ export const mentoringThreadDetailSchema = z.object({
   canPost: z.boolean(),
   isGuardian: z.boolean(),
   isStaff: z.boolean(),
+  /** An adult at a college (22 Dec 2026): the yes, and which guardians may read, are the student's own. This and the three below are absent from an older server. */
+  studentDecides: z.boolean().optional(),
+  /** Whether the yes it waits on is this reader's to give, and whether they may end it. */
+  canAgree: z.boolean().optional(),
+  canEnd: z.boolean().optional(),
+  /** To an adult student alone: the guardians who can read this, by name. */
+  sharedWith: z.array(z.string()).optional(),
+  /** To a college student who waits for a guardian only because no date of birth is on record: the form of the sentence that says so. */
+  birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
   messages: z.array(z.object({ id: z.string(), body: z.string(), createdAt: iso, authorName: z.string(), mine: z.boolean() })),
 });
 

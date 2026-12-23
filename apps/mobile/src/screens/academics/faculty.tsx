@@ -12,7 +12,7 @@ import { useT } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
 import { CollegeRoleHome } from "@/screens/college/role-home";
 import { DutyCard } from "@/screens/college/duties";
-import { clock, lectureKindLabel } from "./words";
+import { clock, lectureKindLabel, loadText, weeksTaughtText } from "./words";
 import { formatDate } from "@/lib/dates";
 
 /**
@@ -57,13 +57,13 @@ export function FacultyHomeScreen({ asTeaching = false }: { asTeaching?: boolean
             </View>
             {day !== null && earlier.isPending ? <Loading /> : null}
             {day !== null && earlier.isError ? <Failed message={earlier.error.message} onRetry={() => void earlier.refetch()} /> : null}
-            {shown?.closed ? <Text tone="muted">{t(day === null ? "academics.closedToday" : "academics.closedOnDay")}</Text> : null}
+            {shown?.closed && shown.lectures.length === 0 ? <Text tone="muted">{t(day === null ? "academics.closedToday" : "academics.closedOnDay")}</Text> : null}
             {shown && !shown.closed && shown.lectures.length === 0 ? <Text tone="muted">{t(day === null ? "academics.noLecturesToday" : "academics.noLecturesOnDay")}</Text> : null}
             {(shown?.lectures ?? []).map((l) => (
               <Row
                 key={l.lectureId}
                 title={`${clock(l.startMinute, l.endMinute)} · ${l.courseCode}`}
-                caption={[lectureKindLabel(l.kind, t, streams), l.divisionName, l.roomName, l.marked ? t("academics.markedOf", { marked: l.marked, registered: l.registered }) : null, l.substitute ? t("academics.standingIn") : null].filter(Boolean).join(" · ")}
+                caption={[lectureKindLabel(l.classKind ?? l.kind, t, streams), l.divisionName, l.roomName, l.marked ? t("academics.markedOf", { marked: l.marked, registered: l.registered }) : null, l.substitute ? t("academics.standingIn") : null].filter(Boolean).join(" · ")}
                 right={<Button label={t(l.marked ? "academics.reviewMarks" : "academics.markLecture")} variant={l.marked ? "secondary" : "primary"} onPress={() => router.push(`/(app)/lecture?id=${l.lectureId}` as never)} />}
               />
             ))}
@@ -76,11 +76,11 @@ export function FacultyHomeScreen({ asTeaching = false }: { asTeaching?: boolean
               <Row
                 key={o.offeringId}
                 title={`${o.courseCode} · ${o.courseName}`}
-                caption={[o.divisionName, t("academics.weeksTaught", { taught: o.taught, planned: o.planned }), o.behind ? t("academics.behind") : null, o.locked ? t("academics.lockedBadge") : t("academics.componentsState", { components: o.components, moderated: o.moderated, released: o.released })].filter(Boolean).join(" · ")}
+                caption={[o.divisionName, weeksTaughtText(t, o.taught, o.planned), o.behind ? t("academics.behind") : null, o.locked ? t("academics.lockedBadge") : t(o.components === 1 ? "academics.componentsStateOne" : "academics.componentsState", { components: o.components, moderated: o.moderated, released: o.released })].filter(Boolean).join(" · ")}
                 onPress={() => router.push(`/(app)/offering?id=${o.offeringId}` as never)}
               />
             ))}
-            <Text variant="sm" tone="muted">{`${t("academics.statLoad")}: ${t("academics.hoursWeek", { n: h.hours })}`}</Text>
+            <Text variant="sm" tone="muted">{`${t("academics.statLoad")}: ${loadText(t, h.hours, h.load)}`}</Text>
           </Card>
           {h.toModerate.length ? (
             <Card title={t("academics.toModerateTitle")}>

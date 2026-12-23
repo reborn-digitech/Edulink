@@ -17,7 +17,7 @@ export async function GET(_request: Request, { params }: Params) {
   }
 }
 
-/** POST /api/v1/iqac/visits/{visitId} — The title, the dates, the team, the status. */
+/** POST /api/v1/iqac/visits/{visitId} — The title, the dates, the team, the status; after the visit its report, the report's day and the outcome. */
 export async function POST(request: Request, { params }: Params) {
   try {
     const ctx = await requireApiRoles("IQAC", "HOD");

@@ -1,15 +1,18 @@
 import "server-only";
 import type { z } from "zod";
-import type { attendanceReportSchema, Condonation, CourseAttendance, eligibilitySchema, LectureRow, LectureSheet, lecturesSchema } from "@edulink/contracts";
+import type { attendanceReportSchema, AttendancePart, ClassKind as ExactKind, Condonation, CourseAttendance, eligibilitySchema, LectureRow, LectureSheet, lecturesSchema, singleClassSaveSchema } from "@edulink/contracts";
+import { attendanceByKind, condoneRule, SINGLE_CLASS_KINDS } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
+import { absenceNotesOn } from "./absence-notes";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { dateKeyInZone, dateKeyRange, isDateKey, parseTeachingDays, todayKey, weekdayOfKey } from "./dates";
-import { academicsCaller, currentTerm, divisionNames, ensureLecturesForDay, headsDepartment, hodDepartment, hodDepartments, nameOf, registeredStudying, type Caller } from "./academics";
+import { academicsCaller, currentTerm, divisionNames, ensureLecturesForDay, headsDepartment, hodDepartment, hodDepartments, nameOf, registeredStudying, studyingOn, type Caller } from "./academics";
 import { canMissMore, isEligible, percentOf } from "./academics-rules";
 import { batchMemberIds, holdsOn, memberOn } from "./stream-records";
+import { NOT_SENT } from "./exam-cell-rules";
 import type { ActiveContext } from "./session";
 
 /**
@@ -25,7 +28,15 @@ import type { ActiveContext } from "./session";
  * stored, against their programme's threshold (75; pharmacy, nursing and teacher education 80; law 70 —
  * Programme.attendanceThreshold). Below it they are a defaulter unless a
  * condonation was approved. The projection is how many of the lectures
- * still on the timetable before the term ends may be missed.
+ * still on the timetable before the term ends may be missed. Where the
+ * council judges theory and practical apart (attendanceByKind), each is held
+ * to its own figure and a shortage in either is a shortage.
+ *
+ * A STUDENT WHO CHANGED DIVISION (the owner, 22 December 2026: "Yes, count
+ * it") has one figure for the course: the lectures marked for them in the
+ * class they left count with those of the class they are in, theory and
+ * practical each with its own. It is read from the registration they left
+ * behind (DROPPED), so one who changed before that day is counted too.
  *
  * NOTICES, AND NO JOB. A defaulter is told (and their guardians, where
  * the consent record lets them see attendance) at most once a week per
@@ -35,7 +46,12 @@ import type { ActiveContext } from "./session";
  * CONDONATION. The student asks with a ground and a document; the HOD of
  * their programme's department approves when the shortfall is above the
  * department's floor (Department.condoneFloorPercent), forwards otherwise or
- * refuses; the principal decides what was forwarded.
+ * refuses; the principal decides what was forwarded. A law student's shortage is
+ * excused by nobody, the principal included, below 65 in the subject or 70 over
+ * all subjects (condoneRule; the owner, 22 December 2026: "No, stop it"). Moot
+ * courts and practical training count first: their teacher adds each as a single
+ * class to the register (addSingleClass). An excuse given earlier stops counting
+ * for a form not yet sent; a form that is in keeps the decision it was sent on.
  *
  * FOR THE EXAMS MODULE: `eligibilityForTerm(termId)` — every registered
  * student on every offering of the term, with the percentage, the
@@ -47,67 +63,153 @@ const NOTICE_EVERY_MS = 7 * 24 * 60 * 60 * 1000;
 
 /* -------------------------------------------------------- the arithmetic */
 
-type RegRow = { studentMembershipId: string; offeringId: string; name: string; courseCode: string; courseName: string; departmentId: string; threshold: number };
+type Programme = { regulator: string; level: string };
+type RegRow = { studentMembershipId: string; offeringId: string; courseId: string; name: string; courseCode: string; courseName: string; departmentId: string; threshold: number };
+
+/** Theory or practical: a tutorial counts with the lectures, and so do a moot court and a training day. */
+type ClassKind = AttendancePart["kind"];
+const KINDS: readonly ClassKind[] = ["THEORY", "PRACTICAL"];
+const classKind = (lectureKind: string): ClassKind => (lectureKind === "LAB" ? "PRACTICAL" : "THEORY");
+type Tally = Record<ClassKind, { held: number; attended: number; today: number }>;
+const noTally = (): Tally => ({ THEORY: { held: 0, attended: 0, today: 0 }, PRACTICAL: { held: 0, attended: 0, today: 0 } });
 
 /**
  * Lectures each offering still has on the timetable from today to the term's end, on teaching days the
  * college is open (TA-493): never a day before the term starts, and today's lectures counted (a lecture of
  * today already marked for a student is in their `held`, and attendanceRows takes it off their remaining).
+ * Answered per student: an hour of one batch is that batch's students' alone, so another batch's hours are
+ * never theirs to miss.
  */
-async function remainingBy(schoolId: string, offeringIds: string[], today: string, term: { startsOn: string; endsOn: string }): Promise<Map<string, number>> {
-  const out = new Map<string, number>();
+async function remainingBy(schoolId: string, offeringIds: string[], today: string, term: { startsOn: string; endsOn: string }, studentIds?: string[]): Promise<(offeringId: string, studentId: string) => Record<ClassKind, number>> {
   const from = today > term.startsOn ? today : term.startsOn;
   const to = term.endsOn;
-  if (!offeringIds.length || from > to) return out;
+  if (!offeringIds.length || from > to) return () => ({ THEORY: 0, PRACTICAL: 0 });
   const [slots, school, holidays] = await Promise.all([
-    db.offeringSlot.findMany({ where: { offeringId: { in: offeringIds } }, select: { offeringId: true, weekday: true } }),
+    db.offeringSlot.findMany({ where: { offeringId: { in: offeringIds } }, select: { offeringId: true, weekday: true, kind: true, labBatchId: true } }),
     db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { teachingDays: true } }),
     db.holiday.findMany({ where: { schoolId, startDateKey: { lte: to }, endDateKey: { gte: from } }, select: { startDateKey: true, endDateKey: true } }),
   ]);
   const teaching = new Set(parseTeachingDays(school.teachingDays));
-  const perWeekday = new Map<number, number>();
   const days = dateKeyRange(from, to, 400).filter((d) => teaching.has(weekdayOfKey(d)) && !holidays.some((h) => h.startDateKey <= d && h.endDateKey >= d));
-  for (const d of days) perWeekday.set(weekdayOfKey(d), (perWeekday.get(weekdayOfKey(d)) ?? 0) + 1);
-  for (const s of slots) out.set(s.offeringId, (out.get(s.offeringId) ?? 0) + (perWeekday.get(s.weekday) ?? 0));
-  return out;
+  const batchIds = [...new Set(slots.map((s) => s.labBatchId).filter((x): x is string => Boolean(x)))];
+  const members = batchIds.length ? await db.labBatchMember.findMany({ where: { batchId: { in: batchIds }, ...(studentIds ? { studentMembershipId: { in: studentIds } } : {}) }, select: { batchId: true, studentMembershipId: true, fromKey: true, untilKey: true } }) : [];
+  const spansBy = new Map<string, { batchId: string; fromKey: string; untilKey: string | null }[]>();
+  for (const x of members) spansBy.set(x.studentMembershipId, [...(spansBy.get(x.studentMembershipId) ?? []), x]);
+  const slotsBy = new Map<string, typeof slots>();
+  for (const s of slots) slotsBy.set(s.offeringId, [...(slotsBy.get(s.offeringId) ?? []), s]);
+  // The days of a weekday while a membership holds, counted once for each span of days.
+  const counted = new Map<string, number>();
+  const daysOf = (weekday: number, span: { fromKey: string; untilKey: string | null }): number => {
+    const k = `${weekday}|${span.fromKey}|${span.untilKey ?? ""}`;
+    const known = counted.get(k);
+    if (known !== undefined) return known;
+    const n = days.filter((d) => weekdayOfKey(d) === weekday && holdsOn(span, d)).length;
+    counted.set(k, n);
+    return n;
+  };
+  return (offeringId, studentId) => {
+    const left: Record<ClassKind, number> = { THEORY: 0, PRACTICAL: 0 };
+    for (const s of slotsBy.get(offeringId) ?? []) {
+      const spans = s.labBatchId ? (spansBy.get(studentId) ?? []).filter((x) => x.batchId === s.labBatchId) : [{ fromKey: "", untilKey: null }];
+      for (const span of spans) left[classKind(s.kind)] += daysOf(s.weekday, span);
+    }
+    return left;
+  };
 }
 
-/** Held and attended per offering and student, counted by the database; `today`, how many of the held are lectures of `today` (TA-493). */
-async function countsBy(offeringIds: string[], studentIds: string[] | undefined, today: string): Promise<Map<string, { held: number; attended: number; today: number }>> {
-  const out = new Map<string, { held: number; attended: number; today: number }>();
+/** Held and attended per offering and student, theory and practical apart; `today`, how many of the held are lectures of `today` (TA-493). */
+async function countsBy(offeringIds: string[], studentIds: string[] | undefined, today: string): Promise<Map<string, Tally>> {
+  const out = new Map<string, Tally>();
   if (!offeringIds.length) return out;
   const rows = await db.lectureAttendance.findMany({
     where: { lecture: { offeringId: { in: offeringIds }, cancelledAt: null }, ...(studentIds ? { studentMembershipId: { in: studentIds } } : {}) },
-    select: { studentMembershipId: true, status: true, lecture: { select: { offeringId: true, dateKey: true } } },
+    select: { studentMembershipId: true, status: true, lecture: { select: { offeringId: true, dateKey: true, kind: true } } },
   });
   for (const r of rows) {
     const k = `${r.lecture.offeringId}|${r.studentMembershipId}`;
-    const v = out.get(k) ?? { held: 0, attended: 0, today: 0 };
+    const tally = out.get(k) ?? noTally();
+    const v = tally[classKind(r.lecture.kind)];
     v.held += 1;
     if (ATTENDED.includes(r.status)) v.attended += 1;
     if (r.lecture.dateKey === today) v.today += 1;
-    out.set(k, v);
+    out.set(k, tally);
   }
   return out;
+}
+
+/** What a student left behind in the term: the registrations a change of division, or the student, dropped. Read with a registration, in the same query. */
+const leftBehind = (termId: string) => ({ where: { termId, status: "DROPPED" }, select: { offeringId: true, offering: { select: { courseId: true } } } }) as const;
+type WithLeft = { studentMembershipId: string; offeringId: string; student: { courseRegistrations: { offeringId: string; offering: { courseId: string } }[] }; offering: { courseId: string } };
+
+/** `countsBy` for each registration, with what was marked for the student in the classes of the same course they were in before. */
+async function countsWithEarlier(regs: readonly WithLeft[], studentIds: string[] | undefined, today: string): Promise<Map<string, Tally>> {
+  const counts = await countsBy([...new Set(regs.map((r) => r.offeringId))], studentIds, today);
+  const moved = regs.flatMap((r) => r.student.courseRegistrations.filter((x) => x.offering.courseId === r.offering.courseId && x.offeringId !== r.offeringId).map((x) => ({ r, from: x.offeringId })));
+  if (!moved.length) return counts;
+  // Not `today`: a lecture the old class held today is not one of the hours this class has today.
+  const before = await countsBy([...new Set(moved.map((x) => x.from))], [...new Set(moved.map((x) => x.r.studentMembershipId))], "");
+  for (const { r, from } of moved) {
+    const earlier = before.get(`${from}|${r.studentMembershipId}`);
+    if (!earlier) continue;
+    const key = `${r.offeringId}|${r.studentMembershipId}`;
+    const tally = counts.get(key) ?? noTally();
+    for (const k of KINDS) {
+      tally[k].held += earlier[k].held;
+      tally[k].attended += earlier[k].attended;
+    }
+    counts.set(key, tally);
+  }
+  return counts;
+}
+
+/** Each student's percentage over every course they are registered on in the term, taken together. */
+async function overallPercents(schoolId: string, termId: string, termEndsOn: string, studentIds: string[]): Promise<Map<string, number | null>> {
+  if (!studentIds.length) return new Map();
+  const regs = await db.courseRegistration.findMany({ where: { schoolId, termId, ...registeredStudying(termEndsOn), studentMembershipId: { in: studentIds } }, select: { studentMembershipId: true, offeringId: true, offering: { select: { courseId: true } }, student: { select: { courseRegistrations: leftBehind(termId) } } } });
+  const counts = await countsWithEarlier(regs, studentIds, "");
+  const sums = new Map(studentIds.map((id) => [id, { held: 0, attended: 0 }]));
+  for (const r of regs) {
+    const tally = counts.get(`${r.offeringId}|${r.studentMembershipId}`);
+    const sum = sums.get(r.studentMembershipId);
+    if (!tally || !sum) continue;
+    for (const k of KINDS) {
+      sum.held += tally[k].held;
+      sum.attended += tally[k].attended;
+    }
+  }
+  return new Map([...sums].map(([id, v]) => [id, percentOf(v.attended, v.held)]));
 }
 
 /**
  * The term's approved condonations: by student, for one offering or (null) every course. Below the
  * department's floor the decision is the principal's alone (docs/guide/principal.md, hod.md), so an HOD's
  * approval covers a course only while its percentage stands at or above the floor (TA-058): a student who
- * falls under it after the approval is no longer condoned, and asks again for the principal to decide.
+ * falls under it after the approval is no longer condoned, and asks again for the principal to decide. The same
+ * holds, for the principal's approval as well, of what the council asks in the subject and over all subjects
+ * (`councilMet`). An approval is the course's, whichever division's class of it the student is in now.
  */
-async function condonedBy(schoolId: string, termId: string): Promise<(studentId: string, offeringId: string, percent: number | null, floor: number) => boolean> {
+async function condonedBy(schoolId: string, termId: string): Promise<{ students: Set<string>; covers: (studentId: string, courseId: string, percent: number | null, floor: number, councilMet: boolean) => boolean }> {
   const rows = await db.attendanceCondonation.findMany({ where: { schoolId, termId, status: { in: ["HOD_APPROVED", "PRINCIPAL_APPROVED"] } }, select: { studentMembershipId: true, offeringId: true, status: true } });
-  return (s, o, percent, floor) => rows.some((r) => r.studentMembershipId === s && (r.offeringId === null || r.offeringId === o) && (r.status === "PRINCIPAL_APPROVED" || percent === null || percent >= floor));
+  const courseOf = await coursesOfOfferings(rows.map((r) => r.offeringId));
+  return {
+    students: new Set(rows.map((r) => r.studentMembershipId)),
+    covers: (s, course, percent, floor, councilMet) => councilMet && rows.some((r) => r.studentMembershipId === s && (r.offeringId === null || courseOf.get(r.offeringId) === course) && (r.status === "PRINCIPAL_APPROVED" || percent === null || percent >= floor)),
+  };
+}
+
+/** The course each offering is a class of. */
+async function coursesOfOfferings(offeringIds: readonly (string | null)[]): Promise<Map<string, string>> {
+  const ids = [...new Set(offeringIds.filter((x): x is string => Boolean(x)))];
+  return new Map((ids.length ? await db.courseOffering.findMany({ where: { id: { in: ids } }, select: { id: true, courseId: true } }) : []).map((o) => [o.id, o.courseId]));
 }
 
 /**
  * Every registered student's attendance on the term's offerings, narrowed
  * as asked. One function for the student's page, the family's, the
- * defaulter lists, the condonation desk and the exams module.
+ * defaulter lists, the condonation desk and the exams module. `lowest` is the
+ * figure a condonation is weighed on: the lowest of the kinds of class that fall short.
  */
-export async function attendanceRows(schoolId: string, termId: string, filter: { studentMembershipId?: string; studentMembershipIds?: string[]; offeringIds?: string[]; departmentId?: string } = {}): Promise<(CourseAttendance & { studentMembershipId: string; name: string; departmentId: string })[]> {
+export async function attendanceRows(schoolId: string, termId: string, filter: { studentMembershipId?: string; studentMembershipIds?: string[]; offeringIds?: string[]; departmentId?: string } = {}): Promise<(CourseAttendance & { studentMembershipId: string; courseId: string; name: string; departmentId: string; lowest: number | null })[]> {
   const term = await db.academicTerm.findUniqueOrThrow({ where: { id: termId }, select: { startsOn: true, endsOn: true } });
   const regs = await db.courseRegistration.findMany({
     where: {
@@ -123,13 +225,14 @@ export async function attendanceRows(schoolId: string, termId: string, filter: {
     select: {
       studentMembershipId: true,
       offeringId: true,
-      student: { select: { user: { select: { name: true, preferredName: true } }, academicSeat: { select: { programme: { select: { attendanceThreshold: true, department: { select: { condoneFloorPercent: true } } } } } } } },
-      offering: { select: { course: { select: { code: true, name: true, scheme: { select: { programme: { select: { departmentId: true, attendanceThreshold: true, department: { select: { condoneFloorPercent: true } } } } } } } } } },
+      student: { select: { user: { select: { name: true, preferredName: true } }, academicSeat: { select: { programme: { select: { regulator: true, level: true, attendanceThreshold: true, department: { select: { condoneFloorPercent: true } } } } } }, courseRegistrations: leftBehind(termId) } },
+      offering: { select: { courseId: true, course: { select: { code: true, name: true, scheme: { select: { programme: { select: { departmentId: true, regulator: true, level: true, attendanceThreshold: true, department: { select: { condoneFloorPercent: true } } } } } } } } } },
     },
   });
   const rows: RegRow[] = regs.map((r) => ({
     studentMembershipId: r.studentMembershipId,
     offeringId: r.offeringId,
+    courseId: r.offering.courseId,
     name: nameOf(r.student.user),
     courseCode: r.offering.course.code,
     courseName: r.offering.course.name,
@@ -139,22 +242,40 @@ export async function attendanceRows(schoolId: string, termId: string, filter: {
   }));
   // The floor of the department that decides each student's condonation: their own programme's, as decideCondonation reads it (TA-058).
   const floorOf = new Map(regs.map((r) => [`${r.offeringId}|${r.studentMembershipId}`, r.student.academicSeat?.programme.department.condoneFloorPercent ?? r.offering.course.scheme.programme.department.condoneFloorPercent]));
+  // The council's rule is the student's own programme's too, as the threshold is.
+  const programmeOf = new Map<string, Programme>(regs.map((r) => [`${r.offeringId}|${r.studentMembershipId}`, r.student.academicSeat?.programme ?? r.offering.course.scheme.programme]));
   const offeringIds = [...new Set(rows.map((r) => r.offeringId))];
   const tz = (await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { timezone: true } })).timezone;
   const today = todayKey(tz);
-  const [counts, condoned, remaining] = await Promise.all([
-    countsBy(offeringIds, filter.studentMembershipId ? [filter.studentMembershipId] : filter.studentMembershipIds, today),
-    condonedBy(schoolId, termId),
-    remainingBy(schoolId, offeringIds, today, term),
-  ]);
+  const only = filter.studentMembershipId ? [filter.studentMembershipId] : filter.studentMembershipIds;
+  const [counts, condoned, remaining] = await Promise.all([countsWithEarlier(regs, only, today), condonedBy(schoolId, termId), remainingBy(schoolId, offeringIds, today, term, only)]);
+  const councilOf = (r: RegRow) => condoneRule(programmeOf.get(`${r.offeringId}|${r.studentMembershipId}`)!);
+  // Read only for a student whose approval rests on it.
+  const overall = await overallPercents(schoolId, termId, term.endsOn, [...new Set(rows.filter((r) => councilOf(r) && condoned.students.has(r.studentMembershipId)).map((r) => r.studentMembershipId))]);
   return rows
     .map((r) => {
-      const c = counts.get(`${r.offeringId}|${r.studentMembershipId}`) ?? { held: 0, attended: 0, today: 0 };
-      const percent = percentOf(c.attended, c.held);
-      // Today's lectures are in the timetable's count until marked; one marked for this student is in their held (TA-493).
-      const left = Math.max(0, (remaining.get(r.offeringId) ?? 0) - (today >= term.startsOn ? c.today : 0));
-      const isCondoned = condoned(r.studentMembershipId, r.offeringId, percent, floorOf.get(`${r.offeringId}|${r.studentMembershipId}`) ?? 0);
-      return { ...r, held: c.held, attended: c.attended, percent, remaining: left, canMiss: canMissMore({ attended: c.attended, held: c.held, remaining: left, threshold: r.threshold }), condoned: isCondoned, eligible: isEligible(percent, r.threshold, isCondoned) };
+      const key = `${r.offeringId}|${r.studentMembershipId}`;
+      const tally = counts.get(key) ?? noTally();
+      const ahead = remaining(r.offeringId, r.studentMembershipId);
+      const figures = (kinds: readonly ClassKind[], threshold: number) => {
+        const sum = (of: (k: ClassKind) => number) => kinds.reduce((n, k) => n + of(k), 0);
+        const held = sum((k) => tally[k].held);
+        const attended = sum((k) => tally[k].attended);
+        // Today's lectures are in the timetable's count until marked; one marked for this student is in their held (TA-493).
+        const left = Math.max(0, sum((k) => ahead[k]) - (today >= term.startsOn ? sum((k) => tally[k].today) : 0));
+        return { held, attended, percent: percentOf(attended, held), threshold, remaining: left, canMiss: canMissMore({ attended, held, remaining: left, threshold }) };
+      };
+      const split = attendanceByKind(programmeOf.get(key)!, r.threshold);
+      const parts: AttendancePart[] = split ? KINDS.map((kind) => ({ kind, ...figures([kind], kind === "PRACTICAL" ? split.practical : split.theory) })).filter((p) => p.held > 0 || p.remaining > 0) : [];
+      const margin = (p: { percent: number | null; threshold: number }) => (p.percent === null ? Infinity : p.percent - p.threshold);
+      // The kind furthest under its rule, or nearest to it, decides the course; with none apart, every class together.
+      const { held, attended, percent, threshold, remaining: left, canMiss } = parts.length ? parts.reduce((a, b) => (margin(b) < margin(a) ? b : a)) : figures(KINDS, r.threshold);
+      const shortOf = parts.filter((p) => margin(p) < 0).map((p) => p.percent!);
+      const lowest = shortOf.length ? Math.min(...shortOf) : percent;
+      const council = councilOf(r);
+      const over = overall.get(r.studentMembershipId) ?? null;
+      const isCondoned = condoned.covers(r.studentMembershipId, r.courseId, lowest, floorOf.get(key) ?? 0, !council || ((lowest === null || lowest >= council.subject) && (over === null || over >= council.overall)));
+      return { ...r, held, attended, percent, threshold, remaining: left, canMiss, condoned: isCondoned, eligible: isEligible(percent, threshold, isCondoned), lowest, ...(parts.length ? { parts } : {}) };
     })
     .sort((a, b) => a.courseCode.localeCompare(b.courseCode) || a.name.localeCompare(b.name));
 }
@@ -185,8 +306,15 @@ export async function eligibilityList(ctx: ActiveContext, termId: string): Promi
 
 /* ---------------------------------------------------------------- notices */
 
+/** The words of a shortage notice: a course whose theory and practicals are judged apart names the one the figure is of. */
+const SHORT_WORDS = {
+  ALL: { own: "academics.notifyDefaulterBody", guardian: "academics.notifyDefaulterGuardianBody" },
+  THEORY: { own: "academics.notifyDefaulterTheoryBody", guardian: "academics.notifyDefaulterGuardianTheoryBody" },
+  PRACTICAL: { own: "academics.notifyDefaulterPracticalBody", guardian: "academics.notifyDefaulterGuardianPracticalBody" },
+} as const;
+
 /** Tell each defaulter (and their guardians, where allowed) once a week per offering at most. Returns how many were told. */
-async function sendDefaulterNotices(schoolId: string, rows: { studentMembershipId: string; offeringId: string; courseCode: string; courseName: string; percent: number | null; threshold: number }[]): Promise<number> {
+async function sendDefaulterNotices(schoolId: string, rows: { studentMembershipId: string; offeringId: string; courseCode: string; courseName: string; percent: number | null; threshold: number; parts?: AttendancePart[] }[]): Promise<number> {
   let sent = 0;
   const since = new Date(Date.now() - NOTICE_EVERY_MS);
   for (const r of rows) {
@@ -197,9 +325,10 @@ async function sendDefaulterNotices(schoolId: string, rows: { studentMembershipI
     if (!student) continue;
     await db.defaulterNotice.create({ data: { schoolId, studentMembershipId: r.studentMembershipId, offeringId: r.offeringId, percentTenths: Math.round(r.percent * 10) } });
     const vars = { course: `${r.courseCode} ${r.courseName}`, percent: String(r.percent), threshold: r.threshold };
-    await notify({ userId: student.userId, schoolId, kind: "ATTENDANCE", titleKey: "academics.notifyDefaulterTitle", titleVars: vars, bodyKey: "academics.notifyDefaulterBody", bodyVars: vars, url: "/student/academics" });
+    const words = SHORT_WORDS[r.parts?.find((p) => p.percent === r.percent && p.threshold === r.threshold)?.kind ?? "ALL"];
+    await notify({ userId: student.userId, schoolId, kind: "ATTENDANCE", titleKey: "academics.notifyDefaulterTitle", titleVars: vars, bodyKey: words.own, bodyVars: vars, url: "/student/academics" });
     // Only the guardians the student has granted ATTENDANCE to (notifyGuardians asks per guardian, TA-555).
-    await notifyGuardians(r.studentMembershipId, (child) => ({ schoolId, kind: "ATTENDANCE", titleKey: "academics.notifyDefaulterGuardianTitle", titleVars: { child }, bodyKey: "academics.notifyDefaulterGuardianBody", bodyVars: { ...vars, child }, url: "/parent/academics" }), "ATTENDANCE");
+    await notifyGuardians(r.studentMembershipId, (child) => ({ schoolId, kind: "ATTENDANCE", titleKey: "academics.notifyDefaulterGuardianTitle", titleVars: { child }, bodyKey: words.guardian, bodyVars: { ...vars, child }, url: "/parent/academics" }), "ATTENDANCE");
     sent += 1;
   }
   return sent;
@@ -257,13 +386,17 @@ const LECTURE_SELECT = {
 } as const;
 type LectureFull = { id: string; offeringId: string; dateKey: string; startMinute: number; endMinute: number; kind: string; roomId: string | null; substituteMembershipId: string | null; offering: { divisionId: string | null; facultyMembershipId: string | null; roomId: string | null; course: { code: string; name: string; scheme: { programme: { departmentId: string } } }; _count: { registrations: number } }; _count: { attendance: number }; labBatchId?: string | null; labBatch?: { name: string; members: { fromKey: string; untilKey: string | null }[] } | null };
 
+const isSingle = (kind: string): kind is (typeof SINGLE_CLASS_KINDS)[number] => (SINGLE_CLASS_KINDS as readonly string[]).includes(kind);
+/** A class's kind as every phone reads it, and its exact name where an installed one does not know it. */
+const kindOf = (kind: string): { kind: "LECTURE" | "LAB" | "TUTORIAL"; classKind?: ExactKind } => (isSingle(kind) ? { kind: "TUTORIAL", classKind: kind } : { kind: kind as "LECTURE" });
+
 async function lectureRows(lectures: LectureFull[], me: string): Promise<LectureRow[]> {
   const divisions = await divisionNames(lectures.map((l) => l.offering.divisionId));
   const roomIds = [...new Set(lectures.map((l) => l.roomId ?? l.offering.roomId).filter((x): x is string => Boolean(x)))];
   const rooms = new Map((roomIds.length ? await db.room.findMany({ where: { id: { in: roomIds } }, select: { id: true, name: true } }) : []).map((r) => [r.id, r.name]));
   return lectures.map((l) => {
     const room = l.roomId ?? l.offering.roomId;
-    return { lectureId: l.id, offeringId: l.offeringId, dateKey: l.dateKey, startMinute: l.startMinute, endMinute: l.endMinute, kind: l.kind as "LECTURE", courseCode: l.offering.course.code, courseName: l.offering.course.name, divisionName: l.offering.divisionId ? (divisions.get(l.offering.divisionId) ?? null) : null, roomName: room ? (rooms.get(room) ?? null) : null, registered: l.labBatch ? l.labBatch.members.filter((m) => holdsOn(m, l.dateKey)).length : l.offering._count.registrations, marked: l._count.attendance, substitute: l.substituteMembershipId === me, labBatchName: l.labBatch?.name ?? null };
+    return { lectureId: l.id, offeringId: l.offeringId, dateKey: l.dateKey, startMinute: l.startMinute, endMinute: l.endMinute, ...kindOf(l.kind), courseCode: l.offering.course.code, courseName: l.offering.course.name, divisionName: l.offering.divisionId ? (divisions.get(l.offering.divisionId) ?? null) : null, roomName: room ? (rooms.get(room) ?? null) : null, registered: l.labBatch ? l.labBatch.members.filter((m) => holdsOn(m, l.dateKey)).length : l.offering._count.registrations, marked: l._count.attendance, substitute: l.substituteMembershipId === me, labBatchName: l.labBatch?.name ?? null };
   });
 }
 
@@ -282,30 +415,61 @@ export async function myLectures(ctx: ActiveContext, date?: string): Promise<z.i
 }
 
 /**
- * Whether the exam cell has decided eligibility FROM this lecture's day (campaign S-22, narrowed by
- * A3-journeys-7). Eligibility is a snapshot taken when a form is submitted (exam-cell.ts, the form's
- * eligibilityJson), and nothing re-reads the register for a form past draft, so a lecture dated after
- * the snapshot cannot disturb a decision: it is recorded, as the term runs on. A lecture on or before
- * the day of a snapshot that counted it stays frozen — a change there would leave the decision and the
- * register disagreeing; a correction is the condonation's. The snapshots that count: a form past draft
- * of a student in this batch, and, once the term's regular session has moved past its forms, any form
- * of it. A form past draft with no submission time freezes the lecture whatever its day.
- * One query, inside the marking transaction (the cost held by tests/academics-mark-cost.test.ts).
+ * The students of this batch whose marks of a lecture on `dateKey` are closed, each with the day their exam form was
+ * sent (null when the form keeps no time: closed whatever the day). Eligibility is a snapshot taken when a form is
+ * submitted (exam-cell.ts, the form's eligibilityJson; campaign S-22), and nothing re-reads the register for a form
+ * that is in: a mark on or before that day would leave the decision and the register disagreeing, and a correction
+ * is the condonation's. A lecture dated after it cannot disturb the decision and is recorded (A3-journeys-7). A form
+ * counts while it is sent or approved. A refused one is its student's to put right and send again, and the attendance
+ * is then read afresh (submitForm), so it closes nothing until it is sent again (23 December 2026).
+ * AMENDED BY THE OWNER, 22 December 2026 ("Only that student"; R-58 of 5 October 2026 closed the lecture for the
+ * whole class): the closing is the form's own student's alone, whatever stage the session is at. Everybody else in
+ * the lecture is marked and corrected as if no form had been sent, a lecture nobody had marked included.
  */
-async function decidedOn(tx: typeof db, c: Pick<Caller, "schoolId" | "timeZone">, termId: string, dateKey: string, students: readonly string[]): Promise<boolean> {
-  const snap = await tx.examForm.aggregate({
-    where: { schoolId: c.schoolId, status: { not: "DRAFT" }, session: { termId, kind: "REGULAR" }, OR: [{ studentMembershipId: { in: [...students] } }, { session: { status: { in: ["CONDUCT", "ASSESSMENT", "PUBLISHED", "CLOSED"] } } }] },
-    _count: { _all: true, submittedAt: true },
-    _max: { submittedAt: true },
-  });
-  if (snap._count._all === 0) return false;
-  if (snap._count.submittedAt < snap._count._all || !snap._max.submittedAt) return true;
-  return dateKey <= dateKeyInZone(snap._max.submittedAt, c.timeZone);
+async function closedStudents(tx: typeof db, c: Pick<Caller, "schoolId" | "timeZone">, termId: string, dateKey: string, students: readonly string[]): Promise<Map<string, string | null>> {
+  const forms = await tx.examForm.findMany({ where: { schoolId: c.schoolId, status: { notIn: [...NOT_SENT] }, session: { termId, kind: "REGULAR" }, studentMembershipId: { in: [...students] } }, select: { studentMembershipId: true, submittedAt: true } });
+  const out = new Map<string, string | null>();
+  for (const f of forms) {
+    const sentOn = f.submittedAt ? dateKeyInZone(f.submittedAt, c.timeZone) : null;
+    if (sentOn !== null && dateKey > sentOn) continue;
+    const known = out.get(f.studentMembershipId);
+    // Two forms of one term: the later day is the one that holds.
+    if (known === undefined || (known !== null && (sentOn === null || sentOn > known))) out.set(f.studentMembershipId, sentOn);
+  }
+  return out;
+}
+
+/**
+ * One student's marks over the term as one string: submitForm (exam-cell.ts) takes it before it reads the
+ * eligibility and again once its form is sent, and reads the eligibility anew when a save landed in between.
+ */
+export async function marksRead(tx: Pick<typeof db, "lectureAttendance">, studentMembershipId: string, termId: string): Promise<string> {
+  const rows = await tx.lectureAttendance.findMany({ where: { studentMembershipId, lecture: { cancelledAt: null, offering: { termId } } }, select: { lectureId: true, status: true }, orderBy: { lectureId: "asc" } });
+  return rows.map((r) => `${r.lectureId}:${r.status}`).join("|");
+}
+
+/** The student's registrations on the lecture's course in its term, beside the one on the lecture's own class. */
+const onCourse = (lecture: { offeringId: string; offering: { termId: string; courseId: string } }) => ({ where: { termId: lecture.offering.termId, offering: { courseId: lecture.offering.courseId }, NOT: { offeringId: lecture.offeringId } }, select: { offeringId: true, status: true, registeredAt: true } }) as const;
+type ClassReg = { status: string; registeredAt: Date; student: { courseRegistrations: { offeringId: string; status: string; registeredAt: Date }[] } };
+
+/**
+ * Whether a student is of a class on a lecture's day (22 December 2026). One who changed division is of the class they
+ * left until the day they moved and of the new one from that day, so each class's older registers can still be marked
+ * and corrected and no lecture is counted for a class they were not in. `listed`: on the register, as is anybody with
+ * a mark standing; `may`: a mark for them is taken, on the day of the move by either class. `nowOn`: the class they
+ * are registered on now, null on this one.
+ */
+function placeOf(r: ClassReg, dateKey: string, timeZone: string): { listed: boolean; may: boolean; nowOn: string | null } | null {
+  if (r.status === "REGISTERED") return { listed: !r.student.courseRegistrations.some((x) => x.status === "DROPPED") || dateKey >= dateKeyInZone(r.registeredAt, timeZone), may: true, nowOn: null };
+  const now = r.student.courseRegistrations.find((x) => x.status === "REGISTERED");
+  if (!now) return null;
+  const moved = dateKeyInZone(now.registeredAt, timeZone);
+  return { listed: dateKey < moved, may: dateKey <= moved, nowOn: now.offeringId };
 }
 
 /** Who may mark a lecture: its faculty member (unless someone stands in), the one standing in, or the department's HOD. */
 async function lectureFor(c: Caller, lectureId: string, mode: "read" | "mark") {
-  const lecture = await db.lecture.findFirst({ where: { id: lectureId, schoolId: c.schoolId }, select: { ...LECTURE_SELECT, cancelledAt: true, offering: { select: { ...LECTURE_SELECT.offering.select, termId: true } } } });
+  const lecture = await db.lecture.findFirst({ where: { id: lectureId, schoolId: c.schoolId }, select: { ...LECTURE_SELECT, cancelledAt: true, offering: { select: { ...LECTURE_SELECT.offering.select, termId: true, courseId: true } } } });
   if (!lecture) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const own = lecture.substituteMembershipId ? lecture.substituteMembershipId === c.membershipId : lecture.offering.facultyMembershipId === c.membershipId;
   const hod = c.role === "HOD" && (await headsDepartment(c, lecture.offering.course.scheme.programme.departmentId));
@@ -314,30 +478,106 @@ async function lectureFor(c: Caller, lectureId: string, mode: "read" | "mark") {
   return { lecture, canMark: own || hod };
 }
 
+/** Holds the students' forms of the term that are not sent yet until this transaction ends (markLecture says why). */
+async function holdForms(tx: typeof db, schoolId: string, termId: string, students: string[]): Promise<void> {
+  await tx.$queryRaw`SELECT "id" FROM "ExamForm" WHERE "schoolId" = ${schoolId} AND "status" = ANY(${[...NOT_SENT]}) AND "studentMembershipId" = ANY(${students}) AND "sessionId" IN (SELECT "id" FROM "ExamSession" WHERE "schoolId" = ${schoolId} AND "termId" = ${termId} AND "kind" = 'REGULAR') ORDER BY "id" FOR SHARE`;
+}
+
+/* ----------------------------------------- a law course's single classes */
+
+/** The course a single class belongs to, for its teacher or the HOD; null where the reader is neither. */
+async function singleCourse(c: Caller, offeringId: string) {
+  const o = await db.courseOffering.findFirst({ where: { id: offeringId, schoolId: c.schoolId }, select: { id: true, facultyMembershipId: true, term: { select: { startsOn: true, endsOn: true } }, course: { select: { scheme: { select: { programme: { select: { departmentId: true, regulator: true } } } } } } } });
+  if (!o) throw new AccessError("access.entryNotFound", "NOT_FOUND");
+  const programme = o.course.scheme.programme;
+  const mine = o.facultyMembershipId === c.membershipId || (c.role === "HOD" && (await headsDepartment(c, programme.departmentId)));
+  return { id: o.id, term: o.term, law: programme.regulator === "BCI", mine };
+}
+
+/** The moot courts and training days on a course's register, for its attendance page; `canAdd` for its teacher and the HOD, and `law` false for any other course. */
+export async function singleClassesOf(ctx: ActiveContext, offeringId: string): Promise<{ law: boolean; canAdd: boolean; term: { startsOn: string; endsOn: string }; items: LectureRow[] }> {
+  const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
+  const o = await singleCourse(c, offeringId);
+  const rows = o.law ? await db.lecture.findMany({ where: { schoolId: c.schoolId, offeringId: o.id, cancelledAt: null, kind: { in: [...SINGLE_CLASS_KINDS] } }, select: LECTURE_SELECT, orderBy: [{ dateKey: "desc" }, { startMinute: "asc" }] }) : [];
+  return { law: o.law, canAdd: o.law && o.mine, term: o.term, items: await lectureRows(rows, c.membershipId) };
+}
+
+/**
+ * A moot court or a day of practical training put on a law course's register, to be marked like any lecture and
+ * counted with the lectures (Rules of Legal Education 2008, rule 12). It stands on no weekly hour, and may fall on
+ * a day the college is closed. Two at one hour are refused, so a form sent twice adds one class.
+ */
+export async function addSingleClass(ctx: ActiveContext, input: z.infer<typeof singleClassSaveSchema>): Promise<{ id: string }> {
+  const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
+  const o = await singleCourse(c, input.offeringId);
+  if (!o.mine) throw new AccessError("academics.refuseNotYours");
+  if (!o.law) throw new RuleRefusal("academics.refuseSingleNotLaw", 422, undefined, "offeringId");
+  if (input.dateKey < o.term.startsOn || input.dateKey > o.term.endsOn) throw new RuleRefusal("academics.refuseSingleOutsideTerm", 422, undefined, "dateKey");
+  const id = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    await tx.$queryRaw`SELECT 1 FROM "CourseOffering" WHERE "id" = ${o.id} FOR UPDATE`;
+    // An hour of the weekly timetable stands aside until it is marked: only marked classes count.
+    const there = await tx.lecture.findFirst({ where: { offeringId: o.id, dateKey: input.dateKey, cancelledAt: null, startMinute: { lt: input.endMinute }, endMinute: { gt: input.startMinute }, OR: [{ kind: { in: [...SINGLE_CLASS_KINDS] } }, { attendance: { some: {} } }] }, select: { id: true } });
+    if (there) throw new RuleRefusal("academics.refuseSingleOverlap", 409, undefined, "startMinute");
+    return (await tx.lecture.create({ data: { schoolId: c.schoolId, offeringId: o.id, dateKey: input.dateKey, startMinute: input.startMinute, endMinute: input.endMinute, kind: input.classKind }, select: { id: true } })).id;
+  });
+  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.lecture.single", targetType: "Lecture", targetId: id, meta: { offeringId: o.id, dateKey: input.dateKey, kind: input.classKind } });
+  return { id };
+}
+
+/** One added by mistake taken off the register: its marks count no more. Refused once a marked student's exam form is in, as their marks are fixed by then. */
+export async function removeSingleClass(ctx: ActiveContext, lectureId: string): Promise<{ changed: boolean }> {
+  const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
+  const { lecture, canMark } = await lectureFor(c, lectureId, "mark");
+  if (!canMark || !isSingle(lecture.kind)) throw new RuleRefusal("academics.refuseNotSingle", 409);
+  const changed = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    // The class first, so no mark is written between the reading of its marks and its going.
+    const { count } = await tx.lecture.updateMany({ where: { id: lectureId, cancelledAt: null }, data: { cancelledAt: new Date() } });
+    if (!count) return false;
+    const marked = (await tx.lectureAttendance.findMany({ where: { lectureId }, select: { studentMembershipId: true } })).map((m) => m.studentMembershipId).sort();
+    await holdForms(tx, c.schoolId, lecture.offering.termId, marked);
+    if ((await closedStudents(tx, c, lecture.offering.termId, lecture.dateKey, marked)).size) throw new RuleRefusal("academics.refuseSingleFormSent", 409);
+    return true;
+  });
+  if (changed) await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.lecture.singleRemove", targetType: "Lecture", targetId: lectureId, meta: { offeringId: lecture.offeringId, dateKey: lecture.dateKey, kind: lecture.kind } });
+  return { changed };
+}
+
 export async function lectureSheet(ctx: ActiveContext, lectureId: string): Promise<LectureSheet> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD", "ADMIN", "PRINCIPAL"]);
   const { lecture, canMark } = await lectureFor(c, lectureId, "read");
-  const [regs, marks, term] = await Promise.all([
-    db.courseRegistration.findMany({ where: { offeringId: lecture.offeringId, ...registeredStudying(lecture.dateKey) }, select: { studentMembershipId: true, termId: true, student: { select: { user: { select: { name: true, preferredName: true } }, academicSeat: { select: { divisionId: true, programme: { select: { attendanceThreshold: true } } } }, enrollments: { where: { status: "ACTIVE", class: { division: { isNot: null } } }, select: { rollNumber: true, class: { select: { division: { select: { id: true } } } } } } } } } }),
+  const [all, marks, term] = await Promise.all([
+    db.courseRegistration.findMany({ where: { offeringId: lecture.offeringId, student: studyingOn(lecture.dateKey) }, select: { studentMembershipId: true, status: true, registeredAt: true, student: { select: { courseRegistrations: onCourse(lecture), user: { select: { name: true, preferredName: true } }, academicSeat: { select: { divisionId: true, programme: { select: { attendanceThreshold: true } } } }, enrollments: { where: { status: "ACTIVE", class: { division: { isNot: null } } }, select: { rollNumber: true, class: { select: { division: { select: { id: true } } } } } } } } } }),
     db.lectureAttendance.findMany({ where: { lectureId }, select: { studentMembershipId: true, status: true } }),
-    db.courseOffering.findUniqueOrThrow({ where: { id: lecture.offeringId }, select: { termId: true, course: { select: { scheme: { select: { programme: { select: { attendanceThreshold: true } } } } } } } }),
+    db.courseOffering.findUniqueOrThrow({ where: { id: lecture.offeringId }, select: { termId: true, course: { select: { scheme: { select: { programme: { select: { attendanceThreshold: true, regulator: true, level: true } } } } } } } }),
   ]);
   const statusBy = new Map(marks.map((m) => [m.studentMembershipId, m.status]));
+  const places = new Map(all.map((r) => [r.studentMembershipId, placeOf(r, lecture.dateKey, c.timeZone)]));
+  const regs = all.filter((r) => places.get(r.studentMembershipId)?.listed || (places.get(r.studentMembershipId) && statusBy.has(r.studentMembershipId)));
   // A batch's lecture lists the batch's students alone (stream records, 5 Oct 2026).
   const inBatch = lecture.labBatchId ? await batchMemberIds(lecture.labBatchId, lecture.dateKey) : null;
-  const rows = await attendanceRows(c.schoolId, term.termId, { offeringIds: [lecture.offeringId] });
-  const percentBy = new Map(rows.map((r) => [r.studentMembershipId, r.percent]));
+  const rows = await attendanceRows(c.schoolId, term.termId, { offeringIds: [...new Set([lecture.offeringId, ...regs.map((r) => places.get(r.studentMembershipId)?.nowOn).filter((x): x is string => Boolean(x))])] });
+  // Theory and practical judged apart: this register's own kind of class, its percentage and its rule.
+  const kind = classKind(lecture.kind);
+  const percentBy = new Map(rows.map((r) => [r.studentMembershipId, r.parts ? (r.parts.find((p) => p.kind === kind)?.percent ?? null) : r.percent]));
+  const programme = term.course.scheme.programme;
+  const split = attendanceByKind(programme, programme.attendanceThreshold);
+  // Said up front (A3-journeys-7): a student whose form is in offers no mark, with the day it was sent; with every form in, no Save.
+  const closed = await closedStudents(db, c, term.termId, lecture.dateKey, regs.map((r) => r.studentMembershipId));
+  // Shown to whoever takes the register, not to the office that may only read it; the note marks nobody.
+  const notes = canMark ? await absenceNotesOn(c.schoolId, regs.map((r) => r.studentMembershipId), lecture.dateKey) : null;
   const entries = regs
     .filter((r) => !inBatch || inBatch.has(r.studentMembershipId))
     .map((r) => {
       const e = r.student.enrollments.find((x) => x.class.division?.id === r.student.academicSeat?.divisionId);
-      return { studentMembershipId: r.studentMembershipId, name: nameOf(r.student.user), rollNumber: e?.rollNumber ?? null, status: (statusBy.get(r.studentMembershipId) ?? null) as "PRESENT" | null, percent: percentBy.get(r.studentMembershipId) ?? null };
+      const absenceNote = notes?.get(r.studentMembershipId);
+      return { studentMembershipId: r.studentMembershipId, name: nameOf(r.student.user), rollNumber: e?.rollNumber ?? null, status: (statusBy.get(r.studentMembershipId) ?? null) as "PRESENT" | null, percent: percentBy.get(r.studentMembershipId) ?? null, ...(closed.has(r.studentMembershipId) ? { closed: { sentOn: closed.get(r.studentMembershipId) ?? null } } : {}), ...(absenceNote ? { absenceNote } : {}) };
     })
     .sort((a, b) => (a.rollNumber ?? 9999) - (b.rollNumber ?? 9999) || a.name.localeCompare(b.name));
   const today = todayKey(c.timeZone);
-  // Said up front (A3-journeys-7): a lecture the eligibility was decided from offers no Save, with the reason.
-  const frozen = entries.length > 0 && (await decidedOn(db, c, term.termId, lecture.dateKey, entries.map((e) => e.studentMembershipId)));
-  return { lecture: (await lectureRows([lecture], c.membershipId))[0]!, threshold: term.course.scheme.programme.attendanceThreshold, canMark: canMark && lecture.dateKey <= today && !lecture.cancelledAt && !frozen, frozen, entries };
+  const frozen = entries.length > 0 && entries.every((e) => e.closed);
+  return { lecture: (await lectureRows([lecture], c.membershipId))[0]!, threshold: split ? (kind === "PRACTICAL" ? split.practical : split.theory) : programme.attendanceThreshold, canMark: canMark && lecture.dateKey <= today && !lecture.cancelledAt && !frozen, frozen, entries };
 }
 
 /**
@@ -345,6 +585,9 @@ export async function lectureSheet(ctx: ActiveContext, lectureId: string): Promi
  * answers what stands and writes nothing. Students not registered on the
  * offering are refused; a lecture in the future cannot be marked. A student
  * the mark first takes under the line is told (once a week at most).
+ * A student whose exam form is in keeps what stands (closedStudents): the rest of
+ * the batch is written, and `closedKept` says how many of the sent marks were left
+ * out for it. A batch of such students alone is refused.
  *
  * COST (load campaign LOAD-2, 4 October 2026). This is the busiest write of a
  * college's day, and every query outside a transaction is a transaction of its
@@ -357,32 +600,41 @@ export async function lectureSheet(ctx: ActiveContext, lectureId: string): Promi
  * once, after the write; where each stood before is that figure with this
  * lecture's earlier mark put back. A batch of all-present reads no percentage.
  */
-export async function markLecture(ctx: ActiveContext, lectureId: string, input: { clientId: string; entries: { studentMembershipId: string; status: "PRESENT" | "ABSENT" | "LATE" }[] }): Promise<{ lectureId: string; present: number; absent: number; late: number; replay: boolean; noticesSent: number }> {
+export async function markLecture(ctx: ActiveContext, lectureId: string, input: { clientId: string; entries: { studentMembershipId: string; status: "PRESENT" | "ABSENT" | "LATE" }[] }): Promise<{ lectureId: string; present: number; absent: number; late: number; replay: boolean; noticesSent: number; closedKept?: number }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
   const { lecture } = await lectureFor(c, lectureId, "mark");
   // One mark per student; a student named twice keeps the last, as the one-by-one upserts did.
   const statusOf = new Map(input.entries.map((e) => [e.studentMembershipId, e.status]));
-  const students = [...statusOf.keys()];
-  const absentees = students.filter((s) => statusOf.get(s) === "ABSENT");
+  // In one order whoever sends them: two saves of one lecture that list its students differently would each hold a row the other waits for.
+  const sent = [...statusOf.keys()].sort();
   type Tx = typeof db;
   const counts = async (tx: Tx) => {
     const rows = await tx.lectureAttendance.groupBy({ by: ["status"], where: { lectureId }, _count: { _all: true } });
     const n = (s: string) => rows.find((r) => r.status === s)?._count._all ?? 0;
     return { present: n("PRESENT"), absent: n("ABSENT"), late: n("LATE") };
   };
+  const standing = async (tx: Tx) => new Map((await tx.lectureAttendance.findMany({ where: { lectureId, studentMembershipId: { in: sent } }, select: { studentMembershipId: true, status: true } })).map((r) => [r.studentMembershipId, r.status]));
+  const closedNow = (tx: Tx) => closedStudents(tx, c, lecture.offering.termId, lecture.dateKey, sent);
+  // Those whose sent mark is not what stands: one sent as it stands was not left out.
+  const keptOf = (closed: Map<string, string | null>, prior: Map<string, string>) => sent.filter((s) => closed.has(s) && prior.get(s) !== statusOf.get(s));
   const written = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
-    if (await tx.lectureAttendance.findFirst({ where: { lectureId, clientId: input.clientId }, select: { id: true } })) return { replay: true as const, tally: await counts(tx), prior: new Map<string, string>() };
+    if (await tx.lectureAttendance.findFirst({ where: { lectureId, clientId: input.clientId }, select: { id: true } })) return { replay: true as const, tally: await counts(tx), prior: new Map<string, string>(), students: [] as string[], elsewhere: [] as string[], kept: keptOf(await closedNow(tx), await standing(tx)) };
     if (lecture.cancelledAt) throw new RuleRefusal("academics.refuseCancelled", 409);
     if (lecture.dateKey > todayKey(c.timeZone)) throw new RuleRefusal("academics.refuseFutureLecture", 409);
-    const registered = new Set((await tx.courseRegistration.findMany({ where: { offeringId: lecture.offeringId, ...registeredStudying(lecture.dateKey), studentMembershipId: { in: students } }, select: { studentMembershipId: true } })).map((r) => r.studentMembershipId));
-    if (students.some((s) => !registered.has(s))) throw new RuleRefusal("academics.refuseNotRegistered", 422, undefined, "entries");
+    const places = new Map((await tx.courseRegistration.findMany({ where: { offeringId: lecture.offeringId, student: studyingOn(lecture.dateKey), studentMembershipId: { in: sent } }, select: { studentMembershipId: true, status: true, registeredAt: true, student: { select: { courseRegistrations: onCourse(lecture) } } } })).map((r) => [r.studentMembershipId, placeOf(r, lecture.dateKey, c.timeZone)]));
+    if (sent.some((s) => !places.get(s)?.may)) throw new RuleRefusal("academics.refuseNotRegistered", 422, undefined, "entries");
     if (lecture.labBatchId) {
-      const members = new Set((await tx.labBatchMember.findMany({ where: { batchId: lecture.labBatchId, studentMembershipId: { in: students }, ...memberOn(lecture.dateKey) }, select: { studentMembershipId: true } })).map((m) => m.studentMembershipId));
-      if (students.some((s) => !members.has(s))) throw new RuleRefusal("streamRecords.refuseNotInBatch", 422, undefined, "entries");
+      const members = new Set((await tx.labBatchMember.findMany({ where: { batchId: lecture.labBatchId, studentMembershipId: { in: sent }, ...memberOn(lecture.dateKey) }, select: { studentMembershipId: true } })).map((m) => m.studentMembershipId));
+      if (sent.some((s) => !members.has(s))) throw new RuleRefusal("streamRecords.refuseNotInBatch", 422, undefined, "entries");
     }
-    if (await decidedOn(tx, c, lecture.offering.termId, lecture.dateKey, students)) throw new RuleRefusal("academics.refuseAttendanceFrozen", 409);
-    const prior = new Map((await tx.lectureAttendance.findMany({ where: { lectureId, studentMembershipId: { in: students } }, select: { studentMembershipId: true, status: true } })).map((r) => [r.studentMembershipId, r.status]));
+    // The forms not yet sent, or refused and so to be sent again, are held until these marks are written: one being sent this moment is waited for and then
+    // read as sent, and one sent after waits for us and reads these marks (submitForm).
+    await holdForms(tx, c.schoolId, lecture.offering.termId, sent);
+    const closed = await closedNow(tx);
+    const students = sent.filter((s) => !closed.has(s));
+    if (!students.length) throw new RuleRefusal("academics.refuseAttendanceFrozen", 409);
+    const prior = await standing(tx);
     const fresh = students.filter((s) => !prior.has(s));
     const created = fresh.length ? (await tx.lectureAttendance.createMany({ data: fresh.map((s) => ({ schoolId: c.schoolId, lectureId, studentMembershipId: s, status: statusOf.get(s)!, markedByMembershipId: c.membershipId, clientId: input.clientId })), skipDuplicates: true })).count : 0;
     // Rows that already stood with another mark — and, should another device have written one since the read above,
@@ -394,23 +646,28 @@ export async function markLecture(ctx: ActiveContext, lectureId: string, input: 
       const ids = toUpdate.filter((s) => statusOf.get(s) === status);
       if (ids.length) await tx.lectureAttendance.updateMany({ where: { lectureId, studentMembershipId: { in: ids } }, data: { status, markedByMembershipId: c.membershipId, markedAt, clientId: input.clientId } });
     }
-    return { replay: false as const, tally: await counts(tx), prior };
+    return { replay: false as const, tally: await counts(tx), prior, students, elsewhere: students.map((s) => places.get(s)?.nowOn).filter((x): x is string => Boolean(x)), kept: keptOf(closed, prior) };
   });
-  if (written.replay) return { lectureId, ...written.tally, replay: true, noticesSent: 0 };
+  const { students } = written;
+  const absentees = students.filter((s) => statusOf.get(s) === "ABSENT");
+  const closedKept = written.kept.length ? { closedKept: written.kept.length } : {};
+  if (written.replay) return { lectureId, ...written.tally, replay: true, noticesSent: 0, ...closedKept };
   // A re-mark keeps what it replaced (TA-300): each changed student's id with the mark before and after, ids and codes only.
   const changes = students.filter((s) => written.prior.has(s) && written.prior.get(s) !== statusOf.get(s)).map((s) => ({ student: s, from: written.prior.get(s)!, to: statusOf.get(s)! }));
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.lecture.mark", targetType: "Lecture", targetId: lectureId, meta: { entries: input.entries.length, absent: input.entries.filter((e) => e.status === "ABSENT").length, dateKey: lecture.dateKey, ...(changes.length ? { changes } : {}) } });
-  if (!absentees.length) return { lectureId, ...written.tally, replay: false, noticesSent: 0 };
-  const after = await attendanceRows(c.schoolId, lecture.offering.termId, { offeringIds: [lecture.offeringId], studentMembershipIds: absentees });
+  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.lecture.mark", targetType: "Lecture", targetId: lectureId, meta: { entries: students.length, absent: absentees.length, dateKey: lecture.dateKey, ...(changes.length ? { changes } : {}), ...(written.kept.length ? { closed: written.kept } : {}) } });
+  if (!absentees.length) return { lectureId, ...written.tally, replay: false, noticesSent: 0, ...closedKept };
+  const after = await attendanceRows(c.schoolId, lecture.offering.termId, { offeringIds: [...new Set([lecture.offeringId, ...written.elsewhere])], studentMembershipIds: absentees });
   // Told when this mark first takes them under the line: above it (or unmarked) before, under it now.
   const crossed = after.filter((r) => {
     if (r.eligible) return false;
     const was = written.prior.get(r.studentMembershipId);
-    const percentBefore = percentOf(r.attended + (was && ATTENDED.includes(was) ? 1 : 0), r.held - (was ? 0 : 1));
-    return percentBefore === null || isEligible(percentBefore, r.threshold, r.condoned);
+    // Only the figure this lecture belongs to was different before.
+    const mine = r.parts?.find((p) => p.kind === classKind(lecture.kind)) ?? r;
+    const percentBefore = percentOf(mine.attended + (was && ATTENDED.includes(was) ? 1 : 0), mine.held - (was ? 0 : 1));
+    return isEligible(percentBefore, mine.threshold, r.condoned) && (r.parts ?? []).every((p) => p === mine || isEligible(p.percent, p.threshold, r.condoned));
   });
   const noticesSent = await sendDefaulterNotices(c.schoolId, crossed);
-  return { lectureId, ...written.tally, replay: false, noticesSent };
+  return { lectureId, ...written.tally, replay: false, noticesSent, ...closedKept };
 }
 
 /* ------------------------------------------------------------ condonation */
@@ -428,16 +685,34 @@ const CONDONATION_SELECT = {
   decidedAt: true,
   hodDecidedAt: true,
   decisionNote: true,
-  term: { select: { name: true } },
-  student: { select: { userId: true, user: { select: { name: true, preferredName: true } }, academicSeat: { select: { programme: { select: { departmentId: true, department: { select: { condoneFloorPercent: true } } } } } } } },
+  term: { select: { name: true, endsOn: true } },
+  student: { select: { userId: true, user: { select: { name: true, preferredName: true } }, academicSeat: { select: { programme: { select: { departmentId: true, regulator: true, level: true, department: { select: { condoneFloorPercent: true } } } } } } } },
 } as const;
-type CondonationRow = { id: string; studentMembershipId: string; termId: string; offeringId: string | null; ground: string; note: string; documentFileId: string | null; status: string; createdAt: Date; decidedAt: Date | null; hodDecidedAt: Date | null; decisionNote: string | null; term: { name: string }; student: { userId: string; user: { name: string; preferredName: string | null }; academicSeat: { programme: { departmentId: string; department: { condoneFloorPercent: number } } } | null } };
+type CondonationRow = { id: string; studentMembershipId: string; termId: string; offeringId: string | null; ground: string; note: string; documentFileId: string | null; status: string; createdAt: Date; decidedAt: Date | null; hodDecidedAt: Date | null; decisionNote: string | null; term: { name: string; endsOn: string }; student: { userId: string; user: { name: string; preferredName: string | null }; academicSeat: { programme: { departmentId: string; regulator: string; level: string; department: { condoneFloorPercent: number } } } | null } };
 
 /** The percentage a condonation is about: the offering's, or the lowest of the student's courses. */
 async function percentFor(schoolId: string, r: { studentMembershipId: string; termId: string; offeringId: string | null }): Promise<number | null> {
-  const rows = await attendanceRows(schoolId, r.termId, { studentMembershipId: r.studentMembershipId, ...(r.offeringId ? { offeringIds: [r.offeringId] } : {}) });
-  const ps = rows.map((x) => x.percent).filter((p): p is number => p !== null);
+  const course = r.offeringId ? (await coursesOfOfferings([r.offeringId])).get(r.offeringId) : undefined;
+  // By the course: a student who changed division since the ask is read in the class they are in now.
+  const rows = (await attendanceRows(schoolId, r.termId, { studentMembershipId: r.studentMembershipId })).filter((x) => !r.offeringId || x.courseId === course);
+  const ps = rows.map((x) => x.lowest).filter((p): p is number => p !== null);
   return ps.length ? Math.min(...ps) : null;
+}
+
+/** What the student's council asks before a shortage is excused, and the student's percentage over all subjects; null where it asks nothing of the kind. */
+async function councilFor(schoolId: string, r: CondonationRow, percent: number | null): Promise<NonNullable<Condonation["council"]> | null> {
+  const rule = r.student.academicSeat ? condoneRule(r.student.academicSeat.programme) : null;
+  if (!rule) return null;
+  const overallPercent = (await overallPercents(schoolId, r.termId, r.term.endsOn, [r.studentMembershipId])).get(r.studentMembershipId) ?? null;
+  return { ...rule, overallPercent, met: (percent === null || percent >= rule.subject) && (overallPercent === null || overallPercent >= rule.overall) };
+}
+
+/** Refuses an approval below what the student's council asks: nobody of the college may excuse it. */
+async function assertCouncilMet(schoolId: string, r: CondonationRow, percent: number | null): Promise<void> {
+  const council = await councilFor(schoolId, r, percent);
+  if (!council) return;
+  if (percent !== null && percent < council.subject) throw new RuleRefusal("academics.refuseBelowSubject", 409, { percent, needed: council.subject });
+  if (council.overallPercent !== null && council.overallPercent < council.overall) throw new RuleRefusal("academics.refuseBelowOverall", 409, { overall: council.overallPercent, needed: council.overall });
 }
 
 async function condonationViews(schoolId: string, rows: CondonationRow[]): Promise<Condonation[]> {
@@ -445,6 +720,8 @@ async function condonationViews(schoolId: string, rows: CondonationRow[]): Promi
   const codeBy = new Map(offerings.map((o) => [o.id, o.course.code]));
   const out: Condonation[] = [];
   for (const r of rows) {
+    const percent = await percentFor(schoolId, r);
+    const council = await councilFor(schoolId, r, percent);
     out.push({
       id: r.id,
       studentMembershipId: r.studentMembershipId,
@@ -458,8 +735,9 @@ async function condonationViews(schoolId: string, rows: CondonationRow[]): Promi
       hasDocument: Boolean(r.documentFileId),
       documentFileId: r.documentFileId,
       status: r.status as "ASKED",
-      percent: await percentFor(schoolId, r),
+      percent,
       floor: r.student.academicSeat?.programme.department.condoneFloorPercent ?? 65,
+      ...(council ? { council } : {}),
       createdAt: r.createdAt.toISOString(),
       decidedAt: (r.decidedAt ?? r.hodDecidedAt)?.toISOString() ?? null,
       decisionNote: r.decisionNote,
@@ -493,7 +771,9 @@ export async function askCondonation(ctx: ActiveContext, input: { termId: string
   const term = await db.academicTerm.findFirst({ where: { id: input.termId, schoolId: c.schoolId }, select: { id: true, name: true } });
   if (!term) throw new RuleRefusal("academics.refuseUnknownTerm", 422, undefined, "termId");
   if (input.offeringId && !(await db.courseRegistration.findFirst({ where: { offeringId: input.offeringId, studentMembershipId: c.membershipId, termId: term.id, status: "REGISTERED" }, select: { id: true } }))) throw new RuleRefusal("academics.refuseNotRegistered", 422, undefined, "offeringId");
-  const open = await db.attendanceCondonation.findFirst({ where: { studentMembershipId: c.membershipId, termId: term.id, offeringId: input.offeringId, status: { in: ["ASKED", "FORWARDED"] } }, select: { id: true } });
+  // The course's own ask, whichever division's class it was made in.
+  const ofCourse = input.offeringId ? (await db.courseOffering.findMany({ where: { schoolId: c.schoolId, termId: term.id, course: { offerings: { some: { id: input.offeringId } } } }, select: { id: true } })).map((o) => o.id) : null;
+  const open = await db.attendanceCondonation.findFirst({ where: { studentMembershipId: c.membershipId, termId: term.id, offeringId: ofCourse ? { in: ofCourse } : null, status: { in: ["ASKED", "FORWARDED"] } }, select: { id: true } });
   if (open) throw new RuleRefusal("academics.refuseAlreadyAsked", 409);
   let documentFileId = stored.fileId ?? null;
   if (!documentFileId && input.documentFileId) {
@@ -512,9 +792,11 @@ export async function askCondonation(ctx: ActiveContext, input: { termId: string
 
 /**
  * The HOD decides an ask from their department: approves when the
- * percentage is at or above the department's floor, forwards to the
+ * percentage is at or above the department's floor (and, where the council
+ * asks a figure in the subject and over all subjects, both are met), forwards to the
  * principal otherwise (or by choice), or refuses. The principal approves or
- * refuses what was forwarded. The student is told; every step is audited.
+ * refuses what was forwarded, and approves nothing the council's rule does not
+ * allow either. The student is told; every step is audited.
  */
 export async function decideCondonation(ctx: ActiveContext, id: string, input: { decision: "APPROVE" | "FORWARD" | "REFUSE"; note: string }): Promise<Condonation> {
   const c = await academicsCaller(ctx, ["HOD", "PRINCIPAL"]);
@@ -529,6 +811,8 @@ export async function decideCondonation(ctx: ActiveContext, id: string, input: {
     if (row.status !== "ASKED") throw new RuleRefusal("academics.refuseDecided", 409);
     if (input.decision === "APPROVE") {
       const percent = await percentFor(c.schoolId, row);
+      // The council's rule first: below it there is nothing to send on to the principal.
+      await assertCouncilMet(c.schoolId, row, percent);
       if (percent !== null && percent < dept.condoneFloorPercent) throw new RuleRefusal("academics.refuseBelowFloor", 409, { floor: dept.condoneFloorPercent });
       next = "HOD_APPROVED";
     } else next = input.decision === "FORWARD" ? "FORWARDED" : "REFUSED";
@@ -536,6 +820,7 @@ export async function decideCondonation(ctx: ActiveContext, id: string, input: {
   } else {
     if (row.status !== "FORWARDED") throw new RuleRefusal("academics.refuseDecided", 409);
     if (input.decision === "FORWARD") throw new RuleRefusal("academics.refuseDecided", 409);
+    if (input.decision === "APPROVE") await assertCouncilMet(c.schoolId, row, await percentFor(c.schoolId, row));
     next = input.decision === "APPROVE" ? "PRINCIPAL_APPROVED" : "REFUSED";
     Object.assign(data, { decidedByUserId: c.userId, decidedAt: new Date() });
   }
@@ -544,7 +829,7 @@ export async function decideCondonation(ctx: ActiveContext, id: string, input: {
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: `academics.condonation.${next === "FORWARDED" ? "forward" : next === "REFUSED" ? "refuse" : "approve"}`, targetType: "AttendanceCondonation", targetId: id, meta: { by: c.role, status: next } });
   const vars = { term: row.term.name };
   if (next === "FORWARDED") {
-    const principals = await db.membership.findMany({ where: { schoolId: c.schoolId, role: "PRINCIPAL", status: "ACTIVE" }, select: { userId: true } });
+    const principals = await db.membership.findMany({ where: { schoolId: c.schoolId, role: "PRINCIPAL", status: "ACTIVE", leftAt: null }, select: { userId: true } });
     for (const p of principals) await notify({ userId: p.userId, schoolId: c.schoolId, kind: "ATTENDANCE", titleKey: "academics.notifyCondonationForwardTitle", bodyKey: "academics.notifyCondonationAskBody", bodyVars: { name: nameOf(row.student.user), term: row.term.name }, url: "/admin/academics/condonations" });
   }
   const studentKey = next === "FORWARDED" ? "academics.notifyCondonationForwarded" : next === "REFUSED" ? "academics.notifyCondonationRefused" : "academics.notifyCondonationApproved";
@@ -583,4 +868,51 @@ export async function lectureDayByDepartment(schoolId: string, dateKey: string):
     }
   }
   return [...by.values()].map((r) => ({ ...r, presentPercent: r.present + r.absent > 0 ? Math.round((r.present / (r.present + r.absent)) * 1000) / 10 : null }));
+}
+
+/* ------------------------------------- the excused, for the Bar Council */
+
+/** Whether the college teaches a law degree, whose excused students the Bar Council is sent. */
+export const hasLawDegree = async (schoolId: string): Promise<boolean> => (await db.programme.count({ where: { schoolId, regulator: "BCI", level: "UG" } })) > 0;
+
+export type ExcusedRow = { studentMembershipId: string; name: string; prn: string | null; programmeCode: string; courseCode: string; courseName: string; percent: number | null; overallPercent: number | null; ground: string; decisionNote: string | null; decidedBy: string | null; decidedAt: Date | null; counts: boolean };
+
+/**
+ * The law students whose shortage was excused in a term, course by course, for the list the college sends to the
+ * Bar Council (Rules of Legal Education 2008, rule 12; the owner, 22 December 2026). `counts` is false for an
+ * excuse given below the rule, which no longer lets a form be sent. The student's own words and document are not on
+ * it: the ground and the decider's note are.
+ */
+export async function excusedForCouncil(ctx: ActiveContext, termId?: string): Promise<{ law: boolean; terms: { id: string; name: string }[]; term: { id: string; name: string } | null; rows: ExcusedRow[] }> {
+  const c = await academicsCaller(ctx, ["ADMIN", "PRINCIPAL"]);
+  const [law, terms, current] = await Promise.all([
+    hasLawDegree(c.schoolId),
+    db.academicTerm.findMany({ where: { schoolId: c.schoolId }, orderBy: { startsOn: "desc" }, select: { id: true, name: true } }),
+    currentTerm(c.schoolId, todayKey(c.timeZone)),
+  ]);
+  const term = terms.find((x) => x.id === (termId ?? current?.id)) ?? null;
+  if (!law || !term) return { law, terms, term, rows: [] };
+  const asks = await db.attendanceCondonation.findMany({ where: { schoolId: c.schoolId, termId: term.id, status: { in: ["HOD_APPROVED", "PRINCIPAL_APPROVED"] } }, orderBy: { createdAt: "asc" }, select: { ...CONDONATION_SELECT, hodDecidedByUserId: true, decidedByUserId: true, student: { select: { userId: true, user: { select: { name: true, preferredName: true } }, academicSeat: { select: { prn: true, programme: { select: { code: true, regulator: true, level: true } } } } } } } });
+  const ofLaw = asks.flatMap((a) => (a.student.academicSeat && condoneRule(a.student.academicSeat.programme) ? [{ ...a, seat: a.student.academicSeat }] : []));
+  if (!ofLaw.length) return { law: true, terms, term, rows: [] };
+  const students = [...new Set(ofLaw.map((a) => a.studentMembershipId))];
+  const [figures, overall, courseOf, deciders] = await Promise.all([
+    attendanceRows(c.schoolId, term.id, { studentMembershipIds: students }),
+    overallPercents(c.schoolId, term.id, ofLaw[0]!.term.endsOn, students),
+    coursesOfOfferings(ofLaw.map((a) => a.offeringId)),
+    db.user.findMany({ where: { id: { in: [...new Set(ofLaw.flatMap((a) => [a.decidedByUserId, a.hodDecidedByUserId]).filter((x): x is string => Boolean(x)))] } }, select: { id: true, name: true, preferredName: true } }),
+  ]);
+  const seen = new Set<string>();
+  const rows = ofLaw.flatMap((a) =>
+    figures
+      .filter((f) => f.studentMembershipId === a.studentMembershipId && (!a.offeringId || courseOf.get(a.offeringId) === f.courseId) && f.percent !== null && f.percent < f.threshold)
+      .flatMap((f): ExcusedRow[] => {
+        const key = `${f.studentMembershipId}|${f.offeringId}`;
+        if (seen.has(key)) return [];
+        seen.add(key);
+        const decider = deciders.find((u) => u.id === (a.decidedByUserId ?? a.hodDecidedByUserId));
+        return [{ studentMembershipId: f.studentMembershipId, name: f.name, prn: a.seat.prn, programmeCode: a.seat.programme.code, courseCode: f.courseCode, courseName: f.courseName, percent: f.percent, overallPercent: overall.get(f.studentMembershipId) ?? null, ground: a.ground, decisionNote: a.decisionNote, decidedBy: decider ? nameOf(decider) : null, decidedAt: a.decidedAt ?? a.hodDecidedAt, counts: f.condoned }];
+      }),
+  );
+  return { law: true, terms, term, rows: rows.sort((a, b) => a.programmeCode.localeCompare(b.programmeCode) || a.name.localeCompare(b.name) || a.courseCode.localeCompare(b.courseCode)) };
 }

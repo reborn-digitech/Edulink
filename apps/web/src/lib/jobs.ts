@@ -42,7 +42,12 @@ import { tidySiteEnquiries } from "./site-inbox";
 import { remindJoins } from "./gig-sessions";
 // vidura pass 3 (18 Oct 2026): the unanswered-questions report's counts.
 import { countGaps } from "./assistant/gaps";
+// case desk (24 Dec 2026): the morning's reminders of the legal days of a case.
+import { remindCases } from "./cases/reminders";
 // end seats
+// approvals (24 Dec 2026): papers running out and points falling due, told each morning.
+import { remindApprovals } from "./approval-reminders";
+// end approvals
 import { translator, type TranslationKey } from "@/lib/i18n/dictionary";
 
 /**
@@ -94,6 +99,12 @@ export type JobName = "notifications:tidy" | "digest:weekly" | "files:reclaim" |
   // vidura pass 3 (18 Oct 2026)
   | "vidura:gaps"
   // end vidura pass 3
+  // approvals (24 Dec 2026)
+  | "approvals:remind"
+  // end approvals
+  // case desk (24 Dec 2026)
+  | "cases:remind"
+  // end case desk
   ;
 
 /**
@@ -233,14 +244,16 @@ export const JOBS: Record<JobName, JobSpec> = {
       // TA-532 (lib/mentoring.ts): the mentorships of pupils who have left end, their places given back and the expert
       // and the guardians told; then every expert's count of mentee places is set from the mentorships holding one,
       // across every school, which only this run can see. Never on a narrowed run: it would rewrite real experts' counts.
-      const { endLeaversMentorships, recountMentorPlaces } = await import("./mentoring");
+      const { askStudentsNowAdult, endLeaversMentorships, recountMentorPlaces } = await import("./mentoring");
       const mentorships = await endLeaversMentorships(now, { ...schools, ...(scope?.userIds ? { userIds: scope.userIds } : {}) });
+      // And a pairing that waited for a guardian's yes when a college's student turned eighteen: the student is told it is theirs now.
+      const askedAdults = await askStudentsNowAdult(now, { ...schools, ...(scope?.userIds ? { userIds: scope.userIds } : {}) });
       const recount = scope?.schoolIds || scope?.userIds ? null : await recountMentorPlaces();
       const perSchool: Record<string, Record<string, number>> = {};
       for (const [schoolId, counts] of [...Object.entries(invites.perSchool), ...Object.entries(requests.perSchool), ...Object.entries(mentorships.perSchool)]) {
         perSchool[schoolId] = { ...perSchool[schoolId], ...counts };
       }
-      return { summary: { invitesExpired: invites.expired, adults: minors.adults, minors: minors.minors, joinsExpired: requests.joins, claimsExpired: requests.claims, subscriptionsDue: subscriptions.due, subscriptionsReminded: subscriptions.reminded, regulatorWindows: regulators.windows, regulatorReminded: regulators.reminded, mentorshipsEnded: mentorships.ended, mentorPlacesRecounted: recount !== null, mentorPlacesCorrected: recount?.corrected ?? 0 }, perSchool };
+      return { summary: { invitesExpired: invites.expired, adults: minors.adults, minors: minors.minors, joinsExpired: requests.joins, claimsExpired: requests.claims, subscriptionsDue: subscriptions.due, subscriptionsReminded: subscriptions.reminded, regulatorWindows: regulators.windows, regulatorReminded: regulators.reminded, mentorshipsEnded: mentorships.ended, mentorshipStudentsAsked: askedAdults.asked, mentorPlacesRecounted: recount !== null, mentorPlacesCorrected: recount?.corrected ?? 0 }, perSchool };
     },
   },
   "digest:weekly": {
@@ -598,6 +611,38 @@ export const JOBS: Record<JobName, JobSpec> = {
     },
   },
   // end vidura pass 3
+  // approvals (24 Dec 2026)
+  "approvals:remind": {
+    name: "approvals:remind",
+    // 08:40 daily, as the college's office opens: the papers of the approvals register that run out, by the days of
+    // their kind, and the points a council or the university waits for, each stage told once in the app
+    // (src/lib/approval-reminders.ts remindApprovals). A morning missed is made up by the next.
+    schedule: "40 8 * * *",
+    describeKey: "root.jobDescApprovalsRemind",
+    maxRunMs: HOUR,
+    expectEveryMs: 2 * DAY,
+    narrows: ["schoolIds"],
+    run: async ({ now, scope }) => {
+      const { papers, points, people, perSchool } = await remindApprovals(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
+      return { summary: { papers, points, people }, perSchool };
+    },
+  },
+  // end approvals
+  // case desk (24 Dec 2026)
+  "cases:remind": {
+    name: "cases:remind",
+    // 08:10 daily (clear of 07:00, 09:00 and every hourly and */n minute): at each college, a case of harassment or
+    // ragging with a legal day this morning is told to whoever may open it, and a committee member's term that ends
+    // within thirty days to the office and the principal, once (src/lib/cases/reminders.ts). In the app and by push
+    // alone. Counts only, and none by college: a run's record is read by the operator.
+    schedule: "10 8 * * *",
+    describeKey: "root.jobDescCasesRemind",
+    maxRunMs: HOUR,
+    expectEveryMs: 2 * DAY,
+    narrows: ["schoolIds"],
+    run: async ({ now, scope }) => ({ summary: await remindCases(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {}) }),
+  },
+  // end case desk
 };
 
 export const JOB_NAMES = Object.keys(JOBS) as JobName[];

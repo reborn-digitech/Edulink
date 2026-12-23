@@ -26,7 +26,7 @@ export function RemindButton({ disabled }: { disabled?: boolean }) {
             toast({ tone: "danger", title: actionError(t, result, "common.tryAgain") });
             return;
           }
-          toast({ tone: "ok", title: t("fees.duesRemindSent", { count: result.families ?? 0 }) });
+          toast({ tone: "ok", title: result.people === undefined ? t("fees.duesRemindSent", { count: result.families ?? 0 }) : t("fees.duesRemindPeople", { count: result.people }) });
         })
       }
     >

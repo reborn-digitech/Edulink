@@ -36,14 +36,14 @@ export function guideQuestion(title: string): string | null {
   return last;
 }
 
-export async function suggestionsFor(input: { role: Role; language: AssistantLanguage; page: string | null }, now = Date.now()): Promise<Suggestion[]> {
+export async function suggestionsFor(input: { role: Role; language: AssistantLanguage; kind?: string | null; page: string | null }, now = Date.now()): Promise<Suggestion[]> {
   const home = ROLE_HOME[input.role];
   const page = input.page && pageIsRoles(input.page, input.role) ? input.page : null;
-  const key = `${input.role}|${input.language}|${page ?? ""}`;
+  const key = `${input.role}|${input.language}|${input.kind ?? ""}|${page ?? ""}`;
   const cached = CACHE.get(key);
   if (cached && now - cached.at < TTL_MS) return cached.list;
 
-  const t = translator(input.language);
+  const t = translator(input.language, input.kind);
   const out: Suggestion[] = [];
   const seen = new Set<string>();
   const add = (text: string, mode: AssistantChip | null = null) => {

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { formatPaise } from "@edulink/i18n";
 import { requireRole, AccessError } from "@/lib/tenancy";
 import { db } from "@/lib/db";
-import { listHeads, listStructures, pupilLedger } from "@/lib/fees";
+import { listHeads, listStructures, owedIfTakenBack, pupilLedger } from "@/lib/fees";
+import { awaitedByDemand } from "@/lib/scholarship-awaited";
 import { formatDateKey, todayKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { Badge } from "@/components/ui/badge";
@@ -40,17 +41,19 @@ export default async function PupilFeesPage({ params }: { params: Promise<{ stud
 
   let ledger;
   try {
-    ledger = await pupilLedger(ctx.schoolId, studentMembershipId, { todayKey: today });
+    ledger = await pupilLedger(ctx.schoolId, studentMembershipId, { todayKey: today, awaited: await awaitedByDemand(ctx.schoolId, [studentMembershipId]) });
   } catch (error) {
     if (error instanceof AccessError && error.code === "NOT_FOUND") notFound();
     throw error;
   }
-  const [heads, structures] = await Promise.all([office ? listHeads(ctx.schoolId) : [], office ? listStructures(ctx, {}) : []]);
+  const [heads, structures, takenBack] = await Promise.all([office ? listHeads(ctx.schoolId) : [], office ? listStructures(ctx, {}) : [], office && ledger.year ? owedIfTakenBack(ctx.schoolId, studentMembershipId, ledger.year.id) : null]);
   const published = structures.filter((s) => s.publishedAt && !s.archivedAt).map((s) => ({ id: s.id, name: s.name, gradeLevel: s.gradeLevel }));
   const money = (paise: number) => formatPaise(paise, locale);
   const dateOf = (key: string) => formatDateKey(key, { day: "numeric", month: "short", year: "numeric" }, locale);
-  const openDemands = ledger.demands.filter((d) => d.outstandingPaise > 0).map((d) => ({ id: d.id, label: d.label, dueDateKey: dateOf(d.dueDateKey), outstandingPaise: d.outstandingPaise }));
+  // The desk takes money against the whole balance, what the State still owes included; the figures above ask for it less that.
+  const openDemands = ledger.demands.map((d) => ({ id: d.id, label: d.label, dueDateKey: dateOf(d.dueDateKey), outstandingPaise: d.outstandingPaise + (d.awaitedPaise ?? 0) })).filter((d) => d.outstandingPaise > 0);
   const p = ledger.pupil;
+  const awaitedPaise = ledger.demands.reduce((a, d) => a + (d.awaitedPaise ?? 0), 0);
   const settlement = p.leftAt ? await leavingSettlementFor(ctx, studentMembershipId).catch(() => null) : null;
 
   return (
@@ -68,6 +71,7 @@ export default async function PupilFeesPage({ params }: { params: Promise<{ stud
         <StatTile label={t("fees.duesColOutstanding")} value={money(ledger.totals.outstandingPaise)} tone={ledger.totals.outstandingPaise > 0 ? "warn" : "neutral"} />
         <StatTile label={t("fees.duesColOverdue")} value={money(ledger.totals.overduePaise)} tone={ledger.totals.overduePaise > 0 ? "danger" : "neutral"} />
       </div>
+      {awaitedPaise > 0 ? <p className="text-sm text-fg-muted">{t("fees.scholarshipAwaitedNote", { amount: money(awaitedPaise) })}</p> : null}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-6">
@@ -115,19 +119,21 @@ export default async function PupilFeesPage({ params }: { params: Promise<{ stud
                               </tr>
                             </thead>
                             <tbody className="tabular-nums">
-                              {d.lines.map((l) => (
-                                <tr key={l.headId}>
+                              {d.lines.map((l, i) => (
+                                <tr key={i}>
                                   <td className="py-1 pr-3">
                                     {l.name} <span className="font-mono">{l.code}</span>
+                                    {l.creditOn ? <span className="block">{t("fees.creditLine", { date: dateOf(l.creditOn), amount: money(l.concessionPaise) })}</span> : null}
                                   </td>
-                                  <td className="py-1 pr-3 text-right">{money(l.grossPaise)}</td>
+                                  <td className="py-1 pr-3 text-right">{l.creditOn ? "—" : money(l.grossPaise)}</td>
                                   <td className="py-1 pr-3 text-right">{l.concessionPaise > 0 ? `−${money(l.concessionPaise)}` : "—"}</td>
-                                  <td className="py-1 text-right text-fg">{money(l.grossPaise - l.concessionPaise)}</td>
+                                  <td className="py-1 text-right text-fg">{l.creditOn ? `−${money(l.concessionPaise)}` : money(l.grossPaise - l.concessionPaise)}</td>
                                 </tr>
                               ))}
                             </tbody>
                           </table>
                         </TableScroll>
+                        {d.credits && d.paidPaise > d.netPaise ? <p className="mt-1 text-xs text-warn">{t("fees.creditPaidOver", { amount: money(d.paidPaise - d.netPaise) })}</p> : null}
                       </details>
                     </li>
                   ))}
@@ -174,7 +180,7 @@ export default async function PupilFeesPage({ params }: { params: Promise<{ stud
                 studentMembershipId={p.studentMembershipId}
                 office={office && Boolean(ledger.year)}
                 heads={heads.map((h) => ({ id: h.id, name: h.name }))}
-                concessions={ledger.concessions.map((c) => ({ id: c.id, headId: c.headId, headName: c.headName, kind: c.kind, value: c.value, reason: c.reason, grantedBy: c.grantedBy, revoked: c.revokedAt !== null }))}
+                concessions={ledger.concessions.map((c) => ({ id: c.id, headId: c.headId, headName: c.headName, kind: c.kind, value: c.value, reason: c.reason, grantedBy: c.grantedBy, revoked: c.revokedAt !== null, ifTakenBack: takenBack?.get(c.id) ?? null }))}
               />
             </CardBody>
           </Card>

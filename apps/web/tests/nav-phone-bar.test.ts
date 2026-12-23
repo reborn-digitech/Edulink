@@ -53,12 +53,15 @@ describe("the bottom bar at a phone's width is the phone app's (QA-65)", () => {
  * or the bar holds it. A new web entry with no place
  * fails this until it is given one or written here; one written here that gains a place fails until it is struck out.
  */
+// The cases have screens of their own on the phone (24 Dec 2026); these two pages of the office and the head do not.
+const DESK = { "/cases/discipline": "a matter of discipline is opened, worked and decided at a desk, with its papers: web only", "/cases/conduct": "the college's code of conduct is written and its paper signatures entered at a desk" };
 const WEB_ONLY: Partial<Record<keyof typeof TABS, Record<string, string>>> = {
   ADMIN: {
+    ...DESK,
     "/admin/attendance-devices": "registering a punch device and reading its key is set-up done once at a desk",
     "/admin/fees/tally": "the Tally export is a file for the accountant's computer",
   },
-  PRINCIPAL: { "/admin/attendance-devices": "registering a punch device is set-up done once at a desk" },
+  PRINCIPAL: { ...DESK, "/admin/attendance-devices": "registering a punch device is set-up done once at a desk" },
   EXPERT: { "/expert/earnings": "the phone's Sessions tab carries the earnings card (EarningsCard); there is no screen of its own" },
   DRIVER: { "/bulletin/global": "the cross-school feed is a chip of the phone's feed, which the module roles do not have" },
   LIBRARIAN: {

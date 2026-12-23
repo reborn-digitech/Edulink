@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     const parsed = disclosureSetSchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
     const b = parsed.data;
-    return ok(disclosureSchema.parse(await setDisclosure(ctx, b.publish)));
+    return ok(disclosureSchema.parse(await setDisclosure(ctx, b.publish, { finance: b.finance })));
   } catch (error) {
     return moduleFailure(error, "api/v1/iqac/disclosure");
   }

@@ -6,6 +6,7 @@ import { db } from "./db";
 import { AccessError } from "./access-error";
 import { audit } from "./audit";
 import { assertModuleOn } from "./modules";
+import { joiningDay } from "./joining-day";
 import type { ActiveContext } from "./session";
 // website-three (17 Oct 2026)
 import { deleteStoredFile, storeFile, UploadError } from "./storage";
@@ -48,7 +49,7 @@ async function me(ctx: ActiveContext, opts: { module: boolean } = { module: true
 
 /** The snapshot of one record, from today's rows. */
 export async function snapshotOf(schoolId: string, membershipId: string, now: Date): Promise<FacultyProfileSnapshot | null> {
-  const record = await db.facultyRecord.findFirst({ where: { schoolId, membershipId }, select: { designation: true, highestQualification: true, netSetQualified: true, experienceBeforeYears: true, joinedOn: true, departmentId: true } });
+  const record = await db.facultyRecord.findFirst({ where: { schoolId, membershipId }, select: { designation: true, highestQualification: true, netSetQualified: true, experienceBeforeYears: true, joinedOn: true, departmentId: true, membership: { select: { staffRecord: { select: { joinedOn: true } } } } } });
   if (!record) return null;
   const [member, school, department, research] = await Promise.all([
     db.membership.findUniqueOrThrow({ where: { id: membershipId }, select: { user: { select: { name: true, preferredName: true } } } }),
@@ -60,7 +61,8 @@ export async function snapshotOf(schoolId: string, membershipId: string, now: Da
       : db.departmentFaculty.findFirst({ where: { membershipId, schoolId }, select: { department: { select: { name: true } } } }).then((row) => row?.department ?? null),
     db.researchItem.findMany({ where: { schoolId, facultyMembershipId: membershipId }, orderBy: [{ year: "desc" }, { title: "asc" }], take: 30, select: { kind: true, title: true, year: true, indexing: true } }),
   ]);
-  const joined = record.joinedOn ? new Date(`${record.joinedOn}T00:00:00Z`) : null;
+  const joinedOn = joiningDay(record.joinedOn, record.membership.staffRecord?.joinedOn);
+  const joined = joinedOn ? new Date(`${joinedOn}T00:00:00Z`) : null;
   const here = joined ? Math.max(0, (now.getTime() - joined.getTime()) / (365.25 * 86_400_000)) : 0;
   return {
     name: member.user.preferredName ?? member.user.name,

@@ -75,6 +75,12 @@ const DESK_READ: readonly Role[] = ["LIBRARIAN", "ADMIN", "PRINCIPAL"];
 const MEMBER_ROLES: readonly Role[] = ["STUDENT", "TEACHER", "ADMIN", "PRINCIPAL", "LIBRARIAN", "WARDEN", "DRIVER", "FACULTY", "HOD", "EXAM_CONTROLLER", "IQAC", "TPO", "ACCOUNTS"];
 const READER_ROLES: readonly Role[] = ["STUDENT", "TEACHER", "ADMIN", "PRINCIPAL", "LIBRARIAN", "FACULTY", "HOD"];
 const LENT = ["AVAILABLE", "ISSUED", "REPAIR"];
+/** A title the library holds: one copy at least, or a periodical, which is kept by the issues received (library-periodicals.ts). */
+export const HELD_TITLE = { OR: [{ category: "PERIODICAL" }, { copies: { some: { status: { in: LENT } } } }] };
+/** A borrower who is still at the institution. */
+export const PRESENT_MEMBER = { membership: { status: "ACTIVE", leftAt: null } };
+/** How many loans or fines a page of the desk lists; the counts and the sums beside them are over all. */
+export const LIBRARY_PAGE = 500;
 
 type Tx = typeof db;
 type Desk = { schoolId: string; userId: string; role: Role; membershipId: string; timeZone: string };
@@ -282,7 +288,9 @@ const STILL_WAITING: Prisma.LibraryReservationWhereInput = { OR: [{ readyAt: nul
 
 async function loanOf(i: LoanRow, today: string, s: Settings): Promise<LibraryLoan> {
   const overdueDays = i.returnedAt ? 0 : Math.max(0, daysBetween(i.dueOn, today));
-  const queue = i.returnedAt ? 0 : await db.libraryReservation.count({ where: { titleId: i.copy.titleId, fulfilledAt: null, cancelledAt: null, ...STILL_WAITING, member: { membershipId: { not: i.member.membership.id } } } });
+  // The queue is asked for only where it decides: a page of 500 overdue loans, none renewable, asked 500 times over.
+  const renewable = !i.returnedAt && overdueDays === 0 && i.renewedCount < s.maxRenewals;
+  const queue = !renewable ? 0 : await db.libraryReservation.count({ where: { titleId: i.copy.titleId, fulfilledAt: null, cancelledAt: null, ...STILL_WAITING, member: { membershipId: { not: i.member.membership.id } } } });
   return {
     id: i.id,
     copyId: i.copyId,
@@ -298,7 +306,7 @@ async function loanOf(i: LoanRow, today: string, s: Settings): Promise<LibraryLo
     returnedAt: i.returnedAt?.toISOString() ?? null,
     renewedCount: i.renewedCount,
     overdueDays,
-    canRenew: !i.returnedAt && overdueDays === 0 && i.renewedCount < s.maxRenewals && queue === 0,
+    canRenew: renewable && queue === 0,
   };
 }
 
@@ -889,22 +897,28 @@ export async function renewLoan(ctx: ActiveContext, issueId: string): Promise<Li
   return loanById(i.id, today, s);
 }
 
-/** Every loan past its due day, oldest due first. */
-export async function overdueLoans(ctx: ActiveContext): Promise<{ todayKey: string; items: LibraryLoan[] }> {
+/** The loans past their due day, oldest due first, a page at a time; `total` counts them all. */
+export async function overdueLoans(ctx: ActiveContext, page = 1): Promise<{ todayKey: string; items: LibraryLoan[]; total: number }> {
   const desk = await deskOf(ctx, "read");
   const s = await librarySettings(desk.schoolId);
   const today = todayKey(desk.timeZone);
-  const rows = await db.libraryIssue.findMany({ where: { schoolId: desk.schoolId, returnedAt: null, dueOn: { lt: today } }, orderBy: [{ dueOn: "asc" }, { id: "asc" }], include: LOAN_INCLUDE, take: 500 });
-  return { todayKey: today, items: await Promise.all(rows.map((r) => loanOf(r, today, s))) };
+  const where = { schoolId: desk.schoolId, returnedAt: null, dueOn: { lt: today } };
+  const [total, rows] = await Promise.all([db.libraryIssue.count({ where }), db.libraryIssue.findMany({ where, orderBy: [{ dueOn: "asc" }, { id: "asc" }], include: LOAN_INCLUDE, skip: (page - 1) * LIBRARY_PAGE, take: LIBRARY_PAGE })]);
+  return { todayKey: today, items: await Promise.all(rows.map((r) => loanOf(r, today, s))), total };
 }
 
-/** Tells each overdue borrower (and a pupil's guardians) once a day, through the usual notices. */
-export async function sendOverdueNotices(ctx: ActiveContext): Promise<{ sent: number; already: number }> {
+/**
+ * Tells each overdue borrower (and a pupil's guardians) once a day, through the usual notices. One press tells 500 at
+ * most, those not told today and longest overdue first, and says how many are `left` for the next press.
+ */
+export async function sendOverdueNotices(ctx: ActiveContext): Promise<{ sent: number; already: number; left: number }> {
   const desk = await deskOf(ctx);
   const today = todayKey(desk.timeZone);
-  const rows = await db.libraryIssue.findMany({ where: { schoolId: desk.schoolId, returnedAt: null, dueOn: { lt: today } }, include: { copy: { select: { title: { select: { title: true } } } }, member: { select: { kind: true, membership: { select: { id: true, userId: true, role: true } } } } }, take: 500 });
+  const late = { schoolId: desk.schoolId, returnedAt: null, dueOn: { lt: today } };
+  const untold = { ...late, OR: [{ noticedOn: null }, { noticedOn: { not: today } }] };
+  const rows = await db.libraryIssue.findMany({ where: untold, orderBy: [{ dueOn: "asc" }, { id: "asc" }], include: { copy: { select: { title: { select: { title: true } } } }, member: { select: { kind: true, membership: { select: { id: true, userId: true, role: true } } } } }, take: 500 });
   let sent = 0;
-  let already = 0;
+  let already = await db.libraryIssue.count({ where: { ...late, noticedOn: today } });
   for (const r of rows) {
     const claimed = await db.libraryIssue.updateMany({ where: { id: r.id, OR: [{ noticedOn: null }, { noticedOn: { not: today } }] }, data: { noticedOn: today } });
     if (claimed.count === 0) {
@@ -915,7 +929,7 @@ export async function sendOverdueNotices(ctx: ActiveContext): Promise<{ sent: nu
     sent += 1;
   }
   if (sent) await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.notices", targetType: "School", targetId: desk.schoolId, meta: { sent } });
-  return { sent, already };
+  return { sent, already, left: await db.libraryIssue.count({ where: untold }) };
 }
 
 /**
@@ -949,11 +963,32 @@ export async function remindDueTomorrow(now: Date = new Date(), only?: { schoolI
 /* Fines                                                                       */
 /* -------------------------------------------------------------------------- */
 
-export async function listFines(ctx: ActiveContext, status: "DUE" | "ALL"): Promise<{ items: LibraryFine[]; duePaise: number }> {
+/**
+ * The fines still due or every one, newest first, a page at a time; `total` counts them all and `duePaise` adds all
+ * that is due. Whether a fine on the fee ledger is paid is known from the ledger alone, so every fine neither waived
+ * nor settled is read, a thousand at a time: the newest 500 may all be paid while older ones are not.
+ */
+export async function listFines(ctx: ActiveContext, status: "DUE" | "ALL", page = 1): Promise<{ items: LibraryFine[]; total: number; duePaise: number }> {
   const desk = await deskOf(ctx, "read");
-  const rows = await db.libraryFine.findMany({ where: { schoolId: desk.schoolId, ...(status === "DUE" ? { waivedAt: null, settledAt: null } : {}) }, orderBy: { createdAt: "desc" }, take: 500, select: FINE_SELECT });
-  const items = (await finesOf(rows)).filter((f) => status === "ALL" || f.status === "DUE");
-  return { items, duePaise: items.filter((f) => f.status === "DUE").reduce((a, f) => a + f.paise, 0) };
+  const orderBy = [{ createdAt: "desc" as const }, { id: "desc" as const }];
+  const skip = (page - 1) * LIBRARY_PAGE;
+  const items: LibraryFine[] = [];
+  let [due, duePaise] = [0, 0];
+  let after: string | null = null;
+  for (;;) {
+    const rows: FineRow[] = await db.libraryFine.findMany({ where: { schoolId: desk.schoolId, waivedAt: null, settledAt: null }, orderBy, take: 1000, ...(after ? { cursor: { id: after }, skip: 1 } : {}), select: FINE_SELECT });
+    for (const f of await finesOf(rows)) {
+      if (f.status !== "DUE") continue;
+      if (due >= skip && items.length < LIBRARY_PAGE) items.push(f);
+      due += 1;
+      duePaise += f.paise;
+    }
+    if (rows.length < 1000) break;
+    after = rows[rows.length - 1]!.id;
+  }
+  if (status === "DUE") return { items, total: due, duePaise };
+  const [total, rows] = await Promise.all([db.libraryFine.count({ where: { schoolId: desk.schoolId } }), db.libraryFine.findMany({ where: { schoolId: desk.schoolId }, orderBy, skip, take: LIBRARY_PAGE, select: FINE_SELECT })]);
+  return { items: await finesOf(rows), total, duePaise };
 }
 
 /** A fine for a damaged or lost book. LOST also ends the loan and marks the copy lost. One of each per loan. */
@@ -1100,12 +1135,14 @@ export async function libraryReports(ctx: ActiveContext, now: Date = new Date())
   const [ty, tm] = today.split("-").map(Number) as [number, number];
   const months = Array.from({ length: 12 }, (_, k) => new Date(Date.UTC(ty, tm - 1 - (11 - k), 1)).toISOString().slice(0, 7));
   const firstMonth = `${months[0]}-01`;
+  // A college's figures go to accreditation, so they count what is held and who is here (as college-campus.ts libraryTable); a school's page counts its catalogue and every card, as before.
+  const college = isCollegeKind((await db.school.findUnique({ where: { id: desk.schoolId }, select: { kind: true } }))?.kind ?? "SCHOOL");
   const [titles, copies, onLoan, overdue, members, issued, fines] = await Promise.all([
-    db.libraryTitle.count({ where: { schoolId: desk.schoolId } }),
+    db.libraryTitle.count({ where: { schoolId: desk.schoolId, ...(college ? HELD_TITLE : {}) } }),
     db.libraryCopy.count({ where: { schoolId: desk.schoolId, status: { in: LENT } } }),
     db.libraryIssue.count({ where: { schoolId: desk.schoolId, returnedAt: null } }),
     db.libraryIssue.findMany({ where: { schoolId: desk.schoolId, returnedAt: null, dueOn: { lt: today } }, select: { member: { select: { membership: { select: { enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } } } } } }),
-    db.libraryMember.count({ where: { schoolId: desk.schoolId } }),
+    db.libraryMember.count({ where: { schoolId: desk.schoolId, ...(college ? PRESENT_MEMBER : {}) } }),
     db.libraryIssue.findMany({ where: { schoolId: desk.schoolId, issuedAt: { gte: new Date(`${firstMonth}T00:00:00Z`) } }, select: { issuedAt: true, copy: { select: { titleId: true, title: { select: { title: true } } } } } }),
     listFines(ctx, "DUE"),
   ]);

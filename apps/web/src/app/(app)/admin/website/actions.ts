@@ -9,7 +9,7 @@ import { loadSite, publishSite, restoreSiteVersion, saveSite, setPostOnSite, sit
 import { deleteSiteFile, uploadSiteFile, type SiteFileRow } from "@/lib/site-files";
 import { fileUseText } from "@/lib/site-content";
 import { createSiteShare, revokeSiteShare } from "@/lib/site-share";
-import { replyToSiteEnquiry, setSiteEnquiryStatus } from "@/lib/site-inbox";
+import { replyToSiteEnquiry, setSiteEnquiryStatus, siteInbox } from "@/lib/site-inbox";
 
 /**
  * The website editor's actions (website-builder A, 15 Oct 2026; website-two, 16 Oct 2026): save the draft (the editor's
@@ -156,26 +156,39 @@ export async function revokeSiteShareAction(shareId: string): Promise<Result> {
   }
 }
 
-/** Reply to an enquiry by email in the enquirer's language. */
+/** The next hundred enquiries of one state, after the oldest one already on the page. The library decides who may read them. */
+export async function olderSiteEnquiriesAction(status: SiteEnquiryStatus, before: string): Promise<Result & { enquiries?: SiteEnquiryRow[]; counts?: Record<SiteEnquiryStatus, number> }> {
+  try {
+    const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "TEACHER", "FACULTY", "HOD");
+    if (!(SITE_ENQUIRY_STATUSES as readonly string[]).includes(status)) return { ok: false, error: (await getT())("website.refuseForm") };
+    return { ok: true, ...(await siteInbox(ctx, status, String(before))) };
+  } catch (error) {
+    return refusal(error, "olderSiteEnquiriesAction");
+  }
+}
+
+/** Reply to an enquiry by email in the enquirer's language: the office, the head, or the named admissions contact (the library decides). */
 export async function replySiteEnquiryAction(enquiryId: string, text: string): Promise<Result & { enquiry?: SiteEnquiryRow }> {
   try {
-    const ctx = await requireApiRole("ADMIN", "PRINCIPAL");
+    const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "TEACHER", "FACULTY", "HOD");
     const made = await replyToSiteEnquiry(ctx, String(enquiryId), String(text ?? ""));
     if (!made.ok) return { ok: false, error: (await getT())(made.errorKey) };
     revalidatePath("/admin/website", "layout");
+    revalidatePath("/website-questions");
     return { ok: true, enquiry: made.enquiry };
   } catch (error) {
     return refusal(error, "replySiteEnquiryAction");
   }
 }
 
-/** Close an enquiry, or open it again. */
+/** Close an enquiry, or open it again: the same people as a reply. */
 export async function siteEnquiryStatusAction(enquiryId: string, status: SiteEnquiryStatus): Promise<Result & { enquiry?: SiteEnquiryRow }> {
   try {
-    const ctx = await requireApiRole("ADMIN", "PRINCIPAL");
+    const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "TEACHER", "FACULTY", "HOD");
     if (!(SITE_ENQUIRY_STATUSES as readonly string[]).includes(status)) return { ok: false, error: (await getT())("website.refuseForm") };
     const enquiry = await setSiteEnquiryStatus(ctx, String(enquiryId), status);
     revalidatePath("/admin/website", "layout");
+    revalidatePath("/website-questions");
     return { ok: true, enquiry };
   } catch (error) {
     return refusal(error, "siteEnquiryStatusAction");

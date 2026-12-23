@@ -22,6 +22,8 @@ const signed = (x: number | null) => (x === null ? "—" : `${x > 0 ? "+" : ""}$
 const when = (iso: string, locale: string) => new Intl.DateTimeFormat(locale === "en" ? "en-IN" : `${locale}-IN`, { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(iso));
 
 export function ScenarioPanel({ t, locale, list, base, back, compare }: { t: Translate; locale: string; list: Scenarios; base: string; back: string; compare: ScenarioCompare | null }) {
+  // Only beside one on the Board's present format does a former one need its name; a course's page lists both.
+  const present = new URLSearchParams(base).has("programmeId") || list.items.some((s) => s.format);
   const link = (extra: Record<string, string>) => {
     const q = new URLSearchParams(base);
     for (const [k, v] of Object.entries(extra)) q.set(k, v);
@@ -49,6 +51,8 @@ export function ScenarioPanel({ t, locale, list, base, back, compare }: { t: Tra
                     <span className="font-medium">{s.name}</span>
                     <span className="flex flex-wrap items-center gap-2">
                       {s.grade ? <Badge>{s.grade}</Badge> : null}
+                      {present && s.kind === "NBA" && !s.format ? <Badge>{t("insights.nbaNew.former")}</Badge> : null}
+                      {s.open ? <Badge>{t("insights.nbaNew.openCount", { n: s.open })}</Badge> : null}
                       <Badge tone={s.delta > 0 ? "ok" : s.delta < 0 ? "warn" : "neutral"}>{signed(s.delta)}</Badge>
                     </span>
                   </div>
@@ -135,6 +139,7 @@ export function ScenarioPanel({ t, locale, list, base, back, compare }: { t: Tra
                     </table>
                   </TableScroll>
                 ) : null}
+                {compare.openScores?.length ? <p className="text-fg-muted">{t("insights.nbaNew.openCount", { n: compare.openScores.length })} ({compare.openScores.map((r) => r.code).join(", ")})</p> : null}
                 {compare.scores.length ? (
                   <TableScroll>
                     <table className="w-full">

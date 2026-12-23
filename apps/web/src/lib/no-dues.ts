@@ -6,9 +6,9 @@ import { assertCollege } from "./modules";
 import { audit } from "./audit";
 import { readJson, writeJson } from "./json";
 import { currentAcademicYear } from "./academic-year";
-import { claimReceivable } from "./college-fees";
+import { awaitedByDemand } from "./scholarship-awaited";
 import { cautionPaidOn } from "./college-admissions";
-import { collegeStudent, nameOf, yearKeyOf } from "./college-office";
+import { collegeStudent, nameOf } from "./college-office";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import { todayKey } from "./dates";
@@ -21,11 +21,12 @@ import { todayKey } from "./dates";
  * THE LINES ARE READ, NOT KEPT. Each desk's line is worked out from the rows
  * that hold the debt, every time:
  *   ACCOUNTS — the fee ledger's outstanding demands (every year), net of the
- *              scholarship receivable the state still owes on this year's;
+ *              scholarship the state still owes on each year's;
  *   LIBRARY  — fines neither waived nor settled (one on the ledger counts
  *              while its demand is unpaid), and books still out;
  *   HOSTEL   — the hostel's and the mess's demands still unpaid, and a bed
- *              still held;
+ *              still held (for a student with no bed on record the demands are
+ *              on the accounts line, as no hostel line is shown);
  *   LAB      — stores issued to the student and not returned (the inventory
  *              module's movements to the person), at leaving.
  * The hostel's demands are the hostel's line and not the accounts line, the
@@ -59,6 +60,8 @@ export type NoDuesLine = {
   desk: NoDuesDesk;
   /** What is owed on this line, in paise (0 when nothing is). */
   owedPaise: number;
+  /** The scholarship the State still owes on this line, not in `owedPaise`: it never holds the line up. Absent where there is none. */
+  awaitedPaise?: number;
   /** Items still out (books on loan, lab issues not returned, a bed held). */
   itemsOut: number;
   /** True when nothing is owed and nothing is out, or a desk cleared it by hand and nothing new has come since. */
@@ -102,47 +105,22 @@ async function cycleKeyFor(schoolId: string, event: NoDuesEvent): Promise<string
 const outstanding = (d: { status: string; netPaise: number; paidPaise: number }) => (d.status === "OPEN" || d.status === "PART" ? Math.max(0, d.netPaise - d.paidPaise) : 0);
 
 /** One desk's live line: what is owed and out, and the ids of the debts (`owedIds`) and items (`outIds`) behind them. */
-type LiveLine = { owed: number; out: number; present: boolean; owedIds: string[]; outIds: string[] };
+type LiveLine = { owed: number; awaited: number; out: number; present: boolean; owedIds: string[]; outIds: string[] };
 type Live = Record<NoDuesDesk, LiveLine>;
-
-/**
- * The scholarship receivable set against each of this year's demands, as `ledgerFor` spreads it (each student's
- * claims' receivable over their open demands in due order, never more than a demand still owes), for many students
- * in two reads. Keyed by demand id.
- */
-async function receivableByDemand(schoolId: string, studentIds: string[]): Promise<Map<string, number>> {
-  const out = new Map<string, number>();
-  const year = await currentAcademicYear(schoolId);
-  if (!year || studentIds.length === 0) return out;
-  const [demands, claims] = await Promise.all([
-    db.feeDemand.findMany({ where: { schoolId, studentMembershipId: { in: studentIds }, academicYearId: year.id, status: { notIn: ["CANCELLED", "CARRIED"] } }, orderBy: [{ dueDate: "asc" }, { createdAt: "asc" }], select: { id: true, studentMembershipId: true, status: true, netPaise: true, paidPaise: true } }),
-    db.scholarshipClaim.findMany({ where: { schoolId, studentMembershipId: { in: studentIds }, academicYear: yearKeyOf(year.startDate) }, select: { studentMembershipId: true, status: true, expectedPaise: true, sanctionedPaise: true, disbursedPaise: true } }),
-  ]);
-  const pool = new Map<string, number>();
-  for (const c of claims) pool.set(c.studentMembershipId, (pool.get(c.studentMembershipId) ?? 0) + claimReceivable(c));
-  for (const x of demands) {
-    const left = pool.get(x.studentMembershipId) ?? 0;
-    const take = Math.min(left, outstanding(x));
-    if (take <= 0) continue;
-    pool.set(x.studentMembershipId, left - take);
-    out.set(x.id, take);
-  }
-  return out;
-}
 
 /**
  * The four desks' live state for each student named; `dueBy` (a UTC-midnight day) counts only demands due on or
  * before it. TA-085: one student at a time this was about fifteen reads a student, so the desk's list of a college of
  * two thousand made some thirty thousand on every load; the reads are now grouped, a fixed number whatever the count.
  */
-async function liveStates(schoolId: string, studentIds: string[], dueBy: Date | null = null): Promise<Map<string, Live>> {
-  const [demands, members, allotments, movements, hostelHeads, receivable] = await Promise.all([
-    db.feeDemand.findMany({ where: { schoolId, studentMembershipId: { in: studentIds }, status: { in: ["OPEN", "PART"] }, ...(dueBy ? { dueDate: { lte: dueBy } } : {}) }, select: { id: true, studentMembershipId: true, status: true, netPaise: true, paidPaise: true, linesJson: true } }),
+async function liveStates(schoolId: string, studentIds: string[], dueBy: Date | null = null, exceptDemandIds: readonly string[] = []): Promise<Map<string, Live>> {
+  const [demands, members, allotments, movements, hostelHeads, awaited] = await Promise.all([
+    db.feeDemand.findMany({ where: { schoolId, studentMembershipId: { in: studentIds }, status: { in: ["OPEN", "PART"] }, ...(dueBy ? { dueDate: { lte: dueBy } } : {}), ...(exceptDemandIds.length ? { id: { notIn: [...exceptDemandIds] } } : {}) }, select: { id: true, studentMembershipId: true, status: true, netPaise: true, paidPaise: true, linesJson: true } }),
     db.libraryMember.findMany({ where: { membershipId: { in: studentIds } }, select: { membershipId: true, fines: { where: { waivedAt: null, settledAt: null }, select: { id: true, paise: true, demandId: true } }, issues: { where: { returnedAt: null }, select: { id: true } } } }),
     db.hostelAllotment.findMany({ where: { schoolId, membershipId: { in: studentIds } }, select: { id: true, membershipId: true, status: true, feeDemandId: true } }),
     db.stockMovement.groupBy({ by: ["toMembershipId", "itemId"], where: { schoolId, toMembershipId: { in: studentIds }, kind: { in: ["ISSUE", "RETURN"] } }, _sum: { delta: true } }),
     db.feeHead.findMany({ where: { schoolId, kind: { in: ["HOSTEL", "MESS"] } }, select: { id: true } }),
-    receivableByDemand(schoolId, studentIds),
+    awaitedByDemand(schoolId, studentIds),
   ]);
   const hostelHeadIds = new Set(hostelHeads.map((h) => h.id));
   const out = new Map<string, Live>();
@@ -154,24 +132,25 @@ async function liveStates(schoolId: string, studentIds: string[], dueBy: Date | 
     const hostelDemandIds = new Set(mine.map((a) => a.feeDemandId).filter((x): x is string => Boolean(x)));
     const isHostelDemand = (d: { id: string; linesJson: string }) => {
       if (hostelDemandIds.has(d.id)) return true;
+      // With no bed ever recorded there is no hostel line to show it on: the debt stays on the accounts line.
+      if (mine.length === 0) return false;
       const lines = readJson<{ headId: string }[]>(d.linesJson, []);
       return lines.length > 0 && lines.every((l) => hostelHeadIds.has(l.headId));
     };
-    const line = (): LiveLine => ({ owed: 0, out: 0, present: true, owedIds: [], outIds: [] });
+    const line = (): LiveLine => ({ owed: 0, awaited: 0, out: 0, present: true, owedIds: [], outIds: [] });
     const live: Live = { ACCOUNTS: line(), LIBRARY: line(), HOSTEL: line(), LAB: line() };
-    // The accounts line is net of the receivable set against ITS OWN demands (TA-310): the year's whole receivable,
-    // set partly against instalments not yet due, used to wipe out an earlier year's arrears on an exam form.
-    let accountsReceivable = 0;
+    // Each line is net of the scholarship awaited on ITS OWN demands (TA-310): the year's whole receivable, set
+    // partly against instalments not yet due, used to wipe out an earlier year's arrears on an exam form.
     for (const d of demands) {
       if (d.studentMembershipId !== sid) continue;
       const o = outstanding(d);
       if (o <= 0) continue;
       const desk: NoDuesDesk = fineDemands.has(d.id) ? "LIBRARY" : isHostelDemand(d) ? "HOSTEL" : "ACCOUNTS";
-      live[desk].owed += o;
+      const fromState = awaited.get(d.id) ?? 0;
+      live[desk].owed += o - fromState;
+      live[desk].awaited += fromState;
       live[desk].owedIds.push(`demand:${d.id}`);
-      if (desk === "ACCOUNTS") accountsReceivable += receivable.get(d.id) ?? 0;
     }
-    live.ACCOUNTS.owed = Math.max(0, live.ACCOUNTS.owed - accountsReceivable);
     for (const f of member?.fines ?? []) {
       if (f.demandId) continue;
       live.LIBRARY.owed += f.paise;
@@ -201,7 +180,7 @@ function lineOf(desk: NoDuesDesk, event: NoDuesEvent, live: LiveLine, hand: Hand
   const kept = hand?.openAtClear;
   const covered = kept ? open.every((x) => kept.includes(x)) : true;
   const byHand = hand !== undefined && owed <= hand.owedAtClearPaise && out <= hand.itemsAtClear && covered;
-  return { desk, owedPaise: owed, itemsOut: out, cleared: (owed === 0 && out === 0) || byHand, clearedByUserId: byHand ? hand.clearedByUserId : null, clearedAt: byHand ? new Date(hand.clearedAt) : null };
+  return { desk, owedPaise: owed, ...(live.awaited > 0 ? { awaitedPaise: live.awaited } : {}), itemsOut: out, cleared: (owed === 0 && out === 0) || byHand, clearedByUserId: byHand ? hand.clearedByUserId : null, clearedAt: byHand ? new Date(hand.clearedAt) : null };
 }
 
 const DESKS_FOR: Record<NoDuesEvent, NoDuesDesk[]> = {
@@ -214,15 +193,16 @@ const DESKS_FOR: Record<NoDuesEvent, NoDuesDesk[]> = {
  * THE FUNCTION THE EXAM FORM CALLS. One line per desk the event asks for,
  * each with what is owed and out and whether it stands cleared; `completed`
  * when every line does. A student at a school (not a college) has nothing to
- * clear and is answered completed with no lines.
+ * clear and is answered completed with no lines. `exceptDemandIds` are demands not to ask about: a refused exam form
+ * sent again is not held up by the unpaid rest of its own charges.
  */
-export async function noDuesFor(studentMembershipId: string, event: NoDuesEvent, now: Date = new Date()): Promise<NoDuesResult> {
+export async function noDuesFor(studentMembershipId: string, event: NoDuesEvent, now: Date = new Date(), exceptDemandIds: readonly string[] = []): Promise<NoDuesResult> {
   const m = await db.membership.findFirst({ where: { id: studentMembershipId, role: "STUDENT" }, select: { id: true, schoolId: true, school: { select: { kind: true, timezone: true } } } });
   if (!m) throw new AccessError("collegeOffice.notFound", "NOT_FOUND");
   if (!isCollegeKind(m.school.kind)) return { studentMembershipId, event, lines: [], completed: true, completedAt: null };
   // An exam form asks what is owed today; leaving and the hostel ask for everything.
   const dueBy = event === "EXAM_FORM" ? new Date(`${todayKey(m.school.timezone, now)}T00:00:00.000Z`) : null;
-  const [lives, cycleKey] = await Promise.all([liveStates(m.schoolId, [m.id], dueBy), cycleKeyFor(m.schoolId, event)]);
+  const [lives, cycleKey] = await Promise.all([liveStates(m.schoolId, [m.id], dueBy, exceptDemandIds), cycleKeyFor(m.schoolId, event)]);
   const row = await db.noDuesClearance.findUnique({ where: { studentMembershipId_event_cycleKey: { studentMembershipId: m.id, event, cycleKey } }, select: { clearsJson: true, completedAt: true } });
   return resultOf(m.id, event, lives.get(m.id)!, row);
 }
@@ -259,7 +239,7 @@ async function view(r: NoDuesResult, studentName: string): Promise<NoDuesView> {
     event: r.event,
     completed: r.completed,
     completedAt: r.completedAt?.toISOString() ?? null,
-    lines: r.lines.map((l) => ({ desk: l.desk, owedPaise: l.owedPaise, itemsOut: l.itemsOut, cleared: l.cleared, clearedByName: l.clearedByUserId ? (names.get(l.clearedByUserId) ?? null) : null, clearedAt: l.clearedAt?.toISOString() ?? null })),
+    lines: r.lines.map((l) => ({ desk: l.desk, owedPaise: l.owedPaise, ...(l.awaitedPaise ? { awaitedPaise: l.awaitedPaise } : {}), itemsOut: l.itemsOut, cleared: l.cleared, clearedByName: l.clearedByUserId ? (names.get(l.clearedByUserId) ?? null) : null, clearedAt: l.clearedAt?.toISOString() ?? null })),
   };
 }
 
@@ -272,7 +252,7 @@ async function view(r: NoDuesResult, studentName: string): Promise<NoDuesView> {
 const FULL_READ: readonly Role[] = ["ACCOUNTS", "ADMIN", "PRINCIPAL"];
 function forDesk(role: Role, v: NoDuesView): NoDuesView {
   if (FULL_READ.includes(role)) return v;
-  return { ...v, lines: v.lines.map((l) => (DESK_ROLES[l.desk].includes(role) ? l : { ...l, owedPaise: 0, itemsOut: 0 })) };
+  return { ...v, lines: v.lines.map((l) => (DESK_ROLES[l.desk].includes(role) ? l : { ...l, owedPaise: 0, awaitedPaise: undefined, itemsOut: 0 })) };
 }
 
 /** A desk's read of one student's clearance (another desk's amounts withheld from a single desk, `forDesk`). */
@@ -348,8 +328,10 @@ export async function noDuesList(ctx: ActiveContext, event: NoDuesEvent): Promis
 
 /** At leaving: the caution deposit paid, which the college returns net of what is still owed — recorded on the clearance, paid from the college's bank. */
 export async function cautionReturnFor(schoolId: string, studentMembershipId: string): Promise<number> {
-  const demands = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId, status: { not: "CANCELLED" } }, select: { paidPaise: true, netPaise: true, linesJson: true, status: true } });
+  const demands = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId, status: { not: "CANCELLED" } }, select: { id: true, paidPaise: true, netPaise: true, linesJson: true, status: true } });
   const caution = await cautionPaidOn(schoolId, demands);
-  const owed = demands.reduce((a, d) => a + outstanding(d), 0);
+  // The State's share is not the student's debt: the deposit is not kept back for it.
+  const awaited = await awaitedByDemand(schoolId, [studentMembershipId]);
+  const owed = demands.reduce((a, d) => a + outstanding(d) - (awaited.get(d.id) ?? 0), 0);
   return Math.max(0, caution - owed);
 }

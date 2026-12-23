@@ -32,7 +32,27 @@ Open the session (its first tab is "Forms"). "The form window" reads "Opens {ope
 2. Press "Open the form window". The session becomes "Taking forms" and each student may submit from their own exams page.
 3. "Forms" lists every form with its courses (a backlog marked "backlog"), "Not submitted", "Submitted", "Approved" or "Refused", its fee and "on the ledger: {status}".
 
-A student's own submission is refused without attendance eligibility (from the term's eligibility list, condonations counted) or with a no-dues line open; the fee becomes a demand on their ledger when they submit. "Submit for the student" submits a draft form on their behalf while the window is open.
+A student's own submission is refused without attendance eligibility (from the term's eligibility list, condonations counted) or with a no-dues line open; the fee becomes a demand on their ledger when they submit. "Submit for the student" submits a draft form on their behalf while the session takes forms. A refused form can be sent again: by the student while the window is open, or by you with "Send again for the student", and it then waits for your decision like any other. The conditions are checked afresh, the late fee stays the one of the first sending, and a fee already paid is not asked twice. Papers added to a form whose fee is already paid are charged by themselves, at the session's rate for each: the form then shows "Papers added after the fee was paid: {fee}", and reads as paid only when every charge is. One paper changed for another at the same rate costs nothing.
+
+What a shortage of attendance bars is the college's choice, made by the office on "Set-up". Where it bars the whole form, the form is refused. Where it bars only that subject, the form goes in without it and says "Not entered, as attendance is short: {courses}. Its classes are attended again with the next batch, and then its examination is sat."; the subject is not charged, seated, printed on the hall ticket or marked. When the session's result is published it becomes one of the student's backlogs, with no attempt used, and the term is not passed until it is passed. The student attends its classes again before sitting it, as the next part says. If the shortage is condoned after you approved such a form, or the teacher has to correct the register, write the reason and press "Send back to the student" under the form while the session still takes forms: the register opens again for that student, and once the form is sent again the subject is judged afresh. A fee already paid is not asked twice.
+
+A student may leave a backlog for a later session. The form then says "Left for a later examination: {courses}", the paper is not charged, and "Generate forms" does not put it back.
+
+A subject barred for attendance is attended again with the next batch before it is sat. "Generate forms" leaves it off, the student cannot add it, and the university's order does not bring it in. Once the student is registered on its class in a term that teaches it, it is on the form of that term's session as one of the term's own courses, at the ordinary fee and held to attendance as they are, and its college marks are those of the new class. Barred again, the student attends again; sat and failed, it is an ordinary backlog from then on. If the shortage is condoned afterwards, it is sat as an ordinary backlog with no more classes. "To attend again" on the exam cell's page opens the list: each student, the subject, the term and percentage of the bar, "may be sat until {date}", and "Not taught this term", "Taught this term, not registered yet" or "Registered this term". The office registers the student.
+
+"Generate forms" leaves two other kinds of backlog off the forms: one whose last day has passed, and one with no paper to sit. The second is a course with its own table of marks in which the student passed every part of the examination and failed only the college's own marks. It stays a backlog, marked "no paper to sit, waits for new marks from the college", and is not charged. Once the college has locked new marks for the student, the next "Generate forms" puts it on, and it is then charged like any backlog, though nothing is sat again. A paper already on a form not yet sent comes off when you generate the forms again; until then the form cannot be sent. If the form was already sent, it cannot be approved: refuse it with the reason, generate the forms again, and it can be sent without the paper.
+
+## How do I let a student sit an old paper after its last day?
+
+Only by the university's written order. While the session is a "Draft" or "Taking forms", its "Forms" tab has the card "Old papers past their last day" when a course of the college has its own table of marks or a programme its own "Most years from admission to finish". A college with neither does not have the card.
+
+1. Choose the "Student and paper". Only papers past their last day are listed, with that day.
+2. Enter the "Number of the order" and the "Day of the order", as written on it.
+3. Press "Add the paper". The student is told, the order is shown on the form, and the paper stays on it when the forms are generated again.
+
+A form already sent without the paper goes back to be sent again with it, by the student or by you; an unpaid fee is cancelled and raised afresh, and a fee already paid is not asked twice. Typed the number or day wrongly? Choose the same paper again and enter them as they should be. After the forms are locked no paper can be added.
+
+Put it on the wrong student's form? In the same card press "Take back" on that line. The paper comes off with its seat and its share of an unpaid fee, the student is told, and it stays an old paper as before. Where it was the only paper of the form and nothing was charged for it, the form goes too; a form whose charge was forgiven stays, says "No paper is on this form." and cannot be sent. A form that had gone back to be sent with it is sent again without it. Once a mark, an absence or an unfair-means case stands for the paper, or its fee is paid or was reduced by the office, it stays on the form.
 
 ## How do I approve or refuse a form?
 
@@ -85,23 +105,34 @@ The decision is recorded once and cannot be changed. The flying squad's desk lis
 
 ## How do I record remuneration?
 
-Open the session's "Sittings" tab, "Remuneration": "A record of what is owed; the college pays it outside the app." Choose the "Member of staff", "For" ("Paper setter", "Moderator", "Invigilator" or "Assessor"), "How many" and the "Rate (₹)", and press "Save". The line reads "{count} × {rate} = {amount} ({duties} duties on record)", the last figure being the duties the session holds for that person, so a count that differs from it is yours to explain. The member of staff sees the same line on their "Exam duties" page under "Remuneration", with the same words: "A record of what is owed; the college pays it outside the app." No money moves and nothing reaches payroll; it is a record for the college's own accounts.
+Open the session's "Sittings" tab, "Remuneration": "A record of what is owed; the college pays it outside the app." Choose the "Member of staff", "For" ("Paper setter", "Moderator", "Invigilator" or "Assessor"), "How many" and the "Rate (₹)", and press "Save". The line reads "{count} × {rate} = {amount} · duties on record: {duties}", the last figure being the duties the session holds for that person, so a count that differs from it is yours to explain. The member of staff sees the same line on their "Exam duties" page under "Remuneration", with the same words: "A record of what is owed; the college pays it outside the app." No money moves and nothing reaches payroll; it is a record for the college's own accounts.
 
 ## How do I enter marks, or import the university's result file?
 
 Open the session's "Marks" tab. "Marks by course" shows each course of the approved forms with "{matched} of {expected} agreed, {mismatched} disagree"; press a course to open its sheet. The sheet's heading says "External out of {external}; internal out of {internal}, from the HOD's lock. Type AB for absent."
 
 1. Each row shows the student, the "Internal" marks (from the HOD's lock; "(university's)" when they came from the file instead), "Entry one", "Entry two" and the standing "External" mark with its version, or "Waiting" or "Entries differ".
-2. Type each mark in "Your entry" ("marks or AB") and press "Save my entry". A mark stands only when two people's entries agree; the office may make the second entry. The message says "Saved: {matched} agree, {mismatched} differ, {pending} wait for a second entry."
+2. Type each mark in "Your entry" ("marks or AB") and press "Save my entry". A mark outside the paper's range is refused with the student's name, at that student's box, and the rest of what you typed stays. A mark stands only when two people's entries agree; the office may make the second entry. The message says "Saved: {matched} agree, {mismatched} differ, {pending} wait for a second entry."
 3. Or paste the university's file under "The university's result file": "Paste the CSV with a header row naming PRN, SEAT_NO, COURSE_CODE, INTERNAL and EXTERNAL; AB is absent. Rows that match nobody are listed." Press "Import". The message counts "{created} written, {updated} rewritten, {unchanged} unchanged, {unmatched} not written."
 
 Entries are taken while the session is in sittings or assessment and before publication. The file is reconciled student by student by PRN or seat number; a row whose student was entered twice by hand is refused with "These marks were entered twice by hand; correct them there."
+
+Where the office has given a course its own table of marks, the sheet has a column for each examination part, for example "Theory, out of 70" and "Practical, out of 25", and "Marks by course" counts the parts: "{matched} of {expected} agreed, counted by part, {mismatched} disagree".
+
+1. Type each part in its own box. The parts may be typed on different days and by different people; each still needs two people who type the same mark, and neither sees the other's before typing. Where the two differ in one part, the other parts stand. The "External" mark appears once every part of the student agrees.
+2. Type AB in the part a student was absent from. The other parts still count.
+3. A student sitting again may keep a part passed earlier. It reads "{marks}, carried from {session}" and has no box.
+4. A course whose marks all come from the college asks nothing: "All marks of this course come from the college. The exam cell types nothing here."
+5. In the university's file such a course takes one line for each part, with two more columns, PART and MARKS; INTERNAL and EXTERNAL stay empty on those lines. PART is the part's name or its short code; one that two parts of the course share is refused. With a part missing nothing is stored for that student, and the message names the part. A file without the two columns still works where the course has one internal and one examination part.
+
+In a session with such a course the phone takes these marks too: open the session in the app and press the course under "Marks by course".
 
 ## How do I propose grace marks or record the moderation committee's note?
 
 Open the session's "Marks" tab with a course chosen.
 
-1. Under "Grace" ("Under the scheme's rule, with the principal's approval."), choose the "Student", the "Marks" (half marks allowed, up to twenty), the "Rule" ("To pass the course" or "To reach the next class") and the "Reason"; press "Propose". The line reads "Waiting for the principal" until the principal approves or refuses it on the exam cell's home; approved grace becomes the mark's next version.
+1. Under "Grace" ("Under the scheme's rule, with the principal's approval."), choose the "Student", the "Marks" (half marks allowed, up to twenty), the "Rule" ("To pass the course" or "To reach the next class") and the "Reason"; press "Propose". The line reads "Waiting for the principal" until the principal approves or refuses it on the exam cell's home; approved grace becomes the mark's next version. If a correction since then has already brought the student to the pass mark, or has marked them absent, the principal's "Approve" is refused with the reason and the proposal is refused instead.
+   For a course that has its own table of marks, grace goes to a part the examination gives, never to one the college gives; where there are several, choose the "Examination part". The scheme's limits for a course and for a session count the grace of all parts together. With 12 inside and 26 in the paper, two grace marks on the paper make 40.
 2. Under "Moderation committee", write the committee's "Note" and press "Record". It is kept against the chosen course, or the "Whole session" when none is chosen.
 
 ## How do I compute and publish the results?
@@ -109,16 +140,27 @@ Open the session's "Marks" tab with a course chosen.
 Open the session's "Results" tab. "Result runs" says "Each run is kept. Publishing one supersedes the one before; a change after publication is a new run."
 
 1. Press "Compute results". The run is computed under each programme's scheme from the locked internal marks and the agreed external marks; the message says "Results computed. Students: {count}."
-2. Press "Run {number}" to read it: each student's card lists every course with credits, internal, external, total, grade and "Pass", "Fail", "ATKT" or "Absent", then the SGPA, credits earned and class.
-3. The run's line summarises "{students} students: {passed} passed, {atkt} ATKT, {failed} failed ({rate}%)".
+2. Press "Run {number}" to read it: each student's card lists every course with credits, internal, external, total, grade and "Pass", "Fail", "ATKT" or "Absent", then the SGPA, credits earned and class. Where old papers were sat with the term's own courses it reads "credits of this term's own courses: {earned} of {of}" and, if any were passed, "credits of old papers passed: {credits}". A subject the student was kept from for attendance is named: "Not entered, as attendance was short: {courses}".
+3. The run's line summarises "Students: {students} · passed {passed}, ATKT {atkt}, failed {failed} ({rate}%)".
 4. Press "Publish". The students are told; the session becomes "Published"; backlogs open for each failed course and the term's credits wait for the Academic Bank.
 5. "Results for the university" cuts the run as a CSV on the export page.
 
 After publication a new run needs "Why a new run", and a run that changes a published result is the principal's to publish: beside it the page says "This run corrects a published result: the principal publishes it." The placement cell reads the published CGPA; the IQAC's predictor counts the passes.
 
+### When a course has its own table of marks
+
+A session whose courses all go by their schemes is published as described above. Where one has its own table:
+
+- Before the first publication of the session the tab shows "Before you publish run {number}": every course of the run with its maximum and its pass marks, part by part, in marks. Compare them with the university's rules, tick "I have compared these figures with the university's rules, and they are right." and press "Publish". If one is wrong, do not publish: the office corrects it, and you compute the results again. Once the results are out the figures cannot be changed; the right ones then go into a new scheme, for later students. From the phone, a session that has a course with its own table is published on the website, where the list is.
+- In a student's card a course with its own table names what was missed with its pass mark, as "Self-learning 9 of 25, needs 10", and "Marks by part" opens every part, with any grace in it and the session a carried mark was won in. A paper cancelled for unfair means shows its grade alone, with "This paper was cancelled, so its marks do not count."; the student reads the same.
+- "Results by part" cuts a second file, one line for each part. "Results for the university" keeps its columns.
+- "Results analytics" says under such a course how many reached each pass mark. The pass rate itself counts the course once.
+
 ## How do I correct a published mark?
 
 Open the session's "Marks" tab with the course chosen; after publication the card "Correct a published mark" appears: "A new version with your reason; then compute a new run." Choose the "Student", type the new "External" mark, write the "Reason" and press "Correct". The message says "Corrected as a new version; compute a new run." Then compute the run on the Results tab, and the principal publishes it. A revaluation that changes marks does the same; the Results tab warns "Revaluations that changed marks and wait for a corrected run: {count}."
+
+In a course that has its own table of marks and several examination parts, choose the "Examination part" too: that part alone changes and the others stay as they are. A mark carried from an earlier session is corrected in the session it was won in, and marks the college gives are not corrected here. Grace approved to pass the course goes along with a corrected mark, and comes off when the course now passes without it or no longer passes with it.
 
 ## How do I conduct the college's own papers (autonomous)?
 
@@ -139,32 +181,81 @@ Open `/exam-cell/after` ("After results"). "Photocopies and revaluations" lists 
 2. For a change, type the "New external marks".
 3. Write a "Note" if needed and press "Decide".
 
+In a course that has its own table of marks, only written papers sat in that session are revalued. The form has a box for each of them, "New mark in {paper} (now {marks} of {of})"; leave a paper empty where its mark stands. A new mark typed beside "Marks unchanged" is refused at its box: choose "Marks changed", or empty it. The practical, the viva and the term work stay as they are: a theory paper raised from 26 to 31 beside a practical of 20 takes the external marks from 46 to 51. A paper carried from an earlier session is asked for in the session it was won in. One request covers the course and is charged once, whichever of its papers is looked at. Once decided, the line says what changed in which paper.
+
 A changed mark is a new version; the request then reads "The marks changed: compute a corrected run." with "Open the session's results", and after the run "A corrected run is computed: the principal publishes it." The student's result shows "Under correction" until the corrected run is published.
+
+## What happens to a supplementary form when a revaluation passes the paper?
+
+When the corrected result is published, the paper comes off the student's supplementary form, whether or not the form was sent or approved, and the student is told. An unpaid fee is lowered or cancelled; a fee already paid is the office's to return. Once the session is in sittings the form and the hall ticket stay as printed, but the student need not sit the paper: staying away does not count as a failure.
 
 ## How do I follow backlogs?
 
-Open `/exam-cell/after`. "Backlogs" says "A failed course may be sat again for seven years from the first failure." Each line shows the student, the course, "{count} attempts", "may be sat until {date}" and "Open", "Cleared" or "Past the limit". A backlog opens when a result publishes a fail, is added to the student's next form from their own exams page ("Add backlog {course}") or by the form generation, and clears when a later run passes it. Nothing is typed here.
+Open `/exam-cell/after`. "Backlogs" says "A failed course may be sat again for seven years from the first failure." Where the college has set a programme's most years, the last day is that many years from the student's day of admission instead, whenever the paper was failed: admitted on 17 August 2026 with nine years at most, the last day is 17 August 2035. A student with no day of admission on record keeps the seven years. Each line shows the student, the course, "Attempts: {count}", "may be sat until {date}" ("could be sat until {date}" once past the limit, and no day once cleared) and "Open", "Cleared" or "Past the limit", and "no paper to sit, waits for new marks from the college" where only the college's own marks were failed. When there are more than 300 the card says "{shown} of {total} are listed, those still open first." A backlog opens when a result publishes a fail or when the student was barred from the subject for attendance, is added to the student's next form from their own exams page ("Add backlog {course}") or by the form generation (one barred for attendance only once its classes have been attended again), and clears when a later run passes it. Nothing is typed here.
 
 ## How do I issue a grade card, transcript or degree certificate?
 
 Open `/exam-cell/after`. "Grade cards and transcripts" says "Numbered, signed with your signature and the seal, each with a code anyone can check."
 
 1. Choose the "Student" and the "Paper": "Grade card", "Transcript" or, at an autonomous college, "Degree certificate".
-2. Press "Issue".
+2. For a grade card, choose the examination under "Grade card of", or leave "The latest term". It lists every paper of that term at the student's latest result, so a paper passed later in a supplementary session prints its new grade, names that session, and counts in the term's average.
+3. Press "Issue".
+
+For a whole class, use "Grade cards for a whole class": choose the "Examination" and the "Class", press "Issue to the class", then "Print the class" for one PDF with a page for each student. A class with no card issued yet is told so beside the button, until another class is chosen or a card is issued. A student whose card already says the same keeps it.
+
+Under a course with its own table of marks, a grade card or a transcript issued now also prints its total and each part with its marks and maximum, whether it was passed, and the pass mark where it was missed. A course cancelled for malpractice prints its grade alone. Papers issued earlier stay as they were printed.
+
+Under a term's table the card and the transcript name the subjects not sat for a shortage of attendance, until they are sat; a guardian who may not see attendance opens the paper without that line. Credits of old papers passed in the same examination stand beside those of the term's own courses.
+
+Under each term the card and the transcript print the class or, where the term has none, the result ("Pass", "ATKT" or "Fail"). The credits at the foot of a grade card and a transcript count credited internships, and say how many they are. A degree's year of passing is the year the student's last result first came out; a later correction does not move it. A degree waits while a backlog is open and until the programme's credits are earned or, where the scheme is finished by its courses, until every core course and every elective the student registered for is passed; the convocation list and the leaving certificates read the same rule.
+
+Where the scheme gives classes by the percentage of marks, each term prints that percentage and its class, and a distinction in one subject is printed beside that subject only. No class is worked out from the CGPA: the transcript, the degree certificate and the convocation list then give none for the whole programme.
 
 The paper is listed with its serial, kind, student and date; press the serial for the PDF. The student opens it from their own exams page. Each paper carries a QR and a check code: anyone can confirm it at `/certificates/exam` ("Check an exam paper"), which says whether a grade card, transcript, degree certificate or hall ticket is real, from which college and when, never whose.
 
 ## How do I send credits to the Academic Bank, or draw the convocation list?
 
-Open `/exam-cell/after`. "Academic Bank of Credits" lists each student's term credits as "Waiting to be sent", "Sent" or "Not sent". When the bank is connected the card says "Sending is a test stand-in: rows are marked sent with a made-up reference. The real Academic Bank is not connected." and offers "Send waiting credits"; otherwise "The Academic Bank is not connected yet: credits wait here until it is." At an autonomous college, "Convocation" draws the year's graduates: type the "Year", tick "Final list" to finalise, and press "Draw the list". Each year reads "{count} graduates" and "Draft" or "Final".
+Open `/exam-cell/after`. "Academic Bank of Credits" lists each student's term credits as "Waiting to be sent", "Sent" or "Not sent". When the bank is connected the card says "Sending is a test stand-in: rows are marked sent with a made-up reference. The real Academic Bank is not connected." and offers "Send waiting credits"; otherwise "The Academic Bank is not connected yet: credits wait here until it is." At an autonomous college, "Convocation" draws the year's graduates: type the "Year", tick "Final list" to finalise, and press "Draw the list". Each year reads "{count} graduates" and "Draft" or "Final". A student whose result was corrected after the list of the year they finished in was final is taken into the next list drawn, once, and named there with the year they finished.
 
 ## How do I read the pass rates and the first-year index?
 
-Open `/exam-cell/analytics` ("Results analytics"): "Pass rates from published results only." Choose a term from the row of terms. "First year" reads "{appeared} appeared · mean SGPA {mean} · index {api} · passed without a backlog {rate}%", NBA's academic performance index being the mean SGPA times the share who passed. "By course", "By faculty" and "By division" list "{passed} of {appeared} passed" with the rate; "Over sessions" gives each published session's rate. Until a result is published each reads "No published results yet."
+Open `/exam-cell/analytics` ("Results analytics"): "Pass rates from published results only: the students who sat the paper, at their first attempt." The line of a run on the session's results page gives the same pass rate, of those who sat. Choose a term from the row of terms. "First year" reads "{appeared} appeared · {wentOn} went on · mean SGPA of those who went on {mean} · index {api} · passed without a backlog {rate}%", for the academic year of the term you chose; a figure not known yet is left out. NBA's academic performance index is the mean SGPA of the students who went on to the second year, times the share of those who appeared; a student who passed, or who keeps terms with ATKT, has gone on. Of ten who appeared, six passed and two kept terms: eight went on, and a mean of 7.5 gives 7.5 × 0.8 = 6.0. Who went on is known once every programme's results of the year's last semester are published; until then the card says so. The mean and the index are shown when five or more went on. The accreditation report works its first-year figure out in the same way, for one programme; here it is the whole college. The students of a certificate of one semester have no second year to go on to and are left out; the card says so. A student absent from a paper has not appeared for it, and an old paper sat again is not counted. "By course", "By faculty" and "By division" list "{passed} of {appeared} passed" with the rate; "Over sessions" gives each published session's rate. Until somebody has sat a paper of a published result each reads "No published results yet."
 
 ## How do I read the flying squad's desk?
 
 Open `/duties/exam-squad` ("Exam flying squad"). You read what the squad's members log: "Papers" from two days ago to sixty days ahead with their halls and visit counts, "The squad's visits" newest first, each "All in order" or "Something found" with its note, and "Cases of unfair means" as you entered them. A visit that found something tells the exam controllers. Only a faculty member or HOD holding the squad duty logs a visit; the office gives that duty. "No paper is being sat" offers "Exam cell" to schedule the papers.
+
+## How do I answer a point the office has named me on?
+
+At a college, a council, the university or a visiting team asks things of the college, and the office may name you to answer one. You get a notice, and the point stands at `/staff/points` ("Points I answer"), in the menu under your name. You see the point, its last day and the letter it stands under, and no other letter.
+
+1. Press "Open the letter" to read it.
+2. Write under "Your reply" and, if a paper goes with it, choose one PDF or picture under "Paper with your reply".
+3. Press "Save my reply". You can change it until the office has sent it.
+
+The office sends your reply and marks the day; you send nothing to the council yourself. When the office names another person, or the point is closed, it leaves your page. In the Shalaghar app on your phone the same points are under "More", "Points I answer"; there "Attach" takes a PDF, or a photograph you have already taken.
+
+## What does a seat on the Internal Complaints Committee or the anti-ragging committee open?
+
+The office adds a member with a last day and the principal confirms them; you are then told by a notice. "Cases" at `/cases` is in your menu while you are a confirmed member of the Internal Complaints Committee or the anti-ragging committee. It lists your own committee's cases by a reference of eight letters and digits, with the state, the next legal day ("Due by {date}" or "Late: it was due by {date}") and "Waits for you" where you decide a proposal. No name stands in the list. Press the reference to open a case: the page says "Your opening is recorded", since the head of the college and the presiding officer read "Who has looked in". A case that names you is not on your list, and a case opens to you no more from the minute you leave the committee. Papers open one at a time, and each opening is recorded too. On a case you "Enter a step" with its day, "Enter a hearing" with who of the committee was there, members entered by name among them, "Enter the finding" after the inquiry has ended, "Propose an action", and enter an appeal and its result; a wrong step is struck out with the reason and stays to be read. If you are too close to a case, open "Step aside from this case": it closes to you at once, and this is not taken back.
+
+"Papers to print" on a case lists what can be printed now, each in English, Hindi and Marathi: the copy of the complaint for the other side (in a case of ragging the committee's own words in its place, without the name of whoever reported it), the notice of a hearing, the cover of the committee's report, the show-cause notice, an order and, where ragging was not upheld, the reply to whoever complained. A paper appears once what it says is entered. Each print is recorded with your name, like any opening. The witnesses' names are left out; a name spelt another way, or half a name in small letters, is not found, so read a paper before you hand it over. "Figures of the year" on "Cases" (`/cases/report`) shows your own committee's numbers for a year: received, decided, pending for more than 90 days, awareness programmes, and the actions ordered. "Print the sheet" gives them on paper, with numbers and no person. A case that names you is in none of them, and the page always says so.
+
+In the Shalaghar app on your phone, "More", "Cases" opens the same cases with a connection. There you read a case, enter a step or a hearing with a photograph from the camera, take off a person entered by mistake, let a member in, step aside and, where it is yours, decide. Nothing of a case stays on the phone, a step without a signal is refused, and the phone blocks a picture of the screen where it can. A photograph opens in the app and any other paper on the web; the finding, a proposal, an appeal, adding a person, striking out a step and printing are on the web too.
+
+## How do I complain of harassment or ragging?
+
+At a college, open `/staff/voice` ("Raise a complaint"), in the menu under your name. A new complaint needs the IQAC module; a case already open stays on the page without it.
+
+1. Choose "What it is about". Under "When did it happen?" give the day if you know it, and write "What happened, and what you would like done". Add a document if you have one.
+2. Under "Is it about one of these people?" tick everybody it is about, or "None of these". The list holds the principal, the members of that committee and the office. Whoever you tick cannot open the case and is not told of it. Type anybody else's name, one on each line.
+3. Press "Send to the committee".
+
+For harassment, the person you complain about is later given a copy of your words and learns who wrote them. The rules ask for this, so your name cannot be hidden. For ragging it is the other way: the college must protect the identity of whoever reports it. Only those at the college who read the complaint see who you are, and the person you complain about is told what they are said to have done, in the committee's own words and without your name. If you tick everybody who could read the complaint, nobody at the college reads it, and the page says whom to go to outside. It says the same where nobody else at the college could open it yet.
+
+"My cases" on the same page shows each step with its date, the days to know, what the committee found, what the college decided and, while it is open, a box to appeal. It shows no witness, and what others wrote only where it is for you: what an order about you means, the result of your own appeal and, where you are complained of for ragging, what the committee says you are said to have done. If a complaint is about you, its case appears there once your copy has been sent, and a notice tells you to look; write "Your answer" there, once. If the page asks you to "Say whom it is about", the committee does not see your complaint until you have answered.
+
+In the Shalaghar app on your phone the same page is under "More", "Raise a complaint", with a photograph or a file. What you write is not kept on the phone, and without a signal it is not sent.
 
 ## How do I use Vidura, and manage my own account?
 

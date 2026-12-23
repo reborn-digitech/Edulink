@@ -2,12 +2,14 @@ import { useState } from "react";
 import { View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { iqacCyclesSchema, iqacPredictorSchema } from "@edulink/contracts";
+import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Stat, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
-import { useT } from "@/lib/i18n";
+import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { ModuleOffScreen, useModuleOn } from "@/screens/shared/desk";
+import { formatDateKey } from "../family/shared";
 import { unitLabel } from "./home";
 
 /**
@@ -22,6 +24,7 @@ import { unitLabel } from "./home";
  */
 export function PredictorScreen() {
   const t = useT();
+  const { locale } = useLocale();
   const th = useTheme();
   const on = useModuleOn("IQAC");
   const [openCriterion, setOpenCriterion] = useState<string | null>(null);
@@ -42,17 +45,31 @@ export function PredictorScreen() {
       {p ? (
         <>
           <Card title={t("iqac.cycleTitle")}>
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[3] }}>
-              <Stat label={t("iqac.cgpaLabel")} value={p.cycle.cgpa?.toFixed(2) ?? "—"} />
-              <Stat label={t("iqac.gradeLabel")} value={p.cycle.grade ?? "—"} />
-            </View>
+            {p.cycle.ownManual ? (
+              <Text>{p.cycle.ownManual}</Text>
+            ) : (
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[3] }}>
+                <Stat label={t("iqac.cgpaLabel")} value={p.cycle.cgpa?.toFixed(2) ?? "—"} />
+                <Stat label={t("iqac.gradeLabel")} value={p.cycle.grade ?? "—"} />
+              </View>
+            )}
             <Text variant="sm" tone="muted">
-              {[`${p.cycle.windowFrom} – ${p.cycle.windowTo}`, p.cycle.framework, t("iqac.metricsScored", { scored: p.cycle.scoredCount, total: p.cycle.metricCount })].join(" · ")}
+              {[`${formatDateKey(p.cycle.windowFrom, locale)} – ${formatDateKey(p.cycle.windowTo, locale)}`, ...(p.cycle.years ? [t(p.cycle.years.of === 1 ? "iqac.yearsCountedOne" : "iqac.yearsCounted", { n: p.cycle.years.counted, of: p.cycle.years.of })] : []), ...(p.cycle.ownManual ? [] : [t(`iqac.framework.${p.cycle.list ?? p.cycle.framework}` as TranslationKey), t("iqac.metricsScored", { scored: p.cycle.scoredCount, total: p.cycle.metricCount })])].join(" · ")}
             </Text>
-            <Text variant="sm" tone="muted">
-              {p.nextBand ? t("iqac.nextBandLine", { distance: p.nextBand.distance.toFixed(2), grade: p.nextBand.grade, min: p.nextBand.min.toFixed(2) }) : t("iqac.topBand")}
-            </Text>
+            {p.cycle.cgpa !== null ? (
+              <Text variant="sm" tone="muted">
+                {p.nextBand ? t("iqac.nextBandLine", { distance: p.nextBand.distance.toFixed(2), grade: p.nextBand.grade, min: p.nextBand.min.toFixed(2) }) : t("iqac.topBand")}
+              </Text>
+            ) : null}
           </Card>
+          {p.records ? (
+            <Card title={t("iqac.recordsTitle")}>
+              {p.records.map((r) => (
+                <Row key={r.key} title={r.label} caption={r.reason ?? undefined} right={<Text>{r.value ?? "—"}</Text>} />
+              ))}
+            </Card>
+          ) : (
+          <>
           <Card title={t("deskParity.criteriaTitle")}>
             {p.criteria.map((c) => {
               const open = openCriterion === c.code;
@@ -62,7 +79,7 @@ export function PredictorScreen() {
                   {open
                     ? c.kis.map((ki) => (
                         <View key={ki.code} style={{ paddingLeft: th.space[3] }}>
-                          <Row title={`${ki.code} ${ki.name}`} caption={t("iqac.metricsScored", { scored: ki.metrics.filter((m) => m.score !== null).length, total: ki.metrics.length })} right={<Text>{t("iqac.criterionScore", { score: ki.score.toFixed(2) })}</Text>} />
+                          <Row title={`${ki.code} ${ki.name}`} caption={t("iqac.metricsScored", { scored: ki.metrics.filter((m) => m.score !== null).length, total: ki.metrics.length })} right={<Text>{ki.noScore ? t("iqac.noScore") : t("iqac.criterionScore", { score: ki.score.toFixed(2) })}</Text>} />
                         </View>
                       ))
                     : null}
@@ -90,6 +107,8 @@ export function PredictorScreen() {
               <Row key={x.term} title={x.term} right={<Text>{x.cgpa.toFixed(2)}</Text>} />
             ))}
           </Card>
+          </>
+          )}
         </>
       ) : null}
     </Screen>

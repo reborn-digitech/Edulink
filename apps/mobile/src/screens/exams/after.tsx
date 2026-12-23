@@ -12,7 +12,8 @@ import { useTheme } from "@/lib/theme";
 import { Chips, Notice, formatDateKey } from "../staff/shared";
 import { Pill } from "../family/shared";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
-import { BACKLOG_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY } from "./words";
+import { demandStatusLabel } from "../shared/fees";
+import { BACKLOG_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, marks as said } from "./words";
 
 type Outcome = "PROVIDED" | "UNCHANGED" | "CHANGED";
 
@@ -54,25 +55,35 @@ export function ExamAfterScreen() {
             ))}
           </Card>
           {decided.length > 0 ? (
-            <Card title={t("deskParity.revaluationsDecided", { count: decided.length })}>
+            <Card title={t("deskParity.revaluationsDecided", { count: Math.max(decided.length, d.decidedTotal ?? 0) })}>
+              {(d.decidedTotal ?? 0) > decided.length ? (
+                <Text variant="xs" tone="muted">
+                  {t("examCell.revaluationsShown", { shown: decided.length, total: d.decidedTotal! })}
+                </Text>
+              ) : null}
               {decided.map((r) => (
-                <Row key={r.id} title={`${r.studentName} · ${r.courseCode}`} caption={[r.sessionName, t(REVAL_KIND_KEY[r.kind]!), r.outcome ? t(REVAL_OUTCOME_KEY[r.outcome]!) : null, r.correction ? t("deskParity.underCorrection") : null].filter(Boolean).join(" · ")} />
+                <Row key={r.id} title={`${r.studentName} · ${r.courseCode}`} caption={[r.sessionName, t(REVAL_KIND_KEY[r.kind]!), r.outcome ? t(REVAL_OUTCOME_KEY[r.outcome]!) : null, ...(r.outcome ? (r.papers ?? []).map((p) => `${p.name}: ${said(p.milli)} → ${said(p.newMilli)}`) : []), r.correction ? t("deskParity.underCorrection") : null].filter(Boolean).join(" · ")} />
               ))}
             </Card>
           ) : null}
           <Card title={t("examCell.backlogsTitle")}>
             <Text variant="xs" tone="muted">
-              {t("examCell.backlogsHint")}
+              {t(d.backlogsByProgramme ? "examCell.backlogsHintYears" : "examCell.backlogsHint")}
             </Text>
+            {(d.backlogsTotal ?? 0) > d.backlogs.length ? (
+              <Text variant="xs" tone="muted">
+                {t("examCell.backlogsShown", { shown: Math.min(openBacklogs.length, 30), total: d.backlogsTotal! })}
+              </Text>
+            ) : null}
             {openBacklogs.length === 0 ? (
               <Text variant="sm" tone="muted">
                 {t("deskParity.backlogsNone")}
               </Text>
             ) : null}
             {openBacklogs.slice(0, 30).map((b) => (
-              <Row key={b.id} title={`${b.studentName} · ${b.courseCode}`} caption={[b.courseName, t("deskParity.backlogAttempts", { count: b.attempts }), t("deskParity.backlogLastDay", { date: formatDateKey(b.lastDay, locale) })].join(" · ")} right={<Pill label={t(BACKLOG_KEY[b.status]!)} tone="warn" />} />
+              <Row key={b.id} title={`${b.studentName} · ${b.courseCode}`} caption={[b.courseName, t("deskParity.backlogAttempts", { count: b.attempts }), t("deskParity.backlogLastDay", { date: formatDateKey(b.lastDay, locale) }), ...(b.waitsForMarks ? [t("examCell.waitsForMarks")] : [])].join(" · ")} right={<Pill label={t(BACKLOG_KEY[b.status]!)} tone="warn" />} />
             ))}
-            {openBacklogs.length > 30 ? (
+            {openBacklogs.length > 30 && (d.backlogsTotal ?? 0) <= d.backlogs.length ? (
               <Text variant="xs" tone="muted">
                 {t("common.showMore", { count: openBacklogs.length - 30 })}
               </Text>
@@ -94,10 +105,18 @@ function RevaluationCard({ row, canWrite, onDone }: { row: RevaluationRow; canWr
   const [open, setOpen] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>(options[0]!);
   const [marks, setMarks] = useState("");
+  // A course with its own table: a new mark for each written paper that was looked at again.
+  const [papers, setPapers] = useState<Record<string, string>>({});
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const decide = useMutation({
     mutationFn: async () => {
+      if (outcome === "CHANGED" && row.papers) {
+        const asked = row.papers.map((p) => ({ partKey: p.partKey, raw: (papers[p.partKey] ?? "").trim(), max: p.maxMilli / 1000 })).filter((p) => p.raw !== "");
+        if (asked.length === 0) throw new Error(t("examCell.refuseRevalPaperNeeded"));
+        if (asked.some((p) => !(Number(p.raw) >= 0 && Number(p.raw) <= p.max))) throw new Error(t("deskParity.checkMarks"));
+        return examActionResultSchema.parse(unwrap(await api().post(`/api/v1/exam-cell/revaluations/${row.id}/decide`, { outcome, papers: asked.map((p) => ({ partKey: p.partKey, marks: Number(p.raw) })), ...(note.trim() ? { note: note.trim() } : {}) })));
+      }
       const m = outcome === "CHANGED" ? Number(marks.trim()) : null;
       if (outcome === "CHANGED" && (marks.trim() === "" || !Number.isFinite(m) || m! < 0 || m! > 1000)) throw new Error(t("deskParity.checkMarks"));
       return examActionResultSchema.parse(unwrap(await api().post(`/api/v1/exam-cell/revaluations/${row.id}/decide`, { outcome, marks: m, ...(note.trim() ? { note: note.trim() } : {}) })));
@@ -112,7 +131,7 @@ function RevaluationCard({ row, canWrite, onDone }: { row: RevaluationRow; canWr
   });
   return (
     <View style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderColor: th.border }}>
-      <Row title={`${row.studentName} · ${row.courseCode}`} caption={[row.sessionName, t(REVAL_KIND_KEY[row.kind]!), row.oldExternalMilli === null ? null : t("deskParity.revalOldMark", { marks: row.oldExternalMilli / 1000 }), t("deskParity.askedOn", { date: formatDateKey(row.askedAt.slice(0, 10), locale) }), row.demandStatus ? `${t("deskParity.revalFee")} ${row.demandStatus}` : null].filter(Boolean).join(" · ")} />
+      <Row title={`${row.studentName} · ${row.courseCode}`} caption={[row.sessionName, t(REVAL_KIND_KEY[row.kind]!), row.oldExternalMilli === null ? null : t("deskParity.revalOldMark", { marks: row.oldExternalMilli / 1000 }), t("deskParity.askedOn", { date: formatDateKey(row.askedAt.slice(0, 10), locale) }), row.demandStatus ? `${t("deskParity.revalFee")} ${demandStatusLabel(t, row.demandStatus)}` : null].filter(Boolean).join(" · ")} />
       {error ? (
         <Text variant="sm" tone="danger" accessibilityLiveRegion="polite">
           {error}
@@ -122,7 +141,13 @@ function RevaluationCard({ row, canWrite, onDone }: { row: RevaluationRow; canWr
       {open ? (
         <>
           <Chips label={t("examCell.outcome")} value={outcome} options={options.map((o) => ({ value: o, label: t(REVAL_OUTCOME_KEY[o] as TranslationKey) }))} onChange={setOutcome} />
-          {outcome === "CHANGED" ? <Field label={t("examCell.graceMarks")} value={marks} onChangeText={setMarks} keyboardType="decimal-pad" maxLength={6} /> : null}
+          {outcome === "CHANGED" && row.papers ? row.papers.map((p) => <Field key={p.partKey} label={t("examCell.newPaperMark", { paper: p.name, marks: said(p.milli), of: said(p.maxMilli) })} value={papers[p.partKey] ?? ""} onChangeText={(v) => setPapers({ ...papers, [p.partKey]: v })} keyboardType="decimal-pad" maxLength={6} />) : null}
+          {outcome === "CHANGED" && (row.papers?.length ?? 0) > 1 ? (
+            <Text variant="xs" tone="muted">
+              {t("examCell.newPaperMarkHint")}
+            </Text>
+          ) : null}
+          {outcome === "CHANGED" && !row.papers ? <Field label={t("examCell.graceMarks")} value={marks} onChangeText={setMarks} keyboardType="decimal-pad" maxLength={6} /> : null}
           <Field label={t("examCell.note")} value={note} onChangeText={setNote} maxLength={300} />
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
             <Button label={t("examCell.decide")} disabled={decide.isPending} busy={decide.isPending} onPress={() => decide.mutate()} />

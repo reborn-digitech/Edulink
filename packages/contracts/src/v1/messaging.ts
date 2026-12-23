@@ -114,7 +114,8 @@ export type MessagingOverview = z.infer<typeof messagingOverviewSchema>;
 
 export const broadcastsSchema = z.object({ broadcasts: z.array(broadcastRowSchema) });
 export const broadcastPreviewBodySchema = z.object({ audience: messagingAudienceSchema, body: z.string().trim().min(1).max(300) });
-export const broadcastPreviewSchema = z.object({ recipients: count, withPhone: count, whatsapp: count, sms: count, unreachable: count, estimatedSegments: count });
+/** leftOut: at a college alone, how many guardians are not counted because their adult student has not let them be told. */
+export const broadcastPreviewSchema = z.object({ recipients: count, withPhone: count, whatsapp: count, sms: count, unreachable: count, estimatedSegments: count, leftOut: count.optional() });
 export const broadcastCreateBodySchema = z.object({
   title: z.string().trim().min(2).max(80),
   body: z.string().trim().min(5).max(300),

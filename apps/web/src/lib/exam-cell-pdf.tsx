@@ -6,7 +6,9 @@ import type { Translate } from "./i18n/dictionary";
 import { encodeQr, qrSvgPath } from "./qr";
 import { formatInZone } from "./dates";
 import { readStoredFile } from "./storage";
-import type { attendanceSheetData, documentForPdf, hallTicketForPdf } from "./exam-cell-after";
+import type { attendanceSheetData, CourseByParts, documentForPdf, hallTicketForPdf } from "./exam-cell-after";
+import { milliText, passMarkMilli } from "./exam-cell-rules";
+import { courseNames, partLines } from "@/components/exam-cell/course-parts";
 
 /**
  * The exam cell's papers as PDFs (module EXAMS, 4 October 2026), in the
@@ -31,7 +33,8 @@ const MUTED = "#5b6472";
 const LINE = "#d6dce6";
 const styles = StyleSheet.create({
   page: { paddingTop: 36, paddingBottom: 44, paddingHorizontal: 44, fontFamily: ["Mukta", "Helvetica"] as unknown as string, fontSize: 10, color: INK, lineHeight: 1.35 },
-  college: { fontSize: 15, fontWeight: 700, textAlign: "center" },
+  // The page's line height is worked out for its 10 pt text and handed down as that length: the larger name needs its own.
+  college: { fontSize: 15, lineHeight: 1.35, fontWeight: 700, textAlign: "center" },
   university: { fontSize: 9, color: MUTED, textAlign: "center" },
   title: { fontSize: 13, fontWeight: 700, textAlign: "center", marginTop: 8, marginBottom: 10 },
   facts: { flexDirection: "row", flexWrap: "wrap", borderWidth: 0.5, borderColor: LINE, padding: 8, marginBottom: 10 },
@@ -183,9 +186,24 @@ const KIND_TITLE = { GRADE_CARD: "examCell.docGradeCard", TRANSCRIPT: "examCell.
 const CLASS_KEY = { DISTINCTION: "examCell.classDISTINCTION", FIRST: "examCell.classFIRST", HIGHER_SECOND: "examCell.classHIGHER_SECOND", SECOND: "examCell.classSECOND", PASS: "examCell.classPASS" } as const;
 const clsText = (cls: string | null, t: Translate) => (cls && cls in CLASS_KEY ? t(CLASS_KEY[cls as keyof typeof CLASS_KEY]) : "—");
 
-export async function renderExamDocumentPdf(paper: Awaited<ReturnType<typeof documentForPdf>>, t: Translate, origin: string): Promise<Buffer> {
-  ensureFonts();
-  const { row, data } = paper;
+/** A term's class or, where it has none, its result in words. */
+const TERM_STATUS_KEY = { PASS: "examCell.resultPASS", ATKT: "examCell.resultATKT", FAIL: "examCell.resultFAIL" } as const;
+const termText = (term: { cls: string | null; status: string }, t: Translate) => (!term.cls && term.status in TERM_STATUS_KEY ? t(TERM_STATUS_KEY[term.status as keyof typeof TERM_STATUS_KEY]) : clsText(term.cls, t));
+
+/** A course's marks under its line: its total, with its pass mark where it fell short, then each head with its parts, and each part under none. */
+const marksLines = (t: Translate, m: CourseByParts): string[] => [m.total?.met === false ? t("examCell.totalNeeds", { marks: milliText(m.totalMilli), of: milliText(m.maxMilli), needed: milliText(passMarkMilli(m.maxMilli, m.total.minPercent)) }) : t("examCell.partPlain", { name: t("examCell.colTotal"), marks: milliText(m.totalMilli), of: milliText(m.maxMilli) }), ...partLines(t, m).map((x) => (x.under.length ? `${x.line} (${x.under.map((p) => p.line).join("; ")})` : x.line))];
+
+/** The degree's sentence: no class where the programme gives none by its average, and no average where there is none. */
+function degreeText(data: Paper["data"], t: Translate): string {
+  const said = { name: data.student.name, programme: data.student.programme ?? "—", year: data.yearOfPassing ?? "—" };
+  if (data.classBy !== "PERCENT") return t("examCell.degreeText", { ...said, cgpa: data.cgpa?.toFixed(2) ?? "—", cls: clsText(data.cls, t) });
+  return data.cgpa === null ? t("examCell.degreeTextPlain", said) : t("examCell.degreeTextNoClass", { ...said, cgpa: data.cgpa.toFixed(2) });
+}
+
+type Paper = Pick<Awaited<ReturnType<typeof documentForPdf>>, "row" | "data">;
+
+/** One exam paper's page, on its own or among a class's. */
+function examDocumentPage({ row, data }: Paper, t: Translate, origin: string) {
   const signatures = (
     <View style={styles.signatures} wrap={false}>
       <View style={{ alignItems: "center" }}>
@@ -218,12 +236,13 @@ export async function renderExamDocumentPdf(paper: Awaited<ReturnType<typeof doc
   );
   const body =
     data.kind === "DEGREE" ? (
-      <Text style={styles.degreeBody}>{t("examCell.degreeText", { name: data.student.name, programme: data.student.programme ?? "—", year: data.yearOfPassing ?? "—", cgpa: data.cgpa?.toFixed(2) ?? "—", cls: clsText(data.cls, t) })}</Text>
+      <Text style={styles.degreeBody}>{degreeText(data, t)}</Text>
     ) : (
       <>
         {data.terms.map((term, i) => (
-          <View key={`${term.sessionName}-${i}`} wrap={false}>
-            <Text style={styles.section}>{term.sessionName}</Text>
+          // With the marks by part a term can be longer than a page: then its courses stay whole, and not the term.
+          <View key={`${term.sessionName}-${i}`} wrap={term.courses.some((c) => c.marks)}>
+            <Text style={styles.section} minPresenceAhead={60}>{term.sessionName}</Text>
             <View style={styles.head}>
               <Text style={styles.cell}>{t("examCell.pdfCourse")}</Text>
               <Text style={styles.wide}>{t("examCell.pdfCourseName")}</Text>
@@ -232,38 +251,59 @@ export async function renderExamDocumentPdf(paper: Awaited<ReturnType<typeof doc
               <Text style={styles.num}>{t("examCell.pdfPoints")}</Text>
             </View>
             {term.courses.map((c) => (
-              <View key={c.code} style={styles.row}>
-                <Text style={styles.cell}>{c.code}</Text>
-                <Text style={styles.wide}>{c.name}</Text>
-                <Text style={styles.num}>{c.credits}</Text>
-                <Text style={styles.num}>{c.grade}</Text>
-                <Text style={styles.num}>{c.points}</Text>
+              <View key={c.code} wrap={false} style={c.marks ? { borderBottomWidth: 0.5, borderBottomColor: LINE } : undefined}>
+                <View style={c.marks ? [styles.row, { borderBottomWidth: 0, paddingBottom: 1 }] : styles.row}>
+                  <Text style={styles.cell}>{c.code}</Text>
+                  <Text style={styles.wide}>{[c.name, c.fromSession ? t("examCell.pdfFromSession", { session: c.fromSession }) : null, c.distinction ? t("examCell.subjectDistinction") : null].filter(Boolean).join(" · ")}</Text>
+                  <Text style={styles.num}>{c.credits}</Text>
+                  <Text style={styles.num}>{c.grade}</Text>
+                  <Text style={styles.num}>{c.points}</Text>
+                </View>
+                {c.marks ? (
+                  <View style={{ paddingHorizontal: 4, paddingBottom: 4 }}>
+                    {marksLines(t, c.marks).map((line, k) => (
+                      <Text key={k} style={{ fontSize: 8.5, color: MUTED }}>{line}</Text>
+                    ))}
+                  </View>
+                ) : null}
               </View>
             ))}
-            <View style={styles.summary}>
+            {term.barred ? <Text style={{ fontSize: 8.5, paddingHorizontal: 4, paddingTop: 4 }}>{t("examCell.barredInTerm", { courses: courseNames(term.barred) })}</Text> : null}
+            <View style={styles.summary} wrap={false}>
               <Text>{t("examCell.pdfSgpa", { sgpa: term.sgpa?.toFixed(2) ?? "—" })}</Text>
-              <Text>{t("examCell.pdfCreditsEarned", { credits: term.credits })}</Text>
-              <Text>{clsText(term.cls, t)}</Text>
+              {term.oldPaperCredits ? null : <Text>{t("examCell.pdfCreditsEarned", { credits: term.credits })}</Text>}
+              {term.percentMilli === undefined ? null : <Text>{t("examCell.percentOfMarks", { percent: (Math.floor(term.percentMilli / 10) / 100).toFixed(2) })}</Text>}
+              <Text>{termText(term, t)}</Text>
             </View>
+            {term.oldPaperCredits ? <Text style={{ fontSize: 8.5 }}>{[t("examCell.creditsOwn", { credits: term.credits }), t("examCell.creditsOld", { credits: term.oldPaperCredits })].join(" · ")}</Text> : null}
           </View>
         ))}
         <View style={[styles.summary, { marginTop: 14, borderTopWidth: 0.75, borderTopColor: INK, paddingTop: 6 }]}>
           <Text>{t("examCell.pdfCgpa", { cgpa: data.cgpa?.toFixed(2) ?? "—" })}</Text>
           <Text>{t("examCell.pdfCreditsEarned", { credits: data.creditsEarned })}</Text>
+          {data.internshipCredits ? <Text>{t("examCell.pdfInternshipCredits", { credits: data.internshipCredits })}</Text> : null}
         </View>
       </>
     );
-  const page = (
-    <Document title={t(KIND_TITLE[data.kind])}>
-      <Page size="A4" style={styles.page}>
-        {header}
-        {body}
-        {signatures}
-        <Text style={styles.footer} fixed>
-          {t("examCell.pdfDocFooter")}
-        </Text>
-      </Page>
-    </Document>
+  return (
+    <Page key={row.id} size="A4" style={styles.page}>
+      {header}
+      {body}
+      {signatures}
+      <Text style={styles.footer} fixed>
+        {t("examCell.pdfDocFooter")}
+      </Text>
+    </Page>
   );
-  return renderToBuffer(page);
+}
+
+export async function renderExamDocumentPdf(paper: Paper, t: Translate, origin: string): Promise<Buffer> {
+  ensureFonts();
+  return renderToBuffer(<Document title={t(KIND_TITLE[paper.data.kind])}>{examDocumentPage(paper, t, origin)}</Document>);
+}
+
+/** A class's grade cards in one file, each starting on a page of its own. */
+export async function renderExamDocumentsPdf(papers: readonly Paper[], t: Translate, origin: string): Promise<Buffer> {
+  ensureFonts();
+  return renderToBuffer(<Document title={t("examCell.docGradeCard")}>{papers.map((p) => examDocumentPage(p, t, origin))}</Document>);
 }

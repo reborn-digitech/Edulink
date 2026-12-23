@@ -67,16 +67,29 @@ const OPENS: Partial<Record<HomeTileCode, Partial<Record<"ADMIN" | "PRINCIPAL", 
   // The placement cell at a glance, which the office and the head have on the phone (TA-492): its drives and what waits, internships among it.
   placement: { ADMIN: "/(app)/placement-cell", PRINCIPAL: "/(app)/placement-cell" },
   internships: { ADMIN: "/(app)/placement-cell", PRINCIPAL: "/(app)/placement-cell" },
+  // The filings, the engineering reports among them, which the principal has on the phone (24 Dec 2026).
+  nba: { PRINCIPAL: "/(app)/iqac-filings" },
 };
+
+/** Where the only report of a year stands. */
+const REPORT_STATE: Record<string, TranslationKey> = { DRAFT: "iqac.filingStatus.DRAFT", AWAITING_SIGNOFF: "iqac.filingStatus.AWAITING_SIGNOFF", SIGNED_OFF: "iqac.filingStatus.SIGNED_OFF", RETURNED: "iqac.filingStatus.RETURNED", FILED: "iqac.filingStatus.FILED" };
+/** The NBA tile, worded as the web's home words it (stream-home.ts). */
+function nbaFigure(n: NonNullable<StreamRecordsSummary["nba"]>, t: (key: TranslationKey, values?: Record<string, string | number>) => string): string {
+  const year = `${n.year}–${String((n.year + 1) % 100).padStart(2, "0")}`;
+  if (n.papers > 1) return t(n.byCourse ? "nbaReport.page.tileReports" : "streams.figure.nbaDepartments", { year, done: n.signedOff, count: n.papers });
+  const state = t(REPORT_STATE[n.status ?? ""] ?? "iqac.filingStatus.DRAFT");
+  return n.openItems === null ? t("streams.figure.nba", { year, state }) : t("nbaReport.page.tileReport", { year, state, open: n.openItems });
+}
 
 /** A drive the web's home counts as open (stream-home.ts's OPEN_DRIVES). */
 const OPEN_DRIVES = ["OPEN", "SHORTLISTING", "ROUNDS", "OFFERS"];
 
 /** The figures the stream-records summary gives a tile, as the web's home words them. */
 export function tileFigure(tile: HomeTileCode, s: StreamRecordsSummary, t: (key: TranslationKey, values?: Record<string, string | number>) => string): string | null {
-  if (tile === "labs" && s.labs) return t("streams.figure.labs", { batches: s.practical.batches, signed: s.practical.signed, records: s.practical.records });
+  if (tile === "labs" && s.labs) return s.practical.records === 0 ? t("streams.figure.labsNone", { batches: s.practical.batches }) : t("streams.figure.labs", { batches: s.practical.batches, signed: s.practical.signed, records: s.practical.records });
   if (tile === "mootCourt" && s.law) return t("streams.figure.mootCourt", { count: s.lawInternships.mootCourts.total });
-  if (tile === "teachingPractice" && s.education) return t("streams.figure.teachingPractice", { postings: s.teachingPractice.postings, observed: s.teachingPractice.lessonsObserved, planned: s.teachingPractice.lessonsPlanned });
+  if (tile === "teachingPractice" && s.education) return s.teachingPractice.lessonsPlanned === 0 ? t("streams.figure.teachingPracticeNone", { postings: s.teachingPractice.postings }) : t("streams.figure.teachingPractice", { postings: s.teachingPractice.postings, observed: s.teachingPractice.lessonsObserved, planned: s.teachingPractice.lessonsPlanned });
+  if (tile === "nba" && s.nba !== undefined) return s.nba ? nbaFigure(s.nba, t) : t("streams.figure.nbaNone");
   return null;
 }
 

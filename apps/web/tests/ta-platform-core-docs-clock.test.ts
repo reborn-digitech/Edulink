@@ -13,7 +13,7 @@ import { resolve } from "node:path";
 import { z } from "zod";
 import { ENDPOINTS } from "@/lib/api-catalog";
 import type { Endpoint } from "@/lib/api-catalog/types";
-import { utcInstantOfLocalInput } from "@/lib/dates";
+import { indiaInstantOfLocalInput, utcInstantOfLocalInput } from "@/lib/dates";
 import { operationInputs } from "../scripts/openapi-params";
 
 describe("TA-579: a GET door's request in the OpenAPI document", () => {
@@ -58,6 +58,12 @@ describe("TA-277: the expert's web form reads its times in UTC", () => {
     expect(utcInstantOfLocalInput("2026-12-15T10:00:30")).toBe("2026-12-15T10:00:30.000Z");
     expect(utcInstantOfLocalInput("")).toBeNull();
     expect(utcInstantOfLocalInput("15/12/2026 10:00")).toBeNull();
+  });
+
+  it("a college's forms read a typed time on India's clock, whatever the server's zone", () => {
+    expect(indiaInstantOfLocalInput("2026-09-25T22:00")).toBe("2026-09-25T16:30:00.000Z");
+    expect(indiaInstantOfLocalInput("")).toBeNull();
+    for (const file of ["accounts/actions.ts", "placement/actions.ts"]) expect(readFileSync(resolve(__dirname, `../src/app/(app)/${file}`), "utf8")).not.toMatch(/new Date\(at\)/);
   });
 
   it("TA-277: the web form sends that reading and not the browser's", () => {

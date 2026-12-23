@@ -1,28 +1,31 @@
 import type { Metadata } from "next";
-import { ClipboardTextIcon, FileTextIcon, LockIcon, TargetIcon } from "@phosphor-icons/react/ssr";
-import { COURSE_FILE_ITEM_KINDS, INTERNAL_KINDS } from "@edulink/contracts";
+import Link from "next/link";
+import { ClipboardTextIcon, GavelIcon, FileTextIcon, LockIcon, TargetIcon } from "@phosphor-icons/react/ssr";
+import { COURSE_FILE_ITEM_KINDS, INTERNAL_KINDS, SINGLE_CLASS_KINDS } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { TabBar } from "@/components/ui/tabs";
-import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, ModuleFlash, NUM, TD, TH } from "@/components/module-flash";
-import { INTERNAL_KIND_KEY, ITEM_KEY } from "@/components/academics/parts";
+import { ATTAINMENT_BASIS_KEY, clock, INTERNAL_KIND_KEY, ITEM_KEY, LECTURE_KIND_KEY } from "@/components/academics/parts";
+import { MarksParts, PartSelect } from "@/components/academics/marks-parts";
 import { AttendanceReportTable } from "@/components/academics/report-table";
 import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
 import { courseFile } from "@/lib/academics-coursefile";
+import { DEFAULT_ATTAINMENT } from "@/lib/academics-rules";
 import { internalSheet } from "@/lib/academics-assessment";
-import { attendanceReport } from "@/lib/academics-attendance";
+import { attendanceReport, singleClassesOf } from "@/lib/academics-attendance";
 import { formatInZone, isoToDisplayDate } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { coverageLineText } from "@/lib/count-copy";
 import type { ActiveContext } from "@/lib/session";
-import { addItemAction, lockAction, moderateAction, releaseAction, reviewAction, saveComponentAction, saveMarksAction, savePlanAction } from "../../actions";
+import { addItemAction, addSingleClassAction, lockAction, moderateAction, releaseAction, removeSingleClassAction, reviewAction, saveComponentAction, saveMarksAction, savePlanAction } from "../../actions";
 import { ActionForm } from "@/components/ui/action-form";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { fieldClass } from "@/components/ui/field-class";
@@ -71,7 +74,8 @@ type T = Awaited<ReturnType<typeof getT>>;
 type Ctx = ActiveContext;
 
 function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile>> }) {
-  const planText = file.plan.map((w) => `${w.week} | ${w.topic} | ${w.coCodes.join(" ")} | ${w.taughtOn ?? ""}`).join("\n");
+  const rules = file.attainment.rules ?? DEFAULT_ATTAINMENT;
+  const planText = file.plan.map((w) => `${w.week} | ${w.topic} | ${w.coCodes.join(" ")} | ${w.taughtOn ? w.taughtOn.split("-").reverse().join("/") : ""}`).join("\n");
   return (
     <>
       <Card>
@@ -91,11 +95,11 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
             <EmptyState className="border-0 bg-transparent py-4" title={t("academics.planNone")} description={t("academics.planNoneBody")} />
           )}
           {file.canEdit ? (
-            <form action={savePlanAction} className="space-y-2">
+            <ActionForm action={savePlanAction} className="space-y-2">
               <input type="hidden" name="offeringId" value={file.offeringId} />
               <TextAreaField label={t("academics.fieldPlan")} name="plan" rows={8} defaultValue={planText} hint={t("academics.fieldPlanHint")} />
               <Button type="submit" variant="secondary">{t("academics.savePlan")}</Button>
-            </form>
+            </ActionForm>
           ) : null}
         </CardBody>
       </Card>
@@ -116,7 +120,7 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
             </ul>
           )}
           {file.canEdit ? (
-            <form action={addItemAction} className="grid gap-3 sm:grid-cols-3">
+            <ActionForm action={addItemAction} className="grid gap-3 sm:grid-cols-3">
               <input type="hidden" name="offeringId" value={file.offeringId} />
               <SelectField label={t("academics.fieldItemKind")} name="kind" defaultValue="RESOURCE">
                 {COURSE_FILE_ITEM_KINDS.map((k) => <option key={k} value={k}>{t(ITEM_KEY[k]!)}</option>)}
@@ -128,12 +132,12 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
               <div className="self-end">
                 <Button type="submit">{t("academics.addItem")}</Button>
               </div>
-            </form>
+            </ActionForm>
           ) : null}
         </CardBody>
       </Card>
       <Card>
-        <CardHeader icon={<TargetIcon weight="duotone" className="size-5" />} title={t("academics.attainmentTitle")} description={t("academics.attainmentBody", { target: file.attainment.targetPercent })} />
+        <CardHeader icon={<TargetIcon weight="duotone" className="size-5" />} title={t("academics.attainmentTitle")} description={t("academics.attainmentBody", { target: rules.targetPercent, three: rules.level3, two: rules.level2, one: rules.level1 })} />
         <CardBody className="space-y-3">
           {file.attainment.cos.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t("academics.attainmentNone")} description={t("academics.attainmentNoneBody")} />
@@ -145,6 +149,7 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
                     <th scope="col" className={TH}>{t("academics.colOutcome")}</th>
                     <th scope="col" className={`${TH} text-right`}>{t("academics.colReached")}</th>
                     <th scope="col" className={`${TH} text-right`}>{t("academics.colDirect")}</th>
+                    <th scope="col" className={`${TH} text-right`}>{t("academics.colFinal")}</th>
                     <th scope="col" className={`${TH} text-right`}>{t("academics.colIndirect")}</th>
                     <th scope="col" className={`${TH} text-right`}>{t("academics.colLevel")}</th>
                   </tr>
@@ -153,8 +158,9 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
                   {file.attainment.cos.map((c) => (
                     <tr key={c.code}>
                       <td className={TD}>{c.code}</td>
-                      <td className={NUM}>{t("academics.reachedOf", { reached: c.reached, assessed: c.assessed })}</td>
+                      <td className={NUM}>{c.assessed ? t("academics.reachedOf", { reached: c.reached, assessed: c.assessed }) : t("academics.notAssessed")}</td>
                       <td className={NUM}>{c.direct ?? "—"}</td>
+                      <td className={NUM}>{c.final === null || c.final === undefined ? "—" : `${c.final} (${t("academics.reachedOf", { reached: c.finalReached ?? 0, assessed: c.finalAssessed ?? 0 })})`}</td>
                       <td className={NUM}>{c.indirect ?? "—"}</td>
                       <td className={NUM}>{c.level ?? "—"}</td>
                     </tr>
@@ -164,18 +170,21 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
             </TableScroll>
           )}
           {file.attainment.pos.length ? <p className="text-sm text-fg-muted">{file.attainment.pos.map((p) => `${p.code} ${p.attainment ?? "—"}`).join(" · ")}</p> : null}
-          <p className="text-sm text-fg-muted">{t("collegeHub.indirectFromSurvey")}</p>
+          <p className="text-sm text-fg-muted">{t(file.attainment.noFinal ? "academics.attainmentNoFinal" : ATTAINMENT_BASIS_KEY[file.attainment.basis ?? "UNSET"], { internal: 100 - (rules.finalPercent ?? 0), final: rules.finalPercent ?? 0 })}</p>
+          <p className="text-sm text-fg-muted">{t("academics.attainmentSurveyShare", { survey: rules.surveyPercent })} {t("collegeHub.indirectFromSurvey")}</p>
+          <p className="text-sm text-fg-muted">{t("academics.attainmentAbsent")}</p>
+          <p className="text-sm text-fg-muted">{t("academics.attainmentSelf")}</p>
         </CardBody>
       </Card>
       <Card>
-        <CardBody className="space-y-2 text-sm">
+        <CardBody className="space-y-2 pt-5 text-sm">
           {file.review ? <p>{t("academics.reviewedLine", { name: file.review.byName ?? "—", note: file.review.note || "—" })}</p> : <p className="text-fg-muted">{t("academics.notReviewed")}</p>}
           {file.canReview ? (
-            <form action={reviewAction} className="flex flex-wrap items-end gap-2">
+            <ActionForm action={reviewAction} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="offeringId" value={file.offeringId} />
               <input aria-label={t("academics.fieldNote")} className={fieldClass("max-w-md")} name="note" maxLength={400} placeholder={t("academics.fieldNote")} />
               <Button type="submit" size="sm">{t("academics.markReviewed")}</Button>
-            </form>
+            </ActionForm>
           ) : null}
         </CardBody>
       </Card>
@@ -185,23 +194,25 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
 
 async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx: Ctx }) {
   const sheet = await internalSheet(ctx, offeringId);
+  // With one part its figure is the total.
+  const byPart = sheet.parts && sheet.parts.length > 1 ? sheet.parts : [];
   return (
     <Card>
-      <CardHeader icon={<ClipboardTextIcon weight="duotone" className="size-5" />} title={t("academics.internalTitle", { max: sheet.internalMax })} description={t("academics.internalBody", { total: sheet.weightTotal, max: sheet.internalMax })} />
+      <CardHeader icon={<ClipboardTextIcon weight="duotone" className="size-5" />} title={t("academics.internalTitle", { max: sheet.internalMax })} description={sheet.parts?.length === 0 ? undefined : t("academics.internalBody", { total: sheet.weightTotal, max: sheet.internalMax })} />
       <CardBody className="space-y-5">
         {sheet.locked ? (
           <p className="flex items-center gap-2 text-sm font-medium text-ok">
             <LockIcon className="size-4" aria-hidden /> {t("academics.lockedLine", { name: sheet.locked.byName ?? "—" })}
           </p>
         ) : null}
-        {sheet.components.length === 0 ? (
+        {sheet.components.length === 0 ? sheet.parts?.length === 0 ? null : (
           <EmptyState className="border-0 bg-transparent py-4" title={t("academics.componentsNone")} description={t("academics.componentsNoneBody")} />
         ) : (
           <ul className="divide-y divide-border text-sm">
             {sheet.components.map((k) => (
               <li key={k.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
-                  <span className="font-medium text-fg">{k.name}</span> <span className="text-fg-muted">{[t(INTERNAL_KIND_KEY[k.kind]!), t("academics.maxWeight", { max: k.maxMarks, weight: k.weight }), k.coCodes.join(", "), t("academics.enteredN", { n: k.enteredCount, of: sheet.students.length })].filter(Boolean).join(" · ")}</span>{" "}
+                  <span className="font-medium text-fg">{k.name}</span> <span className="text-fg-muted">{[t(INTERNAL_KIND_KEY[k.kind]!), t("academics.maxWeight", { max: k.maxMarks, weight: k.weight }), k.coCodes.join(", "), sheet.students.length ? t("academics.enteredN", { n: k.enteredCount, of: sheet.students.length }) : null].filter(Boolean).join(" · ")}</span>{" "}
                   {k.moderated ? <Badge tone="ok">{t("academics.countersigned", { name: k.moderatedByName ?? "—" })}</Badge> : <Badge tone="warn">{t("academics.notCountersigned")}</Badge>} {k.released ? <Badge tone="info">{t("academics.releasedBadge")}</Badge> : null}
                 </span>
                 <span className="flex gap-2">
@@ -224,6 +235,7 @@ async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx:
             ))}
           </ul>
         )}
+        <MarksParts t={t} sheet={sheet} save={saveComponentAction} />
         {sheet.canEnter ? (
           <ActionForm action={saveComponentAction} className="grid gap-3 sm:grid-cols-6">
             <input type="hidden" name="offeringId" value={offeringId} />
@@ -234,6 +246,7 @@ async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx:
             <TextField label={t("academics.fieldMaxMarks")} name="maxMarks" type="number" min={1} max={500} defaultValue={20} />
             <TextField label={t("academics.fieldWeight")} name="weight" type="number" min={1} max={200} defaultValue={10} />
             <TextField label={t("academics.fieldCoCodes")} name="coCodes" />
+            <PartSelect t={t} parts={sheet.parts} className="sm:col-span-2" />
             <div>
               <Button type="submit" variant="secondary">{t("academics.addComponent")}</Button>
             </div>
@@ -246,6 +259,7 @@ async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx:
                 <tr className="border-b border-border">
                   <th scope="col" className={TH}>{t("academics.colStudent")}</th>
                   {sheet.components.map((k) => <th key={k.id} scope="col" className={`${TH} text-right`}>{`${k.name} (${k.maxMarks})`}</th>)}
+                  {byPart.map((p) => <th key={p.key} scope="col" className={`${TH} text-right`}>{`${p.name} (${p.max})`}</th>)}
                   <th scope="col" className={`${TH} text-right`}>{t("academics.colTotal", { max: sheet.internalMax })}</th>
                 </tr>
               </thead>
@@ -259,6 +273,7 @@ async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx:
                       const m = s.marks[k.id];
                       return <td key={k.id} className={NUM}>{m === undefined ? "—" : m === null ? t("academics.absentShort") : m}</td>;
                     })}
+                    {byPart.map((p) => <td key={p.key} className={NUM}>{s.parts?.[p.key] ?? "—"}</td>)}
                     <td className={NUM}>{s.total ?? "—"}</td>
                   </tr>
                 ))}
@@ -299,12 +314,58 @@ async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx:
 }
 
 async function AttendanceTab({ t, offeringId, ctx, locale }: { t: T; offeringId: string; ctx: Ctx; locale: string }) {
-  const [report, school] = await Promise.all([attendanceReport(ctx, { offeringId }), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId ?? "" }, select: { timezone: true } })]);
+  const [report, single, school] = await Promise.all([attendanceReport(ctx, { offeringId }), singleClassesOf(ctx, offeringId), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId ?? "" }, select: { timezone: true } })]);
   return (
+    <>
+    {single.law ? (
+      <Card>
+        <CardHeader icon={<GavelIcon weight="duotone" className="size-5" />} title={t("academics.singleTitle")} description={t("academics.singleBody")} />
+        <CardBody className="space-y-4">
+          {single.items.length === 0 ? <p className="text-sm text-fg-muted">{t("academics.singleNone")}</p> : null}
+          <ul className="divide-y divide-border text-sm">
+            {single.items.map((l) => (
+              <li key={l.lectureId} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span>
+                  <span className="font-medium text-fg">{t(LECTURE_KIND_KEY[l.classKind ?? l.kind]!)}</span>{" "}
+                  <span className="tabular-nums text-fg-muted">{[isoToDisplayDate(l.dateKey), clock(l.startMinute, l.endMinute), l.marked ? t("academics.markedOf", { marked: l.marked, registered: l.registered }) : null].filter(Boolean).join(" · ")}</span>
+                </span>
+                {single.canAdd ? (
+                  <span className="flex items-center gap-2">
+                    <Button asChild size="sm" variant={l.marked ? "secondary" : "primary"}>
+                      <Link href={`/faculty/lectures/${l.lectureId}`}>{t(l.marked ? "academics.reviewMarks" : "academics.markLecture")}</Link>
+                    </Button>
+                    <form action={removeSingleClassAction}>
+                      <input type="hidden" name="offeringId" value={offeringId} />
+                      <input type="hidden" name="lectureId" value={l.lectureId} />
+                      <Button type="submit" size="sm" variant="ghost">{t("academics.removeSingle")}</Button>
+                    </form>
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          {single.canAdd ? (
+            <ActionForm action={addSingleClassAction} className="grid gap-3 sm:grid-cols-4">
+              <input type="hidden" name="offeringId" value={offeringId} />
+              <SelectField label={t("academics.singleKind")} name="classKind" defaultValue="MOOT_COURT">
+                {SINGLE_CLASS_KINDS.map((k) => <option key={k} value={k}>{t(LECTURE_KIND_KEY[k]!)}</option>)}
+              </SelectField>
+              <DateField label={t("academics.fieldDate")} name="dateKey" required min={single.term.startsOn} max={single.term.endsOn} />
+              <TextField label={t("academics.singleFrom")} name="from" type="time" required />
+              <TextField label={t("academics.singleTo")} name="to" type="time" required />
+              <div className="self-end">
+                <Button type="submit">{t("academics.addSingle")}</Button>
+              </div>
+            </ActionForm>
+          ) : null}
+        </CardBody>
+      </Card>
+    ) : null}
     <Card>
-      <CardBody>
+      <CardBody className="pt-5">
         <AttendanceReportTable t={t} rows={report.rows.filter((r) => r.offeringId === offeringId)} formatAt={(iso) => formatInZone(new Date(iso), school.timezone, { day: "numeric", month: "short" }, locale)} />
       </CardBody>
     </Card>
+    </>
   );
 }

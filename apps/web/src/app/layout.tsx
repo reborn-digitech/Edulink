@@ -6,7 +6,7 @@ import { ThemeScript } from "@/components/theme-script";
 import { ToastProvider } from "@/components/ui/toast";
 import { AppRuntime } from "@/components/app-runtime";
 import { I18nProvider } from "@/lib/i18n";
-import { getLocale, getT } from "@/lib/i18n/server";
+import { getLocale, getT, readerAtCollege } from "@/lib/i18n/server";
 import { getSession } from "@/lib/session";
 import { dictionaryAsset } from "@/lib/i18n/asset";
 import { robotsFor } from "@/lib/robots";
@@ -80,7 +80,7 @@ export const viewport: Viewport = {
  * parent sees before any account exists.
  */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [locale, t, session] = await Promise.all([getLocale(), getT(), getSession()]);
+  const [locale, t, session, college] = await Promise.all([getLocale(), getT(), getSession(), readerAtCollege()]);
   // /offline is the worker's navigation fallback, precached once per install for whoever was signed in then (often
   // nobody: the install starts on the login page) and later shown to whoever is in front of the device. Its owner is
   // frozen, so it names none: undefined tells the runtime to leave the outbox's owner as it is (TA-215).
@@ -106,7 +106,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           {t("shell.skipToContent")}
         </a>
-        <I18nProvider locale={locale} href={dictionary}>
+        <I18nProvider locale={locale} href={dictionary} college={college}>
           <ToastProvider>
             <AppRuntime owner={fallback ? undefined : (session?.user.id ?? null)} />
             {children}

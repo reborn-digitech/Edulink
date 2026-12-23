@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { feeDemandRowSchema } from "./fees";
+import { familyFeesSchema, feeDemandRowSchema } from "./fees";
 
 /**
  * family money and time: a guardian choosing an open fee plan for their
  * child, the year's payment calendar, the pupil's own read of their dues
- * (never a way to pay — pupils do not pay), and the fortnight agenda the
- * pupil and the guardian share.
+ * (with a way to pay only for a college student of 18), and the fortnight
+ * agenda the pupil and the guardian share.
  *
  * EVERY AMOUNT IS INTEGER PAISE; days are YYYY-MM-DD keys in the school's
  * zone; instants are ISO strings.
@@ -72,8 +72,10 @@ export type FamilyFeeCalendar = z.infer<typeof familyFeeCalendarSchema>;
 /* The pupil's own read                                                    */
 /* ---------------------------------------------------------------------- */
 
+const familyChildFees = familyFeesSchema.shape.child.unwrap().shape;
+
 export const pupilFeesSchema = z.object({
-  /** Whether this pupil may see their fees at all: the school has set an age and the pupil is at or past it. */
+  /** Whether this pupil may see their fees at all: the school has set an age and the pupil is at or past it, or they are 18 at a college. */
   allowed: z.boolean(),
   /** The age the school set, or null when pupils see nothing. */
   fromAge: z.number().int().nullable(),
@@ -85,6 +87,10 @@ export const pupilFeesSchema = z.object({
   demands: z.array(feeDemandRowSchema),
   totals: z.object({ outstandingPaise: paise, overduePaise: paise, paidPaise: paise }),
   nextDue: z.object({ label: z.string(), dueDateKey: dateKey, amountPaise: paise }).nullable(),
+  /** The student is at a college, where they see and pay their own fees from 18. Absent at a school. */
+  college: z.boolean().optional(),
+  /** There only for a student who may pay their own fees: what the pay doors take, the ways the college is paid, and the payments so far. */
+  pay: z.object({ studentMembershipId: z.string(), options: familyChildFees.options, payments: familyChildFees.payments }).optional(),
 });
 export type PupilFees = z.infer<typeof pupilFeesSchema>;
 
@@ -132,6 +138,8 @@ export const familyAgendaSchema = z.object({
   toKey: dateKey,
   days: z.number().int(),
   timeZone: z.string(),
+  /** True for a guardian reading an adult at a college: only what the student shares is in the rows. Absent otherwise and on an older server. */
+  sharedOnly: z.boolean().optional(),
   rows: z.array(familyAgendaRowSchema),
 });
 export type FamilyAgenda = z.infer<typeof familyAgendaSchema>;

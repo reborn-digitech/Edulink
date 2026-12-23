@@ -186,7 +186,7 @@ describe("TA-572: the office extends a round by changing only its dates", () => 
     const r = await round("MERIT", "2026-06-01", addDaysToKey(TODAY, 30));
     expect((await saveRoundDates(admin(), r, { opensOn: "2026-06-01", closesOn: YESTERDAY })).status).toBe("CLOSED");
     expect(await refusal(createApplication(admin(), typed(r, "ZZ 572 After Close")))).toBe("collegeOffice.refuseRoundClosedOn");
-    expect(await refusal(saveRoundDates(admin(), r, { opensOn: "2026-06-10", closesOn: "2026-06-01" }))).toBe("collegeOffice.refuseDates");
+    expect(await refusal(saveRoundDates(admin(), r, { opensOn: "2026-06-10", closesOn: "2026-06-01" }))).toBe("collegeOffice.refuseRoundDates");
   });
 
   it("TA-572: the dates door: the office only, the college's own round, a real day", async () => {

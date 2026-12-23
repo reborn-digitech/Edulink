@@ -15,13 +15,13 @@ import { useSession } from "@/lib/session";
 import { isCollegeKind } from "@edulink/contracts";
 
 // The module roles' staff too (3 Oct 2026), and a college's six staff roles (4 Oct 2026); never the alumnus, whom only a departure makes, nor the recruiter, who registers.
-type InviteRole = "TEACHER" | "STUDENT" | "ADMIN" | "PRINCIPAL" | "DRIVER" | "LIBRARIAN" | "WARDEN" | "FACULTY" | "HOD" | "EXAM_CONTROLLER" | "IQAC" | "TPO" | "ACCOUNTS";
+export type InviteRole = "TEACHER" | "STUDENT" | "ADMIN" | "PRINCIPAL" | "DRIVER" | "LIBRARIAN" | "WARDEN" | "FACULTY" | "HOD" | "EXAM_CONTROLLER" | "IQAC" | "TPO" | "ACCOUNTS";
 type Created = ReturnType<typeof inviteCreatedSchema.parse>;
 export type InviteBody = { role: InviteRole; csv: string; classId?: string };
 
 const SCHOOL_INVITES: InviteRole[] = ["TEACHER", "STUDENT", "ADMIN", "PRINCIPAL", "DRIVER", "LIBRARIAN", "WARDEN"];
 /** A college invites its six staff roles and no TEACHER, as the web's invitableRolesFor (4 Oct 2026). */
-const COLLEGE_INVITES: InviteRole[] = ["FACULTY", "HOD", "STUDENT", "ADMIN", "PRINCIPAL", "EXAM_CONTROLLER", "IQAC", "TPO", "ACCOUNTS", "DRIVER", "LIBRARIAN", "WARDEN"];
+export const COLLEGE_INVITES: InviteRole[] = ["FACULTY", "HOD", "STUDENT", "ADMIN", "PRINCIPAL", "EXAM_CONTROLLER", "IQAC", "TPO", "ACCOUNTS", "DRIVER", "LIBRARIAN", "WARDEN"];
 /** A class is offered to the roles that have one: a teacher, a college's faculty or HOD, a pupil, the office. */
 const takesClass = (role: InviteRole) => ["TEACHER", "FACULTY", "HOD", "STUDENT", "ADMIN", "PRINCIPAL"].includes(role);
 const EXAMPLE = "name,email,subjects\nPriya Raman,priya@school.org,Maths;Science\nTom Fielding,tom@school.org,English";

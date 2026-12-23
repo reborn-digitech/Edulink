@@ -1,14 +1,16 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { PAYROLL_FROZEN_STATUSES, TALLY_LEDGERS, TALLY_MAX_DAYS, type PayslipLine, type TallyFormat, type TallyLine, type TallyVoucher } from "@edulink/contracts";
+import { isCollegeKind, PAYROLL_FROZEN_STATUSES, TALLY_LEDGERS, TALLY_MAX_DAYS, type PayslipLine, type TallyFormat, type TallyLine, type TallyVoucher } from "@edulink/contracts";
 import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { assertModuleOn, isModuleOn } from "./modules";
-import { readJson, readJsonArray } from "./json";
+import { readJsonArray } from "./json";
+import { readReceiptSnapshot } from "./receipt-snapshot";
 import { toCsv } from "./csv";
 import { addDaysToKey, dateKeyInZone, zonedStartOfDay } from "./dates";
+import { depositVouchers } from "./deposits";
 import type { ActiveContext } from "./session";
 
 /**
@@ -23,10 +25,21 @@ import type { ActiveContext } from "./session";
  *   - A receipt is a Receipt voucher numbered as printed: Cash (cash at the
  *     counter) or Bank (UPI, online, cheque, bank) debited with the amount,
  *     each fee head's ledger ("Fees - Tuition") credited with its share as the
- *     receipt's frozen snapshot states it. A receipt of a REVERSED payment is
- *     left out and counted.
+ *     receipt's frozen snapshot states it. At a school a receipt of a
+ *     REVERSED payment is left out and counted.
  *   - A refund paid back (DONE) is a Payment voucher: "Fee refunds" debited,
  *     the instrument's ledger credited.
+ *   - At a COLLEGE (EXTRA-M12, 23 December 2026) the file follows the bank.
+ *     Money that came with nothing due (a payment UNALLOCATED: the surplus of
+ *     a scholarship, an online payment for a fee already paid) is a Receipt
+ *     voucher crediting "Money held for students", and its refund debits that
+ *     ledger. A reversed receipt stays in the file of the day it was issued,
+ *     and a Payment voucher the other way stands in the file of the day it was
+ *     reversed. So a period's file is the same whenever it is downloaded:
+ *     each voucher is picked by the moment it was recorded, which never moves.
+ *     A refundable deposit given back to a leaver is a Payment voucher that
+ *     debits the ledger its receipt credited, and a day or an amount corrected
+ *     later is taken back and written again in the file of the correction.
  *   - A locked payroll month is one Journal voucher: "Salaries and wages"
  *     debited with the gross, "Employer contributions" with the employer's
  *     share; each deduction's liability (PF, ESI, professional tax, TDS, the
@@ -96,49 +109,75 @@ async function finish(caller: { schoolId: string; userId: string }, kind: "RECEI
   return { filename: `${school.code}-tally-${kind.toLowerCase()}-${label}.${format === "XML" ? "xml" : "csv"}`, mime: format === "XML" ? "application/xml" : "text/csv", content, vouchers: vouchers.length, skipped, totalPaise };
 }
 
-type ReceiptSnapshotLines = { lines?: { head: string; amountPaise: number }[]; pupil?: { name?: string } };
+const RECEIPT = { serial: true, issuedAt: true, snapshotJson: true, payment: { select: { amountPaise: true, method: true, status: true, paidAt: true, reference: true, reversedAt: true, reversalReason: true } } } as const;
+
+function receiptVoucher(r: { serial: string; issuedAt: Date; snapshotJson: string; payment: { amountPaise: number; method: string; paidAt: Date | null; reference: string | null } }, zone: string): TallyVoucher {
+  const snap = readReceiptSnapshot(r.snapshotJson, r.payment, r.issuedAt);
+  const amount = r.payment.amountPaise;
+  const heads: TallyLine[] = snap.lines.filter((l) => l.head).map((l) => ({ ledger: `${TALLY_LEDGERS.feesPrefix}${l.head}`, paise: -l.amountPaise }));
+  // A snapshot that does not add up to the amount (an old receipt, a rounding): the rest is "Fees - General".
+  const covered = -heads.reduce((a, l) => a + l.paise, 0);
+  if (covered !== amount) heads.push({ ledger: `${TALLY_LEDGERS.feesPrefix}General`, paise: -(amount - covered) });
+  return { type: "Receipt", number: r.serial, dateKey: dateKeyInZone(r.payment.paidAt ?? r.issuedAt, zone), narration: [`Fee receipt ${r.serial}`, snap.pupil.name, r.payment.reference].filter(Boolean).join(" · "), lines: merge([{ ledger: ledgerOfMethod(r.payment.method), paise: amount }, ...heads]) };
+}
 
 /** The receipts issued and refunds paid back from `from` to `to` (the school's days), as vouchers. */
 export async function tallyReceipts(ctx: ActiveContext, from: string, to: string, format: TallyFormat): Promise<TallyFile> {
   const caller = desk(ctx);
   if (to < from) throw new RuleRefusal("tally.refuseRange", 422, undefined, "to");
   if (addDaysToKey(from, TALLY_MAX_DAYS) <= to) throw new RuleRefusal("tally.refuseRangeTooLong", 422, { days: TALLY_MAX_DAYS }, "to");
-  const zone = (await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true } })).timezone;
+  const { timezone: zone, kind } = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true, kind: true } });
+  const college = isCollegeKind(kind);
   const start = zonedStartOfDay(from, zone);
   const end = zonedStartOfDay(addDaysToKey(to, 1), zone);
-  const [receipts, refunds] = await Promise.all([
-    db.feeReceipt.findMany({ where: { schoolId: caller.schoolId, issuedAt: { gte: start, lt: end } }, orderBy: [{ issuedAt: "asc" }, { number: "asc" }], select: { serial: true, issuedAt: true, snapshotJson: true, payment: { select: { amountPaise: true, method: true, status: true, paidAt: true, reference: true } } } }),
-    db.feeRefund.findMany({ where: { schoolId: caller.schoolId, status: "DONE", settledAt: { gte: start, lt: end } }, orderBy: { settledAt: "asc" }, select: { id: true, amountPaise: true, settledAt: true, reason: true, payment: { select: { method: true, receipt: { select: { serial: true } } } } } }),
+  const [receipts, reversed, held, refunds, deposits] = await Promise.all([
+    db.feeReceipt.findMany({ where: { schoolId: caller.schoolId, issuedAt: { gte: start, lt: end } }, orderBy: [{ issuedAt: "asc" }, { number: "asc" }], select: RECEIPT }),
+    college ? db.feeReceipt.findMany({ where: { schoolId: caller.schoolId, payment: { status: "REVERSED", reversedAt: { gte: start, lt: end } } }, orderBy: [{ payment: { reversedAt: "asc" } }, { number: "asc" }], select: RECEIPT }) : [],
+    // Recorded at the later of the two: a State's credit is entered after the day it came, an online payment comes after its order was made.
+    college ? db.feePayment.findMany({ where: { schoolId: caller.schoolId, status: "UNALLOCATED", paidAt: { lt: end }, createdAt: { lt: end }, OR: [{ paidAt: { gte: start } }, { createdAt: { gte: start } }] }, orderBy: [{ paidAt: "asc" }, { id: "asc" }], select: { id: true, amountPaise: true, method: true, paidAt: true, reference: true, student: { select: { user: { select: { name: true } } } } } }) : [],
+    db.feeRefund.findMany({ where: { schoolId: caller.schoolId, status: "DONE", settledAt: { gte: start, lt: end } }, orderBy: { settledAt: "asc" }, select: { id: true, amountPaise: true, settledAt: true, reason: true, payment: { select: { method: true, status: true, receipt: { select: { serial: true } } } } } }),
+    college ? depositVouchers(caller.schoolId, start, end) : [],
   ]);
   const vouchers: TallyVoucher[] = [];
   let skipped = 0;
   for (const r of receipts) {
-    if (r.payment.status === "REVERSED") {
+    // At a college the reversal is a voucher of its own; one with no day on record could never be given, so its receipt is left out.
+    if (r.payment.status === "REVERSED" && !(college && r.payment.reversedAt)) {
       skipped += 1;
       continue;
     }
-    const snap = readJson<ReceiptSnapshotLines>(r.snapshotJson, {});
-    const amount = r.payment.amountPaise;
-    const heads: TallyLine[] = (snap.lines ?? []).map((l) => ({ ledger: `${TALLY_LEDGERS.feesPrefix}${l.head}`, paise: -l.amountPaise }));
-    // A snapshot that does not add up to the amount (an old receipt, a rounding): the rest is "Fees - General".
-    const covered = -heads.reduce((a, l) => a + l.paise, 0);
-    if (covered !== amount) heads.push({ ledger: `${TALLY_LEDGERS.feesPrefix}General`, paise: -(amount - covered) });
-    vouchers.push({ type: "Receipt", number: r.serial, dateKey: dateKeyInZone(r.payment.paidAt ?? r.issuedAt, zone), narration: [`Fee receipt ${r.serial}`, snap.pupil?.name, r.payment.reference].filter(Boolean).join(" · "), lines: merge([{ ledger: ledgerOfMethod(r.payment.method), paise: amount }, ...heads]) });
+    vouchers.push(receiptVoucher(r, zone));
+  }
+  for (const p of held) {
+    vouchers.push({ type: "Receipt", number: `HELD-${p.id}`, dateKey: dateKeyInZone(p.paidAt!, zone), narration: ["Held for the student, nothing was due", p.student.user.name, p.reference].filter(Boolean).join(" · "), lines: merge([{ ledger: ledgerOfMethod(p.method), paise: p.amountPaise }, { ledger: TALLY_LEDGERS.heldForStudents, paise: -p.amountPaise }]) });
+  }
+  for (const r of reversed) {
+    const given = receiptVoucher(r, zone);
+    vouchers.push({ type: "Payment", number: `REVERSAL-${r.serial}`, dateKey: dateKeyInZone(r.payment.reversedAt!, zone), narration: [`Fee receipt ${r.serial} reversed`, r.payment.reversalReason].filter(Boolean).join(": "), lines: merge(given.lines.map((l) => ({ ledger: l.ledger, paise: -l.paise }))) });
   }
   for (const f of refunds) {
-    vouchers.push({ type: "Payment", number: `REFUND-${f.payment.receipt?.serial ?? f.id}`, dateKey: dateKeyInZone(f.settledAt!, zone), narration: `Fee refund${f.payment.receipt ? ` on ${f.payment.receipt.serial}` : ""}: ${f.reason}`, lines: merge([{ ledger: TALLY_LEDGERS.feeRefunds, paise: f.amountPaise }, { ledger: ledgerOfMethod(f.payment.method), paise: -f.amountPaise }]) });
+    const against = college && f.payment.status === "UNALLOCATED" ? TALLY_LEDGERS.heldForStudents : TALLY_LEDGERS.feeRefunds;
+    vouchers.push({ type: "Payment", number: `REFUND-${f.payment.receipt?.serial ?? f.id}`, dateKey: dateKeyInZone(f.settledAt!, zone), narration: `Fee refund${f.payment.receipt ? ` on ${f.payment.receipt.serial}` : ""}: ${f.reason}`, lines: merge([{ ledger: against, paise: f.amountPaise }, { ledger: ledgerOfMethod(f.payment.method), paise: -f.amountPaise }]) });
   }
-  return finish(caller, "RECEIPTS", `${from}-to-${to}`, vouchers, skipped, format, { from, to, refunds: refunds.length });
+  for (const v of deposits) {
+    const number = `DEPOSIT-${v.studentCode}${v.nth > 1 ? `-${v.nth}` : ""}`;
+    const sign = v.back ? -1 : 1;
+    const lines = v.heads.map((h) => ({ ledger: h.name ? `${TALLY_LEDGERS.feesPrefix}${h.name}` : `${TALLY_LEDGERS.feesPrefix}General`, paise: sign * h.paise }));
+    vouchers.push({ type: v.back ? "Receipt" : "Payment", number: v.back ? `REVERSAL-${number}` : number, dateKey: v.dayKey, narration: [v.back ? "Deposit given back, entry corrected" : "Deposit given back", v.legalName, v.reference].filter(Boolean).join(" · "), lines: merge([...lines, { ledger: TALLY_LEDGERS.bank, paise: -lines.reduce((a, l) => a + l.paise, 0) }]) });
+  }
+  return finish(caller, "RECEIPTS", `${from}-to-${to}`, vouchers, skipped, format, { from, to, refunds: refunds.length, held: held.length, reversals: reversed.length, ...(college ? { deposits: deposits.length } : {}) });
 }
 
 const DEDUCTION_LEDGER: Record<string, string> = {
   PF_EMPLOYEE: TALLY_LEDGERS.pfPayable,
+  PF_EMPLOYEE_ARREARS: TALLY_LEDGERS.pfPayable,
   ESI_EMPLOYEE: TALLY_LEDGERS.esiPayable,
   PT: TALLY_LEDGERS.ptPayable,
   TDS: TALLY_LEDGERS.tdsPayable,
   ADVANCE: TALLY_LEDGERS.staffAdvances,
   OTHER_DEDUCTION: TALLY_LEDGERS.otherDeductions,
   PF_EMPLOYER: TALLY_LEDGERS.pfPayable,
+  PF_EMPLOYER_ARREARS: TALLY_LEDGERS.pfPayable,
   ESI_EMPLOYER: TALLY_LEDGERS.esiPayable,
 };
 
@@ -186,9 +225,9 @@ export async function tallyPayroll(ctx: ActiveContext, month: string, format: Ta
 }
 
 /** What the export page offers: the locked payroll months (when PAYROLL is on) and the school's today. */
-export async function tallyChoices(ctx: ActiveContext): Promise<{ payrollOn: boolean; lockedMonths: string[]; today: string }> {
+export async function tallyChoices(ctx: ActiveContext): Promise<{ payrollOn: boolean; lockedMonths: string[]; today: string; college: boolean }> {
   const caller = desk(ctx);
-  const [on, school] = await Promise.all([isModuleOn(caller.schoolId, "PAYROLL"), db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true } })]);
+  const [on, school] = await Promise.all([isModuleOn(caller.schoolId, "PAYROLL"), db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true, kind: true } })]);
   const runs = on ? await db.payrollRun.findMany({ where: { schoolId: caller.schoolId, status: { in: [...PAYROLL_FROZEN_STATUSES] } }, orderBy: { month: "desc" }, take: 24, select: { month: true } }) : [];
-  return { payrollOn: on, lockedMonths: runs.map((r) => r.month), today: dateKeyInZone(new Date(), school.timezone) };
+  return { payrollOn: on, lockedMonths: runs.map((r) => r.month), today: dateKeyInZone(new Date(), school.timezone), college: isCollegeKind(school.kind) };
 }

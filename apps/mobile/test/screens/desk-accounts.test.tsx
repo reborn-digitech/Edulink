@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import type { RoleCode } from "@edulink/contracts";
+import { ToastProvider } from "@/components";
 import { FeeStructuresScreen } from "@/screens/college-office/structures";
 import { ScholarshipClaimsScreen } from "@/screens/college-office/claims";
 import { NoDuesDeskScreen } from "@/screens/college-office/no-dues";
@@ -27,9 +28,18 @@ describe("the fee structures on the phone (the parity batch, 10 Oct 2026)", () =
     }, { me: atCollege("ACCOUNTS") });
     expect(await screen.findByText("ZZ BSc year 1 open")).toBeTruthy();
     expect(screen.getByText("Published")).toBeTruthy();
-    expect(screen.getByText(/Year 1 · Open · Approval reference ZZ FRA\/2026\/11 · 42 students on it/)).toBeTruthy();
+    expect(screen.getByText(/Year 1 · Fee group: Open · Approval reference ZZ FRA\/2026\/11 · 42 students on it/)).toBeTruthy();
     expect(screen.getByText("ZZ Odd semester")).toBeTruthy();
     expect(screen.getByText(/Late fee: ₹500 after 30 days\./)).toBeTruthy();
+  });
+});
+
+describe("one of a thing is said as one (OFP-19)", () => {
+  it("one student on a structure and a late fee after one day", async () => {
+    const structure = { id: "s1", name: "ZZ BSc year 1 open", programmeId: "p1", yearOfStudy: 1, category: "OPEN", approvalRef: null, published: true, totalPaise: 100, terms: [], lateFeeSlabs: [{ afterDays: 1, paise: 50_000 }], students: 1 };
+    await mountStaff(<FeeStructuresScreen />, "ACCOUNTS", { "GET /api/v1/accounts/fee-structures": () => json({ year: { id: "y1", name: "2026–27" }, structures: [structure] }) }, { me: atCollege("ACCOUNTS") });
+    expect(await screen.findByText(/ · 1 student on it$/)).toBeTruthy();
+    expect(screen.getByText("Late fee: ₹500 after 1 day.")).toBeTruthy();
   });
 });
 
@@ -70,7 +80,7 @@ const noDues = (over: Record<string, unknown> = {}) => ({ studentMembershipId: "
 
 describe("the no-dues desk on the phone", () => {
   it("lists the students held up for the event, opens one, and the library clears its own line with a note while items are out", async () => {
-    const { calls } = await mountStaff(<NoDuesDeskScreen />, "LIBRARIAN", {
+    const { calls } = await mountStaff(<ToastProvider><NoDuesDeskScreen /></ToastProvider>, "LIBRARIAN", {
       "GET /api/v1/accounts/no-dues": ({ url }) => json({ items: url.searchParams.get("event") === "EXAM_FORM" ? [{ studentMembershipId: "m1", studentName: "ZZ Ishaan Pathak", completed: false, uncleared: ["ACCOUNTS", "LIBRARY"] }] : [] }),
       "GET /api/v1/accounts/no-dues/m1": () => json(noDues()),
       "POST /api/v1/accounts/no-dues/m1": () => json(noDues({ lines: [{ desk: "ACCOUNTS", owedPaise: 425_000, itemsOut: 0, cleared: false, clearedByName: null, clearedAt: null }, { desk: "LIBRARY", owedPaise: 0, itemsOut: 2, cleared: true, clearedByName: "ZZ Librarian", clearedAt: iso }] })),
@@ -90,6 +100,19 @@ describe("the no-dues desk on the phone", () => {
     expect(await screen.findByText("ZZ Ishaan Pathak's line is cleared.")).toBeTruthy();
     await fireEvent.press(screen.getByRole("radio", { name: "Leaving the college" }));
     expect(await screen.findByText("Nobody is held up")).toBeTruthy();
+  });
+});
+
+describe("the no-dues of a student far down the list (OFP-24)", () => {
+  it("opens under the row that was tapped, before the student after it", async () => {
+    const row = (n: number) => ({ studentMembershipId: `m${n}`, studentName: `ZZ Student ${n}`, completed: false, uncleared: ["ACCOUNTS"] });
+    await mountStaff(<ToastProvider><NoDuesDeskScreen /></ToastProvider>, "ACCOUNTS", {
+      "GET /api/v1/accounts/no-dues": () => json({ items: [row(1), row(2), row(3)] }),
+      "GET /api/v1/accounts/no-dues/m2": () => json(noDues({ studentMembershipId: "m2", studentName: "ZZ Student 2" })),
+    }, { me: atCollege("ACCOUNTS") });
+    await fireEvent.press(await screen.findByText("ZZ Student 2"));
+    await screen.findByText("ZZ Student 2 · Exam form");
+    expect(screen.getAllByText(/^ZZ Student/).map((x) => x.props.children)).toEqual(["ZZ Student 1", "ZZ Student 2", "ZZ Student 2 · Exam form", "ZZ Student 3"]);
   });
 });
 
@@ -114,6 +137,52 @@ describe("concessions on the phone", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Grant" }));
     await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/accounts/concessions")?.body).toEqual({ studentMembershipId: "m1", headId: null, kind: "PERCENT", value: 1250, reason: "ZZ merit", authority: "ZZ Governing body" }));
     expect(await screen.findByText("The concession is above the limit and waits for the principal.")).toBeTruthy();
+  });
+
+  it("an empty queue says so, and offers no second try (OFP-20)", async () => {
+    await mountStaff(<ConcessionsScreen />, "PRINCIPAL", { "GET /api/v1/accounts/concessions": () => json({ items: [] }), "GET /api/v1/accounts/settings": () => json({ concessionLimitPaise: 1_000_000 }) }, { me: atCollege("PRINCIPAL") });
+    expect(await screen.findByText("Nothing waits for the principal")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  });
+
+  it("what is not a percentage is refused at its own field, and nothing is sent (OFP-22)", async () => {
+    mockRouter.params = { studentMembershipId: "m1", name: "ZZ Ishaan Pathak" };
+    const { calls } = await mountStaff(<ConcessionsScreen />, "ACCOUNTS", {
+      "GET /api/v1/accounts/concessions": () => json({ items: [] }),
+      "GET /api/v1/accounts/settings": () => json({ concessionLimitPaise: 1_000_000 }),
+    }, { me: atCollege("ACCOUNTS") });
+    await fireEvent.changeText(screen.getByLabelText("Reason"), "ZZ merit");
+    await fireEvent.changeText(screen.getByLabelText("Sanctioned by"), "ZZ Governing body");
+    for (const typed of ["abc", "150"]) {
+      await fireEvent.changeText(screen.getByLabelText("Percentage or amount"), typed);
+      expect(screen.queryByText("Check the amount.")).toBeNull();
+      await fireEvent.press(screen.getByRole("button", { name: "Grant" }));
+      expect(screen.getByText("Check the amount.")).toBeTruthy();
+      expect(screen.getByLabelText("Percentage or amount").props.accessibilityHint).toBe("Check the amount.");
+    }
+    expect(calls().some((c) => c.line.startsWith("POST"))).toBe(false);
+  });
+
+  it("a credit on a term paid in full and a balance already carried into the next year are both said", async () => {
+    await mountStaff(<ConcessionsScreen />, "PRINCIPAL", {
+      "GET /api/v1/accounts/concessions": () => json({ items: [{ id: "k1", studentMembershipId: "m1", studentName: "ZZ Ishaan Pathak", kind: "AMOUNT", value: 500_000, valuePaise: 1_000_000, reason: "ZZ hardship", authority: null, grantedBy: "ZZ Accounts", createdAt: iso }] }),
+      "GET /api/v1/accounts/settings": () => json({ concessionLimitPaise: 500_000 }),
+      "POST /api/v1/accounts/concessions/k1/decide": () => json({ approvalStatus: "APPROVED", keptTerms: [{ label: "ZZ Term 2", notTakenPaise: 500_000 }], creditTerms: [{ label: "ZZ Term 1", creditPaise: 500_000, overPaise: 500_000 }] }),
+    }, { me: atCollege("PRINCIPAL") });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve: ZZ Ishaan Pathak" }));
+    expect(await screen.findByText("The concession is approved. ₹5,000 of it is a credit on ZZ Term 1, where money was already paid; ₹5,000 of that is more than was left to pay there, and the college settles it with the student. ₹5,000 is not taken off: what was owed on ZZ Term 2 is already carried into the next year.")).toBeTruthy();
+  });
+
+  it("a concession approved after a payment is a credit there: the principal reads how much falls on paid terms and how much is more than is left, before and after", async () => {
+    await mountStaff(<ConcessionsScreen />, "PRINCIPAL", {
+      "GET /api/v1/accounts/concessions": () => json({ items: [{ id: "k1", studentMembershipId: "m1", studentName: "ZZ Ishaan Pathak", kind: "AMOUNT", value: 2_000_000, valuePaise: 2_000_000, onPaidTermsPaise: 2_000_000, overPaidPaise: 1_000_000, reason: "ZZ hardship", authority: null, grantedBy: "ZZ Accounts", createdAt: iso }] }),
+      "GET /api/v1/accounts/settings": () => json({ concessionLimitPaise: 500_000 }),
+      "POST /api/v1/accounts/concessions/k1/decide": () => json({ approvalStatus: "APPROVED", keptTerms: [], creditTerms: [{ label: "ZZ Year fee", creditPaise: 2_000_000, overPaise: 1_000_000 }] }),
+    }, { me: atCollege("PRINCIPAL") });
+    expect(await screen.findByText(/₹20,000 of this falls on terms with money already paid\. Once approved, it is a credit there\. · ₹10,000 of that is more than is left to pay there\./)).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Approve: ZZ Ishaan Pathak" }));
+    expect(await screen.findByText("The concession is applied. ₹20,000 of it is a credit on ZZ Year fee, where money was already paid. That is ₹10,000 more than was left to pay on ZZ Year fee. No money moves here: the college settles it with the student.")).toBeTruthy();
+    expect(screen.queryByText("Approved and applied.")).toBeNull();
   });
 
   it("the principal approves one from the queue", async () => {
@@ -141,6 +210,34 @@ describe("the accounts home and the look-up lead to the desk's own screens", () 
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/scholarship-claims");
     await fireEvent.press(screen.getByRole("button", { name: "Fees" }));
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/fees");
+  });
+
+  it("the home says how much of the fees demanded and collected is refundable deposits, and nothing where there are none", async () => {
+    const overview = (deposits: number) => ({ year: { id: "y1", name: "2026–27" }, collection: [], defaulters: [], receivableAgeing: [], incomeExpense: { feesCollectedPaise: 0, scholarshipsDisbursedPaise: 0, purchasesPaise: 0, payrollGrossPaise: 0 }, depositsInFees: { demandedPaise: deposits, collectedPaise: deposits / 2 }, pendingConcessions: 0 });
+    const shown = await mountStaff(<AccountsHomeScreen />, "ACCOUNTS", { "GET /api/v1/accounts/overview": () => json(overview(2_000_000)) }, { me: atCollege("ACCOUNTS") });
+    expect(await screen.findByText("Demanded and Collected include refundable deposits: ₹20,000 asked for and ₹10,000 of it paid.")).toBeTruthy();
+    expect(shown.calls().length).toBeGreaterThan(0);
+  });
+
+  it("a defaulter's day is named and written as a day, and one concession waits (OFP-15, OFP-19)", async () => {
+    await mountStaff(<AccountsHomeScreen />, "ACCOUNTS", { "GET /api/v1/accounts/overview": () => json({ year: { id: "y1", name: "2026–27" }, collection: [], defaulters: [{ studentMembershipId: "m3", name: "ZZ Omkar Jadhav", overduePaise: 825_000, oldestDueKey: "2026-07-15" }], receivableAgeing: [], incomeExpense: { feesCollectedPaise: 0, scholarshipsDisbursedPaise: 0, purchasesPaise: 0, payrollGrossPaise: 0 }, pendingConcessions: 1 }) }, { me: atCollege("ACCOUNTS") });
+    expect(await screen.findByText("Oldest due date 15/07/2026")).toBeTruthy();
+    expect(screen.getByText("1 concession waits for the principal")).toBeTruthy();
+  });
+
+  it("the look-up speaks of the student and says what the State still owes on a term (OFP-14)", async () => {
+    const term = { demandId: "d1", label: "ZZ Odd semester", dueDateKey: "2026-07-15", demandPaise: 4_050_000, scholarshipReceivablePaise: 4_050_000, paidPaise: 0, netDuePaise: 0, status: "OPEN", overdue: false, lateFeePaise: 0 };
+    await mountStaff(<AccountsLookupScreen />, "ACCOUNTS", {
+      "GET /api/v1/accounts/lookup": () => json({ items: [{ studentMembershipId: "m1", name: "ZZ Rohan", prn: "ZZPRN0123", studentCode: null, programme: null, yearOfStudy: 2 }] }),
+      "GET /api/v1/accounts/ledger/m1": () => json({ student: { studentMembershipId: "m1", name: "ZZ Rohan", programmeId: "p1", category: "OBC", yearOfStudy: 2 }, year: { id: "y1", name: "2026–27" }, terms: [term], claims: [], totals: { demandPaise: 4_050_000, scholarshipReceivablePaise: 4_050_000, paidPaise: 0, netDuePaise: 0 }, todayKey: "2026-12-23" }),
+      "GET /api/v1/accounts/no-dues/m1": () => json(noDues()),
+    }, { me: atCollege("ACCOUNTS") });
+    await fireEvent.changeText(screen.getByLabelText("PRN, college code or name"), "ZZPRN");
+    await fireEvent.press(screen.getByRole("button", { name: "Look up" }));
+    await fireEvent.press(await screen.findByText("ZZ Rohan"));
+    expect(await screen.findByText("Demand ₹40,500 · Paid ₹0 · Scholarship awaited: ₹40,500")).toBeTruthy();
+    expect(screen.getByText("Net due")).toBeTruthy();
+    expect(screen.queryByText("You owe")).toBeNull();
   });
 
   it("the look-up shows the ledger's claims and hands the student to the concession screen", async () => {
@@ -171,6 +268,13 @@ describe("the office's approval queues: advances and the stores' asks", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Record it" }));
     await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/admin/payroll/advances/decide")?.body).toEqual({ advanceId: "a1", decision: "RECORD", amountPaise: 1_000_000, monthlyRecoveryPaise: 100_000, note: "" }));
     expect(await screen.findByText("The advance is recorded.")).toBeTruthy();
+  });
+
+  it("with no ask waiting says so, and offers no second try (OFP-20)", async () => {
+    const summary = { settings: { pfEnabled: false, pfOnFullBasic: false, esiEnabled: false, ptState: "NONE", employerName: "ZZ Vidya College", pfEstablishmentCode: "", esiEmployerCode: "" }, staffCount: 10, withSalary: 8, structures: 2, runs: [], costByMonth: [], costByDepartment: [], latestLockedMonth: null, advancesWaiting: 0, canEdit: true };
+    await mountStaff(<StaffPayroll />, "ACCOUNTS", { "GET /api/v1/admin/payroll": () => json(summary), "GET /api/v1/admin/payroll/advances": () => json({ advances: [], canEdit: true }) }, { me: atCollege("ACCOUNTS") });
+    expect(await screen.findByText("No advance ask waits")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   });
 
   it("the office gives an ask from a place the stores keep, and the head only reads the asks", async () => {

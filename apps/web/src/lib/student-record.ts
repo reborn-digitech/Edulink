@@ -1,7 +1,10 @@
 import "server-only";
 import { db } from "./db";
+import { collegesAmong, gradeCardCounts } from "./school-record";
 import { forOwnSchools } from "./tenant-context";
 import type { ActiveContext } from "./session";
+import { ATTENDANCE_BADGE_IDS } from "./badges";
+import { studentsGuardianMaySee } from "./student-consent";
 
 /**
  * A child's record, which belongs to the child and not to a school.
@@ -72,6 +75,10 @@ export type RecordSchool = {
   attendancePresent: number;
   /** NULL, never 0, when nothing was ever marked. Unmarked is not absent. */
   attendancePercent: number | null;
+  /** At a college the figures above are lectures, and its grade cards are counted here; null at a school. */
+  gradeCards: number | null;
+  /** The college programme and the year of it they are, or were, in; null at a school or with no seat in one. */
+  programme: { name: string; year: number } | null;
   certificate: {
     id: string;
     reason: string;
@@ -81,6 +88,8 @@ export type RecordSchool = {
   } | null;
   cards: RecordCard[];
   badges: RecordBadge[];
+  /** What an adult at this college has not let the guardian reading see: left out above, and the page says so. */
+  withheld: { attendance: boolean; results: boolean };
 };
 
 export type StudentRecord = {
@@ -184,6 +193,13 @@ export async function recordFor(
 
   const membershipIds = memberships.map((m) => m.id);
   const schoolIds = [...new Set(memberships.map((m) => m.schoolId))];
+  // A guardian reads an adult college student's marks and register only under the student's grants (student-consent.ts);
+  // the person themself reads everything. Bound to the schools these places are at, as the names below are: a guardian
+  // signed in as a teacher elsewhere may read the child's place but neither its school's row nor the grants.
+  const own = studentUserId === ctx.user.id;
+  const [forResults, forAttendance] = own
+    ? [membershipIds, membershipIds]
+    : await forOwnSchools(ctx.user.id, schoolIds, () => Promise.all([studentsGuardianMaySee(membershipIds, "RESULTS", ctx.user.id), studentsGuardianMaySee(membershipIds, "ATTENDANCE", ctx.user.id)]));
 
   const [student, names, cards, badges, attendance, certificates] = await Promise.all([
     // User carries no policy. A guardian reading their child's name is fine;
@@ -202,7 +218,7 @@ export async function recordFor(
      * place that leaks one.
      */
     db.reportCard.findMany({
-      where: { studentMembershipId: { in: membershipIds }, status: "PUBLISHED" },
+      where: { studentMembershipId: { in: forResults }, status: "PUBLISHED" },
       orderBy: { publishedAt: "desc" },
       select: {
         id: true,
@@ -224,7 +240,8 @@ export async function recordFor(
       take: 100,
     }),
     db.earnedBadge.findMany({
-      where: { studentMembershipId: { in: membershipIds } },
+      // The badges for coming in are the register in other words (TA-556); the others are results.
+      where: { OR: [{ studentMembershipId: { in: forResults }, badgeId: { notIn: [...ATTENDANCE_BADGE_IDS] } }, { studentMembershipId: { in: forAttendance }, badgeId: { in: [...ATTENDANCE_BADGE_IDS] } }] },
       orderBy: { earnedAt: "desc" },
       select: {
         id: true,
@@ -239,7 +256,7 @@ export async function recordFor(
     // with six years behind them is thousands of rows and this is one page.
     db.attendanceRecord.groupBy({
       by: ["studentMembershipId", "status"],
-      where: { studentMembershipId: { in: membershipIds } },
+      where: { studentMembershipId: { in: forAttendance } },
       _count: { _all: true },
     }),
     db.schoolRecord.findMany({
@@ -256,10 +273,25 @@ export async function recordFor(
     }),
   ]);
 
+  // A COLLEGE marks lectures and gives grade cards, never a day's register or a report card (EXTRA-X13). Both tables are
+  // the college's own, so the counts are read with these places' schools bound, as the names and the grants are.
+  const colleges = await collegesAmong(ctx.user.id, schoolIds);
+  const atCollege = memberships.filter((m) => colleges.has(m.schoolId)).map((m) => m.id);
+  const [lectures, gradeCards, seats] = atCollege.length
+    ? await forOwnSchools(ctx.user.id, [...colleges], () =>
+        Promise.all([
+          db.lectureAttendance.groupBy({ by: ["studentMembershipId", "status"], where: { studentMembershipId: { in: atCollege.filter((id) => forAttendance.includes(id)) }, lecture: { cancelledAt: null } }, _count: { _all: true } }),
+          gradeCardCounts(atCollege.filter((id) => forResults.includes(id))),
+          db.studentProgramme.findMany({ where: { studentMembershipId: { in: atCollege } }, select: { studentMembershipId: true, yearOfStudy: true, programme: { select: { name: true } } } }),
+        ]),
+      )
+    : [[], new Map<string, number>(), []];
+
   const certificateBy = new Map(certificates.map((c) => [c.studentMembershipId, c]));
 
   const schools: RecordSchool[] = memberships.map((membership) => {
-    const rows = attendance.filter((a) => a.studentMembershipId === membership.id);
+    const college = colleges.has(membership.schoolId);
+    const rows = (college ? lectures : attendance).filter((a) => a.studentMembershipId === membership.id);
     const marked = rows.reduce((sum, row) => sum + row._count._all, 0);
     // LATE COUNTS AS PRESENT, matching every other attendance figure here. A
     // child who arrived at ten past nine was in school, and a record that says
@@ -269,6 +301,8 @@ export async function recordFor(
       .reduce((sum, row) => sum + row._count._all, 0);
 
     const certificate = certificateBy.get(membership.id) ?? null;
+    const seat = seats.find((s) => s.studentMembershipId === membership.id);
+    const withheld = { attendance: !forAttendance.includes(membership.id), results: !forResults.includes(membership.id) };
 
     return {
       membershipId: membership.id,
@@ -284,6 +318,8 @@ export async function recordFor(
       attendanceMarked: marked,
       attendancePresent: present,
       attendancePercent: marked === 0 ? null : Math.round((present * 1000) / marked) / 10,
+      gradeCards: college ? (gradeCards.get(membership.id) ?? 0) : null,
+      programme: seat ? { name: seat.programme.name, year: seat.yearOfStudy } : null,
       certificate: certificate
         ? {
             id: certificate.id,
@@ -302,8 +338,8 @@ export async function recordFor(
           publishedAt: c.publishedAt,
           overallPercent:
             c.overallPercentMilli === null ? null : Math.round(c.overallPercentMilli / 100) / 10,
-          attendancePresent: c.attendancePresent,
-          attendanceTotal: c.attendanceTotal,
+          attendancePresent: withheld.attendance ? 0 : c.attendancePresent,
+          attendanceTotal: withheld.attendance ? 0 : c.attendanceTotal,
           fromDateKey: c.fromDateKey,
           toDateKey: c.toDateKey,
           remark: c.remark,
@@ -312,11 +348,14 @@ export async function recordFor(
       badges: badges
         .filter((b) => b.studentMembershipId === membership.id)
         .map((b) => ({ id: b.id, label: b.label, description: b.description, earnedAt: b.earnedAt })),
+      withheld,
     };
   });
 
-  const totalMarked = schools.reduce((sum, s) => sum + s.attendanceMarked, 0);
-  const totalPresent = schools.reduce((sum, s) => sum + s.attendancePresent, 0);
+  // The heading's figure is of days: lectures are counted apart, on the college's own card.
+  const byDay = schools.filter((s) => s.gradeCards === null);
+  const totalMarked = byDay.reduce((sum, s) => sum + s.attendanceMarked, 0);
+  const totalPresent = byDay.reduce((sum, s) => sum + s.attendancePresent, 0);
 
   return {
     studentUserId,

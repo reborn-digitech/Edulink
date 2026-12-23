@@ -24,10 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The HOD's students' work (the placement module, 4 Oct 2026): projects with their guides and reviews, set up here; the internships to approve, follow and credit. */
-export default async function HodProjectsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function HodProjectsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; page?: string }> }) {
   const ctx = await requireRole("HOD");
   const t = await getT();
-  const { ok, error } = await searchParams;
+  const { ok, error, page } = await searchParams;
   const [on, kind] = await Promise.all([isModuleOn(ctx.schoolId, "PLACEMENT"), institutionKindOf(ctx.schoolId)]);
   if (!on) {
     return (
@@ -37,7 +37,7 @@ export default async function HodProjectsPage({ searchParams }: { searchParams: 
       </div>
     );
   }
-  const [projects, internships, guides, students] = await Promise.all([listProjects(ctx), listInternships(ctx), supervisors(ctx.schoolId), rollOf(ctx.schoolId)]);
+  const [projects, internships, guides, students] = await Promise.all([listProjects(ctx), listInternships(ctx, Number(page) || 1), supervisors(ctx.schoolId), rollOf(ctx.schoolId)]);
   const back = "/hod/projects";
   return (
     <div className="space-y-5">
@@ -66,7 +66,7 @@ export default async function HodProjectsPage({ searchParams }: { searchParams: 
         </CardBody>
       </Card>
       <ProjectList projects={projects.projects} t={t} back={back} myMembershipId={ctx.membershipId} />
-      <InternshipStaffList internships={internships.internships} t={t} back={back} canDecide={internships.canDecide} supervisors={guides} rule={internships.rule} ruleKinds={internships.ruleKinds} />
+      <InternshipStaffList internships={internships.internships} t={t} back={back} canDecide={internships.canDecide} supervisors={guides} rule={internships.rule} ruleKinds={internships.ruleKinds} uncapped={internships.uncapped} paging={internships} />
     </div>
   );
 }

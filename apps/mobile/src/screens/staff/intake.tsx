@@ -20,6 +20,8 @@ type Translate = ReturnType<typeof useT>;
 /** How long a first sign-in code works — the web's FIRST_SIGNIN_TTL_DAYS (lib/first-signin-constants.ts). */
 const FIRST_SIGNIN_TTL_DAYS = 14;
 const EXAMPLE = "name,date of birth,class,guardian email\nAarav Patel,14/06/2019,Class 1,rekha.patel@example.com\nGita Kale,13/03/2013,Class 8,,STU-7K2M-9QDX";
+/** A college's list: the student's own address in the plain column, and a parent's only in a column that says so. */
+const COLLEGE_EXAMPLE = "name,date of birth,class,email,parent email\nAarav Patel,14/06/2008,FY B.Com. A,aarav.patel@example.com,\nMeera Joshi,02/11/2007,FY B.Com. A,meera.joshi@example.com,sunil.joshi@example.com";
 
 function csvCell(value: string): string {
   return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
@@ -77,9 +79,10 @@ export function Intake() {
   // what waits for that check (decision 0013). An older server's /me says nothing, and no line is drawn.
   const session = useSession();
   const me = session.status === "signed-in" ? session.me : null;
-  const awaitingCheck = me?.schoolChecked === false ? t(isCollegeKind(me.institutionKind) ? "intake.awaitingCheckCollege" : "intake.awaitingCheck") : null;
+  const college = isCollegeKind(me?.institutionKind);
+  const awaitingCheck = me?.schoolChecked === false ? t(college ? "intake.awaitingCheckCollege" : "intake.awaitingCheck") : null;
   return (
-    <Screen title={t("intake.title")} description={t("intake.subtitle")} refreshing={classes.isRefetching} onRefresh={() => void classes.refetch()}>
+    <Screen title={t("intake.title")} description={t(college ? "intake.subtitleCollege" : "intake.subtitle")} refreshing={classes.isRefetching} onRefresh={() => void classes.refetch()}>
       {classes.isPending ? <Loading /> : null}
       {classes.isError ? <Failed message={classes.error.message} onRetry={() => void classes.refetch()} /> : null}
       {awaitingCheck ? (
@@ -101,10 +104,10 @@ export function Intake() {
             </Card>
           )}
           <Card>
-            <Field label={t("intake.list")} hint={t("intake.columnsHelp")} value={csv} onChangeText={setCsv} placeholder={EXAMPLE} multiline autoCapitalize="none" autoCorrect={false} style={{ minHeight: 140, textAlignVertical: "top" }} />
+            <Field label={t("intake.list")} hint={t(college ? "intake.columnsHelpCollege" : "intake.columnsHelp")} value={csv} onChangeText={setCsv} placeholder={college ? COLLEGE_EXAMPLE : EXAMPLE} multiline autoCapitalize="none" autoCorrect={false} style={{ minHeight: 140, textAlignVertical: "top" }} />
             {fresh ? <IntakePreview preview={fresh} locale={locale} /> : null}
-            {fresh && fresh.valid.length > 0 ? (
-              <Button label={fresh.valid.length === 1 ? t("intake.admitOne") : t("intake.admitMany", { count: fresh.valid.length })} busy={admit.isPending} onPress={() => admit.mutate(csv)} />
+            {fresh && readyOf(fresh).length > 0 ? (
+              <Button label={readyOf(fresh).length === 1 ? t("intake.admitOne") : t("intake.admitMany", { count: readyOf(fresh).length })} busy={admit.isPending} onPress={() => admit.mutate(csv)} />
             ) : fresh ? null : (
               <Button label={t("invites.checkList")} disabled={!csv.trim()} busy={check.isPending} onPress={() => check.mutate(csv)} />
             )}
@@ -115,34 +118,44 @@ export function Intake() {
   );
 }
 
+/** The rows the server admits: one whose class is not on file is among those that need a look, on the button too (as on the web). */
+const readyOf = (p: OfficeIntakePreview) => p.valid.filter((r) => !r.unknownClass);
+
 /** The parser's reading of the list, before anybody is admitted: the counts the web shows, the first names, unknown classes and every problem row. */
 function IntakePreview({ preview: p, locale }: { preview: OfficeIntakePreview; locale: string }) {
   const t = useT();
   const th = useTheme();
   const columns = [t("intake.colName"), p.recognised.birthdate ? t("intake.colDob") : null, p.recognised.className ? t("intake.colClass") : null, p.recognised.guardianEmail ? t("intake.colGuardianEmail") : null, p.recognised.pupilEmail ? t("intake.colPupilEmail") : null].filter(Boolean).join(", ");
   const unknown = p.valid.filter((r) => r.unknownClass);
-  const names = p.valid.slice(0, 8).map((r) => [r.name, r.birthdateKey ? formatDateKey(r.birthdateKey, locale, { day: "numeric", month: "short", year: "numeric" }) : null, r.transfer ? t("intake.linkedBadge") : null].filter(Boolean).join(" · "));
+  const ready = readyOf(p);
+  const needLook = p.problems.length + unknown.length;
+  const names = ready.slice(0, 8).map((r) => [r.name, r.birthdateKey ? formatDateKey(r.birthdateKey, locale, { day: "numeric", month: "short", year: "numeric" }) : null, r.transfer ? t("intake.linkedBadge") : null].filter(Boolean).join(" · "));
   return (
     <View accessibilityLiveRegion="polite" style={{ backgroundColor: th.surfaceMuted, borderRadius: th.radius.md, padding: th.space[3], gap: th.space[2] }}>
       <Text variant="sm" bold>
-        {[t("intake.readyToAdmit", { count: p.valid.length }), p.problems.length > 0 ? t("invites.needALook", { count: p.problems.length }) : null].filter(Boolean).join(" · ")}
+        {[t("intake.readyToAdmit", { count: ready.length }), needLook > 0 ? t("invites.needALook", { count: needLook }) : null].filter(Boolean).join(" · ")}
       </Text>
-      {p.valid.length > 0 ? (
+      {ready.length > 0 ? (
         <>
           <Text variant="xs" tone="muted">
             {[
               t("intake.recognisedColumns", { columns }),
-              t("intake.withGuardian", { count: p.valid.filter((r) => r.guardianEmail).length }),
-              t("intake.withoutDob", { count: p.valid.filter((r) => !r.birthdateKey).length }),
-              t("intake.withoutClass", { count: p.valid.filter((r) => !r.className).length }),
+              t("intake.withGuardian", { count: ready.filter((r) => r.guardianEmail).length }),
+              t("intake.withoutDob", { count: ready.filter((r) => !r.birthdateKey).length }),
+              t("intake.withoutClass", { count: ready.filter((r) => !r.className).length }),
             ].join(" · ")}
           </Text>
-          <Text variant="xs">{[...names, p.valid.length > 8 ? t("invites.andMore", { count: p.valid.length - 8 }) : null].filter(Boolean).join(", ")}</Text>
+          <Text variant="xs">{[...names, ready.length > 8 ? t("invites.andMore", { count: ready.length - 8 }) : null].filter(Boolean).join(", ")}</Text>
         </>
       ) : null}
       {unknown.slice(0, 5).map((r) => (
         <Row key={`u${r.line}`} title={`${t("invites.line", { line: r.line })} · ${r.className ?? ""}`} caption={t("intake.unknownClass")} />
       ))}
+      {unknown.length > 5 ? (
+        <Text variant="xs" tone="muted">
+          {t("invites.andMore", { count: unknown.length - 5 })}
+        </Text>
+      ) : null}
       {p.problems.slice(0, 5).map((problem) => {
         const line = problemLine(t, problem);
         return <Row key={`p${problem.line}:${problem.value}`} title={line.title} caption={line.caption} />;

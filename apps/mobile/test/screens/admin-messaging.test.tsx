@@ -249,6 +249,7 @@ describe("a new notice", () => {
     expect(screen.getByText("15 by WhatsApp")).toBeTruthy();
     expect(screen.getByText("7 by SMS, about 14 segments")).toBeTruthy();
     expect(screen.getByText("2 cannot be texted")).toBeTruthy();
+    expect(screen.queryByText(/left out/)).toBeNull();
     expect(calls().find((c) => c.line === "POST /api/v1/messaging/broadcasts/preview")?.body).toEqual({ audience: { kind: "CLASS", classId: "c1" }, body: "Sports day is on Friday; come in white." });
     // Sending needs a label and at least one channel.
     await fireEvent.press(screen.getByRole("switch", { name: "Text (WhatsApp or SMS)" }));
@@ -277,6 +278,14 @@ describe("a new notice", () => {
     expect(await screen.findByText("Nobody in that audience has an active guardian.")).toBeTruthy();
     expect(screen.queryByRole("alert")).toBeNull();
     expect(calls().find((c) => c.line === "POST /api/v1/messaging/broadcasts/preview")?.body).toEqual({ audience: { kind: "GRADE", gradeLevel: "6" }, body: "ZZ a note for grade six" });
+  });
+
+  it("at a college the count says how many guardians their adult student has not let be told", async () => {
+    await mountStaff(withToast(<MessagingNew />), "ADMIN", { "GET /api/v1/messaging/overview": () => json(OVERVIEW), "POST /api/v1/messaging/broadcasts/preview": () => json({ recipients: 12, withPhone: 12, whatsapp: 12, sms: 0, unreachable: 0, estimatedSegments: 12, leftOut: 28 }) });
+    await fireEvent.changeText(await screen.findByLabelText("The notice"), "ZZ a note for everyone");
+    await fireEvent.press(screen.getByRole("button", { name: "Check reach" }));
+    expect(await screen.findByText("12 guardians")).toBeTruthy();
+    expect(screen.getByText("28 left out: their student is an adult and has not let them be told.")).toBeTruthy();
   });
 
   it("a refusal that names no field is said above the buttons", async () => {

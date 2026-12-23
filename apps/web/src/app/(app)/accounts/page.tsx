@@ -63,13 +63,14 @@ export default async function AccountsPage() {
     { href: "/accounts/scholarships", label: t("collegeOffice.navScholarships"), icon: <HandCoinsIcon weight="duotone" className="size-5" />, show: scholarshipsOn },
     { href: "/accounts/no-dues", label: t("collegeOffice.navNoDues"), icon: <ListChecksIcon weight="duotone" className="size-5" />, show: true },
     { href: "/accounts/students", label: t("collegeOffice.navStudents"), icon: <UsersThreeIcon weight="duotone" className="size-5" />, show: true },
+    { href: "/accounts/deposits", label: t("collegeOffice.navDeposits"), icon: <HandCoinsIcon weight="duotone" className="size-5" />, show: true },
     { href: "/admin/fees", label: t("collegeOffice.navFeeLedger"), icon: <ReceiptIcon weight="duotone" className="size-5" />, show: true },
     { href: "/admin/payroll", label: t("collegeOffice.navPayroll"), icon: <BankIcon weight="duotone" className="size-5" />, show: payrollOn },
     { href: "/admin/inventory/purchases", label: t("collegeOffice.navPurchases"), icon: <ReceiptIcon weight="duotone" className="size-5" />, show: inventoryOn },
     { href: "/admin/inventory/assets", label: t("collegeOffice.navAssets"), icon: <ChartBarIcon weight="duotone" className="size-5" />, show: inventoryOn },
     { href: "#refunds-awaiting", label: t("risksWeb.refundsAwaitingLink", { n: awaiting?.length ?? 0 }), icon: <ArrowCounterClockwiseIcon weight="duotone" className="size-5" />, show: awaiting !== null },
   ];
-  const reports = ["collection", "defaulters", "receivable", "income-expense", "finance-table"] as const;
+  const reports = ["collection", "defaulters", "receivable", "income-expense", "finance-table", "deposits"] as const;
   return (
     <div className="space-y-6">
       <PageHeader title={t("role.accounts")} description={t("collegeOffice.accountsIntro", { year: o.year?.name ?? "—" })} />
@@ -77,8 +78,9 @@ export default async function AccountsPage() {
         <StatTile label={t("collegeOffice.tileDemand")} value={money(totals.demand, locale)} />
         <StatTile label={t("collegeOffice.tileCollected")} value={money(totals.collected, locale)} tone="ok" />
         <StatTile label={t("collegeOffice.tileOutstanding")} value={money(totals.outstanding, locale)} tone={totals.outstanding > 0 ? "warn" : "neutral"} />
-        <StatTile label={t("collegeOffice.tileReceivable")} value={money(receivable, locale)} tone="accent" hint={o.pendingConcessions > 0 ? t("collegeOffice.tilePendingConcessions", { n: o.pendingConcessions }) : undefined} />
+        <StatTile label={t("collegeOffice.tileReceivable")} value={money(receivable, locale)} tone="accent" hint={o.pendingConcessions > 0 ? t(o.pendingConcessions === 1 ? "collegeOffice.tilePendingConcessionsOne" : "collegeOffice.tilePendingConcessions", { n: o.pendingConcessions }) : undefined} />
       </div>
+      {o.depositsInFees.demandedPaise > 0 ? <p className="text-sm text-fg-muted" data-testid="deposits-in-fees">{t("collegeOffice.depositsInFees", { demanded: money(o.depositsInFees.demandedPaise, locale), collected: money(o.depositsInFees.collectedPaise, locale) })}</p> : null}
       <Card>
         <CardBody className="flex flex-wrap gap-2 pt-5">
           {links.filter((l) => l.show).map((l) => (
@@ -98,7 +100,7 @@ export default async function AccountsPage() {
             {awaiting.length === 0 ? (
               <p className="text-sm text-fg-muted">{t("riskDecisions.refundsAwaitingNone")}</p>
             ) : (
-              <Table head={[t("risksWeb.refundsColApplicant"), t("collegeOffice.colProgramme"), t("risksWeb.refundsColCancelled"), t("risksWeb.refundsColFee"), t("risksWeb.refundsColRefund")]}>
+              <Table head={[t("risksWeb.refundsColApplicant"), t("collegeOffice.colProgramme"), t("risksWeb.refundsColCancelled"), t("risksWeb.refundsColFee"), t("risksWeb.refundsColRefund"), t("risksWeb.refundsColPayBy")]}>
                 {awaiting.map((r) => (
                   <tr key={r.applicationId}>
                     <td className="py-2 pr-3">
@@ -111,6 +113,10 @@ export default async function AccountsPage() {
                     <td className="py-2 pr-3 whitespace-nowrap">{r.cancelledAt ? formatDate(new Date(r.cancelledAt), zone) : "—"}</td>
                     <td className="py-2 pr-3 tabular-nums">{money(r.admissionFeePaise, locale)}</td>
                     <td className="py-2 pr-3 tabular-nums">{money(r.refundPaise, locale)}</td>
+                    <td className="py-2 pr-3 whitespace-nowrap">
+                      {r.payByKey ? day(r.payByKey, locale) : "—"}
+                      {r.overdue ? <span className="block text-xs font-medium text-danger">{t("risksWeb.refundsOverdue")}</span> : null}
+                    </td>
                   </tr>
                 ))}
               </Table>
@@ -159,6 +165,7 @@ export default async function AccountsPage() {
                 ))}
               </Table>
             )}
+            {(o.defaultersTotal ?? 0) > 20 ? <p className="mt-2 text-sm text-fg-muted">{t("collegeOffice.defaultersShown", { shown: 20, total: o.defaultersTotal ?? 0 })}</p> : null}
           </CardBody>
         </Card>
         <Card>
@@ -179,10 +186,12 @@ export default async function AccountsPage() {
       <Card>
         <CardHeader title={t("collegeOffice.incomeTitle")} description={t("collegeOffice.incomeIntro")} />
         <CardBody className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <StatTile label={t("collegeOffice.sheetCollected")} value={money(o.incomeExpense.feesCollectedPaise, locale)} />
+          <StatTile label={t("collegeOffice.sheetFromFamilies")} value={money(o.incomeExpense.feesCollectedPaise, locale)} />
           <StatTile label={t("collegeOffice.sheetScholarships")} value={money(o.incomeExpense.scholarshipsDisbursedPaise, locale)} />
           <StatTile label={t("collegeOffice.sheetPurchases")} value={money(o.incomeExpense.purchasesPaise, locale)} />
           <StatTile label={t("collegeOffice.sheetSalaries")} value={money(o.incomeExpense.payrollGrossPaise, locale)} />
+          <StatTile label={t("collegeOffice.sheetDepositsReceived")} value={money(o.incomeExpense.depositsReceivedPaise, locale)} hint={t("collegeOffice.depositsApart")} />
+          <StatTile label={t("collegeOffice.sheetDepositsReturned")} value={money(o.incomeExpense.depositsReturnedPaise, locale)} />
         </CardBody>
       </Card>
       <Card>

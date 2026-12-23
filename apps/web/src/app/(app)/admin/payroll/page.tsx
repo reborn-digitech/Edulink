@@ -11,7 +11,7 @@ import { ModuleOff } from "@/components/module-off";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
 import { payrollSummary } from "@/lib/payroll";
 import { getT } from "@/lib/i18n/server";
-import { monthName, payrollGate, PayrollTop } from "./shared";
+import { monthName, payPostKey, payrollGate, PayrollTop } from "./shared";
 import { draftRunAction } from "./actions";
 import { TableScroll } from "@/components/ui/table-scroll";
 
@@ -30,7 +30,7 @@ function previousMonth(): string {
  * department. The admin drafts a month from here.
  */
 export default async function PayrollOverview({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, canEdit } = await payrollGate();
+  const { ctx, t, locale, on, college, canEdit } = await payrollGate();
   if (!on) return <ModuleOff page module="PAYROLL" t={t} />;
   const params = await searchParams;
   const s = await payrollSummary(ctx);
@@ -39,7 +39,7 @@ export default async function PayrollOverview({ searchParams }: { searchParams: 
   return (
     <div className="space-y-6">
       <PayrollTop t={t} current="overview" params={params} admin={canEdit} />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile label={t("payroll.statStaff")} value={`${s.withSalary}/${s.staffCount}`} hint={t("payroll.statStaffHint")} icon={<UsersThreeIcon className="size-4" />} tone={s.withSalary < s.staffCount ? "warn" : "ok"} />
         <StatTile label={t("payroll.statNet")} value={latest ? formatPaise(latest.netPaise, locale) : "—"} hint={latest ? monthName(latest.month, locale) : t("payroll.noLockedRun")} icon={<CoinsIcon className="size-4" />} />
         <StatTile label={t("payroll.statCost")} value={latest ? formatPaise(latest.grossPaise + latest.employerPaise, locale) : "—"} hint={t("payroll.statCostHint")} icon={<ChartBarIcon className="size-4" />} />
@@ -134,8 +134,8 @@ export default async function PayrollOverview({ searchParams }: { searchParams: 
                   </thead>
                   <tbody className="divide-y divide-border">
                     {s.costByDepartment.map((d) => (
-                      <tr key={d.department}>
-                        <td className={TD}>{t(`payroll.dept${d.department}` as Parameters<typeof t>[0])}</td>
+                      <tr key={`${d.department}/${d.departmentName ?? ""}`}>
+                        <td className={TD}>{d.departmentName ?? t(payPostKey(d.department, college))}</td>
                         <td className={NUM}>{d.headcount}</td>
                         <td className={NUM}>{formatPaise(d.grossPaise, locale)}</td>
                         <td className={NUM}>{formatPaise(d.employerPaise, locale)}</td>
@@ -150,7 +150,7 @@ export default async function PayrollOverview({ searchParams }: { searchParams: 
       </div>
       {canEdit && s.advancesWaiting > 0 ? (
         <p className="text-sm">
-          <Link className={LINK} href="/admin/payroll/advances">{t("payroll.advancesWaiting", { count: s.advancesWaiting })}</Link>
+          <Link className={LINK} href="/admin/payroll/advances">{t(s.advancesWaiting === 1 ? "payroll.advancesWaitingOne" : "payroll.advancesWaiting", { count: s.advancesWaiting })}</Link>
         </p>
       ) : null}
       {!canEdit ? <p className="text-sm text-fg-muted">{t("payroll.headReads")}</p> : null}

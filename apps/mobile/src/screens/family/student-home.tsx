@@ -1,15 +1,17 @@
 import { View } from "react-native";
 import { useRouter } from "expo-router";
-import { QUICK, featuresOf } from "@/lib/nav";
+import { featuresOf, quickFor } from "@/lib/nav";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { familyStudentOverviewSchema } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Loading, QuickActions, Row, Screen, Stat, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { ConductAsk } from "@/screens/cases/conduct";
 import { useTheme } from "@/lib/theme";
 import { CompleteRecordCard } from "./record";
 import { CelebrationsCard } from "../shared/celebrations";
+import { CollegeDayCards } from "./college-day";
 import { ATTENDANCE, ExamMarksCards, formatDateKey, LessonList, Pill, relativeTime } from "./shared";
 import { useSessionIfAny } from "@/lib/session";
 
@@ -67,6 +69,10 @@ export function StudentHome() {
               <Button label={t("student.hideMessage")} variant="secondary" onPress={() => putAway.mutate()} />
             </Card>
           ) : null}
+          {/* A college's own ask, gone once they have signed (24 Dec 2026). */}
+          <ConductAsk college={Boolean(d.college)} />
+          {/* A college keeps no day register (22 Dec 2026): its day is the lectures, below. */}
+          {d.college ? null : (
           <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
             <Stat
               label={t("student.today")}
@@ -76,9 +82,12 @@ export function StudentHome() {
             <Stat label={t("student.streak")} value={streak} tone={streak >= 5 ? "ok" : "fg"} />
             <Stat label={t("student.attendance")} value={d.attendance.percent === null ? "—" : `${d.attendance.percent}%`} tone={d.attendance.percent !== null && d.attendance.percent >= 95 ? "ok" : "fg"} />
           </View>
-          <QuickActions actions={QUICK.STUDENT ?? []} onOpen={(href) => router.push(href as never)} />
+          )}
+          {d.college ? <CollegeDayCards day={d.college} closedToday={d.closedToday} closedName={d.closedName} attendanceTitle={t("academics.myAttendance")} onTimetable={() => router.push("/(app)/timetable" as never)} /> : null}
+          <QuickActions actions={quickFor("STUDENT", Boolean(d.college))} onOpen={(href) => router.push(href as never)} />
           {/* Birthdays and anniversaries (A3-inventory-14): the web wears the same door on a pupil's Today. */}
           <CelebrationsCard />
+          {d.college ? null : (
           <Text variant="xs" tone="muted">
             {[
               d.todayStatus ? t("student.registerTaken") : t("student.registerNotTakenYet"),
@@ -86,16 +95,19 @@ export function StudentHome() {
               t("student.lastFourWeeks"),
             ].join(" · ")}
           </Text>
+          )}
 
           {/* While a certificate field is still blank on the pupil's own record, the nudge to fill it; gone once it is complete. */}
           <CompleteRecordCard />
 
+          {d.college ? null : (
           <Card title={t("student.todayLessons")} action={<Button variant="ghost" label={t("teacher.openTimetable")} onPress={() => router.push("/(app)/timetable" as never)} />}>
             <Text variant="sm" tone="muted">
               {d.closedToday ? t("teacher.closedToday", { name: d.closedName ?? "" }) : t("student.todayLessonsBody")}
             </Text>
             <LessonList lessons={d.lessonsToday} closedToday={d.closedToday} closedName={d.closedName} />
           </Card>
+          )}
 
           <Card title={t("student.whatIsDue")} action={<Button variant="ghost" label={t("agenda.link")} onPress={() => router.push("/(app)/agenda" as never)} />}>
             <Text variant="sm" tone="muted">

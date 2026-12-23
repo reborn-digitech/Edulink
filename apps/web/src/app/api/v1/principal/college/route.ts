@@ -24,7 +24,7 @@ export async function GET() {
         term: c.term,
         faculty: g.faculty,
         fees: g.fees ? { year: g.fees.year, demandPaise: g.fees.demandPaise, collectedPaise: g.fees.collectedPaise, outstandingPaise: g.fees.outstandingPaise, defaulters: g.fees.defaulters } : null,
-        scholarships: g.scholarships ? { applied: g.scholarships.applied, sanctioned: g.scholarships.sanctioned, disbursed: g.scholarships.disbursed, disbursedPaise: g.scholarships.disbursedPaise } : null,
+        scholarships: g.scholarships ? { year: g.scholarships.year, applied: g.scholarships.applied, sanctioned: g.scholarships.sanctioned, disbursed: g.scholarships.disbursed, disbursedPaise: g.scholarships.disbursedPaise } : null,
         hostel: g.hostel ? { occupancyPercent: g.hostel.occupancyPercent, occupied: g.hostel.occupied, beds: g.hostel.beds } : null,
         grievances: g.grievances,
         incidentsOpen: g.incidentsOpen,

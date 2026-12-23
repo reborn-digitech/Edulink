@@ -45,8 +45,9 @@
  * IDEMPOTENT. Every write is find-or-create keyed on something stable (the
  * slug, an email, a code, a unique pair, a name within the college); a second
  * run adds nothing and prints the same counts. The NAAC cycle is computed once
- * (append-only scores); the NBA SAR is a DRAFT rebuilt in place on each run, as
- * the desk rebuilds one.
+ * (append-only scores); the NBA SAR is a DRAFT written again in place where its
+ * answers or its body have changed, and so is the one in the Board's present
+ * format, for an autonomous college (zz-nba-report.ts).
  *
  * WHAT IT NEVER TOUCHES: any row that is not this college's or a
  * `sit.*@demo.relay.test` person's; the one shared row it writes — the
@@ -57,6 +58,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { COMPONENT_KIND, SCHOOL_MODULES, STATUTORY_CODES, gstinCheckChar, type SalaryComponentCode, type SalaryFormula } from "@edulink/contracts";
+import { issueReceipt } from "../src/lib/fees-payments";
 import { classCode, schoolCode } from "../src/lib/codes";
 import { openAlumnus } from "../src/lib/alumni-membership";
 import { lockTotals } from "../src/lib/academics-assessment";
@@ -69,6 +71,9 @@ import { computeSlip, daysInMonthOf, slipDigest } from "../src/lib/payroll-rules
 import { giveHeadPages, HEAD_PAGES_NOTE } from "./head-pages"; // owner-batch-item9
 import { db, link, refuseUnlessLocal, switchModulesOn, upsertMembership, upsertUser, type Ctx } from "./zz-fixtures";
 import { PASSWORD } from "./demo-schools";
+import { buildSampleLetters, buildSamplePoints } from "./zz-approvals";
+import { sampleCases, sampleCommittee, sampleConduct, type SampleMember } from "./zz-cases";
+import { buildDemoNbaReport } from "./zz-nba-report";
 import { demoCalendar, describeCalendar, refuseAnotherYear, registerDays } from "./demo-calendar";
 
 const DOMAIN = "demo.relay.test";
@@ -546,12 +551,12 @@ async function buildOffice(college: College, people: People, academics: Academic
     if (await db.feePayment.findUnique({ where: { schoolId_clientId: { schoolId: s, clientId } }, select: { id: true } })) continue;
     const odd = await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: st.id, academicYearId: year.id }, orderBy: { dueDate: "asc" } });
     const reference = `UTR2026072${pad(st.n, 4)}`;
-    const y = await db.academicYear.update({ where: { id: year.id }, data: { feeReceiptNext: { increment: 1 } }, select: { feeReceiptNext: true } });
-    const number = y.feeReceiptNext - 1;
     const paidAt = T(`2026-07-${pad(2 + st.n)}T06:00:00Z`);
     const payment = await db.feePayment.create({ data: { schoolId: s, studentMembershipId: st.id, amountPaise: odd.netPaise, method: "BANK", status: "PAID", clientId, reference, collectedByUserId: staff.accounts.userId, paidAt, intentJson: JSON.stringify([odd.id]) }, select: { id: true } });
     await db.feeAllocation.create({ data: { schoolId: s, paymentId: payment.id, demandId: odd.id, amountPaise: odd.netPaise } });
-    await db.feeReceipt.create({ data: { schoolId: s, paymentId: payment.id, academicYearId: year.id, number, serial: `RCPT/${year.name}/${pad(number, 6)}`, issuedAt: paidAt, snapshotJson: JSON.stringify({ school: college.name, pupil: st.name, lines: [{ label: odd.label, amountPaise: odd.netPaise }], method: "BANK", reference }) } });
+    // The product numbers the receipt and freezes it, so a sample receipt is one of the product's own.
+    const receipt = await issueReceipt(db as never, s, { id: payment.id, studentMembershipId: st.id, amountPaise: odd.netPaise, method: "BANK", reference: reference, gatewayMethod: null, paidAt: paidAt, note: null, collectedByUserId: staff.accounts.userId }, [{ demandId: odd.id, amountPaise: odd.netPaise }]);
+    await db.feeReceipt.update({ where: { id: receipt.id }, data: { issuedAt: paidAt } });
     await db.feeDemand.update({ where: { id: odd.id }, data: { paidPaise: odd.netPaise, status: "PAID" } });
   }
 
@@ -731,7 +736,7 @@ async function buildPlacement(college: College, people: People, academics: Acade
     update: {},
     select: { id: true },
   });
-  await db.companyRecruiter.upsert({ where: { companyId_userId: { companyId: company.id, userId: people.recruiterUserId } }, create: { companyId: company.id, userId: people.recruiterUserId, acceptedAt: new Date() }, update: { removedAt: null, acceptedAt: new Date() } });
+  await db.companyRecruiter.upsert({ where: { companyId_userId: { companyId: company.id, userId: people.recruiterUserId } }, create: { companyId: company.id, userId: people.recruiterUserId, acceptedAt: new Date() }, update: { removedAt: null } });
   await db.companyTenantLink.upsert({ where: { schoolId_companyId: { schoolId: s, companyId: company.id } }, create: { schoolId: s, companyId: company.id, firstVisitYear: Y(2024) }, update: {} });
 
   const rule = { cgpaMin: 6.5, noLiveBacklogs: true, programmeIds: [academics.programmes.BECOMP!.id, academics.programmes.BEMECH!.id], batchYear: null, genders: [] };
@@ -803,15 +808,29 @@ async function buildIqac(college: College, people: People, academics: Academics)
     if (await db.researchItem.findFirst({ where: { schoolId: s, title }, select: { id: true } })) continue;
     await db.researchItem.create({ data: { schoolId: s, kind, title, indexing, year, amountLakhs, facultyMembershipId: staff[by].id, departmentId: deptOf(dept), createdByUserId: staff.iqac.userId } });
   }
-  const committees: [string, string, { name: string; role: string; membershipId: string | null }[], string, string][] = [
-    ["ANTI_RAGGING", "Anti-ragging Committee and Squad", [{ name: "Dr Shrikant Gokhale", role: "Chair", membershipId: staff.principal.id }, { name: "Prof Rasika Dixit", role: "Squad member", membershipId: staff.f2.id }, { name: "Ganesh Pawar", role: "Warden", membershipId: staff.warden.id }], K("2026-08-05"), "Undertakings collected from every first-year student; the squad's night rounds of the hostel fixed."],
+  // The approvals register, before the figures that read the seats are worked out.
+  const desk = { schoolId: s, year: Y(2026), mark: "", office: staff.registrar.id, principal: staff.principal.id };
+  await buildSampleLetters(db, desk);
+  const committees: [string, string, SampleMember[], string, string][] = [
+    ["ANTI_RAGGING", "Anti-ragging Committee and Squad", [
+      { name: "Dr Shrikant Gokhale", role: "Chair", membershipId: staff.principal.id, seat: "HEAD" }, { name: "Prof Rasika Dixit", role: "Squad member", membershipId: staff.f2.id, seat: "TEACHER" }, { name: "Ganesh Pawar", role: "Warden", membershipId: staff.warden.id, seat: "NON_TEACHING" },
+      { name: "Suresh Kale", role: "", membershipId: null, seat: "PARENT" }, { name: "The officer in charge, the police station", role: "", membershipId: null, seat: "POLICE" },
+    ], K("2026-08-05"), "Undertakings collected from every first-year student; the squad's night rounds of the hostel fixed."],
     ["GRIEVANCE", "Students' Grievance Redressal Committee", [{ name: "Dr Shrikant Gokhale", role: "Chair", membershipId: staff.principal.id }, { name: "Dr Vikas Phadnis", role: "Member", membershipId: staff.hodMech.id }], K("2026-09-02"), "No case pending."],
+    ["ICC", "Internal Committee", [
+      { name: "Dr Swati Marathe", role: "", membershipId: staff.iqac.id, seat: "PRESIDING" }, { name: "Prof Pallavi Sathe", role: "", membershipId: staff.f4.id, seat: "TEACHER" }, { name: "Prof Nikhil Bapat", role: "", membershipId: staff.f1.id, seat: "TEACHER" },
+      { name: "Kavita Deshmukh", role: "", membershipId: staff.accounts.id, seat: "NON_TEACHING" }, { name: "Sunanda Apte", role: "", membershipId: staff.librarian.id, seat: "NON_TEACHING" }, { name: "Adv Farida Contractor", role: "Of a women's association", membershipId: null, seat: "OUTSIDE" },
+    ], K("2026-08-12"), "The committee's names and its telephone put up in every block; the session's awareness talk fixed."],
     ["IQAC", "Internal Quality Assurance Cell", [{ name: "Dr Shrikant Gokhale", role: "Chair", membershipId: staff.principal.id }, { name: "Dr Swati Marathe", role: "Coordinator", membershipId: staff.iqac.id }, { name: "Dr Anagha Kelkar", role: "Member", membershipId: staff.hodComp.id }], K("2026-09-12"), "The NBA SAR for Computer Engineering assigned to the department; the autonomous cycle's metrics reviewed."],
   ];
   for (const [kind, name, members, at, actionTaken] of committees) {
-    const committee = (await db.committee.findFirst({ where: { schoolId: s, kind, name }, select: { id: true } })) ?? (await db.committee.create({ data: { schoolId: s, kind, name, membersJson: JSON.stringify(members) }, select: { id: true } }));
-    if (!(await db.committeeMeeting.findFirst({ where: { committeeId: committee.id, at }, select: { id: true } }))) await db.committeeMeeting.create({ data: { schoolId: s, committeeId: committee.id, at, actionTaken, createdByUserId: staff.registrar.userId } });
+    const committeeId = await sampleCommittee(db, desk, { kind, name, members });
+    if (!(await db.committeeMeeting.findFirst({ where: { committeeId, at }, select: { id: true } }))) await db.committeeMeeting.create({ data: { schoolId: s, committeeId, at, actionTaken, createdByUserId: staff.registrar.userId } });
   }
+  // A case of each kind, the inquiry of one still running, and the code of conduct with some of the students still to sign.
+  const pupil = (n: number) => people.students.find((x) => x.n === n)!.id;
+  await sampleCases(db, desk, { ragging: { by: staff.f2.id, complainant: pupil(10), about: pupil(7), crime: true }, harassment: { by: staff.iqac.id, complainant: pupil(3), about: pupil(9), settled: false }, discipline: { student: pupil(6) } });
+  await sampleConduct(db, desk, { inTheApp: [pupil(1), pupil(2)], onPaper: [pupil(5), pupil(8)] });
   // The NSS unit: three students enrolled by the officer and the unit's first activity, with its hours.
   for (const n of NSS) {
     const st = people.students.find((x) => x.n === n)!;
@@ -830,7 +849,7 @@ async function buildIqac(college: College, people: People, academics: Academics)
   if ((await db.metricScore.count({ where: { cycleId: cycle.id } })) === 0) await recomputeAsSystem(s, cycle.id, staff.iqac.userId);
 
   // The NBA SAR for Computer Engineering: this academic year's (its students, faculty and offerings are this year's),
-  // three qualitative criteria written by the HOD, generated as a DRAFT and rebuilt in place on every run while one.
+  // three qualitative criteria written by the HOD, generated as a DRAFT and, while one, written again only where its answers or its body have changed.
   // This academic year's draft: the calendar's year (G4-29), which on a real run is defaultFilingYear() + 1 from July.
   const year = Y(2026);
   const deptId = deptOf("BECOMP");
@@ -841,18 +860,24 @@ async function buildIqac(college: College, people: People, academics: Academics)
   };
   const items = Object.fromEntries(Object.entries(NOTES).map(([code, v]) => [code, { answer: null, score: v.score, note: v.note }]));
   const key = { schoolId: s, kind: "NBA_SAR", year, departmentId: deptId };
-  await db.filingWorksheet.upsert({ where: { schoolId_kind_year_departmentId: key }, create: { ...key, itemsJson: JSON.stringify(items), updatedByUserId: staff.hodComp.userId }, update: { itemsJson: JSON.stringify(items) } });
+  const itemsJson = JSON.stringify(items);
+  const kept = await db.filingWorksheet.findUnique({ where: { schoolId_kind_year_departmentId: key }, select: { itemsJson: true } });
+  if (kept?.itemsJson !== itemsJson) await db.filingWorksheet.upsert({ where: { schoolId_kind_year_departmentId: key }, create: { ...key, itemsJson, updatedByUserId: staff.hodComp.userId }, update: { itemsJson } });
   const built = await buildFiling(s, "NBA_SAR", year, null, deptId);
   const sarData = { format: built.format, body: built.body, hash: iqacHash(built.body), figuresJson: JSON.stringify(built.figures) };
-  const sar = await db.collegeFiling.findFirst({ where: { schoolId: s, kind: "NBA_SAR", year, departmentId: deptId }, select: { id: true, status: true } });
+  const sar = await db.collegeFiling.findFirst({ where: { schoolId: s, kind: "NBA_SAR", year, departmentId: deptId, nbaReportId: null }, select: { id: true, status: true, hash: true } });
   if (!sar) await db.collegeFiling.create({ data: { schoolId: s, kind: "NBA_SAR", year, departmentId: deptId, generatedByUserId: staff.iqac.userId, ...sarData } });
-  else if (sar.status === "DRAFT") await db.collegeFiling.update({ where: { id: sar.id }, data: sarData });
+  else if (sar.status === "DRAFT" && (kept?.itemsJson !== itemsJson || sar.hash !== sarData.hash)) await db.collegeFiling.update({ where: { id: sar.id }, data: { ...sarData, generatedAt: new Date() } });
+
+  await buildDemoNbaReport(db, { schoolId: s, programmeId: academics.programmes.BECOMP!.id, departmentId: deptId, degrees: Object.values(academics.programmes).map((p) => p.id), year, byUserId: staff.iqac.userId });
 
   // The AICTE mandatory disclosure, published (an engineering college's streams bring it), its snapshot hashed.
   const { document } = await disclosureDocument(s, year);
   const snapshotJson = JSON.stringify(document);
   const page = await db.disclosurePage.findUnique({ where: { schoolId: s }, select: { hash: true } });
   if (page?.hash !== iqacHash(snapshotJson)) await db.disclosurePage.upsert({ where: { schoolId: s }, create: { schoolId: s, schoolSlug: SLUG, publishedAt: new Date(), snapshotJson, hash: iqacHash(snapshotJson) }, update: { schoolSlug: SLUG, publishedAt: new Date(), snapshotJson, hash: iqacHash(snapshotJson) } });
+
+  await buildSamplePoints(db, { ...desk, library: staff.librarian.id, staffing: staff.hodMech.id, iqac: staff.iqac.id });
 
   return { cycleId: cycle.id, sarYear: year, sarComputed: built.figures.computedMarks ?? 0, sarSelf: built.figures.selfMarks ?? 0 };
 }

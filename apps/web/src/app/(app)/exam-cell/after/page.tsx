@@ -1,4 +1,3 @@
-import { isoToDisplayDate } from "@/lib/dates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/lib/tenancy";
@@ -10,8 +9,9 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, CellOff, DOC_KIND_KEY, Flash, Hidden, Labelled, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, day, marks, money } from "@/components/exam-cell/parts";
-import { convocationAction, decideRevaluationAction, issueDocumentAction, pushCreditsAction, revokeDocumentAction } from "../actions";
+import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, CellOff, DOC_KIND_KEY, Flash, Hidden, Labelled, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, day, lastDayText, marks, money } from "@/components/exam-cell/parts";
+import { PrintClassCards } from "@/components/exam-cell/print-class-cards";
+import { classCardsReadyAction, convocationAction, decideRevaluationAction, issueDocumentAction, issueGradeCardsAction, pushCreditsAction, revokeDocumentAction } from "../actions";
 import { fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 import { FEE_DEMAND_STATUS_KEY } from "@/app/(app)/parent/fees/labels";
@@ -35,7 +35,33 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
   // `q` finds a student past the list's first 500 (TA-302).
   const a = await afterView(ctx, { q: typeof q === "string" ? q : undefined });
   const back = "/exam-cell/after";
+  const decidedShown = a.revaluations.filter((r) => r.status !== "ASKED").length;
   const w = a.canWrite;
+  const sessions = a.resultSessions ?? [];
+  const classes = a.classes ?? [];
+  // The examination and the class, asked by the issuing form and by the printing one.
+  const classChoice = (
+    <>
+      <Labelled label={t("examCell.classCardsSession")}>
+        <select name="sessionId" className={fieldClass()}>
+          {sessions.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+      </Labelled>
+      <Labelled label={t("examCell.classCardsClass")}>
+        <select name="divisionId" className={fieldClass()}>
+          {classes.map((k) => (
+            <option key={k.id} value={k.id}>
+              {k.name}
+            </option>
+          ))}
+        </select>
+      </Labelled>
+    </>
+  );
   return (
     <div className="space-y-5">
       <PageHeader title={t("examCell.afterTitle")} description={t("examCell.afterIntro")} back={{ href: "/exam-cell", label: t("examCell.title") }} />
@@ -45,6 +71,7 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
         <CardHeader title={t("examCell.revaluationsTitle")} />
         <CardBody className="space-y-3">
           {a.revaluations.length === 0 ? <p className="text-sm text-fg-muted">{t("examCell.noRevaluations")}</p> : null}
+          {(a.decidedTotal ?? 0) > decidedShown ? <p className="text-sm text-fg-muted">{t("examCell.revaluationsShown", { shown: decidedShown, total: a.decidedTotal! })}</p> : null}
           {a.revaluations.map((r) => (
             <div key={r.id} className="space-y-2 rounded-[var(--radius-md)] border border-border p-3 text-sm">
               <p className="font-medium">
@@ -55,6 +82,7 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
                 {r.demandStatus ? ` · ${t("examCell.demandStatus", { status: FEE_DEMAND_STATUS_KEY[r.demandStatus] ? t(FEE_DEMAND_STATUS_KEY[r.demandStatus]!) : r.demandStatus })}` : ""}
                 {r.outcome ? ` · ${t(REVAL_OUTCOME_KEY[r.outcome]!)}` : ""}
                 {r.outcome === "CHANGED" ? ` · ${marks(r.oldExternalMilli)} → ${marks(r.newExternalMilli)}` : ""}
+                {r.outcome && r.papers?.length ? ` (${r.papers.map((p) => `${p.name}: ${marks(p.milli)} → ${marks(p.newMilli)}`).join(", ")})` : ""}
               </p>
               {r.correction ? (
                 // The changed mark reaches the result only through a run (A3-journeys-11).
@@ -77,7 +105,14 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
                       ))}
                     </select>
                   </Labelled>
-                  {r.kind === "REVAL" ? (
+                  {r.papers ? (
+                    // A course with its own table: one box for each written paper, and none for a practical.
+                    r.papers.map((p) => (
+                      <Labelled key={p.partKey} label={t("examCell.newPaperMark", { paper: p.name, marks: marks(p.milli), of: marks(p.maxMilli) })}>
+                        <input name={`paper.${p.partKey}`} inputMode="decimal" className={fieldClass("w-24")} />
+                      </Labelled>
+                    ))
+                  ) : r.kind === "REVAL" ? (
                     <Labelled label={t("examCell.newMarks")}>
                       <input name="marks" inputMode="decimal" className={fieldClass("w-24")} />
                     </Labelled>
@@ -88,6 +123,7 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
                   <Button type="submit" size="sm">
                     {t("examCell.decide")}
                   </Button>
+                  {(r.papers?.length ?? 0) > 1 ? <p className="w-full text-xs text-fg-muted">{t("examCell.newPaperMarkHint")}</p> : null}
                 </ActionForm>
               ) : null}
             </div>
@@ -96,13 +132,14 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
       </Card>
 
       <Card>
-        <CardHeader title={t("examCell.backlogsTitle")} description={t("examCell.backlogsHint")} />
+        <CardHeader title={t("examCell.backlogsTitle")} description={t(a.backlogsByProgramme ? "examCell.backlogsHintYears" : "examCell.backlogsHint")} />
         <CardBody className="p-0">
+          {(a.backlogsTotal ?? 0) > a.backlogs.length ? <p className="px-5 py-2 text-xs text-fg-muted">{t("examCell.backlogsShown", { shown: a.backlogs.length, total: a.backlogsTotal! })}</p> : null}
           <ul className="divide-y divide-border">
             {a.backlogs.map((b) => (
               <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-2 text-sm">
                 <span>
-                  {b.studentName} · {b.courseCode} {b.courseName} · {t("examCell.attempts", { count: b.attempts })} · {t("examCell.lastDay", { date: isoToDisplayDate(b.lastDay) })}
+                  {b.studentName} · {b.courseCode} {b.courseName} · {[t("examCell.attempts", { count: b.attempts }), lastDayText(t, b), b.waitsForMarks ? t("examCell.waitsForMarks") : null].filter(Boolean).join(" · ")}
                 </span>
                 <Badge tone={b.status === "OPEN" ? "warn" : b.status === "CLEARED" ? "ok" : "danger"}>{t(BACKLOG_STATUS_KEY[b.status]!)}</Badge>
               </li>
@@ -172,10 +209,41 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
                   {a.autonomous ? <option value="DEGREE">{t("examCell.docDegree")}</option> : null}
                 </select>
               </Labelled>
+              <Labelled label={t("examCell.cardTerm")}>
+                <select name="sessionId" className={fieldClass()}>
+                  <option value="">{t("examCell.cardLatest")}</option>
+                  {sessions.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </Labelled>
               <Button type="submit" size="sm">
                 {t("examCell.issue")}
               </Button>
             </ActionForm>
+          ) : null}
+          {sessions.length > 0 && classes.length > 0 ? (
+            <div className="space-y-2 border-t border-border pt-3">
+              <p className="text-sm font-medium">{t("examCell.classCardsTitle")}</p>
+              <p className="text-sm text-fg-muted">{t("examCell.classCardsBody")}</p>
+              {w ? (
+                <ActionForm action={issueGradeCardsAction} className="flex flex-wrap items-end gap-2">
+                  <Hidden fields={{ back }} />
+                  {classChoice}
+                  <Button type="submit" size="sm">
+                    {t("examCell.classCardsIssue")}
+                  </Button>
+                </ActionForm>
+              ) : null}
+              <PrintClassCards ready={classCardsReadyAction} issued={a.documents[0]?.id} className="flex flex-wrap items-end gap-2">
+                {classChoice}
+                <Button type="submit" size="sm" variant="secondary">
+                  {t("examCell.classCardsPrint")}
+                </Button>
+              </PrintClassCards>
+            </div>
           ) : null}
         </CardBody>
       </Card>
@@ -183,13 +251,14 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
       <Card>
         <CardHeader title={t("examCell.creditsTitle")} description={a.abcConnected ? t("examCell.abcStub") : t("examCell.abcOff")} />
         <CardBody className="space-y-2">
+          {(a.creditsTotal ?? 0) > a.credits.length ? <p className="text-sm text-fg-muted">{t("examCell.creditsShown", { shown: a.credits.length, total: a.creditsTotal! })}</p> : null}
           {a.credits.map((c) => (
             <p key={c.id} className="text-sm">
-              {c.studentName} · {c.termName} · {t("examCell.creditsN", { count: c.credits })} · <Badge tone={c.status === "SENT" ? "ok" : c.status === "FAILED" ? "danger" : "neutral"}>{t(CREDIT_STATUS_KEY[c.status]!)}</Badge> {c.abcRef ?? ""}
+              {c.studentName} · {c.termName} · {t(c.credits === 1 ? "examCell.creditsNOne" : "examCell.creditsN", { count: c.credits })} · <Badge tone={c.status === "SENT" ? "ok" : c.status === "FAILED" ? "danger" : "neutral"}>{t(CREDIT_STATUS_KEY[c.status]!)}</Badge> {c.abcRef ?? ""}
             </p>
           ))}
           {w && a.abcConnected ? (
-            <ActionForm action={pushCreditsAction}>
+            <ActionForm action={pushCreditsAction} className="space-y-2">
               <Hidden fields={{ back }} />
               <Button type="submit" size="sm" variant="secondary">
                 {t("examCell.pushCredits")}
@@ -205,7 +274,8 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
           <CardBody className="space-y-2">
             {a.convocations.map((c) => (
               <p key={c.year} className="text-sm">
-                {c.year} · {t("examCell.graduates", { count: c.graduates })} · {c.status === "FINAL" ? t("examCell.final") : t("examCell.draft")}
+                {c.year} · {t(c.graduates === 1 ? "examCell.graduatesOne" : "examCell.graduates", { count: c.graduates })} · {c.status === "FINAL" ? t("examCell.final") : t("examCell.draft")}
+                {c.late?.length ? <span className="block text-fg-muted">{t("examCell.convocationLate", { names: c.late.map((g) => `${g.name} (${g.finishedYear})`).join(", ") })}</span> : null}
               </p>
             ))}
             {w ? (

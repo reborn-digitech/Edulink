@@ -1,9 +1,25 @@
-import type { DriveApplicationView, EligibilityFail, EligibilityRule, PlacementRecord } from "@edulink/contracts";
+import { OFFER_KINDS, type DriveApplicationView, type EligibilityFail, type EligibilityRule, type OfferKind, type PlacementRecord } from "@edulink/contracts";
 
 /**
  * The placement module's rules with no data layer (4 October 2026): what a
  * library function, a script and a test all compute the same way.
  */
+
+/**
+ * WHAT AN OFFER IS FOR (the owner's "Leave them out", 23 December 2026). An internship is not a placement: it is in no
+ * placed count and no salary, and it neither uses up nor needs the one offer a student may hold. An internship that may
+ * lead to a job, and an offer nobody has marked, count as a job. The pay is never read to guess which it is.
+ */
+export const offerKindOf = (kind: string | null | undefined): OfferKind | null => ((OFFER_KINDS as readonly string[]).includes(kind ?? "") ? (kind as OfferKind) : null);
+export const isInternshipOffer = (o: { kind: string | null }): boolean => o.kind === "INTERNSHIP";
+/** The same for a query. Written with the null: a bare `not: "INTERNSHIP"` leaves the unmarked offers out. */
+export const JOB_OFFERS = { OR: [{ kind: null }, { kind: { not: "INTERNSHIP" } }] };
+/**
+ * The yearly pay an offer brings to the salary figures; null where it is not known: a 0 on an offer that is marked. The
+ * form asks for a 0 where an internship's later pay is not known, and marking that offer a job must not make it a salary
+ * of nothing. An offer nobody marked is read as before.
+ */
+export const yearlyPayOf = (o: { kind: string | null; packageRupees: number }): number | null => (o.kind !== null && o.packageRupees === 0 ? null : o.packageRupees);
 
 /** The batch whose season runs now: the year of passing, which turns over in June. */
 export function seasonBatchFor(today: string): number {

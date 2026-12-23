@@ -11,12 +11,12 @@ import { CollegeRoleHome } from "@/screens/college/role-home";
 import { DutyCard } from "@/screens/college/duties";
 import { Confirm } from "../family/shared";
 import { Notice } from "../staff/shared";
-import { GROUND_KEY } from "./words";
+import { GROUND_KEY, loadText, teachersText, weeksTaughtText } from "./words";
 
 /**
  * The HOD's department on the phone (the college's academics, 4 Oct 2026) —
  * the web's /hod: the department's courses with their course files' coverage
- * and marks' state, defaulters, the exam cell's published results (pass rate,
+ * and marks' state, the load and the ratio, defaulters, the exam cell's published results (pass rate,
  * by course, toppers, open backlogs) and the students' projects, and the
  * condonation asks to approve, forward or refuse. Allotment, the substitution board and the defaulter list are
  * the web's. Off, the role home says so.
@@ -56,18 +56,34 @@ export function HodHomeScreen() {
           <Card>
             <Stat label={t("academics.statOfferings")} value={String(h.offerings.length)} />
             <Stat label={t("academics.statDefaulters")} value={String(h.defaulters)} />
+            {h.defaulterCourses ? <Text variant="sm" tone="muted">{t("academics.defaulterCourses", { n: h.defaulterCourses })}</Text> : null}
             <Stat label={t("academics.statCondonations")} value={String(h.condonationsWaiting)} />
           </Card>
           <Card title={t("academics.deptOfferingsTitle")}>
+            {h.offerings.length ? null : <Text variant="sm" tone="muted">{t("academics.offeringsNone")}</Text>}
             {h.offerings.map((o) => (
               <Row
                 key={o.offeringId}
                 title={`${o.courseCode} · ${o.courseName}`}
-                caption={[o.facultyName ?? t("academics.unstaffed"), t("academics.weeksTaught", { taught: o.taught, planned: o.planned }), o.behind ? t("academics.behind") : null, o.locked ? t("academics.lockedBadge") : null].filter(Boolean).join(" · ")}
+                caption={[o.facultyName ?? t("academics.unstaffed"), weeksTaughtText(t, o.taught, o.planned), o.behind ? t("academics.behind") : null, o.locked ? t("academics.lockedBadge") : null].filter(Boolean).join(" · ")}
                 onPress={() => router.push(`/(app)/offering?id=${o.offeringId}` as never)}
               />
             ))}
           </Card>
+          {/* The web's "Load and the ratio" (23 Dec 2026): hours against the rank's, teachers against the approved seats. */}
+          {h.load.length || h.ratio.length ? (
+            <Card title={t("academics.loadTitle")}>
+              {h.ratio.map((r) => (
+                <Text key={r.departmentId} variant="sm" tone={r.withinNorm ? "muted" : "warn"}>{teachersText(t, r)}</Text>
+              ))}
+              {h.ratio.some((r) => r.needed !== undefined) ? <Text variant="sm" tone="muted">{t("academics.teachersCounted")}</Text> : null}
+              {h.ratio.some((r) => r.quarterFewer) ? <Text variant="sm" tone="muted">{t("academics.teachersQuarterFewer")}</Text> : null}
+              {h.ratio.some((r) => r.quarterFewer === null) ? <Text variant="sm" tone="muted">{t("academics.teachersAdmissionsNotKnown")}</Text> : null}
+              {h.load.map((l) => (
+                <Row key={l.membershipId} title={l.name} caption={loadText(t, l.hours, l)} />
+              ))}
+            </Card>
+          ) : null}
           {/* The department's results for the latest term the exam cell published, and the students' projects (the web's /hod, 4 Oct 2026). */}
           <Card title={t("academics.resultsTitle")}>
             {h.results ? (
@@ -77,12 +93,13 @@ export function HodHomeScreen() {
                   <Row key={c.key} title={c.label} caption={t("collegeHub.passRateLine", { passed: c.passed, appeared: c.appeared, rate: c.passRatePercent })} />
                 ))}
                 {h.results.toppers.length > 0 ? <Text variant="sm" tone="muted">{t("collegeHub.toppersLine", { names: h.results.toppers.map((x) => t("collegeHub.topperOne", { name: x.name, sgpa: x.sgpa.toFixed(2) })).join(", ") })}</Text> : null}
+                {h.results.repeat ? <Text variant="sm" tone="muted">{t("collegeHub.repeatLine", { passed: h.results.repeat.passed, appeared: h.results.repeat.appeared })}</Text> : null}
                 <Text variant="sm" tone={h.results.openBacklogs > 0 ? "warn" : "muted"}>{t("collegeHub.openBacklogs", { count: h.results.openBacklogs })}</Text>
               </>
             ) : (
               <Text variant="sm" tone="muted">{t("collegeHub.hodResultsNone")}</Text>
             )}
-            <Text variant="sm" tone="muted">{t("academics.mentoringSummary", { groups: h.mentoringGroups, mentees: h.mentees })}</Text>
+            <Text variant="sm" tone="muted">{t(h.mentoringGroups === 1 ? (h.mentees === 1 ? "academics.mentoringSummaryOne" : "academics.mentoringSummaryOneGroup") : h.mentees === 1 ? "academics.mentoringSummaryOneMentee" : "academics.mentoringSummary", { groups: h.mentoringGroups, mentees: h.mentees })}</Text>
           </Card>
           <Card title={t("academics.projectsTitle")}>
             <Text variant="xs" tone="muted">{t("collegeHub.projectsBody")}</Text>
@@ -100,8 +117,14 @@ export function HodHomeScreen() {
             <Card key={c.id} title={c.studentName}>
               <Text variant="sm" tone="muted">{[c.termName, c.courseCode ?? t("academics.allCourses"), t(GROUND_KEY[c.ground]!)].join(" · ")}</Text>
               <Text variant="sm">{t("academics.condonationFacts", { percent: c.percent === null ? "—" : `${c.percent}%`, floor: c.floor })}</Text>
+              {c.council ? (
+                <Text variant="sm" tone={c.council.met ? "muted" : "warn"}>
+                  {[t("academics.councilFacts", { subject: c.council.subject, overall: c.council.overall, percent: c.council.overallPercent === null ? "—" : `${c.council.overallPercent}%` }), c.council.met ? null : t("academics.councilNotMet")].filter(Boolean).join(" ")}
+                </Text>
+              ) : null}
               <Text>{c.note}</Text>
-              <Button label={t("academics.approve")} disabled={decide.isPending} onPress={() => decide.mutate({ id: c.id, decision: "APPROVE" })} />
+              {/* Below the Bar Council's rule nobody excuses it (the server refuses it too). */}
+              {c.council?.met === false ? null : <Button label={t("academics.approve")} disabled={decide.isPending} onPress={() => decide.mutate({ id: c.id, decision: "APPROVE" })} />}
               <Button label={t("academics.forward")} variant="secondary" disabled={decide.isPending} onPress={() => decide.mutate({ id: c.id, decision: "FORWARD" })} />
               {refusing === c.id ? (
                 <Confirm question={t("academics.confirmRefuseCondonation", { name: c.studentName })} confirmLabel={t("academics.refuse")} busy={decide.isPending} onConfirm={() => decide.mutate({ id: c.id, decision: "REFUSE" })} onCancel={() => setRefusing(null)} />

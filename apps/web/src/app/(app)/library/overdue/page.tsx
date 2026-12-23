@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { BellRingingIcon } from "@phosphor-icons/react/ssr";
 import { getT } from "@/lib/i18n/server";
-import { overdueLoans } from "@/lib/library";
+import { LIBRARY_PAGE, overdueLoans } from "@/lib/library";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Pager } from "@/components/ui/pager";
 import { DeskFrame, deskContext } from "@/components/library/desk";
 import { LoanList } from "@/components/library/parts";
 import { noticesAction } from "../actions";
@@ -15,14 +16,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Every loan past its due day, and one button that tells each borrower (and a pupil's guardians) — once a day. */
-export default async function LibraryOverduePage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function LibraryOverduePage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; page?: string }> }) {
   const { ctx, t, locale, on, canWrite } = await deskContext();
-  const { ok, error } = await searchParams;
+  const params = await searchParams;
+  const { ok, error } = params;
+  const page = Math.max(1, Math.min(10_000, Number.parseInt(typeof params.page === "string" ? params.page : "1", 10) || 1));
   if (!on) return <DeskFrame t={t} on={false} current="overdue" title={t("library.tabOverdue")}>{null}</DeskFrame>;
-  const overdue = await overdueLoans(ctx);
+  const overdue = await overdueLoans(ctx, page);
   return (
     <DeskFrame t={t} on current="overdue" title={t("library.tabOverdue")} description={t("library.overdueIntro")} ok={ok} error={error}>
-      {canWrite && overdue.items.length > 0 ? (
+      {canWrite && overdue.total > 0 ? (
         <Card>
           <CardHeader icon={<BellRingingIcon weight="duotone" className="size-5" />} title={t("library.noticesTitle")} description={t("library.noticesHint")} />
           <CardBody>
@@ -33,7 +36,16 @@ export default async function LibraryOverduePage({ searchParams }: { searchParam
           </CardBody>
         </Card>
       ) : null}
-      <LoanList loans={overdue.items} t={t} locale={locale} back="/library/overdue" title={t("library.overdueCount", { count: overdue.items.length })} desk={false} showMember />
+      <LoanList loans={overdue.items} t={t} locale={locale} back="/library/overdue" title={t("library.overdueCount", { count: overdue.total })} desk={false} showMember />
+      <Pager
+        page={page}
+        pages={Math.ceil(overdue.total / LIBRARY_PAGE)}
+        from={(page - 1) * LIBRARY_PAGE + 1}
+        to={(page - 1) * LIBRARY_PAGE + overdue.items.length}
+        total={overdue.total}
+        hrefFor={(p) => `/library/overdue?page=${p}`}
+        labels={{ previous: t("people.previous"), next: t("people.next"), range: t("people.showingRange", { from: (page - 1) * LIBRARY_PAGE + 1, to: (page - 1) * LIBRARY_PAGE + overdue.items.length, total: overdue.total }), pageOf: t("people.pageOf", { page, pages: Math.ceil(overdue.total / LIBRARY_PAGE) }) }}
+      />
     </DeskFrame>
   );
 }

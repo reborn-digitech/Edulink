@@ -3,14 +3,14 @@ import { requireApiRoles } from "@/lib/api-roles";
 import { listFines, raiseFine } from "@/lib/library";
 import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
 
-/** GET /api/v1/library/fines — Fines: those still due, or all. */
+/** GET /api/v1/library/fines — Fines: those still due, or all, 500 to a page. */
 export async function GET(request: Request) {
   try {
     const ctx = await requireApiRoles("LIBRARIAN", "ADMIN", "PRINCIPAL");
     const parsed = libraryFinesQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
     if (!parsed.success) return apiInvalid(parsed);
     const q = parsed.data;
-    return ok(libraryFinesSchema.parse(await listFines(ctx, q.status)));
+    return ok(libraryFinesSchema.parse(await listFines(ctx, q.status, q.page)));
   } catch (error) {
     return apiFailure(error, "api/v1/library/fines");
   }

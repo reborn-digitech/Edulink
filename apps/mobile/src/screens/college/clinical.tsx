@@ -76,7 +76,7 @@ function useWrite<A, R>(fn: (args: A) => Promise<R>, saved: string, refetch: () 
 }
 
 function PostingRow({ p, t }: { p: Omit<ClinicalPosting, "students"> & { students?: ClinicalPosting["students"] }; t: T }) {
-  const counts = p.students?.map((s) => `${s.rollNumber != null ? `${s.rollNumber} · ` : ""}${s.name}: ${t("duties.clinical.studentCounts", { signed: s.signed, waiting: s.waiting, returned: s.returned, draft: s.draft })}`);
+  const counts = p.students?.map((s) => `${s.rollNumber != null ? `${s.rollNumber} · ` : ""}${s.name}: ${t("duties.clinical.studentCounts", { signed: s.signed, waiting: s.waiting, returned: s.returned, draft: s.draft })}${s.signedWork?.length ? ` · ${t("duties.clinical.studentWork", { work: s.signedWork.map((w) => t("duties.clinical.entryLine", { kind: t(KIND_KEY(w.kind)), count: w.count })).join(", ") })}` : ""}`);
   return <Row icon={p.current ? "firstAid" : "calendar"} title={`${p.divisionName}${p.batchName ? ` · ${t("duties.clinical.batchLine", { batch: p.batchName })}` : ""} · ${p.siteName} › ${p.departmentName}${p.current ? ` · ${t("duties.clinical.currentBadge")}` : ""}`} caption={[t("duties.clinical.postingLine", { order: p.rotationOrder, from: formatDate(p.from), to: formatDate(p.to), supervisor: p.supervisorName }), ...(counts ?? [])].join("\n")} />;
 }
 
@@ -164,6 +164,7 @@ export function ClinicalDeskScreen() {
           <Queue queue={queue} onDone={refetch} />
           <Card title={t("duties.clinical.postingsTitle")}>
             {postings.length === 0 ? <Text tone="muted">{t(whole ? "duties.clinical.noPostingsRead" : "duties.clinical.noSupervisingBody")}</Text> : null}
+            {d && d.summary.postings > d.postings.length ? <Text variant="sm" tone="muted">{t("duties.clinical.postingsShown", { shown: d.postings.length, total: d.summary.postings })}</Text> : null}
             {postings.map((p) => (
               <PostingRow key={p.id} p={p} t={t} />
             ))}

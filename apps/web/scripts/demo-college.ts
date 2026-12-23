@@ -49,6 +49,7 @@ import { hash } from "@node-rs/argon2";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SCHOOL_MODULES, gstinCheckChar } from "@edulink/contracts";
+import { issueReceipt } from "../src/lib/fees-payments";
 import { classCode, schoolCode } from "../src/lib/codes";
 import { openAlumnus } from "../src/lib/alumni-membership";
 import { lockTotals } from "../src/lib/academics-assessment";
@@ -61,6 +62,8 @@ import { addWorkingDays } from "../src/lib/iqac-rules";
 import { giveHeadPages, HEAD_PAGES_NOTE } from "./head-pages"; // owner-batch-item9
 import { db, link, refuseUnlessLocal, switchModulesOn, upsertMembership, upsertUser, type Ctx } from "./zz-fixtures";
 import { PASSWORD } from "./demo-schools";
+import { buildSampleLetters, buildSamplePoints } from "./zz-approvals";
+import { sampleCases, sampleCommittee, sampleConduct, type SampleMember } from "./zz-cases";
 import { demoCalendar, describeCalendar, refuseAnotherYear, registerDays } from "./demo-calendar";
 
 const DOMAIN = "demo.relay.test";
@@ -474,12 +477,12 @@ async function buildOffice(college: College, people: People, academics: Academic
     if (await db.feePayment.findUnique({ where: { schoolId_clientId: { schoolId: s, clientId } }, select: { id: true } })) continue;
     const odd = await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: st.id, academicYearId: year.id }, orderBy: { dueDate: "asc" } });
     const reference = `UTR2026071${String(st.n).padStart(4, "0")}`;
-    const y = await db.academicYear.update({ where: { id: year.id }, data: { feeReceiptNext: { increment: 1 } }, select: { feeReceiptNext: true } });
-    const number = y.feeReceiptNext - 1;
     const paidAt = T(`2026-07-${String(5 + st.n).padStart(2, "0")}T06:00:00Z`);
     const payment = await db.feePayment.create({ data: { schoolId: s, studentMembershipId: st.id, amountPaise: odd.netPaise, method: "BANK", status: "PAID", clientId, reference, collectedByUserId: staff.accounts.userId, paidAt, intentJson: JSON.stringify([odd.id]) }, select: { id: true } });
     await db.feeAllocation.create({ data: { schoolId: s, paymentId: payment.id, demandId: odd.id, amountPaise: odd.netPaise } });
-    await db.feeReceipt.create({ data: { schoolId: s, paymentId: payment.id, academicYearId: year.id, number, serial: `RCPT/${year.name}/${String(number).padStart(6, "0")}`, issuedAt: paidAt, snapshotJson: JSON.stringify({ school: college.name, pupil: st.name, lines: [{ label: odd.label, amountPaise: odd.netPaise }], method: "BANK", reference }) } });
+    // The product numbers the receipt and freezes it, so a sample receipt is one of the product's own.
+    const receipt = await issueReceipt(db as never, s, { id: payment.id, studentMembershipId: st.id, amountPaise: odd.netPaise, method: "BANK", reference: reference, gatewayMethod: null, paidAt: paidAt, note: null, collectedByUserId: staff.accounts.userId }, [{ demandId: odd.id, amountPaise: odd.netPaise }]);
+    await db.feeReceipt.update({ where: { id: receipt.id }, data: { issuedAt: paidAt } });
     await db.feeDemand.update({ where: { id: odd.id }, data: { paidPaise: odd.netPaise, status: "PAID" } });
   }
 
@@ -658,20 +661,37 @@ async function buildIqac(college: College, people: People, academics: Academics)
     ["VALUE_ADDED_COURSE", "Tally and GST (value-added course)", K("2026-08-10"), 40, []],
   ];
   for (const [kind, title, at, participants, ids] of activities) {
-    if (await db.activity.findFirst({ where: { schoolId: s, title }, select: { id: true } })) continue;
-    await db.activity.create({ data: { schoolId: s, kind, title, at, participants, participantIdsJson: JSON.stringify(ids.map((k) => staff[k].id)), createdByUserId: staff.iqac.userId } });
+    // A value-added course counts from 30 hours on; earlier runs wrote it without its hours.
+    const hours = kind === "VALUE_ADDED_COURSE" ? 30 : null;
+    const kept = await db.activity.findFirst({ where: { schoolId: s, title }, select: { id: true } });
+    if (kept) await db.activity.update({ where: { id: kept.id }, data: { hours } });
+    else await db.activity.create({ data: { schoolId: s, kind, title, at, participants, participantIdsJson: JSON.stringify(ids.map((k) => staff[k].id)), createdByUserId: staff.iqac.userId, hours } });
   }
-  const committees: [string, string, { name: string; role: string; membershipId: string | null }[], string, string][] = [
+  // The approvals register, before the figures that read the seats are worked out.
+  const desk = { schoolId: s, year: Y(2026), mark: "", office: staff.registrar.id, principal: staff.principal.id };
+  await buildSampleLetters(db, desk);
+  const committees: [string, string, SampleMember[], string, string][] = [
     ["GRIEVANCE", "Students' Grievance Redressal Committee", [{ name: "Dr Anil Deshpande", role: "Chair", membershipId: staff.principal.id }, { name: "Dr Sanjay Bhide", role: "Member", membershipId: staff.hodCom.id }, { name: "Student representative", role: "Special invitee", membershipId: null }], K("2026-08-20"), "Reviewed the term's two cases; both closed within the limit."],
-    ["ANTI_RAGGING", "Anti-ragging Committee", [{ name: "Dr Anil Deshpande", role: "Chair", membershipId: staff.principal.id }, { name: "Smita Kulkarni", role: "Member", membershipId: staff.registrar.id }], K("2026-07-10"), "Undertakings collected from every first-year student; squad rota fixed."],
+    ["ANTI_RAGGING", "Anti-ragging Committee", [
+      { name: "Dr Anil Deshpande", role: "Chair", membershipId: staff.principal.id, seat: "HEAD" }, { name: "Prof Rahul Shirole", role: "Squad", membershipId: staff.f2.id, seat: "TEACHER" }, { name: "Smita Kulkarni", role: "Registrar", membershipId: staff.registrar.id, seat: "MEMBER" },
+      { name: "Mahesh Bhosale", role: "", membershipId: null, seat: "PARENT" }, { name: "The officer in charge, the police station", role: "", membershipId: null, seat: "POLICE" },
+    ], K("2026-07-10"), "Undertakings collected from every first-year student; squad rota fixed."],
+    ["ICC", "Internal Committee", [
+      { name: "Dr Neelima Gadgil", role: "", membershipId: staff.f1.id, seat: "PRESIDING" }, { name: "Dr Meghana Phadke", role: "", membershipId: staff.iqac.id, seat: "TEACHER" }, { name: "Prof Ashwini Mane", role: "", membershipId: staff.f3.id, seat: "TEACHER" },
+      { name: "Sushma Rane", role: "", membershipId: staff.accounts.id, seat: "NON_TEACHING" }, { name: "Nitin Kale", role: "", membershipId: staff.tpo.id, seat: "NON_TEACHING" }, { name: "Adv Shalini Kothari", role: "Of a women's association", membershipId: null, seat: "OUTSIDE" },
+    ], K("2026-08-12"), "The committee's names and its telephone put up in both buildings; the session's awareness talk fixed."],
     ["IQAC", "Internal Quality Assurance Cell", [{ name: "Dr Anil Deshpande", role: "Chair", membershipId: staff.principal.id }, { name: "Dr Meghana Phadke", role: "Coordinator", membershipId: staff.iqac.id }, { name: "Dr Vasudha Paranjpe", role: "Member", membershipId: staff.hodPhy.id }], K("2026-09-05"), "Reviewed the feedback analysis and the action taken; the AQAR plan agreed."],
   ];
   let iqacMeeting = "";
   for (const [kind, name, members, at, actionTaken] of committees) {
-    const committee = (await db.committee.findFirst({ where: { schoolId: s, kind, name }, select: { id: true } })) ?? (await db.committee.create({ data: { schoolId: s, kind, name, membersJson: JSON.stringify(members) }, select: { id: true } }));
-    const meeting = (await db.committeeMeeting.findFirst({ where: { committeeId: committee.id, at }, select: { id: true } })) ?? (await db.committeeMeeting.create({ data: { schoolId: s, committeeId: committee.id, at, actionTaken, createdByUserId: staff.registrar.userId }, select: { id: true } }));
+    const committeeId = await sampleCommittee(db, desk, { kind, name, members });
+    const meeting = (await db.committeeMeeting.findFirst({ where: { committeeId, at }, select: { id: true } })) ?? (await db.committeeMeeting.create({ data: { schoolId: s, committeeId, at, actionTaken, createdByUserId: staff.registrar.userId }, select: { id: true } }));
     if (kind === "IQAC") iqacMeeting = meeting.id;
   }
+  // A case of each kind, and the code of conduct with some of the students still to sign.
+  const pupil = (n: number) => people.students.find((x) => x.n === n)!.id;
+  await sampleCases(db, desk, { ragging: { by: staff.f2.id, complainant: pupil(10), about: pupil(8), crime: false }, harassment: { by: staff.f1.id, complainant: pupil(7), about: pupil(6), settled: true }, discipline: { student: pupil(4) } });
+  await sampleConduct(db, desk, { inTheApp: [pupil(1), pupil(2)], onPaper: [pupil(3), pupil(5)] });
 
   // The IQAC desk's own pages had nothing to show (the link walk of 5 Oct 2026: /iqac/surveys, /iqac/grievances and
   // /iqac/documents each said "nothing yet" while the committee's minutes spoke of the term's two cases). Last year's
@@ -718,6 +738,7 @@ async function buildIqac(college: College, people: People, academics: Academics)
   }
   // Generated before it was sent and signed (a first run of this script stamped it the day it ran).
   await db.collegeFiling.updateMany({ where: { schoolId: s, kind: "AQAR", year: Y(2025), generatedAt: { gt: T("2026-09-10T06:00:00Z") } }, data: { generatedAt: T("2026-09-08T06:00:00Z") } });
+  await buildSamplePoints(db, { ...desk, library: staff.hodPhy.id, staffing: staff.hodCom.id, iqac: staff.iqac.id });
   return { cycleId: cycle.id };
 }
 

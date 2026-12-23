@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ListBulletsIcon, PlusIcon } from "@phosphor-icons/react/ssr";
-import { COMPONENT_KIND, SALARY_COMPONENT_CODES, SALARY_FORMULAS, STATUTORY_CODES, type SalaryComponentCode, type SalaryStructureView } from "@edulink/contracts";
+import { COMPONENT_KIND, SALARY_COMPONENT_CODES, SALARY_FORMULAS, STATUTORY_CODES, WAGES_OFFICE_SAYS, type SalaryComponentCode, type SalaryStructureView } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -45,6 +45,12 @@ function StructureForm({ t, s }: { t: Translate; s: SalaryStructureView | null }
                       <span className="font-medium">{t(CODE_LABEL_KEY[code] as TranslationKey)}</span>
                       <span className="text-xs text-fg-muted">{t(`payroll.kind${COMPONENT_KIND[code]}`)}</span>
                     </label>
+                    {(WAGES_OFFICE_SAYS as readonly string[]).includes(code) ? (
+                      <label className="ml-6 mt-1 flex items-center gap-2 text-xs text-fg-muted">
+                        <input type="checkbox" name={`wages:${code}`} className="size-4" defaultChecked={!c?.notWages} />
+                        {t("payroll.countsAsWages")}
+                      </label>
+                    ) : null}
                   </td>
                   <td className="py-1.5 pr-2">
                     {code === "OTHER_EARNING" || code === "OTHER_DEDUCTION" ? <input aria-label={t("payroll.fieldLabel")} className={fieldClass()} name={`label:${code}`} maxLength={60} defaultValue={c?.label ?? ""} placeholder={t("payroll.fieldLabel")} /> : null}
@@ -70,6 +76,7 @@ function StructureForm({ t, s }: { t: Translate; s: SalaryStructureView | null }
         </table>
       </TableScroll>
       <p className="text-xs text-fg-muted">{t("payroll.structureHint")}</p>
+      <p className="text-xs text-fg-muted">{t("payroll.countsAsWagesHint")}</p>
       {s ? (
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="archived" className="size-4" defaultChecked={s.archived} />

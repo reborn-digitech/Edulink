@@ -71,7 +71,9 @@ const RETENTION_LABEL: Record<RetentionKey, TranslationKey> = {
   tripBoardings: "root.retentionTripBoardings",
   enquiries: "root.retentionEnquiries",
   expertApplications: "root.retentionExpertApplications",
+  cases: "root.retentionCases",
 };
+/** Days, but of a college's cases years. */
 const RETENTION_DAYS_OF: Record<RetentionKey, (c: RetentionConfig) => number> = {
   sessions: (c) => c.sessionDays,
   tokens: (c) => c.tokenDays,
@@ -88,6 +90,7 @@ const RETENTION_DAYS_OF: Record<RetentionKey, (c: RetentionConfig) => number> = 
   tripBoardings: (c) => c.tripBoardingDays,
   enquiries: (c) => c.enquiryDays,
   expertApplications: (c) => c.expertApplicationDays,
+  cases: (c) => c.caseYears,
 };
 
 type Tone = "running" | "overdue" | "failed" | "ok";
@@ -213,7 +216,7 @@ export default async function JobsPage({
               <div key={key} className="flex items-baseline justify-between gap-3 rounded-[var(--radius-md)] bg-surface-2 px-3 py-2 text-sm">
                 <dt className="text-fg">{t(RETENTION_LABEL[key])}</dt>
                 <dd className="text-right tabular-nums text-fg-muted">
-                  {days === 0 ? t("root.retentionForever") : t("root.retentionDays", { days })}
+                  {days === 0 ? t("root.retentionForever") : key === "cases" ? t("root.retentionYears", { years: days }) : t("root.retentionDays", { days })}
                   {" · "}
                   {retention.pending[key] > 0 ? t("root.retentionPending", { count: retention.pending[key] }) : t("root.retentionNothing")}
                 </dd>

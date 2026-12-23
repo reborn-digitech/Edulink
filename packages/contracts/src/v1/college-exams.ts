@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { courseFiguresSchema, partRateSchema, resultHeadSchema, resultPartSchema, sheetPartSchema } from "./marks-plan";
 
 /**
  * college-exams: the college's exam cell (module EXAMS, role EXAM_CONTROLLER;
@@ -161,7 +162,7 @@ export const examCellHomeSchema = z.object({
   terms: z.array(z.object({ id: z.string(), name: z.string() })),
   feeHeads: z.array(z.object({ id: z.string(), name: z.string() })),
   sessions: z.array(examSessionRowSchema),
-  graceWaiting: z.array(z.object({ id: z.string(), sessionName: z.string(), courseCode: z.string(), studentName: z.string(), marks: z.number(), reason: z.string(), rule: graceRuleSchema })),
+  graceWaiting: z.array(z.object({ id: z.string(), sessionName: z.string(), courseCode: z.string(), studentName: z.string(), marks: z.number(), reason: z.string(), rule: graceRuleSchema, /** The examination part it is for, in a course with its own table. */ partName: z.string().optional() })),
 });
 export type ExamCellHome = z.infer<typeof examCellHomeSchema>;
 
@@ -184,7 +185,20 @@ export type ExamSessionSave = z.infer<typeof examSessionSaveSchema>;
 /** POST /api/v1/exam-cell/sessions/{sessionId}/status — forward through the session's steps. */
 export const examSessionStatusSetSchema = z.object({ status: z.enum(["FORMS", "CONDUCT", "ASSESSMENT", "CLOSED"]) });
 
-export const examFormCourseSchema = z.object({ courseId: z.string(), code: z.string(), name: z.string(), kind: examCourseKindSchema });
+/** The university's written order by which a paper is sat after its last day. */
+export const lateOrderSchema = z.object({ number: z.string().trim().min(1).max(80), day: dateKey });
+export const examFormCourseSchema = z.object({ courseId: z.string(), code: z.string(), name: z.string(), kind: examCourseKindSchema, order: lateOrderSchema.optional() });
+/** A late paper added to one student's form: the order binds the college, so nothing else is asked. */
+export const latePaperAddSchema = z.object({ studentMembershipId: cuid, courseId: cuid, order: lateOrderSchema });
+/** An order put on the wrong student's form: which paper comes off it again. */
+export const latePaperBackSchema = z.object({ studentMembershipId: cuid, courseId: cuid });
+/** What became of one paper of a form: the student left it for a later examination, or the college barred it for a shortage of attendance. A paper on neither list is sat. */
+export const PAPER_MARKS = ["LEFT", "BARRED"] as const;
+export const paperMarkSchema = z.enum(PAPER_MARKS);
+export type PaperMark = z.infer<typeof paperMarkSchema>;
+const paperMarksSchema = z.array(z.object({ courseId: z.string(), mark: paperMarkSchema, code: z.string().optional(), name: z.string().optional() })).optional();
+/** The charges raised after the form's first one, which `feeDemandId` stays: an old paper added later. */
+const moreChargesSchema = z.array(z.object({ demandId: z.string(), feePaise: z.number().int(), demandStatus: z.string().nullable() })).optional();
 export const examFormRowSchema = z.object({
   id: z.string(),
   studentMembershipId: z.string(),
@@ -204,6 +218,8 @@ export const examFormRowSchema = z.object({
   refusalReason: z.string().nullable(),
   waiverReason: z.string().nullable(),
   hallTicket: z.object({ id: z.string(), number: z.string() }).nullable(),
+  paperMarks: paperMarksSchema,
+  moreCharges: moreChargesSchema,
 });
 export type ExamFormRow = z.infer<typeof examFormRowSchema>;
 
@@ -237,7 +253,9 @@ export const examRunViewSchema = z.object({
   passed: z.number().int(),
   atkt: z.number().int(),
   failed: z.number().int(),
+  /** Of those who `appeared`: an absent student has not, nor in a regular session one who sat only old papers. */
   passRatePercent: z.number(),
+  appeared: z.number().int().optional(),
 });
 
 /** GET /api/v1/exam-cell/sessions/{sessionId} — one session, every part the cell works on. */
@@ -266,9 +284,9 @@ export const examSessionViewSchema = z.object({
   remuneration: z.array(z.object({ id: z.string(), staffMembershipId: z.string(), name: z.string(), kind: remunerationKindSchema, count: z.number().int(), ratePaise: z.number().int(), amountPaise: z.number().int(), duties: z.number().int() })),
   staff: z.array(z.object({ membershipId: z.string(), name: z.string(), role: z.string() })),
   runs: z.array(examRunViewSchema),
-  graces: z.array(z.object({ id: z.string(), courseId: z.string(), courseCode: z.string(), studentMembershipId: z.string(), studentName: z.string(), marks: z.number(), rule: graceRuleSchema, reason: z.string(), status: graceStatusSchema, decisionNote: z.string().nullable(), decidedAt: iso.nullable() })),
+  graces: z.array(z.object({ id: z.string(), courseId: z.string(), courseCode: z.string(), studentMembershipId: z.string(), studentName: z.string(), marks: z.number(), rule: graceRuleSchema, reason: z.string(), status: graceStatusSchema, decisionNote: z.string().nullable(), decidedAt: iso.nullable(), partName: z.string().optional() })),
   notes: z.array(z.object({ id: z.string(), courseCode: z.string().nullable(), note: z.string(), at: iso, by: z.string() })),
-  marks: z.array(z.object({ courseId: z.string(), code: z.string(), expected: z.number().int(), matched: z.number().int(), mismatched: z.number().int(), pending: z.number().int() })),
+  marks: z.array(z.object({ courseId: z.string(), code: z.string(), expected: z.number().int(), matched: z.number().int(), mismatched: z.number().int(), pending: z.number().int(), /** The number of examination parts of a course with its own table, whose counts are then of parts and not of students; 0 where all its marks come from the college. Left out where it has no table. */ parts: z.number().int().optional() })),
 });
 export type ExamSessionView = z.infer<typeof examSessionViewSchema>;
 
@@ -312,6 +330,7 @@ export const remunerationSaveSchema = z.object({ staffMembershipId: cuid, kind: 
 /* Marks                                                                        */
 /* -------------------------------------------------------------------------- */
 
+const marksPartKey = z.string().trim().min(1).max(16).nullable().optional();
 const entrySchema = z.object({ milli: z.number().int().nullable(), absent: z.boolean(), by: z.string() }).nullable();
 /** GET /api/v1/exam-cell/sessions/{sessionId}/marks?courseId= — one course's sheet. */
 export const examMarksSheetSchema = z.object({
@@ -322,6 +341,8 @@ export const examMarksSheetSchema = z.object({
   internalMaxMilli: z.number().int(),
   published: z.boolean(),
   canEnter: z.boolean(),
+  /** The examination parts of a course that has a table of its own; left out where it has none. */
+  parts: z.array(sheetPartSchema).optional(),
   rows: z.array(
     z.object({
       studentMembershipId: z.string(),
@@ -338,6 +359,8 @@ export const examMarksSheetSchema = z.object({
       graceMilli: z.number().int(),
       version: z.number().int(),
       source: examMarkSourceSchema.nullable(),
+      /** One for each of the sheet's parts; a carried mark names its session and cannot be typed over. */
+      parts: z.array(z.object({ key: z.string(), entry1: entrySchema, entry2: entrySchema, milli: z.number().int().nullable(), absent: z.boolean(), matched: z.boolean(), graceMilli: z.number().int(), carried: z.object({ milli: z.number().int(), sessionName: z.string() }).nullable() })).optional(),
     }),
   ),
   mismatches: z.number().int(),
@@ -348,7 +371,8 @@ export const examMarksQuerySchema = z.object({ courseId: cuid });
 /** POST /api/v1/exam-cell/sessions/{sessionId}/marks — one person's entry of a course's external marks. The first person's is entry one, a second person's entry two; they must agree. */
 export const examMarksEntrySchema = z.object({
   courseId: cuid,
-  entries: z.array(z.object({ studentMembershipId: cuid, marks: z.number().min(0).max(1000).nullable(), absent: z.boolean().default(false) })).min(1).max(500),
+  /** `partKey`: the examination part. A course with one needs none; with more, an entry without one is refused by name. */
+  entries: z.array(z.object({ studentMembershipId: cuid, marks: z.number().min(0).max(1000).nullable(), absent: z.boolean().default(false), partKey: marksPartKey })).min(1).max(500),
 });
 export const examMarksEntryResultSchema = z.object({ matched: z.number().int(), mismatched: z.number().int(), pending: z.number().int() });
 /** POST /api/v1/exam-cell/sessions/{sessionId}/marks/import — the university's result file, pasted. */
@@ -360,8 +384,8 @@ export const examMarksImportResultSchema = z.object({
   unmatched: z.array(z.object({ line: z.number().int(), key: z.string(), reason: z.string() })),
 });
 /** POST /api/v1/exam-cell/sessions/{sessionId}/marks/correct — after publication, a new row with a reason, never an edit. */
-export const examMarkCorrectSchema = z.object({ courseId: cuid, studentMembershipId: cuid, marks: z.number().min(0).max(1000).nullable(), absent: z.boolean().default(false), reason: text(5, 300) });
-export const graceProposeSchema = z.object({ courseId: cuid, studentMembershipId: cuid, marks: z.number().min(0.5).max(20), rule: graceRuleSchema, reason: text(5, 300) });
+export const examMarkCorrectSchema = z.object({ courseId: cuid, studentMembershipId: cuid, marks: z.number().min(0).max(1000).nullable(), absent: z.boolean().default(false), reason: text(5, 300), partKey: marksPartKey });
+export const graceProposeSchema = z.object({ courseId: cuid, studentMembershipId: cuid, marks: z.number().min(0.5).max(20), rule: graceRuleSchema, reason: text(5, 300), partKey: marksPartKey });
 export const graceDecideSchema = z.object({ approve: z.boolean(), note: z.string().trim().max(300).optional() });
 export const moderationNoteSchema = z.object({ courseId: cuid.nullable().optional(), note: text(5, 2000) });
 
@@ -370,7 +394,8 @@ export const moderationNoteSchema = z.object({ courseId: cuid.nullable().optiona
 /* -------------------------------------------------------------------------- */
 
 export const examResultRunSchema = z.object({ reason: z.string().trim().max(300).optional() });
-export const examResultPublishSchema = z.object({ runId: cuid });
+/** `confirmed`: the courses' maximum and pass marks were read and are the ordinance's. Asked of a first publication (`toConfirm` of the results); a run with no course that has its own table is taken without it, as an installed phone sends none. */
+export const examResultPublishSchema = z.object({ runId: cuid, confirmed: z.boolean().optional() });
 export const courseResultViewSchema = z.object({
   courseId: z.string(),
   code: z.string(),
@@ -384,6 +409,15 @@ export const courseResultViewSchema = z.object({
   grade: z.string(),
   points: z.number(),
   status: courseResultStatusSchema,
+  /** The parts and heads of a course judged by its own table, as they stood when the run was made. */
+  parts: z.array(resultPartSchema).optional(),
+  heads: z.array(resultHeadSchema).optional(),
+  /** With them: the pass mark the course's total was held to, and whether it was reached. */
+  total: z.object({ minPercent: z.number().int(), met: z.boolean() }).optional(),
+  /** In place of the three: the paper was cancelled for unfair means, so its marks count for nothing and are not shown. */
+  cancelled: z.boolean().optional(),
+  /** A distinction in this subject alone, at a programme that gives its classes by the percentage of marks. */
+  distinction: z.boolean().optional(),
 });
 export type CourseResultView = z.infer<typeof courseResultViewSchema>;
 export const termResultViewSchema = z.object({
@@ -395,13 +429,22 @@ export const termResultViewSchema = z.object({
   creditsEarned: z.number(),
   status: termResultStatusSchema,
   cls: resultClassSchema.nullable(),
+  /** Marks got of marks possible, in thousandths of a per cent, at a programme that gives its classes by it; absent at every other. */
+  percentMilli: z.number().int().optional(),
+  /** Where the examination held old papers beside the term's own courses, which the credits above are of: the credits of the old ones passed. */
+  oldPaperCredits: z.number().optional(),
+  /** The term's subjects a shortage of attendance kept the student from sitting; absent where none, and for a guardian without that grant. */
+  barred: z.array(z.object({ code: z.string(), name: z.string() })).optional(),
   courses: z.array(courseResultViewSchema),
 });
 export type TermResultView = z.infer<typeof termResultViewSchema>;
 /** GET /api/v1/exam-cell/sessions/{sessionId}/results?runId= — a run's results (the latest when no run is named). */
-export const examResultsSchema = z.object({ run: examRunViewSchema.nullable(), rows: z.array(termResultViewSchema) });
+/** `toConfirm`: with a draft of a session that has published nothing and has a course with its own table, the figures its courses are judged by, to be confirmed as it is published. */
+export const examResultsSchema = z.object({ run: examRunViewSchema.nullable(), rows: z.array(termResultViewSchema), toConfirm: z.array(courseFiguresSchema).optional() });
 export type ExamResults = z.infer<typeof examResultsSchema>;
 export const examResultsQuerySchema = z.object({ runId: cuid.optional() });
+/** `file`: RESULTS, the university's columns, when left out; PARTS, one line for each part of a course that has its own table. */
+export const examResultsExportQuerySchema = examResultsQuerySchema.extend({ file: z.enum(["RESULTS", "PARTS"]).optional() });
 
 /* -------------------------------------------------------------------------- */
 /* After results                                                                */
@@ -430,6 +473,11 @@ export const revaluationRowSchema = z.object({
    * The student reads "under correction" while it is not null. Absent from an older server.
    */
   correction: z.enum(["RUN_DUE", "PUBLISH_DUE"]).nullable().optional(),
+  /**
+   * For the exam cell alone, at a course with its own table: of a revaluation still asked, the written papers that may
+   * get a new mark, with the mark that stands; of one that changed marks, the papers it changed, before and after.
+   */
+  papers: z.array(z.object({ partKey: z.string(), name: z.string(), maxMilli: z.number().int(), milli: z.number().int().nullable(), newMilli: z.number().int().nullable() })).optional(),
 });
 export type RevaluationRow = z.infer<typeof revaluationRowSchema>;
 export const backlogRowSchema = z.object({
@@ -442,9 +490,11 @@ export const backlogRowSchema = z.object({
   status: backlogStatusSchema,
   attempts: z.number().int(),
   firstFailedAt: iso,
-  /** The last day it may still be sat (BACKLOG_LIMIT_YEARS from the first failure). */
+  /** The last day it may still be sat: the programme's most years from the day of admission, else BACKLOG_LIMIT_YEARS from the first failure. */
   lastDay: dateKey,
   clearedAt: iso.nullable(),
+  /** True where the examination is passed and only the college's own marks were failed: there is no paper to sit until the college locks new ones. */
+  waitsForMarks: z.boolean().optional(),
 });
 export type BacklogRow = z.infer<typeof backlogRowSchema>;
 export const examDocumentRowSchema = z.object({
@@ -475,18 +525,35 @@ export type CreditPushRow = z.infer<typeof creditPushRowSchema>;
 export const examAfterSchema = z.object({
   autonomous: z.boolean(),
   canWrite: z.boolean(),
+  /** Every request still ASKED, then the newest 300 decided. */
   revaluations: z.array(revaluationRowSchema),
+  /** How many decided requests the college has in all, listed or not; absent on an older server. */
+  decidedTotal: z.number().int().optional(),
+  /** At most 300, those still open first. */
   backlogs: z.array(backlogRowSchema),
+  /** How many backlogs the college has in all, listed or not; absent on an older server. */
+  backlogsTotal: z.number().int().optional(),
+  /** True where a programme of the college has its own most years, so the last days are not all seven years from the first failure. */
+  backlogsByProgramme: z.boolean().optional(),
   documents: z.array(examDocumentRowSchema),
+  /** The newest 300. */
   credits: z.array(creditPushRowSchema),
+  /** How many credit rows the college has in all, listed or not; absent on an older server. */
+  creditsTotal: z.number().int().optional(),
   /** Whether a send to the Academic Bank is wired at all (ABC_STUB_SEND); real ABC is not. */
   abcConnected: z.boolean(),
   students: z.array(z.object({ membershipId: z.string(), name: z.string(), code: z.string().nullable() })),
-  convocations: z.array(z.object({ year: z.number().int(), status: convocationStatusSchema, graduates: z.number().int(), finalizedAt: iso.nullable() })),
+  convocations: z.array(z.object({ year: z.number().int(), status: convocationStatusSchema, graduates: z.number().int(), finalizedAt: iso.nullable(), /** Those on the list who finished in an earlier year, after its list was final. */ late: z.array(z.object({ name: z.string(), finishedYear: z.number().int() })).optional() })),
+  /** The main examinations with a published result, newest first, and the classes: what a grade card may be issued for. Absent from an older server. */
+  resultSessions: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
+  classes: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
 });
 export type ExamAfter = z.infer<typeof examAfterSchema>;
-export const revaluationDecideSchema = z.object({ outcome: revaluationOutcomeSchema, marks: z.number().min(0).max(1000).nullable().optional(), note: z.string().trim().max(300).optional() });
-export const examDocumentIssueSchema = z.object({ kind: examDocumentKindSchema, studentMembershipId: cuid });
+export const revaluationDecideSchema = z.object({ outcome: revaluationOutcomeSchema, marks: z.number().min(0).max(1000).nullable().optional(), note: z.string().trim().max(300).optional(), /** The new mark of each written part that was looked at again. */ papers: z.array(z.object({ partKey: z.string().trim().min(1).max(16), marks: z.number().min(0).max(1000) })).max(12).refine((p) => new Set(p.map((x) => x.partKey)).size === p.length, { message: "twice" }).optional() });
+/** `sessionId`: for a grade card, the main examination it is of; the student's latest when none is named. */
+export const examDocumentIssueSchema = z.object({ kind: examDocumentKindSchema, studentMembershipId: cuid, sessionId: cuid.optional() });
+/** One class's grade cards of one main examination: issued by POST /api/v1/exam-cell/grade-cards, printed together by its PDF. */
+export const gradeCardsClassSchema = z.object({ sessionId: cuid, divisionId: cuid });
 /** A paper withdrawn, with why (TA-068): the words stay on the paper's row. */
 export const examDocumentRevokeSchema = z.object({ reason: z.string().trim().min(5).max(300) });
 export const creditPushSendSchema = z.object({ termId: cuid.optional() });
@@ -556,9 +623,20 @@ export const myExamFormSchema = z.object({
   refusalReason: z.string().nullable(),
   /** Open backlogs not yet on this form that may still be sat. */
   backlogsToAdd: z.array(z.object({ courseId: z.string(), code: z.string(), name: z.string() })),
+  paperMarks: paperMarksSchema,
+  /** The student's old papers while the form may still be changed: whether it is entered now, the last day it may be sat, and whether that day may pass before another examination if it is left. */
+  oldPapers: z.array(z.object({ courseId: z.string(), onForm: z.boolean(), lastDay: dateKey, mayLapse: z.boolean() })).optional(),
+  moreCharges: moreChargesSchema,
 });
 export type MyExamForm = z.infer<typeof myExamFormSchema>;
 
+/**
+ * A subject a shortage of attendance barred, whose classes the student attends again with the next batch before they sit
+ * its examination: the term and the figure of the bar, the last day it may be sat, and how it stands in the term asked
+ * about (`thisTerm`; null: that term has nothing to say of it, as the bar is its own or no term is on record).
+ */
+export const attendAgainSchema = z.object({ courseId: z.string(), courseCode: z.string(), courseName: z.string(), barredTerm: z.string(), percent: z.number().nullable(), threshold: z.number().nullable(), lastDay: dateKey, thisTerm: z.enum(["NOT_TAUGHT", "TAUGHT", "REGISTERED"]).nullable() });
+export type AttendAgain = z.infer<typeof attendAgainSchema>;
 /** GET /api/v1/exam-cell/mine — a student's own exams, or (with childId) a guardian's child's under the RESULTS grant. */
 export const myExamsSchema = z.object({
   name: z.string(),
@@ -573,14 +651,17 @@ export const myExamsSchema = z.object({
   revaluations: z.array(revaluationRowSchema),
   backlogs: z.array(backlogRowSchema),
   credits: z.array(creditPushRowSchema),
+  /** Absent where there is nothing to attend again, and for a guardian without the attendance grant. */
+  attendAgain: z.array(attendAgainSchema).optional(),
 });
 export type MyExams = z.infer<typeof myExamsSchema>;
 export const myExamsQuerySchema = z.object({ childId: cuid.optional() });
 export const myRevaluationAskSchema = z.object({ sessionId: cuid, courseId: cuid, kind: revaluationKindSchema });
-export const myBacklogAddSchema = z.object({ sessionId: cuid, courseId: cuid });
+/** An old paper put on the form or, with `leave`, left for a later examination; `confirm` once the student was told its last day may pass before one. */
+export const myBacklogAddSchema = z.object({ sessionId: cuid, courseId: cuid, leave: z.boolean().optional(), confirm: z.boolean().optional() });
 export const examSignatureSaveSchema = z.object({ image: z.string().min(30).max(400_000) });
 
-export const passRateRowSchema = z.object({ key: z.string(), label: z.string(), appeared: z.number().int(), passed: z.number().int(), passRatePercent: z.number() });
+export const passRateRowSchema = z.object({ key: z.string(), label: z.string(), appeared: z.number().int(), passed: z.number().int(), passRatePercent: z.number(), parts: z.array(partRateSchema).optional() });
 export type PassRateRow = z.infer<typeof passRateRowSchema>;
 /** GET /api/v1/exam-cell/analytics — pass rates from published runs: by course, faculty and division, the trend, and the first-year figures NBA asks for. */
 export const examAnalyticsSchema = z.object({
@@ -590,8 +671,13 @@ export const examAnalyticsSchema = z.object({
   byFaculty: z.array(passRateRowSchema),
   byDivision: z.array(passRateRowSchema),
   trend: z.array(z.object({ sessionId: z.string(), sessionName: z.string(), publishedAt: iso.nullable(), passRatePercent: z.number(), appeared: z.number().int() })),
-  /** NBA's first-year academic performance index: mean first-year CGPA × the share who passed; and the success rate (passed without a backlog). */
-  firstYear: z.object({ appeared: z.number().int(), meanSgpa: z.number().nullable(), api: z.number().nullable(), successRatePercent: z.number().nullable() }),
+  /**
+   * NBA's first-year index, over the academic year of the chosen term, by the same sums as the accreditation report: the
+   * mean grade point of the students who went on to the second year (`proceeded`) × the share who did; and the share who
+   * passed everything. `wentOn` is null, with the rest, until every programme's results of the year's last semester are out. The mean
+   * and the index are null where one to four went on: they would be those students' own.
+   */
+  firstYear: z.object({ appeared: z.number().int(), wentOn: z.number().int().nullable().optional(), meanSgpa: z.number().nullable(), api: z.number().nullable(), successRatePercent: z.number().nullable(), /** True where students of a course of one semester are left out: it has no second semester to go on to. */ oneSemesterLeftOut: z.boolean().optional() }),
 });
 export type ExamAnalytics = z.infer<typeof examAnalyticsSchema>;
 export const examAnalyticsQuerySchema = z.object({ termId: cuid.optional() });

@@ -218,10 +218,10 @@ describe("a college year at ZZ Vidya College, role to role", () => {
     expect(record?.liveBacklogs).toBe(0);
     expect(record?.programmeId).toBe(A.programme(1));
 
-    // The IQAC's facts (2.6.3's inputs) count the published pass.
+    // The IQAC's facts count a student who sat an examination; the pass percentage (2.6.3) is of the final year alone, and this one is not in it.
     const after = (await gatherFacts(vidya, cycle.windowFrom, cycle.windowTo, readEntered(cycle.enteredJson))).facts;
-    expect((after.appeared ?? 0) - (before.appeared ?? 0)).toBe(1);
-    expect((after.passed ?? 0) - (before.passed ?? 0)).toBe(1);
+    expect((after.examAppeared ?? 0) - (before.examAppeared ?? 0)).toBe(1);
+    expect([after.appeared, after.passed]).toEqual([before.appeared, before.passed]);
   });
 
   it("waits for the principal: faculty leave and a late registration on the college's queue, the decision in the log", async () => {

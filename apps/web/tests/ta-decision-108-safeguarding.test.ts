@@ -179,7 +179,7 @@ describe("TA-108: the hostel's path", () => {
 
   it("TA-108: a warden's safeguarding concern about a minor boarder tells no guardian, and another warden does not see it", async () => {
     const W = c.ctx(warden, "WARDEN");
-    const bed = await allotBed(W, { membershipId: c.minor.membershipId, roomId, bed: 1, fromDate: todayKey("Asia/Kolkata"), feeDemandId: null });
+    const bed = await allotBed(W, { membershipId: c.minor.membershipId, roomId, bed: 1, fromDate: todayKey("Asia/Kolkata"), feeDemandId: null, confirmed: true });
     await recordHostelIncident(W, { allotmentId: bed.allotmentId, kind: "SAFEGUARDING", severity: "SERIOUS", title: "ZZ TA-108 a boarder's disclosure", body: "ZZ the boarder's words.", actionTaken: "", notifyGuardians: true });
     const mine = (await hostelIncidents(W)).items.find((i) => i.title === "ZZ TA-108 a boarder's disclosure");
     expect(mine).toBeDefined();

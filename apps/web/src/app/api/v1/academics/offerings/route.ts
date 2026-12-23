@@ -4,7 +4,7 @@ import { listOfferings, saveOffering } from "@/lib/academics";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
-/** GET /api/v1/academics/offerings — A term's course offerings, each faculty member's weekly load against the band, students per faculty member by department. */
+/** GET /api/v1/academics/offerings — A term's course offerings, each faculty member's weekly hours against what is asked, and the teachers each department needs. */
 export async function GET(request: Request) {
   try {
     const ctx = await requireApiRoles("ADMIN", "PRINCIPAL", "HOD", "FACULTY");

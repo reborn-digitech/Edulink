@@ -9,7 +9,8 @@ import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
-import { useRole } from "@/lib/session";
+import { useRole, useSessionIfAny } from "@/lib/session";
+import { lectureKindLabel } from "../academics/words";
 import { ChildLeftBanner, ChildSwitcher, childQuery, formatDateKey, formatTimeRange, param, useSwitcherChildren, weekdayName } from "./shared";
 
 type Grid = z.infer<typeof familyTimetableSchema>["grid"];
@@ -40,11 +41,13 @@ export function FamilyTimetable() {
   // TA-167: a guardian's switcher stays beside a refused child.
   const pupils = useSwitcherChildren(d?.children, isParent && query.isError);
   const name = d?.child?.name ?? "";
+  // At a college the week is the lectures of the courses registered on, term by term; `termName` is sent there alone.
+  const college = d !== undefined && d.termName !== undefined;
   const weekOf = d ? formatDateKey(d.weekOf, locale, { day: "numeric", month: "long" }) : "";
   return (
     <Screen
       title={isParent ? (d ? t("parent.childsTimetable", { name }) : t("nav.timetable")) : t("timetable.myTitle")}
-      description={isParent ? d?.child?.schoolName : t("timetable.myBody")}
+      description={isParent ? d?.child?.schoolName : college ? t("familyGaps.myCollegeWeekBody") : t("timetable.myBody")}
       refreshing={query.isRefetching}
       onRefresh={() => void query.refetch()}
     >
@@ -68,13 +71,13 @@ export function FamilyTimetable() {
         d.grid.periods.length === 0 ? (
           <Empty
             title={isParent ? t("parent.noTimetableYet") : t("timetable.noTimetableYet")}
-            body={isParent ? t("parent.noSchoolDay", { school: d.child?.schoolName ?? "" }) : t("timetable.noTimetableYetBody")}
+            body={college ? t("timetable.noTimetableYetCollege") : isParent ? t("parent.noSchoolDay", { school: d.child?.schoolName ?? "" }) : t("timetable.noTimetableYetBody")}
             action={<Button label={isParent ? t("nav.overview") : t("nav.today")} variant="secondary" onPress={() => router.push((isParent && d.child ? { pathname: "/(app)", params: { child: d.child.studentMembershipId } } : "/(app)") as never)} />}
           />
         ) : d.grid.slots.length === 0 ? (
           <Empty
             title={isParent ? t("parent.nothingTimetabled") : t("timetable.nothingYet")}
-            body={isParent ? t("parent.noLessonsThisWeek", { name }) : t("timetable.nothingYetBody")}
+            body={college ? t("academics.noLectures") : isParent ? t("parent.noLessonsThisWeek", { name }) : t("timetable.nothingYetBody")}
             action={
               d.isThisWeek ? (
                 <Button label={isParent ? t("parent.nextWeek") : t("principal.next")} variant="secondary" onPress={() => setWeek(d.next)} />
@@ -152,6 +155,8 @@ function DayCard({ day, grid, showClass }: { day: Grid["days"][number]; grid: Gr
 /** What a lesson says — the web's SlotBody, with whole sentences about cover. */
 function SlotBody({ slot, showClass }: { slot: Slot; showClass: boolean }) {
   const t = useT();
+  const session = useSessionIfAny();
+  const streams = session?.status === "signed-in" ? (session.me.streams ?? []) : [];
   return (
     <View>
       <Text variant="sm" bold>
@@ -160,6 +165,11 @@ function SlotBody({ slot, showClass }: { slot: Slot; showClass: boolean }) {
       {showClass ? (
         <Text variant="xs" tone="muted">
           {slot.className}
+        </Text>
+      ) : null}
+      {slot.lectureKind ? (
+        <Text variant="xs" tone="muted">
+          {[lectureKindLabel(slot.lectureKind, t, streams), slot.batchName ? t("streamRecords.batchN", { name: slot.batchName }) : null].filter(Boolean).join(" · ")}
         </Text>
       ) : null}
       {slot.teacherName && !slot.coveringName && !slot.uncovered ? (

@@ -7,11 +7,13 @@ import { getLocale, getT } from "@/lib/i18n/server";
 import { sessionView } from "@/lib/exam-cell";
 import { publishNeedsPrincipal, resultsView } from "@/lib/exam-cell-marks";
 import { correctionsDue } from "@/lib/exam-cell-after";
+import { FiguresToConfirm } from "@/components/exam-cell/course-parts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CellOff, Hidden, Labelled, RUN_STATUS_KEY, SessionFrame, TermResultCard, when } from "@/components/exam-cell/parts";
 import { publishRunAction, runResultsAction } from "../../../actions";
+import { CheckboxField } from "@/components/ui/field";
 import { fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -34,6 +36,10 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
   const s = await sessionView(ctx, sessionId);
   const [results, due, principalPublishes] = await Promise.all([resultsView(ctx, s.id, s.runs.some((r) => r.id === run) ? run : undefined), correctionsDue(ctx, s.id), publishNeedsPrincipal(ctx, s.id)]);
   const back = `/exam-cell/sessions/${s.id}/results`;
+  // The draft this reader may publish.
+  const draft = s.runs.find((r) => r.status === "DRAFT" && (principalPublishes ? ctx.role === "PRINCIPAL" : s.canWrite));
+  // The figures the first publication fixes stand beside its button, whichever run is being read.
+  const figures = draft ? (results.run?.id === draft.id ? results : await resultsView(ctx, s.id, draft.id)).toConfirm : undefined;
   return (
     <SessionFrame t={t} session={s} current="results" autonomous={s.autonomous} ok={ok} error={error}>
       <Card>
@@ -56,13 +62,17 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
                 {t("examCell.runNumber", { number: r.number })}
               </Link>
               <span className="text-fg-muted">
-                {when(r.computedAt, locale)} · {t("examCell.runSummary", { students: r.students, passed: r.passed, atkt: r.atkt, failed: r.failed, rate: r.passRatePercent })}
+                {when(r.computedAt, locale)} · {t("examCell.runSummarySat", { appeared: r.appeared ?? r.students, students: r.students, passed: r.passed, atkt: r.atkt, failed: r.failed, rate: r.passRatePercent })}
                 {r.reason ? ` · ${r.reason}` : ""}
               </span>
               <div className="flex items-center gap-2">
                 <Badge tone={r.status === "PUBLISHED" ? "ok" : r.status === "DRAFT" ? "accent" : "neutral"}>{t(RUN_STATUS_KEY[r.status]!)}</Badge>
                 {/* After a publication, or before the first one once a correction stands (TA-560), the principal publishes. */}
-                {r.status === "DRAFT" && (principalPublishes ? ctx.role === "PRINCIPAL" : s.canWrite) ? (
+                {r.id === draft?.id ? figures ? (
+                  <a href="#confirm" className="text-sm font-medium text-accent-strong hover:underline">
+                    {t("examCell.publish")}
+                  </a>
+                ) : (
                   <ActionForm action={publishRunAction}>
                     <Hidden fields={{ sessionId: s.id, runId: r.id, back }} />
                     <Button type="submit" size="sm">
@@ -93,8 +103,26 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
               <Link href={`/exam-cell/sessions/${s.id}/export?kind=results&runId=${results.run.id}`}>{t("examCell.exportResults")}</Link>
             </Button>
           ) : null}
+          {results.run && results.rows.some((r) => r.courses.some((c) => c.parts)) ? (
+            <Button asChild variant="ghost">
+              <Link href={`/exam-cell/sessions/${s.id}/export?kind=parts&runId=${results.run.id}`}>{t("examCell.exportParts")}</Link>
+            </Button>
+          ) : null}
         </CardBody>
       </Card>
+      {draft && figures ? (
+        <Card id="confirm">
+          <CardHeader title={t("examCell.confirmTitle", { number: draft.number })} description={t("examCell.confirmBody")} />
+          <CardBody className="space-y-4">
+            <FiguresToConfirm figures={figures} t={t} />
+            <ActionForm action={publishRunAction} className="space-y-3">
+              <Hidden fields={{ sessionId: s.id, runId: draft.id, back }} />
+              <CheckboxField name="confirmed" value="1" required label={t("examCell.confirmTick")} />
+              <Button type="submit">{t("examCell.publish")}</Button>
+            </ActionForm>
+          </CardBody>
+        </Card>
+      ) : null}
       {results.rows.map((r) => (
         <TermResultCard key={r.studentMembershipId} result={r} t={t} title={[r.name, r.code].filter(Boolean).join(" · ")} />
       ))}

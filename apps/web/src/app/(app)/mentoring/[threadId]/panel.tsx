@@ -12,7 +12,8 @@ import { useT } from "@/lib/i18n";
  * The mentoring thread and its controls.
  *
  * WHO SEES WHICH CONTROL is decided on the server and arrives as flags. The
- * guardian gets the consent button and the composer is simply absent for them —
+ * guardian gets the consent button (an adult at a college gets it in their
+ * place) and the composer is simply absent for them —
  * they read and may end the mentorship, but a mentorship is a conversation
  * between two people that others can see, not a group chat.
  */
@@ -21,15 +22,21 @@ export function MentorPanel({
   messages,
   canPost,
   awaitingConsent,
-  isGuardian,
+  canAgree,
+  ownWord,
   canClose,
+  closed = false,
 }: {
   threadId: string;
   messages: ThreadMessage[];
   canPost: boolean;
   awaitingConsent: boolean;
-  isGuardian: boolean;
+  /** The yes it waits on is this reader's to give; `ownWord` when it is an adult student's own. */
+  canAgree: boolean;
+  ownWord: boolean;
   canClose: boolean;
+  /** It has ended: nothing more is written here. */
+  closed?: boolean;
 }) {
   const t = useT();
   const router = useRouter();
@@ -48,12 +55,18 @@ export function MentorPanel({
     });
   }
 
+  /** Ending is for good, and takes a message being typed with it: asked first, as the phone does. */
+  function end() {
+    if (!window.confirm(t("mentoring.endConfirm"))) return;
+    act(() => close(threadId));
+  }
+
   return (
     <div className="space-y-4">
-      {isGuardian && awaitingConsent && (
+      {canAgree && (
         <div className="space-y-2 rounded-[var(--radius-md)] border border-warn/40 bg-warn-soft/30 p-3.5">
           <p className="text-sm font-medium text-fg">{t("mentoring.doYouAgree")}</p>
-          <p className="text-xs text-fg-muted">{t("mentoring.canReadAndEnd")}</p>
+          <p className="text-xs text-fg-muted">{t(ownWord ? "mentoring.ownAgreeNote" : "mentoring.canReadAndEnd")}</p>
           <div className="flex flex-wrap gap-2">
             <Button
               size="sm"
@@ -68,7 +81,7 @@ export function MentorPanel({
               variant="ghost"
               loading={pending}
               icon={<XIcon weight="bold" className="size-4" />}
-              onClick={() => act(() => close(threadId))}
+              onClick={end}
             >
               {t("mentoring.noEndIt")}
             </Button>
@@ -76,11 +89,16 @@ export function MentorPanel({
         </div>
       )}
 
-      <ExpertThread
-        messages={messages}
-        disabled={!canPost}
-        onSend={(body) => say(threadId, body)}
-      />
+      {/* "Say hello" is for the two who can write, and only while they can. */}
+      {messages.length === 0 && !canPost ? (
+        <p className="text-sm text-fg-muted">{t(closed ? "mentoring.endedNoMessages" : "convo.noMessagesInRoom")}</p>
+      ) : (
+        <ExpertThread
+          messages={messages}
+          disabled={!canPost}
+          onSend={(body) => say(threadId, body)}
+        />
+      )}
 
       {error && <p className="text-sm font-medium text-danger">{error}</p>}
 
@@ -89,7 +107,7 @@ export function MentorPanel({
           size="sm"
           variant="ghost"
           loading={pending}
-          onClick={() => act(() => close(threadId))}
+          onClick={end}
         >
           {t("mentoring.endThis")}
         </Button>

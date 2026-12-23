@@ -251,6 +251,9 @@ describe("the gate and the envelope", () => {
         // a mentorship already paired is read and carried on whatever the plan (18 Dec 2026).
         "GET /api/v1/shared/mentoring",
         "GET /api/v1/shared/mentoring/{threadId}",
+        // and an adult college student agrees to it, or ends it, whatever the plan (EXTRA-P06, 22 Dec 2026).
+        "POST /api/v1/community/mentoring/{threadId}/close",
+        "POST /api/v1/community/mentoring/{threadId}/consent",
         "POST /api/v1/expert/calendar/token",
         "POST /api/v1/expert/payout",
         "POST /api/v1/expert/payout/link",

@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BedIcon, HouseLineIcon, PlusIcon } from "@phosphor-icons/react/ssr";
-import { HOSTEL_KINDS, HOSTEL_ROOM_KINDS } from "@edulink/contracts";
+import { HOSTEL_KINDS, HOSTEL_ROOM_KINDS, isCollegeKind } from "@edulink/contracts";
 import { getT } from "@/lib/i18n/server";
-import { hostelsView, pupilsWithoutBed } from "@/lib/hostel";
+import { hostelsView, PICKER_MOST, pupilsWithoutBed } from "@/lib/hostel";
 import { todayKey } from "@/lib/dates";
+import { institutionKindOf } from "@/lib/modules";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { HOSTEL_KIND_KEY, ROOM_KIND_KEY, WardenFrame, wardenContext } from "@/components/hostel/parts";
+import { HOSTEL_KIND_KEY, ROOM_KIND_KEY, WardenFrame, wardenContext, when } from "@/components/hostel/parts";
+import { BedConfirm } from "@/components/hostel/bed-confirm";
 import { allotAction, endAllotmentAction, moveBoarderAction, saveHostelAction, saveRoomAction } from "../actions";
 import { fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
-import { SelectField, TextField } from "@/components/ui/field";
+import { DateField, SelectField, TextField } from "@/components/ui/field";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -24,28 +26,43 @@ export async function generateMetadata(): Promise<Metadata> {
  * makes the houses and puts a warden in charge; the office and the warden make
  * rooms, allot and move.
  */
-export default async function HostelRoomsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
-  const { ctx, t, on, canWrite, timeZone } = await wardenContext();
-  const { ok, error } = await searchParams;
+export default async function HostelRoomsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; find?: string }> }) {
+  const { ctx, t, locale, on, canWrite, timeZone } = await wardenContext();
+  const { ok, error, find: rawFind } = await searchParams;
+  const find = typeof rawFind === "string" ? rawFind.trim().slice(0, 80) : "";
   if (!on) return <WardenFrame t={t} on={false} current="rooms" title={t("hostel.tabRooms")}>{null}</WardenFrame>;
-  const [view, pupils] = await Promise.all([hostelsView(ctx), canWrite ? pupilsWithoutBed(ctx) : Promise.resolve([])]);
+  const [view, pupils, kind] = await Promise.all([hostelsView(ctx), canWrite ? pupilsWithoutBed(ctx, find) : Promise.resolve([]), institutionKindOf(ctx.schoolId)]);
+  const college = isCollegeKind(kind ?? "SCHOOL");
   const today = todayKey(timeZone);
   const back = "/hostel/rooms";
-  const freeBeds = view.hostels.flatMap((h) => h.rooms.flatMap((r) => Array.from({ length: r.beds }, (_, k) => k + 1).filter((bed) => !r.boarders.some((b) => b.bed === bed)).map((bed) => ({ value: `${r.id}:${bed}`, label: t("hostel.bedOption", { hostel: h.name, room: r.number, bed }) }))));
+  // At a college each name carries the gender in the student's record (EXTRA-P09); a school's picker carries none.
+  const genderOf = (g: string | null) => t(g === "M" ? "pupilRecord.genderM" : g === "F" ? "pupilRecord.genderF" : g === "T" ? "pupilRecord.genderT" : "hostel.genderNotOnRecord");
+  const cut = pupils.length === PICKER_MOST && pupils[0]!.gender !== undefined;
+  const freeBeds = view.hostels.flatMap((h) => h.rooms.flatMap((r) => Array.from({ length: r.beds }, (_, k) => k + 1).filter((bed) => !r.boarders.some((b) => b.bed === bed)).map((bed) => ({ value: `${r.id}:${bed}`, label: t(college ? "hostel.bedOptionCollege" : "hostel.bedOption", { hostel: h.name, room: r.number, bed }) }))));
   return (
-    <WardenFrame t={t} on current="rooms" title={t("hostel.tabRooms")} description={t("hostel.roomsIntro")} ok={ok} error={error}>
+    <WardenFrame t={t} on current="rooms" title={t("hostel.tabRooms")} description={t(college ? "hostel.roomsIntroCollege" : "hostel.roomsIntro")} ok={ok} error={error}>
+      {canWrite && (cut || find) ? (
+        <form action={back} method="get" className="flex flex-wrap items-end gap-2">
+          <TextField name="find" label={t("hostel.findPupil")} hint={cut ? t("hostel.pickerCut", { count: PICKER_MOST }) : pupils.length === 0 ? t("hostel.findNone") : undefined} defaultValue={find} maxLength={80} className="min-w-0 flex-1 basis-56" />
+          <Button type="submit" variant="secondary">
+            {t("hostel.findButton")}
+          </Button>
+        </form>
+      ) : null}
       {canWrite && pupils.length > 0 && freeBeds.length > 0 ? (
         <Card>
-          <CardHeader icon={<BedIcon weight="duotone" className="size-5" />} title={t("hostel.allotTitle")} description={t("hostel.allotHint")} />
+          <CardHeader icon={<BedIcon weight="duotone" className="size-5" />} title={t(college ? "hostel.allotTitleCollege" : "hostel.allotTitle")} description={t(college ? "hostel.allotHintCollege" : "hostel.allotHint")} />
           <CardBody>
-            <ActionForm action={allotAction} className="grid gap-3 sm:grid-cols-3">
+            <ActionForm action={allotAction} className="grid gap-3 lg:grid-cols-2">
               <input type="hidden" name="back" value={back} />
               <label className="text-sm font-medium text-fg">
-                {t("hostel.pupil")}
+                {t(college ? "hostel.pupilCollege" : "hostel.pupil")}
                 <select name="membershipId" required className={fieldClass("mt-1.5 block")}>
                   {pupils.map((p) => (
                     <option key={p.membershipId} value={p.membershipId}>
+                      {/* The gender before the class: a narrow box cuts the end of the line off. */}
                       {p.name}
+                      {p.gender !== undefined ? ` · ${genderOf(p.gender)}` : ""}
                       {p.className ? ` (${p.className})` : ""}
                     </option>
                   ))}
@@ -61,11 +78,9 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
                   ))}
                 </select>
               </label>
-              <label className="text-sm font-medium text-fg">
-                {t("hostel.fromDate")}
-                <input type="date" name="fromDate" required defaultValue={today} className={fieldClass("mt-1.5 block")} />
-              </label>
-              <div className="sm:col-span-3">
+              <DateField name="fromDate" label={t("hostel.fromDate")} required defaultValue={today} />
+              <BedConfirm about={["membershipId", "bed"]} />
+              <div className="col-span-full">
                 <Button type="submit">{t("hostel.allotButton")}</Button>
               </div>
             </ActionForm>
@@ -105,7 +120,7 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
                         <span className="text-fg">
                           {t("hostel.bedN", { bed: b.bed })}: {b.name}
                           {b.className ? <span className="text-fg-muted"> ({b.className})</span> : null}
-                          {b.onLeave ? <span className="text-warn"> · {t("hostel.rollON_LEAVE")}</span> : null}
+                          {b.overdueSince ? <span className="text-danger"> · {t("hostel.roomOverdue", { at: when(b.overdueSince, timeZone, locale) })}</span> : b.onLeave ? <span className="text-warn"> · {t("hostel.rollON_LEAVE")}</span> : null}
                         </span>
                         <span className="flex flex-wrap items-center gap-2">
                           {ctx.role === "WARDEN" ? (
@@ -114,13 +129,11 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
                             </Link>
                           ) : null}
                           {canWrite ? (
-                            <ActionForm action={endAllotmentAction} className="flex items-center gap-1.5">
+                            <ActionForm action={endAllotmentAction} className="flex flex-wrap items-end gap-1.5">
                               <input type="hidden" name="allotmentId" value={b.allotmentId} />
                               <input type="hidden" name="back" value={back} />
-                              <label className="sr-only" htmlFor={`to-${b.allotmentId}`}>
-                                {t("hostel.toDate")}
-                              </label>
-                              <input id={`to-${b.allotmentId}`} type="date" name="toDate" required defaultValue={today} className={fieldClass("w-auto")} />
+                              {/* Without the example under it: the box stands filled, once for each boarder. */}
+                              <DateField name="toDate" label={t("hostel.toDate")} hint="" required defaultValue={today} className="w-44" />
                               <Button type="submit" size="sm" variant="ghost">
                                 {t("hostel.endBed")}
                               </Button>
@@ -144,6 +157,7 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
                                   </option>
                                 ))}
                               </SelectField>
+                              <BedConfirm about={["allotmentId", "bed"]} />
                               <Button type="submit" size="sm" variant="secondary">
                                 {t("schoolForms.moveButton")}
                                 <span className="sr-only">: {b.name}</span>

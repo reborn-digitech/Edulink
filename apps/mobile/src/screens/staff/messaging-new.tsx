@@ -84,7 +84,7 @@ function ComposeNotice({ onSent }: { onSent: () => void }) {
   const send = useMutation({
     mutationFn: async () => broadcastCreatedSchema.parse(must(await api().post("/api/v1/messaging/broadcasts", { title: cleanTitle, body: cleanBody, audience, channels }), t("common.somethingWrong"))),
     onSuccess: (r) => {
-      toast.show(t("messaging.composeSent", { queued: r.queued, skipped: r.skipped }));
+      toast.show(t(r.queued === 1 ? "messaging.composeSentOne" : "messaging.composeSent", { queued: r.queued, skipped: r.skipped }));
       void qc.invalidateQueries({ queryKey: ["messaging"] });
       onSent();
       router.replace({ pathname: "/(app)/messaging-broadcast", params: { broadcastId: r.broadcastId } } as never);
@@ -155,13 +155,18 @@ function ComposeNotice({ onSent }: { onSent: () => void }) {
           {p ? (
             <Card title={t("messaging.previewTitle")}>
               <Text variant="base" bold>
-                {t("messaging.previewRecipients", { count: p.recipients })}
+                {t(p.recipients === 1 ? "messaging.previewRecipientsOne" : "messaging.previewRecipients", { count: p.recipients })}
               </Text>
               <Text variant="sm">{t("messaging.previewWhatsapp", { count: p.whatsapp })}</Text>
-              <Text variant="sm">{t("messaging.previewSms", { count: p.sms, segments: p.estimatedSegments })}</Text>
+              <Text variant="sm">{t(p.estimatedSegments === 1 ? "messaging.previewSmsOne" : "messaging.previewSms", { count: p.sms, segments: p.estimatedSegments })}</Text>
               <Text variant="sm" tone={p.unreachable > 0 ? "warn" : "muted"}>
                 {t("messaging.previewUnreachable", { count: p.unreachable })}
               </Text>
+              {p.leftOut ? (
+                <Text variant="sm" tone="warn">
+                  {t("messaging.previewLeftOut", { count: p.leftOut })}
+                </Text>
+              ) : null}
             </Card>
           ) : null}
           <View style={{ flexDirection: "row", gap: th.space[2], flexWrap: "wrap" }}>

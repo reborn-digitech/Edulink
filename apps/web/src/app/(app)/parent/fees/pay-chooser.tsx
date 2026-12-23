@@ -19,7 +19,7 @@ import { UpiFlow } from "./upi-flow";
 export type PayableDemand = { id: string; label: string; dueDateKey: string; outstandingPaise: number; overdue: boolean };
 export type PayOptions = { online: boolean; upi: { vpa: string; payee: string } | null; bankNote: string | null };
 
-export function PayChooser({ studentMembershipId, demands, options, resumePaymentId = null }: { studentMembershipId: string; demands: PayableDemand[]; options: PayOptions; resumePaymentId?: string | null }) {
+export function PayChooser({ studentMembershipId, demands, options, resumePaymentId = null, college = false }: { /** The words of a college. */ college?: boolean; studentMembershipId: string; demands: PayableDemand[]; options: PayOptions; resumePaymentId?: string | null }) {
   const t = useT();
   const locale = useLocale();
   const [selected, setSelected] = useState<Set<string>>(() => new Set(demands.map((d) => d.id)));
@@ -89,7 +89,7 @@ export function PayChooser({ studentMembershipId, demands, options, resumePaymen
       </div>
 
       {noneOffered ? (
-        <p className="text-sm text-fg-muted">{t("fees.parentSchoolTakesNothing")}</p>
+        <p className="text-sm text-fg-muted">{t(college ? "fees.parentCollegeTakesNothing" : "fees.parentSchoolTakesNothing")}</p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {options.online && (
@@ -105,15 +105,15 @@ export function PayChooser({ studentMembershipId, demands, options, resumePaymen
         </div>
       )}
 
-      {flow?.kind === "online" && <OnlineFlow key={flow.resumePaymentId ?? flow.demandIds.join(",")} studentMembershipId={studentMembershipId} demandIds={flow.demandIds} resumePaymentId={flow.resumePaymentId ?? null} onClose={() => setFlow(null)} />}
-      {flow?.kind === "upi" && <UpiFlow key={flow.demandIds.join(",")} studentMembershipId={studentMembershipId} demandIds={flow.demandIds} onClose={() => setFlow(null)} />}
+      {flow?.kind === "online" && <OnlineFlow college={college} key={flow.resumePaymentId ?? flow.demandIds.join(",")} studentMembershipId={studentMembershipId} demandIds={flow.demandIds} resumePaymentId={flow.resumePaymentId ?? null} onClose={() => setFlow(null)} />}
+      {flow?.kind === "upi" && <UpiFlow college={college} key={flow.demandIds.join(",")} studentMembershipId={studentMembershipId} demandIds={flow.demandIds} onClose={() => setFlow(null)} />}
 
       {options.bankNote && (
         <div className="flex items-start gap-3 rounded-[var(--radius-md)] border border-border bg-surface-muted p-3.5 text-sm">
           <BankIcon weight="duotone" className="mt-0.5 size-5 shrink-0 text-fg-muted" />
           <div className="min-w-0">
             <p className="font-medium text-fg">{t("fees.parentPayBank")}</p>
-            <p className="mt-0.5 text-xs text-fg-muted">{t("fees.parentPayBankHint")}</p>
+            <p className="mt-0.5 text-xs text-fg-muted">{t(college ? "fees.parentPayBankHintCollege" : "fees.parentPayBankHint")}</p>
             <p className="mt-2 whitespace-pre-wrap text-sm text-fg">{options.bankNote}</p>
           </div>
         </div>

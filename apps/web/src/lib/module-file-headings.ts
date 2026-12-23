@@ -29,3 +29,11 @@ export const salaryNarration = (month: string) => `SALARY ${month}`;
 export function rowOf(headings: readonly string[], values: readonly unknown[]): Record<string, unknown> {
   return Object.fromEntries(headings.map((h, i) => [h, values[i]]));
 }
+
+/** How the board's sheet counts, said under it: three bodies ask for "placed students" and each means another count. In English, as it is handed to the board. */
+export const NBA_COUNTING = [
+  "Way of counting: N is every student who reached the final year of the course, whether or not the result is out. Each student is counted once: placed, else in higher studies, else with an own venture. Internships are not placements.",
+  "A graduate who went on to another course of this college is in both batches, each with what was recorded in its own time.",
+  "The index of an engineering course here divides by the students counted (N). Item 4.6 of the engineering report divides by no fewer than the approved seats and the entrants to the second year, so its figure can be lower.",
+  "NAAC's manual for affiliated colleges counts over the students who passed, its manual for autonomous ones over every student of the final year. The ranking takes each level and length of course by itself. Their figures for the same year can differ from these.",
+];

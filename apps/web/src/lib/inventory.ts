@@ -11,7 +11,10 @@ import {
   type InventoryRequestView,
   type InventorySetup,
   type InventorySummary,
+  type InventoryUnplaced,
   type MyInventory,
+  type PurchaseHead,
+  type PurchaseHeadsSave,
   type PurchaseRecordSave,
   type PurchaseRecordView,
   type StockMovementSave,
@@ -22,16 +25,18 @@ import {
 } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
-import { assertModuleOn } from "./modules";
+import { assertCollege, assertModuleOn } from "./modules";
 import { audit } from "./audit";
 import { notify } from "./notify";
-import { todayKey, dateKeyInZone } from "./dates";
+import { formatPaise } from "@edulink/i18n";
+import { formatDateKey, todayKey, dateKeyInZone } from "./dates";
 import { toCsv } from "./csv";
 import { FILE_HEADINGS, rowOf } from "./module-file-headings";
 import { readJsonArray } from "./json";
 import { SCHOOL_STAFF_ROLES } from "./staff-records";
 import { RuleRefusal } from "./rule-refusal";
 import { deltaFor, depreciation, rateFor } from "./inventory-rules";
+import { roomReader } from "./place-key";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 
@@ -45,6 +50,11 @@ import type { Role } from "./constants";
  * below, which locks the row, refuses a change that would take it below
  * nothing, and writes the movement beside it in the same transaction.
  * data:audit recomputes every row from its movements.
+ *
+ * PLACES. A place is text, and at a college most places are rooms. Which room
+ * a place is, however it was typed, is place-key.ts's to say; what is written
+ * from now on is kept under the room's own name (`placeName`, `applyAtPlace`).
+ * A school keeps no rooms, so its places stay as they are typed.
  *
  * ASSETS. Each under a tag number unique in the school, with one custodian
  * at most (a column, so two is impossible), a place, a status and a
@@ -116,26 +126,67 @@ async function assertStaffHere(schoolId: string, membershipId: string): Promise<
   if (!m) throw new RuleRefusal("inventory.refuseNotStaff", 422, undefined, "custodianMembershipId");
 }
 
+/* ----------------------------------------------------------------- places */
+
+const roomsHere = (client: Tx, schoolId: string) => client.room.findMany({ where: { schoolId }, orderBy: { name: "asc" }, select: { id: true, name: true } });
+
+/** The names stock on hand or a live asset is kept under. */
+async function placesInUse(client: Tx, schoolId: string): Promise<string[]> {
+  const [stock, assets] = await Promise.all([
+    client.inventoryStock.findMany({ where: { schoolId, quantity: { not: 0 } }, distinct: ["location"], select: { location: true } }),
+    client.asset.findMany({ where: { schoolId, status: { not: "DISPOSED" } }, distinct: ["location"], select: { location: true } }),
+  ]);
+  return [...new Set([...stock, ...assets].map((r) => r.location))].sort();
+}
+
+/** The college's rooms and every place in use that is each of them: what the lab desk and the pharmacy return count by. */
+export async function placesByRoom(schoolId: string): Promise<{ roomOf: (place: string) => { id: string; name: string } | null; placesOf: (roomIds: readonly string[]) => string[]; unplaced: string[] }> {
+  const [rooms, inUse] = await Promise.all([roomsHere(db, schoolId), placesInUse(db, schoolId)]);
+  const roomOf = roomReader(rooms);
+  return {
+    roomOf,
+    placesOf: (roomIds) => inUse.filter((p) => roomIds.includes(roomOf(p)?.id ?? "")),
+    unplaced: rooms.length ? inUse.filter((p) => !roomOf(p)) : [],
+  };
+}
+
+/** The name a place is kept under: the room's own where it is one, else as typed. */
+async function placeName(schoolId: string, typed: string): Promise<string> {
+  return roomReader(await roomsHere(db, schoolId))(typed)?.name ?? typed;
+}
+
+/** The names to look under for what is at a place: all that are the same room, else that name alone. */
+async function namesForPlace(schoolId: string, place: string): Promise<string[]> {
+  const { roomOf, placesOf } = await placesByRoom(schoolId);
+  const room = roomOf(place);
+  return room ? [...new Set([room.name, place, ...placesOf([room.id])])] : [place];
+}
+
 /* ------------------------------------------------------------------ setup */
 
 export async function inventorySetup(ctx: ActiveContext): Promise<InventorySetup> {
   const caller = await office(ctx, false);
   const schoolId = caller.schoolId;
-  const [categories, vendors, stockPlaces, assetPlaces, staff, rooms] = await Promise.all([
+  const [categories, vendors, stockPlaces, assetPlaces, staff, rooms, unplaced] = await Promise.all([
     db.inventoryCategory.findMany({ where: { schoolId }, orderBy: { name: "asc" }, select: { id: true, name: true, depreciationRateBp: true, _count: { select: { items: true, assets: true } } } }),
     db.vendor.findMany({ where: { schoolId }, orderBy: { name: "asc" }, select: { id: true, name: true, phone: true, gstin: true, address: true } }),
     db.inventoryStock.findMany({ where: { schoolId }, distinct: ["location"], select: { location: true } }),
     db.asset.findMany({ where: { schoolId }, distinct: ["location"], select: { location: true } }),
     staffOf(schoolId),
     // TA-481: the college's rooms are offered as places too, so stock is typed under the name the lab desk reads.
-    db.room.findMany({ where: { schoolId }, select: { name: true } }),
+    roomsHere(db, schoolId),
+    unplacedPlaces(schoolId),
   ]);
-  const locations = [...new Set([...stockPlaces.map((r) => r.location), ...assetPlaces.map((r) => r.location), ...rooms.map((r) => r.name)])].sort((a, b) => a.localeCompare(b));
+  // A room is offered under its own name alone, however else something in it was once typed.
+  const roomOf = roomReader(rooms);
+  const locations = [...new Set([...stockPlaces, ...assetPlaces].map((r) => roomOf(r.location)?.name ?? r.location).concat(rooms.map((r) => r.name)))].sort((a, b) => a.localeCompare(b));
   return {
     categories: categories.map((c) => ({ id: c.id, name: c.name, depreciationRateBp: c.depreciationRateBp, items: c._count.items, assets: c._count.assets })),
     vendors,
     locations,
     staff,
+    rooms,
+    unplaced,
     canEdit: keeps(caller.role),
   };
 }
@@ -269,6 +320,36 @@ async function applyMovement(tx: Tx, m: MovementInput): Promise<{ id: string; qu
   return { id: mv.id, quantity: now + m.delta };
 }
 
+/** What stands under one name moves to another: paired entries through the writer above, the rows locked before they are read. */
+async function moveStock(tx: Tx, m: { schoolId: string; from: string; to: string; itemId?: string; byUserId: string }): Promise<number> {
+  const all = await tx.$queryRaw<{ itemId: string; quantity: number }[]>`SELECT "itemId", "quantity" FROM "InventoryStock" WHERE "schoolId" = ${m.schoolId} AND "location" = ${m.from} AND "quantity" <> 0 ORDER BY "itemId" FOR UPDATE`;
+  const rows = m.itemId ? all.filter((r) => r.itemId === m.itemId) : all;
+  for (const r of rows) {
+    await applyMovement(tx, { schoolId: m.schoolId, itemId: r.itemId, kind: "ADJUST", delta: -r.quantity, location: m.from, toRoom: m.to, reference: "ROOM_RENAME", byUserId: m.byUserId });
+    await applyMovement(tx, { schoolId: m.schoolId, itemId: r.itemId, kind: "ADJUST", delta: r.quantity, location: m.to, reference: "ROOM_RENAME", byUserId: m.byUserId });
+  }
+  return rows.length;
+}
+
+/**
+ * The name an item's stock at a place is kept under, inside the caller's transaction. Where the place is a room, what
+ * the item has there under another spelling is first brought under the room's name: a bottle written off, or a count,
+ * is of all that stands in the room.
+ */
+async function gatherAtPlace(tx: Tx, m: { schoolId: string; itemId: string; location: string; byUserId: string }): Promise<string> {
+  const roomOf = roomReader(await roomsHere(tx, m.schoolId));
+  const room = roomOf(m.location);
+  if (!room) return m.location;
+  const rows = await tx.inventoryStock.findMany({ where: { schoolId: m.schoolId, itemId: m.itemId, quantity: { not: 0 }, location: { not: room.name } }, orderBy: { location: "asc" }, select: { location: true } });
+  for (const r of rows) if (roomOf(r.location)?.id === room.id) await moveStock(tx, { schoolId: m.schoolId, itemId: m.itemId, from: r.location, to: room.name, byUserId: m.byUserId });
+  return room.name;
+}
+
+/** `applyMovement` at the place as people name it. */
+async function applyAtPlace(tx: Tx, m: MovementInput): Promise<{ id: string; quantity: number }> {
+  return applyMovement(tx, { ...m, location: await gatherAtPlace(tx, m) });
+}
+
 const MOVEMENT_SELECT = { id: true, kind: true, delta: true, location: true, toMembershipId: true, toRoom: true, toDepartment: true, reference: true, note: true, byUserId: true, at: true, item: { select: { code: true, name: true, unit: true } } } as const;
 type MovementRow = { id: string; kind: string; delta: number; location: string; toMembershipId: string | null; toRoom: string | null; toDepartment: string | null; reference: string | null; note: string; byUserId: string | null; at: Date; item: { code: string; name: string; unit: string } };
 
@@ -306,7 +387,7 @@ export async function recordMovement(ctx: ActiveContext, input: StockMovementSav
   const delta = deltaFor(input.kind, input.quantity);
   const result = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
-    return applyMovement(tx, {
+    return applyAtPlace(tx, {
       schoolId: caller.schoolId,
       itemId: item.id,
       kind: input.kind,
@@ -364,21 +445,23 @@ export async function stockTake(ctx: ActiveContext, input: { location: string; c
   const byCode = new Map(items.map((i) => [i.code, i.id]));
   const unknown = codes.find((c) => !byCode.has(c));
   if (unknown) throw new RuleRefusal("inventory.refuseUnknownItem", 422, { code: unknown }, "counts");
+  const location = await placeName(caller.schoolId, input.location);
   const ids = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     const made: string[] = [];
     for (const c of input.counts) {
       const itemId = byCode.get(c.itemCode)!;
-      const stock = await tx.inventoryStock.findUnique({ where: { itemId_location: { itemId, location: input.location } }, select: { quantity: true } });
+      await gatherAtPlace(tx, { schoolId: caller.schoolId, itemId, location, byUserId: caller.user.id });
+      const stock = await tx.inventoryStock.findUnique({ where: { itemId_location: { itemId, location } }, select: { quantity: true } });
       const diff = c.counted - (stock?.quantity ?? 0);
       if (diff === 0) continue;
-      made.push((await applyMovement(tx, { schoolId: caller.schoolId, itemId, kind: "ADJUST", delta: diff, location: input.location, reference: "stock-take", note: input.note, byUserId: caller.user.id })).id);
+      made.push((await applyMovement(tx, { schoolId: caller.schoolId, itemId, kind: "ADJUST", delta: diff, location, reference: "stock-take", note: input.note, byUserId: caller.user.id })).id);
     }
     return made;
   });
-  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.stocktake", targetType: "School", targetId: caller.schoolId, meta: { location: input.location, checked: input.counts.length, adjusted: ids.length } });
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.stocktake", targetType: "School", targetId: caller.schoolId, meta: { location, checked: input.counts.length, adjusted: ids.length } });
   const rows = ids.length ? await db.stockMovement.findMany({ where: { id: { in: ids } }, orderBy: { at: "asc" }, select: MOVEMENT_SELECT }) : [];
-  return { location: input.location, checked: input.counts.length, adjusted: ids.length, movements: await movementViews(rows) };
+  return { location, checked: input.counts.length, adjusted: ids.length, movements: await movementViews(rows) };
 }
 
 /**
@@ -390,31 +473,65 @@ export async function stockTake(ctx: ActiveContext, input: { location: string; c
  * of its movements; each asset not disposed of moves with a MOVED event (a
  * disposed one stays where it was disposed of). A new name that already holds
  * stock or a live asset is refused, so two places' stock is never joined.
- * Names are matched exactly, as the lab desk matches them.
+ * What was typed another way and read as this room (place-key.ts) goes with it,
+ * under the new name; what already stands under the new name and read as this
+ * room stays where it is.
+ *
+ * `join` is the office saying that a place IS a room (`movePlaceToRoom`): what
+ * the room already holds is then no reason to refuse.
  */
-export async function carryPlace(tx: Tx, input: { schoolId: string; from: string; to: string; byUserId: string }): Promise<{ stockMoved: number; assetsMoved: number }> {
+export async function carryPlace(tx: Tx, input: { schoolId: string; from: string; to: string; byUserId: string; join?: boolean }): Promise<{ stockMoved: number; assetsMoved: number }> {
   const { schoolId, from, to, byUserId } = input;
   if (from === to) return { stockMoved: 0, assetsMoved: 0 };
-  const heldStock = await tx.inventoryStock.findFirst({ where: { schoolId, location: to, quantity: { not: 0 } }, select: { id: true } });
-  const heldAsset = await tx.asset.findFirst({ where: { schoolId, location: to, status: { not: "DISPOSED" } }, select: { id: true } });
-  if (heldStock || heldAsset) throw new RuleRefusal("inventory.refuseRenameOntoStock", 409, { place: to }, "name");
-  // Locked before they are read, so an issue at the old name meanwhile waits rather than leaves a stale count.
-  const rows = await tx.$queryRaw<{ itemId: string; quantity: number }[]>`SELECT "itemId", "quantity" FROM "InventoryStock" WHERE "schoolId" = ${schoolId} AND "location" = ${from} AND "quantity" <> 0 ORDER BY "itemId" FOR UPDATE`;
-  for (const r of rows) {
-    await applyMovement(tx, { schoolId, itemId: r.itemId, kind: "ADJUST", delta: -r.quantity, location: from, toRoom: to, reference: "ROOM_RENAME", byUserId });
-    await applyMovement(tx, { schoolId, itemId: r.itemId, kind: "ADJUST", delta: r.quantity, location: to, reference: "ROOM_RENAME", byUserId });
+  let sources = [from];
+  if (!input.join) {
+    // The room has its new name by now, so it is read under the old one too.
+    const rooms = await roomsHere(tx, schoolId);
+    const [now, before] = [roomReader(rooms), roomReader(rooms.map((r) => (r.name === to ? { ...r, name: from } : r)))];
+    const inUse = await placesInUse(tx, schoolId);
+    const mine = (p: string) => p === from || before(p)?.name === from;
+    if (inUse.some((p) => !mine(p) && (p === to || now(p)?.name === to))) throw new RuleRefusal("inventory.refuseRenameOntoStock", 409, { place: to }, "name");
+    sources = inUse.filter((p) => mine(p) && p !== to);
   }
-  const assets = await tx.asset.findMany({ where: { schoolId, location: from, status: { not: "DISPOSED" } }, select: { id: true } });
+  let stockMoved = 0;
+  for (const place of sources) stockMoved += await moveStock(tx, { schoolId, from: place, to, byUserId });
+  const assets = await tx.asset.findMany({ where: { schoolId, location: { in: sources }, status: { not: "DISPOSED" } }, select: { id: true } });
   if (assets.length) {
     await tx.asset.updateMany({ where: { id: { in: assets.map((a) => a.id) }, schoolId }, data: { location: to } });
     await tx.assetEvent.createMany({ data: assets.map((a) => ({ schoolId, assetId: a.id, kind: "MOVED", note: "", byUserId })) });
   }
-  return { stockMoved: rows.length, assetsMoved: assets.length };
+  return { stockMoved, assetsMoved: assets.length };
+}
+
+/** The places in use that are no room of the college, with what each holds, for the office to say which are a room under another name. */
+async function unplacedPlaces(schoolId: string): Promise<InventoryUnplaced[]> {
+  const { unplaced } = await placesByRoom(schoolId);
+  if (!unplaced.length) return [];
+  const [assets, items] = await Promise.all([
+    db.asset.groupBy({ by: ["location"], where: { schoolId, location: { in: unplaced }, status: { not: "DISPOSED" } }, _count: { _all: true } }),
+    db.inventoryStock.groupBy({ by: ["location"], where: { schoolId, location: { in: unplaced }, quantity: { not: 0 } }, _count: { _all: true } }),
+  ]);
+  const of = (rows: { location: string; _count: { _all: number } }[], p: string) => rows.find((r) => r.location === p)?._count._all ?? 0;
+  return unplaced.map((place) => ({ place, assets: of(assets, place), items: of(items, place) }));
+}
+
+/** The office says that a place no room answers to is a room of the college: all that is kept there moves to it. */
+export async function movePlaceToRoom(ctx: ActiveContext, input: { place: string; roomId: string }): Promise<{ place: string; stockMoved: number; assetsMoved: number }> {
+  const caller = await office(ctx, true);
+  await assertCollege(caller.schoolId);
+  const room = await db.room.findFirst({ where: { id: input.roomId, schoolId: caller.schoolId }, select: { name: true } });
+  if (!room) throw new RuleRefusal("inventory.refuseUnknownRoom", 422, undefined, "roomId");
+  const { unplaced } = await placesByRoom(caller.schoolId);
+  // A place that already reads as a room holds that room's things: only one that reads as none is given away.
+  if (!unplaced.includes(input.place)) throw new RuleRefusal("inventory.refusePlaceSettled", 409, { place: input.place }, "place");
+  const moved = await db.$tenantTransaction(async (raw) => carryPlace(raw as Tx, { schoolId: caller.schoolId, from: input.place, to: room.name, byUserId: caller.user.id, join: true }));
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.place.room", targetType: "Room", targetId: input.roomId, meta: { from: input.place, to: room.name, ...moved } });
+  return { place: room.name, ...moved };
 }
 
 /* -------------------------------------------------------------- purchases */
 
-type PurchaseLine = { itemCode: string | null; description: string; quantity: number; unitPaise: number; totalPaise: number };
+type PurchaseLine = { itemCode: string | null; description: string; quantity: number; unitPaise: number; totalPaise: number; head?: PurchaseHead | null };
 
 /** What a bill adds up to: the sum of quantity × unit price, line by line — the stored total's one formula (data:audit "inventory-purchase"). */
 export function purchaseTotal(lines: { quantity: number; unitPaise: number }[]): number {
@@ -439,10 +556,41 @@ async function purchaseViews(rows: { id: string; vendorId: string | null; vendor
   }));
 }
 
-export async function listPurchases(ctx: ActiveContext): Promise<{ purchases: PurchaseRecordView[]; canEdit: boolean }> {
+/** The bills, the newest 300; `unheaded` those with a line that carries no head, so that however old a bill is the office comes to it. `unheadedTotal` counts them all. */
+export async function listPurchases(ctx: ActiveContext, opts: { unheaded?: boolean } = {}): Promise<{ purchases: PurchaseRecordView[]; unheadedTotal: number; canEdit: boolean }> {
   const caller = await office(ctx, false);
-  const rows = await db.purchaseRecord.findMany({ where: { schoolId: caller.schoolId }, orderBy: [{ dateKey: "desc" }, { createdAt: "desc" }], take: 300 });
-  return { purchases: await purchaseViews(rows), canEdit: keeps(caller.role) };
+  const all = await db.purchaseRecord.findMany({ where: { schoolId: caller.schoolId }, select: { id: true, linesJson: true } });
+  const unheaded = all.filter((r) => readJsonArray<PurchaseLine>(r.linesJson).some((l) => !l.head)).map((r) => r.id);
+  const rows = await db.purchaseRecord.findMany({ where: { schoolId: caller.schoolId, ...(opts.unheaded ? { id: { in: unheaded } } : {}) }, orderBy: [{ dateKey: "desc" }, { createdAt: "desc" }], take: 300 });
+  return { purchases: await purchaseViews(rows), unheadedTotal: unheaded.length, canEdit: keeps(caller.role) };
+}
+
+/**
+ * The heads of spending on a bill already recorded (MONEY-08), a line at a time in the bill's own order. Nothing else
+ * of the bill changes: its amounts are what was paid.
+ */
+export async function setPurchaseHeads(ctx: ActiveContext, purchaseId: string, input: PurchaseHeadsSave): Promise<PurchaseRecordView> {
+  const caller = await office(ctx, true);
+  await assertCollege(caller.schoolId);
+  const found = await db.purchaseRecord.findFirst({ where: { id: purchaseId, schoolId: caller.schoolId }, select: { id: true, linesJson: true } });
+  if (!found) throw new AccessError("access.entryNotFound", "NOT_FOUND");
+  const lines = readJsonArray<PurchaseLine>(found.linesJson);
+  if (input.heads.length !== lines.length) throw new RuleRefusal("inventory.refuseHeadsCount", 422, { count: lines.length }, "heads");
+  const row = await db.purchaseRecord.update({ where: { id: found.id }, data: { linesJson: JSON.stringify(lines.map((l, i) => ({ ...l, head: input.heads[i] ?? null }))) } });
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.purchase.heads", targetType: "PurchaseRecord", targetId: found.id, meta: { heads: input.heads } });
+  return (await purchaseViews([row]))[0]!;
+}
+
+/** The vendor's bill of this number that is already recorded (MON-6): asked about, never refused, as a vendor may begin its numbers again. Read under a lock, so that two presses at once make one bill. */
+async function askSameBill(tx: Tx, schoolId: string, bill: { vendorId: string | null; vendorName: string; invoiceRef: string }): Promise<void> {
+  await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`purchase:${schoolId}:${bill.invoiceRef.toLowerCase()}`}))`;
+  const same = { mode: "insensitive" as const };
+  const earlier = await tx.purchaseRecord.findFirst({
+    where: { schoolId, invoiceRef: { equals: likeText(bill.invoiceRef), ...same }, OR: [{ vendorName: { equals: likeText(bill.vendorName), ...same } }, ...(bill.vendorId ? [{ vendorId: bill.vendorId }] : [])] },
+    orderBy: { createdAt: "desc" },
+    select: { vendorName: true, invoiceRef: true, dateKey: true, totalPaise: true },
+  });
+  if (earlier) throw new RuleRefusal("inventory.askSameBill", 409, { vendor: earlier.vendorName, ref: earlier.invoiceRef, date: formatDateKey(earlier.dateKey, { day: "2-digit", month: "2-digit", year: "numeric" }), amount: formatPaise(earlier.totalPaise, "en", { always: true }) }, "confirmed");
 }
 
 /**
@@ -460,35 +608,39 @@ export async function recordPurchase(ctx: ActiveContext, input: PurchaseRecordSa
     vendorName = v.name;
   }
   if (!vendorName) throw new RuleRefusal("inventory.refuseNoVendor", 422, undefined, "vendorName");
+  if (input.dateKey > todayKey(await zoneOf(caller.schoolId))) throw new RuleRefusal("inventory.refuseBillFuture", 422, undefined, "dateKey");
   const codes = [...new Set(input.lines.map((l) => l.itemCode).filter((c): c is string => Boolean(c)))];
   const items = codes.length ? await db.inventoryItem.findMany({ where: { schoolId: caller.schoolId, code: { in: codes } }, select: { id: true, code: true, name: true } }) : [];
   const byCode = new Map(items.map((i) => [i.code, i]));
   const unknown = codes.find((c) => !byCode.has(c));
   if (unknown) throw new RuleRefusal("inventory.refuseUnknownItem", 422, { code: unknown }, "lines");
-  const lines: PurchaseLine[] = input.lines.map((l) => ({ itemCode: l.itemCode, description: l.description || (l.itemCode ? byCode.get(l.itemCode)!.name : ""), quantity: l.quantity, unitPaise: l.unitPaise, totalPaise: l.quantity * l.unitPaise }));
+  const lines: PurchaseLine[] = input.lines.map((l) => ({ itemCode: l.itemCode, description: l.description || (l.itemCode ? byCode.get(l.itemCode)!.name : ""), quantity: l.quantity, unitPaise: l.unitPaise, totalPaise: l.quantity * l.unitPaise, ...(l.head ? { head: l.head } : {}) }));
   if (lines.some((l) => !l.description)) throw new RuleRefusal("inventory.refuseLineNoDescription", 422, undefined, "lines");
   const totalPaise = purchaseTotal(lines);
   if (totalPaise > 2_000_000_000) throw new RuleRefusal("inventory.refuseTooLarge", 422, undefined, "lines");
   let billFileId: string | null = bill.storedFileId ?? null;
   const ticketId = bill.ticket ?? input.billFileId;
-  if (!billFileId && ticketId) {
-    const spent = await db.uploadTicket.updateMany({ where: { fileId: ticketId, userId: caller.user.id, consumedAt: null }, data: { consumedAt: new Date() } });
-    if (spent.count === 0) throw new RuleRefusal("inventory.refuseBillTicket", 422, undefined, "billFileId");
-    billFileId = ticketId;
-  }
+  const location = await placeName(caller.schoolId, input.location);
   const id = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
+    // Before the ticket is spent, so that the yes finds the scan still there.
+    if (!input.confirmed) await askSameBill(tx, caller.schoolId, { vendorId: input.vendorId, vendorName, invoiceRef: input.invoiceRef });
+    if (!billFileId && ticketId) {
+      const spent = await tx.uploadTicket.updateMany({ where: { fileId: ticketId, userId: caller.user.id, consumedAt: null }, data: { consumedAt: new Date() } });
+      if (spent.count === 0) throw new RuleRefusal("inventory.refuseBillTicket", 422, undefined, "billFileId");
+      billFileId = ticketId;
+    }
     const rec = await tx.purchaseRecord.create({
-      data: { schoolId: caller.schoolId, vendorId: input.vendorId, vendorName, dateKey: input.dateKey, invoiceRef: input.invoiceRef, location: input.location, linesJson: JSON.stringify(lines), totalPaise, billFileId, note: input.note, createdByUserId: caller.user.id },
+      data: { schoolId: caller.schoolId, vendorId: input.vendorId, vendorName, dateKey: input.dateKey, invoiceRef: input.invoiceRef, location, linesJson: JSON.stringify(lines), totalPaise, billFileId, note: input.note, createdByUserId: caller.user.id },
       select: { id: true },
     });
     for (const l of lines) {
       if (!l.itemCode) continue;
-      await applyMovement(tx, { schoolId: caller.schoolId, itemId: byCode.get(l.itemCode)!.id, kind: "PURCHASE", delta: l.quantity, location: input.location, reference: input.invoiceRef, purchaseRecordId: rec.id, byUserId: caller.user.id });
+      await applyAtPlace(tx, { schoolId: caller.schoolId, itemId: byCode.get(l.itemCode)!.id, kind: "PURCHASE", delta: l.quantity, location, reference: input.invoiceRef, purchaseRecordId: rec.id, byUserId: caller.user.id });
     }
     return rec.id;
   });
-  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.purchase", targetType: "PurchaseRecord", targetId: id, meta: { lines: lines.length, totalPaise, bill: Boolean(billFileId) } });
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.purchase", targetType: "PurchaseRecord", targetId: id, meta: { lines: lines.length, totalPaise, bill: Boolean(billFileId), ...(input.confirmed ? { confirmed: true } : {}) } });
   const row = await db.purchaseRecord.findUniqueOrThrow({ where: { id } });
   return (await purchaseViews([row]))[0]!;
 }
@@ -568,14 +720,47 @@ function assetView(r: AssetRow, asOf: string, tz: string): AssetView {
   };
 }
 
-export async function listAssets(ctx: ActiveContext, filter: { status?: AssetStatus; location?: string } = {}): Promise<{ assets: AssetView[]; asOf: string; costPaise: number; bookValuePaise: number; canEdit: boolean }> {
+/** How many assets the page and its door list at once; the totals are over all of them, and the search reaches the rest. */
+export const ASSET_LIST_MAX = 2000;
+type AssetFilter = { status?: AssetStatus; places?: string[]; q?: string };
+const assetWhere = (schoolId: string, filter: AssetFilter) => ({
+  schoolId,
+  ...(filter.status ? { status: filter.status } : {}),
+  ...(filter.places ? { location: { in: filter.places } } : {}),
+  ...(filter.q ? { OR: [{ tagNumber: { contains: likeText(filter.q), mode: "insensitive" as const } }, { name: { contains: likeText(filter.q), mode: "insensitive" as const } }] } : {}),
+});
+/** LIKE's own wildcards typed in the box are letters, as in accounts-lookup.ts. */
+const likeText = (q: string) => q.trim().replace(/[\\%_]/g, (c) => `\\${c}`);
+
+/** The register by tag number, a thousand at a time and to its end: a total or the auditor's file made from a cut list would be wrong. */
+async function* assetBatches(schoolId: string, filter: AssetFilter, asOf: string, tz: string): AsyncGenerator<AssetView[]> {
+  let after: string | null = null;
+  for (;;) {
+    const rows: AssetRow[] = await db.asset.findMany({ where: { ...assetWhere(schoolId, filter), ...(after === null ? {} : { tagNumber: { gt: after } }) }, orderBy: { tagNumber: "asc" }, take: 1000, select: ASSET_SELECT });
+    if (rows.length === 0) return;
+    yield rows.map((r) => assetView(r, asOf, tz));
+    if (rows.length < 1000) return;
+    after = rows[rows.length - 1]!.tagNumber;
+  }
+}
+
+export async function listAssets(ctx: ActiveContext, { location, ...rest }: { status?: AssetStatus; location?: string; q?: string } = {}): Promise<{ assets: AssetView[]; total: number; asOf: string; costPaise: number; bookValuePaise: number; canEdit: boolean }> {
   const caller = await office(ctx, false);
   const tz = await zoneOf(caller.schoolId);
   const asOf = todayKey(tz);
-  const rows = await db.asset.findMany({ where: { schoolId: caller.schoolId, ...(filter.status ? { status: filter.status } : {}), ...(filter.location ? { location: filter.location } : {}) }, orderBy: { tagNumber: "asc" }, take: 2000, select: ASSET_SELECT });
-  const assets = rows.map((r) => assetView(r, asOf, tz));
-  const live = assets.filter((a) => a.status !== "DISPOSED");
-  return { assets, asOf, costPaise: live.reduce((a, x) => a + x.costPaise, 0), bookValuePaise: live.reduce((a, x) => a + x.bookValuePaise, 0), canEdit: keeps(caller.role) };
+  const filter: AssetFilter = { ...rest, ...(location ? { places: await namesForPlace(caller.schoolId, location) } : {}) };
+  const assets: AssetView[] = [];
+  let [total, costPaise, bookValuePaise] = [0, 0, 0];
+  for await (const batch of assetBatches(caller.schoolId, filter, asOf, tz)) {
+    total += batch.length;
+    for (const a of batch) {
+      if (assets.length < ASSET_LIST_MAX) assets.push(a);
+      if (a.status === "DISPOSED") continue;
+      costPaise += a.costPaise;
+      bookValuePaise += a.bookValuePaise;
+    }
+  }
+  return { assets, total, asOf, costPaise, bookValuePaise, canEdit: keeps(caller.role) };
 }
 
 async function assetByTag(schoolId: string, tag: string): Promise<AssetRow> {
@@ -609,6 +794,8 @@ export async function createAsset(ctx: ActiveContext, input: AssetSave): Promise
   if (input.vendorId && !(await db.vendor.findFirst({ where: { id: input.vendorId, schoolId: caller.schoolId }, select: { id: true } }))) throw new RuleRefusal("inventory.refuseUnknownVendor", 422, undefined, "vendorId");
   if (input.custodianMembershipId) await assertStaffHere(caller.schoolId, input.custodianMembershipId);
   if (input.purchaseDateKey && input.purchaseDateKey > todayKey(tz)) throw new RuleRefusal("inventory.refuseFutureDate", 422, undefined, "purchaseDateKey");
+  if (input.purchaseDateKey && input.warrantyUntilKey && input.warrantyUntilKey < input.purchaseDateKey) throw new RuleRefusal("inventory.refuseWarrantyBeforePurchase", 422, undefined, "warrantyUntilKey");
+  const location = await placeName(caller.schoolId, input.location);
   const id = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     const a = await tx.asset.create({
@@ -622,7 +809,7 @@ export async function createAsset(ctx: ActiveContext, input: AssetSave): Promise
         purchaseDate: dateOf(input.purchaseDateKey),
         costPaise: input.costPaise,
         warrantyUntil: dateOf(input.warrantyUntilKey),
-        location: input.location,
+        location,
         custodianMembershipId: input.custodianMembershipId,
         status: input.custodianMembershipId ? "IN_USE" : "IN_STORE",
         condition: input.condition,
@@ -649,6 +836,7 @@ export async function actOnAsset(ctx: ActiveContext, tag: string, input: AssetAc
   const tz = await zoneOf(caller.schoolId);
   const row = await assetByTag(caller.schoolId, tag);
   if (row.status === "DISPOSED") throw new RuleRefusal("inventory.refuseDisposed", 409, { tag: row.tagNumber });
+  const location = input.location ? await placeName(caller.schoolId, input.location) : undefined;
   const data: Record<string, unknown> = {};
   let kind: "ASSIGNED" | "MOVED" | "REPAIR" | "REPAIRED" | "AUDITED" | "DISPOSED";
   switch (input.action) {
@@ -658,13 +846,13 @@ export async function actOnAsset(ctx: ActiveContext, tag: string, input: AssetAc
       if (row.status === "REPAIR") throw new RuleRefusal("inventory.refuseInRepair", 409, { tag: row.tagNumber });
       data.custodianMembershipId = input.custodianMembershipId;
       data.status = input.custodianMembershipId ? "IN_USE" : "IN_STORE";
-      if (input.location) data.location = input.location;
+      if (location) data.location = location;
       kind = "ASSIGNED";
       break;
     }
     case "MOVE":
-      if (!input.location) throw new RuleRefusal("inventory.refuseNoLocation", 422, undefined, "location");
-      data.location = input.location;
+      if (!location) throw new RuleRefusal("inventory.refuseNoLocation", 422, undefined, "location");
+      data.location = location;
       kind = "MOVED";
       break;
     case "REPAIR":
@@ -681,7 +869,7 @@ export async function actOnAsset(ctx: ActiveContext, tag: string, input: AssetAc
     case "AUDIT":
       data.lastAuditedAt = new Date();
       if (input.condition) data.condition = input.condition;
-      if (input.location) data.location = input.location;
+      if (location) data.location = location;
       kind = "AUDITED";
       break;
     case "DISPOSE":
@@ -698,19 +886,32 @@ export async function actOnAsset(ctx: ActiveContext, tag: string, input: AssetAc
     if (moved.count === 0) throw new RuleRefusal("inventory.refuseChanged", 409, { tag: row.tagNumber });
     await tx.assetEvent.create({ data: { schoolId: caller.schoolId, assetId: row.id, kind, note: input.note, byUserId: caller.user.id } });
   });
-  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: `inventory.asset.${input.action.toLowerCase()}`, targetType: "Asset", targetId: row.id, meta: { tag: row.tagNumber, location: input.location ?? null, custodian: input.custodianMembershipId === undefined ? undefined : Boolean(input.custodianMembershipId) } });
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: `inventory.asset.${input.action.toLowerCase()}`, targetType: "Asset", targetId: row.id, meta: { tag: row.tagNumber, location: location ?? null, custodian: input.custodianMembershipId === undefined ? undefined : Boolean(input.custodianMembershipId) } });
   return assetView(await assetByTag(caller.schoolId, row.tagNumber), todayKey(tz), tz);
 }
 
-/** The rows a tag sheet prints: every asset not disposed of, or those at one place. */
-export async function tagSheetAssets(ctx: ActiveContext, filter: { location?: string } = {}): Promise<{ schoolName: string; assets: { tagNumber: string; name: string; location: string }[] }> {
+/** One PDF of tags holds this many, as each has a QR code to draw; a longer register prints as several parts, each saying which it is. */
+export const TAG_SHEET_MAX = 400;
+const tagWhere = (schoolId: string, places?: string[]) => ({ schoolId, status: { not: "DISPOSED" }, ...(places ? { location: { in: places } } : {}) });
+
+/** How many tags there are to print, for the page's links to each part. */
+export async function tagSheetTotal(ctx: ActiveContext): Promise<number> {
   const caller = await office(ctx, true);
-  const [school, assets] = await Promise.all([
+  return db.asset.count({ where: tagWhere(caller.schoolId) });
+}
+
+/** The rows a tag sheet prints: the assets not disposed of, or those at one place, a part of them at a time. */
+export async function tagSheetAssets(ctx: ActiveContext, filter: { location?: string; part?: number } = {}): Promise<{ schoolName: string; assets: { tagNumber: string; name: string; location: string }[]; from: number; total: number }> {
+  const caller = await office(ctx, true);
+  const where = tagWhere(caller.schoolId, filter.location ? await namesForPlace(caller.schoolId, filter.location) : undefined);
+  const skip = ((filter.part ?? 1) - 1) * TAG_SHEET_MAX;
+  const [school, total, assets] = await Promise.all([
     db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { name: true } }),
-    db.asset.findMany({ where: { schoolId: caller.schoolId, status: { not: "DISPOSED" }, ...(filter.location ? { location: filter.location } : {}) }, orderBy: { tagNumber: "asc" }, take: 400, select: { tagNumber: true, name: true, location: true } }),
+    db.asset.count({ where }),
+    db.asset.findMany({ where, orderBy: { tagNumber: "asc" }, skip, take: TAG_SHEET_MAX, select: { tagNumber: true, name: true, location: true } }),
   ]);
-  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.tags.print", targetType: "School", targetId: caller.schoolId, meta: { count: assets.length, location: filter.location ?? null } });
-  return { schoolName: school.name, assets };
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.tags.print", targetType: "School", targetId: caller.schoolId, meta: { count: assets.length, total, part: filter.part ?? 1, location: filter.location ?? null } });
+  return { schoolName: school.name, assets, from: skip + 1, total };
 }
 
 /* --------------------------------------------------------------- requests */
@@ -767,7 +968,7 @@ export async function decideRequest(ctx: ActiveContext, input: { requestId: stri
     const claimed = await tx.inventoryRequest.updateMany({ where: { id: req.id, status: "PENDING" }, data: { status: input.decision === "FULFIL" ? "FULFILLED" : "DECLINED", decidedByUserId: caller.user.id, decidedAt: new Date(), decisionNote: input.note || null } });
     if (claimed.count === 0) throw new RuleRefusal("inventory.refuseAnswered", 409);
     if (input.decision === "FULFIL" && req.itemId) {
-      await applyMovement(tx, { schoolId: caller.schoolId, itemId: req.itemId, kind: "ISSUE", delta: -req.quantity, location: input.location, toMembershipId: req.requesterMembershipId, reference: "request", note: input.note, requestId: req.id, byUserId: caller.user.id });
+      await applyAtPlace(tx, { schoolId: caller.schoolId, itemId: req.itemId, kind: "ISSUE", delta: -req.quantity, location: input.location, toMembershipId: req.requesterMembershipId, reference: "request", note: input.note, requestId: req.id, byUserId: caller.user.id });
     }
   });
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: input.decision === "FULFIL" ? "inventory.request.fulfil" : "inventory.request.decline", targetType: "InventoryRequest", targetId: req.id, meta: { issued: Boolean(req.itemId && input.decision === "FULFIL") } });
@@ -811,10 +1012,11 @@ export async function inventoryReports(ctx: ActiveContext): Promise<InventoryRep
   const tz = await zoneOf(caller.schoolId);
   const asOf = todayKey(tz);
   const since = new Date(Date.now() - 366 * 86_400_000);
-  const [stock, issued, assets] = await Promise.all([
+  const [stock, issued, assets, { roomOf }] = await Promise.all([
     db.inventoryStock.findMany({ where: { schoolId: caller.schoolId, quantity: { not: 0 } }, select: { location: true, quantity: true, item: { select: { code: true, name: true, unit: true } } } }),
     db.stockMovement.findMany({ where: { schoolId: caller.schoolId, kind: { in: ["ISSUE", "WRITE_OFF", "RETURN"] }, at: { gte: since } }, select: { kind: true, delta: true, at: true, item: { select: { code: true, name: true, unit: true } } } }),
     db.asset.findMany({ where: { schoolId: caller.schoolId, status: { not: "DISPOSED" } }, select: ASSET_SELECT }),
+    placesByRoom(caller.schoolId),
   ]);
   const consumption = new Map<string, { month: string; itemCode: string; itemName: string; unit: string; issued: number; writtenOff: number }>();
   for (const m of issued) {
@@ -831,11 +1033,12 @@ export async function inventoryReports(ctx: ActiveContext): Promise<InventoryRep
   const byLocation = new Map<string, { location: string; count: number; costPaise: number; bookValuePaise: number }>();
   const byCustodian = new Map<string, { membershipId: string | null; name: string | null; count: number; bookValuePaise: number }>();
   for (const a of views) {
-    const l = byLocation.get(a.location) ?? { location: a.location, count: 0, costPaise: 0, bookValuePaise: 0 };
+    const place = roomOf(a.location)?.name ?? a.location;
+    const l = byLocation.get(place) ?? { location: place, count: 0, costPaise: 0, bookValuePaise: 0 };
     l.count += 1;
     l.costPaise += a.costPaise;
     l.bookValuePaise += a.bookValuePaise;
-    byLocation.set(a.location, l);
+    byLocation.set(place, l);
     const k = a.custodianMembershipId ?? "";
     const c = byCustodian.get(k) ?? { membershipId: a.custodianMembershipId, name: a.custodianName, count: 0, bookValuePaise: 0 };
     c.count += 1;
@@ -856,11 +1059,15 @@ export async function inventoryReports(ctx: ActiveContext): Promise<InventoryRep
 /** The auditor's fixed-asset register: every asset with its cost, the depreciation to date and what it is worth, disposed ones included. Audited. */
 export async function fixedAssetRegisterExport(ctx: ActiveContext): Promise<{ filename: string; csv: string; rows: number }> {
   const caller = await office(ctx, true);
-  const { assets, asOf } = await listAssets(ctx);
+  const tz = await zoneOf(caller.schoolId);
+  const asOf = todayKey(tz);
   const rupees = (p: number) => (p / 100).toFixed(2);
   // The auditor's columns (module-file-headings.ts), the book value's dated to the day it is worked out to.
   const headers = FILE_HEADINGS.FIXED_ASSETS.map((h, n) => (n === FILE_HEADINGS.FIXED_ASSETS.length - 2 ? `${h} ${asOf} (INR)` : h));
-  const rows = assets.map((a) => rowOf(headers, [a.tagNumber, a.name, a.categoryName ?? "", a.location, a.custodianName ?? "", a.status, a.condition, a.purchaseDateKey ?? "", a.vendorName ?? "", a.warrantyUntilKey ?? "", rupees(a.costPaise), a.method, (a.rateBp / 100).toFixed(2), rupees(a.accumulatedPaise), rupees(a.bookValuePaise), a.disposedAt ? a.disposedAt.slice(0, 10) : ""]));
+  const rows: ReturnType<typeof rowOf>[] = [];
+  for await (const assets of assetBatches(caller.schoolId, {}, asOf, tz)) {
+    rows.push(...assets.map((a) => rowOf(headers, [a.tagNumber, a.name, a.categoryName ?? "", a.location, a.custodianName ?? "", a.status, a.condition, a.purchaseDateKey ?? "", a.vendorName ?? "", a.warrantyUntilKey ?? "", rupees(a.costPaise), a.method, (a.rateBp / 100).toFixed(2), rupees(a.accumulatedPaise), rupees(a.bookValuePaise), a.disposedAt ? dateKeyInZone(new Date(a.disposedAt), tz) : ""])));
+  }
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "inventory.export", targetType: "School", targetId: caller.schoolId, meta: { kind: "fixed-assets", rows: rows.length } });
   return { filename: `fixed-asset-register-${asOf}.csv`, csv: toCsv(rows, headers), rows: rows.length };
 }
@@ -920,7 +1127,7 @@ export async function writeOffBreakage(input: { schoolId: string; itemCode: stri
   const item = await itemByCode(input.schoolId, input.itemCode);
   const result = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
-    return applyMovement(tx, { schoolId: input.schoolId, itemId: item.id, kind: "WRITE_OFF", delta: -Math.abs(input.quantity), location: input.location, toRoom: input.location, reference: "BREAKAGE", note: input.note, byUserId: input.byUserId });
+    return applyAtPlace(tx, { schoolId: input.schoolId, itemId: item.id, kind: "WRITE_OFF", delta: -Math.abs(input.quantity), location: input.location, toRoom: input.location, reference: "BREAKAGE", note: input.note, byUserId: input.byUserId });
   });
   const row = await db.stockMovement.findUniqueOrThrow({ where: { id: result.id }, select: MOVEMENT_SELECT });
   return (await movementViews([row]))[0]!;

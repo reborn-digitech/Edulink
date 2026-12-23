@@ -55,7 +55,7 @@ async function application(status: string, opts: { roundId?: string; programmeId
   return (
     await db.collegeApplication.create({
       data: {
-        schoolId: ids.college!, roundId: opts.roundId ?? ids.round!, programmeId: opts.programmeId ?? ids.p1!, number: 5000 + n, applicantName: `ZZ COM Applicant ${n}`, category: "OPEN", quota: "INSTITUTE", status,
+        schoolId: ids.college!, roundId: opts.roundId ?? ids.round!, programmeId: opts.programmeId ?? ids.p1!, number: 5000 + n, applicantName: `ZZ COM Applicant ${n}`, category: "OPEN", socialCategory: "GENERAL", seatKind: "OPEN", quota: "INSTITUTE", status,
         // Admission needs the applicant's date of birth (decision 0012, (i)).
         birthdate: new Date("2006-05-20T00:00:00Z"),
         antiRaggingStudentAt: new Date(), antiRaggingParentAt: new Date(),
@@ -135,8 +135,8 @@ beforeAll(async () => {
   ids.structure = await structure(ids.year, ids.p1, [["ZZ Term 1", "2026-07-15"], ["ZZ Term 2", "2026-12-15"]]);
   // Last year's structure for BA Economics only: this year's BA intake has none yet (TA-078).
   ids.oldStructure = await structure(ids.lastYear, ids.p2, [["ZZ Old Term 1", "2025-07-15"]]);
-  ids.round = (await db.admissionRound.create({ data: { schoolId: ids.college, programmeId: ids.p1, intakeYear: 2026, kind: "MERIT", name: `ZZ Merit BSc ${STAMP}`, opensAt: new Date("2026-06-01T00:00:00Z"), closesAt: new Date("2027-05-31T23:59:59Z"), seatsJson: JSON.stringify({ OPEN: 50 }) }, select: { id: true } })).id;
-  ids.roundBa = (await db.admissionRound.create({ data: { schoolId: ids.college, programmeId: ids.p2, intakeYear: 2026, kind: "MERIT", name: `ZZ Merit BA ${STAMP}`, opensAt: new Date("2026-06-01T00:00:00Z"), closesAt: new Date("2027-05-31T23:59:59Z"), seatsJson: "{}" }, select: { id: true } })).id;
+  ids.round = (await db.admissionRound.create({ data: { schoolId: ids.college, programmeId: ids.p1, refundRulesJson: JSON.stringify({ rule: "UGC_2018", lastDateKey: LAST_DAY }), intakeYear: 2026, kind: "MERIT", name: `ZZ Merit BSc ${STAMP}`, opensAt: new Date("2026-06-01T00:00:00Z"), closesAt: new Date("2027-05-31T23:59:59Z"), seatsJson: JSON.stringify({ OPEN: 50 }) }, select: { id: true } })).id;
+  ids.roundBa = (await db.admissionRound.create({ data: { schoolId: ids.college, programmeId: ids.p2, refundRulesJson: JSON.stringify({ rule: "UGC_2018", lastDateKey: LAST_DAY }), intakeYear: 2026, kind: "MERIT", name: `ZZ Merit BA ${STAMP}`, opensAt: new Date("2026-06-01T00:00:00Z"), closesAt: new Date("2027-05-31T23:59:59Z"), seatsJson: "{}" }, select: { id: true } })).id;
 });
 
 afterAll(async () => {
@@ -154,11 +154,12 @@ afterAll(async () => {
 describe("TA-077, TA-529: one application, one admission", () => {
   it("TA-077: two admits of one application at once make one student, and both answers name it", async () => {
     const app = await application("FEE_DUE");
-    const number = `2026/${String(5000 + n).padStart(4, "0")}`;
+    // Counted by the applicant's name: the admission number is the college's own series and not the application's number.
+    const name = `ZZ COM Applicant ${n}`;
     // Both calls read FEE_DUE and queue on the college's seat lock, which this test holds until both are waiting.
     const [a, b] = await whileHeld((tx) => tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`college-seats:${ids.college}`}))`, () => [admitStudent(admin(), app), admitStudent(admin(), app)]);
     expect(a!.ok && b!.ok).toBe(true);
-    const students = await db.membership.count({ where: { schoolId: ids.college, role: "STUDENT", pupilRecord: { admissionNumber: number } } });
+    const students = await db.membership.count({ where: { schoolId: ids.college, role: "STUDENT", user: { name } } });
     expect(students).toBe(1);
     expect(valueOf<{ studentMembershipId: string }>(a).studentMembershipId).toBe(valueOf<{ studentMembershipId: string }>(b).studentMembershipId);
   });
@@ -178,7 +179,7 @@ describe("TA-077, TA-529: one application, one admission", () => {
       expect(valueOf<{ receiptSerial: string | null }>(admitted).receiptSerial).toBeTruthy();
     } else {
       expect(admitted!.ok).toBe(false);
-      expect(await db.membership.count({ where: { schoolId: ids.college, role: "STUDENT", pupilRecord: { admissionNumber: `2026/${String(5000 + n).padStart(4, "0")}` }, leftAt: null } })).toBe(0);
+      expect(await db.membership.count({ where: { schoolId: ids.college, role: "STUDENT", user: { name: `ZZ COM Applicant ${n}` }, leftAt: null } })).toBe(0);
     }
   });
 
@@ -307,7 +308,7 @@ describe("TA-079: a cancelled seat leaves the books as the student left", () => 
     const r = await admitStudent(admin(), app);
     expect(r.receiptSerial).toBeTruthy();
     const collectedBefore = (await financeTable(ids.college!, 1)).years[0]!.feesCollectedPaise;
-    await cancelAdmission(admin(), app, { reason: "ZZ took a seat elsewhere", lastDateKey: LAST_DAY });
+    await cancelAdmission(admin(), app, { reason: "ZZ took a seat elsewhere" });
     // The second term, unpaid, is CANCELLED: nothing outstanding, nobody to chase as a defaulter.
     const open = await db.feeDemand.count({ where: { studentMembershipId: r.studentMembershipId, status: { in: ["OPEN", "PART"] } } });
     expect(open).toBe(0);
@@ -325,7 +326,7 @@ describe("TA-079: a cancelled seat leaves the books as the student left", () => 
     const app = await application("FEE_DUE");
     const r = await admitStudent(admin(), app);
     expect(r.receiptSerial).toBeTruthy();
-    await cancelAdmission(admin(), app, { reason: "ZZ took a seat elsewhere", lastDateKey: LAST_DAY });
+    await cancelAdmission(admin(), app, { reason: "ZZ took a seat elsewhere" });
     await recordRefund(accounts(), app, "ZZREFUND2");
     const payments = await db.feePayment.findMany({ where: { schoolId: ids.college, studentMembershipId: r.studentMembershipId }, select: { amountPaise: true, status: true, allocations: { select: { amountPaise: true } }, refunds: { select: { amountPaise: true, status: true } } } });
     expect(payments.length).toBe(1);
@@ -369,7 +370,7 @@ describe("TA-529: a cancel meeting the admission's own fee posting", () => {
       if ((await db.collegeApplication.findUniqueOrThrow({ where: { id: app }, select: { status: true } })).status === "ADMITTED") break;
       await new Promise((res) => setTimeout(res, 100));
     }
-    const cancelled = await cancelAdmission(admin(), app, { reason: "ZZ took a seat elsewhere", lastDateKey: LAST_DAY });
+    const cancelled = await cancelAdmission(admin(), app, { reason: "ZZ took a seat elsewhere" });
     expect(cancelled.status).toBe("CANCELLED");
     release();
     await holder;

@@ -5,6 +5,7 @@ import { notify } from "./notify";
 import { localeForUser, sendParentClaimNotice } from "./email";
 import { AccessError } from "./tenancy";
 import { forSchool, forUser } from "./tenant-context";
+import { institutionKindOf } from "./modules";
 import { syncStandinGuardian } from "./standin-guardian";
 import { storedMarkFollows } from "./under-eighteen";
 import type { ActiveContext } from "./session";
@@ -422,7 +423,7 @@ export async function decideClaim(session: ActiveContext, claimId: string, decis
       url: "/parent",
     }).catch((error) => console.error("[decideClaim] notice failed", error));
     if (claim.claimant.email) {
-      await sendParentClaimNotice(claim.claimant.email, childName, claim.school.name, `${APP_URL}/parent`, await localeForUser(claim.claimantUserId)).catch((error) => console.error("[decideClaim] email failed", error));
+      await sendParentClaimNotice(claim.claimant.email, childName, claim.school.name, `${APP_URL}/parent`, await localeForUser(claim.claimantUserId), await institutionKindOf(pointer.schoolId)).catch((error) => console.error("[decideClaim] email failed", error));
     }
 
     // A FAMILY GUARDIAN'S YES IS TOLD TO THE OFFICE (TA-177; the owner's decision of 14 November 2026): the link does

@@ -28,9 +28,10 @@ export const REASON_KEY: Record<AbsenceReason, TranslationKey> = {
  * day, and the form for another (a day, a coded reason, a line). For a
  * guardian's child or the pupil themselves; the server decides who may file
  * for whom. The GET is this component's own, keyed by the pupil, so the
- * attendance screen around it is not re-read when a note changes.
+ * attendance screen around it is not re-read when a note changes. `college`
+ * words it for a college, where the day's lecturers read the note.
  */
-export function AbsenceNotes({ studentMembershipId, self }: { studentMembershipId: string; self?: boolean }) {
+export function AbsenceNotes({ studentMembershipId, self, college }: { studentMembershipId: string; self?: boolean; college?: boolean }) {
   const t = useT();
   const th = useTheme();
   const { locale } = useLocale();
@@ -52,7 +53,7 @@ export function AbsenceNotes({ studentMembershipId, self }: { studentMembershipI
       setDateKey("");
       setText("");
       setTried(false);
-      setNotice({ tone: "ok", text: t("familyCare.absenceFiled") });
+      setNotice({ tone: "ok", text: t(college ? "familyCare.absenceFiledCollege" : "familyCare.absenceFiled") });
     },
     onError: (e) => setNotice({ tone: "danger", text: e instanceof Refusal ? e.message : t("common.somethingWrong") }),
   });
@@ -65,6 +66,7 @@ export function AbsenceNotes({ studentMembershipId, self }: { studentMembershipI
     onError: (e) => setNotice({ tone: "danger", text: e instanceof Refusal ? e.message : t("common.somethingWrong") }),
   });
   const d = query.data;
+  const sendLabel = t(college ? "familyCare.absenceSendCollege" : "familyCare.absenceSend");
   function submit() {
     setTried(true);
     if (dateBad) return;
@@ -75,7 +77,7 @@ export function AbsenceNotes({ studentMembershipId, self }: { studentMembershipI
     <Card title={t("familyCare.absenceTitle")} testID="absence-notes">
       {d ? (
         <Text variant="xs" tone="muted">
-          {self ? t("familyCare.absenceIntroSelf") : t("familyCare.absenceIntro", { name: d.childName })}
+          {self ? t(college ? "familyCare.absenceIntroSelfCollege" : "familyCare.absenceIntroSelf") : t(college ? "familyCare.absenceIntroCollege" : "familyCare.absenceIntro", { name: d.childName })}
         </Text>
       ) : null}
       {query.isPending ? <Loading /> : null}
@@ -90,7 +92,7 @@ export function AbsenceNotes({ studentMembershipId, self }: { studentMembershipI
       {d ? (
         <>
           {d.notes.length === 0 ? (
-            <Empty icon="calendar" title={t("familyCare.absenceNone")} body={t("familyCare.absenceNoneBody")} action={<Button label={t("familyCare.absenceSend")} variant="secondary" onPress={submit} />} />
+            <Empty icon="calendar" title={t("familyCare.absenceNone")} body={t(college ? "familyCare.absenceNoneBodyCollege" : "familyCare.absenceNoneBody")} action={<Button label={sendLabel} variant="secondary" onPress={submit} />} />
           ) : (
             d.notes.map((note) => (
               <Row
@@ -111,8 +113,8 @@ export function AbsenceNotes({ studentMembershipId, self }: { studentMembershipI
                 <ReasonChip key={code} label={t(REASON_KEY[code])} selected={reason === code} onPress={() => setReason(code)} />
               ))}
             </View>
-            <Field label={t("familyCare.absenceText")} placeholder={t("familyCare.absenceTextPlaceholder")} value={text} onChangeText={setText} maxLength={300} />
-            <Button label={t("familyCare.absenceSend")} busy={file.isPending} onPress={submit} />
+            <Field label={t(college ? "familyCare.absenceTextCollege" : "familyCare.absenceText")} placeholder={t("familyCare.absenceTextPlaceholder")} value={text} onChangeText={setText} maxLength={300} />
+            <Button label={sendLabel} busy={file.isPending} onPress={submit} />
           </View>
         </>
       ) : null}

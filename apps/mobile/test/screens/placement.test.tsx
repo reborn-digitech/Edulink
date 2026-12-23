@@ -68,7 +68,7 @@ describe("a student's placement on the phone (4 Oct 2026)", () => {
     }, { me: atCollege("STUDENT", ON) });
     expect(await screen.findByText("ZZ Analyst d1 · ZZ Zeta Analytics")).toBeTruthy();
     expect(screen.getByText("• CGPA 7.50 is below 8.00")).toBeTruthy();
-    expect(screen.getByText("• 1 live backlogs; this drive takes none")).toBeTruthy();
+    expect(screen.getByText("• Live backlogs: 1; this drive takes none")).toBeTruthy();
     expect(screen.getByText("Shortlisted")).toBeTruthy();
     expect(screen.getByText("Shortlist (round 0) · Through · ZZ Strong basics")).toBeTruthy();
     const apply = screen.getByRole("button", { name: "Apply" });
@@ -302,12 +302,14 @@ describe("the TPO's drive on the phone (5 Oct 2026)", () => {
     }, { me: atCollege("TPO", ON) });
     await fireEvent.press(await screen.findByRole("button", { name: "Record an offer: ZZ Riya" }));
     await fireEvent.changeText(screen.getByLabelText("Package (lakh a year)"), "20");
+    // The form asks what the offer is for before it records one (23 December 2026).
+    await fireEvent.press(screen.getByRole("radio", { name: "Job" }));
     await fireEvent.press(screen.getByRole("button", { name: "Record the offer" }));
     expect(await screen.findByText(SENTENCE)).toBeTruthy();
-    expect(bodies[0]).toEqual({ studentMembershipId: "m1", packageRupees: 2_000_000, letterFileId: null });
+    expect(bodies[0]).toEqual({ studentMembershipId: "m1", packageRupees: 2_000_000, letterFileId: null, kind: "JOB" });
     await fireEvent.press(screen.getByRole("button", { name: "The figure is right: record it" }));
     expect(await screen.findByText("Offer recorded for ZZ Riya; they are told.")).toBeTruthy();
-    expect(bodies[1]).toEqual({ studentMembershipId: "m1", packageRupees: 2_000_000, letterFileId: null, confirmedHigh: true });
+    expect(bodies[1]).toEqual({ studentMembershipId: "m1", packageRupees: 2_000_000, letterFileId: null, kind: "JOB", confirmedHigh: true });
     expect(calls().filter((c) => c.line === "POST /api/v1/placement/drives/d2/offers")).toHaveLength(2);
   });
 

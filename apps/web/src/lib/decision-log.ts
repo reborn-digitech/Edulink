@@ -1,10 +1,11 @@
 import "server-only";
 import type { Prisma } from "@prisma/client";
-import { DECISION_KINDS, type DecisionEntry, type DecisionKind, type Decisions, type DecisionsQuery } from "@edulink/contracts";
+import { DECISION_KINDS, type DecisionEntry, type DecisionKind, type Decisions, type DecisionsQuery, type MarksPlan } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./tenancy";
 import type { ActiveContext } from "./session";
 import { readJson } from "./json";
+import { readMarksPlan } from "./marks-plan";
 import { addDaysToKey, formatDateKey, isDateKey, zonedStartOfDay } from "./dates";
 import { translator, type Translate, type TranslationKey } from "./i18n/dictionary";
 import { normaliseLocale } from "./i18n/locales";
@@ -98,8 +99,8 @@ function whereFor(schoolId: string, userIds: string[], query: DecisionsQuery, ti
 export async function listDecisions(ctx: ActiveContext, query: DecisionsQuery): Promise<Decisions> {
   if (!ctx.schoolId) throw new AccessError("access.noActiveSchoolSelected");
   const { userIds, own } = await actorsFor(ctx);
-  const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } });
-  const t = translator(normaliseLocale(ctx.user.prefs?.locale));
+  const school = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, kind: true } });
+  const t = translator(normaliseLocale(ctx.user.prefs?.locale), school.kind);
   const locale = normaliseLocale(ctx.user.prefs?.locale);
 
   if (userIds.length === 0) return { items: [], nextCursor: null, total: 0, own };
@@ -185,12 +186,12 @@ async function resolveSentences(schoolId: string, rows: Row[], t: Translate, loc
   const studentOf = { select: { user: { select: { name: true, preferredName: true } } } } as const;
   // The college's four (4 Oct 2026): one query per target type, as above.
   const [graces, condonations, concessions, lates] = await Promise.all([
-    graceIds.length ? db.examGrace.findMany({ where: { id: { in: graceIds }, schoolId }, select: { id: true, courseId: true, graceMilli: true, student: studentOf } }) : [],
+    graceIds.length ? db.examGrace.findMany({ where: { id: { in: graceIds }, schoolId }, select: { id: true, courseId: true, partKey: true, graceMilli: true, student: studentOf } }) : [],
     condonationIds.length ? db.attendanceCondonation.findMany({ where: { id: { in: condonationIds }, schoolId }, select: { id: true, student: studentOf } }) : [],
     concessionIds.length ? db.feeConcession.findMany({ where: { id: { in: concessionIds }, schoolId }, select: { id: true, student: studentOf } }) : [],
     lateIds.length ? db.lateRegistration.findMany({ where: { id: { in: lateIds }, schoolId }, select: { id: true, student: studentOf } }) : [],
   ]);
-  const graceCourses = graces.length ? new Map((await db.course.findMany({ where: { id: { in: [...new Set(graces.map((g) => g.courseId))] }, schoolId }, select: { id: true, code: true } })).map((c) => [c.id, c.code])) : new Map<string, string>();
+  const graceCourses = graces.length ? new Map((await db.course.findMany({ where: { id: { in: [...new Set(graces.map((g) => g.courseId))] }, schoolId }, select: { id: true, code: true, marksPlan: true } })).map((c) => [c.id, { code: c.code, plan: readMarksPlan(c.marksPlan) }])) : new Map<string, { code: string; plan: MarksPlan | null }>();
   const graceById = new Map(graces.map((g) => [g.id, g]));
   const studentNameOf = new Map<string, string>([...condonations, ...concessions, ...lates].map((r) => [r.id, personName(r.student.user, t)]));
   const collegeApplicantOf = new Map(
@@ -332,7 +333,9 @@ async function resolveSentences(schoolId: string, rows: Row[], t: Translate, loc
       case "exam.grace.approve":
       case "exam.grace.refuse": {
         const g = graceById.get(id);
-        const vars = { name: personName(g?.student.user, t), course: (g && graceCourses.get(g.courseId)) ?? "—", marks: g ? g.graceMilli / 1000 : Number(meta.graceMilli ?? 0) / 1000 };
+        const course = g && graceCourses.get(g.courseId);
+        const part = course?.plan?.parts.find((p) => p.key === g?.partKey)?.name;
+        const vars = { name: personName(g?.student.user, t), course: course ? (part ? `${course.code} (${part})` : course.code) : "—", marks: g ? g.graceMilli / 1000 : Number(meta.graceMilli ?? 0) / 1000 };
         sentence = row.action === "exam.grace.approve" ? t("decisions.graceApproved", vars) : t("decisions.graceRefused", vars);
         break;
       }

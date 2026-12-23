@@ -5,6 +5,7 @@ import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { myScholarships } from "@/lib/scholarships";
+import { categoryWords } from "@/lib/category-seat";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { PageHeader } from "@/components/ui/page-header";
@@ -14,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { SelectField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
-import { CATEGORY_KEY, CLAIM_STATUS_KEY, Flash, Hidden, NotCollege, SCHEME_KEY, Table, money } from "@/components/college-office/parts";
+import { CATEGORY_KEY, CLAIM_STATUS_KEY, coversWords, Flash, Hidden, missingWords, NotCollege, SCHEME_KEY, Table, money } from "@/components/college-office/parts";
 import { claimDocumentAction } from "../../accounts/actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -38,7 +39,7 @@ export default async function StudentScholarshipsPage({ searchParams }: { search
   const back = "/student/scholarships";
   return (
     <div className="space-y-6">
-      <PageHeader title={t("collegeOffice.navScholarships")} description={s.category ? t("collegeOffice.myCategory", { category: t(CATEGORY_KEY(s.category)) }) : t("collegeOffice.noCategory")} />
+      <PageHeader title={t("collegeOffice.navScholarships")} description={s.socialCategory ? t("collegeOffice.myCategory", { category: categoryWords(t, s.socialCategory) }) : s.category ? t("collegeOffice.feeGroupNotCategory", { group: t(CATEGORY_KEY(s.category)) }) : t("collegeOffice.noCategory")} />
       <Flash ok={sp.ok} error={sp.error} />
       <Card>
         <CardHeader icon={<HandCoinsIcon weight="duotone" className="size-5" />} title={t("collegeOffice.myClaims")} />
@@ -93,9 +94,12 @@ export default async function StudentScholarshipsPage({ searchParams }: { search
           <Table head={[t("collegeOffice.colScheme"), t("collegeOffice.colIncome"), t("collegeOffice.colCovers"), { srOnly: t("qaInterface.colActions") }]}>
             {s.schemes.filter((x) => x.scheme !== "OTHER").map((x) => (
               <tr key={x.scheme}>
-                <td className="py-2 pr-3">{t(SCHEME_KEY(x.scheme))}</td>
+                <td className="py-2 pr-3">
+                  {t(SCHEME_KEY(x.scheme))}
+                  {x.eligible && x.missing?.length ? <span className="block text-xs text-fg-muted">{missingWords(t, x.missing)}</span> : null}
+                </td>
                 <td className="py-2 pr-3 tabular-nums">{x.incomeCeilingRupees === null ? "—" : money(x.incomeCeilingRupees * 100, locale)}</td>
-                <td className="py-2 pr-3 tabular-nums">{x.coversPercent > 0 ? `${x.coversPercent} %` : "—"}</td>
+                <td className="py-2 pr-3 tabular-nums">{coversWords(t, x)}</td>
                 <td className="py-2">{x.eligible ? <Badge tone="ok">{t("collegeOffice.openToYou")}</Badge> : null}</td>
               </tr>
             ))}

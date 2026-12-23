@@ -9,20 +9,22 @@ import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { decideInternshipAction, evaluateInternshipAction } from "@/app/(app)/placement/actions";
 import { INTERNSHIP_KIND_KEY, INTERNSHIP_STATUS_KEY, LINK } from "./parts";
 import { ActionForm } from "@/components/ui/action-form";
+import { Pager } from "@/components/ui/pager";
 
 /**
  * Internships for the people who supervise them (the placement module, 4 Oct
  * 2026): the cell and the HOD approve a proposal naming the faculty member who
  * supervises, or refuse it with a reason; the supervisor, the HOD or the cell
  * record the industry grade, the visit and the viva; the cell or the HOD
- * decide the credits last. Each shows its diary and its files.
+ * decide the credits last. Each shows its diary and its files. `paging` is the
+ * library's page of the whole list, what waits for a decision first.
  */
-export function InternshipStaffList({ internships, t, back, canDecide, supervisors, rule, ruleKinds }: { internships: InternshipView[]; t: Translate; back: string; canDecide: boolean; supervisors: { membershipId: string; name: string }[]; rule: { creditsMin: number; creditsMax: number; hoursMin: number; hoursMax: number }; ruleKinds: readonly InternshipRuleKind[] }) {
+export function InternshipStaffList({ internships, t, back, canDecide, supervisors, rule, ruleKinds, uncapped, paging }: { internships: InternshipView[]; t: Translate; back: string; canDecide: boolean; supervisors: { membershipId: string; name: string }[]; rule: { creditsMin: number; creditsMax: number; hoursMin: number; hoursMax: number }; ruleKinds: readonly InternshipRuleKind[]; uncapped?: boolean; paging?: { page: number; pages: number; from: number; to: number; total: number } }) {
   // The rule each programme follows (TA-469, TA-495): AICTE's where a programme's regulator is AICTE, the scheme's sentence where another regulator's is.
-  const said = [ruleKinds.includes("AICTE") ? t("placement.aicteRule", { creditsMin: rule.creditsMin, creditsMax: rule.creditsMax, hoursMin: rule.hoursMin, hoursMax: rule.hoursMax }) : null, ruleKinds.includes("SCHEME") ? t("placement.internshipRuleGeneral") : null].filter((x): x is string => x !== null);
+  const said = [ruleKinds.includes("AICTE") ? t("placement.aicteRule", { creditsMin: rule.creditsMin, creditsMax: rule.creditsMax, hoursMin: rule.hoursMin, hoursMax: rule.hoursMax }) : null, ruleKinds.includes("SCHEME") ? t("placement.internshipRuleGeneral") : null, uncapped ? t("placement.internshipNoCeiling") : null].filter((x): x is string => x !== null);
   return (
     <Card>
-      <CardHeader icon={<NotebookIcon weight="duotone" className="size-5" />} title={t("placement.internshipsTitle", { count: internships.length })} description={said.join(" ")} />
+      <CardHeader icon={<NotebookIcon weight="duotone" className="size-5" />} title={t("placement.internshipsTitle", { count: paging ? paging.total : internships.length })} description={said.join(" ")} />
       <CardBody className="space-y-4">
         {internships.length === 0 ? <p className="text-sm text-fg-muted">{t("placement.noInternships")}</p> : null}
         {internships.map((i) => (
@@ -57,7 +59,7 @@ export function InternshipStaffList({ internships, t, back, canDecide, superviso
                 <ul className="mt-2 space-y-1 text-xs">
                   {i.diary.map((d, n) => (
                     <li key={n}>
-                      <span className="font-medium">{d.on}</span> · {t("placement.hoursN", { hours: d.hours })} · {d.text}
+                      <span className="font-medium">{isoToDisplayDate(d.on)}</span> · {t("placement.hoursN", { hours: d.hours })} · {d.text}
                     </li>
                   ))}
                 </ul>
@@ -105,7 +107,7 @@ export function InternshipStaffList({ internships, t, back, canDecide, superviso
                 </SelectField>
                 <DateField label={t("placement.fieldVisit")} name="facultyVisitOn" defaultValue={i.facultyVisitAt?.slice(0, 10) ?? ""} />
                 <TextField label={t("placement.fieldViva")} name="vivaMarks" type="number" min="0" max="100" defaultValue={i.vivaMarks ?? ""} />
-                {canDecide ? <TextField label={t("placement.fieldCredits")} name="credits" type="number" min="1" max={i.creditsMax} /> : <span />}
+                {canDecide ? <TextField label={t("placement.fieldCredits")} name="credits" type="number" min="1" max={i.uncapped ? undefined : i.creditsMax} /> : <span />}
                 <Button type="submit" size="sm" variant="secondary" className="sm:justify-self-start">
                   {t("placement.saveEvaluation")}
                 </Button>
@@ -113,6 +115,22 @@ export function InternshipStaffList({ internships, t, back, canDecide, superviso
             ) : null}
           </div>
         ))}
+        {paging ? (
+          <Pager
+            page={paging.page}
+            pages={paging.pages}
+            from={paging.from}
+            to={paging.to}
+            total={paging.total}
+            hrefFor={(page) => (page === 1 ? back : `${back}?page=${page}`)}
+            labels={{
+              previous: t("bankDesk.previousPage"),
+              next: t("bankDesk.nextPage"),
+              range: t("bankDesk.rangeOf", { from: paging.from, to: paging.to, total: paging.total }),
+              pageOf: t("bankDesk.pageOf", { page: paging.page, pages: paging.pages }),
+            }}
+          />
+        ) : null}
       </CardBody>
     </Card>
   );

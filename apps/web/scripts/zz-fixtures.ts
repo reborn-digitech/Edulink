@@ -458,6 +458,8 @@ async function teardown() {
   const users = await db.user.deleteMany({ where: { email: { endsWith: `@${DOMAIN}` } } });
   // expert-registration (15 Oct 2026): a ZZ application is no User, so it goes by its address too.
   await db.expertApplication.deleteMany({ where: { email: { endsWith: `@${DOMAIN}` } } });
+  // A company belongs to no school: the ZZ ones that no drive and no graduate elsewhere names go by their name.
+  await db.company.deleteMany({ where: { name: { startsWith: "ZZ " }, drives: { none: {} }, alumniLinks: { none: {} } } });
   console.log(`\n  Removed ${schools.count} ZZ school(s) and ${users.count} ZZ user(s).\n`);
 }
 

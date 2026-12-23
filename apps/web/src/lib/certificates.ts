@@ -2,24 +2,28 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import type { CertificateIssueInput, CertificateKind, CertificateLayout, CertificateRow, CertificateTemplateSave, CertificateTemplatesView, IssuedCertificateView } from "./certificate-types";
 import { db } from "./db";
-import { forJoinCode } from "./tenant-context";
+import { institutionKindOf } from "./modules";
+import { forJoinCode, forSchool } from "./tenant-context";
 import { examDocumentByCode } from "./exam-document-check";
 import { consentApplies } from "./student-consent";
+import { RuleRefusal } from "./rule-refusal";
 import { AccessError, assertGuardianAccess } from "./tenancy";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { lockTcRegister, registerMax, stayAttendance } from "./school-record";
 import { answerRequest, claimRequestForIssue, requestPurpose } from "./certificate-requests";
 import { ageInYears, dateKeyInZone, isDateKey, todayKey } from "./dates";
-import { allAppointmentPresets, allCollegePresets, allPresets, BLANK, dataFor, fill, fillRows, isStaffKind, parseLayout, parseRows, placeholderFitsKind, placeholderKeys, PLACEHOLDER_KEYS, staffDataFor, STAFF_CERTIFICATE_KINDS, wordsFor, writtenTokens, type PupilFacts, type StaffFacts } from "./certificate-rules";
+import { allAppointmentPresets, allCollegePresets, allPresets, BLANK, dataFor, collegeRows, fill, fillRows, isStaffKind, parseLayout, parseRows, placeholderFitsKind, placeholderKeys, PLACEHOLDER_KEYS, RAGGING_CERTIFICATE_KINDS, staffDataFor, STAFF_CERTIFICATE_KINDS, wordsFor, writtenTokens, type PupilFacts, type StaffFacts, type Words } from "./certificate-rules";
 import type { WordsLocale } from "./words";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import { normaliseLocale } from "@edulink/i18n";
 import { paperSignatures, signOnIssue } from "./signatures";
 import { translator, type TranslationKey } from "./i18n/dictionary";
-import { collegeFacts } from "./college-records";
-import { isCollegeKind } from "./institution";
+import { assertProgrammeFinished, collegeFacts } from "./college-records";
+import { isCollegeKind, type InstitutionKind } from "./institution";
+import { dayKeyOf } from "./joining-day";
+import { designationOnPaper } from "./said";
 
 /**
  * Certificates: the office designs a template once and issues it many times.
@@ -53,32 +57,61 @@ const asLocale = (v: string): WordsLocale => (DOC_LOCALES.includes(v as WordsLoc
 /* Templates                                                                    */
 /* -------------------------------------------------------------------------- */
 
-function templateView(t: { id: string; kind: string; name: string; locale: string; title: string; intro: string; rowsJson: string; outro: string; layoutJson: string; serialPrefix: string; active: boolean; updatedAt: Date; _count: { certificates: number } }) {
-  const words = wordsFor(asLocale(t.locale));
+function templateView(t: { id: string; kind: string; name: string; locale: string; title: string; intro: string; rowsJson: string; outro: string; layoutJson: string; serialPrefix: string; active: boolean; updatedAt: Date; _count: { certificates: number } }, kind: string) {
+  const words = wordsFor(asLocale(t.locale), kind);
   return { id: t.id, kind: t.kind as CertificateKind, name: t.name, locale: asLocale(t.locale), title: t.title, intro: t.intro, rows: parseRows(t.rowsJson), outro: t.outro, layout: parseLayout(t.layoutJson, words), serialPrefix: t.serialPrefix, active: t.active, issuedCount: t._count.certificates, updatedAt: t.updatedAt.toISOString() };
 }
 
-/** The sample pupil the editor shows and its preview is filled with, in one language. */
-function samplePupil(school: { name: string; code: string; addressLine: string | null; city: string | null }, locale: WordsLocale) {
-  const words = wordsFor(locale);
-  const sw = (key: string) => words(`certificateSample.${key}`);
-  return dataFor(
+type SampleSchool = { name: string; code: string; addressLine: string | null; city: string | null; kind: string };
+
+/** The sample member of staff a letter of appointment is previewed with. */
+function sampleStaff(school: SampleSchool, locale: WordsLocale) {
+  const words = wordsFor(locale, school.kind);
+  return staffDataFor(
     {
-      name: sw("name"),
-      studentCode: "STU-2026-0042",
-      birthdateKey: "2016-03-10",
-      ageYears: 10,
-      record: { fatherName: sw("father"), motherName: sw("mother"), placeOfBirth: sw("place"), nationality: sw("nationality"), religion: sw("religion"), caste: sw("caste"), category: sw("category"), motherTongue: sw("motherTongue"), addressLine: sw("address"), city: sw("city"), postalCode: "411001", admissionNumber: "GR-1042", admissionDateKey: "2022-06-15", admittedToGrade: "1", previousSchool: sw("previousSchool"), penNumber: "27250100001" },
-      className: sw("className"),
-      gradeLevel: "4",
-      school: { name: school.name, code: school.code, address: [school.addressLine, school.city].filter(Boolean).join(", ") || null },
+      name: words("certificateSample.mother"),
+      designation: words(isCollegeKind(school.kind) ? "iqac.designation.ASSISTANT_PROFESSOR" : "role.teacher"),
+      department: words("staff.subjectMathematics"),
+      staffNumber: "S-0042",
+      joinedOnKey: "2026-06-15",
+      qualification: words("staff.aq5"),
+      appointmentType: "REGULAR",
+      school: { name: school.name, address: [school.addressLine, school.city].filter(Boolean).join(", ") || null },
       yearName: "2026–27",
-      leaving: { leftOnKey: "2027-04-30", reason: "TRANSFERRED", conduct: "GOOD", destination: sw("destination"), attendance: "192 / 210", lastClass: sw("className") },
-      issue: { dateKey: todayKey("UTC"), serial: "TC/2026–27/0001", purpose: sw("purpose"), remark: BLANK },
+      issue: { dateKey: todayKey("UTC"), serial: "TC/2026–27/0001", purpose: words("certificateSample.purpose"), remark: BLANK },
     },
     locale,
     words,
   );
+}
+
+/** The sample pupil the editor shows and its preview is filled with, in one language: at a college a student of a programme. */
+function samplePupil(school: SampleSchool, locale: WordsLocale) {
+  const college = isCollegeKind(school.kind);
+  const words = wordsFor(locale, school.kind);
+  const sw = (key: string) => words(`certificateSample.${key}`);
+  const className = college ? "FY B.Com. · A" : sw("className");
+  const pupil = dataFor(
+    {
+      name: sw("name"),
+      studentCode: "STU-2026-0042",
+      birthdateKey: college ? "2008-03-10" : "2016-03-10",
+      ageYears: college ? 18 : 10,
+      record: { fatherName: sw("father"), motherName: sw("mother"), placeOfBirth: sw("place"), nationality: sw("nationality"), religion: sw("religion"), caste: sw("caste"), category: sw("category"), motherTongue: sw("motherTongue"), addressLine: sw("address"), city: sw("city"), postalCode: "411001", admissionNumber: "GR-1042", admissionDateKey: "2022-06-15", admittedToGrade: "1", previousSchool: sw("previousSchool"), penNumber: "27250100001" },
+      className,
+      gradeLevel: college ? "1" : "4",
+      school: { name: school.name, code: school.code, address: [school.addressLine, school.city].filter(Boolean).join(", ") || null },
+      yearName: "2026–27",
+      leaving: { leftOnKey: "2027-04-30", reason: "TRANSFERRED", conduct: "GOOD", destination: sw("destination"), attendance: "192 / 210", lastClass: className },
+      issue: { dateKey: todayKey("UTC"), serial: "TC/2026–27/0001", purpose: sw("purpose"), remark: BLANK },
+      ...(college ? { college: { programme: "B.Com.", prn: "2026016400012345", yearOfEntry: "2026–27", yearOfPassing: "2029", result: "FIRST", apaarId: null, abcId: null } } : {}),
+    },
+    locale,
+    words,
+  );
+  // Each list's own values, a detail neither has left blank.
+  const staff = Object.entries(sampleStaff(school, locale)).filter(([key]) => key.startsWith("staff."));
+  return { ...pupil, ...Object.fromEntries(staff) };
 }
 
 /**
@@ -104,14 +137,14 @@ function groupOf(key: string): PaletteGroup {
 }
 export async function templatePalette(ctx: ActiveContext): Promise<PaletteEntry[]> {
   const caller = office(ctx);
-  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { name: true, code: true, addressLine: true, city: true } });
+  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { name: true, code: true, addressLine: true, city: true, kind: true } });
   const locales: WordsLocale[] = ["en", "hi", "mr"];
   const samples = Object.fromEntries(locales.map((l) => [l, samplePupil(school, l)])) as Record<WordsLocale, ReturnType<typeof samplePupil>>;
   const each = (pick: (l: WordsLocale) => string) => Object.fromEntries(locales.map((l) => [l, pick(l)])) as Record<WordsLocale, string>;
   return PLACEHOLDER_KEYS.map((key) => ({
     key,
     group: groupOf(key),
-    labels: each((l) => wordsFor(l)(`certificatePlaceholders.${key.replace(".", "_")}`)),
+    labels: each((l) => wordsFor(l, school.kind)(`certificatePlaceholders.${key.replace(".", "_")}`)),
     samples: each((l) => samples[l][key] ?? BLANK),
   }));
 }
@@ -121,17 +154,17 @@ export async function templatesView(ctx: ActiveContext): Promise<CertificateTemp
   const caller = office(ctx);
   const [rows, school] = await Promise.all([
     db.certificateTemplate.findMany({ where: { schoolId: caller.schoolId }, orderBy: [{ active: "desc" }, { kind: "asc" }, { name: "asc" }], include: { _count: { select: { certificates: true } } } }),
-    db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { name: true, code: true, addressLine: true, city: true, locale: true } }),
+    db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { name: true, code: true, addressLine: true, city: true, locale: true, kind: true } }),
   ]);
   const locale = asLocale(school.locale);
-  const words = wordsFor(locale);
+  const words = wordsFor(locale, school.kind);
   const sample = samplePupil(school, locale);
   // The dictionary's keys cannot hold a dot, so "pupil.name" is looked up as "pupil_name".
   const placeholders = PLACEHOLDER_KEYS.map((key) => ({ key, label: words(`certificatePlaceholders.${key.replace(".", "_")}`), sample: sample[key] ?? BLANK }));
-  // A college is offered its own presets beside the school's (4 Oct 2026).
-  const college = isCollegeKind((await db.school.findUnique({ where: { id: caller.schoolId }, select: { kind: true } }))?.kind ?? "SCHOOL");
+  // A college is offered its own presets alone: a school's speak of the pupil, a guardian and a class.
+  const college = isCollegeKind(school.kind);
   // The appointment letter (risks batch 5A, 5 Oct 2026) is offered at a school and a college alike.
-  return { templates: rows.map(templateView), presets: [...(college ? [...allPresets(), ...allCollegePresets()] : allPresets()), ...allAppointmentPresets()], placeholders };
+  return { templates: rows.map((row) => templateView(row, school.kind)), presets: [...(college ? allCollegePresets() : allPresets(school.kind)), ...allAppointmentPresets(school.kind)], placeholders };
 }
 
 /** Create, or replace by id. The name is unique per school; a template issued from may still be reworded, because issued documents keep their own wording. */
@@ -152,12 +185,13 @@ export async function saveTemplate(ctx: ActiveContext, input: CertificateTemplat
   // A staff paper names the staff record and a pupil's paper the pupil's (risks batch 5A): the other's details would print a dash.
   const misfit = [...new Set([input.title, input.intro, input.outro, ...input.rows.map((r) => r.value)].flatMap(placeholderKeys))].filter((key) => !placeholderFitsKind(key, input.kind));
   if (misfit.length > 0) throw new AccessError("certificates.unknownDetails", "FORBIDDEN", { list: misfit.map((k) => `[[${k}]]`).join(", ") });
+  const place = (await institutionKindOf(caller.schoolId)) ?? "SCHOOL";
   const data = { kind: input.kind, name: input.name, locale: input.locale, title: input.title, intro: input.intro, rowsJson: JSON.stringify(input.rows), outro: input.outro, layoutJson: JSON.stringify(input.layout), serialPrefix: input.serialPrefix.toUpperCase(), active: input.active };
   const clash = await db.certificateTemplate.findFirst({ where: { schoolId: caller.schoolId, name: input.name, ...(templateId ? { id: { not: templateId } } : {}) }, include: { _count: { select: { certificates: true } } } });
   if (clash) {
     // The same template sent again, word for word, is the one that stands; a different one under a taken name is refused.
     const same = !templateId && (Object.keys(data) as (keyof typeof data)[]).every((k) => clash[k] === data[k]);
-    if (same) return templateView(clash);
+    if (same) return templateView(clash, place);
     throw new AccessError("certificates.nameTaken");
   }
   let row;
@@ -169,7 +203,7 @@ export async function saveTemplate(ctx: ActiveContext, input: CertificateTemplat
     row = await db.certificateTemplate.create({ data: { schoolId: caller.schoolId, createdByUserId: caller.user.id, ...data }, include: { _count: { select: { certificates: true } } } });
   }
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "certificate.template", targetType: "CertificateTemplate", targetId: row.id, meta: { kind: input.kind, locale: input.locale, rows: input.rows.length, created: !templateId } });
-  return templateView(row);
+  return templateView(row, place);
 }
 
 /** Retire a template: it is offered no more; the certificates issued from it stand. */
@@ -189,13 +223,13 @@ export async function archiveTemplate(ctx: ActiveContext, templateId: string) {
 const key = (d: Date | null | undefined) => (d ? d.toISOString().slice(0, 10) : null);
 
 /** Everything a template may name about one pupil, gathered once. */
-async function factsFor(schoolId: string, studentMembershipId: string, issue: PupilFacts["issue"], leftOn: string | undefined): Promise<PupilFacts> {
+async function factsFor(schoolId: string, studentMembershipId: string, issue: PupilFacts["issue"], leftOn: string | undefined, words: Words): Promise<PupilFacts> {
   const [pupil, school, year] = await Promise.all([
     db.membership.findFirst({
       where: { id: studentMembershipId, schoolId, role: "STUDENT" },
       select: { studentCode: true, gradeLevel: true, joinedAt: true, leftAt: true, user: { select: { name: true, birthdate: true, penNumber: true } }, pupilRecord: true, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true, gradeLevel: true } } }, take: 1 }, schoolRecord: true, scheduledDeparture: true },
     }),
-    db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { name: true, code: true, addressLine: true, city: true, region: true, postalCode: true, timezone: true } }),
+    db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { name: true, code: true, addressLine: true, city: true, region: true, postalCode: true, timezone: true, kind: true } }),
     db.academicYear.findFirst({ where: { schoolId, isCurrent: true }, select: { name: true } }),
   ]);
   if (!pupil) throw new AccessError("certificates.notAPupil", "NOT_FOUND");
@@ -208,8 +242,9 @@ async function factsFor(schoolId: string, studentMembershipId: string, issue: Pu
   // Attendance over the WHOLE stay, to the leaving day or today — the leaving
   // certificate's own figure, so a pupil who left in an earlier year has one.
   const today = todayKey(school.timezone);
-  const stay = await stayAttendance(schoolId, studentMembershipId, leftOnKey && leftOnKey < today ? leftOnKey : today, { joinedAt: pupil.joinedAt, admissionDate: r?.admissionDate ?? null, timezone: school.timezone });
-  const attendance = stay.marked > 0 ? `${stay.present} / ${stay.marked}` : null;
+  const stay = await stayAttendance(schoolId, studentMembershipId, leftOnKey && leftOnKey < today ? leftOnKey : today, { joinedAt: pupil.joinedAt, admissionDate: r?.admissionDate ?? null, timezone: school.timezone, college: isCollegeKind(school.kind) });
+  // A college's figure says what it counts: the row's own label is about days at a school.
+  const attendance = stay.marked === 0 ? null : isCollegeKind(school.kind) ? words("certificateDefaults.lecturesOf", { present: stay.present, marked: stay.marked }) : `${stay.present} / ${stay.marked}`;
   // The day of issue in the school's zone, as a UTC-midnight instant to age a UTC-midnight birthday against.
   const issuedOn = new Date(`${issue.dateKey}T00:00:00Z`);
   return {
@@ -259,9 +294,9 @@ export async function issueCertificate(ctx: ActiveContext, input: CertificateIss
   if (input.leftOn !== undefined && input.leftOn !== "" && !isDateKey(input.leftOn)) throw new AccessError("refusal.leaveDateInvalid");
   const year = await db.academicYear.findFirst({ where: { schoolId: caller.schoolId, isCurrent: true }, select: { id: true, name: true } });
   if (!year) throw new AccessError("certificates.noYear");
-  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true } });
+  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true, kind: true } });
   const locale = asLocale(template.locale);
-  const words = wordsFor(locale);
+  const words = wordsFor(locale, school.kind);
   const prefix = template.serialPrefix.toUpperCase();
   const dateKey = todayKey(school.timezone);
 
@@ -270,7 +305,15 @@ export async function issueCertificate(ctx: ActiveContext, input: CertificateIss
   // would run on another connection, outside the tenant's context.
   // Issued from an ask: the ask's purpose stands unless the office wrote one.
   const purpose = input.purpose?.trim() || (input.requestId ? await requestPurpose(caller.schoolId, input.requestId) : null);
-  const facts = await factsFor(caller.schoolId, input.studentMembershipId, { dateKey, serial: "", purpose, remark: input.remark?.trim() || null }, input.leftOn);
+  const facts = await factsFor(caller.schoolId, input.studentMembershipId, { dateKey, serial: "", purpose, remark: input.remark?.trim() || null }, input.leftOn, words);
+  const onOfficeWord = await assertProgrammeFinished(caller.schoolId, input.studentMembershipId, template.kind, input.earlierTermsChecked);
+  // RAGGING AND VIOLENT BEHAVIOUR (EXAM-12): the office's own yes or no to each, asked for this paper and kept in its dataJson. No complaint is read
+  // for it, and without an answer there is no paper: a line that said "none" by itself would be nobody's word.
+  const asks = Boolean(facts.college) && RAGGING_CERTIFICATE_KINDS.includes(template.kind as CertificateKind);
+  if (asks && !input.ragging) throw new RuleRefusal("certificates.refuseRaggingUnanswered", 422, undefined, "ragging");
+  if (asks && !input.behaviour) throw new RuleRefusal("certificates.refuseBehaviourUnanswered", 422, undefined, "behaviour");
+  const conduct = asks ? { ragging: input.ragging!, behaviour: input.behaviour! } : null;
+  const answers = { ...conduct, ...(onOfficeWord ? { earlierTermsChecked: { byUserId: caller.user.id, at: new Date().toISOString() } } : {}) };
   const outcome = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     // Issued from an ask: the ask is claimed first, under its own lock, so two presses make one paper (QA-12).
@@ -302,7 +345,8 @@ export async function issueCertificate(ctx: ActiveContext, input: CertificateIss
     })();
     const data = { ...dataFor({ ...facts, issue: { ...facts.issue, serial } }, locale, words) };
     const intro = fill(template.intro, data);
-    const rows = fillRows(parseRows(template.rowsJson), data);
+    const asked = parseRows(template.rowsJson);
+    const rows = fillRows(facts.college ? collegeRows(asked, data, conduct, words) : asked, data);
     const outro = fill(template.outro, data);
     const missing = [...new Set([...intro.missing, ...rows.missing, ...outro.missing])];
     const title = fill(template.title, data).text;
@@ -323,7 +367,7 @@ export async function issueCertificate(ctx: ActiveContext, input: CertificateIss
         rowsJson: JSON.stringify(rows.rows),
         outro: outro.text,
         layoutJson: template.layoutJson,
-        dataJson: JSON.stringify({ ...data, missing }),
+        dataJson: JSON.stringify({ ...data, missing, ...answers }),
         purpose,
         remark: input.remark?.trim() || null,
         code: newCode(),
@@ -338,7 +382,7 @@ export async function issueCertificate(ctx: ActiveContext, input: CertificateIss
   if (outcome.already) return certificateView(ctx, outcome.id);
   const issued = outcome;
 
-  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "certificate.issue", targetType: "IssuedCertificate", targetId: issued.id, meta: { kind: template.kind, locale, serial: issued.serial, templateId: template.id, requestId: input.requestId ?? null } });
+  await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "certificate.issue", targetType: "IssuedCertificate", targetId: issued.id, meta: { kind: template.kind, locale, serial: issued.serial, templateId: template.id, requestId: input.requestId ?? null, ...(onOfficeWord ? { earlierTermsChecked: true } : {}) } });
   // The issuer's own signature on the lines that are theirs, a wait on the lines that are somebody else's, and the seal.
   await signOnIssue(ctx, { kind: "CERTIFICATE", id: issued.id, schoolId: caller.schoolId, title: issued.title, studentName: facts.name }, parseLayout(template.layoutJson, words));
   // An adult at a college: the paper is theirs, and their guardian is neither told nor shown it (mayRead; campaign S-2).
@@ -432,7 +476,7 @@ export async function certificateView(ctx: ActiveContext, certificateId: string)
     intro: cert.intro,
     rows: parseRows(cert.rowsJson),
     outro: cert.outro,
-    layout: parseLayout(cert.layoutJson, wordsFor(asLocale(cert.locale))),
+    layout: parseLayout(cert.layoutJson, wordsFor(asLocale(cert.locale), await institutionKindOf(cert.schoolId))),
     purpose: cert.purpose,
     remark: cert.remark,
     studentMembershipId: cert.studentMembershipId,
@@ -451,6 +495,12 @@ export async function certificateView(ctx: ActiveContext, certificateId: string)
     missing,
     canRevoke: (ctx.role === "ADMIN" || ctx.role === "PRINCIPAL") && !cert.revokedAt,
   };
+}
+
+/** The kind of the institution that issued a paper: what is printed around its own text (who signed, how to check it) is in a college's words on a college's paper. */
+export async function paperKindOf(certificateId: string): Promise<InstitutionKind | null> {
+  const row = await db.issuedCertificate.findUnique({ where: { id: certificateId }, select: { schoolId: true } });
+  return row ? institutionKindOf(row.schoolId) : null;
 }
 
 const listRow = (c: { id: string; kind: string; locale: string; serial: string; title: string; studentMembershipId: string; studentName: string | null; issuedAt: Date; revokedAt: Date | null; student: { user: { name: string } } }) => ({
@@ -516,7 +566,7 @@ export async function verifyByCode(code: string) {
   // document's own snapshot carries the school's name as it was when the paper was printed.
   // Bound by the code itself (IssuedCertificate is CODE_READABLE in gen-rls.ts): with no
   // tenant and no code bound the policy shows nothing, and every printed QR read "not valid".
-  const cert = await forJoinCode(clean, () => db.issuedCertificate.findUnique({ where: { code: clean }, select: { kind: true, serial: true, locale: true, issuedAt: true, revokedAt: true, dataJson: true } }));
+  const cert = await forJoinCode(clean, () => db.issuedCertificate.findUnique({ where: { code: clean }, select: { schoolId: true, kind: true, serial: true, locale: true, issuedAt: true, revokedAt: true, dataJson: true } }));
   if (!cert) {
     // A college's grade card, transcript or degree typed into the same check
     // (A3-journeys-21): found by its code alone, named by `examKind`.
@@ -532,12 +582,14 @@ export async function verifyByCode(code: string) {
   } catch {
     schoolName = null;
   }
+  // Signed out, no school's row can be read, so the kind of the place is read as the server, for the paper's words alone.
+  const place = await forSchool(cert.schoolId, () => institutionKindOf(cert.schoolId));
   // The KIND'S name, never the filled title: a template's title may read
   // "Bonafide certificate of [[pupil.name]]", and the public check page is
   // for anyone holding the code — a landlord, a bank — who learns the paper
   // is real and nothing about the child. In the paper's own language.
   const kind = cert.kind as CertificateKind;
-  return { valid: !cert.revokedAt, kind, serial: cert.serial, title: kindLabel(kind, cert.locale), schoolName, issuedAt: cert.issuedAt.toISOString(), revokedAt: cert.revokedAt?.toISOString() ?? null };
+  return { valid: !cert.revokedAt, kind, place, serial: cert.serial, title: kindLabel(kind, cert.locale, place), schoolName, issuedAt: cert.issuedAt.toISOString(), revokedAt: cert.revokedAt?.toISOString() ?? null };
 }
 
 const KIND_LABEL_KEY: Record<CertificateKind, TranslationKey> = {
@@ -553,8 +605,8 @@ const KIND_LABEL_KEY: Record<CertificateKind, TranslationKey> = {
   APPOINTMENT: "certificateDefaults.titleAppointment",
 };
 
-function kindLabel(kind: CertificateKind, locale: string): string {
-  return translator(normaliseLocale(locale))(KIND_LABEL_KEY[kind] ?? "certificates.kindCustom");
+function kindLabel(kind: CertificateKind, locale: string, place: string | null): string {
+  return translator(normaliseLocale(locale), place)(KIND_LABEL_KEY[kind] ?? "certificates.kindCustom");
 }
 
 export type { CertificateLayout, CertificateRow };
@@ -580,7 +632,7 @@ const STAFF_ROLES: readonly Role[] = ["TEACHER", "PRINCIPAL", "ADMIN", "DRIVER",
 
 async function staffFactsFor(schoolId: string, membershipId: string, issue: StaffFacts["issue"]): Promise<StaffFacts> {
   const [member, school, year] = await Promise.all([
-    db.membership.findFirst({ where: { id: membershipId, schoolId, role: { in: [...STAFF_ROLES] } }, select: { title: true, joinedAt: true, user: { select: { name: true } }, staffRecord: { select: { staffNumber: true, designation: true, qualification: true, joinedOn: true, appointmentType: true, academicQualification: true } } } }),
+    db.membership.findFirst({ where: { id: membershipId, schoolId, role: { in: [...STAFF_ROLES] } }, select: { title: true, joinedAt: true, user: { select: { name: true } }, staffRecord: { select: { staffNumber: true, designation: true, qualification: true, joinedOn: true, appointmentType: true, academicQualification: true } }, facultyRecord: { select: { joinedOn: true } } } }),
     db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { name: true, addressLine: true, city: true, region: true, postalCode: true, timezone: true } }),
     db.academicYear.findFirst({ where: { schoolId, isCurrent: true }, select: { name: true } }),
   ]);
@@ -588,10 +640,11 @@ async function staffFactsFor(schoolId: string, membershipId: string, issue: Staf
   const head = await db.department.findFirst({ where: { schoolId, hodMembershipId: membershipId }, select: { name: true } });
   const dept = head ?? (await db.departmentFaculty.findUnique({ where: { membershipId }, select: { department: { select: { name: true } } } }))?.department ?? null;
   const r = member.staffRecord;
-  const joined = r?.joinedOn ? r.joinedOn.toISOString().slice(0, 10) : dateKeyInZone(member.joinedAt, school.timezone);
+  // A blank staff record reads the day on the faculty record, before the day the account was made.
+  const joined = dayKeyOf(r?.joinedOn) ?? member.facultyRecord?.joinedOn ?? dateKeyInZone(member.joinedAt, school.timezone);
   return {
     name: member.user.name,
-    designation: r?.designation ?? member.title ?? null,
+    designation: designationOnPaper(r?.designation) ?? member.title ?? null,
     department: dept?.name ?? null,
     staffNumber: r?.staffNumber ?? null,
     joinedOnKey: joined,
@@ -612,9 +665,9 @@ export async function issueAppointmentLetter(ctx: ActiveContext, input: { templa
   if (!isStaffKind(template.kind)) throw new AccessError("appointmentLetters.refuseNotAppointment");
   const year = await db.academicYear.findFirst({ where: { schoolId: caller.schoolId, isCurrent: true }, select: { id: true, name: true } });
   if (!year) throw new AccessError("certificates.noYear");
-  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true } });
+  const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true, kind: true } });
   const locale = asLocale(template.locale);
-  const words = wordsFor(locale);
+  const words = wordsFor(locale, school.kind);
   const prefix = template.serialPrefix.toUpperCase();
   const purpose = input.purpose?.trim() || null;
   const remark = input.remark?.trim() || null;

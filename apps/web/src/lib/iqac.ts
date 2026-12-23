@@ -1,34 +1,62 @@
 import "server-only";
+import type { Prisma } from "@prisma/client";
 import { spreadHeldPan, writePan } from "./pan";
+import { collegeZone, isFullTime, leftOutOf as teachersTakenOff, leftOutReason, staffOf } from "./on-the-rolls";
+import { carryJoiningDay, dayKeyOf, joiningDay, recordsDifferLines, recordsThatDiffer } from "./joining-day";
 import { createHash, createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
 import {
   applicableFilings,
   NAAC_FRAMEWORKS,
   REGULATOR_CALENDAR,
-  NIRF_PARAMETERS,
+  REGULATOR_DEADLINES,
+  deadlineApplies,
+  deadlineWindows,
+  windowFiled,
+  withNotices,
   SURVEY_QUESTIONS,
+  ACTIVITY_MARKS,
+  AWARENESS_SUBJECTS,
   IQAC_ENTERED_INPUTS,
+  IQAC_OPTION_LISTS,
   GRIEVANCE_LIMIT_WORKING_DAYS,
   frameworkForKind,
+  NAAC_FORMULA_IDS,
+  NAAC_SCALES,
+  SCHOLARSHIP_SCHEMES,
+  NEWER_LIST,
+  OLDER_LIST,
+  type ActivityMark,
   type NaacFramework,
-  type NaacFrameworkCode,
+  type NaacListCode,
+  type NaacMetric,
   type IqacMetricView,
   type IqacPredictor,
   type IqacCycle,
+  type IqacOptionList,
   type IqacOverview,
+  type RegulatorNoticeDates,
+  type StreamCode,
   type SurveyKind,
+  type CommitteeKind,
+  type CommitteeMemberPick,
+  type GRIEVANCE_KINDS,
+  COMMITTEE_STAFF_ROLES,
 } from "@edulink/contracts";
 import type { z } from "zod";
 import type {
   activitySaveSchema,
+  committeeChangeSchema,
+  committeeMeetingChangeSchema,
   committeeMeetingSaveSchema,
   committeeSaveSchema,
   facultyRecordSaveSchema,
   grievanceActionSchema,
+  grievanceDeskSchema,
   grievanceFileSchema,
   researchItemSaveSchema,
   surveySaveSchema,
   iqacScoreSchema,
+  iqacYearlyAnswerSchema,
   iqacInputsSaveSchema,
   actionTakenSaveSchema,
 } from "@edulink/contracts";
@@ -36,40 +64,64 @@ import { db } from "./db";
 import { forSchool } from "./tenant-context";
 import { AccessError } from "./tenancy";
 import { RuleRefusal } from "./rule-refusal";
-import { assertModuleOn, isModuleOn } from "./modules";
+import { assertCollege, assertModuleOn, isModuleOn } from "./modules";
 import { audit } from "./audit";
 import { notify } from "./notify";
-import { addDaysToKey, parseTeachingDays, todayKey } from "./dates";
+import { addDaysToKey, parseTeachingDays, todayKey, zonedStartOfDay } from "./dates";
+import { appealMyComplaint, casesOfOldComplaints, COMPLAINT_ROLES, fileComplaint, isComplaintKind } from "./cases/party";
+import { deskComplaints, openComplaints, ownTimes } from "./cases/totals";
+import { notNamedIn } from "./cases/access";
+import { deleteStoredFile } from "./storage";
 import { closedDayKeys, listHolidays } from "./holidays";
 import { readJsonArray } from "./json";
-import { getT } from "./i18n/server";
+import { getLocale, getT } from "./i18n/server";
+import { labelSaid } from "./said";
 import type { Translate, TranslationKey } from "./i18n/dictionary";
 import { sealingAvailable } from "./secret-box";
 import { readFeesSecretKey } from "./env";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
-import { streamsOf } from "./streams";
+import { collegesWithAicteProgramme, streamsOf } from "./streams";
+import { enteredNotices } from "./regulator-calendar";
+import { applicationFor, yearlyApplications } from "./approval-reminders";
 import {
   FORMULAS,
+  COUNTED_ANSWERS,
+  NOT_LAST_YEAR,
   SURVEY_MIN_RESPONSES,
   addWorkingDays,
   type WorkingCalendar,
   aggregate,
+  bandText,
   cgpaOf,
   cheapest,
+  countedIn,
   evaluate,
-  gainPerUnit,
   gradeOf,
+  leftOutBySheet,
   nextBand,
   overallMean,
   round2,
+  scaleOf,
+  shareBeforeCut,
+  shownAsNone,
   totalWeight,
   weightedScore,
   type Facts,
 } from "./iqac-rules";
-import { gatherFacts, nirfFacts, readEntered, type EvidenceRow, type FactReason, type FactSource } from "./iqac-facts";
-import { nirfScore } from "./accreditation-insights";
-import { CONFIDENTIAL_COMMITTEES, confidentialMinutes } from "./iqac-confidential";
+import { yearsToType } from "./iqac-facts/campus";
+import { GREEN_KINDS } from "./iqac-facts/entered";
+import { figuresTooLarge, spentTooLarge } from "./iqac-facts/parts";
+import { seatYears } from "./iqac-facts/seats";
+import { academicYears, documentsBehind, gatherFacts, MAX_WINDOW_YEARS, naacFacts, rankingBasis, rankingOf, readEntered, type Entered, type EvidenceRow, type FactReason, type FactSource } from "./iqac-facts";
+import { agreementInForce, coursesByName, ofUnit, takeOffRegister } from "./iqac-facts/activities";
+import { academicYearAt } from "./iqac-facts/context";
+import { gainAhead, nirfScore } from "./accreditation-insights";
+import { ownManualOf, ownManualSentence } from "./naac-own-manual";
+import { committeeSeatsOf, confirm, iccWarnings, isCaseCommittee, leave, listedMembers, minutesOf, pick, saveNames, sittingMembers, staffToPick, type CaseCommittee } from "./committee-members";
+import { MEMBER_CONFIRM_OPEN } from "./committee-confirm";
+import { takeOwnUpload } from "./fresh-file";
+import { CONFIDENTIAL_COMMITTEES, confidentialMinutes, NOT_EVIDENCE } from "./iqac-confidential";
 
 /**
  * THE IQAC DESK (module IQAC, role IQAC; the owner's plan of 4 October 2026).
@@ -86,9 +138,10 @@ import { CONFIDENTIAL_COMMITTEES, confidentialMinutes } from "./iqac-confidentia
  * survey; faculty answer the teachers' survey.
  *
  * NEVER A PROMISE. Every page that shows a score says that the platform does
- * not score for NAAC; the quantitative readings are against the platform's
- * own benchmarks (lib/iqac-rules.ts) and the qualitative ones are the
- * coordinator's provisional judgement.
+ * not score for NAAC; the quantitative readings are against NAAC's benchmark
+ * sheet or, on the older lists, the platform's own benchmarks
+ * (lib/iqac-rules.ts), and the qualitative ones are the coordinator's
+ * provisional judgement.
  *
  * ONE WRITER of the stored CGPA: `writeCycleCgpa`, called by the
  * recomputation and by a qualitative score; data:audit recomputes it from
@@ -96,6 +149,7 @@ import { CONFIDENTIAL_COMMITTEES, confidentialMinutes } from "./iqac-confidentia
  */
 
 type Tx = typeof db;
+type GrievanceKind = (typeof GRIEVANCE_KINDS)[number];
 const DESK_READ: readonly Role[] = ["IQAC", "ADMIN", "PRINCIPAL"];
 const DESK_WRITE: readonly Role[] = ["IQAC", "ADMIN"];
 const TEACHERS: readonly Role[] = ["FACULTY", "HOD"];
@@ -148,19 +202,21 @@ export async function uploadEvidence(ctx: ActiveContext, input: { fileId: string
 
 export async function listEvidence(ctx: ActiveContext) {
   const desk = await iqacActor(ctx, DESK_READ);
+  // Nor a letter or a reply of the approvals register (24 Dec 2026).
   // Never a grievance's attachment: its title is the kind (RAGGING, HARASSMENT) and its uploader the
   // student who filed it, which the grievance desk keeps from the IQAC (campaign S-9).
   // Nor the minutes of an ICC or anti-ragging committee's meeting, which are never cited as evidence (TA-304).
   const withheld = await confidentialMinutes(desk.schoolId);
-  const rows = await db.iqacFile.findMany({ where: { schoolId: desk.schoolId, purpose: { not: "GRIEVANCE" }, ...(withheld.size ? { fileId: { notIn: [...withheld] } } : {}) }, orderBy: { createdAt: "desc" }, take: 200, select: { fileId: true, title: true, createdAt: true, uploadedByUserId: true } });
+  const rows = await db.iqacFile.findMany({ where: { schoolId: desk.schoolId, purpose: { notIn: NOT_EVIDENCE }, ...(withheld.size ? { fileId: { notIn: [...withheld] } } : {}) }, orderBy: { createdAt: "desc" }, take: 200, select: { fileId: true, title: true, createdAt: true, uploadedByUserId: true } });
   const users = await db.user.findMany({ where: { id: { in: [...new Set(rows.map((r) => r.uploadedByUserId))] } }, select: { id: true, name: true } });
   const name = new Map(users.map((u) => [u.id, u.name]));
   return { items: rows.map((r) => ({ fileId: r.fileId, title: r.title, uploadedAt: r.createdAt.toISOString(), by: name.get(r.uploadedByUserId) ?? "" })) };
 }
 
+/** The stored files behind these ids that a score, a figure or an activity may name: never one that is no evidence. */
 async function filesNamed(schoolId: string, fileIds: string[]): Promise<{ fileId: string; title: string }[]> {
   if (!fileIds.length) return [];
-  return db.iqacFile.findMany({ where: { schoolId, fileId: { in: fileIds } }, select: { fileId: true, title: true } });
+  return db.iqacFile.findMany({ where: { schoolId, fileId: { in: fileIds }, purpose: { notIn: NOT_EVIDENCE } }, select: { fileId: true, title: true } });
 }
 
 /** The files a score or the entered figures may cite: never the minutes of an ICC or anti-ragging committee (TA-304), so naming one is refused as an unknown file is. */
@@ -177,50 +233,80 @@ type CycleRow = { id: string; schoolId: string; framework: string; institutionTy
 const CYCLE_SELECT = { id: true, schoolId: true, framework: true, institutionType: true, windowFrom: true, windowTo: true, status: true, cgpa: true, cgpaComputedAt: true, enteredJson: true } as const;
 
 export function frameworkOf(code: string): NaacFramework {
-  return NAAC_FRAMEWORKS[(code in NAAC_FRAMEWORKS ? code : "AFFILIATED_UG") as NaacFrameworkCode];
+  return NAAC_FRAMEWORKS[(code in NAAC_FRAMEWORKS ? code : "AFFILIATED_UG") as NaacListCode];
 }
 
 type ScoreRow = { metricCode: string; kind: string; value: number | null; score: number | null; provisional: boolean; evidenceJson: string; note: string; computedAt: Date; runId: string; scoredByUserId: string | null };
 
-/** The latest row of every metric of a cycle (optionally as it stood at `asOf`). */
-async function latestScores(cycleId: string, asOf?: Date): Promise<Map<string, ScoreRow>> {
-  const rows = await db.metricScore.findMany({ where: { cycleId, ...(asOf ? { computedAt: { lte: asOf } } : {}) }, orderBy: { computedAt: "asc" }, select: { metricCode: true, kind: true, value: true, score: true, provisional: true, evidenceJson: true, note: true, computedAt: true, runId: true, scoredByUserId: true } });
+/**
+ * The rows of one edition's list. A number means another question on another list (2.2.1 was the learners' levels and
+ * is now the student-teacher ratio), and a cycle that was moved keeps the rows of both: those of 2023 begin their run's
+ * name with the edition. What is written for the yearly report alone begins with YEARLY_RUN and is a row of no list, so
+ * that no score, count or trend reads it.
+ */
+const YEARLY_RUN = "aqar:";
+const NEWER_ROWS = { runId: { startsWith: "2023:" } };
+export const rowsOn = (fw: Pick<NaacFramework, "edition">) => (fw.edition ? { runId: { startsWith: `${fw.edition}:` } } : { NOT: { OR: [NEWER_ROWS, { runId: { startsWith: YEARLY_RUN } }] } });
+export const runOn = (fw: Pick<NaacFramework, "edition">, run: string) => (fw.edition ? `${fw.edition}:${run}` : run);
+
+/** The latest row of every metric of a cycle on this list (optionally as it stood at `asOf`). */
+async function latestScores(cycleId: string, fw: NaacFramework, asOf?: Date): Promise<Map<string, ScoreRow>> {
+  const rows = await db.metricScore.findMany({ where: { cycleId, ...rowsOn(fw), ...(asOf ? { computedAt: { lte: asOf } } : {}) }, orderBy: { computedAt: "asc" }, select: { metricCode: true, kind: true, value: true, score: true, provisional: true, evidenceJson: true, note: true, computedAt: true, runId: true, scoredByUserId: true } });
   const out = new Map<string, ScoreRow>();
   for (const r of rows) out.set(r.metricCode, r);
   return out;
 }
 
-/** THE ONE WRITER of AccreditationCycle.cgpa: the CGPA of the latest score of every metric. */
-export async function writeCycleCgpa(cycleId: string, client: Tx = db): Promise<number> {
-  const cycle = await client.accreditationCycle.findUniqueOrThrow({ where: { id: cycleId }, select: { framework: true } });
-  const latest = await latestScores(cycleId);
-  const cgpa = cgpaOf(frameworkOf(cycle.framework), new Map([...latest].map(([k, v]) => [k, v.score])));
+/** The list without the metrics that can have no score, as these rows stand. */
+const countedOf = (fw: NaacFramework, latest: Map<string, ScoreRow>) => countedIn(fw, new Set([...latest].filter(([, r]) => leftOutBySheet(r as { kind: NaacMetric["kind"] }, r.value, r.score)).map(([code]) => code)));
+const cgpaOn = (fw: NaacFramework, latest: Map<string, ScoreRow>) => cgpaOf(countedOf(fw, latest), new Map([...latest].map(([k, v]) => [k, v.score])));
+
+/** THE ONE WRITER of AccreditationCycle.cgpa: the CGPA of the latest score of every metric; none at a college NAAC grades by a manual of its own. */
+export async function writeCycleCgpa(cycleId: string, client: Tx = db): Promise<number | null> {
+  const cycle = await client.accreditationCycle.findUniqueOrThrow({ where: { id: cycleId }, select: { framework: true, schoolId: true } });
+  const fw = frameworkOf(cycle.framework);
+  const cgpa = (await ownManualOf(cycle.schoolId)) ? null : cgpaOn(fw, await latestScores(cycleId, fw));
   await client.accreditationCycle.update({ where: { id: cycleId }, data: { cgpa, cgpaComputedAt: new Date() } });
   return cgpa;
 }
 
 /** The CGPA the cycle's MetricScore rows give, for data:audit and the trend. */
 export async function cgpaFromRows(cycleId: string, framework: string, asOf?: Date): Promise<number> {
-  const latest = await latestScores(cycleId, asOf);
-  return cgpaOf(frameworkOf(framework), new Map([...latest].map(([k, v]) => [k, v.score])));
+  const fw = frameworkOf(framework);
+  return cgpaOn(fw, await latestScores(cycleId, fw, asOf));
 }
 
-function cycleView(c: CycleRow, scored: number): IqacCycle {
+/** The years of the window that had begun when the figures were last counted: "3 of 5 years counted". */
+function yearsCounted(c: Pick<CycleRow, "windowFrom" | "windowTo" | "cgpaComputedAt">): { counted: number; of: number } {
+  const years = academicYears(c.windowFrom, c.windowTo).slice(0, MAX_WINDOW_YEARS);
+  const latest = academicYearAt(c.cgpaComputedAt ?? new Date());
+  return { counted: years.filter((y) => y <= latest).length, of: years.length };
+}
+
+/** A cycle as every page reads it. `ownManual`: the sentence of a college NAAC grades by a manual of its own, whose score and grade are then never shown, also where one was stored before. */
+export function cycleView(c: CycleRow, scored: number, ownManual: string | null): IqacCycle {
   const fw = frameworkOf(c.framework);
+  const cgpa = ownManual ? null : c.cgpa;
   return {
     id: c.id,
-    framework: fw.code,
+    framework: OLDER_LIST[fw.code],
+    ...(fw.edition ? { edition: fw.edition, list: fw.code } : {}),
+    years: yearsCounted(c),
+    ...(ownManual ? { ownManual } : {}),
     institutionType: c.institutionType,
     windowFrom: c.windowFrom,
     windowTo: c.windowTo,
     status: c.status as IqacCycle["status"],
-    cgpa: c.cgpa,
-    grade: c.cgpa === null ? null : gradeOf(c.cgpa),
+    cgpa,
+    grade: cgpa === null ? null : gradeOf(cgpa),
     computedAt: c.cgpaComputedAt?.toISOString() ?? null,
     metricCount: fw.metrics.length,
-    scoredCount: scored,
+    scoredCount: ownManual ? 0 : scored,
   };
 }
+
+/** How many metrics have a score: on an older list a figure that is missing reads 0 and was always counted here. */
+export const scoredOn = (fw: Pick<NaacFramework, "edition">, latest: Map<string, { score: number | null }>) => (fw.edition ? [...latest.values()].filter((r) => r.score !== null).length : latest.size);
 
 async function cycleOf(desk: Desk, cycleId: string): Promise<CycleRow> {
   const c = await db.accreditationCycle.findFirst({ where: { id: cycleId, schoolId: desk.schoolId }, select: CYCLE_SELECT });
@@ -231,7 +317,8 @@ async function cycleOf(desk: Desk, cycleId: string): Promise<CycleRow> {
 export async function listCycles(ctx: ActiveContext) {
   const desk = await iqacActor(ctx, DESK_READ);
   const rows = await db.accreditationCycle.findMany({ where: { schoolId: desk.schoolId }, orderBy: { createdAt: "desc" }, select: CYCLE_SELECT });
-  const items = await Promise.all(rows.map(async (c) => cycleView(c, (await latestScores(c.id)).size)));
+  const own = await ownManualSentence(desk.schoolId);
+  const items = await Promise.all(rows.map(async (c) => cycleView(c, scoredOn(frameworkOf(c.framework), await latestScores(c.id, frameworkOf(c.framework))), own)));
   return { items, canEdit: DESK_WRITE.includes(desk.role) };
 }
 
@@ -243,6 +330,9 @@ export async function openCycle(ctx: ActiveContext, input: { windowFrom: string;
   // A day that does not exist gives NaN, which is never above the cap (TA-071): refused as the cap is.
   if (!Number.isFinite(days) || days > 5 * 366 + 2) throw new RuleRefusal("iqac.refuseWindow", 422, undefined, "windowTo");
   const school = await db.school.findUniqueOrThrow({ where: { id: desk.schoolId }, select: { kind: true } });
+  // A new cycle opens on the council's list of 2023; the yearly report keeps the older one (iqac-filings.ts).
+  const older = frameworkForKind(school.kind);
+  const framework = NEWER_LIST[older] ?? older;
   // ONE OPEN CYCLE, CHECKED WITH THE WRITE (TA-307): the check and the insert under the college's own lock, so two
   // presses at once cannot both find none open and both create one (the scenario cap's pattern, iqac-insights.ts).
   const cycle = await db.$tenantTransaction(async (raw) => {
@@ -250,7 +340,7 @@ export async function openCycle(ctx: ActiveContext, input: { windowFrom: string;
     await tx.$queryRaw`SELECT 1 FROM PG_ADVISORY_XACT_LOCK(HASHTEXT(${`iqac-cycle:${desk.schoolId}`}))`;
     const open = await tx.accreditationCycle.findFirst({ where: { schoolId: desk.schoolId, status: "OPEN" }, select: { id: true } });
     if (open) throw new RuleRefusal("iqac.refuseOpenCycle", 409);
-    return tx.accreditationCycle.create({ data: { schoolId: desk.schoolId, framework: frameworkForKind(school.kind), institutionType: school.kind, windowFrom: input.windowFrom, windowTo: input.windowTo, createdByUserId: desk.userId }, select: { id: true } });
+    return tx.accreditationCycle.create({ data: { schoolId: desk.schoolId, framework, institutionType: school.kind, windowFrom: input.windowFrom, windowTo: input.windowTo, createdByUserId: desk.userId }, select: { id: true } });
   });
   await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.cycle.open", targetType: "AccreditationCycle", targetId: cycle.id, meta: { ...input } });
   await recompute(desk, cycle.id);
@@ -266,16 +356,20 @@ async function recompute(desk: Desk, cycleId: string, now = new Date()): Promise
   const cycle = await cycleOf(desk, cycleId);
   if (cycle.status === "CLOSED") throw new RuleRefusal("iqac.refuseClosedCycle", 409);
   const fw = frameworkOf(cycle.framework);
-  const gathered = await gatherFacts(desk.schoolId, cycle.windowFrom, cycle.windowTo, readEntered(cycle.enteredJson), now);
-  const runId = `run_${now.getTime().toString(36)}_${randomBytes(4).toString("hex")}`;
+  const entered = readEntered(cycle.enteredJson);
+  const gathered = naacFacts(fw.code, await gatherFacts(desk.schoolId, cycle.windowFrom, cycle.windowTo, entered, now));
+  const years = academicYears(cycle.windowFrom, cycle.windowTo).slice(0, MAX_WINDOW_YEARS);
+  const runId = runOn(fw, `run_${now.getTime().toString(36)}_${randomBytes(4).toString("hex")}`);
+  // A college NAAC grades by a manual of its own keeps the figures and is given no score on them.
+  const own = await ownManualOf(desk.schoolId);
   const data = fw.metrics
     .filter((m) => m.kind === "QN" && m.formula)
     .map((m) => {
       const spec = FORMULAS[m.formula!];
-      const ev = evaluate(m.formula!, gathered.facts);
-      const inputs = spec.inputs.map((k) => ({ key: k, value: gathered.facts[k] ?? null, source: gathered.source[k] ?? "MISSING", reason: gathered.reasons[k] ?? null }));
+      const ev = evaluate(m.formula!, gathered.facts, fw.code);
+      const inputs = [...spec.inputs, ...(spec.extra ?? []).filter((k) => gathered.facts[k] !== undefined)].map((k) => ({ key: k, value: gathered.facts[k] ?? null, source: gathered.source[k] ?? "MISSING", reason: gathered.reasons[k] ?? null }));
       const rows = uniqueEvidence(spec.inputs.flatMap((k) => gathered.evidence[k] ?? [])).slice(0, 50);
-      return { schoolId: desk.schoolId, cycleId, metricCode: m.code, kind: "QN", runId, value: ev.value, score: ev.score, provisional: true, evidenceJson: JSON.stringify({ rows, files: [], inputs }), computedAt: now };
+      return { schoolId: desk.schoolId, cycleId, metricCode: m.code, kind: "QN", runId, value: ev.value, score: own ? null : ev.score, provisional: true, evidenceJson: JSON.stringify({ rows, files: documentsBehind(entered, gathered.source, spec.inputs, years), inputs }), computedAt: now };
     });
   await db.metricScore.createMany({ data });
   const cgpa = await writeCycleCgpa(cycleId);
@@ -284,6 +378,41 @@ async function recompute(desk: Desk, cycleId: string, now = new Date()): Promise
 
 export async function recomputeCycle(ctx: ActiveContext, cycleId: string) {
   const desk = await iqacActor(ctx, DESK_WRITE);
+  await recompute(desk, cycleId);
+  return predictorFor(ctx, cycleId);
+}
+
+/**
+ * An open cycle moved from the older list to the council's list of 2023. A cycle keeps the list it was opened on until
+ * the coordinator does this, once and one way; the rows of the older list stay, for the yearly report. What was written
+ * for a question the new list asks in the same words goes with it, with its score; a question that was joined with
+ * another or is new waits for the coordinator.
+ */
+export async function moveCycle(ctx: ActiveContext, cycleId: string) {
+  const desk = await iqacActor(ctx, ["IQAC"]);
+  const cycle = await cycleOf(desk, cycleId);
+  if (cycle.status !== "OPEN") throw new RuleRefusal("iqac.refuseClosedCycle", 409);
+  const from = frameworkOf(cycle.framework);
+  const next = NEWER_LIST[from.code];
+  if (!next) throw new RuleRefusal("iqac.refuseMoved", 409);
+  const to = frameworkOf(next);
+  const written = await latestScores(cycleId, from);
+  // The text as last corrected, also where that was written for the yearly report alone: the row carried is the newest and would print in its place.
+  const answers = await writtenAnswers(cycle, "AQAR");
+  const runId = runOn(to, `ql_${Date.now().toString(36)}`);
+  const carried = to.metrics.flatMap((m) => {
+    const row = m.was ? written.get(m.was) : undefined;
+    const said = (m.was && answers.get(m.was)?.[0]) || row;
+    return row && said ? [{ schoolId: desk.schoolId, cycleId, metricCode: m.code, kind: "QL", runId, value: row.value, score: row.score, provisional: true, evidenceJson: said.evidenceJson, note: said.note, scoredByUserId: row.scoredByUserId }] : [];
+  });
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    // Two presses at once: the second finds the list already changed and carries nothing twice.
+    const moved = await tx.accreditationCycle.updateMany({ where: { id: cycleId, status: "OPEN", framework: cycle.framework }, data: { framework: to.code } });
+    if (moved.count === 0) throw new RuleRefusal("iqac.refuseMoved", 409);
+    if (carried.length) await tx.metricScore.createMany({ data: carried });
+  });
+  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.cycle.move", targetType: "AccreditationCycle", targetId: cycleId, meta: { from: from.code, to: to.code, carried: carried.map((r) => r.metricCode) } });
   await recompute(desk, cycleId);
   return predictorFor(ctx, cycleId);
 }
@@ -303,9 +432,21 @@ export async function scoreQualitative(ctx: ActiveContext, cycleId: string, code
 export async function scoreQualitativeAs(desk: Desk, cycleId: string, code: string, input: z.infer<typeof iqacScoreSchema>): Promise<void> {
   const cycle = await cycleOf(desk, cycleId);
   if (cycle.status !== "OPEN") throw new RuleRefusal("iqac.refuseClosedCycle", 409);
-  const metric = frameworkOf(cycle.framework).metrics.find((m) => m.code === code);
+  // Where no score is shown none is taken.
+  if (await ownManualOf(desk.schoolId)) throw new RuleRefusal("iqac.refuseOwnManual", 409);
+  const fw = frameworkOf(cycle.framework);
+  const metric = fw.metrics.find((m) => m.code === code);
   if (!metric) throw new AccessError("iqac.refuseNoMetric", "NOT_FOUND");
   if (metric.kind !== "QL") throw new RuleRefusal("iqac.refuseNotQualitative", 422);
+  const { files, rows } = await evidenceGiven(desk, input);
+  if (files.length + rows.length === 0) throw new RuleRefusal("iqac.refuseNoEvidence", 422, undefined, "fileIds");
+  await db.metricScore.create({ data: { schoolId: desk.schoolId, cycleId, metricCode: code, kind: "QL", runId: runOn(fw, `ql_${Date.now().toString(36)}`), value: input.score, score: input.score, provisional: true, evidenceJson: JSON.stringify({ rows, files, inputs: [] }), note: input.note, scoredByUserId: desk.userId } });
+  const cgpa = await writeCycleCgpa(cycleId);
+  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.metric.score", targetType: "AccreditationCycle", targetId: cycleId, meta: { metric: code, score: input.score, files: files.length, rows: rows.length, cgpa } });
+}
+
+/** The files and the register rows a described metric's answer cites, each checked to be this college's own. */
+async function evidenceGiven(desk: Desk, input: Pick<z.infer<typeof iqacScoreSchema>, "fileIds" | "evidence">): Promise<{ files: string[]; rows: EvidenceRow[] }> {
   const files = await filesCitable(desk.schoolId, input.fileIds);
   if (files.length !== new Set(input.fileIds).size) throw new RuleRefusal("iqac.refuseFile", 422, undefined, "fileIds");
   const rows: EvidenceRow[] = [];
@@ -314,10 +455,85 @@ export async function scoreQualitativeAs(desk: Desk, cycleId: string, code: stri
     if (!label) throw new RuleRefusal("iqac.refuseEvidenceRow", 422, undefined, "evidence");
     rows.push({ type: e.type, id: e.id, label });
   }
-  if (files.length + rows.length === 0) throw new RuleRefusal("iqac.refuseNoEvidence", 422, undefined, "fileIds");
-  await db.metricScore.create({ data: { schoolId: desk.schoolId, cycleId, metricCode: code, kind: "QL", runId: `ql_${Date.now().toString(36)}`, value: input.score, score: input.score, provisional: true, evidenceJson: JSON.stringify({ rows, files: files.map((f) => f.fileId), inputs: [] }), note: input.note, scoredByUserId: desk.userId } });
-  const cgpa = await writeCycleCgpa(cycleId);
-  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.metric.score", targetType: "AccreditationCycle", targetId: cycleId, meta: { metric: code, score: input.score, files: files.length, rows: rows.length, cgpa } });
+  return { files: files.map((f) => f.fileId), rows };
+}
+
+/* The yearly report's described questions ------------------------------------- */
+
+export type Written = { metricCode: string; note: string; evidenceJson: string; computedAt: Date };
+/** The older list's questions this described metric answers. */
+const olderQuestions = (m: NaacMetric): readonly string[] => m.yearly ?? (m.was ? [m.was] : []);
+
+/**
+ * What the coordinator wrote for each described metric of a paper's list: the self-study's is the cycle's own. The
+ * yearly report asks the older questions, so on a cycle of 2023 it takes the write-up of every new metric that answers
+ * one, where all of them are written and none was written for the older question since.
+ */
+export async function writtenAnswers(cycle: Pick<CycleRow, "id" | "framework">, paper: "SSR" | "AQAR"): Promise<Map<string, Written[]>> {
+  const list = frameworkOf(cycle.framework);
+  const latestOn = async (where: Prisma.MetricScoreWhereInput) => new Map((await db.metricScore.findMany({ where: { cycleId: cycle.id, kind: "QL", ...where }, orderBy: { computedAt: "asc" }, select: { metricCode: true, note: true, evidenceJson: true, computedAt: true } })).map((q): [string, Written] => [q.metricCode, q]));
+  const fw = paper === "AQAR" ? frameworkOf(OLDER_LIST[list.code]) : list;
+  // The older list's rows with those written for the yearly report alone.
+  const own = await latestOn(paper === "AQAR" ? { NOT: NEWER_ROWS } : rowsOn(list));
+  const out = new Map([...own].map(([code, q]) => [code, [q]]));
+  if (list.code === fw.code) return out;
+  const rows = await latestOn(rowsOn(list));
+  for (const m of fw.metrics.filter((x) => x.kind === "QL")) {
+    const asked = list.metrics.filter((x) => olderQuestions(x).includes(m.code)).map((x) => rows.get(x.code));
+    const written = asked.filter((q): q is Written => q !== undefined);
+    const before = own.get(m.code);
+    if (!written.length || (before && (written.length < asked.length || written.every((q) => q.computedAt < before.computedAt)))) continue;
+    out.set(m.code, written);
+  }
+  return out;
+}
+
+/** The described questions written for the yearly report alone: all of them at a college NAAC grades by a manual of its own, elsewhere those the cycle's list has no place for. */
+function yearlyQuestions(cycle: Pick<CycleRow, "framework">, own: boolean): NaacMetric[] {
+  const list = frameworkOf(cycle.framework);
+  const older = frameworkOf(OLDER_LIST[list.code]);
+  if (!own && list.code === older.code) return [];
+  const answered = new Set(own ? [] : list.metrics.flatMap(olderQuestions));
+  return older.metrics.filter((m) => m.kind === "QL" && !answered.has(m.code));
+}
+
+/** Those questions as the page shows them, each with what the report would print today and what it cites. */
+async function yearlyView(cycle: CycleRow, own: boolean): Promise<Pick<IqacPredictor, "yearly">> {
+  const questions = yearlyQuestions(cycle, own);
+  if (!questions.length) return {};
+  const [t, locale] = await Promise.all([getT(), getLocale()]);
+  const written = await writtenAnswers(cycle, "AQAR");
+  const cited = new Map(questions.map((m) => [m.code, citedBy(written.get(m.code) ?? [])]));
+  const named = [...new Set([...cited.values()].flatMap((e) => e.files))];
+  const titles = new Map((await filesNamed(cycle.schoolId, named)).map((f) => [f.fileId, f.title]));
+  // As with a score's evidence: no link to a file that is, or has become, the minutes of an ICC or anti-ragging committee (TA-304).
+  const shut = await confidentialMinutes(cycle.schoolId, named);
+  return {
+    yearly: questions.map((m) => {
+      const { rows, files } = cited.get(m.code)!;
+      return { code: m.code, text: m.text, note: (written.get(m.code) ?? []).map((q) => q.note).filter(Boolean).join(" "), evidence: rows.map((r) => ({ ...r, label: evidenceWords(t, r, locale) })), files: files.filter((f) => !shut.has(f)).map((f) => ({ fileId: f, title: titles.get(f) ?? f })) };
+    }),
+  };
+}
+
+function citedBy(written: readonly Written[]): { rows: EvidenceRow[]; files: string[] } {
+  const all = written.map((q) => readEvidence(q.evidenceJson));
+  return { rows: uniqueEvidence(all.flatMap((e) => e.rows)), files: [...new Set(all.flatMap((e) => e.files))] };
+}
+
+/** Write one of those questions: the answer and its evidence, and no score. */
+export async function writeYearlyAnswer(ctx: ActiveContext, cycleId: string, code: string, input: z.infer<typeof iqacYearlyAnswerSchema>): Promise<IqacPredictor> {
+  const desk = await iqacActor(ctx, ["IQAC"]);
+  const cycle = await cycleOf(desk, cycleId);
+  if (cycle.status !== "OPEN") throw new RuleRefusal("iqac.refuseClosedCycle", 409);
+  if (!yearlyQuestions(cycle, Boolean(await ownManualOf(desk.schoolId))).some((m) => m.code === code)) throw new AccessError("iqac.refuseNoYearlyQuestion", "NOT_FOUND");
+  const given = await evidenceGiven(desk, input);
+  // A corrected answer keeps what it cited, unless something else is cited now.
+  const { files, rows } = given.files.length + given.rows.length ? given : citedBy((await writtenAnswers(cycle, "AQAR")).get(code) ?? []);
+  if (files.length + rows.length === 0) throw new RuleRefusal("iqac.refuseYearlyEvidence", 422, undefined, "fileIds");
+  await db.metricScore.create({ data: { schoolId: desk.schoolId, cycleId, metricCode: code, kind: "QL", runId: `${YEARLY_RUN}ql_${Date.now().toString(36)}`, evidenceJson: JSON.stringify({ rows, files, inputs: [] }), note: input.note, scoredByUserId: desk.userId } });
+  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.yearly.write", targetType: "AccreditationCycle", targetId: cycleId, meta: { metric: code, files: files.length, rows: rows.length } });
+  return predictorFor(ctx, cycleId);
 }
 
 async function evidenceLabel(schoolId: string, type: string, id: string): Promise<string | null> {
@@ -347,21 +563,54 @@ async function evidenceLabel(schoolId: string, type: string, id: string): Promis
   }
 }
 
-/** The figures the platform does not hold, entered with evidence; the cycle is recomputed. */
+/**
+ * The figures the platform does not hold, entered with evidence; the cycle is recomputed. A figure may be typed a year
+ * at a time (`byYear`), and what the college says it does is a tick with its document or its link (`options`): both are
+ * kept beside the figures of the window, and what a save does not name stays as it was.
+ */
 export async function saveEnteredInputs(ctx: ActiveContext, cycleId: string, input: z.infer<typeof iqacInputsSaveSchema>) {
   const desk = await iqacActor(ctx, ["IQAC"]);
   const cycle = await cycleOf(desk, cycleId);
   if (cycle.status !== "OPEN") throw new RuleRefusal("iqac.refuseClosedCycle", 409);
-  const files = await filesCitable(desk.schoolId, input.fileIds);
-  if (files.length !== new Set(input.fileIds).size) throw new RuleRefusal("iqac.refuseFile", 422, undefined, "fileIds");
-  if (input.values.some((v) => v.value !== null) && files.length === 0) throw new RuleRefusal("iqac.refuseNoEvidence", 422, undefined, "fileIds");
-  const entered = readEntered(cycle.enteredJson);
-  const at = new Date().toISOString();
-  for (const v of input.values) entered[v.key] = { value: v.value, byUserId: desk.userId, at, fileIds: files.map((f) => f.fileId) };
-  await db.accreditationCycle.update({ where: { id: cycleId }, data: { enteredJson: JSON.stringify(entered) } });
-  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.inputs.save", targetType: "AccreditationCycle", targetId: cycleId, meta: { keys: input.values.map((v) => v.key), files: files.length } });
+  const { values, fileIds, byYear = [], options = [] } = input;
+  const files = await filesCitable(desk.schoolId, fileIds);
+  if (files.length !== new Set(fileIds).size) throw new RuleRefusal("iqac.refuseFile", 422, undefined, "fileIds");
+  if ([...values, ...byYear].some((v) => v.value !== null) && files.length === 0) throw new RuleRefusal("iqac.refuseNoDocument", 422, undefined, "fileIds");
+  const shown = [...new Set(options.flatMap((o) => (o.fileId ? [o.fileId] : [])))];
+  if (shown.length && (await filesCitable(desk.schoolId, shown)).length !== shown.length) throw new RuleRefusal("iqac.refuseFile", 422, undefined, "fileIds");
+  const by = { byUserId: desk.userId, at: new Date().toISOString() };
+  const cited = files.map((f) => f.fileId);
+  const counted = values.some((v) => v.value !== null) ? await wholesOf(desk.schoolId, cycle) : null;
+  const saved = new Set(values.map((v) => v.key));
+  // The figures, the years and the ticks are three forms over one column, so the row is read and written under a lock:
+  // two saves at once would otherwise leave only the later one's.
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    await tx.$queryRaw`SELECT 1 FROM PG_ADVISORY_XACT_LOCK(HASHTEXT(${`iqac-entered:${cycleId}`}))`;
+    const row = await tx.accreditationCycle.findUniqueOrThrow({ where: { id: cycleId }, select: { enteredJson: true } });
+    const entered = readEntered(row.enteredJson);
+    for (const v of values) entered[v.key] = { value: v.value, ...by, fileIds: cited };
+    for (const v of byYear) entered.byYear = { ...entered.byYear, [v.key]: { ...entered.byYear?.[v.key], [v.year]: { value: v.value, ...by, fileIds: cited } } };
+    for (const o of options) entered.options = { ...entered.options, [o.list]: { ...entered.options?.[o.list], [o.code]: { on: o.on, fileId: o.fileId, link: o.link, ...by } } };
+    // Only what this save names is held to its whole: a year typed before the rule waits until it is typed again.
+    for (const year of new Set(byYear.map((v) => v.year))) {
+      const over = spentTooLarge((key) => entered.byYear?.[key]?.[year]?.value ?? null);
+      if (over) throw new RuleRefusal(over.why, 422, { total: over.total }, `${over.key}.${year}`);
+    }
+    const over = counted ? figuresTooLarge((key) => entered[key]?.value ?? null, counted).find((x) => x.of.some((key) => saved.has(key))) : undefined;
+    if (over) throw new RuleRefusal(over.why, 422, { total: over.total }, over.key);
+    await tx.accreditationCycle.update({ where: { id: cycleId }, data: { enteredJson: JSON.stringify(entered) } });
+  });
+  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.inputs.save", targetType: "AccreditationCycle", targetId: cycleId, meta: { keys: values.map((v) => v.key), files: files.length, ...(byYear.length ? { years: byYear.map((v) => `${v.key} ${v.year}`) } : {}), ...(options.length ? { options: options.map((o) => `${o.list} ${o.code} ${o.on ? "on" : "off"}`) } : {}) } });
   await recompute(desk, cycleId);
   return predictorFor(ctx, cycleId);
+}
+
+/** What the records count of the cycle's courses and sanctioned seats: the wholes some typed figures are a part of. */
+async function wholesOf(schoolId: string, cycle: Pick<CycleRow, "windowFrom" | "windowTo">): Promise<{ courses: number; seats: number }> {
+  const begun = academicYears(cycle.windowFrom, cycle.windowTo).slice(0, MAX_WINDOW_YEARS).filter((y) => y <= academicYearAt(new Date()));
+  const [courses, years] = await Promise.all([db.course.count({ where: { schoolId } }), collegeZone(schoolId).then((zone) => seatYears(schoolId, begun, zone))]);
+  return { courses, seats: years.reduce((a, y) => a + y.approved, 0) };
 }
 
 const termOf = (d: Date) => {
@@ -371,28 +620,48 @@ const termOf = (d: Date) => {
   return `${start}-${String((start + 1) % 100).padStart(2, "0")} ${m >= 6 && m <= 11 ? "I" : "II"}`;
 };
 
-function whyOf(t: Translate, m: { kind: string; formula: string | null }, row: ScoreRow | undefined, inputs: IqacMetricView["inputs"]): string {
+function whyOf(t: Translate, fw: NaacFramework, m: NaacMetric, row: ScoreRow | undefined, inputs: IqacMetricView["inputs"]): string {
+  if (m.without) return t(m.without === "NOT_HELD" ? "iqac.whyNotHeld" : "iqac.whyOtherFigure");
   if (!row) return t(m.kind === "QL" ? "iqac.whyNotScored" : "iqac.whyNotComputed");
   if (m.kind === "QL") {
     const ev = readEvidence(row.evidenceJson);
     return t("iqac.whyQualitative", { score: String(row.score ?? 0), n: ev.rows.length + ev.files.length });
   }
-  const missing = inputs.find((i) => i.source === "MISSING" || (i.value === 0 && i.reason));
-  if (row.value === null && missing) return t("iqac.whyMissing", { fact: missing.label, reason: missing.reason ?? "" });
-  const spec = FORMULAS[m.formula as keyof typeof FORMULAS];
+  // A figure that is not on record is named before one that is counted and is 0: with no teachers on record it is not the papers that are missing.
+  const none = (fact: string, reason: string) => t(fw.edition ? "iqac.whyNoFigure" : "iqac.whyMissing", { fact, reason });
+  const missing = inputs.find((i) => i.source === "MISSING");
+  if (row.value === null && missing) return none(missing.label, missing.reason ?? "");
+  const formula = m.formula!;
+  const facts: Facts = Object.fromEntries(inputs.map((i) => [i.key, i.value]));
+  if (row.value === null) {
+    // Everything is on record, so it is the figure to divide by that is 0: the one of which a single unit more gives a value.
+    const whole = inputs.find((i) => i.value === 0 && evaluate(formula, { ...facts, [i.key]: 1 }, fw.code).value !== null);
+    if (whole) return none(whole.label, t("iqac.reasonNothingToDivide"));
+    if (formula === "EXAMS_OF_THE_REST_PCT") return t("iqac.whyNobodyLeft");
+  }
   const vars = { value: String(row.value ?? 0), score: String(row.score ?? 0) };
-  switch (spec.scale.type) {
+  const cut = shareBeforeCut(formula, facts);
+  const cutToo = cut === null ? [] : [t("iqac.whyShareCut", { value: cut })];
+  const scale = scaleOf(formula, fw.code);
+  if (NAAC_SCALES[fw.code]?.[formula]) {
+    if (row.value === null) return t("iqac.notScored");
+    // One paper among 300 teachers earns 1 for a figure above 0: "0" beside it would read as a mistake.
+    const value = shownAsNone(formula, facts) ? t("iqac.lessThanShown") : vars.value;
+    return [t(row.score === null ? "iqac.whySheetSilent" : "iqac.whySheet", { ...vars, value, top: bandText(scale, 4) }), ...cutToo].join(" ");
+  }
+  switch (scale.type) {
     case "percent":
-      return t("iqac.whyPercent", { ...vars, benchmark: spec.scale.benchmark });
+      return [t("iqac.whyPercent", { ...vars, benchmark: scale.benchmark }), ...cutToo].join(" ");
     case "count":
-      return t("iqac.whyCount", { ...vars, benchmark: spec.scale.benchmark });
+      return t("iqac.whyCount", { ...vars, benchmark: scale.benchmark });
     case "lowBetter":
-      return t("iqac.whyRatio", { ...vars, benchmark: spec.scale.benchmark });
+      return t("iqac.whyRatio", { ...vars, benchmark: scale.benchmark });
     case "linearLow":
-      return t("iqac.whyLinearLow", { ...vars, zeroAt: spec.scale.zeroAt });
+      return t("iqac.whyLinearLow", { ...vars, zeroAt: scale.zeroAt });
     case "options":
       return t("iqac.whyOptions", vars);
     case "bands":
+    case "steps":
       return t("iqac.whyBands", vars);
     case "direct":
       return t("iqac.whyDirect", vars);
@@ -418,17 +687,49 @@ function readEvidence(raw: string): { rows: EvidenceRow[]; files: string[]; inpu
 export function uniqueEvidence<R extends { type: string; id: string }>(rows: R[]): R[] {
   const seen = new Set<string>();
   return rows.filter((r) => {
-    const key = `${r.type}:${r.id}`;
+    // A teacher counted for the doctorate is the same person as the one counted on the staff: both rows name the place on the rolls.
+    const key = `${r.type === "FacultyRecord" ? "Membership" : r.type}:${r.id}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
 }
 
-function reasonText(t: Translate, reason: FactReason | null): string | null {
+/** The green campus is ticked, kind by kind, and typed nowhere. */
+const ANSWERED_BY_TICKS: ReadonlySet<string> = new Set(["greenOptions", ...GREEN_KINDS.map((k) => k.fact)]);
+
+/** A row of evidence in the reader's words, where what is stored is a code and a year. */
+function evidenceWords(t: Translate, r: EvidenceRow, locale: string): string {
+  if (r.type === "PlacementTable") return t("iqac.evidencePlacement", { year: r.id });
+  const [, scheme = "", year = ""] = r.type === "ScholarshipClaim" || r.type === "FeeConcession" ? (/^([A-Z][A-Z0-9_]*) (\S+)$/.exec(r.label) ?? []) : [];
+  if (r.type === "FeeConcession" && year) return `${t("iqac.evidenceConcession")}, ${year}`;
+  return (SCHOLARSHIP_SCHEMES as readonly string[]).includes(scheme) ? `${t(`collegeOffice.scheme${scheme}` as TranslationKey)}, ${year}` : labelSaid(t, r.label, locale);
+}
+
+/** A sentence with a number in it, in its form for one where there is one. */
+const counted = (t: Translate, key: "iqac.reasonAgreements" | "iqac.reasonCourses" | "iqac.reasonNoLetter", n: number) => t(n === 1 ? `${key}One` : key, { n });
+
+function reasonText(t: Translate, reason: FactReason | null, fact: string): string | null {
   if (!reason) return null;
+  if (reason === "entered" && ANSWERED_BY_TICKS.has(fact)) return t("iqac.reasonGreen");
   if (reason === "entered") return t("iqac.reasonEntered");
   if (reason === "zero") return t("iqac.reasonZero");
+  if (reason.startsWith("years:")) return t("iqac.reasonYears", { years: reason.slice("years:".length).split(",").map((y) => `${y}-${String((Number(y) + 1) % 100).padStart(2, "0")}`).join(", ") });
+  if (reason.startsWith("results:")) return t("iqac.reasonNoResult", { n: Number(reason.slice("results:".length)) });
+  if (reason.startsWith("agreements:")) return counted(t, "iqac.reasonAgreements", Number(reason.slice("agreements:".length)));
+  if (reason.startsWith("courses:")) return counted(t, "iqac.reasonCourses", Number(reason.slice("courses:".length)));
+  if (reason.startsWith("letters:")) return counted(t, "iqac.reasonNoLetter", Number(reason.slice("letters:".length)));
+  if (reason.startsWith("unmarked:")) return t("iqac.reasonUnmarkedOffers", { n: Number(reason.slice("unmarked:".length)) });
+  if (reason.startsWith("studying:")) return t(fact === "competitiveQualified" ? "iqac.reasonYearsNotOver" : "iqac.reasonStudying", { years: reason.slice("studying:".length).split(",").map((y) => (fact === "competitiveQualified" ? `${Number(y) - 1}-${y.slice(2)}` : y)).join(", ") });
+  if (reason.startsWith("passed:")) return t("iqac.reasonPassedOver", { titles: reason.slice("passed:".length) });
+  if (reason.startsWith("steps:")) {
+    const [counted = "", notShown = ""] = reason.slice("steps:".length).split("|").map((codes) => codes.split(",").filter(Boolean).map((code) => t(`iqac.step.${code}` as TranslationKey)).join("; "));
+    return t(notShown === "" ? "iqac.reasonStepsAll" : counted === "" ? "iqac.reasonStepsNone" : "iqac.reasonSteps", { counted, notShown });
+  }
+  if (reason.startsWith("seats:")) {
+    const [n, of] = reason.slice("seats:".length).split("/").map(Number);
+    return t("iqac.reasonSeatsNoKind", { n: n!, of: of! });
+  }
   const mod = reason.slice("module:".length);
   return t("iqac.reasonModule", { module: t(`iqac.source.${mod}` as TranslationKey) });
 }
@@ -436,38 +737,59 @@ function reasonText(t: Translate, reason: FactReason | null): string | null {
 /** The predictor as the page reads it: criteria → KIs → metrics, each with its value, score, why and evidence. */
 export async function predictorFor(ctx: ActiveContext, cycleId: string): Promise<IqacPredictor> {
   const desk = await iqacActor(ctx, DESK_READ);
-  const t = await getT();
+  const [t, locale] = await Promise.all([getT(), getLocale()]);
   const cycle = await cycleOf(desk, cycleId);
   const fw = frameworkOf(cycle.framework);
-  const total = totalWeight(fw);
-  const latest = await latestScores(cycleId);
-  const scores = new Map([...latest].map(([k, v]) => [k, v.score]));
-  const allFiles = await filesNamed(desk.schoolId, [...new Set([...latest.values()].flatMap((r) => readEvidence(r.evidenceJson).files))]);
-  const fileTitle = new Map(allFiles.map((f) => [f.fileId, f.title]));
+  const latest = await latestScores(cycleId, fw);
+  const own = await ownManualSentence(desk.schoolId);
   const entered = readEntered(cycle.enteredJson);
+  const evidenceFiles = [...new Set([...latest.values()].flatMap((r) => readEvidence(r.evidenceJson).files))];
+  // A file named as evidence before it was, or became, the minutes of an ICC or anti-ragging committee has no link here (TA-304).
+  const shut = await confidentialMinutes(desk.schoolId, [...evidenceFiles, ...Object.values(entered.options ?? {}).flatMap((l) => Object.values(l ?? {}).flatMap((o) => (o.fileId ? [o.fileId] : [])))]);
+  const typed = {
+    entered: IQAC_ENTERED_INPUTS.map((k) => ({ key: k, label: t(`iqac.entered.${k}` as TranslationKey), value: entered[k]?.value ?? null })),
+    ...typedBesides(entered, shut),
+    spendingYears: await yearsToType(desk.schoolId, cycle.windowFrom, cycle.windowTo),
+    ...(await yearlyView(cycle, own !== null)),
+    canEdit: desk.role === "IQAC" && cycle.status === "OPEN",
+  };
+  // One figure is a sum over the courses, so its line says whom it counts more than once (NAAC-17).
+  const said = (i: { key: string; value: number | null; reason: FactReason | null }) => [reasonText(t, i.reason, i.key), i.key === "valueAddedParticipants" && i.value ? t("iqac.reasonEachCourse") : null].filter(Boolean).join(" ") || null;
+  const inputsOf = (ev: ReturnType<typeof readEvidence>) => ev.inputs.map((i) => ({ key: i.key, label: t(`iqac.fact.${i.key}` as TranslationKey), value: i.value, source: i.source, reason: said(i) }));
+  if (own) {
+    const records = new Map([...latest.values()].flatMap((r) => inputsOf(readEvidence(r.evidenceJson))).map((i) => [i.key, i]));
+    return { cycle: cycleView(cycle, 0, own), criteria: [], nextBand: null, cheapest: [], trend: [], records: [...records.values()], ...typed };
+  }
+  const counted = countedOf(fw, latest);
+  const total = totalWeight(counted);
+  const scores = new Map([...latest].map(([k, v]) => [k, v.score]));
+  const allFiles = await filesNamed(desk.schoolId, evidenceFiles);
+  // The figures' documents were once all kept under the one title "inputs".
+  const fileTitle = new Map(allFiles.map((f) => [f.fileId, f.title === "inputs" ? t("iqac.enteredFileField") : f.title]));
   const metricViews = new Map<string, IqacMetricView>();
   for (const m of fw.metrics) {
     const row = latest.get(m.code);
     const ev = row ? readEvidence(row.evidenceJson) : { rows: [], files: [], inputs: [] };
-    const inputs = ev.inputs.map((i) => ({ key: i.key, label: t(`iqac.fact.${i.key}` as TranslationKey), value: i.value, source: i.source, reason: reasonText(t, i.reason) }));
+    const inputs = inputsOf(ev);
     const facts: Facts = Object.fromEntries(ev.inputs.map((i) => [i.key, i.value]));
-    const gain = gainPerUnit(m, facts, row?.score ?? null, total);
-    const unit = m.kind === "QL" ? t("iqac.unit.step") : t(`iqac.unit.${FORMULAS[m.formula!].unit}` as TranslationKey);
+    const gain = m.without ? 0 : gainAhead(m, facts, row?.score ?? null, total, fw);
+    const unit = m.kind === "QL" || !m.formula ? t("iqac.unit.step") : t(`iqac.unit.${FORMULAS[m.formula].unit}` as TranslationKey);
     metricViews.set(m.code, {
       code: m.code,
       ki: m.ki,
       kind: m.kind,
       weight: m.weight,
       text: m.text,
-      formula: m.formula,
+      // An installed phone knows the older formulas alone.
+      formula: NAAC_FORMULA_IDS.find((id) => id === m.formula) ?? null,
       window: m.window,
       value: row?.value ?? null,
       score: row?.score ?? null,
       provisional: row?.provisional ?? true,
-      why: whyOf(t, m, row, inputs),
+      why: whyOf(t, fw, m, row, inputs),
       inputs,
-      evidence: ev.rows,
-      files: ev.files.map((f) => ({ fileId: f, title: fileTitle.get(f) ?? f })),
+      evidence: ev.rows.map((r) => ({ ...r, label: evidenceWords(t, r, locale) })),
+      files: ev.files.filter((f) => !shut.has(f)).map((f) => ({ fileId: f, title: fileTitle.get(f) ?? f })),
       note: row?.note ?? "",
       computedAt: row?.computedAt.toISOString() ?? null,
       gainPerUnit: gain,
@@ -477,25 +799,32 @@ export async function predictorFor(ctx: ActiveContext, cycleId: string): Promise
   const criteria = fw.criteria.map((c) => {
     const kis = fw.keyIndicators.filter((k) => k.criterion === c.code).map((k) => {
       const ms = fw.metrics.filter((m) => m.ki === k.code);
-      return { code: k.code, name: k.name, weight: k.weight, score: weightedScore(ms, scores), metrics: ms.map((m) => metricViews.get(m.code)!) };
+      const taking = counted.metrics.filter((m) => m.ki === k.code);
+      return { code: k.code, name: k.name, weight: k.weight, score: weightedScore(taking, scores), ...(taking.length ? {} : { noScore: true }), metrics: ms.map((m) => metricViews.get(m.code)!) };
     });
-    return { code: c.code, name: c.name, weight: c.weight, score: weightedScore(fw.metrics.filter((m) => m.ki.split(".")[0] === c.code), scores), kis };
+    return { code: c.code, name: c.name, weight: c.weight, score: weightedScore(counted.metrics.filter((m) => m.ki.split(".")[0] === c.code), scores), kis };
   });
   const cgpa = cycle.cgpa ?? 0;
-  // The trend: the CGPA as each run left it, the last run of each term.
-  const runs = await db.metricScore.groupBy({ by: ["runId"], where: { cycleId }, _max: { computedAt: true } });
-  const points = await Promise.all(runs.map(async (r) => ({ at: r._max.computedAt!, cgpa: await cgpaFromRows(cycleId, cycle.framework, r._max.computedAt!) })));
-  const byTerm = new Map<string, { term: string; cgpa: number; computedAt: string }>();
-  for (const p of points.sort((a, b) => a.at.getTime() - b.at.getTime())) byTerm.set(termOf(p.at), { term: termOf(p.at), cgpa: p.cgpa, computedAt: p.at.toISOString() });
+  // The trend: the CGPA as each run left it, the last run of each term. The other runs are not read: every save adds
+  // one, and a cycle of a hundred asked for a hundred connections at once, and the page answered with an error.
+  const runs = await db.metricScore.groupBy({ by: ["runId"], where: { cycleId, ...rowsOn(fw) }, _max: { computedAt: true } });
+  const lastOfTerm = new Map(runs.map((r) => r._max.computedAt!).sort((a, b) => a.getTime() - b.getTime()).map((at) => [termOf(at), at]));
+  const trend = await Promise.all([...lastOfTerm].map(async ([term, at]) => ({ term, cgpa: await cgpaFromRows(cycleId, cycle.framework, at), computedAt: at.toISOString() })));
   return {
-    cycle: cycleView(cycle, latest.size),
+    cycle: cycleView(cycle, scoredOn(fw, latest), null),
     criteria,
     nextBand: cycle.cgpa === null ? null : nextBand(cgpa),
     cheapest: cheapest([...metricViews.values()]).map((m) => ({ code: m.code, text: m.text, gainPerUnit: m.gainPerUnit, unit: m.unit })),
-    trend: [...byTerm.values()],
-    entered: IQAC_ENTERED_INPUTS.map((k) => ({ key: k, label: t(`iqac.entered.${k}` as TranslationKey), value: entered[k]?.value ?? null })),
-    canEdit: desk.role === "IQAC" && cycle.status === "OPEN",
+    trend,
+    ...typed,
   };
+}
+
+/** What was typed a year at a time and what was ticked, for the forms to show again; absent where the cycle holds none. */
+function typedBesides(entered: Entered, shut: ReadonlySet<string>): Pick<IqacPredictor, "enteredByYear" | "options"> {
+  const years = IQAC_ENTERED_INPUTS.flatMap((key) => Object.entries(entered.byYear?.[key] ?? {}).map(([year, f]) => ({ key, year: Number(year), value: f.value })));
+  const ticks = (Object.keys(IQAC_OPTION_LISTS) as IqacOptionList[]).flatMap((list) => Object.entries(entered.options?.[list] ?? {}).map(([code, o]) => ({ list, code, on: o.on, fileId: o.fileId && !shut.has(o.fileId) ? o.fileId : null, link: o.link ?? null })));
+  return { ...(years.length ? { enteredByYear: years } : {}), ...(ticks.length ? { options: ticks } : {}) };
 }
 
 /** Close a cycle (after the visit): read-only from then on. */
@@ -542,15 +871,19 @@ export async function researchRegister(ctx: ActiveContext) {
     where = { schoolId: actor.schoolId, OR: [{ facultyMembershipId: { in: d.facultyIds } }, ...(d.departmentIds.length ? [{ departmentId: { in: d.departmentIds } }] : [])] };
     scope = "DEPARTMENT";
   }
-  const items = await db.researchItem.findMany({ where, orderBy: [{ year: "desc" }, { createdAt: "desc" }], take: 500, select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, departmentId: true, fileId: true, faculty: { select: { user: { select: { name: true } } } } } });
+  // Every item, no limit: the average below is made from these rows, and a limit would shrink it as the register grows.
+  const items = await db.researchItem.findMany({ where, orderBy: [{ year: "desc" }, { createdAt: "desc" }], select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, departmentId: true, fileId: true, endsOn: true, _count: { select: { activities: true } }, faculty: { select: { user: { select: { name: true } } } } } });
   const teacherIds = new Set(items.map((i) => i.facultyMembershipId).filter(Boolean));
   const teachers = scope === "COLLEGE" ? await db.membership.count({ where: { schoolId: actor.schoolId, role: { in: [...TEACHERS] }, status: "ACTIVE", leftAt: null } }) : Math.max(1, teacherIds.size);
   const pubs = items.filter((i) => i.kind === "PUBLICATION").length;
   const books = items.filter((i) => i.kind === "BOOK" || i.kind === "CONFERENCE").length;
+  // The years the averages cover, so that the page can say it: every year on the register (the items come newest year
+  // first), so that the dean's desk names the same ones.
   return {
-    items: items.map((i) => ({ id: i.id, kind: i.kind as never, title: i.title, indexing: i.indexing as never, year: i.year, amountLakhs: i.amountLakhs, facultyMembershipId: i.facultyMembershipId, facultyName: i.faculty?.user.name ?? null, departmentId: i.departmentId, fileId: i.fileId, mine: i.facultyMembershipId === actor.membershipId })),
-    perTeacher: { teachers, publications: teachers ? round2(pubs / teachers) : 0, books: teachers ? round2(books / teachers) : 0 },
+    items: items.map((i) => ({ id: i.id, kind: i.kind as never, title: i.title, indexing: i.indexing as never, year: i.year, amountLakhs: i.amountLakhs, facultyMembershipId: i.facultyMembershipId, facultyName: i.faculty?.user.name ?? null, departmentId: i.departmentId, fileId: i.fileId, mine: i.facultyMembershipId === actor.membershipId, ...(i.kind === "MOU" ? { endsOn: i.endsOn, activities: i._count.activities } : {}) })),
+    perTeacher: { teachers, publications: teachers ? round2(pubs / teachers) : 0, books: teachers ? round2(books / teachers) : 0, fromYear: items.at(-1)?.year ?? null, toYear: items[0]?.year ?? null },
     scope,
+    agreementsNotCounted: items.filter((i) => i.kind === "MOU" && i._count.activities === 0).length,
   };
 }
 
@@ -564,6 +897,8 @@ export async function addResearchItem(ctx: ActiveContext, input: z.infer<typeof 
     if (!t) throw new RuleRefusal("iqac.refuseNotTeacher", 422, undefined, "facultyMembershipId");
   }
   if (input.kind === "PUBLICATION" && input.indexing === "NONE") throw new RuleRefusal("iqac.refuseIndexing", 422, undefined, "indexing");
+  if (input.endsOn && input.kind !== "MOU") throw new RuleRefusal("iqac.refuseEndsOn", 422, undefined, "endsOn");
+  if (input.endsOn && input.endsOn < `${input.year}-01-01`) throw new RuleRefusal("iqac.refuseEndsBefore", 422, undefined, "endsOn");
   /*
    * THE DEPARTMENT IS CHECKED, not stored as sent (owner's item 14, 1 Nov 2026): ResearchItem.departmentId has no
    * foreign key, and the HOD's register reads every item filed under their department, so an unchecked id let a
@@ -576,7 +911,7 @@ export async function addResearchItem(ctx: ActiveContext, input: z.infer<typeof 
     if (!own) throw new RuleRefusal("iqac.refuseDepartment", 422, undefined, "departmentId");
   }
   const fileId = await spendFile(actor, input.fileId, "RESEARCH", input.title);
-  const row = await db.researchItem.create({ data: { schoolId: actor.schoolId, kind: input.kind, title: input.title, indexing: input.kind === "PUBLICATION" ? input.indexing : "NONE", year: input.year, amountLakhs: input.amountLakhs, facultyMembershipId, departmentId: input.departmentId, fileId, createdByUserId: actor.userId }, select: { id: true } });
+  const row = await db.researchItem.create({ data: { schoolId: actor.schoolId, kind: input.kind, title: input.title, indexing: input.kind === "PUBLICATION" ? input.indexing : "NONE", year: input.year, amountLakhs: input.amountLakhs, facultyMembershipId, departmentId: input.departmentId, fileId, endsOn: input.endsOn ?? null, createdByUserId: actor.userId }, select: { id: true } });
   await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.research.add", targetType: "ResearchItem", targetId: row.id, meta: { kind: input.kind, year: input.year } });
   return researchRegister(ctx);
 }
@@ -594,30 +929,62 @@ export async function removeResearchItem(ctx: ActiveContext, itemId: string) {
 /* Activities                                                                  */
 /* -------------------------------------------------------------------------- */
 
+/** Activity.theme holds a skill, a mark, or the subject of an awareness programme; the last two go out by their own names, as an installed phone reads `theme` by the list of skills. */
+const themeAndMark = (stored: string | null) => {
+  const mark = (ACTIVITY_MARKS as readonly string[]).includes(stored ?? "") ? (stored as ActivityMark) : null;
+  const awareness = (AWARENESS_SUBJECTS as readonly string[]).includes(stored ?? "") ? stored : null;
+  return { theme: (mark || awareness ? null : stored) as never, mark, awareness };
+};
+
 export async function listActivities(ctx: ActiveContext) {
   const actor = await iqacActor(ctx, [...DESK_READ, "HOD"]);
+  const canEdit = [...DESK_WRITE, "HOD"].includes(actor.role);
   let where: Record<string, unknown> = { schoolId: actor.schoolId };
+  let staff: { id: string; name: string }[] | undefined;
   if (actor.role === "HOD") {
     const d = await departmentOf(actor.schoolId, actor.membershipId);
     where = { schoolId: actor.schoolId, OR: [{ departmentId: { in: d.departmentIds } }, { createdByUserId: actor.userId }] };
+    staff = (await db.membership.findMany({ where: { id: { in: d.facultyIds }, schoolId: actor.schoolId, status: "ACTIVE", leftAt: null }, orderBy: { user: { name: "asc" } }, select: { id: true, user: { select: { name: true } } } })).map((m) => ({ id: m.id, name: m.user.name }));
   }
-  const rows = await db.activity.findMany({ where, orderBy: { at: "desc" }, take: 500, select: { id: true, kind: true, title: true, at: true, participants: true, participantIdsJson: true, theme: true, departmentId: true, fileId: true } });
-  return { items: rows.map((a) => ({ id: a.id, kind: a.kind as never, title: a.title, at: a.at, participants: a.participants, staffParticipants: readJsonArray<string>(a.participantIdsJson).length, theme: (a.theme ?? null) as never, departmentId: a.departmentId, fileId: a.fileId })), canEdit: [...DESK_WRITE, "HOD"].includes(actor.role) };
+  const agreements = canEdit ? await db.researchItem.findMany({ where: { schoolId: actor.schoolId, kind: "MOU" }, orderBy: [{ title: "asc" }, { year: "asc" }], select: { id: true, title: true, year: true, endsOn: true } }) : undefined;
+  const rows = await db.activity.findMany({ where, orderBy: { at: "desc" }, take: 500, select: { id: true, kind: true, title: true, at: true, participants: true, participantIdsJson: true, theme: true, departmentId: true, fileId: true, hours: true, agreementId: true } });
+  return { items: rows.map((a) => ({ id: a.id, kind: a.kind as never, title: a.title, at: a.at, participants: a.participants, staffParticipants: readJsonArray<string>(a.participantIdsJson).length, ...themeAndMark(a.theme), departmentId: a.departmentId, fileId: a.fileId, agreementId: a.agreementId, hours: a.hours })), canEdit, agreements, staff, coursesNotCounted: coursesByName(rows.filter((a) => a.kind === "VALUE_ADDED_COURSE")).leftOut.length };
 }
 
 export async function addActivity(ctx: ActiveContext, input: z.infer<typeof activitySaveSchema>) {
   const actor = await iqacActor(ctx, [...DESK_WRITE, "HOD"]);
   if (input.kind === "CAPACITY_BUILDING" && !input.theme) throw new RuleRefusal("iqac.refuseTheme", 422, undefined, "theme");
+  if (input.kind === "CAPACITY_BUILDING" && input.mark) throw new RuleRefusal("iqac.refuseMark", 422, undefined, "mark");
+  if (input.awareness && (input.kind === "CAPACITY_BUILDING" || input.mark)) throw new RuleRefusal("casePapers.refuseAwareness", 422, undefined, "awareness");
+  if (input.kind === "VALUE_ADDED_COURSE" && !input.hours) throw new RuleRefusal("iqac.refuseNoHours", 422, undefined, "hours");
+  if (input.kind !== "VALUE_ADDED_COURSE" && input.hours) throw new RuleRefusal("iqac.refuseHours", 422, undefined, "hours");
+  if (input.agreementId) {
+    const agreement = await db.researchItem.findFirst({ where: { id: input.agreementId, schoolId: actor.schoolId, kind: "MOU" }, select: { year: true, endsOn: true } });
+    if (!agreement) throw new RuleRefusal("iqac.refuseAgreement", 422, undefined, "agreementId");
+    if (!agreementInForce(agreement, input.at)) throw new RuleRefusal("iqac.refuseAgreementDay", 422, undefined, "agreementId");
+  }
   const staff = input.participantMembershipIds.length ? await db.membership.findMany({ where: { id: { in: input.participantMembershipIds }, schoolId: actor.schoolId }, select: { id: true } }) : [];
   if (staff.length !== new Set(input.participantMembershipIds).size) throw new RuleRefusal("iqac.refuseParticipants", 422, undefined, "participantMembershipIds");
   let departmentId = input.departmentId;
   if (actor.role === "HOD") {
     const d = await departmentOf(actor.schoolId, actor.membershipId);
+    if (staff.some((s) => !d.facultyIds.includes(s.id))) throw new RuleRefusal("iqac.refuseDepartmentStaff", 422, undefined, "participantMembershipIds");
     departmentId = departmentId && d.departmentIds.includes(departmentId) ? departmentId : (d.departmentIds[0] ?? null);
   }
   const fileId = await spendFile(actor, input.fileId, "ACTIVITY", input.title);
-  const row = await db.activity.create({ data: { schoolId: actor.schoolId, kind: input.kind, title: input.title, at: input.at, participants: Math.max(input.participants, staff.length), participantIdsJson: JSON.stringify(staff.map((s) => s.id)), theme: input.kind === "CAPACITY_BUILDING" ? input.theme : null, departmentId, fileId, createdByUserId: actor.userId }, select: { id: true } });
+  const row = await db.activity.create({ data: { schoolId: actor.schoolId, kind: input.kind, title: input.title, at: input.at, participants: Math.max(input.participants, staff.length), participantIdsJson: JSON.stringify(staff.map((s) => s.id)), theme: input.kind === "CAPACITY_BUILDING" ? input.theme : (input.mark ?? input.awareness ?? null), hours: input.hours ?? null, agreementId: input.agreementId ?? null, departmentId, fileId, createdByUserId: actor.userId }, select: { id: true } });
   await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.activity.add", targetType: "Activity", targetId: row.id, meta: { kind: input.kind, at: input.at } });
+  return listActivities(ctx);
+}
+
+/** Take off an activity entered wrongly: the desk any, a head of department the department's and their own, as they add them. One of the NSS or NCC unit is removed on the unit's page, as its students' hours go with it. */
+export async function removeActivity(ctx: ActiveContext, activityId: string) {
+  const actor = await iqacActor(ctx, [...DESK_WRITE, "HOD"]);
+  const own = actor.role === "HOD" ? { OR: [{ departmentId: { in: (await departmentOf(actor.schoolId, actor.membershipId)).departmentIds } }, { createdByUserId: actor.userId }] } : {};
+  const a = await db.activity.findFirst({ where: { id: activityId, schoolId: actor.schoolId, ...own }, select: { id: true, kind: true, at: true, participants: true, hours: true } });
+  if (!a) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  if (ofUnit(a)) throw new RuleRefusal("iqac.refuseUnitActivity", 409);
+  await takeOffRegister(actor, a, "iqac.activity.remove");
   return listActivities(ctx);
 }
 
@@ -625,49 +992,268 @@ export async function addActivity(ctx: ActiveContext, input: z.infer<typeof acti
 /* Committees and minutes                                                      */
 /* -------------------------------------------------------------------------- */
 
+/** Whoever may open the committees' page: the desk, and a sitting member of the internal or the anti-ragging committee, of any staff role. Without a seat the others are shown no committee. */
+const committeeActor = (ctx: ActiveContext) => iqacActor(ctx, COMMITTEE_STAFF_ROLES);
+
+/** A member as the page and the door give one; what is the office's and the head's alone, or a working committee's, is left out elsewhere. */
+type CommitteeMemberView = { name: string; role: string; membershipId: string | null; memberId?: string; seat?: string; startsOn?: string | null; termEndsOn?: string | null; confirmed?: boolean; account?: boolean };
+
 export async function listCommittees(ctx: ActiveContext) {
-  const actor = await iqacActor(ctx, DESK_READ);
-  const rows = await db.committee.findMany({ where: { schoolId: actor.schoolId }, orderBy: [{ kind: "asc" }, { name: "asc" }], select: { id: true, kind: true, name: true, membersJson: true, meetings: { orderBy: { at: "desc" }, take: 50, select: { id: true, at: true, minutesFileId: true, actionTaken: true } } } });
-  // An ICC or anti-ragging committee's minutes are the office's and the head's, as its grievances' words are (G4-16):
-  // the IQAC sees that its meetings were held and their dates, never the action taken or the minutes file (TA-304).
+  return committeesFor(await committeeActor(ctx));
+}
+async function committeesFor(actor: Desk) {
+  const desk = DESK_READ.includes(actor.role);
+  const mine = desk ? null : await committeeSeatsOf(actor);
+  const rows = mine?.length === 0 ? [] : await db.committee.findMany({ where: { schoolId: actor.schoolId, ...(mine ? { kind: { in: mine } } : {}) }, orderBy: [{ kind: "asc" }, { name: "asc" }], select: { id: true, kind: true, name: true, membersJson: true, meetings: { orderBy: { at: "desc" }, take: 50, select: { id: true, at: true, minutesFileId: true, actionTaken: true } } } });
+  const listed = await listedMembers(actor.schoolId, rows.map((c) => c.id));
+  // Names and seats are everybody's; whose account it is, the last day and the confirmation are the office's and the head's.
   const office = actor.role === "ADMIN" || actor.role === "PRINCIPAL";
-  const meetingsOf = (c: (typeof rows)[number]): (typeof rows)[number]["meetings"] => (office || !CONFIDENTIAL_COMMITTEES.has(c.kind) ? c.meetings : c.meetings.map((m) => ({ id: m.id, at: m.at, minutesFileId: null, actionTaken: "" })));
+  const membersOf = (c: (typeof rows)[number]): CommitteeMemberView[] => {
+    const list = listed.get(c.id);
+    if (!list) return readJsonArray<{ name: string; role: string; membershipId: string | null }>(c.membersJson);
+    if (!isCaseCommittee(c.kind)) return list.map((m) => ({ name: m.name, role: m.role, membershipId: m.membershipId }));
+    return list.map((m) => ({ name: m.name, role: m.role, membershipId: office ? m.membershipId : null, memberId: m.memberId, seat: m.seat, startsOn: m.startsOn, ...(office ? { termEndsOn: m.termEndsOn, confirmed: m.confirmed, account: m.membershipId !== null } : {}) }));
+  };
+  // What an ICC or an anti-ragging committee decided and its minutes are its members' (committee-members.ts `minutesOf`):
+  // everybody else sees that its meetings were held and their dates (TA-304).
+  const minutes = await minutesOf(actor);
+  const meetingsOf = (c: (typeof rows)[number]): (typeof rows)[number]["meetings"] => (!isCaseCommittee(c.kind) || minutes(c.kind).read ? c.meetings : c.meetings.map((m) => ({ id: m.id, at: m.at, minutesFileId: null, actionTaken: "" })));
+  const warnings = office ? new Map(await Promise.all(rows.filter((c) => c.kind === "ICC").map(async (c) => [c.id, await iccWarnings(actor.schoolId, listed.get(c.id) ?? [])] as const))) : new Map<string, never>();
   return {
-    items: rows.map((c) => ({ id: c.id, kind: c.kind as never, name: c.name, members: readJsonArray<{ name: string; role: string; membershipId: string | null }>(c.membersJson), meetings: meetingsOf(c) })),
+    items: rows.map((c) => ({
+      id: c.id,
+      kind: c.kind as CommitteeKind,
+      name: c.name,
+      members: membersOf(c),
+      meetings: meetingsOf(c),
+      canMinute: isCaseCommittee(c.kind) ? minutes(c.kind).write : actor.role === "ADMIN" || (actor.role === "IQAC" && c.kind === "IQAC"),
+      ...(isCaseCommittee(c.kind) && !minutes(c.kind).read ? { minutesShut: true } : {}),
+      ...(warnings.get(c.id)?.length ? { warnings: warnings.get(c.id) } : {}),
+    })),
     canEdit: actor.role === "ADMIN",
   };
 }
 
-export async function saveCommittee(ctx: ActiveContext, input: z.infer<typeof committeeSaveSchema>, committeeId?: string) {
+export async function saveCommittee(ctx: ActiveContext, input: z.infer<typeof committeeSaveSchema>) {
   const actor = await iqacActor(ctx, ["ADMIN"]);
   // The student council is kept on its own page with its members' accounts (council-notices.ts `saveCouncil`, its one writer):
   // a committee written here names its members as text, which would take away the council's right to post (risks batch 5A).
-  if (input.kind === "STUDENT_COUNCIL" || (committeeId && (await db.committee.findFirst({ where: { id: committeeId, schoolId: actor.schoolId, kind: "STUDENT_COUNCIL" }, select: { id: true } })))) throw new RuleRefusal("councilNotices.refuseKeptOnCouncilPage", 422, undefined, "kind");
-  const ids = input.members.map((m) => m.membershipId).filter((x): x is string => !!x);
-  if (ids.length) {
-    const found = await db.membership.count({ where: { id: { in: ids }, schoolId: actor.schoolId } });
-    if (found !== new Set(ids).size) throw new RuleRefusal("iqac.refuseParticipants", 422, undefined, "members");
-  }
-  const data = { kind: input.kind, name: input.name, membersJson: JSON.stringify(input.members) };
-  let id = committeeId;
-  if (id) {
-    const c = await db.committee.findFirst({ where: { id, schoolId: actor.schoolId }, select: { id: true } });
-    if (!c) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
-    await db.committee.update({ where: { id }, data });
-  } else id = (await db.committee.create({ data: { schoolId: actor.schoolId, ...data }, select: { id: true } })).id;
+  if (input.kind === "STUDENT_COUNCIL") throw new RuleRefusal("councilNotices.refuseKeptOnCouncilPage", 422, undefined, "kind");
+  await assertOwnMembers(actor.schoolId, input.members);
+  const id = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as unknown as Tx;
+    const c = await tx.committee.create({ data: { schoolId: actor.schoolId, kind: input.kind, name: input.name }, select: { id: true } });
+    if (input.members.length) await saveNames(tx, actor, c.id, input.members);
+    return c.id;
+  });
   await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.committee.save", targetType: "Committee", targetId: id, meta: { kind: input.kind, members: input.members.length } });
   return listCommittees(ctx);
 }
 
-/** Minutes of a meeting: the office for any committee, the IQAC for its own cell's. */
-export async function addMeeting(ctx: ActiveContext, committeeId: string, input: z.infer<typeof committeeMeetingSaveSchema>) {
-  const actor = await iqacActor(ctx, ["ADMIN", "IQAC"]);
+async function assertOwnMembers(schoolId: string, members: readonly { membershipId: string | null }[]): Promise<void> {
+  const ids = members.map((m) => m.membershipId).filter((x): x is string => !!x);
+  if (ids.length && (await db.membership.count({ where: { id: { in: ids }, schoolId } })) !== new Set(ids).size) throw new RuleRefusal("iqac.refuseParticipants", 422, undefined, "members");
+}
+
+/** A new name, and the new list of a committee that works no cases. The members of the two that do are picked and marked as left one at a time. */
+export async function changeCommittee(ctx: ActiveContext, committeeId: string, input: z.infer<typeof committeeChangeSchema>) {
+  const actor = await iqacActor(ctx, ["ADMIN"]);
+  const c = await db.committee.findFirst({ where: { id: committeeId, schoolId: actor.schoolId }, select: { kind: true } });
+  if (!c) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  if (c.kind === "STUDENT_COUNCIL") throw new RuleRefusal("councilNotices.refuseKeptOnCouncilPage", 422, undefined, "kind");
+  const { name, members } = input;
+  if (members && isCaseCommittee(c.kind)) throw new RuleRefusal("iqac.refuseMembersOneByOne", 422, undefined, "members");
+  if (members) await assertOwnMembers(actor.schoolId, members);
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as unknown as Tx;
+    if (members) await saveNames(tx, actor, committeeId, members);
+    await tx.committee.update({ where: { id: committeeId }, data: { name } });
+  });
+  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.committee.save", targetType: "Committee", targetId: committeeId, meta: { kind: c.kind, ...(members ? { members: members.length } : {}) } });
+  return listCommittees(ctx);
+}
+
+/**
+ * Take away a committee entered twice or by mistake. One that has met stays, with its minutes, until its meetings are
+ * removed. The internal and the anti-ragging committee stay as well while anybody is on the list, for good once a member
+ * was confirmed, as a hearing names who sat, and while a complaint of its kind has no other committee to go to; the one
+ * refusal names all of these, so that it tells nobody that there is a complaint.
+ */
+export async function removeCommittee(ctx: ActiveContext, committeeId: string) {
+  const actor = await iqacActor(ctx, ["ADMIN"]);
+  const c = await db.committee.findFirst({ where: { id: committeeId, schoolId: actor.schoolId }, select: { kind: true, name: true } });
+  if (!c) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  if (c.kind === "STUDENT_COUNCIL") throw new RuleRefusal("councilNotices.refuseKeptOnCouncilPage", 422, undefined, "kind");
+  const works = isCaseCommittee(c.kind);
+  if (works) {
+    const alone = (await db.committee.count({ where: { schoolId: actor.schoolId, kind: c.kind } })) === 1;
+    if (alone && (await db.grievance.count({ where: { schoolId: actor.schoolId, kind: c.kind === "ICC" ? "HARASSMENT" : "RAGGING" } })) > 0) throw new RuleRefusal("iqac.refuseCommitteeOnRecord", 409);
+  }
+  const gone = await db.committee.deleteMany({ where: { id: committeeId, schoolId: actor.schoolId, meetings: { none: {} }, ...(works ? { members: { none: { OR: [{ leftAt: null }, { confirmedAt: { not: null } }] } } } : {}) } });
+  if (gone.count === 0) throw new RuleRefusal(works ? "iqac.refuseCommitteeOnRecord" : "iqac.refuseCommitteeHasMeetings", 409);
+  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.committee.remove", targetType: "Committee", targetId: committeeId, meta: { kind: c.kind, name: c.name } });
+  return listCommittees(ctx);
+}
+
+/* The members of the internal and the anti-ragging committee, one at a time (24 Dec 2026; committee-members.ts) ------- */
+
+/** The office or the principal at a college, also while the quality module is off: a case already open goes on then, and so must marking a member as left. */
+async function memberActor(ctx: ActiveContext, role: "ADMIN" | "PRINCIPAL"): Promise<Desk> {
+  if (!ctx.schoolId || !ctx.membershipId || ctx.role !== role) throw new AccessError("access.wrongRoleForThisAction");
+  await assertCollege(ctx.schoolId);
+  return { schoolId: ctx.schoolId, userId: ctx.user.id, role, membershipId: ctx.membershipId };
+}
+
+/** One change of a member, written, logged as any change of a committee and told at once to everybody who sits on it, so that nobody can clear or fill the bench unseen. Pressed twice it is logged and told once. */
+async function changeMember(actor: Desk, what: "Picked" | "Confirmed" | "Left", work: (tx: Tx) => Promise<string | null>, meta: Record<string, string> = {}): Promise<void> {
+  const memberId = await db.$tenantTransaction((raw) => work(raw as unknown as Tx));
+  if (!memberId) return;
+  const m = await db.committeeMember.findUniqueOrThrow({ where: { id: memberId }, select: { name: true, seat: true, member: { select: { userId: true, status: true, leftAt: true } }, committee: { select: { kind: true, name: true } } } });
+  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: `iqac.member.${what.toLowerCase()}`, targetType: "CommitteeMember", targetId: memberId, meta: { kind: m.committee.kind, name: m.name, seat: m.seat, ...meta } });
+  const page = "/admin/committees";
+  const sitting = await sittingMembers(actor.schoolId, m.committee.kind as CaseCommittee);
+  const told = new Map<string, string | undefined>(sitting.map((s) => [s.userId, page]));
+  // Whoever is confirmed for a later first day does not sit yet, and hears of it all the same.
+  if (what === "Confirmed" && m.member) told.set(m.member.userId, page);
+  // With the last member gone nobody sits to hear of it: the principal is told each time, and so is whoever is marked as
+  // left while still at the college, for whom that page has shut.
+  if (what === "Left") {
+    for (const h of await db.membership.findMany({ where: { schoolId: actor.schoolId, role: "PRINCIPAL", status: "ACTIVE", leftAt: null }, select: { userId: true } })) told.set(h.userId, page);
+    if (m.member?.status === "ACTIVE" && !m.member.leftAt && !told.has(m.member.userId)) told.set(m.member.userId, undefined);
+  }
+  // The principal hears that nobody is left; whoever left, only of their own leaving.
+  const last = what === "Left" && m.member !== null && sitting.length === 0;
+  for (const [userId, url] of told)
+    if (userId !== actor.userId) await notify({ userId, schoolId: actor.schoolId, kind: "SYSTEM", titleKey: last && url ? "iqac.notifyLastMemberLeft" : `iqac.notifyMember${what}`, titleVars: { name: m.name }, body: m.committee.name, url });
+}
+
+/** The office adds a member: a colleague by account, anybody else by name. */
+export async function pickMember(ctx: ActiveContext, committeeId: string, member: CommitteeMemberPick) {
+  const actor = await memberActor(ctx, "ADMIN");
+  await changeMember(actor, "Picked", async (tx) => (await pick(tx, actor, committeeId, member)).id);
+  return committeesFor(actor);
+}
+
+/** Of this committee, or refused as unknown: the address names both. */
+async function assertMemberOf(schoolId: string, committeeId: string, memberId: string): Promise<void> {
+  if (!(await db.committeeMember.findFirst({ where: { id: memberId, committeeId, schoolId }, select: { id: true } }))) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+}
+
+/** The principal's confirmation, from which the seat opens cases. */
+export async function confirmMember(ctx: ActiveContext, committeeId: string, memberId: string) {
+  const actor = await memberActor(ctx, "PRINCIPAL");
+  if (!MEMBER_CONFIRM_OPEN) throw new RuleRefusal("iqac.confirmNotOpen", 409);
+  await assertMemberOf(actor.schoolId, committeeId, memberId);
+  await changeMember(actor, "Confirmed", async (tx) => ((await confirm(tx, actor, memberId)) ? memberId : null));
+  return committeesFor(actor);
+}
+
+/** The office marks a member as left; the seat opens nothing from this minute. */
+export async function memberLeft(ctx: ActiveContext, committeeId: string, memberId: string) {
+  const actor = await memberActor(ctx, "ADMIN");
+  await assertMemberOf(actor.schoolId, committeeId, memberId);
+  await changeMember(actor, "Left", async (tx) => ((await leave(tx, actor, memberId)) ? memberId : null));
+  return committeesFor(actor);
+}
+
+/** The colleagues the office's form offers. */
+export async function memberChoices(ctx: ActiveContext) {
+  const actor = await iqacActor(ctx, ["ADMIN"]);
+  return staffToPick(actor.schoolId);
+}
+
+/**
+ * The committee whose meeting this person may write: the office any, the IQAC its own cell's, a sitting member of the
+ * internal or the anti-ragging committee that committee's, which from its first confirmed member is theirs alone
+ * (`minutesOf`). To let the office type those minutes without reading them, its role is let through here.
+ */
+async function committeeToMinute(actor: Desk, committeeId: string) {
   const c = await db.committee.findFirst({ where: { id: committeeId, schoolId: actor.schoolId }, select: { id: true, kind: true, name: true } });
   if (!c) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
-  if (actor.role === "IQAC" && c.kind !== "IQAC") throw new AccessError("iqac.refuseOnlyIqacMinutes");
-  const minutesFileId = await spendFile(actor, input.minutesFileId, "MINUTES", `${c.name} ${input.at}`);
-  const m = await db.committeeMeeting.create({ data: { schoolId: actor.schoolId, committeeId, at: input.at, minutesFileId, actionTaken: input.actionTaken, createdByUserId: actor.userId }, select: { id: true } });
+  const works = isCaseCommittee(c.kind);
+  if (works ? (await minutesOf(actor))(c.kind).write : actor.role === "ADMIN" || (actor.role === "IQAC" && c.kind === "IQAC")) return c;
+  if (actor.role === "ADMIN") throw new AccessError("iqac.refuseMembersMinutes");
+  if (actor.role === "IQAC") throw new AccessError("iqac.refuseOnlyIqacMinutes");
+  if (actor.role === "PRINCIPAL") throw new AccessError("access.wrongRoleForThisAction");
+  throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+}
+
+/** A meeting goes on record once it was held: the returns and the peer-visit file count these days. */
+async function assertHeld(schoolId: string, at: string): Promise<void> {
+  if (at > todayKey(await zoneOf(schoolId))) throw new RuleRefusal("approvals.refuseAhead", 422, undefined, "at");
+}
+
+/** Minutes of a meeting: the office for any committee, the IQAC for its own cell's, a sitting member for theirs. */
+export async function addMeeting(ctx: ActiveContext, committeeId: string, input: z.infer<typeof committeeMeetingSaveSchema>) {
+  const actor = await committeeActor(ctx);
+  const c = await committeeToMinute(actor, committeeId);
+  // The minutes of the two committees are taken only from whoever has just uploaded them: another file's id, sent as their
+  // minutes, would open that file to the members and shut it to everybody else.
+  await assertHeld(actor.schoolId, input.at);
+  const works = isCaseCommittee(c.kind);
+  const title = `${c.name} ${input.at}`;
+  const known = works ? null : await spendFile(actor, input.minutesFileId, "MINUTES", title);
+  const m = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as unknown as Tx;
+    const minutesFileId = works && input.minutesFileId ? await takeOwnUpload(actor, input.minutesFileId, { purpose: "MINUTES", title }, tx) : known;
+    return tx.committeeMeeting.create({ data: { schoolId: actor.schoolId, committeeId, at: input.at, minutesFileId, actionTaken: input.actionTaken, createdByUserId: actor.userId }, select: { id: true } });
+  });
   await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.meeting.add", targetType: "CommitteeMeeting", targetId: m.id, meta: { committee: c.kind, at: input.at } });
+  return listCommittees(ctx);
+}
+
+/**
+ * An ICC's or an anti-ragging committee's minutes that its meeting no longer names. The IQAC is refused such a file only
+ * while a meeting names it (iqac-confidential.ts), so its row goes in the same step. Answers the file to delete, if any.
+ */
+async function dropConfidentialMinutes(tx: Tx, schoolId: string, committeeKind: string, fileId: string | null): Promise<string | null> {
+  if (!fileId || !CONFIDENTIAL_COMMITTEES.has(committeeKind)) return null;
+  if (await tx.committeeMeeting.findFirst({ where: { schoolId, minutesFileId: fileId }, select: { id: true } })) return null;
+  return (await tx.iqacFile.deleteMany({ where: { schoolId, fileId, purpose: "MINUTES" } })).count ? fileId : null;
+}
+
+/** The meeting as it stands, held until the step ends: of two people changing it at once, the second must see the first one's minutes, or they stay behind with no meeting naming them. */
+async function lockMeeting(tx: Tx, committeeId: string, meetingId: string): Promise<{ at: string; minutesFileId: string | null }> {
+  const [m] = await tx.$queryRaw<{ at: string; minutesFileId: string | null }[]>`SELECT "at", "minutesFileId" FROM "CommitteeMeeting" WHERE "id" = ${meetingId} AND "committeeId" = ${committeeId} FOR UPDATE`;
+  if (!m) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  return m;
+}
+
+/** Put a meeting right: its day, what was decided, and minutes that came later. The minutes stay when none are sent. */
+export async function changeMeeting(ctx: ActiveContext, committeeId: string, meetingId: string, input: z.infer<typeof committeeMeetingChangeSchema>) {
+  const actor = await committeeActor(ctx);
+  const c = await committeeToMinute(actor, committeeId);
+  if (!(await db.committeeMeeting.findFirst({ where: { id: meetingId, committeeId, schoolId: actor.schoolId }, select: { id: true } }))) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  await assertHeld(actor.schoolId, input.at);
+  const works = isCaseCommittee(c.kind);
+  const title = `${c.name} ${input.at}`;
+  const known = works || input.minutesFileId === undefined ? input.minutesFileId : await spendFile(actor, input.minutesFileId, "MINUTES", title);
+  const dropped = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as unknown as Tx;
+    const m = await lockMeeting(tx, committeeId, meetingId);
+    // Fresh from whoever sends them, as in addMeeting; the minutes already there may be named again.
+    const minutesFileId = works && known && known !== m.minutesFileId ? await takeOwnUpload(actor, known, { purpose: "MINUTES", title }, tx) : known;
+    await tx.committeeMeeting.update({ where: { id: meetingId }, data: { at: input.at, minutesFileId, actionTaken: input.actionTaken } });
+    return minutesFileId === undefined || minutesFileId === m.minutesFileId ? null : dropConfidentialMinutes(tx, actor.schoolId, c.kind, m.minutesFileId);
+  });
+  // Its row is gone, so nobody reads it any more; a failure here must not take the change, or its new minutes, back.
+  if (dropped) await deleteStoredFile(dropped).catch(() => {});
+  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.meeting.change", targetType: "CommitteeMeeting", targetId: meetingId, meta: { committee: c.kind, at: input.at } });
+  return listCommittees(ctx);
+}
+
+/** Take away a meeting entered twice or by mistake. */
+export async function removeMeeting(ctx: ActiveContext, committeeId: string, meetingId: string) {
+  const actor = await committeeActor(ctx);
+  const c = await committeeToMinute(actor, committeeId);
+  const { at, dropped } = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as unknown as Tx;
+    const m = await lockMeeting(tx, committeeId, meetingId);
+    await tx.committeeMeeting.delete({ where: { id: meetingId } });
+    return { at: m.at, dropped: await dropConfidentialMinutes(tx, actor.schoolId, c.kind, m.minutesFileId) };
+  });
+  if (dropped) await deleteStoredFile(dropped).catch(() => {});
+  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.meeting.remove", targetType: "CommitteeMeeting", targetId: meetingId, meta: { committee: c.kind, at } });
   return listCommittees(ctx);
 }
 
@@ -684,11 +1270,39 @@ function statusOf(s: { opensOn: string; closesOn: string; closedAt: Date | null 
   return s.opensOn > today ? "UPCOMING" : "OPEN";
 }
 
-const SURVEY_SELECT = { id: true, kind: true, title: true, opensOn: true, closesOn: true, offeringId: true, closedAt: true, salt: true, schoolId: true, questionsJson: true, _count: { select: { responses: true } }, atr: { select: { publishedAt: true, text: true, fileId: true } } } as const;
+const SURVEY_SELECT = { id: true, kind: true, title: true, opensOn: true, closesOn: true, offeringId: true, closedAt: true, salt: true, schoolId: true, questionsJson: true, _count: { select: { responses: { where: COUNTED_ANSWERS } } }, atr: { select: { publishedAt: true, text: true, fileId: true } } } as const;
 type SurveyRow = { id: string; kind: string; title: string; opensOn: string; closesOn: string; offeringId: string | null; closedAt: Date | null; salt: string; schoolId: string; questionsJson: string; _count: { responses: number }; atr: { publishedAt: Date | null; text: string; fileId: string | null } | null };
 
 function surveyView(s: SurveyRow, today: string) {
   return { id: s.id, kind: s.kind as SurveyKind, title: s.title, opensOn: s.opensOn, closesOn: s.closesOn, offeringId: s.offeringId, status: statusOf(s, today), responses: s._count.responses, anonymous: ANONYMOUS(s.kind), atrPublishedAt: s.atr?.publishedAt?.toISOString() ?? null };
+}
+
+/** The last year of the programme, by the seat's own year of study: a lateral entrant's seat starts at the second year, so the year of entry would tell it wrong. */
+const inLastYear = (seat: { yearOfStudy: number; programme: { durationYears: number } }) => seat.yearOfStudy >= seat.programme.durationYears;
+
+/**
+ * The exit survey was offered to every student before 23 December 2026. Their answers are anonymous, so which of them
+ * came from an earlier year can be told only while the survey still has its salt: asked once, just before the close
+ * wipes it, and kept as a mark on the answer that names nobody.
+ */
+async function setAsideEarlierYears(s: { id: string; schoolId: string; kind: string; salt: string }): Promise<void> {
+  if (s.kind !== "EXIT" || !s.salt) return;
+  await forSchool(s.schoolId, async () => {
+    const hashes = await earlierYearHashes(s);
+    if (hashes.length) await db.surveyResponse.updateMany({ where: { surveyId: s.id, schoolId: s.schoolId, respondentHash: { in: hashes } }, data: { source: NOT_LAST_YEAR } });
+  });
+}
+async function earlierYearHashes(s: { id: string; schoolId: string; salt: string }): Promise<string[]> {
+  const seats = await db.studentProgramme.findMany({ where: { schoolId: s.schoolId }, select: { studentMembershipId: true, yearOfStudy: true, programme: { select: { durationYears: true } } } });
+  return seats.filter((x) => !inLastYear(x)).map((x) => respondentHash(s.id, x.studentMembershipId, s.salt));
+}
+
+/** How many of an exit survey's answers are left out as an earlier year's, or will be when it closes: a number alone, so that the desk knows why its count drops. */
+async function leftOutOf(s: SurveyRow): Promise<{ leftOut?: number }> {
+  if (s.kind !== "EXIT") return {};
+  const earlier = s.closedAt || !s.salt ? { source: NOT_LAST_YEAR } : { respondentHash: { in: await earlierYearHashes(s) } };
+  const leftOut = await db.surveyResponse.count({ where: { surveyId: s.id, ...earlier } });
+  return leftOut > 0 ? { leftOut } : {};
 }
 
 /**
@@ -699,12 +1313,13 @@ function surveyView(s: SurveyRow, today: string) {
  */
 export async function closeLapsedSurveys(now: Date = new Date(), scope: { schoolIds?: string[]; surveyIds?: string[] } = {}): Promise<number> {
   // UTC's tomorrow bounds every zone's today; each candidate is then held to its own college's day.
-  const rows = await db.survey.findMany({ where: { closedAt: null, closesOn: { lt: addDaysToKey(todayKey("UTC", now), 1) }, ...(scope.schoolIds ? { schoolId: { in: scope.schoolIds } } : {}), ...(scope.surveyIds ? { id: { in: scope.surveyIds } } : {}) }, select: { id: true, schoolId: true, closesOn: true } });
+  const rows = await db.survey.findMany({ where: { closedAt: null, closesOn: { lt: addDaysToKey(todayKey("UTC", now), 1) }, ...(scope.schoolIds ? { schoolId: { in: scope.schoolIds } } : {}), ...(scope.surveyIds ? { id: { in: scope.surveyIds } } : {}) }, select: { id: true, schoolId: true, closesOn: true, kind: true, salt: true } });
   const today = new Map<string, string>();
   let closed = 0;
   for (const r of rows) {
     if (!today.has(r.schoolId)) today.set(r.schoolId, todayKey(await zoneOf(r.schoolId), now));
     if (r.closesOn >= today.get(r.schoolId)!) continue;
+    await setAsideEarlierYears(r);
     const done = await db.survey.updateMany({ where: { id: r.id, closedAt: null }, data: { closedAt: now, salt: "" } });
     if (done.count === 1) {
       closed += 1;
@@ -719,7 +1334,7 @@ export async function listSurveys(ctx: ActiveContext) {
   await closeLapsedSurveys(new Date(), { schoolIds: [desk.schoolId] });
   const today = todayKey(await zoneOf(desk.schoolId));
   const rows = await db.survey.findMany({ where: { schoolId: desk.schoolId }, orderBy: { opensOn: "desc" }, take: 200, select: SURVEY_SELECT });
-  return { items: rows.map((s) => surveyView(s, today)), canEdit: DESK_WRITE.includes(desk.role) };
+  return { items: await Promise.all(rows.map(async (s) => ({ ...surveyView(s, today), ...(await leftOutOf(s)) }))), canEdit: DESK_WRITE.includes(desk.role) };
 }
 
 export async function createSurvey(ctx: ActiveContext, input: z.infer<typeof surveySaveSchema>) {
@@ -729,7 +1344,7 @@ export async function createSurvey(ctx: ActiveContext, input: z.infer<typeof sur
   // hash each member against it until the survey closes and match answers to people. Opening one is refused with a
   // sentence; a survey already open keeps the salt-only hash it was opened with (respondentHash) until it closes.
   if (ANONYMOUS(input.kind) && !readFeesSecretKey().ok) throw new RuleRefusal("riskDecisions.refuseSurveyNoKey", 409);
-  if (input.closesOn < input.opensOn) throw new RuleRefusal("iqac.refuseWindow", 422, undefined, "closesOn");
+  if (input.closesOn < input.opensOn) throw new RuleRefusal("iqac.refuseSurveyDays", 422, undefined, "closesOn");
   if (input.kind === "COURSE_FEEDBACK") {
     if (!input.offeringId) throw new RuleRefusal("iqac.refuseOffering", 422, undefined, "offeringId");
     const o = await db.courseOffering.findFirst({ where: { id: input.offeringId, schoolId: desk.schoolId }, select: { id: true } });
@@ -743,9 +1358,10 @@ export async function createSurvey(ctx: ActiveContext, input: z.infer<typeof sur
 /** Close a survey now; the salt is wiped, so no answer can be matched to a person afterwards even with the database in hand. */
 export async function closeSurvey(ctx: ActiveContext, surveyId: string) {
   const desk = await iqacActor(ctx, DESK_WRITE);
-  const s = await db.survey.findFirst({ where: { id: surveyId, schoolId: desk.schoolId }, select: { id: true, closedAt: true } });
+  const s = await db.survey.findFirst({ where: { id: surveyId, schoolId: desk.schoolId }, select: { id: true, schoolId: true, kind: true, salt: true, closedAt: true } });
   if (!s) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
   if (!s.closedAt) {
+    await setAsideEarlierYears(s);
     await db.survey.update({ where: { id: surveyId }, data: { closedAt: new Date(), salt: "" } });
     await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.survey.close", targetType: "Survey", targetId: surveyId, meta: {} });
   }
@@ -796,7 +1412,7 @@ export async function surveyResults(ctx: ActiveContext, surveyId: string) {
   await closeLapsedSurveys(new Date(), { schoolIds: [actor.schoolId], surveyIds: [surveyId] });
   const s = (await db.survey.findFirst({ where: { id: surveyId, schoolId: actor.schoolId }, select: SURVEY_SELECT }))!;
   const today = todayKey(await zoneOf(actor.schoolId));
-  const responses = await db.surveyResponse.findMany({ where: { surveyId }, select: { answersJson: true } });
+  const responses = await db.surveyResponse.findMany({ where: { surveyId, ...COUNTED_ANSWERS }, select: { answersJson: true } });
   const answers = responses.map((r) => JSON.parse(r.answersJson) as Record<string, number>);
   // Totals only once the survey is CLOSED (TA-072), as the predictor's SSS mean already is (iqac-facts.ts, S-17): an
   // open survey's figures move answer by answer, and two readings one response apart give that respondent's answers.
@@ -804,7 +1420,7 @@ export async function surveyResults(ctx: ActiveContext, surveyId: string) {
   const questions = readJsonArray<string>(s.questionsJson);
   const agg = aggregate(questions, suppressed ? [] : answers);
   return {
-    survey: surveyView(s, today),
+    survey: { ...surveyView(s, today), ...(await leftOutOf(s)) },
     questions: agg.map((q) => ({ code: q.code, label: questionLabel(t, s.kind, q.code), mean: q.mean, counts: q.counts })),
     overall: suppressed ? null : overallMean(answers),
     suppressed,
@@ -901,21 +1517,34 @@ async function eligibleSurveys(actor: Desk, today: string): Promise<SurveyRow[]>
   const offerings = rows.filter((s) => s.kind === "COURSE_FEEDBACK" && s.offeringId).map((s) => s.offeringId!);
   // A current registration only: a student who DROPPED the course neither sees nor answers its feedback (owner's item 14).
   const mine = offerings.length ? new Set((await db.courseRegistration.findMany({ where: { studentMembershipId: actor.membershipId, offeringId: { in: offerings }, status: "REGISTERED" }, select: { offeringId: true } })).map((r) => r.offeringId)) : new Set<string>();
-  return rows.filter((s) => s.kind !== "COURSE_FEEDBACK" || (s.offeringId && mine.has(s.offeringId)));
+  // The exit survey is the outgoing batch's: a student in the last year of the programme, not one who has left it early.
+  const seat = rows.some((s) => s.kind === "EXIT") ? await db.studentProgramme.findUnique({ where: { studentMembershipId: actor.membershipId }, select: { yearOfStudy: true, status: true, programme: { select: { durationYears: true } } } }) : null;
+  const leaving = seat !== null && seat.status !== "EXITED" && inLastYear(seat);
+  return rows.filter((s) => (s.kind === "EXIT" ? leaving : s.kind !== "COURSE_FEEDBACK" || (s.offeringId && mine.has(s.offeringId))));
 }
 
 export async function myVoice(ctx: ActiveContext) {
   if (ctx.role === "PARENT") return parentVoice(ctx);
-  const actor = await iqacActor(ctx, VOICE_ROLES);
+  return voiceOf(await iqacActor(ctx, VOICE_ROLES));
+}
+
+/** The surveys open to this person and the complaints they made: a student's of every kind, a member of staff's of harassment and ragging. */
+async function voiceOf(actor: Desk) {
   const t = await getT();
-  const today = todayKey(await zoneOf(actor.schoolId));
-  const surveys = await eligibleSurveys(actor, today);
+  const zone = await zoneOf(actor.schoolId);
+  const now = new Date();
+  const surveys = VOICE_ROLES.includes(actor.role) ? await eligibleSurveys(actor, todayKey(zone, now)) : [];
   const hashes = surveys.map((s) => respondentHash(s.id, actor.membershipId, s.salt));
   const answered = new Set((await db.surveyResponse.findMany({ where: { surveyId: { in: surveys.map((s) => s.id) }, respondentHash: { in: hashes } }, select: { surveyId: true } })).map((r) => r.surveyId));
-  const grievances = actor.role === "STUDENT" ? await db.grievance.findMany({ where: { byMembershipId: actor.membershipId }, orderBy: { filedAt: "desc" }, select: { id: true, kind: true, text: true, status: true, filedAt: true, dueOn: true, response: true, escalatedAt: true } }) : [];
+  const files = actor.role !== "ALUMNUS";
+  const grievances = files ? await db.grievance.findMany({ where: { byMembershipId: actor.membershipId }, orderBy: { filedAt: "desc" }, select: { id: true, kind: true, text: true, status: true, filedAt: true, response: true, escalatedAt: true } }) : [];
+  const times = files ? await ownTimes({ schoolId: actor.schoolId, zone, now }, actor.membershipId) : new Map<string, never>();
   return {
     surveys: surveys.map((s) => ({ id: s.id, kind: s.kind as SurveyKind, title: s.title, closesOn: s.closesOn, answered: answered.has(s.id), questions: readJsonArray<string>(s.questionsJson).map((code) => ({ code, label: questionLabel(t, s.kind, code) })) })),
-    grievances: grievances.map((g) => ({ id: g.id, kind: g.kind as never, text: g.text, status: g.status as never, filedAt: g.filedAt.toISOString(), dueOn: g.dueOn, overdue: g.status !== "RESOLVED" && g.dueOn < today, response: g.response, escalatedAt: g.escalatedAt?.toISOString() ?? null })),
+    grievances: grievances.flatMap((g) => {
+      const at = times.get(g.id);
+      return at ? [{ id: g.id, kind: g.kind as GrievanceKind, text: g.text, status: g.status as never, filedAt: g.filedAt.toISOString(), filedOn: todayKey(zone, g.filedAt), dueOn: at.dueOn, overdue: at.late, response: g.response, escalatedAt: g.escalatedAt?.toISOString() ?? null }] : [];
+    }),
     canFileGrievance: actor.role === "STUDENT",
   };
 }
@@ -1063,79 +1692,100 @@ export async function answerByLink(token: string, answers: Record<string, number
 /* Grievances                                                                  */
 /* -------------------------------------------------------------------------- */
 
-const COMMITTEE_FOR: Record<string, "GRIEVANCE" | "ANTI_RAGGING" | "ICC"> = { RAGGING: "ANTI_RAGGING", HARASSMENT: "ICC" };
-/** Grievances whose words stay with the office and the head: ragging and harassment. The IQAC counts them and reads nothing more. */
-const CONFIDENTIAL = CONFIDENTIAL_COMMITTEES;
-
+/**
+ * A student's grievance to the committee; harassment and ragging, from a student or any member of staff, become a case the
+ * moment they are made (cases/party.ts), and the office and the principal are told of an ordinary one alone.
+ */
 export async function fileGrievance(ctx: ActiveContext, input: z.infer<typeof grievanceFileSchema>) {
-  const actor = await iqacActor(ctx, ["STUDENT"]);
-  const today = todayKey(await zoneOf(actor.schoolId));
-  const committeeKind = COMMITTEE_FOR[input.kind] ?? "GRIEVANCE";
+  const actor = await iqacActor(ctx, COMPLAINT_ROLES);
+  if (isComplaintKind(input.kind)) {
+    await fileComplaint(ctx, { ...input, kind: input.kind });
+    return voiceOf(actor);
+  }
+  if (actor.role !== "STUDENT") throw new RuleRefusal("voiceCase.refuseStaffKind", 422, undefined, "kind");
+  const filedAt = new Date();
+  const today = todayKey(await zoneOf(actor.schoolId), filedAt);
+  const dueOn = addWorkingDays(today, GRIEVANCE_LIMIT_WORKING_DAYS, await workingCalendar(actor.schoolId, today));
   const fileId = await spendFile(actor, input.fileId, "GRIEVANCE", input.kind);
-  const g = await db.grievance.create({ data: { schoolId: actor.schoolId, byMembershipId: actor.membershipId, kind: input.kind, committeeKind, text: input.text, fileId, anonymousToStaff: input.anonymousToStaff, dueOn: addWorkingDays(today, GRIEVANCE_LIMIT_WORKING_DAYS, await workingCalendar(actor.schoolId, today)) }, select: { id: true, dueOn: true } });
-  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.grievance.file", targetType: "Grievance", targetId: g.id, meta: { kind: input.kind, committee: committeeKind, dueOn: g.dueOn } });
+  const g = await db.grievance.create({ data: { schoolId: actor.schoolId, byMembershipId: actor.membershipId, kind: input.kind, committeeKind: "GRIEVANCE", text: input.text, fileId, anonymousToStaff: input.anonymousToStaff, filedAt, dueOn }, select: { id: true } });
+  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.grievance.file", targetType: "Grievance", targetId: g.id, meta: { kind: input.kind, committee: "GRIEVANCE", dueOn } });
   const office = await db.membership.findMany({ where: { schoolId: actor.schoolId, role: { in: ["ADMIN", "PRINCIPAL"] }, status: "ACTIVE", leftAt: null }, select: { userId: true } });
-  for (const o of office) await notify({ userId: o.userId, schoolId: actor.schoolId, kind: "SYSTEM", titleKey: "iqac.notifyGrievanceTitle", bodyKey: "iqac.notifyGrievanceBody", bodyVars: { due: g.dueOn }, url: "/iqac/grievances", urgent: input.kind === "RAGGING" });
-  return myVoice(ctx);
+  for (const o of office) await notify({ userId: o.userId, schoolId: actor.schoolId, kind: "SYSTEM", titleKey: "iqac.notifyGrievanceTitle", bodyKey: "iqac.notifyGrievanceBody", bodyVars: { due: dueOn }, url: "/iqac/grievances" });
+  return voiceOf(actor);
 }
 
-/** The student's appeal to the Ombudsperson: once the committee is past its time limit, or after a resolution they do not accept. */
+/** The student's appeal: to the Ombudsperson once the committee is past its time limit or has decided. One of harassment or ragging is an appeal in its case, on that case's own days (cases/party.ts). */
 export async function escalateMyGrievance(ctx: ActiveContext, grievanceId: string, note: string) {
   const actor = await iqacActor(ctx, ["STUDENT"]);
-  const g = await db.grievance.findFirst({ where: { id: grievanceId, byMembershipId: actor.membershipId }, select: { id: true, status: true, dueOn: true } });
+  const g = await db.grievance.findFirst({ where: { id: grievanceId, byMembershipId: actor.membershipId }, select: { id: true, kind: true, status: true, dueOn: true } });
   if (!g) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  if (g.status === "ESCALATED") return voiceOf(actor);
+  if (isComplaintKind(g.kind)) {
+    await appealMyComplaint(ctx, g.id, note);
+    return voiceOf(actor);
+  }
   const today = todayKey(await zoneOf(actor.schoolId));
-  if (g.status === "ESCALATED") return myVoice(ctx);
   if (g.status !== "RESOLVED" && g.dueOn >= today) throw new RuleRefusal("iqac.refuseEscalateEarly", 409, { due: g.dueOn });
   await db.grievance.update({ where: { id: g.id }, data: { status: "ESCALATED", escalatedAt: new Date(), ombudspersonNote: note } });
   await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.grievance.escalate", targetType: "Grievance", targetId: g.id, meta: { by: "student" } });
-  return myVoice(ctx);
+  return voiceOf(actor);
 }
 
-export async function grievanceDesk(ctx: ActiveContext, month?: string) {
+/** How many of the newest complaints the desk lists, beside every older one still waiting. */
+const DESK_NEWEST = 500;
+
+/**
+ * The students' grievances with their time limits. Of harassment and ragging the desk shows only that a case exists, its
+ * days and its state, to the office and the principal as to the IQAC: who reads one is cases/access.ts's to say, under
+ * "Cases". Whoever is named in a case finds neither its row nor its number here.
+ */
+export async function grievanceDesk(ctx: ActiveContext, month?: string): Promise<Required<Pick<z.infer<typeof grievanceDeskSchema>, "apart">> & z.infer<typeof grievanceDeskSchema>> {
   const actor = await iqacActor(ctx, DESK_READ);
   const t = await getT();
-  const today = todayKey(await zoneOf(actor.schoolId));
-  const rows = await db.grievance.findMany({ where: { schoolId: actor.schoolId }, orderBy: { filedAt: "desc" }, take: 500, select: { id: true, kind: true, committeeKind: true, text: true, status: true, filedAt: true, dueOn: true, response: true, ombudspersonNote: true, anonymousToStaff: true, resolvedAt: true, escalatedAt: true, fileId: true, by: { select: { user: { select: { name: true } } } } } });
+  const zone = await zoneOf(actor.schoolId);
+  const now = new Date();
   const office = actor.role === "ADMIN" || actor.role === "PRINCIPAL";
-  const m = month && /^\d{4}-\d{2}$/.test(month) ? month : today.slice(0, 7);
-  const inMonth = rows.filter((g) => g.filedAt.toISOString().slice(0, 7) === m);
+  const m = month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : todayKey(zone, now).slice(0, 7);
+  const next = addDaysToKey(`${m}-01`, 32).slice(0, 7);
+  await casesOfOldComplaints(actor.schoolId);
+  const desk = await deskComplaints({ schoolId: actor.schoolId, zone, now }, actor, { gte: zonedStartOfDay(`${m}-01`, zone), lt: zonedStartOfDay(`${next}-01`, zone) }, DESK_NEWEST);
+  // The words of the ordinary ones alone are asked for.
+  const ordinary = desk.rows.filter((g) => !isComplaintKind(g.kind)).map((g) => g.id);
+  const words = new Map((await db.grievance.findMany({ where: { schoolId: actor.schoolId, id: { in: ordinary } }, select: { id: true, text: true, response: true, ombudspersonNote: true, anonymousToStaff: true, fileId: true, by: { select: { user: { select: { name: true } } } } } })).map((g) => [g.id, g]));
   return {
-    items: rows.map((g) => {
-      const hidden = !office && CONFIDENTIAL.has(g.committeeKind);
+    items: desk.rows.map((g) => {
+      const w = words.get(g.id);
       return {
         id: g.id,
-        kind: g.kind as never,
-        text: hidden ? t("iqac.grievanceConfidential") : g.text,
-        by: hidden || (g.anonymousToStaff && !office) ? t("iqac.grievanceNameWithheld") : g.by.user.name,
+        kind: g.kind as GrievanceKind,
+        text: w ? w.text : t("voiceCase.deskHeld"),
+        by: !w || (w.anonymousToStaff && !office) ? t("iqac.grievanceNameWithheld") : (w.by?.user.name ?? t("iqac.grievanceOnPaper")),
         status: g.status as never,
         filedAt: g.filedAt.toISOString(),
-        dueOn: g.dueOn,
-        overdue: g.status !== "RESOLVED" && g.status !== "ESCALATED" && g.dueOn < today,
-        response: hidden ? "" : g.response,
-        ombudspersonNote: hidden ? "" : g.ombudspersonNote,
-        committee: g.committeeKind as never,
-        fileId: hidden ? null : g.fileId,
+        filedOn: todayKey(zone, g.filedAt),
+        dueOn: g.times.dueOn,
+        overdue: g.times.late,
+        response: w?.response ?? "",
+        ombudspersonNote: w?.ombudspersonNote ?? "",
+        committee: (g.kind === "RAGGING" ? "ANTI_RAGGING" : g.kind === "HARASSMENT" ? "ICC" : "GRIEVANCE") as never,
+        fileId: w?.fileId ?? null,
+        ...(w ? { hasAccount: w.by !== null } : { caseReference: g.reference, nextOn: g.nextOn }),
       };
     }),
-    summary: {
-      month: m,
-      filed: inMonth.length,
-      resolved: inMonth.filter((g) => g.status === "RESOLVED").length,
-      withinLimit: inMonth.filter((g) => g.resolvedAt && g.resolvedAt.toISOString().slice(0, 10) <= g.dueOn).length,
-      overdue: inMonth.filter((g) => g.status !== "RESOLVED" && g.status !== "ESCALATED" && g.dueOn < today).length,
-      escalated: inMonth.filter((g) => g.status === "ESCALATED").length,
-      open: rows.filter((g) => g.status === "OPEN" || g.status === "ACKNOWLEDGED").length,
-    },
+    // Ragging and harassment have limits and an appeal of their own, so they are counted apart from the committee's fifteen days.
+    summary: { month: m, ...desk.ordinary },
+    apart: desk.apart,
     canAct: office,
   };
 }
 
-/** The office's and the head's: acknowledge, resolve with a response, or send to the Ombudsperson. The student is told each time. */
+/** The office's and the head's: acknowledge, resolve with a response, or send to the Ombudsperson; whoever complained is told each time, where they have an account. Harassment and ragging are answered in their case and not here. */
 export async function actOnGrievance(ctx: ActiveContext, grievanceId: string, input: z.infer<typeof grievanceActionSchema>) {
   const actor = await iqacActor(ctx, ["ADMIN", "PRINCIPAL"]);
-  const g = await db.grievance.findFirst({ where: { id: grievanceId, schoolId: actor.schoolId }, select: { id: true, status: true, by: { select: { userId: true } } } });
-  if (!g) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  const g = await db.grievance.findFirst({ where: { id: grievanceId, schoolId: actor.schoolId }, select: { id: true, kind: true, status: true, by: { select: { userId: true } } } });
+  // Whoever is named in a case is told nothing of it, by a refusal neither.
+  if (!g || (isComplaintKind(g.kind) && (await notNamedIn(actor, [g.id])).length === 0)) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  if (isComplaintKind(g.kind)) throw new RuleRefusal("voiceCase.refuseDesk", 409);
   const now = new Date();
   const next = input.action === "ACKNOWLEDGE" ? "ACKNOWLEDGED" : input.action === "RESOLVE" ? "RESOLVED" : "ESCALATED";
   if (g.status === "RESOLVED" && input.action !== "ESCALATE") throw new RuleRefusal("iqac.refuseGrievanceClosed", 409);
@@ -1148,7 +1798,7 @@ export async function actOnGrievance(ctx: ActiveContext, grievanceId: string, in
         : { status: next, escalatedAt: now, ombudspersonNote: input.note, decidedByUserId: actor.userId };
   await db.grievance.update({ where: { id: g.id }, data });
   await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: `iqac.grievance.${input.action.toLowerCase()}`, targetType: "Grievance", targetId: g.id, meta: {} });
-  await notify({ userId: g.by.userId, schoolId: actor.schoolId, kind: "SYSTEM", titleKey: `iqac.notifyGrievance${input.action === "ACKNOWLEDGE" ? "Ack" : input.action === "RESOLVE" ? "Resolved" : "Escalated"}` as TranslationKey, url: "/student/voice" });
+  if (g.by) await notify({ userId: g.by.userId, schoolId: actor.schoolId, kind: "SYSTEM", titleKey: `iqac.notifyGrievance${input.action === "ACKNOWLEDGE" ? "Ack" : input.action === "RESOLVE" ? "Resolved" : "Escalated"}` as TranslationKey, url: "/student/voice" });
   return grievanceDesk(ctx);
 }
 
@@ -1174,10 +1824,13 @@ const apiScoreOf = (raw: string) => {
   }
 };
 
+/** The old word a part-time teacher goes out as beside the exact one. */
+const PART_TIME_AS = "VISITING";
+
 export async function facultyRecords(ctx: ActiveContext) {
   const actor = await iqacActor(ctx, DESK_READ);
   const [people, records, fdp, pubs, students] = await Promise.all([
-    db.membership.findMany({ where: { schoolId: actor.schoolId, role: { in: [...TEACHERS, "PRINCIPAL"] }, status: "ACTIVE", leftAt: null }, orderBy: { user: { name: "asc" } }, select: { id: true, role: true, joinedAt: true, user: { select: { name: true } } } }),
+    db.membership.findMany({ where: { schoolId: actor.schoolId, role: { in: [...TEACHERS, "PRINCIPAL"] }, status: "ACTIVE", leftAt: null }, orderBy: { user: { name: "asc" } }, select: { id: true, role: true, joinedAt: true, user: { select: { name: true } }, staffRecord: { select: { designation: true, qualification: true, joinedOn: true, appointmentType: true } } } }),
     db.facultyRecord.findMany({ where: { schoolId: actor.schoolId } }),
     db.activity.findMany({ where: { schoolId: actor.schoolId, kind: "FDP" }, select: { participantIdsJson: true } }),
     db.researchItem.groupBy({ by: ["facultyMembershipId"], where: { schoolId: actor.schoolId, kind: "PUBLICATION" }, _count: { _all: true } }),
@@ -1190,17 +1843,22 @@ export async function facultyRecords(ctx: ActiveContext) {
   const now = Date.now();
   const items = people.map((p) => {
     const r = rec.get(p.id);
-    const joined = r?.joinedOn ? Date.parse(`${r.joinedOn}T00:00:00Z`) : p.joinedAt.getTime();
+    const joinedOn = joiningDay(r?.joinedOn, p.staffRecord?.joinedOn);
+    const joined = joinedOn ? Date.parse(`${joinedOn}T00:00:00Z`) : p.joinedAt.getTime();
     return {
       membershipId: p.id,
       name: p.user.name,
       role: p.role,
       designation: (r?.designation ?? null) as never,
-      appointment: (r?.appointment ?? null) as never,
+      // An installed phone reads the whole list by the four old words: part-time goes out as the one of them that is not full-time either.
+      appointment: (r?.appointment === "PART_TIME" ? PART_TIME_AS : (r?.appointment ?? null)) as never,
+      appointmentExact: (r?.appointment ?? null) as never,
       highestQualification: (r?.highestQualification ?? null) as never,
       netSetQualified: r?.netSetQualified ?? false,
       experienceYears: r ? round2((r.experienceBeforeYears ?? 0) + Math.max(0, (now - joined) / (365.25 * 86_400_000))) : null,
-      joinedOn: r?.joinedOn ?? null,
+      joinedOn,
+      // The office's own record, which its form shows beside this one: the quality cell does not read staff records.
+      staffRecord: p.staffRecord && actor.role !== "IQAC" ? { designation: p.staffRecord.designation, qualification: p.staffRecord.qualification, joinedOn: dayKeyOf(p.staffRecord.joinedOn), appointmentType: p.staffRecord.appointmentType } : null,
       departmentId: r?.departmentId ?? null,
       apaarFacultyId: r?.apaarFacultyId ?? null,
       panLast4: r?.panLast4 ?? null,
@@ -1209,11 +1867,19 @@ export async function facultyRecords(ctx: ActiveContext) {
       apiScoreInputs: apiInputsOf(r?.apiScoreJson ?? "{}"),
       fdps: fdpCount.get(p.id) ?? 0,
       publications: pubCount.get(p.id) ?? 0,
-      complete: !!r && !!r.joinedOn && !!r.panLast4,
+      complete: !!r && !!joinedOn && !!r.panLast4,
+      masterInEngineering: r?.masterInEngineering ?? null,
+      loadRelief: r?.loadRelief ?? null,
     };
   });
-  const fullTime = items.filter((i) => i.role !== "PRINCIPAL" && i.appointment !== "VISITING").length;
-  return { items, canEdit: actor.role === "ADMIN", ratio: { students, fullTime } };
+  // The same people as the predictor's: neither visiting nor part-time, one who holds two places once, and nobody the
+  // college has taken off this year.
+  const listed = new Set(items.map((i) => i.membershipId));
+  const year = academicYearAt(new Date());
+  const [staff, off] = await Promise.all([staffOf(actor.schoolId, TEACHERS, await collegeZone(actor.schoolId)), teachersTakenOff(actor.schoolId, [year])]);
+  const fullTime = staff.filter((p) => isFullTime(p) && p.ids.some((i) => listed.has(i)) && leftOutReason(p, off.get(year)) === null).length;
+  const [t, locale, differ] = await Promise.all([getT(), getLocale(), recordsThatDiffer(actor.schoolId)]);
+  return { items, canEdit: actor.role === "ADMIN", ratio: { students, fullTime }, recordsDiffer: recordsDifferLines(t, locale, differ, true) };
 }
 
 export async function saveFacultyRecord(ctx: ActiveContext, input: z.infer<typeof facultyRecordSaveSchema>) {
@@ -1221,14 +1887,25 @@ export async function saveFacultyRecord(ctx: ActiveContext, input: z.infer<typeo
   const m = await db.membership.findFirst({ where: { id: input.membershipId, schoolId: actor.schoolId, role: { in: [...TEACHERS, "PRINCIPAL"] } }, select: { id: true } });
   if (!m) throw new RuleRefusal("iqac.refuseNotTeacher", 422, undefined, "membershipId");
   if (input.pan && !sealingAvailable()) throw new RuleRefusal("iqac.refuseSealing", 422, undefined, "pan");
-  const data = { designation: input.designation, appointment: input.appointment, highestQualification: input.highestQualification, netSetQualified: input.netSetQualified, experienceBeforeYears: input.experienceBeforeYears, joinedOn: input.joinedOn, departmentId: input.departmentId, apaarFacultyId: input.apaarFacultyId, apiScoreJson: JSON.stringify(input.apiScoreInputs), updatedByUserId: actor.userId };
-  await db.facultyRecord.upsert({ where: { membershipId: m.id }, create: { schoolId: actor.schoolId, membershipId: m.id, ...data }, update: data });
+  const held = await db.facultyRecord.findUnique({ where: { membershipId: m.id }, select: { appointment: true, joinedOn: true } });
+  // Left out, the day stays: pay reads it too, so a caller that does not name it must not take it away.
+  const joinedOn = input.joinedOn === undefined ? (held?.joinedOn ?? null) : input.joinedOn;
+  if (joinedOn && joinedOn !== held?.joinedOn && joinedOn > todayKey(await collegeZone(actor.schoolId))) throw new RuleRefusal("staff.joinedInFuture", 422, undefined, "joinedOn");
+  // A caller that knows only the four old words sends back the one it was given: the exact word stays.
+  const appointment = input.appointmentExact ?? (held?.appointment === "PART_TIME" && input.appointment === PART_TIME_AS ? held.appointment : input.appointment);
+  const data = { designation: input.designation, appointment, highestQualification: input.highestQualification, netSetQualified: input.netSetQualified, experienceBeforeYears: input.experienceBeforeYears, joinedOn, departmentId: input.departmentId, apaarFacultyId: input.apaarFacultyId, masterInEngineering: input.masterInEngineering, loadRelief: input.loadRelief, apiScoreJson: JSON.stringify(input.apiScoreInputs), updatedByUserId: actor.userId };
+  const carried = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    const both = await carryJoiningDay(tx, { schoolId: actor.schoolId, membershipId: m.id }, "FACULTY", joinedOn);
+    await tx.facultyRecord.upsert({ where: { membershipId: m.id }, create: { schoolId: actor.schoolId, membershipId: m.id, ...data }, update: data });
+    return both;
+  });
   // The one writer (G4-14): the record's copy and payroll's, together.
   if (input.pan) await writePan({ kind: "STAFF", schoolId: actor.schoolId, membershipId: m.id }, input.pan);
   // TA-290: a record filed with the box blank takes the PAN payroll's salary already holds.
   else await spreadHeldPan({ kind: "STAFF", schoolId: actor.schoolId, membershipId: m.id });
   // The PAN never enters the log, sealed or not.
-  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.facultyRecord.save", targetType: "Membership", targetId: m.id, meta: { designation: input.designation, pan: Boolean(input.pan) } });
+  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.facultyRecord.save", targetType: "Membership", targetId: m.id, meta: { designation: input.designation, pan: Boolean(input.pan), ...(carried ? { staffRecordToo: true } : {}) } });
   return facultyRecords(ctx);
 }
 
@@ -1249,7 +1926,7 @@ async function facultyRecordsUnchecked(schoolId: string) {
   const rec = new Map(records.map((r) => [r.membershipId, r]));
   return people.map((p) => {
     const r = rec.get(p.id);
-    return { membershipId: p.id, name: p.user.name, role: p.role, designation: r?.designation ?? null, highestQualification: r?.highestQualification ?? null, netSetQualified: r?.netSetQualified ?? false, apiScore: r ? apiScoreOf(r.apiScoreJson) : 0, fdps: fdp.filter((a) => readJsonArray<string>(a.participantIdsJson).includes(p.id)).length, publications: pubs.find((x) => x.facultyMembershipId === p.id)?._count._all ?? 0 };
+    return { membershipId: p.id, name: p.user.name, role: p.role, designation: r?.designation ?? null, highestQualification: r?.highestQualification ?? null, netSetQualified: r?.netSetQualified ?? false, apiScore: r ? apiScoreOf(r.apiScoreJson) : 0, fdps: fdp.filter((a) => readJsonArray<string>(a.participantIdsJson).includes(p.id)).length, publications: pubs.find((x) => x.facultyMembershipId === p.id)?._count._all ?? 0, masterInEngineering: r?.masterInEngineering ?? null, loadRelief: r?.loadRelief ?? null };
   });
 }
 
@@ -1257,55 +1934,70 @@ async function facultyRecordsUnchecked(schoolId: string) {
 /* The home                                                                    */
 /* -------------------------------------------------------------------------- */
 
+const EXTENSION_ROW = REGULATOR_DEADLINES.find((r) => r.code === "AICTE_EOA")!;
+
 /** `applies`: the filings the college's streams bring (5 Oct 2026) — a law college is not shown AICTE's extension. */
-function calendarFor(today: string, filedKinds: Set<string>, t: Translate, applies: readonly string[]): IqacOverview["calendar"] {
-  const y = Number(today.slice(0, 4));
-  const m = Number(today.slice(5, 7));
-  return REGULATOR_CALENDAR.filter((c) => applies.includes(c.filing)).map((c) => {
-    // The window's next (or current) occurrence: a range crossing the year end starts in the earlier year.
-    const crosses = c.toMonth < c.fromMonth;
-    let startYear = y;
-    if (crosses ? m <= c.toMonth : false) startYear = y - 1;
-    else if (!crosses && m > c.toMonth) startYear = y + 1;
-    else if (crosses && m > c.toMonth && m < c.fromMonth) startYear = y;
-    const endYear = crosses ? startYear + 1 : startYear;
-    const last = new Date(Date.UTC(endYear, c.toMonth, 0)).getUTCDate();
-    return { code: c.code, label: t(`iqac.calendar.${c.code}` as TranslationKey), from: `${startYear}-${String(c.fromMonth).padStart(2, "0")}-01`, to: `${endYear}-${String(c.toMonth).padStart(2, "0")}-${String(last).padStart(2, "0")}`, filing: c.filing, filedThisYear: filedKinds.has(c.filing) };
+function calendarFor(today: string, filings: readonly { kind: string; year: number; status: string }[], t: Translate, applies: readonly string[], extension: boolean, notices: readonly RegulatorNoticeDates[], letters: Awaited<ReturnType<typeof yearlyApplications>>): IqacOverview["calendar"] {
+  return REGULATOR_CALENDAR.filter((c) => (c.code === "AICTE_EOA" ? extension : applies.includes(c.filing))).map((c) => {
+    // The open window, else the next one: a row's windows are a year apart, and a notice moves one by a year and a half at
+    // the most, so three years ahead always hold one. Where a notice keeps last year's open beside this year's, the one
+    // whose return is still to be filed, or whose application still to be made.
+    const answers = REGULATOR_DEADLINES.find((r) => r.code === c.code)!.filing;
+    const windows = deadlineWindows(withNotices(c, notices), today, addDaysToKey(today, 1100));
+    const w = windows.find((x) => x.from <= today && !windowFiled(answers, x, filings) && applicationFor(c.code, x, letters, today).appliedOn === null) ?? windows[0]!;
+    return { code: c.code, label: t(`iqac.calendar.${c.code}` as TranslationKey), from: w.from, to: w.to, filing: c.filing, filedThisYear: windowFiled(answers, w, filings), noticed: w.entered, note: w.note, appliedOn: applicationFor(c.code, w, letters, today).appliedOn };
   }).sort((a, b) => a.from.localeCompare(b.from));
+}
+
+/** Whether the AICTE extension is this college's: as the operator's calendar and the reminders judge it; with no stream recorded, shown as it always was. */
+async function extensionShown(schoolId: string, streams: readonly StreamCode[]): Promise<boolean> {
+  if (streams.length === 0) return true;
+  const [school, aicte] = await Promise.all([db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true, aicteApprovalRef: true, naacGrade: true } }), collegesWithAicteProgramme([schoolId])]);
+  return deadlineApplies(EXTENSION_ROW, { ...school, streams, aicteProgramme: aicte.has(schoolId) });
+}
+
+/** The regulators' calendar as it stands for this college: the filings its streams bring, and the AICTE extension where it is the college's. */
+async function overviewCalendar(schoolId: string, today: string, filings: readonly { kind: string; year: number; status: string }[], t: Translate): Promise<IqacOverview["calendar"]> {
+  const streams = await streamsOf(schoolId);
+  const [extension, notices, letters] = await Promise.all([extensionShown(schoolId, streams), enteredNotices(), yearlyApplications(schoolId)]);
+  return calendarFor(today, filings, t, applicableFilings(streams), extension, notices, letters);
+}
+
+/** The ranking's estimate over the three years of its own sheet, with or without a cycle; none for a category whose marks are not held. */
+async function overviewRanking(schoolId: string, t: Translate): Promise<IqacOverview["nirf"]> {
+  const r = await rankingOf(schoolId);
+  // NIRF's published formulas put together per parameter in ONE place (accreditation-insights.ts nirfScore, 5 Oct 2026),
+  // which the NIRF insights and the simulator read too.
+  const scored = r.estimated ? nirfScore(r.inputs) : null;
+  return { partial: scored?.partial ?? 0, coveredMarks: scored?.coveredMarks ?? 0, parameters: (scored?.parameters ?? []).map((p) => ({ code: p.code, name: p.name, weight: p.weight, marks: p.marks, note: t("iqac.nirfCovered", { covered: p.covered, of: 100 }) })), basis: rankingBasis(t, r) };
 }
 
 export async function iqacOverview(ctx: ActiveContext): Promise<IqacOverview> {
   const desk = await iqacActor(ctx, DESK_READ);
   const t = await getT();
-  const today = todayKey(await zoneOf(desk.schoolId));
+  const zone = await zoneOf(desk.schoolId);
+  const today = todayKey(zone);
   const cycle = await db.accreditationCycle.findFirst({ where: { schoolId: desk.schoolId, status: { in: ["OPEN", "SUBMITTED"] } }, orderBy: { createdAt: "desc" }, select: CYCLE_SELECT });
-  const year = Number(today.slice(0, 4));
-  const [research, activities, committees, openSurveys, grievances, filings, disclosure] = await Promise.all([
+  const [research, activities, committees, openSurveys, complaints, filings, disclosure] = await Promise.all([
     db.researchItem.count({ where: { schoolId: desk.schoolId } }),
     db.activity.count({ where: { schoolId: desk.schoolId } }),
     db.committee.count({ where: { schoolId: desk.schoolId } }),
     db.survey.count({ where: { schoolId: desk.schoolId, closedAt: null, opensOn: { lte: today }, closesOn: { gte: today } } }),
-    db.grievance.findMany({ where: { schoolId: desk.schoolId, status: { in: ["OPEN", "ACKNOWLEDGED"] } }, select: { dueOn: true } }),
+    // Without the cases that name whoever reads this home, or the principal's pages, which take their two counts from here.
+    openComplaints({ schoolId: desk.schoolId, zone, now: new Date() }, { userId: ctx.user.id }),
     db.collegeFiling.findMany({ where: { schoolId: desk.schoolId }, select: { kind: true, year: true, status: true } }),
     db.disclosurePage.findUnique({ where: { schoolId: desk.schoolId }, select: { publishedAt: true } }),
   ]);
   let predictor: IqacPredictor | null = null;
   if (cycle) predictor = await predictorFor(ctx, cycle.id);
-  const gathered = cycle ? await gatherFacts(desk.schoolId, cycle.windowFrom, cycle.windowTo, readEntered(cycle.enteredJson)) : null;
-  // NIRF's published formulas put together per parameter in ONE place (accreditation-insights.ts nirfScore, 5 Oct 2026),
-  // which the NIRF insights and the simulator read too; with no cycle, every parameter reads no marks, as before.
-  const scored = gathered ? nirfScore(await nirfFacts(desk.schoolId, gathered)) : null;
-  const parameters = (scored?.parameters ?? NIRF_PARAMETERS.map((p) => ({ code: p.code, name: p.name, weight: p.weight, marks: null, covered: 0 }))).map((p) => ({ ...p, note: t("iqac.nirfCovered", { covered: p.covered, of: 100 }) }));
-  const partial = scored?.partial ?? 0;
-  const coveredMarks = scored?.coveredMarks ?? 0;
-  const filedKinds = new Set(filings.filter((f) => f.year === year || f.year === year - 1).map((f) => f.kind));
+  const nirf = await overviewRanking(desk.schoolId, t);
   return {
     cycle: predictor?.cycle ?? null,
     nextBand: predictor?.nextBand ?? null,
     cheapest: predictor?.cheapest ?? [],
-    counts: { research, activities, committees, openSurveys, openGrievances: grievances.length, overdueGrievances: grievances.filter((g) => g.dueOn < today).length, filings: filings.length, awaitingSignoff: filings.filter((f) => f.status === "AWAITING_SIGNOFF").length },
-    calendar: calendarFor(today, filedKinds, t, applicableFilings(await streamsOf(desk.schoolId))),
-    nirf: { partial, coveredMarks, parameters: parameters.map((p) => ({ code: p.code, name: p.name, weight: p.weight, marks: p.marks, note: p.note })) },
+    counts: { research, activities, committees, openSurveys, openGrievances: complaints.open, overdueGrievances: complaints.late, filings: filings.length, awaitingSignoff: filings.filter((f) => f.status === "AWAITING_SIGNOFF").length },
+    calendar: await overviewCalendar(desk.schoolId, today, filings, t),
+    nirf,
     disclosurePublishedAt: disclosure?.publishedAt?.toISOString() ?? null,
   };
 }

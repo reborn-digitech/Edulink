@@ -65,6 +65,24 @@ rule is checked: `tests/ta-ops-ci-dr-ci.test.ts` lists every migration that is
 not add-only, with its reason, and fails on a new one until it is added there
 and the last safe rollback point below is moved to it.
 
+### The migrations of 22 to 24 December 2026
+
+Four, applied in order by `npm run db:release`, and on a dev machine by `npm run db:migrate`:
+
+| Migration | What it does | What it asks of whoever runs it |
+|---|---|---|
+| `20261222141500_provident_fund_2026` | columns for the provident-fund rules in force since September 2026 | nothing; they start empty |
+| `20261222220000_teaching_practice_cancelled` | a posting at a practice school can be cancelled | nothing; they start empty |
+| `20261223100000_college_facts_ground` | the kind of seat, whom it was set aside for, the councils' moved dates (`RegulatorNotice`, a table of no school) | the owner role: its data step fills in the kind of seat from the old word and refuses a role that row-level security binds |
+| `20261224100000_approvals_cases_marks_report` | twelve tables: approvals and points, the case desk, the code of conduct, the engineering report; marks by course | the owner role again: its data step opens a case for each harassment and ragging complaint on record and copies the committees' members as names. Colleges only |
+
+`db-grants.mjs`, the second half of the release step, takes the right to change or delete an opening of a case from the app
+role and proves it; run `npm run db:grants` after `npm run rls:generate`, as always. A dev machine then needs
+`npx prisma generate` and a restart of the server.
+
+**Before the first night** after this release ask each college about its old complaints: `retention:sweep` empties what
+closed more than five years ago (`go-live.md`, 9.1).
+
 ## Rollback
 
 Redeploy the previous image. There are no down migrations, so the rule is:
@@ -87,7 +105,11 @@ key with one keyed to the guardianship, so an older image would read a grant
 given to one guardian as every guardian's: no image older than the newest of
 them runs on a database that has it, and the last safe rollback point is the
 commit that added `20261114161500_consent_per_guardian_and_wider_totals` or
-later. Before any
+later. The four migrations of 22 to 24 December 2026 are add-only by the rule.
+One line of the last, `20261224100000_approvals_cases_marks_report`, still
+matters to an older image: `Grievance.byMembershipId` may be empty now, and an
+image from before it fails to read a complaint typed in for somebody without an
+account (read from the code, not tried). Before any
 rollback, ask the database what the target image does not know:
 
 ```bash
@@ -125,6 +147,12 @@ deployed. Schedules are read in `TZ` (Asia/Kolkata in `fly.toml`). The JobRun
 row is still the lock, so a crontab and a runner firing the same minute is
 safe; `/root/jobs` shows whether each job has run. CI's `image` job starts
 the runner from the built image and asserts the schedule came up.
+
+Two jobs are new since 24 December 2026, both for colleges alone and in the app only: `cases:remind` (08:10, the legal days
+of a case and a committee member's term) and `approvals:remind` (08:40, papers that run out and the councils' points). Two
+gained work: `retention:sweep` empties old cases, and ends as failed when one could not be emptied, everything else being
+swept; `accounts:tidy` also asks a college student who has turned 18 about a mentor who waited for a guardian's yes. A
+crontab made before this needs `npm run cron:install` again.
 
 ## The image
 

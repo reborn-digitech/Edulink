@@ -27,7 +27,7 @@ function braced(src: string, open: number): string {
 
 /** A function's body by name, from any file under src/lib. */
 function functionBody(name: string): string {
-  for (const file of readdirSync(LIB).filter((f) => f.endsWith(".ts"))) {
+  for (const file of [...readdirSync(LIB), ...readdirSync(join(LIB, "cases")).map((f) => join("cases", f))].filter((f) => f.endsWith(".ts"))) {
     const src = readFileSync(join(LIB, file), "utf8");
     const at = src.search(new RegExp(`export async function ${name}\\(`));
     // The body opens at the brace that ends the signature's line (a return type may hold braces of its own).
@@ -57,7 +57,12 @@ describe("the orphan sweep and the file route", () => {
   const route = braced(files, files.indexOf("{\n", start));
   // The helpers the route asks with the file's id or its JSON reference (applicationOwningFile, kycOwningFile).
   const helpers = [...route.matchAll(/await (\w+)\((?:fileId|ref)\)/g)].map((m) => m[1]!);
-  const served = [...lookupsIn(route), ...helpers.flatMap((h) => lookupsIn(functionBody(h)))].sort();
+  // The case desk's own question (lib/cases/access.ts, 24 Dec 2026), which the route asks first: a step's paper is stored
+  // under no other record. The two other files it answers for are IqacFile rows already, and are claimed as those.
+  expect(route).toMatch(/await caseFileFor\(fileId, session\)/);
+  const HELD_AS_IQAC_FILES = ["grievance.fileId", "committeeMeeting.minutesFileId"];
+  const ofCases = lookupsIn(functionBody("caseFileFor")).filter((name) => !HELD_AS_IQAC_FILES.includes(name));
+  const served = [...ofCases, ...lookupsIn(route), ...helpers.flatMap((h) => lookupsIn(functionBody(h)))].sort();
 
   it("reads the route's lookups (the parser still sees them)", () => {
     expect(helpers.sort()).toEqual(["applicationOwningFile", "kycOwningFile"]);

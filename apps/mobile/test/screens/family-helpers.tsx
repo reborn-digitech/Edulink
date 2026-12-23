@@ -15,7 +15,9 @@ import { renderApp, untilRendered } from "../utils";
  * jest mock, the router with one whose pushes a test can read.
  */
 export const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn() };
-jest.mock("expo-router", () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => ({}) }));
+/** What the screen was opened with; a test that sets one clears it. */
+export const mockParams: Record<string, string> = {};
+jest.mock("expo-router", () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => mockParams }));
 jest.mock("react-native-safe-area-context", () => {
   const mock = jest.requireActual("react-native-safe-area-context/jest/mock");
   return mock.default ?? mock;

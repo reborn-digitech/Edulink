@@ -11,7 +11,7 @@ import { getT } from "@/lib/i18n/server";
 import { DOC_KIND_KEY } from "@/components/exam-cell/parts";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getT();
+  const t = await getT("COLLEGE");
   return { title: t("examCell.checkTitle"), robots: { index: false, follow: false } };
 }
 
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * shell, signed out, counted like the certificate check.
  */
 export default async function ExamCheckPage({ searchParams }: { searchParams: Promise<{ school?: string; code?: string }> }) {
-  const t = await getT();
+  const t = await getT("COLLEGE");
   const { school = "", code: raw = "" } = await searchParams;
   const code = raw.trim().toUpperCase().slice(0, 16);
   const gate = code ? await consumeByCaller("certificate-check", CODE_LOOKUPS) : null;

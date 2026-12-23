@@ -156,7 +156,7 @@ describe("G4-13: grace and results reach the student and the family", () => {
     const course = await db.course.create({ data: { schoolId: ids.college!, schemeId: scheme.id, code: "ZZP1B201", name: "ZZ Chemistry", semester: 1, creditsL: 4 }, select: { id: true } });
     const term = await db.academicTerm.create({ data: { schoolId: ids.college!, name: "ZZ P1B term", academicYear: "2026–27", startsOn: "2026-06-15", endsOn: "2026-11-30", registrationOpensOn: "2026-06-01", registrationClosesOn: "2026-06-10" }, select: { id: true } });
     const session = await db.examSession.create({ data: { schoolId: ids.college!, name: "ZZ P1B Oct 2026", termId: term.id, status: "ASSESSMENT" }, select: { id: true } });
-    for (const who of ["minor", "adult"]) await db.examMark.create({ data: { schoolId: ids.college!, sessionId: session.id, courseId: course.id, studentMembershipId: ids[`${who}M`]!, internalMilli: 20_000, externalMilli: 30_000, matched: true, source: "ENTRY", enteredByUserId: ids.controller! } });
+    for (const who of ["minor", "adult"]) await db.examMark.create({ data: { schoolId: ids.college!, sessionId: session.id, courseId: course.id, studentMembershipId: ids[`${who}M`]!, internalMilli: 20_000, externalMilli: 26_000, matched: true, source: "ENTRY", enteredByUserId: ids.controller! } });
     const grace = (who: string) => db.examGrace.create({ data: { schoolId: ids.college!, sessionId: session.id, courseId: course.id, studentMembershipId: ids[`${who}M`]!, graceMilli: 3_000, rule: "TO_PASS", reason: "ZZ borderline", proposedByUserId: ids.controller! }, select: { id: true } });
     const g1 = await grace("minor");
     const g2 = await grace("adult");

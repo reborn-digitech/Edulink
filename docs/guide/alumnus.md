@@ -2,7 +2,7 @@ Roles: ALUMNUS
 
 # The former pupil's guide (school and college)
 
-This guide is for a former pupil of a school or college on Shalaghar. When you leave, the school keeps a place for you: you can read its feed, write to its staff, join its directory and ask for a paper again. You start at `/alumni`, the "Alumni" page. The bar carries "Alumni", "Social Media", "Messages" and "Alumni directory"; at a college it also carries "Your college". The "More" menu holds "Papers from the school", "Account" and "Alumni survey" (only at a college with the IQAC module on). "Social Media", "Messages" and "Alumni directory" are only in the menu while the school has the Alumni module on.
+This guide is for a former pupil of a school or college on Shalaghar. When you leave, the school keeps a place for you: you can read its feed, write to its staff, join its directory and ask for a paper again. You start at `/alumni`, the "Alumni" page. The bar carries "Alumni", "Social Media", "Messages" and "Alumni directory"; at a college it also carries "Your college". The "More" menu holds "Papers from the school", "Account" and "Alumni survey" (only at a college with the IQAC module on). "Social Media", "Messages" and "Alumni directory" are only in the menu while the school has the Alumni module on. At a college the pages say "college" and "student" where this guide, quoting a school's pages, says "school" and "pupil".
 
 ## What does my home page show?
 

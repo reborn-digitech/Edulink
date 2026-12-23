@@ -5,7 +5,8 @@ import { assertCollege, assertModuleOn, institutionKindOf } from "./modules";
 import { isCollegeKind } from "./institution";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
-import type { SchoolModuleCode } from "@edulink/contracts";
+import type { ScholarshipFacts, SchoolModuleCode } from "@edulink/contracts";
+import { recordedCategory, seatFromStateRounds } from "./category-seat";
 
 /**
  * THE COLLEGE OFFICE'S COMMON GROUND (4 October 2026): who may use its desks,
@@ -104,6 +105,29 @@ export async function standingOf(studentMembershipId: string, academicStartYear:
   const yearOfEntry = enrolment?.yearOfEntry ?? seat?.entryYear ?? null;
   const yearOfStudy = seat?.yearOfStudy ?? (yearOfEntry !== null && academicStartYear !== null ? Math.max(1, academicStartYear - yearOfEntry + 1) : null);
   return { programmeId, category: enrolment?.category ?? null, quota: enrolment?.quota ?? null, yearOfEntry, yearOfStudy };
+}
+
+/**
+ * What the record says of a student that a scheme asks (scholarshipTerms in the contracts), read in one place for the
+ * claim, the desk, the student's page and the phone. A fact not on record stays null and is named; none is guessed. A
+ * programme is professional when it answers to a council other than the UGC.
+ */
+export async function scholarshipFactsOf(studentMembershipId: string): Promise<ScholarshipFacts> {
+  const [enrolment, seat, record] = await Promise.all([
+    db.programmeEnrolment.findFirst({ where: { studentMembershipId, status: "ACTIVE" }, orderBy: { createdAt: "desc" }, select: { programmeId: true, category: true, quota: true, seatKind: true, round: { select: { kind: true } } } }),
+    db.studentProgramme.findUnique({ where: { studentMembershipId }, select: { programmeId: true } }),
+    db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { category: true, annualIncome: true, gender: true } }),
+  ]);
+  const programmeId = enrolment?.programmeId ?? seat?.programmeId ?? null;
+  const regulator = programmeId ? ((await db.programme.findUnique({ where: { id: programmeId }, select: { regulator: true } }))?.regulator ?? null) : null;
+  return {
+    category: recordedCategory(record?.category),
+    feeGroup: enrolment?.category ?? null,
+    income: record?.annualIncome ?? null,
+    gender: record?.gender?.trim() || null,
+    professional: regulator === null || regulator === "OTHER" ? null : regulator !== "UGC",
+    stateSeat: enrolment ? seatFromStateRounds({ seatKind: enrolment.seatKind, quota: enrolment.quota, roundKind: enrolment.round?.kind ?? null }) : null,
+  };
 }
 
 /** The users of the school's office (and, optionally, its accounts desk): who hears of an ask. */

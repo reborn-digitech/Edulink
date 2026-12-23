@@ -50,6 +50,9 @@ const LAYOUTS: { path: string; who: string; load: () => Promise<{ default: Layou
   { path: "/admin/syllabus", who: "the office and the head", load: () => import("@/app/(app)/admin/syllabus/layout") },
   { path: "/admin/substitutions", who: "the office and the head", load: () => import("@/app/(app)/admin/substitutions/layout") },
   { path: "/exams", who: "the head and a student", load: () => import("@/app/(app)/exams/layout") },
+  // The review rounds and the page they fill (EXTRA-P12, 23 December 2026): a college has no teacher to ask about.
+  { path: "/admin/reviews", who: "the office and the head", load: () => import("@/app/(app)/admin/reviews/layout") },
+  { path: "/reviews", who: "a student and a guardian", load: () => import("@/app/(app)/reviews/layout") },
   // TA-269's, now through the same rule: it must answer as before.
   { path: "/admin/admissions", who: "the office and the head (TA-269)", load: () => import("@/app/(app)/admin/admissions/layout") },
 ];
@@ -82,12 +85,12 @@ describe("the school pages a college's menu hides answer the app's 404 at a coll
 
   it("the phone's search leaves out what the menu hides for the kind (kindHiddenHrefs, read by searchEverything)", async () => {
     const { kindHiddenHrefs } = await import("@/lib/school-only-page");
-    expect([...(await kindHiddenHrefs(ctx(college)))].sort()).toEqual(["/admin/admissions", "/admin/exams", "/admin/substitutions", "/admin/syllabus"]);
-    expect([...(await kindHiddenHrefs(ctx(college, "PRINCIPAL")))].sort()).toEqual(["/admin/admissions", "/admin/substitutions", "/admin/syllabus", "/exams"]);
-    expect(await kindHiddenHrefs(ctx(college, "STUDENT"))).toEqual(["/exams"]);
+    expect([...(await kindHiddenHrefs(ctx(college)))].sort()).toEqual(["/admin/admissions", "/admin/exams", "/admin/reviews", "/admin/substitutions", "/admin/syllabus"]);
+    expect([...(await kindHiddenHrefs(ctx(college, "PRINCIPAL")))].sort()).toEqual(["/admin/admissions", "/admin/reviews", "/admin/substitutions", "/admin/syllabus", "/exams"]);
+    expect([...(await kindHiddenHrefs(ctx(college, "STUDENT")))].sort()).toEqual(["/exams", "/reviews"]);
     expect(await kindHiddenHrefs(ctx(school))).toEqual([]);
     session.familyKinds = ["COLLEGE"];
-    expect(await kindHiddenHrefs(ctx(null, "PARENT"))).toEqual(["/exams"]);
+    expect([...(await kindHiddenHrefs(ctx(null, "PARENT")))].sort()).toEqual(["/exams", "/reviews"]);
     session.familyKinds = ["SCHOOL", "COLLEGE"];
     expect(await kindHiddenHrefs(ctx(null, "PARENT"))).toEqual([]);
     expect(await kindHiddenHrefs(null)).toEqual([]);

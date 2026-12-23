@@ -95,6 +95,7 @@ export default async function SurveysPage({ searchParams }: { searchParams: Prom
                 action={<Badge tone={x.status === "OPEN" ? "ok" : "neutral"}>{tt("iqac.surveyStatus." + x.status)}</Badge>}
               />
               <CardBody className="flex flex-wrap gap-2">
+                {x.leftOut ? <p className="basis-full text-sm">{t(x.status === "CLOSED" ? "iqac.leftOutClosed" : "iqac.leftOutOpen", { n: x.leftOut })}</p> : null}
                 <Button asChild size="sm" variant="secondary">
                   <Link href={`/iqac/surveys/${x.id}`}>{t("iqac.resultsButton")}</Link>
                 </Button>

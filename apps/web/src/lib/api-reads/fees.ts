@@ -4,6 +4,7 @@ import type { ActiveContext } from "@/lib/session";
 import { todayKey } from "@/lib/dates";
 import { feeSettings, getStructure, listHeads, listStructures, pupilLedger, officeOrHead } from "@/lib/fees";
 import { familyFees, listClaims, receiptFor, confirmClaim } from "@/lib/fees-payments";
+import { awaitedByDemand } from "@/lib/scholarship-awaited";
 import { AccessError } from "@/lib/tenancy";
 import { FEE_CLAIM_STALE_DAYS } from "@/lib/constants";
 import { currentAcademicYear } from "@/lib/academic-year";
@@ -48,13 +49,17 @@ export async function feesPupilRead(ctx: ActiveContext, studentMembershipId: str
   const caller = officeOrHead(ctx);
   const school = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true } });
   const today = todayKey(school.timezone);
+  // What the State still owes is taken off what the student owes, as on the dues list; the desk may still take the whole.
+  const awaited = await awaitedByDemand(caller.schoolId, [studentMembershipId]);
   const [ledger, heads, structures] = await Promise.all([
-    pupilLedger(caller.schoolId, studentMembershipId, { academicYearId: query.academicYearId, todayKey: today }),
+    pupilLedger(caller.schoolId, studentMembershipId, { academicYearId: query.academicYearId, todayKey: today, awaited }),
     listHeads(caller.schoolId),
     listStructures(ctx, {}),
   ]);
+  const awaitedPaise = ledger.demands.reduce((a, d) => a + (d.awaitedPaise ?? 0), 0);
   return {
     ...ledger,
+    ...(awaitedPaise > 0 ? { awaitedPaise } : {}),
     pupil: { ...ledger.pupil, leftAt: isoOrNull(ledger.pupil.leftAt) },
     concessions: ledger.concessions.map((c) => ({ ...c, createdAt: iso(c.createdAt), revokedAt: isoOrNull(c.revokedAt) })),
     payments: ledger.payments.map((p) => ({ ...p, paidAt: isoOrNull(p.paidAt), claimedAt: isoOrNull(p.claimedAt), createdAt: iso(p.createdAt) })),

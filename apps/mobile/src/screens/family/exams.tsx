@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { Share, View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import type { z } from "zod";
 import { familyExamsSchema, familyReportCardSchema, familyReportCardsSchema } from "@edulink/contracts";
@@ -36,6 +36,7 @@ export function FamilyExams() {
   const t = useT();
   const { locale } = useLocale();
   const params = useLocalSearchParams() as Record<string, string | string[] | undefined>;
+  const router = useRouter();
   const asked = param(params.cardId) ?? null;
   const [cardId, setCardId] = useState<string | null>(asked);
   // A card asked for again while this screen is still mounted (it may be a tab) opens too.
@@ -63,6 +64,10 @@ export function FamilyExams() {
   const d = exams.data;
   const count = (groups: { rows: unknown[] }[]) => groups.reduce((n, g) => n + g.rows.length, 0);
   const cardCount = cards.data ? count(cards.data.groups) : d ? count(d.cards) : undefined;
+  // The adults at a college who have not shared their results: neither their marks nor their cards come, and the screen says so.
+  const groups = cards.data?.groups ?? d?.cards ?? [];
+  const notShared = groups.filter((g) => g.notShared);
+  const withheldFromAll = notShared.length > 0 && notShared.length === groups.length;
   const multiSchool = d ? new Set(d.upcoming.map((s) => s.schoolName)).size > 1 : false;
   const refresh = () => {
     void exams.refetch();
@@ -83,7 +88,9 @@ export function FamilyExams() {
       {exams.isPending ? <Loading /> : null}
       {exams.isError ? <Failed error={exams.error} onRetry={() => void exams.refetch()} /> : null}
 
-      {d && tab === "marks" ? (
+      {notShared.map((g) => <Empty key={g.studentMembershipId} title={t("familyGaps.notSharedTitle")} body={t("familyGaps.notSharedBody", { name: g.name ?? "" })} action={<Button label={t("nav.overview")} variant="secondary" onPress={() => router.push("/(app)" as never)} />} />)}
+
+      {d && tab === "marks" && !(withheldFromAll && !anyMarks) ? (
         anyMarks ? (
           <>
             <Text variant="xs" tone="muted">
@@ -99,7 +106,7 @@ export function FamilyExams() {
         )
       ) : null}
 
-      {d && tab === "upcoming" ? (
+      {d && tab === "upcoming" && !(withheldFromAll && d.upcoming.length === 0) ? (
         d.upcoming.length === 0 ? (
           <Empty title={t("exams.noUpcomingTitle")} body={t("exams.noUpcomingBody")} action={anyMarks ? <Button label={t("exams.tabMarks")} variant="secondary" onPress={() => setTab("marks")} /> : <Button label={t("exams.tabCards")} variant="secondary" onPress={() => setTab("cards")} />} />
         ) : (
@@ -129,7 +136,7 @@ export function FamilyExams() {
         <>
           {cards.isPending ? <Loading /> : null}
           {cards.isError ? <Failed error={cards.error} onRetry={() => void cards.refetch()} /> : null}
-          {cards.data ? (
+          {cards.data && !(withheldFromAll && count(cards.data.groups) === 0) ? (
             count(cards.data.groups) === 0 ? (
               <Empty
                 title={t("exams.noCardsTitle")}

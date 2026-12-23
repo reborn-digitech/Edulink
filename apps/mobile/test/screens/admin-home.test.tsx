@@ -160,7 +160,7 @@ describe("filings on the office's overview", () => {
   it("while the identity has a blank or a pupil lacks a field, names the gap and opens the filings", async () => {
     await mountStaff(<AdminHome />, "ADMIN", { "GET /api/v1/admin/overview": () => json(OVERVIEW), [FILINGS]: () => json(filings(["udiseCode"], 40)) });
     expect(await screen.findByText("Filings")).toBeTruthy();
-    await fireEvent.press(screen.getByRole("button", { name: "40 of 48 pupils have every UDISE+ field, Still blank: UDISE+ code" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Pupils with every UDISE+ field: 40 of 48, Still blank: UDISE+ code" }));
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/filings");
   });
 

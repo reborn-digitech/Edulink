@@ -12,6 +12,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
+import { day } from "@/components/iqac/parts";
 import { statusLabel } from "../subscription-words";
 
 export async function generateMetadata() {
@@ -73,7 +74,7 @@ export default async function CollegesPage({ searchParams }: { searchParams: Pro
         <ul className="space-y-4">
           {items.map((college) => (
             <li key={college.id}>
-              <CollegeCard college={college} t={t} money={money} />
+              <CollegeCard college={college} t={t} locale={locale} money={money} />
             </li>
           ))}
         </ul>
@@ -91,19 +92,19 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-function CollegeCard({ college, t, money }: { college: OperatorCollegeRow; t: Translate; money: (paise: number) => string }) {
+function CollegeCard({ college, t, locale, money }: { college: OperatorCollegeRow; t: Translate; locale: string; money: (paise: number) => string }) {
   const h = college.health;
   const none = t("college.none");
   const regulators = [
     college.regulators.aicte ? `${t("college.fieldAicte")}: ${college.regulators.aicte}` : null,
     college.regulators.ugc ? `${t("college.fieldUgc")}: ${college.regulators.ugc}` : null,
-    college.regulators.naacGrade ? `${t("college.fieldNaac")}: ${college.regulators.naacGrade}${college.regulators.naacValidUntil ? ` (${t("operatorCollege.validUntil", { date: college.regulators.naacValidUntil })})` : ""}` : null,
+    college.regulators.naacGrade ? `${t("college.fieldNaac")}: ${college.regulators.naacGrade}${college.regulators.naacValidUntil ? ` (${t("operatorCollege.validUntil", { date: day(college.regulators.naacValidUntil, locale) })})` : ""}` : null,
   ].filter((x): x is string => Boolean(x));
   const health: { label: string; value: string; tone?: "warn" | "danger" }[] = [
     { label: t("operatorCollege.healthLectures"), value: t("operatorCollege.ofCount", { done: h.lecturesMarked, total: h.lecturesScheduled }), tone: h.lecturesScheduled > h.lecturesMarked ? "warn" : undefined },
     { label: t("operatorCollege.healthExamForms"), value: String(h.examFormsOpen) },
     { label: t("operatorCollege.healthResults"), value: h.resultsPublishedThisTerm === null ? t("operatorCollege.noTerm") : String(h.resultsPublishedThisTerm) },
-    { label: t("operatorCollege.healthNaac"), value: h.naac ? (h.naac.cgpa === null ? t("operatorCollege.noCgpaYet") : `${h.naac.cgpa.toFixed(2)} · ${h.naac.grade ?? ""}`) : t("operatorCollege.noCycle") },
+    { label: t("operatorCollege.healthNaac"), value: h.naac ? (h.naac.cgpa === null ? t(h.naac.ownManual ? "operatorCollege.noCgpaOwnManual" : "operatorCollege.noCgpaYet") : `${h.naac.cgpa.toFixed(2)} · ${h.naac.grade ?? ""}`) : t("operatorCollege.noCycle") },
     {
       label: t("operatorCollege.healthPlacement"),
       value: h.placement.on ? t("operatorCollege.placementLine", { placed: h.placement.placed, finalYear: h.placement.finalYear, open: h.placement.drivesOpen }) : t("operatorCollege.placementOff"),
@@ -144,7 +145,7 @@ function CollegeCard({ college, t, money }: { college: OperatorCollegeRow; t: Tr
             ) : (
               <ul>
                 {college.programmes.map((p) => (
-                  <li key={p.code}>{t("operatorCollege.programmeLine", { code: p.code, name: p.name, intake: p.intake })}</li>
+                  <li key={p.code}>{t("operatorCollege.programmeLine", { code: p.code, name: p.name, intake: p.intake })}{p.seatsFrom ? ` · ${t(p.seatsFrom === "letter" ? "academics.seatsByLetter" : "academics.seatsByTyped")}` : ""}</li>
                 ))}
               </ul>
             )}
@@ -154,7 +155,7 @@ function CollegeCard({ college, t, money }: { college: OperatorCollegeRow; t: Tr
               <Badge size="sm" tone={college.subscription.status === "ACTIVE" ? "ok" : college.subscription.status === "DUE" ? "danger" : "outline"}>
                 {statusLabel(t, college.subscription.status)}
               </Badge>
-              {college.subscription.dueAt && <span className="text-xs text-fg-muted">{college.subscription.dueAt}</span>}
+              {college.subscription.dueAt && <span className="text-xs text-fg-muted">{day(college.subscription.dueAt, locale)}</span>}
             </span>
             <span className="mt-1 block text-xs text-fg-muted">
               {college.plan ? college.plan.name : t("root.planNone")}

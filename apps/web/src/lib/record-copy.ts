@@ -5,6 +5,8 @@ import { AccessError } from "./access-error";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { forSchool } from "./tenant-context";
+import { categoriesOffered, categoryOnRecord, recordedCategory } from "./category-seat";
+import { collegePlace } from "./pupil-records";
 import type { ActiveContext } from "./session";
 
 /**
@@ -45,9 +47,12 @@ type Lines = Partial<Record<RecordCopyField, string | null>>;
 const SELECT = Object.fromEntries(RECORD_COPY_FIELDS.map((f) => [f, true])) as Record<RecordCopyField, true>;
 
 /** The value as it would be written here: the coded lists' code, or null for a word that codes to nothing; free lines trimmed. */
-function carried(field: RecordCopyField, raw: string | null | undefined): string | null {
+function carried(field: RecordCopyField, raw: string | null | undefined, place: { state: string | null } | null): string | null {
   const v = (raw ?? "").trim();
   if (!v) return null;
+  // A college copies what its State's list or the schools' list has, in the college's words; a school leaves out a code it
+  // does not have (a college's SEBC, NT_B or EWS).
+  if (field === "category" && place) return recordedCategory(v.toUpperCase()) && ((PUPIL_CATEGORIES as readonly string[]).includes(v.toUpperCase()) || (categoriesOffered(place.state) as readonly string[] | null)?.includes(v.toUpperCase())) ? v.toUpperCase() : null;
   if (field === "category") return (PUPIL_CATEGORIES as readonly string[]).includes(v.toUpperCase()) ? v.toUpperCase() : null;
   if (field === "religion") return (PUPIL_RELIGIONS as readonly string[]).includes(v.toUpperCase()) ? v.toUpperCase() : null;
   if (field === "motherTongue") return codeFromList(MOTHER_TONGUES, v);
@@ -70,8 +75,9 @@ export async function recordCopyPreview(ctx: ActiveContext, studentMembershipId:
     db.pupilRecord.findUnique({ where: { studentMembershipId: m.id }, select: SELECT }) as Promise<Lines | null>,
     db.auditLog.findFirst({ where: { schoolId, action: "pupilRecord.copiedFrom", targetType: "Membership", targetId: m.id }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }),
   ]);
+  const place = await collegePlace(schoolId);
   const lines = RECORD_COPY_FIELDS.flatMap((field) => {
-    const value = carried(field, theirs?.[field]);
+    const value = carried(field, theirs?.[field], place);
     if (!value) return [];
     const here = (ours?.[field] ?? "").trim();
     return [{ field, value, blankHere: here === "" }];
@@ -89,9 +95,11 @@ export async function copyPreviousRecord(ctx: ActiveContext, studentMembershipId
   const fields = toCopy.map((l) => l.field);
   if (toCopy.length) {
     const data = Object.fromEntries(toCopy.map((l) => [l.field, l.value])) as Partial<Record<RecordCopyField, string>>;
+    // The weaker section has one answer at a college, so its category brings the record's yes with it.
+    const ews = data.category === "EWS" ? { ews: categoryOnRecord("EWS").ews } : {};
     await db.$tenantTransaction(async (raw) => {
       const tx = raw as typeof db;
-      await tx.pupilRecord.upsert({ where: { studentMembershipId }, create: { schoolId, studentMembershipId, ...data, updatedByUserId: ctx.user.id }, update: { ...data, updatedByUserId: ctx.user.id } });
+      await tx.pupilRecord.upsert({ where: { studentMembershipId }, create: { schoolId, studentMembershipId, ...data, ...ews, updatedByUserId: ctx.user.id }, update: { ...data, ...ews, updatedByUserId: ctx.user.id } });
     });
   }
   const source = await db.schoolRecord.findUniqueOrThrow({ where: { id: preview.fromRecordId }, select: { schoolId: true, studentMembershipId: true } });

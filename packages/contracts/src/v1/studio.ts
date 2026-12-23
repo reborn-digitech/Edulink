@@ -109,12 +109,16 @@ export const studioJurySaveSchema = z
   .strict();
 export type StudioJurySave = z.infer<typeof studioJurySaveSchema>;
 
-/** POST /api/v1/faculty/studios/juries/{juryId}/marks — a juror's marks for some of the studio's students; null marks is absent. */
+/**
+ * POST /api/v1/faculty/studios/juries/{juryId}/marks — a juror's marks for some of the studio's students; null marks is absent.
+ * The panel shares one sheet. `was` is the entry as the juror's form was opened with it (null where there was none): one
+ * another juror changed since is left as it is now and named in the answer's `kept`.
+ */
 export const studioJuryMarksSchema = z.object({
-  entries: z.array(z.object({ studentMembershipId: cuid, marks: z.number().min(0).max(STUDIO_MAX_MAX_MARKS).nullable(), remark: text(400) })).min(1).max(500),
+  entries: z.array(z.object({ studentMembershipId: cuid, marks: z.number().min(0).max(STUDIO_MAX_MAX_MARKS).nullable(), remark: text(400), was: z.object({ marks: z.number().nullable(), remark: z.string().max(400) }).nullable().optional() })).min(1).max(500),
 });
 export type StudioJuryMarks = z.infer<typeof studioJuryMarksSchema>;
-export const studioJuryMarksSavedSchema = z.object({ saved: z.number().int().min(0) });
+export const studioJuryMarksSavedSchema = z.object({ saved: z.number().int().min(0), kept: z.array(z.object({ studentMembershipId: cuid, name: z.string(), marks: z.number().nullable() })).optional() });
 /** POST …/juries/{juryId}/sign — the chair signs the sheet; already signed answers as it stands. */
 export const studioJurySignedSchema = z.object({ signed: z.boolean(), changed: z.boolean() });
 /** POST …/juries/{juryId}/internal — the signed totals into one of the offering's internal components. */

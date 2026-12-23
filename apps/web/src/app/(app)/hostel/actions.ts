@@ -136,10 +136,13 @@ export async function saveRoomAction(previous: FormState, formData: FormData): P
   });
 }
 
+/** A yes counts for the student and the bed it was asked about, and no other (components/hostel/bed-confirm.tsx). */
+const confirmedFor = (formData: FormData, ...about: string[]) => str(formData, "confirmed") !== "" && str(formData, "confirmed") === about.map((name) => str(formData, name)).join("|");
+
 export async function allotAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx): Promise<Done> => {
     const [roomId, bed] = str(formData, "bed").split(":");
-    const input = parsed(hostelAllotSchema.safeParse({ membershipId: str(formData, "membershipId"), roomId, bed: Number(bed), fromDate: str(formData, "fromDate"), feeDemandId: str(formData, "feeDemandId") || null }));
+    const input = parsed(hostelAllotSchema.safeParse({ membershipId: str(formData, "membershipId"), roomId, bed: Number(bed), fromDate: str(formData, "fromDate"), feeDemandId: str(formData, "feeDemandId") || null, confirmed: confirmedFor(formData, "membershipId", "bed") }));
     const b = await allotBed(ctx, input);
     return { key: "hostel.allotted", vars: { name: b.name, room: b.roomNumber, bed: b.bed } };
   });
@@ -303,7 +306,7 @@ export async function moveBoarderAction(previous: FormState, formData: FormData)
     formData,
     async (ctx): Promise<Done> => {
       const [roomId = "", bed = ""] = str(formData, "bed").split(":");
-      const input = parsed(roomChangeBodySchema.safeParse({ allotmentId: str(formData, "allotmentId"), roomId, bed: Number(bed) }));
+      const input = parsed(roomChangeBodySchema.safeParse({ allotmentId: str(formData, "allotmentId"), roomId, bed: Number(bed), confirmed: confirmedFor(formData, "allotmentId", "bed") }));
       await changeRoom(ctx, input);
       return "collegeOffice.roomChanged";
     },

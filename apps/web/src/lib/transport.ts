@@ -110,6 +110,17 @@ const personName = (u: { name: string; preferredName?: string | null }) => u.pre
 const isCurrent = (row: { fromDateKey: string; toDateKey: string | null }, day: string) => row.fromDateKey <= day && (row.toDateKey === null || row.toDateKey >= day);
 const currentWhere = (day: string) => ({ fromDateKey: { lte: day }, OR: [{ toDateKey: null }, { toDateKey: { gte: day } }] });
 
+/**
+ * THE ONE READER OF WHO HOLDS A SEAT ON A DAY (EXTRA-C11): the seats current that day and, at a college, only those of
+ * people who had not left before it. Recording a student's leaving ends the seat (school-record.ts); this holds for
+ * those who had left before it did so, and for a member of staff who leaves. The last day itself is still ridden, and
+ * a day gone by keeps the riders it had.
+ */
+async function seatsOn(schoolId: string, day: string) {
+  const { timezone, kind } = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { timezone: true, kind: true } });
+  return { ...currentWhere(day), ...(isCollegeKind(kind) ? { student: { OR: [{ leftAt: null }, { leftAt: { gte: zonedStartOfDay(day, timezone) } }] } } : {}) };
+}
+
 /** The trip directions a route runs. */
 export function directionsOf(routeDirection: string): TripDirection[] {
   if (routeDirection === "MORNING") return ["MORNING"];
@@ -163,6 +174,7 @@ export async function transportOverview(ctx: ActiveContext): Promise<TransportOv
   const office = await officeOf(ctx, false);
   const { timezone } = await schoolZone(office.schoolId);
   const today = todayKey(timezone);
+  const held = await seatsOn(office.schoolId, today);
   const [settings, routes, buses, assignments, drivers, feeHeads, riders] = await Promise.all([
     transportSettings(office.schoolId),
     db.transportRoute.findMany({ where: { schoolId: office.schoolId }, include: { stops: { orderBy: { order: "asc" } } }, orderBy: [{ active: "desc" }, { name: "asc" }] }),
@@ -175,7 +187,7 @@ export async function transportOverview(ctx: ActiveContext): Promise<TransportOv
     }),
     db.membership.findMany({ where: { schoolId: office.schoolId, role: "DRIVER", status: "ACTIVE", leftAt: null }, select: { id: true, user: { select: { name: true } } }, orderBy: { user: { name: "asc" } } }),
     db.feeHead.findMany({ where: { schoolId: office.schoolId, kind: "TRANSPORT", retiredAt: null }, select: { id: true, name: true }, orderBy: { sortOrder: "asc" } }),
-    db.transportAllotment.groupBy({ by: ["routeId"], where: { schoolId: office.schoolId, ...currentWhere(today) }, _count: { _all: true } }),
+    db.transportAllotment.groupBy({ by: ["routeId"], where: { schoolId: office.schoolId, ...held }, _count: { _all: true } }),
   ]);
   const ridersOf = new Map(riders.map((r) => [r.routeId, r._count._all]));
   return {
@@ -343,9 +355,10 @@ export async function listAllotments(ctx: ActiveContext, query: { routeId?: stri
   const office = await officeOf(ctx, false);
   const { timezone } = await schoolZone(office.schoolId);
   const today = todayKey(timezone);
+  const held = await seatsOn(office.schoolId, today);
   const [rows, classes] = await Promise.all([
     db.transportAllotment.findMany({
-      where: { schoolId: office.schoolId, ...currentWhere(today), ...(query.routeId ? { routeId: query.routeId } : {}) },
+      where: { schoolId: office.schoolId, ...held, ...(query.routeId ? { routeId: query.routeId } : {}) },
       include: {
         student: { select: { user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } },
         route: { select: { name: true } },
@@ -473,7 +486,7 @@ export async function rosterExport(ctx: ActiveContext, busId: string): Promise<E
   const assignments = await db.busAssignment.findMany({ where: { busId, schoolId: office.schoolId, ...currentWhere(today) }, select: { routeId: true } });
   const routeIds = [...new Set(assignments.map((a) => a.routeId))];
   const seats = await db.transportAllotment.findMany({
-    where: { schoolId: office.schoolId, routeId: { in: routeIds }, ...currentWhere(today) },
+    where: { schoolId: office.schoolId, routeId: { in: routeIds }, ...(await seatsOn(office.schoolId, today)) },
     include: {
       route: { select: { name: true } },
       stop: { select: { name: true, order: true, morningMinute: true, eveningMinute: true } },
@@ -482,8 +495,8 @@ export async function rosterExport(ctx: ActiveContext, busId: string): Promise<E
     orderBy: [{ routeId: "asc" }, { stop: { order: "asc" } }],
   });
   // The headings and the yes/no cells in the school's own language: the roster goes to a driver or a clerk, not to a government portal.
-  const school = await db.school.findUniqueOrThrow({ where: { id: office.schoolId }, select: { locale: true } });
-  const t = translator(normaliseLocale(school.locale));
+  const school = await db.school.findUniqueOrThrow({ where: { id: office.schoolId }, select: { locale: true, kind: true } });
+  const t = translator(normaliseLocale(school.locale), school.kind);
   const h = {
     bus: t("transport.colBus"), route: t("transport.colRoute"), stop: t("transport.colStop"), order: t("transport.colStopOrder"), morning: t("transport.colMorningTime"), evening: t("transport.colEveningTime"),
     pupil: t("transport.colPupil"), code: t("transport.colPupilCode"), cls: t("transport.colClass"), pickUp: t("transport.colMorningPickUp"), drop: t("transport.colEveningDrop"),
@@ -560,7 +573,7 @@ function readStatus(trip: { status: string; dateKey: string; direction: string }
 /** Riders of a trip: the seats current on its day on its route that ride its way. */
 async function ridersOf(schoolId: string, routeId: string, dateKey: string, direction: string) {
   const seats = await db.transportAllotment.findMany({
-    where: { schoolId, routeId, ...currentWhere(dateKey) },
+    where: { schoolId, routeId, ...(await seatsOn(schoolId, dateKey)) },
     select: {
       id: true,
       studentMembershipId: true,
@@ -1016,9 +1029,10 @@ export async function familyTransport(ctx: ActiveContext, childId?: string | nul
   if (!(await isModuleOn(child.schoolId, "TRANSPORT"))) return { ...base, moduleOn: false, seat: null, nearAlerts: true, trip: null };
   const { timezone } = await schoolZone(child.schoolId);
   const today = todayKey(timezone, now);
+  const held = await seatsOn(child.schoolId, today);
   const [seat, pref, settings] = await Promise.all([
     db.transportAllotment.findFirst({
-      where: { schoolId: child.schoolId, studentMembershipId: child.studentMembershipId, ...currentWhere(today) },
+      where: { schoolId: child.schoolId, studentMembershipId: child.studentMembershipId, ...held },
       select: { id: true, routeId: true, stopId: true, boards: true, alights: true, route: { select: { name: true } }, stop: { select: { name: true, morningMinute: true, eveningMinute: true } } },
       orderBy: { fromDateKey: "desc" },
     }),

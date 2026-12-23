@@ -25,7 +25,7 @@ export default async function InventoryOverview({ searchParams }: { searchParams
   return (
     <div className="space-y-6">
       <InventoryTop t={t} current="overview" params={params} />
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <StatTile label={t("inventory.statItems")} value={s.counts.items} icon={<PackageIcon className="size-4" />} />
         <StatTile label={t("inventory.statLow")} value={s.counts.lowStock} tone={s.counts.lowStock ? "warn" : "ok"} icon={<WarningIcon className="size-4" />} />
         <StatTile label={t("inventory.statAssets")} value={s.counts.assets} icon={<ArchiveIcon className="size-4" />} />

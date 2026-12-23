@@ -17,6 +17,8 @@ import { termAttachments, termsOfYear } from "@/lib/terms";
 import { EntryForm } from "./entry-form";
 import { EntryList } from "./entry-list";
 import { getT } from "@/lib/i18n/server";
+import { institutionKindOf } from "@/lib/modules";
+import { isCollegeKind } from "@/lib/institution";
 import { PersonLink } from "@/components/person-link";
 import { DataToolbar } from "@/components/ui/data-toolbar";
 import { PageHeader } from "@/components/ui/page-header";
@@ -113,6 +115,7 @@ export default async function CalendarPage({
                 closedAt: year.closedAt ? year.closedAt.toISOString() : null,
               }))}
               today={today}
+              college={isCollegeKind(await institutionKindOf(ctx.schoolId))}
             />
             {current && (
               <div id="terms" className="mt-6 scroll-mt-24 border-t border-border pt-5">

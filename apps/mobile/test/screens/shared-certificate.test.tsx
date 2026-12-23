@@ -42,7 +42,7 @@ const view = (over: Record<string, unknown> = {}) => ({
   issuedByName: "ZZ Office",
   revokedAt: null,
   revokedReason: null,
-  missing: ["fatherName"],
+  missing: ["pupil.fatherName"],
   canRevoke: true,
   ...over,
 });
@@ -151,7 +151,7 @@ describe("one certificate", () => {
       },
     });
     await screen.findByText("Serial: BC/2026-27/0003");
-    expect(screen.getByText("The record has nothing for: fatherName. They will print as a dash; fill the record first or ask the family.")).toBeTruthy();
+    expect(screen.getByText("The record has nothing for: Father's name. They will print as a dash; fill the record first or ask the family.")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Revoke" }));
     // Nothing is sent without a reason.
     expect(screen.getByRole("button", { name: "Revoke" })).toBeDisabled();

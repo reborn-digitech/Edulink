@@ -9,6 +9,8 @@ import { isMeetingLink } from "./meeting-links";
 import { todayKey } from "./dates";
 import { nameOf } from "./placement";
 import { mentorSlotsAt } from "./placement-student";
+import { alumniByBatch } from "./alumni";
+import { batchYearOf } from "./alumni-tags";
 import type { ActiveContext } from "./session";
 
 /**
@@ -185,32 +187,24 @@ export async function registerForMeet(ctx: ActiveContext, meetId: string, going:
 
 export async function alumniCollegeAdmin(ctx: ActiveContext) {
   const office = await officeOf(ctx, false);
-  const [gifts, meets, referrals, alumni, profiles] = await Promise.all([
+  const [gifts, meets, referrals, alumni, batches, giftCounts] = await Promise.all([
     db.alumniGift.findMany({ where: { schoolId: office.schoolId }, orderBy: { onKey: "desc" }, take: 300 }),
     meetViews(office.schoolId, null),
     db.alumniReferral.findMany({ where: { schoolId: office.schoolId }, orderBy: { createdAt: "desc" }, take: 200, include: { drive: { select: { title: true, company: { select: { name: true } } } } } }),
     db.membership.findMany({ where: { schoolId: office.schoolId, role: "ALUMNUS", status: "ACTIVE", leftAt: null }, select: { id: true, joinedAt: true, user: { select: { name: true, preferredName: true } } }, orderBy: { joinedAt: "desc" } }),
-    db.alumniProfile.findMany({ where: { schoolId: office.schoolId }, select: { membershipId: true, listed: true, mentor: true } }),
+    alumniByBatch(office.schoolId),
+    // Every gift, not the newest three hundred the page lists.
+    db.alumniGift.groupBy({ by: ["alumnusMembershipId"], where: { schoolId: office.schoolId }, _count: { _all: true } }),
   ]);
-  const profileOf = new Map(profiles.map((p) => [p.membershipId, p]));
-  const giftCount = new Map<string, number>();
-  for (const g of gifts) giftCount.set(g.alumnusMembershipId, (giftCount.get(g.alumnusMembershipId) ?? 0) + 1);
-  const batches = new Map<number, { alumni: number; listed: number; mentors: number; gifts: number }>();
-  for (const a of alumni) {
-    const y = a.joinedAt.getUTCFullYear();
-    const b = batches.get(y) ?? { alumni: 0, listed: 0, mentors: 0, gifts: 0 };
-    b.alumni += 1;
-    if (profileOf.get(a.id)?.listed) b.listed += 1;
-    if (profileOf.get(a.id)?.mentor) b.mentors += 1;
-    b.gifts += giftCount.get(a.id) ?? 0;
-    batches.set(y, b);
-  }
+  const giftCount = new Map(giftCounts.map((g) => [g.alumnusMembershipId, g._count._all]));
+  const giftsOfYear = new Map<number, number>();
+  for (const a of alumni) giftsOfYear.set(batchYearOf(a.joinedAt), (giftsOfYear.get(batchYearOf(a.joinedAt)) ?? 0) + (giftCount.get(a.id) ?? 0));
   return {
     gifts: await giftViews(gifts),
     meets,
     referrals: await referralViews(referrals),
-    batches: [...batches.entries()].sort((a, b) => b[0] - a[0]).map(([batchYear, v]) => ({ batchYear, ...v })),
-    alumni: alumni.map((a) => ({ membershipId: a.id, name: nameOf(a.user), batchYear: a.joinedAt.getUTCFullYear() })),
+    batches: batches.map((b) => ({ batchYear: b.year, alumni: b.count, listed: b.listed, mentors: b.mentors, gifts: giftsOfYear.get(b.year) ?? 0 })),
+    alumni: alumni.map((a) => ({ membershipId: a.id, name: nameOf(a.user), batchYear: batchYearOf(a.joinedAt) })),
   };
 }
 

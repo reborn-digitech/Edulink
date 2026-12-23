@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { realDateKey } from "./calendar-keys";
 
 /**
  * THE PEER-TEAM VISIT FILE (the risks batch, R-2, 5 October 2026): what a
@@ -30,6 +31,10 @@ export const VISIT_ITEMS_MAX = 400;
 /** NAAC's seven criteria, and NBA Tier-II's ten: the evidence index counts its lines by these. */
 export const VISIT_NAAC_CRITERIA = ["1", "2", "3", "4", "5", "6", "7"] as const;
 export const VISIT_NBA_CRITERIA = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] as const;
+/** The nine criteria of the Board's formats of 2024 and 2025: what a visit made for one programme is asked. VISIT_NBA_CRITERIA stay for the visits made before. */
+export const VISIT_NBA_CRITERIA_NINE = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+/** The criteria an engineering visit is read by: nine once it names its programme. */
+export const visitNbaCriteria = (visit: { programmeId?: string | null }): readonly string[] => (visit.programmeId ? VISIT_NBA_CRITERIA_NINE : VISIT_NBA_CRITERIA);
 /** The criterion a code belongs to: "3.2.1" → "3", "C4" → "4". */
 export function criterionOf(code: string): string {
   const m = /^[Cc]?(\d{1,2})/.exec(code.trim());
@@ -40,6 +45,8 @@ export const visitSaveSchema = z.object({
   framework: peerFrameworkSchema,
   cycleId: cuid.nullable().optional(),
   departmentId: cuid.nullable().optional(),
+  /** The programme an engineering visit is for: asked where the department has an undergraduate engineering programme, and `departmentId` may then be left out. */
+  programmeId: cuid.nullable().optional(),
   year: z.number().int().min(2000).max(2100),
   title: text(160).min(2),
   fromDate: dateKey,
@@ -53,6 +60,10 @@ export const visitUpdateSchema = z.object({
   toDate: dateKey.optional(),
   team: z.array(z.object({ name: text(120).min(2), role: text(80).default("") })).max(20).optional(),
   status: visitStatusSchema.optional(),
+  /** After the visit: the day of the team's report, the report itself and what came of it. */
+  reportOn: realDateKey.nullable().optional(),
+  reportFileId: z.string().trim().max(200).nullable().optional(),
+  outcome: text(1000).nullable().optional(),
 });
 export type VisitUpdate = z.infer<typeof visitUpdateSchema>;
 
@@ -114,6 +125,11 @@ export const visitSummarySchema = z.object({
   scheduleCount: z.number().int(),
   evidenceCount: z.number().int(),
   canEdit: z.boolean(),
+  programmeId: z.string().nullable().optional(),
+  programmeName: z.string().nullable().optional(),
+  reportOn: z.string().nullable().optional(),
+  reportFileId: z.string().nullable().optional(),
+  outcome: z.string().nullable().optional(),
 });
 export type VisitSummary = z.infer<typeof visitSummarySchema>;
 
@@ -123,6 +139,8 @@ export const visitListSchema = z.object({
   /** The engineering departments the reader may file an NBA visit for (an HOD: their own). */
   nbaDepartments: z.array(z.object({ id: z.string(), name: z.string() })),
   cycles: z.array(z.object({ id: z.string(), label: z.string() })),
+  /** The undergraduate engineering programmes an NBA visit may be for. A department of `nbaDepartments` with none here is visited as a department. */
+  nbaProgrammes: z.array(z.object({ id: z.string(), code: z.string(), name: z.string(), departmentId: z.string() })).optional(),
 });
 export type VisitList = z.infer<typeof visitListSchema>;
 
@@ -136,6 +154,8 @@ export const packFilingSchema = z.object({
   href: z.string(),
 });
 export const visitDetailSchema = visitSummarySchema.extend({
+  /** The team's report is stored. `reportFileId` is null beside it for a reader who may not open the file. */
+  reportHeld: z.boolean().optional(),
   team: z.array(z.object({ name: z.string(), role: z.string() })),
   schedule: z.array(visitItemViewSchema),
   evidence: z.array(visitItemViewSchema),

@@ -44,6 +44,8 @@ export type WeekGridProps = WeekGrid & {
    * every existing call site compiling while the pages are threaded through.
    */
   locale?: string;
+  /** Whether the reader's place is a college, for its own words (i18n/server.ts `readerAtCollege`); a prop as `locale` is. */
+  college?: boolean;
 };
 
 function slotKey(weekday: number, periodId: string): string {
@@ -183,13 +185,14 @@ export function WeekGridView({
   showTeacher = false,
   viewerMembershipId = null,
   locale = "en",
+  college = false,
 }: WeekGridProps) {
   /**
    * The translator comes FROM THE LOCALE THIS ALREADY TAKES rather than from a
    * second prop. One prop carrying the language means the words and the dates
    * cannot end up in different ones, and every existing caller keeps working.
    */
-  const t = translator(normaliseLocale(locale));
+  const t = translator(normaliseLocale(locale), college ? "COLLEGE" : null);
   const empty = emptyLabel ?? "—";
   const index = indexSlots(slots);
   const lessons = periods.filter((period) => period.kind === "LESSON");

@@ -148,6 +148,8 @@ export type MyJoinRequest = {
   id: string;
   status: "PENDING" | "DECLINED" | "EXPIRED";
   schoolName: string;
+  /** The kind of institution asked, for the words of the page that waits on it. */
+  schoolKind: string | null;
   className: string | null;
   /** What the decider chose to say with a decline; null when they said nothing. */
   declineReason: string | null;
@@ -171,13 +173,14 @@ export async function myJoinRequests(userId: string): Promise<MyJoinRequest[]> {
   return Promise.all(
     rows.map(async (row) => {
       const names = await forSchool(row.schoolId, async () => ({
-        school: await db.school.findUnique({ where: { id: row.schoolId }, select: { name: true } }),
+        school: await db.school.findUnique({ where: { id: row.schoolId }, select: { name: true, kind: true } }),
         klass: row.classId ? await db.class.findUnique({ where: { id: row.classId }, select: { name: true } }) : null,
       }));
       return {
         id: row.id,
         status: statusNow(row) as MyJoinRequest["status"],
         schoolName: names.school?.name ?? "",
+        schoolKind: names.school?.kind ?? null,
         className: names.klass?.name ?? null,
         declineReason: row.status === "DECLINED" ? row.declineReason : null,
         createdAt: row.createdAt,

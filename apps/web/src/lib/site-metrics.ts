@@ -1,12 +1,12 @@
 import "server-only";
 import { SITE_METRICS, type SiteMetric } from "@edulink/contracts";
 import { db } from "./db";
-import { readJson } from "./json";
+import { publishedRows } from "./exam-cell-marks";
+import { latestMainResult } from "./exam-first-published";
 import { todayKey } from "./dates";
 import { forSchool } from "./tenant-context";
 import { placementOn, placementSettings } from "./placement";
-import { placementTable } from "./placement-analytics";
-import { batchStudents } from "./placement-record";
+import { batchTable } from "./placement-analytics";
 
 /**
  * THE NUMBERS A SCHOOL'S WEBSITE MAY SHOW (website-builder A, 15 October 2026) — AND ONLY THESE.
@@ -25,11 +25,14 @@ import { batchStudents } from "./placement-record";
  *   CLASSES              classes offered: the distinct grade levels of the classes not archived (a count);
  *   BOARD                the board or affiliation, as the office typed it on the About screen (text);
  *   YEARS_SINCE_FOUNDING years since the founding year the office typed, when it typed one;
- *   PASS_RATE            the result pass rate where the school has recorded results: the latest PUBLISHED
- *                        result run's own summary (passed over students, exam-cell-results.ts) — one
- *                        percentage; a school with no published run shows nothing;
+ *   PASS_RATE            the result pass rate where the school has recorded results: the newest main
+ *                        examination (exam-first-published.ts), counted as the exam cell's own pages count
+ *                        it (exam-cell-marks.ts publishedRows): the students who sat the term's own papers,
+ *                        never an absent one nor a repeat examination's — one percentage; a school with no
+ *                        such result shows nothing;
  *   PROGRAMMES           a college's programmes not archived (a count);
- *   PLACEMENT_OFFERS     this season's placement offers (placement-analytics.ts placementTable `offers`);
+ *   PLACEMENT_OFFERS     this season's placement offers (placement-analytics.ts placementTable `offers`), an
+ *                        internship being none of the three figures' business;
  *   PLACEMENT_HIGHEST    the highest package among this season's standing offers, and
  *   PLACEMENT_MEDIAN     the median best package of the placed (placementTable `medianSalaryRupees`),
  *                        both only when the college runs placement and has offers this season.
@@ -92,26 +95,22 @@ export async function siteMetrics(schoolId: string, input: { board: string; foun
   });
 }
 
-/** The latest published result run's pass rate (its own stored summary), or null when there is none. */
+/** The newest main examination's pass rate over those who sat it, or null when there is none. Read when a site is built or refreshed, never by its visitors. */
 async function latestPassRate(schoolId: string): Promise<number | null> {
-  const run = await db.resultRun.findFirst({ where: { schoolId, status: "PUBLISHED" }, orderBy: { publishedAt: "desc" }, select: { summaryJson: true } });
-  if (!run) return null;
-  const summary = readJson<{ students?: number; passed?: number }>(run.summaryJson, {});
-  const students = Number(summary.students ?? 0);
-  const passed = Number(summary.passed ?? 0);
-  if (!Number.isFinite(students) || students <= 0 || !Number.isFinite(passed)) return null;
-  return Math.round((Math.min(passed, students) * 100) / students);
+  const newest = await latestMainResult(schoolId);
+  if (!newest) return null;
+  const { runs, firstTerms } = await publishedRows(schoolId, newest.termId);
+  const run = runs.find((r) => r.session.id === newest.sessionId);
+  const sat = firstTerms.filter((t) => t.runId === run?.id);
+  return sat.length ? Math.round((sat.filter((t) => t.status === "PASS").length * 100) / sat.length) : null;
 }
 
 /** This season's offers, highest and median package, when the college runs placement. */
 async function placementNumbers(schoolId: string): Promise<{ offers: number; highest: number | null; median: number | null } | null> {
   if (!(await placementOn(schoolId))) return null;
   const { seasonBatchYear } = await placementSettings(schoolId);
-  const table = await placementTable(schoolId, seasonBatchYear);
-  if (table.offers === 0) return { offers: 0, highest: null, median: null };
-  const ids = (await batchStudents(schoolId, seasonBatchYear)).map((s) => s.id);
-  const top = ids.length ? await db.offer.aggregate({ where: { schoolId, studentMembershipId: { in: ids }, declinedAt: null }, _max: { packageRupees: true } }) : null;
-  return { offers: table.offers, highest: top?._max.packageRupees ?? null, median: table.medianSalaryRupees };
+  const { table, highestRupees } = await batchTable(schoolId, seasonBatchYear);
+  return { offers: table.offers, highest: highestRupees, median: table.medianSalaryRupees };
 }
 
 /** A stable fingerprint of the numbers, so the nightly job stores a new version only when one changed. */

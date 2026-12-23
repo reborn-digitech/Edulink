@@ -32,6 +32,6 @@ describe("the placement analytics page prints its definitions (G4-24)", () => {
     expect(page).toContain('data-testid="placement-definitions"');
     expect(page).toContain('t("risksWeb.placementDefPlaced")');
     expect(page).toContain('t("risksWeb.placementDefOneOffer", { ratio: settings.dreamRatio })');
-    expect(page).toContain('settings.allowGenderRule ? "risksWeb.placementDefGenderOn" : "risksWeb.placementDefGenderOff"');
+    expect(page).toContain('settings.allowGenderRule ? "risksWeb.placementDefGenderOn" : canWrite ? "risksWeb.placementDefGenderOff" : "risksWeb.placementDefGenderOffRead"');
   });
 });

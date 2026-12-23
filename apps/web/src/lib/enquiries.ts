@@ -4,11 +4,12 @@ import { audit } from "./audit";
 import { notify } from "./notify";
 import { AccessError } from "./tenancy";
 import { readJson, writeJson } from "./json";
-import { CONTACTABLE_ROLES, type EnquiryKind } from "./constants";
+import { CONTACTABLE_ROLES, NAMED_CONTACT_ROLES, type EnquiryKind } from "./constants";
 import { forSchool } from "./tenant-context";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 import { assertFeatureOn } from "./platform-features";
+import { isModuleOn } from "./modules";
 import { consume, ENQUIRY_MESSAGES, ENQUIRY_OPENS } from "./rate-limit";
 
 /**
@@ -23,7 +24,8 @@ import { consume, ENQUIRY_MESSAGES, ENQUIRY_OPENS } from "./rate-limit";
  * WHO ANSWERS, ON THE SCHOOL SIDE. The named contact — the admissions contact
  * for an ADMISSION enquiry, the posting's hiring contact for a JOB one — plus
  * every admin and the principal, who run the desk the contact sits at. A
- * teacher who is NOT the named contact sees nothing: an enquiry is somebody's
+ * teacher (a lecturer or a head of department at a college) who is NOT the
+ * named contact sees nothing: an enquiry is somebody's
  * to answer, not the staff room's to browse.
  *
  * WHAT THE OPENER'S SIDE NEVER GETS: a list of the school's people, or a
@@ -292,7 +294,7 @@ type EnquiryRow = {
  * May this session see this enquiry, and from which side?
  *
  * The OPENER, always. On the school side: admins and the principal always,
- * and a TEACHER only while they are the named contact the thread belongs to
+ * and a teacher, lecturer or HOD only while they are the named contact the thread belongs to
  * — the admissions contact for an ADMISSION thread, the posting's hiring
  * contact for a JOB one.
  */
@@ -303,7 +305,7 @@ async function accessSide(
   if (enquiry.fromUserId === ctx.user.id) return "opener";
   if (ctx.schoolId !== enquiry.schoolId || !ctx.membershipId) return null;
   if (ctx.role === "ADMIN" || ctx.role === "PRINCIPAL") return "school";
-  if (ctx.role !== "TEACHER") return null;
+  if (!NAMED_CONTACT_ROLES.includes(ctx.role ?? "")) return null;
 
   if (enquiry.kind === "ADMISSION") {
     const school = await db.school.findFirst({
@@ -595,7 +597,7 @@ export async function listEnquiries(
         orderBy: { createdAt: "desc" },
         take: 200,
       });
-    } else if (ctx.role === "TEACHER") {
+    } else if (NAMED_CONTACT_ROLES.includes(ctx.role ?? "")) {
       const school = await db.school.findFirst({
         where: { id: ctx.schoolId, admissionsContactMembershipId: ctx.membershipId },
         select: { id: true },
@@ -648,7 +650,7 @@ export async function anyEnquiries(ctx: ActiveContext): Promise<boolean> {
       await db.enquiry.findFirst({ where: { schoolId: ctx.schoolId }, select: { id: true } }),
     );
   }
-  if (ctx.role !== "TEACHER") return false;
+  if (!NAMED_CONTACT_ROLES.includes(ctx.role ?? "")) return false;
   const named = await db.enquiry.findFirst({
     where: {
       schoolId: ctx.schoolId,
@@ -662,5 +664,25 @@ export async function anyEnquiries(ctx: ActiveContext): Promise<boolean> {
     },
     select: { id: true },
   });
-  return Boolean(named);
+  if (named) return true;
+  return ((await websiteQuestionCounts(ctx))?.total ?? 0) > 0;
+}
+
+/**
+ * Is this session the person the school named to answer about admissions? The office and the head answer in any case,
+ * from the website editor; this is for a teacher, a lecturer or a head of department.
+ */
+export async function isAdmissionsContact(ctx: ActiveContext): Promise<boolean> {
+  if (!ctx.schoolId || !ctx.membershipId || !NAMED_CONTACT_ROLES.includes(ctx.role ?? "")) return false;
+  return Boolean(await db.school.findFirst({ where: { id: ctx.schoolId, admissionsContactMembershipId: ctx.membershipId }, select: { id: true } }));
+}
+
+/** The website's questions the named admissions contact answers at /website-questions: how many, and how many are new. Null for anybody else. */
+export async function websiteQuestionCounts(ctx: ActiveContext): Promise<{ total: number; newCount: number } | null> {
+  if (!ctx.schoolId || !(await isAdmissionsContact(ctx)) || !(await isModuleOn(ctx.schoolId, "WEBSITE"))) return null;
+  const [total, newCount] = await Promise.all([
+    db.schoolSiteEnquiry.count({ where: { schoolId: ctx.schoolId } }),
+    db.schoolSiteEnquiry.count({ where: { schoolId: ctx.schoolId, status: "NEW" } }),
+  ]);
+  return { total, newCount };
 }

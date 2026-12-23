@@ -44,14 +44,14 @@ beforeAll(async () => {
   for (let i = 1; i <= 2; i += 1) await teacher(`visiting${i}`, "VISITING");
   // A CARE paper dated Y and one dated Y + 1.
   for (const year of [Y, Y + 1]) await db.researchItem.create({ data: { schoolId: ids.school, kind: "PUBLICATION", title: `ZZ paper ${year}`, year, indexing: "UGC_CARE" } });
-  // The year's own spending: 20 lakh of assets bought and 100 lakh of purchases in 2024-25.
+  // 20 lakh of assets bought and 100 lakh of purchases in 2024-25: neither is the year's spending (NAAC-08), which is typed below.
   await db.academicYear.create({ data: { schoolId: ids.school, name: "2024-25", startDate: new Date(`${Y}-06-01T00:00:00Z`), endDate: new Date(`${Y + 1}-05-31T00:00:00Z`) } });
   await db.asset.create({ data: { schoolId: ids.school, tagNumber: `ZZ-${TAIL}`, name: "ZZ projector", location: "Hall", costPaise: 20 * 100_000 * 100, purchaseDate: new Date(`${Y}-07-01T00:00:00Z`) } });
   await db.purchaseRecord.create({ data: { schoolId: ids.school, vendorName: "ZZ Supplies", dateKey: `${Y}-08-01`, invoiceRef: `ZZ-${TAIL}`, location: "Store", totalPaise: 100 * 100_000 * 100, createdByUserId: ids.admin } });
   // The cycle of five years, with the five-year sum the coordinator typed as the form asks.
   ids.cycle = (
     await db.accreditationCycle.create({
-      data: { schoolId: ids.school, framework: "AFFILIATED_UG", institutionType: "COLLEGE", windowFrom: `${Y - 3}-06-01`, windowTo: `${Y + 2}-05-31`, enteredJson: JSON.stringify({ NON_SALARY_EXPENDITURE_LAKHS: { value: 500 } }), createdByUserId: ids.admin },
+      data: { schoolId: ids.school, framework: "AFFILIATED_UG", institutionType: "COLLEGE", windowFrom: `${Y - 3}-06-01`, windowTo: `${Y + 2}-05-31`, enteredJson: JSON.stringify({ NON_SALARY_EXPENDITURE_LAKHS: { value: 500 }, byYear: { NON_SALARY_EXPENDITURE_LAKHS: { [Y]: { value: 120 } }, INFRA_EXPENDITURE_LAKHS: { [Y]: { value: 30 } } } }), createdByUserId: ids.admin },
       select: { id: true },
     })
   ).id;
@@ -83,9 +83,9 @@ describe("TA-074: NIRF's faculty-student ratio", () => {
 });
 
 describe("TA-076: a yearly AQAR reads the year's own figures", () => {
-  it("TA-076: the five-year non-salary sum typed for the cycle is not the AQAR's: 4.1.2 is 20 lakh of 100, 20 %", async () => {
+  it("TA-076: the five-year non-salary sum typed for the cycle is not the AQAR's: 4.1.2 is the year's own 30 lakh of 120, 25 %", async () => {
     const built = await buildFiling(ids.school, "AQAR", Y, ids.cycle);
-    expect(built.figures["4.1.2"]).toBe(20);
+    expect(built.figures["4.1.2"]).toBe(25);
   }, 120_000);
 });
 

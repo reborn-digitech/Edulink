@@ -3,7 +3,12 @@ import { db } from "./db";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { audit } from "./audit";
 import { AccessError, assertStudentAccess } from "./tenancy";
-import { EVERY_GUARDIAN, notify, notifyGuardians } from "./notify";
+import { EVERY_GUARDIAN, notify, notifyGuardians, type GuardianNoticeGrant } from "./notify";
+import { isCollegeKind, type BirthdateNotOnRecord } from "@edulink/contracts";
+import { consentApplies, consentAppliesMany, guardiansToTell, parentMaySee, studentsGuardianMaySee } from "./student-consent";
+import { birthdateNotOnRecord, refusalOrNotOnRecord } from "./birthdate-not-on-record";
+import { institutionKindOf } from "./modules";
+import { featureOn } from "./platform-features";
 import { asTheSchool } from "./expert-binding";
 import { readJsonArray } from "./json";
 import { studentsForTeacher } from "./remarks";
@@ -41,6 +46,15 @@ import { ownerRoleProblem, readRoleFlags } from "./db-role-check";
  *    tenant access to the school at all — `tenant-request.ts` counts only ACTIVE
  *    mentorships — so this is enforced by the database and not only by this file.
  *
+ * AN ADULT AT A COLLEGE SPEAKS FOR THEMSELF (the owner's decision of 22 December
+ * 2026; decision 0002's amendment of that day). A college student of eighteen or
+ * more (`consentApplies`, the one rule; no date of birth on record counts as under
+ * eighteen) takes the guardian's place in rules 1 and 3: the yes is theirs alone,
+ * and so is ending it, and a guardian reads, lists and is told only while the
+ * student shares MESSAGES with them. It is asked at each reading, so it holds from
+ * the eighteenth birthday for a conversation already running. The office's reading
+ * is untouched, and at a school nothing of this applies.
+ *
  * Closing a mentorship removes the expert's access on the next request, because
  * the tenant set is recomputed per request rather than granted.
  *
@@ -75,6 +89,8 @@ export type MentorSummary = {
   expertName: string;
   schoolName: string;
   awaitingConsent: boolean;
+  /** An adult at a college: the yes, and which guardians may read, are the student's own. */
+  studentDecides: boolean;
   unread: number;
 };
 
@@ -85,7 +101,7 @@ class PlaceNotTaken extends Error {
   }
 }
 
-/** Who may read a mentorship. The guardians and admins are never optional. */
+/** Who may read a mentorship. The admins are never optional, nor are the guardians of anyone but an adult at a college. */
 async function readerOf(session: ActiveContext, threadId: string) {
   // SCALARS ONLY on the first read, and this is not a micro-optimisation.
   //
@@ -140,9 +156,13 @@ async function readerOf(session: ActiveContext, threadId: string) {
     );
   const isStaff = isOffice || isTeacherOfPupil;
 
+  // An adult at a college decides which guardians read (22 Dec 2026). To an expert who may not yet read the pupil's
+  // row this answers false, and they are refused below for want of it.
+  const studentDecides = await consentApplies(thread.studentMembershipId);
+
   // A guardian of THIS child, re-queried against the session rather than taken
   // from a route param — the same rule competitions.ts uses for consent.
-  const isGuardian =
+  const isLinked =
     session.role === "PARENT" &&
     (await db.guardianship.count({
       where: {
@@ -151,8 +171,11 @@ async function readerOf(session: ActiveContext, threadId: string) {
         status: "ACTIVE",
       },
     })) > 0;
+  const isGuardian = isLinked && (!studentDecides || (await parentMaySee(thread.studentMembershipId, "MESSAGES", session.user.id)));
 
   if (!isExpert && !isStudent && !isStaff && !isGuardian) {
+    // A notice from before the birthday still leads here: the student's own guardian reads why it is closed to them.
+    if (isLinked) throw new AccessError("access.mentorshipIsTheStudents", "NOT_FOUND");
     throw new AccessError("access.mentorshipNotFound", "NOT_FOUND");
   }
 
@@ -175,7 +198,25 @@ async function readerOf(session: ActiveContext, threadId: string) {
   // has not been granted yet. Refuse rather than render half a page about a child.
   if (!student || !expert) throw new AccessError("access.mentorshipNotFound", "NOT_FOUND");
 
-  return { thread, student, expert, school, isExpert, isStudent, isStaff, isGuardian };
+  return { thread, student, expert, school, isExpert, isStudent, isStaff, isGuardian, studentDecides };
+}
+
+/** Who of the family a notice of a mentorship goes to: every guardian, or an adult college student's own choice of them. */
+const familyToTell = (studentDecides: boolean): GuardianNoticeGrant => (studentDecides ? "MESSAGES" : EVERY_GUARDIAN);
+
+/**
+ * Whether this reader's pages speak of college students who decide for themselves, so that they say who agrees and who
+ * reads in the words that are true there: an adult student's own pages, a guardian of one, a college's staff, and an
+ * expert who mentors one (`threads`, their list).
+ */
+export async function adultsDecideFor(session: ActiveContext, threads: readonly MentorSummary[]): Promise<boolean> {
+  if (session.role === "STUDENT") return session.membershipId !== null && (await consentApplies(session.membershipId));
+  if (session.role === "PARENT") {
+    const mine = await db.guardianship.findMany({ where: { parentUserId: session.user.id, status: "ACTIVE" }, select: { studentMembershipId: true } });
+    return (await consentAppliesMany(mine.map((g) => g.studentMembershipId))).size > 0;
+  }
+  if (session.role === "EXPERT") return threads.some((thread) => thread.studentDecides);
+  return session.schoolId !== null && isCollegeKind((await institutionKindOf(session.schoolId)) ?? "SCHOOL");
 }
 
 /** Every mentorship this person may see, whoever they are. */
@@ -199,7 +240,11 @@ export async function listMentorships(session: ActiveContext): Promise<MentorSum
       where: { parentUserId: session.user.id, status: "ACTIVE" },
       select: { studentMembershipId: true },
     });
-    where = { studentMembershipId: { in: mine.map((g) => g.studentMembershipId) } };
+    // An adult college student's conversations are listed to the guardians they share their messages with, and no other.
+    const ids = mine.map((g) => g.studentMembershipId);
+    const adults = await consentAppliesMany(ids);
+    const shared = new Set(await studentsGuardianMaySee([...adults], "MESSAGES", session.user.id));
+    where = { studentMembershipId: { in: ids.filter((id) => !adults.has(id) || shared.has(id)) } };
   } else if (session.role === "TEACHER" && session.schoolId && session.membershipId) {
     const mine = await studentsForTeacher(session.schoolId, session.membershipId);
     where = { schoolId: session.schoolId, studentMembershipId: { in: mine.map((p) => p.membershipId) } };
@@ -240,6 +285,17 @@ export async function listMentorships(session: ActiveContext): Promise<MentorSum
       select: { id: true, name: true },
     }),
   ]);
+  // An expert cannot read the pupil's row before the yes, so for them it is asked under each school's own binding, and
+  // only the answer comes back: without it their list would say that a guardian is waited for where none is.
+  const deciding = new Set<string>();
+  if (session.role === "EXPERT") {
+    for (const schoolId of new Set(threads.map((t) => t.schoolId))) {
+      const ids = threads.filter((t) => t.schoolId === schoolId).map((t) => t.studentMembershipId);
+      for (const id of await forSchool(schoolId, () => consentAppliesMany(ids))) deciding.add(id);
+    }
+  } else {
+    for (const id of await consentAppliesMany(threads.map((t) => t.studentMembershipId))) deciding.add(id);
+  }
   const studentBy = new Map(students.map((m) => [m.id, m.user.preferredName ?? m.user.name]));
   const expertBy = new Map(experts.map((e) => [e.id, e.user.preferredName ?? e.user.name]));
   const schoolBy = new Map(schools.map((x) => [x.id, x.name]));
@@ -253,6 +309,7 @@ export async function listMentorships(session: ActiveContext): Promise<MentorSum
     expertName: expertBy.get(thread.expertProfileId) ?? "A mentor",
     schoolName: schoolBy.get(thread.schoolId) ?? "A school",
     awaitingConsent: thread.status === "PENDING_CONSENT",
+    studentDecides: deciding.has(thread.studentMembershipId),
     unread: thread.messages.filter(
       (m) =>
         m.authorUserId !== session.user.id &&
@@ -299,7 +356,7 @@ export async function createMentorship(
    * only ever offered to give a talk is not a UI mistake; it is a safeguarding
    * one, because the child is then told they have a mentor.
    */
-  if (expert.offering === "SESSIONS") {
+  if (!offersMentoring(expert)) {
     throw new AccessError(
       "access.offersSessionsNotMentoring",
       "FORBIDDEN",
@@ -382,18 +439,22 @@ export async function createMentorship(
     throw error;
   }
 
-  // The link that proves it moved. Without this a guardian is never asked and
+  // The link that proves it moved. Without this nobody is ever asked and
   // the mentorship sits pending forever, which reads as broken.
-  await notifyGuardians(student.id, (childName) => ({
-    schoolId: session.schoolId,
-    kind: "EXPERT",
-    titleKey: "notifTitle.mentorSuggested",
-    titleVars: { name: childName },
-    bodyKey: "notifBody.mentorNeedsConsent",
-    bodyVars: { name: expert.user.name, purpose, child: childName },
-    url: `/mentoring/${thread.id}`,
-    // A mentorship waits on a guardian's yes whoever the pupil is (consentToMentorship): asked, not merely told (TA-262).
-  }), EVERY_GUARDIAN);
+  if (await consentApplies(student.id)) {
+    await askTheStudent({ schoolId, threadId: thread.id, studentMembershipId: student.id, expertName: expert.user.name, purpose, titleKey: "notifTitle.mentorSuggestedForYou" });
+  } else {
+    await notifyGuardians(student.id, (childName) => ({
+      schoolId: session.schoolId,
+      kind: "EXPERT",
+      titleKey: "notifTitle.mentorSuggested",
+      titleVars: { name: childName },
+      bodyKey: "notifBody.mentorNeedsConsent",
+      bodyVars: { name: expert.user.name, purpose, child: childName },
+      url: `/mentoring/${thread.id}`,
+      // The mentorship waits on a guardian's yes (consentToMentorship): asked, not merely told (TA-262).
+    }), EVERY_GUARDIAN);
+  }
 
   await audit({
     schoolId: session.schoolId,
@@ -407,31 +468,101 @@ export async function createMentorship(
   return { threadId: thread.id };
 }
 
-/** A guardian says yes. Only then does anybody get to speak. */
+/** An adult at a college is asked for their own yes; no guardian is asked, or told, of it. */
+async function askTheStudent(ask: {
+  schoolId: string;
+  threadId: string;
+  studentMembershipId: string;
+  expertName: string;
+  purpose: string;
+  titleKey: "notifTitle.mentorSuggestedForYou" | "notifTitle.yourMentorAskAgreed" | "notifTitle.mentorYoursToDecide";
+}): Promise<void> {
+  const student = await db.membership.findUnique({ where: { id: ask.studentMembershipId }, select: { userId: true } });
+  if (!student) return;
+  await notify({
+    userId: student.userId,
+    schoolId: ask.schoolId,
+    kind: "EXPERT",
+    titleKey: ask.titleKey,
+    bodyKey: "notifBody.mentorNeedsYourYes",
+    bodyVars: { name: ask.expertName, purpose: ask.purpose },
+    url: `/mentoring/${ask.threadId}`,
+  });
+}
+
+/**
+ * A PAIRING PASSES TO THE STUDENT AT EIGHTEEN, and the student is told. A guardian was asked while the student was under
+ * eighteen; from the birthday the yes is the student's alone (rule 3's exception above), and nothing said so to them.
+ * For the nightly accounts:tidy job: every mentorship waiting for a yes whose student now decides, and who was not asked
+ * since the pairing was made, is told once by the notice an adult gets. That it was told is kept as an audit row, as a
+ * read notice is tidied away; a mentorship ended and made again asks afresh. Honours the job's scope.
+ */
+export async function askStudentsNowAdult(now: Date = new Date(), scope: { schoolIds?: string[]; userIds?: string[] } = {}): Promise<{ asked: number }> {
+  // While the operator has mentoring off the notice would open a page that is not there; the run after it is on tells them.
+  if (!(await featureOn("EXPERT_SESSIONS"))) return { asked: 0 };
+  const waiting = await db.mentorThread.findMany({
+    where: { status: "PENDING_CONSENT", ...(scope.schoolIds ? { schoolId: { in: scope.schoolIds } } : {}), student: { status: "ACTIVE", OR: [{ leftAt: null }, { leftAt: { gt: now } }], ...(scope.userIds ? { userId: { in: scope.userIds } } : {}) } },
+    select: { id: true, schoolId: true, purpose: true, studentMembershipId: true, student: { select: { userId: true } }, expert: { select: { user: { select: { name: true } } } } },
+  });
+  const adults = await consentAppliesMany(waiting.map((t) => t.studentMembershipId), now);
+  let asked = 0;
+  for (const thread of waiting) {
+    if (!adults.has(thread.studentMembershipId)) continue;
+    const told = await forSchool(thread.schoolId, async () => {
+      const last = await db.auditLog.findFirst({ where: { schoolId: thread.schoolId, targetType: "MentorThread", targetId: thread.id, action: { in: ["mentorship.create", "mentorship.request.approve", "mentorship.askStudent"] } }, orderBy: { createdAt: "desc" }, select: { action: true, createdAt: true } });
+      if (last?.action === "mentorship.askStudent") return false;
+      // Asked at once when the pairing was made, being an adult already: the notice stands a moment before its audit row.
+      const since = last ? new Date(last.createdAt.getTime() - 60_000) : undefined;
+      if (await db.notification.count({ where: { userId: thread.student.userId, bodyKey: "notifBody.mentorNeedsYourYes", url: `/mentoring/${thread.id}`, ...(since ? { createdAt: { gte: since } } : {}) } })) return false;
+      await audit({ schoolId: thread.schoolId, actorUserId: null, action: "mentorship.askStudent", targetType: "MentorThread", targetId: thread.id });
+      await askTheStudent({ schoolId: thread.schoolId, threadId: thread.id, studentMembershipId: thread.studentMembershipId, expertName: thread.expert.user.name, purpose: thread.purpose, titleKey: "notifTitle.mentorYoursToDecide" });
+      return true;
+    }).catch((error) => {
+      console.error("[askStudentsNowAdult] notice failed", error);
+      return false;
+    });
+    if (told) asked += 1;
+  }
+  return { asked };
+}
+
+/** A guardian says yes, or an adult at a college says it for themself. Only then does anybody get to speak. */
 export async function consentToMentorship(
   session: ActiveContext,
   threadId: string,
 ): Promise<void> {
-  if (session.role !== "PARENT") throw new AccessError("access.onlyAGuardianCanAgreeToThis");
+  const ownWord = session.role === "STUDENT" && session.membershipId !== null && (await consentApplies(session.membershipId));
+  if (session.role !== "PARENT" && !ownWord) {
+    // At a college with no date of birth on record, the student is told that this is why the yes is not theirs.
+    throw new AccessError(
+      session.role === "STUDENT" && session.schoolId
+        ? await refusalOrNotOnRecord("a mentorship", session.user.id, session.schoolId, "access.onlyAGuardianCanAgreeToThis", { collegeOnly: true })
+        : "access.onlyAGuardianCanAgreeToThis",
+    );
+  }
 
-  const { thread, isGuardian } = await readerOf(session, threadId);
-  if (!isGuardian) throw new AccessError("access.mentorshipNotFound", "NOT_FOUND");
+  const { thread, isGuardian, isStudent, studentDecides } = await readerOf(session, threadId);
+  if (ownWord ? !isStudent : !isGuardian) throw new AccessError("access.mentorshipNotFound", "NOT_FOUND");
   if (thread.status === "CLOSED") throw new AccessError("access.thisMentorshipHasEnded");
   if (thread.status === "ACTIVE") return;
   // ONLY A THREAD THE SCHOOL HAS APPROVED waits on a guardian (TA-006): a pupil's ask is REQUESTED until the office
   // decides it, and a guardian's yes before then would skip the school's decision and the place it claims on the
   // expert's count. Both apps hide the button; this is the rule, not the button.
   if (thread.status !== "PENDING_CONSENT") throw new AccessError("mentoring.notApprovedYet");
+  // A guardian the student shares messages with reads the wait, and still cannot answer it for them.
+  if (!ownWord && studentDecides) throw new AccessError("access.onlyTheStudentCanAgree");
 
   // TWO ADULTS STILL DECIDE (rule 2 above; TA-119): the guardian who agrees is not the adult who paired the pupil
   // or let the ask through. A class teacher holding the school's stand-in guardianship for a pupil with no family
   // on the app, who paired that pupil, would otherwise be both, and the mentorship ACTIVE on one person's word.
-  const arranged = await db.mentorThread.findUnique({ where: { id: threadId }, select: { createdByMembershipId: true, decidedByMembershipId: true } });
+  // An adult student answers for nobody but themself, and the school decided before them, so it is not asked of them.
+  const arranged = ownWord ? null : await db.mentorThread.findUnique({ where: { id: threadId }, select: { createdByMembershipId: true, decidedByMembershipId: true } });
   const arrangers = [arranged?.createdByMembershipId, arranged?.decidedByMembershipId].filter((id): id is string => Boolean(id));
   if (arrangers.length > 0 && (await db.membership.count({ where: { id: { in: arrangers }, userId: session.user.id } })) > 0) {
     throw new AccessError("mentoring.refuseSameAdult");
   }
 
+  // parentConsentUserId names whoever's yes it was: the student's own account where the yes is theirs.
   // Conditional on the status read above, so a decline or a close landing in between is not overwritten.
   const moved = await db.mentorThread.updateMany({
     where: { id: threadId, status: "PENDING_CONSENT" },
@@ -462,14 +593,16 @@ export async function consentToMentorship(
     action: "mentorship.consent",
     targetType: "MentorThread",
     targetId: threadId,
+    ...(ownWord ? { meta: { by: "student" } } : {}),
   });
 }
 
-/** Ends a mentorship. Staff or the guardian — the expert cannot trap anyone. */
+/** Ends a mentorship. Staff or the guardian, and for an adult at a college the student in the guardian's place — the expert cannot trap anyone. */
 export async function closeMentorship(session: ActiveContext, threadId: string): Promise<void> {
-  const { thread, isStaff, isGuardian } = await readerOf(session, threadId);
-  if (!isStaff && !isGuardian) {
-    throw new AccessError("access.onlyTheSchoolOrAGuardianCan");
+  const { thread, isStaff, isGuardian, isStudent, studentDecides } = await readerOf(session, threadId);
+  // Whose yes it is may take it back: reading what an adult student shares does not let a guardian end it for them.
+  if (!isStaff && !(studentDecides ? isStudent : isGuardian)) {
+    throw new AccessError(studentDecides ? "access.onlyTheSchoolOrTheStudentCan" : "access.onlyTheSchoolOrAGuardianCan");
   }
 
   // ALREADY CLOSED IS A NO-OP, and it has to be checked rather than assumed.
@@ -504,7 +637,7 @@ export async function closeMentorship(session: ActiveContext, threadId: string):
     const closed = await db.$tenantTransaction((raw) =>
       closeHoldingPlace(raw as typeof db, { id: threadId, schoolId: thread.schoolId, expertProfileId: thread.expertProfileId }, from, new Date(), {
         actorUserId: session.user.id,
-        by: isStaff ? "school" : "guardian",
+        by: isStaff ? "school" : isStudent ? "student" : "guardian",
       }),
     );
     if (closed) return;
@@ -536,7 +669,7 @@ async function closeHoldingPlace(
   thread: { id: string; schoolId: string; expertProfileId: string },
   from: string,
   at: Date,
-  who: { actorUserId: string | null; by: "school" | "guardian" | "leaving" },
+  who: { actorUserId: string | null; by: "school" | "guardian" | "student" | "leaving" },
 ): Promise<boolean> {
   const closed = await tx.mentorThread.updateMany({
     where: { id: thread.id, status: from },
@@ -588,7 +721,7 @@ export async function endLeaversMentorships(
     (
       await db.membership.findMany({
         where: { id: { in: [...new Set(open.map((t) => t.studentMembershipId))] }, leftAt: { lte: now }, ...(scope.userIds ? { userId: { in: scope.userIds } } : {}) },
-        select: { id: true, user: { select: { name: true, preferredName: true } }, school: { select: { name: true } } },
+        select: { id: true, userId: true, user: { select: { name: true, preferredName: true } }, school: { select: { name: true } } },
       })
     ).map((m) => [m.id, m] as const),
   );
@@ -620,6 +753,19 @@ export async function endLeaversMentorships(
         bodyVars: consented ? { child, school: schoolName } : {},
         url: "/mentoring",
       });
+      // An adult at a college is told themself, and of their guardians those they share their messages with.
+      const studentDecides = await consentApplies(thread.studentMembershipId);
+      if (studentDecides) {
+        await notify({
+          userId: leaver.userId,
+          schoolId: thread.schoolId,
+          kind: "EXPERT",
+          titleKey: "mentoring.leaverEndedTitle",
+          bodyKey: "mentoring.leaverEndedStudent",
+          bodyVars: { school: schoolName },
+          url: "/mentoring",
+        });
+      }
       await notifyGuardians(thread.studentMembershipId, (childName) => ({
         schoolId: thread.schoolId,
         kind: "EXPERT",
@@ -627,8 +773,7 @@ export async function endLeaversMentorships(
         bodyKey: "mentoring.leaverEndedGuardian",
         bodyVars: { child: childName, school: schoolName },
         url: `/mentoring/${thread.id}`,
-        // The guardians agreed to the mentorship and read every message of it, whoever the pupil is (TA-262).
-      }), EVERY_GUARDIAN);
+      }), familyToTell(studentDecides));
     }).catch((error) => console.error("[endLeaversMentorships] notice failed", error));
   }
   return { ended, perSchool };
@@ -672,14 +817,21 @@ export async function recountMentorPlaces(only: { expertProfileIds?: string[] } 
 }
 
 export async function getMentorship(session: ActiveContext, threadId: string) {
-  const { thread, student, expert, school, isExpert, isStudent, isStaff, isGuardian } =
+  const { thread, student, expert, school, isExpert, isStudent, isStaff, isGuardian, studentDecides } =
     await readerOf(session, threadId);
+  const awaitingConsent = thread.status === "PENDING_CONSENT";
 
   const messages = await db.mentorMessage.findMany({
     where: { threadId },
     include: { author: { select: { id: true, name: true, preferredName: true } } },
     orderBy: { createdAt: "asc" },
   });
+
+  // An adult student is told by name which of their guardians can read this, and one who waits only because no date of
+  // birth is on record is told that.
+  const readers = isStudent && studentDecides ? ((await guardiansToTell([thread.studentMembershipId], "MESSAGES")).get(thread.studentMembershipId) ?? []) : [];
+  const sharedWith = readers.length > 0 ? (await db.user.findMany({ where: { id: { in: readers } }, select: { name: true, preferredName: true }, orderBy: { name: "asc" } })).map((u) => u.preferredName ?? u.name) : [];
+  const notOnRecord: BirthdateNotOnRecord | null = isStudent && awaitingConsent && !studentDecides ? await birthdateNotOnRecord("a mentorship", session.user.id, thread.schoolId, { collegeOnly: true }) : null;
 
   return {
     id: thread.id,
@@ -689,7 +841,12 @@ export async function getMentorship(session: ActiveContext, threadId: string) {
     studentMembershipId: thread.studentMembershipId,
     studentName: student.user.preferredName ?? student.user.name,
     expertName: expert.user.preferredName ?? expert.user.name,
-    awaitingConsent: thread.status === "PENDING_CONSENT",
+    awaitingConsent,
+    studentDecides,
+    canAgree: awaitingConsent && (studentDecides ? isStudent : isGuardian),
+    canEnd: thread.status !== "CLOSED" && (isStaff || (studentDecides ? isStudent && HOLDS_A_PLACE.includes(thread.status) : isGuardian)),
+    ...(isStudent && studentDecides ? { sharedWith } : {}),
+    ...(notOnRecord ? { birthdateNotOnRecord: notOnRecord } : {}),
     // Every viewer is told who else can read this, including the child. Nobody
     // should have to discover afterwards that their messages were visible.
     canPost: (isExpert || isStudent) && thread.status === "ACTIVE",
@@ -721,13 +878,13 @@ export async function postMentorMessage(
   if (!clean) throw new AccessError("access.writeSomethingFirst");
   if (clean.length > 5000) throw new AccessError("access.thatMessageIsTooLong");
 
-  const { thread, student, expert, isExpert, isStudent } = await readerOf(session, threadId);
+  const { thread, student, expert, isExpert, isStudent, studentDecides } = await readerOf(session, threadId);
 
   if (thread.status === "REQUESTED") {
     throw new AccessError("access.nobodyCanMessageUntilYourSchoolHas");
   }
   if (thread.status === "PENDING_CONSENT") {
-    throw new AccessError("access.nobodyCanMessageUntilAGuardianHas");
+    throw new AccessError(studentDecides ? "access.nobodyCanMessageUntilTheStudentHas" : "access.nobodyCanMessageUntilAGuardianHas");
   }
   if (thread.status === "CLOSED") throw new AccessError("access.thisMentorshipHasEnded");
   if (!isExpert && !isStudent) {
@@ -747,7 +904,8 @@ export async function postMentorMessage(
   });
 
   // The other party, plus the guardians — who are told that a conversation about
-  // their child is happening, every time, rather than having to go looking.
+  // their child is happening, every time, rather than having to go looking. An
+  // adult college student's hear of it only where the student shares messages.
   if (isExpert) {
     // The pupil and their guardians are told under the school's binding: an
     // expert's own session is bound to no school and may write nobody a notice.
@@ -768,8 +926,8 @@ export async function postMentorMessage(
         titleVars: { name: expert.user.name, child: childName },
         bodyKey: "notifBody.readWholeConversation",
         url: `/mentoring/${threadId}`,
-        // The guardians read every message of a mentorship they agreed to (getMentorship), whoever the pupil is (TA-262).
-      }), EVERY_GUARDIAN);
+        // Told exactly where the page opens to them (readerOf).
+      }), familyToTell(studentDecides));
     });
   } else {
     await notify({
@@ -787,6 +945,12 @@ export async function postMentorMessage(
 /* -------------------------------------------------------------------------- */
 /* What the pairing form needs                                                 */
 /* -------------------------------------------------------------------------- */
+
+/** Whether a mentor has a place left: one whose places are all taken is on neither list, the office's or a pupil's. */
+const hasPlace = (expert: { mentorCapacity: number | null; activeMentorships: number }): boolean => expert.mentorCapacity === null || expert.activeMentorships < expert.mentorCapacity;
+
+/** Whether an expert gives mentoring at all: the pairing and a pupil's ask refuse one who does not, and the pairing's list leaves them out. */
+const offersMentoring = (expert: { offering: string }): boolean => expert.offering !== "SESSIONS";
 
 export type PairingOptions = {
   experts: { id: string; name: string; headline: string; verified: boolean }[];
@@ -816,7 +980,10 @@ export async function pairingOptions(session: ActiveContext): Promise<PairingOpt
       select: {
         id: true,
         headline: true,
+        offering: true,
         verifiedAt: true,
+        mentorCapacity: true,
+        activeMentorships: true,
         user: { select: { name: true, preferredName: true } },
       },
       orderBy: { publishedAt: "desc" },
@@ -831,7 +998,7 @@ export async function pairingOptions(session: ActiveContext): Promise<PairingOpt
   ]);
 
   return {
-    experts: experts.map((e) => ({
+    experts: experts.filter((e) => offersMentoring(e) && hasPlace(e)).map((e) => ({
       id: e.id,
       name: e.user.preferredName ?? e.user.name,
       headline: e.headline,
@@ -917,7 +1084,7 @@ export async function requestMentor(
   // somebody enumerate the ones waiting to be listed.
   if (!expert) return { ok: false, errorKey: "mentoring.mentorUnavailable" };
 
-  if (expert.offering === "SESSIONS") {
+  if (!offersMentoring(expert)) {
     return { ok: false, errorKey: "mentoring.givesWorkshops", errorVars: { name: expert.user.name } };
   }
   if (expert.mentorCapacity !== null && expert.activeMentorships >= expert.mentorCapacity) {
@@ -1172,17 +1339,21 @@ export async function decideMentorRequest(
     };
   }
 
-  // NOW the guardians are asked — the first time this becomes their business.
-  await notifyGuardians(thread.studentMembershipId, (childName) => ({
-    schoolId: session.schoolId!,
-    kind: "EXPERT",
-    titleKey: "notifTitle.childAskedMentorAgreed",
-    titleVars: { name: childName },
-    bodyKey: "notifBody.mentorNeedsConsent",
-    bodyVars: { name: thread.expert.user.name, purpose: thread.purpose, child: childName },
-    url: `/mentoring/${thread.id}`,
-    // As at the office's pairing: the guardian's yes is what the thread waits on (TA-262).
-  }), EVERY_GUARDIAN);
+  // NOW the guardians are asked — the first time this becomes their business. An adult at a college is asked instead.
+  if (await consentApplies(thread.studentMembershipId)) {
+    await askTheStudent({ schoolId, threadId: thread.id, studentMembershipId: thread.studentMembershipId, expertName: thread.expert.user.name, purpose: thread.purpose, titleKey: "notifTitle.yourMentorAskAgreed" });
+  } else {
+    await notifyGuardians(thread.studentMembershipId, (childName) => ({
+      schoolId: session.schoolId!,
+      kind: "EXPERT",
+      titleKey: "notifTitle.childAskedMentorAgreed",
+      titleVars: { name: childName },
+      bodyKey: "notifBody.mentorNeedsConsent",
+      bodyVars: { name: thread.expert.user.name, purpose: thread.purpose, child: childName },
+      url: `/mentoring/${thread.id}`,
+      // As at the office's pairing: the guardian's yes is what the thread waits on (TA-262).
+    }), EVERY_GUARDIAN);
+  }
 
   await audit({
     schoolId: session.schoolId,
@@ -1209,8 +1380,8 @@ export type RequestableExpert = {
  * Mentors a pupil may ask for.
  *
  * NARROWER THAN THE STAFF CHOOSER, and the narrowing is the point. `pairingOptions`
- * lists every published expert because a member of staff choosing one is
- * expected to read a profile and use judgement. A child is offered only people
+ * lists every published expert who mentors, full or not, because a member of staff
+ * choosing one is expected to read a profile and use judgement. A child is offered only people
  * who are actually available to mentor — published, offering it at all, and not
  * already at the cap they agreed to — so the list is the set of asks that could
  * succeed rather than a catalogue of adults.
@@ -1244,7 +1415,7 @@ export async function requestableExperts(session: ActiveContext): Promise<Reques
 
   return experts
     .filter((e) => !asked.has(e.id))
-    .filter((e) => e.mentorCapacity === null || e.activeMentorships < e.mentorCapacity)
+    .filter(hasPlace)
     .map((e) => ({
       id: e.id,
       name: e.user.preferredName ?? e.user.name,

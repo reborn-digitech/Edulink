@@ -22,4 +22,4 @@ export {
 // ./dictionary, for server code and tests.
 export { format, translatorFor, type Dictionary, type Translate, type TranslationKey } from "./core";
 
-export { I18nProvider, useLocale, useT } from "./provider";
+export { I18nProvider, useLocale, useT, WordsOf } from "./provider";

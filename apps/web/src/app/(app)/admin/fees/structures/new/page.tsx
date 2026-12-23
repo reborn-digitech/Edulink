@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { db } from "@/lib/db";
+import { institutionKindOf } from "@/lib/modules";
 import { listHeads } from "@/lib/fees";
 import { currentAcademicYear } from "@/lib/academic-year";
 import { todayKey } from "@/lib/dates";
@@ -20,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewStructurePage() {
   const t = await getT();
   const ctx = await requireRole("ADMIN", "ACCOUNTS");
+  // Nobody at a college can be put on a structure made here: it names no programme, year of study or fee group.
+  if (isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL")) redirect("/accounts/structures");
   const [school, heads, year] = await Promise.all([
     db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } }),
     listHeads(ctx.schoolId),

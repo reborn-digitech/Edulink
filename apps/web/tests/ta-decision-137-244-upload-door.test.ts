@@ -47,7 +47,7 @@ const db = new PrismaClient();
 const STAMP = Date.now();
 const URL_ = "http://localhost/api/v1/uploads";
 let schoolId = "";
-const people: Record<"a" | "b" | "c" | "d" | "driver", string> = { a: "", b: "", c: "", d: "", driver: "" };
+const people: Record<"a" | "b" | "c" | "d" | "alumnus", string> = { a: "", b: "", c: "", d: "", alumnus: "" };
 
 // A 1×1 transparent PNG: enough for the sniffer to say "image/png".
 const PNG = new Uint8Array(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64"));
@@ -99,7 +99,7 @@ function held(): { request: Request; reading: Promise<void>; release: () => void
   return { request, reading, release };
 }
 
-const as = async (who: keyof typeof people, role: "TEACHER" | "DRIVER" = "TEACHER", headers: Record<string, string> = {}) => {
+const as = async (who: keyof typeof people, role: "TEACHER" | "ALUMNUS" = "TEACHER", headers: Record<string, string> = {}) => {
   __resetCookies();
   __setHeaders(headers);
   await createSession(people[who], { schoolId, role });
@@ -121,7 +121,7 @@ beforeAll(async () => {
   schoolId = (await db.school.create({ data: { name: `ZZ TA Upload Door ${STAMP}`, slug: `zz-ta137-${STAMP}`, code: `ZT37${String(STAMP).slice(-6)}`, contactEmail: `zz-ta137-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
   for (const key of Object.keys(people) as (keyof typeof people)[]) {
     people[key] = (await db.user.create({ data: { name: `ZZ Upload Door ${key}`, email: `zz-ta137-${key}-${STAMP}@test.invalid` }, select: { id: true } })).id;
-    await db.membership.create({ data: { userId: people[key], schoolId, role: key === "driver" ? "DRIVER" : "TEACHER", status: "ACTIVE" } });
+    await db.membership.create({ data: { userId: people[key], schoolId, role: key === "alumnus" ? "ALUMNUS" : "TEACHER", status: "ACTIVE" } });
   }
   process.env.API_CORS_ORIGINS = "http://localhost:8081";
 });
@@ -158,18 +158,18 @@ describe("TA-137 / TA-244: the upload door takes large files itself", () => {
   });
 
   it("TA-137: the sign-in gate judges the door by the door's own stamp, never by one the client sent", async () => {
-    // A driver is a limited role and the door does not name it. With the door outside the middleware nothing
-    // overwrites a client's own x-edulink-route, so the stamp of a door a driver may open must not carry them in.
-    await as("driver", "DRIVER", { "x-edulink-route": "GET /api/v1/me" });
+    // An alumnus is a limited role and the door does not name it (it names a driver since 24 Dec 2026, who may answer a point). With the door outside the middleware nothing
+    // overwrites a client's own x-edulink-route, so the stamp of a door an alumnus may open must not carry them in.
+    await as("alumnus", "ALUMNUS", { "x-edulink-route": "GET /api/v1/me" });
     const refused = await keep(await door.POST(declared()));
     expect(refused.status).toBe(403);
     expect(refused.body.code).toBe("FORBIDDEN");
-    expect(await db.uploadTicket.count({ where: { userId: people.driver } })).toBe(0);
+    expect(await db.uploadTicket.count({ where: { userId: people.alumnus } })).toBe(0);
     // No stamp at all (the stand-in's neutral one): refused the same.
-    await as("driver", "DRIVER");
+    await as("alumnus", "ALUMNUS");
     expect((await door.POST(declared())).status).toBe(403);
-    // The stamp is this door's alone: the same driver, at a door that names them, is still judged by the request's.
-    await as("driver", "DRIVER", { "x-edulink-route": "GET /api/v1/me" });
+    // The stamp is this door's alone: the same alumnus, at a door that names them, is still judged by the request's.
+    await as("alumnus", "ALUMNUS", { "x-edulink-route": "GET /api/v1/me" });
     expect((await meGet()).status).toBe(200);
     // A teacher is let through whatever a client wrote in the header.
     await as("a", "TEACHER", { "x-edulink-route": "GET /hostel" });

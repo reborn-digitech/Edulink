@@ -80,7 +80,7 @@ jest.mock("expo-image-picker", () => ({
   requestCameraPermissionsAsync: jest.fn(async () => ({ granted: true, status: "granted" })),
   launchCameraAsync: jest.fn(async () => ({ canceled: true, assets: null })),
 }));
-jest.mock("expo-screen-capture", () => ({ usePreventScreenCapture: jest.fn(), preventScreenCaptureAsync: jest.fn(async () => {}), allowScreenCaptureAsync: jest.fn(async () => {}) }));
+jest.mock("expo-screen-capture", () => ({ usePreventScreenCapture: jest.fn(), preventScreenCaptureAsync: jest.fn(async () => {}), allowScreenCaptureAsync: jest.fn(async () => {}), enableAppSwitcherProtectionAsync: jest.fn(async () => {}), disableAppSwitcherProtectionAsync: jest.fn(async () => {}) }));
 // The PDF download writes to the cache and opens the share sheet: both are
 // fakes a test can read, for what was written and what was shared.
 jest.mock("expo-file-system", () => {
@@ -151,8 +151,8 @@ jest.mock("@edulink/i18n", () => {
   (globalThis as { __askedKeys?: Set<string> }).__askedKeys = asked;
   return {
     ...actual,
-    translatorFor: (dictionary: unknown) => {
-      const t = actual.translatorFor(dictionary);
+    translatorFor: (dictionary: unknown, atCollege?: boolean) => {
+      const t = actual.translatorFor(dictionary, atCollege);
       return (key: string, vars?: Record<string, string | number>) => {
         asked.add(key);
         return t(key, vars);

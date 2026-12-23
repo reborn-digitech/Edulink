@@ -1,8 +1,9 @@
 import { HandHeartIcon, TentIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
-import type { CorpsCode } from "@edulink/contracts";
+import { academicYearWindow, type CorpsCode } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
+import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { CheckboxField, DateField, TextField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
@@ -15,7 +16,7 @@ import { corpsDesk } from "@/lib/corps";
 import { db } from "@/lib/db";
 import { formatDateKey, todayKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
-import { corpsActivityAction, enrolCorpsAction, leaveCorpsAction } from "@/app/(app)/duties/actions";
+import { corpsActivityAction, enrolCorpsAction, leaveCorpsAction, removeCorpsActivityAction } from "@/app/(app)/duties/actions";
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -37,6 +38,9 @@ export async function CorpsPage({ corps, searchParams }: { corps: CorpsCode; sea
   const k = corps === "NSS" ? "nss" : "ncc";
   const enrolledIds = new Set(d.enrolled.map((e) => e.studentMembershipId));
   const notEnrolled = d.students.filter((s) => !enrolledIds.has(s.membershipId));
+  const left = d.left ?? [];
+  // Who left this year may be named on an activity they went to before it: offered, and not ticked.
+  const leftThisYear = left.filter((e) => e.leftOn >= academicYearWindow(d.year).from);
   return (
     <div className="space-y-6">
       <PageHeader title={t(`duties.corps.${k}Title`)} description={t(`duties.corps.${k}Intro`, { hours: d.hoursPerYear })} />
@@ -101,6 +105,19 @@ export async function CorpsPage({ corps, searchParams }: { corps: CorpsCode; sea
               </table>
             </TableScroll>
           )}
+          {left.length > 0 ? (
+            <details>
+              <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-accent-strong">{t("duties.corps.leftTitle", { count: left.length })}</summary>
+              <ul className="divide-y divide-border text-sm">
+                {left.map((e) => (
+                  <li key={e.studentMembershipId} className="flex flex-wrap items-center gap-2 py-2">
+                    <span className="font-medium text-fg">{e.name}</span>
+                    <span className="text-fg-muted">{[e.unit, t("duties.corps.leftOn", { day: formatDateKey(e.leftOn, { dateStyle: "medium" }, locale) })].filter(Boolean).join(" · ")}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
           {d.canEdit && notEnrolled.length > 0 ? (
             <form id="enrol-form" action={enrolCorpsAction} className="space-y-3 border-t border-border pt-4">
               <input type="hidden" name="corps" value={corps} />
@@ -144,6 +161,16 @@ export async function CorpsPage({ corps, searchParams }: { corps: CorpsCode; sea
                       {t("duties.corps.camp")}
                     </Badge>
                   ) : null}
+                  {a.nationalDay ? <Badge>{t("duties.corps.nationalDay")}</Badge> : null}
+                  {d.canEdit && a.hours > 0 ? (
+                    <form action={removeCorpsActivityAction} className="ml-auto">
+                      <input type="hidden" name="corps" value={corps} />
+                      <input type="hidden" name="activityId" value={a.id} />
+                      <ConfirmSubmit size="sm" variant="ghost" confirm={t("duties.corps.removeActivityAsk", { title: a.title, day: formatDateKey(a.at, { dateStyle: "medium" }, locale) })}>
+                        {t("iqac.removeResearch")}
+                      </ConfirmSubmit>
+                    </form>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -157,6 +184,7 @@ export async function CorpsPage({ corps, searchParams }: { corps: CorpsCode; sea
                 <TextField name="hours" label={t("duties.corps.fieldHours")} required inputMode="decimal" defaultValue="4" />
               </div>
               <CheckboxField name="camp" label={t("duties.corps.fieldCamp")} />
+              <CheckboxField name="nationalDay" label={t("duties.corps.fieldNationalDay")} />
               <fieldset>
                 <legend className="mb-1 text-sm font-medium text-fg">{t("duties.corps.fieldParticipants")}</legend>
                 <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -165,6 +193,14 @@ export async function CorpsPage({ corps, searchParams }: { corps: CorpsCode; sea
                       <label className="flex min-h-11 items-center gap-2 text-sm text-fg">
                         <input type="checkbox" name="participant" value={e.studentMembershipId} defaultChecked className="size-4 accent-[var(--accent)]" />
                         {e.name}
+                      </label>
+                    </li>
+                  ))}
+                  {leftThisYear.map((e) => (
+                    <li key={e.studentMembershipId}>
+                      <label className="flex min-h-11 items-center gap-2 text-sm text-fg">
+                        <input type="checkbox" name="participant" value={e.studentMembershipId} className="size-4 accent-[var(--accent)]" />
+                        {`${e.name} · ${t("duties.corps.leftOn", { day: formatDateKey(e.leftOn, { dateStyle: "medium" }, locale) })}`}
                       </label>
                     </li>
                   ))}

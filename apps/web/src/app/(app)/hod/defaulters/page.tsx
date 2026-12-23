@@ -25,12 +25,14 @@ export default async function HodDefaultersPage() {
   const [t, locale] = await Promise.all([getT(), getLocale()]);
   if (!(await isModuleOn(ctx.schoolId, "ACADEMICS"))) return <ModuleOff page module="ACADEMICS" t={t} college />;
   const [report, school] = await Promise.all([attendanceReport(ctx, { defaultersOnly: "1" }), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } })]);
+  const students = new Set(report.rows.map((r) => r.studentMembershipId)).size;
   return (
     <div className="space-y-6">
       <PageHeader title={t("academics.defaultersTitle")} description={t("academics.hodDefaultersIntro")} />
       <Card>
-        <CardHeader icon={<WarningIcon weight="duotone" className="size-5" />} title={t("academics.defaultersCount", { n: report.rows.length })} description={report.noticesSent ? t("academics.noticesSent", { n: report.noticesSent }) : t("academics.noticesNoneNew")} />
-        <CardBody>
+        <CardHeader icon={<WarningIcon weight="duotone" className="size-5" />} title={t("academics.defaultersCount", { n: students })} description={report.noticesSent ? t(report.noticesSent === 1 ? "academics.noticesSentOne" : "academics.noticesSent", { n: report.noticesSent }) : students ? t("academics.noticesNoneNew") : undefined} />
+        <CardBody className="space-y-3">
+          {report.rows.length ? <p className="text-sm text-fg-muted">{t("academics.defaulterCourses", { n: report.rows.length })}</p> : null}
           <AttendanceReportTable t={t} rows={report.rows} formatAt={(iso) => formatInZone(new Date(iso), school.timezone, { day: "numeric", month: "short" }, locale)} />
         </CardBody>
       </Card>

@@ -10,15 +10,19 @@ import { PAGE_TITLE } from "@/components/ui/page-header";
 import { InstallCard } from "@/components/install-card";
 import { cn } from "@/lib/cn";
 import { getT } from "@/lib/i18n/server";
+import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { familyLectureAttendance } from "@/lib/family-college";
 import type { FamilyChild } from "@/lib/family-child";
 import type { ActiveContext } from "@/lib/session";
 import { ChildSwitcher } from "./child-switcher";
 
 /** Where each grant's page is, for the guardian (the entries of the family's nav that the grant opens). */
-const GRANT_PAGES: Record<StudentConsentGrant, { href: string; byChild: boolean }[]> = {
+const GRANT_PAGES: Record<StudentConsentGrant, { href: string; byChild: boolean; labelKey?: TranslationKey }[]> = {
   ATTENDANCE: [{ href: "/parent/academics", byChild: true }],
-  RESULTS: [{ href: "/parent/results", byChild: true }],
+  RESULTS: [
+    { href: "/parent/results", byChild: true },
+    { href: "/parent/agenda", byChild: true, labelKey: "agenda.link" },
+  ],
   MONEY: [{ href: "/parent/money", byChild: true }],
   HOSTEL_TRANSPORT: [
     { href: "/parent/hostel", byChild: true },
@@ -75,7 +79,7 @@ export async function AdultChildHome({ session, child, pupils }: { session: Acti
                     <span className="flex flex-wrap gap-2">
                       {GRANT_PAGES[grant].map((page) => (
                         <Button key={page.href} asChild size="sm" variant="secondary">
-                          <Link href={page.byChild ? `${page.href}?child=${child.studentMembershipId}` : page.href}>{t("familyGaps.open")}</Link>
+                          <Link href={page.byChild ? `${page.href}?child=${child.studentMembershipId}` : page.href}>{t(page.labelKey ?? "familyGaps.open")}</Link>
                         </Button>
                       ))}
                     </span>

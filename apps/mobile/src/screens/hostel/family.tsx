@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { familyChildrenSchema, familyHostelSchema, hostelLeaveRowSchema, HOSTEL_LEAVE_KINDS, type HostelLeaveKind } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
@@ -12,8 +12,8 @@ import { useLocale, useT } from "@/lib/i18n";
 import { useRole, useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { Chips, Notice } from "../staff/shared";
-import { ChildSwitcher, childQuery } from "../family/shared";
-import { LEAVE_KIND_KEY, LEAVE_STATUS_KEY, MEAL_KEY, ROLL_KEY, SLOT_KEY, WHEN_HINT, instantOf, whenOf } from "./words";
+import { ChildSwitcher, childQuery, param } from "../family/shared";
+import { LEAVE_KIND_KEY, LEAVE_STATUS_KEY, MEAL_KEY, ROLL_KEY, SLOT_KEY, instantOf, whenExample, whenOf } from "./words";
 
 /**
  * A boarder's hostel on the phone (module HOSTEL, 3 Oct 2026) — the web's
@@ -32,13 +32,17 @@ export function FamilyHostelScreen() {
   const session = useSession();
   const qc = useQueryClient();
   const parent = role === "PARENT";
-  const [childId, setChildId] = useState<string | null>(null);
+  // The child whose home opened this screen (an adult's, line by line), not the first child.
+  const params = useLocalSearchParams() as Record<string, string | string[] | undefined>;
+  const [childId, setChildId] = useState<string | null>(param(params.child) ?? null);
   const [kind, setKind] = useState<HostelLeaveKind>("HOME");
   const [destination, setDestination] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [reason, setReason] = useState("");
-  const [formError, setFormError] = useState<string | null>(null);
+  // What is wrong, at the field it is wrong in.
+  const [errors, setErrors] = useState<{ destination?: string; from?: string; to?: string }>({});
+  const [opened] = useState(() => Date.now());
   const [notice, setNotice] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
   const children = useQuery({ queryKey: ["family", "children"], enabled: parent, queryFn: async () => familyChildrenSchema.parse(unwrap(await api().get("/api/v1/family/children"))) });
   const h = useQuery({ queryKey: ["family", "hostel", childId], queryFn: async () => familyHostelSchema.parse(unwrap(await api().get(`/api/v1/family/hostel${childQuery(childId)}`))) });
@@ -56,7 +60,7 @@ export function FamilyHostelScreen() {
       setTo("");
       setReason("");
     },
-    onError: failed,
+    onError: (e: Error) => (e.message === t("hostel.refuseLeaveDates") ? setErrors({ from: e.message }) : failed(e)),
   });
   const answer = useMutation({
     mutationFn: async (input: { id: string; approve: boolean }) => hostelLeaveRowSchema.parse(unwrap(await api().post(`/api/v1/family/hostel/leave/${input.id}/consent`, { approve: input.approve }))),
@@ -76,15 +80,22 @@ export function FamilyHostelScreen() {
       </Screen>
     );
   }
+  // A day to come, in the shape the fields read, on the clock they are read on.
+  const [fromExample, toExample] = [3, 5].map((days) => whenExample(opened, days, h.data?.timeZone)) as [string, string];
   const submit = () => {
     // On the school's clock (TA-500), as the web reads a leave's times; the device's only for an older server.
     const fromAt = instantOf(from, h.data?.timeZone);
     const toAt = instantOf(to, h.data?.timeZone);
-    if (!destination.trim() || !fromAt || !toAt) {
-      setFormError(t("common.checkTheForm"));
-      return;
-    }
-    setFormError(null);
+    // Two halves of the server's rule (requestLeave): back after leaving, sixty days at most. The third, that leave starts
+    // no earlier than a day ago, is asked of the server's clock and not the device's; its refusal stands at Leaving.
+    const away = Date.parse(toAt ?? "") - Date.parse(fromAt ?? "");
+    const wrong = {
+      destination: destination.trim() ? undefined : t("refusal.required"),
+      from: !fromAt ? t("hostel.refuseWhen", { example: fromExample }) : undefined,
+      to: !toAt ? t("hostel.refuseWhen", { example: toExample }) : away <= 0 || away > 60 * 86_400_000 ? t("hostel.refuseLeaveDates") : undefined,
+    };
+    setErrors(wrong);
+    if (!fromAt || !toAt || Object.values(wrong).some(Boolean)) return;
     ask.mutate({ ...(childId ? { childId } : {}), kind, destination: destination.trim(), fromAt, toAt, reason: reason.trim() });
   };
   const d = h.data;
@@ -117,9 +128,9 @@ export function FamilyHostelScreen() {
               {parent ? t("hostel.askLeaveGuardian") : t("hostel.askLeavePupil")}
             </Text>
             <Chips label={t("hostel.leaveKind")} value={kind} onChange={setKind} options={HOSTEL_LEAVE_KINDS.map((k) => ({ value: k, label: t(LEAVE_KIND_KEY[k]) }))} />
-            <Field label={t("hostel.destination")} value={destination} onChangeText={setDestination} />
-            <Field label={t("hostel.leaveFrom")} hint={WHEN_HINT} value={from} onChangeText={setFrom} autoCorrect={false} />
-            <Field label={t("hostel.leaveTo")} hint={WHEN_HINT} value={to} onChangeText={setTo} autoCorrect={false} error={formError} />
+            <Field label={t("hostel.destination")} value={destination} onChangeText={setDestination} error={errors.destination} />
+            <Field label={t("hostel.leaveFrom")} hint={fromExample} value={from} onChangeText={setFrom} autoCorrect={false} error={errors.from} />
+            <Field label={t("hostel.leaveTo")} hint={toExample} value={to} onChangeText={setTo} autoCorrect={false} error={errors.to} />
             <Field label={t("hostel.leaveReason")} value={reason} onChangeText={setReason} />
             <Button label={t("hostel.askLeaveButton")} busy={ask.isPending} onPress={submit} />
           </Card>

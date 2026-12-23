@@ -40,7 +40,7 @@ async function staff(who: string, role: string) {
 /** A new adult pupil of the college with a bed in room 1, bed `bed`, from today. */
 async function boarder(bed: number) {
   const p = await c.addStudent(`b${++n}`, true);
-  const b = await allotBed(c.ctx(warden, "WARDEN"), { membershipId: p.membershipId, roomId: ids.room1, bed, fromDate: today, feeDemandId: null });
+  const b = await allotBed(c.ctx(warden, "WARDEN"), { membershipId: p.membershipId, roomId: ids.room1, bed, fromDate: today, feeDemandId: null, confirmed: true });
   return { ...p, allotmentId: b.allotmentId };
 }
 
@@ -101,7 +101,7 @@ describe("TA-050: an approval of a place already ended", () => {
     const x = await proposeExpulsion(W(), { allotmentId: p.allotmentId, reason: "ZZ TA-050 a fourth breach", incidentId: null, effectiveOn: addDaysToKey(today, 5) });
     await decideExpulsion(c.ctx(principal, "PRINCIPAL"), x.id, { approve: true, note: "" });
     await endAllotment(W(), p.allotmentId, today);
-    const again = await allotBed(W(), { membershipId: p.membershipId, roomId: ids.room2, bed: 14, fromDate: today, feeDemandId: null });
+    const again = await allotBed(W(), { membershipId: p.membershipId, roomId: ids.room2, bed: 14, fromDate: today, feeDemandId: null, confirmed: true });
     expect(again.allotmentId).not.toBe(p.allotmentId);
     expect((await c.db.hostelExpulsion.findUniqueOrThrow({ where: { id: x.id }, select: { allotmentId: true } })).allotmentId).toBe(again.allotmentId);
     const row = await c.db.auditLog.findFirst({ where: { schoolId: c.schoolId, action: "hostel.allot", targetId: again.allotmentId }, select: { meta: true } });
@@ -117,7 +117,7 @@ describe("TA-050: an approval of a place already ended", () => {
     await decideExpulsion(c.ctx(principal, "PRINCIPAL"), x.id, { approve: true, note: "" });
     await endAllotment(W(), p.allotmentId, today);
     await c.db.hostelExpulsion.update({ where: { id: x.id }, data: { effectiveOn: today } });
-    const again = await allotBed(W(), { membershipId: p.membershipId, roomId: ids.room2, bed: 15, fromDate: today, feeDemandId: null });
+    const again = await allotBed(W(), { membershipId: p.membershipId, roomId: ids.room2, bed: 15, fromDate: today, feeDemandId: null, confirmed: true });
     expect((await c.db.hostelExpulsion.findUniqueOrThrow({ where: { id: x.id }, select: { allotmentId: true } })).allotmentId).toBe(p.allotmentId);
     expect(await boarderIds()).toContain(p.membershipId);
     expect(again.allotmentId).not.toBe(p.allotmentId);

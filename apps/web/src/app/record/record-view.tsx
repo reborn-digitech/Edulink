@@ -34,12 +34,16 @@ const REASON_KEY: Record<string, TranslationKey> = {
   LEFT: "record.reasonLeft",
 };
 
+/** The same words at a college, which has programmes and is not a school. */
+const COLLEGE_REASON_KEY: Record<string, TranslationKey> = { TRANSFERRED: "tc.collegeReasonTransferred", GRADUATED: "tc.collegeReasonGraduated", LEFT: "tc.reasonLeft" };
+
 function monthYear(value: Date): string {
   return value.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 export async function RecordView({ record, self }: { record: StudentRecord; self: boolean }) {
-  const t = await getT();
+  // A place that was a school keeps a school's words for a reader who is at a college now, and the other way about.
+  const [t, atSchool, atCollege] = await Promise.all([getT(), getT("SCHOOL"), getT("COLLEGE")]);
   const who = record.preferredName ?? record.name;
 
   return (
@@ -81,8 +85,13 @@ export async function RecordView({ record, self }: { record: StudentRecord; self
       {record.totals.attendanceMarked > 0 && (
         <div className="grid grid-cols-3 gap-3">
           <Figure label={t("record.attendance")} value={`${record.totals.attendancePercent}%`} />
-          <Figure label={t("record.reportCards")} value={String(record.totals.cards)} />
-          <Figure label={t("record.badges")} value={String(record.totals.badges)} />
+          {/* Where results are withheld a count would say what the reader is not told. */}
+          {!record.schools.some((s) => s.withheld.results) && (
+            <>
+              <Figure label={t("record.reportCards")} value={String(record.totals.cards)} />
+              <Figure label={t("record.badges")} value={String(record.totals.badges)} />
+            </>
+          )}
         </div>
       )}
 
@@ -93,19 +102,11 @@ export async function RecordView({ record, self }: { record: StudentRecord; self
         />
       ) : (
         record.schools.map((school) => (
-          <SchoolBlock key={school.membershipId} school={school} t={t} />
+          <SchoolBlock key={school.membershipId} school={school} t={school.gradeCards !== null ? atCollege : atSchool} />
         ))
       )}
 
-      {/* Three standalone pieces rather than one sentence split around a link
-          — a fragment on each side of an <a> cannot be reordered. */}
-      <p className="pb-4 text-center text-xs text-fg-muted">
-        {t("record.joiningPrompt")}{" "}
-        <Link href="/login" className="font-semibold text-accent-strong underline underline-offset-4">
-          {t("login.title")}
-        </Link>{" "}
-        {t("record.appearsAutomatically")}
-      </p>
+      <p className="pb-4 text-center text-xs text-fg-muted">{t("record.nextPart")}</p>
     </div>
   );
 }
@@ -122,6 +123,8 @@ function Figure({ label, value }: { label: string; value: string }) {
 /* `t` is a prop for the same reason it is in `week-grid`: a plain function
    rendered by a server component has no hook provider above it. */
 function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
+  const college = school.gradeCards !== null;
+  const reasonKey = school.certificate ? (college ? COLLEGE_REASON_KEY : REASON_KEY)[school.certificate.reason] : undefined;
   return (
     <Card>
       <CardHeader
@@ -130,7 +133,9 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
           <>
             {monthYear(school.joinedAt)} –{" "}
             {school.leftAt ? monthYear(school.leftAt) : t("record.now")}
-            {school.gradeLevel && <> · {t("record.gradeLevel", { level: school.gradeLevel })}</>}
+            {/* At a college the number is the year of study, never a grade: its programme says what it is a year of. */}
+            {school.programme && <> · {t("record.programmeYear", { programme: school.programme.name, year: school.programme.year })}</>}
+            {!college && school.gradeLevel && <> · {t("record.gradeLevel", { level: school.gradeLevel })}</>}
           </>
         }
         action={
@@ -150,9 +155,7 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
           <div className="rounded-[var(--radius-md)] border border-border bg-surface-muted p-3">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-fg">
               <CertificateIcon weight="duotone" className="size-4" aria-hidden="true" />
-              {REASON_KEY[school.certificate.reason]
-                ? t(REASON_KEY[school.certificate.reason]!)
-                : school.certificate.reason}
+              {reasonKey ? t(reasonKey) : school.certificate.reason}
             </p>
             {school.certificate.destination && (
               <p className="mt-1 text-sm text-fg-muted">
@@ -174,13 +177,17 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
           </div>
         )}
 
+        {/* At a college a figure with nothing behind it is left out, as on its leaving paper (EXTRA-X13). */}
+        {school.gradeCards !== null && school.attendanceMarked === 0 && !school.withheld.attendance ? null : (
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-fg-subtle">
             {t("record.attendance")}
           </p>
           {/* NULL IS NOT ZERO. A pupil who joined in the last week of term has
               no attendance, which is not the same as never turning up. */}
-          {school.attendanceMarked === 0 ? (
+          {school.withheld.attendance ? (
+            <p className="mt-1 text-sm text-fg-muted">{t("consent.refuseNotGranted")}</p>
+          ) : school.attendanceMarked === 0 ? (
             <p className="mt-1 text-sm text-fg-muted">{t("record.noRegisterMarked")}</p>
           ) : (
             <p className="mt-1 text-sm text-fg">
@@ -189,7 +196,7 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
               </strong>{" "}
               <span className="text-fg-muted">
                 —{" "}
-                {t("record.daysMarked", {
+                {t(school.gradeCards !== null ? "record.lecturesOf" : "record.daysMarked", {
                   present: school.attendancePresent,
                   marked: school.attendanceMarked,
                 })}
@@ -197,12 +204,23 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
             </p>
           )}
         </div>
+        )}
 
+        {school.gradeCards !== null && !school.withheld.results && school.cards.length === 0 ? (
+          school.gradeCards > 0 ? (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-fg-subtle">{t("record.gradeCards")}</p>
+              <p className="mt-1 text-lg font-bold tabular-nums text-fg">{school.gradeCards}</p>
+            </div>
+          ) : null
+        ) : (
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-fg-subtle">
             {t("record.reportCards")}
           </p>
-          {school.cards.length === 0 ? (
+          {school.withheld.results ? (
+            <p className="mt-1 text-sm text-fg-muted">{t("consent.refuseNotGranted")}</p>
+          ) : school.cards.length === 0 ? (
             <p className="mt-1 text-sm text-fg-muted">{t("record.noneIssued")}</p>
           ) : (
             <ul className="mt-2 space-y-2">
@@ -217,11 +235,16 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
                     )}
                   </div>
                   <p className="mt-0.5 text-xs text-fg-muted">
-                    {isoToDisplayDate(card.fromDateKey)} – {isoToDisplayDate(card.toDateKey)} ·{" "}
-                    {t("record.daysOf", {
-                      present: card.attendancePresent,
-                      total: card.attendanceTotal,
-                    })}
+                    {isoToDisplayDate(card.fromDateKey)} – {isoToDisplayDate(card.toDateKey)}
+                    {!school.withheld.attendance && !(college && card.attendanceTotal === 0) && (
+                      <>
+                        {" · "}
+                        {t("record.daysOf", {
+                          present: card.attendancePresent,
+                          total: card.attendanceTotal,
+                        })}
+                      </>
+                    )}
                   </p>
                   {card.items.length > 0 && (
                     <ul className="mt-2 space-y-0.5">
@@ -250,6 +273,7 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
             </ul>
           )}
         </div>
+        )}
 
         {school.badges.length > 0 && (
           <div>
@@ -273,7 +297,7 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
         {school.leftAt && (
           <p className="flex items-start gap-1.5 text-xs leading-relaxed text-fg-muted">
             <SealCheckIcon weight="duotone" className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            {t("record.frozen")}
+            {t(college ? "record.frozenCollege" : "record.frozen")}
           </p>
         )}
       </CardBody>

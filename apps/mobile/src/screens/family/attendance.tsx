@@ -14,6 +14,7 @@ import { useTheme } from "@/lib/theme";
 import { useRole, useSession } from "@/lib/session";
 import { ATTENDANCE, ChildLeftBanner, ChildSwitcher, childQuery, formatDateKey, Note, param, StatusBadge, useSwitcherChildren } from "./shared";
 import { AbsenceNotes } from "./absence-notes";
+import { AttendanceRows } from "../academics/student";
 
 /**
  * Attendance for the family. A guardian reads one month of one child's
@@ -57,7 +58,7 @@ function ChildAttendance() {
   return (
     <Screen
       title={d ? t("parent.childsAttendance", { name }) : t("nav.attendance")}
-      description={d ? `${d.child.schoolName} · ${monthLabel}` : undefined}
+      description={d ? (d.lectures ? d.child.schoolName : `${d.child.schoolName} · ${monthLabel}`) : undefined}
       refreshing={query.isRefetching}
       onRefresh={() => void query.refetch()}
     >
@@ -65,7 +66,17 @@ function ChildAttendance() {
       {d?.child.leftAt ? <ChildLeftBanner name={name} leftAt={d.child.leftAt} /> : null}
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
-      {d && summary ? (
+      {/* A college keeps no day register: attendance by course, as the web's page draws it (22 Dec 2026). */}
+      {d?.lectures ? (
+        <Card title={t("familyGaps.lectureAttendanceTitle", { name })}>
+          <Text variant="sm" tone="muted">
+            {t("familyGaps.lectureAttendanceBody")}
+          </Text>
+          <AttendanceRows rows={d.lectures} />
+        </Card>
+      ) : null}
+      {d?.lectures && !d.child.leftAt ? <AbsenceNotes studentMembershipId={d.child.studentMembershipId} college /> : null}
+      {d && summary && !d.lectures ? (
         <>
           <View style={{ flexDirection: "row", gap: th.space[2], flexWrap: "wrap" }}>
             <Button variant="secondary" label={t("parent.previousMonth")} onPress={() => setMonth(d.previousMonth)} />
@@ -141,10 +152,16 @@ function PupilAttendance() {
   const d = query.data;
   const days = d ? [...d.attendance.recent].sort((a, b) => (a.dateKey < b.dateKey ? 1 : -1)) : [];
   return (
-    <Screen title={t("nav.attendance")} description={d ? t("student.lastFourWeeks") : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("nav.attendance")} description={d && !d.college ? t("student.lastFourWeeks") : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
-      {d ? (
+      {d?.college ? (
+        <Card title={t("academics.myAttendance")}>
+          <AttendanceRows rows={d.college.attendance} />
+        </Card>
+      ) : null}
+      {d?.college && membershipId ? <AbsenceNotes studentMembershipId={membershipId} self college /> : null}
+      {d && !d.college ? (
         <>
           <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
             <Stat

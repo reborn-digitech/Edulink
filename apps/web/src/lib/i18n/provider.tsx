@@ -29,7 +29,7 @@ import { SERVER_DICTIONARY_KEY } from "./delivery";
  * next render names the other file, and the old words stay until it is in.
  */
 
-type I18n = { locale: Locale; dictionary: Dictionary | null };
+type I18n = { locale: Locale; dictionary: Dictionary | null; college: boolean };
 
 /**
  * ONE CONTEXT OBJECT PER PROCESS, not per module instance. The dev server
@@ -44,7 +44,7 @@ type I18n = { locale: Locale; dictionary: Dictionary | null };
  */
 const KEY = Symbol.for("edulink.i18n.context");
 const I18nContext: Context<I18n> = ((globalThis as Record<symbol, unknown>)[KEY] as Context<I18n> | undefined) ??
-  ((globalThis as Record<symbol, unknown>)[KEY] = createContext<I18n>({ locale: DEFAULT_LOCALE, dictionary: null })) as Context<I18n>;
+  ((globalThis as Record<symbol, unknown>)[KEY] = createContext<I18n>({ locale: DEFAULT_LOCALE, dictionary: null, college: false })) as Context<I18n>;
 
 /**
  * One promise per dictionary address for the life of the tab (three at
@@ -104,16 +104,29 @@ function serverDictionary(locale: Locale): Dictionary {
 export function I18nProvider({
   locale,
   href,
+  college = false,
   children,
 }: {
   locale: Locale;
   /** The dictionary's static file, /i18n/<locale>.<hash>.json (asset.ts). */
   href: string;
+  /** Whether the reader's place is a college, as the server's `getT` decided it (server.ts `readerAtCollege`). */
+  college?: boolean;
   children: React.ReactNode;
 }) {
   // The branch is fixed per environment (the server never has a window), and in the browser `use` is called on every render.
   const dictionary = typeof window === "undefined" ? serverDictionary(locale) : use(loadDictionary(href) as Promise<Dictionary>);
-  const value = useMemo(() => ({ locale, dictionary }), [locale, dictionary]);
+  const value = useMemo(() => ({ locale, dictionary, college }), [locale, dictionary, college]);
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+/**
+ * The words of one institution for what is drawn inside, whoever reads it: a public page of a college (its admission
+ * form, the check of its certificate) speaks as that college, as its `getT(kind)` does on the server.
+ */
+export function WordsOf({ college, children }: { college: boolean; children: React.ReactNode }) {
+  const above = useContext(I18nContext);
+  const value = useMemo(() => ({ ...above, college }), [above, college]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
@@ -127,8 +140,8 @@ export function useLocale(): Locale {
  * thought to wrap shows readable key names, not a blank page.
  */
 export function useT(): Translate {
-  const { dictionary } = useContext(I18nContext);
-  return useMemo(() => (dictionary ? translatorFor(dictionary) : (key) => key), [dictionary]);
+  const { dictionary, college } = useContext(I18nContext);
+  return useMemo(() => (dictionary ? translatorFor(dictionary, college) : (key) => key), [dictionary, college]);
 }
 
 /**

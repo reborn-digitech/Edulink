@@ -105,9 +105,14 @@ export function PaymentsTable({ studentMembershipId, payments, timezone, office 
                   {p.receipt && (
                     <>
                       {" · "}
-                      <Link href={receiptHref(p.receipt.id)} className="font-medium text-accent-strong hover:underline" data-testid="fee-payment-receipt">
-                        {t("fees.receiptOpen")} {p.receipt.serial}
-                      </Link>
+                      {/* A receipt opens to the office that issues it (receiptFor), and not to the head, who reads its number here. */}
+                      {office ? (
+                        <Link href={receiptHref(p.receipt.id)} className="font-medium text-accent-strong hover:underline" data-testid="fee-payment-receipt">
+                          {t("fees.receiptOpen")} {p.receipt.serial}
+                        </Link>
+                      ) : (
+                        p.receipt.serial
+                      )}
                     </>
                   )}
                   {p.refundedPaise > 0 && <> · {t("fees.receiptRefundedBanner", { amount: formatPaise(p.refundedPaise, locale) })}</>}

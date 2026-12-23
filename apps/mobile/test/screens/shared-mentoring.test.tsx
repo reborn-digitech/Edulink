@@ -75,7 +75,7 @@ describe("mentoring", () => {
 
   it("a guardian is told how many are waiting on their yes", async () => {
     await mountStaff(<Mentoring />, "PARENT", { [`GET ${PATH}`]: () => json(PAGE) });
-    expect(await screen.findByText("1 mentorship(s) need your agreement before anyone can send a message.")).toBeTruthy();
+    expect(await screen.findByText("1 mentorship needs your agreement before anyone can send a message.")).toBeTruthy();
   });
 
   it("nothing yet: a pupil is sent to ask for a mentor", async () => {

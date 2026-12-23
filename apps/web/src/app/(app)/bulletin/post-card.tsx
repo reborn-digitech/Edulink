@@ -171,7 +171,7 @@ export function PostCard({ post, viewerRole, links = { profiles: true, globalFee
               {post.scope === "CLASS" ? (post.className ?? t("bulletin.classField")) : t("bulletin.wholeSchool")} ·{" "}
               {relativeTime(post.createdAt)}
               {post.audience !== "ALL" && <> · {t(AUDIENCE_LABEL[post.audience])}</>}
-              {post.audienceGrade && <> · {t("practice.classN", { n: post.audienceGrade })}</>}
+              {post.audienceGrade && <> · {t("bulletin.audienceGradeN", { n: post.audienceGrade })}</>}
             </p>
           </div>
         </header>

@@ -354,6 +354,43 @@ describe("one pupil's record for the office", () => {
   });
 
   const RECORD = { fatherName: "ZZ Ravi", motherName: "ZZ Meera", placeOfBirth: "Pune", nationality: "INDIAN", religion: null, caste: null, category: null, motherTongue: "MARATHI", addressLine: "1 ZZ Road", city: "Pune", postalCode: null, admissionNumber: "GR-1", admissionDate: "2023-06-01", admittedToGrade: null, previousSchool: null, penNumber: "27250100101", gender: null, nameLocal: null, fatherNameLocal: null, motherNameLocal: null, bpl: null, ews: null, cwsnType: null, bloodGroup: null, requestedAt: null, familyFilledAt: null, updatedAt: "2026-09-10T05:00:00.000Z" };
+  it("at a college the category is the college's own list, sent by its own name and only where it was changed, with the student's phone and email", async () => {
+    mockRouter.params = { membershipId: ASHA };
+    const stored = { ...RECORD, category: "SEBC", studentPhone: "+919876543210", studentEmail: null };
+    const college = { ...VIEW, record: stored, missing: [], complete: true, collegeCategories: ["GENERAL", "EWS", "SC", "ST", "OBC", "SEBC", "SBC", "VJ", "NT_B", "NT_C", "NT_D"] };
+    const { calls } = await mountStaff(<ToastProvider><OfficePupilRecord /></ToastProvider>, "ADMIN", {
+      [`GET ${PATH}/${ASHA}`]: () => json(college),
+      [`POST ${PATH}/${ASHA}`]: () => json(college),
+    });
+    const list = await screen.findByLabelText("Category");
+    expect(within(list).getByRole("radio", { name: "Socially and Educationally Backward Class" })).toBeTruthy();
+    expect(within(list).queryByRole("radio", { name: "NT" })).toBeNull();
+    const sent = () => calls().filter((c) => c.line.startsWith("POST")).map((c) => c.body as Record<string, unknown>);
+    await fireEvent.changeText(screen.getByLabelText("Student's own email"), "zz.asha@test.invalid");
+    await fireEvent.press(screen.getByRole("button", { name: "Save the record" }));
+    await waitFor(() => expect(sent()).toHaveLength(1));
+    expect(sent()[0]).toMatchObject({ studentPhone: "+919876543210", studentEmail: "zz.asha@test.invalid" });
+    expect(sent()[0]).not.toHaveProperty("category");
+    expect(sent()[0]).not.toHaveProperty("socialCategory");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Save the record" }).props.accessibilityState?.busy ?? false).toBe(false));
+    await fireEvent.press(within(screen.getByLabelText("Category")).getByRole("radio", { name: "Economically weaker section (EWS)" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Save the record" }));
+    await waitFor(() => expect(sent()).toHaveLength(2));
+    expect(sent()[1]).toMatchObject({ socialCategory: "EWS", ews: "yes" });
+  });
+
+  it("at a school the list is its seven codes, and neither the college's phone nor its email is on the form or sent", async () => {
+    mockRouter.params = { membershipId: ASHA };
+    const { calls } = await mountStaff(<ToastProvider><OfficePupilRecord /></ToastProvider>, "ADMIN", { [`GET ${PATH}/${ASHA}`]: () => json({ ...VIEW, record: RECORD }), [`POST ${PATH}/${ASHA}`]: () => json({ ...VIEW, record: RECORD }) });
+    expect(within(await screen.findByLabelText("Category")).getAllByRole("radio")).toHaveLength(8);
+    expect(screen.queryByLabelText("Student's own phone")).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Save the record" }));
+    await waitFor(() => expect(calls().some((c) => c.line.startsWith("POST"))).toBe(true));
+    const body = calls().find((c) => c.line.startsWith("POST"))!.body as Record<string, unknown>;
+    expect(body).toHaveProperty("category", "");
+    for (const field of ["socialCategory", "studentPhone", "studentEmail"]) expect(body).not.toHaveProperty(field);
+  });
+
   const LOCKED = { ...VIEW, record: RECORD, missing: [], complete: true, penEditable: false };
   const CHANGE = { id: "pc1", studentMembershipId: ASHA, studentName: "ZZ Asha", className: "ZZ 5A", fromPen: "27250100101", toPen: "27250100102", reason: "Two digits swapped", status: "PENDING", requestedByName: "ZZ Admin", principal: { decided: false, approved: null, by: null }, guardian: { decided: false, approved: null, by: null, waived: true }, decisionReason: null, can: { decide: false, withdraw: true }, createdAt: "2026-09-20T05:00:00.000Z", appliedAt: null };
   const PROPOSE = `POST ${PATH}/${ASHA}/pen-change`;

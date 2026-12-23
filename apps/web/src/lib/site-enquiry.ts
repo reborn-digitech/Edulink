@@ -5,7 +5,7 @@ import { audit } from "./audit";
 import { notify } from "./notify";
 import { consume, consumeByCaller } from "./rate-limit";
 import { forSchool } from "./tenant-context";
-import { CONTACTABLE_ROLES } from "./constants";
+import { CONTACTABLE_ROLES, NAMED_CONTACT_ROLES } from "./constants";
 import { readJson } from "./json";
 import { isEmailish, isPhoneish, sectionOn } from "./site-config";
 import { publishedSiteFor, type SiteSnapshot } from "./site-publish";
@@ -25,7 +25,7 @@ import type { TranslationKey } from "./i18n/dictionary";
  * form is checked, like the expert applications), and a hundred a day per school so a flood cannot bury the
  * office. A hidden field (`website`) a person never sees and a robot fills: a body carrying it is thanked and
  * dropped. The admissions contact (or, with none, the admins) is told in the app; the office reads the
- * enquiries on /admin/website. No personal word goes into the audit row.
+ * enquiries on /admin/website, a contact who is a teacher on /website-questions. No personal word goes into the audit row.
  */
 
 export const SITE_ENQUIRIES_PER_HOUR = { limit: 5, windowMs: 60 * 60_000 };
@@ -76,19 +76,23 @@ export async function takeSiteEnquiry(schoolId: string | null, body: SiteEnquiry
       select: { id: true },
     });
     const recipients = await contactsOf(schoolId, school.admissionsContactMembershipId);
-    await Promise.all(recipients.map((userId) => notify({ userId, schoolId, kind: "ENQUIRY", titleKey: "website.notifEnquiry", titleVars: { name: body.name.trim().slice(0, 60) }, url: "/admin/website?s=enquiries" })));
+    await Promise.all(recipients.map(({ userId, url }) => notify({ userId, schoolId, kind: "ENQUIRY", titleKey: "website.notifEnquiry", titleVars: { name: body.name.trim().slice(0, 60) }, url })));
     await audit({ schoolId, actorUserId: null, action: "site.enquiry", targetType: "SchoolSiteEnquiry", targetId: row.id });
     return { ok: true, schoolId, schoolName: school.name, ...look };
   });
 }
 
-/** The admissions contact while still contactable, else the school's admins (the shared enquiries' own rule). */
-async function contactsOf(schoolId: string, contactMembershipId: string | null): Promise<string[]> {
+/**
+ * The admissions contact while still contactable, else the school's admins (the shared enquiries' own rule), each with the
+ * page where that person answers: the website editor is closed to a teacher, a lecturer and a head of department.
+ */
+async function contactsOf(schoolId: string, contactMembershipId: string | null): Promise<{ userId: string; url: string }[]> {
+  const editor = "/admin/website?s=enquiries";
   if (contactMembershipId) {
     // TA-228: a contact who has left is not told, whatever the membership's status says.
-    const named = await db.membership.findFirst({ where: { id: contactMembershipId, schoolId, status: "ACTIVE", leftAt: null, role: { in: [...CONTACTABLE_ROLES] } }, select: { userId: true } });
-    if (named) return [named.userId];
+    const named = await db.membership.findFirst({ where: { id: contactMembershipId, schoolId, status: "ACTIVE", leftAt: null, role: { in: [...CONTACTABLE_ROLES] } }, select: { userId: true, role: true } });
+    if (named) return [{ userId: named.userId, url: NAMED_CONTACT_ROLES.includes(named.role) ? "/website-questions" : editor }];
   }
   const admins = await db.membership.findMany({ where: { schoolId, status: "ACTIVE", leftAt: null, role: "ADMIN" }, select: { userId: true } });
-  return [...new Set(admins.map((a) => a.userId))];
+  return [...new Set(admins.map((a) => a.userId))].map((userId) => ({ userId, url: editor }));
 }

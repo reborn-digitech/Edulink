@@ -37,7 +37,8 @@ export function CarryForwardForm({ years, currentYearId }: { years: { id: string
         setError(actionError(t, result, "common.tryAgain"));
         return;
       }
-      toast({ tone: "ok", title: t("fees.carryDone", { pupils: result.pupils ?? 0, amount: formatPaise(result.carriedPaise ?? 0, locale) }) });
+      const amount = formatPaise(result.carriedPaise ?? 0, locale);
+      toast({ tone: "ok", title: result.pupils === 1 ? t("fees.carryDoneOne", { amount }) : t("fees.carryDone", { pupils: result.pupils ?? 0, amount }) });
       router.refresh();
     });
   }

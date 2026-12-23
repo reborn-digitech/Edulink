@@ -1,10 +1,11 @@
 import "server-only";
 import type { Prisma } from "@prisma/client";
+import { FEE_MOST_PAISE } from "@edulink/contracts";
 import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./tenancy";
 import { currentAcademicYear } from "./academic-year";
-import { isDateKey } from "./dates";
+import { dateKeyInZone, isDateKey } from "./dates";
 import { readJson, writeJson } from "./json";
 import { sealingAvailable, seal, open } from "./secret-box";
 import { isDeployedServer, readFeesGatewayTransport } from "./env";
@@ -37,8 +38,10 @@ import { isCollegeKind } from "./institution";
  * unpaid demands — OPEN ones, and ones a 100 % concession wrote as PAID with
  * nothing owed — and leaves any with money against them exactly as they
  * are — a family that has paid Term 1 must not find Term 1 rewritten under
- * them. A published structure is frozen for the same reason: a change after
- * publishing is a new structure.
+ * them. At a college a concession given since is added to such a demand as a
+ * dated credit line, beside the lines it was asked with (the owner's decision
+ * of 22 December 2026; regenerateDemands). A published structure is frozen
+ * for the same reason: a change after publishing is a new structure.
  */
 
 export type FeeCaller = { schoolId: string; userId: string; role: string | null; membershipId: string | null };
@@ -275,6 +278,9 @@ export type StructureSummary = {
   id: string;
   name: string;
   gradeLevel: string | null;
+  /** A college's structure is for a programme and a year of study, not a grade; absent on a school's. */
+  programmeCode?: string;
+  yearOfStudy?: number;
   academicYearId: string;
   yearName: string;
   instalments: number;
@@ -286,6 +292,16 @@ export type StructureSummary = {
   selfEnrol: boolean;
 };
 
+/** The programme's code and the year of study a college's structures were approved for, by structure. */
+async function standingsOf(rows: { id: string; programmeId: string | null; yearOfStudy: number | null }[], schoolId: string): Promise<Map<string, { programmeCode?: string; yearOfStudy?: number }>> {
+  const programmeIds = [...new Set(rows.flatMap((s) => s.programmeId ?? []))];
+  const codes = new Map(programmeIds.length ? (await db.programme.findMany({ where: { schoolId, id: { in: programmeIds } }, select: { id: true, code: true } })).map((p) => [p.id, p.code]) : []);
+  return new Map(rows.map((s) => {
+    const code = s.programmeId ? codes.get(s.programmeId) : undefined;
+    return [s.id, { ...(code ? { programmeCode: code } : {}), ...(s.yearOfStudy !== null ? { yearOfStudy: s.yearOfStudy } : {}) }];
+  }));
+}
+
 export async function listStructures(ctx: ActiveContext, opts: { academicYearId?: string; includeArchived?: boolean } = {}): Promise<StructureSummary[]> {
   const caller = officeOrHead(ctx);
   const rows = await db.feeStructure.findMany({
@@ -293,10 +309,12 @@ export async function listStructures(ctx: ActiveContext, opts: { academicYearId?
     orderBy: [{ createdAt: "desc" }],
     include: { year: { select: { name: true } }, instalments: { include: { lines: { select: { amountPaise: true } } } }, _count: { select: { plans: true } } },
   });
+  const standings = await standingsOf(rows, caller.schoolId);
   return rows.map((s) => ({
     id: s.id,
     name: s.name,
     gradeLevel: s.gradeLevel,
+    ...standings.get(s.id),
     academicYearId: s.academicYearId,
     yearName: s.year.name,
     instalments: s.instalments.length,
@@ -337,6 +355,7 @@ export async function getStructure(ctx: ActiveContext, structureId: string): Pro
     id: s.id,
     name: s.name,
     gradeLevel: s.gradeLevel,
+    ...(await standingsOf([s], caller.schoolId)).get(s.id),
     academicYearId: s.academicYearId,
     yearName: s.year.name,
     instalments: instalmentRows.length,
@@ -365,9 +384,11 @@ function checkStructureInput(input: StructureInput, headIds: Set<string>): { nam
       if (!headIds.has(l.headId)) throw new AccessError("fees.refuseUnknownHead");
       if (seen.has(l.headId)) throw new AccessError("fees.refuseDuplicateHead");
       seen.add(l.headId);
-      if (!Number.isInteger(l.amountPaise) || l.amountPaise < 0 || l.amountPaise > 100_000_000_00) throw new AccessError("fees.refuseAmount");
+      if (!Number.isInteger(l.amountPaise) || l.amountPaise < 0) throw new AccessError("fees.refuseAmount");
       return { headId: l.headId, amountPaise: l.amountPaise };
     });
+    // An instalment is asked for as one sum.
+    if (lines.reduce((sum, l) => sum + l.amountPaise, 0) > FEE_MOST_PAISE) throw new AccessError("collegeOffice.refuseAmountOver");
     return { label, dueDate, lines };
   });
   if (instalments.every((i) => i.lines.every((l) => l.amountPaise === 0))) throw new AccessError("fees.refuseZeroStructure");
@@ -475,7 +496,14 @@ export async function setStructureSelfEnrol(ctx: ActiveContext, structureId: str
 /* Demands                                                                     */
 /* -------------------------------------------------------------------------- */
 
-export type DemandLine = { headId: string; code: string; name: string; grossPaise: number; concessionPaise: number };
+/**
+ * One line of what a term asks. A line with `creditOn` (a day of the school) is not something asked but a concession
+ * given after money was on the term (creditTerm below): nothing asked, its paise conceded, the concession it is for.
+ */
+export type DemandLine = { headId: string; code: string; name: string; grossPaise: number; concessionPaise: number; creditOn?: string; concessionId?: string; deposits?: CarriedDeposit[] };
+
+/** The part of a college's balance carried from an earlier year (a line coded OB, carryForward) that is a refundable deposit still unpaid, under its own head: next year's payment of it is the student's money too, and no fee. */
+export type CarriedDeposit = { headId: string; code: string; name: string; paise: number };
 
 type ConcessionRow = { headId: string | null; kind: string; value: number };
 
@@ -546,6 +574,128 @@ export function concessionOnInstalment(lines: { headId: string; grossPaise: numb
  */
 export const DEMAND_ORDER = [{ dueDate: "asc" }, { instalment: { sortOrder: "asc" } }, { createdAt: "asc" }, { id: "asc" }] satisfies Prisma.FeeDemandOrderByWithRelationInput[];
 
+/** A term whose balance went into the next year before the concession was approved, and how much of it was not taken off. */
+export type KeptTerm = { label: string; notTakenPaise: number };
+
+/** A term with money on it that the concession just approved is a credit on, and by how much it is more than was left to pay there. */
+export type CreditTerm = { label: string; creditPaise: number; overPaise: number };
+
+/** A live concession with the day it was approved, in the order in which they were. */
+export type LiveConcession = { id: string; headId: string | null; kind: string; value: number; onKey: string };
+
+/** A student's approved concessions of a year at a college, the earliest approved first. */
+export async function liveConcessions(client: Pick<typeof db, "feeConcession">, schoolId: string, studentMembershipId: string, academicYearId: string, timezone: string): Promise<LiveConcession[]> {
+  const rows = await client.feeConcession.findMany({ where: { schoolId, studentMembershipId, academicYearId, revokedAt: null, approvalStatus: "APPROVED" }, select: { id: true, headId: true, kind: true, value: true, approvedAt: true, createdAt: true } });
+  return rows
+    .map((c) => ({ ...c, on: c.approvedAt ?? c.createdAt }))
+    .sort((a, b) => a.on.getTime() - b.on.getTime() || a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1))
+    .map((c) => ({ id: c.id, headId: c.headId, kind: c.kind, value: c.value, onKey: dateKeyInZone(c.on, timezone) }));
+}
+
+/**
+ * A TERM WITH MONEY ON IT, AND THE CONCESSIONS GIVEN SINCE (pure). What it was asked for stays as it is. The
+ * live concessions are worked out on what was ASKED, never on what is left; whatever they come to beyond the
+ * concession already in those lines is added as credit lines, one per concession and head, dated the day it was
+ * approved. The credits are worked out afresh each time and never added to, so the same concessions give the same
+ * term however often this runs, and one taken back takes its credit with it.
+ *
+ * ONE TAKEN BACK THAT WAS ALREADY IN THE LINES WHEN THE MONEY CAME GOES OUT OF THEM TOO (`takenBack`: the year has one).
+ * Left there, it hid a later concession of the same or a smaller worth, which then changed nothing while the principal
+ * read that it was applied. The lines keep no more than the live concessions that were in them come to: those not
+ * credited since, nor the one being applied now (`newId`). No money moves: the term asks the difference.
+ */
+export function creditTerm(lines: DemandLine[], concessions: LiveConcession[], opts: { takenBack?: boolean; newId?: string } = {}): DemandLine[] {
+  const was = lines.filter((l) => !l.creditOn);
+  const heads = was.map((l) => ({ headId: l.headId, grossPaise: l.grossPaise }));
+  const since = new Set(lines.filter((l) => l.creditOn).map((l) => l.concessionId));
+  const still = opts.takenBack ? concessionOnInstalment(heads, concessions.filter((c) => !since.has(c.id) && c.id !== opts.newId)) : null;
+  const asked = still ? was.map((l, i) => ({ ...l, concessionPaise: Math.min(l.concessionPaise, still[i]!) })) : was;
+  const given = asked.map((l) => l.concessionPaise);
+  let total = given.reduce((a, x) => a + x, 0);
+  const credits: DemandLine[] = [];
+  concessions.forEach((c, n) => {
+    const wanted = concessionOnInstalment(heads, concessions.slice(0, n + 1));
+    let left = wanted.reduce((a, x) => a + x, 0) - total;
+    asked.forEach((l, i) => {
+      const take = Math.min(left, wanted[i]! - given[i]!);
+      if (take <= 0) return;
+      given[i]! += take;
+      total += take;
+      left -= take;
+      credits.push({ headId: l.headId, code: l.code, name: l.name, grossPaise: 0, concessionPaise: take, creditOn: c.onKey, concessionId: c.id });
+    });
+  });
+  return [...asked, ...credits];
+}
+
+/**
+ * Whether a concession of the student's year was taken back or refused: what `creditTerm` asks as `takenBack`. One taken
+ * back while it waited for the principal counts too, and so does one the principal refused: each may have been in a term
+ * before the office's limit sent it back there, and one that was never applied changes nothing.
+ */
+export async function anyTakenBack(client: Pick<typeof db, "feeConcession">, schoolId: string, studentMembershipId: string, academicYearId: string): Promise<boolean> {
+  return (await client.feeConcession.count({ where: { schoolId, studentMembershipId, academicYearId, OR: [{ revokedAt: { not: null } }, { approvalStatus: "REFUSED" }] } })) > 0;
+}
+
+/**
+ * What the student would owe again on terms with money on them if a concession were taken back, for each live one that
+ * would, and for one sent back to the principal that is still in a term: said to a college's office before it does so. Nothing at a school, whose part-paid terms stay as they are.
+ */
+export async function owedIfTakenBack(schoolId: string, studentMembershipId: string, academicYearId: string): Promise<Map<string, { owedPaise: number; terms: string[] }>> {
+  const out = new Map<string, { owedPaise: number; terms: string[] }>();
+  const school = await db.school.findUnique({ where: { id: schoolId }, select: { kind: true, timezone: true } });
+  if (!isCollegeKind(school?.kind)) return out;
+  const live = await liveConcessions(db, schoolId, studentMembershipId, academicYearId, school!.timezone);
+  const waiting = await db.feeConcession.findMany({ where: { schoolId, studentMembershipId, academicYearId, revokedAt: null, approvalStatus: "PENDING" }, select: { id: true } });
+  if (!live.length && !waiting.length) return out;
+  const paid = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId, academicYearId, instalmentId: { not: null }, paidPaise: { gt: 0 }, status: { in: ["OPEN", "PART", "PAID"] } }, orderBy: DEMAND_ORDER, select: { label: true, linesJson: true, grossPaise: true, netPaise: true, paidPaise: true } });
+  for (const c of [...live, ...waiting]) {
+    for (const d of paid) {
+      const { netPaise } = creditOf(creditTerm(readJson<DemandLine[]>(d.linesJson, []), live.filter((x) => x.id !== c.id), { takenBack: true }), "", d);
+      const more = Math.max(0, netPaise - d.paidPaise) - Math.max(0, d.netPaise - d.paidPaise);
+      if (more <= 0) continue;
+      const at = out.get(c.id) ?? { owedPaise: 0, terms: [] };
+      out.set(c.id, { owedPaise: at.owedPaise + more, terms: [...at.terms, d.label] });
+    }
+  }
+  return out;
+}
+
+/** What a term's lines come to with `concessionId`'s credits, and how much of those is more than was left to pay. */
+export function creditOf(lines: DemandLine[], concessionId: string, d: { grossPaise: number; paidPaise: number }): { netPaise: number; creditPaise: number; overPaise: number } {
+  const netPaise = d.grossPaise - lines.reduce((a, l) => a + l.concessionPaise, 0);
+  const creditPaise = lines.filter((l) => l.concessionId === concessionId).reduce((a, l) => a + l.concessionPaise, 0);
+  return { netPaise, creditPaise, overPaise: Math.max(0, d.paidPaise - netPaise) - Math.max(0, d.paidPaise - netPaise - creditPaise) };
+}
+
+/** The credits on a term as a person reads them: one per concession, with its day. */
+export function creditsOn(lines: DemandLine[]): { onKey: string; amountPaise: number }[] {
+  const by = new Map<string, { onKey: string; amountPaise: number }>();
+  for (const l of lines) {
+    if (!l.creditOn) continue;
+    const key = l.concessionId ?? l.creditOn;
+    const c = by.get(key) ?? { onKey: l.creditOn, amountPaise: 0 };
+    by.set(key, { ...c, amountPaise: c.amountPaise + l.concessionPaise });
+  }
+  return [...by.values()];
+}
+
+/** The lines with each credit taken into the head it is on: what a payment made after it is spread over. */
+export function foldCredits(lines: DemandLine[]): DemandLine[] {
+  const asked = lines.filter((l) => !l.creditOn).map((l) => ({ ...l }));
+  for (const c of lines) {
+    if (!c.creditOn) continue;
+    const l = asked.find((x) => x.headId === c.headId);
+    if (l) l.concessionPaise += c.concessionPaise;
+  }
+  // A deposit inside a carried balance is a line of its own on the receipt, as it was in the year it was charged.
+  return asked.flatMap((l) => {
+    if (!l.deposits?.length) return [l];
+    const rest = { ...l, grossPaise: l.grossPaise - l.deposits.reduce((a, x) => a + x.paise, 0) };
+    return [...(rest.grossPaise > 0 ? [rest] : []), ...l.deposits.map((x) => ({ headId: x.headId, code: x.code, name: x.name, grossPaise: x.paise, concessionPaise: 0 }))];
+  });
+}
+
 /**
  * Rewrites a pupil's demands for a year from their plan and their live
  * concessions. Untouched demands are recomputed; touched ones are left
@@ -567,8 +717,19 @@ export const DEMAND_ORDER = [{ dueDate: "asc" }, { instalment: { sortOrder: "asc
  * untouched demand, and where the plan no longer asks for it, it is CANCELLED
  * rather than deleted, keeping its allocation rows; a demand cancelled that
  * way is opened again if the pupil, still on the roll, is moved back.
+ *
+ * AT A COLLEGE A LATER CONCESSION REDUCES WHAT IS STILL OWED ON A TOUCHED DEMAND (the owner's decision of 22 December
+ * 2026, which amends "left exactly as they stand" above). What was asked, the payments and their receipts stay as
+ * they were; the concession is added as dated credit lines (creditTerm), the concession and net figures and the
+ * status follow, and the net may fall below what was paid: that is told and shown, and no money moves here. One taken
+ * back goes out of the term, whether it was a credit or in it from the start, and the term asks the difference. A CARRIED
+ * demand's balance is already the next year's opening balance, so it is left, and named in `keptTerms`; a WAIVED or
+ * CANCELLED one asks nothing. A school's touched demand is left as before.
+ *
+ * `keptTerms` and `creditTerms` answer for the one concession named in `concessionId`: an earlier one is not this
+ * one's to report.
  */
-export async function regenerateDemands(tx: typeof db, schoolId: string, studentMembershipId: string, academicYearId: string): Promise<{ written: number; kept: number }> {
+export async function regenerateDemands(tx: typeof db, schoolId: string, studentMembershipId: string, academicYearId: string, concessionId?: string): Promise<{ written: number; kept: number; keptTerms: KeptTerm[]; creditTerms: CreditTerm[] }> {
   await lockPupilDemands(tx, schoolId, studentMembershipId, academicYearId);
   const plan = await tx.studentFeePlan.findUnique({
     where: { studentMembershipId_academicYearId: { studentMembershipId, academicYearId } },
@@ -588,7 +749,7 @@ export async function regenerateDemands(tx: typeof db, schoolId: string, student
     const removable = existing.filter(untouched).map((d) => d.id);
     if (removable.length) await tx.feeDemand.deleteMany({ where: { id: { in: removable } } });
     const cancelled = await cancelEmptied(existing);
-    return { written: 0, kept: existing.length - removable.length - cancelled };
+    return { written: 0, kept: existing.length - removable.length - cancelled, keptTerms: [], creditTerms: [] };
   }
   // A PUPIL ADMITTED PART-WAY THROUGH THE YEAR (A3-journeys-16): an instalment whose day fell before the admission
   // date is due on the admission date instead, so a child admitted on 5 October is not "overdue" on day one with
@@ -614,10 +775,15 @@ export async function regenerateDemands(tx: typeof db, schoolId: string, student
       await audit({ schoolId, action: "college.fees.concessionBackToPrincipal", targetType: "Membership", targetId: studentMembershipId, meta: { concessions: back.size, takesPaise: takes, limitPaise: limit } }, tx);
     }
   }
-  const concessions: ConcessionRow[] = approved.filter((c) => !back.has(c.id));
+  const concessions = approved.filter((c) => !back.has(c.id));
   const wanted = new Set(plan.structure.instalments.map((i) => i.id));
+  const school = await tx.school.findUnique({ where: { id: schoolId }, select: { kind: true, timezone: true } });
+  const live = isCollegeKind(school?.kind) ? await liveConcessions(tx, schoolId, studentMembershipId, academicYearId, school!.timezone) : null;
+  const takenBack = live !== null && (await anyTakenBack(tx, schoolId, studentMembershipId, academicYearId));
+  const creditTerms: CreditTerm[] = [];
   let written = 0;
   let kept = 0;
+  const keptTerms: KeptTerm[] = [];
   for (const inst of plan.structure.instalments) {
     const off = concessionOnInstalment(
       inst.lines.map((l) => ({ headId: l.headId, grossPaise: l.amountPaise })),
@@ -630,6 +796,20 @@ export async function regenerateDemands(tx: typeof db, schoolId: string, student
     const current = existing.find((d) => d.instalmentId === inst.id);
     if (current && !rewritable(current)) {
       kept += 1;
+      if (!live) continue;
+      const was = readJson<DemandLine[]>(current.linesJson, []);
+      const now = creditTerm(was, live, { takenBack, newId: concessionId });
+      const c = creditOf(now, concessionId ?? "", current);
+      if (current.status === "CARRIED") {
+        const notTakenPaise = Math.min(c.creditPaise, current.netPaise - current.paidPaise);
+        if (notTakenPaise > 0) keptTerms.push({ label: current.label, notTakenPaise });
+      }
+      if (current.status !== "OPEN" && current.status !== "PART" && current.status !== "PAID") continue;
+      if (c.creditPaise > 0) creditTerms.push({ label: current.label, creditPaise: c.creditPaise, overPaise: c.overPaise });
+      const linesJson = writeJson(now);
+      if (linesJson === writeJson(was)) continue;
+      const status = current.paidPaise >= c.netPaise ? "PAID" : current.paidPaise > 0 ? "PART" : "OPEN";
+      await tx.feeDemand.update({ where: { id: current.id }, data: { linesJson, concessionPaise: current.grossPaise - c.netPaise, netPaise: c.netPaise, status } });
       continue;
     }
     const data = { label: inst.label, dueDate: dueOn(inst.dueDate), grossPaise, concessionPaise, netPaise, linesJson: writeJson(lines), status: netPaise === 0 ? "PAID" : "OPEN" };
@@ -641,7 +821,7 @@ export async function regenerateDemands(tx: typeof db, schoolId: string, student
   const stale = notWanted.filter(untouched).map((d) => d.id);
   if (stale.length) await tx.feeDemand.deleteMany({ where: { id: { in: stale } } });
   await cancelEmptied(notWanted);
-  return { written, kept };
+  return { written, kept, keptTerms, creditTerms };
 }
 
 /**
@@ -804,6 +984,7 @@ export async function grantConcession(
   if (reason.length < 3) throw new AccessError("fees.refuseReason");
   if (input.kind === "PERCENT" && (!Number.isInteger(input.value) || input.value <= 0 || input.value > 10000)) throw new AccessError("fees.refusePercent");
   if (input.kind === "AMOUNT" && (!Number.isInteger(input.value) || input.value <= 0)) throw new AccessError("fees.refuseAmount");
+  if (input.kind === "AMOUNT" && input.value > FEE_MOST_PAISE) throw new AccessError("collegeOffice.refuseAmountOver");
   const id = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     const created = await tx.feeConcession.create({
@@ -842,15 +1023,21 @@ export type DemandRow = {
   concessionPaise: number;
   netPaise: number;
   paidPaise: number;
+  /** What the family owes on it: a scholarship the State still owes is in `awaitedPaise`, not here, where the caller names it. */
   outstandingPaise: number;
+  awaitedPaise?: number;
   status: string;
   overdue: boolean;
   lines: DemandLine[];
+  /** The concessions given after money was on it, each with its day (creditsOn); absent where there are none. */
+  credits?: { onKey: string; amountPaise: number }[];
 };
 
-export function toDemandRow(d: { id: string; label: string; dueDate: Date; grossPaise: number; concessionPaise: number; netPaise: number; paidPaise: number; status: string; linesJson: string }, todayKeyInZone: string): DemandRow {
+export function toDemandRow(d: { id: string; label: string; dueDate: Date; grossPaise: number; concessionPaise: number; netPaise: number; paidPaise: number; status: string; linesJson: string }, todayKeyInZone: string, awaitedPaise = 0): DemandRow {
   const dueDateKey = dateToDay(d.dueDate);
-  const outstandingPaise = d.status === "OPEN" || d.status === "PART" ? Math.max(0, d.netPaise - d.paidPaise) : 0;
+  const outstandingPaise = d.status === "OPEN" || d.status === "PART" ? Math.max(0, d.netPaise - d.paidPaise - awaitedPaise) : 0;
+  const lines = readJson<DemandLine[]>(d.linesJson, []);
+  const credits = creditsOn(lines);
   return {
     id: d.id,
     label: d.label,
@@ -860,9 +1047,11 @@ export function toDemandRow(d: { id: string; label: string; dueDate: Date; gross
     netPaise: d.netPaise,
     paidPaise: d.paidPaise,
     outstandingPaise,
+    ...(awaitedPaise > 0 ? { awaitedPaise } : {}),
     status: d.status,
     overdue: outstandingPaise > 0 && dueDateKey < todayKeyInZone,
-    lines: readJson<DemandLine[]>(d.linesJson, []),
+    lines,
+    ...(credits.length ? { credits } : {}),
   };
 }
 
@@ -891,8 +1080,11 @@ export type PupilLedger = {
   totals: { netPaise: number; paidPaise: number; outstandingPaise: number; overduePaise: number };
 };
 
-/** Everything the office (or, through the family read, a guardian) sees about one pupil's fees this year. */
-export async function pupilLedger(schoolId: string, studentMembershipId: string, opts: { academicYearId?: string; todayKey: string }): Promise<PupilLedger> {
+/**
+ * Everything the office (or, through the family read, a guardian) sees about one pupil's fees this year. `awaited`
+ * (scholarship-awaited.ts) is what the State still owes by demand: it is taken off what the student owes and is late with.
+ */
+export async function pupilLedger(schoolId: string, studentMembershipId: string, opts: { academicYearId?: string; todayKey: string; awaited?: Map<string, number> }): Promise<PupilLedger> {
   const pupil = await db.membership.findFirst({
     where: { id: studentMembershipId, schoolId, role: "STUDENT" },
     select: { id: true, studentCode: true, gradeLevel: true, leftAt: true, user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } },
@@ -912,7 +1104,7 @@ export async function pupilLedger(schoolId: string, studentMembershipId: string,
       include: { receipt: { select: { id: true, serial: true } }, collectedBy: { select: { name: true } }, payer: { select: { name: true } }, refunds: { where: { status: "DONE" }, select: { amountPaise: true } } },
     }),
   ]);
-  const rows = demands.map((d) => toDemandRow(d, opts.todayKey));
+  const rows = demands.map((d) => toDemandRow(d, opts.todayKey, opts.awaited?.get(d.id)));
   const asked = rows.filter((d) => d.status !== "CANCELLED" && d.status !== "CARRIED");
   const received = rows.filter((d) => d.status !== "CANCELLED");
   return {
@@ -967,9 +1159,12 @@ export async function classFeeRoster(ctx: ActiveContext, classId: string, todayK
     orderBy: { student: { user: { name: "asc" } } },
   });
   const ids = enrolled.map((e) => e.student.id);
-  const [plans, demands] = await Promise.all([
+  // Loaded here: that file reads this one.
+  const { awaitedByDemand } = await import("./scholarship-awaited");
+  const [plans, demands, awaited] = await Promise.all([
     year ? db.studentFeePlan.findMany({ where: { studentMembershipId: { in: ids }, academicYearId: year.id }, select: { studentMembershipId: true, structure: { select: { id: true, name: true } } } }) : [],
-    year ? db.feeDemand.findMany({ where: { studentMembershipId: { in: ids }, academicYearId: year.id }, select: { studentMembershipId: true, netPaise: true, paidPaise: true, status: true, dueDate: true } }) : [],
+    year ? db.feeDemand.findMany({ where: { studentMembershipId: { in: ids }, academicYearId: year.id }, select: { id: true, studentMembershipId: true, netPaise: true, paidPaise: true, status: true, dueDate: true } }) : [],
+    awaitedByDemand(caller.schoolId, ids),
   ]);
   const planOf = new Map(plans.map((p) => [p.studentMembershipId, p.structure]));
   return {
@@ -979,12 +1174,13 @@ export async function classFeeRoster(ctx: ActiveContext, classId: string, todayK
       const mine = demands.filter((d) => d.studentMembershipId === e.student.id && (d.status === "OPEN" || d.status === "PART" || d.status === "PAID"));
       const netPaise = mine.reduce((a, d) => a + d.netPaise, 0);
       const paidPaise = mine.reduce((a, d) => a + d.paidPaise, 0);
-      // Per demand, as everywhere: Σ max(0, net − paid) over the open rows.
-      const balance = (d: (typeof mine)[number]) => (d.status === "PAID" ? 0 : Math.max(0, d.netPaise - d.paidPaise));
+      // Per demand, as everywhere: Σ max(0, net − paid) over the open rows, less what the State still owes on them.
+      const balance = (d: (typeof mine)[number]) => (d.status === "PAID" ? 0 : Math.max(0, d.netPaise - d.paidPaise) - (awaited.get(d.id) ?? 0));
+      const awaitedPaise = mine.reduce((a, d) => a + (awaited.get(d.id) ?? 0), 0);
       const outstandingPaise = mine.reduce((a, d) => a + balance(d), 0);
       const overduePaise = mine.filter((d) => dateToDay(d.dueDate) < todayKeyInZone).reduce((a, d) => a + balance(d), 0);
       const plan = planOf.get(e.student.id);
-      return { studentMembershipId: e.student.id, name: e.student.user.preferredName ?? e.student.user.name, studentCode: e.student.studentCode, structureId: plan?.id ?? null, structureName: plan?.name ?? null, netPaise, paidPaise, outstandingPaise, overduePaise };
+      return { studentMembershipId: e.student.id, name: e.student.user.preferredName ?? e.student.user.name, studentCode: e.student.studentCode, structureId: plan?.id ?? null, structureName: plan?.name ?? null, netPaise, paidPaise, outstandingPaise, overduePaise, ...(awaitedPaise > 0 ? { awaitedPaise } : {}) };
     }),
   };
 }

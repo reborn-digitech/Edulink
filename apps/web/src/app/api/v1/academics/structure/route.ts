@@ -1,6 +1,6 @@
 import { academicsStructureSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
-import { academicsStructure } from "@/lib/academics";
+import { academicsStructure, structureForPhones } from "@/lib/academics";
 import { ok } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
@@ -8,7 +8,7 @@ import { moduleFailure } from "@/lib/rule-refusal";
 export async function GET() {
   try {
     const ctx = await requireApiRoles("ADMIN", "PRINCIPAL", "HOD", "FACULTY");
-    return ok(academicsStructureSchema.parse(await academicsStructure(ctx)));
+    return ok(academicsStructureSchema.parse(structureForPhones(await academicsStructure(ctx))));
   } catch (error) {
     return moduleFailure(error, "api/v1/academics/structure");
   }

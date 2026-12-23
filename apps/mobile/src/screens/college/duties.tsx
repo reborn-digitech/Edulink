@@ -121,6 +121,7 @@ export function AntiRaggingScreen() {
           <Card title={t("duties.antiRagging.roundsTitle")}>
             {!r.hostelOn ? <Text tone="muted">{t("duties.antiRagging.noHostel")}</Text> : null}
             {r.hostelOn && r.rounds.length === 0 ? <Text tone="muted">{t("duties.antiRagging.roundsNoneBody")}</Text> : null}
+            {r.summary.rounds30 > r.rounds.length ? <Text variant="sm" tone="muted">{t("duties.antiRagging.roundsShown", { shown: r.rounds.length })}</Text> : null}
             {r.rounds.map((round) => (
               <Row key={round.id} title={`${round.hostelName} · ${formatDate(round.at)}`} caption={[round.members, round.flagged ? t("duties.antiRagging.flagged") : t("duties.antiRagging.nothingFound")].join(" · ")} />
             ))}

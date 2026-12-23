@@ -47,6 +47,16 @@ describe("who to write to", () => {
     await waitFor(() => expect(calls().some((c) => c.line === "GET /api/v1/shared/people?q=mum")).toBe(true));
   });
 
+  it("says that a search finds the rest when the list is cut, and nothing when it is whole (EXTRA-P04)", async () => {
+    await mountStaff(<Directory />, "FACULTY", { [PATH]: () => json({ ...PEOPLE, more: true }) });
+    await screen.findByText("ZZ Head");
+    expect(screen.getByText("Not everyone is shown here. Search by name to find another student or guardian.")).toBeTruthy();
+    await screen.unmount();
+    await mountStaff(<Directory />, "FACULTY", { [PATH]: () => json(PEOPLE) });
+    await screen.findByText("ZZ Head");
+    expect(screen.queryByText(/^Not everyone is shown here/)).toBeNull();
+  });
+
   it("with nobody to write to, says so, and the door is Messages", async () => {
     await mountStaff(<Directory />, "STUDENT", { [PATH]: () => json({ ...PEOPLE, people: [] }) });
     expect(await screen.findByText("Nobody to write to yet")).toBeTruthy();

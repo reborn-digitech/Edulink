@@ -42,6 +42,16 @@ const ADMIN_BEFORE = [
   "/archive", "/admin/inventory", "/admin/payroll", "/account/payslips", "/account/letters", "/account/items", "/library", "/admin/hostel",
   "/admin/academics", "/admin/college-admissions", "/accounts", "/admin/college-campus", "/exam-cell", "/placement", "/iqac", "/admin/committees",
   "/admin/faculty-records", "/principal/college", "/admin/stream-records",
+  // EXTRA-P12 (23 Dec 2026): the quality cell's surveys, which stand where the review rounds are not shown.
+  "/iqac/surveys",
+  // The approvals register of a college (24 Dec 2026).
+  "/admin/approvals",
+  // The points of a council's letter that name the reader, at a college (24 Dec 2026).
+  "/staff/points",
+  // The case desk of a college (24 Dec 2026): each line shown to whoever it is for (lib/cases/desk.ts).
+  "/cases", "/cases/discipline", "/cases/conduct",
+  // A complaint of harassment or ragging, and one's own case (24 Dec 2026).
+  "/staff/voice",
 ];
 /** And the head's, the same day. */
 const PRINCIPAL_BEFORE = [
@@ -54,10 +64,19 @@ const PRINCIPAL_BEFORE = [
   "/admin/committees", "/admin/faculty-records", "/admin/stream-records",
   // owner-batch-item9 (27 Oct 2026): the safety centre is one of the head's pages, which the head always holds.
   "/admin/safety",
+  // EXTRA-P12 (23 Dec 2026): the quality cell's surveys, where the review rounds are not shown.
+  "/iqac/surveys",
+  // The approvals register of a college (24 Dec 2026).
+  "/admin/approvals",
+  // The points of a council's letter that name the reader, at a college (24 Dec 2026).
+  "/staff/points",
+  // The case desk of a college (24 Dec 2026): each line shown to whoever it is for (lib/cases/desk.ts).
+  "/cases", "/cases/discipline", "/cases/conduct",
+  "/staff/voice",
 ];
 
 /** The personal pages: under the account menu for every role that has them, never in the rail. */
-const PERSONAL = ["/account", "/account/payslips", "/account/letters", "/account/items", "/teacher/profile", "/student/profile", "/expert/profile", "/faculty/profile"];
+const PERSONAL = ["/account", "/account/payslips", "/account/letters", "/account/items", "/teacher/profile", "/student/profile", "/expert/profile", "/faculty/profile", /* the points of a council's letter that name the reader (24 Dec 2026) */ "/staff/points", /* one's own complaint and case */ "/staff/voice"];
 
 /** Where a page is reachable from the chrome on a desk: the rail (primaries and groups) or the account menu. */
 function deskReach(role: Role, items: readonly NavItem[]): Set<string> {
@@ -201,7 +220,7 @@ describe("a person's own pages are the account menu's", () => {
       // Nothing but a personal page goes there.
       expect(mine.filter((href) => !PERSONAL.includes(href)), role).toEqual([]);
     }
-    expect(personalItems(NAV.ADMIN).map((i) => i.href)).toEqual(["/account/payslips", "/account/letters", "/account/items"]);
+    expect(personalItems(NAV.ADMIN).map((i) => i.href)).toEqual(["/account/payslips", "/account/letters", "/account/items", "/staff/points", "/staff/voice"]);
   });
 });
 

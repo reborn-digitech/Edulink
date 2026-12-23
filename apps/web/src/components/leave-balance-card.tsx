@@ -16,7 +16,7 @@ export function LeaveBalanceCard({ balance, t }: { balance: LeaveBalance; t: Tra
         {/* Two facts, two lines: the days approved, and that no entitlement is set. */}
         {balance.entitlement === null ? (
           <>
-            <p className="text-lg font-semibold text-fg">{t("staff.daysApprovedThisYear", { used: balance.used })}</p>
+            <p className="text-lg font-semibold text-fg">{t(balance.used === 1 ? "staff.daysApprovedThisYearOne" : "staff.daysApprovedThisYear", { used: balance.used })}</p>
             <p className="mt-1 text-sm text-fg-muted">{t("staff.noEntitlementLine")}</p>
           </>
         ) : (

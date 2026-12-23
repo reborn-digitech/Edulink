@@ -6,7 +6,7 @@ import { accountsReport } from "@/lib/accounts";
 import { reconciliationSheet } from "@/lib/scholarships";
 import { budget, EXPORT_BUDGET } from "@/lib/api-v1";
 
-const REPORTS = ["collection", "defaulters", "receivable", "income-expense", "finance-table"] as const;
+const REPORTS = ["collection", "defaulters", "receivable", "income-expense", "finance-table", "deposits"] as const;
 
 /**
  * The accounts desk's sheets as files (4 Oct 2026): the auditor's schedules,

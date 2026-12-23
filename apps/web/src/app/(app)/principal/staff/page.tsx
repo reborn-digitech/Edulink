@@ -3,7 +3,7 @@ import Link from "next/link";
 import { IdentificationCardIcon, NotebookIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
 import { requireRole } from "@/lib/tenancy";
 import { db } from "@/lib/db";
-import { leaveBalancesFor, SCHOOL_STAFF_ROLES } from "@/lib/staff-records";
+import { leaveBalancesFor, SCHOOL_STAFF_ROLES, STAFF_ROLES } from "@/lib/staff-records";
 import { readJsonArray } from "@/lib/json";
 import { Card } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
@@ -13,12 +13,14 @@ import { formatDate } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { PersonLink } from "@/components/person-link";
 import { DataToolbar } from "@/components/ui/data-toolbar";
-import { ROLE_META } from "@/lib/constants";
+import { ROLE_META, type Role } from "@/lib/constants";
 import { PageHeader } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
-import { adminDutiesHeld } from "@edulink/contracts";
+import { adminDutiesHeld, isCollegeKind } from "@edulink/contracts";
+import { institutionKindOf } from "@/lib/modules";
 import { headDutyAction } from "./actions";
+import { designationText } from "@/lib/said";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -49,6 +51,9 @@ export default async function PrincipalStaffPage({
   const { q, role: rawRole, subject: rawSubject } = await searchParams;
   const t = await getT();
   const ctx = await requireRole("PRINCIPAL", "ADMIN");
+  const college = isCollegeKind(await institutionKindOf(ctx.schoolId));
+  // The menu calls a college's office by its own name, so does the badge.
+  const roleKey = (role: string) => (college && role === "ADMIN" ? "role.collegeAdmin" : (ROLE_META[role as Role]?.labelKey ?? "role.admin"));
 
   const allStaff = await db.membership.findMany({
     where: { schoolId: ctx.schoolId, role: { in: [...SCHOOL_STAFF_ROLES] }, status: "ACTIVE", leftAt: null },
@@ -104,7 +109,7 @@ export default async function PrincipalStaffPage({
               value: roleFilter ?? "",
               options: [
                 { value: "", label: t("vacancies.filterAll"), count: allStaff.length },
-                ...SCHOOL_STAFF_ROLES.map((role) => ({ value: role, label: t(ROLE_META[role].labelKey), count: allStaff.filter((m) => m.role === role).length })).filter((o) => o.count > 0),
+                ...SCHOOL_STAFF_ROLES.map((role) => ({ value: role, label: t(roleKey(role)), count: allStaff.filter((m) => m.role === role).length })).filter((o) => o.count > 0),
               ],
             },
             ...(subjectOptions.length > 1
@@ -132,7 +137,7 @@ export default async function PrincipalStaffPage({
             const facts: [string, string][] = record
               ? ([
                   [t("staff.staffNumber"), record.staffNumber],
-                  [t("staff.designation"), record.designation],
+                  [t("staff.designation"), designationText(t, record.designation)],
                   [t("staff.qualification"), record.qualification],
                   [t("staff.joinedOn"), record.joinedOn ? formatDate(record.joinedOn) : null],
                 ].filter((row): row is [string, string] => Boolean(row[1])) as [string, string][])
@@ -146,12 +151,14 @@ export default async function PrincipalStaffPage({
                     <div className="min-w-0 flex-1">
                       <p className="flex flex-wrap items-center gap-2 font-semibold text-fg">
                         <PersonLink membershipId={member.id} name={name} />
-                        <Badge tone="neutral" size="sm">{t(member.role === "TEACHER" ? "role.teacher" : member.role === "PRINCIPAL" ? "role.principal" : "role.admin")}</Badge>
-                        {/* The head's notes on this person: observations, targets, the year's appraisal (the office reads them). */}
-                        <Link href={`/principal/staff/${member.id}/appraisal`} className="inline-flex items-center gap-1 text-xs font-medium text-accent-strong hover:underline">
-                          <NotebookIcon className="size-3.5" aria-hidden="true" />
-                          {t("appraisal.open")}
-                        </Link>
+                        <Badge tone="neutral" size="sm">{t(roleKey(member.role))}</Badge>
+                        {/* The head's notes on this person: observations, targets, the year's appraisal (the office reads them). They are kept of the roles lib/appraisal.ts knows, and of no other. */}
+                        {(STAFF_ROLES as readonly string[]).includes(member.role) && (
+                          <Link href={`/principal/staff/${member.id}/appraisal`} className="inline-flex items-center gap-1 text-xs font-medium text-accent-strong hover:underline">
+                            <NotebookIcon className="size-3.5" aria-hidden="true" />
+                            {t("appraisal.open")}
+                          </Link>
+                        )}
                       </p>
                       <p className="mt-0.5 text-xs text-fg-muted">
                         {[
@@ -196,7 +203,7 @@ export default async function PrincipalStaffPage({
                         <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-fg-subtle">{t("staff.balanceTitle")}</p>
                         <p className="mt-0.5 text-sm font-semibold text-fg">
                           {balance.entitlement === null
-                            ? t("staff.noEntitlement", { used: balance.used })
+                            ? t(balance.used === 1 ? "staff.noEntitlementOne" : "staff.noEntitlement", { used: balance.used })
                             : t("staff.balance", { used: balance.used, entitlement: balance.entitlement, remaining: balance.remaining ?? 0 })}
                         </p>
                         {balance.pending > 0 && <p className="text-xs text-fg-muted">{t("staff.balancePending", { pending: balance.pending })}</p>}
@@ -210,7 +217,7 @@ export default async function PrincipalStaffPage({
         </ul>
       )}
 
-      {allStaff.some((m) => m.role === "ADMIN") ? <p className="text-sm text-fg-muted">{t("headDuty.explain")}</p> : null}
+      {allStaff.some((m) => m.role === "ADMIN") ? <p className="text-sm text-fg-muted">{t(college ? "headDuty.explainCollege" : "headDuty.explain")}</p> : null}
 
       <p className="flex items-center gap-2 rounded-[var(--radius-md)] bg-surface-muted p-3.5 text-xs leading-relaxed text-fg-muted">
         <IdentificationCardIcon className="size-4 shrink-0" aria-hidden="true" />

@@ -6,6 +6,7 @@ import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useCollege } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
 import { useSessionIfAny } from "@/lib/session";
 import { Confirm } from "../family/shared";
@@ -31,6 +32,7 @@ export function leaveDecider(role: string | null | undefined, data: Pick<StaffLe
 
 export function TeacherLeave() {
   const t = useT();
+  const college = useCollege();
   const { locale } = useLocale();
   const th = useTheme();
   const qc = useQueryClient();
@@ -99,7 +101,7 @@ export function TeacherLeave() {
   const kindLabel = (k: string) => t((KIND_KEY[k as Kind] ?? "leaveKind.other") as never);
 
   return (
-    <Screen title={t("teacher.leave")} description={office ? t("leaveDecider.explainerOffice") : t("teacher.leaveExplainer")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("teacher.leave")} description={office ? t("leaveDecider.explainerOffice") : t(college ? "teacher.leaveExplainerCollege" : "teacher.leaveExplainer")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {data ? (
@@ -107,7 +109,7 @@ export function TeacherLeave() {
           <Card title={t("staff.balanceTitle")}>
             <Text variant="base">
               {data.balance.entitlement === null
-                ? t("staff.noEntitlement", { used: data.balance.used })
+                ? t(data.balance.used === 1 ? "staff.noEntitlementOne" : "staff.noEntitlement", { used: data.balance.used })
                 : t("staff.balance", { used: data.balance.used, entitlement: data.balance.entitlement, remaining: data.balance.remaining ?? 0 })}
             </Text>
             {data.balance.pending > 0 ? (

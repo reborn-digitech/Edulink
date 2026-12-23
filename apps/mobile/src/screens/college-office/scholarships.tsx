@@ -16,6 +16,7 @@ import type { TranslationKey } from "@edulink/i18n";
 /** What a document is, as the portal names it: the door's own list (contracts' scholarshipDocumentBodySchema). */
 const DOC_KEYS = scholarshipDocumentBodySchema.shape.key.options;
 type DocKey = (typeof DOC_KEYS)[number];
+type StudentScheme = ReturnType<typeof studentScholarshipsSchema.parse>["schemes"][number];
 const docLabel = (t: (k: TranslationKey) => string, key: string) => t(`collegeOffice.claimDoc_${(DOC_KEYS as readonly string[]).includes(key) ? key : "other"}` as TranslationKey);
 
 /**
@@ -35,7 +36,7 @@ export function StudentScholarshipsScreen() {
   const s = query.data;
   const money = (paise: number) => formatPaise(paise, locale);
   return (
-    <Screen title={t("collegeOffice.navScholarships")} description={s ? (s.category ? t("collegeOffice.myCategory", { category: t(`collegeOffice.cat${s.category}` as TranslationKey) }) : t("collegeOffice.noCategory")) : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("collegeOffice.navScholarships")} description={s ? (s.socialCategory ? t("collegeOffice.myCategory", { category: t(`collegeOffice.soc${s.socialCategory}` as TranslationKey) }) : s.category ? t(s.socialCategory === undefined ? "collegeOffice.myCategory" : "collegeOffice.feeGroupNotCategory", { category: t(`collegeOffice.cat${s.category}` as TranslationKey), group: t(`collegeOffice.cat${s.category}` as TranslationKey) }) : t("collegeOffice.noCategory")) : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {s && s.claims.length === 0 ? <Empty icon="receipt" title={t("collegeOffice.myClaimsEmpty")} body={t("collegeOffice.myClaimsEmptyBody")} action={<Button label={t("collegeOffice.moneyTitle")} variant="secondary" onPress={() => router.push("/(app)/money" as never)} />} /> : null}
@@ -56,15 +57,30 @@ export function StudentScholarshipsScreen() {
       {s ? (
         <Card>
           <Text bold>{t("collegeOffice.schemesTitle")}</Text>
+          <Text variant="sm" tone="muted">
+            {t("collegeOffice.schemesIntro")}
+          </Text>
+          {/* Every scheme, as on the web: a student to whom none is open still learns what there is and up to which income. */}
           {s.schemes
-            .filter((x) => x.eligible && x.scheme !== "OTHER")
+            .filter((x) => x.scheme !== "OTHER")
             .map((x) => (
-              <Row key={x.scheme} title={t(`collegeOffice.scheme${x.scheme}`)} caption={x.incomeCeilingRupees !== null ? `${t("collegeOffice.colIncome")} ${money(x.incomeCeilingRupees * 100)}` : undefined} right={<Text tone="ok">{t("collegeOffice.openToYou")}</Text>} />
+              <Row key={x.scheme} title={t(`collegeOffice.scheme${x.scheme}`)} caption={schemeCaption(t, x, money)} right={x.eligible ? <Text tone="ok">{t("collegeOffice.openToYou")}</Text> : undefined} />
             ))}
         </Card>
       ) : null}
     </Screen>
   );
+}
+
+/** What a scheme gives this student, as the web's page words it: the income it is open up to, the share and its fees, and what is not on record. */
+function schemeCaption(t: ReturnType<typeof useT>, x: StudentScheme, money: (paise: number) => string): string | undefined {
+  const percent = x.coversPercent;
+  const covers = percent <= 0 ? null : x.heads?.length === 1 ? t("collegeOffice.coversTuition", { percent }) : x.heads?.length === 2 ? t("collegeOffice.coversTuitionExam", { percent }) : `${t("collegeOffice.colCovers")} ${percent} %`;
+  // The fee group stands in for a blank category; only the other facts lower the share (the web's missingWords).
+  const blank = x.eligible ? (x.missing ?? []) : [];
+  const others = blank.filter((f) => f !== "category");
+  const missing = [blank.length > others.length ? t("collegeOffice.schemeMissingCategory") : null, others.length ? t("collegeOffice.schemeMissing", { facts: others.map((f) => t(`collegeOffice.schemeFact_${f}` as TranslationKey)).join(", ") }) : null].filter(Boolean).join(" ") || null;
+  return [x.incomeCeilingRupees !== null ? `${t("collegeOffice.colIncome")} ${money(x.incomeCeilingRupees * 100)}` : null, covers, missing].filter(Boolean).join(" · ") || undefined;
 }
 
 /**

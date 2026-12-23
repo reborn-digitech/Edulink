@@ -107,7 +107,16 @@ export type NavItem = {
    * address is the app's 404.
    */
   feature?: FeatureCode | readonly FeatureCode[];
+  /**
+   * A LINE OF THE CASE DESK (24 Dec 2026): shown to whoever the case desk is for, asked of the committees' lists at that
+   * very request (lib/cases/desk.ts `caseLinesHidden`), by the shell and the search. It opens no page: role-gate.ts asks
+   * for the seat itself, and each page asks again.
+   */
+  caseDesk?: CaseLine;
+  /** Pages under this entry's address that are another entry's: it is not lit there. */
+  except?: string[];
 };
+export type CaseLine = "CASES" | "DISCIPLINE" | "CONDUCT";
 
 /** Both kinds of sessions: a page two features share, open while either is on. */
 export const SESSION_FEATURES: readonly FeatureCode[] = ["EXPERT_SESSIONS", "TEACHER_SESSIONS"];
@@ -168,6 +177,15 @@ export type QuickAction = {
   on?: string[];
 };
 
+// The case desk's lines (24 Dec 2026). Cases: any staff role with a confirmed seat, and the head. Discipline is the office's to work and the principal's to decide; the code of conduct is theirs to keep and the students' to sign.
+const CASES_LINE: NavItem = { href: "/cases", labelKey: "casePages.nav", icon: "gavel", prefix: true, except: ["/cases/discipline", "/cases/conduct"], group: "running", module: "ACADEMICS", caseDesk: "CASES" };
+const OFFICE_CASE_LINES: NavItem[] = [
+  { ...CASES_LINE, group: "modules" },
+  { href: "/cases/discipline", labelKey: "casePages.navDiscipline", icon: "shield", prefix: true, group: "modules", module: "ACADEMICS", caseDesk: "DISCIPLINE" },
+  { href: "/cases/conduct", labelKey: "casePages.navConduct", icon: "bookOpen", prefix: true, group: "modules", module: "ACADEMICS", caseDesk: "CONDUCT" },
+];
+// End of the case desk's lines.
+
 /**
  * What every college staff role's menu carries after its home (4 Oct 2026):
  * the college's feed (bulletin.ts reads them as a teacher there), the global
@@ -182,6 +200,10 @@ const COLLEGE_STAFF_COMMON: NavItem[] = [
   { href: "/account/attendance", labelKey: "nav.staffAttendance", icon: "checks", group: "running" },
   // My appointment letters (risks batch 5A, 5 Oct 2026).
   { href: "/account/letters", labelKey: "appointmentLetters.mineTitle", icon: "receipt", prefix: true, group: "me" },
+  // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
+  { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
+  CASES_LINE,
+  { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
 ];
 
 export const NAV: Record<Role, NavItem[]> = {
@@ -269,12 +291,17 @@ export const NAV: Record<Role, NavItem[]> = {
     // IQAC (4 Oct 2026): the accreditation desk, the committees and minutes, the faculty records.
     { href: "/iqac", labelKey: "iqac.navHome", icon: "medal", prefix: true, group: "modules", module: "IQAC" },
     { href: "/admin/committees", labelKey: "iqac.navCommittees", icon: "users", prefix: true, group: "modules", module: "IQAC" },
+    // The letters of the councils, the university and the State (24 Dec 2026): no switch of its own; ACADEMICS stands for "is a college".
+    { href: "/admin/approvals", labelKey: "approvals.nav", icon: "clipboard", prefix: true, group: "modules", module: "ACADEMICS" },
+    ...OFFICE_CASE_LINES,
     { href: "/admin/signatures", labelKey: "nav.signatures", icon: "clipboard", group: "setup" },
     // The attendance devices (R-2, 5 Oct 2026): biometric and RFID readers, their keys, the badges, the punches.
     { href: "/admin/attendance-devices", labelKey: "punch.navTitle", icon: "checks", prefix: true, group: "setup" },
     // The UDISE+ and board sheets cut from the records: the office cuts, the head reads.
     { href: "/admin/filings", labelKey: "nav.filings", icon: "clipboard", prefix: true, group: "setup" },
-    { href: "/admin/reviews", labelKey: "nav.reviews", icon: "star", prefix: true, group: "setup", duty: "HEAD_PAGES" },
+    // A round asks about the school's teachers, a role no college has: there the quality cell's surveys, whose course feedback works, stand in its place.
+    { href: "/admin/reviews", labelKey: "nav.reviews", icon: "star", prefix: true, group: "setup", duty: "HEAD_PAGES", kinds: SCHOOL_KINDS },
+    { href: "/iqac/surveys", labelKey: "iqac.navSurveys", icon: "star", prefix: true, group: "setup", module: "IQAC" },
     // The school across terms and years: the office reads what the head reads (lib/analytics-longitudinal.ts), holding the head's pages.
     { href: "/principal/trends", labelKey: "trends.title", icon: "chartLine", prefix: true, group: "setup", duty: "HEAD_PAGES" },
     { href: "/admin/settings", labelKey: "nav.settings", icon: "gear", prefix: true, group: "setup" },
@@ -282,6 +309,9 @@ export const NAV: Record<Role, NavItem[]> = {
     // My appointment letters (risks batch 5A, 5 Oct 2026).
     { href: "/account/letters", labelKey: "appointmentLetters.mineTitle", icon: "receipt", prefix: true, group: "me" },
     { href: "/account/items", labelKey: "inventory.myTitle", icon: "archive", prefix: true, group: "me", module: "INVENTORY" },
+    // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
+    { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
+    { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
   ],
   // A principal READS and DECIDES. No register, no gradebook, no class setup —
   // those belong to the teacher and the admin respectively, and handing all
@@ -291,7 +321,9 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/principal", labelKey: "nav.dashboard", icon: "chartLine", primary: true, also: ["/attendance/history", "/principal/college"] },
     { href: "/principal/classes", labelKey: "nav.classes", icon: "chalkboard", primary: true, group: "teaching", prefix: true },
     { href: "/principal/leave", labelKey: "nav.leave", icon: "calendar", primary: true, group: "attendance", prefix: true, also: ["/principal/staff"] },
-    { href: "/admin/reviews", labelKey: "nav.reviews", icon: "star", primary: true, group: "setup", prefix: true },
+    // As the office's: a school's page, with the quality cell's surveys in its place at a college.
+    { href: "/admin/reviews", labelKey: "nav.reviews", icon: "star", primary: true, group: "setup", prefix: true, kinds: SCHOOL_KINDS },
+    { href: "/iqac/surveys", labelKey: "iqac.navSurveys", icon: "star", prefix: true, group: "setup", module: "IQAC" },
     { href: "/exams", labelKey: "nav.exams", icon: "clipboard", primary: true, group: "teaching", prefix: true, kinds: SCHOOL_KINDS },
     { href: "/principal/timetable", labelKey: "nav.timetable", icon: "clock", prefix: true, group: "teaching" },
     { href: "/admin/syllabus", labelKey: "nav.syllabus", icon: "books", prefix: true, group: "teaching", kinds: SCHOOL_KINDS },
@@ -350,6 +382,9 @@ export const NAV: Record<Role, NavItem[]> = {
     // IQAC (4 Oct 2026): the accreditation file to read and sign off, the committees, the faculty records.
     { href: "/principal/accreditation", labelKey: "iqac.navAccreditation", icon: "medal", prefix: true, group: "modules", module: "IQAC", also: ["/iqac"] },
     { href: "/admin/committees", labelKey: "iqac.navCommittees", icon: "users", prefix: true, group: "modules", module: "IQAC" },
+    // The letters of the councils, the university and the State (24 Dec 2026): no switch of its own; ACADEMICS stands for "is a college".
+    { href: "/admin/approvals", labelKey: "approvals.nav", icon: "clipboard", prefix: true, group: "modules", module: "ACADEMICS" },
+    ...OFFICE_CASE_LINES,
     { href: "/admin/signatures", labelKey: "nav.signatures", icon: "clipboard", group: "setup" },
     // The attendance devices (R-2, 5 Oct 2026): biometric and RFID readers, their keys, the badges, the punches.
     { href: "/admin/attendance-devices", labelKey: "punch.navTitle", icon: "checks", prefix: true, group: "setup" },
@@ -364,6 +399,9 @@ export const NAV: Record<Role, NavItem[]> = {
     // My appointment letters (risks batch 5A, 5 Oct 2026).
     { href: "/account/letters", labelKey: "appointmentLetters.mineTitle", icon: "receipt", prefix: true, group: "me" },
     { href: "/account/items", labelKey: "inventory.myTitle", icon: "archive", prefix: true, group: "me", module: "INVENTORY" },
+    // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
+    { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
+    { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
   ],
   TEACHER: [
     { href: "/teacher", labelKey: "nav.today", icon: "house", primary: true },
@@ -389,7 +427,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/bulletin", labelKey: "nav.bulletin", icon: "megaphone", prefix: true, group: "school" },
     { href: "/experts", labelKey: "nav.experts", icon: "briefcase", prefix: true, group: "school", feature: "EXPERT_SESSIONS" },
     { href: "/vacancies", labelKey: "nav.vacancies", icon: "briefcase", prefix: true, group: "school", feature: "JOB_BOARD" },
-    { href: "/enquiries", labelKey: "nav.enquiries", icon: "envelope", prefix: true, group: "school" },
+    { href: "/enquiries", labelKey: "nav.enquiries", icon: "envelope", prefix: true, group: "school", also: ["/website-questions"] },
     { href: "/mentoring", labelKey: "nav.mentoring", icon: "chat", prefix: true, group: "school", feature: "EXPERT_SESSIONS" },
     { href: "/teacher/guidance", labelKey: "nav.guidance", icon: "calendar", prefix: true, group: "school", feature: "TEACHER_SESSIONS" },
     { href: "/archive", labelKey: "nav.pastYears", icon: "archive", prefix: true, group: "school" },
@@ -413,7 +451,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/student/practice", labelKey: "nav.practice", icon: "brain", primary: true, prefix: true, feature: "QUESTION_BANK" },
     { href: "/timetable", labelKey: "nav.timetable", icon: "clock", prefix: true, group: "daily" },
     { href: "/remarks", labelKey: "nav.messages", icon: "chat", prefix: true, group: "daily" },
-    { href: "/reviews", labelKey: "nav.feedback", icon: "star", prefix: true, group: "daily" },
+    { href: "/reviews", labelKey: "nav.feedback", icon: "star", prefix: true, group: "daily", kinds: SCHOOL_KINDS },
     // The pupil's own health card and incident log, read-only from the age the school sets (self-read.ts); below it, "ask a grown-up".
     { href: "/student/health", labelKey: "nav.health", icon: "heart", prefix: true, group: "daily" },
     { href: "/student/incidents", labelKey: "nav.incidents", icon: "firstAidKit", prefix: true, group: "daily" },
@@ -447,9 +485,12 @@ export const NAV: Record<Role, NavItem[]> = {
     // Placement (4 Oct 2026): my profile, drives, offers, internships and practice.
     { href: "/student/placement", labelKey: "placement.navStudent", icon: "briefcase", prefix: true, group: "school", module: "PLACEMENT" },
     // IQAC (4 Oct 2026): course feedback, the satisfaction survey, a grievance to the committee.
-    { href: "/student/voice", labelKey: "iqac.navVoice", icon: "chat", prefix: true, group: "school", module: "IQAC" },
+    // Its module is the college's own and not the quality module: a case already open answers its student with that one off.
+    { href: "/student/voice", labelKey: "iqac.navVoice", icon: "chat", prefix: true, group: "school", module: "ACADEMICS" },
     // A health-sciences or pharmacy student's clinical postings and logbook (R-56, the clinical half; 10 Oct 2026); no guardian page.
     { href: "/student/clinical", labelKey: "duties.clinical.myTitle", icon: "firstAidKit", prefix: true, group: "daily", module: "ACADEMICS", streams: CLINICAL_STREAMS },
+    // The college's code of conduct, read and signed (24 Dec 2026).
+    { href: "/student/conduct", labelKey: "casePages.navConduct", icon: "bookOpen", prefix: true, group: "school", module: "ACADEMICS", caseDesk: "CONDUCT" },
   ],
   PARENT: [
     { href: "/parent", labelKey: "nav.overview", icon: "house", primary: true },
@@ -470,7 +511,7 @@ export const NAV: Record<Role, NavItem[]> = {
     // The child's bus: route, stop, and the bus on a map during a trip (transport, 3 Oct 2026).
     // A family's module entries follow the children's schools (enabledModulesForFamily, 4 Oct 2026).
     { href: "/parent/transport", labelKey: "transport.parentTitle", icon: "bus", prefix: true, group: "daily", module: "TRANSPORT" },
-    { href: "/reviews", labelKey: "nav.feedback", icon: "star", prefix: true, group: "daily" },
+    { href: "/reviews", labelKey: "nav.feedback", icon: "star", prefix: true, group: "daily", kinds: SCHOOL_KINDS },
     // Hidden by the shell until somebody asks to be linked to one of their children.
     { href: "/parent/claims", labelKey: "joinRequests.parentClaimsNav", icon: "userPlus", prefix: true, group: "daily" },
     { href: "/bulletin", labelKey: "nav.bulletin", icon: "megaphone", prefix: true, group: "school" },
@@ -491,7 +532,7 @@ export const NAV: Record<Role, NavItem[]> = {
     // Placement (4 Oct 2026): a child's offers and internships (an adult's with the PLACEMENT grant).
     { href: "/parent/placement", labelKey: "placement.navParent", icon: "briefcase", prefix: true, group: "school", module: "PLACEMENT" },
     // A college child's ledger net of the scholarship (the integration builder, 4 Oct 2026): ACADEMICS stands for "is a college".
-    { href: "/parent/money", labelKey: "collegeOffice.moneyTitle", icon: "wallet", prefix: true, group: "school", module: "ACADEMICS" },
+    { href: "/parent/money", labelKey: "collegeOffice.childMoneyTitle", icon: "wallet", prefix: true, group: "school", module: "ACADEMICS" },
     // The parent survey of a child's college, answered here (G-5, 4 Oct 2026).
     { href: "/parent/voice", labelKey: "iqac.navParentVoice", icon: "star", group: "school", module: "IQAC" },
   ],
@@ -515,6 +556,10 @@ export const NAV: Record<Role, NavItem[]> = {
   DRIVER: [
     { href: "/driver", labelKey: "modules.transportName", icon: "bus", primary: true, prefix: true },
     { href: "/account", labelKey: "nav.account", icon: "gear", prefix: true, group: "me" },
+    // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
+    { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
+    CASES_LINE,
+    { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
     { href: "/account/leave", labelKey: "nav.leave", icon: "calendar", group: "running" },
     // "I'm in" and my own days (campaign 2026-10-04, G-2): the staff register's check-in for every member of staff.
     { href: "/account/attendance", labelKey: "nav.staffAttendance", icon: "checks", group: "running" },
@@ -524,6 +569,10 @@ export const NAV: Record<Role, NavItem[]> = {
   LIBRARIAN: [
     { href: "/library", labelKey: "modules.libraryName", icon: "bookOpen", primary: true, prefix: true },
     { href: "/account", labelKey: "nav.account", icon: "gear", prefix: true, group: "me" },
+    // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
+    { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
+    CASES_LINE,
+    { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
     { href: "/account/leave", labelKey: "nav.leave", icon: "calendar", group: "running" },
     // "I'm in" and my own days (campaign 2026-10-04, G-2): the staff register's check-in for every member of staff.
     { href: "/account/attendance", labelKey: "nav.staffAttendance", icon: "checks", group: "running" },
@@ -544,6 +593,10 @@ export const NAV: Record<Role, NavItem[]> = {
   WARDEN: [
     { href: "/hostel", labelKey: "modules.hostelName", icon: "bed", primary: true, prefix: true },
     { href: "/account", labelKey: "nav.account", icon: "gear", prefix: true, group: "me" },
+    // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
+    { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
+    CASES_LINE,
+    { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
     { href: "/account/leave", labelKey: "nav.leave", icon: "calendar", group: "running" },
     // "I'm in" and my own days (campaign 2026-10-04, G-2): the staff register's check-in for every member of staff.
     { href: "/account/attendance", labelKey: "nav.staffAttendance", icon: "checks", group: "running" },
@@ -590,6 +643,8 @@ export const NAV: Record<Role, NavItem[]> = {
     // Messages (the integration builder, 4 Oct 2026): former pupils write to their faculty, who answer here as a teacher does.
     { href: "/remarks", labelKey: "nav.messages", icon: "chat", prefix: true, group: "daily" },
     ...COLLEGE_STAFF_COMMON,
+    // The questions sent to me as the college's named contact for admissions or for a vacancy; the shell hides the entry while there is none. The vacancy they are the contact for opens from it; the board does not.
+    { href: "/enquiries", labelKey: "nav.enquiries", icon: "envelope", prefix: true, group: "school", also: ["/website-questions", "/vacancies"] },
     // Exam duties (4 Oct 2026): invigilation, papers to set, bundles to assess, remuneration.
     { href: "/faculty/exams", labelKey: "examCell.dutiesTitle", icon: "exam", prefix: true, group: "daily", module: "EXAMS" },
     // Placement (4 Oct 2026): the internships I supervise and the projects I guide.
@@ -631,6 +686,8 @@ export const NAV: Record<Role, NavItem[]> = {
     // An HOD teaches too: their lectures, offerings and mentoring are the faculty pages (the college's academics, 4 Oct 2026).
     { href: "/faculty", labelKey: "academics.myTeaching", icon: "chalkboard", prefix: true, group: "daily", module: "ACADEMICS" },
     ...COLLEGE_STAFF_COMMON,
+    // The questions sent to me as the college's named contact for admissions or for a vacancy; the shell hides the entry while there is none. The vacancy they are the contact for opens from it; the board does not.
+    { href: "/enquiries", labelKey: "nav.enquiries", icon: "envelope", prefix: true, group: "school", also: ["/website-questions", "/vacancies"] },
     // The lab's line of the no-dues (the college office, 4 Oct 2026).
     { href: "/accounts/no-dues", labelKey: "collegeOffice.navNoDues", icon: "checks", prefix: true, group: "running", module: "ACADEMICS" },
     // Exam duties (4 Oct 2026): an HOD invigilates, sets and assesses as faculty do.
@@ -671,7 +728,8 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/duties/studio", labelKey: "duties.STUDIO_COORDINATOR.name", icon: "palette", prefix: true, group: "running", module: "ACADEMICS", duty: "STUDIO_COORDINATOR" },
   ],
   EXAM_CONTROLLER: [
-    { href: "/exam-cell", labelKey: "role.examController", icon: "exam", primary: true, prefix: true },
+    // `also`: the list of who attends a subject again stands on the office's registration page, linked from the cell's home.
+    { href: "/exam-cell", labelKey: "role.examController", icon: "exam", primary: true, prefix: true, also: ["/admin/academics/registration"] },
     // Messages (G4-30, risks batch 5 Oct 2026): the college desks answer here as FACULTY and HOD do; the phone has the same tab.
     { href: "/remarks", labelKey: "nav.messages", icon: "chat", prefix: true, group: "daily" },
     ...COLLEGE_STAFF_COMMON,
@@ -679,7 +737,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/duties/exam-squad", labelKey: "duties.examSquad.title", icon: "siren", prefix: true, group: "running", module: "EXAMS" },
   ],
   IQAC: [
-    { href: "/iqac", labelKey: "role.iqac", icon: "medal", primary: true, prefix: true },
+    { href: "/iqac", labelKey: "iqac.navHome", icon: "medal", primary: true, prefix: true },
     // Messages (G4-30, risks batch 5 Oct 2026): the college desks answer here as FACULTY and HOD do; the phone has the same tab.
     { href: "/remarks", labelKey: "nav.messages", icon: "chat", prefix: true, group: "daily" },
     ...COLLEGE_STAFF_COMMON,
@@ -688,6 +746,8 @@ export const NAV: Record<Role, NavItem[]> = {
     // The IQAC desk's own pages (4 Oct 2026), and the faculty records it reads.
     { href: "/iqac/predictor", labelKey: "iqac.navPredictor", icon: "chartLine", prefix: true, group: "daily", module: "IQAC" },
     { href: "/iqac/documents", labelKey: "iqac.navDocuments", icon: "clipboard", prefix: true, group: "daily", module: "IQAC" },
+    // The letters of the councils, the university and the State (24 Dec 2026): no switch of its own; ACADEMICS stands for "is a college".
+    { href: "/admin/approvals", labelKey: "approvals.nav", icon: "clipboard", prefix: true, group: "daily", module: "ACADEMICS" },
     { href: "/iqac/surveys", labelKey: "iqac.navSurveys", icon: "star", prefix: true, group: "daily", module: "IQAC" },
     { href: "/iqac/registers", labelKey: "iqac.navRegisters", icon: "books", prefix: true, group: "running", module: "IQAC" },
     { href: "/iqac/grievances", labelKey: "iqac.navGrievances", icon: "shield", prefix: true, group: "running", module: "IQAC" },
@@ -809,7 +869,7 @@ export const PHONE_BAR: Record<Role, NavItem[]> = {
     ...COLLEGE_DESK_TABS,
   ],
   EXAM_CONTROLLER: [{ href: "/exam-cell", labelKey: "mobile.tabExamCell", icon: "clipboard" }, ...COLLEGE_DESK_TABS],
-  IQAC: [{ href: "/iqac", labelKey: "role.iqac", icon: "medal" }, ...COLLEGE_DESK_TABS],
+  IQAC: [{ href: "/iqac", labelKey: "iqac.navHome", icon: "medal" }, ...COLLEGE_DESK_TABS],
   TPO: [{ href: "/placement", labelKey: "mobile.tabPlacement", icon: "chartLine" }, ...COLLEGE_DESK_TABS],
   ACCOUNTS: [{ href: "/accounts", labelKey: "role.accounts", icon: "receipt" }, ...COLLEGE_DESK_TABS],
   RECRUITER: [{ href: "/recruiter", labelKey: "role.recruiter", icon: "handshake", prefix: true }],
@@ -924,6 +984,7 @@ export const QUICK_ACTIONS: Record<Role, QuickAction[]> = {
 export function isActive(pathname: string, item: NavItem): boolean {
   const hits = (href: string) =>
     item.prefix ? pathname === href || pathname.startsWith(`${href}/`) : pathname === href;
+  if (item.except?.some((href) => pathname === href || pathname.startsWith(`${href}/`))) return false;
   return hits(item.href) || (item.also ?? []).some(hits);
 }
 

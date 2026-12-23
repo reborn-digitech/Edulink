@@ -4,7 +4,10 @@ import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./tenancy";
 import { dateKeyInZone, isDateKey, todayKey } from "./dates";
+import { isCollegeKind } from "./institution";
+import { dayKeyOf } from "./joining-day";
 import { SCHOOL_STAFF_ROLES } from "./staff-records";
+import { pointsOfLeaver, tellToNameAnother } from "./approval-points";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -21,7 +24,9 @@ import type { TranslationKey } from "./i18n/dictionary";
  * Payroll reads a kept day as the leaving day, so a run drawn before that morning already pays up to it.
  *
  * Staff get no leaving certificate (school-record.ts refuses one for anyone but a pupil); the office's own leaving
- * is recorded by another admin, and the last admin is refused, as a pause is.
+ * is recorded by another admin, and the last admin is refused, as a pause is. So is a college's last principal, as in
+ * membership.ts (TA-192): with none the office is the head, and would read the cases of an emptied committee, which the
+ * owner gave to the "Principal only" (23 December 2026). The next principal is added first. A school's is recorded as before.
  */
 export type StaffLeavingInput = { lastDay: string; reason: string };
 export type StaffLeavingOutcome = { ok: true; leftOn: string | null; scheduledFor: string | null } | { ok: false; errorKey: TranslationKey };
@@ -36,8 +41,21 @@ export function offersStaffLeaving(role: string | null | undefined): boolean {
   return typeof role === "string" && (SCHOOL_STAFF_ROLES as readonly string[]).includes(role);
 }
 
+/**
+ * Whether the institution is the Government's, by the "Management" the office gives under Filings, as payroll reads it:
+ * the Code on Wages 2019, s. 25 leaves it out of the chapter that pays a leaver in full within two working days. With
+ * no management given nobody can know, and the sentence itself says whom it leaves out.
+ */
+export const isGovernmentInstitution = (managementType: string | null | undefined): boolean => managementType === "GOVT" || managementType === "CENTRAL_GOVT";
+
 /** The leaving day as an instant: noon UTC of the day, which reads as that day in every zone a school keeps. */
 export const leavingInstant = (dayKey: string) => new Date(`${dayKey}T12:00:00.000Z`);
+
+/** Whether this is a college's principal with no other active one beside them. */
+async function onlyHeadOfCollege(client: Pick<Tx, "school" | "membership">, schoolId: string, m: { id: string; role: string }): Promise<boolean> {
+  if (m.role !== "PRINCIPAL" || !isCollegeKind((await client.school.findUnique({ where: { id: schoolId }, select: { kind: true } }))?.kind)) return false;
+  return (await client.membership.count({ where: { schoolId, role: "PRINCIPAL", status: "ACTIVE", leftAt: null, id: { not: m.id } } })) === 0;
+}
 
 class Refused extends Error {
   constructor(public readonly key: TranslationKey) {
@@ -48,9 +66,11 @@ class Refused extends Error {
 /**
  * The one writer of a member of staff's leftAt: in one transaction, under the school's row lock (the lock pauses
  * take, so two admins cannot end each other's access at once), the membership's leftAt, any kept day cleared, and
- * the audit row. Refused (nothing written) for somebody not on the staff, already left, or the school's last admin.
+ * the audit row. Refused (nothing written) for somebody not on the staff, already left, the school's last admin, or a college's last principal.
  */
 export async function writeStaffLeaving(input: { schoolId: string; membershipId: string; lastDay: string; reason: StaffLeavingReason; actorUserId: string; via?: string }): Promise<StaffLeavingOutcome> {
+  // A council's points that named them are nobody's now, and the office is told to name another (24 Dec 2026).
+  let points = 0;
   try {
     await db.$tenantTransaction(async (raw) => {
       const tx = raw as Tx;
@@ -63,16 +83,19 @@ export async function writeStaffLeaving(input: { schoolId: string; membershipId:
         const others = await tx.membership.count({ where: { schoolId: input.schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null, id: { not: target.id } } });
         if (others === 0) throw new Refused("refusal.onlyAdminLeft");
       }
+      if (await onlyHeadOfCollege(tx, input.schoolId, target)) throw new Refused("refusal.onlyHeadLeaves");
       // Conditional on nobody having written it meanwhile.
       const written = await tx.membership.updateMany({ where: { id: target.id, leftAt: null }, data: { leftAt: leavingInstant(input.lastDay) } });
       if (written.count !== 1) throw new Refused("refusal.alreadyLeft");
       await tx.scheduledDeparture.deleteMany({ where: { membershipId: target.id, schoolId: input.schoolId } });
-      await audit({ schoolId: input.schoolId, actorUserId: input.actorUserId, action: "staff.leave", targetType: "Membership", targetId: target.id, meta: { lastDay: input.lastDay, reason: input.reason, role: target.role, wasPaused: target.status === "SUSPENDED", ...(input.via ? { via: input.via } : {}) } }, tx);
+      points = await pointsOfLeaver(tx, input.schoolId, target.id);
+      await audit({ schoolId: input.schoolId, actorUserId: input.actorUserId, action: "staff.leave", targetType: "Membership", targetId: target.id, meta: { lastDay: input.lastDay, reason: input.reason, role: target.role, wasPaused: target.status === "SUSPENDED", ...(points ? { pointsToName: points } : {}), ...(input.via ? { via: input.via } : {}) } }, tx);
     });
   } catch (error) {
     if (error instanceof Refused) return { ok: false, errorKey: error.key };
     throw error;
   }
+  await tellToNameAnother(input.schoolId, points);
   return { ok: true, leftOn: input.lastDay, scheduledFor: null };
 }
 
@@ -88,24 +111,25 @@ export async function recordStaffLeaving(ctx: ActiveContext, membershipId: strin
 
   const [school, member] = await Promise.all([
     db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { timezone: true } }),
-    db.membership.findFirst({ where: { id: membershipId, schoolId }, select: { id: true, role: true, status: true, leftAt: true, joinedAt: true, staffRecord: { select: { joinedOn: true } } } }),
+    db.membership.findFirst({ where: { id: membershipId, schoolId }, select: { id: true, role: true, status: true, leftAt: true, joinedAt: true, staffRecord: { select: { joinedOn: true } }, facultyRecord: { select: { joinedOn: true } } } }),
   ]);
   if (!member) return { ok: false, errorKey: "refusal.personNotHere" };
   if (!offersStaffLeaving(member.role)) return { ok: false, errorKey: "refusal.onlyStaffLeaves" };
   if (member.leftAt) return { ok: false, errorKey: "refusal.alreadyLeft" };
   if (member.status !== "ACTIVE" && member.status !== "SUSPENDED") return { ok: false, errorKey: "refusal.inviteNotAccepted" };
-  // Not before they joined: the earlier of the account's joining here and the staff record's joining day.
-  const joinedKeys = [dateKeyInZone(member.joinedAt, school.timezone), ...(member.staffRecord?.joinedOn ? [member.staffRecord.joinedOn.toISOString().slice(0, 10)] : [])].sort();
+  // Not before they joined: the earliest of the account's joining here and the joining day of the office's two records.
+  const joinedKeys = [dateKeyInZone(member.joinedAt, school.timezone), dayKeyOf(member.staffRecord?.joinedOn), member.facultyRecord?.joinedOn].filter((k): k is string => Boolean(k)).sort();
   if (input.lastDay < joinedKeys[0]!) return { ok: false, errorKey: "refusal.leaveBeforeJoin" };
 
   if (input.lastDay < todayKey(school.timezone)) {
     return writeStaffLeaving({ schoolId, membershipId: member.id, lastDay: input.lastDay, reason, actorUserId: ctx.user.id });
   }
-  // Today or later: kept, access lasting through the day. The last admin is refused now rather than on the morning.
+  // Today or later: kept, access lasting through the day. The last admin, and a college's last principal, are refused now rather than on the morning.
   if (member.role === "ADMIN") {
     const others = await db.membership.count({ where: { schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null, id: { not: member.id } } });
     if (others === 0) return { ok: false, errorKey: "refusal.onlyAdminLeft" };
   }
+  if (await onlyHeadOfCollege(db, schoolId, member)) return { ok: false, errorKey: "refusal.onlyHeadLeaves" };
   const data = { leaveOnKey: input.lastDay, reason, destination: null, note: null, conduct: null, scheduledByMembershipId: ctx.membershipId };
   await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;

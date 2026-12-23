@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireApiUser } from "@/lib/tenancy";
 import { field, runAction } from "@/lib/module-actions";
+import { answerForm } from "@/lib/form-action";
+import type { FormState } from "@/lib/form-state";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { AccessError } from "@/lib/access-error";
 import { postWorkToInternal, publishOfferingWork, saveOfferingWorkGrades, setOfferingWork } from "@/lib/college-homework";
@@ -33,10 +35,11 @@ async function dueInstant(raw: string, schoolId: string): Promise<string | undef
   return new Date(zonedStartOfDay(m[1]!, zone).getTime() + (Number(m[2]) * 60 + Number(m[3])) * 60_000).toISOString();
 }
 
-export async function setWorkAction(form: FormData): Promise<void> {
+/** Answers in place (23 Dec 2026): a due day already past, or a file refused, is said at its box and the piece of work stays typed. */
+export async function setWorkAction(previous: FormState, form: FormData): Promise<FormState> {
   const offeringId = field(form, "offeringId");
   const file = form.get("files");
-  await runAction(offeringPage(offeringId), async () => {
+  return answerForm(previous, form, async () => {
     const ctx = await requireApiUser();
     const points = field(form, "points");
     const parsed = z
@@ -55,7 +58,7 @@ export async function setWorkAction(form: FormData): Promise<void> {
       throw error;
     }
     return field(form, "publish") === "true" ? "collegeWork.published" : "collegeWork.drafted";
-  }, ["/faculty/work"]);
+  }, { revalidate: [offeringPage(offeringId), "/faculty/work"] });
 }
 
 export async function publishWorkAction(form: FormData): Promise<void> {

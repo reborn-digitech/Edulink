@@ -1,13 +1,15 @@
-import { libraryOverdueSchema } from "@edulink/contracts";
+import { libraryOverdueQuerySchema, libraryOverdueSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { overdueLoans } from "@/lib/library";
-import { apiFailure, ok } from "@/lib/api-v1";
+import { apiFailure, apiInvalid, ok } from "@/lib/api-v1";
 
-/** GET /api/v1/library/overdue — Every loan past its due day. */
-export async function GET() {
+/** GET /api/v1/library/overdue?page= — The loans past their due day, 500 to a page, with the count of all. */
+export async function GET(request: Request) {
   try {
     const ctx = await requireApiRoles("LIBRARIAN", "ADMIN", "PRINCIPAL");
-    return ok(libraryOverdueSchema.parse(await overdueLoans(ctx)));
+    const parsed = libraryOverdueQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
+    if (!parsed.success) return apiInvalid(parsed);
+    return ok(libraryOverdueSchema.parse(await overdueLoans(ctx, parsed.data.page)));
   } catch (error) {
     return apiFailure(error, "api/v1/library/overdue");
   }

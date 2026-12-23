@@ -53,7 +53,8 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
       <IqacFlash ok={ok} error={error} />
       <Card>
         <CardHeader title={t("iqac.resultsTitle")} description={r.overall !== null ? t("iqac.overallLine", { mean: r.overall.toFixed(2) }) : undefined} />
-        <CardBody>
+        <CardBody className="space-y-3">
+          {r.survey.leftOut ? <p className="text-sm">{t(r.survey.status === "CLOSED" ? "iqac.leftOutClosed" : "iqac.leftOutOpen", { n: r.survey.leftOut })}</p> : null}
           {r.suppressed ? (
             <p className="text-sm text-fg-muted">{t(r.survey.status === "CLOSED" ? "iqac.suppressed" : "iqac.suppressedOpen")}</p>
           ) : (
@@ -98,6 +99,7 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
               <TextAreaField name="text" required minLength={10} label={t("iqac.atrField")} defaultValue={r.atr?.text ?? ""} />
               <TextField name="file" type="file" label={t("iqac.fileField")} accept="application/pdf,image/*" />
               <CheckboxField name="publish" label={t("iqac.atrPublish")} defaultChecked={!!r.atr?.publishedAt} />
+              <p className="text-xs text-fg-muted">{t("iqac.atrWebsiteNote")}</p>
               <Button type="submit">{t("iqac.atrSave")}</Button>
             </ActionForm>
           ) : (

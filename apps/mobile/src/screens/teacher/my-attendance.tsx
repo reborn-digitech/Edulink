@@ -10,7 +10,7 @@ import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { formatInstant, Pill } from "../family/shared";
-import { formatDateKey } from "../staff/shared";
+import { formatDateKey, overWorkingDaysTone } from "../staff/shared";
 import { clock } from "./support";
 // Vidura pass 2 (17 Oct 2026): "Explain this to me" beside the month's figure.
 import { ExplainThis } from "../shared/vidura";
@@ -49,7 +49,7 @@ export function useCheckIn() {
   return useMutation({
     mutationFn: async (input: { checkInMinute: number; lateGraceMinutes: number }) => ({ ...staffCheckInSchema.parse(unwrap(await api().post(CHECK_IN_PATH))), lateAfter: input.checkInMinute + input.lateGraceMinutes }),
     onSuccess: (r) => {
-      toast.show(r.late ? t("staffAttendance.checkInLateDone", { time: clock(r.lateAfter) }) : t("staffAttendance.checkInDone"), r.late ? "info" : "ok");
+      toast.show(r.late ? t("staffAttendance.checkInLateDone", { time: clock(r.lateAfter) }) : t(r.duty ? "staffAttendance.checkInDutyDone" : "staffAttendance.checkInDone"), r.late ? "info" : "ok");
       void qc.invalidateQueries({ queryKey: MY_KEY });
       void qc.invalidateQueries({ queryKey: ["staff", "today"] });
     },
@@ -81,6 +81,9 @@ export function MyAttendance() {
   const checkIn = useCheckIn();
   const d = query.data;
   const line = d ? todayLine(t, locale, d) : null;
+  // The person's own starting time at a college that has set one, else the one for everybody.
+  const startsAt = d ? (d.ownCheckInMinute ?? d.checkInMinute) : 0;
+  const closedToday = d?.days.some((day) => day.dateKey === d.today && day.closed) ?? false;
   return (
     <Screen title={t("staffAttendance.myTitle")} description={t("staffAttendance.myIntro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
@@ -88,15 +91,20 @@ export function MyAttendance() {
       {d ? (
         <>
           <Card title={t("staffAttendance.today")}>
+            {d.canCheckIn && closedToday ? (
+              <Text variant="xs" tone="muted">
+                {t("staffAttendance.dutyToday")}
+              </Text>
+            ) : null}
             {d.canCheckIn ? (
-              <Button label={t("staffAttendance.checkIn")} busy={checkIn.isPending} onPress={() => checkIn.mutate({ checkInMinute: d.checkInMinute, lateGraceMinutes: d.lateGraceMinutes })} />
+              <Button label={t("staffAttendance.checkIn")} busy={checkIn.isPending} onPress={() => checkIn.mutate({ checkInMinute: startsAt, lateGraceMinutes: d.lateGraceMinutes })} />
             ) : line ? (
               <Text variant="base" bold tone={d.todayStatus === "LATE" ? "warn" : d.todayStatus === "ON_LEAVE" ? "accent" : "ok"} accessibilityLiveRegion="polite">
                 {line}
               </Text>
             ) : null}
             <Text variant="xs" tone="subtle">
-              {`${t("staffAttendance.dayStart")} ${clock(d.checkInMinute)} · ${t("staffAttendance.lateAfter", { time: clock(d.checkInMinute + d.lateGraceMinutes) })}`}
+              {`${t("staffAttendance.dayStart")} ${clock(startsAt)} · ${t("staffAttendance.lateAfter", { time: clock(startsAt + d.lateGraceMinutes) })}`}
             </Text>
           </Card>
 
@@ -112,22 +120,41 @@ export function MyAttendance() {
             <Stat label={t("staffAttendance.columnLate")} value={d.summary.late} tone={d.summary.late > 0 ? "warn" : "fg"} />
             <Stat label={t("staffAttendance.columnAbsent")} value={d.summary.absent} tone={d.summary.absent > 0 ? "danger" : "fg"} />
             <Stat label={t("staffAttendance.columnLeave")} value={d.summary.onLeave} />
-            <Stat label={t("staffAttendance.columnPercent")} value={d.summary.percent === null ? "—" : `${Math.round(d.summary.percent)}%`} />
+            {d.summary.overWorkingDays ? (
+              <Stat label={t("staffAttendance.columnPercentWorking")} value={d.summary.overWorkingDays.percent === null ? "—" : `${d.summary.overWorkingDays.percent}%`} tone={overWorkingDaysTone(d.summary.overWorkingDays, d.councilMinimum)} />
+            ) : null}
+            <Stat label={t(d.summary.overWorkingDays ? "staffAttendance.columnPercentMarked" : "staffAttendance.columnPercent")} value={d.summary.percent === null ? "—" : `${Math.round(d.summary.percent)}%`} />
           </View>
           <ExplainThis about={{ kind: "ATTENDANCE", id: d.month }} label={formatDateKey(`${d.month}-01`, locale, { month: "long", year: "numeric" })} />
           <Text variant="xs" tone="subtle">
             {t("staffAttendance.workingDays", { count: d.summary.workingDays })}
           </Text>
+          {d.summary.overWorkingDays ? (
+            <Text variant="xs" tone="subtle">
+              {t("staffAttendance.workingDaysOf", { days: d.summary.overWorkingDays.daysIn, total: d.summary.overWorkingDays.workingDays, unmarked: d.summary.overWorkingDays.unmarked })}
+            </Text>
+          ) : null}
+          {d.summary.dutyDays ? (
+            <Text variant="xs" tone="subtle">
+              {`${t("staffAttendance.columnDuty")}: ${d.summary.dutyDays}`}
+            </Text>
+          ) : null}
+          {d.councilMinimum ? (
+            <Text variant="xs" tone="subtle">
+              {t("staffAttendance.councilNote", { minimum: d.councilMinimum })}
+            </Text>
+          ) : null}
 
           {d.days.length === 0 ? (
             <Empty icon="checks" title={t("staffAttendance.nothingThisMonth")} action={<Button label={t("staffAttendance.today")} variant="secondary" onPress={() => router.push("/(app)" as never)} />} />
           ) : (
             <Card>
               {d.days.map((day) => {
+                const out = day.lastOutAt ? ` · ${t("staffAttendance.lastOut", { time: timeOf(day.lastOutAt, locale) })}` : "";
                 const caption = day.closed
-                  ? t("calendar.closed")
+                  ? `${t("calendar.closed")}${day.duty ? ` · ${t("staffAttendance.duty")}${day.checkedInAt ? ` · ${timeOf(day.checkedInAt, locale)}` : ""}${out}` : ""}`
                   : day.source
-                    ? `${t("staffAttendance.source")} ${t(SOURCE_KEY[day.source])}${day.checkedInAt ? ` · ${timeOf(day.checkedInAt, locale)}` : ""}${day.note ? ` · ${day.note}` : ""}`
+                    ? `${t("staffAttendance.source")} ${t(SOURCE_KEY[day.source])}${day.checkedInAt ? ` · ${timeOf(day.checkedInAt, locale)}` : ""}${out}${day.note ? ` · ${day.note}` : ""}`
                     : t("staffAttendance.unmarked");
                 return (
                   <View key={day.dateKey} style={{ minHeight: th.tap, flexDirection: "row", alignItems: "center", gap: th.space[3], paddingVertical: th.space[2], borderBottomWidth: 1, borderBottomColor: th.border, opacity: day.closed ? 0.55 : 1 }}>

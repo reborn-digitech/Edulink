@@ -9,26 +9,26 @@ import type { Translate, TranslationKey } from "./i18n/dictionary";
  * knowing the defaults needs the English dictionary, which no client bundle
  * should carry.
  */
-const english = translatorFor(dictionaryFor("en"));
+const ENGLISH = [translatorFor(dictionaryFor("en")), translatorFor(dictionaryFor("en"), true)];
+/** Each default as a school's preset writes it and as a college's does ("Class teacher", "Class mentor"). */
+const defaults = (keys: readonly TranslationKey[]): Map<string, TranslationKey> => new Map(ENGLISH.flatMap((english) => keys.map((key) => [english(key), key] as const)));
 
 /**
  * The names a certificate preset gives its template and its certificates'
  * title (certificate-rules.ts `kindTitle`, `collegeBonafideName`), in English.
  */
-const CERTIFICATE_DEFAULTS: Map<string, TranslationKey> = new Map(
-  ([
-    "certificateDefaults.titleTc",
-    "certificateDefaults.titleNirgam",
-    "certificateDefaults.titleBonafide",
-    "certificateDefaults.titleCharacter",
-    "certificateDefaults.titleStudy",
-    "certificateDefaults.titleCustom",
-    "certificateDefaults.titleMigration",
-    "certificateDefaults.titleProvisional",
-    "certificateDefaults.titleCourseCompletion",
-    "certificateDefaults.collegeBonafideName",
-  ] as TranslationKey[]).map((key) => [english(key), key]),
-);
+const CERTIFICATE_DEFAULTS = defaults([
+  "certificateDefaults.titleTc",
+  "certificateDefaults.titleNirgam",
+  "certificateDefaults.titleBonafide",
+  "certificateDefaults.titleCharacter",
+  "certificateDefaults.titleStudy",
+  "certificateDefaults.titleCustom",
+  "certificateDefaults.titleMigration",
+  "certificateDefaults.titleProvisional",
+  "certificateDefaults.titleCourseCompletion",
+  "certificateDefaults.collegeBonafideName",
+]);
 
 /** A certificate template's name or an issued certificate's title, for a list or a heading. */
 export function certificateNameLabel(name: string, t: Translate): string {
@@ -48,7 +48,7 @@ export function certificateNameLabel(name: string, t: Translate): string {
  * is still, character for character, the English default; once the office
  * retypes it, it is the school's word and is shown as typed.
  */
-const REPORT_CARD_DEFAULTS: Map<string, TranslationKey> = new Map(
+const REPORT_CARD_DEFAULTS = defaults(
   (
     [
       "outstanding",
@@ -68,8 +68,11 @@ const REPORT_CARD_DEFAULTS: Map<string, TranslationKey> = new Map(
       "artEducation",
       "physicalEducation",
       "discipline",
+      // The words under the two signature lines, where the office left them as they came.
+      "classTeacher",
+      "principal",
     ] as const
-  ).map((k) => [english(`reportCardDefaults.${k}` as TranslationKey), `reportCardDefaults.${k}` as TranslationKey]),
+  ).map((k) => `reportCardDefaults.${k}` as const),
 );
 
 /** A band's descriptor, a co-scholastic area or a scale word: the reader's word while it is the English default, else as typed. */

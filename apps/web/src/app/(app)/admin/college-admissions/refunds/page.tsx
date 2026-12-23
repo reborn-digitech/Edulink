@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { TextField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
-import { Flash, Hidden, NotCollege, day, money } from "@/components/college-office/parts";
+import { Flash, Hidden, NotCollege, REFUND_RULE_NAME_KEY, day, money } from "@/components/college-office/parts";
 import { decideRefundExceptionAction } from "./actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -67,7 +67,7 @@ export default async function RefundExceptionsPage({ searchParams }: { searchPar
                     </Link>
                     <Badge tone={r.status === "APPROVED" ? "ok" : r.status === "REFUSED" ? "danger" : "warn"}>{t(STATUS_KEY[r.status]!)}</Badge>
                   </div>
-                  <p className="text-fg-muted">{t("collegeDesks.refundRow", { amount: money(r.askedPaise, locale), slab: money(r.slabPaise, locale), name: r.askedByName, date: day(r.askedAt.slice(0, 10), locale) })}</p>
+                  <p className="text-fg-muted">{t("collegeDesks.refundRow", { amount: money(r.askedPaise, locale), slab: money(r.slabPaise, locale), rule: t(REFUND_RULE_NAME_KEY(r.refundSlab)), name: r.askedByName, date: day(r.askedAt.slice(0, 10), locale) })}</p>
                   <p className="text-fg">{r.reason}</p>
                   {r.note ? <p className="text-fg-muted">{r.note}</p> : null}
                   {list.canDecide && r.status === "ASKED" ? (

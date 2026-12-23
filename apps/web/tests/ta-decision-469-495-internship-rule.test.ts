@@ -3,7 +3,8 @@
  * the engineering internship rule (after semesters 2, 4 and 6, at most 20 credits) holds only for a programme whose
  * stored regulator is AICTE; under any other regulator an internship may follow any semester of the programme and
  * the only ceiling is the programme's total credits; the request format takes the other semesters; the staff and the
- * student read the rule that applies.
+ * student read the rule that applies. Since 22 December 2026 (RESEARCH-09) AICTE's schedule is a suggestion as well:
+ * its semesters refuse nothing, its 20 credits still do.
  *
  *   TA-469  an ICAR programme's (agriculture) internships were held to AICTE's windows and its 20 credits
  *   TA-495  a B.Voc (UGC) student's likewise, and window 3 was refused by the request format itself
@@ -73,7 +74,7 @@ async function readyToCredit(who: Who, creditedBefore: number[]): Promise<string
 }
 
 describe("TA-469: an ICAR programme is not held to AICTE's windows", () => {
-  it("TA-469: an ICAR student proposes after semester 8 (the final year) and is refused only past the programme's last semester; an AICTE programme and a student with no seat keep 2, 4 and 6", async () => {
+  it("TA-469: an ICAR student proposes after semester 8 (the final year) and is refused only past the programme's last semester; so may an AICTE programme's student, whose policy only suggests its schedule (RESEARCH-09)", async () => {
     await as("ICAR");
     const final = await propose(8);
     expect(final.status).toBe(200);
@@ -83,11 +84,12 @@ describe("TA-469: an ICAR programme is not held to AICTE's windows", () => {
     expect(((await past.json()) as { error: string }).error).toBe("An internship follows a semester of your programme: 1 to 8.");
     await as("AICTE");
     const aicte = await propose(8);
-    expect(aicte.status).toBe(422);
-    expect(((await aicte.json()) as { error: string }).error).toBe("Internships are in the windows after semesters 2, 4 and 6.");
+    expect(aicte.status).toBe(200);
+    expect(await aicte.json()).toMatchObject({ windowSemester: 8, rule: "AICTE", creditsMax: 20 });
+    expect((await propose(9)).status).toBe(422);
     expect((await propose(4)).status).toBe(200);
     await as("NOSEAT");
-    expect((await propose(8)).status).toBe(422);
+    expect((await propose(8)).status).toBe(200);
   });
 });
 
@@ -133,7 +135,7 @@ describe("TA-469 and TA-495: the credits stop at the programme's total, AICTE's 
 describe("TA-469 and TA-495: the staff and the student read the rule that applies", () => {
   it("TA-469: the staff list names both rules at a college with AICTE and other programmes, and each internship's own rule and ceiling", async () => {
     await as("TPO");
-    const list = (await (await listGet()).json()) as { ruleKinds: string[]; internships: { studentMembershipId: string; rule: string; creditsMax: number }[] };
+    const list = (await (await listGet(new Request("http://localhost/x"))).json()) as { ruleKinds: string[]; internships: { studentMembershipId: string; rule: string; creditsMax: number }[] };
     expect(list.ruleKinds).toEqual(["AICTE", "SCHEME"]);
     const of = (who: Who) => list.internships.find((i) => i.studentMembershipId === ids[who]);
     expect(of("ICAR")).toMatchObject({ rule: "SCHEME", creditsMax: 160 });
@@ -145,7 +147,7 @@ describe("TA-469 and TA-495: the staff and the student read the rule that applie
     await as("VOC");
     expect(((await (await myPlacementGet()).json()) as { internshipRule: unknown }).internshipRule).toEqual({ kind: "SCHEME", windows: [1, 2, 3, 4, 5, 6], creditsMax: 180 });
     await as("NOSEAT");
-    expect(((await (await myPlacementGet()).json()) as { internshipRule: unknown }).internshipRule).toEqual({ kind: "AICTE", windows: [2, 4, 6], creditsMax: 20 });
+    expect(((await (await myPlacementGet()).json()) as { internshipRule: unknown }).internshipRule).toEqual({ kind: "AICTE", windows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], creditsMax: 20 });
     expect(internshipRuleFor({ regulator: "BCI", durationYears: 5, totalCredits: 200 })).toEqual({ kind: "SCHEME", windows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], creditsMax: 200 });
   });
 });

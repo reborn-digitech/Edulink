@@ -25,8 +25,9 @@ import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { bandFor, meanPercent, meanPoints, shownPercent } from "@/lib/report-card-rules";
 import { REQUIRED_RECORD_FIELDS } from "@/lib/certificate-rules";
 import { FILING_RECORD_FIELDS } from "@/lib/pupil-records";
-import { PUPIL_CATEGORIES, eResourceNameKey, renewalFrom } from "@edulink/contracts"; // eResourceNameKey: qb-C; renewalFrom: the paid-from check
+import { PUPIL_CATEGORIES, eResourceNameKey, renewalFrom, type PayslipLine } from "@edulink/contracts"; // eResourceNameKey: qb-C; renewalFrom: the paid-from check
 import { todayKey } from "@/lib/dates";
+import { APPROVAL_AND_CASE_RULES } from "./data-audit-approvals-cases";
 import { HOLIDAY_KIND_META } from "@/lib/holiday-kinds";
 import { GET as recordsGet } from "@/app/api/v1/office/pupil-records/route";
 import { GET as filingsGet } from "@/app/api/v1/office/filings/route";
@@ -43,6 +44,7 @@ import { GET as cyclesGet } from "@/app/api/v1/office/admissions/cycles/route";
 import { GET as circularsGet } from "@/app/api/v1/office/circulars/route";
 import { GET as staffMonthGet } from "@/app/api/v1/office/staff-attendance/month/route";
 import { computeUsage, loadStoredSizes, monthKeyFor } from "@/lib/plans";
+import { yearKeyOf } from "@/lib/college-office";
 import { AUTHORED_IN_THE_APP, CONTENT_TEAM_SOURCE_BEFORE_RENAME } from "@/lib/bank-source";
 import { corpusChapters, titleVerdict } from "../scripts/topic-titles"; // owner-batch-item6
 import { translatedNameFor } from "../scripts/quiz-queue-load"; // qb-A
@@ -287,10 +289,20 @@ d("STORED copies against their source rows", () => {
 
   it("fee-demand: paidPaise is the sum of settled allocations, status follows it, net = gross − concession", async () => {
     for (const s of schools) {
-      const demands = await db.feeDemand.findMany({ where: { schoolId: s.id }, select: { id: true, label: true, grossPaise: true, concessionPaise: true, netPaise: true, paidPaise: true, status: true, instalmentId: true, allocations: { select: { amountPaise: true, payment: { select: { status: true } } } }, instalment: { select: { lines: { select: { amountPaise: true } } } } } });
+      const demands = await db.feeDemand.findMany({ where: { schoolId: s.id }, select: { id: true, label: true, grossPaise: true, concessionPaise: true, netPaise: true, paidPaise: true, status: true, linesJson: true, instalmentId: true, allocations: { select: { amountPaise: true, payment: { select: { status: true } } } }, instalment: { select: { lines: { select: { amountPaise: true } } } } } });
       let stale = 0;
       for (const x of demands) {
         if (x.netPaise !== x.grossPaise - x.concessionPaise) note("fee-demand", "FAIL", s.name, `${x.label} ${x.id}: net ${x.netPaise} ≠ gross ${x.grossPaise} − concession ${x.concessionPaise}`);
+        // A concession given after a payment is a credit line (fees.ts creditTerm): with it the lines must still add up to
+        // the term, one line per concession and head, and on a term still asked only for a concession that stands.
+        const lines = JSON.parse(x.linesJson) as { headId: string; grossPaise: number; concessionPaise: number; creditOn?: string; concessionId?: string }[];
+        const credits = lines.filter((l) => l.creditOn);
+        if (credits.length) {
+          if (sum(lines.map((l) => l.grossPaise)) !== x.grossPaise || sum(lines.map((l) => l.concessionPaise)) !== x.concessionPaise) note("fee-demand", "FAIL", s.name, `${x.label} ${x.id}: its lines with the credits do not add up to gross ${x.grossPaise} and concession ${x.concessionPaise}`);
+          if (new Set(credits.map((l) => `${l.concessionId}:${l.headId}`)).size !== credits.length) note("fee-demand", "FAIL", s.name, `${x.label} ${x.id}: one concession is a credit on one head twice`);
+          const stands = await db.feeConcession.count({ where: { id: { in: [...new Set(credits.map((l) => l.concessionId ?? ""))] }, revokedAt: null, approvalStatus: "APPROVED" } });
+          if (["OPEN", "PART", "PAID"].includes(x.status) && stands !== new Set(credits.map((l) => l.concessionId)).size) note("fee-demand", "FAIL", s.name, `${x.label} ${x.id}: a credit for a concession that does not stand`);
+        }
         if (["WAIVED", "CANCELLED", "CARRIED"].includes(x.status)) continue;
         const paid = sum(x.allocations.filter((a) => a.payment.status === "PAID" || a.payment.status === "REFUNDED").map((a) => a.amountPaise));
         if (paid !== x.paidPaise) note("fee-demand", "FAIL", s.name, `${x.label} ${x.id}: paidPaise ${x.paidPaise} but settled allocations sum to ${paid}`);
@@ -681,36 +693,69 @@ d("ON-READ answers against a recomputation from raw rows", () => {
       const a = actors.get(s.id)!;
       if (!a.admin) continue;
       await as(a.admin, s.id, "ADMIN");
-      const year = await db.academicYear.findFirst({ where: { schoolId: s.id, isCurrent: true }, select: { id: true } });
+      const year = await db.academicYear.findFirst({ where: { schoolId: s.id, isCurrent: true }, select: { id: true, startDate: true } });
       if (!year) { note("fees-api", "INFO", s.name, "no current year"); continue; }
       const today = todayKey(s.timezone);
-      const demands = await db.feeDemand.findMany({ where: { schoolId: s.id, academicYearId: year.id }, select: { studentMembershipId: true, status: true, netPaise: true, paidPaise: true, dueDate: true } });
+      const demands = await db.feeDemand.findMany({ where: { schoolId: s.id, academicYearId: year.id }, select: { id: true, studentMembershipId: true, status: true, netPaise: true, paidPaise: true, dueDate: true, linesJson: true } });
       const live = demands.filter((x) => x.status === "OPEN" || x.status === "PART" || x.status === "PAID");
       const outstandingOf = (x: (typeof demands)[number]) => (x.status === "OPEN" || x.status === "PART" ? Math.max(0, x.netPaise - x.paidPaise) : 0);
       const overdueOf = (x: (typeof demands)[number]) => (outstandingOf(x) > 0 && x.dueDate.toISOString().slice(0, 10) < today ? outstandingOf(x) : 0);
 
-      const ov = await json<{ totals: { demandedPaise: number; collectedPaise: number; outstandingPaise: number; overduePaise: number }; pupils: { onPlan: number; withoutPlan: number } }>(await feeOverviewGet());
+      const ov = await json<{ totals: { demandedPaise: number; collectedPaise: number; outstandingPaise: number; overduePaise: number }; awaitedPaise?: number; pupils: { onPlan: number; withoutPlan: number } }>(await feeOverviewGet());
+      // What the State still owes stands beside the outstanding and the overdue, not in them (scholarship-awaited.ts); the rows below hold it to the claims.
+      const stateOwes = ov.awaitedPaise ?? 0;
       // Collected counts a CARRIED demand's paid money in its own year (fees-reports.ts); demanded and outstanding do not include it.
       const carriedPaid = sum(demands.filter((x) => x.status === "CARRIED").map((x) => x.paidPaise));
-      const exp = { demandedPaise: sum(live.map((x) => x.netPaise)), collectedPaise: sum(live.map((x) => x.paidPaise)) + carriedPaid, outstandingPaise: sum(live.map(outstandingOf)), overduePaise: sum(live.map(overdueOf)) };
+      const exp = { demandedPaise: sum(live.map((x) => x.netPaise)), collectedPaise: sum(live.map((x) => x.paidPaise)) + carriedPaid, outstandingPaise: sum(live.map(outstandingOf)) - stateOwes };
       for (const k of Object.keys(exp) as (keyof typeof exp)[]) if (ov.totals[k] !== exp[k]) note("fees-api", "FAIL", s.name, `overview ${k} ${ov.totals[k]} vs raw ${exp[k]}`);
+      const lateInAll = sum(live.map(overdueOf));
+      if (ov.totals.overduePaise > lateInAll || ov.totals.overduePaise < lateInAll - stateOwes) note("fees-api", "FAIL", s.name, `overview overduePaise ${ov.totals.overduePaise} vs raw ${lateInAll}, ${stateOwes} of it at most the State's`);
       const plans = await db.studentFeePlan.count({ where: { schoolId: s.id, academicYearId: year.id } });
       if (ov.pupils.onPlan !== plans) note("fees-api", "FAIL", s.name, `overview onPlan ${ov.pupils.onPlan} vs ${plans} plans`);
       const leaversOnPlan = await db.studentFeePlan.count({ where: { schoolId: s.id, academicYearId: year.id, student: { OR: [{ leftAt: { not: null } }, { status: { not: "ACTIVE" } }] } } });
       if (leaversOnPlan) note("fees-api", "WARN", s.name, `${leaversOnPlan} plan(s) belong to pupils off the roll — they count as onPlan and their dues drop out of the dues page`);
 
-      const rows: { studentMembershipId: string; outstandingPaise: number; overduePaise: number; netPaise: number; paidPaise: number }[] = [];
+      // The list asks a student for their own share: what the State still owes on a claim applied for or sanctioned is
+      // left out of it and named beside it (scholarship-awaited.ts; a college only). Worked out here from the claims'
+      // rows; to the rupee, unless a balance came in from an earlier year, whose own claims pay it.
+      const [claims, carriedIn, fines, stateHeads] = await Promise.all([
+        db.scholarshipClaim.findMany({ where: { schoolId: s.id, status: { in: ["APPLIED", "SANCTIONED"] } }, select: { studentMembershipId: true, academicYear: true, status: true, expectedPaise: true, sanctionedPaise: true, disbursedPaise: true } }),
+        db.feeDemand.findMany({ where: { schoolId: s.id, carriedToDemandId: { not: null } }, select: { carriedToDemandId: true } }),
+        db.libraryFine.findMany({ where: { schoolId: s.id, demandId: { not: null } }, select: { demandId: true } }),
+        db.feeHead.findMany({ where: { schoolId: s.id, kind: { in: ["TUITION", "DEVELOPMENT", "EXAM"] } }, select: { id: true } }),
+      ]);
+      const cameIn = new Set(carriedIn.map((x) => x.carriedToDemandId));
+      const fineOn = new Set(fines.map((x) => x.demandId));
+      // The State pays tuition, development and examination fees: a hostel or mess bill takes nothing off (a balance carried in is told by its old demands).
+      const stateHead = new Set(stateHeads.map((h) => h.id));
+      const statePays = (x: (typeof demands)[number]) => cameIn.has(x.id) || (JSON.parse(x.linesJson) as { headId: string }[]).some((l) => stateHead.has(l.headId));
+      const toCome = (c: (typeof claims)[number]) => Math.max(0, c.status === "APPLIED" ? c.expectedPaise : (c.sanctionedPaise ?? 0) - (c.disbursedPaise ?? 0));
+
+      const rows: { studentMembershipId: string; outstandingPaise: number; overduePaise: number; netPaise: number; paidPaise: number; awaitedPaise?: number }[] = [];
       for (let page = 1; page <= 50; page += 1) {
         const r = await json<{ rows: typeof rows; total: number; pageSize: number }>(await duesGet(get(`/api/v1/fees/dues?page=${page}&pageSize=200`)));
         rows.push(...r.rows);
         if (rows.length >= r.total) break;
       }
+      for (const [k, want] of [["awaitedPaise", stateOwes], ["outstandingPaise", ov.totals.outstandingPaise], ["overduePaise", ov.totals.overduePaise]] as const) {
+        const listed = sum(rows.map((r) => r[k] ?? 0));
+        if (listed !== want) note("fees-api", "FAIL", s.name, `overview ${k} ${want} vs the dues list's ${listed}`);
+      }
       const byPupil = new Map<string, (typeof demands)[number][]>();
       for (const x of live) byPupil.set(x.studentMembershipId, [...(byPupil.get(x.studentMembershipId) ?? []), x]);
       for (const r of rows) {
         const mine = byPupil.get(r.studentMembershipId) ?? [];
-        const e = { netPaise: sum(mine.map((x) => x.netPaise)), paidPaise: sum(mine.map((x) => x.paidPaise)), outstandingPaise: sum(mine.map(outstandingOf)), overduePaise: sum(mine.map(overdueOf)) };
+        const own = claims.filter((c) => c.studentMembershipId === r.studentMembershipId);
+        const mayTake = sum(mine.filter((x) => !fineOn.has(x.id) && statePays(x)).map(outstandingOf));
+        const awaited = r.awaitedPaise ?? 0;
+        const older = mine.some((x) => cameIn.has(x.id));
+        const most = Math.min(mayTake, sum(own.filter((c) => older || c.academicYear === yearKeyOf(year.startDate)).map(toCome)));
+        if (older ? awaited > most : awaited !== most) note("fees-api", "FAIL", s.name, `dues ${r.studentMembershipId} awaitedPaise ${awaited} vs ${most} still to come on the claims`);
+        const e = { netPaise: sum(mine.map((x) => x.netPaise)), paidPaise: sum(mine.map((x) => x.paidPaise)), outstandingPaise: sum(mine.map(outstandingOf)) - awaited };
         for (const k of Object.keys(e) as (keyof typeof e)[]) if (r[k] !== e[k]) note("fees-api", "FAIL", s.name, `dues ${r.studentMembershipId} ${k} ${r[k]} vs raw ${e[k]}`);
+        // Which of a student's terms the State's money is set against decides how much of it is overdue.
+        const late = sum(mine.map(overdueOf));
+        if (r.overduePaise > late || r.overduePaise < Math.max(0, late - awaited) || r.overduePaise > r.outstandingPaise) note("fees-api", "FAIL", s.name, `dues ${r.studentMembershipId} overduePaise ${r.overduePaise} vs raw ${late}, ${awaited} of it at most the State's`);
       }
       const sample = rows.slice(0, 3);
       for (const r of sample) {
@@ -718,7 +763,7 @@ d("ON-READ answers against a recomputation from raw rows", () => {
         const all = demands.filter((x) => x.studentMembershipId === r.studentMembershipId);
         // Net and paid over the same rows: a CARRIED or CANCELLED demand counts on neither side (README item 14).
         const counted = all.filter((x) => x.status !== "CANCELLED" && x.status !== "CARRIED");
-        const e = { netPaise: sum(counted.map((x) => x.netPaise)), paidPaise: sum(counted.map((x) => x.paidPaise)), outstandingPaise: sum(all.map(outstandingOf)), overduePaise: sum(all.map(overdueOf)) };
+        const e = { netPaise: sum(counted.map((x) => x.netPaise)), paidPaise: sum(counted.map((x) => x.paidPaise)), outstandingPaise: sum(all.map(outstandingOf)) - (r.awaitedPaise ?? 0), overduePaise: r.overduePaise };
         for (const k of Object.keys(e) as (keyof typeof e)[]) if (l.totals[k] !== e[k]) note("fees-api", "FAIL", s.name, `ledger ${r.studentMembershipId} ${k} ${l.totals[k]} vs raw ${e[k]}`);
       }
     }
@@ -1076,6 +1121,43 @@ d("modules: inventory and payroll (3 October 2026)", () => {
     expect(failsOf("payroll-slip")).toEqual([]);
   });
 
+  it("payroll-fund: a provident fund line is the published share of the wages it names, in whole rupees, and arrears are the sum of their months", async () => {
+    // The rule in plain integers and not by the platform's own function: 12 % and 8.33 %, to the nearest rupee, fifty paise up.
+    const share = (wagesPaise: number, basisPoints: number) => Math.floor(((wagesPaise / 100) * basisPoints + 5_000) / 10_000) * 100;
+    for (const s of schools) {
+      const slips = await db.payslip.findMany({ where: { schoolId: s.id }, select: { staffName: true, linesJson: true, run: { select: { month: true } } } });
+      let checked = 0;
+      const onOldLimit = new Map<string, number>();
+      for (const p of slips) {
+        const lines = JSON.parse(p.linesJson) as PayslipLine[];
+        const own = lines.find((l) => l.code === "PF_EMPLOYEE");
+        if (!own) continue;
+        if (own.edliBasePaise === undefined) {
+          // Drawn before 22 December 2026, on ₹15,000 throughout: from September 2026 the limit was higher, and a locked slip stays as it was.
+          if (p.run.month >= "2026-09" && own.basePaise === 1_500_000) onOldLimit.set(p.run.month, (onOldLimit.get(p.run.month) ?? 0) + 1);
+          continue;
+        }
+        checked += 1;
+        for (const l of lines) {
+          if (!/^PF_EMPLOYE[ER]/.test(l.code)) continue;
+          const parts = l.months ?? [l];
+          const say = (what: string) => note("payroll-fund", "FAIL", s.name, `${p.run.month} ${p.staffName}, ${l.code}: ${what}`);
+          for (const part of parts) {
+            if (part.paise !== share(part.basePaise ?? 0, 1200)) say(`${part.paise} on wages of ${part.basePaise}`);
+            if (part.epsPaise !== undefined && part.epsPaise !== Math.min(part.paise, share(part.epsBasePaise ?? 0, 833))) say(`pension ${part.epsPaise} on wages of ${part.epsBasePaise}`);
+          }
+          for (const k of ["paise", "basePaise", "epsBasePaise", "epsPaise", "edliBasePaise"] as const) {
+            const sum = parts.reduce((a, x) => a + (x[k] ?? 0), 0);
+            if (sum !== (l[k] ?? 0)) say(`${k} ${l[k]}, its months add to ${sum}`);
+          }
+        }
+      }
+      for (const [month, n] of onOldLimit) note("payroll-fund", "WARN", s.name, `${month}: ${n} slips took provident fund on ₹15,000 of wages, the limit before 17 September 2026`);
+      if (checked) note("payroll-fund", "INFO", s.name, `${checked} payslips checked`);
+    }
+    expect(failsOf("payroll-fund")).toEqual([]);
+  });
+
   it("payroll-run: a run's totals are its slips', and a locked run's slips are as they were at the lock", async () => {
     const { slipDigest } = await import("@/lib/payroll-rules");
     for (const s of schools) {
@@ -1136,15 +1218,20 @@ d("modules: the college's academics (4 October 2026)", () => {
    */
   it("academics-internal-lock: a locked offering's totals are its marks × weights, out of the scheme's internal total", async () => {
     const { lockTotals } = await import("@/lib/academics-assessment");
+    const { readMarksPlan } = await import("@/lib/marks-plan");
+    // By key: the office may since have put the table's parts in another order.
+    const byKey = (parts?: Record<string, number>) => JSON.stringify(parts && Object.entries(parts).sort(([a], [b]) => a.localeCompare(b)));
     const audited = await alsoReading(["zz-vidya-college"]);
     for (const s of audited) {
-      const locks = await db.internalLock.findMany({ where: { schoolId: s.id }, select: { offeringId: true, outOf: true, totalsJson: true, offering: { select: { course: { select: { code: true, scheme: { select: { passingRules: true } } } } } } } });
+      const locks = await db.internalLock.findMany({ where: { schoolId: s.id }, select: { offeringId: true, outOf: true, totalsJson: true, offering: { select: { course: { select: { code: true, marksPlan: true, scheme: { select: { passingRules: true } } } } } } } });
       for (const l of locks) {
-        const stored = JSON.parse(l.totalsJson) as { studentMembershipId: string; totalHundredths: number }[];
-        const components = await db.internalComponent.findMany({ where: { offeringId: l.offeringId }, select: { id: true, maxMarks: true, weight: true, marks: { select: { studentMembershipId: true, marksTenths: true } } } });
-        const want = lockTotals(components, stored.map((x) => x.studentMembershipId));
+        const stored = JSON.parse(l.totalsJson) as { studentMembershipId: string; totalHundredths: number; parts?: Record<string, number> }[];
+        const components = await db.internalComponent.findMany({ where: { offeringId: l.offeringId }, select: { id: true, maxMarks: true, weight: true, partKey: true, marks: { select: { studentMembershipId: true, marksTenths: true } } } });
+        // A lock made on the course's own table keeps the figures by part; one made before the course had it has none.
+        const want = lockTotals(components, stored.map((x) => x.studentMembershipId), stored.some((x) => x.parts) ? readMarksPlan(l.offering.course.marksPlan) : null);
         for (const w of want) {
           const got = stored.find((x) => x.studentMembershipId === w.studentMembershipId)!;
+          if (byKey(got.parts) !== byKey(w.parts)) note("academics-internal-lock", "FAIL", s.name, `${l.offering.course.code}: stored by part ${JSON.stringify(got.parts)}, marks give ${JSON.stringify(w.parts)}`);
           if (got.totalHundredths !== w.totalHundredths) note("academics-internal-lock", "FAIL", s.name, `${l.offering.course.code}: stored ${got.totalHundredths / 100}, marks give ${w.totalHundredths / 100}`);
         }
         const weights = components.reduce((a, c) => a + c.weight, 0);
@@ -1178,6 +1265,27 @@ d("modules: the college's academics (4 October 2026)", () => {
       if (checked) note("college-prn", "INFO", s.name, `${checked} seats checked against their records`);
     }
     expect(failsOf("college-prn")).toEqual([]);
+  });
+
+  it("programme-seats: the programme's own number, which admission holds to, is its seats typed for this year", async () => {
+    for (const s of await alsoReading(["zz-vidya-college", "zz-shastri-college"])) {
+      const { timezone } = await db.school.findUniqueOrThrow({ where: { id: s.id }, select: { timezone: true } });
+      const [y, m] = new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(new Date()).split("-").map(Number) as [number, number];
+      const thisYear = m < 6 ? y - 1 : y;
+      const kept = (await db.filingWorksheet.findMany({ where: { schoolId: s.id, kind: "APPROVED_SEATS" }, orderBy: { year: "asc" }, select: { year: true, itemsJson: true } })).map((r) => ({ year: r.year, of: JSON.parse(r.itemsJson) as Record<string, { seats: number }> }));
+      if (!kept.length) continue;
+      const programmes = await db.programme.findMany({ where: { schoolId: s.id }, select: { id: true, code: true, intake: true } });
+      let checked = 0;
+      for (const p of programmes) {
+        const typed = kept.filter((r) => p.id in r.of);
+        const near = typed.filter((r) => r.year <= thisYear).at(-1) ?? typed[0];
+        if (!near) continue;
+        checked += 1;
+        if (near.of[p.id]!.seats !== p.intake) note("programme-seats", "FAIL", s.name, `${p.code}: the programme says ${p.intake}, the seats typed for ${near.year} say ${near.of[p.id]!.seats}`);
+      }
+      if (checked) note("programme-seats", "INFO", s.name, `${checked} programmes checked against the seats typed for them`);
+    }
+    expect(failsOf("programme-seats")).toEqual([]);
   });
 });
 
@@ -1224,6 +1332,24 @@ d("modules: the college exam cell (4 October 2026)", () => {
   });
 });
 
+d("modules: results by a course's own table of marks (23 December 2026)", () => {
+  /**
+   * The copies a result by parts keeps (tests/exam-parts-audit.ts), at the audited schools, the ZZ colleges and the sample
+   * college with a table for each pattern (scripts/zz-marks-plan.ts). A mark carried from a result that was corrected
+   * afterwards is a WARN, naming the later result: nothing changes a published one but a run of its own.
+   */
+  for (const check of ["exam-parts", "exam-class", "exam-carried", "exam-matched"] as const)
+    it(`${check}: each copy agrees with what it was made of`, async () => {
+      const { problemsOfParts } = await import("./exam-parts-audit");
+      for (const s of await alsoReading(["zz-vidya-college", "zz-shastri-college", "zz-kanad-college"])) {
+        for (const p of (await problemsOfParts(s.id)).filter((x) => x.check === check)) note(check, p.level, s.name, p.text);
+        const parts = await db.courseResult.count({ where: { schoolId: s.id, partsJson: { not: null } } });
+        if (parts) note(check, "INFO", s.name, `${parts} results by parts checked`);
+      }
+      expect(failsOf(check)).toEqual([]);
+    });
+});
+
 d("modules: the IQAC desk (4 October 2026)", () => {
   /**
    * The IQAC module's stored copies, each recomputed from its rows: a NAAC
@@ -1257,11 +1383,19 @@ d("modules: the IQAC desk (4 October 2026)", () => {
   // The simulator's saved scenarios (5 Oct 2026): IqacScenario.cgpa and .marks are stored copies with one writer
   // (iqac-insights.ts writeScenario); each is recomputed from the scenario's own inputs by the same pure functions.
   it("iqac-scenario: a saved scenario's stored result is the recompute of its own figures", async () => {
-    const { NAAC_FRAMEWORKS, naacScenarioInputsSchema, nbaInputsSchema } = await import("@edulink/contracts");
+    const { NAAC_FRAMEWORKS, OLDER_LIST, naacScenarioInputsSchema, nbaInputsSchema, nbaWhatIfSchema } = await import("@edulink/contracts");
     const { nbaTotals, simulateNaac } = await import("@/lib/accreditation-insights");
+    const { nbaFormatNamed, nbaWhatIfTotals } = await import("@/lib/nba-what-if");
     for (const s of await audited()) {
-      const rows = await db.iqacScenario.findMany({ where: { schoolId: s.id }, select: { id: true, kind: true, inputsJson: true, cgpa: true, marks: true, cycle: { select: { framework: true } } } });
+      const rows = await db.iqacScenario.findMany({ where: { schoolId: s.id }, select: { id: true, kind: true, year: true, programmeId: true, inputsJson: true, cgpa: true, marks: true, cycle: { select: { framework: true } } } });
       for (const r of rows) {
+        // One that names its format is worked on that format, for its own programme and year; the others by the former rules.
+        if (r.kind === "NBA" && nbaFormatNamed(r.inputsJson)) {
+          const w = nbaWhatIfSchema.safeParse(JSON.parse(r.inputsJson));
+          if (!w.success || r.year === null || w.data.programmeId !== r.programmeId) note("iqac-scenario", "FAIL", s.name, `scenario ${r.id}: its figures do not read`);
+          else if (r.marks === null || Math.abs(r.marks - nbaWhatIfTotals(r.year, w.data).total) > 0.001) note("iqac-scenario", "FAIL", s.name, `scenario ${r.id}: stored ${r.marks}, figures give ${nbaWhatIfTotals(r.year, w.data).total}`);
+          continue;
+        }
         if (r.kind === "NBA") {
           const inputs = nbaInputsSchema.safeParse(JSON.parse(r.inputsJson));
           if (!inputs.success) note("iqac-scenario", "FAIL", s.name, `scenario ${r.id}: its figures do not read`);
@@ -1269,7 +1403,9 @@ d("modules: the IQAC desk (4 October 2026)", () => {
           continue;
         }
         const inputs = naacScenarioInputsSchema.safeParse(JSON.parse(r.inputsJson));
-        const fw = NAAC_FRAMEWORKS[(r.cycle?.framework ?? "AFFILIATED_UG") as keyof typeof NAAC_FRAMEWORKS];
+        // On the metric list it was made on, which its figures name where that is one of 2023.
+        const listed = (JSON.parse(r.inputsJson) as { list?: string }).list ?? OLDER_LIST[(r.cycle?.framework ?? "AFFILIATED_UG") as keyof typeof OLDER_LIST];
+        const fw = NAAC_FRAMEWORKS[listed as keyof typeof NAAC_FRAMEWORKS];
         if (!inputs.success || !fw) note("iqac-scenario", "FAIL", s.name, `scenario ${r.id}: its figures do not read`);
         else if (r.cgpa === null || Math.abs(r.cgpa - simulateNaac(fw, inputs.data).cgpa) > 0.001) note("iqac-scenario", "FAIL", s.name, `scenario ${r.id}: stored ${r.cgpa}, figures give ${simulateNaac(fw, inputs.data).cgpa}`);
       }
@@ -1304,19 +1440,21 @@ d("modules: the IQAC desk (4 October 2026)", () => {
     expect(failsOf("punch-key")).toEqual([]);
   });
 
-  // The councils' returns (5 Oct 2026) are checked the same way: an NBA SAR is rebuilt for its own department.
+  // The councils' returns (5 Oct 2026) are checked the same way. An engineering report is not measured against today's
+  // records: its fingerprint is checked here with the others', and the rest under "nba-report" below.
   it("iqac-filing: a filing's hash is its body's, and regenerating it from the rows gives the figures it printed", async () => {
     const { buildFiling } = await import("@/lib/iqac-filings");
     for (const s of await audited()) {
       const filings = await db.collegeFiling.findMany({ where: { schoolId: s.id }, select: { id: true, kind: true, year: true, cycleId: true, departmentId: true, body: true, hash: true, figuresJson: true } });
       for (const f of filings) {
         if ((await sha(f.body)) !== f.hash) note("iqac-filing", "FAIL", s.name, `${f.kind} ${f.year}: the body no longer matches its hash`);
+        if (f.kind === "NBA_SAR") continue;
         const again = await buildFiling(s.id, f.kind as never, f.year, f.cycleId, f.departmentId);
         const stored = JSON.parse(f.figuresJson) as Record<string, number>;
         const moved = Object.keys({ ...stored, ...again.figures }).filter((k) => stored[k] !== again.figures[k]);
         if (moved.length) note("iqac-filing", "WARN", s.name, `${f.kind} ${f.year}: the records moved on since it was generated (${moved.slice(0, 5).map((k) => `${k} ${stored[k]}→${again.figures[k]}`).join(", ")})`);
       }
-      if (filings.length) note("iqac-filing", "INFO", s.name, `${filings.length} filing(s) regenerated and compared`);
+      if (filings.length) note("iqac-filing", "INFO", s.name, `${filings.length} filing(s) checked: every fingerprint, and all but the engineering reports regenerated and compared`);
     }
     expect(failsOf("iqac-filing")).toEqual([]);
   });
@@ -1324,7 +1462,8 @@ d("modules: the IQAC desk (4 October 2026)", () => {
   it("iqac-grievance: a grievance is due fifteen working days after it was filed; an anonymous survey names nobody; the disclosure is its snapshot", async () => {
     const { addWorkingDays } = await import("@/lib/iqac-rules");
     for (const s of await audited()) {
-      const grievances = await db.grievance.findMany({ where: { schoolId: s.id }, select: { id: true, filedAt: true, dueOn: true } });
+      // A ragging or a harassment complaint's day is worked out on each read (grievance-limits.ts), so its stored one is read by nothing.
+      const grievances = await db.grievance.findMany({ where: { schoolId: s.id, kind: { notIn: ["RAGGING", "HARASSMENT"] } }, select: { id: true, filedAt: true, dueOn: true } });
       for (const g of grievances) {
         const filed = new Date(g.filedAt.getTime() + 5.5 * 3_600_000).toISOString().slice(0, 10);
         if (g.dueOn !== addWorkingDays(filed, 15)) note("iqac-grievance", "FAIL", s.name, `grievance ${g.id}: due ${g.dueOn}, fifteen working days from ${filed} is ${addWorkingDays(filed, 15)}`);
@@ -1357,6 +1496,7 @@ d("modules: placement (4 October 2026)", () => {
   it("placement-season: a published season is what the offers and profiles give; internship credits stay within the policy", async () => {
     const { seasonDrift } = await import("@/lib/placement-analytics");
     const { AICTE_INTERNSHIP_BTECH } = await import("@edulink/contracts");
+    const { internshipRulesOf } = await import("@/lib/placement-internships");
     const audited = await alsoReading(["zz-vidya-college"]);
     for (const s of audited) {
       const seasons = await db.placementSeason.count({ where: { schoolId: s.id } });
@@ -1364,9 +1504,9 @@ d("modules: placement (4 October 2026)", () => {
       const credited = await db.internship.groupBy({ by: ["studentMembershipId"], where: { schoolId: s.id, status: "CREDITED" }, _sum: { credits: true } });
       // The 20 credits are AICTE's (the owner's decision on TA-469 and TA-495): read for a student of an AICTE programme and for one with no
       // seat, whom the library holds to it as before; a programme under another regulator stops at its own total credits, not checked here.
-      const seats = await db.studentProgramme.findMany({ where: { schoolId: s.id, studentMembershipId: { in: credited.map((c) => c.studentMembershipId) } }, select: { studentMembershipId: true, programme: { select: { regulator: true } } } });
-      const regulator = new Map(seats.map((x) => [x.studentMembershipId, x.programme.regulator]));
-      for (const c of credited) if ((regulator.get(c.studentMembershipId) ?? "AICTE") === "AICTE" && (c._sum.credits ?? 0) > AICTE_INTERNSHIP_BTECH.creditsMax) note("placement-season", "FAIL", s.name, `student ${c.studentMembershipId}: ${c._sum.credits} internship credits, past the policy's ${AICTE_INTERNSHIP_BTECH.creditsMax}`);
+      // Of AICTE's programmes the ceiling is for engineering and diplomas alone (RESEARCH-09).
+      const rules = await internshipRulesOf(credited.map((c) => c.studentMembershipId));
+      for (const c of credited) if (rules.get(c.studentMembershipId)?.kind === "AICTE" && (c._sum.credits ?? 0) > AICTE_INTERNSHIP_BTECH.creditsMax) note("placement-season", "FAIL", s.name, `student ${c.studentMembershipId}: ${c._sum.credits} internship credits, past the policy's ${AICTE_INTERNSHIP_BTECH.creditsMax}`);
       if (seasons || credited.length) note("placement-season", "INFO", s.name, `${seasons} season row(s) and ${credited.length} students' internship credits checked`);
     }
     expect(failsOf("placement-season")).toEqual([]);
@@ -1388,6 +1528,32 @@ d("modules: college admissions (G4-18, 5 October 2026)", () => {
     }
     expect(failsOf("admission-fee")).toEqual([]);
   });
+});
+
+d("modules: the engineering accreditation report (23 December 2026)", () => {
+  it("nba-report: a paper made again from the facts it keeps is the one on file, and the \"what if\" opens on the report's own marks", async () => {
+    const { auditNbaReports } = await import("./data-audit-nba");
+    for (const s of await alsoReading(["zz-vidya-college", "zz-shastri-college", "zz-visvesvaraya-college"])) {
+      const { papers, former, compared, found } = await auditNbaReports(db, s.id);
+      for (const f of found) note("nba-report", f.level, s.name, f.detail);
+      if (papers + former + compared) note("nba-report", "INFO", s.name, `${papers} report(s) made again from what they keep, ${former} in the former format read by fingerprint, ${compared} compared with the "what if"`);
+    }
+    expect(failsOf("nba-report")).toEqual([]);
+  });
+});
+
+d("modules: the approvals register and the case desk (24 December 2026)", () => {
+  /** The rules are in tests/data-audit-approvals-cases.ts, where each is told; tests/gap-samples.test.ts breaks each on purpose. Read at the audited schools, the demo colleges among them, and at the ZZ colleges. */
+  for (const { check, drift, read } of APPROVAL_AND_CASE_RULES) {
+    it(check, async () => {
+      for (const s of await alsoReading(["zz-vidya-college", "zz-shastri-college"])) {
+        const { checked, wrong } = await read(db, s.id);
+        for (const detail of wrong) note(check, drift ? "WARN" : "FAIL", s.name, detail);
+        if (checked) note(check, "INFO", s.name, `${checked} row(s) checked`);
+      }
+      expect(failsOf(check)).toEqual([]);
+    });
+  }
 });
 
 d("the audit's scope (S4B-3, 5 October 2026)", () => {

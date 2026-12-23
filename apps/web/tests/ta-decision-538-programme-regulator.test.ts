@@ -38,6 +38,7 @@ vi.mock("@/lib/tenancy", async (importOriginal) => ({
 }));
 
 import { saveProgramme } from "@/lib/academics";
+import { FORM_IDLE } from "@/lib/form-state";
 import { saveProgrammeRegulatorAction } from "@/app/(app)/admin/academics/actions";
 import { POST as programmesPost } from "@/app/api/v1/academics/programmes/route";
 import { ProgrammeRegulatorFields } from "@/components/academics/programme-regulator-fields";
@@ -144,7 +145,7 @@ describe("TA-538: a stream of several councils has no default regulator", () => 
     form.set("id", made.id);
     form.set("regulator", "INC");
     form.set("attendanceThreshold", "");
-    await expect(saveProgrammeRegulatorAction(form)).rejects.toThrow(/REDIRECT \/admin\/academics\/programmes\?done=academics\.saved/);
+    expect(await saveProgrammeRegulatorAction(FORM_IDLE, form)).toMatchObject({ ok: true, message: en("academics.saved") });
     const after = await rowOf("ZZOLD");
     expect(after).toMatchObject({ regulator: "INC", attendanceThreshold: 80, stream: "HEALTH_SCIENCES", code: "ZZOLD", name: "ZZ B.Sc. Nursing", intake: 40 });
     expect(JSON.parse(String(after?.exitPoints))).toEqual(exits);
@@ -182,7 +183,7 @@ describe("TA-538: the form says the threshold before saving", () => {
     const page = readFileSync("src/app/(app)/admin/academics/programmes/page.tsx", "utf8");
     expect(page).not.toContain("defaultRegulatorFor(st)");
     expect(page).toContain("<ProgrammeRegulatorFields streams={streams}");
-    expect(page).toContain("<form action={saveProgrammeRegulatorAction}");
+    expect(page).toContain("<ActionForm action={saveProgrammeRegulatorAction}");
     expect(page).toContain('t("streams.correctRegulator")');
   });
 

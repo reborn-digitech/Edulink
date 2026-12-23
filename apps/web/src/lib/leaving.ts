@@ -48,7 +48,7 @@ export async function recordOrScheduleLeaving(ctx: ActiveContext, membershipId: 
       if (!(await noDuesFor(student.id, "LEAVING")).completed) return { ok: false, errorKey: "collegeOffice.refuseNoDuesOpen" };
       if (!(input.leftOn && input.leftOn > todayKey(school.timezone))) {
         try {
-          await leaveCollege(ctx, student.id, { leftOn: input.leftOn || todayKey(school.timezone), reason: details.reason });
+          await leaveCollege(ctx, student.id, { leftOn: input.leftOn || todayKey(school.timezone), ...details });
         } catch (error) {
           if (error instanceof AccessError) return { ok: false, errorKey: error.key };
           throw error;

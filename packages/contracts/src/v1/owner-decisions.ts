@@ -34,6 +34,8 @@ export const settlementLineSchema = z.object({
   /** True for an instalment that fell due after the leaving day (a part-paid later instalment). */
   later: z.boolean(),
   choice: settlementChoiceSchema.nullable(),
+  /** What the State still owes on the line (a scholarship claimed and not paid yet): while it stands the balance is not cancelled. Left out where nothing is awaited. */
+  awaitedPaise: z.number().int().optional(),
 });
 
 export const leavingSettlementViewSchema = z.object({
@@ -113,7 +115,11 @@ export const previousSchoolSchema = z.object({
   attendanceMarked: z.number().int(),
   attendancePresent: z.number().int(),
   reportCardCount: z.number().int(),
+  /** A college's: the attendance is counted in lectures and the cards are its grade cards. Left out for a school. */
+  college: z.boolean().optional(),
   cards: z.array(previousSchoolCardSchema),
+  /** What an adult who left this college has not let the guardian reading see: no cards, or cards without their days. */
+  withheld: z.object({ results: z.boolean(), attendance: z.boolean() }).optional(),
 });
 
 export const previousSchoolsViewSchema = z.object({

@@ -78,6 +78,7 @@ export default async function HostelRollCallPage({ searchParams }: { searchParam
                       <input type="hidden" name="allotmentId" value={e.allotmentId} />
                       <span className="min-w-0 text-sm text-fg">
                         <span className="font-medium">{e.name}</span> <span className="text-fg-muted">· {t("hostel.roomBed", { room: e.roomNumber, bed: e.bed })}</span>
+                        {e.overdueSince ? <span className="block text-xs font-medium text-danger">{t("hostel.rollOverdue", { at: when(e.overdueSince, timeZone, locale) })}</span> : null}
                       </span>
                       <fieldset className="flex gap-3" disabled={Boolean(sheet.taken) || !canWrite}>
                         <legend className="sr-only">{e.name}</legend>

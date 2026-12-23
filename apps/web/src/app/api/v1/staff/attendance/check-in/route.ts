@@ -8,8 +8,8 @@ import { apiFailure, ok } from "@/lib/api-v1";
 export async function POST() {
   try {
     const ctx = await requireApiRole(...SIGNED_IN_STAFF_ROLES);
-    const { status, checkedInAt, late } = await checkIn(ctx);
-    return ok(staffCheckInSchema.parse({ status, checkedInAt: checkedInAt.toISOString(), late }));
+    const { status, checkedInAt, late, duty } = await checkIn(ctx);
+    return ok(staffCheckInSchema.parse({ status, checkedInAt: checkedInAt.toISOString(), late, ...(duty ? { duty } : {}) }));
   } catch (error) {
     return apiFailure(error, "api/v1/staff/attendance/check-in");
   }

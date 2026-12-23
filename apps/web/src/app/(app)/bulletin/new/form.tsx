@@ -416,7 +416,7 @@ export function ComposeForm({
               <option value="">{t("bulletin.audienceGradeAny")}</option>
               {grades.map((grade) => (
                 <option key={grade} value={grade}>
-                  {t("practice.classN", { n: grade })}
+                  {t("bulletin.audienceGradeN", { n: grade })}
                 </option>
               ))}
             </SelectField>

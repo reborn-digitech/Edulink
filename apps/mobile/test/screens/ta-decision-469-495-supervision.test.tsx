@@ -15,7 +15,7 @@ jest.mock("expo-router", () => ({ useRouter: () => mockRouter, usePathname: () =
 const atCollege = (role: RoleCode) => ({ ...me(role), contexts: [{ schoolId: "s1", schoolName: "ZZ Krishi College", role }], modules: ["ACADEMICS", "PLACEMENT"], institutionKind: "COLLEGE" });
 const internship = (id: string, over: Record<string, unknown> = {}) => ({ id, studentMembershipId: "m1", studentName: "ZZ Riya", companyName: "ZZ Seed Farm", kind: "INDUSTRY", from: "2026-07-01", to: "2026-08-15", hours: 240, credits: null, windowSemester: 8, supervisorName: "ZZ Sup", facultyMembershipId: "f1", facultyName: "ZZ Dr Faculty", diary: [], hasReport: true, reportFileId: null, industryGrade: "A", facultyVisitAt: null, vivaMarks: 40, status: "EVALUATED", needsDeclaration: false, hasDeclaration: false, declarationFileId: null, creditedAt: null, ...over });
 const rule = { creditsMin: 14, creditsMax: 20, hoursMin: 600, hoursMax: 700, windows: [2, 4, 6] };
-const AICTE_LINE = "The policy: 14 to 20 credits, 600 to 700 hours, in the windows after even semesters.";
+const AICTE_LINE = "The policy suggests 14 to 20 credits and 600 to 700 hours over a B.Tech, in the vacations after semesters 2 to 6; the college may choose other semesters.";
 const SCHEME_LINE = "Record the hours and the diary here; the credits follow the university's scheme for the programme.";
 
 describe("TA-469 and TA-495: the phone prints the internship rule that applies", () => {
@@ -46,5 +46,20 @@ describe("TA-469 and TA-495: the phone prints the internship rule that applies",
     await fireEvent.press(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findByText("The credits are 1 to 20.")).toBeTruthy();
     expect(calls().some((c) => c.line.startsWith("POST"))).toBe(false);
+  });
+
+  it("RESEARCH-09: for an MBA under AICTE it says that no ceiling is checked, and 24 credits are sent", async () => {
+    const mba = { rule: "SCHEME", creditsMax: 20, uncapped: true };
+    const { calls } = await mountStaff(<SupervisionScreen />, "TPO", {
+      "GET /api/v1/placement/internships": () => json({ internships: [internship("i3", mba)], creditsTotal: null, rule, ruleKinds: ["SCHEME"], uncapped: true, canDecide: true }),
+      "GET /api/v1/shared/people": () => json({ schoolId: "s1", schools: [{ id: "s1", name: "ZZ Krishi College" }], people: [] }),
+      "POST /api/v1/placement/internships/i3/evaluate": () => json(internship("i3", { ...mba, status: "CREDITED", credits: 24 })),
+    }, { me: atCollege("TPO") });
+    expect(await screen.findByText(/such as an MBA or an MCA, no ceiling is checked here/)).toBeTruthy();
+    await fireEvent.press(await screen.findByRole("button", { name: "Evaluate: ZZ Riya" }));
+    expect(screen.getByText("1 or more; recorded last, once the report, the grade and the viva are in.")).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("Credits"), "24");
+    await fireEvent.press(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/placement/internships/i3/evaluate")?.body).toMatchObject({ credits: 24 }));
   });
 });

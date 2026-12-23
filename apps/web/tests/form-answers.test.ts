@@ -103,8 +103,14 @@ describe("the panels answer in place (A3-journeys-27)", () => {
   const PANELS: [file: string, actions: string[]][] = [
     ["app/(app)/admin/exams/page.tsx", ["createSeriesAction", "addSlotAction"]],
     ["app/(app)/admin/academics/terms/page.tsx", ["saveTermAction", "createDivisionAction"]],
+    ["app/(app)/admin/academics/page.tsx", ["saveSettingsAction", "setFacultyDepartmentAction"]],
+    ["app/(app)/admin/academics/programmes/page.tsx", ["saveProgrammeAction", "saveProgrammeExitsAction", "saveProgrammeIntakeAction", "saveProgrammeRegulatorAction", "saveOutcomesAction", "saveSchemeAction", "saveAttainmentRulesAction", "saveCourseAction", "saveMappingAction"]],
     ["components/stream-records/practicals-panel.tsx", ["savePracticalsAction"]],
-    ["app/(app)/faculty/offerings/[offeringId]/page.tsx", ["saveComponentAction", "saveMarksAction"]],
+    ["components/academics/offering-form.tsx", ["saveOfferingAction"]],
+    // A course's other typed forms, the mentor's and the piece of work (23 Dec 2026).
+    ["app/(app)/faculty/offerings/[offeringId]/page.tsx", ["saveComponentAction", "saveMarksAction", "savePlanAction", "addItemAction", "reviewAction", "addSingleClassAction"]],
+    ["app/(app)/faculty/mentoring/page.tsx", ["mentoringNoteAction", "mentoringGroupAction"]],
+    ["app/(app)/faculty/work/offerings/[offeringId]/page.tsx", ["setWorkAction"]],
     ["app/(app)/exam-cell/page.tsx", ["createSessionAction"]],
     ["app/(app)/accounts/scholarships/page.tsx", ["createClaimAction", "updateClaimAction"]],
     ["components/hostel/family.tsx", ["requestLeaveAction"]],
@@ -117,6 +123,12 @@ describe("the panels answer in place (A3-journeys-27)", () => {
     ["app/(app)/library/catalogue/page.tsx", ["isbnListAction"]],
     ["app/(app)/hostel/rooms/page.tsx", ["moveBoarderAction"]],
     ["app/(app)/principal/staff/page.tsx", ["headDutyAction"]],
+    // MON-6 and MON-7 (December 2026): the bill, the salary and the slip.
+    ["app/(app)/admin/inventory/purchases/page.tsx", ["recordPurchaseAction"]],
+    ["app/(app)/admin/inventory/assets/page.tsx", ["createAssetAction"]],
+    ["app/(app)/admin/payroll/salaries/page.tsx", ["saveSalaryAction"]],
+    ["app/(app)/admin/payroll/runs/[month]/page.tsx", ["editSlipAction"]],
+    ["app/(app)/duties/teaching-practice/page.tsx", ["practiceSchoolAction", "practicePostingAction", "cancelPracticePostingAction", "lessonObservationAction"]],
   ];
   it.each(PANELS)("%s posts through <ActionForm>, which keeps the values and puts the refusal by its box", (file, actions) => {
     const text = read(file);
@@ -128,9 +140,10 @@ describe("the panels answer in place (A3-journeys-27)", () => {
 
   const ACTIONS: [file: string, actions: string[]][] = [
     ["app/(app)/admin/exams/actions.ts", ["createSeriesAction", "addSlotAction"]],
-    ["app/(app)/admin/academics/actions.ts", ["saveTermAction", "createDivisionAction"]],
+    ["app/(app)/admin/academics/actions.ts", ["saveTermAction", "createDivisionAction", "saveSettingsAction", "saveDepartmentAction", "setFacultyDepartmentAction", "saveProgrammeAction", "saveProgrammeExitsAction", "saveProgrammeIntakeAction", "saveProgrammeRegulatorAction", "saveOutcomesAction", "saveSchemeAction", "saveAttainmentRulesAction", "saveCourseAction", "saveMappingAction", "saveOfferingAction"]],
     ["app/(app)/admin/stream-records/actions.ts", ["savePracticalsAction"]],
-    ["app/(app)/faculty/actions.ts", ["saveComponentAction", "saveMarksAction"]],
+    ["app/(app)/faculty/actions.ts", ["saveComponentAction", "saveMarksAction", "savePlanAction", "addItemAction", "reviewAction", "addSingleClassAction", "mentoringNoteAction", "mentoringGroupAction"]],
+    ["app/(app)/faculty/work/actions.ts", ["setWorkAction"]],
     ["app/(app)/exam-cell/actions.ts", ["createSessionAction"]],
     ["app/(app)/accounts/actions.ts", ["createClaimAction", "updateClaimAction"]],
     // The hostel's new mess bill (owner-batch-item5) goes through the file's own run() over answerForm, held by the sixteen's rule below.
@@ -138,6 +151,9 @@ describe("the panels answer in place (A3-journeys-27)", () => {
     ["app/(app)/admin/transport/actions.ts", ["routeFeesAction"]],
     // owner-batch-item9: the library's and the hostel's new actions are held by the sixteen's rule below; the head's here.
     ["app/(app)/principal/staff/actions.ts", ["headDutyAction"]],
+    ["app/(app)/admin/inventory/actions.ts", ["recordPurchaseAction", "createAssetAction"]],
+    ["app/(app)/admin/payroll/actions.ts", ["saveSalaryAction", "editSlipAction"]],
+    ["app/(app)/duties/actions.ts", ["practiceSchoolAction", "practicePostingAction", "cancelPracticePostingAction", "lessonObservationAction"]],
   ];
   it.each(ACTIONS)("%s answers a FormState instead of redirecting", (file, actions) => {
     const text = read(file);

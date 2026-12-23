@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { LeaveDesk } from "@/screens/staff/leave";
-import { gated, json, mountStaff, refused } from "./staff-harness";
+import { gated, json, me, mountStaff, refused } from "./staff-harness";
 
 /** The screen's empty state has a door into the app's own tabs; the router is the harness's, so a test can read where it went. */
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
@@ -75,6 +75,15 @@ describe("the leave desk", () => {
     // The door out: the calendar, where approved leave shows who is away.
     await fireEvent.press(screen.getByRole("button", { name: "Calendar" }));
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/calendar");
+  });
+
+  it("says at a college who names the substitute, and at a school that cover is arranged (CAM-6)", async () => {
+    const nobody = { "GET /api/v1/admin/leave": () => json({ pending: [], decided: [], staff: [] }) };
+    const school = await mountStaff(<LeaveDesk />, "PRINCIPAL", nobody);
+    expect(await screen.findByText(/^Approving arranges cover for every class/)).toBeTruthy();
+    await school.unmount();
+    await mountStaff(<LeaveDesk />, "PRINCIPAL", nobody, { me: { ...me("PRINCIPAL"), institutionKind: "COLLEGE" } });
+    expect(await screen.findByText(/^Approving puts the lectures the applicant will miss on the Substitutions board/)).toBeTruthy();
   });
 
   it("a refusal is an alert with a retry", async () => {

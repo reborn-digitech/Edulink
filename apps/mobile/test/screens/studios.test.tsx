@@ -117,7 +117,7 @@ describe("the faculty's studios screen", () => {
     await waitFor(() =>
       expect(calls().find((c) => c.line === `POST ${FAC}/juries/${id("jury1")}/marks`)?.body).toEqual({
         // Only the row this juror touched (TA-151): ZZ Ananya's 74 is the server's, and is not sent back.
-        entries: [{ studentMembershipId: id("stu2"), marks: 58.5, remark: "ZZ late but complete" }],
+        entries: [{ studentMembershipId: id("stu2"), marks: 58.5, remark: "ZZ late but complete", was: null }],
       }),
     );
     expect(await screen.findByText("The marks are saved.")).toBeTruthy();
@@ -125,6 +125,16 @@ describe("the faculty's studios screen", () => {
     await waitFor(() => expect(calls().some((c) => c.line === `POST ${FAC}/juries/${id("jury1")}/sign`)).toBe(true));
     expect(await screen.findByText("The sheet is signed; the students are told.")).toBeTruthy();
     await waitFor(() => expect(calls().filter((c) => c.line === `GET ${FAC}`).length).toBe(3));
+  });
+
+  it("names a mark another juror changed meanwhile, which was left as it is (ODDS-01)", async () => {
+    const { calls } = await mountStaff(withToasts(<FacultyStudiosScreen />), "FACULTY", { [`GET ${FAC}`]: () => json(facultyPage()), [`POST ${FAC}/juries/${id("jury1")}/marks`]: () => json({ saved: 0, kept: [{ studentMembershipId: id("stu1"), name: "ZZ Ananya", marks: 80 }] }) }, { me: atArch("FACULTY") });
+    await fireEvent.changeText(await screen.findByLabelText("ZZ Ananya: Marks (of 100)"), "70");
+    await fireEvent.press(screen.getByRole("button", { name: "Save the marks" }));
+    await waitFor(() => expect(calls().find((c) => c.line === `POST ${FAC}/juries/${id("jury1")}/marks`)?.body).toEqual({ entries: [{ studentMembershipId: id("stu1"), marks: 70, remark: "ZZ confident parti", was: { marks: 74, remark: "ZZ confident parti" } }] }));
+    expect(await screen.findByText(/ZZ Ananya \(80\)/)).toBeTruthy();
+    // Nothing was written, so it does not say so.
+    expect(screen.queryByText("The marks are saved.")).toBeNull();
   });
 
   it("draws a signed sheet read-only with the band, and says so at a college without the stream", async () => {

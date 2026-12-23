@@ -12,6 +12,9 @@ import { parentMaySee } from "./student-consent";
 import { teachesClass } from "./tenancy";
 import { forSchool } from "./tenant-context";
 import { confidentialMinutes } from "./iqac-confidential";
+import { filesShownToHead } from "./visit-files";
+import { approvalFileFor } from "./approval-points";
+import { caseFileFor } from "./cases/access";
 
 /**
  * Per-file read authorisation.
@@ -47,7 +50,7 @@ export type FileAccess =
   // end meta-posting
   // figures (10 Oct 2026): a practice question's figure; shared, nothing personal, cached privately.
   | { allowed: true; kind: "quiz"; public: false }
-  | { allowed: true; kind: "assignment" | "submission" | "post" | "application" | "kyc" | "purchase" | "academics" | "scholarship" | "placement" | "iqac"; public: false }
+  | { allowed: true; kind: "assignment" | "submission" | "post" | "application" | "kyc" | "purchase" | "academics" | "scholarship" | "placement" | "iqac" | "case" | "conduct"; public: false }
   | { allowed: false; reason: "not-found" | "unauthenticated" | "forbidden" };
 
 const DENY: FileAccess = { allowed: false, reason: "not-found" };
@@ -119,6 +122,12 @@ export async function authorizeFileRead(
   fileId: string,
   session: ActiveContext | null,
 ): Promise<FileAccess> {
+  // ---- 0. a case's file (24 Dec 2026), before any other rule: a step's paper, a complaint's attachment, a confidential
+  // committee's minutes. lib/cases/access.ts alone says who opens one, and its NO is final, the uploader's own file too.
+  const ofCase = await caseFileFor(fileId, session);
+  if (ofCase === "NO") return session ? DENY : { allowed: false, reason: "unauthenticated" };
+  if (ofCase === "YES") return { allowed: true, kind: "case", public: false };
+
   // ---- 1. school logo: effectively public (sign-in page, invitation emails)
   const logo = await db.school.findFirst({
     where: { logoPath: fileId },
@@ -356,21 +365,31 @@ export async function authorizeFileRead(
     return DENY;
   }
 
+  // The code of conduct as a file (24 Dec 2026): the whole college reads it, every role.
+  const conduct = await db.conductCode.findFirst({ where: { fileId }, select: { schoolId: true } });
+  if (conduct) return membershipId && schoolId === conduct.schoolId ? { allowed: true, kind: "conduct", public: false } : DENY;
+
   // ---- 2g. the IQAC's documents (4 Oct 2026): evidence, minutes, a research
   // item's paper, an activity's report, a grievance's attachment, a portal's
   // acknowledgement — every file the IQAC module registered (IqacFile). The
   // college's IQAC desk (IQAC, the office, the principal) and the person who
-  // uploaded it, and an HOD for research and activity papers; nobody else,
+  // uploaded it, and an HOD for research and activity papers and for what the
+  // coordinator named on a visit of their department; nobody else,
   // so a student's grievance attachment never reaches a teacher.
-  const iqacFile = await db.iqacFile.findUnique({ where: { fileId }, select: { schoolId: true, uploadedByUserId: true, purpose: true } });
+  const iqacFile = await db.iqacFile.findUnique({ where: { fileId }, select: { id: true, schoolId: true, uploadedByUserId: true, purpose: true } });
   if (iqacFile) {
     if (iqacFile.uploadedByUserId === user.id) return { allowed: true, kind: "iqac", public: false };
     // A research paper or an activity's report is the department's record too: its HOD reads it.
     if (role === "HOD" && schoolId === iqacFile.schoolId && (iqacFile.purpose === "RESEARCH" || iqacFile.purpose === "ACTIVITY")) return { allowed: true, kind: "iqac", public: false };
+    // And a file that the coordinator named on a visit of the head's own department, for as long as the line stands (visit-files.ts).
+    if (role === "HOD" && membershipId && schoolId === iqacFile.schoolId && (await filesShownToHead({ schoolId, membershipId, userId: user.id }, [iqacFile.id])).has(iqacFile.id)) return { allowed: true, kind: "iqac", public: false };
     // A grievance's attachment is the office's and the head's alone, as its words are.
     if ((role === "ADMIN" || role === "PRINCIPAL") && schoolId === iqacFile.schoolId) return { allowed: true, kind: "iqac", public: false };
     // So are the minutes of an ICC or anti-ragging committee's meeting (TA-304), whatever purpose the file was first registered under.
     if (role === "IQAC" && iqacFile.purpose !== "GRIEVANCE" && schoolId === iqacFile.schoolId && !(await confidentialMinutes(iqacFile.schoolId, [fileId])).has(fileId)) return { allowed: true, kind: "iqac", public: false };
+    // A paper of the approvals register (24 Dec 2026): a council's letter, a reply, a receipt, a visit's report. The desk
+    // and the uploader above; and whoever is named on an open point, of any staff role, that point's letter and reply.
+    if (iqacFile.purpose === "APPROVAL" && schoolId === iqacFile.schoolId && (await approvalFileFor(fileId, session))) return { allowed: true, kind: "iqac", public: false };
     return DENY;
   }
 

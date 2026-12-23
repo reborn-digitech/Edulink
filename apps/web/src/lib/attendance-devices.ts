@@ -39,8 +39,9 @@ import type { ActiveContext } from "./session";
  *
  * WHAT A PUNCH NEVER DOES: overwrite. A pupil already marked that day (by a
  * teacher, or an earlier punch) and a member of staff already in (or marked
- * by the office) are ALREADY_MARKED; an OUT punch is LOGGED and nothing more;
- * a closed day, a code no badge names, a person outside the device's scope,
+ * by the office) are ALREADY_MARKED; an OUT punch is LOGGED and marks nothing
+ * (a college's register shows the day's last one); a closed day (but a
+ * college's own staff are kept as on duty), a code no badge names, a person outside the device's scope,
  * a pupil with no class register (a college student taught only in lectures)
  * and a punch older than PUNCH_RECENT_DAYS (or ahead of the clock) are each
  * kept with their outcome and change nothing.

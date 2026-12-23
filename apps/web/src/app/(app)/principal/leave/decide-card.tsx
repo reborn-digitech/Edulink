@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "@/lib/navigation";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
@@ -9,9 +10,10 @@ import { useToast } from "@/components/ui/toast";
 import { LEAVE_KIND_LABEL_KEY, LEAVE_STATUS_KEY, type LeaveKind, type LeaveStatus, type LeaveRow } from "@/lib/leave-kinds";
 import { actionError } from "@/lib/action-error";
 import { decide } from "./actions";
-import { useT } from "@/lib/i18n";
+import { useLocale, useT } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { formatDateKey } from "@/lib/dates";
+import { formatTimeRange } from "@/lib/school-day";
 import { PersonLink } from "@/components/person-link";
 import { fieldClass } from "@/components/ui/field-class";
 
@@ -42,11 +44,16 @@ export type GroupPick = {
   options: GroupOption[];
 };
 
+/** One lecture a college lecturer will miss on the leave days. */
+export type LectureMissed = { dateKey: string; startMinute: number; endMinute: number; courseCode: string; courseName: string; divisionName: string | null };
+
 export function DecideCard({
   request,
   staff,
   groups,
   classesCovered,
+  lectureCount,
+  lectures,
   balance,
 }: {
   request: LeaveRow;
@@ -66,15 +73,23 @@ export function DecideCard({
    * approving will write.
    */
   classesCovered: number;
+  /**
+   * A college lecturer's lectures on the leave days: how many, and the first
+   * of them. Approving writes no cover for these; the head of department names
+   * who takes each on the lecture board, and the choice here is shown there.
+   */
+  lectureCount: number;
+  lectures: LectureMissed[];
   /** The applicant's leave this year, from the staff record. Null when the desk has no record at all. */
   balance?: { entitlement: number | null; used: number; pending: number; remaining: number | null; thisRequest: number } | null;
 }) {
   const t = useT();
+  const locale = useLocale();
   const router = useRouter();
   const { toast } = useToast();
   const [pending, startTransition] = useTransition();
   const [cover, setCover] = useState(
-    staff.find((s) => s.name === request.nominatedName)?.membershipId ?? "",
+    staff.find((s) => s.membershipId === request.nominatedMembershipId)?.membershipId ?? "",
   );
   /** classId|subject → chosen membershipId ("" = follow the single picker). */
   const [groupCover, setGroupCover] = useState<Record<string, string>>({});
@@ -125,10 +140,10 @@ export function DecideCard({
           <p className="text-xs text-fg-muted">
             {request.toDateKey !== request.fromDateKey
               ? t("calendar.rangeTo", {
-                  from: formatDateKey(request.fromDateKey, { day: "numeric", month: "short" }),
-                  to: formatDateKey(request.toDateKey, { day: "numeric", month: "short" }),
+                  from: formatDateKey(request.fromDateKey, { day: "numeric", month: "short" }, locale),
+                  to: formatDateKey(request.toDateKey, { day: "numeric", month: "short" }, locale),
                 })
-              : formatDateKey(request.fromDateKey, { day: "numeric", month: "short" })}{" "}
+              : formatDateKey(request.fromDateKey, { day: "numeric", month: "short" }, locale)}{" "}
             ·{" "}
             {LEAVE_KIND_LABEL_KEY[request.kind as LeaveKind]
               ? t(LEAVE_KIND_LABEL_KEY[request.kind as LeaveKind])
@@ -137,7 +152,7 @@ export function DecideCard({
           {balance && (
             <p className="mt-1 text-xs" data-testid="leave-balance">
               {balance.entitlement === null ? (
-                <span className="text-fg-muted">{t("staff.deskNoEntitlement", { used: balance.used })}</span>
+                <span className="text-fg-muted">{t(balance.used === 1 ? "staff.deskNoEntitlementOne" : "staff.deskNoEntitlement", { used: balance.used })}</span>
               ) : (
                 <>
                   <span className={cn(balance.remaining !== null && balance.remaining - balance.thisRequest < 0 ? "text-danger" : "text-fg-muted")}>
@@ -164,10 +179,15 @@ export function DecideCard({
           <span className="block text-xs font-medium text-fg">{t("principal.whoCovers")}</span>
           <span className="mt-0.5 block text-xs text-fg-muted">
             {classesCovered === 0
-              ? t("principal.noCoverNeeded")
+              ? lectureCount === 0
+                ? t("principal.noCoverNeeded")
+                : ""
               : classesCovered === 1
                 ? t("principal.appliesToOne")
                 : t("principal.appliesToMany", { count: classesCovered })}
+            {lectureCount > 0
+              ? ` ${lectureCount === 1 ? t("principal.lecturesMissedOne") : t("principal.lecturesMissedMany", { count: lectureCount })}`
+              : ""}
             {request.nominatedName
               ? ` ${t("principal.theySuggested", { name: request.nominatedName })}`
               : ""}
@@ -175,7 +195,7 @@ export function DecideCard({
           <select
             value={cover}
             data-testid="leave-cover"
-            disabled={classesCovered === 0}
+            disabled={classesCovered === 0 && lectureCount === 0}
             onChange={(e) => setCover(e.target.value)}
             className={fieldClass("mt-1.5 disabled:opacity-60")}
           >
@@ -188,6 +208,28 @@ export function DecideCard({
             ))}
           </select>
         </label>
+
+        {lectureCount > 0 && (
+          <div className="mt-3 text-xs leading-relaxed text-fg-muted" data-testid="leave-lectures">
+            <p>
+              {t("principal.lecturesWhoNames")}{" "}
+              <Link href={`/admin/academics/substitutions?date=${lectures[0]!.dateKey}`} className="font-medium text-accent-strong hover:underline">
+                {t("principal.lecturesOpenBoard")}
+              </Link>
+            </p>
+            <details className="mt-2">
+              <summary className="cursor-pointer font-semibold text-fg">{t("principal.lecturesList")}</summary>
+              <ul className="mt-1 space-y-1">
+                {lectures.map((l) => (
+                  <li key={`${l.dateKey}|${l.startMinute}|${l.courseCode}|${l.divisionName ?? ""}`}>
+                    {[formatDateKey(l.dateKey, { weekday: "short", day: "numeric", month: "short" }, locale), formatTimeRange(l.startMinute, l.endMinute), `${l.courseCode} ${l.courseName}`, l.divisionName].filter(Boolean).join(" · ")}
+                  </li>
+                ))}
+              </ul>
+              {lectureCount > lectures.length && <p className="mt-1">{t("principal.lecturesFirst", { shown: lectures.length, total: lectureCount })}</p>}
+            </details>
+          </div>
+        )}
 
         {/* The combinations: one picker per (class, subject), each defaulting
             to the single choice above so naming one person still covers

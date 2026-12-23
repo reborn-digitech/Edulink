@@ -1,13 +1,15 @@
 import "server-only";
 import { audienceTokensFor, isTargetToken, studentTokensMany, targetToken } from "./college-audience";
 import type { AudienceTarget } from "@edulink/contracts";
-import { queueCircularDelivery, recordPostRead } from "./circulars";
+import { circularStaffWhere, queueCircularDelivery, recordPostRead } from "./circulars";
 import type { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { readJsonArray, writeJson, type MediaItem } from "./json";
 import { publish, channel } from "./realtime";
 import { notify } from "./notify";
 import { audit } from "./audit";
+import { isCollegeKind } from "./institution";
+import { institutionKindOf } from "./modules";
 import { AccessError, assertClassAccess } from "./tenancy";
 import { forSchool } from "./tenant-context";
 import { assertAppAdmin } from "./app-admin";
@@ -1676,9 +1678,11 @@ export async function ackReport(session: ActiveContext, postId: string): Promise
   const ackSet = new Set(acks.map((a) => a.userId));
 
   if (post.audience === "TEACHERS") {
-    // Staff notice: one group, every active teacher and admin by name.
+    // Staff notice: one group, every active teacher, admin and college member of staff by name. A college's list is
+    // the reach report's (circulars.ts), with the principal: two totals for one circular set the office looking.
+    const college = isCollegeKind((await institutionKindOf(schoolId)) ?? "SCHOOL");
     const staff = await db.membership.findMany({
-      where: { schoolId, role: { in: ["ADMIN", "TEACHER"] }, status: "ACTIVE", leftAt: null },
+      where: circularStaffWhere({ ...post, schoolId }, college ? undefined : ["ADMIN", "TEACHER"]),
       select: { userId: true, user: { select: { name: true, preferredName: true } } },
     });
     // A user with two staff memberships is still one reader.
@@ -1952,7 +1956,7 @@ export async function readPlatformPost(session: ActiveContext, postId: string) {
 
 /** The office of the publishing school and the author: who is told of a take-down and a restore. */
 async function tellSchool(schoolId: string, authorUserId: string, input: { titleKey: "notifTitle.postPlatformTakedown" | "notifTitle.postPlatformRestored"; body: string; url: string }) {
-  const admins = await db.membership.findMany({ where: { schoolId, role: "ADMIN", status: "ACTIVE" }, select: { userId: true } });
+  const admins = await db.membership.findMany({ where: { schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null }, select: { userId: true } });
   const told = new Set<string>([authorUserId, ...admins.map((m) => m.userId)]);
   for (const userId of told) {
     await notify({ userId, schoolId, kind: "POST", titleKey: input.titleKey, body: input.body, url: input.url }).catch(() => undefined);

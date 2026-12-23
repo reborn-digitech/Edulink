@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { AccessError } from "./tenancy";
+import { refuseAtACollege } from "./modules";
 import { audit } from "./audit";
 import { classCode } from "./codes";
 import { notify, notifyGuardians } from "./notify";
@@ -149,6 +150,8 @@ export function nextClassName(name: string, from: string | null, to: string | nu
 /** Every active class with its pupils and a suggested destination. */
 export async function promotionPlan(ctx: ActiveContext): Promise<PromotionClass[]> {
   const schoolId = requireAdmin(ctx);
+  // A college's division is a class each student's seat points to: moved here, the seats would keep pointing at an archived class.
+  await refuseAtACollege(schoolId, "promotion.refuseCollege");
 
   const [classes, school] = await Promise.all([
     db.class.findMany({
@@ -252,6 +255,7 @@ export async function promoteSchool(
   opts: { lastDayKey?: string } = {},
 ): Promise<PromotionResult> {
   const schoolId = requireAdmin(ctx);
+  await refuseAtACollege(schoolId, "promotion.refuseCollege");
   if (moves.length === 0) throw new AccessError("access.nothingToPromote");
 
   const fromIds = moves.map((m) => m.fromClassId);

@@ -169,7 +169,7 @@ describe("NAAC at ZZ Vidya", () => {
     const papers = ins.ranked.find((r) => r.code === "3.2.1")!;
     const t = base.facts.fullTimeTeachers!;
     const p0 = base.facts.papers!;
-    const s321 = evaluate("PAPERS_PER_TEACHER", base.facts).score;
+    const s321 = evaluate("PAPERS_PER_TEACHER", base.facts).score!;
     expect(papers.score).toBe(s321);
     expect(papers.nextStep!.units).toBe(Math.ceil(((Math.floor(s321) + 1) * t) / 4 - p0 - 1e-9));
     expect(papers.nextStep!.toScore).toBe(evaluate("PAPERS_PER_TEACHER", { ...base.facts, papers: p0 + papers.nextStep!.units }).score);
@@ -179,7 +179,7 @@ describe("NAAC at ZZ Vidya", () => {
     expect(papers.cta.code).toBe("RESEARCH");
     // 1.3.2, students on projects over students on the roll against 100 %: k = ⌈(⌊score⌋ + 1) ÷ 4 × students − on projects⌉.
     const projects = ins.ranked.find((r) => r.code === "1.3.2")!;
-    const s132 = evaluate("PROJECT_WORK_PCT", base.facts).score;
+    const s132 = evaluate("PROJECT_WORK_PCT", base.facts).score!;
     expect(projects.nextStep!.units).toBe(Math.ceil(((Math.floor(s132) + 1) / 4) * base.facts.studentsLatest! - base.facts.projectStudents! - 1e-9));
     expect(projects.cta.code).toBe("INTERNSHIPS");
     // Ranked by what one unit buys, most first.
@@ -388,7 +388,7 @@ describe("a part is never more than its whole in a saved scenario (audit of 5 Oc
     expect(res.status).toBe(422);
     const fw = NAAC_FRAMEWORKS[(await db.accreditationCycle.findUniqueOrThrow({ where: { id: F.cycle }, select: { framework: true } })).framework as keyof typeof NAAC_FRAMEWORKS];
     const code = fw.metrics.find((m) => m.formula === "PASS_PCT")!.code;
-    expect((await body(res)).error).toBe(`In ${code}, “Students who passed” cannot be more than “Students who appeared”.`);
+    expect((await body(res)).error).toBe(`In ${code}, “Final-year students who passed” cannot be more than “Final-year students who sat the examination”.`);
     expect(await db.iqacScenario.count({ where: { schoolId: ids.vidya, name } })).toBe(0);
     // At the whole it is saved.
     const atWhole = await scenariosPost(json("/api/v1/iqac/scenarios", { kind: "NAAC", cycleId: F.cycle, name, inputs: { facts: { ...base.facts, passed: 3, appeared: 3 }, ql: base.ql, nirf: null } }));

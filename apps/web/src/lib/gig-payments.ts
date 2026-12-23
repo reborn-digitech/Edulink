@@ -12,6 +12,8 @@ import type { GigGatewayTransport } from "./gig-gateway-env";
 import { open, seal, sealingAvailable } from "./secret-box";
 import { openPan, writePan } from "./pan";
 import { readJson } from "./json";
+import { isCollegeKind } from "./institution";
+import { institutionKindOf } from "./modules";
 import type { ActiveContext } from "./session";
 
 /**
@@ -1243,7 +1245,7 @@ export async function familyPayment(ctx: ActiveContext, paymentRowId: string): P
   return { paymentId: p.id, bookingId: p.bookingId, status: p.status as SessionPaymentStatus, amountPaise: p.amountPaise, receiptNumber: p.receiptNumber, bookingStatus: p.booking.status, refundedAt: p.refundedAt?.toISOString() ?? null, reason: p.reason, checkout };
 }
 
-export type ReceiptView = { paymentId: string; receiptNumber: string; status: SessionPaymentStatus; amountPaise: number; paidAt: string; gatewayPaymentId: string | null; title: string; startsAt: string; expertName: string; pupilName: string; payerName: string; /** The collecting party, as it stands today; the product's name until the operator sets one. */ collectedBy: string; refundedAt: string | null; refundedPaise: number };
+export type ReceiptView = { paymentId: string; receiptNumber: string; status: SessionPaymentStatus; amountPaise: number; paidAt: string; gatewayPaymentId: string | null; title: string; startsAt: string; expertName: string; pupilName: string; /** Whether the child is a college's student, whom the receipt calls a student. */ atCollege: boolean; payerName: string; /** The collecting party, as it stands today; the product's name until the operator sets one. */ collectedBy: string; refundedAt: string | null; refundedPaise: number };
 
 /**
  * The family's receipt for a seat the company collected for: the payer's
@@ -1254,11 +1256,11 @@ export type ReceiptView = { paymentId: string; receiptNumber: string; status: Se
 export async function familyReceipt(ctx: ActiveContext, paymentRowId: string): Promise<ReceiptView> {
   if (ctx.role !== "PARENT" && ctx.role !== "STUDENT") throw new AccessError("access.wrongRoleForThisAction");
   const own = ctx.role === "PARENT" ? { payerUserId: ctx.user.id } : { booking: { student: { userId: ctx.user.id } } };
-  const p = await db.sessionPayment.findFirst({ where: { id: paymentRowId, ...own }, select: { ...PAYMENT_SELECT, payer: { select: { name: true } }, expert: { select: { name: true } }, slot: { select: { title: true, startsAt: true } }, booking: { select: { student: { select: { user: { select: { name: true, preferredName: true } } } } } } } });
+  const p = await db.sessionPayment.findFirst({ where: { id: paymentRowId, ...own }, select: { ...PAYMENT_SELECT, payer: { select: { name: true } }, expert: { select: { name: true } }, slot: { select: { title: true, startsAt: true } }, booking: { select: { student: { select: { schoolId: true, user: { select: { name: true, preferredName: true } } } } } } } });
   if (!p) throw new AccessError("gigs.noSuchPayment", "NOT_FOUND");
   if (!p.receiptNumber || !p.paidAt || p.status === "INITIATED" || p.status === "FAILED") throw new AccessError("gigs.noReceiptYet");
   const company = await companyDetails();
-  return { paymentId: p.id, receiptNumber: p.receiptNumber, status: p.status as SessionPaymentStatus, amountPaise: p.amountPaise, paidAt: p.paidAt.toISOString(), gatewayPaymentId: p.paymentId, title: p.slot.title, startsAt: p.slot.startsAt.toISOString(), expertName: p.expert.name, pupilName: p.booking.student.user.preferredName ?? p.booking.student.user.name, payerName: p.payer.name, collectedBy: company.legalName ?? "Shalaghar", refundedAt: p.refundedAt?.toISOString() ?? null, refundedPaise: p.status === "REFUNDED" ? p.amountPaise : 0 };
+  return { paymentId: p.id, receiptNumber: p.receiptNumber, status: p.status as SessionPaymentStatus, amountPaise: p.amountPaise, paidAt: p.paidAt.toISOString(), gatewayPaymentId: p.paymentId, title: p.slot.title, startsAt: p.slot.startsAt.toISOString(), expertName: p.expert.name, pupilName: p.booking.student.user.preferredName ?? p.booking.student.user.name, atCollege: isCollegeKind(await institutionKindOf(p.booking.student.schoolId)), payerName: p.payer.name, collectedBy: company.legalName ?? "Shalaghar", refundedAt: p.refundedAt?.toISOString() ?? null, refundedPaise: p.status === "REFUNDED" ? p.amountPaise : 0 };
 }
 
 export type EarningRow = { paymentId: string; bookingId: string; title: string; startsAt: string; schoolName: string; amountPaise: number; commissionPaise: number; gstPaise: number; netPaise: number; status: SessionPaymentStatus; holdUntil: string | null; dueAt: string | null; releasedAt: string | null; paidOutAt: string | null; refundedAt: string | null; payoutId: string | null; reason: string | null };

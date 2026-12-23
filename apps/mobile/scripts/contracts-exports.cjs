@@ -38,6 +38,12 @@
  * the bundle gate runs on its export, fails if a contracts module carries a
  * getter.
  *
+ * When a release is bundled this is also where a contracts file loses the
+ * statements nothing the phone imports needs (scripts/contracts-cut.cjs, 23 Dec
+ * 2026): metro.config.js puts the cut's key into the transformer's settings,
+ * and with it there the file's text is the cut one; without it, as for a
+ * development server, the text is the file's own.
+ *
  * Plain CommonJS, because Metro's transform workers load it by path.
  */
 const fs = require("node:fs");
@@ -59,7 +65,10 @@ function optionsFor(filename, options) {
 }
 
 function transform(config, projectRoot, filename, data, options) {
-  return upstream().transform(config, projectRoot, filename, data, optionsFor(filename, options));
+  const key = config.edulinkContractsCut;
+  // Asked for here and not at the top: TypeScript's parser is loaded only by a worker that cuts a file.
+  const text = key && CONTRACTS_FILE.test(filename) ? require("./contracts-cut.cjs").cutFile(path.resolve(projectRoot, filename), data, key) : data;
+  return upstream().transform(config, projectRoot, filename, text, optionsFor(filename, options));
 }
 
 /** This file's text, for metro.config.js to put in the transformer's cache key. */

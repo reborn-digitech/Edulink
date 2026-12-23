@@ -42,6 +42,8 @@ export default async function PlacementHome({ searchParams }: { searchParams: Pr
           <Link className={LINK} href="/placement/companies">{t("placement.waitingRequirements", { count: home.requirementsWaiting })}</Link>
           <Link className={LINK} href="/placement/internships">{t("placement.waitingInternships", { count: home.internshipsWaiting })}</Link>
           <Link className={LINK} href="/placement/companies">{waitingCompaniesText(t, home.unverifiedCompanies)}</Link>
+          {tb.unmarkedOffers ? <Link className={LINK} href="/placement/drives">{t("placement.unmarkedOffersLine", { n: tb.unmarkedOffers })}</Link> : null}
+          {tb.internships?.offers ? <span className="text-fg-muted">{t("placement.internshipOffersLine", tb.internships)}</span> : null}
         </CardBody>
       </Card>
       <Card>

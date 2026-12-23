@@ -72,6 +72,7 @@ export default async function ParentAttendancePage({
    */
   if (chosen.college) {
     const rows = await familyLectureAttendance(session, selectedId);
+    const awayNotes = student.leftAt ? null : await listAbsenceNotes(session, selectedId);
     return (
       <div className="space-y-5">
         <Link href="/parent" className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg">
@@ -86,6 +87,7 @@ export default async function ParentAttendancePage({
             <AttendanceTable t={t} rows={rows} />
           </CardBody>
         </Card>
+        {awayNotes && <AbsenceNotesCard initial={awayNotes} college />}
         <p className="text-sm text-fg-muted">
           <Link href={`/parent/academics?child=${selectedId}`} className="font-medium text-accent hover:underline">{t("academics.familyTitle")}</Link>
         </p>

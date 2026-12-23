@@ -19,7 +19,9 @@ import type { ActiveContext } from "./session";
  *
  * WHO FILES: an active guardian of the child (assertGuardianAccess — the
  * stand-in teacher is one too, and the row says who filed it), or the pupil
- * for their own membership. WHO READS: the same, and the register.
+ * for their own membership. WHO READS: the same, and the register; at a
+ * college, which keeps no day register, whoever takes a lecture of that day
+ * (lectureSheet in academics-attendance.ts).
  *
  * DAYS ARE THE SCHOOL'S. A note is for today or a coming day in the
  * school's zone — the past is the register's — and at most NOTE_DAYS_AHEAD

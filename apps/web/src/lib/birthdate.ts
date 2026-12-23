@@ -16,6 +16,7 @@ import { countsUnderEighteen, markOfDate, storedMarkFollows, undatedMarksChecked
 import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import { accountsJoinedInto, writeUnlessJoinedSince } from "./joined-since";
 import { consume, OFFICE_BIRTHDATE_SAVES } from "./rate-limit";
+import { ownRecordPage } from "./own-pages";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -154,7 +155,7 @@ export async function setMemberBirthdate(
     kind: "SYSTEM",
     titleKey: "notifTitle.birthdateSet",
     bodyKey: after ? "notifBody.birthdateSet" : "notifBody.birthdateCleared",
-    url: member.role === "STUDENT" ? "/student/profile" : "/teacher/profile",
+    url: ownRecordPage(member.role),
   }).catch(() => {});
 
   // Nothing the telling throws reaches the office's answer: the date is written, and a failure there is logged.

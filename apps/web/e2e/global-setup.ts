@@ -118,7 +118,9 @@ export default async function globalSetup() {
   sessions.ADMIN.askedAboutPupilId = waiting?.studentMembershipId;
   sessions.PRINCIPAL.askedAboutPupilId = waiting?.studentMembershipId;
 
-  const expert = await db.expertProfile.findFirst({ where: { user: { email: { endsWith: "@zz.test" } } }, select: { userId: true } });
+  // The first ZZ expert by address, zz.expert1, as zz:token signs in: published and checked. With no order the pick was the database's own, and one
+  // that gave zz.expert4, still under review, left gig-sessions.spec.ts no form to fill on /expert/sessions.
+  const expert = await db.expertProfile.findFirst({ where: { user: { email: { endsWith: "@zz.test" } } }, orderBy: { user: { email: "asc" } }, select: { userId: true } });
   if (expert) sessions.EXPERT = { role: "EXPERT", cookie: await mint(expert.userId, "EXPERT", null) };
 
   // The module roles (3 Oct 2026), each a Northgate membership (zz-fixtures.ts buildModuleRoles), so the axe walk opens their homes.

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
+import { useCollege } from "@/lib/institution";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,6 +16,8 @@ import { Chips, formatDateKey, must, Refusal } from "./shared";
 type Reason = (typeof LEAVING_REASON_CODES)[number];
 type Conduct = (typeof LEAVING_CONDUCTS)[number];
 const REASON_KEY: Record<Reason, TranslationKey> = { TRANSFERRED: "people.transferred", GRADUATED: "people.graduated", LEFT: "people.leftOther" };
+/** A college student moves to another college or completes a programme, as their certificate says. */
+const COLLEGE_REASON_KEY: typeof REASON_KEY = { ...REASON_KEY, TRANSFERRED: "tc.collegeReasonTransferred", GRADUATED: "tc.collegeReasonGraduated" };
 const CONDUCT_KEY: Record<Conduct, TranslationKey> = { EXCELLENT: "tc.conductExcellent", GOOD: "tc.conductGood", SATISFACTORY: "tc.conductSatisfactory" };
 
 /** What the form sends: a blank line is left out, a blank day means today. */
@@ -67,7 +70,7 @@ export function Person() {
       const page = adminPeopleSchema.parse(unwrap(await api().get(personLookupPath(params))));
       const row = page.members.find((m) => m.membershipId === membershipId);
       if (!row) throw notHere;
-      return row;
+      return { ...row, government: page.government ?? false };
     },
   });
   if (!found.data) {
@@ -91,10 +94,11 @@ export function Person() {
  * everything typed here is printed on a paper they hand to the next school.
  * What it starts from is the directory's row as the server has it now.
  */
-function PersonFound({ row }: { row: PersonRow }) {
+function PersonFound({ row }: { row: PersonRow & { government: boolean } }) {
   // A child's record, a register, a message: private while on screen (no screenshots or screen recording on the phone).
   usePrivateScreen();
   const t = useT();
+  const college = useCollege();
   const { locale } = useLocale();
   const router = useRouter();
   const qc = useQueryClient();
@@ -209,7 +213,7 @@ function PersonFound({ row }: { row: PersonRow }) {
           <Text variant="sm" tone="muted">
             {t("people.leavingBody")}
           </Text>
-          <Chips label={t("people.leavingWhy")} value={reason} options={LEAVING_REASON_CODES.map((code) => ({ value: code, label: t(REASON_KEY[code]) }))} onChange={setReason} />
+          <Chips label={t("people.leavingWhy")} value={reason} options={LEAVING_REASON_CODES.map((code) => ({ value: code, label: t((college ? COLLEGE_REASON_KEY : REASON_KEY)[code]) }))} onChange={setReason} />
           <Chips label={t("tc.conductLabel")} value={conduct} options={[{ value: "" as Conduct | "", label: t("tc.conductNone") }, ...LEAVING_CONDUCTS.map((code) => ({ value: code as Conduct | "", label: t(CONDUCT_KEY[code]) }))]} onChange={setConduct} />
           <Field label={t("people.whereTheyWent")} hint={t("people.optional")} placeholder={t("people.destinationPlaceholder")} value={destination} onChangeText={setDestination} maxLength={160} />
           <Field label={t("people.lineForNextSchool")} hint={t("people.optionalFamilyReads")} value={note} onChangeText={setNote} maxLength={500} multiline />
@@ -221,6 +225,7 @@ function PersonFound({ row }: { row: PersonRow }) {
         <StaffLeaving
           membershipId={membershipId}
           name={name}
+          government={row.government}
           onLeft={() => {
             setLeft(true);
             refreshed();
@@ -426,7 +431,7 @@ const STAFF_REASON_KEY: Record<StaffReason, TranslationKey> = {
  * reason, through the door the web's row menu shares. A past day ends access at once; today or a later day is kept
  * and recorded the morning after it. Payroll pays them up to that day.
  */
-function StaffLeaving({ membershipId, name, onLeft, onKept }: { membershipId: string; name: string; onLeft: () => void; onKept: (day: string) => void }) {
+function StaffLeaving({ membershipId, name, government, onLeft, onKept }: { membershipId: string; name: string; government: boolean; onLeft: () => void; onKept: (day: string) => void }) {
   const t = useT();
   const { locale } = useLocale();
   const toast = useToast();
@@ -458,6 +463,7 @@ function StaffLeaving({ membershipId, name, onLeft, onKept }: { membershipId: st
     <Card title={t("people.staffLeavingTitle", { name })}>
       <Text variant="sm" tone="muted">
         {t("people.staffLeavingBody")}
+        {government ? "" : ` ${t("people.staffLeavingFullPay")}`}
       </Text>
       <Chips label={t("people.staffLeavingWhy")} value={reason} options={STAFF_LEAVING_REASONS.map((code) => ({ value: code, label: t(STAFF_REASON_KEY[code]) }))} onChange={setReason} />
       <Field label={t("people.staffLastDay")} hint={`${t("people.staffLastDayHint")} · YYYY-MM-DD`} value={lastDay} onChangeText={setLastDay} maxLength={10} keyboardType="numbers-and-punctuation" autoCapitalize="none" autoCorrect={false} error={issue} />

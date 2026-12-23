@@ -9,8 +9,10 @@ import { correctableRows, marksSheet } from "@/lib/exam-cell-marks";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CellOff, GRACE_STATUS_KEY, Hidden, Labelled, SessionFrame, day, marks } from "@/components/exam-cell/parts";
-import { correctMarkAction, enterMarksAction, importMarksAction, moderationNoteAction, proposeGraceAction } from "../../../actions";
+import { CellOff, Hidden, Labelled, SessionFrame, day, marks } from "@/components/exam-cell/parts";
+import { PartSheet } from "@/components/exam-cell/part-sheet";
+import { CorrectionCard, GraceCard } from "@/components/exam-cell/corrections";
+import { enterMarksAction, importMarksAction, moderationNoteAction } from "../../../actions";
 import { fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -23,7 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * External marks, a course at a time: each person enters the whole sheet
  * once, and a mark stands when two people agree. Or the university's result
  * file, pasted. After publication, a correction is a new version with a
- * reason. Grace is proposed here and decided by the principal.
+ * reason. Grace is proposed here and decided by the principal. A course with
+ * its own table of marks has a column for each examination part (PartSheet).
  */
 export default async function MarksPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ course?: string; ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
@@ -46,13 +49,14 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
           {s.marks.length === 0 ? <p className="text-sm text-fg-muted">{t("examCell.noMarksYet")}</p> : null}
           {s.marks.map((m) => (
             <Link key={m.courseId} href={`/exam-cell/sessions/${s.id}/marks?course=${m.courseId}`} className={`rounded-[var(--radius-md)] border px-3 py-2 text-sm ${m.courseId === courseId ? "border-accent text-accent-strong" : "border-border text-fg"}`}>
-              <span className="font-semibold">{m.code}</span> · {t("examCell.marksCounts", { matched: m.matched, expected: m.expected, mismatched: m.mismatched })}
+              <span className="font-semibold">{m.code}</span> · {m.parts === 0 ? t("examCell.marksFromCollege") : m.expected === 0 ? t("examCell.noMarksYet") : t(m.parts === undefined ? "examCell.marksCounts" : "examCell.marksCountsParts", { matched: m.matched, expected: m.expected, mismatched: m.mismatched })}
             </Link>
           ))}
         </CardBody>
       </Card>
 
-      {sheet ? (
+      {sheet?.parts ? <PartSheet t={t} sessionId={s.id} sheet={sheet} parts={sheet.parts} back={back} /> : null}
+      {sheet && !sheet.parts ? (
         <Card>
           <CardHeader title={[sheet.code, sheet.name].join(" ")} description={t("examCell.sheetHint", { external: marks(sheet.externalMaxMilli), internal: marks(sheet.internalMaxMilli) })} />
           <CardBody className="relative overflow-x-auto p-0" tabIndex={0} role="group">
@@ -96,7 +100,7 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
                       {sheet.canEnter ? (
                         <td className="px-3 py-2">
                           <input type="hidden" name="studentMembershipId" value={r.studentMembershipId} />
-                          <input name={`marks_${r.studentMembershipId}`} aria-label={t("examCell.yourEntryFor", { name: r.name })} placeholder={t("examCell.entryPlaceholder")} className={fieldClass("w-24")} />
+                          <input name={`marks_${r.studentMembershipId}`} aria-label={t("examCell.yourEntryFor", { name: r.name })} placeholder={t("examCell.entryPlaceholder")} className={fieldClass("w-32")} />
                         </td>
                       ) : null}
                     </tr>
@@ -119,6 +123,7 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
           <CardBody>
             <ActionForm action={importMarksAction} className="space-y-3">
               <Hidden fields={{ sessionId: s.id, back }} />
+              {s.marks.some((m) => m.parts !== undefined) ? <p className="text-sm text-fg-muted">{t("examCell.importHintParts")}</p> : null}
               <textarea name="text" required rows={6} placeholder="PRN,SEAT_NO,COURSE_CODE,INTERNAL,EXTERNAL" aria-label={t("examCell.importTitle")} className={fieldClass("font-mono text-xs")} />
               <Button type="submit" variant="secondary">
                 {t("examCell.import")}
@@ -128,74 +133,9 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
         </Card>
       ) : null}
 
-      {w && sheet && correctable.length > 0 ? (
-        <Card>
-          <CardHeader title={t(sheet.published ? "examCell.correctTitle" : "examCell.correctBeforeTitle")} description={t("examCell.correctHint")} />
-          <CardBody>
-            <ActionForm action={correctMarkAction} className="flex flex-wrap items-end gap-2">
-              <Hidden fields={{ sessionId: s.id, courseId: sheet.courseId, back }} />
-              <Labelled label={t("examCell.student")}>
-                <select name="studentMembershipId" className={fieldClass()}>
-                  {correctable.map((r) => (
-                    <option key={r.studentMembershipId} value={r.studentMembershipId}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
-              </Labelled>
-              <Labelled label={t("examCell.colExternal")}>
-                <input name="marks" required placeholder={t("examCell.entryPlaceholder")} className={fieldClass("w-28")} />
-              </Labelled>
-              <Labelled label={t("examCell.reason")}>
-                <input name="reason" required minLength={5} maxLength={300} className={fieldClass()} />
-              </Labelled>
-              <Button type="submit" size="sm">
-                {t("examCell.correct")}
-              </Button>
-            </ActionForm>
-          </CardBody>
-        </Card>
-      ) : null}
+      {w && sheet && correctable.length > 0 ? <CorrectionCard t={t} sessionId={s.id} sheet={sheet} rows={correctable} back={back} /> : null}
 
-      <Card>
-        <CardHeader title={t("examCell.graceTitle")} description={t("examCell.graceHint")} />
-        <CardBody className="space-y-3">
-          {s.graces.map((g) => (
-            <p key={g.id} className="text-sm">
-              {t("examCell.graceLine", { student: g.studentName, marks: g.marks, course: g.courseCode })} · <Badge tone={g.status === "APPROVED" ? "ok" : g.status === "REFUSED" ? "danger" : "warn"}>{t(GRACE_STATUS_KEY[g.status]!)}</Badge> {g.decidedAt ? day(g.decidedAt, locale) : ""}
-            </p>
-          ))}
-          {w && sheet ? (
-            <ActionForm action={proposeGraceAction} className="flex flex-wrap items-end gap-2">
-              <Hidden fields={{ sessionId: s.id, courseId: sheet.courseId, back }} />
-              <Labelled label={t("examCell.student")}>
-                <select name="studentMembershipId" className={fieldClass()}>
-                  {sheet.rows.map((r) => (
-                    <option key={r.studentMembershipId} value={r.studentMembershipId}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
-              </Labelled>
-              <Labelled label={t("examCell.graceMarks")}>
-                <input name="marks" type="number" step="0.5" min={0.5} max={20} required className={fieldClass("w-24")} />
-              </Labelled>
-              <Labelled label={t("examCell.graceRule")}>
-                <select name="rule" className={fieldClass()}>
-                  <option value="TO_PASS">{t("examCell.ruleTO_PASS")}</option>
-                  <option value="TO_CLASS">{t("examCell.ruleTO_CLASS")}</option>
-                </select>
-              </Labelled>
-              <Labelled label={t("examCell.reason")}>
-                <input name="reason" required minLength={5} maxLength={300} className={fieldClass()} />
-              </Labelled>
-              <Button type="submit" size="sm" variant="secondary">
-                {t("examCell.propose")}
-              </Button>
-            </ActionForm>
-          ) : null}
-        </CardBody>
-      </Card>
+      <GraceCard t={t} locale={locale} sessionId={s.id} graces={s.graces} sheet={w ? sheet : null} back={back} />
 
       <Card>
         <CardHeader title={t("examCell.moderationTitle")} />

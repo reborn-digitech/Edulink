@@ -1,4 +1,5 @@
 import { CWSN_NONE, PUPIL_CATEGORIES, PUPIL_RELIGIONS, PUPIL_STREAMS, type MotherTongue, type Nationality, type PupilRecordField } from "@edulink/contracts";
+import { categoryWords, recordedCategory } from "@/lib/category-seat";
 import { CWSN_TYPE_NAMES } from "@/lib/filing-codes";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
@@ -21,7 +22,7 @@ export function recordValueText(t: T, field: PupilRecordField, value: string | n
   if (field === "cwsnType") return value === CWSN_NONE ? t("pupilRecord.cwsnNone") : CWSN_TYPE_NAMES[value] ? `${value} — ${CWSN_TYPE_NAMES[value]}` : value;
   if (field === "motherTongue") return value in LANGUAGE_KEY ? t(LANGUAGE_KEY[value as MotherTongue]) : value;
   if (field === "nationality") return value in NATIONALITY_KEY ? t(NATIONALITY_KEY[value as Nationality]) : value;
-  if (field === "category") return (PUPIL_CATEGORIES as readonly string[]).includes(value) ? t(`pupilRecord.cat${value === "GENERAL" ? "General" : value}` as TranslationKey) : value;
+  if (field === "category") return (PUPIL_CATEGORIES as readonly string[]).includes(value) ? t(`pupilRecord.cat${value === "GENERAL" ? "General" : value}` as TranslationKey) : recordedCategory(value) ? categoryWords(t, value) : value;
   if (field === "religion") return (PUPIL_RELIGIONS as readonly string[]).includes(value) ? t(`pupilRecord.rel${value[0]}${value.slice(1).toLowerCase()}` as TranslationKey) : value;
   return value;
 }

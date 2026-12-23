@@ -17,6 +17,8 @@ import type { Endpoint } from "./types";
  * id no school holds (404), the way /contest/entries/{entryId} is. The suite
  * (tests/api-v1-office-year.test.ts) takes each happy path at a ZZ school.
  */
+/** Every institution kind but a college's (admin.ts SCHOOL_KINDS). */
+const SCHOOL_KINDS = c.INSTITUTION_KINDS.filter((kind) => !c.isCollegeKind(kind));
 const NONE = (what: string) => `zz-sweep-no-such-${what}`;
 
 export const OFFICE_YEAR: Endpoint[] = [
@@ -39,7 +41,7 @@ export const OFFICE_YEAR: Endpoint[] = [
   { method: "POST", path: "/api/v1/admin/calendar/closures/{holidayId}", summary: "Correct a closure, exam window or event on the calendar, every field sent", access: ["ADMIN"], request: c.closureCreateBodySchema, response: c.okSchema, emptyBodyStatus: 422, sample: `/api/v1/admin/calendar/closures/${NONE("closure")}` },
   { method: "DELETE", path: "/api/v1/admin/calendar/closures/{holidayId}", summary: "Take a closure, exam window or event off the calendar", access: ["ADMIN"], response: c.okSchema, emptyBodyStatus: 404, sample: `/api/v1/admin/calendar/closures/${NONE("closure")}` },
   // ---- the year-end promotion (GET /admin/classes/promotion is the plan) ----
-  { method: "POST", path: "/api/v1/admin/classes/promotion", summary: "Move the school up a year by the plan as decided: each class to a class, a new class, or out (graduates leave with a certificate), repeaters held back, single pupils sent elsewhere; one way", access: ["ADMIN"], request: c.promotionBodySchema, reach: "ownSchool", response: c.promotionDoneSchema, emptyBodyStatus: 422 },
+  { method: "POST", path: "/api/v1/admin/classes/promotion", summary: "Move the school up a year by the plan as decided: each class to a class, a new class, or out (graduates leave with a certificate), repeaters held back, single pupils sent elsewhere; one way; not offered at a college, whose students move by their own seats", access: ["ADMIN"], kinds: SCHOOL_KINDS, request: c.promotionBodySchema, reach: "ownSchool", response: c.promotionDoneSchema, emptyBodyStatus: 422 },
   // ---- a class's roll (admin/classes/[classId]/actions.ts) -----------------
   // Pupil 01 is on the sampled class's roll already, so putting them on it again revives nothing and adds no one: the sweep proves the 200 and changes nothing.
   { method: "POST", path: "/api/v1/admin/classes/{classId}/pupils", summary: "Put pupils of the school on a class's roll; one already there is a no-op, anyone who is not a pupil here is refused", access: ["ADMIN"], request: c.cohortAddBodySchema, reach: "ownSchool", response: c.cohortAddedSchema, emptyBodyStatus: 422, sample: (f) => (f.classId ? `/api/v1/admin/classes/${f.classId}/pupils` : null), sampleBody: (f) => (f.studentMembershipId ? { studentMembershipIds: [f.studentMembershipId] } : null) },

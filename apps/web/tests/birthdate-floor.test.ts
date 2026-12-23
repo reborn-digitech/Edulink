@@ -102,7 +102,7 @@ describe("a date of birth before 1900 is refused by the join, by admitPupils and
   });
 
   it("the staff record refuses a date of birth before 1900 with the sentence, and no record is made", async () => {
-    expect(await setStaffRecord(office(), ids.teacherSeat!, { birthdateKey: "1899-12-31" })).toEqual({ ok: false, errorKey: "common.birthdateBefore1900" });
+    expect(await setStaffRecord(office(), ids.teacherSeat!, { birthdateKey: "1899-12-31" })).toEqual({ ok: false, field: "birthdateKey", errorKey: "common.birthdateBefore1900" });
     expect(await record(), "the staff record").toBeNull();
   });
 
@@ -119,7 +119,7 @@ describe("a date of birth before 1900 is refused by the join, by admitPupils and
   });
 
   it("the staff record answers a joining date in the future with the joining date's sentence (a guard)", async () => {
-    expect(await setStaffRecord(office(), ids.teacherSeat!, { joinedOnKey: "2099-01-01" })).toEqual({ ok: false, errorKey: "staff.joinedInFuture" });
-    expect(await setStaffRecord(office(), ids.teacherSeat!, { serviceJoinedOnKey: "2099-01-01" })).toEqual({ ok: false, errorKey: "staff.joinedInFuture" });
+    expect(await setStaffRecord(office(), ids.teacherSeat!, { joinedOnKey: "2099-01-01" })).toEqual({ ok: false, field: "joinedOnKey", errorKey: "staff.joinedInFuture" });
+    expect(await setStaffRecord(office(), ids.teacherSeat!, { serviceJoinedOnKey: "2099-01-01" })).toEqual({ ok: false, field: "serviceJoinedOnKey", errorKey: "staff.joinedInFuture" });
   });
 });

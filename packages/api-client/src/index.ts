@@ -15,6 +15,11 @@ export type ApiClientOptions = {
   getToken: () => Promise<string | null> | string | null;
   /** Language for the `Accept-Language` header so errors come back readable. */
   getLocale?: () => string;
+  /**
+   * What the person is told when no answer came (status 0), in their language (24 Dec 2026): without it the screen printed
+   * the engine's own words, "signal is aborted without reason".
+   */
+  noAnswer?: () => string | undefined;
   /** Injectable for tests and for React Native's own fetch. */
   fetch?: typeof fetch;
   /**
@@ -89,7 +94,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     } catch (cause) {
       // Offline, DNS, a dropped connection, no answer in time: the caller gets a shape it can show,
       // never an exception it has to remember to catch.
-      return { ok: false, status: 0, error: cause instanceof Error ? cause.message : "Network error", code: "SERVER" };
+      return { ok: false, status: 0, error: options.noAnswer?.() || (cause instanceof Error ? cause.message : "Network error"), code: "SERVER" };
     } finally {
       clearTimeout(timer);
     }

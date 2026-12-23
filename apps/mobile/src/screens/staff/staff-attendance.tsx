@@ -13,7 +13,7 @@ import { useTheme } from "@/lib/theme";
 import { Note, Tabs } from "../family/shared";
 import { timeOf } from "../teacher/my-attendance";
 import { clock } from "../teacher/support";
-import { addDaysToKey, formatDateKey, parseClock, pct, roleLabel } from "./shared";
+import { addDaysToKey, formatDateKey, overWorkingDaysTone, parseClock, pct, roleLabel } from "./shared";
 
 /**
  * The staff register — the web's /admin/staff-attendance for the office and
@@ -126,10 +126,11 @@ function DayRegister({ date, onDate, onStaff }: { date: string | null; onDate: (
               straight on the light frame's tinted canvas measured under 4.5:1
               (CI run 36924208500, on Gandhi Jayanti, the first closed day the
               gate had seen). */}
+          {/* A weekly day off comes with an empty name: the day of the week is named. */}
           {d.closed ? (
             <Note tone="warn">
               <Text variant="sm" tone="warn">
-                {t("staffAttendance.closedDay", { name: d.closedName ?? t("staffAttendance.sunday") })}
+                {t("staffAttendance.closedDay", { name: d.closedName || formatDateKey(d.dateKey, locale, { weekday: "long" }) })}
               </Text>
             </Note>
           ) : null}
@@ -152,7 +153,7 @@ function DayRegister({ date, onDate, onStaff }: { date: string | null; onDate: (
                       {row.name}
                     </Text>
                     <Text variant="xs" tone="muted">
-                      {[roleLabel(t, row.role), source ?? (current ? null : t("staffAttendance.unmarked"))].filter(Boolean).join(" · ")}
+                      {[roleLabel(t, row.role), row.ownCheckInMinute != null ? t("staffAttendance.startsAt", { time: clock(row.ownCheckInMinute) }) : null, row.duty ? t("staffAttendance.duty") : null, source ?? (current ? null : t("staffAttendance.unmarked")), row.lastOutAt ? t("staffAttendance.lastOut", { time: timeOf(row.lastOutAt, locale) }) : null].filter(Boolean).join(" · ")}
                     </Text>
                     {row.onLeave ? (
                       <Text variant="xs" tone="accent">
@@ -278,6 +279,16 @@ function MonthView({ month, onMonth, onStaff }: { month: string | null; onMonth:
           <Text variant="xs" tone="subtle">
             {t("staffAttendance.workingDays", { count: d.workingDays })}
           </Text>
+          {d.rows.some((row) => row.overWorkingDays) ? (
+            <Text variant="xs" tone="subtle">
+              {t("staffAttendance.percentWorkingNote")}
+            </Text>
+          ) : null}
+          {d.councilMinimum ? (
+            <Text variant="xs" tone="subtle">
+              {t("staffAttendance.councilNote", { minimum: d.councilMinimum })}
+            </Text>
+          ) : null}
           {d.rows.length === 0 ? (
             <Empty icon="users" title={t("staffAttendance.nobody")} body={t("staffAttendance.nobodyBody")} action={<Button label={t("nav.staff")} variant="secondary" onPress={onStaff} />} />
           ) : (
@@ -285,11 +296,17 @@ function MonthView({ month, onMonth, onStaff }: { month: string | null; onMonth:
               <Row
                 key={row.membershipId}
                 title={row.name}
-                caption={`${roleLabel(t, row.role)} · ${t("attendance.presentShort")} ${row.present} · ${t("attendance.lateShort")} ${row.late} · ${t("attendance.absentShort")} ${row.absent} · ${t("staffAttendance.columnLeave")} ${row.onLeave}`}
+                caption={`${roleLabel(t, row.role)} · ${t("attendance.presentShort")} ${row.present} · ${t("attendance.lateShort")} ${row.late} · ${t("attendance.absentShort")} ${row.absent} · ${t("staffAttendance.columnLeave")} ${row.onLeave}${row.overWorkingDays ? ` · ${t("staffAttendance.columnUnmarked")} ${row.unmarked} · ${t("staffAttendance.columnPercentMarked")} ${pct(row.percent)}` : ""}${row.dutyDays ? ` · ${t("staffAttendance.columnDuty")} ${row.dutyDays}` : ""}`}
                 right={
-                  <Text variant="base" bold tone={row.percent === null ? "subtle" : row.percent < 75 ? "danger" : "fg"}>
-                    {pct(row.percent)}
-                  </Text>
+                  row.overWorkingDays ? (
+                    <Text variant="base" bold tone={row.overWorkingDays.percent === null ? "subtle" : overWorkingDaysTone(row.overWorkingDays, row.role === "FACULTY" || row.role === "HOD" ? d.councilMinimum : undefined)}>
+                      {pct(row.overWorkingDays.percent)}
+                    </Text>
+                  ) : (
+                    <Text variant="base" bold tone={row.percent === null ? "subtle" : row.percent < 75 ? "danger" : "fg"}>
+                      {pct(row.percent)}
+                    </Text>
+                  )
                 }
               />
             ))

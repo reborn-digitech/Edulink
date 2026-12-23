@@ -7,6 +7,7 @@ import { Card, Failed, Loading, Row, Screen, Stat, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { screenFor } from "@/lib/links";
 import { useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { openWeb } from "@/screens/family/shared";
@@ -18,8 +19,9 @@ import { formatDate } from "@/lib/dates";
  * 2026-10-04, G-4): the web's /principal/college as a card on the head's
  * phone home and a screen in the registrar's More, read from
  * GET /api/v1/principal/college — the same function as the web page, so the
- * two never disagree. The decisions are made on the web, on each module's
- * own page; a row opens it there and says so.
+ * two never disagree. Each decision is made on its module's own page: a row
+ * opens the phone's screen of that page where links.ts knows one that does it,
+ * and the web, saying so, only where there is none.
  */
 const APPROVAL_KEY: Record<PrincipalCollegeGlance["approvals"][number]["key"], TranslationKey> = {
   leave: "collegeHub.approvalLeave",
@@ -32,6 +34,9 @@ const APPROVAL_KEY: Record<PrincipalCollegeGlance["approvals"][number]["key"], T
   refundException: "collegeDesks.approvalRefund",
   expulsion: "collegeDesks.approvalExpulsion",
 };
+
+/** The phone's exam cell shows a grace proposal and cannot decide it, and its payroll shows no payslip of a shared run: the web does both. */
+const ON_WEB: readonly string[] = ["grace", "payroll"];
 
 /** True at a college whose ACADEMICS is on: the door's module, and the web's "is a college". */
 export function useIsCollege(): boolean {
@@ -68,6 +73,7 @@ function InsightsLine({ enabled }: { enabled: boolean }) {
 export function CollegeGlance({ d }: { d: PrincipalCollegeGlance }) {
   const t = useT();
   const th = useTheme();
+  const router = useRouter();
   const { locale } = useLocale();
   const waiting = d.approvals.filter((a) => a.count > 0);
   const money = (paise: number) => formatPaise(paise, locale);
@@ -75,27 +81,30 @@ export function CollegeGlance({ d }: { d: PrincipalCollegeGlance }) {
     <>
       <Card title={t("collegeHub.approvalsTitle")}>
         {waiting.length === 0 ? <Text tone="muted">{t("collegeHub.approvalsNone")}</Text> : null}
-        {waiting.map((a) => (
+        {waiting.map((a) => {
+          const screen = ON_WEB.includes(a.key) ? null : screenFor(a.href);
+          return (
           <Row
             key={a.key}
             title={t(APPROVAL_KEY[a.key], { count: a.count })}
-            caption={t("mobile.openOnWeb")}
+            caption={screen ? undefined : t("mobile.openOnWeb")}
             right={
               <Text variant="lg" bold tone="warn">
                 {a.count}
               </Text>
             }
-            onPress={() => openWeb(a.href)}
+            onPress={() => (screen ? router.push(screen as never) : openWeb(a.href))}
           />
-        ))}
+          );
+        })}
       </Card>
       <Card title={t("collegeHub.glanceTitle", { date: formatDate(d.today) })}>
         <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
-          {d.faculty ? <Stat label={t("collegeHub.facultyPresent")} value={d.faculty.closed ? "—" : t("collegeHub.ofTotal", { n: d.faculty.present, total: d.faculty.total })} tone="accent" /> : null}
+          {d.faculty ? <Stat label={t("collegeHub.facultyPresent")} value={d.faculty.closed ? "—"  : d.faculty.total === 0 ? t("staff.rosterEmpty") : t("collegeHub.ofTotal", { n: d.faculty.present, total: d.faculty.total })} tone="accent" /> : null}
           {d.fees ? <Stat label={t("collegeHub.feesCollected", { year: d.fees.year ?? "—" })} value={money(d.fees.collectedPaise)} tone={d.fees.outstandingPaise > 0 ? "warn" : "ok"} /> : null}
           {d.grievances ? <Stat label={t("collegeHub.grievances")} value={d.grievances.open} tone={d.grievances.overdue > 0 ? "danger" : "fg"} /> : null}
           {d.incidentsOpen !== null ? <Stat label={t("collegeHub.incidents")} value={d.incidentsOpen} /> : null}
-          {d.hostel ? <Stat label={t("collegeHub.hostel")} value={`${d.hostel.occupancyPercent} %`} /> : null}
+          {d.hostel ? <Stat label={t("collegeHub.hostel")} value={d.hostel.beds === 0 ? "—" : `${d.hostel.occupancyPercent} %`} /> : null}
           {d.predictor && d.predictor.cgpa !== null ? <Stat label={t("collegeHub.predictor")} value={`${d.predictor.cgpa.toFixed(2)} · ${d.predictor.grade ?? "—"}`} tone="accent" /> : null}
         </View>
         {/* Each figure's detail, named, under the tiles. */}

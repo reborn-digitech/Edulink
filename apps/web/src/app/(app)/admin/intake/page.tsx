@@ -28,7 +28,7 @@ export default async function IntakePage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title={t("intake.title")} description={t("intake.subtitle")} back={{ href: "/admin/people", label: t("intake.backToPeople") }} />
+      <PageHeader title={t("intake.title")} description={t(mark.college ? "intake.subtitleCollege" : "intake.subtitle")} back={{ href: "/admin/people", label: t("intake.backToPeople") }} />
 
 
       {/* The school's own state, said to the school: the refusal a linking
@@ -40,7 +40,7 @@ export default async function IntakePage() {
         </p>
       )}
 
-      <IntakeForm className="mt-7" classNames={classes.map((c) => c.name)} today={todayKey(school.timezone)} />
+      <IntakeForm className="mt-7" classNames={classes.map((c) => c.name)} today={todayKey(school.timezone)} college={mark.college} />
     </div>
   );
 }

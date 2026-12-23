@@ -16,6 +16,8 @@
  *     syllabus module's rule (behind when two or more weeks short).
  */
 
+import { FACULTY_DESIGNATIONS, STREAM_PRESETS, teachingHoursAsked, type AicteField, type AttainmentRules, type StreamCode, type TeachingHoursCouncil } from "@edulink/contracts";
+
 export type Mark = "PRESENT" | "ABSENT" | "LATE";
 
 export function attendedOf(marks: readonly string[]): { held: number; attended: number } {
@@ -77,18 +79,33 @@ export const creditsOf = (c: { creditsL: number; creditsT: number; creditsP: num
 /** The share of a component's maximum that counts as attaining its outcomes. */
 export const ATTAINMENT_TARGET_PERCENT = 60;
 
-/** The NBA's levels: 3 when 70 % or more of the students reach the target, 2 at 60 %, 1 at 50 %, else 0. */
-export function attainmentLevel(reached: number, assessed: number): number | null {
+/**
+ * What a course counts by until the college sets its own figures (NBA-02). The final examination's share has no figure
+ * here on purpose: it is the college's to choose, and until then the final examination is not counted.
+ */
+export const DEFAULT_ATTAINMENT: AttainmentRules = { finalPercent: null, targetPercent: ATTAINMENT_TARGET_PERCENT, level3: 70, level2: 60, level1: 50, surveyPercent: 20 };
+
+/** The NBA's levels: 3 when 70 % or more of the students reach the target, 2 at 60 %, 1 at 50 %, else 0, or at the college's own shares. */
+export function attainmentLevel(reached: number, assessed: number, at: Pick<AttainmentRules, "level3" | "level2" | "level1"> = DEFAULT_ATTAINMENT): number | null {
   if (assessed <= 0) return null;
-  const share = (reached / assessed) * 100;
-  return share >= 70 ? 3 : share >= 60 ? 2 : share >= 50 ? 1 : 0;
+  const reaches = (percent: number) => reached * 100 >= percent * assessed;
+  return reaches(at.level3) ? 3 : reaches(at.level2) ? 2 : reaches(at.level1) ? 1 : 0;
 }
 
-/** Direct and indirect combined, 80:20 as most affiliating universities ask; the direct alone while the exit survey is not in. */
-export function combinedLevel(direct: number | null, indirect: number | null): number | null {
+/** The marks' part of a level: internal and final by the college's share, or the one there is; never the internal where the college counts the final examination alone. */
+export function marksLevel(internal: number | null, final: number | null, finalPercent: number | null): number | null {
+  if (!finalPercent) return internal;
+  if (final === null) return finalPercent === 100 ? null : internal;
+  if (internal === null) return final;
+  return Math.round(internal * (100 - finalPercent) + final * finalPercent) / 100;
+}
+
+/** Direct and indirect combined, 80:20 as most affiliating universities ask unless the college sets another share; the direct alone while the exit survey is not in. */
+export function combinedLevel(direct: number | null, indirect: number | null, surveyPercent: number = DEFAULT_ATTAINMENT.surveyPercent): number | null {
+  if (surveyPercent === 0) return direct;
   if (direct === null) return indirect;
   if (indirect === null) return direct;
-  return Math.round((direct * 0.8 + indirect * 0.2) * 100) / 100;
+  return Math.round(direct * (100 - surveyPercent) + indirect * surveyPercent) / 100;
 }
 
 /** A programme outcome's attainment: the course outcomes mapped to it, weighted by the mapping's level (1–3). */
@@ -126,9 +143,64 @@ export function coverage(planned: number, taught: number, elapsed: number): { ex
 /** Two weekly slots clash when they fall on the same weekday and period. */
 export const slotKey = (s: { weekday: number; periodId: string }) => `${s.weekday}|${s.periodId}`;
 
-/** A faculty member's weekly load against the college's band. */
-export function loadState(hours: number, min: number, max: number): "UNDER" | "WITHIN" | "OVER" {
-  return hours > max ? "OVER" : hours < min ? "UNDER" : "WITHIN";
+/** A programme as the councils' norms are looked up: its council, and its stream (the college's only one where none is on it). */
+export type NormProgramme = { regulator: string; stream: string | null; code?: string; name?: string; level?: string; durationYears?: number };
+
+/** The council whose teaching hours a programme's teachers are held to: null where the stream's own council (pharmacy, law, architecture…) sets hours that are not held here. */
+function hoursCouncil(p: NormProgramme): TeachingHoursCouncil | null {
+  const own = p.stream ? STREAM_PRESETS[p.stream as StreamCode]?.regulators[0] : undefined;
+  if (own && own !== "AICTE" && own !== "UGC") return null;
+  return p.regulator === "AICTE" || p.regulator === "UGC" ? p.regulator : null;
+}
+
+/** …and of a teacher of several programmes: one programme of another council leaves the teacher to the college's own band. */
+export function hoursCouncilOf(programmes: readonly NormProgramme[]): TeachingHoursCouncil | null {
+  const councils = programmes.map(hoursCouncil);
+  if (!councils.length || councils.includes(null)) return null;
+  return councils.includes("AICTE") ? "AICTE" : "UGC";
+}
+
+/** No stream is of design or of planning, so such a course is known by its name: "Machine design" of an M.Tech is neither. */
+const DESIGN = /\b[BM]\.?\s?Des(ign)?\b|\b(bachelor|master)s? of design\b/i;
+const PLANNING = /\b[BM]\.?\s?Plan(ning)?\b|\b(bachelor|master)s? of (\w+ (and \w+ )?)?planning\b/i;
+
+/**
+ * The row of AICTE's table of teachers for a programme. BCA and MCA are of the management stream and have its numbers.
+ * An integrated planning course asks two different numbers in its earlier and later years, so it is not worked out here;
+ * nor is architecture, whose council's number is not among the norms held.
+ */
+export function aicteFieldOf(p: NormProgramme): AicteField | null {
+  if (p.regulator !== "AICTE") return null;
+  const called = `${p.code ?? ""} ${p.name ?? ""}`;
+  if (PLANNING.test(called)) return p.level === "UG" && (p.durationYears ?? 4) > 4 ? null : "PLANNING";
+  if (DESIGN.test(called)) return "DESIGN";
+  return p.stream === "ENGINEERING" || p.stream === "MANAGEMENT" ? p.stream : null;
+}
+
+/**
+ * A BBA, BCA or BMS recorded under the UGC: AICTE approves these courses, whatever stream the college keeps them in
+ * (ADMIT-05). Known by the degree's letters or its name; an integrated law degree (BBA LL.B.) answers to the Bar Council.
+ */
+export function underUgcButAicte(p: { code: string; name: string; regulator: string; level: string }): boolean {
+  if (p.regulator !== "UGC" || p.level !== "UG") return false;
+  const called = `${p.code} ${p.name}`.replace(/\./g, "");
+  return !/\bLL\s?B\b/i.test(called) && /\b(BBA|BCA|BMS)\b|\bbachelors? (of|in) (business administration|computer applications?|management studies)\b/i.test(called);
+}
+
+export type TeacherLoad = { state: "UNDER" | "WITHIN" | "OVER"; norm: number | null; short?: number; otherDuties?: boolean };
+
+/**
+ * A faculty member's weekly hours against the fewest the council asks of the rank, or, where it names none or no rank is
+ * on record, against the college's own band. A council sets no most: the college's holds, but never below what is asked.
+ */
+export function loadState(hours: number, band: { min: number; max: number }, asked: { council: TeachingHoursCouncil | null; designation: string | null; otherDuties: boolean }): TeacherLoad {
+  const rank = FACULTY_DESIGNATIONS.find((d) => d === asked.designation) ?? null;
+  const norm = asked.council ? teachingHoursAsked(asked.council, rank, asked.otherDuties) : null;
+  const min = norm ?? band.min;
+  const state = hours < min ? "UNDER" : hours > Math.max(band.max, min) ? "OVER" : "WITHIN";
+  if (norm === null) return { state, norm };
+  // Said only where it lowers the hours: a principal's six stay six.
+  return { state, norm, short: Math.max(0, norm - hours), otherDuties: norm < teachingHoursAsked(asked.council!, rank, false)! };
 }
 
 /** Marks typed by a person ("7.5", "AB" for absent) in tenths; undefined when it is not a number. */

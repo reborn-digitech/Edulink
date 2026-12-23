@@ -5,9 +5,11 @@ import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { todayKey } from "./dates";
 import { readJsonArray } from "./json";
+import { AccessError } from "./access-error";
 import { deskCaller } from "./duty-desks";
+import { named, ofUnit, takeOffRegister } from "./iqac-facts/activities";
 import { currentRecordsYear } from "./stream-records";
-import { corpsSummary } from "./stream-summaries";
+import { corpsLeftOn, corpsSummary } from "./stream-summaries";
 import type { ActiveContext } from "./session";
 
 /**
@@ -21,7 +23,9 @@ import type { ActiveContext } from "./session";
  *
  * The officer (a FACULTY or HOD holding NSS_OFFICER or NCC_OFFICER) and the
  * office write; the head reads. Under module IQAC, the activity register's.
- * Only enrolled students may be named on an activity.
+ * Only enrolled students may be named on an activity. Leaving the college ends
+ * the place in the unit on the same day (corpsLeftOn): such a student is off
+ * the roll and its count, and stays in the history with the day they left.
  */
 
 const DUTY: Record<CorpsCode, DutyCode> = { NSS: "NSS_OFFICER", NCC: "NCC_OFFICER" };
@@ -32,20 +36,22 @@ export async function corpsDesk(ctx: ActiveContext, corps: CorpsCode): Promise<C
   const school = await db.school.findUniqueOrThrow({ where: { id: c.schoolId }, select: { timezone: true } });
   const year = currentRecordsYear(school.timezone);
   const w = academicYearWindow(year);
-  const [enrolled, students, activities, summary] = await Promise.all([
-    db.corpsEnrolment.findMany({ where: { schoolId: c.schoolId, corps, leftOn: null }, orderBy: { enrolledOn: "asc" }, select: { studentMembershipId: true, unit: true, enrolledOn: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } }),
+  const [rows, students, activities, summary] = await Promise.all([
+    db.corpsEnrolment.findMany({ where: { schoolId: c.schoolId, corps }, orderBy: { enrolledOn: "asc" }, select: { studentMembershipId: true, unit: true, enrolledOn: true, leftOn: true, student: { select: { leftAt: true, user: { select: { name: true, preferredName: true } } } } } }),
     db.membership.findMany({ where: { schoolId: c.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null }, take: 2000, select: { id: true, user: { select: { name: true, preferredName: true } } } }),
-    db.activity.findMany({ where: { schoolId: c.schoolId, kind: corps, at: { gte: w.from, lte: w.to } }, orderBy: { at: "desc" }, select: { id: true, title: true, at: true, hours: true, camp: true, participantIdsJson: true } }),
+    db.activity.findMany({ where: { schoolId: c.schoolId, kind: corps, at: { gte: w.from, lte: w.to } }, orderBy: { at: "desc" }, select: { id: true, title: true, at: true, hours: true, camp: true, theme: true, participantIdsJson: true } }),
     corpsSummary(c.schoolId, corps, year),
   ]);
+  const roll = rows.map((e) => ({ studentMembershipId: e.studentMembershipId, name: nameOf(e.student.user), unit: e.unit, enrolledOn: e.enrolledOn, leftOn: corpsLeftOn(e, school.timezone) }));
   const hoursBy = new Map(summary.perStudent.map((s) => [s.studentMembershipId, s.hours]));
   return {
     corps,
     year,
     canEdit: c.role === "ADMIN" || c.holder,
-    enrolled: enrolled.map((e) => ({ studentMembershipId: e.studentMembershipId, name: nameOf(e.student.user), unit: e.unit, enrolledOn: e.enrolledOn, hours: hoursBy.get(e.studentMembershipId) ?? 0 })).sort((a, b) => a.name.localeCompare(b.name)),
+    enrolled: roll.flatMap(({ leftOn, ...e }) => (leftOn === null ? [{ ...e, hours: hoursBy.get(e.studentMembershipId) ?? 0 }] : [])).sort((a, b) => a.name.localeCompare(b.name)),
+    left: roll.flatMap((e) => (e.leftOn === null ? [] : [{ ...e, leftOn: e.leftOn, hours: hoursBy.get(e.studentMembershipId) ?? 0 }])).sort((a, b) => b.leftOn.localeCompare(a.leftOn) || a.name.localeCompare(b.name)),
     students: students.map((s) => ({ membershipId: s.id, name: nameOf(s.user) })).sort((a, b) => a.name.localeCompare(b.name)),
-    activities: activities.map((a) => ({ id: a.id, title: a.title, at: a.at, hours: a.hours ?? 0, camp: a.camp, participants: readJsonArray<string>(a.participantIdsJson).length })),
+    activities: activities.map((a) => ({ id: a.id, title: a.title, at: a.at, hours: a.hours ?? 0, camp: a.camp, participants: readJsonArray<string>(a.participantIdsJson).length, nationalDay: a.theme === "NATIONAL_DAY" })),
     summary,
     hoursPerYear: NSS_HOURS_PER_YEAR,
   };
@@ -133,7 +139,7 @@ export async function leaveCorps(ctx: ActiveContext, corps: CorpsCode, input: { 
 }
 
 /** An activity of the unit — on a day not in the future, every participant enrolled on that day — written as the IQAC register's Activity row of that kind. */
-export async function addCorpsActivity(ctx: ActiveContext, corps: CorpsCode, input: { title: string; at: string; hours: number; camp: boolean; participantMembershipIds: string[] }): Promise<{ id: string }> {
+export async function addCorpsActivity(ctx: ActiveContext, corps: CorpsCode, input: { title: string; at: string; hours: number; camp: boolean; participantMembershipIds: string[]; nationalDay?: boolean }): Promise<{ id: string }> {
   const c = await writer(ctx, corps);
   if (input.at > c.today) throw new RuleRefusal("duties.corps.refuseFutureDay", 422, undefined, "at");
   const ids = [...new Set(input.participantMembershipIds)];
@@ -141,14 +147,31 @@ export async function addCorpsActivity(ctx: ActiveContext, corps: CorpsCode, inp
   if (ids.length) {
     // Enrolled on the activity's day (TA-380), not today: a volunteer who has since left is credited the camp they went
     // to, and one who joined after it is not.
-    const enrolled = await db.corpsEnrolment.count({ where: { schoolId: c.schoolId, corps, studentMembershipId: { in: ids }, enrolledOn: { lte: input.at }, OR: [{ leftOn: null }, { leftOn: { gte: input.at } }] } });
+    const rows = await db.corpsEnrolment.findMany({ where: { schoolId: c.schoolId, corps, studentMembershipId: { in: ids }, enrolledOn: { lte: input.at } }, select: { leftOn: true, student: { select: { leftAt: true } } } });
+    const enrolled = rows.filter((r) => (corpsLeftOn(r, c.timezone) ?? input.at) >= input.at).length;
     if (enrolled !== ids.length) {
       // One never enrolled is told so; one enrolled, but not on that day, is told to enrol with the day they joined.
       const ever = await db.corpsEnrolment.count({ where: { schoolId: c.schoolId, corps, studentMembershipId: { in: ids } } });
       throw new RuleRefusal(ever === ids.length ? "duties.corps.refuseNotEnrolledOn" : "duties.corps.refuseNotEnrolled", 422, undefined, "participantMembershipIds");
     }
   }
-  const row = await db.activity.create({ data: { schoolId: c.schoolId, kind: corps, title: input.title.trim(), at: input.at, participants: ids.length, participantIdsJson: JSON.stringify(ids), hours: input.hours, camp: input.camp, createdByUserId: c.userId }, select: { id: true } });
+  const row = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    // Hours are added line by line, so a second line of one activity would give its students the hours twice. Asked and written under one lock, as two may press at once.
+    await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`corps-activity:${c.schoolId}:${corps}`}))`;
+    const thatDay = await tx.activity.findMany({ where: { schoolId: c.schoolId, kind: corps, at: input.at }, select: { kind: true, title: true, hours: true } });
+    if (thatDay.some((a) => ofUnit(a) && named(a.title) === named(input.title))) throw new RuleRefusal("duties.corps.refuseSameActivity", 409, undefined, "title");
+    return tx.activity.create({ data: { schoolId: c.schoolId, kind: corps, title: input.title.trim(), at: input.at, participants: ids.length, participantIdsJson: JSON.stringify(ids), hours: input.hours, camp: input.camp, theme: input.nationalDay ? "NATIONAL_DAY" : null, createdByUserId: c.userId }, select: { id: true } });
+  });
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "duties.corps.activity", targetType: "Activity", targetId: row.id, meta: { corps, at: input.at, participants: ids.length, hours: input.hours, camp: input.camp } });
   return row;
+}
+
+/** Take off an activity of the unit entered wrongly: the hours it gave its students go with it. One the IQAC wrote on its register, without hours, is removed there. */
+export async function removeCorpsActivity(ctx: ActiveContext, corps: CorpsCode, activityId: string): Promise<{ id: string }> {
+  const c = await writer(ctx, corps);
+  const a = await db.activity.findFirst({ where: { id: activityId, schoolId: c.schoolId, kind: corps }, select: { id: true, kind: true, at: true, participants: true, hours: true } });
+  if (!a || !ofUnit(a)) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  await takeOffRegister(c, a, "duties.corps.remove");
+  return { id: a.id };
 }

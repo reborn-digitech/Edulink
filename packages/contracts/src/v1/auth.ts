@@ -104,6 +104,8 @@ export const meSchema = z.object({
    * session. An older server says nothing, which reads as a school.
    */
   institutionKind: institutionKindSchema.nullable().default(null),
+  /** A guardian whose children are all at colleges: the phone leaves out the entries of a school alone. Absent for every other role and on an older server. */
+  childrenAtCollegesOnly: z.boolean().optional(),
   /**
    * Whether the operator has checked the ACTIVE school (decision 0013): the intake screen says what waits for the check
    * while it has not. Null with no school on the session; absent from an older server, which draws no line.
@@ -127,6 +129,12 @@ export const meSchema = z.object({
    * college's codes, still reads the answer; it ignores this field and shows the entries as before.
    */
   adminDuties: z.array(adminDutySchema).default([]),
+  /**
+   * The committees on which this person sits now with a confirmed seat (24 Dec 2026): ICC, ANTI_RAGGING. Apart from
+   * `duties`, whose list a phone in use reads strictly, and as plain strings. Optional: an older server says nothing, and
+   * then there is no Cases tab.
+   */
+  committeeSeats: z.array(z.string()).optional(),
   /**
    * The platform features the operator has switched on (15 Oct 2026; v1/platform-features.ts), for this
    * person: the phone hides a feature's tabs, menu entries and screens by it. Optional: an answer from a
