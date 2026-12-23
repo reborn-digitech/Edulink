@@ -12,13 +12,13 @@ import { TermsControls } from "./terms-controls";
 
 /**
  * SUBSCRIPTION AND PREMIUM, the operator's card on a school's page (decision 0010; the brief's §2.3, phase 5): the Shalaghar
- * subscription a student a year and how it is priced, the premium add-on's switches (no price of premium is shown, as no
- * bill carries it: decision 0012, point 27), free until or renews on, the year at today's prices, last count (rule 8), the
- * last change, Record payment, and, collapsed, the status and dates for correcting a record entered wrongly (the
- * children). C2's lines stand beside the premium switches: a plan not asked for, a plan's feature switched off for
- * everyone, Vidura not switched on for the school (with its switch one press away). Terms not set: what it pays from
- * before, Set terms, no estimate. Every line is the server's (src/lib/terms-sentences.ts); the recording line and the
- * standing acts come with phases 12 and 13.
+ * subscription a student a year and how it is priced, the premium add-on's switches (the card shows no price of premium,
+ * as no bill carries it: decision 0012, point 27; its sheet still sets premium's terms until the switches go), free until
+ * or renews on, the year at today's prices, last count (rule 8), the last change, Record payment, and, collapsed, the
+ * status and dates for correcting a record entered wrongly (the children). C2's lines stand beside the premium switches:
+ * a plan not asked for, a plan's feature switched off for everyone, Vidura not switched on for the school (with its
+ * switch one press away). Terms not set: what it pays from before, Set terms, no estimate. Every line is the server's
+ * (src/lib/terms-sentences.ts); the recording line and the standing acts come with phases 12 and 13.
  */
 export async function TermsCard({
   session,

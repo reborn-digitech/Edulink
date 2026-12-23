@@ -245,7 +245,7 @@ export const operatorOnboardBodySchema = z.object({
    * has no Teachers switch, and a Teachers tick there is refused by name. They make nothing else: not the terms' newer path,
    * nor a notice, nor an entry in the school's log (point 26).
    */
-  plansOpen: z.object({ students: z.boolean(), teachers: z.boolean() }).strict().optional(),
+  plansOpen: z.object({ students: z.boolean().optional(), teachers: z.boolean().optional() }).strict().optional(),
   freeMonths: freeMonthsSchema.optional(),
   /**
    * A college's tier (§2.5; phase 6): its plan, found by the tier's code or made in the onboarding's own transaction when

@@ -351,7 +351,8 @@ export class PlanChangedMeanwhile extends Error {
  * the row, compared and set on the row as read (decision 0010; C4 point 4: they were two calls with no comparison), so a
  * change committed meanwhile is never written over; with `expect`, a switch that no longer stands as the form read it is
  * refused. Both throw PlanChangedMeanwhile. `preview` checks the change and says whether it would change anything,
- * writing nothing (plan-ask.ts answers what it would do through premium).
+ * writing nothing (plan-ask.ts answers what the move would do: who holds the plan, whether it can be bought and, for the
+ * Student and Teacher plans, at how many schools it can lock someone).
  */
 export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts: { preview?: boolean; scope?: { schoolIds: string[] } } = {}): Promise<{ plan: OperatorPersonPlan; changed: boolean; activeMoved: boolean }> {
   assertOperator(ctx);

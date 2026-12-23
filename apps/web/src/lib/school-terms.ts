@@ -54,7 +54,9 @@ import type { ActiveContext } from "./session";
  *
  * The operator alone writes here (assertSuperuser). Each write is one transaction, compared and set against what the
  * form read, with its audit rows inside it: the operator's log (no school) and, for a school's terms, the school's own
- * log, which its safety centre shows. The office and the head are told, best-effort, after the write: when premium goes
+ * log, which its safety centre shows. Onboarding's two enrolment switches (writePlansOpenAtOnboarding) are not compared:
+ * they go into a row onboarding's own transaction has just made, so that nothing stands to compare, and onboarding's own
+ * row audits them. The office and the head are told, best-effort, after the write: when premium goes
  * on or off or the terms are set or moved; never about a note, and never a school whose terms are not set about a
  * price. RECORDED, never collected (decision 0003). Nothing here opens or closes a door: no school's premium covers
  * anyone (decision 0012, decision 1), and the read-only pause comes with the lock (phase 12).
@@ -466,7 +468,8 @@ export async function plansOpenForSchools(session: ActiveContext, schoolIds: str
 /**
  * WHO MAY ENROLL HERE, AND THE SCHOOL'S PRICE FOR EACH PLAN (decision 0012, decisions 2, 6 and 7 and points 13, 18 and
  * 26): this file is the one writer of School.studentPlanOpen, teacherPlanOpen and the six plan-price columns, which a
- * fence test holds (tests/plans-open-columns-fence.test.ts): this function sets them, and at a restore
+ * fence test holds (tests/plans-open-columns-fence.test.ts): this function sets them, at onboarding
+ * writePlansOpenAtOnboarding sets the two switches of the school onboarding makes, and at a restore
  * takeOffPlanPricesAtRestore takes off a setting that no longer stands against our price. The operator's alone. Tied to nothing else (invariant 4): it reads the
  * school's kind and nothing of its status, its recording, its terms or its renewal, so a school whose terms are not
  * set, or that is Suspended or Ended, takes it as any other. A college has no Teachers switch and no Teacher price.
@@ -594,9 +597,10 @@ export class RemovalMovedOn extends Error {
  * WHO MAY ENROLL AT A SCHOOL ONBOARDING MAKES (decision 0012, point 29): its two switches, written by this file, the one
  * writer of these columns (decision 0012, invariant 7), inside onboarding's own transaction. A college has no Teachers
  * switch: a Teachers tick there was refused before the transaction began. It writes no entry in the school's log and tells
- * nobody (point 26); onboarding's operator row names the ticks.
+ * nobody (point 26); onboarding's operator row names the ticks. The operator's alone, as every writer here is.
  */
-export async function writePlansOpenAtOnboarding(tx: unknown, schoolId: string, kind: string | null, ticks: { students: boolean; teachers: boolean }): Promise<void> {
+export async function writePlansOpenAtOnboarding(session: ActiveContext, tx: unknown, schoolId: string, kind: string | null, ticks: { students: boolean; teachers: boolean }): Promise<void> {
+  assertSuperuser(session);
   const t = tx as typeof db;
   await t.school.update({ where: { id: schoolId }, data: { studentPlanOpen: ticks.students, teacherPlanOpen: ticks.teachers && !isCollegeKind(kind) }, select: { id: true } });
 }

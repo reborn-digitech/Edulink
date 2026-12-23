@@ -152,8 +152,8 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
         </CardBody>
       </Card>
 
-      {/* Subscription and premium (decision 0010; §2.3): both parts, the switches, the year, Record payment; the old card's
-          status and dates, for corrections, collapsed inside it. */}
+      {/* Subscription and premium (decision 0010; §2.3): the subscription, the bill's one part (decision 0012, point 27), the
+          premium switches, the year, Record payment; the old card's status and dates, for corrections, collapsed inside it. */}
       {record && (
         <TermsCard session={session} schoolId={school.id} oldPlan={plans.find((p) => p.id === school.planId) ?? null} modules={modules} sheet={sheet}>
           <p className="mb-3 text-xs text-fg-muted">

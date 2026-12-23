@@ -15,7 +15,7 @@ function oneSwitch(body: TermsBody): { role: "students" | "teachers"; on: boolea
   return roles.length === 1 ? { role: roles[0]!, on: premium[roles[0]!]! } : null;
 }
 
-/** GET /api/v1/operator/schools/{schoolId}/terms — the school's subscription and premium terms, worked out on read, with its standing, the year's bill and C2's lines beside its premium switches. */
+/** GET /api/v1/operator/schools/{schoolId}/terms — the school's subscription terms, worked out on read, its premium switches and their terms, its standing, the year's bill (its subscription alone) and the lines beside its premium switches. */
 export async function GET(_request: Request, { params }: { params: Promise<{ schoolId: string }> }) {
   try {
     const ctx = await requireApiOperator();

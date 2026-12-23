@@ -18,7 +18,8 @@ import { consoleFmt } from "@/app/root/subscriptions/fmt";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies } from "../tests/stubs/next-headers";
 import { onboardSchool, previewOnboarding } from "@/lib/subscriptions";
-import { readOffer, readSchoolTerms } from "@/lib/school-terms";
+import { readOffer, readSchoolTerms, writePlansOpenAtOnboarding } from "@/lib/school-terms";
+import { AccessError } from "@/lib/access-error";
 import { setActivePlansForTests } from "@/lib/person-plans";
 import { addDaysToKey, todayKey } from "@/lib/dates";
 import { onboardLookAction, onboardPreviewAction, onboardSchoolAction } from "@/app/root/actions";
@@ -146,7 +147,8 @@ describe("onboarding with the school's terms", () => {
     const months = (await readOffer()).freeMonths;
     expect({ discount: row.subscriptionDiscountBps, price: row.subscriptionPricePaise, set: row.termsSetAt !== null, due: keyOf(row.subscriptionDueAt) }).toEqual({ discount: 2_000, price: null, set: true, due: renewalFrom(today, months) });
     expect(await onboardSchool(ctx, body({ kind: "COLLEGE", subscription: { mode: "OWN_PRICE", pricePaise: 15_000 } }), NOW)).toEqual({ ok: false, errorKey: "root.termsOwnPriceAtCollege" });
-    expect(await onboardSchool(ctx, body({ kind: "COLLEGE", plansOpen: { students: true, teachers: true } }), NOW)).toEqual({ ok: false, errorKey: "root.teacherPlanOpenAtCollege" });
+    // On the newer path (free months sent) and on today's (a trial): the same refusal by name.
+    expect(await onboardSchool(ctx, body({ kind: "COLLEGE", freeMonths: 6, plansOpen: { students: true, teachers: true } }), NOW)).toEqual({ ok: false, errorKey: "root.teacherPlanOpenAtCollege" });
     expect(await onboardSchool(ctx, body({ kind: "COLLEGE", trial: true, plansOpen: { students: false, teachers: true } }), NOW)).toEqual({ ok: false, errorKey: "root.teacherPlanOpenAtCollege" });
   });
   it("without the new fields, today's rule exactly: a thirty-day trial, terms not set, and nobody may enroll, each tick off unless sent", async () => {
@@ -372,6 +374,34 @@ describe("the second review of phase 6 (review-phases-6-8-2026-11-22.md)", () =>
     const answer = (await res.json()) as { code?: string; issues?: Record<string, string> };
     expect({ status: res.status, code: answer.code, field: Object.keys(answer.issues ?? {}) }).toEqual({ status: 422, code: "BAD_REQUEST", field: ["premium"] });
     expect(await db.school.count({ where: { name: sent.name } })).toBe(0);
+    // The form's save, which parses with the door's contract, refuses it in the form's own sentence, and makes no school.
+    const saved = body({ premium: { students: true, teachers: false } } as unknown as Partial<OperatorOnboardBody>);
+    expect(await onboardSchoolAction(saved)).toEqual({ ok: false, error: translator("en")("root.onboardInvalid") });
+    expect(await db.school.count({ where: { name: saved.name } })).toBe(0);
+  });
+
+  it("the operator's onboarding row names who may enroll, on the newer path and on today's, and nothing of it reaches the school's own log or a notice (decision 0012, point 26)", async () => {
+    const ctx = await operator();
+    for (const extra of [{ freeMonths: 6 }, { trial: true }] as Partial<OperatorOnboardBody>[]) {
+      const label = JSON.stringify(extra);
+      const result = await onboardSchool(ctx, body({ ...extra, plansOpen: { students: true, teachers: false } }), NOW);
+      if (!("schoolId" in result)) throw new Error(`refused: ${JSON.stringify(result)}`);
+      const row = await db.auditLog.findFirstOrThrow({ where: { action: "superuser.school.onboard", schoolId: null, targetId: result.schoolId }, select: { meta: true } });
+      expect((JSON.parse(String(row.meta)) as { plansOpen?: unknown }).plansOpen, label).toEqual({ students: true, teachers: false });
+      const own = await db.auditLog.findMany({ where: { schoolId: result.schoolId }, select: { action: true, meta: true } });
+      expect(own.filter((r) => r.action === "superuser.school.plansOpen" || /plansOpen|studentPlanOpen|teacherPlanOpen/.test(String(r.meta))), label).toEqual([]);
+      expect(await db.notification.count({ where: { schoolId: result.schoolId } }), label).toBe(0);
+    }
+  });
+
+  it("the writer of who may enroll at onboarding is the operator's alone: given a session that is not the operator's, it refuses and writes neither switch (decision 0012, invariant 7)", async () => {
+    const ctx = await operator();
+    const result = await onboardSchool(ctx, body({ freeMonths: 6 }), NOW);
+    if (!("schoolId" in result)) throw new Error(`refused: ${JSON.stringify(result)}`);
+    // The operator's own session with its operator's mark taken off: the one field the check reads.
+    const notOperator = { ...ctx, user: { ...ctx.user, isSuperuser: false } } as ActiveContext;
+    await expect(writePlansOpenAtOnboarding(notOperator, db, result.schoolId, null, { students: true, teachers: true })).rejects.toBeInstanceOf(AccessError);
+    expect(await db.school.findUniqueOrThrow({ where: { id: result.schoolId }, select: { studentPlanOpen: true, teacherPlanOpen: true } })).toEqual({ studentPlanOpen: false, teacherPlanOpen: false });
   });
 
 });

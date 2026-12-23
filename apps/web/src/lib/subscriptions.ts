@@ -1045,7 +1045,7 @@ export async function onboardSchool(session: ActiveContext, input: OperatorOnboa
         if (!created.ok) throw new Refused(created);
         const schoolId = created.schoolId;
         // Who may enroll, through the one writer of those switches (decision 0012, invariant 7), in this transaction.
-        if (plansOpen.students || plansOpen.teachers) await writePlansOpenAtOnboarding(tx, schoolId, input.kind ?? null, plansOpen);
+        if (plansOpen.students || plansOpen.teachers) await writePlansOpenAtOnboarding(session, tx, schoolId, input.kind ?? null, plansOpen);
 
         let partnerId: string | null = null;
         if (input.commission && "partnerId" in input.commission) partnerId = input.commission.partnerId;

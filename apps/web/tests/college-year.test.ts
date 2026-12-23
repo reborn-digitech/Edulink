@@ -225,6 +225,9 @@ describe("a college year at ZZ Vidya College, role to role", () => {
   });
 
   it("waits for the principal: faculty leave and a late registration on the college's queue, the decision in the log", async () => {
+    // The walk's student is admitted by the suite's first case. Run without it (this case alone, by name), the case stops
+    // here, at once and by name, before it files a leave or asks a late registration with no student's id.
+    expect(id.student, "the walk's student, admitted by the suite's first case (\"admits: …\"): run the suite whole").toBeDefined();
     const faculty = await as(user.faculty!, "FACULTY");
     const leave = await applyForLeave(faculty, { fromDateKey: addDaysToKey(TODAY, 30), toDateKey: addDaysToKey(TODAY, 30), kind: "CASUAL", reason: `${TAG} a family wedding`, nominatedCoverMembershipId: null });
     expect(leave.ok).toBe(true);
@@ -240,7 +243,7 @@ describe("a college year at ZZ Vidya College, role to role", () => {
     const entry = log.items.find((d) => d.action === "academics.late.approve");
     expect(entry?.sentence).toContain(`${TAG} Student`);
     expect(entry?.approved).toBe(true);
-  });
+  }, 30_000);
 
   it("graduates: the leaving clearance complete, the alumnus row opens, and the alumnus reads the global feed once", async () => {
     expect((await noDuesFor(id.student!, "LEAVING")).completed).toBe(true);

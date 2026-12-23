@@ -436,6 +436,17 @@ describe("no school's premium covers its people (decision 0012, decision 1)", ()
       await db.user.deleteMany({ where: { id: holder } });
     }
   });
+
+  it("a pupil under eighteen at a school enabled for its students, whose premium is on, asks the guardian and is not refused: the ask is told, as anywhere the sale for a child is open", async () => {
+    // An ask made today by an earlier case is this suite's own: its notice is taken back first, so that this ask stands alone.
+    await db.notification.deleteMany({ where: { userId: id.guardian, titleKey: "passes.notifAsk" } });
+    await premium({ premiumStudents: true, premiumTeachers: true });
+    try {
+      expect(await askGuardianForPass(minor(), "STUDENT")).toEqual({ told: 1, already: false });
+    } finally {
+      await premium({ premiumStudents: false, premiumTeachers: false });
+    }
+  });
 });
 
 describe("words", () => {

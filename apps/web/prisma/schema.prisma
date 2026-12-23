@@ -359,9 +359,9 @@ model School {
   subscriptionPaidRef    String?
   /// THE SCHOOL'S TERMS (decision 0010 parts 1 to 3, 21 November 2026), written only by src/lib/school-terms.ts: the
   /// school's own price OR its own discount for each part, never both (a CHECK per part); both null = it follows our
-  /// offer (SchoolOffer). The premium add-on's two switches cover everyone on the roll in that role for the plan's
-  /// features; nothing is written per person. `termsSetAt` null is "Terms not set" (the owner's "No change until I
-  /// set terms"): the school stays on what it had before, with no notice, bill or estimate. Prices are paise a student
+  /// offer (SchoolOffer). The premium add-on's two switches open nothing for anyone (decision 0012, decision 1); nothing
+  /// is written per person. `termsSetAt` null is "Terms not set" (the owner's "No change until I set terms"): the
+  /// school stays on what it had before, with no notice, bill or estimate. Prices are paise a student
   /// a year in whole rupees before GST; discounts basis points. What a school pays is worked out on read
   /// (packages/contracts v1/school-offer.ts), never stored.
   subscriptionPricePaise  Int?

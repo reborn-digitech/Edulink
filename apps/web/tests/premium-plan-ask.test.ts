@@ -122,6 +122,8 @@ beforeAll(async () => {
   await makeSchool("Ended", { ...SET, premiumStudents: true, subscriptionStatus: "ENDED", premiumPricePaise: 5_000 }, { pupils: 40, office: true });
   await makeSchool("Teachers", { ...SET, premiumTeachers: true, premiumPricePaise: 5_000 }, { pupils: 40 });
   await makeSchool("Fixture", { ...SET, premiumStudents: true, isTestFixture: true, premiumPricePaise: 5_000 }, { pupils: 40, office: true });
+  // Removed, its premium on and its terms set: in the scope, yet no live school, so that no count of schools the plan can lock someone at takes it in.
+  await makeSchool("Removed", { ...SET, premiumStudents: true, premiumTeachers: true, removedAt: new Date(Date.now() - DAY) }, { pupils: 40 });
 });
 
 afterEach(() => setActivePlansForTests([]));

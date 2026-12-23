@@ -6,12 +6,11 @@
  * IT WRITES NOTHING, and that is made certain, not assumed: its own client on the owner's connection (npm run terms:report,
  * through with-admin-db, which prints the database first), every read inside one interactive transaction whose first
  * statement is SET TRANSACTION READ ONLY, with an explicit timeout, and none of the library's readers (activePlans reads
- * through planRows, which creates the plan rows that are missing: src/lib/person-plans.ts). The plans asked for are read
- * from their rows, a missing row being not asked for, and every sum is a pure function of the contracts. A pure source test
- * (tests/terms-report.test.ts) holds that nothing here creates, updates, deletes, upserts or sends a raw statement but that
- * SET. The tenant-transaction rule (CLAUDE.md: `$tenantTransaction`, never a bare `$transaction`) fences a request's writes
- * to its tenant; this is an owner-connection report bound to no tenant that writes nothing, so a read-only transaction is
- * the fence it needs.
+ * through planRows, which creates the plan rows that are missing: src/lib/person-plans.ts). Every sum is a pure function of
+ * the contracts. A pure source test (tests/terms-report.test.ts) holds that nothing here creates, updates, deletes, upserts
+ * or sends a raw statement but that SET. The tenant-transaction rule (CLAUDE.md: `$tenantTransaction`, never a bare
+ * `$transaction`) fences a request's writes to its tenant; this is an owner-connection report bound to no tenant that writes
+ * nothing, so a read-only transaction is the fence it needs.
  *
  *   npm run terms:report -- --fixtures        ZZ and demo schools: School.isTestFixture, or School.contactEmail ending
  *                                             "@demo.relay.test" (the data audit's rule: the demo colleges are not
@@ -34,7 +33,6 @@
 import { PrismaClient } from "@prisma/client";
 import {
   OFFER_START,
-  PREMIUM_PLANS,
   billFor,
   collegeTierOf,
   isCollegeKind,
@@ -76,9 +74,8 @@ async function main(): Promise<void> {
     const lines = await db.$transaction(
       async (tx) => {
         await tx.$executeRaw`SET TRANSACTION READ ONLY`;
-        const [offerRow, planRows, schools] = await Promise.all([
+        const [offerRow, schools] = await Promise.all([
           tx.schoolOffer.findUnique({ where: { id: "offer" } }),
-          tx.personPlan.findMany({ select: { code: true, active: true } }),
           tx.school.findMany({
             where: {
               removedAt: null,
@@ -112,12 +109,11 @@ async function main(): Promise<void> {
           tx.usageSample.findMany({ where: { schoolId: { in: ids }, month: thisUtcMonth }, select: { schoolId: true, pupils: true } }),
         ]);
         const offer = offerRow ?? { ...OFFER_START };
-        const asked = new Set(planRows.filter((p) => p.active && (PREMIUM_PLANS as readonly string[]).includes(p.code)).map((p) => p.code));
         const count = new Map(newest.map((u) => [u.schoolId, u]));
         const roll = new Map(thisMonth.map((u) => [u.schoolId, u.pupils]));
         const out: string[] = [];
-        out.push(`Our offer: subscription ${rupees(offer.subscriptionPricePaise)} a student a year${offer.subscriptionDiscountBps ? ` less ${offer.subscriptionDiscountBps / 100} %` : ""}, premium ${rupees(offer.premiumPricePaise)} more${offer.premiumDiscountBps ? ` less ${offer.premiumDiscountBps / 100} %` : ""}, ${offer.freeMonths} free months${offerRow ? "" : " (the starting values: no offer saved)"}.`);
-        out.push(`Plans asked for: ${asked.size ? [...asked].join(", ") : "none"}. ${schools.length} school(s) in scope (${scope.kind === "school" ? "one school" : scope.kind === "all" ? "every school" : "fixtures"}).`);
+        out.push(`Our offer: subscription ${rupees(offer.subscriptionPricePaise)} a student a year${offer.subscriptionDiscountBps ? ` less ${offer.subscriptionDiscountBps / 100} %` : ""}, ${offer.freeMonths} free months${offerRow ? "" : " (the starting values: no offer saved)"}.`);
+        out.push(`${schools.length} school(s) in scope (${scope.kind === "school" ? "one school" : scope.kind === "all" ? "every school" : "fixtures"}).`);
         const nonTierColleges: string[] = [];
         for (const s of schools) {
           const status = s.subscriptionStatus;

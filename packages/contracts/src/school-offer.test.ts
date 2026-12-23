@@ -155,6 +155,9 @@ describe("onboarding's body (decision 0012, point 29)", () => {
     const read = (sent: Record<string, unknown>) => (contracts.operatorOnboardBodySchema.safeParse({ ...body, ...sent }).success ? "taken" : "refused");
     expect(read({ plansOpen: { students: true, teachers: false } }), "the two ticks").toBe("taken");
     expect(read({}), "no ticks").toBe("taken");
+    // Each tick off unless sent: a college sends Students alone, and an empty pair is no tick.
+    expect(read({ plansOpen: { students: true } }), "Students alone").toBe("taken");
+    expect(read({ plansOpen: {} }), "neither tick sent").toBe("taken");
     expect(read({ premium: { students: true, teachers: false } }), "a premium").toBe("refused");
     expect(read({ plansOpen: { students: true, teachers: false, premium: true } }), "a tick that is no tick").toBe("refused");
   });

@@ -34,8 +34,9 @@ vi.mock("next/cache", () => ({ revalidatePath: () => undefined, revalidateTag: (
 import { PrismaClient } from "@prisma/client";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { db } from "@/lib/db";
-import { createSession } from "@/lib/session";
+import { createSession, getSession } from "@/lib/session";
 import { planLockStateFor, setActivePlansForTests } from "@/lib/person-plans";
+import { plansPageView } from "@/lib/pass-orders";
 
 const owner = new PrismaClient(ENV.admin ? { datasourceUrl: ENV.admin } : undefined);
 const STAMP = Date.now();
@@ -134,5 +135,16 @@ describe.skipIf(!ENV.appUser)("no school's premium opens a feature, at a school 
     await setSchool({ premiumStudents: true, premiumTeachers: true });
     expect(on, "with the school's premium on: each hidden").toEqual({ pupil: { plan: "STUDENT", hidden: true }, teacher: { plan: "TEACHER", hidden: true } });
     expect(on, "as with its premium off").toEqual(off);
+  });
+
+  it("the Plans page at a school enabled for nobody, with its premium on for both: a pupil and a teacher each have the Student and Teacher plans' cards left out, and no plan of their own priced there", async () => {
+    setActivePlansForTests(["STUDENT", "TEACHER"]);
+    await setSchool({ studentPlanOpen: false, teacherPlanOpen: false, premiumStudents: true, premiumTeachers: true });
+    const page = (userId: string, role: "STUDENT" | "TEACHER") =>
+      signedIn(userId, role, async () => {
+        const view = await plansPageView((await getSession())!, {});
+        return { hideSchoolPlans: view.hideSchoolPlans, own: view.own };
+      });
+    expect({ pupil: await page(ids.pupil!, "STUDENT"), teacher: await page(ids.teacher!, "TEACHER") }).toEqual({ pupil: { hideSchoolPlans: true, own: null }, teacher: { hideSchoolPlans: true, own: null } });
   });
 });
